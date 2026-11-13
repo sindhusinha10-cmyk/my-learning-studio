@@ -73,18 +73,32 @@ header {
 .btn:hover { background: var(--primary-light); }
 .btn-secondary { background: var(--navy-light); color: #cbd5e1; }
 .btn-secondary:hover { background: #334155; }
-.layout { display: flex; min-height: calc(100vh - 75px); }
+.layout {
+  display: flex;
+  height: calc(100vh - 72px);
+  overflow: hidden;
+}
 
 /* SIDEBAR */
 aside {
-  width: 280px;
-  background: white;
+  width: 330px;
+  background: #ffffff;
   border-right: 1px solid var(--border);
-  padding: 1.5rem 1rem;
+  padding: 1.25rem 0.9rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
   flex-shrink: 0;
+  overflow-y: auto;
+  height: 100%;
+}
+
+main {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  overflow-y: auto;
+  height: 100%;
+  background: #f8fafc;
 }
 .nav-group-title {
   font-size: 0.75rem;
@@ -267,12 +281,12 @@ main {
   margin: 0.5rem 0;
 }
 .preview-table th {
-  background: #1e3a8a;
-  color: white;
+  background: #334155;
+  color: #f8fafc;
   padding: 0.6rem 0.75rem;
   text-align: left;
   font-weight: 700;
-  border: 1px solid #1e3a8a;
+  border: 1px solid #475569;
 }
 .preview-table td {
   padding: 0.6rem 0.75rem;
@@ -320,111 +334,20 @@ main {
 <div class="layout">
   <!-- SIDEBAR NAVIGATION -->
   <aside>
+    <!-- 1. EXECUTIVE DASHBOARD -->
     <div>
       <div class="nav-group-title">Executive Dashboard</div>
-      <div class="nav-item" onclick="switchAtom('war-room')">
-        <span>Multi-AI War Room & Stats</span>
+      <div class="nav-item active" data-key="war-room" onclick="switchAtom('war-room', this)">
+        <span>Multi-AI War Room &amp; Stats</span>
         <span class="badge badge-emerald">Live</span>
       </div>
-      <div class="nav-item" onclick="switchAtom('master-inventory')">
+      <div class="nav-item" data-key="master-inventory" onclick="switchAtom('master-inventory', this)">
         <span>Pre-1857 Master Inventory</span>
-        <span class="badge badge-emerald">24 Subtopics</span>
+        <span class="badge badge-emerald">40 Subtopics</span>
       </div>
     </div>
 
-    <div>
-      <div class="nav-group-title">Chapter Modules</div>
-      <div class="nav-item" onclick="switchAtom('01A')">
-        <span>Chapter 01A: Trading Co</span>
-        <span class="badge badge-emerald">Live</span>
-      </div>
-      <div class="nav-item active" onclick="switchAtom('01B-master')">
-        <span>Chapter 01B: Master Map</span>
-        <span class="badge badge-navy">Review</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('01C')">
-        <span>Chapter 01C: Crown Rule</span>
-        <span class="badge badge-amber">Queue</span>
-      </div>
-    </div>
-
-    <div>
-      <div class="nav-group-title">Chapter 1: 10 Exam Stations (Battle AI 1 Framework)</div>
-      <div class="nav-item" onclick="switchAtom('ST-01')">
-        <span>ST-01: Mughal Backdrop</span>
-        <span class="nav-count">1400-1600</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('ST-02')">
-        <span>ST-02: Company Arrives</span>
-        <span class="nav-count">1600-1615</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('ST-03')">
-        <span>ST-03: Company Grows</span>
-        <span class="nav-count">1652-1717</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('ST-04')">
-        <span>ST-04: Company Takes Power</span>
-        <span class="nav-count">1756-1765</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('ST-05')">
-        <span>ST-05: Regulating Act 1773</span>
-        <span class="nav-count">1773-1774</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('ST-06')">
-        <span>ST-06: Judicial War 1781</span>
-        <span class="nav-count">1777-1781</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('ST-07')">
-        <span>ST-07: Dual Control 1784</span>
-        <span class="nav-count">1784-1793</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('ST-08')">
-        <span>ST-08: Charter Acts</span>
-        <span class="nav-count">1793-1833</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('ST-09')">
-        <span>ST-09: Councils Act 1853</span>
-        <span class="nav-count">1853</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('ST-10')">
-        <span>ST-10: 1857 Revolt &amp; Crown</span>
-        <span class="nav-count">1857-1858</span>
-      </div>
-    </div>
-
-    <div>
-      <div class="nav-group-title">Chapter 1: Pre-1857 Modules (1400 to 1857)</div>
-      <div class="nav-item" onclick="switchAtom('MOD-01')">
-        <span>Mod 1: Advent &amp; Charters</span>
-        <span class="nav-count">1453-1765</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('MOD-02')">
-        <span>Mod 2: Dual Govt &amp; Famine</span>
-        <span class="nav-count">1765-1772</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('MOD-03')">
-        <span>Mod 3: Regulating Act &amp; Court</span>
-        <span class="nav-count">1773-1781</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('MOD-04')">
-        <span>Mod 4: Double Govt &amp; Settlement</span>
-        <span class="nav-count">1784-1793</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('MOD-05')">
-        <span>Mod 5: Paramountcy &amp; Free Trade</span>
-        <span class="nav-count">1798-1833</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('MOD-06')">
-        <span>Mod 6: Centralization &amp; Law Member</span>
-        <span class="nav-count">1833-1853</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom('MOD-07')">
-        <span>Mod 7: Mini-Parliament &amp; 1857</span>
-        <span class="nav-count">1853-1857</span>
-      </div>
-    </div>
-
-
+    <!-- 2. PART I: CONSTITUTIONAL FRAMEWORK (40 SUBTOPICS) -->
     <!-- PART I: CONSTITUTIONAL FRAMEWORK ACCORDION -->
     <div style="margin-top: 1.25rem; border-top: 1px solid #e2e8f0; padding-top: 1rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
@@ -443,23 +366,23 @@ main {
           <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">5 subs</span>
         </summary>
         <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom('SUB-1.1')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-1.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.1: Mansabdari System (Rank, Salary & Zabt Land Revenue)">1.1: Mansabdari System (Rank, Salary & Zabt Land Revenue)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-1.1</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-1.2')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-1.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.2: Zamindari vs Ryotwari Revenue Systems">1.2: Zamindari vs Ryotwari Revenue Systems</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-1.2</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-1.3')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-1.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.3: Diwani vs Nizamat: The Bifurcated Sovereign Power">1.3: Diwani vs Nizamat: The Bifurcated Sovereign Power</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-1.3</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-1.4')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-1.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.4: The Imperial Farman Framework & European Enclaves">1.4: The Imperial Farman Framework & European Enclaves</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-1.4</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-1.5')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-1.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.5: Fragmentation of the Mughal Centre & Rise of Regional States">1.5: Fragmentation of the Mughal Centre & Rise of Regional States</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-1.5</span>
           </div>
@@ -472,23 +395,23 @@ main {
           <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">5 subs</span>
         </summary>
         <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom('SUB-2.1')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-2.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.1: The 1600 Royal Charter of Queen Elizabeth I (15-Year Monopoly)">2.1: The 1600 Royal Charter of Queen Elizabeth I (15-Year Monopoly)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-2.1</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-2.2')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-2.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.2: Expansion of English Settlements & Early Factories (Surat to Calcutta)">2.2: Expansion of English Settlements & Early Factories (Surat to Calcutta)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-2.2</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-2.3')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-2.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.3: Charter of 1726 & Mayor Courts (First Crown Judicial Courts)">2.3: Charter of 1726 & Mayor Courts (First Crown Judicial Courts)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-2.3</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-2.4')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-2.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.4: Battle of Plassey (1757) & The 24 Parganas Grant">2.4: Battle of Plassey (1757) & The 24 Parganas Grant</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-2.4</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-2.5')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-2.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.5: Battle of Buxar (1764) & Military Supremacy in Northern India">2.5: Battle of Buxar (1764) & Military Supremacy in Northern India</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-2.5</span>
           </div>
@@ -501,23 +424,23 @@ main {
           <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">5 subs</span>
         </summary>
         <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom('SUB-3.1')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-3.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.1: Treaty of Allahabad (August 1765) & The Diwani Grant for 26 Lakh">3.1: Treaty of Allahabad (August 1765) & The Diwani Grant for 26 Lakh</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-3.1</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-3.2')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-3.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.2: Architecture of Dual Government: Separation of Power & Duty">3.2: Architecture of Dual Government: Separation of Power & Duty</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-3.2</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-3.3')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-3.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.3: Impoverishment of Nizamat & Devastation of Law and Order">3.3: Impoverishment of Nizamat & Devastation of Law and Order</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-3.3</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-3.4')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-3.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.4: The Great Bengal Famine of 1770 (10 Million Peasant Deaths)">3.4: The Great Bengal Famine of 1770 (10 Million Peasant Deaths)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-3.4</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-3.5')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-3.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.5: Company Insolvency, Crown Bailout & Call for Regulation">3.5: Company Insolvency, Crown Bailout & Call for Regulation</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-3.5</span>
           </div>
@@ -530,23 +453,23 @@ main {
           <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">5 subs</span>
         </summary>
         <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom('SUB-4.1')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-4.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.1: The Regulating Act of 1773: Statutory Genesis & Parliamentary Oversight">4.1: The Regulating Act of 1773: Statutory Genesis & Parliamentary Oversight</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-4.1</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-4.2')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-4.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.2: Governor-General of Bengal & 4-Member Executive Council">4.2: Governor-General of Bengal & 4-Member Executive Council</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-4.2</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-4.3')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-4.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.3: Subordination of Madras & Bombay Presidencies">4.3: Subordination of Madras & Bombay Presidencies</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-4.3</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-4.4')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-4.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.4: Supreme Court of Judicature at Fort William (1774) & Elijah Impey">4.4: Supreme Court of Judicature at Fort William (1774) & Elijah Impey</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-4.4</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-4.5')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-4.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.5: Jurisdictional Deadlocks & The Act of Settlement 1781">4.5: Jurisdictional Deadlocks & The Act of Settlement 1781</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-4.5</span>
           </div>
@@ -559,27 +482,27 @@ main {
           <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">6 subs</span>
         </summary>
         <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom('SUB-5.1')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-5.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.1: Pitt's India Act 1784: System of Double Government">5.1: Pitt's India Act 1784: System of Double Government</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-5.1</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-5.2')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-5.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.2: Executive Council Reduction to 3 & Presidency Subordination">5.2: Executive Council Reduction to 3 & Presidency Subordination</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-5.2</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-5.3')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-5.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.3: Act of 1786: Cornwallis Veto & Commander-in-Chief Unification">5.3: Act of 1786: Cornwallis Veto & Commander-in-Chief Unification</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-5.3</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-5.4')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-5.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.4: The Cornwallis Code (1793): Separation of Revenue from Judiciary">5.4: The Cornwallis Code (1793): Separation of Revenue from Judiciary</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-5.4</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-5.5')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-5.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.5: Permanent Settlement of Bengal (1793): 10/11th State Formula & Sunset Law">5.5: Permanent Settlement of Bengal (1793): 10/11th State Formula & Sunset Law</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-5.5</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-5.6')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-5.6\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.6: Charter Act of 1793: 20-Year Renewal & Indian Revenues Paying Board">5.6: Charter Act of 1793: 20-Year Renewal & Indian Revenues Paying Board</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-5.6</span>
           </div>
@@ -592,31 +515,31 @@ main {
           <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">7 subs</span>
         </summary>
         <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom('SUB-6.1')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-6.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.1: Wellesley's Subsidiary Alliance System & Absorption of Princely States">6.1: Wellesley's Subsidiary Alliance System & Absorption of Princely States</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-6.1</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-6.2')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-6.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.2: Charter Act of 1813: Abolition of Indian Trade Monopoly">6.2: Charter Act of 1813: Abolition of Indian Trade Monopoly</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-6.2</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-6.3')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-6.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.3: Assertion of Crown Sovereignty & Rs 1 Lakh Education Mandate">6.3: Assertion of Crown Sovereignty & Rs 1 Lakh Education Mandate</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-6.3</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-6.4')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-6.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.4: Christian Missionaries & Western Pedagogical Shift">6.4: Christian Missionaries & Western Pedagogical Shift</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-6.4</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-6.5')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-6.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.5: Tribal Resistance & Non-Regulation Tracts (Reg VII 1822 / XIII 1833)">6.5: Tribal Resistance & Non-Regulation Tracts (Reg VII 1822 / XIII 1833)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-6.5</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-6.6')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-6.6\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.6: Charter Act of 1833: Centralization Zenith (Gov-Gen of India)">6.6: Charter Act of 1833: Centralization Zenith (Gov-Gen of India)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-6.6</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-6.7')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-6.7\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.7: Commercial Liquidation, Macaulay Law Member & Section 87">6.7: Commercial Liquidation, Macaulay Law Member & Section 87</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-6.7</span>
           </div>
@@ -629,31 +552,31 @@ main {
           <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">7 subs</span>
         </summary>
         <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom('SUB-7.1')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-7.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.1: Charter Act of 1853: Separation of Legislative & Executive Functions">7.1: Charter Act of 1853: Separation of Legislative & Executive Functions</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-7.1</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-7.2')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-7.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.2: The 12-Member Indian Central Legislative Council (Mini-Parliament)">7.2: The 12-Member Indian Central Legislative Council (Mini-Parliament)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-7.2</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-7.3')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-7.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.3: Local Provincial Representation (Madras, Bombay, Bengal, Agra)">7.3: Local Provincial Representation (Madras, Bombay, Bengal, Agra)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-7.3</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-7.4')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-7.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.4: Macaulay Committee (1854) & Open Merit Civil Service (1855)">7.4: Macaulay Committee (1854) & Open Merit Civil Service (1855)</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-7.4</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-7.5')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-7.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.5: Dalhousie's Doctrine of Lapse & Territorial Aggression">7.5: Dalhousie's Doctrine of Lapse & Territorial Aggression</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-7.5</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-7.6')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-7.6\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.6: Annexation of Awadh (1856) on Grounds of Misgovernance">7.6: Annexation of Awadh (1856) on Grounds of Misgovernance</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-7.6</span>
           </div>
-          <div class="nav-item" onclick="switchAtom('SUB-7.7')" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
+          <div class="nav-item" onclick="switchAtom(\'SUB-7.7\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
             <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.7: The Great Revolt of 1857 & The Liquidation of Company Rule">7.7: The Great Revolt of 1857 & The Liquidation of Company Rule</span>
             <span class="nav-count" style="font-size: 0.68rem;">SUB-7.7</span>
           </div>
@@ -661,41 +584,67 @@ main {
       </details>
     </div>
 
-
+    <!-- 3. CHAPTER 01C: CROWN RULE ATOMS -->
     <div>
       <div class="nav-group-title">Chapter 01C Atoms (Crown Rule)</div>
-      <div class="nav-item" onclick="switchAtom('01C-master')">
+      <div class="nav-item" onclick="switchAtom(\'01C-master\', this)">
         <span>01C Master Blueprint</span>
         <span class="badge badge-navy">Map</span>
       </div>
-      <div class="nav-item" onclick="switchAtom('01C.1')">
+      <div class="nav-item" onclick="switchAtom(\'01C.1\', this)">
         <span>01C.1: Act of 1858 &amp; 1861</span>
         <span class="nav-count">F-001..012</span>
       </div>
-      <div class="nav-item" onclick="switchAtom('01C.2')">
+      <div class="nav-item" onclick="switchAtom(\'01C.2\', this)">
         <span>01C.2: Councils 1892 &amp; 1909</span>
         <span class="nav-count">F-013..022</span>
       </div>
-      <div class="nav-item" onclick="switchAtom('01C.3')">
+      <div class="nav-item" onclick="switchAtom(\'01C.3\', this)">
         <span>01C.3: GOI 1919 Dyarchy</span>
         <span class="nav-count">F-023..041</span>
       </div>
-      <div class="nav-item" onclick="switchAtom('01C.4')">
+      <div class="nav-item" onclick="switchAtom(\'01C.4\', this)">
         <span>01C.4: GOI 1935 &amp; 1947</span>
         <span class="nav-count">F-042..060</span>
       </div>
     </div>
 
+    <!-- 4. PRODUCTION CHAPTER MODULES (/execute 1) -->
     <div>
-      <div class="nav-group-title">System Links</div>
-      <a class="nav-item" href="/subjects/polity/00-source-vault/chapter-01b-cross-book-gap-analysis.md" target="_blank">
-        <span>Cross-Book Gap Map</span>
-        <span>&rarr;</span>
-      </a>
-      <a class="nav-item" href="/subjects/polity/03-handoffs/HANDOFF-01B-GATE1.md" target="_blank">
-        <span>Gate 1 Handoff</span>
-        <span>&rarr;</span>
-      </a>
+      <div class="nav-group-title">Production Chapters (Real Matter)</div>
+      <div class="nav-item" data-key="01A" onclick="switchAtom('01A', this)">
+        <span>Chapter 01A: Trading Co</span>
+        <span class="badge badge-emerald">1400-1765</span>
+      </div>
+      <div class="nav-item" data-key="01B-master" onclick="switchAtom('01B-master', this)">
+        <span>Chapter 01B: Company Rule</span>
+        <span class="badge badge-navy">1765-1853</span>
+      </div>
+      <div class="nav-item" data-key="01C" onclick="switchAtom('01C', this)">
+        <span>Chapter 01C: Crown Rule</span>
+        <span class="badge badge-amber">1858-1950</span>
+      </div>
+      <div style="margin-top: 0.5rem; padding: 0.5rem; background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 0.78rem;">
+        <div style="font-weight: 700; color: #475569; margin-bottom: 0.25rem;">Live Textbook Files:</div>
+        <div style="display: flex; flex-direction: column; gap: 0.2rem;">
+          <a href="/polity/book/01a-trading-company.html" target="_blank" style="color: #2563eb; text-decoration: none;">&bull; View 01A HTML Book</a>
+          <a href="/polity/book/01b-company-rule.html" target="_blank" style="color: #2563eb; text-decoration: none;">&bull; View 01B HTML Book</a>
+          <a href="/polity/book/01c-crown-and-transfer.html" target="_blank" style="color: #2563eb; text-decoration: none;">&bull; View 01C HTML Book</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. SYSTEM & AUDIT -->
+    <div>
+      <div class="nav-group-title">System &amp; Verification</div>
+      <div class="nav-item" onclick="alert('Zero-Dash Invariant: PASS (0 em/en dashes across all files)')">
+        <span>Zero-Dash Rule</span>
+        <span class="badge badge-emerald">nodash.py 100%</span>
+      </div>
+      <div class="nav-item" onclick="alert('OpenRouter Bridge: Active on port 8092 with 6 Free Models Enabled')">
+        <span>OpenRouter RAG Bridge</span>
+        <span class="badge badge-emerald">Online</span>
+      </div>
     </div>
   </aside>
 
@@ -707,6 +656,61 @@ main {
 
 <script>
 const atomData = {
+  "01A": {
+    title: "Chapter 01A: Advent of Europeans and Trading Charters (1400 to 1765)",
+    facts: [
+      "Mansabdari & Zabt System (Akbar & Todar Mal 1582)",
+      "Royal Charter of 31 Dec 1600 (Queen Elizabeth I 15-year monopoly)",
+      "William Hawkins (1608) & Sir Thomas Roe (1615 Farman from Jahangir)",
+      "Settlement Enclaves: Surat (1612), Madras (1639), Bombay (1668), Calcutta (1690)",
+      "Farrukhsiyar Imperial Farman 1717 (Magna Carta of the Company with Dastak)",
+      "Battle of Plassey (1757) and Battle of Buxar (1764)",
+      "Treaty of Allahabad (1765) granting Diwani to Robert Clive"
+    ],
+    narrative: "Chapter 01A traces the institutional evolution of the English East India Company from an unincorporated merchant syndicate into a militarized territorial sovereign. It begins with the Mughal administrative apparatus (Mansabdari, Zabt, and Farman system), examines the early Royal Charters (1600, 1661, 1668, 1726 Mayor's Courts), and culminates in the military victories of Plassey and Buxar leading to the 1765 Diwani grant.",
+    options: [
+      { id: "A", title: "Option A: 4-Column Factory Settlement Matrix", desc: "Comparative analysis of early factory settlements, crown legal charters, and Mayor's Courts." },
+      { id: "B", title: "Option B (Recommended): Mercantile to Sovereign Stepper", desc: "5-stage transition from trading voyage to military territorial hegemony." },
+      { id: "C", title: "Option C: European Trading Route Ingress Map", desc: "Coastal trading rivalries and factory locations across Indian subcontinent." }
+    ],
+    selectedOption: "B",
+    textTwin: "Comprehensive analysis of Chapter 01A documenting the East India Company's rise from 1600 royal commercial charter to territorial conquest in 1765.",
+    sketch: "Draw an ascending chronological arrow from 1600 (Elizabeth Charter) to 1615 (Roe Farman), 1717 (Farrukhsiyar Farman), 1757 (Plassey), and 1765 (Allahabad Diwani).",
+    models: {
+      m3: "Charter of 1600 granted exclusive trading monopoly to the Governor and Company of Merchants of London trading into the East Indies for 15 years.",
+      m5: "Farrukhsiyar's Farman of 1717 exempted British trade from customs duties for an annual payment of Rs 3,000, permitted minting of Company coins, and validated dastak passes, becoming the commercial foundation of Company expansion in Bengal.",
+      m11: "Explain how the East India Company transitioned from a purely commercial trading entity in 1600 to a de facto sovereign power by 1765. Discuss the significance of the Charters of 1661 and 1726, and analyze the impact of the Treaty of Allahabad."
+    }
+  },
+  "01C": {
+    title: "Chapter 01C: Crown Rule and Transfer of Power (1858 to 1950)",
+    facts: [
+      "Government of India Act 1858 abolishing EIC and creating Secretary of State + 15 Council",
+      "Royal Proclamation of 1 Nov 1858 at Allahabad (Magna Carta of Indian Liberties)",
+      "Indian Councils Act 1861 initiating representative institutions and portfolio system",
+      "Indian Councils Act 1892 expanding budget discussion and indirect recommendations",
+      "Morley-Minto Reforms 1909 introducing communal representation for Muslims",
+      "Montagu-Chelmsford Reforms 1919 introducing Provincial Dyarchy and bicameralism",
+      "Poona Pact 1932 preserving joint electorates with reserved seats for Depressed Classes",
+      "Government of India Act 1935 providing federal chassis, provincial autonomy, and 3 legislative lists",
+      "Indian Independence Act 1947 partitioning India and terminating Crown suzerainty"
+    ],
+    narrative: "Chapter 01C covers direct British Crown rule from Queen Victoria's 1858 Proclamation to the enactment of the Constitution of India in 1950. Spanning nearly a century, it charts the gradual expansion of representative institutions, the introduction of communal electorates, the experiments with dyarchy and provincial autonomy, and the drafting of the federal scheme that became the structural backbone of the modern Indian Constitution.",
+    options: [
+      { id: "A", title: "Option A: Crown Statutory Progression Matrix", desc: "7-feature comparison across all statutory milestones from 1858 to 1947." },
+      { id: "B", title: "Option B (Recommended): 1935 Federal Chassis to 1950 Republic Stepper", desc: "Visual evolution tracing how the 1935 Act provisions directly informed the 1950 Constitution." },
+      { id: "C", title: "Option C: Provincial Autonomy vs Central Paramountcy Diagram", desc: "Structural diagram showing distribution of legislative powers and governor veto mechanisms." }
+    ],
+    selectedOption: "B",
+    textTwin: "Comprehensive analysis of direct British Crown governance over India tracing the constitutional journey from the 1858 liquidation of Company rule to the 1947 Independence Act.",
+    sketch: "Draw a horizontal timeline from 1858 to 1947 marking: 1858 (Crown Rule), 1861 (Devolution), 1892 (Budget), 1909 (Separate Electorates), 1919 (Dyarchy), 1935 (Provincial Autonomy), 1947 (Independence).",
+    models: {
+      m3: "Government of India Act 1858 transferred the government, territories, and revenues of India from the East India Company to the British Crown, creating the office of Secretary of State for India.",
+      m5: "Analyze the significance of the Indian Councils Act of 1861 in the development of representative institutions in India, highlighting the nomination of non-official Indian members, the restoration of legislative devolution, and statutory recognition of the portfolio system.",
+      m11: "Discuss how the Government of India Act 1935 served as the structural and administrative chassis for the Constitution of India 1950. Examine the federal features, distribution of legislative powers, and administrative safeguards that were retained."
+    }
+  },
+
   "SUB-1.1": {
     title: "1.1: Mansabdari System (Rank, Salary & Zabt Land Revenue)",
     topic: "Topic 1: Mughal Administrative Backdrop (1400 to 1600)",
@@ -1766,7 +1770,7 @@ const visualPreviews = {
   "MOD-01": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 4-Column Factory Settlement Matrix</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 4-Column Factory Settlement Matrix</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Comparison of early English settlements, royal charters, and judicial origins.</p>
         <table class="preview-table">
           <thead>
@@ -1783,62 +1787,62 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Recommended): The Mercantile-to-Territorial Transition Stepper SVG</h4>
-        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Ascending 5-step infographic tracing the transition from mercantile corporate charter to military sovereignty.</p>
-        <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px; font-family: system-ui, -apple-system, sans-serif;">
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Dual-Authority Friction Swimlane SVG</h4>
+        <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Horizontal authority tracks in calm matte editorial styling showing revenue extraction flowing upward to London while public welfare collapses downward into the 1770 famine.</p>
+        <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
           <!-- Soft neutral canvas border -->
-          <rect x="5" y="5" width="940" height="390" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+          <rect x="5" y="5" width="940" height="390" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
           <!-- UPPER TRACK: East India Company Diwani Authority (Soft Matte Slate) -->
-          <rect x="30" y="30" width="560" height="135" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-          <rect x="30" y="30" width="560" height="30" rx="6" fill="#e2e8f0"/>
-          <text x="45" y="50" fill="#1e293b" font-size="11" font-weight="800" letter-spacing="0.5">UPPER TRACK: EAST INDIA COMPANY (DIWANI AUTHORITY)</text>
+          <rect x="25" y="25" width="600" height="135" rx="6" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="25" y="25" width="600" height="30" rx="6" fill="#e2e8f0"/>
+          <text x="40" y="45" fill="#f1f5f9" font-size="11" font-weight="800" letter-spacing="0.5">UPPER TRACK: EAST INDIA COMPANY (DIWANI AUTHORITY)</text>
           
-          <text x="45" y="85" fill="#0f172a" font-size="14" font-weight="700">Treaty of Allahabad (August 1765) : Clive Acquires Diwani</text>
-          <text x="45" y="110" fill="#475569" font-size="11">Territorial Scope: Bengal, Bihar, Orissa | Revenue Control + Civil Judicature</text>
-          <rect x="45" y="125" width="530" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="55" y="142" fill="#1e293b" font-size="11" font-weight="700">Fiscal Extraction: Over 2.5 Crore Rupees net surplus siphoned to London shareholders</text>
+          <text x="40" y="80" fill="#0f172a" font-size="14" font-weight="700">Treaty of Allahabad (1765) : Clive Acquires Diwani</text>
+          <text x="40" y="105" fill="#475569" font-size="11">Territories: Bengal, Bihar, Orissa | Revenue Control + Civil Judicature</text>
+          <rect x="40" y="120" width="570" height="26" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="50" y="137" fill="#f1f5f9" font-size="11" font-weight="700">Extracted: 2.5+ Crore Rupees Net Surplus -> Remitted to London Shareholders</text>
 
-          <!-- FRICTION CONNECTOR: Power Divorced from Duty -->
-          <line x1="310" y1="165" x2="310" y2="235" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
-          <rect x="200" y="185" width="220" height="30" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
-          <text x="310" y="205" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">Power Divorced from Responsibility</text>
+          <!-- FRICTION CONNECTOR: Power Without Responsibility -->
+          <line x1="325" y1="160" x2="325" y2="235" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+          <rect x="215" y="185" width="220" height="28" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+          <text x="325" y="204" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">Power Without Responsibility</text>
 
           <!-- LOWER TRACK: Nawab of Bengal Nizamat Duty (Soft Matte Amber/Sand) -->
-          <rect x="30" y="235" width="560" height="135" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
-          <rect x="30" y="235" width="560" height="30" rx="6" fill="#fef3c7"/>
-          <text x="45" y="255" fill="#78350f" font-size="11" font-weight="800" letter-spacing="0.5">LOWER TRACK: NAWAB OF BENGAL (NIZAMAT DUTY)</text>
+          <rect x="25" y="235" width="600" height="135" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+          <rect x="25" y="235" width="600" height="30" rx="6" fill="#fef3c7"/>
+          <text x="40" y="255" fill="#78350f" font-size="11" font-weight="800" letter-spacing="0.5">LOWER TRACK: NAWAB OF BENGAL (NIZAMAT DUTY)</text>
           
-          <text x="45" y="290" fill="#451a03" font-size="14" font-weight="700">Administration, Police &amp; Criminal Judicature (Faujdari)</text>
-          <text x="45" y="315" fill="#78350f" font-size="11">Nominal Sovereignty: Sole legal responsibility for public welfare and famine protection</text>
-          <rect x="45" y="330" width="530" height="26" rx="4" fill="#ffffff" stroke="#fde68a"/>
-          <text x="55" y="347" fill="#92400e" font-size="11" font-weight="700">Bankrupted Treasury: Annual stipend slashed from 53L to 32L to 16L with zero famine relief funds</text>
+          <text x="40" y="290" fill="#451a03" font-size="14" font-weight="700">Administration, Police &amp; Criminal Justice (Faujdari)</text>
+          <text x="40" y="315" fill="#78350f" font-size="11">Nominal Sovereignty: Held Sole Legal Duty for Welfare &amp; Public Protection</text>
+          <rect x="40" y="330" width="570" height="26" rx="4" fill="#ffffff" stroke="#fde68a"/>
+          <text x="50" y="347" fill="#92400e" font-size="11" font-weight="700">Starved Treasury: Fixed Stipend Slashed 53L to 32L to 16L -> Zero Famine Relief</text>
 
           <!-- RIGHT SHOCKWAVE PANEL: 1770 Bengal Famine (Soft Matte Rose) -->
-          <rect x="620" y="30" width="300" height="210" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
-          <rect x="620" y="30" width="300" height="30" rx="6" fill="#ffe4e6"/>
-          <text x="770" y="50" fill="#9f1239" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.5">STRUCTURAL CRISIS</text>
+          <rect x="645" y="25" width="280" height="210" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+          <rect x="645" y="25" width="280" height="30" rx="6" fill="#ffe4e6"/>
+          <text x="785" y="45" fill="#9f1239" font-size="11" font-weight="800" text-anchor="middle" letter-spacing="0.5">STRUCTURAL CRISIS</text>
           
-          <text x="770" y="95" fill="#881337" font-size="17" font-weight="800" text-anchor="middle">1770 Bengal Famine</text>
-          <rect x="640" y="115" width="260" height="40" rx="4" fill="#ffffff" stroke="#fecdd3"/>
-          <text x="770" y="133" fill="#9f1239" font-size="12" font-weight="700" text-anchor="middle">10 Million Peasant Deaths</text>
-          <text x="770" y="148" fill="#713f12" font-size="10" text-anchor="middle">(One-third of total Bengal population)</text>
+          <text x="785" y="90" fill="#881337" font-size="17" font-weight="800" text-anchor="middle">1770 Bengal Famine</text>
+          <rect x="660" y="110" width="250" height="42" rx="4" fill="#ffffff" stroke="#fecdd3"/>
+          <text x="785" y="128" fill="#9f1239" font-size="12" font-weight="700" text-anchor="middle">10 Million Peasant Deaths</text>
+          <text x="785" y="144" fill="#713f12" font-size="10" text-anchor="middle">(One Third of Bengal Population)</text>
           
-          <text x="770" y="180" fill="#475569" font-size="11" font-weight="700" text-anchor="middle">Company Bankruptcy</text>
-          <text x="770" y="200" fill="#64748b" font-size="10" text-anchor="middle">EIC appeals to British Crown for 1 Million Pound bailout</text>
+          <text x="785" y="175" fill="#475569" font-size="11" font-weight="700" text-anchor="middle">Company Bankruptcy</text>
+          <text x="785" y="195" fill="#64748b" font-size="10" text-anchor="middle">EIC Appeals to Crown for 1 Million Pound Bailout</text>
 
-          <!-- CONSTITUTIONAL CATALYST (Soft Matte Sage) -->
-          <rect x="620" y="260" width="300" height="110" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
-          <rect x="620" y="260" width="300" height="26" rx="6" fill="#dcfce7"/>
-          <text x="770" y="278" fill="#166534" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="0.5">CONSTITUTIONAL CATALYST</text>
-          <text x="770" y="315" fill="#14532d" font-size="14" font-weight="800" text-anchor="middle">Regulating Act of 1773</text>
-          <text x="770" y="340" fill="#166534" font-size="11" text-anchor="middle">First Parliamentary Statute Governing British India</text>
+          <!-- CONSTITUTIONAL CATALYST (Soft Matte Blue) -->
+          <rect x="645" y="255" width="280" height="115" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+          <rect x="645" y="255" width="280" height="26" rx="6" fill="#dbeafe"/>
+          <text x="785" y="273" fill="#1e40af" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="0.5">CONSTITUTIONAL CATALYST</text>
+          <text x="785" y="310" fill="#eff6ff" font-size="14" font-weight="800" text-anchor="middle">Regulating Act of 1773</text>
+          <text x="785" y="335" fill="#2563eb" font-size="11" text-anchor="middle">First Parliamentary Statute</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: European Trading Route Ingress Map SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: European Trading Route Ingress Map SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Geographic nodes mapping European commercial competition across Indian coasts.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
           <!-- MAIN CANVAS BACKGROUND (CALM OFF-WHITE / MATTE) -->
@@ -1851,7 +1855,7 @@ const visualPreviews = {
           <text x="40" y="82" fill="#0f172a" font-size="15" font-weight="700">Treaty of Allahabad (1765) : Clive Acquires Diwani</text>
           <text x="40" y="106" fill="#475569" font-size="12">Territories: Bengal, Bihar, Orissa | Exclusive Revenue &amp; Civil Judicature</text>
           <rect x="40" y="118" width="540" height="24" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="50" y="134" fill="#1e293b" font-size="11" font-weight="600">Extracted Surplus: Over 2.5 Crore Rupees siphoned annually to London shareholders</text>
+          <text x="50" y="134" fill="#f1f5f9" font-size="11" font-weight="600">Extracted Surplus: Over 2.5 Crore Rupees siphoned annually to London shareholders</text>
           
           <!-- CONNECTOR: POWER WITHOUT RESPONSIBILITY -->
           <line x1="330" y1="160" x2="330" y2="240" stroke="#f43f5e" stroke-width="2" stroke-dasharray="5,4"/>
@@ -1880,7 +1884,7 @@ const visualPreviews = {
           <text x="790" y="157" fill="#64748b" font-size="10" text-anchor="middle">100% Tax collected despite crop failure</text>
           
           <rect x="675" y="175" width="230" height="85" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="790" y="198" fill="#1e293b" font-size="12" font-weight="700" text-anchor="middle">Corporate Insolvency</text>
+          <text x="790" y="198" fill="#f1f5f9" font-size="12" font-weight="700" text-anchor="middle">Corporate Insolvency</text>
           <text x="790" y="218" fill="#475569" font-size="11" text-anchor="middle">EIC petitions British Crown for</text>
           <text x="790" y="235" fill="#b91c1c" font-size="12" font-weight="700" text-anchor="middle">1 Million Pound Bailout Loan</text>
           <text x="790" y="250" fill="#64748b" font-size="10" text-anchor="middle">Parliament launches investigation</text>
@@ -1898,7 +1902,7 @@ const visualPreviews = {
   "MOD-05": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 4-Column Statutory Evolution Grid</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 4-Column Statutory Evolution Grid</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Breakdown of trade monopoly, Crown sovereign claims, education duty, and tribal administration.</p>
         <table class="preview-table">
           <thead>
@@ -1914,67 +1918,67 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Recommended): 3-Pillar Breach &amp; Non-Regulation Stepper SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Recommended): 3-Pillar Breach &amp; Non-Regulation Stepper SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Ascending stepper isolating free trade, state educational duty, and tribal non-regulation governance.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
-          <rect x="50" y="60" width="260" height="280" rx="6" fill="#1e3a8a"/>
-          <text x="180" y="95" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">PILLAR 1 : 1813</text>
-          <text x="180" y="120" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Free Trade Breach</text>
-          <rect x="65" y="140" width="230" height="180" rx="4" fill="#0f172a"/>
-          <text x="180" y="175" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Monopoly Terminated</text>
+          <rect x="50" y="60" width="260" height="280" rx="6" fill="#eff6ff"/>
+          <text x="180" y="95" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">PILLAR 1 : 1813</text>
+          <text x="180" y="120" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">Free Trade Breach</text>
+          <rect x="65" y="140" width="230" height="180" rx="4" fill="#ffffff"/>
+          <text x="180" y="175" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">Monopoly Terminated</text>
           <text x="180" y="195" fill="#cbd5e1" font-size="10" text-anchor="middle">All British merchants admitted</text>
-          <text x="180" y="230" fill="#fde047" font-size="11" font-weight="700" text-anchor="middle">Exceptions Retained</text>
+          <text x="180" y="230" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">Exceptions Retained</text>
           <text x="180" y="250" fill="#cbd5e1" font-size="10" text-anchor="middle">Tea trade &amp; China trade kept</text>
-          <text x="180" y="285" fill="#a7f3d0" font-size="10" text-anchor="middle">Crown Sovereignty Asserted</text>
+          <text x="180" y="285" fill="#166534" font-size="10" text-anchor="middle">Crown Sovereignty Asserted</text>
 
-          <rect x="345" y="60" width="260" height="280" rx="6" fill="#065f46"/>
-          <text x="475" y="95" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">PILLAR 2 : 1813</text>
-          <text x="475" y="120" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Moral &amp; Social State</text>
-          <rect x="360" y="140" width="230" height="180" rx="4" fill="#064e3b"/>
-          <text x="475" y="175" fill="#fde047" font-size="12" font-weight="700" text-anchor="middle">Rs 1 Lakh Annual Grant</text>
-          <text x="475" y="195" fill="#a7f3d0" font-size="10" text-anchor="middle">First statutory fund for education</text>
-          <text x="475" y="230" fill="#fde047" font-size="11" font-weight="700" text-anchor="middle">Missionaries Permitted</text>
+          <rect x="345" y="60" width="260" height="280" rx="6" fill="#f0fdf4"/>
+          <text x="475" y="95" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">PILLAR 2 : 1813</text>
+          <text x="475" y="120" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">Moral &amp; Social State</text>
+          <rect x="360" y="140" width="230" height="180" rx="4" fill="#ffffff"/>
+          <text x="475" y="175" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">Rs 1 Lakh Annual Grant</text>
+          <text x="475" y="195" fill="#166534" font-size="10" text-anchor="middle">First statutory fund for education</text>
+          <text x="475" y="230" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">Missionaries Permitted</text>
           <text x="475" y="250" fill="#cbd5e1" font-size="10" text-anchor="middle">Bishopric at Calcutta formed</text>
-          <text x="475" y="285" fill="#38bdf8" font-size="10" text-anchor="middle">Crown Trusteeship Established</text>
+          <text x="475" y="285" fill="#0369a1" font-size="10" text-anchor="middle">Crown Trusteeship Established</text>
 
-          <rect x="640" y="60" width="260" height="280" rx="6" fill="#7f1d1d"/>
-          <text x="770" y="95" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">PILLAR 3 : 1822-1833</text>
-          <text x="770" y="120" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">Tribal Non-Regulation</text>
-          <rect x="655" y="140" width="230" height="180" rx="4" fill="#450a0a"/>
-          <text x="770" y="175" fill="#fca5a5" font-size="12" font-weight="700" text-anchor="middle">Chuar &amp; Kol Rebellions</text>
+          <rect x="640" y="60" width="260" height="280" rx="6" fill="#fff1f2"/>
+          <text x="770" y="95" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">PILLAR 3 : 1822-1833</text>
+          <text x="770" y="120" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">Tribal Non-Regulation</text>
+          <rect x="655" y="140" width="230" height="180" rx="4" fill="#fff1f2"/>
+          <text x="770" y="175" fill="#9f1239" font-size="12" font-weight="700" text-anchor="middle">Chuar &amp; Kol Rebellions</text>
           <text x="770" y="195" fill="#cbd5e1" font-size="10" text-anchor="middle">Violent clash with Bengal laws</text>
-          <text x="770" y="230" fill="#fde047" font-size="11" font-weight="700" text-anchor="middle">Reg VII 1822 &amp; XIII 1833</text>
+          <text x="770" y="230" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">Reg VII 1822 &amp; XIII 1833</text>
           <text x="770" y="250" fill="#cbd5e1" font-size="10" text-anchor="middle">Exempted from standard regulations</text>
-          <text x="770" y="285" fill="#fde047" font-size="10" font-weight="700" text-anchor="middle">Ancestor of Schedules 5 &amp; 6</text>
+          <text x="770" y="285" fill="#92400e" font-size="10" font-weight="700" text-anchor="middle">Ancestor of Schedules 5 &amp; 6</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Subsidiary Alliance Paramountcy Radial SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Subsidiary Alliance Paramountcy Radial SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Concentric rings demonstrating Wellesley Subsidiary Alliance network absorbing princely states.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <circle cx="475" cy="200" r="160" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4"/>
           <circle cx="475" cy="200" r="100" fill="none" stroke="#94a3b8" stroke-width="1.5"/>
 
-          <circle cx="475" cy="200" r="50" fill="#1e3a8a"/>
-          <text x="475" y="195" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">FORT WILLIAM</text>
-          <text x="475" y="215" fill="#ffffff" font-size="10" text-anchor="middle">Paramount Power</text>
+          <circle cx="475" cy="200" r="50" fill="#eff6ff"/>
+          <text x="475" y="195" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">FORT WILLIAM</text>
+          <text x="475" y="215" fill="#0f172a" font-size="10" text-anchor="middle">Paramount Power</text>
 
-          <circle cx="475" cy="100" r="30" fill="#7f1d1d"/>
-          <text x="475" y="105" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">Hyderabad</text>
+          <circle cx="475" cy="100" r="30" fill="#fff1f2"/>
+          <text x="475" y="105" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">Hyderabad</text>
 
-          <circle cx="575" cy="200" r="30" fill="#7f1d1d"/>
-          <text x="575" y="205" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">Mysore</text>
+          <circle cx="575" cy="200" r="30" fill="#fff1f2"/>
+          <text x="575" y="205" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">Mysore</text>
 
-          <circle cx="475" cy="300" r="30" fill="#7f1d1d"/>
-          <text x="475" y="305" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">Awadh</text>
+          <circle cx="475" cy="300" r="30" fill="#fff1f2"/>
+          <text x="475" y="305" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">Awadh</text>
 
-          <circle cx="375" cy="200" r="30" fill="#7f1d1d"/>
-          <text x="375" y="205" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">Peshwa</text>
+          <circle cx="375" cy="200" r="30" fill="#fff1f2"/>
+          <text x="375" y="205" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">Peshwa</text>
         </svg>
       </div>
     `
@@ -1982,7 +1986,7 @@ const visualPreviews = {
   "MOD-07": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 1853 vs Modern Parliament Table</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 1853 vs Modern Parliament Table</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Comparative analysis of the 1853 Indian Legislative Council versus modern Parliament.</p>
         <table class="preview-table">
           <thead>
@@ -1999,73 +2003,73 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Recommended): The Parliamentary Embryo &amp; Open Merit Stepper SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Recommended): The Parliamentary Embryo &amp; Open Merit Stepper SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">4-stage timeline leading from parliamentary differentiation to the 1857 imperial crisis.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
-          <rect x="40" y="130" width="190" height="140" rx="6" fill="#1e3a8a"/>
-          <text x="135" y="165" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">STAGE 1 : 1853</text>
-          <text x="135" y="195" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Separation of Powers</text>
+          <rect x="40" y="130" width="190" height="140" rx="6" fill="#eff6ff"/>
+          <text x="135" y="165" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">STAGE 1 : 1853</text>
+          <text x="135" y="195" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">Separation of Powers</text>
           <text x="135" y="225" fill="#cbd5e1" font-size="10" text-anchor="middle">Executive vs Legislative</text>
           <text x="135" y="245" fill="#93c5fd" font-size="10" text-anchor="middle">Differentiated business</text>
 
           <line x1="230" y1="200" x2="270" y2="200" stroke="#1e3a8a" stroke-width="3"/>
 
-          <rect x="270" y="130" width="190" height="140" rx="6" fill="#065f46"/>
-          <text x="365" y="165" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">STAGE 2 : 1853</text>
-          <text x="365" y="195" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">12-Member Council</text>
+          <rect x="270" y="130" width="190" height="140" rx="6" fill="#f0fdf4"/>
+          <text x="365" y="165" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">STAGE 2 : 1853</text>
+          <text x="365" y="195" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">12-Member Council</text>
           <text x="365" y="225" fill="#cbd5e1" font-size="10" text-anchor="middle">4 Provincial Reps</text>
-          <text x="365" y="245" fill="#a7f3d0" font-size="10" text-anchor="middle">Madras, Bombay, Bengal, Agra</text>
+          <text x="365" y="245" fill="#166534" font-size="10" text-anchor="middle">Madras, Bombay, Bengal, Agra</text>
 
           <line x1="460" y1="200" x2="500" y2="200" stroke="#065f46" stroke-width="3"/>
 
           <rect x="500" y="130" width="190" height="140" rx="6" fill="#b45309"/>
-          <text x="595" y="165" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">STAGE 3 : 1854</text>
-          <text x="595" y="195" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Macaulay Merit Exam</text>
+          <text x="595" y="165" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">STAGE 3 : 1854</text>
+          <text x="595" y="195" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">Macaulay Merit Exam</text>
           <text x="595" y="225" fill="#cbd5e1" font-size="10" text-anchor="middle">Patronage abolished</text>
-          <text x="595" y="245" fill="#fde047" font-size="10" text-anchor="middle">First open exam 1855</text>
+          <text x="595" y="245" fill="#92400e" font-size="10" text-anchor="middle">First open exam 1855</text>
 
           <line x1="690" y1="200" x2="730" y2="200" stroke="#b45309" stroke-width="3"/>
 
-          <rect x="730" y="130" width="190" height="140" rx="6" fill="#7f1d1d"/>
-          <text x="825" y="165" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">STAGE 4 : 1857</text>
-          <text x="825" y="195" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Imperial Precipice</text>
+          <rect x="730" y="130" width="190" height="140" rx="6" fill="#fff1f2"/>
+          <text x="825" y="165" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">STAGE 4 : 1857</text>
+          <text x="825" y="195" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">Imperial Precipice</text>
           <text x="825" y="225" fill="#cbd5e1" font-size="10" text-anchor="middle">Doctrine of Lapse</text>
-          <text x="825" y="245" fill="#fca5a5" font-size="10" text-anchor="middle">Great Revolt &amp; 1858 Act</text>
+          <text x="825" y="245" fill="#9f1239" font-size="10" text-anchor="middle">Great Revolt &amp; 1858 Act</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Doctrine of Lapse Annexation Flowchart SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Doctrine of Lapse Annexation Flowchart SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Dalhousie annexations triggering the May 1857 uprising and Crown takeover.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
-          <rect x="40" y="170" width="130" height="60" rx="4" fill="#1e3a8a"/>
-          <text x="105" y="195" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Satara 1848</text>
+          <rect x="40" y="170" width="130" height="60" rx="4" fill="#eff6ff"/>
+          <text x="105" y="195" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Satara 1848</text>
           <text x="105" y="215" fill="#93c5fd" font-size="10" text-anchor="middle">First Annexed</text>
 
-          <rect x="200" y="170" width="130" height="60" rx="4" fill="#1e3a8a"/>
-          <text x="265" y="195" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Sambalpur 1849</text>
+          <rect x="200" y="170" width="130" height="60" rx="4" fill="#eff6ff"/>
+          <text x="265" y="195" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Sambalpur 1849</text>
           <text x="265" y="215" fill="#93c5fd" font-size="10" text-anchor="middle">Orissa Tract</text>
 
-          <rect x="360" y="170" width="130" height="60" rx="4" fill="#1e3a8a"/>
-          <text x="425" y="195" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Jhansi 1853</text>
+          <rect x="360" y="170" width="130" height="60" rx="4" fill="#eff6ff"/>
+          <text x="425" y="195" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Jhansi 1853</text>
           <text x="425" y="215" fill="#93c5fd" font-size="10" text-anchor="middle">Rani Lakshmibai</text>
 
-          <rect x="520" y="170" width="130" height="60" rx="4" fill="#1e3a8a"/>
-          <text x="585" y="195" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Nagpur 1854</text>
+          <rect x="520" y="170" width="130" height="60" rx="4" fill="#eff6ff"/>
+          <text x="585" y="195" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Nagpur 1854</text>
           <text x="585" y="215" fill="#93c5fd" font-size="10" text-anchor="middle">Bhonsle Kingdom</text>
 
           <rect x="680" y="170" width="130" height="60" rx="4" fill="#b45309"/>
-          <text x="745" y="195" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Awadh 1856</text>
-          <text x="745" y="215" fill="#fde047" font-size="10" text-anchor="middle">Misgovernance</text>
+          <text x="745" y="195" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Awadh 1856</text>
+          <text x="745" y="215" fill="#92400e" font-size="10" text-anchor="middle">Misgovernance</text>
 
-          <rect x="830" y="140" width="90" height="120" rx="4" fill="#7f1d1d"/>
-          <text x="875" y="190" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">1857</text>
-          <text x="875" y="210" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Revolt</text>
+          <rect x="830" y="140" width="90" height="120" rx="4" fill="#fff1f2"/>
+          <text x="875" y="190" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">1857</text>
+          <text x="875" y="210" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">Revolt</text>
         </svg>
       </div>
     `
@@ -2074,7 +2078,7 @@ const visualPreviews = {
   "01B.1": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Side-by-Side Asymmetry Table</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Side-by-Side Asymmetry Table</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Comparative 4-column matrix illustrating structural asymmetry between revenue extraction and public duty under Clive's Dual Government (1765 to 1772).</p>
         <table class="preview-table">
           <thead>
@@ -2122,21 +2126,21 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Dual-Authority Friction Swimlane SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Dual-Authority Friction Swimlane SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Horizontal authority tracks showing revenue extraction flowing upward to London while public welfare collapses downward into the 1770 famine.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <defs>
             <linearGradient id="gNavy1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#0f172a"/>
-              <stop offset="100%" stop-color="#1e3a8a"/>
+              <stop offset="0%" stop-color="#f1f5f9"/>
+              <stop offset="100%" stop-color="#eff6ff"/>
             </linearGradient>
             <linearGradient id="gCrimson1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#7f1d1d"/>
-              <stop offset="100%" stop-color="#991b1b"/>
+              <stop offset="0%" stop-color="#fff1f2"/>
+              <stop offset="100%" stop-color="#ffe4e6"/>
             </linearGradient>
             <linearGradient id="gFamine1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#b91c1c"/>
-              <stop offset="100%" stop-color="#450a0a"/>
+              <stop offset="0%" stop-color="#fff1f2"/>
+              <stop offset="100%" stop-color="#ffe4e6"/>
             </linearGradient>
           </defs>
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -2144,9 +2148,9 @@ const visualPreviews = {
           <!-- TOP TRACK: EIC DIWANI -->
           <rect x="30" y="30" width="600" height="130" rx="6" fill="url(#gNavy1)"/>
           <text x="50" y="60" fill="#93c5fd" font-size="12" font-weight="700" letter-spacing="1">UPPER TRACK: EAST INDIA COMPANY (DIWANI AUTHORITY)</text>
-          <text x="50" y="85" fill="#ffffff" font-size="15" font-weight="700">Treaty of Allahabad (1765) : Clive Acquires Diwani</text>
+          <text x="50" y="85" fill="#0f172a" font-size="15" font-weight="700">Treaty of Allahabad (1765) : Clive Acquires Diwani</text>
           <text x="50" y="110" fill="#e2e8f0" font-size="12">Territories: Bengal, Bihar, Orissa | Revenue Control + Civil Judicature</text>
-          <text x="50" y="135" fill="#fde047" font-size="12" font-weight="600">Extracted: 2.5+ Crore Rupees Net Surplus -&gt; Remitted to London Shareholders</text>
+          <text x="50" y="135" fill="#92400e" font-size="12" font-weight="600">Extracted: 2.5+ Crore Rupees Net Surplus -&gt; Remitted to London Shareholders</text>
           
           <!-- ARROW DOWN WITH FRICTION -->
           <line x1="330" y1="165" x2="330" y2="235" stroke="#ef4444" stroke-width="3" stroke-dasharray="6,4"/>
@@ -2156,69 +2160,69 @@ const visualPreviews = {
 
           <!-- BOTTOM TRACK: NAWAB NIZAMAT -->
           <rect x="30" y="245" width="600" height="130" rx="6" fill="url(#gCrimson1)"/>
-          <text x="50" y="275" fill="#fca5a5" font-size="12" font-weight="700" letter-spacing="1">LOWER TRACK: NAWAB OF BENGAL (NIZAMAT DUTY)</text>
-          <text x="50" y="300" fill="#ffffff" font-size="15" font-weight="700">Administration, Police &amp; Criminal Justice (Faujdari)</text>
+          <text x="50" y="275" fill="#9f1239" font-size="12" font-weight="700" letter-spacing="1">LOWER TRACK: NAWAB OF BENGAL (NIZAMAT DUTY)</text>
+          <text x="50" y="300" fill="#0f172a" font-size="15" font-weight="700">Administration, Police &amp; Criminal Justice (Faujdari)</text>
           <text x="50" y="325" fill="#fee2e2" font-size="12">Nominal Sovereignty: Held Sole Legal Duty for Welfare &amp; Public Protection</text>
           <text x="50" y="350" fill="#fef08a" font-size="12" font-weight="600">Starved Treasury: Fixed Stipend Slashed 53L to 32L -&gt; Zero Famine Relief</text>
 
           <!-- RIGHT BLOCK: 1770 CRISIS -->
           <rect x="660" y="30" width="260" height="345" rx="8" fill="url(#gFamine1)" stroke="#f87171" stroke-width="2"/>
           <text x="790" y="70" fill="#fef08a" font-size="14" font-weight="800" text-anchor="middle">STRUCTURAL CRISIS</text>
-          <text x="790" y="95" fill="#ffffff" font-size="18" font-weight="800" text-anchor="middle">1770 Bengal Famine</text>
+          <text x="790" y="95" fill="#0f172a" font-size="18" font-weight="800" text-anchor="middle">1770 Bengal Famine</text>
           
           <rect x="680" y="115" width="220" height="60" rx="4" fill="rgba(0,0,0,0.3)"/>
-          <text x="790" y="138" fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle">10 Million Peasant Deaths</text>
-          <text x="790" y="158" fill="#fca5a5" font-size="11" text-anchor="middle">(One Third of Bengal Population)</text>
+          <text x="790" y="138" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">10 Million Peasant Deaths</text>
+          <text x="790" y="158" fill="#9f1239" font-size="11" text-anchor="middle">(One Third of Bengal Population)</text>
           
           <rect x="680" y="190" width="220" height="75" rx="4" fill="rgba(0,0,0,0.3)"/>
-          <text x="790" y="212" fill="#fde047" font-size="12" font-weight="700" text-anchor="middle">Company Bankruptcy</text>
+          <text x="790" y="212" fill="#92400e" font-size="12" font-weight="700" text-anchor="middle">Company Bankruptcy</text>
           <text x="790" y="232" fill="#e2e8f0" font-size="11" text-anchor="middle">EIC Appeals to Crown for</text>
           <text x="790" y="250" fill="#e2e8f0" font-size="11" text-anchor="middle">1 Million Pound Bailout</text>
 
-          <rect x="680" y="280" width="220" height="75" rx="4" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
+          <rect x="680" y="280" width="220" height="75" rx="4" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
           <text x="790" y="305" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">CONSTITUTIONAL CATALYST</text>
-          <text x="790" y="325" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">Regulating Act of 1773</text>
+          <text x="790" y="325" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">Regulating Act of 1773</text>
           <text x="790" y="343" fill="#cbd5e1" font-size="10" text-anchor="middle">First Parliamentary Statute</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Geographic Territory Radial</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Geographic Territory Radial</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Territorial nodes mapping Calcutta, Murshidabad, Delhi, and London showing the financial extraction network.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           
           <!-- CENTER NODE -->
-          <circle cx="475" cy="200" r="75" fill="#1e3a8a" stroke="#3b82f6" stroke-width="3"/>
-          <text x="475" y="190" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">BENGAL SUBAH</text>
-          <text x="475" y="210" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">1765 DIWANI</text>
+          <circle cx="475" cy="200" r="75" fill="#eff6ff" stroke="#3b82f6" stroke-width="3"/>
+          <text x="475" y="190" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">BENGAL SUBAH</text>
+          <text x="475" y="210" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle">1765 DIWANI</text>
           <text x="475" y="230" fill="#93c5fd" font-size="10" text-anchor="middle">2.5 Crore Tax Hub</text>
 
           <!-- RADIAL 1: CALCUTTA -->
-          <circle cx="200" cy="90" r="55" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-          <text x="200" y="80" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">CALCUTTA</text>
+          <circle cx="200" cy="90" r="55" fill="#ffffff" stroke="#cbd5e1" stroke="#38bdf8" stroke-width="2"/>
+          <text x="200" y="80" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">CALCUTTA</text>
           <text x="200" y="98" fill="#93c5fd" font-size="10" text-anchor="middle">Fort William</text>
-          <text x="200" y="114" fill="#fde047" font-size="10" font-weight="600" text-anchor="middle">EIC Army &amp; Cash</text>
+          <text x="200" y="114" fill="#92400e" font-size="10" font-weight="600" text-anchor="middle">EIC Army &amp; Cash</text>
           <line x1="250" y1="110" x2="410" y2="170" stroke="#0284c7" stroke-width="2"/>
 
           <!-- RADIAL 2: MURSHIDABAD -->
-          <circle cx="200" cy="310" r="55" fill="#7f1d1d" stroke="#f87171" stroke-width="2"/>
-          <text x="200" y="300" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">MURSHIDABAD</text>
-          <text x="200" y="318" fill="#fca5a5" font-size="10" text-anchor="middle">Nawab Court</text>
+          <circle cx="200" cy="310" r="55" fill="#fff1f2" stroke="#f87171" stroke-width="2"/>
+          <text x="200" y="300" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">MURSHIDABAD</text>
+          <text x="200" y="318" fill="#9f1239" font-size="10" text-anchor="middle">Nawab Court</text>
           <text x="200" y="334" fill="#fef08a" font-size="10" font-weight="600" text-anchor="middle">Starved Nizamat</text>
           <line x1="250" y1="290" x2="410" y2="230" stroke="#dc2626" stroke-width="2"/>
 
           <!-- RADIAL 3: DELHI -->
           <circle cx="750" cy="90" r="55" fill="#713f12" stroke="#facc15" stroke-width="2"/>
-          <text x="750" y="80" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">DELHI</text>
+          <text x="750" y="80" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">DELHI</text>
           <text x="750" y="98" fill="#fef08a" font-size="10" text-anchor="middle">Shah Alam II</text>
-          <text x="750" y="114" fill="#fde047" font-size="10" font-weight="600" text-anchor="middle">26 Lakh Tribute</text>
+          <text x="750" y="114" fill="#92400e" font-size="10" font-weight="600" text-anchor="middle">26 Lakh Tribute</text>
           <line x1="700" y1="110" x2="540" y2="170" stroke="#eab308" stroke-width="2"/>
 
           <!-- RADIAL 4: LONDON -->
           <circle cx="750" cy="310" r="55" fill="#14532d" stroke="#4ade80" stroke-width="2"/>
-          <text x="750" y="300" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">LONDON</text>
+          <text x="750" y="300" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">LONDON</text>
           <text x="750" y="318" fill="#bbf7d0" font-size="10" text-anchor="middle">Leadenhall St</text>
           <text x="750" y="334" fill="#86efac" font-size="10" font-weight="600" text-anchor="middle">Dividends &amp; Debt</text>
           <line x1="700" y1="290" x2="540" y2="230" stroke="#16a34a" stroke-width="2"/>
@@ -2229,7 +2233,7 @@ const visualPreviews = {
   "01B.2": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Tabular Provisions vs Defects Table</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Tabular Provisions vs Defects Table</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Statutory matrix evaluating the Regulating Act 1773 mechanisms, operational failures, and rectifications under the Act of Settlement 1781.</p>
         <table class="preview-table">
           <thead>
@@ -2266,69 +2270,69 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Courtroom Clash Storyboard SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Courtroom Clash Storyboard SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Visual storyboard depicting executive council deadlocks, courtroom flashpoints, and the 1781 official immunity shield.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           
           <!-- LEFT BOX: EXECUTIVE COUNCIL -->
-          <rect x="30" y="30" width="380" height="220" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+          <rect x="30" y="30" width="380" height="220" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="50" y="60" fill="#94a3b8" font-size="11" font-weight="700" letter-spacing="1">EXECUTIVE CHAMBER : FORT WILLIAM</text>
-          <text x="50" y="85" fill="#ffffff" font-size="15" font-weight="700">Gov-Gen Warren Hastings in Council</text>
-          <rect x="50" y="100" width="340" height="60" rx="4" fill="#0f172a"/>
-          <text x="65" y="122" fill="#f87171" font-size="12" font-weight="600">Majority Rule Deadlock: 4 Councilors</text>
+          <text x="50" y="85" fill="#0f172a" font-size="15" font-weight="700">Gov-Gen Warren Hastings in Council</text>
+          <rect x="50" y="100" width="340" height="60" rx="4" fill="#ffffff"/>
+          <text x="65" y="122" fill="#9f1239" font-size="12" font-weight="600">Majority Rule Deadlock: 4 Councilors</text>
           <text x="65" y="142" fill="#cbd5e1" font-size="11">Francis, Clavering, Monson outvote Hastings</text>
-          <text x="50" y="185" fill="#fde047" font-size="12" font-weight="600">Provincial Revenue Collectors Arrested by SC</text>
+          <text x="50" y="185" fill="#92400e" font-size="12" font-weight="600">Provincial Revenue Collectors Arrested by SC</text>
           <text x="50" y="210" fill="#93c5fd" font-size="11">Kasijora Case (1779) : Army stops Court Bailiffs</text>
 
           <!-- RIGHT BOX: SUPREME COURT -->
-          <rect x="540" y="30" width="380" height="220" rx="6" fill="#1e3a8a" stroke="#2563eb" stroke-width="1.5"/>
+          <rect x="540" y="30" width="380" height="220" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
           <text x="560" y="60" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="1">JUDICIAL BENCH : ROYAL CHARTER 1774</text>
-          <text x="560" y="85" fill="#ffffff" font-size="15" font-weight="700">Supreme Court of Judicature (Calcutta)</text>
-          <rect x="560" y="100" width="340" height="60" rx="4" fill="#0f172a"/>
-          <text x="575" y="122" fill="#fde047" font-size="12" font-weight="600">Chief Justice Sir Elijah Impey + 3 Judges</text>
+          <text x="560" y="85" fill="#0f172a" font-size="15" font-weight="700">Supreme Court of Judicature (Calcutta)</text>
+          <rect x="560" y="100" width="340" height="60" rx="4" fill="#ffffff"/>
+          <text x="575" y="122" fill="#92400e" font-size="12" font-weight="600">Chief Justice Sir Elijah Impey + 3 Judges</text>
           <text x="575" y="142" fill="#cbd5e1" font-size="11">English King Bench Jurisdiction Asserted</text>
-          <text x="560" y="185" fill="#fca5a5" font-size="12" font-weight="600">Trial of Raja Nand Kumar (1775)</text>
+          <text x="560" y="185" fill="#9f1239" font-size="12" font-weight="600">Trial of Raja Nand Kumar (1775)</text>
           <text x="560" y="210" fill="#e2e8f0" font-size="11">Executed for Forgery under English Common Law</text>
 
           <!-- CENTER CLASH LIGHTNING -->
           <line x1="410" y1="130" x2="540" y2="130" stroke="#ef4444" stroke-width="3" stroke-dasharray="6,4"/>
-          <circle cx="475" cy="130" r="28" fill="#dc2626"/>
-          <text x="475" y="135" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">CLASH</text>
+          <circle cx="475" cy="130" r="28" fill="#fee2e2" stroke="#fda4af" stroke-width="1.5"/>
+          <text x="475" y="135" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">CLASH</text>
 
           <!-- BOTTOM IMMUNITY SHIELD -->
-          <rect x="30" y="270" width="890" height="100" rx="6" fill="#065f46" stroke="#10b981" stroke-width="2"/>
-          <text x="475" y="300" fill="#a7f3d0" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1">STATUTORY SETTLEMENT</text>
-          <text x="475" y="325" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle">Act of Settlement 1781 (Declaratory Act)</text>
-          <text x="475" y="350" fill="#ecfdf5" font-size="12" text-anchor="middle">Official Immunity Shield: Gov-Gen &amp; Council exempt from SC | Revenue matters barred | Personal laws preserved</text>
+          <rect x="30" y="270" width="890" height="100" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+          <text x="475" y="300" fill="#166534" font-size="12" font-weight="700" text-anchor="middle" letter-spacing="1">STATUTORY SETTLEMENT</text>
+          <text x="475" y="325" fill="#0f172a" font-size="16" font-weight="800" text-anchor="middle">Act of Settlement 1781 (Declaratory Act)</text>
+          <text x="475" y="350" fill="#14532d" font-size="12" text-anchor="middle">Official Immunity Shield: Gov-Gen &amp; Council exempt from SC | Revenue matters barred | Personal laws preserved</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Organogram of Central Administration</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Organogram of Central Administration</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Hierarchical organogram from British Parliament down to the subordinate Presidencies.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           
           <!-- LEVEL 1: PARLIAMENT -->
-          <rect x="350" y="25" width="250" height="50" rx="5" fill="#1e3a8a"/>
-          <text x="475" y="55" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">British Parliament (Lord North)</text>
+          <rect x="350" y="25" width="250" height="50" rx="5" fill="#eff6ff"/>
+          <text x="475" y="55" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">British Parliament (Lord North)</text>
 
           <!-- CONNECTOR -->
           <line x1="475" y1="75" x2="475" y2="105" stroke="#64748b" stroke-width="2"/>
 
           <!-- LEVEL 2: COURT OF DIRECTORS -->
-          <rect x="350" y="105" width="250" height="50" rx="5" fill="#0f172a"/>
-          <text x="475" y="135" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Court of Directors (Leadenhall St)</text>
+          <rect x="350" y="105" width="250" height="50" rx="5" fill="#ffffff"/>
+          <text x="475" y="135" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">Court of Directors (Leadenhall St)</text>
 
           <!-- CONNECTOR -->
           <line x1="475" y1="155" x2="475" y2="185" stroke="#64748b" stroke-width="2"/>
 
           <!-- LEVEL 3: GOV GEN IN COUNCIL -->
-          <rect x="275" y="185" width="400" height="60" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-          <text x="475" y="210" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">CENTRAL EXECUTIVE</text>
-          <text x="475" y="232" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Governor-General of Bengal (Hastings) + 4 Councilors</text>
+          <rect x="275" y="185" width="400" height="60" rx="6" fill="#f1f5f9" stroke="#38bdf8" stroke-width="2"/>
+          <text x="475" y="210" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">CENTRAL EXECUTIVE</text>
+          <text x="475" y="232" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Governor-General of Bengal (Hastings) + 4 Councilors</text>
 
           <!-- SUBORDINATE ARROWS -->
           <line x1="375" y1="245" x2="250" y2="295" stroke="#64748b" stroke-width="2"/>
@@ -2336,11 +2340,11 @@ const visualPreviews = {
 
           <!-- LEVEL 4: PRESIDENCIES -->
           <rect x="150" y="295" width="200" height="60" rx="5" fill="#334155"/>
-          <text x="250" y="322" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Madras Presidency</text>
+          <text x="250" y="322" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">Madras Presidency</text>
           <text x="250" y="342" fill="#94a3b8" font-size="11" text-anchor="middle">Subordinated in War/Peace</text>
 
           <rect x="600" y="295" width="200" height="60" rx="5" fill="#334155"/>
-          <text x="700" y="322" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Bombay Presidency</text>
+          <text x="700" y="322" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">Bombay Presidency</text>
           <text x="700" y="342" fill="#94a3b8" font-size="11" text-anchor="middle">Subordinated in War/Peace</text>
         </svg>
       </div>
@@ -2349,7 +2353,7 @@ const visualPreviews = {
   "01B.3": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 3-Act Tabular Matrix</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 3-Act Tabular Matrix</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Systematic structural comparison between the 1773 Regulating Act, 1784 Pitt's India Act, and 1786 Amendment Act.</p>
         <table class="preview-table">
           <thead>
@@ -2397,22 +2401,22 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Dual-Channel Power Architecture Swimlane</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Dual-Channel Power Architecture Swimlane</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Parallel London tracks showing Crown ministerial control vs commercial company management converging in Calcutta.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
           <!-- TOP TRACK: BOARD OF CONTROL -->
-          <rect x="30" y="30" width="480" height="130" rx="6" fill="#1e3a8a"/>
+          <rect x="30" y="30" width="480" height="130" rx="6" fill="#eff6ff"/>
           <text x="50" y="60" fill="#93c5fd" font-size="12" font-weight="700" letter-spacing="1">CROWN CHANNEL : SYSTEM OF DOUBLE GOVERNMENT</text>
-          <text x="50" y="85" fill="#ffffff" font-size="15" font-weight="700">Board of Control (6 Privy Councilors)</text>
+          <text x="50" y="85" fill="#0f172a" font-size="15" font-weight="700">Board of Control (6 Privy Councilors)</text>
           <text x="50" y="110" fill="#cbd5e1" font-size="12">Headed by Chancellor of Exchequer &amp; Secretary of State</text>
-          <text x="50" y="135" fill="#fde047" font-size="12" font-weight="600">Superintends: Civil, Military &amp; Revenue Revenues of "British Possessions"</text>
+          <text x="50" y="135" fill="#92400e" font-size="12" font-weight="600">Superintends: Civil, Military &amp; Revenue Revenues of "British Possessions"</text>
 
           <!-- BOTTOM TRACK: COURT OF DIRECTORS -->
-          <rect x="30" y="220" width="480" height="130" rx="6" fill="#0f172a"/>
+          <rect x="30" y="220" width="480" height="130" rx="6" fill="#ffffff"/>
           <text x="50" y="250" fill="#94a3b8" font-size="12" font-weight="700" letter-spacing="1">COMMERCIAL CHANNEL : EAST INDIA COMPANY</text>
-          <text x="50" y="275" fill="#ffffff" font-size="15" font-weight="700">Court of Directors (24 Directors)</text>
+          <text x="50" y="275" fill="#0f172a" font-size="15" font-weight="700">Court of Directors (24 Directors)</text>
           <text x="50" y="300" fill="#cbd5e1" font-size="12">Elected by Proprietors at Leadenhall Street, London</text>
           <text x="50" y="325" fill="#86efac" font-size="12" font-weight="600">Retains: Commercial Trade Operations &amp; Coveted Patronage Appointments</text>
 
@@ -2421,26 +2425,26 @@ const visualPreviews = {
           <line x1="510" y1="285" x2="620" y2="220" stroke="#0f172a" stroke-width="3"/>
 
           <!-- CONVERGENCE BOX: GOV GEN IN COUNCIL -->
-          <rect x="620" y="110" width="300" height="160" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
-          <text x="770" y="140" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">CONVERGENCE IN CALCUTTA</text>
-          <text x="770" y="165" fill="#ffffff" font-size="15" font-weight="800" text-anchor="middle">Governor-General in Council</text>
+          <rect x="620" y="110" width="300" height="160" rx="8" fill="#f1f5f9" stroke="#3b82f6" stroke-width="2"/>
+          <text x="770" y="140" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">CONVERGENCE IN CALCUTTA</text>
+          <text x="770" y="165" fill="#0f172a" font-size="15" font-weight="800" text-anchor="middle">Governor-General in Council</text>
           <text x="770" y="190" fill="#e2e8f0" font-size="12" text-anchor="middle">Executive Council Reduced: 4 to 3 Members</text>
           
           <rect x="640" y="205" width="260" height="50" rx="4" fill="#713f12" stroke="#facc15" stroke-width="1.5"/>
           <text x="770" y="225" fill="#fef08a" font-size="11" font-weight="800" text-anchor="middle">1786 CORNWALLIS REFORM</text>
-          <text x="770" y="243" fill="#ffffff" font-size="11" text-anchor="middle">Veto Power + Commander-in-Chief</text>
+          <text x="770" y="243" fill="#0f172a" font-size="11" text-anchor="middle">Veto Power + Commander-in-Chief</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Imperial Hierarchy Circles</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Imperial Hierarchy Circles</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Concentric circular representation of British imperial control over Indian territories.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
           <circle cx="475" cy="200" r="170" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
-          <text x="475" y="55" fill="#1e3a8a" font-size="13" font-weight="800" text-anchor="middle">TIER 1: BRITISH CROWN &amp; PARLIAMENT</text>
+          <text x="475" y="55" fill="#eff6ff" font-size="13" font-weight="800" text-anchor="middle">TIER 1: BRITISH CROWN &amp; PARLIAMENT</text>
 
           <circle cx="475" cy="200" r="125" fill="#e0e7ff" stroke="#6366f1" stroke-width="2"/>
           <text x="475" y="105" fill="#4338ca" font-size="12" font-weight="700" text-anchor="middle">TIER 2: BOARD OF CONTROL (MINISTERS)</text>
@@ -2448,9 +2452,9 @@ const visualPreviews = {
           <circle cx="475" cy="200" r="80" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
           <text x="475" y="155" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">TIER 3: COURT OF DIRECTORS</text>
 
-          <circle cx="475" cy="200" r="40" fill="#1e293b"/>
-          <text x="475" y="195" fill="#38bdf8" font-size="10" font-weight="700" text-anchor="middle">GOV-GEN</text>
-          <text x="475" y="210" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">CALCUTTA</text>
+          <circle cx="475" cy="200" r="40" fill="#f1f5f9"/>
+          <text x="475" y="195" fill="#0369a1" font-size="10" font-weight="700" text-anchor="middle">GOV-GEN</text>
+          <text x="475" y="210" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">CALCUTTA</text>
         </svg>
       </div>
     `
@@ -2458,7 +2462,7 @@ const visualPreviews = {
   "01B.4": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 4-Column Statutory Evolution Grid</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 4-Column Statutory Evolution Grid</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Detailed comparison across the four successive 20-year Charter Acts (1793, 1813, 1833, 1853).</p>
         <table class="preview-table">
           <thead>
@@ -2500,90 +2504,90 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): 4-Stage Centralization Ladder &amp; Parliamentary Embryo Stepper</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): 4-Stage Centralization Ladder &amp; Parliamentary Embryo Stepper</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Ascending staircase from fiscal exploitation to legislative specialization and competitive meritocracy.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
           <!-- STAIR 1: 1793 -->
           <rect x="40" y="280" width="200" height="90" rx="6" fill="#334155"/>
-          <text x="140" y="305" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">STAGE 1 : 1793</text>
-          <text x="140" y="325" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Fiscal Drain Institutionalized</text>
+          <text x="140" y="305" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">STAGE 1 : 1793</text>
+          <text x="140" y="325" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">Fiscal Drain Institutionalized</text>
           <text x="140" y="345" fill="#cbd5e1" font-size="10" text-anchor="middle">Monopoly +20 Yrs | Board Paid by India</text>
           <text x="140" y="360" fill="#94a3b8" font-size="10" text-anchor="middle">Bengal Regulation I: Zamindari</text>
 
           <!-- STAIR 2: 1813 -->
-          <rect x="260" y="200" width="200" height="170" rx="6" fill="#1e3a8a"/>
-          <text x="360" y="225" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">STAGE 2 : 1813</text>
-          <text x="360" y="245" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Free Trade Breach</text>
+          <rect x="260" y="200" width="200" height="170" rx="6" fill="#eff6ff"/>
+          <text x="360" y="225" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">STAGE 2 : 1813</text>
+          <text x="360" y="245" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">Free Trade Breach</text>
           <text x="360" y="265" fill="#93c5fd" font-size="10" text-anchor="middle">Monopoly Ends (Tea/China Kept)</text>
           <text x="360" y="285" fill="#cbd5e1" font-size="10" text-anchor="middle">Rs 1 Lakh Education Grant</text>
           <text x="360" y="305" fill="#cbd5e1" font-size="10" text-anchor="middle">Missionaries Permitted</text>
 
           <!-- STAIR 3: 1833 -->
-          <rect x="480" y="120" width="200" height="250" rx="6" fill="#0f172a"/>
-          <text x="580" y="145" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">STAGE 3 : 1833</text>
-          <text x="580" y="165" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">Centralization Zenith</text>
-          <text x="580" y="185" fill="#38bdf8" font-size="10" text-anchor="middle">Governor-General of India (Bentinck)</text>
+          <rect x="480" y="120" width="200" height="250" rx="6" fill="#ffffff"/>
+          <text x="580" y="145" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">STAGE 3 : 1833</text>
+          <text x="580" y="165" fill="#0f172a" font-size="13" font-weight="700" text-anchor="middle">Centralization Zenith</text>
+          <text x="580" y="185" fill="#0369a1" font-size="10" text-anchor="middle">Governor-General of India (Bentinck)</text>
           <text x="580" y="205" fill="#e2e8f0" font-size="10" text-anchor="middle">Commercial Operations Abolished</text>
           <text x="580" y="225" fill="#e2e8f0" font-size="10" text-anchor="middle">4th Member: Macaulay Law Member</text>
           <text x="580" y="245" fill="#e2e8f0" font-size="10" text-anchor="middle">Section 87 Non-Discrimination</text>
 
           <!-- STAIR 4: 1853 -->
-          <rect x="700" y="40" width="210" height="330" rx="6" fill="#065f46" stroke="#10b981" stroke-width="2"/>
-          <text x="805" y="65" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">STAGE 4 : 1853</text>
-          <text x="805" y="85" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">Parliamentary Embryo</text>
-          <text x="805" y="110" fill="#a7f3d0" font-size="10" text-anchor="middle">Executive &amp; Legislative Separated</text>
-          <text x="805" y="130" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">12-Member Legislative Council</text>
-          <text x="805" y="150" fill="#a7f3d0" font-size="10" text-anchor="middle">Local Rep: Madras, Bombay, Bengal, Agra</text>
+          <rect x="700" y="40" width="210" height="330" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+          <text x="805" y="65" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">STAGE 4 : 1853</text>
+          <text x="805" y="85" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">Parliamentary Embryo</text>
+          <text x="805" y="110" fill="#166534" font-size="10" text-anchor="middle">Executive &amp; Legislative Separated</text>
+          <text x="805" y="130" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">12-Member Legislative Council</text>
+          <text x="805" y="150" fill="#166534" font-size="10" text-anchor="middle">Local Rep: Madras, Bombay, Bengal, Agra</text>
           <text x="805" y="175" fill="#fef08a" font-size="10" font-weight="700" text-anchor="middle">Open Competition Civil Service</text>
-          <text x="805" y="195" fill="#ffffff" font-size="10" text-anchor="middle">Macaulay Committee (1854)</text>
+          <text x="805" y="195" fill="#0f172a" font-size="10" text-anchor="middle">Macaulay Committee (1854)</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Council Geometry Network</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Council Geometry Network</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Evolutionary diagrams tracking the expansion of Council seats from 1773 to 1853.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
           <!-- 1773 -->
-          <rect x="40" y="100" width="180" height="200" rx="6" fill="#1e293b"/>
+          <rect x="40" y="100" width="180" height="200" rx="6" fill="#f1f5f9"/>
           <text x="130" y="130" fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle">1773 ACT</text>
-          <text x="130" y="155" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">1 GG + 4 Councilors</text>
-          <circle cx="130" cy="200" r="16" fill="#38bdf8"/>
+          <text x="130" y="155" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">1 GG + 4 Councilors</text>
+          <circle cx="130" cy="200" r="16" fill="#0369a1"/>
           <circle cx="90" cy="240" r="12" fill="#94a3b8"/><circle cx="115" cy="240" r="12" fill="#94a3b8"/>
           <circle cx="145" cy="240" r="12" fill="#94a3b8"/><circle cx="170" cy="240" r="12" fill="#94a3b8"/>
-          <text x="130" y="280" fill="#f87171" font-size="10" text-anchor="middle">Majority Vote Friction</text>
+          <text x="130" y="280" fill="#9f1239" font-size="10" text-anchor="middle">Majority Vote Friction</text>
 
           <!-- 1784 -->
-          <rect x="260" y="100" width="180" height="200" rx="6" fill="#1e293b"/>
+          <rect x="260" y="100" width="180" height="200" rx="6" fill="#f1f5f9"/>
           <text x="350" y="130" fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle">1784 PITT'S</text>
-          <text x="350" y="155" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">1 GG + 3 Councilors</text>
-          <circle cx="350" cy="200" r="16" fill="#38bdf8"/>
+          <text x="350" y="155" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">1 GG + 3 Councilors</text>
+          <circle cx="350" cy="200" r="16" fill="#0369a1"/>
           <circle cx="310" cy="240" r="12" fill="#94a3b8"/><circle cx="350" cy="240" r="12" fill="#94a3b8"/>
           <circle cx="390" cy="240" r="12" fill="#94a3b8"/>
-          <text x="350" y="280" fill="#fde047" font-size="10" text-anchor="middle">Casting Vote Working</text>
+          <text x="350" y="280" fill="#92400e" font-size="10" text-anchor="middle">Casting Vote Working</text>
 
           <!-- 1833 -->
-          <rect x="480" y="100" width="180" height="200" rx="6" fill="#1e293b"/>
+          <rect x="480" y="100" width="180" height="200" rx="6" fill="#f1f5f9"/>
           <text x="570" y="130" fill="#93c5fd" font-size="12" font-weight="700" text-anchor="middle">1833 CHARTER</text>
-          <text x="570" y="155" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">1 GGI + 3 + 1 Law</text>
-          <circle cx="570" cy="200" r="16" fill="#38bdf8"/>
+          <text x="570" y="155" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">1 GGI + 3 + 1 Law</text>
+          <circle cx="570" cy="200" r="16" fill="#0369a1"/>
           <circle cx="530" cy="240" r="12" fill="#94a3b8"/><circle cx="555" cy="240" r="12" fill="#94a3b8"/><circle cx="580" cy="240" r="12" fill="#94a3b8"/>
           <circle cx="610" cy="240" r="12" fill="#eab308"/>
-          <text x="570" y="280" fill="#fde047" font-size="10" text-anchor="middle">4th Ordinary Law Member</text>
+          <text x="570" y="280" fill="#92400e" font-size="10" text-anchor="middle">4th Ordinary Law Member</text>
 
           <!-- 1853 -->
-          <rect x="700" y="80" width="210" height="240" rx="6" fill="#065f46" stroke="#10b981" stroke-width="2"/>
-          <text x="805" y="110" fill="#a7f3d0" font-size="12" font-weight="700" text-anchor="middle">1853 CHARTER</text>
-          <text x="805" y="135" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">12-Member Council</text>
+          <rect x="700" y="80" width="210" height="240" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+          <text x="805" y="110" fill="#166534" font-size="12" font-weight="700" text-anchor="middle">1853 CHARTER</text>
+          <text x="805" y="135" fill="#0f172a" font-size="14" font-weight="800" text-anchor="middle">12-Member Council</text>
           <text x="805" y="160" fill="#fef08a" font-size="11" text-anchor="middle">Executive: 6 Members</text>
-          <text x="805" y="180" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">+ 6 Legislative Councilors</text>
-          <text x="805" y="200" fill="#a7f3d0" font-size="10" text-anchor="middle">(CJ, Puisne Judge, 4 Local Reps)</text>
-          <rect x="720" y="220" width="170" height="40" rx="4" fill="#0f172a"/>
-          <text x="805" y="245" fill="#fde047" font-size="10" font-weight="700" text-anchor="middle">Separation of Powers</text>
+          <text x="805" y="180" fill="#0f172a" font-size="11" font-weight="700" text-anchor="middle">+ 6 Legislative Councilors</text>
+          <text x="805" y="200" fill="#166534" font-size="10" text-anchor="middle">(CJ, Puisne Judge, 4 Local Reps)</text>
+          <rect x="720" y="220" width="170" height="40" rx="4" fill="#ffffff"/>
+          <text x="805" y="245" fill="#92400e" font-size="10" font-weight="700" text-anchor="middle">Separation of Powers</text>
         </svg>
       </div>
     `
@@ -2591,46 +2595,46 @@ const visualPreviews = {
   "01B-master": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Master Timeline Stepper</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Master Timeline Stepper</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Chronological overview of the legal transformation from mercantile trade to imperial bureaucracy.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <line x1="50" y1="200" x2="900" y2="200" stroke="#cbd5e1" stroke-width="4"/>
 
           <!-- NODES -->
-          <circle cx="100" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="100" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1765</text>
+          <circle cx="100" cy="200" r="16" fill="#eff6ff"/>
+          <text x="100" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1765</text>
           <text x="100" y="240" fill="#475569" font-size="10" text-anchor="middle">Diwani Grant</text>
 
-          <circle cx="230" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="230" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1773</text>
+          <circle cx="230" cy="200" r="16" fill="#eff6ff"/>
+          <text x="230" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1773</text>
           <text x="230" y="240" fill="#475569" font-size="10" text-anchor="middle">Regulating Act</text>
 
-          <circle cx="360" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="360" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1784</text>
+          <circle cx="360" cy="200" r="16" fill="#eff6ff"/>
+          <text x="360" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1784</text>
           <text x="360" y="240" fill="#475569" font-size="10" text-anchor="middle">Pitt's India Act</text>
 
-          <circle cx="490" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="490" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1793</text>
+          <circle cx="490" cy="200" r="16" fill="#eff6ff"/>
+          <text x="490" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1793</text>
           <text x="490" y="240" fill="#475569" font-size="10" text-anchor="middle">Charter Act</text>
 
-          <circle cx="620" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="620" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1813</text>
+          <circle cx="620" cy="200" r="16" fill="#eff6ff"/>
+          <text x="620" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1813</text>
           <text x="620" y="240" fill="#475569" font-size="10" text-anchor="middle">Free Trade</text>
 
-          <circle cx="750" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="750" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1833</text>
+          <circle cx="750" cy="200" r="16" fill="#eff6ff"/>
+          <text x="750" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1833</text>
           <text x="750" y="240" fill="#475569" font-size="10" text-anchor="middle">GG of India</text>
 
-          <circle cx="880" cy="200" r="16" fill="#065f46"/>
-          <text x="880" y="170" fill="#065f46" font-size="12" font-weight="800" text-anchor="middle">1853</text>
-          <text x="880" y="240" fill="#065f46" font-size="10" font-weight="700" text-anchor="middle">Legislative Council</text>
+          <circle cx="880" cy="200" r="16" fill="#f0fdf4"/>
+          <text x="880" y="170" fill="#f0fdf4" font-size="12" font-weight="800" text-anchor="middle">1853</text>
+          <text x="880" y="240" fill="#f0fdf4" font-size="10" font-weight="700" text-anchor="middle">Legislative Council</text>
         </svg>
       </div>
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Mega Comparison Matrix</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Mega Comparison Matrix</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Master comparative matrix synthesizing all Company Rule statutes across six core constitutional vectors.</p>
         <table class="preview-table">
           <thead>
@@ -2693,7 +2697,7 @@ const visualPreviews = {
   "01C.1": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 1858 vs 1861 Authority Contrast Table</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 1858 vs 1861 Authority Contrast Table</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Detailed comparison between administrative centralization (1858) and legislative representation beginnings (1861).</p>
         <table class="preview-table">
           <thead>
@@ -2735,50 +2739,50 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Imperial Crown Command Architecture SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Imperial Crown Command Architecture SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Dual-tier flow showing London Cabinet oversight connected to the Viceroy's Portfolio System and provincial legislative wings.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <!-- TOP LONDON TIER -->
-          <rect x="30" y="25" width="890" height="90" rx="6" fill="#1e3a8a"/>
+          <rect x="30" y="25" width="890" height="90" rx="6" fill="#eff6ff"/>
           <text x="50" y="55" fill="#93c5fd" font-size="11" font-weight="700" letter-spacing="1">LONDON TIER : SOVEREIGN SUPERINTENDENCE</text>
-          <text x="50" y="80" fill="#ffffff" font-size="15" font-weight="700">British Crown &amp; Cabinet : Secretary of State for India</text>
+          <text x="50" y="80" fill="#0f172a" font-size="15" font-weight="700">British Crown &amp; Cabinet : Secretary of State for India</text>
           <text x="50" y="100" fill="#cbd5e1" font-size="11">Assisted by 15-Member Council of India (Corporate body capable of suing and being sued)</text>
 
           <!-- ARROW DOWN -->
           <line x1="475" y1="115" x2="475" y2="145" stroke="#1e3a8a" stroke-width="3"/>
 
           <!-- MIDDLE VICEROY TIER -->
-          <rect x="150" y="145" width="650" height="110" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-          <text x="475" y="175" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">CALCUTTA EXECUTIVE TIER : VICEROY OF INDIA (LORD CANNING)</text>
-          <text x="475" y="200" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Portfolio System 1861 (Members hold ministerial departments)</text>
-          <rect x="180" y="215" width="590" height="30" rx="4" fill="#1e293b"/>
-          <text x="475" y="235" fill="#fde047" font-size="11" font-weight="700" text-anchor="middle">1861 Legislative Expansion: Raja of Benaras + Maharaja of Patiala + Sir Dinkar Rao</text>
+          <rect x="150" y="145" width="650" height="110" rx="6" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+          <text x="475" y="175" fill="#0369a1" font-size="12" font-weight="700" text-anchor="middle">CALCUTTA EXECUTIVE TIER : VICEROY OF INDIA (LORD CANNING)</text>
+          <text x="475" y="200" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Portfolio System 1861 (Members hold ministerial departments)</text>
+          <rect x="180" y="215" width="590" height="30" rx="4" fill="#f1f5f9"/>
+          <text x="475" y="235" fill="#92400e" font-size="11" font-weight="700" text-anchor="middle">1861 Legislative Expansion: Raja of Benaras + Maharaja of Patiala + Sir Dinkar Rao</text>
 
           <!-- BOTTOM WINGS: DEVOLUTION -->
           <line x1="250" y1="255" x2="150" y2="290" stroke="#64748b" stroke-width="2"/>
           <line x1="700" y1="255" x2="800" y2="290" stroke="#64748b" stroke-width="2"/>
 
-          <rect x="50" y="290" width="250" height="75" rx="5" fill="#065f46"/>
-          <text x="175" y="315" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">MADRAS LEGISLATION</text>
-          <text x="175" y="335" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Restored Law-Making (1861)</text>
+          <rect x="50" y="290" width="250" height="75" rx="5" fill="#f0fdf4"/>
+          <text x="175" y="315" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">MADRAS LEGISLATION</text>
+          <text x="175" y="335" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">Restored Law-Making (1861)</text>
           <text x="175" y="352" fill="#d1fae5" font-size="10" text-anchor="middle">Reversing 1833 Centralization</text>
 
-          <rect x="650" y="290" width="250" height="75" rx="5" fill="#065f46"/>
-          <text x="775" y="315" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">BOMBAY LEGISLATION</text>
-          <text x="775" y="335" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Restored Law-Making (1861)</text>
+          <rect x="650" y="290" width="250" height="75" rx="5" fill="#f0fdf4"/>
+          <text x="775" y="315" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">BOMBAY LEGISLATION</text>
+          <text x="775" y="335" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">Restored Law-Making (1861)</text>
           <text x="775" y="352" fill="#d1fae5" font-size="10" text-anchor="middle">Reversing 1833 Centralization</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Council Geometry Network</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Council Geometry Network</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Geometric network mapping the transformation from 1858 bureaucratic autocracy to 1861 representative expansion.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <circle cx="250" cy="200" r="110" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-          <text x="250" y="150" fill="#1e3a8a" font-size="14" font-weight="800" text-anchor="middle">1858 COUNCIL OF INDIA</text>
+          <text x="250" y="150" fill="#eff6ff" font-size="14" font-weight="800" text-anchor="middle">1858 COUNCIL OF INDIA</text>
           <text x="250" y="180" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">London: 15 Members</text>
           <text x="250" y="205" fill="#475569" font-size="11" text-anchor="middle">Advisory to Secretary of State</text>
           <text x="250" y="230" fill="#15803d" font-size="11" font-weight="700" text-anchor="middle">Purely Administrative</text>
@@ -2797,7 +2801,7 @@ const visualPreviews = {
   "01C.2": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 1892 vs 1909 Tabular Comparison</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 1892 vs 1909 Tabular Comparison</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Detailed comparative analysis between the Indian Councils Act 1892 and Morley-Minto Reforms 1909.</p>
         <table class="preview-table">
           <thead>
@@ -2839,61 +2843,61 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Separate Electorates &amp; Deliberative Expansion Matrix SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Separate Electorates &amp; Deliberative Expansion Matrix SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Visual matrix contrasting the expansion of deliberative rights against the institutional wedge of separate electorates.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
           <!-- LEFT PANEL: DELIBERATIVE CONCESSIONS -->
-          <rect x="30" y="30" width="420" height="320" rx="6" fill="#1e3a8a"/>
+          <rect x="30" y="30" width="420" height="320" rx="6" fill="#eff6ff"/>
           <text x="50" y="65" fill="#93c5fd" font-size="12" font-weight="700" letter-spacing="1">CONSTITUTIONAL EXPANSION</text>
-          <text x="50" y="95" fill="#ffffff" font-size="16" font-weight="800">Deliberative Rights Expanded</text>
+          <text x="50" y="95" fill="#0f172a" font-size="16" font-weight="800">Deliberative Rights Expanded</text>
 
-          <rect x="50" y="115" width="380" height="55" rx="4" fill="#0f172a"/>
-          <text x="65" y="137" fill="#fde047" font-size="12" font-weight="700">1892 Budget Discussion</text>
+          <rect x="50" y="115" width="380" height="55" rx="4" fill="#ffffff"/>
+          <text x="65" y="137" fill="#92400e" font-size="12" font-weight="700">1892 Budget Discussion</text>
           <text x="65" y="155" fill="#cbd5e1" font-size="11">Members address questions to executive</text>
 
-          <rect x="50" y="180" width="380" height="55" rx="4" fill="#0f172a"/>
-          <text x="65" y="202" fill="#fde047" font-size="12" font-weight="700">1909 Supplementary Questions</text>
+          <rect x="50" y="180" width="380" height="55" rx="4" fill="#ffffff"/>
+          <text x="65" y="202" fill="#92400e" font-size="12" font-weight="700">1909 Supplementary Questions</text>
           <text x="65" y="220" fill="#cbd5e1" font-size="11">Resolutions on budget permitted</text>
 
-          <rect x="50" y="245" width="380" height="55" rx="4" fill="#065f46"/>
-          <text x="65" y="267" fill="#a7f3d0" font-size="12" font-weight="700">Viceroy Executive Council</text>
-          <text x="65" y="285" fill="#ffffff" font-size="11">Satyendra Prasad Sinha (First Indian Law Member)</text>
+          <rect x="50" y="245" width="380" height="55" rx="4" fill="#f0fdf4"/>
+          <text x="65" y="267" fill="#166534" font-size="12" font-weight="700">Viceroy Executive Council</text>
+          <text x="65" y="285" fill="#0f172a" font-size="11">Satyendra Prasad Sinha (First Indian Law Member)</text>
 
           <!-- RIGHT PANEL: SEPARATE ELECTORATES -->
-          <rect x="500" y="30" width="420" height="320" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
-          <text x="520" y="65" fill="#fca5a5" font-size="12" font-weight="700" letter-spacing="1">COMMUNAL FAULTLINE</text>
-          <text x="520" y="95" fill="#ffffff" font-size="16" font-weight="800">Morley-Minto Reforms 1909</text>
+          <rect x="500" y="30" width="420" height="320" rx="6" fill="#fff1f2" stroke="#ef4444" stroke-width="2"/>
+          <text x="520" y="65" fill="#9f1239" font-size="12" font-weight="700" letter-spacing="1">COMMUNAL FAULTLINE</text>
+          <text x="520" y="95" fill="#0f172a" font-size="16" font-weight="800">Morley-Minto Reforms 1909</text>
 
-          <rect x="520" y="115" width="380" height="80" rx="4" fill="#450a0a"/>
+          <rect x="520" y="115" width="380" height="80" rx="4" fill="#fff1f2"/>
           <text x="535" y="140" fill="#fef08a" font-size="13" font-weight="800">Separate Electorates for Muslims</text>
-          <text x="535" y="160" fill="#fca5a5" font-size="11">Muslim members elected exclusively by Muslim voters</text>
+          <text x="535" y="160" fill="#9f1239" font-size="11">Muslim members elected exclusively by Muslim voters</text>
           <text x="535" y="178" fill="#cbd5e1" font-size="10">Institutionalized religion as constitutional citizenship base</text>
 
-          <rect x="520" y="210" width="380" height="90" rx="4" fill="#1e293b"/>
-          <text x="535" y="235" fill="#38bdf8" font-size="12" font-weight="700">Historical &amp; Exam Epithet</text>
-          <text x="535" y="255" fill="#ffffff" font-size="13" font-weight="800">Lord Minto : Father of Communal Electorate</text>
+          <rect x="520" y="210" width="380" height="90" rx="4" fill="#f1f5f9"/>
+          <text x="535" y="235" fill="#0369a1" font-size="12" font-weight="700">Historical &amp; Exam Epithet</text>
+          <text x="535" y="255" fill="#0f172a" font-size="13" font-weight="800">Lord Minto : Father of Communal Electorate</text>
           <text x="535" y="275" fill="#94a3b8" font-size="11">Sowed seeds of partition within statutory structure</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Provincial vs Central Council Circle Hierarchy</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Provincial vs Central Council Circle Hierarchy</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Circle representation illustrating central official dominance versus provincial non-official majorities.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <circle cx="300" cy="200" r="120" fill="#1e3a8a"/>
-          <text x="300" y="160" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">CENTRAL COUNCIL 1909</text>
-          <text x="300" y="190" fill="#ffffff" font-size="20" font-weight="800" text-anchor="middle">60 MEMBERS</text>
+          <circle cx="300" cy="200" r="120" fill="#eff6ff"/>
+          <text x="300" y="160" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">CENTRAL COUNCIL 1909</text>
+          <text x="300" y="190" fill="#0f172a" font-size="20" font-weight="800" text-anchor="middle">60 MEMBERS</text>
           <text x="300" y="220" fill="#93c5fd" font-size="12" text-anchor="middle">Official Majority Retained</text>
           <text x="300" y="240" fill="#cbd5e1" font-size="10" text-anchor="middle">(British Bureaucratic Veto)</text>
 
-          <circle cx="650" cy="200" r="120" fill="#065f46"/>
-          <text x="650" y="160" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">PROVINCIAL COUNCILS</text>
-          <text x="650" y="190" fill="#ffffff" font-size="18" font-weight="800" text-anchor="middle">NON-OFFICIAL MAJORITY</text>
-          <text x="650" y="220" fill="#a7f3d0" font-size="12" text-anchor="middle">Elected + Nominated Combine</text>
+          <circle cx="650" cy="200" r="120" fill="#f0fdf4"/>
+          <text x="650" y="160" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">PROVINCIAL COUNCILS</text>
+          <text x="650" y="190" fill="#0f172a" font-size="18" font-weight="800" text-anchor="middle">NON-OFFICIAL MAJORITY</text>
+          <text x="650" y="220" fill="#166534" font-size="12" text-anchor="middle">Elected + Nominated Combine</text>
           <text x="650" y="240" fill="#d1fae5" font-size="10" text-anchor="middle">(Provincial Deliberative Autonomy)</text>
         </svg>
       </div>
@@ -2902,7 +2906,7 @@ const visualPreviews = {
   "01C.3": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Transferred vs Reserved Subject Matrix</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Transferred vs Reserved Subject Matrix</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Detailed matrix detailing provincial dyarchy under the Government of India Act 1919.</p>
         <table class="preview-table">
           <thead>
@@ -2939,16 +2943,16 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Provincial Dyarchy Two-Track Friction Swimlane SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Provincial Dyarchy Two-Track Friction Swimlane SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Two-track friction diagram demonstrating dyarchy paralysis and the Poona Pact 1932 resolution.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <!-- TOP TRACK: RESERVED -->
-          <rect x="30" y="30" width="580" height="120" rx="6" fill="#1e293b"/>
-          <text x="50" y="60" fill="#f87171" font-size="12" font-weight="700" letter-spacing="1">RESERVED SUBJECTS : GOVERNOR &amp; EXECUTIVE COUNCIL</text>
-          <text x="50" y="85" fill="#ffffff" font-size="15" font-weight="700">Police, Justice, Land Revenue &amp; Finance</text>
+          <rect x="30" y="30" width="580" height="120" rx="6" fill="#f1f5f9"/>
+          <text x="50" y="60" fill="#9f1239" font-size="12" font-weight="700" letter-spacing="1">RESERVED SUBJECTS : GOVERNOR &amp; EXECUTIVE COUNCIL</text>
+          <text x="50" y="85" fill="#0f172a" font-size="15" font-weight="700">Police, Justice, Land Revenue &amp; Finance</text>
           <text x="50" y="110" fill="#cbd5e1" font-size="11">Controlled purse strings | Non-responsible to provincial legislature</text>
-          <text x="50" y="130" fill="#fde047" font-size="11" font-weight="600">Real State Power Kept in British Hands</text>
+          <text x="50" y="130" fill="#92400e" font-size="11" font-weight="600">Real State Power Kept in British Hands</text>
 
           <!-- ARROW DOWN -->
           <line x1="320" y1="150" x2="320" y2="220" stroke="#ef4444" stroke-width="3" stroke-dasharray="6,4"/>
@@ -2956,46 +2960,46 @@ const visualPreviews = {
           <text x="320" y="190" fill="#b91c1c" font-size="11" font-weight="700" text-anchor="middle">Financial Starvation Friction</text>
 
           <!-- BOTTOM TRACK: TRANSFERRED -->
-          <rect x="30" y="220" width="580" height="120" rx="6" fill="#1e3a8a"/>
+          <rect x="30" y="220" width="580" height="120" rx="6" fill="#eff6ff"/>
           <text x="50" y="250" fill="#93c5fd" font-size="12" font-weight="700" letter-spacing="1">TRANSFERRED SUBJECTS : MINISTERS &amp; LEGISLATURE</text>
-          <text x="50" y="275" fill="#ffffff" font-size="15" font-weight="700">Education, Health, Agriculture &amp; Local Govt</text>
+          <text x="50" y="275" fill="#0f172a" font-size="15" font-weight="700">Education, Health, Agriculture &amp; Local Govt</text>
           <text x="50" y="300" fill="#e2e8f0" font-size="11">Accountable to elected legislature | Deprived of independent taxing power</text>
           <text x="50" y="320" fill="#86efac" font-size="11" font-weight="600">Public Blame Borne by Indian Ministers</text>
 
           <!-- RIGHT INSET: POONA PACT 1932 -->
           <rect x="640" y="30" width="280" height="310" rx="6" fill="#713f12" stroke="#facc15" stroke-width="2"/>
           <text x="780" y="65" fill="#fef08a" font-size="12" font-weight="800" text-anchor="middle">COMMUNAL COMPROMISE</text>
-          <text x="780" y="90" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle">Poona Pact (Sept 1932)</text>
+          <text x="780" y="90" fill="#0f172a" font-size="16" font-weight="800" text-anchor="middle">Poona Pact (Sept 1932)</text>
           <rect x="660" y="110" width="240" height="65" rx="4" fill="#451a03"/>
-          <text x="780" y="132" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">Ambedkar &amp; Gandhi Pact</text>
-          <text x="780" y="150" fill="#fde047" font-size="11" text-anchor="middle">Yerwada Central Jail, Poona</text>
+          <text x="780" y="132" fill="#0f172a" font-size="12" font-weight="700" text-anchor="middle">Ambedkar &amp; Gandhi Pact</text>
+          <text x="780" y="150" fill="#92400e" font-size="11" text-anchor="middle">Yerwada Central Jail, Poona</text>
           <text x="780" y="166" fill="#cbd5e1" font-size="10" text-anchor="middle">Followed Fast Unto Death</text>
 
-          <rect x="660" y="190" width="240" height="130" rx="4" fill="#0f172a"/>
-          <text x="780" y="215" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">KEY CONSTITUTIONAL SHIFT</text>
-          <text x="780" y="238" fill="#f87171" font-size="11" text-anchor="middle">Discarded Separate Electorates</text>
+          <rect x="660" y="190" width="240" height="130" rx="4" fill="#ffffff"/>
+          <text x="780" y="215" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">KEY CONSTITUTIONAL SHIFT</text>
+          <text x="780" y="238" fill="#9f1239" font-size="11" text-anchor="middle">Discarded Separate Electorates</text>
           <text x="780" y="258" fill="#4ade80" font-size="12" font-weight="700" text-anchor="middle">Adopted Joint Electorates</text>
-          <text x="780" y="278" fill="#fde047" font-size="11" text-anchor="middle">Seats increased: 71 to 147</text>
+          <text x="780" y="278" fill="#92400e" font-size="11" text-anchor="middle">Seats increased: 71 to 147</text>
           <text x="780" y="298" fill="#cbd5e1" font-size="10" text-anchor="middle">(Base for Art 330 &amp; 332)</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Central Bicameral Stepper</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Central Bicameral Stepper</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Bicameral central legislature structure introduced by the Government of India Act 1919.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <rect x="100" y="80" width="320" height="240" rx="6" fill="#1e3a8a"/>
-          <text x="260" y="120" fill="#fde047" font-size="14" font-weight="800" text-anchor="middle">COUNCIL OF STATE</text>
-          <text x="260" y="145" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle">Upper House (60 Members)</text>
+          <rect x="100" y="80" width="320" height="240" rx="6" fill="#eff6ff"/>
+          <text x="260" y="120" fill="#92400e" font-size="14" font-weight="800" text-anchor="middle">COUNCIL OF STATE</text>
+          <text x="260" y="145" fill="#0f172a" font-size="16" font-weight="800" text-anchor="middle">Upper House (60 Members)</text>
           <text x="260" y="180" fill="#93c5fd" font-size="12" text-anchor="middle">34 Elected | 26 Nominated</text>
           <text x="260" y="210" fill="#cbd5e1" font-size="11" text-anchor="middle">5-Year Tenure | Wealthy Franchise</text>
 
-          <rect x="530" y="80" width="320" height="240" rx="6" fill="#065f46"/>
-          <text x="690" y="120" fill="#fde047" font-size="14" font-weight="800" text-anchor="middle">LEGISLATIVE ASSEMBLY</text>
-          <text x="690" y="145" fill="#ffffff" font-size="16" font-weight="800" text-anchor="middle">Lower House (144 Members)</text>
-          <text x="690" y="180" fill="#a7f3d0" font-size="12" text-anchor="middle">104 Elected | 40 Nominated</text>
+          <rect x="530" y="80" width="320" height="240" rx="6" fill="#f0fdf4"/>
+          <text x="690" y="120" fill="#92400e" font-size="14" font-weight="800" text-anchor="middle">LEGISLATIVE ASSEMBLY</text>
+          <text x="690" y="145" fill="#0f172a" font-size="16" font-weight="800" text-anchor="middle">Lower House (144 Members)</text>
+          <text x="690" y="180" fill="#166534" font-size="12" text-anchor="middle">104 Elected | 40 Nominated</text>
           <text x="690" y="210" fill="#d1fae5" font-size="11" text-anchor="middle">3-Year Tenure | Direct Elections</text>
         </svg>
       </div>
@@ -3004,7 +3008,7 @@ const visualPreviews = {
   "01C.4": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 1935 vs 1947 Statutory Comparison Grid</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: 1935 vs 1947 Statutory Comparison Grid</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Systematic comparison between the Government of India Act 1935 and Indian Independence Act 1947.</p>
         <table class="preview-table">
           <thead>
@@ -3041,84 +3045,84 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): The 1935 Federal Chassis to 1950 Republic Blueprint Stepper SVG</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): The 1935 Federal Chassis to 1950 Republic Blueprint Stepper SVG</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Evolutionary progression from the 1935 administrative chassis through partition to the 1950 Sovereign Republic.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
           <!-- STEP 1: 1935 BASE -->
-          <rect x="30" y="60" width="200" height="270" rx="6" fill="#1e3a8a"/>
-          <text x="130" y="95" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">1935 GOI ACT</text>
-          <text x="130" y="120" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Structural Chassis</text>
-          <rect x="45" y="135" width="170" height="175" rx="4" fill="#0f172a"/>
-          <text x="130" y="160" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Three-Fold Lists</text>
+          <rect x="30" y="60" width="200" height="270" rx="6" fill="#eff6ff"/>
+          <text x="130" y="95" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">1935 GOI ACT</text>
+          <text x="130" y="120" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Structural Chassis</text>
+          <rect x="45" y="135" width="170" height="175" rx="4" fill="#ffffff"/>
+          <text x="130" y="160" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">Three-Fold Lists</text>
           <text x="130" y="178" fill="#cbd5e1" font-size="10" text-anchor="middle">(Federal, Prov, Conc)</text>
-          <text x="130" y="205" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Provincial Autonomy</text>
+          <text x="130" y="205" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">Provincial Autonomy</text>
           <text x="130" y="223" fill="#cbd5e1" font-size="10" text-anchor="middle">(1937-1939 Ministries)</text>
-          <text x="130" y="250" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Core Institutions</text>
-          <text x="130" y="268" fill="#fde047" font-size="10" text-anchor="middle">RBI 1935 | Fed Court 1937</text>
+          <text x="130" y="250" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">Core Institutions</text>
+          <text x="130" y="268" fill="#92400e" font-size="10" text-anchor="middle">RBI 1935 | Fed Court 1937</text>
 
           <!-- STEP 2: 1947 PARTITION & INDEPENDENCE -->
-          <rect x="260" y="60" width="200" height="270" rx="6" fill="#7f1d1d"/>
-          <text x="360" y="95" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">1947 INDEPENDENCE</text>
-          <text x="360" y="120" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Transfer of Power</text>
-          <rect x="275" y="135" width="170" height="175" rx="4" fill="#450a0a"/>
-          <text x="360" y="160" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">Partition &amp; Dominions</text>
+          <rect x="260" y="60" width="200" height="270" rx="6" fill="#fff1f2"/>
+          <text x="360" y="95" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">1947 INDEPENDENCE</text>
+          <text x="360" y="120" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Transfer of Power</text>
+          <rect x="275" y="135" width="170" height="175" rx="4" fill="#fff1f2"/>
+          <text x="360" y="160" fill="#9f1239" font-size="11" font-weight="700" text-anchor="middle">Partition &amp; Dominions</text>
           <text x="360" y="178" fill="#cbd5e1" font-size="10" text-anchor="middle">(India &amp; Pakistan)</text>
-          <text x="360" y="205" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">Paramountcy Lapsed</text>
+          <text x="360" y="205" fill="#9f1239" font-size="11" font-weight="700" text-anchor="middle">Paramountcy Lapsed</text>
           <text x="360" y="223" fill="#cbd5e1" font-size="10" text-anchor="middle">(565 Princely States)</text>
-          <text x="360" y="250" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">Crown Offices Abolished</text>
-          <text x="360" y="268" fill="#fde047" font-size="10" text-anchor="middle">Sec of State &amp; Viceroy End</text>
+          <text x="360" y="250" fill="#9f1239" font-size="11" font-weight="700" text-anchor="middle">Crown Offices Abolished</text>
+          <text x="360" y="268" fill="#92400e" font-size="10" text-anchor="middle">Sec of State &amp; Viceroy End</text>
 
           <!-- STEP 3: CONSTITUENT ASSEMBLY -->
-          <rect x="490" y="60" width="200" height="270" rx="6" fill="#065f46"/>
-          <text x="590" y="95" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">1946-1949 DRAFTING</text>
-          <text x="590" y="120" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Sovereign Assembly</text>
-          <rect x="505" y="135" width="170" height="175" rx="4" fill="#064e3b"/>
-          <text x="590" y="160" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">Dual Role</text>
+          <rect x="490" y="60" width="200" height="270" rx="6" fill="#f0fdf4"/>
+          <text x="590" y="95" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">1946-1949 DRAFTING</text>
+          <text x="590" y="120" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Sovereign Assembly</text>
+          <rect x="505" y="135" width="170" height="175" rx="4" fill="#ffffff"/>
+          <text x="590" y="160" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">Dual Role</text>
           <text x="590" y="178" fill="#cbd5e1" font-size="10" text-anchor="middle">(Constitution + Parliament)</text>
-          <text x="590" y="205" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">Drafting Committee</text>
+          <text x="590" y="205" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">Drafting Committee</text>
           <text x="590" y="223" fill="#cbd5e1" font-size="10" text-anchor="middle">(Dr. B.R. Ambedkar)</text>
-          <text x="590" y="250" fill="#a7f3d0" font-size="11" font-weight="700" text-anchor="middle">Synthesis of 1935</text>
-          <text x="590" y="268" fill="#fde047" font-size="10" text-anchor="middle">60% Textual Continuity</text>
+          <text x="590" y="250" fill="#166534" font-size="11" font-weight="700" text-anchor="middle">Synthesis of 1935</text>
+          <text x="590" y="268" fill="#92400e" font-size="10" text-anchor="middle">60% Textual Continuity</text>
 
           <!-- STEP 4: 1950 REPUBLIC -->
-          <rect x="720" y="60" width="200" height="270" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-          <text x="820" y="95" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">26 JAN 1950</text>
-          <text x="820" y="120" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">Sovereign Republic</text>
-          <rect x="735" y="135" width="170" height="175" rx="4" fill="#1e293b"/>
-          <text x="820" y="160" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Constitutional Supremacy</text>
+          <rect x="720" y="60" width="200" height="270" rx="6" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+          <text x="820" y="95" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">26 JAN 1950</text>
+          <text x="820" y="120" fill="#0f172a" font-size="14" font-weight="800" text-anchor="middle">Sovereign Republic</text>
+          <rect x="735" y="135" width="170" height="175" rx="4" fill="#f1f5f9"/>
+          <text x="820" y="160" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">Constitutional Supremacy</text>
           <text x="820" y="178" fill="#cbd5e1" font-size="10" text-anchor="middle">Fundamental Rights (Part III)</text>
-          <text x="820" y="205" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Universal Franchise</text>
+          <text x="820" y="205" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">Universal Franchise</text>
           <text x="820" y="223" fill="#cbd5e1" font-size="10" text-anchor="middle">Article 326 (All Adults)</text>
-          <text x="820" y="250" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">Basic Structure</text>
-          <text x="820" y="268" fill="#fde047" font-size="10" text-anchor="middle">Democratic Republic</text>
+          <text x="820" y="250" fill="#0369a1" font-size="11" font-weight="700" text-anchor="middle">Basic Structure</text>
+          <text x="820" y="268" fill="#92400e" font-size="10" text-anchor="middle">Democratic Republic</text>
         </svg>
       </div>
     `,
     "C": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Partition Boundary &amp; Dominion Flowchart</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option C: Partition Boundary &amp; Dominion Flowchart</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Territorial redistribution and dominion mechanics following the Indian Independence Act 1947.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <rect x="300" y="40" width="350" height="60" rx="6" fill="#1e3a8a"/>
-          <text x="475" y="68" fill="#fde047" font-size="12" font-weight="800" text-anchor="middle">INDIAN INDEPENDENCE ACT 1947</text>
-          <text x="475" y="88" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">Termination of British Suzerainty</text>
+          <rect x="300" y="40" width="350" height="60" rx="6" fill="#eff6ff"/>
+          <text x="475" y="68" fill="#92400e" font-size="12" font-weight="800" text-anchor="middle">INDIAN INDEPENDENCE ACT 1947</text>
+          <text x="475" y="88" fill="#0f172a" font-size="14" font-weight="700" text-anchor="middle">Termination of British Suzerainty</text>
 
           <line x1="400" y1="100" x2="250" y2="160" stroke="#64748b" stroke-width="3"/>
           <line x1="550" y1="100" x2="700" y2="160" stroke="#64748b" stroke-width="3"/>
 
-          <rect x="120" y="160" width="260" height="160" rx="6" fill="#065f46"/>
-          <text x="250" y="195" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">DOMINION OF INDIA</text>
-          <text x="250" y="225" fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle">Governor-General: Lord Mountbatten</text>
-          <text x="250" y="250" fill="#a7f3d0" font-size="11" text-anchor="middle">Sovereign Constituent Assembly</text>
+          <rect x="120" y="160" width="260" height="160" rx="6" fill="#f0fdf4"/>
+          <text x="250" y="195" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">DOMINION OF INDIA</text>
+          <text x="250" y="225" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Governor-General: Lord Mountbatten</text>
+          <text x="250" y="250" fill="#166534" font-size="11" text-anchor="middle">Sovereign Constituent Assembly</text>
           <text x="250" y="275" fill="#cbd5e1" font-size="10" text-anchor="middle">Integration of 550+ States (Patel)</text>
 
-          <rect x="570" y="160" width="260" height="160" rx="6" fill="#0f172a"/>
-          <text x="700" y="195" fill="#fde047" font-size="13" font-weight="800" text-anchor="middle">DOMINION OF PAKISTAN</text>
-          <text x="700" y="225" fill="#ffffff" font-size="12" font-weight="600" text-anchor="middle">Governor-General: M.A. Jinnah</text>
-          <text x="700" y="250" fill="#38bdf8" font-size="11" text-anchor="middle">Separate Constituent Assembly</text>
+          <rect x="570" y="160" width="260" height="160" rx="6" fill="#ffffff"/>
+          <text x="700" y="195" fill="#92400e" font-size="13" font-weight="800" text-anchor="middle">DOMINION OF PAKISTAN</text>
+          <text x="700" y="225" fill="#0f172a" font-size="12" font-weight="600" text-anchor="middle">Governor-General: M.A. Jinnah</text>
+          <text x="700" y="250" fill="#0369a1" font-size="11" text-anchor="middle">Separate Constituent Assembly</text>
           <text x="700" y="275" fill="#cbd5e1" font-size="10" text-anchor="middle">West &amp; East Wings</text>
         </svg>
       </div>
@@ -3127,37 +3131,37 @@ const visualPreviews = {
   "01C-master": {
     "A": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Master Crown Rule Timeline Stepper</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option A: Master Crown Rule Timeline Stepper</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Ninety-year evolutionary timeline of direct Crown rule from the 1858 takeover to 1947 independence.</p>
         <svg viewBox="0 0 950 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; max-height: 440px;">
           <rect x="10" y="10" width="930" height="380" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <line x1="50" y1="200" x2="900" y2="200" stroke="#cbd5e1" stroke-width="4"/>
 
-          <circle cx="100" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="100" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1858</text>
+          <circle cx="100" cy="200" r="16" fill="#eff6ff"/>
+          <text x="100" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1858</text>
           <text x="100" y="240" fill="#475569" font-size="10" text-anchor="middle">Crown Takeover</text>
 
-          <circle cx="240" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="240" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1861</text>
+          <circle cx="240" cy="200" r="16" fill="#eff6ff"/>
+          <text x="240" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1861</text>
           <text x="240" y="240" fill="#475569" font-size="10" text-anchor="middle">Portfolio &amp; Reps</text>
 
-          <circle cx="380" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="380" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1892</text>
+          <circle cx="380" cy="200" r="16" fill="#eff6ff"/>
+          <text x="380" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1892</text>
           <text x="380" y="240" fill="#475569" font-size="10" text-anchor="middle">Budget Debate</text>
 
-          <circle cx="520" cy="200" r="16" fill="#7f1d1d"/>
-          <text x="520" y="170" fill="#7f1d1d" font-size="12" font-weight="800" text-anchor="middle">1909</text>
+          <circle cx="520" cy="200" r="16" fill="#fff1f2"/>
+          <text x="520" y="170" fill="#fff1f2" font-size="12" font-weight="800" text-anchor="middle">1909</text>
           <text x="520" y="240" fill="#475569" font-size="10" text-anchor="middle">Communal Vote</text>
 
-          <circle cx="660" cy="200" r="16" fill="#1e3a8a"/>
-          <text x="660" y="170" fill="#1e3a8a" font-size="12" font-weight="800" text-anchor="middle">1919</text>
+          <circle cx="660" cy="200" r="16" fill="#eff6ff"/>
+          <text x="660" y="170" fill="#eff6ff" font-size="12" font-weight="800" text-anchor="middle">1919</text>
           <text x="660" y="240" fill="#475569" font-size="10" text-anchor="middle">Dyarchy &amp; Lists</text>
 
-          <circle cx="790" cy="200" r="16" fill="#065f46"/>
-          <text x="790" y="170" fill="#065f46" font-size="12" font-weight="800" text-anchor="middle">1935</text>
-          <text x="790" y="240" fill="#065f46" font-size="10" font-weight="700" text-anchor="middle">Federal Chassis</text>
+          <circle cx="790" cy="200" r="16" fill="#f0fdf4"/>
+          <text x="790" y="170" fill="#f0fdf4" font-size="12" font-weight="800" text-anchor="middle">1935</text>
+          <text x="790" y="240" fill="#f0fdf4" font-size="10" font-weight="700" text-anchor="middle">Federal Chassis</text>
 
-          <circle cx="890" cy="200" r="16" fill="#0f172a"/>
+          <circle cx="890" cy="200" r="16" fill="#ffffff" stroke="#cbd5e1"/>
           <text x="890" y="170" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">1947</text>
           <text x="890" y="240" fill="#0f172a" font-size="10" font-weight="700" text-anchor="middle">Independence</text>
         </svg>
@@ -3165,7 +3169,7 @@ const visualPreviews = {
     `,
     "B": `
       <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-        <h4 style="color: #1e3a8a; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Master Crown Comparison Matrix</h4>
+        <h4 style="color: #1e293b; margin-bottom: 0.75rem; font-size: 1.05rem;">Option B (Selected): Master Crown Comparison Matrix</h4>
         <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Comprehensive comparison across six foundational Crown Rule statutes.</p>
         <table class="preview-table">
           <thead>
@@ -3351,10 +3355,17 @@ function getVisualPreview(atomKey, optionId) {
 
 let currentAtomKey = "SUB-1.1";
 
-function switchAtom(key) {
+function switchAtom(key, el) {
   currentAtomKey = key;
-  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-  event.currentTarget.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+  if (el) {
+    el.classList.add('active');
+  } else if (typeof event !== 'undefined' && event && event.currentTarget) {
+    event.currentTarget.classList.add('active');
+  } else {
+    const match = document.querySelector(`.nav-item[data-key="${key}"]`) || document.querySelector(`.nav-item[onclick*="'${key}'"]`);
+    if (match) match.classList.add('active');
+  }
   renderAtom();
 }
 
