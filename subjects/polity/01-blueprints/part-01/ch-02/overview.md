@@ -26,3 +26,4 @@
 - Zero dark solid blocks and zero harsh electric yellow typography.
 - Static SVG specifications with viewBox, accessible text twins (80-100 words), and 45-second ballpoint sketches.
 - Strict Zero-Dash Rule throughout (zero em-dashes and zero en-dashes).
+
