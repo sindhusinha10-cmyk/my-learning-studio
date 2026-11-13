@@ -44,14 +44,13 @@ updated: 2026-11-14T01:08:00+05:30
 
 ---
 
-### Phase 3: Rights, Duties, and State Directives (Chapters 05, 06, 07, 08, 09)
-**Status:** ⬜ Not Started  
-**Objective:** Blueprint individual rights, citizenship mechanisms, and state social policy directives.
-- [ ] **Plan 3.1:** Chapter 05: Union and its Territory (Articles 1 to 4, Integration of princely states, Reorganization).
-- [ ] **Plan 3.2:** Chapter 06: Citizenship (Articles 5 to 11, Citizenship Act 1955, CAA 2019, NRC).
-- [ ] **Plan 3.3:** Chapter 07: Fundamental Rights (Articles 12 to 35, 6 Rights categories, Writs, Exceptions).
-- [ ] **Plan 3.4:** Chapter 08: Directive Principles of State Policy (Articles 36 to 51, Socialistic, Gandhian, Liberal-Intellectual).
-- [ ] **Plan 3.5:** Chapter 09: Fundamental Duties (Article 51A, Swaran Singh Committee, 86th Amendment).
+### Phase 3: Rights, Duties, and State Directives (Chapters 05, 06, 07, 08, 09, 10, 11)
+**Status:** Complete  
+**Objective:** Blueprint individual rights, citizenship mechanisms, state social policy directives, amendment procedures, and the basic structure doctrine.
+- [x] **Plan 3.1:** Chapter 07: Fundamental Rights (Articles 12 to 35, 6 Rights categories, Writs, Exceptions).
+- [x] **Plan 3.2:** Chapter 08 & 09: Directive Principles of State Policy & Fundamental Duties (Articles 36 to 51, Article 51A).
+- [x] **Plan 3.3:** Chapter 05 & 06: Union and its Territory & Citizenship (Articles 1 to 11, Integration of states, CAA 2019).
+- [x] **Plan 3.4:** Chapter 10 & 11: Amendment of Constitution & Basic Structure (Article 368, Kesavananda lineage).
 
 ---
 

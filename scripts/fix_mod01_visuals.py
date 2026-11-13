@@ -60,3 +60,4 @@ with open('subjects/polity/blueprint-studio.html', 'w', encoding='utf-8') as f:
     f.write(html)
 
 print("Saved subjects/polity/blueprint-studio.html successfully!")
+

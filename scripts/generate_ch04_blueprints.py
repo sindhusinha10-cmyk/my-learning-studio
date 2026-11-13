@@ -320,3 +320,4 @@ for path, content in files_to_write:
     print('Wrote', path)
 
 print("Generated all Chapter 04 blueprint files!")
+
