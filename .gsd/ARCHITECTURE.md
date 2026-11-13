@@ -53,3 +53,4 @@ When orchestrating subagents (`gsd-planner`, `gsd-executor`, `gsd-verifier`, `gs
 - Keep each plan to 2 or 3 atomic tasks.
 - Keep execution context under 50% to prevent quality degradation.
 - Demand structured return blocks.
+

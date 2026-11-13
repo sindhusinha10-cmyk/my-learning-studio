@@ -77,3 +77,4 @@ Our StudyForge chapter integrates all four tiers into a unified, story-driven, v
 1. **Never Present Dry Lists:** Always preface statutory clauses with the societal and political catalyst (e.g. why did the Industrial Revolution force the 1813 Charter Act?).
 2. **Track All 63 Fact IDs:** Ensure every single atomic fact from `keymap-01b.md` is woven seamlessly into narrative prose and visual callout badges.
 3. **Embed Exam Traps Proactively:** Highlight the 3 major traps (Plassey vs Buxar, Dual vs Double Government, 1833 vs 1853 Civil Service) directly in callout boxes.
+

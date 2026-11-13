@@ -40,3 +40,4 @@ Every atom must include ready-to-memorize model answers in full prose:
 
 ### REQ-06: Resumable Memory & State Persistence
 System state must persist across agent sessions in `LEDGER.json` and `.gsd/STATE.md`. Fresh sessions resume from checkpoints without re-planning.
+

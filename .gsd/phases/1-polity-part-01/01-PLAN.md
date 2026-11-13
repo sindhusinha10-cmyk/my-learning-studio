@@ -81,3 +81,4 @@ Chapter 01B is live and accessible on local preview.
 - [ ] All 4 inline SVGs render with responsive viewBoxes and zero question marks.
 - [ ] `python tools/nodash.py` reports clean.
 - [ ] Chapter 01B status in `LEDGER.json` is updated to `PUBLISHED`.
+

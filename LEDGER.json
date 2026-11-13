@@ -21,15 +21,16 @@
         },
         "01B": {
           "title": "Company Rule and Parliamentary Control 1765-1853",
-          "status": "BLUEPRINT_LOCKED",
+          "status": "PUBLISHED",
           "owner": "Implementor1",
           "current_atom": "ALL_ATOMS_BLUEPRINTED",
           "completed_atoms": ["01B.1", "01B.2", "01B.3", "01B.4"],
           "gate1": "DONE",
           "gate2": "DONE",
+          "gate3": "DONE",
           "production_file": "subjects/polity/02-production/01b-company-rule.html",
-          "next_action": "Compile production HTML in subjects/polity/02-production/01b-company-rule.html",
-          "last_commit": "c0de1a1",
+          "next_action": "Production verified clean via nodash.py - unblock 01C",
+          "last_commit": "HEAD",
           "master_blueprint": "subjects/polity/01-blueprints/part-01/ch-01b/00-chapter-01b-master-blueprint.md",
           "atoms": {
             "01B.1": {
@@ -60,10 +61,10 @@
         },
         "01C": {
           "title": "Crown Rule and Constitutional Development 1858-1947",
-          "status": "NOT_STARTED",
-          "gate1": "NOT_STARTED",
+          "status": "READY_FOR_BLUEPRINT",
+          "gate1": "IN_PROGRESS",
           "gate2": "NOT_STARTED",
-          "next_action": "BLOCKED_BY: 01B gate1"
+          "next_action": "Author keymap-01c.md and atom blueprints for GOI 1858, Councils Acts, GOI 1919/1935, Independence Act 1947"
         }
       }
     },
