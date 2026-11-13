@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-11-13T21:39:00+05:30",
+  "updated_by": "antigravity",
+  "last_commit": "ce244ce",
+
+  "subjects": {
+    "polity": {
+      "sovereign_owner": "Implementor1",
+      "branch": "arena/fee670f7-mp",
+      "source_authority": "Laxmikanth 7th Ed",
+      "chapters": {
+        "01A": {
+          "title": "Trading Company 1600-1765",
+          "status": "PUBLISHED",
+          "gate1": "DONE",
+          "gate2": "DONE",
+          "production_file": "polity-New/06-production-src/01a-trading-company.html",
+          "last_commit": "ce244ce",
+          "notes": "Live chapter - verified clean via nodash.py"
+        },
+        "01B": {
+          "title": "Company Rule and Parliamentary Control 1765-1853",
+          "status": "NOT_STARTED",
+          "owner": "Implementor1",
+          "current_atom": null,
+          "completed_atoms": [],
+          "gate1": "NOT_STARTED",
+          "gate2": "NOT_STARTED",
+          "production_file": "subjects/polity/02-production/01b-company-rule.html",
+          "next_action": "Create source-keymap and fact inventory from Laxmikanth Ch1 p7-15",
+          "last_commit": null,
+          "atoms": {
+            "01B.1": {
+              "title": "Diwani Grant 1765 and Dual Government",
+              "status": "NOT_STARTED",
+              "facts_range": "F-01B-001 to F-01B-009"
+            },
+            "01B.2": {
+              "title": "Regulating Act 1773",
+              "status": "NOT_STARTED",
+              "facts_range": "F-01B-010 to F-01B-022"
+            },
+            "01B.3": {
+              "title": "Pitt's India Act 1784",
+              "status": "NOT_STARTED",
+              "facts_range": "F-01B-023 to F-01B-035"
+            },
+            "01B.4": {
+              "title": "Act of 1786 and Charter Acts 1793-1853",
+              "status": "NOT_STARTED",
+              "facts_range": "F-01B-036 to F-01B-060"
+            }
+          }
+        },
+        "01C": {
+          "title": "Crown Rule and Constitutional Development 1858-1947",
+          "status": "NOT_STARTED",
+          "gate1": "NOT_STARTED",
+          "gate2": "NOT_STARTED",
+          "next_action": "BLOCKED_BY: 01B gate1"
+        }
+      }
+    },
+    "economics": {
+      "sovereign_owner": "TBD",
+      "source_authority": "Coaching Notes",
+      "status": "PHASE_2"
+    },
+    "history": {
+      "sovereign_owner": "TBD",
+      "source_authority": "Spectrum + NCERT",
+      "status": "LEGACY_28_CHAPTERS"
+    }
+  },
+
+  "active_research_requests": [],
+  "active_task_cards": [
+    {
+      "task_id": "TASK-001",
+      "assigned_to": "Implementor1",
+      "subject": "polity",
+      "chapter": "01B",
+      "phase": "GATE_1_BLUEPRINT",
+      "task_file": "subjects/polity/03-handoffs/TASK-001-implementor1-ch01b.md",
+      "status": "DISPATCHED",
+      "created_at": "2026-11-13T21:46:00+05:30"
+    }
+  ],
+  "gate_queue": {
+    "gate1_pending": [],
+    "gate2_pending": [],
+    "gate5_pending": []
+  }
+}
+

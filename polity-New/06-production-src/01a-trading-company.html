@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P01A: Indian Polity - The Trading Company and Early Constitutional Footprint (1600-1757)</title>
+<style>
+:root {
+  --primary: #1E3A8A;
+  --primary-light: #EFF6FF;
+  --primary-border: #BFDBFE;
+  --accent: #B45309;
+  --text-main: #1F2937;
+  --text-muted: #4B5563;
+  --bg-page: #F9FAFB;
+  --bg-card: #FFFFFF;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-page);
+  line-height: 1.65;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  background: var(--bg-card);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+header {
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+.kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+h1 {
+  font-size: 1.85rem;
+  color: var(--primary);
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+h2 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  border-left: 5px solid var(--primary);
+  padding-left: 12px;
+  margin: 28px 0 14px;
+}
+h3 {
+  font-size: 1.1rem;
+  color: #111827;
+  margin: 18px 0 8px;
+}
+p {
+  margin: 0 0 14px;
+  text-align: justify;
+}
+.station {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 22px 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.station-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.phase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.phase-card {
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.phase-trigger { background: #FEF2F2; border-left: 4px solid #EF4444; }
+.phase-mech { background: #FFFBEB; border-left: 4px solid #F59E0B; }
+.phase-outcome { background: #ECFDF5; border-left: 4px solid #10B981; }
+.phase-trap { background: #EFF6FF; border-left: 4px solid #3B82F6; }
+.phase-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.phase-trigger .phase-label { color: #B91C1C; }
+.phase-mech .phase-label { color: #B45309; }
+.phase-outcome .phase-label { color: #047857; }
+.phase-trap .phase-label { color: #1D4ED8; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.9rem;
+}
+th, td {
+  border: 1px solid #D1D5DB;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #1E3A8A;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+tr:nth-child(even) td {
+  background: #F9FAFB;
+}
+
+.visual-box {
+  margin: 22px 0;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  padding: 16px;
+}
+.visual-caption {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 600;
+}
+.text-twin {
+  background: #F3F4F6;
+  border-left: 3px solid #6B7280;
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.sketch-box {
+  border: 2px dashed #9CA3AF;
+  border-radius: 8px;
+  background: #FAFAFA;
+  padding: 16px;
+  margin: 20px 0;
+}
+.sketch-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4B5563;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.mains-block {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 24px 0;
+}
+.mains-block h3 {
+  color: #92400E;
+  margin-top: 0;
+}
+.model-ans {
+  background: #FFFFFF;
+  border: 1px solid #FEF3C7;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 12px 0;
+}
+.model-q {
+  font-weight: 700;
+  color: #78350F;
+  margin-bottom: 6px;
+}
+
+@media print {
+  body { background: #FFFFFF; color: #000000; }
+  .container { max-width: 100%; box-shadow: none; padding: 0; }
+  .station { border: 1px solid #CCCCCC; box-shadow: none; page-break-inside: avoid; }
+  th { background: #1E3A8A !important; color: #FFFFFF !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <p class="kicker">MPPSC Paper II: Indian Polity · Module P01A</p>
+  <h1>The Trading Company & Early Constitutional Footprint (1600-1757)</h1>
+  <p class="subtitle">From Elizabethan Corporate Monopoly to Armed Commerce, Territorial Factory Fortifications, and the Threshold of Political Hegemony.</p>
+</header>
+
+<section class="station" id="p01a-s1">
+  <span class="station-tag">Station P01A-S1 · Legal Genesis</span>
+  <h2>1. The Royal Charter of 1600 & English Corporate Governance</h2>
+
+  <p>The constitutional history of modern India begins not with an imperial annexation, but with a commercial letters patent issued under English royal prerogative. On 31 December 1600, Queen Elizabeth I granted a royal charter incorporating <i>"The Governor and Company of Merchants of London trading into the East Indies."</i> This single instrument established the legal identity, corporate structure, and trade monopoly of the English East India Company (EIC).</p>
+
+  <div class="phase-grid">
+    <div class="phase-card phase-trigger">
+      <div class="phase-label">Trigger (Historical Catalyst)</div>
+      <div>The capture of Dutch and Portuguese maritime spice profits in the East Indies, combined with the defeat of the Spanish Armada (1588), prompted 218 London merchants to pool a modest private venture capital of 68,373 pounds and petition the Crown for an exclusive trading franchise.</div>
+    </div>
+    <div class="phase-card phase-mech">
+      <div class="phase-label">Mechanism (Institutional Rule)</div>
+      <div>The 1600 Charter granted a 15-year monopoly over English trade from the Cape of Good Hope eastward to the Straits of Magellan. Governance was vested in a Governor (Thomas Smith) and 24 Committees (later styled Court of Directors), elected annually by the general body of subscribers (Court of Proprietors). The Charter conferred limited subordinate law-making powers: the Company could make reasonable ordinances and bylaws for internal governance, provided they were not contrary to the laws of England.</div>
+    </div>
+    <div class="phase-card phase-outcome">
+      <div class="phase-label">Outcome (Constitutional Result)</div>
+      <div>The Company stood incorporated as a sovereign-backed joint-stock corporation under English municipal law. However, this English charter possessed zero territorial authority in India. It empowered merchants to organize in London, but gave zero legal right to establish trading posts or govern territories within the Mughal Empire.</div>
+    </div>
+    <div class="phase-card phase-trap">
+      <div class="phase-label">Exam Trap (MPPSC / UPSC Nuance)</div>
+      <div>Do not mistake the 1600 Charter for a perpetual grant. It was issued for 15 years with a 2-year Crown revocation clause. King James I made the charter perpetual in 1609. Crucially, never confuse an English incorporation charter with a Mughal farman: Elizabeth I could only bind English subjects, not Indian rulers.</div>
+    </div>
+  </div>
+
+  <div class="visual-box">
+    <svg viewBox="0 0 760 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+      <rect width="760" height="220" fill="#F8FAFC" rx="8"/>
+      <!-- Column 1: English Sovereign Prerogative -->
+      <rect x="25" y="25" width="330" height="170" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2" rx="6"/>
+      <rect x="25" y="25" width="330" height="35" fill="#1E3A8A" rx="6"/>
+      <text x="190" y="48" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">ENGLISH SOVEREIGN AUTHORITY (1600)</text>
+      <text x="40" y="85" fill="#1F2937" font-size="11" font-weight="600">Issuer: Queen Elizabeth I (Royal Prerogative)</text>
+      <text x="40" y="110" fill="#4B5563" font-size="11">Instrument: Letters Patent (31 Dec 1600)</text>
+      <text x="40" y="135" fill="#4B5563" font-size="11">Jurisdiction: English subjects and corporate governance</text>
+      <text x="40" y="160" fill="#B45309" font-size="11" font-weight="600">Scope: Zero territorial authority on Indian soil</text>
+
+      <!-- Versus Divider -->
+      <circle cx="380" cy="110" r="18" fill="#B45309"/>
+      <text x="380" y="115" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">VS</text>
+
+      <!-- Column 2: Mughal Sovereign Authority -->
+      <rect x="405" y="25" width="330" height="170" fill="#FFFFFF" stroke="#10B981" stroke-width="2" rx="6"/>
+      <rect x="405" y="25" width="330" height="35" fill="#047857" rx="6"/>
+      <text x="570" y="48" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">MUGHAL IMPERIAL AUTHORITY (1612-1616)</text>
+      <text x="420" y="85" fill="#1F2937" font-size="11" font-weight="600">Sovereign: Emperor Jahangir (Agra / Ajmer)</text>
+      <text x="420" y="110" fill="#4B5563" font-size="11">Instrument: Nishan & Imperial Farmans</text>
+      <text x="420" y="135" fill="#4B5563" font-size="11">Jurisdiction: Port entry, customs rates, factory warehouses</text>
+      <text x="420" y="160" fill="#047857" font-size="11" font-weight="600">Scope: Legitimate territorial authority in India</text>
+    </svg>
+    <div class="visual-caption">Figure 1.1: The Dual-Authority Matrix: English Corporate Incorporation vs Mughal Territorial Sovereignty</div>
+    <div class="text-twin">
+      <strong>Accessible Summary (Text Twin):</strong> The legal foothold of the EIC rested on two mutually independent authorities: (1) English Crown Letters Patent (1600) establishing corporate monopoly and internal company bylaws in London, and (2) Mughal Imperial Farmans (1613-1616) granting practical commercial warehouse permission and port privileges in Gujarat. Neither authority substituted for the other.
+    </div>
+  </div>
+</section>
+
+<section class="station" id="p01a-s2">
+  <span class="station-tag">Station P01A-S2 · Physical Foothold</span>
+  <h2>2. The Surat Foothold, Factory Settlements & Diplomatic Missions</h2>
+
+  <p>To convert an English charter into practical trade, the Company had to establish physical bases on the western coast of the Mughal Empire. In this period, a <strong>factory</strong> was not an industrial manufacturing plant. It was an armed mercantile warehouse and residency managed by Company officers called <strong>factors</strong>, who bought local textiles and spices, maintained ledgers, and secured goods before seasonal trading fleets arrived.</p>
+
+  <div class="phase-grid">
+    <div class="phase-card phase-trigger">
+      <div class="phase-label">Trigger (The Need for a Foothold)</div>
+      <div>Captain William Hawkins landed at Surat in 1608 aboard the <i>Hector</i> and traveled to Jahangir's court at Agra. Despite Hawkins speaking fluent Turkish and receiving a mansab of 400, Portuguese Jesuit intrigues at court blocked imperial permission for a permanent factory.</div>
+    </div>
+    <div class="phase-card phase-mech">
+      <div class="phase-label">Mechanism (Naval Victory & Embassy)</div>
+      <div>In November 1612, Captain Thomas Best decisively defeated a superior Portuguese naval squadron in the Battle of Swally (Suvali) off the coast of Surat. This naval engagement impressed Mughal authorities. In early 1613, Jahangir confirmed a local agreement permitting the Company's first permanent factory at Surat under factor Thomas Aldworth. In 1615, King James I dispatched Sir Thomas Roe as the first formal royal ambassador. Roe negotiated at Jahangir's court in Ajmer from 1615 to 1619, securing imperial farmans granting security against extortion, fixed customs duties, and factory rights across Agra, Ahmedabad, and Broach.</div>
+    </div>
+    <div class="phase-card phase-outcome">
+      <div class="phase-label">Outcome (Institutional Presence)</div>
+      <div>Surat became the western presidency headquarters of the Company. A structured mercantile network emerged connecting inland textile procurement directly to coastal deep-water shipping.</div>
+    </div>
+    <div class="phase-card phase-trap">
+      <div class="phase-label">Exam Trap & Regional MP Connection</div>
+      <div><strong>Historical Trap:</strong> Sir Thomas Roe did not establish the first Surat factory in 1615; Aldworth had already established it in 1613. Roe secured diplomatic expansion and protection.<br><strong>Madhya Pradesh Regional Route:</strong> On his journey from Surat to Ajmer in October 1615, Roe traveled directly through <strong>Burhanpur</strong> (Nimar region, MP), where he negotiated with Mughal Prince Parwiz (governor of Khandesh) to obtain a nishan (princely order) authorizing an English factory and trade protection in Burhanpur.</div>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="p01a-s3">
+  <span class="station-tag">Station P01A-S3 · Constitutional Evolution</span>
+  <h2>3. The Royal Prerogatives of Sovereignty: 1661 to 1708</h2>
+
+  <p>During the Restoration era under King Charles II and King James II, the EIC transformed from a mere merchant association into a delegated sovereign power. Through successive royal charters, the Crown transferred sovereign state prerogatives directly to the Court of Directors.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Year & Instrument</th>
+        <th style="width: 35%;">Institutional Mechanism</th>
+        <th style="width: 45%;">Constitutional Significance for MPPSC</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1661 Charter</strong><br>(Charles II)</td>
+        <td>Granted power to send ships of war and men, wage war and make peace with non-Christian princes, and exercise martial law and judicial power over Company employees.</td>
+        <td>First formal delegation of sovereign state violence: transformed Company ships and factors from civilian traders into militarized actors.</td>
+      </tr>
+      <tr>
+        <td><strong>1668 Charter</strong><br>(Charles II)</td>
+        <td>Transferred Bombay island (acquired from Portuguese dowry of Catherine of Braganza) to the Company at a nominal annual rent of 10 pounds.</td>
+        <td>Gave the Company its first sovereign English freehold territory in India, free from Mughal imperial jurisdiction.</td>
+      </tr>
+      <tr>
+        <td><strong>1670-1677 Charters</strong><br>(Charles II)</td>
+        <td>Authorized the Company to establish mints and coin money in Bombay, build forts, maintain standing garrisons, and raise naval forces.</td>
+        <td>Acquisition of core sovereign fiscal and defense powers: coinage and fortification.</td>
+      </tr>
+      <tr>
+        <td><strong>1694 Commons Resolution</strong><br>(Dereham Case)</td>
+        <td>House of Commons passed a landmark resolution: <i>"All subjects of England have equal right to trade to the East Indies unless prohibited by Act of Parliament."</i></td>
+        <td>Subordinated Royal Prerogative to Parliamentary Supremacy: established that only an Act of Parliament, not royal charters alone, could sustain a trade monopoly.</td>
+      </tr>
+      <tr>
+        <td><strong>1708 Godolphin Award</strong><br>(6 Anne c. 17)</td>
+        <td>Amalgamated the Old London Company and the Rival New English Company into <i>"The United Company of Merchants of England Trading to the East Indies."</i></td>
+        <td>Created the unified institutional corporation that governed British India until the Government of India Act 1858.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sketch-box">
+    <div class="sketch-title">45-Second Ballpoint Exam Sketch (For MPPSC Mains 5-Marker / 11-Marker)</div>
+    <p style="font-family: monospace; font-size: 0.85rem; line-height: 1.5; color: #1F2937; margin: 0;">
+      [1600: Trade Monopoly] ──> [1661: War & Peace Powers] ──> [1668: Bombay Lease (£10)]<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+      [1708: United EIC (Parliament)] &lt;── [1694: Commons Supremacy] &lt;── [1670: Coinage & Forts]
+    </p>
+    <div class="visual-caption" style="text-align: left; margin-top: 6px;">
+      Draw this 5-box cycle in under 45 seconds to illustrate the legal transformation from merchant guild to sovereign state.
+    </div>
+  </div>
+</section>
+
+<section class="station" id="p01a-s4">
+  <span class="station-tag">Station P01A-S4 · The Imperial Farman</span>
+  <h2>4. Farrukhsiyar's Farman of 1717 & The Dastak Pass Conflict</h2>
+
+  <p>In 1715, the Company sent a formal embassy to Delhi led by John Surman. Accompanied by surgeon William Hamilton, who successfully cured Emperor Farrukhsiyar of a dangerous physical affliction, the embassy secured an imperial farman in 1717 often hailed by historians as the <i>"Magna Carta of the East India Company."</i></p>
+
+  <div class="phase-grid">
+    <div class="phase-card phase-trigger">
+      <div class="phase-label">The Farman Provisions (1717)</div>
+      <div>1. In Bengal, all Company export and import trade was exempted from internal customs duties in exchange for a nominal fixed payment of 3,000 rupees per year.<br>
+      2. The Company was authorized to issue <strong>dastaks</strong> (trade permits) signed by the President of Fort William to exempt goods from transit road-tolls.<br>
+      3. Company coins minted at Bombay were declared legal tender throughout the Mughal Empire.<br>
+      4. Rent rights for 38 villages around Calcutta were sanctioned.</div>
+    </div>
+    <div class="phase-card phase-mech">
+      <div class="phase-label">Mechanism of Abuse (Dastak Fraud)</div>
+      <div>The farman granted duty exemption exclusively to Company corporate trade. However, Company servants began using dastaks to exempt their lucrative private trade in commodities like salt, betel nut, and tobacco. Furthermore, corrupt servants sold illicit dastak passes to Indian merchants for cash bribes, causing catastrophic revenue leakage for the Bengal provincial treasury.</div>
+    </div>
+    <div class="phase-card phase-outcome">
+      <div class="phase-label">Outcome (Provincial Conflict)</div>
+      <div>Successive Nawabs of Bengal (Murshid Quli Khan, Alivardi Khan, and Siraj-ud-Daulah) protested against this fiscal sabotage. The refusal of the English factors to submit to local customs inspections directly ignited the military conflict in Bengal.</div>
+    </div>
+    <div class="phase-card phase-trap">
+      <div class="phase-label">Exam Trap (Dastak Jurisdiction)</div>
+      <div>The dastak was valid only for sea-bound export and import corporate trade. It never covered internal inland private retail trade. The Company servants' illegal extension of dastaks to private trade was the primary structural catalyst for the Battle of Plassey.</div>
+    </div>
+  </div>
+</section>
+
+<section class="station" id="p01a-s5">
+  <span class="station-tag">Station P01A-S5 · Hegemony Threshold</span>
+  <h2>5. Calcutta Confrontation, Plassey (1757) & The Transition</h2>
+
+  <p>When young Nawab Siraj-ud-Daulah ascended the throne in 1756, he ordered both the British and French to cease unapproved fort expansions. When the British refused, Siraj seized the Kasimbazar factory and captured Fort William in June 1756. In response, Robert Clive and Admiral Watson sailed from Madras to retake Calcutta.</p>
+
+  <div class="phase-grid">
+    <div class="phase-card phase-trigger">
+      <div class="phase-label">Trigger (The Treaty of Alinagar & Conspiracy)</div>
+      <div>After recapturing Calcutta in February 1757, Clive signed the Treaty of Alinagar restoring company privileges. Clive then entered into a secret conspiracy with the Nawab's disaffected commander Mir Jafar, financier Jagat Seth, and merchant Omichund to stage a palace coup.</div>
+    </div>
+    <div class="phase-card phase-mech">
+      <div class="phase-label">Mechanism (Battle of Plassey: 23 June 1757)</div>
+      <div>On the mango groves of Plassey (Palashi) by the Bhagirathi river, Clive commanded 3,000 troops against Siraj's 50,000. Mir Jafar and Rai Durlabh held two-thirds of the Nawab's army inactive on the field. Only Mir Madan and Mohan Lal resisted valiantly before Mir Madan fell. Clive achieved victory with minimal British combat casualties (22 killed). Siraj fled, was captured, and executed by Mir Jafar's son Miran.</div>
+    </div>
+    <div class="phase-card phase-outcome">
+      <div class="phase-label">Outcome (Puppet Rule & De Facto Power)</div>
+      <div>Mir Jafar was installed as puppet Nawab. The Company received 24 Parganas zamindari and extorted vast indemnities (Clive alone received 234,000 pounds). The Company ceased being a mere trader and emerged as the undisputed kingmaker in northern India.</div>
+    </div>
+    <div class="phase-card phase-trap">
+      <div class="phase-label">Vital Constitutional Distinction (Plassey vs Diwani)</div>
+      <div><strong>Never confuse Plassey with Diwani:</strong> Plassey (1757) gave the Company political dominance through a puppet ruler; it did NOT grant legal revenue administration rights. The formal civil and fiscal authority (Diwani of Bengal, Bihar, and Orissa) was granted 8 years later via the <strong>Treaty of Allahabad (12 August 1765)</strong> following the Battle of Buxar (1764). That watershed transition is covered in Chapter 01B.</div>
+    </div>
+  </div>
+</section>
+
+<section class="mains-block" id="p01a-mains">
+  <span class="station-tag">Mains Answer Laboratory</span>
+  <h2>MPPSC Mains Model Answers (Strict Word-Count Discipline)</h2>
+
+  <div class="model-ans">
+    <div class="model-q">3-Marker: State the constitutional significance of the Charter of 1600. [Word Limit: 15-20 words]</div>
+    <p style="margin: 0;">Issued by Queen Elizabeth I on 31 December 1600, it incorporated the East India Company with a 15-year trade monopoly, vesting executive governance in a Governor and 24 Committees.</p>
+  </div>
+
+  <div class="model-ans">
+    <div class="model-q">5-Marker: How did the Farrukhsiyar Farman of 1717 become a primary catalyst for Anglo-Bengal conflict? [Word Limit: 50 words]</div>
+    <p style="margin: 0;"><strong>1. Fiscal Concession:</strong> The 1717 Farman exempted Company trade in Bengal from customs for 3,000 rupees annually and granted dastak (pass) issuing rights.<br>
+    <strong>2. Misuse & Revenue Loss:</strong> Company servants illegally applied dastaks to duty-free private trade and sold passes to local merchants, crippling Bengal's treasury.<br>
+    <strong>3. Conflict:</strong> Resistance by Nawabs against customs evasion precipitated armed confrontation culminating in the Battle of Plassey (1757).</p>
+  </div>
+
+  <div class="model-ans">
+    <div class="model-q">11-Marker: Trace the constitutional and legal transformation of the English East India Company from a commercial trading body into a political power between 1600 and 1757. [Word Limit: 200 words]</div>
+    <p>The evolution of the East India Company from a mercantile enterprise into a territorial power occurred through a progressive succession of royal charters, imperial farmans, and armed intervention:</p>
+    <p><strong>1. Corporate Genesis (1600-1616):</strong> Queen Elizabeth I's Charter (1600) established a joint-stock company with trade monopoly and internal bylaw powers. Mughal Farmans (1613-1616) granted physical footholds at Surat under Jahangir following Best's naval victory and Roe's diplomatic embassy.</p>
+    <p><strong>2. Delegation of Sovereign Prerogatives (1661-1683):</strong> Restoration charters under Charles II transformed the Company into a militarized institution:
+    <br>• 1661: Delegated powers to declare war, make peace, and execute martial law.
+    <br>• 1668: Acquisition of Bombay island at 10 pounds annual rent, establishing territorial sovereignty.
+    <br>• 1670-1677: Prerogatives to mint independent coinage, construct forts, and maintain standing armies.</p>
+    <p><strong>3. Parliamentary Supremacy & Unification (1694-1708):</strong> The Commons Dereham Resolution (1694) subordinated Crown prerogative to Parliament, culminating in the 1708 Godolphin Award uniting the rival companies under statutory authority.</p>
+    <p><strong>4. Fiscal Immunity & Military Conquest (1717-1757):</strong> Farrukhsiyar's 1717 Farman granted duty-free transit dastaks. Systematic misuse by servants provoked conflict with Siraj-ud-Daulah. Victory at Plassey (1757) eliminated sovereign provincial independence, installing puppet Nawabs and establishing de facto political dominance in Bengal.</p>
+  </div>
+</section>
+
+</div>
+
+</body>
+</html>
+
