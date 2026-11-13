@@ -1,24 +1,41 @@
-# Task Directive: RESEARCHER AGENT (Arena AI)
+# Task Directive: RESEARCHER (Primary Statutory & Archival Miner)
 
-**Role:** Deep Historical & Examination Archives Excavator  
+**Role:** Primary Statutory Miner & Constitutional Historian  
 **Assigned Mode:** `/research-phase`  
-**Working Branch:** `arena/457a4487-mp`  
-**Target Directory:** `subjects/polity/04-research/`  
-**Status Invariant:** Zero em-dashes and zero en-dashes (`python tools/nodash.py`)
+**Current Milestone:** Polity Chapter 1: The Pre-1857 Era (1400 to 1857)  
+**Assigned Branch:** `origin/arena/457a4487-mp`  
+**Punctuation Standard:** Strict Zero-Dash Rule (`python tools/nodash.py`)
 
 ---
 
-## 1. Primary Objectives under /goal
+## 1. Master Goal Directive: Archival Sourcing for Pre-1857 Era
 
-1. **Excavate 15-Year Mains Question Archives:**
-   - Scan MPPSC, UPPSC, BPSC, and UPSC past-year examination archives (2010 to 2025).
-   - Identify every 3-marker, 5-marker, and 11-marker question asked on:
-     - Regulating Act 1773 & Pitt's India Act 1784.
-     - Charter Acts 1793, 1813, 1833, 1853.
-     - GOI Act 1858 & Indian Councils Acts 1861, 1892, 1909.
-     - GOI Acts 1919 & 1935.
-     - Constituent Assembly & Drafting Committee.
-2. **Retrieve Primary Case Files & Commissions:**
-   - Compile deep research briefs on the Trial of Maharaja Nand Kumar (1775), the Patna Case (1777), the Kasijora Case (1779), and the Lee Commission (1924).
-   - Write structured dossiers to `subjects/polity/04-research/` and push to branch `arena/457a4487-mp`.
+Conduct deep primary archival extraction across:
+1. **British Imperial Statutes at Large:**
+   - 13 Geo. III, c. 63 (Regulating Act 1773)
+   - 21 Geo. III, c. 70 (Act of Settlement 1781)
+   - 24 Geo. III, sess. 2, c. 25 (Pitt's India Act 1784)
+   - 26 Geo. III, c. 16 (Act of 1786)
+   - 33 Geo. III, c. 52 (Charter Act 1793)
+   - Bengal Regulation I of 1793 (Permanent Settlement)
+   - 53 Geo. III, c. 155 (Charter Act 1813)
+   - 3 & 4 Will. IV, c. 85 (Charter Act 1833)
+   - 16 & 17 Vict., c. 95 (Charter Act 1853)
+2. **Constituent Assembly Debates (CAD):**
+   - Trace debates referencing pre-1857 acts (Dr. B.R. Ambedkar, K.M. Munshi, Alladi Krishnaswami Iyer).
+3. **Official Past 15-Year Exam Archives:**
+   - Transcribe verified MPPSC and UPSC Mains examination questions tagged with year and marks.
+   - Assign confidence ratings: Tier A (Statutory text) / Tier B (Documentary archives) / Tier C (Academic commentary).
 
+---
+
+## 2. Deliverables
+- Author `subjects/polity/04-research/PRIMARY-STATUTE-LOCATOR-TABLE.md`.
+- Maintain `subjects/polity/04-research/PART-1-COMPANY-RULE-PRACTICE-BANK.md`.
+
+---
+
+## 3. Verification Sequence
+```powershell
+python tools/nodash.py subjects/polity/04-research/
+```
