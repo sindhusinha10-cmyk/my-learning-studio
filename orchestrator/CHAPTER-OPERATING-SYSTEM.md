@@ -18,7 +18,7 @@ python3 orchestrator/chapter_state.py validate polity-New/05-communication/threa
 python3 orchestrator/chapter_state.py next polity-New/05-communication/threads/next-steps/01A-chapter-plan.json
 ```
 
-The ordered list is a work queue, not an executable dependency graph: use judgment about prerequisites. `active` and `todo` are available work, `waiting` means actually sent or otherwise awaiting an external event, and `blocked` means an identified obstacle. `done` is a human assertion with a note and existing evidence path, not a certification. All referenced evidence is checked for existence, not correctness. Example after a real dispatch:
+The queue checks explicitly declared dependencies and shows other work as deferred. It cannot infer missing dependencies or judge completion; use judgment and review the plan. `active` and `todo` are available work, `waiting` means actually sent or otherwise awaiting an external event, and `blocked` means an identified obstacle. `done` is a human assertion with a note and existing evidence path, not a certification. All referenced evidence is checked for existence, not correctness. Example after a real dispatch:
 
 ```sh
 python3 orchestrator/chapter_state.py set polity-New/05-communication/threads/next-steps/01A-chapter-plan.json --step request-research --status waiting --note "Sent to researcher; awaiting reply"
@@ -59,3 +59,5 @@ Auditor 2 starts by inventorying all coaching notes actually available to that o
 3. Exercise the workflow with real agents and learner/render checks before building more software. Then, if needed, add a three-pane interface: chapter queue and ownership, source/blueprint/build workspace, and threaded requests/reviews. A future backend would need durable state, revision-aware artifacts, authenticated integrations, explicit message delivery receipts, conflict control and audit logs. None of those components is claimed to exist now.
 
 Run tests with `PYTHONPATH=orchestrator python3 -m unittest discover -s orchestrator/tests -v`. Book pages remain semantic, static HTML5 with print CSS; no JavaScript, canvas or dynamic DOM in book pages. This restriction does not automatically prohibit orchestration software. Follow repository rules, source restrictions, protected paths and static SVG/table guidance. Structural tests, blueprint checks and source-map checks do not establish factual truth, completeness or publication readiness.
+
+For the continuation protocol, framework assessment, BDD examples and private page-level PDF search pilot, see `orchestrator/RESILIENT-EXECUTION-AND-PDF-RETRIEVAL.md`.

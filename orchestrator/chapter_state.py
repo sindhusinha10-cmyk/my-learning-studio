@@ -39,15 +39,56 @@ def load(root, file):
                 raise ValueError('done requires at least one evidence file')
             for item in evidence:
                 inside(root, item, must_exist=True)
+        validate_dependencies(data)
         return path, data
     except (KeyError, TypeError, ValueError, OSError) as exc:
         raise HandoffError(f'invalid plan: {exc}') from exc
 
 
+def validate_dependencies(data):
+    steps = {step['id']: step for step in data['steps']}
+    graph = {}
+    for step in data['steps']:
+        dependencies = step.get('depends_on', [])
+        if (not isinstance(dependencies, list) or
+                any(not isinstance(d, str) or not d for d in dependencies) or
+                len(set(dependencies)) != len(dependencies)):
+            raise HandoffError('dependencies must be a list of unique step IDs')
+        if any(d not in steps for d in dependencies):
+            raise HandoffError(f"unknown dependency for {step['id']}")
+        graph[step['id']] = dependencies
+    visiting, visited = set(), set()
+    def visit(node):
+        if node in visiting:
+            raise HandoffError('dependency cycle')
+        if node in visited:
+            return
+        visiting.add(node)
+        for dependency in graph[node]:
+            visit(dependency)
+        visiting.remove(node)
+        visited.add(node)
+    for node in graph:
+        visit(node)
+    for step in data['steps']:
+        if step['status'] == 'done' and any(steps[d]['status'] != 'done' for d in graph[step['id']]):
+            raise HandoffError(f"done step {step['id']} has an unfinished dependency")
+
+
+def unmet_dependencies(data, step):
+    statuses = {item['id']: item['status'] for item in data['steps']}
+    return [d for d in step.get('depends_on', []) if statuses[d] != 'done']
+
+
 def next_actions(data):
-    ready = [s for s in data['steps'] if s['status'] in {'active', 'todo'}]
+    ready = [s for s in data['steps'] if s['status'] in {'active', 'todo'} and not unmet_dependencies(data, s)]
     paused = [s for s in data['steps'] if s['status'] in {'waiting', 'blocked'}]
     return ready, paused
+
+
+def deferred_actions(data):
+    return [(s, unmet_dependencies(data, s)) for s in data['steps']
+            if s['status'] in {'active', 'todo'} and unmet_dependencies(data, s)]
 
 
 def update(root, file, step_id, status, note, evidence):
@@ -64,6 +105,7 @@ def update(root, file, step_id, status, note, evidence):
     for item in evidence:
         inside(root, item, must_exist=True)
     step.update(status=status, note=note, evidence=evidence)
+    validate_dependencies(data)
     with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=path.parent, delete=False) as out:
         temporary = out.name
         json.dump(data, out, indent=2, ensure_ascii=False)
@@ -98,10 +140,16 @@ def main(argv=None):
             else:
                 ready, paused = next_actions(data)
                 print(f"{data['subject']} / {data['chapter']} / owner: {data['owner']}")
-                print('Work to pick up (ordered, not dependency-checked):')
+                print('Ready work (declared dependencies only):')
                 for s in ready:
                     print(f"- [{s['status']}] {s['id']}: {s['action']}")
                 if not ready:
+                    print('- none')
+                print('Deferred by unfinished dependencies:')
+                deferred = deferred_actions(data)
+                for s, dependencies in deferred:
+                    print(f"- {s['id']}: {', '.join(dependencies)}")
+                if not deferred:
                     print('- none')
                 print('Waiting or blocked:')
                 for s in paused:
