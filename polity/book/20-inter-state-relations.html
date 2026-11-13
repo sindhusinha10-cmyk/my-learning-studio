@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inter-State Relations</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The frame</div><a href="#s19-0"><b>19.0</b>Which forum</a><div class="grp">Part 2 · The river</div><a href="#s19-1"><b>19.1</b>Water</a><div class="grp">Part 3 · The councils</div><a href="#s19-2"><b>19.2</b>Councils</a><div class="grp">Part 3 · The councils</div><a href="#s19-6"><b>19.3</b>GST Council</a><div class="grp">Part 4 · The rest of Part XI</div><a href="#s19-3"><b>19.4</b>Faith and delegation</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s19-4"><b>19.5</b>Madhya Pradesh</a><div class="grp">Part 5 · Madhya Pradesh and the present</div><a href="#s19-5"><b>19.6</b>The card</a><div class="grp">Part 5 · Current affairs</div><a href="#s19-7"><b>19.7</b>Current affairs</a><a href="#panel-20-inter-state-relations">panel-20-inter-state-relations</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 19</span></div><div class="chapopen" data-chapter="19">
+<span class="chapno">Chapter 19</span>
+<h1>Inter-State Relations,<br>and the Water That Leaves<br>the Constitution's Hands</h1>
+<p class="dek">Part XI ends with the administrative relations, and the chapters before this one took the
+ledgers between the Union and a State.</p>
+
+<p class="dek">These chapters take the relations that run sideways: a dispute
+between
+two States, which begins in the Supreme Court under Article 131;</p>
+
+<p class="dek">A river, which the Constitution removes
+from every court and hands to a tribunal under Article 262; a council that can inquire and advise and
+nothing more under Article 263; and a group of five zonal bodies that are statutes and not articles.</p>
+
+<p class="dek">The
+subject looks small and it is the one place in the Constitution where a chapter of the Union is
+deliberately taken away from the judiciary.</p>
+<div class="settles"><b>What this chapter settles.</b> Which forum hears which quarrel, and the three
+articles that divide them; the 1956 Act, its seven tribunals and the award that waited six years for a
+Gazette; the Cauvery numbers before and after 2018; the Inter State Council of 28 May 1990 and the
+eleven plenaries it has held; the Goods and Services Tax Council of Article 279A, with its one third and
+three fourths and the judgment of 19 May 2022; the five statutory Zonal Councils and the North Eastern
+Council that is not one of them; full faith and credit under Article 261 and the delegation articles beside it; and the
+State's own record, which is a tribunal, two settled boundaries and a Council seat.</div>
+
+<section class="chain" data-causal="6">
+<h3>How this chapter's rule came to exist, in six lines</h3>
+<div class="tablewrap"><table class="tbl chain">
+<caption>The causal spine of this chapter</caption>
+<thead><tr><th>The field</th><th>What it records here</th></tr></thead>
+<tbody>
+<tr><td><b>Demand</b></td><td>Disputes between states over water and boundaries, and the need for a forum that is neither a court nor a ministry.</td></tr>
+<tr><td><b>Actor</b></td><td>The states, the Union, and the tribunals and councils created under Part XI.</td></tr>
+<tr><td><b>Forum</b></td><td>The Inter-State Council, the river water tribunals, the Supreme Court's original jurisdiction, and since 2017 the GST Council.</td></tr>
+<tr><td><b>Instrument</b></td><td>Articles 262 for water disputes, 263 for the Inter-State Council, 131 for original jurisdiction, and the Inter-State River Water Disputes Act 1956 made under Article 262.</td></tr>
+<tr><td><b>Outcome</b></td><td>A tribunal mechanism for water, a council that advises, and a court that decides, with the GST Council as the newest and most consequential of the forums.</td></tr>
+<tr><td><b>Gap</b></td><td>Article 262 allows Parliament to exclude the courts from a water dispute and Parliament has done so, which leaves a tribunal's award with no enforcement behind it. A dispute can therefore be litigated for decades after it has been decided, and the rivers of this chapter are still disputed for that reason.</td></tr>
+</tbody></table></div>
+</section>
+
+
+</div>
+
+<h2 id="s19-0" data-station="s19-0" data-num="19.0" data-nav="Which forum" data-group="Part 1 · The frame"><span class="n">19.0</span>Which forum hears which quarrel</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p>A legal dispute between two States begins in the <b>Supreme
+Court</b> under <b>Article 131</b>, which is exclusive and original.</p>
+
+<p>A dispute about the water of an inter
+State river goes to a <b>tribunal</b> under <b>Article 262</b>, and Parliament has barred every court,
+the Supreme Court included, from hearing it.</p>
+
+<p>And a subject of common interest that needs coordination
+goes to a <b>council</b> under <b>Article 263</b>, which inquires and advises and decides nothing. Three
+articles, three forums, and the commonest error in the chapter is to let one answer all three.</p>
+
+<p><b>Where the articles sit.</b></p>
+
+<p>Part XI divides the Union and State relationship into the legislative
+relations in <b>Articles 245 to 255</b> and the administrative relations in <b>Articles 256 to 263</b>,
+while the financial relations sit in <b>Part XII</b>.</p>
+
+<p>So a question about a <b>river</b> belongs to the
+administrative relations, a question about a <b>tax</b> belongs to Part XII, and a question about a
+<b>law</b> belongs to the legislative relations at the top of Part XI.</p>
+
+<p>A reader who knows which part an
+article lives in already half knows which forum hears the dispute.</p>
+
+<p><b>Article 131, quoted in one line.</b></p>
+
+<p>The Supreme Court has exclusive original jurisdiction over a
+dispute between the Government of India and one or more States, or between two or more States, where the
+dispute involves a <b>question of law or fact</b> on which the existence</p>
+
+<p>Or extent of a <b>legal
+right</b> depends. The words that do the work are <b>legal right</b>: a political quarrel between two
+Chief Ministers is not a suit, and a private citizen cannot bring one.</p>
+
+<p class="hi">अंतर्राज्यीय जल विवाद अनुच्छेद 262 के अंतर्गत न्यायाधिकरण को जाता है, और अनुच्छेद 262(2) के कारण न्यायालय उस पर अपनी अधिकारिता नहीं चला सकता।</p>
+
+<p><b>The distinction.</b></p>
+
+<p>Not "an inter State dispute goes to the Supreme Court".</p>
+
+<p>A water dispute does not,
+because Article 262(2) lets Parliament exclude the Court, and the Inter State River Water Disputes Act,
+1956 has done exactly that. A dispute about a <b>boundary</b> is a legal dispute and does go to the Court.</p>
+
+<p>A <b>river</b> does not, and the difference is the first thing this chapter teaches.</p>
+
+<div class="tablewrap"><table class="tbl">
+<caption>Three articles, three forums</caption>
+<thead><tr><th>Dispute</th><th>Article</th><th>Forum, and what it can do</th></tr></thead>
+<tbody>
+<tr><td>A legal dispute between two States</td><td>Article 131</td><td>The Supreme Court, in its exclusive and original jurisdiction</td></tr>
+<tr><td>A dispute about the water of an inter State river</td><td>Article 262</td><td>A tribunal, and Parliament has barred every court, the Supreme Court included, from hearing it</td></tr>
+<tr><td>A subject of common interest that needs coordination</td><td>Article 263</td><td>A council, which inquires and advises and decides nothing</td></tr>
+</tbody></table></div>
+
+
+<h2 id="s19-1" data-station="s19-1" data-num="19.1" data-nav="Water" data-group="Part 2 · The river"><span class="n">19.1</span>The river: seven tribunals, one bar on the courts, and six years in a Gazette</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p><b>Article 262</b> allows Parliament to provide for the
+adjudication of a dispute about the use, distribution or control of the waters of an inter State river,
+and to bar the Supreme Court and every other court from exercising jurisdiction over it.</p>
+
+<p>Parliament did
+both in the <b>Inter State River Water Disputes Act, 1956</b>. Seven tribunals have been constituted under
+it, the Cauvery award took <b>six years</b> to reach a Gazette, and the Supreme Court rewrote two of its
+shares in <b>2018</b>.</p>
+
+<figure class="fig" data-slug="ch19-water"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 506" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A timeline of the inter state river water disputes: the Act of 1956, the three tribunals of 1969, the Cauvery tribunal of 2 June 1990, its final award of 5 February 2007, the notification of that award on 19 February 2013, and the modification of the shares by the Supreme Court on 16 February 2018."><desc>blocks F-037 F-039 F-040 F-041 C-005. Timeline of the water disputes tribunals and the Cauvery award.</desc><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="506" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Six dates, and the six years the award waited for a Gazette</text><line x1="172.0" y1="68.0" x2="172.0" y2="365.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-1)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1956</text>
+<circle cx="172" cy="86" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Act: a tribunal within one year of a State request</text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1969</text>
+<circle cx="172" cy="144" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Krishna, Godavari and Narmada tribunals in one year</text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1990</text>
+<circle cx="172" cy="202" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Cauvery tribunal, 2 June</text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">2007</text>
+<circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The final award of 5 February</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">2013</text>
+<circle cx="172" cy="318" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Notified on 19 February, six years later</text>
+<text x="58.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">2018</text>
+<circle cx="172" cy="376" r="7" fill="#5a544b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Court rewrites the shares on 16 February</text>
+<rect x="28" y="400" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="400" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The gap between the award and its notification is the point of the plate: a tribunal decides, and</text>
+<text x="46.0" y="458.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the award does nothing until it is published.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Six dates in the water line</b>. The water dispute line from the Act of 1956 to the award of 2018, with the six year gap between the award and its notification.</figcaption></figure>
+
+<p><b>The article, quoted.</b></p>
+
+<p>Clause (1): "Parliament may by law provide for the adjudication of any
+dispute or complaint with respect to the use, distribution or control of the waters of, or in, any
+inter-State river or river valley."</p>
+
+<p>Clause (2): "Notwithstanding anything in this Constitution, Parliament
+may by law provide that neither the Supreme Court nor any other court shall exercise jurisdiction in
+respect of any such dispute or complaint."</p>
+
+<p>The words <b>notwithstanding anything in this
+Constitution</b> are the reason Article 262 beats Article 131, and the reason the chapter can say that a
+river leaves the Constitution's hands.</p>
+
+<p><b>What the 1956 Act does.</b></p>
+
+<p>It requires the Union government to constitute a tribunal within
+<b>one year</b> of a State's request where the dispute cannot be settled by negotiation, and it gives the
+tribunal's award, once published, the same force as an order of the <b>Supreme Court</b>.</p>
+
+<p>Section
+<b>6A</b>, inserted in <b>2002</b>, then required the Union to frame a scheme to give effect to a
+tribunal's decision, and the <b>Cauvery Water Management Authority</b></p>
+
+<p>And the <b>Cauvery Water Regulation
+Committee</b> were created under that section by the scheme of <b>1 June 2018</b>. The sequence is worth
+learning as a sequence: the Act decides, the section gives the decision a machinery, and the scheme
+creates the body.</p>
+
+<p><b>The seven tribunals, and the years.</b></p>
+
+<p>The <b>Krishna</b>, the <b>Godavari</b> and the
+<b>Narmada</b> tribunals were all constituted in <b>1969</b>;</p>
+
+<p>The <b>Ravi Beas</b> tribunal in
+<b>1986</b>; the <b>Cauvery</b> tribunal on <b>2 June 1990</b>; the <b>Vansadhara</b> tribunal in
+<b>2010</b>; and the <b>Mahanadi</b> tribunal in <b>2018</b>, on the request of Odisha against
+Chhattisgarh, which is the most recent of the seven.</p>
+
+<p>A list that omits the three of 1969 or the Mahanadi
+of 2018 is a list that has stopped at the cases it happened to read.</p>
+
+<figure class="fig" data-slug="ch19-shares"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="A bar chart of the Cauvery shares: the dependable yield of the basin in a normal year is 740 thousand million cubic feet, allocated in the award of 5 February 2007 as 419 to Tamil Nadu, 270 to Karnataka, 30 to Kerala and 7 to Puducherry, with 14 left for the environment, and modified by the Supreme Court on 16 February 2018 to 404.25 for Tamil Nadu and 284.75 for Karnataka, with Kerala and Puducherry unchanged."><desc>blocks F-040 F-041 J-006. The Cauvery allocation of 2007 and the modification of 2018.</desc><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="540" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">One award, four shares, and the figure the Court changed</text><line x1="320.0" y1="74.0" x2="320.0" y2="374.0" stroke="#6f675c" stroke-width="1.4"/>
+<line x1="320.0" y1="374.0" x2="886.0" y2="374.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Tamil Nadu, 2007</text>
+<rect x="322.0" y="96.0" width="540.0" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
+<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">419</text>
+<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Tamil Nadu, 2018</text>
+<rect x="322.0" y="142.0" width="520.7" height="24.0" rx="4" fill="#5a544b" stroke="#5a544b" stroke-width="0"/>
+<text x="852.7" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">404</text>
+<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Karnataka, 2007</text>
+<rect x="322.0" y="188.0" width="348.0" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
+<text x="680.0" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">270</text>
+<text x="306.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Karnataka, 2018</text>
+<rect x="322.0" y="234.0" width="367.3" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
+<text x="699.3" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">285</text>
+<text x="306.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Kerala</text>
+<rect x="322.0" y="280.0" width="38.7" height="24.0" rx="4" fill="#8b7434" stroke="#8b7434" stroke-width="0"/>
+<text x="370.7" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">30</text>
+<text x="306.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Puducherry</text>
+<rect x="322.0" y="326.0" width="9.0" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
+<text x="341.0" y="343.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">7</text>
+<text x="886.0" y="396.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">thousand million cubic feet, 2007 award, with the 2018 figure beside it</text>
+<text x="44.0" y="414.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The dependable yield is 740, and the four shares add to 726 with 14 left for the environment and inevitable<tspan x="44.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">losses</tspan></text>
+<rect x="28" y="434" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="434" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="454.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="474.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Print the 2007 figure and the 2018 figure together. A page that gives only one of them is a page</text>
+<text x="46.0" y="492.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">that has not read the second case.</text></svg><figcaption><span class="fignum">Fig 2</span><b>The shares, before and after the Court</b>. The Cauvery shares of 2007 and the modified shares of 2018, with the yield and the environmental reserve.</figcaption></figure>
+
+<p><b>The Cauvery numbers, before and after the Court.</b></p>
+
+<p>The tribunal gave its final award on <b>5
+February 2007</b>, taking the dependable yield of the basin in a normal year as <b>740</b> thousand
+million cubic feet and allocating <b>419</b> to Tamil Nadu, <b>270</b> to Karnataka, <b>30</b> to Kerala</p>
+
+<p>And <b>7</b> to Puducherry, with <b>14</b> left for the environment and inevitable losses.</p>
+
+<p>The award was
+notified in the Gazette only on <b>19 February 2013</b>, six years later, and on <b>16 February 2018</b>
+the Supreme Court partly allowed Karnataka's appeal, holding that the tribunal had not given adequate
+weight to Bengaluru's drinking water need</p>
+
+<p>And to the groundwater available to Tamil Nadu, and modified
+the shares to <b>404.25</b> for Tamil Nadu and <b>284.75</b> for Karnataka, leaving Kerala and Puducherry
+unchanged and directing Karnataka to ensure <b>177.25</b> reached Tamil Nadu.</p>
+
+<p><b>And the bar on the courts, in practice.</b></p>
+
+<p>Because of Article 262(2) the 1956 Act bars the
+jurisdiction of the Supreme Court and of all other courts in a water dispute, so the only judicial remedy
+against an award is the narrow one of a challenge to the <b>award itself</b></p>
+
+<p>And not a fresh suit. That is
+why the Cauvery litigation reached the Court on the award and the scheme and never on the water, which is
+the sentence that makes the article memorable.</p>
+
+<p><b>Trap pair.</b></p>
+
+<p>Not "the tribunal decides and the States obey".</p>
+
+<p>A tribunal decides, the award is
+published, a scheme is framed under section 6A to give it effect, and the Court can still be asked
+whether the award or the scheme is lawful. Three doors, and the Act closes only one of them.</p>
+
+<h2 id="s19-2" data-station="s19-2" data-num="19.2" data-nav="Councils" data-group="Part 3 · The councils"><span class="n">19.2</span>The councils: one by article, five by statute, and one that is neither</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p><b>Article 263</b> lets the President by order establish an
+<b>Inter State Council</b>, which inquires into and advises upon disputes, investigates subjects of common
+interest and recommends coordination.</p>
+
+<p>It was established by Presidential order on <b>28 May 1990</b> on the
+<b>Sarkaria Commission</b>'s recommendation, and it has held <b>eleven</b> plenary meetings, the eleventh
+on <b>16 July 2016</b>.</p>
+
+<figure class="fig" data-slug="ch19-councils"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 676" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of the coordination bodies: on one side the Inter State Council under Article 263, established by Presidential order on 28 May 1990, chaired by the Prime Minister with all Chief Ministers and six Union Ministers, which has held eleven plenary meetings, the eleventh on 16 July 2016, with a standing committee set up in 1996. On the other side the five Zonal Councils created by sections 15 to 22 of the States Reorganisation Act 1956, each chaired by a Union Minister, and the North Eastern Council which is a 1971 statute and not one of the five."><desc>blocks F-043 F-044 F-045 F-046 F-048 F-050 C-004. The Inter State Council and the Zonal Councils side by side.</desc><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="676" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">One body by article, five by statute, and one that is neither</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Two institutions,<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">and the statute</tspan><tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">behind each</tspan></text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="88.0" width="288.0" height="234.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 263, a Council by<tspan x="324.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">order</tspan></text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Inter State Council, by<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Presidential order of 28 May 1990</tspan></text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="184" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">chaired by the Prime Minister, all<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Chief Ministers and 6 Union Ministers</tspan></text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="236.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="236" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="240.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">eleven plenaries since 1990, the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">eleventh on 16 July 2016</tspan></text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="288.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="288" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="292.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a standing committee of 1996 that<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">meets instead</tspan></text>
+<line x1="284.0" y1="352.0" x2="310.0" y2="352.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="310.0" y="330.0" width="288.0" height="234.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="354.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Statute, five Councils by Act</text>
+<line x1="600.0" y1="354.0" x2="632.0" y2="374.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="374.0" r="3" fill="#96603f"/>
+<text x="648.0" y="378.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Zonal Councils, sections 15 to 22<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">of the States Reorganisation Act 1956</tspan></text>
+<line x1="600.0" y1="354.0" x2="632.0" y2="426.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="426.0" r="3" fill="#96603f"/>
+<text x="648.0" y="430.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Northern, Central, Eastern, Western<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and Southern</tspan></text>
+<line x1="600.0" y1="354.0" x2="632.0" y2="478.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="478.0" r="3" fill="#96603f"/>
+<text x="648.0" y="482.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">chaired by a Union Minister, the Home<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Minister nominated for all five</tspan></text>
+<line x1="600.0" y1="354.0" x2="632.0" y2="530.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-3)"/>
+<circle cx="636" cy="530.0" r="3" fill="#96603f"/>
+<text x="648.0" y="534.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the North Eastern Council, a 1971<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act, is not one of the five</tspan></text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="566.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="570" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="570" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="590.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="610.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A question that calls a Zonal Council a constitutional body is a trap: five are statutory, one is by</text>
+<text x="46.0" y="628.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">article, and the North Eastern Council belongs to neither group.</text></svg><figcaption><span class="fignum">Fig 3</span><b>One by article, five by statute</b>. The Article 263 Council against the five statutory Zonal Councils, with the North Eastern Council placed outside both.</figcaption></figure>
+
+<p><b>The article, quoted.</b></p>
+
+<p>"If at any time it appears to the President that the public interests would
+be served by the establishment of a Council charged with the duty of inquiring into and advising upon
+disputes which may have arisen between States, investigating</p>
+
+<p>And discussing subjects in which some or all
+of the States, or the Union and one or more of the States, have a common interest, or making
+recommendations upon any such subject, it shall be lawful</p>
+
+<p>For the President by order to establish such a
+Council." The verbs are <b>inquire</b>, <b>advise</b>, <b>investigate</b>, <b>discuss</b> and
+<b>recommend</b>, and none of them is <b>decide</b>.</p>
+
+<p><b>The composition, and the reason it rarely meets.</b></p>
+
+<p>The Council is chaired by the <b>Prime
+Minister</b> and consists of the Chief Ministers of all States, the Chief Ministers of Union territories
+with legislatures, the Administrators of the others, the Governors of States under President's rule</p>
+
+<p>And
+<b>six</b> Union Cabinet Ministers nominated by the Prime Minister.</p>
+
+<p>Because the article says <b>by
+order</b>, the Council can be reconstituted or left dormant by executive action alone, which is one reason
+it has met so rarely:</p>
+
+<p>The eleventh plenary on <b>16 July 2016</b> came after a gap of <b>ten</b> years
+from the tenth in December <b>2006</b>, although its own procedure contemplates three sittings a year, and
+no plenary has been held since 2016.</p>
+
+<p>In <b>November 2024</b> it was reconstituted with <b>ten</b> Union
+Ministers as permanent invitees, and the reconstitution did not by itself convene a plenary.</p>
+
+<p><b>The machinery underneath it.</b></p>
+
+<p>A <b>standing committee</b> was set up in <b>1996</b> for
+continuous consultation, chaired by the Union Home Minister with five Union Cabinet Ministers and nine
+Chief Ministers as members, and it is the body that actually meets when the plenary does not.</p>
+
+<p>The
+Council's <b>Secretariat</b> was set up in <b>1991</b> under a Secretary to the Government of India, and
+since <b>1 April 2011</b> it has also served as the secretariat of the <b>Zonal Councils</b>, which is why
+one office answers questions about both institutions.</p>
+
+<p><b>The five that are statutes, and the one that is neither.</b></p>
+
+<p><b>Five Zonal Councils</b> were
+created by sections <b>15 to 22</b> of the <b>States Reorganisation Act, 1956</b>, for the Northern,
+Central, Eastern, Western and Southern zones, so they are <b>statutory</b> bodies and a question that
+calls them constitutional bodies is wrong.</p>
+
+<p>Each is chaired by a Union Minister nominated by the
+President, and the <b>Home Minister</b> has been nominated for all five;</p>
+
+<p>The Chief Minister of each member
+State acts as vice chairman by rotation for <b>one year</b>, and the Chief Secretaries and the NITI Aayog
+nominee sit as advisers.</p>
+
+<p>And the <b>North Eastern Council</b> is <b>not one of the five</b>:</p>
+
+<p>It was created
+by the <b>North Eastern Council Act, 1971</b> as a regional planning body for the north eastern States and
+is chaired by the Union Home Minister, so the two are so often confused.</p>
+
+<p><b>Trap pair.</b></p>
+
+<p>Not "the Inter State Council settles inter State disputes".</p>
+
+<p>Article 263 gives it the
+power to inquire and advise; a legal dispute goes to the Supreme Court under Article 131 and a water
+dispute to a tribunal under Article 262.</p>
+
+<p>A page that merges 131, 262 and 263 has one body doing three jobs
+that belong to three forums.</p>
+
+<h2 id="s19-6" data-station="s19-6" data-num="19.3" data-nav="GST Council" data-group="Part 3 · The councils"><span class="n">19.3</span>The Goods and Services Tax Council: the one body both levels act on, and neither is bound by</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p><b>Article 279A</b>, inserted by the <b>One Hundred and First
+Amendment, 2016</b>, creates a <b>Goods and Services Tax Council</b> and makes the <b>Union Finance
+Minister</b> its chair.</p>
+
+<p>It is the one body written into the Constitution on which the Union and every
+State sit together, whose decisions both levels of government then carry out through their own
+legislatures, and <b>neither level is bound by them in law</b>:</p>
+
+<p>The Council recommends, the legislatures
+enact, and the discipline between the two is political.</p>
+
+<p><b>The composition.</b></p>
+
+<p>The chair is the <b>Union Finance Minister</b>.</p>
+
+<p>The members are the <b>Union
+Minister of State in charge of revenue or finance</b>, and <b>one Minister nominated by each State
+Government</b>, who must be a Minister in charge of finance or taxation or any other Minister nominated by
+that State.</p>
+
+<p>The Council chooses its own procedure, and the article requires it to be guided by the need
+for a harmonised national market for goods and services.</p>
+
+<p><b>The vote, and the reason the wording matters.</b></p>
+
+<p>A decision needs a majority of <b>not less than
+three fourths of the weighted votes of the members present and voting</b>, and the weights are fixed in
+the article:</p>
+
+<p>The vote of the <b>Union has a weightage of one third of the total votes cast</b> at that
+meeting, and the votes of <b>all the State Governments together two thirds</b>.</p>
+
+<p>The Union therefore
+cannot carry a decision alone and the States together cannot carry one either, which is what makes the
+three fourths threshold a federal device rather than a majority rule.</p>
+
+<p>Every figure in this paragraph,
+including the quorum of <b>one half</b> of the total number of members, is <b>to verify</b> against the
+text of Article 279A as amended, .</p>
+
+<p>A section written after the audit may
+not stand on a remembered number.</p>
+
+<p><b>What the Supreme Court held, and on what date.</b></p>
+
+<p>In <b>Union of India v. Mohit Minerals</b>,
+decided on <b>19 May 2022</b>, the Court held that the recommendations of the Council are <b>not
+binding</b> on the Union or on the States, because the power in Article 279A is a power to recommend</p>
+
+<p>And
+not a power to legislate; the recommendations have persuasive value and a helpful force, and they are the
+product of a constitutional body on which both levels sit, but a legislature that departs from them does
+not act unconstitutionally for that reason alone.</p>
+
+<p><b>Why the Council belongs in this chapter.</b></p>
+
+<p>Every other body described here either decides
+(Article
+131), excludes the courts (Article 262) or advises and decides nothing (Article 263).</p>
+
+<p>The GST Council is
+none of the three:</p>
+
+<p>It is the one place in the Constitution where the two levels of government are put in
+one room with a vote written down,</p>
+
+<p>And the point to carry into an answer is the pair of facts together,
+<b>that both levels act on the recommendation and that neither is bound by it in law</b>.</p>
+
+<p>A page that
+says the Council's decisions bind the States has read the amendment and not the judgment, and a page that
+says it merely advises has read the judgment and not the article.</p>
+
+<div class="tablewrap"><table class="tbl">
+<caption>The Goods and Services Tax Council</caption>
+<thead><tr><th>Item</th><th>What Article 279A provides</th></tr></thead>
+<tbody>
+<tr><td>Where it comes from</td><td>Inserted by the One Hundred and First Amendment, 2016</td></tr>
+<tr><td>The chair</td><td>The Union Finance Minister</td></tr>
+<tr><td>The members</td><td>The Union Minister of State in charge of revenue or finance, and one Minister nominated by each State Government, who must be a Minister in charge of finance</td></tr>
+<tr><td>What it does</td><td>It recommends; the legislatures enact, and neither level is bound by the recommendation in law</td></tr>
+<tr><td>What holds the two levels together</td><td>Political discipline, not legal obligation</td></tr>
+</tbody></table></div>
+
+
+<h2 id="s19-3" data-station="s19-3" data-num="19.4" data-nav="Faith and delegation" data-group="Part 4 · The rest of Part XI"><span class="n">19.4</span>Full faith and credit, and the three articles that sit beside it</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p><b>Article 261</b> requires full faith and credit throughout
+India for the public acts, records and judicial proceedings of the Union and the States, and leaves the
+manner of proof and the effect to a <b>law of Parliament</b>.</p>
+
+<p><b>Article 258</b> lets the Union confer
+functions on a State with its consent, <b>Article 258A</b> lets a State entrust functions to the Union,
+and <b>Article 259</b>, which dealt with the armed forces in the States, was <b>repealed</b>.</p>
+
+<p><b>The article, quoted.</b></p>
+
+<p>"Full faith and credit shall be given throughout the territory of India to
+public acts, records and judicial proceedings of the Union and of every State."</p>
+
+<p>The second paragraph adds
+that Parliament may provide for the manner of proof and for the effect of those acts, records and
+proceedings, so the article states a <b>principle</b> and a statute supplies the <b>machinery</b>.</p>
+
+<p>It is
+the inter State version of the clause that the American Constitution puts in its fourth article, and it
+does the same work: a judgment of one State is not a foreign judgment in another.</p>
+
+<p><b>The delegation pair, and the article that went.</b></p>
+
+<p><b>Article 258</b> allows the Union, with the
+consent of a State, to confer powers on the State's government, and clause (2) allows a State to confer
+powers on the Union with the Union's consent.</p>
+
+<p><b>Article 258A</b>, inserted by the Constitution
+(<b>Seventh Amendment</b>) Act, <b>1956</b>, puts the second direction on a clear footing.</p>
+
+<p><b>Article
+259</b>, which allowed the Union to use its armed forces in a State for the maintenance of public order
+on the State's request, was <b>repealed by the same amendment</b>, and the repeal is the examinable fact:</p>
+
+<p>A question that quotes Article 259 as a live provision is quoting a deleted article.</p>
+
+<p><b>And the article that is about abroad.</b></p>
+
+<p><b>Article 260</b> allows the Union to enter into an
+agreement with the government of any territory <b>outside India</b> for the exercise of functions by the
+Government of India in that territory.</p>
+
+<p>It sits between full faith and water disputes in the text</p>
+
+<p>And it has
+nothing to do with the States, which is exactly why a reader who knows the order of the articles cannot be
+misled by a question that quotes it in a federalism answer.</p>
+
+<div class="tablewrap"><table class="tbl">
+<caption>Faith and credit, and the delegation pair</caption>
+<thead><tr><th>Article</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Article 261</td><td>Requires full faith and credit throughout India for the public acts, records and judicial proceedings of the Union and the States, and leaves the manner of proof and the effect to a law of Parliament</td></tr>
+<tr><td>Article 258</td><td>Lets the Union confer functions on a State, with the State's consent</td></tr>
+<tr><td>Article 258A</td><td>Lets a State entrust functions to the Union</td></tr>
+<tr><td>Article 259</td><td>Dealt with the armed forces in the States, and was repealed</td></tr>
+</tbody></table></div>
+
+
+<h2 id="s19-4" data-station="s19-4" data-num="19.5" data-nav="Madhya Pradesh" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">19.5</span>Madhya Pradesh: a river, two boundaries and a Council seat</h2>
+
+<p><b>MP 1 · The tribunal the State went to.</b> The <b>Narmada Water Disputes Tribunal</b> was
+constituted in <b>1969</b> with <b>Madhya Pradesh</b>, <b>Gujarat</b>, <b>Maharashtra</b> and
+<b>Rajasthan</b> as parties, and it gave its award in <b>December 1979</b>, which fixed the share of each
+State</p>
+
+<p>And cleared the way for the <b>Sardar Sarovar</b> works. It is the State's clearest working example
+of Article 262, and the award's own figures belong to the award and are not reprinted here.</p>
+
+<figure class="fig" data-slug="ch19-mp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 478" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="The Madhya Pradesh station drawn in three layers: the Narmada tribunal of 1969, with Madhya Pradesh, Gujarat, Maharashtra and Rajasthan as parties and an award in December 1979; the two boundary settlements by the Acts of 1956 and 2000, neither of them a live dispute; and the twenty fifth Central Zonal Council at Varanasi on 24 June 2025."><desc>blocks M-003 F-019 C-006. The Narmada tribunal, the two boundary Acts and the Zonal Council.</desc><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="478" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three questions, three forums, and one State in the middle</text><rect x="44.0" y="88.0" width="300.0" height="80.5" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">the river<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Narmada tribunal of 1969,</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">four States as parties, an award</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">in December 1979</tspan></text>
+<rect x="44.0" y="192.5" width="362.0" height="65.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="58.0" y="212.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">the boundary<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">settled by the Acts of 1956 and 2000,</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and neither is a live dispute</tspan></text>
+<line x1="194.0" y1="172.5" x2="194.0" y2="192.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="44.0" y="281.5" width="424.0" height="65.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="58.0" y="301.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">the Council<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the twenty fifth Central Zonal Council,</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Varanasi, 24 June 2025</tspan></text>
+<line x1="225.0" y1="261.5" x2="225.0" y2="281.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-4)"/>
+<rect x="28" y="372" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="372" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="392.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="412.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The State has a tribunal, two settled boundaries and a Council seat. It does not have a boundary</text>
+<text x="46.0" y="430.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">litigation, and the page says so.</text></svg><figcaption><span class="fignum">Fig 4</span><b>The State, in three forums</b>. Madhya Pradesh in three institutions: the Narmada tribunal, the boundary settlements of 1956 and 2000, and the Central Zonal Council.</figcaption></figure>
+
+<p><b>MP 2 · The two boundaries, and the litigation that does not exist.</b></p>
+
+<p>The State's boundary with
+<b>Maharashtra</b> was settled by the <b>States Reorganisation Act 1956</b> and its boundary with
+<b>Chhattisgarh</b> by the <b>Madhya Pradesh Reorganisation Act 2000</b>, and neither is a live dispute.</p>
+
+<p>The State's entry therefore records what happened and does not claim a boundary litigation it does not
+have, which is the discipline the instruction to name the river and the tribunal was asking for.</p>
+
+<p><b>MP 3 · The Council seat, and the meeting it attended.</b></p>
+
+<p>The twenty fifth meeting of the
+<b>Central Zonal Council</b> was held at <b>Varanasi</b> on <b>24 June 2025</b> with <b>Madhya Pradesh</b>,
+<b>Chhattisgarh</b>, <b>Uttar Pradesh</b> and <b>Uttarakhand</b> attending, which makes it the most recent
+Zonal Council sitting that concerns the State.</p>
+
+<p>It is the one coordination body in this chapter whose
+meetings the State can point to.</p>
+
+<p><b>The date, the venue and the ordinal are to verify</b> against the
+Inter State Council Secretariat's own record, , because a Zonal Council
+notice is an administrative document and not a statute,</p>
+
+<p>And no meeting prints that has not been seen
+recorded.</p>
+
+<p><b>The mains ingredient.</b></p>
+
+<p>A State paragraph on inter State relations earns its marks with three
+named things: a tribunal the State was party to, a settlement that closed a boundary, and a Council
+meeting it attended.</p>
+
+<p>Madhya Pradesh has all three, and none of them requires an invented figure.</p>
+
+<h2 id="s19-5" data-station="s19-5" data-num="19.6" data-nav="The card" data-group="Part 5 · Madhya Pradesh and the present"><span class="n">19.6</span>The card, and what this chapter admits</h2>
+
+<div class="box card" data-card="s19-5"><span class="tag">The card · Inter State relations</span>
+<p><b>Which forum.</b> Article 131 for a legal dispute between States, Article 262 and a tribunal for a
+river, Article 263 and a council for coordination. The first is exclusive, the second excludes the
+courts, the third decides nothing.</p>
+<p><b>The water line.</b> The Act of 1956, the tribunal within one year, section 6A in 2002, seven
+tribunals from 1969 to 2018, and the Cauvery award of 5 February 2007 notified on 19 February 2013 and
+modified on 16 February 2018 to 404.25 and 284.75.</p>
+<p><b>The councils.</b> The Inter State Council by order of 28 May 1990, eleven plenaries, the eleventh
+on 16 July 2016; five Zonal Councils by sections 15 to 22 of the 1956 Act; the North Eastern Council of
+1971 outside both groups.</p>
+<p><b>The tax Council.</b></p>
+
+<p>Article 279A from the 101st Amendment of 2016, the Union Finance Minister
+in the chair, the Union at one third of the votes cast, three fourths for a decision, and Mohit Minerals
+of 19 May 2022 that the recommendations do not bind a legislature.</p>
+<p><b>The rest of Part XI.</b> Article 261 full faith and credit, Articles 258 and 258A the delegation
+pair, Article 259 repealed in 1956, and Article 260 about territory outside India.</p>
+<p><b>Madhya Pradesh.</b> The Narmada tribunal of 1969 and its award of December 1979, two boundaries
+settled by the Acts of 1956 and 2000, and the Central Zonal Council at Varanasi on 24 June 2025.</p>
+<p class="hi">संक्षेप में: जल विवाद अनुच्छेद 262 के अंतर्गत न्यायाधिकरण में जाता है और न्यायालय उस पर सुनवाई नहीं कर सकता, जबकि राज्यों के बीच का कानूनी विवाद अनुच्छेद 131 के अंतर्गत सर्वोच्च न्यायालय में जाता है।</p>
+</div>
+
+<p><b>What this chapter admits.</b></p>
+
+<p>Every article quoted is the text as it stands, and every amendment is
+named with its year.</p>
+
+<p>The Cauvery numbers are given in both the 2007 and the 2018 form, because a page that
+gives one without the other has read one judgment.</p>
+
+<p>Two things are printed as blanks:</p>
+
+<p>The exact current
+count of entries in each of the three lists, which belongs to the Seventh Schedule as amended, and the
+Madhya Pradesh share of the divisible pool under the 16th Commission, which belongs to that report's own
+table.</p>
+
+<p>Both are to verify against the record. And the Inter State Council's last plenary is
+given as 16 July 2016 with the reconstitution of November 2024 noted beside it, because a reconstitution
+is not a meeting.</p>
+
+<h2 id="s19-7" data-station="s19-7" data-num="19.7" data-nav="Current affairs" data-group="Part 5 · Current affairs"><span class="n">19.7</span>Current affairs: the dated fact</h2>
+
+<article class="ca" data-id="CA-0023" data-date="2024-11" data-kind="institution"
+ data-instrument="the reconstitution of the Goods and Services Tax Council in November 2024 with ten Union Ministers as permanent invitees" data-subject-home="s19-6"
+ data-secondary-homes="s19-0" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-III economy"
+ data-status="in force" data-commenced="the reconstitution of the Goods and Services Tax Council in "
+ data-as-of="2026-11-01" data-review-by="2027-08-28"
+ data-source="The reconstitution of November 2024 carried in this chapter, read against Article 279A as amended"
+ data-why-it-changes="It shows the Council being arranged rather than convened, which is the fiscal claim of the chapter stated as a date."
+ data-later-status="unchanged">
+<p><b>The Council was reconstituted in November 2024.</b></p>
+
+<p>Ten Union Ministers were made permanent invitees of the Goods and Services Tax Council, and the reconstitution did not by itself convene a plenary.</p>
+
+<p>The quarrel this chapter describes, about who sets the agenda of a body the Constitution calls a Council, is therefore a quarrel about a committee composition as much as about Article 279A.</p>
+<p><b>Why it belongs here.</b> A federal body whose members are ministers of both levels of government is the one place where the fiscal and the political questions meet, and the date is the evidence that the meeting is arranged rather than automatic.</p>
+<p class="small"><b>Source.</b> The reconstitution of November 2024 carried in this chapter, read against Article 279A as amended.</p>
+</article>
+
+
+
+
+
+<p><b>The one inter state water matter that became a construction site in this period is the
+Ken to Betwa link, and its constitutional point is that it never went to a tribunal at all.</b></p>
+
+<p>The <b>Ken</b> and the <b>Betwa</b> are both tributaries of the Yamuna, and therefore of the Ganga.
+The project transfers water from the Ken, treated as surplus, into the Betwa basin through the
+<b>Daudhan dam</b> in Chhatarpur district of Madhya Pradesh and a link canal of about <b>221 kilometres</b>,
+of which about twenty one kilometres lie in Uttar Pradesh. The cost on approval was about
+<b>44,605 crore rupees</b>, about ninety per cent of it borne by the Union, and the target for completion
+is <b>2030</b>.</p>
+
+<p><b>How it was done is the constitutional fact worth carrying.</b> It rests on a <b>tripartite
+memorandum of agreement</b> of <b>22 March 2021</b> between the Union, Madhya Pradesh and Uttar Pradesh,
+and on the Union Cabinet's approval in December 2021. It is therefore an example of Article <b>263</b> in
+practice, an inter state body's function discharged by agreement, and <b>not</b> an award under the Inter
+State River Water Disputes Act, 1956. The distinction matters because Article <b>262</b> excludes the
+Supreme Court's jurisdiction over a dispute that Parliament has provided for by law, and a link done by
+agreement never enters that channel at all.</p>
+
+<p><b>The live contest is about land and forest, not about water shares.</b> The reservoir takes part of
+the <b>Panna Tiger Reserve</b> and the Ken Gharial Sanctuary, and the Supreme Court appointed Central
+Empowered Committee criticised the wildlife clearance in <b>2019</b>. The foundation stone was laid at
+<b>Khajuraho on 25 December 2024</b>, construction at the dam site has continued through 2026, and the
+clearance litigation before the National Green Tribunal had not produced a final verdict by October
+2026. Families in the submergence zone across Chhatarpur and Panna have protested the rehabilitation
+surveys, and that is the part of the file a State answer should not leave out.</p>
+
+<p>The trap is chronological: a candidate who writes that the Ken to Betwa dispute was referred to a
+water tribunal has confused this project with the Narmada Water Disputes Tribunal of 1969, whose reference
+and award are at 19.1 above.</p>
+
+<section class="recall" data-recall="6">
+<h3>Retrieval check, six questions</h3>
+<p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
+<ol class="recall">
+<li>Which article allows Parliament to exclude the jurisdiction of the courts in a water dispute?</li>
+<li>Which article provides for an Inter-State Council, and on whose recommendation is it created?</li>
+<li>Which article gives the Supreme Court original jurisdiction in a dispute between states?</li>
+<li>Why do water disputes outlast their awards?</li>
+<li>What is the difference between a tribunal under Article 262 and a suit under Article 131?</li>
+<li>Why is the GST Council the strongest of these forums?</li>
+</ol>
+<h4>Answers</h4>
+<div class="tablewrap"><table class="tbl recall">
+<caption>Answers to the six questions, in order</caption>
+<thead><tr><th>No.</th><th>The answer, with the section it comes from</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Article 262(2) (section on water).</td></tr>
+<tr><td>2</td><td>Article 263, on the recommendation of the President, who may define its duties by order (section on the councils).</td></tr>
+<tr><td>3</td><td>Article 131 (section on which forum).</td></tr>
+<tr><td>4</td><td>Because Article 262 lets Parliament bar the courts and the 1956 Act does not give the award a mechanism of enforcement. A tribunal can decide and cannot compel, so the losing state can wait.</td></tr>
+<tr><td>5</td><td>A tribunal is created by Parliament for a water dispute and its award is protected from the courts; a suit under 131 is decided by the Supreme Court itself. The choice of forum therefore decides whether a court or a statutory body has the last word.</td></tr>
+<tr><td>6</td><td>Because its decisions are made by a weighted majority that the Constitution specifies, and because the tax it administers cannot be levied without it. The other forums advise or adjudicate; this one decides.</td></tr>
+</tbody></table></div>
+</section>
+
+<h2 id="panel-20-inter-state-relations">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 262</b></td><td>13</td><td>19.0 Which forum hears which quarrel</td></tr>
+<tr><td><b>Article 131</b></td><td>9</td><td>19.0 Which forum hears which quarrel</td></tr>
+<tr><td><b>Article 263</b></td><td>8</td><td>19.0 Which forum hears which quarrel</td></tr>
+<tr><td><b>Article 279A</b></td><td>8</td><td>19.3 The Goods and Services Tax Council: the one body both levels act on, and neither is b</td></tr>
+<tr><td><b>Article 259</b></td><td>5</td><td>19.4 Full faith and credit, and the three articles that sit beside it</td></tr>
+<tr><td><b>Article 258</b></td><td>4</td><td>19.4 Full faith and credit, and the three articles that sit beside it</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3><p>This chapter names none of the cases of the doctrines index; its argument runs on the text of the Constitution and on the record, and the cases belong to the chapters that carry them.</p>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1956</b></td><td>19.0</td></tr>
+<tr><td><b>1969</b></td><td>19.1</td></tr>
+<tr><td><b>1971</b></td><td>19.2</td></tr>
+<tr><td><b>1979</b></td><td>19.5</td></tr>
+<tr><td><b>1986</b></td><td>19.1</td></tr>
+<tr><td><b>1990</b></td><td>19.1</td></tr>
+<tr><td><b>1991</b></td><td>19.2</td></tr>
+<tr><td><b>1996</b></td><td>19.2</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>19.5 Madhya Pradesh: a river, two boundaries and a Council seat</b> names Article 262, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
+<nav class="booknav"><a href="19-centre-state-relations.html">← Ch. 18</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="21-local-government.html">Ch. 20 →</a></nav>
+</body>
+</html>

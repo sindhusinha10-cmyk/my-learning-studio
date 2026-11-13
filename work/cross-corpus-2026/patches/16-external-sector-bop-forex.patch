@@ -1,0 +1,12 @@
+--- a/economy/book/src/16-external-sector-bop-forex.html
++++ b/economy/book/src/16-external-sector-bop-forex.html
+@@ -227,6 +227,9 @@
+ <h2>2. Tarapori Committee and FOREX Reserves</h2>
+ <h3>Tarapori Committee</h3>
+ <p>Tarapori Committee recommended full current account convertibility by June 1999 with four preconditions: inflation below 5-6%, fiscal deficit below 3.5% of GDP, banking sector reforms, phased capital account liberalisation.</p>
++<p><b>Gold came home in 2024, and the numbers carry the point.</b> The Reserve Bank held <b>822.10 tonnes</b> of gold at <b>31 March 2024</b>, against 794.63 tonnes a year earlier. Of that, <b>408.31 tonnes</b> was in its own vaults, <b>387.26 tonnes</b> was in the custody of the Bank of England and the Bank for International Settlements, and <b>26.53 tonnes</b> was held as gold deposits. During <b>2023-24</b> the Bank moved about <b>100 tonnes</b> from the United Kingdom to India, the first transfer of that size since the pledge of gold in <b>1991</b>.</p>
++<p><b>Where it stood six months later.</b> At <b>30 September 2024</b> the holding was <b>854.73 tonnes</b>, of which <b>510.46 tonnes</b> was domestic, or about <b>60 per cent</b>, with <b>324.01 tonnes</b> still with the Bank of England and the Bank for International Settlements and <b>20.26 tonnes</b> on deposit. Gold rose from <b>8.15 per cent</b> of foreign exchange reserves at end March 2024 to about <b>9.32 per cent</b> at end September 2024.</p>
++<p><b>The three reasons to give, in order.</b> (1) <b>Cost</b>: custody abroad is paid for in fees. (2) <b>Risk</b>: an asset held under another jurisdiction's law is exposed to that jurisdiction's decisions. (3) <b>Accounting</b>: gold inside the country is available for the banking department and for note backing without a shipment. The counter argument is equally examinable: gold held abroad is gold that can be sold in a foreign market without export formalities.</p>
+ <div class="svg-wrap">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d16b-title d10b-desc">
+   <title id="d16b-title">FOREX Reserves Tranches</title>

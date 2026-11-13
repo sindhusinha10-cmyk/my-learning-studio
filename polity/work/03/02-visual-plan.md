@@ -1,9 +1,9 @@
-# Visual Asset & Diagram Plan: Chapter 03 — The Preamble
+# Visual Asset & Diagram Plan: Chapter 03 : The Preamble
 
 All figures are hand-crafted, responsive SVG diagrams (`viewBox="0 0 980 H"`), strictly adhering to the design system:
 - **Typography**: `DejaVu Sans`, `DejaVu Serif`, system sans-serif fallback.
 - **Palette**: Amber `#c2410c`, Indigo `#3b3b98`, Green `#14684f`, Crimson `#a51d2d`, Gold `#8a6d1f`, Dark Ink `#16181d`, Panels `#fbf7ef`/`#ffffff`, Borders `#cfc7b4`.
-- **Zero Dash Rule**: Zero em-dashes (`—`) or en-dashes (`–`) as punctuation in narrative prose.
+- **Zero Dash Rule**: Zero em-dashes (` - `) or en-dashes (`-`) as punctuation in narrative prose.
 - **Entity Rule**: No raw HTML entities like `&nbsp;` inside `<text>`.
 
 ---

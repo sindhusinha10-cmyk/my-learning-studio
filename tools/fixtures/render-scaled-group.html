@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: a scale transform holds type that is drawn small and printed large</title>
+</head>
+<!-- data-fixture="render-scaled-group". A facsimile sheet is drawn in its own
+     units and scaled by a group, so a line set at eight units inside
+     scale(2) prints at sixteen and one set at eight outside the group prints at
+     eight. check_render.py has to read the transform, or it reports the first
+     line as under the floor when the reader sees it twice as large. The column is
+     the book's, so 980 units at a 739.0px display means the floor is 14.59 units. -->
+<style>
+html{font-size:19px}
+.page{max-width:47rem;margin:0 auto;padding:4.5rem 3.4rem 6rem}
+figure.fig{margin:2.3rem 0;padding:0}
+figure.fig svg{width:100%;height:auto;display:block;padding:.6rem;border:1px solid #e0dbd0}
+</style>
+<body>
+<div class="page">
+<figure class="fig" data-slug="fixture-scaled-group">
+<svg viewBox="0 0 980 400" role="img" aria-label="fixture">
+<g transform="scale(2)">
+<text x="10" y="40" font-size="8">eight units inside scale two, which prints at sixteen</text>
+</g>
+<text x="10" y="300" font-size="8">eight units outside the group, which stays under the floor</text>
+</svg>
+<figcaption><span class="fignum">Fig 1</span><b>The scaled group.</b> The same eight unit line, once inside a scale and once outside it.</figcaption>
+</figure>
+</div>
+</body>
+</html>

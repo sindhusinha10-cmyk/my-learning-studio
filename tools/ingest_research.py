@@ -3,7 +3,7 @@
 
 An answer comes back from the prompts in polity/prompts/. This checks it
 against the brief's contract, reports what is missing or unsourced, and
-writes polity/research/<chapter>.md — the file a chapter is written from.
+writes polity/research/<chapter>.md : the file a chapter is written from.
 
     python3 tools/ingest_research.py polity/prompts/responses/08b-equality-and-freedom.md \
         --chapter 08b
@@ -92,7 +92,7 @@ def validate(items):
             errors.append(f'{tag}: duplicate id')
         seen.add(it['id'])
         if it['type'] not in TYPES:
-            errors.append(f'{tag}: unknown type — allowed: ' + ', '.join(TYPES))
+            errors.append(f'{tag}: unknown type : allowed: ' + ', '.join(TYPES))
             continue
         f = it['fields']
         for need in TYPES[it['type']]:
@@ -119,13 +119,13 @@ def validate(items):
         claim = f.get('CLAIM', '')
         blob = ' '.join([claim, f.get('SOURCE', ''), f.get('DATE', '')])
         if re.search(r'\brecently\b', claim, re.I):
-            warns.append(f'{tag}: uses "recently" — give the date')
+            warns.append(f'{tag}: uses "recently" : give the date')
         if it['type'] in ('JUDGMENT', 'FACT', 'CURRENT') and not re.search(r'\b(1[89]|20)\d{2}\b', blob):
             warns.append(f'{tag}: no year anywhere in the block')
         if it['type'] == 'FACT' and not re.search(r'\d', claim):
             warns.append(f'{tag}: FACT with no number in the claim')
         if claim.lower().startswith(('the supreme court has held', 'it is important')):
-            warns.append(f'{tag}: vague opener — name the case or cut the sentence')
+            warns.append(f'{tag}: vague opener : name the case or cut the sentence')
     return errors, warns
 
 
@@ -159,7 +159,7 @@ def main():
     if errors and a.strict:
         sys.exit('strict mode: fix the errors and re-run')
     if 'CLAIMS' not in secs and not items:
-        print('  note: no claim blocks — the answer cannot be machine-validated')
+        print('  note: no claim blocks : the answer cannot be machine-validated')
 
     out = [f'# Research · chapter {a.chapter}', '',
            f'Ingested from `{os.path.basename(a.answer)}` on {dt.date.today().isoformat()}.', '',

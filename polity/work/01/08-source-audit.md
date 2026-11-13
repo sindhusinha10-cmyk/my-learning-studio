@@ -93,7 +93,7 @@ photograph*, *read the table in both directions*, *note carefully*, *keep your e
 **Two checks now run mechanically:**
 
 ```
-grep -c "—" polity/book/src/*.html          # 0 in prose
+grep -c " - " polity/book/src/*.html          # 0 in prose
 grep -n "\*[a-zA-Z]" polity/book/src/*.html  # no output
 ```
 

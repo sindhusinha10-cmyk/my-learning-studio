@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Find the events in a chapter's source text — battles, gatherings, movements.
+"""Find the events in a chapter's source text : battles, gatherings, movements.
 
 A polity chapter is not only Articles. It is also Plassey, the diwani, the
 Sepoy Mutiny, the Partition of Bengal, Jallianwala Bagh, the Round Table
 Conferences. Those are the things a reader remembers and the things a question
-is set on, and — unlike a clause — each one can be *shown*: a battle is a
+is set on, and : unlike a clause : each one can be *shown*: a battle is a
 scene, not a table.
 
 This module does not decide what is important. It lifts every event-shaped

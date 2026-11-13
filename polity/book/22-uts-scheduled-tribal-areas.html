@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Union Territories and Scheduled Areas</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The territories</div><a href="#s21-0"><b>21.0</b>Eight territories</a><div class="grp">Part 1 · The territories</div><a href="#s21-1"><b>21.1</b>Delhi</a><div class="grp">Part 1 · The territories</div><a href="#s21-2"><b>21.2</b>Three instruments</a><div class="grp">Part 2 · The areas</div><a href="#s21-3"><b>21.3</b>The Fifth Schedule</a><div class="grp">Part 2 · The areas</div><a href="#s21-4"><b>21.4</b>The Sixth Schedule</a><div class="grp">Part 3 · Madhya Pradesh and the present</div><a href="#s21-5"><b>21.5</b>Madhya Pradesh</a><div class="grp">Part 3 · Special provisions</div><a href="#s21-9"><b>21.6</b>Special provisions, Articles 371A to 371J</a><div class="grp">Part 3 · Special provisions</div><a href="#s21-10"><b>21.7</b>Article 244A</a><div class="grp">Part 3 · Madhya Pradesh and the present</div><a href="#s21-6"><b>21.8</b>The card</a><div class="grp">Part 3 · Madhya Pradesh and the present</div><a href="#s21-7"><b>21.9</b>Current affairs</a><div class="grp">Part 3 · Madhya Pradesh and the present</div><a href="#s21-8"><b>21.10</b>Questions</a><a href="#panel-22-uts-scheduled-tribal-areas">panel-22-uts-scheduled-tribal-areas</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 21</span></div><div class="chapopen" data-chapter="21">
+<span class="chapno">Chapter 21</span>
+<h1>Union Territories,<br>and the Areas the Ordinary Law Does Not Reach</h1>
+<p class="dek">Two different questions are asked in this chapter, and they are usually confused.</p>
+
+<p class="dek">The first is
+about the eight territories that the Union governs directly, three of which have a legislature and one of which,
+Delhi, has a constitution of its own inside the Constitution.</p>
+
+<p class="dek">The second is about the territory that is inside a
+State and still outside the ordinary law: the <b>Fifth Schedule</b> areas in <b>10</b> States, and the
+<b>Sixth Schedule</b> areas in <b>4</b>.</p>
+
+<p class="dek">The first is about who governs; the second is about which law governs.
+This chapter keeps the two apart, and it ends in Madhya Pradesh, which has six of one and none of the other.</p>
+<div class="settles"><b>What this chapter settles.</b> <b>Article 239</b> and the one office of Administrator;
+the <b>8</b> territories and the <b>3</b> with a legislature; the <b>Sixty-ninth Amendment</b> of 1991, the
+<b>70</b> seats, the <b>7</b> ministers and the <b>3</b> subjects withheld from Delhi; the 2018 Constitution
+Bench and the <b>2023</b> statute that legislated around it, with the services question still under reference;
+the three instruments that can govern a territory and the High Court of <b>Article 241</b>; the
+<b>Fifth Schedule</b>, the <b>Tribes Advisory Council</b> and paragraph <b>5</b>, which lets a Governor disapply
+an Act of Parliament; the <b>Sixth Schedule</b> and its <b>10</b> councils in <b>4</b> States; <b>Article
+244A</b> and the autonomous State inside a State; and Madhya Pradesh, whose <b>21.1 per cent</b> tribal
+population is the largest of any State by number and whose count of Sixth Schedule councils is <b>zero</b>.</div>
+
+<section class="chain" data-causal="6">
+<h3>How this chapter's rule came to exist, in six lines</h3>
+<div class="tablewrap"><table class="tbl chain">
+<caption>The causal spine of this chapter</caption>
+<thead><tr><th>The field</th><th>What it records here</th></tr></thead>
+<tbody>
+<tr><td><b>Demand</b></td><td>Government for territories that are not states, and for areas in which the ordinary law was not to apply.</td></tr>
+<tr><td><b>Actor</b></td><td>Parliament, the President acting on the Governor's report under the Fifth Schedule, and the autonomous councils under the Sixth.</td></tr>
+<tr><td><b>Forum</b></td><td>Parliament for the union territories, the Governor's report and the Tribes Advisory Council for the scheduled areas, and the district councils for the Sixth Schedule areas.</td></tr>
+<tr><td><b>Instrument</b></td><td>Articles 239 to 241 for the union territories, Article 244 with the Fifth and Sixth Schedules, Articles 371A to 371J for special provisions, and Article 244A for Assam.</td></tr>
+<tr><td><b>Outcome</b></td><td>Union territories administered by the President through an administrator, Fifth Schedule areas administered under a Governor's report with a Tribes Advisory Council, and Sixth Schedule areas with councils that may make laws on land, forests and customary matters.</td></tr>
+<tr><td><b>Gap</b></td><td>The Fifth Schedule gives the Governor a power to direct that a law of Parliament or of a state legislature shall not apply to a scheduled area, or shall apply with modifications. It is the one place where an appointed officer may disapply a statute, it is rarely used, and it has never been fully tested, which makes it the most consequential untested power in the Constitution.</td></tr>
+</tbody></table></div>
+</section>
+
+
+</div>
+
+<h2 id="s21-0" data-station="s21-0" data-num="21.0" data-nav="Eight territories" data-group="Part 1 · The territories"><span class="n">21.0</span>Eight territories, one office, and the three that have a House</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p><b>Article 239</b> provides that every Union territory is administered by
+the <b>President</b> acting through an <b>Administrator</b> with such designation as he may specify, so the
+Administrator is an agent of the President and not a constitutional head with independent powers.</p>
+
+<p>India has
+<b>8</b> Union territories and only <b>3</b> of them have a legislature:</p>
+
+<p>The National Capital Territory of
+<b>Delhi</b> with <b>70</b> assembly seats, <b>Puducherry</b> with <b>30</b>, and <b>Jammu and Kashmir</b> with
+<b>90</b>, which was created by the Jammu and Kashmir Reorganisation Act, <b>2019</b>.</p>
+
+<figure class="fig" data-slug="ch21-territories"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 684" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of the Union territories: Article 239 makes every territory an administration of the President acting through an Administrator, eight territories exist, and only three of them have a legislature, Delhi with 70 seats, Puducherry with 30 and Jammu and Kashmir with 90 under the Act of 2019."><desc>blocks F-018 F-019 F-020. The Union territories, their three legislatures and the single office of Administrator.</desc><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="684" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">One article, eight territories, three assemblies</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 239 one<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">office, eight</tspan><tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">territories</tspan></text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="88.0" width="288.0" height="156.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The three with a legislature</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Delhi: 70 seats, Articles 239AA and<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">239AB</tspan></text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="184" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Puducherry: 30 seats</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="210.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="210" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Jammu and Kashmir: 90 seats, the Act<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">of 2019</tspan></text>
+<line x1="284.0" y1="274.0" x2="310.0" y2="274.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="252.0" width="288.0" height="182.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="276.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The five without one</text>
+<line x1="600.0" y1="276.0" x2="632.0" y2="296.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="296.0" r="3" fill="#96603f"/>
+<text x="648.0" y="300.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Chandigarh, Ladakh, Dadra and Nagar<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Haveli</tspan></text>
+<line x1="600.0" y1="276.0" x2="632.0" y2="348.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="348.0" r="3" fill="#96603f"/>
+<text x="648.0" y="352.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Daman and Diu, Lakshadweep, Andaman<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and Nicobar</tspan></text>
+<line x1="600.0" y1="276.0" x2="632.0" y2="400.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="400.0" r="3" fill="#96603f"/>
+<text x="648.0" y="404.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Each governed by a regulation or an<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act</tspan></text>
+<line x1="284.0" y1="464.0" x2="310.0" y2="464.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="442.0" width="288.0" height="130.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="466.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The one office they share</text>
+<line x1="600.0" y1="466.0" x2="632.0" y2="486.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="486.0" r="3" fill="#74383c"/>
+<text x="648.0" y="490.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">An Administrator designated by the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">President</tspan></text>
+<line x1="600.0" y1="466.0" x2="632.0" y2="538.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="538.0" r="3" fill="#74383c"/>
+<text x="648.0" y="542.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">An agent of the President, not a head</text>
+<line x1="600.0" y1="466.0" x2="632.0" y2="564.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="564.0" r="3" fill="#74383c"/>
+<text x="648.0" y="568.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 239, first sentence</text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="574.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="578" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="578" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="598.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="618.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The office is the same in all eight. What differs is whether the territory has a House, and Delhi is</text>
+<text x="46.0" y="636.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the only one where the House has a Council of Ministers with a constitutional clause of its own.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Eight territories, three Houses</b>. Article 239 in one drawing: one office of Administrator across eight territories and three of them with an assembly of their own.</figcaption></figure>
+
+<p><b>Why the office is the same and the politics is not.</b></p>
+
+<p>The Administrator of a territory without a
+legislature is a full administration: he runs what there is to run.</p>
+
+<p>The Administrator of Delhi, who is called the
+<b>Lieutenant Governor</b>, is not, because the Assembly and the Council of Ministers sit beside him, and the
+Constitution has had to say in terms which of them decides.</p>
+
+<p>Station <b>21.1</b> turns on that, and a question about a Union territory with a legislature is a question about one territory.</p>
+
+<p><b>The three in one line.</b></p>
+
+<p>Delhi has <b>70</b> seats and a Council of Ministers of not more than
+<b>10 per cent</b> of the Assembly's strength;</p>
+
+<p>Puducherry has <b>30</b> and a cabinet of its own;</p>
+
+<p>Jammu and
+Kashmir has <b>90</b> and was made a Union territory with a legislature by an Act of Parliament in <b>2019</b>,
+which is the only case in which the number of territories with a House has changed since 1991.<sup>‡</sup></p>
+
+<p class="hi">संक्षेप में: आठ केंद्र शासित प्रदेश, तीन में विधानमंडल; अनुच्छेद 239 का प्रशासक राष्ट्रपति का प्रतिनिधि है, स्वतंत्र शासक नहीं।</p>
+
+<h2 id="s21-1" data-station="s21-1" data-num="21.1" data-nav="Delhi" data-group="Part 1 · The territories"><span class="n">21.1</span>Delhi: a hybrid, three excluded subjects, and a question still open</h2>
+
+<p><b>Twenty seconds.</b></p>
+
+<p>The <b>Constitution (Sixty-ninth Amendment) Act, 1991</b> inserted <b>Articles 239AA
+and 239AB</b>, gave Delhi a Legislative Assembly of <b>70</b> members with power over all State List subjects
+except <b>public order, police and land</b>,</p>
+
+<p>And created a <b>Council of Ministers</b> of not more than
+<b>10 per cent</b> of the Assembly's strength, which is <b>7</b> ministers.</p>
+
+<figure class="fig" data-slug="ch21-delhi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 302" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A flow of the Delhi settlement: the Sixty-ninth Amendment of 1991 inserted Articles 239AA and 239AB, the Assembly has 70 seats and the Council of Ministers not more than 10 per cent of its strength, public order, police and land are withheld by Article 239AA(3)(a), the 2018 Constitution Bench held that the Lieutenant Governor must act on aid and advice, the services question was referred to a five judge bench on 20 July 2023, and the Amendment Act of 11 August 2023 created the National Capital Civil Service Authority."><desc>blocks F-020 F-021 V-004 J-004 J-005 C-003 X-003. The Delhi architecture from the amendment of 1991 to the statute of 2023.</desc><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="302" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Delhi in five steps, and one question still under reference</text><rect x="60.0" y="88.0" width="151.2" height="90.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">1991: Articles<tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">239AA and 239AB</tspan></text>
+<line x1="211.2" y1="133.0" x2="233.2" y2="133.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="237.2" y="88.0" width="151.2" height="90.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">70 seats, 7<tspan x="249.2" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">ministers, 3</tspan><tspan x="249.2" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">subjects</tspan><tspan x="249.2" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">withheld</tspan></text>
+<line x1="388.4" y1="133.0" x2="410.4" y2="133.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="414.4" y="88.0" width="151.2" height="90.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">2018: the<tspan x="426.4" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Lieutenant</tspan><tspan x="426.4" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Governor must</tspan><tspan x="426.4" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">advise</tspan></text>
+<line x1="565.6" y1="133.0" x2="587.6" y2="133.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="591.6" y="88.0" width="151.2" height="90.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="603.6" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">20 July 2023:<tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the services</tspan><tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">question</tspan><tspan x="603.6" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">referred</tspan></text>
+<line x1="742.8" y1="133.0" x2="764.8" y2="133.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="768.8" y="88.0" width="151.2" height="90.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">11 August 2023:<tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Authority</tspan><tspan x="780.8" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">for services</tspan></text>
+<rect x="28" y="196" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="196" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="216.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="236.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A page that states the law on Delhi services as settled has stated something that was under</text>
+<text x="46.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">reference when the statute was passed.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Delhi, in five steps</b>. The whole Delhi argument on one line: an assembly with three subjects withheld, a Lieutenant Governor read down in 2018, and a statute of 2023 that moved services to an authority chaired by the Chief Minister.</figcaption></figure>
+
+<p><b>The three words that decide the chapter.</b></p>
+
+<p><b>Article 239AA(3)(a)</b> withholds
+<b>public order, police and land</b>, which are entries <b>1, 2 and 18</b> of the State List, and
+<b>Article 239AA(4)</b> requires the <b>Lieutenant Governor</b> to refer to the <b>President</b> any matter in
+which he disagrees with the Council of Ministers.</p>
+
+<p>That second clause is the provision the <b>2018</b>
+Constitution Bench read down and the <b>2023</b> statute then legislated around, and a page that stops at the
+clause has printed the text and not the law.</p>
+
+<blockquote class="box"><p>The Legislative Assembly of Delhi shall have power to make laws for the whole or any
+part of the National Capital Territory with respect to any of the matters in the State List or in the Concurrent
+List, "except entries 1, 2</p>
+
+<p>And 18 of the State List, that is to say, public order, police and land", and except
+matters in the Concurrent List which the Constitution gives to the Union.</p>
+<footer>Article 239AA(3)(a), the three exceptions named.</footer></blockquote>
+
+<p><b>The 2018 judgment.</b></p>
+
+<p>In <b>Government of NCT of Delhi v.</b></p>
+
+<p><b>Union of India</b> a <b>5</b> judge bench of the Supreme Court held that the Lieutenant Governor has no independent decision making power outside the three excluded subjects, that
+he must act on the <b>aid and advice</b> of the Council of Ministers, and that aid</p>
+
+<p>And advice does not carry a
+power of concurrence. The judgment did not touch the three excluded subjects, and it did not settle services,
+which is the point of the next paragraph.</p>
+
+<p><b>The reference and the statute.</b></p>
+
+<p>After the <b>2023</b> statute the Chief Justice of India referred the
+question of the Union's legislative competence over Delhi's services to a <b>5</b> judge Constitution Bench on
+<b>20 July 2023</b>, so the point was under reference while the Act was being worked</p>
+
+<p>And a page that states the
+law on services as settled is wrong.</p>
+
+<p>The <b>Government of National Capital Territory of Delhi (Amendment) Act,
+2023</b> received assent on <b>11 August 2023</b> and placed the <b>National Capital Civil Service Authority</b>,
+chaired by the <b>Chief Minister</b> with the <b>Chief Secretary</b> and the <b>Principal Home Secretary</b>, in
+charge of transfers</p>
+
+<p>And postings of <b>Group A</b> services.</p>
+
+<p><b>The correction.</b></p>
+
+<p>Delhi is a Union territory with a legislature, and the Chief Minister governs subject
+to the <b>3</b> excluded subjects and to Article 239AA(4).</p>
+
+<p>A page that calls Delhi a State with a limited
+legislature confuses the form with the substance, and it will misstate the articles, because Part VI does not
+apply to it.</p>
+
+<p class="hi">हिंदी में · उपराज्यपाल · विधान सभा · लोक व्यवस्था, पुलिस और भूमि · सहायता और परामर्श</p>
+
+<h2 id="s21-2" data-station="s21-2" data-num="21.2" data-nav="Three instruments" data-group="Part 1 · The territories"><span class="n">21.2</span>Three instruments, and a High Court of its own</h2>
+
+<p><b>Twenty seconds.</b></p>
+
+<p><b>Article 239B</b> allows an Administrator to promulgate <b>ordinances</b> when the
+legislature of a Union territory is not in session, and <b>Article 240</b> allows the <b>President</b> to make
+<b>regulations</b> for <b>5</b> Union territories and for certain named areas,</p>
+
+<p>So a territory can be governed by
+<b>3</b> instruments: an Act of Parliament, a regulation of the President and an ordinance of the
+Administrator.</p>
+
+<figure class="fig" data-slug="ch21-instruments"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 463" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="A stack of the three instruments that can govern a Union territory: an Act of Parliament, a regulation of the President under Article 240 for five territories, and an ordinance of the Administrator under Article 239B when a territory with a legislature is not in session. Article 241 then allows Parliament to constitute a High Court for a territory."><desc>blocks F-022 F-023. The instruments of Union territory government and Article 241.</desc><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="463" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three instruments, and the one that needs a House</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">An Act of Parliament<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the ordinary route, and the</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">route for Jammu and Kashmir</tspan></text>
+<rect x="44.0" y="177.0" width="362.0" height="65.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="58.0" y="197.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">A regulation of the President<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 240, for five territories and</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">certain named areas</tspan></text>
+<line x1="194.0" y1="157.0" x2="194.0" y2="177.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="44.0" y="266.0" width="424.0" height="65.0" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="58.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">An ordinance of the Administrator<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 239B, when the territory has a House and</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">it is not sitting</tspan></text>
+<line x1="225.0" y1="246.0" x2="225.0" y2="266.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-3)"/>
+<rect x="28" y="357" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="357" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="377.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="397.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 241 gives three territories their own High Courts, Delhi, Jammu and Kashmir and Ladakh, and</text>
+<text x="46.0" y="415.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">leaves the Andaman and Nicobar Islands inside the Calcutta High Court.</text></svg><figcaption><span class="fignum">Fig 3</span><b>Three instruments, and a fourth article</b>. An Act, a regulation or an ordinance, with the High Court of Article 241 standing over all three.</figcaption></figure>
+
+<p><b>Which instrument applies where.</b></p>
+
+<p>A territory with a legislature is governed by Acts of that legislature
+and of Parliament, with ordinances in the interval; a territory without one is governed by regulations under
+Article 240 and by Acts of Parliament.</p>
+
+<p>The distinction matters in an answer because a regulation under Article
+240 is not delegated legislation of the ordinary kind:</p>
+
+<p>It is a power given to the President by name, and it can
+amend or repeal an Act of Parliament as it applies to the territory.</p>
+
+<p><b>The court.</b></p>
+
+<p><b>Article 241</b> allows Parliament by law to constitute a High Court for a Union territory
+or to declare any court in that territory to be a High Court, and <b>3</b> territories are served by their own
+High Courts:</p>
+
+<p><b>Delhi</b>, <b>Jammu and Kashmir</b> and <b>Ladakh</b>.</p>
+
+<p>The <b>Andaman and Nicobar Islands</b>
+fall within the jurisdiction of the <b>Calcutta High Court</b>, which is the kind of detail a prelims question
+uses to separate a reader who has read Article 241 from one who has not.</p>
+
+<h2 id="s21-3" data-station="s21-3" data-num="21.3" data-nav="The Fifth Schedule" data-group="Part 2 · The areas"><span class="n">21.3</span>The Fifth Schedule: ten States, and a Governor who can disapply a law</h2>
+
+<p><b>Twenty seconds.</b></p>
+
+<p><b>Article 244(1)</b> applies the <b>Fifth Schedule</b> to the administration of
+Scheduled Areas and Scheduled Tribes in every State other than <b>Assam, Meghalaya, Tripura and Mizoram</b>, and
+<b>10</b> States have Scheduled Areas notified under it:</p>
+
+<p>Andhra Pradesh, Telangana, Chhattisgarh, Gujarat,
+Himachal Pradesh, Jharkhand, <b>Madhya Pradesh</b>, Maharashtra, Odisha and Rajasthan.</p>
+
+<p><b>The council that can only advise.</b></p>
+
+<p>Paragraph <b>4</b> of the Fifth Schedule requires every State with
+Scheduled Areas to constitute a <b>Tribes Advisory Council</b> of not more than <b>20</b> members, of whom about
+<b>three fourths</b> are to be elected representatives of Scheduled Tribes in the State legislature.</p>
+
+<p>Its function
+is only to advise the Governor on tribal welfare, so it has no executive power at all: a body that can
+only advise is a body whose weight depends on the Governor's willingness to be advised.<sup>‡</sup></p>
+
+<p><b>The power that makes the schedule real.</b></p>
+
+<p>Paragraph <b>5(1)</b> allows the Governor to direct that a law
+of Parliament or of the State legislature <b>shall not apply</b> to a Scheduled Area, or shall apply with
+modifications, and paragraph <b>5(2)</b> allows him to make <b>regulations</b> for the peace</p>
+
+<p>And good government
+of the area. The Governor is a law maker inside the Scheduled Areas to an extent he is nowhere else, and the
+power is exercised on the advice of the Council of Ministers, which is the tension the schedule lives with.</p>
+
+<blockquote class="box"><p>"Notwithstanding anything in this Constitution, the Governor of any State having
+Scheduled Areas may, by public notification, direct that any particular Act of Parliament or of the Legislature
+of the State shall not apply to a Scheduled Area or any part thereof in the State</p>
+
+<p>Or shall apply to a Scheduled
+Area or any part thereof in the State subject to such exceptions and modifications as he may specify in the
+notification and any direction given under this sub-paragraph may be given so as to have retrospective
+effect."</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>The Fifth Schedule: what it covers, and the power that makes it real</caption>
+<thead><tr><th>The element</th><th>The detail the section gives</th></tr></thead>
+<tbody>
+<tr><td>what Article 244(1) applies it to</td><td>the administration of Scheduled Areas and Scheduled Tribes in every State other than Assam, Meghalaya, Tripura and Mizoram</td></tr>
+<tr><td>the ten States with Scheduled Areas notified</td><td>Andhra Pradesh, Telangana, Chhattisgarh, Gujarat, Himachal Pradesh, Jharkhand, Madhya Pradesh, Maharashtra, Odisha and Rajasthan</td></tr>
+<tr><td>the Tribes Advisory Council</td><td>paragraph 4 requires every State with Scheduled Areas to constitute one, of not more than 20 members, of whom about three fourths are to be elected representatives of Scheduled Tribes in the State legislature</td></tr>
+<tr><td>what the Council may do</td><td>advise the Governor on tribal welfare, and nothing else, since it has no executive power at all</td></tr>
+<tr><td>the power that makes the schedule real</td><td>paragraph 5(1) lets the Governor direct that a law of Parliament or of the State legislature shall not apply to a Scheduled Area, or shall apply with modifications, and paragraph 5(2) lets him make regulations for the peace and good government of the area</td></tr>
+<tr><td>the tension the schedule lives with</td><td>the Governor is a law maker inside the Scheduled Areas to an extent he is nowhere else, and the power is exercised on the advice of the Council of Ministers</td></tr>
+</tbody></table></div>
+<footer>Fifth Schedule, paragraph 5(1), including the retrospective words.</footer></blockquote>
+
+<p><b>Samatha.</b></p>
+
+<p>In <b>Samatha v. State of Andhra Pradesh</b> the Court held that a mining lease in a Scheduled
+Area given to a non tribal company was void, because paragraph <b>5(2)</b> and the State's regulations protect
+tribal land,</p>
+
+<p>And that the Governor's power must be exercised to protect the Scheduled Tribes rather than to
+facilitate their dispossession. It is the case that turns the schedule from a provision about administration into
+a provision about land.</p>
+
+<p><b>The schedule in this State, in the same breath.</b></p>
+
+<p>Madhya Pradesh has Scheduled Areas notified
+under the Fifth Schedule, most of them in the tribal districts of <b>Jhabua, Alirajpur, Barwani, Dhar,
+Khargone, Betul, Chhindwara, Mandla, Dindori, Seoni and Balaghat</b>,</p>
+
+<p>And the State's Scheduled Tribes
+numbered <b>1,53,16,784</b> of a population of <b>7,26,26,809</b> in the <b>2011</b> Census, about
+<b>21.1 per cent</b>.</p>
+
+<p><sup>‡</sup> A paragraph 5 power that is exercised in a State where one person in
+five is a Scheduled Tribe is not a technicality, and the State station at <b>21.5</b> reads the same
+numbers from the State's side.</p>
+
+<p class="hi">हिंदी में · अनुसूचित क्षेत्र · जनजातीय सलाहकार परिषद · राज्यपाल की शक्ति · विनियम</p>
+
+<h2 id="s21-4" data-station="s21-4" data-num="21.4" data-nav="The Sixth Schedule" data-group="Part 2 · The areas"><span class="n">21.4</span>The Sixth Schedule: ten councils in four States, and a Bill still pending</h2>
+
+<p><b>Twenty seconds.</b></p>
+
+<p><b>Article 244(2)</b> applies the <b>Sixth Schedule</b> to the tribal areas of
+<b>Assam, Meghalaya, Tripura and Mizoram</b>, and the schedule creates <b>Autonomous District Councils</b> and
+<b>Regional Councils</b> with power to make laws on land, forests, shifting cultivation, inheritance, marriage
+and social customs.</p>
+
+<p>There are <b>10</b> autonomous councils, which is a count taken from the four States
+listed below and not from a separate return. It is a count that moves by notification and not by
+amendment, which is why the names are given and not only the number:</p>
+
+<p><b>3</b> in Assam (Bodoland Territorial Council,
+Karbi Anglong and Dima Hasao), <b>3</b> in Meghalaya (Khasi Hills, Garo Hills and Jaintia Hills), <b>3</b> in
+Mizoram (Chakma, Lai and Mara) and <b>1</b> in Tripura (the Tripura Tribal Areas Autonomous District Council).</p>
+
+<figure class="fig" data-slug="ch21-sixth"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 448" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="A bar chart of the ten autonomous district councils under the Sixth Schedule: three in Assam, three in Meghalaya, three in Mizoram and one in Tripura, with a district council of not more than 30 members under paragraph 2 and a term of five years."><desc>blocks F-027 F-028 F-029 C-004 M-006. The ten Sixth Schedule councils by State.</desc><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="448" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Ten councils, four States, and no fifth State yet</text><line x1="320.3" y1="74.0" x2="320.3" y2="282.0" stroke="#6f675c" stroke-width="1.4"/>
+<line x1="320.3" y1="282.0" x2="886.0" y2="282.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-4)"/>
+<text x="306.3" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Assam, including Bodoland</text>
+<rect x="322.3" y="96.0" width="539.7" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
+<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">3</text>
+<text x="306.3" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Meghalaya: Khasi, Garo and Jaintia</text>
+<rect x="322.3" y="142.0" width="539.7" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
+<text x="872.0" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">3</text>
+<text x="306.3" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Mizoram: Chakma, Lai and Mara</text>
+<rect x="322.3" y="188.0" width="539.7" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
+<text x="872.0" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">3</text>
+<text x="306.3" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Tripura: the tribal areas council</text>
+<rect x="322.3" y="234.0" width="179.9" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
+<text x="512.2" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1</text>
+<text x="886.0" y="304.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">autonomous district councils under the Sixth Schedule</text>
+<text x="44.0" y="322.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Ten in all, three to a State and one to Tripura</text>
+<rect x="28" y="342" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="342" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="382.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Ladakh has asked since 2019 and has had two rounds of talks. Until a notification comes, the</text>
+<text x="46.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">schedule applies to four States and not five.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Ten councils, and the State that is not in the list</b>. The Sixth Schedule counted: ten councils across four States, and Ladakh outside the table after two rounds of talks.</figcaption></figure>
+
+<blockquote class="box"><p>"The areas specified in Parts I, II, IIA and III of the table appended to paragraph 20
+shall be the tribal areas within the State of Assam, the State of Meghalaya, the State of Tripura and the State of
+Mizoram respectively."</p><footer>Sixth Schedule, paragraph 1(1). Four States, and no fifth.</footer></blockquote>
+
+<p><b>The size and the term.</b></p>
+
+<p>Paragraph <b>2</b> gives each autonomous district a district council of not more
+than <b>30</b> members, of whom not more than <b>4</b> members may be nominated by the Governor and the rest are elected
+on adult franchise,</p>
+
+<p>And paragraph <b>2(6A)</b> fixes the elected members' term at <b>5</b> years.</p>
+
+<p>A council that
+can legislate on land and a term that runs five years is the closest the Constitution comes to a State inside a
+State, and the next paragraph is the provision that says so.</p>
+
+<p><b>Article 244A.</b> Inserted by the <b>Constitution (Twenty-second Amendment) Act, 1969</b>,
+<b>Article 244A</b> allows Parliament to create an <b>autonomous State</b> within <b>Assam</b> and to set up a
+local legislature or Council of Ministers for it.</p>
+
+<p>It is the only provision in the Constitution that creates a
+State inside a State, and it has never been used in full.</p>
+
+<p><b>The Bill that is not law.</b></p>
+
+<p>The <b>Constitution (One Hundred and Twenty-fifth Amendment) Bill, 2019</b>,
+introduced in the Council of States on <b>6 February 2019</b>, would give Sixth Schedule areas village and
+municipal councils with the <b>State Election Commission</b> conducting their elections.</p>
+
+<p>It has not been passed,
+so a page must describe it as pending and not as law, and a page that prints it as an amendment has dated the
+book to a Bill.</p>
+
+<p><b>Ladakh, and the fifth State that is not one.</b></p>
+
+<p>Ladakh's Sixth Schedule demand, raised in <b>2019</b> and
+pursued by the <b>Kargil Democratic Alliance</b> and the <b>Leh Apex Body</b>, has produced <b>2</b> rounds of
+talks with the Ministry of Home Affairs without a notification, so the Sixth Schedule still applies to
+<b>4</b> States</p>
+
+<p>And not to <b>5</b>.</p>
+
+<p><b>The forest statute that touches the same land.</b></p>
+
+<p>The <b>Forest (Conservation) Amendment Act,
+2023</b>, which received assent on <b>4 August 2023</b>, changed the scope of the Act of <b>1980</b>:</p>
+
+<p>It
+<b>excluded certain categories of land from the requirement of prior approval of the Union</b>, among them
+forest land within <b>100 kilometres</b> of an international border, the Line of Control or the Line of
+Actual Control needed</p>
+
+<p>For a strategic linear project of national importance, land up to <b>10 hectares</b>
+for security related infrastructure, and land that had been put to non forest use before <b>12 December
+1996</b>.</p>
+
+<p>It also renamed the statute the <b>Van (Sanrakshan Evam Samvardhan) Adhiniyam, 1980</b>.</p>
+
+<p>That is
+the most recent statutory change to the forest regime that the Fifth Schedule and the environment cases
+both touch: it does not alter the schedule, and it does alter what a gram sabha in a Scheduled Area is
+consulted about.<sup>‡</sup></p>
+
+<h2 id="s21-5" data-station="s21-5" data-num="21.5" data-nav="Madhya Pradesh" data-group="Part 3 · Madhya Pradesh and the present"><span class="n">21.5</span>Madhya Pradesh: six of the Fifth Schedule, none of the Sixth</h2>
+
+<p><b>Twenty seconds.</b></p>
+
+<p>Madhya Pradesh has Scheduled Areas notified under the <b>Fifth Schedule</b>, most of
+them in the tribal districts of <b>Jhabua, Alirajpur, Barwani, Dhar, Khargone, Betul, Chhindwara, Mandla,
+Dindori, Seoni and Balaghat</b>, and <b>3</b> of its tribes are recognised as <b>particularly vulnerable tribal
+groups</b>:</p>
+
+<p>The <b>Baiga</b>, the <b>Bharia</b> and the <b>Sahariya</b>. It has <b>0</b> Sixth Schedule areas
+and <b>0</b> autonomous district councils.</p>
+
+<figure class="fig" data-slug="ch21-mp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 426" style="display:block;width:100%;height:auto" data-layout="stat" role="img" aria-label="A panel of four numbers for Madhya Pradesh: 21.1 per cent Scheduled Tribes of a population of 7,26,26,809 in the 2011 Census, 1,53,16,784 people, three particularly vulnerable tribal groups, the Baiga, the Bharia and the Sahariya, and zero Sixth Schedule councils, because the schedule runs only in four north eastern States."><desc>blocks M-004 M-005 M-006 F-021. Madhya Pradesh in the Fifth Schedule and outside the Sixth.</desc><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="426" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The State in four numbers, and the zero that matters</text><rect x="46.0" y="92.0" width="207.0" height="158.0" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="62.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34.0" fill="#3e5a4c" font-weight="600">21.1</text>
+<text x="151.6" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">per cent</text>
+<text x="62.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Scheduled Tribes of a<tspan x="62.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">population of</tspan><tspan x="62.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">7,26,26,809 in 2011</tspan></text>
+<rect x="273.0" y="92.0" width="207.0" height="158.0" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<text x="289.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34.0" fill="#96603f" font-weight="600">1,53,16,784</text>
+<text x="521.4" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">people</text>
+<text x="289.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The largest tribal<tspan x="289.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">population of any</tspan><tspan x="289.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">State by number</tspan></text>
+<rect x="500.0" y="92.0" width="207.0" height="158.0" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="516.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34.0" fill="#33475b" font-weight="600">3</text>
+<text x="544.4" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">tribes</text>
+<text x="516.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Baiga, Bharia and<tspan x="516.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Sahariya, the</tspan><tspan x="516.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">particularly</tspan><tspan x="516.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">vulnerable groups</tspan></text>
+<rect x="727.0" y="92.0" width="207.0" height="158.0" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="743.0" y="144.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="34.0" fill="#74383c" font-weight="600">0</text>
+<text x="771.4" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">councils</text>
+<text x="743.0" y="170.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">No Sixth Schedule<tspan x="743.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">area and no</tspan><tspan x="743.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">autonomous district</tspan><tspan x="743.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">council</tspan></text>
+<line x1="46.0" y1="276.0" x2="934.0" y2="276.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-5)"/>
+<rect x="28" y="320" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="320" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The zero is the examinable figure. A question about an autonomous district council in Madhya Pradesh</text>
+<text x="46.0" y="378.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">is a question about a body the State does not have.</text></svg><figcaption><span class="fignum">Fig 5</span><b>The State, and the zero that matters</b>. Madhya Pradesh under the Fifth Schedule, with three vulnerable tribes and not one council under the Sixth.</figcaption></figure>
+
+<p><b>The population, and why the chapter is not marginal here.</b></p>
+
+<p>Of the State's population of
+<b>7,26,26,809</b> in the <b>2011</b> Census, <b>1,53,16,784</b>, or about <b>21.1 per cent</b>, are Scheduled
+Tribes, which makes Madhya Pradesh the largest tribal population of any State in India by number.</p>
+
+<p>That is the
+reason Fifth Schedule material belongs in the body of a State answer and not in an appendix.</p>
+
+<p><b>The line the State draws.</b></p>
+
+<p>Madhya Pradesh has Scheduled Areas and no autonomous district council, which
+is the single distinction that separates it from Assam, Meghalaya, Mizoram and Tripura.</p>
+
+<p>A question that asks for
+a Madhya Pradesh autonomous district council is testing whether the candidate knows that the <b>Sixth
+Schedule</b> runs in <b>4</b> north eastern States and nowhere else,</p>
+
+<p>And the answer is that the State's tribal
+administration is a Governor's regulation under paragraph <b>5</b>, not a council under paragraph <b>2</b>.</p>
+
+
+<div class="box mp"><span class="tag">MP 1 to MP 8</span>
+<p><b>MP 1 · The two schedules and the State.</b> Madhya Pradesh is a <b>Fifth Schedule</b> State and not a
+Sixth Schedule State, which is the first sentence a State answer on tribal administration needs.</p>
+<p><b>MP 2 · The districts.</b> The notified areas lie mostly in <b>Jhabua, Alirajpur, Barwani, Dhar, Khargone,
+Betul, Chhindwara, Mandla, Dindori, Seoni and Balaghat</b>, which is the list a map question expects.</p>
+<p><b>MP 3 · The three vulnerable tribes.</b> The <b>Baiga</b>, the <b>Bharia</b> and the <b>Sahariya</b> are the
+particularly vulnerable tribal groups of the State, and the count is three and not one.</p>
+<p><b>MP 4 · The population.</b> <b>1,53,16,784</b> of <b>7,26,26,809</b>, about <b>21.1 per cent</b>, in the
+2011 Census: the largest tribal population of any State by number.</p>
+<p><b>MP 5 · The zero.</b> The State has <b>0</b> autonomous district councils, and the figure is examinable
+because it is a zero.</p>
+<p><b>MP 6 · The power that applies.</b> Tribal administration in the State runs through paragraph <b>5</b> of the
+Fifth Schedule, the Governor's power to modify or disapply a law, and through the <b>Tribes Advisory Council</b>
+of paragraph <b>4</b>.</p>
+<p><b>MP 7 · The sentence for the answer.</b></p>
+
+<p>Madhya Pradesh administers its Scheduled Areas under the Fifth
+Schedule through a Tribes Advisory Council and the Governor's power under paragraph 5, with three particularly
+vulnerable tribes and no Sixth Schedule council, and that single fact separates it from the four north eastern
+States.</p>
+<p><b>MP 8 · The vocabulary.</b> अनुसूचित क्षेत्र · जनजाति · विशेष रूप से कमजोर जनजातीय समूह · राज्यपाल का विनियम ·
+स्वायत्त जिला परिषद. Five terms, and every one of them is an instrument before it is a word.</p>
+</div>
+
+<h2 id="s21-9" data-station="s21-9" data-num="21.6" data-nav="Special provisions, Articles 371A to 371J" data-group="Part 3 · Special provisions"><span class="n">21.6</span>The special provisions, Articles 371A to 371J, and Article 371J for Hyderabad Karnataka</h2>
+
+<p><b>The special provisions</b> are the articles placed between Article 371 and Article 371J, and each of them
+carves a named region out of the general scheme for a reason the debates record.</p>
+
+<p>Article 371A preserves the
+customary law and the land of Nagaland, Article 371B provides a committee of the Assam assembly, Article 371C a
+Hill Areas Committee in Manipur, Article 371D a regional reservation of education and employment in Andhra
+Pradesh,</p>
+
+<p>And <b>Article 371J</b> a development board and a reservation of seats in education and public
+employment for the <b>Hyderabad Karnataka region</b>, the districts that were part of the Nizam's state and
+joined Mysore in 1956.<sup>‡</sup></p>
+
+<p><b>How Article 371J arrived.</b></p>
+
+<p><b>Article 371J</b> was inserted by the <b>98th Amendment, 2012</b>, after
+the Karnataka legislature asked for it, and it has three parts:</p>
+
+<p>A development board for the region, a reservation
+in education and in public employment, and a report that the Governor lays before the legislature.</p>
+
+<p>The
+<b>98th Amendment</b> is also the amendment that made <b>Article 371J</b> the last of the special provisions, so
+the list runs from 371A to 371J and nothing after it.</p>
+
+<p><b>The line to carry.</b></p>
+
+<p>The <b>special provisions</b> do not create a different Constitution for a state.</p>
+
+<p>Each article does one thing for one region, and the list is the answer to a question that asks which state
+carries a special provision: Nagaland, Assam, Manipur, Sikkim, Mizoram, Arunachal Pradesh and Andhra Pradesh carry
+one, and Karnataka carries <b>Article 371J</b> and no other.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>The special provisions, article by article</caption>
+<thead><tr><th>The article</th><th>The region</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>Article 371A</td><td>Nagaland</td><td>preserves the customary law and the land</td></tr>
+<tr><td>Article 371B</td><td>Assam</td><td>a committee of the Assam assembly</td></tr>
+<tr><td>Article 371C</td><td>Manipur</td><td>a Hill Areas Committee</td></tr>
+<tr><td>Article 371D</td><td>Andhra Pradesh</td><td>a regional reservation of education and employment</td></tr>
+<tr><td>Article 371J</td><td>the Hyderabad Karnataka region, the districts that were part of the Nizam state and joined Mysore in 1956</td><td>a development board, a reservation in education and in public employment, and a report the Governor lays before the legislature, inserted by the 98th Amendment of 2012 after the Karnataka legislature asked for it</td></tr>
+<tr><td>the rest of the list</td><td>Sikkim, Mizoram, Arunachal Pradesh</td><td>each carries a special provision, and the list runs from 371A to 371J with nothing after 371J</td></tr>
+</tbody></table></div>
+
+
+
+
+
+<h2 id="s21-10" data-station="s21-10" data-num="21.7" data-nav="Article 244A" data-group="Part 3 · Special provisions"><span class="n">21.7</span>Article 244A, and the autonomous state within Assam</h2>
+
+<p><b>Article 244A</b> allows Parliament to create an <b>autonomous state</b> inside Assam, made of the tribal
+areas of that state, with a legislature or a council of ministers of its own, and to do it by law without an
+amendment of the Constitution.</p>
+
+<p>It was inserted by the <b>22nd Amendment, 1969</b>, after the demand in the hill
+districts of Assam,</p>
+
+<p>And the law that used it was the Assam Reorganisation (Meghalaya) Act, 1969, which gave
+Meghalaya the status of a state within Assam until it became a full state by the 18th Amendment in 1971.<sup>‡</sup></p>
+
+<p><b>Why the article is still there.</b></p>
+
+<p><b>Article 244A</b> survives Meghalaya, and it survives because the
+demand it answers is general: the article gives a framework for an <b>autonomous state within Assam</b> and the
+framework has never been repealed.</p>
+
+<p>The Sixth Schedule beside it draws autonomous districts and an autonomous
+region, which is a weaker form of the same idea:</p>
+
+<p>A district council under paragraph 2 has the powers Parliament
+confers by law, and an autonomous state under <b>Article 244A</b> would have a legislature of its own.</p>
+
+<p><b>The distinction a question turns on.</b> An autonomous district is made under the Sixth Schedule by an
+order of the Governor, and an autonomous state is made under <b>Article 244A</b> by a law of Parliament.</p>
+
+<p>The two
+instruments are different, the two bodies are different, and the <b>22nd Amendment</b> is the amendment that
+supplied the second of them.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>An autonomous district and an autonomous state, side by side</caption>
+<thead><tr><th>The thing</th><th>The autonomous district</th><th>The autonomous state</th></tr></thead>
+<tbody>
+<tr><td>made under</td><td>the Sixth Schedule</td><td>Article 244A</td></tr>
+<tr><td>made by</td><td>an order of the Governor</td><td>a law of Parliament</td></tr>
+<tr><td>what it has</td><td>a district council under paragraph 2, with the powers Parliament confers by law</td><td>a legislature or a council of ministers of its own</td></tr>
+<tr><td>the example</td><td>the autonomous districts and the autonomous region of the Sixth Schedule</td><td>the Assam Reorganisation (Meghalaya) Act, 1969, which gave Meghalaya the status of a state within Assam until the 18th Amendment made it a full state in 1971</td></tr>
+<tr><td>the amendment</td><td>none was needed</td><td>the 22nd Amendment, 1969, which supplied the article</td></tr>
+</tbody></table></div>
+
+
+
+<h2 id="s21-6" data-station="s21-6" data-num="21.8" data-nav="The card" data-group="Part 3 · Madhya Pradesh and the present"><span class="n">21.8</span>The card</h2>
+
+<div class="box card" data-card="live"><span class="tag">The card · Union territories and the areas</span>
+<p><b>The territory test.</b> Who administers it: the President through an Administrator under
+<b>Article 239</b>, and whether it has a House at all.</p>
+<p><b>Eight and three.</b> Eight territories, three with a legislature: <b>Delhi 70</b>,
+<b>Puducherry 30</b>, <b>Jammu and Kashmir 90</b> under the Act of <b>2019</b>.</p>
+<p><b>Delhi's three.</b> <b>Public order, police and land</b> are withheld by <b>Article 239AA(3)(a)</b>, and
+<b>239AA(4)</b> is the reference clause the 2018 bench read down.</p>
+<p><b>Delhi's open question.</b> Services were referred to a <b>5</b> judge bench of the Supreme Court on <b>20 July 2023</b>, and the
+statute of <b>11 August 2023</b> put transfers of Group A services in an authority chaired by the
+<b>Chief Minister</b>.</p>
+<p><b>The three instruments.</b> An Act of Parliament, a regulation under <b>Article 240</b>, an ordinance under
+<b>Article 239B</b>, with <b>Article 241</b> for the High Court.</p>
+<p><b>The Fifth Schedule.</b> <b>10</b> States, a <b>Tribes Advisory Council</b> of not more than <b>20</b>, and
+paragraph <b>5</b>, under which a Governor may disapply an Act of Parliament.</p>
+<p><b>The Sixth Schedule.</b> <b>4</b> States, <b>10</b> councils, a council of not more than <b>30</b> with
+<b>4</b> nominated, a term of <b>5</b> years, and <b>Article 244A</b> for a State inside a State.</p>
+<p><b>The Bill that is not law.</b> The <b>125th Amendment Bill</b> of <b>6 February 2019</b> is pending, and
+Ladakh has had <b>2</b> rounds of talks and no notification.</p>
+<p><b>The State's zero.</b> Madhya Pradesh: <b>21.1 per cent</b> tribal, <b>3</b> vulnerable tribes,
+<b>0</b> Sixth Schedule councils.</p>
+</div>
+
+<h2 id="s21-7" data-station="s21-7" data-num="21.9" data-nav="Current affairs" data-group="Part 3 · Madhya Pradesh and the present"><span class="n">21.9</span>Current affairs: two windows</h2>
+<article class="ca" data-id="CA-0022" data-date="2023-08-11" data-kind="statute"
+ data-instrument="the Government of National Capital Territory of Delhi (Amendment) Act, 2023" data-subject-home="s21-7"
+ data-secondary-homes="s21-0" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-II polity"
+ data-status="in force" data-commenced="the Government of National Capital Territory of Delhi (Amend"
+ data-as-of="2026-11-01" data-review-by="2027-08-28"
+ data-source="The Act of 2023 and the reference of 20 July 2023 carried in the paragraph above this block"
+ data-why-it-changes="It is the statute that followed the reference, and it is the union territory question answered by Parliament rather than by the Court."
+ data-later-status="unchanged">
+<p><b>Window one, 2020 to 2024.</b></p>
+
+<p>The Delhi argument ran through the courts and then through Parliament:</p>
+
+<p>The
+services question was referred to a <b>5</b> judge Constitution Bench on <b>20 July 2023</b> and the
+<b>Government of National Capital Territory of Delhi (Amendment) Act, 2023</b> received assent on
+<b>11 August 2023</b>, placing transfers</p>
+
+<p>And postings of <b>Group A</b> services in the National Capital Civil
+Service Authority.</p>
+
+<p>In the same window the <b>Forest (Conservation) Amendment Act, 2023</b>, assented to on
+<b>4 August 2023</b>, changed the scope of the Act of <b>1980</b> over land that the Fifth Schedule also
+touches.</p>
+
+<p><b>Window two, 2024 to 2026.</b></p>
+
+<p>Three things are open as the record stands.</p>
+
+<p>The services reference of
+<b>20 July 2023</b> is still a reference and not a holding, so no answer should state the law of Delhi services
+as settled.</p>
+
+<p>The <b>125th Amendment Bill</b> of <b>6 February 2019</b> is still pending, so the Sixth Schedule has
+not been extended to village and municipal councils.</p>
+
+<p>And Ladakh's demand has produced <b>2</b> rounds of talks with the Ministry of Home Affairs and no
+notification, so the schedule still names <b>4</b> States.</p>
+
+<p><b>The count of two rounds is to verify</b> against the record
+of the talks:</p>
+
+<p>The talks have continued since the count was taken, and the number of rounds
+is the kind of count that moves with every meeting, while the fact that no notification has issued is
+the part that matters to the schedule.</p>
+
+<p><b>The method the window teaches.</b></p>
+
+<p>In this chapter the moving part is never the constitutional text: it is
+a reference, a pending Bill and a set of talks.</p>
+
+<p>The text has not changed since 2019, and the answer should say
+what the text says and then say what is pending, in that order.</p>
+</article>
+
+<h2 id="s21-8" data-station="s21-8" data-num="21.10" data-nav="Questions" data-group="Part 3 · Madhya Pradesh and the present"><span class="n">21.10</span>The questions, and where they are answered</h2>
+
+<p><b>Why the drill is not printed here.</b></p>
+
+<p>The prelims drill for this chapter is built with the papers of
+<b>the prelims question bank</b>, chapter 27 of this book, which is in preparation, because a question belongs to a year and not to a chapter.</p>
+
+<p>Every question below is indexed to
+the section that answers it.</p>
+
+<p><b>Seven questions this chapter answers.</b> (i) How many Union territories are there, and how many have a
+legislature?</p>
+
+<p>See <b>21.0</b>. (ii) Which three subjects are withheld from Delhi, and by which clause?</p>
+
+<p>See
+<b>21.1</b>. (iii) What did the 2018 bench hold, and what did the 2023 statute do?</p>
+
+<p>See <b>21.1</b>.
+(iv) Which instruments can govern a territory, and which territories have their own High Courts?</p>
+
+<p>See
+<b>21.2</b>. (v) How many States have Scheduled Areas, and what may a Governor do under paragraph 5?</p>
+
+<p>See
+<b>21.3</b>. (vi) How many Sixth Schedule councils are there, and in which States? See <b>21.4</b>.
+(vii) Madhya Pradesh has none of them, for the reason at <b>21.5</b>.</p>
+
+<p><b>Three questions that this chapter refuses to answer with a number.</b></p>
+
+<p>The number of Union territories
+that may be created next, the number of Sixth Schedule areas that may be added and the number of tribes that may
+be added to the vulnerable list are all open,</p>
+
+<p>And none of them is printed here as a count, because each is a
+notification waiting to happen.</p>
+
+<p><b>The chapter in one sitting.</b></p>
+
+<p>Read <b>21.0</b> for the office, <b>21.1</b> for Delhi,
+<b>21.3</b> and <b>21.4</b> for the two schedules, and then the card at <b>21.8</b>.</p>
+
+<p>The two confusions the papers
+set are Delhi described as a State and the Sixth Schedule assumed to run in Madhya Pradesh, and both are
+answered in a sentence.</p>
+
+
+
+
+
+<section class="recall" data-recall="6">
+<h3>Retrieval check, six questions</h3>
+<p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
+<ol class="recall">
+<li>How many union territories are there in this chapter's count, and which is the national capital territory?</li>
+<li>Which article provides for a Tribes Advisory Council, and in which Schedule?</li>
+<li>What may an autonomous district council do under the Sixth Schedule?</li>
+<li>What is the difference between a union territory and a state?</li>
+<li>Why is the Fifth Schedule described as the stronger protection and the Sixth as the more autonomous one?</li>
+<li>Why does Article 244A exist?</li>
+</ol>
+<h4>Answers</h4>
+<div class="tablewrap"><table class="tbl recall">
+<caption>Answers to the six questions, in order</caption>
+<thead><tr><th>No.</th><th>The answer, with the section it comes from</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Eight, of which Delhi is the national capital territory under Article 239AA (section on eight territories).</td></tr>
+<tr><td>2</td><td>Paragraph 4 of the Fifth Schedule, read with Article 244(1) (section on the Fifth Schedule).</td></tr>
+<tr><td>3</td><td>Make laws on land, forest, water courses, shifting cultivation, village administration and inheritance, and levy taxes, subject to the Governor's assent (section on the Sixth Schedule).</td></tr>
+<tr><td>4</td><td>A union territory is administered by the President through an administrator and has no legislature of its own except where Parliament provides one, while a state has a legislature and an executive of its own under the general scheme. Delhi is the exception, with a legislature whose powers are limited by Article 239AA.</td></tr>
+<tr><td>5</td><td>Because the Fifth gives the Governor a power over the application of laws but no institutions of self-government beyond the Council, while the Sixth gives the councils real legislative and financial powers without the power to disapply a statute.</td></tr>
+<tr><td>6</td><td>Because Assam had areas that were neither fully scheduled nor fully autonomous, and the article allowed a body between the two, which is the pattern later followed for other states by Articles 371A to 371J.</td></tr>
+</tbody></table></div>
+</section>
+
+<h2 id="panel-22-uts-scheduled-tribal-areas">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 244A</b></td><td>10</td><td>21.4 The Sixth Schedule: ten councils in four States, and a Bill still pending</td></tr>
+<tr><td><b>Article 239AA</b></td><td>8</td><td>21.1 Delhi: a hybrid, three excluded subjects, and a question still open</td></tr>
+<tr><td><b>Article 371J</b></td><td>8</td><td>21.6 The special provisions, Articles 371A to 371J, and Article 371J for Hyderabad Karnata</td></tr>
+<tr><td><b>Article 240</b></td><td>4</td><td>21.2 Three instruments, and a High Court of its own</td></tr>
+<tr><td><b>Article 241</b></td><td>4</td><td>21.2 Three instruments, and a High Court of its own</td></tr>
+<tr><td><b>Article 244</b></td><td>4</td><td>21.3 The Fifth Schedule: ten States, and a Governor who can disapply a law</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3>
+<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
+<tr><td><b>Samatha v. State of Andhra Pradesh</b></td><td>1997</td><td>A mining lease in a Scheduled Area may be granted to a co-operative of the Scheduled Tribes or to the State, and not to a private company, for the land is protected by the Fifth Schedule.</td></tr>
+</tbody></table></div>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1956</b></td><td>21.6</td></tr>
+<tr><td><b>1969</b></td><td>21.4</td></tr>
+<tr><td><b>1971</b></td><td>21.7</td></tr>
+<tr><td><b>1980</b></td><td>21.4</td></tr>
+<tr><td><b>1991</b></td><td>21.0</td></tr>
+<tr><td><b>1996</b></td><td>21.4</td></tr>
+<tr><td><b>2011</b></td><td>21.3</td></tr>
+<tr><td><b>2012</b></td><td>21.6</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>21.5 Madhya Pradesh: six of the Fifth Schedule, none of the Sixth</b> names no article, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
+<nav class="booknav"><a href="21-local-government.html">← Ch. 20</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="23-constitutional-bodies.html">Ch. 22 →</a></nav>
+</body>
+</html>

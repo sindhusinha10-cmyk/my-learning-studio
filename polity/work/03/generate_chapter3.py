@@ -66,15 +66,15 @@ def generate():
     <a class="figlink" href="#preamble-fig-3-2"><span>3.2</span> The 42nd Amendment Before and After</a>
     <a class="figlink" href="#preamble-fig-scene-1"><span>Plate 1</span> The Illumination of the Preamble Page</a>
     <a class="figlink" href="#preamble-fig-3-3"><span>3.3</span> Revolutionary Lineage of the Objectives</a>
-    <a class="figlink" href="#preamble-fig-3-4"><span>3.4</span> The Judicial Dialectic (1960–2024)</a>
+    <a class="figlink" href="#preamble-fig-3-4"><span>3.4</span> The Judicial Dialectic (1960-2024)</a>
     <a class="figlink" href="#preamble-fig-3-5"><span>3.5</span> Assembly Division &amp; Rejected Words</a>
     <a class="figlink" href="#preamble-fig-3-6"><span>3.6</span> Central India &amp; Jabalpur Footprint</a>
     </details>
 
     <details class="navbox"><summary>The course · 27 chapters</summary>
     <div class="navgroup">Foundations</div>
-    <a href="01-historical-background.html" class="chap"><span>01</span> Historical Background, 1773–1947</a>
-    <a href="02-making-of-constitution.html" class="chap"><span>02</span> Making of the Constitution, 1946–1950</a>
+    <a href="01-historical-background.html" class="chap"><span>01</span> Historical Background, 1773-1947</a>
+    <a href="02-making-of-constitution.html" class="chap"><span>02</span> Making of the Constitution, 1946-1950</a>
     <div class="navgroup">The Constitutional Core</div>
     <a href="03-preamble.html" class="chap current"><span>03</span> The Preamble</a>
     <a href="06-citizenship.html" class="chap"><span>06</span> Citizenship</a>
@@ -394,7 +394,7 @@ def generate():
       <figure id="preamble-fig-3-4" class="fig">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 340" role="img" aria-label="Timeline ladder of the judicial dialectic showing Berubari 1960, Kesavananda 1973, Bommai 1994, LIC 1995, and Balram Singh 2024">
           <rect x="0" y="0" width="980" height="340" fill="#fbf7ef"/>
-          <text x="28" y="34" font-family="'DejaVu Sans',sans-serif" font-size="16" fill="#23211d" font-weight="700">The Judicial Dialectic: The 64-Year Doctrinal Evolution (1960–2024)</text>
+          <text x="28" y="34" font-family="'DejaVu Sans',sans-serif" font-size="16" fill="#23211d" font-weight="700">The Judicial Dialectic: The 64-Year Doctrinal Evolution (1960-2024)</text>
 
           <!-- Step 1 -->
           <rect x="30" y="70" width="170" height="230" rx="6" fill="#ffffff" stroke="#a51d2d" stroke-width="1.8"/>
@@ -609,9 +609,9 @@ def generate():
             <tr><td><b>MP-1</b></td><td>Constitutional Footprint</td><td>29 Lok Sabha seats; 11 Rajya Sabha seats; 230 Assembly seats. Principal Seat of High Court at Jabalpur; permanent benches at Indore and Gwalior; 55 administrative districts.</td></tr>
             <tr><td><b>MP-2</b></td><td>State Institutions</td><td>Madhya Pradesh State Human Rights Commission (Paryawas Bhawan, Bhopal); State Election Commission; MP State Information Commission.</td></tr>
             <tr><td><b>MP-3</b></td><td>Court Precedents</td><td><i>Rev. Stanislaus v. State of M.P.</i> (1977): Supreme Court upheld MP Freedom of Religion Act 1968, holding that the preambular liberty of faith and Article 25 propagation does not include the right to convert another person.</td></tr>
-            <tr><td><b>MP-4</b></td><td>Policy (2020–2024)</td><td>Compulsory weekly Preamble recitation circular issued by School Education Department in January 2020, institutionalized across primary and secondary schools.</td></tr>
+            <tr><td><b>MP-4</b></td><td>Policy (2020-2024)</td><td>Compulsory weekly Preamble recitation circular issued by School Education Department in January 2020, institutionalized across primary and secondary schools.</td></tr>
             <tr><td><b>MP-5</b></td><td>Current Policy (2024+)</td><td>"Samvidhan Gyan Pariksha" and annual Constitution Day youth debates administered across all 55 districts.</td></tr>
-            <tr><td><b>MP-6</b></td><td>State Data Points</td><td>Jabalpur artist Beohar Rammanohar Sinha (1929–1999) illustrated the Preamble page; Prem Behari Narain Raizada calligraphed; 284 original signers included Central Provinces leaders.</td></tr>
+            <tr><td><b>MP-6</b></td><td>State Data Points</td><td>Jabalpur artist Beohar Rammanohar Sinha (1929-1999) illustrated the Preamble page; Prem Behari Narain Raizada calligraphed; 284 original signers included Central Provinces leaders.</td></tr>
             <tr><td><b>MP-7</b></td><td>Mains Deployment</td><td><i>"Madhya Pradesh contributed not only to the legal architecture of the Constitution through Central Provinces delegates, but also to its aesthetic soul through Jabalpur artist Beohar Rammanohar Sinha's illumination of the Preamble."</i></td></tr>
             <tr><td><b>MP-8</b></td><td>Administrative Terms</td><td>सम्पूर्ण प्रभुत्व-सम्पन्न (Sovereign); पंथनिरपेक्ष (Secular); लोकतन्त्रात्मक (Democratic); गणराज्य (Republic); बंधुता (Fraternity).</td></tr>
           </tbody>
@@ -809,7 +809,7 @@ def generate():
         </div>
       </div>
 
-      <h3>9D · Assertion–Reason Pairs</h3>
+      <h3>9D · Assertion-Reason Pairs</h3>
       <div class="box def">
         <p><b>1. Assertion (A)</b>: The Preamble to the Constitution of India was adopted last in the Constituent Assembly on 17 October 1949.<br>
         <b>Reason (R)</b>: The framers intended that the Preamble should accurately reflect the substantive provisions and articles after they had all been settled.<br>

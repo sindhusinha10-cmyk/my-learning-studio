@@ -97,7 +97,7 @@ def main():
     if args.list or not args.source:
         for short, pattern in sorted(ALIASES.items()):
             hits = glob.glob(os.path.join(ROOT, pattern))
-            name = os.path.basename(hits[0]) if hits else '— missing —'
+            name = os.path.basename(hits[0]) if hits else ' -  missing  - '
             print(f'{short:16s} {name}')
         return
 
@@ -115,7 +115,7 @@ def main():
         needle = re.compile(args.find, re.I)
         hits = [i for i in range(n) if needle.search(page_text(rdr, i))]
         print(f'{len(hits)} hit(s) in {os.path.basename(path)} ({n} pages):',
-              ', '.join(map(str, hits[:40])) or '—')
+              ', '.join(map(str, hits[:40])) or ' - ')
         for i in hits[:args.show]:
             dump(i)
         return

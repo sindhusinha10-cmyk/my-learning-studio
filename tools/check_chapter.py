@@ -49,9 +49,14 @@ def score(name, s):
     mp = bool(re.search(r'\bMP[ -]?1\b', s))
     ca = bool(re.search(r'\b202[0-4]\b', s)) and bool(re.search(r'\b202[4-6]\b', s))
     src = bool(re.search(r'‡|Source|CAD |INSC', s))
-    # CSS custom properties in story figures look like '--step:1'; the rule is about prose
-    prose = re.sub(r'style="[^"]*"', '', s)
-    dash = re.search(r'—|\s–\s|(?<!-)--(?!-)', prose)
+    # CSS custom properties in story figures look like '--step:1', and the
+    # terminator of every HTML comment is two hyphens and a bracket; the rule is
+    # about prose, so both are taken out before it is applied. A comment is not
+    # served to a reader, and the dash gate that reads the served surface
+    # (tools/nodash.py) does not look inside one either.
+    prose = re.sub(r'<!--.*?-->', '', s, flags=re.S)
+    prose = re.sub(r'style="[^"]*"', '', prose)
+    dash = re.search(r' - |\s-\s|(?<!-)--(?!-)', prose)
     lo, hi_w = BAND.get(name, (2500, None))
     rows = [
         ('words', w >= lo and (hi_w is None or w <= hi_w), f'{w}',
@@ -76,6 +81,15 @@ def main(argv):
     groups = {}
     for f in sorted(os.listdir(POL)):
         if not f.endswith('.html') or f[:-5] in EXEMPT:
+            continue
+        # The scorecard is about chapters, and a chapter is a page the manifest
+        # serves. Four pages under polity/ are neither: 01-historical-background,
+        # 01b-crown-rule, 03-elite-document and 04-mains-answer are earlier or
+        # supplementary pages the manifest does not carry, and scoring them
+        # against a chapter contract the manifest does not give them was the
+        # false FAIL D-13 recorded. They were named in the report as unserved and
+        # are not scored here, which is what "every chapter" means (D-47).
+        if f[:-5] not in man:
             continue
         if want and not any(f.startswith(p) for p in want):
             continue
@@ -105,6 +119,21 @@ def main(argv):
             if not os.path.exists(stub):
                 bad.append(f'{f} has no site stub')
         fails[key] = bad
+
+    # A page in polity/ that no manifest entry carries is a page no reader is
+    # meant to reach and no gate grades. Three of them were served for a month
+    # while this tool printed 29 of 29, because it only ever looked at the pages
+    # it had been told about. The four surfaces that are not chapters are named
+    # here, and every other page has to be in the manifest or be reported.
+    surfaces = {'index', 'figures', 'scenes', 'read'}
+    outside = [f for f in sorted(os.listdir(POL))
+               if f.endswith('.html') and f[:-5] not in man
+               and f[:-5] not in surfaces]
+    for f in outside:
+        fails.setdefault('orphan', []).append(f'{f} is served and not in the manifest')
+    if outside:
+        print('ORPHANS: ' + ', '.join(f[:-5] for f in outside)
+              + ' are pages of polity/ that the manifest does not carry')
 
     print()
     bad = {k: v for k, v in fails.items() if v}

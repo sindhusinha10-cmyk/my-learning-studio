@@ -1,0 +1,272 @@
+{
+"23-constitutional-bodies": {
+ "chain": {
+  "Demand": "Bodies that would be independent of the government they supervise: an election commission for the vote, a public service commission for appointment, an auditor for the accounts and a finance commission for the money.",
+  "Actor": "The Assembly, working from the interim Election Commission and the Auditor General it inherited from the Act of 1935, and after 1950 Parliament through statutes on the conditions of service.",
+  "Forum": "The Constituent Assembly, and after 1950 Parliament and the courts.",
+  "Instrument": "Article 324 for the Election Commission, Articles 315 to 323 for the public service commissions, Article 148 for the Comptroller and Auditor General, Article 76 for the Attorney General, Articles 338, 338A and 338B for the three commissions, and Article 280 for the Finance Commission.",
+  "Outcome": "Bodies with security of tenure, salaries charged on the Consolidated Fund of India, and removal by the process that applies to a judge of the Supreme Court or the High Court, depending on the office.",
+  "Gap": "Independence is secured in procedure and not in appointment. The Constitution protects the tenure and the salary of these officers and says nothing about how they are chosen, which is why the choice of the Chief Election Commissioner was an executive act until the judgment of March 2023 and the Act of December 2023 that followed it, and that Act is itself under challenge while it operates. A body designed to be independent was chosen by the government it was to supervise for seventy five years."
+ },
+ "questions": [
+  ["F", "Which article provides for the Election Commission, and who appoints the Chief Election Commissioner?", "Article 324, and the appointment is made by the President (section on the Election Commission)."],
+  ["F", "How is the Comptroller and Auditor General removed?", "In the same manner and on the same grounds as a judge of the Supreme Court, under Article 148 (section on the CAG and the Attorney General)."],
+  ["F", "What does Article 280 require, and of whom is the Finance Commission composed?", "A Finance Commission every five years, consisting of a chairman and four other members (section on the Finance Commission)."],
+  ["A", "Why are the salaries of these officers charged on the Consolidated Fund?", "Because a salary voted annually could be reduced as a punishment for an unwelcome decision. Charging it on the Fund removes it from the annual vote, which is the constitutional way of saying that the office does not depend on the government's goodwill."],
+  ["A", "What distinguishes a constitutional body from a statutory one?", "The source of its existence, and with it the security of its members: a constitutional body can be altered only by amendment and its head usually has the removal protection of a judge, while a statutory body can be altered by the statute that made it."],
+  ["A", "What changed in 2023 about how the Chief Election Commissioner is appointed?", "In March 2023, in Anoop Baranwal v. Union of India, a five judge Bench held that the appointment would be made on the advice of a committee of the Prime Minister, the Leader of the Opposition in the House of the People and the Chief Justice of India until Parliament legislated. In December 2023 Parliament replaced that committee by the Chief Election Commissioner and other Election Commissioners (Appointment, Conditions of Service and Term of Office) Act, 2023, which puts a Union Cabinet Minister nominated by the Prime Minister in the place of the Chief Justice, and the Act is under challenge (section on the Act of 2023)."]
+ ]
+},
+"24-non-constitutional-bodies": {
+ "chain": {
+  "Demand": "Tasks the Constitution did not name and a statute could create faster than an amendment: human rights, vigilance, investigation, disaster response and law reform.",
+  "Actor": "Parliament, and the executive through resolutions for the bodies that have no statute behind them.",
+  "Forum": "Parliament for the statutory bodies, and after 1997 the courts in the cases that fixed the tenure of the Central Bureau of Investigation's director.",
+  "Instrument": "The Protection of Human Rights Act 1993, the Central Vigilance Commission Act 2003, the Delhi Special Police Establishment Act 1946, the Lokpal and Lokayuktas Act 2013, the National Investigation Agency Act 2008 and the Disaster Management Act 2005.",
+  "Outcome": "A layer of bodies with defined powers and limited independence, some of them created by statute and some only by a resolution of the government.",
+  "Gap": "A body created by statute can be changed by the statute, and a body created by resolution has no security at all. The distance between the mandate a body is given and the independence it needs is the point of the chapter, and it is why the consent door of the Central Bureau of Investigation and the Prime Minister's exception in the Lokpal's jurisdiction are the examinable items."
+ },
+ "questions": [
+  ["F", "Which Act created the National Human Rights Commission, and in which year?", "The Protection of Human Rights Act, 1993 (section on the National Human Rights Commission)."],
+  ["F", "Which body can investigate a case in a state only with the state's consent, and under which provision?", "The Central Bureau of Investigation, under the consent door of section 6 of the Delhi Special Police Establishment Act, 1946 (section on the CBI and the consent door)."],
+  ["F", "Which Act created the Lokpal, and in which year?", "The Lokpal and Lokayuktas Act, 2013 (section on the Lokpal)."],
+  ["A", "Why does the chapter separate the bodies by the instrument that created them?", "Because the instrument decides the independence. A body made by resolution can be unmade by a resolution, while a body made by statute at least requires Parliament to change it, and a body made by the Constitution cannot be changed except by amendment."],
+  ["A", "What is the significance of the consent door for the Central Bureau of Investigation?", "It lets a state refuse a central investigation within its territory, which makes the agency's reach depend on the states it is meant to police. The door is a federal limit on an institution that has no constitutional basis of its own."],
+  ["A", "Why does the chapter call the Lokpal a study in clocks and exceptions?", "Because its jurisdiction is bounded by the time limits within which it must act and by the offices it may not examine, the Prime Minister's among them. A statute that creates an ombudsman and then defines what he cannot examine has made a statement about how far the state will be audited."]
+ ]
+},
+"25-regulatory-quasi-judicial": {
+ "chain": {
+  "Demand": "Specialised decisions at a speed a court could not manage, and regulation of markets that did not exist when the Constitution was written.",
+  "Actor": "Parliament for the statutes, the executive for the members, and the courts in the litigation about the tribunals.",
+  "Forum": "Parliament, and the Supreme Court, which has had to decide what a tribunal is.",
+  "Instrument": "Articles 323A and 323B, the Administrative Tribunals Act 1985, the Tribunals Reforms Act 2021, and the statutes that create the regulators of securities, telecom, competition and insolvency.",
+  "Outcome": "A tribunal system with a constitutional basis, and a set of regulators with statutory powers, statutory tenure and a power to decide rights.",
+  "Gap": "The Constitution provides for tribunals and says nothing about their independence. Who appoints, for how long and on what conditions has been left to statute, amended repeatedly, and to the courts, which struck down the tenure provisions of 2021 only to see the same design re-enacted. A body that decides like a court and is staffed like a department is the unresolved category this chapter describes."
+ },
+ "questions": [
+  ["F", "Which articles allow Parliament and the legislatures to create tribunals?", "Article 323A for administrative tribunals and Article 323B for tribunals on the other matters listed in it (section on tribunals)."],
+  ["F", "What happened to the tribunal provisions that the Court struck down in 2021?", "Parliament re-enacted the same design in the Tribunals Reforms Act, 2021: a four year term, 50 per cent of the last drawn pay for a member and 25 per cent in some cases for a chairperson, and nine appellate tribunals folded into existing bodies (section on the reform of 2021)."],
+  ["F", "What is the constitutional basis of a regulator such as the securities board?", "There is none specific to it: it is created by statute under the legislative power of the Union over the subject, and its powers are those the statute gives it (section on the regulators)."],
+  ["A", "Why is independence the central question for both tribunals and regulators?", "Because both decide rights and both are staffed by appointment. A body that decides a dispute must not be removable at the pleasure of the party that might lose, and the Constitution supplies that protection for courts and not for these bodies."],
+  ["A", "What is the difference between a court and a tribunal in this chapter?", "A court derives its jurisdiction from the Constitution and its judges hold office under it; a tribunal derives its jurisdiction from a statute, its members hold office on statutory terms, and an appeal to a court is usually provided. The difference is in the source of power and in the security of tenure."],
+  ["A", "Why does the chapter insist that a regulator is not a court even when it holds a hearing?", "Because it combines rule making, adjudication and policy in one body, which a court does not. The combination is efficient for a market and dangerous for a right, which is why appeals from a regulator go to a tribunal and then to a court."]
+ ]
+},
+"26-elections-rpa": {
+ "chain": {
+  "Demand": "A vote that would be free and fair in a country of illiteracy and money, and a candidate who could be held to account after the vote.",
+  "Actor": "The Election Commission, Parliament, and after 2002 the courts through the disclosure cases and the judgment on electoral bonds.",
+  "Forum": "The Election Commission for the conduct of the poll, the High Court for an election petition, and Parliament for the statutes.",
+  "Instrument": "Articles 324 to 329, the Representation of the People Act 1950 and 1951, the Tenth Schedule, and the judgments from the disclosure case of 2002 to the bond judgment of 2024.",
+  "Outcome": "An Election Commission with superintendence, direction and control; grounds of disqualification; an election petition decided by a High Court; and a right of the voter to know the candidate's criminal and financial record.",
+  "Gap": "Money is the gap that the courts have had to close. In SBI v. ADR in 2024 the bond scheme was struck down under Article 19(1)(a), which means the mechanism the state had built to channel corporate money was unconstitutional while it operated. Criminalisation is the other half: disclosure was ordered and disqualification follows conviction, and a candidate with a pending case remains eligible."
+ },
+ "questions": [
+  ["F", "Which article vests the superintendence, direction and control of elections in the Election Commission?", "Article 324 (section on the map, six articles)."],
+  ["F", "Which Act governs the conduct of elections and which governs the roll and the allotment of seats?", "The Representation of the People Act 1951 governs the conduct of elections and disputes; the Act of 1950 governs the roll and the allotment of seats (section on the two Acts)."],
+  ["F", "Where is the disqualification code, and what is the one thing that restores a seat before an appeal ends?", "In the Representation of the People Act 1951, read with Article 102(1) and Article 191(1); the one thing that restores a seat is a stay of the conviction, because section 8(4) was struck down on 10 July 2013 (section on disqualification)."],
+  ["A", "Why does the voter's right to know belong to Article 19(1)(a) rather than to the election law?", "Because the right is a right to information, and information about a candidate is what makes a choice informed. The election statutes regulate the poll; the fundamental right is what made disclosure compulsory."],
+  ["A", "What did the bond judgment of 2024 hold, and why does it matter to this chapter?", "In SBI v. ADR the Court held the bond scheme unconstitutional under Article 19(1)(a): anonymous funding was unconstitutional and disclosure was restored. It matters because it returned political funding to the question the chapter asks, whether a vote can be free when the money is secret."],
+  ["A", "Why does the chapter treat the six steps of an election as a legal sequence rather than a description?", "Because each step has a rule, a remedy and an authority: the notification, the nomination, the scrutiny, the poll, the counting and the declaration. A dispute at any step is decided by a petition, and the sequence is what makes the remedy possible."]
+ ]
+},
+"27-administration-governance": {
+ "chain": {
+  "Demand": "A civil service that would serve a democratic government after serving an imperial one, and a delivery system that would reach a citizen rather than a file.",
+  "Actor": "The Assembly, the All India Services, the commissions of inquiry, and the states that legislated guarantees of service.",
+  "Forum": "Parliament for the service laws and the official language, the courts in the service cases, and the state legislatures for delivery.",
+  "Instrument": "Articles 308 to 323 for the services, Article 311 for dismissal, Article 312 for the All India Services, Articles 343 to 351 for the official language, Articles 299 and 300 for contracts and suits, and statutes such as the Madhya Pradesh Public Service Guarantee Act 2010.",
+  "Outcome": "An All India Service protected by Article 311, an official language settlement that keeps English, and a delivery system increasingly run through statutory time limits and e-governance.",
+  "Gap": "The Constitution protects the servant and not the citizen. Article 311 gives a hearing before dismissal, and there is no corresponding constitutional right to a service delivered within a time, which is why Madhya Pradesh had to legislate the guarantee of 2010. That asymmetry is the point on which the chapter's examination section turns."
+ },
+ "questions": [
+  ["F", "Which article provides for the All India Services, and how many exist?", "Article 312. There are three, and the chapter records a fourth that was written in and never made (section on the All India Services)."],
+  ["F", "What does Article 311 require before a civil servant is dismissed?", "An inquiry in which the person is informed of the charges and given a reasonable opportunity of being heard, with the exceptions the article itself allows (section on pleasure and protection)."],
+  ["F", "Which article makes Hindi the official language, and which State Act gave a service a deadline?", "Article 343 makes Hindi in the Devanagari script the official language of the Union. The Madhya Pradesh Public Service Guarantee Act, 2010, enacted on 18 August 2010, was the first State law to guarantee delivery of a notified service within a notified time (sections on the official language and delivery)."],
+  ["A", "Why is Article 311 described as a protection of the servant rather than of the service?", "Because it protects the individual against dismissal without inquiry and says nothing about efficiency, accountability or the citizen's experience of the office. It answers a question about fairness to the officer, not a question about service to the public."],
+  ["A", "Why did the states have to legislate guarantees of service delivery?", "Because the Constitution gives no right to a service within a time. A state statute can name the service, the officer and the penalty, which is what Madhya Pradesh did in 2010, and the absence of a constitutional hook is why each state's guarantee differs."],
+  ["A", "What does the official language settlement show about the Constitution's method?", "That a contested question was settled by a compromise with a clock: Hindi as the official language, English continuing for fifteen years, and the language of the courts left to the states and the President. The method is characteristic of the whole document."]
+ ]
+},
+"28a-prelims-how-and-method": {
+ "chain": {
+  "Demand": "A paper that tests recall under time, with four options and a negative mark, so that guessing is punished and hesitation is expensive.",
+  "Actor": "The commission that sets the paper, and the candidate who has a hundred items and a clock.",
+  "Forum": "The prelims paper of the State and Union commissions, and the bank of three tracks that prepares for it.",
+  "Instrument": "The three tracks, the hundred seconds allowed for an item, the negative marking arithmetic, and the key that reasons from the article or the section that answers it.",
+  "Outcome": "A method: read the stem, name what it is testing, eliminate on the provision, and decide whether the attempt is worth its cost.",
+  "Gap": "No paper of any commission is in the tree, so every item is authored to the pattern and labelled as such, and the pattern can be tested against a real paper only by the candidate. The bank says this on its face, which is the honesty rule, and the honesty rule is also the gap."
+ },
+ "questions": [
+  ["F", "How many items does the bank hold, and what does each item carry?", "Thirty items, each with four options, a key, a reason and the wrong option a prepared candidate chooses (section 27.0)."],
+  ["F", "How much time is allowed for an item, and how many items does the paper it prepares for carry?", "One hundred seconds an item, and the time budget is worked for a paper of a hundred items (sections 27.0 and 27.1)."],
+  ["F", "What is the honesty rule about official papers?", "No paper of any commission is in the tree, so no item is printed as a previous year question; every item is labelled and authored for this book, and the ledger counts the absence as a defect of the shelf (section 27.0)."],
+  ["A", "Why does elimination work on a paper of this kind?", "Because a stem names what it wants, and the wrong options can be removed by the category the stem sets even when the fact is not recalled. The method is a decision about the odds, not a substitute for knowledge."],
+  ["A", "Why is leaving a question blank a decision and not a default?", "Because a blank and a wrong answer have different costs, and the decision depends on how many options can be removed. The negative marking arithmetic exists to price that choice."],
+  ["A", "Why is the time budget part of the method rather than a habit?", "Because one hundred seconds an item is what a paper of a hundred items allows, so a question that takes three minutes has already spent the marks of an easier question."]
+ ]
+},
+"28b-prelims-upsc": {
+ "chain": {
+  "Demand": "A Union paper that asks the words of an article, the holding of a judgment or a count in the Constitution, and a candidate who must answer it in one of four options.",
+  "Actor": "The Union Public Service Commission, which sets the paper, and the candidate who reads a row of the bank.",
+  "Forum": "General Studies Paper I of the Civil Services Preliminary, and the Union track of the bank.",
+  "Instrument": "The row: the question with its four options, the key, the reason that names the article or the judgment, the wrong option a prepared candidate chooses, and the chapter.",
+  "Outcome": "Twelve Union items, each in the four line form: the answer, the reason, the wrong option and the chapter.",
+  "Gap": "No official paper and no official key is in the tree, so every Union item is authored to the pattern and labelled as such, and its key can be checked against the provision but not against the Commission. The candidate still has to test the pattern on a real paper, which the bank cannot do for him."
+ },
+ "questions": [
+  ["F", "What does a stem that names an article want, what does a stem that names a case want, and what does a stem that names a number want?", "The clause, the doctrine and the count, in that order (section 27.2)."],
+  ["F", "What are the four lines of every solution in the bank?", "The answer, the reason, the wrong option and the chapter (section 27.3)."],
+  ["F", "Why is the wrong option a line of its own?", "Because most lost marks are lost on a known provision read in the wrong direction, and the line records the direction a prepared candidate takes (section 27.3)."],
+  ["A", "Why does the key name the article rather than restate the option?", "Because the provision is what makes the option right, and a candidate who can name it can answer the next item that turns on the same clause."],
+  ["A", "Why is a solution that is a paragraph on the history of the article not a solution?", "Because the use is fixed: the candidate reads the key, reads the reason, notes the wrong option and opens the chapter. A paragraph spends time and produces no decision."],
+  ["A", "What does the four line form assume about how a candidate learns?", "That the wrong option teaches as much as the key. A provision read in the wrong direction is the commonest error, and the fourth line names the direction rather than the fact."]
+ ]
+},
+"28c-prelims-mppsc": {
+ "chain": {
+  "Demand": "A State paper that asks the same Constitution in the vocabulary of Madhya Pradesh, so that a national answer is necessary and not sufficient.",
+  "Actor": "The State Public Service Commission, and the candidate who has to carry the Union framework and the State's own law.",
+  "Forum": "Paper I of the State prelims, and the State column that the bank prints for the other commissions.",
+  "Instrument": "The State syllabus, the Adhiniyam of 1993, the Scheduled Areas of the Fifth Schedule, the State Finance Commission under Article 243I, and the State's own seats, divisions and reservations.",
+  "Outcome": "A method for the State paper: answer the constitutional question from the Union text and the State question from the State statute, and keep the two on one page of notes.",
+  "Gap": "The State paper asks for provisions that the Union paper treats in general and the State paper asks by name, and the State's figures move by notification. The gap is currency and the rule that an item belongs to the Commission that asked it is the discipline that keeps the two layers apart."
+ },
+ "questions": [
+  ["F", "In what vocabulary does the State paper ask the constitutional question?", "The vocabulary of Madhya Pradesh: Janpad and Zila Panchayat rather than Panchayat Samiti and Zilla Parishad, the Adhiniyam of 1993 rather than a Union Act, the Scheduled Areas of the Fifth Schedule rather than the tribal areas of the Sixth, and the State Finance Commission under Article 243I rather than the Finance Commission under Article 280 (section 27.4)."],
+  ["F", "Which article provides for the State Finance Commission, and how often is it constituted?", "Article 243I, once in five years (item P-M-001)."],
+  ["F", "What rule decides which Commission an item belongs to?", "An item belongs to the Commission that asked it, which is why the State track prints first in the State's vocabulary and the Union track second (section 27.4)."],
+  ["A", "Why is the State paper harder than the Union paper on the same provision?", "Because it asks for the State's own seats, divisions, reservation in local bodies and the Governor's special responsibility for the Scheduled Areas, which the Union paper treats in general (section 27.4)."],
+  ["A", "Why does an answer that is all Constitution and no State answer half a State question?", "Because the State paper asks what the provision has done in Madhya Pradesh, so the provision is the frame and the State's record is the answer (section 28.7)."],
+  ["A", "Why is the article still necessary in a State answer?", "Because without it the answer is a description of the State's practice with no standard to measure it against, and the State paper marks both the provision and the record."]
+ ]
+},
+"28d-prelims-mocks": {
+ "chain": {
+  "Demand": "A timed test that would show a candidate what the paper feels like, before the paper decides it.",
+  "Actor": "The candidate, and the key which is withheld to the last station.",
+  "Forum": "Two mocks, one in the State pattern and one in the Union pattern, each taken on paper with a clock.",
+  "Instrument": "The clock, the marking rule of two marks for a correct answer and two thirds off for a wrong one, and a key held back until the attempt is over.",
+  "Outcome": "A short list for the week, made of the four items missed, rather than a score.",
+  "Gap": "A mock tests what it happens to contain, and a candidate can pass one and fail the real paper. The gap is coverage, and the remedy is the ledger and the list of four, not the score."
+ },
+ "questions": [
+  ["F", "How many mocks are there, and in which patterns?", "Two: Mock A in the State pattern and Mock B in the Union pattern, each taken with a clock and on paper (section 27.6)."],
+  ["F", "How is a mock marked?", "Two marks for a correct answer and two thirds off for a wrong one (section 27.6)."],
+  ["F", "How many items does Mock A carry, and in what time?", "Twelve items in forty minutes, which is three minutes and twenty seconds an item, the pace of the State paper (section 27.6)."],
+  ["A", "Why is a mock taken with the key open not a mock?", "Because the paper tests what can be recalled under the clock, and with the key open it becomes a reading exercise that cannot show what is missing (section 27.6)."],
+  ["A", "Why are the four items missed the list for the week rather than a score?", "Because the score says how the attempt went and the four items say what to read, and four is short enough to be done before the next mock (section 27.6)."],
+  ["A", "Why does the pace matter as much as the marking?", "Because three minutes and twenty seconds an item is the rhythm the State paper sets, and a mock taken at another pace trains a habit the paper will punish."]
+ ]
+},
+"28e-prelims-ledger": {
+ "chain": {
+  "Demand": "A record of what the bank holds and what it cannot hold, so that a candidate can see the gap between the papers and the shelf.",
+  "Actor": "The candidate, and the ledger that counts the items, the tracks and the chapters, and counts the defect too.",
+  "Forum": "Section 27.8 of the prelims part: the disputed keys and the ledger.",
+  "Instrument": "The rule for a contested key, the three differences a reader should expect, and the counts of items, tracks and chapters.",
+  "Outcome": "A coverage statement: thirty items, three tracks and twenty two chapters, with the absence of official papers counted as a defect of the shelf.",
+  "Gap": "No official key is in the tree, so no item can be printed with one, and the station says so in the plainest words it has. The defect is counted rather than concealed, which is honest and is still a defect: the bank can teach the provision and cannot certify the Commission's answer."
+ },
+ "questions": [
+  ["F", "What does the bank print where an official key is contested?", "The answer the Commission published, the objection, and what the book prints. It does not print a verdict (section 27.7)."],
+  ["F", "How many items are in the ledger, in how many tracks, and across how many chapters?", "Thirty items, three tracks, and twenty two chapters of this book (section 27.8)."],
+  ["F", "Which three differences should a reader expect to find contested?", "Reservation in promotion, where Article 16(4A) and the judgments of 2006 and 2018 are quoted for opposite results; the creamy layer, where the Sudarshan Reddy reference of 2022 is still open; and the sedition provision, which is stayed and still on the statute book (section 27.7)."],
+  ["A", "Why does the bank refuse to print a verdict on a contested key?", "Because a candidate is marked on the Commission key and not on the better view, and an item that teaches the better view without teaching the key teaches a lost mark (section 27.7)."],
+  ["A", "Why is the absence of official papers counted as a defect rather than concealed?", "Because every row's source column carries one finding, that the item was authored for this book, and a defect that is counted can be repaired while a defect that is concealed cannot (section 27.8)."],
+  ["A", "What does the count of chapters show a candidate that the count of items does not?", "Which parts of the book the bank actually reaches, which is a coverage statement and not a promise, and the candidate can see where the bank is silent before the paper does."]
+ ]
+},
+"29a-mains-method": {
+ "chain": {
+  "Demand": "An answer written by hand, inside a clock and a word band, on a page an examiner will read once.",
+  "Actor": "The candidate, who has to produce the object, and the build that measures the count printed under each page.",
+  "Forum": "The mains lab: a facsimile page, the band, and the diagram in the margin.",
+  "Instrument": "Fifteen words a mark, so that a ten mark answer is 150 words and a fifteen mark answer 250, with the band as a floor and a ceiling; the form of state, then support, then qualify; and three labels and an arrow in the margin.",
+  "Outcome": "An answer whose first sentence answers the question, whose body names the provision and the case, and whose close qualifies in one sentence, with the word count printed on its face.",
+  "Gap": "A page can sit inside the band and still not answer the question, and the count cannot see that. The measure is arithmetic and the fault it cannot catch is judgement, which is why the six checks of the ledger come after the band and not instead of it."
+ },
+ "questions": [
+  ["F", "How many words does a mark allow, and what does that make a ten mark and a fifteen mark answer?", "Fifteen words a mark: 150 words for ten marks and 250 for fifteen (section 28.1)."],
+  ["F", "What are the three parts of the form this chapter teaches?", "State, then support, then qualify: the opening sentence answers the question, the body names the provision and the case, and the close qualifies in one sentence (section 28.0)."],
+  ["F", "What does the margin diagram carry?", "Three labels and an arrow, because a diagram that needs a paragraph is not a margin diagram (section 28.0)."],
+  ["A", "Why is the band a floor as well as a ceiling?", "So that an answer too short to argue and an answer too long to finish are both visible on the face of the page (section 28.1)."],
+  ["A", "Why does the build print the word count under each page?", "So that a page which has slipped outside its band says so itself, and the candidate does not have to guess whether the answer was the right length."],
+  ["A", "Why is an answer that does not name the article an essay?", "Because the article is what makes the answer a legal argument rather than a comment, and a marker looking for the provision has nothing to mark (section 28.0)."]
+ ]
+},
+"29b-mains-upsc-bank": {
+ "chain": {
+  "Demand": "A Union mains question that asks in one instruction word, carries two or three limbs, and sometimes plants a claim in the stem that has to be tested.",
+  "Actor": "The Union Public Service Commission, which sets the question, and the candidate who decodes it before writing.",
+  "Forum": "General Studies Paper II of the Union mains, and the bank of twelve Union questions on the chapters that answer them.",
+  "Instrument": "The four instruction words, the rule that a limb is a paragraph, and the wrong option the stem invites.",
+  "Outcome": "A decoded question: the task the instruction word sets, the limbs counted as paragraphs, and the claim in the stem identified as a claim.",
+  "Gap": "The question does not state its own limbs, and the count is the candidate's inference. An answer that discusses a question that asked it to examine has written the wrong answer well, and no marker can give it the marks of the question that was set."
+ },
+ "questions": [
+  ["F", "What does each of the four instruction words ask for?", "Examine asks for the parts and their relation; discuss for the case for and against; evaluate for a judgement with a standard; critically analyse for the standard itself to be questioned (section 28.2)."],
+  ["F", "How many limbs does a fifteen mark question usually have, and what does each limb want?", "Two or three, and each limb wants a paragraph (section 28.2)."],
+  ["F", "What does the Union bank print for each question?", "The question, its marks, the chapter that answers it, and the instruction and the limbs; twelve Union questions are placed on the chapters (section 28.3)."],
+  ["A", "Why is a quotation in the stem a claim rather than a premise?", "Because a stem that says a doctrine has no textual basis invites the answer to accept the fact and then explain why the doctrine survives, and an answer that treats the quotation as a premise argues with the question (section 28.2)."],
+  ["A", "Why does counting the limbs do most of the planning?", "Because a limb is a paragraph, so the count fixes the shape and the length at once, and a paragraph without a limb is either padding or a second answer."],
+  ["A", "Why is a bank that places each question on its chapter useful before writing rather than after?", "Because the reading can be done before the answer, and an answer written to the chapter carries the provision and the case in the order the question asks for them."]
+ ]
+},
+"29c-mains-models": {
+ "chain": {
+  "Demand": "An answer to compare against, in the format the paper asks for, rather than a list of points about the topic.",
+  "Actor": "The candidate, and the examiner whose scheme the model has to approximate.",
+  "Forum": "The facsimile pages, where each answer is set in the shape it would take in the booklet.",
+  "Instrument": "Twelve answers in two mark bands, ten marks and fifteen, each with an introduction, a body in parts and a conclusion, printed with its word count and the band it must stay inside.",
+  "Outcome": "A set of answers that can be read for structure, compared with the candidate's own, and used to calibrate length against marks.",
+  "Gap": "A model answer is one good answer and not the only good answer, and a candidate who copies it has learned a text rather than a method. The gap is judgement, which is why the page is set as an object with its count and its margin diagram rather than as a text to be reproduced."
+ },
+ "questions": [
+  ["F", "How many model answers are there, and how are they grouped?", "Twelve, in three groups of four printed at sections 28.4, 28.5 and 28.6, each with its marks, its word count and its chapter."],
+  ["F", "What word band does a ten mark answer have, and what does a fifteen mark answer have?", "120 to 160 words for ten marks and 200 to 260 words for fifteen (the bands printed under the answers)."],
+  ["F", "What does the note under each answer print?", "The word count, the band and the chapter the answer comes from, for example 213 words, band 200 to 260, chapter 10."],
+  ["A", "Why is a model answer dangerous if it is memorised?", "Because it answers the question it was written for and not the one on the paper. The shape and the calibration transfer, and the sentences do not."],
+  ["A", "What should a candidate compare in a model?", "The number of points, the space given to each, the place of the case law and the length of the introduction, because those are the parts that can be copied without copying the content."],
+  ["A", "Why does a facsimile page teach what a page of advice cannot?", "Because the object is what the candidate has to produce: the page shows how much margin is left, how the diagram sits beside the prose, and how long 250 words actually is."]
+ ]
+},
+"29d-mains-mppsc": {
+ "chain": {
+  "Demand": "A State paper that asks what a provision has done in Madhya Pradesh, where the Union paper asks the candidate to discuss the provision.",
+  "Actor": "The State Public Service Commission, and the candidate who must name the State in the answer and not decorate with it.",
+  "Forum": "The MPPSC mains paper, and the State stations carried by the chapters.",
+  "Instrument": "The State material in the chapters that carry a State station: the Adhiniyam of 1993, the Scheduled Areas of the Fifth Schedule, the seats fixed by the Delimitation Order of 2008, and the two commissions that run an election in the State.",
+  "Outcome": "An answer that carries the article and the State's record together, with the State named in the answer and not used as ornament.",
+  "Gap": "The State's material changes by notification, and no national source keeps it current, so an answer can be right about the article and stale about the State. The chapter locates the State stations and dates them; the candidate still has to check the date at the time of reading."
+ },
+ "questions": [
+  ["F", "What is the difference between the two papers' questions?", "The Union paper asks the candidate to discuss a provision; the State paper asks what the provision has done in Madhya Pradesh (section 28.7)."],
+  ["F", "Where does the State material sit in this book?", "In the chapters that carry a State station: the panchayats of the Adhiniyam of 1993, the Scheduled Areas of the Fifth Schedule, the seats of the Assembly under the Delimitation Order of 2008, and the two commissions that run an election in the State (section 28.7)."],
+  ["F", "What is the worked example of a State question in this section?", "A question on the Seventy-third Amendment in Madhya Pradesh, which is a question about a reservation raised to one half in 2006 and a State Finance Commission that decides whether the seat carries money (section 28.7)."],
+  ["A", "Why does an answer of State material only answer none of the question?", "Because the article is the standard the State's record is measured against, and without it the answer describes a practice without saying what it is an instance of."],
+  ["A", "Why does an answer of Constitution only answer half of it?", "Because the State paper asks for the State's record, and a discussion of the provision stops exactly where the State marking begins (section 28.7)."],
+  ["A", "Why is the State material described as not decoration?", "Because it is the substance of the question: the reservation figure and the Commission's decision are what the answer is about, and a State name in the introduction is not the State layer."]
+ ]
+},
+"29e-mains-ledger": {
+ "chain": {
+  "Demand": "An answer written under time that has to be checked before it is marked, because the marks are awarded for six things and not for effort.",
+  "Actor": "The candidate, against a marking scheme that the paper describes but does not publish.",
+  "Forum": "Section 28.9, where the ledger of the lab is kept and the six checks are applied to a page.",
+  "Instrument": "Six checks drawn from the marks: the first sentence answers the question, the article is named, the judgment carries its year, every limb of the question has a paragraph, the close is a restatement and a qualification rather than a summary, and the diagram in the margin is a structure and not a decoration.",
+  "Outcome": "An answer that can be tested against the six parts of the marking before an examiner reads it, with a current affairs window of two items rather than a summary of the past.",
+  "Gap": "The six checks are the six parts of the marking and none of them can test whether the provision named is the right one. A page can pass all six and still be wrong about the article, which is why the check is a floor and the chapter that carries the provision is still to be read."
+ },
+ "questions": [
+  ["F", "What are the six checks, in the order the section gives them?", "The first sentence answers the question; the article is named; the judgment carries its year; every limb of the question has a paragraph; the close is a restatement and a qualification rather than a summary; and the diagram in the margin is a structure and not a decoration (section 28.9)."],
+  ["F", "Where do the six checks come from?", "From the marks: the paper marks the answer to the question, the provision, the authority, the limbs, the judgement and the presentation, and the six checks are those six parts (section 28.9)."],
+  ["F", "How many current affairs items does the window carry, and which are they?", "Two: the bond judgment of February 2024 with the general election of that year, and the President's rule in Manipur of February 2025, revoked in February 2026 (section 28.9)."],
+  ["A", "Why is the fifth check about the close?", "Because a close that restates the body has spent words to say what was already said, while a close that restates and qualifies completes the judgement the question asked for (section 28.9)."],
+  ["A", "Why is an answer on Article 356 that stops at Bommai an answer from 1994?", "Because the record has moved: the window carries the President's rule in Manipur of February 2025, revoked in February 2026, and an answer that stops at the case of 1994 has not read the present (section 28.9)."],
+  ["A", "Why can these checks be applied before an examiner marks the answer?", "Because each check is one of the six parts of the marking, so the writer can test the page against the scheme the examiner will use, and the faults can be found while they are still cheap to correct."]
+ ]
+}
+}

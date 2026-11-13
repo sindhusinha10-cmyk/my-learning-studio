@@ -1,20 +1,20 @@
-# 01 Historical Background, 1773–1947 — the visual plan
+# 01 Historical Background, 1773-1947 : the visual plan
 
 Every visual is one of five kinds, and the choice is a rule, not a mood:
 
 | Kind | Use it when | It cannot do |
 |---|---|---|
-| **SVG · diagram** | the point is a *relation* — order, layers, a fork, a trade-off | show a place, a person or a crowd |
+| **SVG · diagram** | the point is a *relation* : order, layers, a fork, a trade-off | show a place, a person or a crowd |
 | **SVG · story** | the argument has a sequence that must be watched | carry a fact by itself |
 | **SVG · map** | the point is *where* | stay accurate without data |
-| **IMAGE · scene** | the point is an *event* — a battle, a gathering, a movement | carry a date, a name or a number |
+| **IMAGE · scene** | the point is an *event* : a battle, a gathering, a movement | carry a date, a name or a number |
 | **CHART · bars** | the point is a *comparison of numbers* | explain why the numbers are what they are |
 
 ## The plan
 
 | ID | Kind | Layout / scene | What it must carry | Part |
 |---|---|---|---|---:|
-| 01-S1 | SVG · story | `story` | the chapter argument, revealed in five to seven steps — Which colonial instruments actually survived into the 1950 Constitution, and through which article? | 1 |
+| 01-S1 | SVG · story | `story` | the chapter argument, revealed in five to seven steps : Which colonial instruments actually survived into the 1950 Constitution, and through which article? | 1 |
 | 01-D1 | SVG · diagram | `actors` | the Company machine in London and India, before 1773 | 1 |
 | 01-D1b | SVG · diagram | `timeline` | six Charter Acts, each handing over one more function | 1 |
 | 01-D1c | SVG · diagram | `timeline` | the instruments of this part on one axis, in order | 1 |
@@ -28,7 +28,7 @@ Every visual is one of five kinds, and the choice is a rule, not a mood:
 | 01-D4c | SVG · diagram | `timeline` | the instruments of this part on one axis, in order | 4 |
 | 01-I1 | IMAGE · scene | `Buxar, 1764` | A Mughal-era battlefield at dawn in the plains of Bihar: Company sepoys in red coats in loose formation, Mughal cavalry and matchlock men behind an earthwork, an elephant with a howdah in the middle distance, dust and low sun, no flags with symbols, no text | 1 |
 | 01-I2 | IMAGE · scene | `The Revolt, 1857` | A North Indian cantonment in 1857: sepoys breaking formation, a mounted officer trying to hold the line, a burning bungalow behind, families and camp followers in the middle distance, smoke, no text | 3 |
-| 01-I3 | IMAGE · scene | `Jallianwala Bagh, 1919` | A walled open ground in Amritsar seen from above, a dense crowd seated and standing, narrow entry lanes, one figure at the wall, dust, harsh afternoon light, restrained — no bodies, no blood, no text | 4 |
+| 01-I3 | IMAGE · scene | `Jallianwala Bagh, 1919` | A walled open ground in Amritsar seen from above, a dense crowd seated and standing, narrow entry lanes, one figure at the wall, dust, harsh afternoon light, restrained : no bodies, no blood, no text | 4 |
 | 01-I4 | IMAGE · scene | `Round Table, 1931` | A long table in a London room, three rows of Indian delegates in achkan and turban beside British ministers in dark suits, tall windows, papers and inkstands, no text | 4 |
 | 01-I5 | IMAGE · scene | `The Partition of Bengal, 1905` | A crowded bazaar street in Bengal in 1905: a notice pasted on a wall with a small crowd reading it, a boy holding up a handbill, a shopkeeper pulling down a shutter, bolts of mill cloth piled outside a shop, monsoon light, no legible writing on the notice, no text | 3 |
 | 01-I6 | IMAGE · scene | `The Simon Commission arrives, 1928` | A railway platform in an Indian city in 1928: a line of policemen holding back a large crowd, black flags raised above the crowd, a few men in western suits on the platform, steam from a stopped train, high contrast afternoon light, no legible slogans, no text | 4 |
@@ -38,7 +38,7 @@ Every visual is one of five kinds, and the choice is a rule, not a mood:
 
 ## Images to generate
 
-Copy-paste prompts. A generated image **never carries a fact** — no date, no number, no name inside the picture. The caption underneath carries the fact, and we write the caption.
+Copy-paste prompts. A generated image **never carries a fact** : no date, no number, no name inside the picture. The caption underneath carries the fact, and we write the caption.
 
 ### 01-I1 · Buxar, 1764 · part 1
 
@@ -67,7 +67,7 @@ editorial history illustration, flat vector shapes with soft grain, warm paper b
 _Generated. The caption under the figure in the chapter carries the fact; the picture carries only the scene._
 
 ```
-editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: A walled open ground in Amritsar seen from above, a dense crowd seated and standing, narrow entry lanes, one figure at the wall, dust, harsh afternoon light, restrained — no bodies, no blood, no text
+editorial history illustration, flat vector shapes with soft grain, warm paper background #fbfaf7, palette of saffron #c2410c, indigo #3b3b98, green #14684f, crimson #a51d2d and gold #8a6d1f, muted and restrained, no text, no lettering, no flags with invented symbols, 16:9. Scene: A walled open ground in Amritsar seen from above, a dense crowd seated and standing, narrow entry lanes, one figure at the wall, dust, harsh afternoon light, restrained : no bodies, no blood, no text
 ```
 
 ### 01-I4 · Round Table, 1931 · part 4
@@ -117,30 +117,30 @@ The rule: an event that changed an instrument, or that a question can be set on,
 | Year | Event | What it changed | Visual | Part |
 |---|---|---|---|---:|
 | 1757 | Battle of Plassey | The Company wins Bengal and stops being only a trading body | IMAGE | 1 |
-| 1764 | Battle of Buxar; the diwani of 1765 | Revenue and civil justice of Bengal, Bihar and Orissa pass to the Company — it becomes diwan, and therefore a government | IMAGE | 1 |
-| 1772 | The Company asks Parliament for a loan | A private corporation that cannot pay its debts but rules a province — the fact that made the Regulating Act necessary | DIAGRAM | 1 |
+| 1764 | Battle of Buxar; the diwani of 1765 | Revenue and civil justice of Bengal, Bihar and Orissa pass to the Company : it becomes diwan, and therefore a government | IMAGE | 1 |
+| 1772 | The Company asks Parliament for a loan | A private corporation that cannot pay its debts but rules a province : the fact that made the Regulating Act necessary | DIAGRAM | 1 |
 | 1773 | Regulating Act 1773 | First parliamentary control; Governor of Bengal becomes Governor-General; Council of four; Supreme Court at Calcutta | DIAGRAM | 1 |
 | 1781 | Amending Act (Act of Settlement) | Ends the war between the Supreme Court and the Governor-General-in-Council | DIAGRAM | 1 |
-| 1784 | Pitt's India Act | A Board of Control in London; the Company keeps patronage, the Crown keeps policy — "double government" | DIAGRAM | 2 |
+| 1784 | Pitt's India Act | A Board of Control in London; the Company keeps patronage, the Crown keeps policy : "double government" | DIAGRAM | 2 |
 | 1813 | Charter Act 1813 | Monopoly ends except in tea and China trade; Rs 1 lakh a year for education | TIMELINE | 2 |
 | 1833 | Charter Act 1833 | Final centralisation: Governor-General of India, all law-making vested in him, a Law Member, and Indians admitted to office | DIAGRAM | 2 |
 | 1853 | Charter Act 1853 | First open competition for the civil service (Macaulay Committee, 1854); legislation separated from administration | DIAGRAM | 2 |
 | 1857 | The Revolt | Destroys the Company’s legitimacy: a trading body cannot be trusted with an army | IMAGE | 3 |
 | 1858 | Government of India Act 1858 | Crown rule: Secretary of State, Viceroy, and the end of double government | DIAGRAM | 3 |
-| 1861 | Indian Councils Act 1861 | Portfolio system; Indians nominated to the legislative council — the first Indian in a law-making body | DIAGRAM | 3 |
+| 1861 | Indian Councils Act 1861 | Portfolio system; Indians nominated to the legislative council : the first Indian in a law-making body | DIAGRAM | 3 |
 | 1892 | Indian Councils Act 1892 | Indirect election in name; the right to discuss the budget | DIAGRAM | 3 |
-| 1905 | Partition of Bengal and the Swadeshi movement | A local administrative decision becomes a national movement — the first mass agitation, and the reason for separate electorates four years later | IMAGE | 3 |
-| 1909 | Indian Councils Act 1909 (Morley-Minto) | Separate electorates for Muslims — a communal answer to a nationalist problem | DIAGRAM | 4 |
+| 1905 | Partition of Bengal and the Swadeshi movement | A local administrative decision becomes a national movement : the first mass agitation, and the reason for separate electorates four years later | IMAGE | 3 |
+| 1909 | Indian Councils Act 1909 (Morley-Minto) | Separate electorates for Muslims : a communal answer to a nationalist problem | DIAGRAM | 4 |
 | 1919 | Government of India Act 1919 | Dyarchy in the provinces; bicameral centre; the first direct election | DIAGRAM | 4 |
 | 1919 | Rowlatt Act and Jallianwala Bagh | Turns dyarchy from a concession into a grievance; the Non-Cooperation movement follows | IMAGE | 4 |
 | 1928 | Simon Commission and the Nehru Report | No Indian member; boycott; the first Indian draft constitution answers it | DIAGRAM | 4 |
-| 1932 | Communal Award and the Poona Pact | Separate electorates for Depressed Classes replaced by reserved seats — the origin of the reserved-constituency device | IMAGE | 4 |
+| 1932 | Communal Award and the Poona Pact | Separate electorates for Depressed Classes replaced by reserved seats : the origin of the reserved-constituency device | IMAGE | 4 |
 | 1935 | Government of India Act 1935 | Provincial autonomy; three lists; a federation that never came into being | DIAGRAM | 4 |
-| 1947 | Indian Independence Act 1947 | Dominion status, partition, and the lapse of paramountcy — the slate the Constituent Assembly inherited | DIAGRAM | 4 |
+| 1947 | Indian Independence Act 1947 | Dominion status, partition, and the lapse of paramountcy : the slate the Constituent Assembly inherited | DIAGRAM | 4 |
 
 ### Detected in the source, not curated
 
-These carry an event word — a battle, a gathering, an act — but did not make the curated register. Each is either redundant with a curated row, or is an instrument already in the blueprint. Check the list; if one belongs above, move it.
+These carry an event word : a battle, a gathering, an act : but did not make the curated register. Each is either redundant with a curated row, or is an instrument already in the blueprint. Check the list; if one belongs above, move it.
 
 | Year | Sentence | p. | Kind |
 |---|---|---:|---|
@@ -157,12 +157,12 @@ These carry an event word — a battle, a gathering, an act — but did not make
 | 1853 | Charter Act of 1853 This was the last of the series of Charter Acts passed by the British Parliament bet | 28 | statute |
 | 1854 | Accordingly, the Macaulay Committee (the Committee on the Indian Civil Service) was appointed in 1854. 3 | 28 | institution |
 | 1858 | In 1858, in the wake of the ‘sepoy mutiny’, the British Crown assumed direct responsibility for the gove | 25 | revolt |
-| 1858 | The Crown Rule (1858–1947) THE COMPANY RULE (1773–1858) Regulating Act of 1773 This act was of great con | 25 | statute |
+| 1858 | The Crown Rule (1858-1947) THE COMPANY RULE (1773-1858) Regulating Act of 1773 This act was of great con | 25 | statute |
 | 1858 | INDIAN POLIY BY M LAXMIKANTH 8TH EDITION 29 Government of India Act of 1858 This significant Act was ena | 29 | battle |
 | 1858 | It abolished the Council of India, established by the Government of India Act of 1858. | 33 | institution |
 | 1861 | Indian Councils Act of 1861 After the great revolt of 1857, the British Government felt the necessity of | 29 | revolt |
 | 1861 | The Indian Councils Act of 1861 is an important landmark in the constitutional and political history of  | 29 | statute |
-| 1862 | In 1862, Lord Canning, the then Viceroy, nominated three Indians to his legislative council—the Raja of  | 29 | institution |
+| 1862 | In 1862, Lord Canning, the then Viceroy, nominated three Indians to his legislative council - the Raja of  | 29 | institution |
 | 1892 | Indian Councils Act of 1892 The features of this Act were as follows: 1. | 30 | statute |
 | 1909 | Indian Councils Act of 1909 This Act is also known as Morley-Minto Reforms (Lord Morley was the then Sec | 30 | statute |
 | 1919 | Government of India Act of 1919 On August 20, 1917, the British Government declared, for the first time, | 31 | statute |
@@ -180,27 +180,27 @@ These carry an event word — a battle, a gathering, an act — but did not make
 | 1947 | On the same day (June 3, 1947), Lord Mountbatten, the Viceroy of India, put forth the partition plan, kn | 34 | partition |
 | 1947 | It proclaimed the lapse of British paramountcy over the Indian princely states and treaty relations with | 35 | settlement |
 | 1947 | The act came into force on August 15, 1947. 10The boundaries between the two Dominions were determined b | 38 | institution |
-| — | It designated the Governor of Bengal as the ‘Governor-General of Bengal’ and created an Executive Counci | 25 | institution |
-| — | It exempted the Governor-General and the Council from the jurisdiction of the Supreme Court for the acts | 26 | institution |
-| — | It laid down that the appeals from the Provincial Courts could be taken to the Governor-General- in-Coun | 26 | institution |
-| — | It empowered the Governor-General-in-Council to frame regulations for the Provincial Courts and Councils | 26 | institution |
-| — | He should be given power to override the decision of his council in special cases. 2. | 27 | institution |
-| — | It extended the overriding power given to Lord Cornwallis over his council, to all future Governor-Gener | 27 | institution |
-| — | It provided that the Commander-in-Chief was not to be a member of the Governor-General’s council, unless | 27 | institution |
-| — | It separated, for the first time, the legislative and executive functions of the Governor-General’s coun | 28 | institution |
-| — | It provided for the addition of six new members called legislative councillors to the council. | 28 | institution |
-| — | In other words, it established a separate Governor-General’s legislative council which came to be known  | 28 | institution |
-| — | This legislative wing of the council functioned as a mini-Parliament, adopting the same procedures as th | 28 | institution |
-| — | It introduced, for the first time, local representation in the Indian (Central) Legislative Council. | 28 | institution |
-| — | Of the six new legislative members of the Governor-General’s council, four members were appointed by the | 28 | institution |
-| — | It established a 15-member council of India to assist the Secretary of State for India. | 29 | institution |
-| — | The secretary of state was made the Chairman of the council. 5. | 29 | institution |
-| — | It constituted the Secretary of State-in-Council as a body corporate, capable of suing and being sued in | 29 | institution |
-| — | It, thus, provided that the Viceroy should nominate some Indians as non-official members of his expanded | 29 | institution |
-| — | It empowered the Viceroy to make rules and orders for the more convenient transaction of business in the | 30 | institution |
-| — | Under this, a member of the viceroy’s council was made in-charge of one or more departments of the Gover | 30 | institution |
-| — | It empowered the Viceroy to issue ordinances, without the concurrence of the legislative council, during | 30 | institution |
-| — | The number of members in the Central legislative council was raised from 16 to 60. | 30 | institution |
-| — | It retained official majority in the Central legislative council, but allowed the provincial legislative | 30 | institution |
-| — | Satyendra Prasad Sinha became the first Indian to join the viceroy’s executive council. | 31 | institution |
-| — | The transferred subjects were to be administered by the Governor with the aid of Ministers responsible t | 31 | institution |
+| : | It designated the Governor of Bengal as the ‘Governor-General of Bengal’ and created an Executive Counci | 25 | institution |
+| : | It exempted the Governor-General and the Council from the jurisdiction of the Supreme Court for the acts | 26 | institution |
+| : | It laid down that the appeals from the Provincial Courts could be taken to the Governor-General- in-Coun | 26 | institution |
+| : | It empowered the Governor-General-in-Council to frame regulations for the Provincial Courts and Councils | 26 | institution |
+| : | He should be given power to override the decision of his council in special cases. 2. | 27 | institution |
+| : | It extended the overriding power given to Lord Cornwallis over his council, to all future Governor-Gener | 27 | institution |
+| : | It provided that the Commander-in-Chief was not to be a member of the Governor-General’s council, unless | 27 | institution |
+| : | It separated, for the first time, the legislative and executive functions of the Governor-General’s coun | 28 | institution |
+| : | It provided for the addition of six new members called legislative councillors to the council. | 28 | institution |
+| : | In other words, it established a separate Governor-General’s legislative council which came to be known  | 28 | institution |
+| : | This legislative wing of the council functioned as a mini-Parliament, adopting the same procedures as th | 28 | institution |
+| : | It introduced, for the first time, local representation in the Indian (Central) Legislative Council. | 28 | institution |
+| : | Of the six new legislative members of the Governor-General’s council, four members were appointed by the | 28 | institution |
+| : | It established a 15-member council of India to assist the Secretary of State for India. | 29 | institution |
+| : | The secretary of state was made the Chairman of the council. 5. | 29 | institution |
+| : | It constituted the Secretary of State-in-Council as a body corporate, capable of suing and being sued in | 29 | institution |
+| : | It, thus, provided that the Viceroy should nominate some Indians as non-official members of his expanded | 29 | institution |
+| : | It empowered the Viceroy to make rules and orders for the more convenient transaction of business in the | 30 | institution |
+| : | Under this, a member of the viceroy’s council was made in-charge of one or more departments of the Gover | 30 | institution |
+| : | It empowered the Viceroy to issue ordinances, without the concurrence of the legislative council, during | 30 | institution |
+| : | The number of members in the Central legislative council was raised from 16 to 60. | 30 | institution |
+| : | It retained official majority in the Central legislative council, but allowed the provincial legislative | 30 | institution |
+| : | Satyendra Prasad Sinha became the first Indian to join the viceroy’s executive council. | 31 | institution |
+| : | The transferred subjects were to be administered by the Governor with the aid of Ministers responsible t | 31 | institution |

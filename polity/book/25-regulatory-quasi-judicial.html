@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Regulatory and Quasi-Judicial Bodies</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The board</div><a href="#s24-0"><b>24.0</b>The map: three terms</a><div class="grp">Part 2 · The tribunals</div><a href="#s24-1"><b>24.1</b>Tribunals</a><div class="grp">Part 3 · The regulators</div><a href="#s24-2"><b>24.2</b>The regulators</a><div class="grp">Part 4 · Independence</div><a href="#s24-3"><b>24.3</b>Independence</a><div class="grp">Part 5 · The State</div><a href="#s24-5"><b>24.4</b>Madhya Pradesh</a><div class="grp">Part 4 · Current affairs</div><a href="#s24-6"><b>24.5</b>Current affairs</a><a href="#panel-25-regulatory-quasi-judicial">panel-25-regulatory-quasi-judicial</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 24</span></div><div class="chapopen" data-chapter="24">
+<span class="chapno">Chapter 24</span>
+<h1>Regulators, Tribunals, and the Power<br>the Constitution Never Named</h1>
+<p class="dek">Parliament hands a market, a tariff or a service dispute to a body that is neither a court
+nor a ministry. The Constitution names almost none of these bodies. It names one door that stays open
+whatever Parliament builds.</p>
+<div class="settles"><b>What this chapter settles.</b> The three terms of art and the two questions that
+separate them; the eight regulators and the year each was made; the two Articles that allow a tribunal
+and the judgment that read them down; the reform of 2021 struck down and re-enacted; the Reserve Bank
+and the committee of six that now sets the policy rate; the three levers of independence; and the
+State's own bodies, from an electricity commission to a revenue board older than the Constitution.</div>
+
+<section class="chain" data-causal="6">
+<h3>How this chapter's rule came to exist, in six lines</h3>
+<div class="tablewrap"><table class="tbl chain">
+<caption>The causal spine of this chapter</caption>
+<thead><tr><th>The field</th><th>What it records here</th></tr></thead>
+<tbody>
+<tr><td><b>Demand</b></td><td>Specialised decisions at a speed a court could not manage, and regulation of markets that did not exist when the Constitution was written.</td></tr>
+<tr><td><b>Actor</b></td><td>Parliament for the statutes, the executive for the members, and the courts in the litigation about the tribunals.</td></tr>
+<tr><td><b>Forum</b></td><td>Parliament, and the Supreme Court, which has had to decide what a tribunal is.</td></tr>
+<tr><td><b>Instrument</b></td><td>Articles 323A and 323B, the Administrative Tribunals Act 1985, the Tribunals Reforms Act 2021, and the statutes that create the regulators of securities, telecom, competition and insolvency.</td></tr>
+<tr><td><b>Outcome</b></td><td>A tribunal system with a constitutional basis, and a set of regulators with statutory powers, statutory tenure and a power to decide rights.</td></tr>
+<tr><td><b>Gap</b></td><td>The Constitution provides for tribunals and says nothing about their independence. Who appoints, for how long and on what conditions has been left to statute, amended repeatedly, and to the courts, which struck down the tenure provisions of 2021 only to see the same design re-enacted. A body that decides like a court and is staffed like a department is the unresolved category this chapter describes.</td></tr>
+</tbody></table></div>
+</section>
+
+
+</div>
+
+<h2 id="s24-0" data-station="s24-0" data-num="24.0" data-nav="The map: three terms" data-group="Part 1 · The board"><span class="n">24.0</span>The map: three terms of art, eight regulators, and the two questions that sort them</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p>A <b>regulator</b> makes rules for a market and supervises it.</p>
+
+<p>A
+<b>quasi-judicial body</b> decides a dispute between two parties, after hearing them, and gives reasons.</p>
+
+<p>A <b>tribunal</b> is a body created under <b>Article 323A or 323B</b> to decide a defined class of
+disputes in place of the ordinary courts. Eight bodies regulate the economy, each under its own statute,
+and <b>not one of them appears in the Constitution</b>.</p>
+
+<figure class="fig" data-slug="ch24-board"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1260" data-kind="plate" data-slots="NAME, DATE, WHO, WHAT, WHY HERE" data-entries="8" style="display:block;width:100%;height:auto" data-layout="ledger" role="img" aria-label="Eight rows, one per regulator, each with the statute and the year that made it, who answers for it, what it decides, and why it is on this page. A dashed panel below the roster carries the one test and the two questions that separate a regulator from a court, and the count of eight bodies and eight statutes."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="1260" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Eight regulators, the year each was made, and what each decides</text><text x="32.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">REGULATOR AND YEAR</text>
+<text x="224.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHO ANSWERS FOR IT · WHAT IT DECIDES · WHY IT IS ON THIS PAGE</text>
+<rect x="28.0" y="92.0" width="924.0" height="110.6" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<rect x="28.0" y="92.0" width="4.0" height="110.6" rx="0" fill="#33475b" stroke="#33475b" stroke-width="1.2"/>
+<text x="42.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Reserve Bank of<tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">India</tspan><tspan x="42.0" dy="14.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act of 1934, open 1</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">April 1935</tspan></text>
+<text x="224.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO The Governor, who chairs the Central Board and the Monetary Policy Committee<tspan x="224.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DID Money, banking, foreign exchange and payments; the issuer of currency and</tspan><tspan x="224.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the lender of last resort; opened in Calcutta, nationalised on 1 January 1949</tspan><tspan x="224.0" dy="14.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHY HERE The oldest, the government's banker, and the one whose licence orders go to</tspan><tspan x="224.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the securities tribunal</tspan></text>
+<rect x="28.0" y="209.6" width="924.0" height="95.1" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<rect x="28.0" y="209.6" width="4.0" height="95.1" rx="0" fill="#96603f" stroke="#96603f" stroke-width="1.2"/>
+<text x="42.0" y="231.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Securities and<tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Exchange Board</tspan><tspan x="42.0" dy="14.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">resolution of 1988,</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act of 1992</tspan></text>
+<text x="224.0" y="232.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO A Chairperson and members under section 4; the Act names no individual<tspan x="224.0" dy="18.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DID The securities market: section 11 to regulate, 11C to investigate, 15A to</tspan><tspan x="224.0" dy="19.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">penalise</tspan><tspan x="224.0" dy="14.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHY HERE The first of the three that began with no statute at all</tspan></text>
+<rect x="28.0" y="311.7" width="924.0" height="95.1" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<rect x="28.0" y="311.7" width="4.0" height="95.1" rx="0" fill="#96603f" stroke="#96603f" stroke-width="1.2"/>
+<text x="42.0" y="333.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Insurance Regulatory<tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and Development</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Authority</tspan><tspan x="42.0" dy="11.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act of 1999, renamed</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">since</tspan></text>
+<text x="224.0" y="334.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO Ten members; the Authority sits at Hyderabad, the one financial regulator outside<tspan x="224.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Mumbai and Delhi</tspan><tspan x="224.0" dy="14.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DID Insurance, and the terms on which a foreign insurer may hold capital</tspan><tspan x="224.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHY HERE The sector regulator whose orders go to the securities tribunal</tspan></text>
+<rect x="28.0" y="413.8" width="924.0" height="79.6" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<rect x="28.0" y="413.8" width="4.0" height="79.6" rx="0" fill="#96603f" stroke="#96603f" stroke-width="1.2"/>
+<text x="42.0" y="435.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Pension Fund<tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Regulatory and</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Development</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Authority</tspan></text>
+<text x="42.0" y="502.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">resolution of 2003,<tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act of 2013</tspan></text>
+<text x="224.0" y="436.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO The Authority; the Act names no individual<tspan x="224.0" dy="18.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DID Pensions: the National Pension System and the Atal Pension Yojana</tspan><tspan x="224.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHY HERE The second of the three born outside a statute, and it waited ten years</tspan></text>
+<rect x="28.0" y="500.4" width="924.0" height="95.1" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<rect x="28.0" y="500.4" width="4.0" height="95.1" rx="0" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="42.0" y="522.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Competition<tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Commission</tspan><tspan x="42.0" dy="14.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Raghavan Committee</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">2000, constituted</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">2009</tspan></text>
+<text x="224.0" y="523.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO The Commission; the party must be heard before an order under section 26(1)<tspan x="224.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DID Anti-competitive agreements, abuse of dominance and combinations; a</tspan><tspan x="224.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">penalty of up to 10 per cent of the average turnover of three years</tspan><tspan x="224.0" dy="14.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHY HERE The one whose penalty the Supreme Court cut down to the relevant turnover</tspan></text>
+<rect x="28.0" y="602.5" width="924.0" height="79.6" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<rect x="28.0" y="602.5" width="4.0" height="79.6" rx="0" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="42.0" y="624.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Telecom Regulatory<tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Authority</tspan><tspan x="42.0" dy="14.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act of 1997</tspan></text>
+<text x="224.0" y="625.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO The Authority; the Act names no individual<tspan x="224.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DID Tariffs and interconnection, and a recommendatory function on the licence</tspan><tspan x="224.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHY HERE The one whose dispute function was taken away in 2000</tspan></text>
+<rect x="28.0" y="689.1" width="924.0" height="79.6" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<rect x="28.0" y="689.1" width="4.0" height="79.6" rx="0" fill="#74383c" stroke="#74383c" stroke-width="1.2"/>
+<text x="42.0" y="711.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Food Safety and<tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Standards Authority</tspan><tspan x="42.0" dy="14.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act of 2006</tspan></text>
+<text x="224.0" y="712.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO The Authority; the Act names no individual<tspan x="224.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DID Standards for food, and the licensing of what is sold as food</tspan><tspan x="224.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHY HERE The regulator a State paper asks about after a food scare</tspan></text>
+<rect x="28.0" y="775.7" width="924.0" height="95.1" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<rect x="28.0" y="775.7" width="4.0" height="95.1" rx="0" fill="#74383c" stroke="#74383c" stroke-width="1.2"/>
+<text x="42.0" y="797.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Insolvency and<tspan x="42.0" dy="19.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Bankruptcy Board</tspan><tspan x="42.0" dy="14.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Code of 2016</tspan></text>
+<text x="224.0" y="798.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO The Board; the Code names no individual<tspan x="224.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DID The insolvency profession, the information utilities and the resolution</tspan><tspan x="224.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">process</tspan><tspan x="224.0" dy="14.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHY HERE The youngest, and the one that regulates a process rather than a market</tspan></text>
+<line x1="112.0" y1="875.8" x2="112.0" y2="901.8" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="28.0" y="903.8" width="924.0" height="155.1" rx="8" fill="#edebe6" stroke="#5a544b" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="42.0" y="926.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">ONE TEST A body is quasi-judicial where a statute requires it to hear two parties and give reasons, and<tspan x="42.0" dy="19.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">regulatory where the same statute also lets it make rules that bind a market.</tspan><tspan x="42.0" dy="17.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">TWO QUESTIONS Was the party heard, and is the order appealable as an order rather than challengeable as a</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">rule. The Reserve Bank answers yes to both, which is why it sits on this board twice.</tspan><tspan x="42.0" dy="17.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">THE COUNT Eight bodies, eight statutes, and none of them in the Constitution. Three of the eight were made</tspan><tspan x="42.0" dy="19.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">by a resolution and given a statute years later.</tspan></text>
+<line x1="490.0" y1="1042.9" x2="490.0" y2="1058.9" stroke="#5a544b" stroke-width="1.8" marker-end="url(#ar-1)"/>
+<rect x="40.0" y="1064.9" width="900.0" height="39.0" rx="6" fill="#edebe6" stroke="#5a544b" stroke-width="1.3"/>
+<text x="56.0" y="1088.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">A regulator is a statute with a personality, and the Constitution decides only its appeal.</text>
+<rect x="28" y="1118" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="1118" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="1137.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="1157.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Three of the eight began as a government resolution and were given a statute later: the securities</text>
+<text x="46.0" y="1175.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">board in 1988 and 1992, the pensions authority in 2003 and 2013, and the competition commission,</text>
+<text x="46.0" y="1193.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">recommended in 2000 and constituted in 2009. None of the eight appears in the Constitution, so none</text>
+<text x="46.0" y="1211.9" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of them can be removed by an amendment to it.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Eight regulators and the test that sorts them</b>. Eight regulators with the year and the statute that made each, who answers for it, what it decides and why it is on this page, then the one test, the two questions and the count of eight bodies over eight statutes.</figcaption></figure>
+
+<p><b>Regulation is prospective.</b></p>
+
+<p>It shapes conduct before a dispute exists, which is what separates
+it from adjudication.</p>
+
+<p>The Reserve Bank sets the conditions on which a bank may lend, and the Telecom
+Regulatory Authority fixes the terms on which one network connects to another.</p>
+
+<p>Neither is deciding a
+case between two named parties, and both are making a rule that binds a market.</p>
+
+<p><b>A quasi-judicial order is one made after a hearing.</b></p>
+
+<p>The body proceeds under <b>its own
+statute</b> and not under the Code of Civil Procedure or the law of evidence, it hears the party against
+whom it acts, and it gives reasons.</p>
+
+<p>Cancelling a bank's licence and penalising a company are
+quasi-judicial acts. The adjudicating officers of the securities board and the Competition Commission are
+the examples a paper uses.</p>
+
+<p><b>A tribunal is not a regulator at all.</b></p>
+
+<p>It is a court in function and a body of the executive in
+appointment, and it exists because a statute made under Article 323A or 323B says so. The Central
+Administrative Tribunal, the National Company Law Tribunal</p>
+
+<p>And the Income-tax Appellate Tribunal are the
+three a prelims paper names most often.</p>
+
+<p><b>Two questions sort any body on the board.</b></p>
+
+<p>Was the party <b>heard</b>, and is the result
+<b>appealable as an order</b> rather than challengeable as a rule.</p>
+
+<p>A body that answers yes to the first
+is exercising adjudicatory power; a body whose output can only be challenged as a rule is a regulator
+and nothing more.</p>
+
+<p>The Reserve Bank answers yes to both, which is why it sits on the board twice, once as
+the monetary authority and once as the body that cancels a licence.</p>
+
+<p><b>The years are the story, not the text.</b></p>
+
+<p>Eight statutes follow the liberalisation of the
+economy: money in <b>1934</b>, securities in <b>1992</b>, telecommunications in <b>1997</b>, insurance in
+<b>1999</b>, competition in <b>2002</b>, food in <b>2006</b>, pensions in <b>2013</b> and insolvency in
+<b>2016</b>.</p>
+
+<p><b>Three</b> of the eight began with no statute at all, made first by a government
+resolution and given an Act years later:</p>
+
+<p>The securities board in 1988 and 1992, the pensions authority in
+2003 and 2013, and the competition commission, recommended in 2000 and constituted in 2009.</p>
+
+<p><b>The board and the tribunal.</b></p>
+
+<p>The securities board is <b>statutory</b> and not a constitutional
+body, and for four years after 1988 it was not even statutory. A tribunal is not a court and its order is
+not final, because the High Court's door under Articles 226 and 227 stays open.</p>
+
+<p><b>Which statute, which year.</b></p>
+
+<p>The securities board is the creation of a statute of <b>1992</b>
+and the insurance regulator of one of <b>1999</b>, the pair most often exchanged. Whether a Parliament that
+delegates this much can still be said to govern the market is the open question.</p>
+
+<p><b>Sources.</b></p>
+
+<p>Constitution of India, Articles 323A and 323B;</p>
+
+<p>Reserve Bank of India Act, 1934;</p>
+
+<p>Securities and Exchange Board of India Act, 1992, sections 11 and 15T;</p>
+
+<p>Insurance Regulatory and
+Development Authority Act, 1999; Pension Fund Regulatory and Development Authority Act, 2013;
+Competition Act, 2002; Telecom Regulatory Authority of India Act, 1997; Food Safety and Standards Act,
+2006; Insolvency and Bankruptcy Code, 2016. Blocks F-007 to F-009 of part 19.</p>
+
+<p class="hi">संक्षेप में: नियामक नियम बनाता है, अर्ध न्यायिक निकाय सुनकर आदेश देता है, और अधिकरण अनुच्छेद 323A या 323B के अधीन बनता है; आठों नियामक कानून से बने हैं, संविधान से नहीं।</p>
+
+<h2 id="s24-1" data-station="s24-1" data-num="24.1" data-nav="Tribunals" data-group="Part 2 · The tribunals"><span class="n">24.1</span>Tribunals: two Articles, one judgment that read them down, and a reform struck down and re-enacted</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p><b>Article 323A</b>, inserted by the Forty-second Amendment of
+1976, lets <b>Parliament alone</b> create administrative tribunals for one subject, the recruitment and
+conditions of service of public servants.</p>
+
+<p><b>Article 323B</b>, inserted by the same amendment, lets
+<b>Parliament or a State legislature</b> create tribunals for <b>eight</b> listed subjects. Neither can
+take away the High Court's power of judicial review, and that was decided in 1997.</p>
+
+<figure class="fig" data-slug="ch24-tribunals"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 1126" data-kind="plate" data-slots="WHAT, WHO, NUMBER" data-entries="5" style="display:block;width:100%;height:auto" data-layout="matrix" role="img" aria-label="Two columns compare Article 323A, which only Parliament may use and only for service disputes, with Article 323B, which a State too may use and over eight subjects, each column naming the Act that used it and the door that stays open. Five rows then give a tribunal, its statute, what it decides and where its appeal goes, and a dashed band carries the reform of 2021."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="1126" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Article 323A against 323B, the five tribunals, and the 2021 reform</text><text x="300.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">ARTICLE 323A</text>
+<text x="632.0" y="80.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">ARTICLE 323B</text>
+<text x="40.0" y="104.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHO MAY CREATE ONE</text>
+<rect x="300.0" y="88.0" width="320.0" height="45.6" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="310.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Parliament alone</text>
+<rect x="632.0" y="88.0" width="320.0" height="45.6" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="642.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Parliament or a State legislature</text>
+<text x="40.0" y="157.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">FOR WHAT</text>
+<rect x="300.0" y="141.6" width="320.0" height="108.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="310.0" y="161.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Recruitment and conditions of<tspan x="310.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">service of public servants, and</tspan><tspan x="310.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">nothing else</tspan></text>
+<rect x="632.0" y="141.6" width="320.0" height="108.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="642.0" y="161.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Eight listed subjects: taxation,<tspan x="642.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">land reform, ceiling on urban</tspan><tspan x="642.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">property, elections, food stuffs,</tspan><tspan x="642.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">rent, and offences against laws on</tspan><tspan x="642.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">those subjects</tspan></text>
+<text x="40.0" y="273.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE ACT THAT USED IT</text>
+<rect x="300.0" y="257.6" width="320.0" height="76.8" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="310.0" y="277.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Administrative Tribunals Act, 1985;<tspan x="310.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Central Administrative Tribunal</tspan><tspan x="310.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">opened on 1 November 1985</tspan></text>
+<rect x="632.0" y="257.6" width="320.0" height="76.8" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="642.0" y="277.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Companies Act, 2013 and the<tspan x="642.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Insolvency and Bankruptcy Code, 2016</tspan></text>
+<text x="40.0" y="358.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE DOOR THAT STAYS OPEN</text>
+<rect x="300.0" y="342.4" width="320.0" height="61.2" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="310.0" y="362.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Articles 226 and 227 by the judgment<tspan x="310.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of 1997</tspan></text>
+<rect x="632.0" y="342.4" width="320.0" height="61.2" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="642.0" y="362.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Articles 226 and 227 by the same<tspan x="642.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">judgment</tspan></text>
+<text x="40.0" y="421.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE FIVE TRIBUNALS A PAPER NAMES, AND WHERE THE APPEAL GOES</text>
+<rect x="40.0" y="435.6" width="912.0" height="49.6" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="50.0" y="455.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Central Administrative Tribunal<tspan x="50.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act of 1985, under Article 323A</tspan></text>
+<text x="370.0" y="455.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DECIDES Service<tspan x="370.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">matters of public servants</tspan></text>
+<text x="640.0" y="455.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO HEARS THE APPEAL The Supreme<tspan x="640.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Court by special leave</tspan></text>
+<rect x="40.0" y="491.2" width="912.0" height="63.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="50.0" y="511.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">National Company Law Tribunal<tspan x="50.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Companies Act, 2013, and the Code of</tspan><tspan x="50.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">2016</tspan></text>
+<text x="370.0" y="511.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DECIDES Company law<tspan x="370.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">and insolvency</tspan></text>
+<text x="640.0" y="511.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO HEARS THE APPEAL Its own<tspan x="640.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Appellate Tribunal, then the Supreme</tspan><tspan x="640.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Court</tspan></text>
+<rect x="40.0" y="560.2" width="912.0" height="49.6" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="50.0" y="580.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Income-tax Appellate Tribunal<tspan x="50.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Income-tax Act, 1961</tspan></text>
+<text x="370.0" y="580.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DECIDES Appeals<tspan x="370.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">against assessment</tspan></text>
+<text x="640.0" y="580.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO HEARS THE APPEAL The High Court,<tspan x="640.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">then the Supreme Court</tspan></text>
+<rect x="40.0" y="615.8" width="912.0" height="63.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="50.0" y="635.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Securities Appellate Tribunal<tspan x="50.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">SEBI Act, 1992, section 15T</tspan></text>
+<text x="370.0" y="635.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DECIDES Orders of the<tspan x="370.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">securities, insurance and</tspan><tspan x="370.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">pensions regulators</tspan></text>
+<text x="640.0" y="635.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO HEARS THE APPEAL The Supreme<tspan x="640.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Court under section 15Z</tspan></text>
+<rect x="40.0" y="684.8" width="912.0" height="49.6" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.0"/>
+<text x="50.0" y="704.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Debt Recovery Tribunal<tspan x="50.0" dy="15.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Recovery of Debts Act, 1993</tspan></text>
+<text x="370.0" y="704.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT DECIDES Bank recovery<tspan x="370.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">above 20 lakh rupees</tspan></text>
+<text x="640.0" y="704.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO HEARS THE APPEAL Its Appellate<tspan x="640.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Tribunal, then the High Court</tspan></text>
+<rect x="40.0" y="748.4" width="912.0" height="127.6" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="52.0" y="768.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">THE REFORM THAT WAS STRUCK DOWN AND RE-ENACTED<tspan x="52.0" dy="14.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">2019 and 2021: in Rojer Mathew the Court struck down the tribunal rules of 2017 for giving the executive</tspan><tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">control over appointments and qualifications, and in 2021 it struck down the Finance Act provisions that</tspan><tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">fixed a four year term and half pay. Parliament then put the same design into the Tribunals Reforms Act,</tspan><tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">2021, which fixed four years and 50 per cent of the last drawn pay, folded nine appellate tribunals into</tspan><tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">existing bodies, and left the names with a committee the government notifies. The Act has been before the</tspan><tspan x="52.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Court again, so the page gives the years and says the question is open. To verify as on 30 October 2026.</tspan></text>
+<line x1="490.0" y1="890.0" x2="490.0" y2="906.0" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-2)"/>
+<rect x="40.0" y="912.0" width="900.0" height="58.0" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="56.0" y="936.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">A tribunal may decide, but it may not close the door of the High Court: that was settled in 1997<tspan x="56.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">and the appointments have not been.</tspan></text>
+<rect x="28" y="984" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="984" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="1004.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="1024.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The two Articles came in together, by the Forty-second Amendment of 1976. The difference that a</text>
+<text x="46.0" y="1042.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">paper tests is that 323A is a power of Parliament alone and covers one subject, while 323B can be</text>
+<text x="46.0" y="1060.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">used by a State and covers eight. Both were read down in 1997, so the appeal routes in the table are</text>
+<text x="46.0" y="1078.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the statutory route and never the only one.</text></svg><figcaption><span class="fignum">Fig 2</span><b>323A against 323B and the five tribunals</b>. The two Articles compared by who may create a tribunal, for what, and by which Act, then five tribunals each with its statute, what it decides and where the appeal goes, then the reform of 2021 with the question left open.</figcaption></figure>
+
+<p><b>The Act that used the first.</b></p>
+
+<p>The <b>Administrative Tribunals Act, 1985</b> brought the Central
+Administrative Tribunal into being on <b>1 November 1985</b>.</p>
+
+<p>It decides service disputes of the Union
+and, where a State asks, of that State too, and it sits in benches outside Delhi.</p>
+
+<p>Article 323B has been
+used for company law, indirect taxes and insolvency, so the company law tribunal has a different
+parentage from the service tribunal.</p>
+
+<p><b>The judgment that saved the system and killed the ouster clause.</b></p>
+
+<p>In <b>L. Chandra Kumar</b>, in
+1997, a Constitution Bench of seven judges held that judicial review under Articles 226 and 227 and
+Article 32 is part of the <b>basic structure</b>, so no law under either Article can exclude it.</p>
+
+<p>The
+result is a two step route: the litigant goes to the tribunal first, and the tribunal's decision remains
+open to the High Court's scrutiny. Every ouster clause written into a tribunal statute since 1985 is read
+subject to that.</p>
+
+<p><b>The conditions a tribunal must satisfy.</b></p>
+
+<p>In <b>Madras Bar Association</b> in 2014 the Supreme
+Court struck down the National Tax Tribunal Act, 2005, for moving the High Court's adjudicatory function
+to a tribunal without the independence the Constitution assumes.</p>
+
+<p>It set what a constitutional tribunal
+needs: <b>judicial members</b>, a <b>fixed term</b>, and <b>pay the executive cannot revise at will</b>.
+The test, and not the statute, is what settles a tribunal's independence.</p>
+
+<p><b>The reform of 2021, which is not settled.</b></p>
+
+<p>The Finance Act, 2017 fixed a <b>four year</b> term
+and <b>50 per cent</b> of the last drawn pay for tribunal members, and in 2021 the Court struck those
+provisions down.</p>
+
+<p>Parliament re-enacted the same design in the <b>Tribunals Reforms Act, 2021</b>:</p>
+
+<p>Four
+years, 50 per cent for a member and 25 per cent in some cases for a chairperson, <b>nine</b> appellate
+tribunals folded into existing bodies, among them the Intellectual Property Appellate Board and the Film
+Certification Appellate Tribunal,</p>
+
+<p>And the recommending power left with a search committee the government
+notifies. The Act has been before the Court again. A page written in 2026 gives the year and the numbers
+and says the question is <b>open</b>.</p>
+
+<p><b>Where an appeal goes.</b></p>
+
+<p>The routes differ, and the difference is the question:</p>
+
+<p>The service
+tribunal's order goes to the Supreme Court by special leave and not to a High Court on appeal, and the
+competition appeal now goes to the company law appellate tribunal, into which it was merged in 2017.</p>
+
+<p><b>Finality and parentage.</b> A tribunal's order is not final because its statute says so: no
+ouster clause survives 1997. The company law tribunal is made under Article 323B and not under Article
+323A, so not every tribunal is an administrative tribunal.</p>
+
+<p><b>The two Articles.</b> Article 323A covers the services and Article 323B the other subjects, and an
+appeal from a named tribunal goes to the forum its own statute names. Whether a tribunal has become a
+fourth branch is the question that follows.</p>
+
+<p><b>Sources.</b></p>
+
+<p>Constitution of India, Articles 323A and 323B, inserted by the Constitution
+(Forty-second Amendment) Act, 1976;</p>
+
+<p>Administrative Tribunals Act, 1985, sections 4, 5, 15 and 28;</p>
+
+<p>Companies Act, 2013, sections 421 and 423; Securities and Exchange Board of India Act, 1992, sections 15T
+to 15Z; Competition Act, 2002, section 53A as amended by the Finance Act, 2017; Tribunals Reforms Act,
+2021, sections 2, 3 and 4.</p>
+
+<p>Blocks F-001 to F-006, V-001, V-002 and J-001 to J-003 of part 19.</p>
+
+<p class="hi">संक्षेप में: 323A केवल संसद के लिए और केवल सेवा विवादों के लिए है, 323B राज्य के लिए भी और आठ विषयों के लिए; 1997 में उच्च न्यायालय का द्वार बंद नहीं हुआ।</p>
+
+<h3>One article or eight, counted</h3>
+<p>Article 323A carries <b>1</b> subject, the recruitment and conditions of service of public servants. Article 323B lists <b>8</b> subjects, from taxation and foreign exchange to elections to Parliament and the State legislatures.</p>
+<p>The two powers are exclusive: 323A belongs to Parliament alone, while 323B belongs to Parliament and to a State legislature, so the count of legislatures that can act under 323B is <b>2</b> and under 323A is <b>1</b>.</p>
+<p>The lists compare at 8 against 1, which is 7 more and 8 times the first article's list.</p>
+<p>Article 323B(1) lets Parliament make a law for any of the 8 matters in clause (2). Clause (3) lets a State legislature make one for the matters that fall within its own competence.</p>
+<p>The two lists are therefore not identical, and the difference is a question of legislative lists and not of arithmetic.</p>
+<p>The examination use is the pair of numbers: 1 subject and 8 subjects, 1 legislature and 2. A question that offers tribunals generally is testing which article it means.</p>
+<p>The limit is that neither article can exclude the High Court's judicial review, which the Supreme Court held in 1997, and the tribunal's own composition was struck down and re-enacted.</p>
+<p>The common error is to treat the 8 subjects as a closed list of tribunals, when the article lists subjects and the legislature chooses the tribunal.</p>
+
+<h2 id="s24-2" data-station="s24-2" data-num="24.2" data-nav="The regulators" data-group="Part 3 · The regulators"><span class="n">24.2</span>The regulators in one row each, and the committee of six that decides a tie</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p>Each regulator has three things a paper asks for: the statute
+that made it, the power the statute gives it, and the forum its orders go to. The Reserve Bank is the
+oldest and the most quoted,</p>
+
+<p>And since 2016 the policy rate is not the Governor's decision but a
+<b>majority vote of six members</b>.</p>
+
+<p><b>The Reserve Bank, in its two hats.</b></p>
+
+<p>It opened on <b>1 April 1935</b> under the Act of
+<b>1934</b> and was nationalised on <b>1 January 1949</b>.</p>
+
+<p>It is the <b>monetary authority</b>, a
+regulatory function, and the <b>banker and debt manager</b> of the government, a service function.</p>
+
+<p>The
+two conflict wherever the government borrows and the Bank must comment on the borrowing, and reports have
+described the conflict rather than a statute settling it.</p>
+
+<p><b>The Monetary Policy Committee, which is the examinable set of numbers.</b></p>
+
+<p>The Finance Act, 2016
+inserted <b>section 45ZB</b> and gave the policy rate to <b>six</b> members.</p>
+
+<p>Three come from the Bank:
+the <b>Governor</b>, who chairs it, the <b>Deputy Governor</b> in charge of monetary policy, and one
+officer nominated by the Central Board.</p>
+
+<p>Three are appointed by the <b>Central Government</b> on a search
+committee's recommendation for <b>four years</b>, are not eligible for reappointment, and are economists
+and not civil servants.</p>
+
+<p>The Governor has a <b>casting vote</b> when the votes are equal. The Committee
+meets at least <b>four times a year</b> and publishes its minutes after <b>fourteen days</b>.</p>
+
+<p><b>The target, and the report that follows a failure.</b></p>
+
+<p>The target is <b>4 per cent</b> with a band
+of <b>2 percentage points</b> either side, fixed by the Central Government in consultation with the Bank.</p>
+
+<p>If inflation stays outside 2 per cent to 6 per cent for <b>three consecutive quarters</b>, the Bank sends
+the Government a report.</p>
+
+<p>That report is the accountability device and not a veto: the Government cannot
+order a rate, and the Committee cannot refuse to explain.</p>
+
+<p><b>The telecom authority, and the function it lost.</b></p>
+
+<p>It has a <b>recommendatory</b> function on a
+licence and a <b>binding</b> function on tariffs, and it lost its <b>dispute</b> function in <b>2000</b>,
+when the Court held that a quarrel between two licence holders is not a matter for the regulator;</p>
+
+<p>The
+appellate body was then renamed the Telecom Disputes Settlement and Appellate Tribunal.</p>
+
+<p><b>The competition commission, and a penalty that changed its base.</b></p>
+
+<p>The Act of 2002 allows up to
+<b>10 per cent</b> of the average turnover of the preceding <b>three years</b>.</p>
+
+<p>In <b>Excel Crop
+Care</b> in 2017 the Court held that the penalty is computed on the turnover of the product concerned,
+not the enterprise's total.</p>
+
+<p>The Competition (Amendment) Act, <b>2023</b> then wrote a global turnover
+penalty into <b>section 27</b>, so the judgment and the statute now sit together.</p>
+
+<p><b>Two judgments that make an order an order.</b></p>
+
+<p>In <b>SEBI v. Ajay Agarwal</b> the Court held that a
+regulator exercising a penal power must record a finding, give reasons, and keep the penalty
+proportionate.</p>
+
+<p>In <b>Competition Commission v. SAIL</b> it held that the Act reaches the State's own
+business, and that the party must be heard before an order under section 26(1).</p>
+
+<p><b>Two that are often reversed.</b> The Governor does not set the repo rate: the six member committee
+does. A securities order is not final: it goes to a tribunal, then to the Supreme Court.</p>
+
+<p><b>The committee in numbers.</b></p>
+
+<p>Six members, a casting vote with the Governor, a four year term,
+four meetings a year, and a band of 2 to 6 per cent. Whether a government that sets the target can still
+have an independent bank is the question those numbers answer.</p>
+
+<p><b>Sources.</b></p>
+
+<p>Reserve Bank of India Act, 1934, sections 3, 7, 45W and 45ZB as inserted by the
+Finance Act, 2016;</p>
+
+<p>Securities and Exchange Board of India Act, 1992, sections 11, 11B, 11C, 15A and 15T
+to 15Z;</p>
+
+<p>Telecom Regulatory Authority of India Act, 1997, sections 11 and 14 as amended in 2000;
+Competition Act, 2002, sections 27 and 53A. Blocks F-010 to F-014, J-004 and J-005 of part 19.</p>
+
+<p class="hi">संक्षेप में: मौद्रिक नीति समिति में छह सदस्य हैं, राज्यपाल का निर्णायक मत है, और महँगाई का लक्ष्य 4 प्रतिशत के आसपास 2 प्रतिशत के दायरे में है।</p>
+
+<div class="tablewrap"><table class="tbl">
+<caption>Each regulator, in the three things a paper asks for</caption>
+<thead><tr><th>Regulator</th><th>The statute</th><th>The power, and the forum</th></tr></thead>
+<tbody>
+<tr><td>The Reserve Bank</td><td>The Reserve Bank of India Act, 1934; opened on 1 April 1935, nationalised on 1 January 1949</td><td>The monetary authority, a regulatory function, and the banker and debt manager of the government, a service function</td></tr>
+<tr><td>The policy rate</td><td>A majority vote of six members, since 2016</td><td>Not the Governor's decision alone</td></tr>
+<tr><td>The three questions</td><td>The statute that made the body</td><td>The power the statute gives it, and the forum its orders go to</td></tr>
+</tbody></table></div>
+
+
+<h2 id="s24-3" data-station="s24-3" data-num="24.3" data-nav="Independence" data-group="Part 4 · Independence"><span class="n">24.3</span>The independence problem: three levers, one section to quote, and the fourth branch objection</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p>A regulator is made independent by <b>three levers</b> and only
+three:</p>
+
+<p>Who <b>appoints</b> it, how long it may <b>hold office</b>, and where its <b>money</b> comes from.
+On each lever the executive holds the power unless the statute takes it away, and no regulator has the
+protection Article 324(5) gives the Chief Election Commissioner.</p>
+
+<figure class="fig" data-slug="ch24-levers"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 829" data-kind="plate" data-slots="WHAT, WHO" data-entries="3" style="display:block;width:100%;height:auto" data-layout="fork" role="img" aria-label="Three rows, one per lever: appointment, tenure and funding. Each row names who holds the lever, where it fails, the instance that shows the failure, and what the instance settles. A dashed panel below carries section 7 of the Reserve Bank Act, the one section a question quotes on the independence of a regulator."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="829" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The three levers of a regulator's independence and where each one fails</text><text x="32.0" y="84.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE LEVER</text>
+<text x="218.0" y="84.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHO HOLDS IT · WHERE IT FAILS · THE INSTANCE · WHAT IT SETTLES</text>
+<rect x="28.0" y="96.0" width="924.0" height="113.6" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<line x1="42.0" y1="203.6" x2="42.0" y2="102.0" stroke="#33475b" stroke-width="2.0" marker-end="url(#ar-3)"/>
+<text x="58.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">APPOINTMENT<tspan x="58.0" dy="16.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the door in</tspan></text>
+<text x="218.0" y="119.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO HOLDS IT The executive, unless the statute writes a committee into it<tspan x="218.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHERE IT FAILS The search committee is composed and notified by the government itself</tspan><tspan x="218.0" dy="18.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">THE INSTANCE The Election Commission is the exception: a committee of the Prime</tspan><tspan x="218.0" dy="19.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Minister, a Cabinet Minister and the Leader of the Opposition, by the Act of 2023</tspan><tspan x="218.0" dy="14.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT SETTLES A committee the government composes cannot bind the government</tspan></text>
+<rect x="28.0" y="218.6" width="924.0" height="144.7" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<line x1="42.0" y1="357.3" x2="42.0" y2="224.6" stroke="#96603f" stroke-width="2.0" marker-end="url(#ar-3)"/>
+<text x="58.0" y="242.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">TENURE<tspan x="58.0" dy="16.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the term</tspan></text>
+<text x="218.0" y="241.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO HOLDS IT The executive, unless the statute fixes a term and a removal test<tspan x="218.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHERE IT FAILS Removal on insolvency, conviction, incapacity, conflict of interest or</tspan><tspan x="218.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">abuse, after an inquiry, by the Central Government</tspan><tspan x="218.0" dy="14.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">THE INSTANCE No regulator has the protection Article 324(5) gives the Chief Election</tspan><tspan x="218.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Commissioner</tspan><tspan x="218.0" dy="14.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT SETTLES The independence of a regulator rests on its statute and not on the</tspan><tspan x="218.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Constitution</tspan></text>
+<rect x="28.0" y="372.3" width="924.0" height="144.7" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<line x1="42.0" y1="511.0" x2="42.0" y2="378.3" stroke="#74383c" stroke-width="2.0" marker-end="url(#ar-3)"/>
+<text x="58.0" y="396.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">FUNDING<tspan x="58.0" dy="16.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the purse</tspan></text>
+<text x="218.0" y="395.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHO HOLDS IT The annual appropriation, unless receipts sit in a fund of the body<tspan x="218.0" dy="18.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHERE IT FAILS The Reserve Bank and the securities board hold their own funds; most</tspan><tspan x="218.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">others do not</tspan><tspan x="218.0" dy="14.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">THE INSTANCE Section 7 of the Reserve Bank Act lets the government direct the Bank in</tspan><tspan x="218.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the public interest after consulting the Governor</tspan><tspan x="218.0" dy="14.3" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">WHAT IT SETTLES A direction is lawful and rare, and it is the clause a question asks</tspan><tspan x="218.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">for</tspan></text>
+<rect x="28.0" y="532.0" width="924.0" height="96.0" rx="8" fill="#edebe6" stroke="#5a544b" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="42.0" y="554.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">THE ONE SECTION TO QUOTE<tspan x="42.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Section 7, Reserve Bank of India Act, 1934: the Central Government may give the Bank directions in the</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">public interest after consulting the Governor. Section 16 of the Securities and Exchange Board Act, 1992</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">carries the same power over the Board. A question on the independence of a regulator is a question about</tspan><tspan x="42.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">these sections, not about a speech.</tspan></text>
+<line x1="490.0" y1="612.0" x2="490.0" y2="628.0" stroke="#5a544b" stroke-width="1.8" marker-end="url(#ar-3)"/>
+<rect x="40.0" y="634.0" width="900.0" height="39.0" rx="6" fill="#edebe6" stroke="#5a544b" stroke-width="1.3"/>
+<text x="56.0" y="658.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">Three levers, one statute each, and the Constitution protects none of them.</text>
+<rect x="28" y="687" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="687" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="707.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="727.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The levers are the argument of the chapter: a regulator is independent where the statute takes the</text>
+<text x="46.0" y="745.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">appointment, the tenure and the money out of the government's hands, and the Reserve Bank and the</text>
+<text x="46.0" y="763.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">securities board differ from the rest on all three. The footnote of the whole chapter is that</text>
+<text x="46.0" y="781.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 324(5) protects one officer and no statute protects the rest.</text></svg><figcaption><span class="fignum">Fig 3</span><b>The three levers and where each fails</b>. Three levers of independence, each with who holds it, where it fails, the instance that shows the failure and what it settles, closed by section 7 of the Reserve Bank Act.</figcaption></figure>
+
+<p><b>Appointment, and the committee that cannot bind.</b></p>
+
+<p>The government usually appoints on a search
+committee's recommendation, and it fixes that committee's composition by rule, so a committee it
+composes cannot bind it.</p>
+
+<p>The contrast is the Election Commission, whose members are appointed under the
+Act of <b>2023</b> by a committee of the <b>Prime Minister</b>, a <b>Union Cabinet Minister</b> and the
+<b>Leader of the Opposition</b>.</p>
+
+<p>The Commission is at chapter <b>22.2</b>, and no financial regulator has
+its equivalent.</p>
+
+<p><b>Tenure and removal.</b></p>
+
+<p>Members are removed by the Central Government on grounds the statute lists,
+among them insolvency, conviction, mental incapacity, conflict of interest and abuse of position, after an
+inquiry.</p>
+
+<p>The list protects a member from removal without a reason and not from a government willing to
+hold the inquiry. A judge of the Supreme Court stands elsewhere, because the Constitution sets that bar.</p>
+
+<p><b>Money.</b></p>
+
+<p>A body that lives on the annual appropriation is a body the finance ministry can slow
+down.</p>
+
+<p>The Reserve Bank and the securities board hold funds outside that route and most of the others do
+not. It is the lever a paper tests least and the one that decides most, because a budget is annual.</p>
+
+<p><b>The section a question quotes.</b></p>
+
+<p><b>Section 7</b> of the Act of 1934 lets the Central Government
+give the Bank <b>directions in the public interest</b> after consulting the Governor, and <b>section
+16</b> of the Act of 1992 does the same to the securities board.</p>
+
+<p>The section has been used rarely, and
+the public dispute of 2018 about the Bank was a dispute about it and not about a speech.</p>
+
+<p><b>The fourth branch objection.</b></p>
+
+<p>A regulator combines <b>legislative, executive and adjudicatory</b>
+functions: it makes a rule, enforces it, and then decides whether it was broken.</p>
+
+<p>The objection is that
+this is a fourth branch that no chapter designs and no electorate can remove.</p>
+
+<p>The answer offered is
+procedural: reasoned orders, published minutes, an appeal to a tribunal, and the scrutiny of the
+departmental standing committees of Parliament. None is a substitute for an elected mandate.</p>
+
+<p><b>Coordination, and the council with no power to settle a dispute.</b></p>
+
+<p>Jurisdictions overlap: the
+securities board and the Reserve Bank both regulate a hybrid product, the Competition Commission and a
+sector regulator both examine a combination, and the insurance authority and the securities board both
+regulate a unit linked policy.</p>
+
+<p>The <b>Financial Stability and Development Council</b> was constituted in
+<b>2010</b> by executive order, with the Union Finance Minister in the chair and the regulators as
+members.</p>
+
+<p>It has <b>no statutory power</b> to resolve a difference of jurisdiction, so such a difference
+is settled by a court or by the government that appoints both bodies.</p>
+
+<p><b>Independence, and the council.</b></p>
+
+<p>The Governor's term is fixed by the statute, and the direction
+under section 7 coexists with it, so a fixed term is not by itself independence.</p>
+
+<p>The council is not a
+court: coordination is not adjudication, and a body made by resolution cannot decide a question of
+jurisdiction.</p>
+
+<p><b>Who names the appointment.</b> The body appointed by a committee named in a statute is the
+Election Commission and not a regulator. Whether delegation to a regulator is consistent with
+parliamentary sovereignty is the question that follows.</p>
+
+<p><b>Sources.</b></p>
+
+<p>Reserve Bank of India Act, 1934, sections 7, 8 and 47;</p>
+
+<p>Securities and Exchange Board of
+India Act, 1992, sections 4, 6, 14 and 16;</p>
+
+<p>Telecom Regulatory Authority of India Act, 1997, sections 4,
+5 and 6; Competition Act, 2002, section 11; Chief Election Commissioner and other Election Commissioners
+(Appointment, Conditions of Service and Term of Office) Act, 2023, section 7. Blocks F-015 to F-018 of
+part 19.</p>
+
+<p class="hi">संक्षेप में: स्वतंत्रता के तीन साधन हैं, नियुक्ति, कार्यकाल और धन; धारा 7 और धारा 16 ही वे प्रावधान हैं जिन पर प्रश्न आता है।</p>
+
+<h2 id="s24-5" data-station="s24-5" data-num="24.4" data-nav="Madhya Pradesh" data-group="Part 5 · The State"><span class="n">24.4</span>MP 1 · Madhya Pradesh: an electricity commission, a revenue board older than the Constitution, and a consumer commission</h2>
+
+<p><b>The answer in twenty seconds.</b></p>
+
+<p>A regulator under the <b>Electricity Act, 2003</b>, a revenue
+court under the <b>Land Revenue Code, 1959</b>, consumer commissions under the <b>Consumer Protection
+Act, 2019</b>, and a service tribunal that exists because the State asked</p>
+
+<p>For one under <b>section 4</b>
+of the Administrative Tribunals Act, 1985.</p>
+
+<p><b>The electricity commission.</b></p>
+
+<p>The <b>Madhya Pradesh Electricity Regulatory Commission</b> is
+constituted under <b>section 82</b> of the Act of 2003, with members appointed by the State Government on
+a selection committee's recommendation.</p>
+
+<p>Under <b>section 86</b> it fixes the tariff and licenses
+distribution, and under <b>section 111</b> an appeal goes to the <b>Appellate Tribunal for Electricity</b>
+and not to the High Court.</p>
+
+<p>The section that requires the Commission is not in doubt; the notification that constitutes
+it, with its number and its date, is not in this tree, so the page prints the section and not the
+number.</p>
+
+<p><b>The Board of Revenue.</b></p>
+
+<p>It is the <b>highest revenue court</b> in the State, constituted under
+Chapter II of the <b>Land Revenue Code, 1959</b>, and it hears appeals and revisions from the collector
+and the commissioner.</p>
+
+<p>It is the one body here whose parent is a land code and not a regulator's statute,
+and its year, <b>1959</b>, is the answer a paper wants.</p>
+
+<p><b>The consumer commissions.</b></p>
+
+<p>The <b>Consumer Protection Act, 2019</b> replaced the Act of 1986
+with the <b>District Commission</b>, the <b>State Commission</b> and the <b>National Commission</b>.</p>
+
+<p>The
+State Commission hears claims between <b>1 crore</b> and <b>10 crore</b> rupees, and the Act created the
+<b>Central Consumer Protection Authority</b>: the first time the consumer law had a regulator and a
+court.</p>
+
+<p><b>The service tribunal, and the condition that keeps it alive.</b></p>
+
+<p>A State Administrative Tribunal
+exists only if the State asks for one under <b>section 4</b> of the Act of 1985.</p>
+
+<p>Madhya Pradesh's has
+been constituted under that section, so a service dispute goes to it first and reaches the High Court
+only through its supervisory power; a State that withdraws the request sends its cases back to the High
+Court.</p>
+
+<p>The notification that constitutes it, with its number and its date, is not in this tree,
+so the page prints the requirement and not the instrument.</p>
+
+<p><b>Two that are misplaced.</b> The State's electricity regulator is appointed by the State and not by
+the Centre, and the Board of Revenue is not a tribunal under Article 323A.</p>
+
+<p><b>The State's own bodies.</b> The regulator, the Act that constitutes it and the forum of appeal are
+the three State facts here; the year of the Code and the State Commission's limit are the other two.</p>
+
+<p><b>Sources.</b> Electricity Act, 2003, sections 82, 86 and 111; Madhya Pradesh Land Revenue Code,
+1959, Chapter II; Consumer Protection Act, 2019, sections 10, 34, 47 and 53; Administrative Tribunals
+Act, 1985, sections 4, 15 and 28. Blocks F-019 to F-022 of part 19.</p>
+
+<p class="hi">संक्षेप में: राज्य विद्युत नियामक आयोग 2003 के अधिनियम से बनता है, भू राजस्व बोर्ड 1959 के संहिता से, और उपभोक्ता आयोग 2019 के अधिनियम से; अधिकरण तभी बनता है जब राज्य माँगे।</p>
+
+<div class="box trap"><span class="tag">The six errors this chapter is built to prevent</span>
+<p><b>One.</b> The securities board is statutory, not constitutional.</p>
+<p><b>Two.</b> A tribunal is not a court, and no ouster clause survives 1997.</p>
+<p><b>Three.</b> 323A is Parliament's alone and covers service disputes; 323B reaches a State and eight
+subjects.</p>
+<p><b>Four.</b> Six members decide the policy rate, and the Governor's casting vote decides a tie.</p>
+<p><b>Five.</b> A regulator's independence rests on its statute, and section 7 of the Act of 1934 is the
+section to quote.</p>
+<p><b>Six.</b> A council made by executive order cannot settle a dispute about jurisdiction.</p>
+</div>
+
+<div class="box card" data-card="exam"><span class="tag">The card · Regulators and tribunals</span>
+<p><b>The frame.</b> Two Articles, 323A and 323B, and one judgment, 1997, that keeps the High Court's
+door open.</p>
+<p><b>The numbers.</b> Six members and a casting vote, four years, four meetings, minutes in fourteen
+days, 4 per cent with a band of 2, three quarters to a failure report, a penalty of 10 per cent of three
+years' turnover.</p>
+<p><b>The cases.</b> 1997 the door kept open, 2014 the tax tribunal struck down, 2017 the relevant
+turnover, 2021 the reform struck down and re-enacted, 2023 the global turnover penalty written in.</p>
+<p><b>The State.</b> An electricity commission under the Act of 2003, a revenue board under the Code of
+1959, consumer commissions under the Act of 2019, and a service tribunal that exists because the State
+asked.</p>
+</div>
+
+<div class="tablewrap"><table class="tbl">
+<caption>Four forums in Madhya Pradesh, and the statute under each</caption>
+<thead><tr><th>Forum</th><th>The statute</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td>The electricity commission</td><td>The Electricity Act, 2003</td><td>The Madhya Pradesh Electricity Regulatory Commission, constituted under section 82, fixes the tariff and licenses distribution under section 86</td></tr>
+<tr><td>The revenue court</td><td>The Land Revenue Code, 1959</td><td>A revenue court</td></tr>
+<tr><td>The consumer commissions</td><td>The Consumer Protection Act, 2019</td><td>Consumer commissions</td></tr>
+<tr><td>The service tribunal</td><td>Section 4 of the Administrative Tribunals Act, 1985</td><td>A tribunal that exists because the State asked for one</td></tr>
+</tbody></table></div>
+
+
+<h2 id="s24-6" data-station="s24-6" data-num="24.5" data-nav="Current affairs" data-group="Part 4 · Current affairs"><span class="n">24.5</span>Current affairs: the dated fact</h2>
+
+<article class="ca" data-id="CA-0026" data-date="2021" data-kind="judgment"
+ data-instrument="the judgment of 2021 striking down the tribunal provisions of the Finance Act, 2017" data-subject-home="s24-6"
+ data-secondary-homes="s24-0" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-II polity"
+ data-status="held" data-commenced="the judgment of 2021 striking down the tribunal provisions o"
+ data-as-of="2026-11-01" data-review-by="2027-08-28"
+ data-source="The Finance Act, 2017 and the judgment of 2021 striking down its tribunal provisions, carried at 24.3 of this chapter"
+ data-why-it-changes="It is the judgment that removed the terms the executive had fixed for tribunal members, which is the independence problem in one date."
+ data-later-status="unchanged">
+<p><b>The tribunals are the live question.</b></p>
+
+<p>The Finance Act, 2017 fixed a four year term and 50 per cent of the last drawn pay for tribunal members, and in 2021 the Court struck those provisions down.</p>
+
+<p>The reform of 2021 is not settled, and what this chapter states as the independence problem, three levers and one section to quote, is the ground on which the provisions fell.</p>
+<p><b>Why it belongs here.</b> A quasi judicial body whose members are paid and timed by the executive is the question the chapter asks, and 2021 is the year the Court answered part of it.</p>
+<p class="small"><b>Source.</b> The Finance Act, 2017 and the judgment of 2021 striking down its tribunal provisions, carried at 24.3 of this chapter.</p>
+</article>
+
+<article class="link" data-id="L-0008" data-from="25-regulatory-quasi-judicial.html#s24-6"
+ data-to="24-non-constitutional-bodies.html#s23-20" data-relation="comparison"
+ data-older-context="none"
+ data-claim="A tribunal whose members the executive times and pays sits beside a commission the executive recreates every three years, and the difference between them is the tenure rather than the function."
+ data-exam-use="GS2 polity" data-status="doubtful"
+ data-as-of="2026-11-01" data-review-by="2027-06-30"
+ data-source="The Finance Act, 2017, and the resolution constituting the twenty third Law Commission, 2024" data-restated-in="s24-6">
+<p>Both bodies are made by the executive and neither is in the Constitution, so the comparison is between two ways of being outside the text rather than between two statutes.</p>
+</article>
+
+
+
+
+
+<section class="recall" data-recall="6">
+<h3>Retrieval check, six questions</h3>
+<p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
+<ol class="recall">
+<li>Which articles allow Parliament and the legislatures to create tribunals?</li>
+<li>What happened to the tribunal provisions that the Court struck down in 2021?</li>
+<li>What is the constitutional basis of a regulator such as the securities board?</li>
+<li>Why is independence the central question for both tribunals and regulators?</li>
+<li>What is the difference between a court and a tribunal in this chapter?</li>
+<li>Why does the chapter insist that a regulator is not a court even when it holds a hearing?</li>
+</ol>
+<h4>Answers</h4>
+<div class="tablewrap"><table class="tbl recall">
+<caption>Answers to the six questions, in order</caption>
+<thead><tr><th>No.</th><th>The answer, with the section it comes from</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Article 323A for administrative tribunals and Article 323B for tribunals on the other matters listed in it (section on tribunals).</td></tr>
+<tr><td>2</td><td>Parliament re-enacted the same design in the Tribunals Reforms Act, 2021: a four year term, 50 per cent of the last drawn pay for a member and 25 per cent in some cases for a chairperson, and nine appellate tribunals folded into existing bodies (section on the reform of 2021).</td></tr>
+<tr><td>3</td><td>There is none specific to it: it is created by statute under the legislative power of the Union over the subject, and its powers are those the statute gives it (section on the regulators).</td></tr>
+<tr><td>4</td><td>Because both decide rights and both are staffed by appointment. A body that decides a dispute must not be removable at the pleasure of the party that might lose, and the Constitution supplies that protection for courts and not for these bodies.</td></tr>
+<tr><td>5</td><td>A court derives its jurisdiction from the Constitution and its judges hold office under it; a tribunal derives its jurisdiction from a statute, its members hold office on statutory terms, and an appeal to a court is usually provided. The difference is in the source of power and in the security of tenure.</td></tr>
+<tr><td>6</td><td>Because it combines rule making, adjudication and policy in one body, which a court does not. The combination is efficient for a market and dangerous for a right, which is why appeals from a regulator go to a tribunal and then to a court.</td></tr>
+</tbody></table></div>
+</section>
+
+<h2 id="panel-25-regulatory-quasi-judicial">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 323A</b></td><td>10</td><td>24.0 The map: three terms of art, eight regulators, and the two questions that sort them</td></tr>
+<tr><td><b>Article 323B</b></td><td>7</td><td>24.1 Tribunals: two Articles, one judgment that read them down, and a reform struck down a</td></tr>
+<tr><td><b>Article 226</b></td><td>2</td><td>24.0 The map: three terms of art, eight regulators, and the two questions that sort them</td></tr>
+<tr><td><b>Article 32</b></td><td>1</td><td>24.1 Tribunals: two Articles, one judgment that read them down, and a reform struck down a</td></tr>
+<tr><td><b>Article 324</b></td><td>1</td><td>24.3 The independence problem: three levers, one section to quote, and the fourth branch o</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3>
+<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
+<tr><td><b>Madras Bar Association v. Union of India</b></td><td>2021</td><td>The National Company Law Appellate Tribunal must be headed by a judge or a person with the qualification the statute states, and the vacancies in the tribunals are a matter for the court.</td></tr>
+</tbody></table></div>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1934</b></td><td>24.0</td></tr>
+<tr><td><b>1935</b></td><td>24.2</td></tr>
+<tr><td><b>1949</b></td><td>24.2</td></tr>
+<tr><td><b>1959</b></td><td>24.4</td></tr>
+<tr><td><b>1976</b></td><td>24.1</td></tr>
+<tr><td><b>1985</b></td><td>24.1</td></tr>
+<tr><td><b>1986</b></td><td>24.4</td></tr>
+<tr><td><b>1988</b></td><td>24.0</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>24.4 MP 1 · Madhya Pradesh: an electricity commission, a revenue board older than the Constitution, and a consumer commission</b> names Article 323A, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
+<nav class="booknav"><a href="24-non-constitutional-bodies.html">← Ch. 23</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="26-elections-rpa.html">Ch. 25 →</a></nav>
+</body>
+</html>

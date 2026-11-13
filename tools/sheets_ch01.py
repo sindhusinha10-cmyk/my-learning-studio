@@ -22,8 +22,18 @@ H = 628.0
 # The provenance clause. These plates are drawn from dates, offices and figures taken from
 # the record; there is no map and no geodata anywhere in them, so the geodata clause that
 # stood on the first three was false and is replaced by the one below.
+#
+# It is defined here and printed nowhere in this file. On 27 October 2026 the auditor counted
+# it under six of the six captions in station 3.6, and six times is clutter in the densest
+# station in the book. The clause now stands once, in the section note, and the captions end
+# on their own fact. Printed from SECTION_NOTE below so that the wording cannot drift.
 NODATA = ('Drawn by this course from the dates and figures stated in the sheet; no geodata '
           'and no generated lettering.')
+
+
+def section_note():
+    """The provenance clause, to be printed once in the section that holds the sheets."""
+    return NODATA
 
 
 def _band(p, y0, y1, tone, name):
@@ -104,7 +114,7 @@ def champaran():
     return p.svg(), ('Champaran, 1917: twenty kathas, three of them indigo',
                      'The holding in twenty squares, with the three that carried indigo '
                      'marked, and the people, the committee and the six dates of the '
-                     'campaign. ' + NODATA)
+                     'campaign.')
 
 
 # ------------------------------------------------------------------ kheda
@@ -113,22 +123,26 @@ def kheda():
                  'Sixteen anna squares with four shaded to mark the twenty five per cent '
                  'line in the revenue rules, and the people and beats of the Kheda campaign')
     p.box(0, 0, W, 54, 'green')
-    p.label(PK.MARGIN, 34, 'Four annas in the rupee was the whole argument', 16.0, bold=True)
+    p.label(PK.MARGIN, 34, 'A crop below four annas in the rupee was the whole argument', 15.0,
+            bold=True)
 
-    _band(p, 60, 250, 'amber', 'SIXTEEN ANNAS MAKE A RUPEE: FOUR OR FEWER AND THE DEMAND '
+    _band(p, 60, 250, 'amber', 'SIXTEEN ANNAS MAKE A RUPEE: BELOW FOUR, AND THE DEMAND '
                               'COULD BE SUSPENDED')
     cw, gap, x0, y0 = 52.0, 6.0, PK.MARGIN, 100.0
     for i in range(16):
         cx = x0 + i * (cw + gap)
-        if i < 4:
+        if i < 3:
             p.box(cx, y0, cw, 46, 'crimson', r=4, stroke='#8d5a52', sw=1.6)
+        elif i == 3:
+            # the threshold itself: four annas was outside the rule, so it is marked, not shaded
+            p.box(cx, y0, cw, 46, 'gold', r=4, stroke='#8a6f2a', sw=2.0)
         else:
             p.box(cx, y0, cw, 46, 'green', r=4)
         p.label(cx + cw / 2, y0 + 29, str(i + 1), 12.5, anchor='middle', max_w=cw - 4)
-    p.label(x0, y0 + 76, 'one to four: the yield at which the rules allowed suspension',
+    p.label(x0, y0 + 76, 'below four annas: the yield at which the rules allowed suspension',
             12.0, bold=True)
-    p.label(x0, y0 + 96, 'five to sixteen: the official valuation, which the cultivators '
-            'disputed', 11.5, color=PK.MUTE)
+    p.label(x0, y0 + 96, 'four is the threshold itself, outside the rule, and five to sixteen '
+            'is the official valuation', 11.5, color=PK.MUTE)
     p.label(x0, y0 + 118, "The Government's own estimate put the district above four annas, "
             'and that was the point at law.', 11.5, color=PK.MUTE)
 
@@ -168,10 +182,11 @@ def kheda():
                color=PK.MUTE)
     p.label(PK.MARGIN, ry + 78, 'Won: suspension for those who could not pay. Not won: any '
             'order admitting the principle.', 11.5)
-    return p.svg(), ('Kheda, 1918: four annas in the rupee',
-                     'Sixteen anna squares with the four that marked the line in the revenue '
-                     'rules, and the six people, the pledge and the five dates of the '
-                     'campaign. ' + NODATA)
+    return p.svg(), ('Kheda, 1918: a crop below four annas in the rupee',
+                     'Sixteen anna squares, the three below the line that the revenue rules '
+                     'allowed to claim suspension and the fourth that marks the threshold '
+                     'itself, with the six people, the pledge and the five dates of the '
+                     'campaign.')
 
 
 # ------------------------------------------------------------------ bardoli
@@ -236,7 +251,7 @@ def bardoli():
     return p.svg(), ('Bardoli, 1928: 22 per cent, and 6.03',
                      'The notified enhancement and the figure the inquiry left, drawn to '
                      'scale, with the resignations that stopped the revenue machine and the '
-                     'five dates of the campaign. ' + NODATA)
+                     'five dates of the campaign.')
 
 
 
@@ -247,7 +262,7 @@ def khilafat():
                  'its withdrawal on 12 February 1922, with the four boycotts, the two '
                  'conferences and the treaty that kept the grievance alive')
     p.box(0, 0, W, 54, 'slate')
-    p.label(PK.MARGIN, 34, 'Khilafat and non-cooperation: four boycotts, one withdrawal',
+    p.label(PK.MARGIN, 34, 'Khilafat and non cooperation: four boycotts, one withdrawal',
             15.0, bold=True)
 
     _band(p, 60, 250, 'amber', 'NINETEEN MONTHS, ONE CELL TO A MONTH, AUGUST 1920 TO '
@@ -316,7 +331,7 @@ def khilafat():
     return p.svg(), ('Khilafat and non-cooperation, 1919 to 1922: nineteen months',
                      'One cell to a month from the launch of 1 August 1920 to the withdrawal '
                      'of 12 February 1922, with the four boycotts, the Delhi conference of '
-                     'November 1919 and the six people who ran it. ' + NODATA)
+                     'November 1919 and the six people who ran it.')
 
 
 # ------------------------------------------------------------------ chauri chaura
@@ -384,20 +399,20 @@ def chauri():
     return p.svg(), ('Chauri Chaura, 1922: 225 charged, 19 hanged',
                      'Four bars to scale from the two hundred and twenty five brought to '
                      'trial to the nineteen hanged, with the liquor picket, the thana, the '
-                     'fast and the three dates of the appeal. ' + NODATA)
+                     'fast and the three dates of the appeal.')
 
 
 # ------------------------------------------------------------------ moplah
 def moplah():
-    p = PK.Plate(H, 'Malabar, 1921: the wagon, eighteen months, and a tenancy grievance',
-                 'One hundred squares for the prisoners in the wagon that left Tirur on 10 '
-                 'November 1921, with the mosque, the leaders, the martial law and the '
-                 'official casualty figures')
+    p = PK.Plate(H, 'Malabar, 1921: seventy dead in the wagon, and a tenancy grievance',
+                 'One hundred squares for the prisoners in the wagon that left Tirur on 20 '
+                 'November 1921, sixty four dead on opening and six more in hospital, with '
+                 'the mosque, the leaders, the martial law and the official casualty figures')
     p.box(0, 0, W, 54, 'indigo')
     p.label(PK.MARGIN, 34, 'Malabar, 1921: one hundred prisoners, sixty four dead', 15.0,
             bold=True)
 
-    _band(p, 60, 268, 'amber', 'THE WAGON AT TIRUR, 10 NOVEMBER 1921, ONE SQUARE A PRISONER')
+    _band(p, 60, 268, 'amber', 'THE WAGON AT TIRUR, 20 NOVEMBER 1921, ONE SQUARE A PRISONER')
     gap, x0, y0, per = 3.0, PK.MARGIN, 90.0, 25
     cw = (W - 2 * PK.MARGIN - (per - 1) * gap) / per
     for i in range(100):
@@ -405,12 +420,15 @@ def moplah():
         cy = y0 + (i // per) * 34
         if i < 64:
             p.box(cx, cy, cw, 24, 'crimson', r=3, stroke='#8d5a52', sw=1.2)
+        elif i < 70:
+            p.box(cx, cy, cw, 24, 'gold', r=3, stroke='#8a6f2a', sw=1.4)
         else:
             p.box(cx, cy, cw, 24, 'green', r=3)
-    p.label(x0, y0 + 146, '64 of the 100 in the sealed wagon were dead when it was opened at '
-            'Podanur.', 12.0, bold=True, color='#7d2a20')
-    p.label(x0, y0 + 168, 'Other accounts give 67 and 70, and the number loaded is given as '
-            '90 or 122; the wagon is the one fact all of them share.', 11.0, color=PK.MUTE)
+    p.label(x0, y0 + 146, '64 were dead when the wagon was opened at Podanur, six more died in '
+            'hospital, 70 in all.', 12.0, bold=True, color='#7d2a20')
+    p.label(x0, y0 + 168, 'Left Tirur on 19 November and opened at Podanur on 20 November 1921; '
+            'the toll is 64 at the door and 70 with the six who died in hospital.', 11.0,
+            color=PK.MUTE)
 
     _band(p, 274, 456, 'slate', 'WHO, AND WHAT EACH ONE DID')
     items = [
@@ -448,10 +466,11 @@ def moplah():
                color=PK.MUTE)
     p.label(PK.MARGIN, ry + 78, 'The official return is the basis of the three figures above; '
             'unofficial estimates put the dead at about ten thousand.', 11.0)
-    return p.svg(), ('Malabar, 1921: one hundred prisoners, sixty four dead',
-                     'One hundred squares for the sealed wagon of 10 November 1921, sixty '
-                     'four of them dead, with Tirurangadi, the two leaders, the martial law '
-                     'and the official returns. ' + NODATA)
+    return p.svg(), ('Malabar, 1921: one hundred prisoners, seventy dead',
+                     'One hundred squares for the sealed wagon of 20 November 1921, sixty '
+                     'four dead when it was opened and six more in hospital, with '
+                     'Tirurangadi, the two leaders, the martial law and the official '
+                     'returns.')
 
 
 PLATES = {'ch01-sheet-champaran': champaran, 'ch01-sheet-kheda': kheda,

@@ -6,6 +6,31 @@
 <title>Overview &amp; study map | Polity Notes</title>
 <meta name="description" content="The whole course on one page: how to read it, what to study in what order, and the numbers worth memorising.">
 <link rel="stylesheet" href="assets/notes.css">
+<style>
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
 </head>
 <body>
 <div class="readbar"></div>
@@ -40,9 +65,9 @@
         <h2 id="M1" class="mod"><span class="num">M1</span>Foundations</h2>
       <p class="modblurb">How the Constitution came to exist: the colonial acts, the Assembly, and the argument about who wrote it.</p>
       <div class="topicgrid">
-      <a class="topic" href="01a-trading-company.html" data-filterable><div class="n">01a · 16 min first read</div><h3>Part 1 · A Licence Becomes a Power, 1600-1757</h3><p>The charter of 1600, the factory system, the farman of 1717, the French war in the Carnatic, and Plassey.</p><div class="tags"><span>charter</span><span>factory</span><span>Plassey</span></div></a>
-      <a class="topic" href="01b-company-rule.html" data-filterable><div class="n">01b · 118 min first read</div><h3>Part 2 · A Power Becomes a Government, 1757-1857</h3><p>The diwani and the drain, the famine of 1770, and every Act from 1773 to 1853 with the failure it answered.</p><div class="tags"><span>diwani</span><span>company rule</span><span>charter acts</span></div></a>
-      <a class="topic" href="01c-crown-and-transfer.html" data-filterable><div class="n">01c · 312 min first read and 14 min revision</div><h3>Part 3 · A Government Becomes a Constitution, 1857-1947</h3><p>Nine instruments from the Crown’s takeover to the Constitution: dyarchy, the federation that never formed, the transfer of power, and the machinery a republic kept.</p><div class="tags"><span>crown rule</span><span>dyarchy</span><span>transfer of power</span></div></a>
+      <a class="topic" href="01a-trading-company.html" data-filterable><div class="n">01a · 28 min first read and 1 min revision</div><h3>Part 1 · A Licence Becomes a Power, 1600-1757</h3><p>The charter of 1600, the factory system, the farman of 1717, the French war in the Carnatic, and Plassey.</p><div class="tags"><span>charter</span><span>factory</span><span>Plassey</span></div></a>
+      <a class="topic" href="01b-company-rule.html" data-filterable><div class="n">01b · 121 min first read and 1 min revision</div><h3>Part 2 · A Power Becomes a Government, 1757-1857</h3><p>The diwani and the drain, the famine of 1770, and every Act from 1773 to 1853 with the failure it answered.</p><div class="tags"><span>diwani</span><span>company rule</span><span>charter acts</span></div></a>
+      <a class="topic" href="01c-crown-and-transfer.html" data-filterable><div class="n">01c · 377 min first read and 20 min revision</div><h3>Part 3 · A Government Becomes a Constitution, 1857-1947</h3><p>Nine instruments from the Crown’s takeover to the Constitution: dyarchy, the federation that never formed, the transfer of power, and the machinery a republic kept.</p><div class="tags"><span>crown rule</span><span>dyarchy</span><span>transfer of power</span></div></a>
       <a class="topic" href="02-making-of-constitution.html" data-filterable><div class="n">02 · 40 min</div><h3>Making of the Constitution, 1946-50</h3><p>The Constituent Assembly: how it was designed, what it did, and the eleven sessions that wrote the text.</p><div class="tags"><span>constituent assembly</span><span>drafting committee</span></div></a>
       <a class="topic" href="03a-the-assembly.html" data-filterable><div class="n">03a · 30 min</div><h3>The Assembly · Who Was in the Room</h3><p>The mandate, the franchise, the committees, the sittings and the divisions: the evidence file for the six charges.</p><div class="tags"><span>constituent assembly</span><span>franchise</span><span>committees</span></div></a>
       <a class="topic" href="03b-the-charges.html" data-filterable><div class="n">03b · 34 min</div><h3>“An Elite Document”? · The Six Charges</h3><p>Not elected, one party, lawyers, hurried, the League absent, no social revolution: six charges at their strongest, and the verdict.</p><div class="tags"><span>debate</span><span>Austin</span><span>defeated amendments</span></div></a>
@@ -94,8 +119,17 @@
       <a class="topic" href="25-regulatory-quasi-judicial.html" data-filterable><div class="n">25 · 30 min</div><h3>Regulatory &amp; Quasi-Judicial Bodies</h3><p>SEBI, TRAI, RBI, CCI, NCLT and tribunals: the fourth branch nobody voted for.</p><div class="tags"><span>regulators</span><span>tribunals</span></div></a>
       <a class="topic" href="26-elections-rpa.html" data-filterable><div class="n">26 · 36 min</div><h3>Elections &amp; Electoral Reforms</h3><p>RPA 1950 and 1951, the Election Commission, expenditure limits, criminalisation and the reform debate.</p><div class="tags"><span>RPA</span><span>electoral reform</span></div></a>
       <a class="topic" href="27-administration-governance.html" data-filterable><div class="n">27 · 40 min</div><h3>Administration &amp; Governance</h3><p>Civil services, the administrative structure, and the governance themes that dominate Mains GS-II.</p><div class="tags"><span>civil services</span><span>governance</span><span>transparency</span></div></a>
-      <a class="topic" href="28-elite-document.html" data-filterable><div class="n">28 · 26 min</div><h3>“An Elite Document”?</h3><p>Six charges against the Constituent Assembly, six counters, and the verdict that survives both.</p><div class="tags"><span>debate</span><span>Austin</span><span>Ambedkar</span></div></a>
-      <a class="topic" href="29-mains-answer.html" data-filterable><div class="n">29 · 22 min</div><h3>Mains Answer Lab</h3><p>Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.</p><div class="tags"><span>15 marks</span><span>answer writing</span></div></a>
+      <a class="topic" href="28a-prelims-how-and-method.html" data-filterable><div class="n">28a · 16 min</div><h3>Prelims Bank · How It Works</h3><p>Three tracks, the negative marking arithmetic, the elimination method and the time budget of a paper.</p><div class="tags"><span>prelims</span><span>negative marking</span></div></a>
+      <a class="topic" href="28b-prelims-upsc.html" data-filterable><div class="n">28b · 18 min</div><h3>Prelims Bank · The UPSC Track</h3><p>The Union prelims items, each with the key, the reason and the trap.</p><div class="tags"><span>UPSC prelims</span><span>elimination</span></div></a>
+      <a class="topic" href="28c-prelims-mppsc.html" data-filterable><div class="n">28c · 18 min</div><h3>Prelims Bank · The State Tracks</h3><p>The MPPSC items in the State vocabulary, and a column for the other State commissions.</p><div class="tags"><span>MPPSC</span><span>State PSC</span></div></a>
+      <a class="topic" href="28d-prelims-mocks.html" data-filterable><div class="n">28d · 12 min</div><h3>Prelims Bank · Two Mocks</h3><p>One timed mock in each pattern, with the marking and the key withheld.</p><div class="tags"><span>mock</span><span>timed</span></div></a>
+      <a class="topic" href="28e-prelims-ledger.html" data-filterable><div class="n">28e · 12 min</div><h3>Prelims Bank · The Ledger</h3><p>The disputed keys, the items by track, and the defect the ledger names.</p><div class="tags"><span>ledger</span><span>disputed key</span></div></a>
+      <a class="topic" href="29a-mains-method.html" data-filterable><div class="n">29a · 14 min</div><h3>Mains Lab · Form and Budget</h3><p>The facsimile page, the word band, and the four parts of an answer.</p><div class="tags"><span>mains</span><span>word budget</span></div></a>
+      <a class="topic" href="29b-mains-upsc-bank.html" data-filterable><div class="n">29b · 14 min</div><h3>Mains Lab · The Union Bank</h3><p>Instruction words, the limbs of a question, and the Union questions by chapter.</p><div class="tags"><span>mains question</span><span>decode</span></div></a>
+      <a class="topic" href="29c-mains-models.html" data-filterable><div class="n">29c · 30 min</div><h3>Mains Lab · Twelve Answers</h3><p>Twelve model answers in facsimile, each inside its band, each with a margin diagram.</p><div class="tags"><span>model answer</span><span>facsimile</span></div></a>
+      <a class="topic" href="29d-mains-mppsc.html" data-filterable><div class="n">29d · 12 min</div><h3>Mains Lab · The State Lab</h3><p>The State mains question, and where the State material sits.</p><div class="tags"><span>MPPSC mains</span></div></a>
+      <a class="topic" href="29e-mains-ledger.html" data-filterable><div class="n">29e · 12 min</div><h3>Mains Lab · The Ledger</h3><p>Twelve answers against their bands, and the six checks of a page.</p><div class="tags"><span>ledger</span><span>check</span></div></a>
+      <a class="topic" href="28-mains-answer.html" data-filterable><div class="n">28 · 22 min</div><h3>Mains Answer Lab</h3><p>Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.</p><div class="tags"><span>15 marks</span><span>answer writing</span></div></a>
       </div>
       </section>
 

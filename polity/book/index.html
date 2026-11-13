@@ -7,6 +7,9 @@
 <style>
 :root{
   --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
   --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
   --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
@@ -64,6 +67,7 @@ figure.fig svg{width:100%;height:auto;display:block;background:#fff;
   border:1px solid var(--rule);border-radius:3px;padding:.6rem}
 figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
   border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
 figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
   margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
   padding-left:.8rem}
@@ -71,6 +75,25 @@ figcaption b{color:var(--ink);font-weight:600}
 figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
   text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
 figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
 
 /* ---------- boxes ---------- */
 .box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
@@ -88,141 +111,122 @@ figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96
 .box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
   text-transform:uppercase;color:var(--mute)}
 
-.box p:last-child{margin-bottom:0}
-.box ul{margin-bottom:0}
 
-/* ---------- demands, cues, micro-stories ---------- */
-ol.demands{margin:1rem 0 1.2rem;padding-left:1.5rem}
-ol.demands li{margin:.35rem 0}
-.cue{display:block;font-family:var(--sans);font-size:.76rem;color:var(--mute);
-  border-left:2px dotted var(--rule-strong);padding:.25rem 0 .25rem .7rem;margin:.9rem 0}
-.cue::before{content:"▸ ";color:var(--saffron)}
-.box.story{border-top-color:var(--gold)}
-.box.story .tag{color:var(--gold)}
-
-/* ---------- tables ---------- */
-table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.8rem;
-  margin:1.8rem 0;break-inside:avoid}
-caption{caption-side:top;text-align:left;font-family:var(--sans);font-size:.72rem;
-  letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-bottom:.5rem}
-th,td{text-align:left;vertical-align:top;padding:.5rem .6rem;border-bottom:1px solid var(--rule)}
-th{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);
-   border-bottom:1.5px solid var(--soft)}
-tbody tr:nth-child(even){background:rgba(0,0,0,.017)}
-
-/* ---------- the input-processing-output frame ---------- */
-.stage{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.22em;
-  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);
-  padding-top:.55rem;margin:2.2rem 0 .9rem}
-.calc{font-family:var(--sans);font-size:.86em;color:var(--soft);
-  background:rgba(51,57,127,.07);padding:.05em .3em;border-radius:2px;
-  white-space:normal}
-table.pillar{font-size:.78rem}
-table.pillar th:nth-child(2){width:24%}
-table.pillar th:nth-child(3){width:14%}
-table.pillar td.ok,table.pillar td.ch{font-size:.68rem;letter-spacing:.06em;
-  text-transform:uppercase;font-weight:600;white-space:nowrap}
-table.pillar td.ok{color:var(--green)}
-table.pillar td.ch{color:var(--crimson)}
-/* comparison grid: six pillars x many Acts, horizontally scrollable */
-.gridwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;
-  border:1px solid var(--rule-strong,#d9d0bd);border-radius:10px}
-.gridwrap table.pillar{margin:0;min-width:920px;font-size:.73rem;border:0}
-.gridwrap table.pillar th{font-size:.62rem;padding:.45rem .5rem}
-.gridwrap table.pillar td{padding:.5rem .5rem;line-height:1.45}
-.gridwrap{position:relative;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
-.gridwrap.dragging{cursor:grabbing;user-select:none}
-.gridwrap::-webkit-scrollbar{height:10px}
-.gridwrap::-webkit-scrollbar-thumb{background:var(--rule);border-radius:10px}
-.gridwrap table.pillar th:first-child,.gridwrap table.pillar td:first-child{
-  position:sticky;left:0;z-index:2;background:var(--panel);box-shadow:1px 0 0 var(--rule)}
-.panhint{font-family:var(--sans);font-size:.7rem;line-height:1.5;color:var(--mute);
-  margin:-.6rem 0 1.8rem}
-.panhint::before{content:"\2194 ";font-weight:700}
-/* ---------- the exam hall ---------- */
-ol.drill{counter-reset:q;list-style:none;padding:0;margin:1.2rem 0}
-ol.drill>li{position:relative;padding:.75rem 0 .75rem 2.4rem;border-bottom:1px solid var(--rule);
-  font-size:.92rem;line-height:1.6}
-ol.drill>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:.8rem;
-  font-family:var(--sans);font-size:.66rem;font-weight:700;color:var(--saffron);
-  background:var(--panel);border:1px solid var(--rule);border-radius:99px;
-  width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center}
-p.statusline{font-family:var(--sans);font-size:.78rem;line-height:1.55;color:var(--soft);background:var(--panel);border-left:3px solid var(--green);padding:.55rem .8rem;margin:-.2rem 0 1.6rem}
-ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--mute);
-  margin-top:.3rem}
-
-.gridwrap table.pillar td:first-child{min-width:120px}
-
-
-/* ---------- answer canvas ---------- */
-.answer{margin:2rem 0;border:1px solid var(--rule);background:#fff}
-.answer .q{font-family:var(--sans);font-size:.84rem;padding:.9rem 1.1rem;
-  border-bottom:1px solid var(--rule);background:var(--panel);color:var(--soft)}
-.answer .q b{color:var(--ink)}
-.answer .body{padding:1.1rem 1.2rem;font-size:.97rem}
-.answer .body p{line-height:1.7}
-.marks{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--saffron)}
-
-/* ---------- contents page ---------- */
-.title-page{text-align:center;padding:5rem 3rem 4rem;max-width:42rem;margin:0 auto;
-  background:var(--paper);box-shadow:0 1px 24px rgba(0,0,0,.08)}
-.title-page .kicker{font-family:var(--sans);font-size:.7rem;letter-spacing:.3em;
-  text-transform:uppercase;color:var(--saffron)}
-.title-page h1{font-size:2.7rem;margin:1.2rem 0 .4rem;font-weight:600;line-height:1.15}
-.title-page .sub{font-style:italic;color:var(--soft);font-size:1.1rem;margin-bottom:2.4rem}
-.bookpage{display:grid;grid-template-columns:216px minmax(0,1fr);gap:30px;align-items:start}
-.booktoc{position:sticky;top:18px;align-self:start;max-height:82vh;overflow:auto;
-  font-size:.78rem;line-height:1.5;border-right:1px solid var(--rule);padding-right:14px}
-.booktoc h2{font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--mute);margin:0 0 .6rem}
-.booktoc .grp{margin:.9rem 0 .3rem;font-family:var(--sans);font-size:.58rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mute);border-top:1px solid var(--rule);padding-top:.5rem}
-.booktoc a{display:block;color:var(--ink-soft);text-decoration:none;padding:.22rem 0}
-.booktoc a:hover{color:var(--ink);text-decoration:underline}
-.booktoc a b{font-family:var(--sans);font-size:.62rem;color:var(--mute);margin-right:.4rem}
-.bookbody{min-width:0}
-@media (max-width:920px){.bookpage{grid-template-columns:1fr}.booktoc{position:static;max-height:none;
-  border-right:0;padding-right:0;border-bottom:1px solid var(--rule);padding-bottom:12px}}
-.toc{text-align:left;margin-top:2.4rem;border-top:1px solid var(--rule);padding-top:1.6rem}
-.toc h2{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--mute);margin:0 0 1rem}
-.toc ol{list-style:none;padding:0;margin:0}
-.toc li{display:flex;gap:.8rem;align-items:baseline;padding:.55rem 0;
-  border-bottom:1px dotted var(--rule);font-size:.95rem}
-.toc li .num{font-family:var(--sans);font-size:.72rem;color:var(--mute);min-width:1.4rem}
-.toc li .t{flex:1}
-.toc li .state{font-family:var(--sans);font-size:.64rem;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--mute)}
-.toc li.ready .state{color:var(--green)}
-.toc li.pending .t{color:var(--mute)}
-.foot{font-family:var(--sans);font-size:.76rem;color:var(--mute);margin-top:3rem;
-  border-top:1px solid var(--rule);padding-top:1rem}
-
-/* ---------- screen-only furniture ---------- */
-.booknav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,22,27,.94);
-  font-family:var(--sans);font-size:.76rem;padding:.55rem 1rem;display:flex;
-  gap:1.2rem;justify-content:center;color:#cfc9bd;z-index:9}
-.booknav a{color:#f0ece2;border:0}
-.booknav .sep{color:#6d7480}
-@media (max-width:720px){
-  html{font-size:17px}
-  .page{padding:2.4rem 1.2rem 5rem}
-  .chapopen h1{font-size:1.9rem}
-  .booknav{gap:.7rem;font-size:.68rem}
-}
-/* ---------- print: the actual book ---------- */
-@page{size:A4;margin:20mm 18mm 18mm}
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
 @media print{
-  html{font-size:11.2pt}
-  body{background:#fff}
-  .page{box-shadow:none;max-width:none;padding:0;margin:0;background:#fff}
-  .booknav{display:none}
-  a{color:var(--ink);border:0}
-  h2{break-after:avoid;page-break-after:avoid}
-  figure.fig,table,.box,.answer{break-inside:avoid;page-break-inside:avoid}
-  .chapopen{break-after:page;page-break-after:avoid}
-  .runhead{position:running(head);border:0}
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
 }
 </style>
 </head>
@@ -234,8 +238,9 @@ ol.drill .mk{display:block;font-family:var(--sans);font-size:.72rem;color:var(--
 republic’s amendments ,  with the reasoning kept, not the bullet points.</p>
 <div class="toc">
 <h2>Contents</h2>
-<ol><li class="ready"><span class="num">1.1</span><span class="t"><a href="01a-trading-company.html">Part 1: A Licence Becomes a Power, 1600-1757</a><br><span class="dek2">The charter, the factories, the farman read two ways, the Carnatic, and Plassey: how a licence became a power.</span></span><span class="state">available</span></li><li class="ready"><span class="num">1.2</span><span class="t"><a href="01b-company-rule.html">Part 2: A Power Becomes a Government, 1757-1857</a><br><span class="dek2">The diwani and the drain, the famine of 1770, and eight instruments from a bankrupt company to the end of its charter: the map, the votes, and the arithmetic.</span></span><span class="state">available</span></li><li class="ready"><span class="num">1.3</span><span class="t"><a href="01c-crown-and-transfer.html">Part 3: A Government Becomes a Constitution, 1857-1947</a><br><span class="dek2">Nine instruments, one assembly, and the machinery a republic decided to keep: dyarchy, the federation that never formed, the transfer of power, and the graft.</span></span><span class="state">available</span></li><li class="ready"><span class="num">2</span><span class="t"><a href="02-making-of-constitution.html">Making of the Constitution, 1946-50</a><br><span class="dek2">The demand, the design, the election, the room, the draft, three readings, and the three dates that end it.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3</span><span class="t"><a href="03-preamble.html">The Preamble</a><br><span class="dek2">Source of authority, nature of the state, the four promises, the one amendment, and 2024.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3A</span><span class="t"><a href="03a-the-assembly.html">The Assembly: Who Was in the Room</a><br><span class="dek2">The mandate, the franchise, the committees, the sittings and the divisions.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3B</span><span class="t"><a href="03b-the-charges.html">Six Charges, and What Survives Them</a><br><span class="dek2">Not elected, one party, lawyers, hurried, the League absent, no revolution.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3C</span><span class="t"><a href="03c-the-legacy.html">The Legacy, the Exam and the Present</a><br><span class="dek2">Later amendments, the model answer, Madhya Pradesh and current affairs.</span></span><span class="state">available</span></li><li class="ready"><span class="num">4</span><span class="t"><a href="04-mains-answer.html">Mains Answer Lab</a><br><span class="dek2">Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.</span></span><span class="state">available</span></li><li class="ready"><span class="num">5</span><span class="t"><a href="05-preamble.html">The Preamble (Archive)</a><br><span class="dek2">What it does, where every phrase came from, the doctrine, the one amendment, and 2024.</span></span><span class="state">available</span></li><li class="ready"><span class="num">6</span><span class="t"><a href="06-citizenship.html">Citizenship</a><br><span class="dek2">Part II, the five ways in, the three ways out, the OCI card and the CAA.</span></span><span class="state">available</span></li><li class="ready"><span class="num">7</span><span class="t"><a href="07-union-and-territories.html">The Union and its Territory</a><br><span class="dek2">Articles 1 to 4, cession and boundary, and every reorganisation since 1953.</span></span><span class="state">available</span></li><li class="ready"><span class="num">8A</span><span class="t"><a href="08a-architecture-of-rights.html">Rights I: The Architecture</a><br><span class="dek2">Articles 12, 13, 32, 226, 33 to 35, and the basic structure that grew out of Article 13.</span></span><span class="state">available</span></li><li class="ready"><span class="num">8B</span><span class="t"><a href="08b-equality-and-freedom.html">Rights II: Equality and Freedom</a><br><span class="dek2">Articles 14 to 22: the classification test, reservation, the six freedoms, and the growth of Article 21.</span></span><span class="state">available</span></li><li class="ready"><span class="num">8C</span><span class="t"><a href="08c-exploitation-religion-minorities.html">Rights III: Exploitation, Religion, Minorities</a><br><span class="dek2">Articles 23 to 30: forced labour, the freedom of religion, the essential practices test and the minority school.</span></span><span class="state">available</span></li><li class="ready"><span class="num">9</span><span class="t"><a href="09-dpsp.html">Directive Principles and Fundamental Duties</a><br><span class="dek2">Part IV, the balance with the rights, and the eleven duties of Article 51A.</span></span><span class="state">available</span></li><li class="ready"><span class="num">10</span><span class="t"><a href="10-amendment-basic-structure.html">Amendment and Basic Structure</a><br><span class="dek2">Article 368, the three routes, and the doctrine from Kesavananda to 2024.</span></span><span class="state">available</span></li><li class="ready"><span class="num">11</span><span class="t"><a href="11-system-of-government.html">The System of Government</a><br><span class="dek2">Why India chose the parliamentary model, the five clauses that carry it, what it costs, and the six tests it survived.</span></span><span class="state">available</span></li><li class="ready"><span class="num">12</span><span class="t"><a href="12-union-executive.html">The Union Executive</a><br><span class="dek2">The President, the Vice-President, the Council of Ministers and the Attorney General, with the arithmetic of the electoral college.</span></span><span class="state">available</span></li><li class="ready"><span class="num">13</span><span class="t"><a href="13-union-legislature.html">Parliament</a><br><span class="dek2">The two Houses, the four majorities, the passage of a bill, and the committees of the purse.</span></span><span class="state">available</span></li><li class="ready"><span class="num">14</span><span class="t"><a href="14-state-executive.html">The State Executive</a><br><span class="dek2">The Governor, the Chief Minister and the state Council of Ministers, with the two judgments that closed the pocket veto.</span></span><span class="state">available</span></li><li class="ready"><span class="num">15</span><span class="t"><a href="15-state-legislature.html">The State Legislature</a><br><span class="dek2">The Assembly, the Council where there is one, and the four month machine that settles every disagreement.</span></span><span class="state">available</span></li><li class="ready"><span class="num">16</span><span class="t"><a href="16-supreme-court.html">The Supreme Court</a><br><span class="dek2">One court for the whole country, the collegium that no article mentions, and the jurisdictions sorted by who else may act.</span></span><span class="state">available</span></li><li class="ready"><span class="num">17</span><span class="t"><a href="17-high-courts.html">The High Courts</a><br><span class="dek2">A colonial court that the Constitution continued and enlarged, with the writ that is wider below than above.</span></span><span class="state">available</span></li><li class="ready"><span class="num">18</span><span class="t"><a href="18-emergency.html">Emergency Provisions</a><br><span class="dek2">Three proclamations, the clocks that now run on them, and the chapter that was rewritten by its own use.</span></span><span class="state">available</span></li><li class="pending"><span class="num">28</span><span class="t">“An Elite Document”?<br><span class="dek2">The six charges against the Assembly, and what survives them.</span></span><span class="state">in preparation</span></li></ol>
+<ol><li class="ready"><span class="num">1.1</span><span class="t"><a href="01a-trading-company.html">Part 1: A Licence Becomes a Power, 1600-1757</a><br><span class="dek2">The charter, the factories, the farman read two ways, the Carnatic, and Plassey: how a licence became a power.</span></span><span class="state">available</span></li><li class="ready"><span class="num">1.2</span><span class="t"><a href="01b-company-rule.html">Part 2: A Power Becomes a Government, 1757-1857</a><br><span class="dek2">The diwani and the drain, the famine of 1770, and eight instruments from a bankrupt company to the end of its charter: the map, the votes, and the arithmetic.</span></span><span class="state">available</span></li><li class="ready"><span class="num">1.3</span><span class="t"><a href="01c-crown-and-transfer.html">Part 3: A Government Becomes a Constitution, 1857-1947</a><br><span class="dek2">Nine instruments, one assembly, and the machinery a republic decided to keep: dyarchy, the federation that never formed, the transfer of power, and the graft.</span></span><span class="state">available</span></li><li class="ready"><span class="num">2</span><span class="t"><a href="02-making-of-constitution.html">Making of the Constitution, 1946-50</a><br><span class="dek2">The demand, the design, the election, the room, the draft, three readings, and the three dates that end it.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3A</span><span class="t"><a href="03a-the-assembly.html">The Assembly: Who Was in the Room</a><br><span class="dek2">The mandate, the franchise, the committees, the sittings and the divisions.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3B</span><span class="t"><a href="03b-the-charges.html">Six Charges, and What Survives Them</a><br><span class="dek2">Not elected, one party, lawyers, hurried, the League absent, no revolution.</span></span><span class="state">available</span></li><li class="ready"><span class="num">3C</span><span class="t"><a href="03c-the-legacy.html">The Legacy, the Exam and the Present</a><br><span class="dek2">Later amendments, the model answer, Madhya Pradesh and current affairs.</span></span><span class="state">available</span></li><li class="ready"><span class="num">4</span><span class="t"><a href="05-preamble.html">The Preamble (Archive)</a><br><span class="dek2">What it does, where every phrase came from, the doctrine, the one amendment, and 2024.</span></span><span class="state">available</span></li><li class="ready"><span class="num">5</span><span class="t"><a href="06-citizenship.html">Citizenship</a><br><span class="dek2">Part II, the five ways in, the three ways out, the OCI card and the CAA.</span></span><span class="state">available</span></li><li class="ready"><span class="num">6</span><span class="t"><a href="07-union-and-territories.html">The Union and its Territory</a><br><span class="dek2">Articles 1 to 4, cession and boundary, and every reorganisation since 1953.</span></span><span class="state">available</span></li><li class="ready"><span class="num">7A</span><span class="t"><a href="08a-architecture-of-rights.html">Rights I: The Architecture</a><br><span class="dek2">Articles 12, 13, 32, 226, 33 to 35, and the basic structure that grew out of Article 13.</span></span><span class="state">available</span></li><li class="ready"><span class="num">7B</span><span class="t"><a href="08b-equality-and-freedom.html">Rights II: Equality and Freedom</a><br><span class="dek2">Articles 14 to 22: the classification test, reservation, the six freedoms, and the growth of Article 21.</span></span><span class="state">available</span></li><li class="ready"><span class="num">7C</span><span class="t"><a href="08c-exploitation-religion-minorities.html">Rights III: Exploitation, Religion, Minorities</a><br><span class="dek2">Articles 23 to 30: forced labour, the freedom of religion, the essential practices test and the minority school.</span></span><span class="state">available</span></li><li class="ready"><span class="num">8</span><span class="t"><a href="09-dpsp.html">Directive Principles and Fundamental Duties</a><br><span class="dek2">Part IV, the balance with the rights, and the eleven duties of Article 51A.</span></span><span class="state">available</span></li><li class="ready"><span class="num">9</span><span class="t"><a href="10-amendment-basic-structure.html">Amendment and Basic Structure</a><br><span class="dek2">Article 368, the three routes, and the doctrine from Kesavananda to 2024.</span></span><span class="state">available</span></li><li class="ready"><span class="num">10</span><span class="t"><a href="11-system-of-government.html">The System of Government</a><br><span class="dek2">Why India chose the parliamentary model, the five clauses that carry it, what it costs, and the six tests it survived.</span></span><span class="state">available</span></li><li class="ready"><span class="num">11</span><span class="t"><a href="12-union-executive.html">The Union Executive</a><br><span class="dek2">The President, the Vice-President, the Council of Ministers and the Attorney General, with the arithmetic of the electoral college.</span></span><span class="state">available</span></li><li class="ready"><span class="num">12</span><span class="t"><a href="13-union-legislature.html">Parliament</a><br><span class="dek2">The two Houses, the four majorities, the passage of a bill, and the committees of the purse.</span></span><span class="state">available</span></li><li class="ready"><span class="num">13</span><span class="t"><a href="14-state-executive.html">The State Executive</a><br><span class="dek2">The Governor, the Chief Minister and the state Council of Ministers, with the two judgments that closed the pocket veto.</span></span><span class="state">available</span></li><li class="ready"><span class="num">14</span><span class="t"><a href="15-state-legislature.html">The State Legislature</a><br><span class="dek2">The Assembly, the Council where there is one, and the four month machine that settles every disagreement.</span></span><span class="state">available</span></li><li class="ready"><span class="num">15</span><span class="t"><a href="16-supreme-court.html">The Supreme Court</a><br><span class="dek2">One court for the whole country, the collegium that no article mentions, and the jurisdictions sorted by who else may act.</span></span><span class="state">available</span></li><li class="ready"><span class="num">16</span><span class="t"><a href="17-high-courts.html">The High Courts</a><br><span class="dek2">A colonial court that the Constitution continued and enlarged, with the writ that is wider below than above.</span></span><span class="state">available</span></li><li class="ready"><span class="num">17</span><span class="t"><a href="18-emergency.html">Emergency Provisions</a><br><span class="dek2">Three proclamations, the clocks that now run on them, and the chapter that was rewritten by its own use.</span></span><span class="state">available</span></li><li class="ready"><span class="num">18</span><span class="t"><a href="19-centre-state-relations.html">Centre and State Relations</a><br><span class="dek2">A federation that divides power three ways, the four devices that keep it in one piece, and the Governor as the centre's man.</span></span><span class="state">available</span></li><li class="ready"><span class="num">19</span><span class="t"><a href="20-inter-state-relations.html">Inter-State Relations</a><br><span class="dek2">Part XI ends with the administrative relations, the water disputes, and the councils that are meant to keep the States talking.</span></span><span class="state">available</span></li><li class="ready"><span class="num">20</span><span class="t"><a href="21-local-government.html">Local Government</a><br><span class="dek2">The 73rd and 74th Amendments, the three lists, the reservations, and the State Finance Commission that decides whether a panchayat has money.</span></span><span class="state">available</span></li><li class="ready"><span class="num">21</span><span class="t"><a href="22-uts-scheduled-tribal-areas.html">Union Territories and Scheduled Areas</a><br><span class="dek2">Article 239AA, the two union territories with legislatures, and the Fifth and Sixth Schedules, which are two different instruments.</span></span><span class="state">available</span></li><li class="ready"><span class="num">22</span><span class="t"><a href="23-constitutional-bodies.html">The Constitutional Bodies</a><br><span class="dek2">The election machinery, the two auditors of power, the commissions, and the offices in Articles 315 to 350B.</span></span><span class="state">available</span></li><li class="ready"><span class="num">23</span><span class="t"><a href="24-non-constitutional-bodies.html">The Non Constitutional Bodies</a><br><span class="dek2">Everything made by statute, resolution or executive order, and the difference that makes to who can abolish it.</span></span><span class="state">available</span></li><li class="ready"><span class="num">24</span><span class="t"><a href="25-regulatory-quasi-judicial.html">Regulatory and Quasi-Judicial Bodies</a><br><span class="dek2">Eight regulators under eight statutes, the two Articles that allow a tribunal, the judgment that kept the High Court door open, and the three levers of independence.</span></span><span class="state">available</span></li><li class="ready"><span class="num">25</span><span class="t"><a href="26-elections-rpa.html">Elections and the RPA</a><br><span class="dek2">Six constitutional articles, two statutes of 1950 and 1951, the disqualification code, the election petition and the State's 230 seats.</span></span><span class="state">available</span></li><li class="ready"><span class="num">26</span><span class="t"><a href="27-administration-governance.html">Administration and Governance</a><br><span class="dek2">The three layers of administration, Article 312 and the three All India Services, the reform commissions, the pleasure read down, and the State Act that gives a service a clock.</span></span><span class="state">available</span></li><li class="ready"><span class="num">27A</span><span class="t"><a href="28a-prelims-how-and-method.html">The Prelims Bank: How It Works</a><br><span class="dek2">Three tracks, the negative marking arithmetic and the elimination method that decides when a guess is worth taking.</span></span><span class="state">available</span></li><li class="ready"><span class="num">27B</span><span class="t"><a href="28b-prelims-upsc.html">The UPSC Track</a><br><span class="dek2">The Union paper item by item, with the key, the reason and the trap a prepared candidate falls into.</span></span><span class="state">available</span></li><li class="ready"><span class="num">27C</span><span class="t"><a href="28c-prelims-mppsc.html">The State Tracks</a><br><span class="dek2">The Madhya Pradesh paper in the State vocabulary, and a column for the commissions whose names are not the names of the Constitution.</span></span><span class="state">available</span></li><li class="ready"><span class="num">27D</span><span class="t"><a href="28d-prelims-mocks.html">Two Timed Mocks</a><br><span class="dek2">One mock in each pattern, with the clock, the marking and the key withheld.</span></span><span class="state">available</span></li><li class="ready"><span class="num">27E</span><span class="t"><a href="28e-prelims-ledger.html">The Ledger of the Bank</a><br><span class="dek2">The disputed keys, the count of items by track, and the defect the ledger names on its face.</span></span><span class="state">available</span></li><li class="ready"><span class="num">28A</span><span class="t"><a href="29a-mains-method.html">The Mains Lab: Form and Budget</a><br><span class="dek2">The facsimile page, the word band of fifteen words a mark, and the four parts of an answer.</span></span><span class="state">available</span></li><li class="ready"><span class="num">28B</span><span class="t"><a href="29b-mains-upsc-bank.html">The Union Lab</a><br><span class="dek2">Four instruction words, the limbs of a question, and the Union questions placed on the chapters that answer them.</span></span><span class="state">available</span></li><li class="ready"><span class="num">28C</span><span class="t"><a href="29c-mains-models.html">Twelve Handwritten Answers</a><br><span class="dek2">Twelve model answers in facsimile, each inside the band of its marks, each with a diagram in the margin.</span></span><span class="state">available</span></li><li class="ready"><span class="num">28D</span><span class="t"><a href="29d-mains-mppsc.html">The State Lab</a><br><span class="dek2">What the State paper asks that the Union paper does not, and where the State material sits in this book.</span></span><span class="state">available</span></li><li class="ready"><span class="num">28E</span><span class="t"><a href="29e-mains-ledger.html">The Ledger of the Lab</a><br><span class="dek2">Twelve answers measured against their bands, and the six questions to ask of a page before it is written.</span></span><span class="state">available</span></li></ol>
 </div>
+<div class="toc"><h2>Appendix and back matter</h2><ol><li class="ready"><span class="num">1D</span><span class="t"><a href="back/01d-governors-general.html">The Governors-General, 1773 to 1858</a><br><span class="dek2">Twenty officers of the Company that had become a government, the Act each served under, what was decided in the tenure, and the article that holds the power now.</span></span><span class="state">available</span></li><li class="ready"><span class="num">1E</span><span class="t"><a href="back/01e-viceroys.html">The Viceroys, 1858 to 1947</a><br><span class="dek2">Twenty officers of the Crown in India, from the Act of 1858 to the transfer of power, each row ending at the article of the Constitution that replaced the office.</span></span><span class="state">available</span></li><li class="ready"><span class="num">B1</span><span class="t"><a href="back/30a-office-cards.html">Card B.1 · Office Cards</a><br><span class="dek2">Forty cards, one per officer of Chapter 1, with the office, the years, the instrument and the decision of the tenure.</span></span><span class="state">available</span></li><li class="ready"><span class="num">B2</span><span class="t"><a href="back/30b-article-index.html">Card B.2 · The Article Index</a><br><span class="dek2">Every article of the Constitution in number order, with its Part, its status and the chapter that reads it.</span></span><span class="state">available</span></li><li class="ready"><span class="num">B3</span><span class="t"><a href="back/30c-amendments-register.html">Card B.3 · The Amendments Register</a><br><span class="dek2">Every Constitution Amendment Act from the First to the Hundred and Sixth, with what it did and where the text records it.</span></span><span class="state">available</span></li><li class="ready"><span class="num">B4</span><span class="t"><a href="back/30d-doctrines-index.html">Card B.4 · The Doctrines Index</a><br><span class="dek2">Sixty doctrines, the case each one comes from, and the chapter that treats it.</span></span><span class="state">available</span></li><li class="ready"><span class="num">A1</span><span class="t"><a href="back/04a-concordance-i.html">Concordance I</a><br><span class="dek2">Article 1 to Article 61: the Union and its territory, citizenship, the rights, the directive principles and the first articles of the Union.</span></span><span class="state">available</span></li><li class="ready"><span class="num">A2</span><span class="t"><a href="back/04b-concordance-ii.html">Concordance II</a><br><span class="dek2">From the Union executive to the Union judiciary, with every article a chapter reads.</span></span><span class="state">available</span></li><li class="ready"><span class="num">A3</span><span class="t"><a href="back/04c-concordance-iii.html">Concordance III</a><br><span class="dek2">The States, the High Courts, the union territories and the panchayats.</span></span><span class="state">available</span></li><li class="ready"><span class="num">A4</span><span class="t"><a href="back/04d-concordance-iv.html">Concordance IV</a><br><span class="dek2">The municipalities, the co-operative societies, the scheduled and tribal areas, and the relations between the Union and the States.</span></span><span class="state">available</span></li><li class="ready"><span class="num">A5</span><span class="t"><a href="back/04e-concordance-v.html">Concordance V</a><br><span class="dek2">Property, the services, the tribunals, elections and the special provisions.</span></span><span class="state">available</span></li><li class="ready"><span class="num">A6</span><span class="t"><a href="back/04f-concordance-vi.html">Concordance VI</a><br><span class="dek2">The official language, the emergency, and the amendments of the Constitution.</span></span><span class="state">available</span></li><li class="ready"><span class="num">A7</span><span class="t"><a href="back/04g-concordance-vii.html">Concordance VII</a><br><span class="dek2">The temporary and transitional provisions, and the repeal that ends the text.</span></span><span class="state">available</span></li></ol></div>
 <p class="foot">Chapter 1 is complete, in two halves: <b>1A, Company rule 1773 to 1858</b>,
 and <b>1B, Crown rule 1858 to 1950</b>. Each half opens with a map, runs every instrument
 through the same six categories, closes each Act with a card, and ends with a revision set.
@@ -248,7 +253,7 @@ the same pattern: the map, the instrument, the failure it answered, the card, th
 makes the mechanism visible, the state section, and the examination material.
 </p>
 </div>
-<nav class="booknav"><a href="index.html">Contents</a><span class="sep">·</span><a href="01a-historical-background.html">Chapter 1A →</a></nav>
+<nav class="booknav"><a href="index.html">Contents</a><span class="sep">·</span><a href="01a-trading-company.html">Part 1 →</a></nav>
 
 </body>
 </html>

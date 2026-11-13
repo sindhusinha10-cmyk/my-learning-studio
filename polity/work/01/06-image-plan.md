@@ -1,4 +1,4 @@
-# Chapter 1 — the image plan, second pass
+# Chapter 1 : the image plan, second pass
 
 Written after the reader's verdict: the Stage A / Stage B / Stage C blocks were unreadable.
 Three complaints, and each one is answered by a different part of this plan.
@@ -48,13 +48,13 @@ Nine sections of this chapter carry 1,000 words or more and no visual at all. In
 
 | Section | Words | Drawing it needs | Key it would be built as | Status |
 |---|---:|---|---|---|
-| 1.3 Amending Act 1781 | 964 | the Court and the Governor-General before and after the Act | — | merged into the 1773 and 1781 rooms and the two courtroom plates |
+| 1.3 Amending Act 1781 | 964 | the Court and the Governor-General before and after the Act | : | merged into the 1773 and 1781 rooms and the two courtroom plates |
 | 1.4 Pitt's India Act 1784 | 1,691 | the double government split into Board and Directors, with the patronage line drawn | `ch01-room1784` | built (earlier turn) |
 | 1.8 Charter Act 1833 | 1,256 | the Act as five firsts, each with the clause that makes it first | `ch01-room1833` | built |
 | 1.11 Councils Act 1861 | 933 | the portfolio system: how an executive council becomes a cabinet in everything but name | `ch01-room1861` | built |
 | 1.21 The examination | 1,773 | the four ways the examiner disguises an Act | `ch01-examtrap` | built |
-| 1.9b the map, second half | 584 | already carried by 1.31 | — | covered |
-| 1.24 to 1.29 (CA, lexicon, recall, exam hall, memory hall) | 7,409 | these are practice pages; a drawing in each would be decoration | — | no drawing by rule |
+| 1.9b the map, second half | 584 | already carried by 1.31 | : | covered |
+| 1.24 to 1.29 (CA, lexicon, recall, exam hall, memory hall) | 7,409 | these are practice pages; a drawing in each would be decoration | : | no drawing by rule |
 
 ## 4. Pictures
 
@@ -72,8 +72,8 @@ drawing is an SVG, because a generated image cannot count, cannot rank and canno
 
 ## 5. Order of work
 
-1. `ch01-ipo` — done, placed at 1.1.
-2. Stage headings and the defect and result components — done, 42 headings converted.
+1. `ch01-ipo` : done, placed at 1.1.
+2. Stage headings and the defect and result components : done, 42 headings converted.
 3. Stage A and Stage C restructured by hand, three Acts done (1773, 1781, 1784), eleven to go.
 4. The four quiet sections given their plates: 1781, 1784, 1833, 1861, and the examiner's matrix.
 5. The four new scenes, if the reader wants photographs as well as drawings.

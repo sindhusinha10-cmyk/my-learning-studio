@@ -1,0 +1,12 @@
+# slug	figure id	kind	what the line allows	reason
+# Migrated at R3 item 5 from (page, ordinal, problem) to (page, figure id,
+# problem) by tools/migrate_allow.py --from 53d576e. 93 rows before, 93 after,
+# and no line moved except its key. The diff is tools/allow-diff.tsv.
+# Figure allowances: one line per figure that the structural checks flag and
+# that is kept on purpose, with the reason it is kept. A line is matched
+# against the problems a build actually reports, so an allowance that has
+# been fixed fails the build as a stale line and has to be deleted. The cap
+# below is the count on the day the file was written: the list may only
+# shrink, and a build that adds a line past the cap fails.
+#
+# cap: 93

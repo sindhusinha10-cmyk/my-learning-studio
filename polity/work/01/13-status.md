@@ -64,10 +64,10 @@ in the chapter with the defensible figure and the discrepancy stated, never reso
    Crown phase as a table of its own.
 5. **Hindi glosses** are present on key terms and not on the cards.
 
-## Turn 26 — audit and plates
+## Turn 26 : audit and plates
 
-- `14-book-audit.md` — 25 readable books, 1,310 passages naming an instrument, 1,085 carried (83%).
-- `15-coverage-and-visuals.md` — the report: gaps closed, the visual form per category and fact
+- `14-book-audit.md` : 25 readable books, 1,310 passages naming an instrument, 1,085 carried (83%).
+- `15-coverage-and-visuals.md` : the report: gaps closed, the visual form per category and fact
   type, and the four layer recipe for image plus text.
 - Chapter 1 gained: 1608 arrival (§1.1), President and Deputy President of the central chamber
   (§4.4a), Ripon 1882 with the Royal Commission on Decentralisation and the 1919 transferred
@@ -78,7 +78,7 @@ in the chapter with the defensible figure and the discrepancy stated, never reso
 - `figkit.cascade` is the plate base; plates are marked `data-kind="plate"` and held to a
   sixty text node ceiling, diagrams to twenty two.
 
-## Turn 27 — the open rows closed
+## Turn 27 : the open rows closed
 
 - **OCR.** `tools/ocr_shelf.py` reads the scanned books through `rapidocr-onnxruntime` and
   `pymupdf`, caching text in `polity/work/01/ocr/`. Basu (22 pages of Chapter 1) and the Vision

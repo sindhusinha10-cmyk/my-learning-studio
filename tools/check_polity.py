@@ -8,7 +8,10 @@ import sys
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'polity')
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, '..', 'polity')
+sys.path.insert(0, HERE)
+import byhand_check  # noqa: E402  (the three rules of a BY HAND block)
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link',
         'meta', 'param', 'source', 'track', 'wbr', 'path', 'circle', 'rect',
         'line', 'polygon', 'polyline', 'ellipse', 'stop', 'use', 'image'}
@@ -124,6 +127,40 @@ def check_structure(pages):
     return problems
 
 
+def check_byhand(pages):
+    """Every BY HAND block is well formed, and both surfaces style it.
+
+    The block is the part of the chapter a candidate carries into the hall. A
+    card of five bullets or a marks column adding to nine is not a style defect,
+    it is a wrong instruction, so the block rule is a gate and not a review note.
+    """
+    problems = []
+    for name in byhand_check.PAGES:
+        page = os.path.join(ROOT, '..', name)
+        if os.path.exists(page):
+            _, found = byhand_check.check_page(page)
+            problems.extend(found)
+
+    sheet = open(os.path.join(ROOT, 'assets', 'notes.css'), encoding='utf-8').read()
+    for token in ('/* byhand:start */', '.bh-card{', 'table.bh-order'):
+        if token not in sheet:
+            problems.append(f'assets/notes.css: BY HAND block missing {token!r}')
+    book = os.path.join(ROOT, 'book')
+    for path in sorted(glob.glob(os.path.join(book, '*.html'))):
+        html = open(path, encoding='utf-8').read()
+        if 'class="byhand"' not in html:
+            continue
+        style = ' '.join(re.findall(r'<style>(.*?)</style>', html, re.S))
+        for token in ('.byhand{', '.bh-card{', 'table.bh-order'):
+            if token not in style:
+                problems.append(
+                    f'book/{os.path.basename(path)}: BY HAND styling not imported '
+                    f'({token!r})')
+        if style.count('.bh-tag{display:inline-block') > 1:
+            problems.append(f'book/{os.path.basename(path)}: BY HAND styling in two places')
+    return problems
+
+
 def main():
     pages = sorted(glob.glob(os.path.join(ROOT, '*.html')))
     if not pages:
@@ -154,6 +191,7 @@ def main():
                     f'{name} svg#{idx}: fixed width/height (use viewBox only)')
 
     problems.extend(check_structure(pages))
+    problems.extend(check_byhand(pages))
 
     print(f'checked {len(pages)} pages, {svg_total} diagrams')
     if problems:

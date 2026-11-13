@@ -6,6 +6,31 @@
 <title>State Legislature | Polity Notes</title>
 <meta name="description" content="Vidhan Sabha and Vidhan Parishad: composition, the council question, and state law-making.">
 <link rel="stylesheet" href="assets/notes.css">
+<style>
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
 </head>
 <body>
 <div class="readbar"></div>
@@ -49,14 +74,17 @@
     <a href="#s14-11" data-spy="1"><span>14.11</span>Current affairs</a>
     <div class="navgroup">Part 4 · Madhya Pradesh and the present</div>
     <a href="#s14-12" data-spy="1"><span>14.12</span>The card</a>
-    <details class="navbox"><summary>Figures and plates · 7</summary>
+    <a href="#panel-state-legislature" data-spy="1">The revision panel</a>
+    <details class="navbox"><summary>Figures and plates · 9</summary>
     <a class="figlink" href="#state-legislature-fig-1" title="Six with two Houses, the rest with one . The distribution of the second chamber across the"><span>1</span> Six with two Houses, the rest with…</a>
-    <a class="figlink" href="#state-legislature-fig-2" title="Five electorates . The composition of a Legislative Council, in the proportions the Consti"><span>2</span> Five electorates . The composition…</a>
-    <a class="figlink" href="#state-legislature-fig-3" title="The four month ceiling . How an ordinary bill defeats a hostile Council in two passages, w"><span>3</span> The four month ceiling . How an or…</a>
-    <a class="figlink" href="#state-legislature-fig-4" title="What the Council can do, and to what . The Council four powers against the Assembly, from "><span>4</span> What the Council can do, and to wh…</a>
-    <a class="figlink" href="#state-legislature-fig-5" title="A chamber that comes and goes . The political history of the Legislative Council in four b"><span>5</span> A chamber that comes and goes . Th…</a>
-    <a class="figlink" href="#state-legislature-fig-6" title="Article 169, in five dates . The record of the provision for creating and abolishing Legis"><span>6</span> Article 169, in five dates . The r…</a>
-    <a class="figlink" href="#state-legislature-fig-7" title="The House, seat by seat . The composition of the state Assembly as a grid, so that the maj"><span>7</span> The House, seat by seat . The comp…</a>
+    <a class="figlink" href="#state-legislature-fig-2" title="An Assembly, from the floor to the ceiling . The 60 to 500 range, Madhya Pradesh at 230, a"><span>2</span> An Assembly, from the floor to the…</a>
+    <a class="figlink" href="#state-legislature-fig-3" title="Five electorates . The composition of a Legislative Council, in the proportions the Consti"><span>3</span> Five electorates . The composition…</a>
+    <a class="figlink" href="#state-legislature-fig-4" title="Five years against six, and what is re-elected . The Assembly five year band against the C"><span>4</span> Five years against six, and what i…</a>
+    <a class="figlink" href="#state-legislature-fig-5" title="The four month ceiling . How an ordinary bill defeats a hostile Council in two passages, w"><span>5</span> The four month ceiling . How an or…</a>
+    <a class="figlink" href="#state-legislature-fig-6" title="The Council weighed: five and three . Eight matters, the Council and the Assembly side by "><span>6</span> The Council weighed: five and thre…</a>
+    <a class="figlink" href="#state-legislature-fig-7" title="A chamber that comes and goes . The political history of the Legislative Council in four b"><span>7</span> A chamber that comes and goes . Th…</a>
+    <a class="figlink" href="#state-legislature-fig-8" title="Article 169, in five dates . The record of the provision for creating and abolishing Legis"><span>8</span> Article 169, in five dates . The r…</a>
+    <a class="figlink" href="#state-legislature-fig-9" title="The House, seat by seat . The composition of the state Assembly as a grid, so that the maj"><span>9</span> The House, seat by seat . The comp…</a>
     </details>
     <details class="navbox"><summary>The course · 27 chapters</summary>
     <div class="modnav"><a href="index.html#M1"><span class="mn">M1</span>Foundations</a>
@@ -104,8 +132,17 @@
     <a href="25-regulatory-quasi-judicial.html" class="chap"><span>25</span> Regulatory &amp; Quasi-Judicial Bodies</a>
     <a href="26-elections-rpa.html" class="chap"><span>26</span> Elections &amp; Electoral Reforms</a>
     <a href="27-administration-governance.html" class="chap"><span>27</span> Administration &amp; Governance</a>
-    <a href="28-elite-document.html" class="chap"><span>28</span> “An Elite Document”?</a>
-    <a href="29-mains-answer.html" class="chap"><span>29</span> Mains Answer Lab</a>
+    <a href="28a-prelims-how-and-method.html" class="chap"><span>28a</span> Prelims Bank · How It Works</a>
+    <a href="28b-prelims-upsc.html" class="chap"><span>28b</span> Prelims Bank · The UPSC Track</a>
+    <a href="28c-prelims-mppsc.html" class="chap"><span>28c</span> Prelims Bank · The State Tracks</a>
+    <a href="28d-prelims-mocks.html" class="chap"><span>28d</span> Prelims Bank · Two Mocks</a>
+    <a href="28e-prelims-ledger.html" class="chap"><span>28e</span> Prelims Bank · The Ledger</a>
+    <a href="29a-mains-method.html" class="chap"><span>29a</span> Mains Lab · Form and Budget</a>
+    <a href="29b-mains-upsc-bank.html" class="chap"><span>29b</span> Mains Lab · The Union Bank</a>
+    <a href="29c-mains-models.html" class="chap"><span>29c</span> Mains Lab · Twelve Answers</a>
+    <a href="29d-mains-mppsc.html" class="chap"><span>29d</span> Mains Lab · The State Lab</a>
+    <a href="29e-mains-ledger.html" class="chap"><span>29e</span> Mains Lab · The Ledger</a>
+    <a href="28-mains-answer.html" class="chap"><span>28</span> Mains Answer Lab</a>
     </div>
     </details>
     </aside>
@@ -123,8 +160,8 @@ wins.</p>
 <div class="settles"><b>What this chapter settles.</b> Why the pattern is not uniform and what Article
 169 requires; the size, the reserved seats and the end of the nominated Anglo-Indian member; the five
 electorates of a Council and the six year term of its members; how an ordinary bill survives a hostile
-Council in four months; the fourteen days a money bill gets; the eleven matters on which the Council
-is subordinate and the five on which it is not; the presiding officers, the sessions, the quorum and
+Council in four months; the fourteen days a money bill gets; the five matters on which the Council is
+equal, the three that decide who governs, and why the rest of the list is procedure; the presiding officers, the sessions, the quorum and
 the defection route; and Madhya Pradesh's single House of 230.</div>
 </div>
 
@@ -144,44 +181,44 @@ knowing: the Assembly resolved in 2010 to revive one, Parliament passed the Tami
 Council Act in 2010, and before the Act could be enforced the Assembly resolved in 2011 to abandon
 the plan. The Act of 2010 has never been brought into force.</p>
 
-<figure id="state-legislature-fig-1" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of state legislatures: six states with a Legislative Council, the others with a single House, and Jammu and Kashmir, whose Council was abolished in 2019."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="520" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Article 168, and the absence of uniformity</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">State legislatures</text>
-<text x="58.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">today</text>
+<figure id="state-legislature-fig-1" class="fig" data-slug="ch15-twochambers"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of state legislatures: six states with a Legislative Council, the others with a single House, and Jammu and Kashmir, whose Council was abolished in 2019."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="590" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Article 168, and the absence of uniformity</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">State legislatures<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">today</tspan></text>
 <line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="109.0" x2="284.0" y2="334.0" stroke="#33475b" stroke-width="1.5"/>
 <line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Six with two Houses</text>
+<rect x="310.0" y="88.0" width="288.0" height="104.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Six with two Houses</text>
 <line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
 <circle cx="636" cy="132" r="3" fill="#74383c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Andhra Pradesh, Telangana, Uttar Pradesh</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="158" r="3" fill="#74383c"/>
-<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Bihar, Maharashtra, Karnataka</text>
-<line x1="284.0" y1="208.0" x2="310.0" y2="208.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="186.0" width="288.0" height="50.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">The rest with one</text>
-<line x1="600.0" y1="210.0" x2="632.0" y2="230.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="230" r="3" fill="#96603f"/>
-<text x="648.0" y="234.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Madhya Pradesh has had no Council</text>
-<line x1="600.0" y1="210.0" x2="632.0" y2="256.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="256" r="3" fill="#96603f"/>
-<text x="648.0" y="260.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">although the 7th Amendment of 1956 allowed one</text>
-<line x1="284.0" y1="306.0" x2="310.0" y2="306.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="284.0" width="288.0" height="50.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
-<text x="324.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">No Council since 2019</text>
-<line x1="600.0" y1="308.0" x2="632.0" y2="328.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="328" r="3" fill="#8b7434"/>
-<text x="648.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">Jammu and Kashmir, by the Reorganisation Act</text>
-<line x1="600.0" y1="308.0" x2="632.0" y2="354.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="354" r="3" fill="#8b7434"/>
-<text x="648.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">and Tamil Nadu has never constituted one</text>
-<rect x="28" y="396" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="396" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The Constitution does not prescribe one pattern. Article 169 lets a state create or abolish a Council, and the</text>
-<text x="46.0" y="454.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">decision is the Assembly resolution plus an Act of Parliament, which is not an amendment of the Constitution. The</text>
-<text x="46.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">shelf gives the figure of six bicameral states and twenty two with one House.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Six with two Houses, the rest with one</b>. The distribution of the second chamber across the states, which is a question about Article 169 rather than about the Constitution text.</figcaption></figure>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Andhra Pradesh, Telangana, Uttar<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Pradesh</tspan></text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="184" r="3" fill="#74383c"/>
+<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Bihar, Maharashtra, Karnataka</text>
+<line x1="284.0" y1="222.0" x2="310.0" y2="222.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="200.0" width="288.0" height="104.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="224.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The rest with one</text>
+<line x1="600.0" y1="224.0" x2="632.0" y2="244.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="244.0" r="3" fill="#96603f"/>
+<text x="648.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Madhya Pradesh has had no Council</text>
+<line x1="600.0" y1="224.0" x2="632.0" y2="270.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="270.0" r="3" fill="#96603f"/>
+<text x="648.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">although the 7th Amendment of 1956<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">allowed one</tspan></text>
+<line x1="284.0" y1="334.0" x2="310.0" y2="334.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="312.0" width="288.0" height="130.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
+<text x="324.0" y="336.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">No Council since 2019</text>
+<line x1="600.0" y1="336.0" x2="632.0" y2="356.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="356.0" r="3" fill="#8b7434"/>
+<text x="648.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Jammu and Kashmir, by the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Reorganisation Act</tspan></text>
+<line x1="600.0" y1="336.0" x2="632.0" y2="408.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="408.0" r="3" fill="#8b7434"/>
+<text x="648.0" y="412.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and Tamil Nadu has never constituted<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">one</tspan></text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="444.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="448" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="448" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="468.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Constitution does not prescribe one pattern. Article 169 lets a state create or abolish a</text>
+<text x="46.0" y="506.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Council, and the decision is the Assembly resolution plus an Act of Parliament, which is not an</text>
+<text x="46.0" y="524.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">amendment of the Constitution. The shelf gives the figure of six bicameral states and twenty two</text>
+<text x="46.0" y="542.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">with one House.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Six with two Houses, the rest with one</b>. The distribution of the second chamber across the states, which is a question about Article 169 rather than about the Constitution text.</figcaption></figure>
 
 <p>Article 169 is the mechanism, and it is deliberately not an amendment. Parliament may create a
 Council where none exists, or abolish one where it does, if the Assembly of the state first passes a
@@ -194,9 +231,12 @@ or disappears.</p>
 <p>The Assembly of 1949 was not enthusiastic about the institution. The second chamber in a state was
 criticised as unrepresentative, as a delay to legislation and as an expense, and the compromise was
 exactly this article: a state could have one if it wanted one and could afford one. The record shows
-how provisional the arrangement is. Andhra Pradesh created a Council in 1957, abolished it in 1985
-and revived it in 2007 under the Act of 2005. Tamil Nadu abolished its Council in 1986, and Punjab and
-West Bengal abolished theirs in 1969.</p>
+how provisional the arrangement is. Andhra Pradesh resolved to have a Council in <b>1956</b>, had it
+constituted on <b>1 July 1958</b>, abolished it with effect from <b>31 May 1985</b>, and
+reconstituted it on <b>30 March 2007</b> under the Act of 2005; the four dates are worth keeping
+apart, because the resolution is not the creation and the abolition is not the day the Act was
+passed. Tamil Nadu abolished its Council in <b>1986</b>, and Punjab and West Bengal abolished theirs in
+<b>1969</b>.<sup>‡</sup></p>
 
 <p>Madhya Pradesh is the standing example of a provision that was made and never used. The Seventh
 Amendment Act of 1956 provided for a Legislative Council in the state, and the provision takes effect
@@ -209,9 +249,63 @@ seventy years.</p>
 <p>The Assembly is directly elected on universal adult franchise. Its strength is not uniform, because
 it follows population: the maximum is <b>five hundred</b> and the minimum <b>sixty</b>, and the
 Constitution then carves out exceptions for the small states. Arunachal Pradesh, Sikkim and Goa may go
-down to <b>thirty</b>, Mizoram to <b>forty</b> and Nagaland to <b>forty six</b>. In Sikkim and Nagaland
-some members are also elected indirectly, which is a survival of the arrangement by which those states
-were brought into the Union with their own institutions intact.</p>
+down to <b>thirty</b>, Mizoram to <b>forty</b> and Nagaland to <b>forty six</b>. <b>Sikkim</b> alone carries an indirectly filled seat today: one of
+its thirty two is reserved for the <b>Sangha</b> and is chosen by an electoral college of the
+monasteries, which is a survival of the arrangement by which the state was brought into the Union with
+its own institutions intact. <b>Nagaland</b> is wholly elected and has no nominated member; its <b>Tuensang</b> seats, filled by members of the Tuensang Regional Council, existed only for the
+period in <b>Article 371A(2)</b>: there were <b>six</b> of them under section 11 of the State of
+Nagaland Act <b>1962</b>, in a House of <b>forty six</b>, and the Legislative Assembly of Nagaland
+(Change in Representation) Act <b>1968</b> raised them to <b>twelve</b> and the House to <b>fifty
+two</b> for the rest of that period. A reader who finds the indirect filling in an older book is
+reading about 1964 and not about today, and a reader who finds six is reading the 1962 figure and not
+the one the arrangement ended on.<sup>‡</sup></p>
+
+<figure id="state-legislature-fig-2" class="fig" data-slug="ch15-size"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 524" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ch15_size" role="img" aria-label="A ruler of Assembly size from zero to five hundred, with the floor of sixty, the ceiling of five hundred and Madhya Pradesh at two hundred and thirty marked. Below the floor, five chips carry the States the Constitution allows under it: Arunachal Pradesh, Goa and Sikkim at thirty, thirty and thirty two, Mizoram at forty and Nagaland at forty six."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="524" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">An Assembly, from the floor to the ceiling</text><text x="40.0" y="96.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE ASSEMBLY, FROM THE FLOOR TO THE CEILING</text>
+<line x1="70.0" y1="190.0" x2="950.0" y2="190.0" stroke="#23211e" stroke-width="2.2"/>
+<line x1="70.0" y1="181.0" x2="70.0" y2="199.0" stroke="#23211e" stroke-width="1.8"/>
+<text x="70.0" y="218.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle" font-weight="600">0</text>
+<line x1="175.6" y1="181.0" x2="175.6" y2="199.0" stroke="#23211e" stroke-width="1.8"/>
+<text x="175.6" y="218.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle" font-weight="600">60</text>
+<line x1="474.8" y1="181.0" x2="474.8" y2="199.0" stroke="#23211e" stroke-width="1.8"/>
+<text x="474.8" y="218.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle" font-weight="600">230</text>
+<line x1="950.0" y1="181.0" x2="950.0" y2="199.0" stroke="#23211e" stroke-width="1.8"/>
+<text x="950.0" y="218.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle" font-weight="600">500</text>
+<rect x="175.6" y="128.0" width="132.0" height="42.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="185.6" y="155.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">the floor, 60</text>
+<rect x="392.8" y="128.0" width="164.0" height="42.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="474.8" y="155.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">Madhya Pradesh, 230</text>
+<rect x="818.0" y="128.0" width="132.0" height="42.0" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="940.0" y="155.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="end" font-weight="600">the ceiling, 500</text>
+<line x1="175.6" y1="170.0" x2="175.6" y2="186.0" stroke="#5a544b" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<line x1="474.8" y1="170.0" x2="474.8" y2="186.0" stroke="#5a544b" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<line x1="950.0" y1="170.0" x2="950.0" y2="186.0" stroke="#5a544b" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<line x1="175.6" y1="214.0" x2="175.6" y2="264.0" stroke="#96603f" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<text x="40.0" y="278.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">FIVE STATES MAY GO BELOW THE FLOOR OF SIXTY</text>
+<rect x="40.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="50.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Arunachal Pradesh<tspan x="50.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 30</tspan></text>
+<rect x="218.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="228.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Goa<tspan x="228.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 30</tspan></text>
+<rect x="396.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="406.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Sikkim<tspan x="406.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 32</tspan></text>
+<rect x="574.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="584.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Mizoram<tspan x="584.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 40</tspan></text>
+<rect x="752.0" y="286.0" width="168.0" height="52.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="762.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Nagaland<tspan x="762.0" dy="19.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f">an Assembly of 46</tspan></text>
+<text x="40.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Every Assembly is directly elected. Sikkim alone fills one seat indirectly, the Sangha seat, chosen by the<tspan x="40.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">monasteries.</tspan></text>
+<rect x="28" y="400" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="400" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="440.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The floor is a rule about a House and not about a State: a small State with fewer than sixty members</text>
+<text x="46.0" y="458.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">would be an Assembly that could not staff its own committees, which is why the exceptions are named</text>
+<text x="46.0" y="476.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">in the Constitution and not left to Parliament.</text></svg><figcaption><span class="fignum">Fig 2</span><b>An Assembly, from the floor to the ceiling</b>. The 60 to 500 range, Madhya Pradesh at 230, and the five States allowed below the floor.</figcaption></figure>
+
+<p><b>What the ruler says, and why the two ends are not symmetrical.</b> The floor of <b>sixty</b> is
+a rule about a House and not about a State: below sixty an Assembly cannot staff its own committees
+and its own Public Accounts Committee, and the Constitution therefore writes the exception into the
+text for the five States that need it instead of leaving it to Parliament. Madhya Pradesh's
+<b>230</b> is a little under half the ceiling, which on a State of about eight and a half crore
+people works out at roughly one member for every three and a half lakh, and that is the figure to
+carry into an answer on representation rather than the bare 230.<sup>‡</sup></p>
 
 <p>Until 2020 the Governor nominated <b>one member of the Anglo-Indian community</b> if the community
 was not adequately represented. The provision was written for ten years in 1950 and extended every
@@ -239,31 +333,31 @@ or Tribe may also contest an unreserved seat, which is a point prelims has asked
 the strength of the Assembly and floored at <b>forty</b>, and the ceiling exists for one reason only:
 to keep the directly elected House larger than the indirectly elected one. Within those limits the strength is fixed by Parliament, so that the numbers differ from state to state.</p>
 
-<figure id="state-legislature-fig-2" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 512" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="A bar chart of the five electorates of a Legislative Council: a third by local bodies, a third by Assembly members, a twelfth by graduates, a twelfth by teachers and a sixth nominated by the Governor."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="512" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Who elects a Legislative Council</text><line x1="320.0" y1="74.0" x2="320.0" y2="328.0" stroke="#6f675c" stroke-width="1.4"/>
-<line x1="320.0" y1="328.0" x2="886.0" y2="328.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
-<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">Local bodies, one third</text>
-<rect x="322.0" y="96.0" width="540.0" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
-<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#33475b" font-weight="600">33.3</text>
-<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">Assembly members, one third</text>
-<rect x="322.0" y="142.0" width="540.0" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
-<text x="872.0" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#96603f" font-weight="600">33.3</text>
-<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">Graduates, one twelfth</text>
-<rect x="322.0" y="188.0" width="134.6" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
-<text x="466.6" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#3e5a4c" font-weight="600">8.3</text>
-<text x="306.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">Teachers, one twelfth</text>
-<rect x="322.0" y="234.0" width="134.6" height="24.0" rx="4" fill="#8b7434" stroke="#8b7434" stroke-width="0"/>
-<text x="466.6" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#8b7434" font-weight="600">8.3</text>
-<text x="306.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e" text-anchor="end">Nominated by the Governor, one sixth</text>
-<rect x="322.0" y="280.0" width="270.8" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
-<text x="602.8" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#74383c" font-weight="600">16.7</text>
-<text x="886.0" y="350.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" text-anchor="end">per cent of the House</text>
-<text x="44.0" y="350.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.0" fill="#6f675c">five electorates, one House</text>
+<figure id="state-legislature-fig-3" class="fig" data-slug="ch15-council"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 512" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="A bar chart of the five electorates of a Legislative Council: a third by local bodies, a third by Assembly members, a twelfth by graduates, a twelfth by teachers and a sixth nominated by the Governor."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="512" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Who elects a Legislative Council</text><line x1="336.8" y1="74.0" x2="336.8" y2="328.0" stroke="#6f675c" stroke-width="1.4"/>
+<line x1="336.8" y1="328.0" x2="886.0" y2="328.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<text x="322.8" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Local bodies, one third</text>
+<rect x="338.8" y="96.0" width="523.2" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
+<text x="872.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">33.3</text>
+<text x="322.8" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Assembly members, one third</text>
+<rect x="338.8" y="142.0" width="523.2" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
+<text x="872.0" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">33.3</text>
+<text x="322.8" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Graduates, one twelfth</text>
+<rect x="338.8" y="188.0" width="130.4" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
+<text x="479.2" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">8.3</text>
+<text x="322.8" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Teachers, one twelfth</text>
+<rect x="338.8" y="234.0" width="130.4" height="24.0" rx="4" fill="#8b7434" stroke="#8b7434" stroke-width="0"/>
+<text x="479.2" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">8.3</text>
+<text x="322.8" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Nominated by the Governor, one sixth</text>
+<rect x="338.8" y="280.0" width="262.4" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
+<text x="611.2" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">16.7</text>
+<text x="886.0" y="350.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">per cent of the House</text>
+<text x="44.0" y="368.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">five electorates, one House</text>
 <rect x="28" y="388" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="388" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="408.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Five sixths of the House is indirectly elected and one sixth is nominated, and each of the five groups is a separate</text>
-<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">electorate voting by proportional representation with the single transferable vote. The scheme is tentative:</text>
-<text x="46.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Parliament may modify it, and has not.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Five electorates</b>. The composition of a Legislative Council, in the proportions the Constitution fixes.</figcaption></figure>
+<text x="46.0" y="408.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Five sixths of the House is indirectly elected and one sixth is nominated, and each of the five</text>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">groups is a separate electorate voting by proportional representation with the single transferable</text>
+<text x="46.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">vote. The scheme is tentative: Parliament may modify it, and has not.</text></svg><figcaption><span class="fignum">Fig 3</span><b>Five electorates</b>. The composition of a Legislative Council, in the proportions the Constitution fixes.</figcaption></figure>
 
 <p>The electorates are five. <b>One third</b> is elected by members of local bodies, municipalities,
 district boards and the like. <b>One twelfth</b> is elected by graduates of three years standing
@@ -299,6 +393,42 @@ Assembly. One third of its members retire every second year, and each member the
 <b>six years</b>. The retiring members are eligible for re-election or re-nomination any number of
 times.</p>
 
+<figure id="state-legislature-fig-4" class="fig" data-slug="ch15-clocks"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 614" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ch15_clocks" role="img" aria-label="Two bands. The upper band is the Assembly: five years from its first meeting to an automatic dissolution, extendable in an emergency for a year at a time. The lower band is the Council: a permanent House drawn as three blocks, one third of its members retiring every second year on a six year term, so that two thirds are always sitting."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="614" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five years against six, and what is re-elected</text><text x="40.0" y="96.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">THE ASSEMBLY · FIVE YEARS, THEN IT ENDS</text>
+<rect x="40.0" y="128.0" width="900.0" height="74.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="56.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">first meeting after the election</text>
+<text x="924.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">dissolution on expiry</text>
+<line x1="230.0" y1="176.0" x2="740.0" y2="176.0" stroke="#33475b" stroke-width="2.0" marker-end="url(#ar-4)"/>
+<text x="485.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle" font-weight="600">five years</text>
+<text x="40.0" y="228.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">An emergency can extend it, one year at a time, and never past six months after the emergency ends.</text>
+<text x="40.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">THE COUNCIL · PERMANENT, ONE THIRD RETIRING EVERY TWO YEARS</text>
+<rect x="40.0" y="300.0" width="900.0" height="74.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<rect x="56.0" y="312.0" width="280.0" height="50.0" rx="5" fill="white" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="196.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">one third, six year term</text>
+<rect x="352.0" y="312.0" width="280.0" height="50.0" rx="5" fill="white" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="492.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">one third, six year term</text>
+<rect x="648.0" y="312.0" width="280.0" height="50.0" rx="5" fill="white" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="788.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">one third, six year term</text>
+<line x1="50.0" y1="396.0" x2="930.0" y2="396.0" stroke="#3e5a4c" stroke-width="1.8" marker-end="url(#ar-4)"/>
+<text x="50.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">two years</text>
+<text x="490.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">two years</text>
+<text x="930.0" y="418.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">two years</text>
+<text x="40.0" y="452.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">It survives the fall of a government and the dissolution of the Assembly, and a retiring member may be<tspan x="40.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">returned any number of times.</tspan></text>
+<rect x="28" y="490" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="490" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="510.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="530.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The difference that decides the exam answer is not the six years but the dissolution: the Assembly</text>
+<text x="46.0" y="548.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">can be ended, early or on expiry, and the Council cannot be ended at all. That is why a Council</text>
+<text x="46.0" y="566.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">outlives the government that created it, and why Article 169 is the only way out.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Five years against six, and what is re-elected</b>. The Assembly five year band against the Council permanent band, with a third retiring every two years.</figcaption></figure>
+
+<p><b>Why the second clock is the one that matters.</b> A reader who learns only the two terms, five
+years and six, has learned the smaller half. The difference the examination tests is that the Assembly
+is <b>ended</b>, either by expiry or by a dissolution the Governor orders, while the Council is
+<b>never ended</b>, and a third of it goes on retiring into a House that continues. Two consequences
+follow. A Council therefore outlives the government and the Assembly that created it, which is why a
+State can have a Council whose majority belongs to a party that lost the last election. And it can be
+removed only through <b>Article 169</b>, by an Assembly resolution and an Act of Parliament, which is
+the subject of the next station.<sup>‡</sup></p>
+
 <div class="gridwrap"><div class="tablewrap"><table class="grid">
 <caption>The two Houses side by side</caption>
 <thead><tr><th>Point</th><th>Legislative Assembly</th><th>Legislative Council</th></tr></thead>
@@ -317,8 +447,10 @@ times.</p>
 <h2 id="s14-4" data-num="14.4" data-nav="Membership" data-group="Part 2 · The members"><span class="n">14.4</span>Membership: the qualifications, the disqualifications and the tenth schedule</h2>
 
 <p>A member of an Assembly must be a citizen of India, must have completed <b>twenty five</b> years,
-must make the oath before a person authorised by the Election Commission, and must possess any other
-qualification Parliament prescribes. For a Council the age is <b>thirty</b>. The Representation of the
+must make the oath <b>before the Governor, or a person appointed by him in that behalf, under Article
+188</b>, and must possess any other qualification Parliament prescribes. The Election Commission has no
+part in the oath; its place in this chapter is the <b>Article 192</b> opinion on a disqualification,
+which is a different function and a different article. For a Council the age is <b>thirty</b>. The Representation of the
 People Act of 1951 adds the working rules: a candidate for the Assembly must be an elector in the
 state, a candidate for a Council seat must be an elector for an Assembly constituency in the state,
 and a candidate for a nominated seat must be a resident of the state. A reserved seat may be contested
@@ -394,35 +526,27 @@ Assembly may pass the bill again and send it up a second time. If the Council th
 insists on unacceptable amendments, or does nothing for <b>one month</b>, the bill is deemed to have
 been passed by both Houses in the form the Assembly gave it on the second passage.</p>
 
-<figure id="state-legislature-fig-3" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 395" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="cascade" role="img" aria-label="Five stages follow an ordinary bill from the Assembly to the Council and back: three months of delay on the first passage, one month on the second, and then the bill is deemed passed in the form the Assembly gave it."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="395" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Four months, and then the Assembly wins</text><rect x="26.0" y="96.0" width="218.5" height="139.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#96603f" font-weight="600">1</text>
-<text x="38.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">First passage</text>
-<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">The Assembly passes and sends</text>
-<text x="38.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">it up</text>
-<line x1="247.5" y1="165.5" x2="259.5" y2="165.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-3)"/>
+<figure id="state-legislature-fig-5" class="fig" data-slug="ch15-delay"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 395" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="cascade" role="img" aria-label="Five stages follow an ordinary bill from the Assembly to the Council and back: three months of delay on the first passage, one month on the second, and then the bill is deemed passed in the form the Assembly gave it."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="395" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four months, and then the Assembly wins</text><rect x="26.0" y="96.0" width="218.5" height="139.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<text x="38.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1<tspan x="38.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">First passage</tspan></text>
+<text x="38.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Assembly passes and<tspan x="38.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">sends it up</tspan></text>
+<line x1="247.5" y1="165.5" x2="259.5" y2="165.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-5)"/>
 <rect x="262.5" y="96.0" width="218.5" height="139.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#33475b" font-weight="600">2</text>
-<text x="274.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">First delay</text>
-<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">The Council may hold it three</text>
-<text x="274.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">months</text>
-<line x1="484.0" y1="165.5" x2="496.0" y2="165.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-3)"/>
+<text x="274.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">2<tspan x="274.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">First delay</tspan></text>
+<text x="274.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The Council may hold it<tspan x="274.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">three months</tspan></text>
+<line x1="484.0" y1="165.5" x2="496.0" y2="165.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-5)"/>
 <rect x="499.0" y="96.0" width="218.5" height="139.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#3e5a4c" font-weight="600">3</text>
-<text x="511.0" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">Second delay</text>
-<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">It is passed again, and held</text>
-<text x="511.0" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">one month</text>
-<line x1="720.5" y1="165.5" x2="732.5" y2="165.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-3)"/>
+<text x="511.0" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">3<tspan x="511.0" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Second delay</tspan></text>
+<text x="511.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">It is passed again, and<tspan x="511.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">held one month</tspan></text>
+<line x1="720.5" y1="165.5" x2="732.5" y2="165.5" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-5)"/>
 <rect x="735.5" y="96.0" width="218.5" height="139.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#74383c" font-weight="600">4</text>
-<text x="747.5" y="142.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">The outcome</text>
-<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">Deemed passed in the Assembly</text>
-<text x="747.5" y="207.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">form</text>
+<text x="747.5" y="120.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">4<tspan x="747.5" dy="22.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The outcome</tspan></text>
+<text x="747.5" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Deemed passed in the<tspan x="747.5" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Assembly form</tspan></text>
 <rect x="28" y="271" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="271" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="291.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="311.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">There is no joint sitting in a state, because there is no deadlock for one to resolve. The Council is not even a</text>
-<text x="46.0" y="329.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">revising chamber in the sense the Rajya Sabha is: it is a dilatory chamber, and the four month ceiling is the whole of</text>
-<text x="46.0" y="347.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">its power over legislation.</text></svg><figcaption><span class="fignum">Fig 3</span><b>The four month ceiling</b>. How an ordinary bill defeats a hostile Council in two passages, within four months.</figcaption></figure>
+<text x="46.0" y="291.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="311.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">There is no joint sitting in a state, because there is no deadlock for one to resolve. The Council</text>
+<text x="46.0" y="329.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">is not even a revising chamber in the sense the Rajya Sabha is: it is a dilatory chamber, and the</text>
+<text x="46.0" y="347.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">four month ceiling is the whole of its power over legislation.</text></svg><figcaption><span class="fignum">Fig 5</span><b>The four month ceiling</b>. How an ordinary bill defeats a hostile Council in two passages, within four months.</figcaption></figure>
 
 <p>Four months is therefore the entire power of the Council over an ordinary bill, three months on the
 first round and one month on the second, and the Assembly's will prevails at the end of it. There is
@@ -466,45 +590,73 @@ motion in the Council has no constitutional effect. The position is close to the
 also cannot vote on demands, but it is reached by a different route: the Rajya Sabha is a chamber of
 the states with a general competence, and the Council is a chamber of delay with a deadline.</p>
 
-<h2 id="s14-8" data-num="14.8" data-nav="Weighing the Council" data-group="Part 3 · The procedure"><span class="n">14.8</span>The Council weighed: five where it is equal, eleven where it is not</h2>
+<h2 id="s14-8" data-num="14.8" data-nav="Weighing the Council" data-group="Part 3 · The procedure"><span class="n">14.8</span>The Council weighed: five where it is equal, three where it is not</h2>
 
-<p>On five matters the Council stands broadly level with the Assembly: the introduction and passage of
-ordinary bills, subject to the four month rule; the approval of ordinances issued by the Governor; the
-selection of ministers and the Chief Minister, who may be members of either House but are responsible
-to the Assembly alone; the consideration of reports of the State Finance Commission, the State Public
-Service Commission and the Comptroller and Auditor General; and the enlargement of the jurisdiction of
-the State Public Service Commission.</p>
+<p>The count that matters in this station is <b>five and three</b>, and the three are the whole of the
+question. On <b>five</b> matters the Council stands level with the Assembly: it <b>may introduce any
+bill other than a money bill</b>; it <b>may amend an ordinary bill</b>; it <b>may move a
+resolution</b>; it <b>may ask a question or move an adjournment motion</b> on a matter of general
+importance; and it <b>cannot be dissolved</b>, so it outlives the Assembly that elected a third of
+it. That last one is an equality of tenure and not of power, and it is the one candidates forget.</p>
 
-<figure id="state-legislature-fig-4" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 506" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Four bands set out what the Legislative Council can do to an ordinary bill, a money bill, the ministry and to its own existence."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="506" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The Council weighed against the Assembly</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3e5a4c" font-weight="600">Over an ordinary bill</text>
-<text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">it may delay, four months and no more, and</text>
-<text x="58.0" y="140.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">the Assembly form prevails</text>
-<rect x="44.0" y="177.0" width="362.0" height="49.5" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="58.0" y="197.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#96603f" font-weight="600">Over a money bill</text>
-<text x="58.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">fourteen days, without the power to amend or reject</text>
-<line x1="194.0" y1="157.0" x2="194.0" y2="177.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-4)"/>
-<rect x="44.0" y="250.5" width="424.0" height="49.5" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="58.0" y="270.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#74383c" font-weight="600">Over the ministry</text>
-<text x="58.0" y="287.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">nothing, because confidence is the Assembly alone</text>
-<line x1="225.0" y1="230.5" x2="225.0" y2="250.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-4)"/>
-<rect x="44.0" y="324.0" width="486.0" height="49.5" rx="6" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="58.0" y="344.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8b7434" font-weight="600">Over itself</text>
-<text x="58.0" y="361.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">its existence, which the Assembly may end by resolution</text>
-<line x1="256.0" y1="304.0" x2="256.0" y2="324.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-4)"/>
-<rect x="28" y="400" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="400" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="419.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="439.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The fourth band is the one to remember. Article 169 makes the Council a body that Parliament creates or abolishes on a</text>
-<text x="46.0" y="457.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">resolution of the Assembly, so the House that the Council is supposed to revise can also vote it out of existence.</text></svg><figcaption><span class="fignum">Fig 4</span><b>What the Council can do, and to what</b>. The Council four powers against the Assembly, from delay to its own survival.</figcaption></figure>
+<figure id="state-legislature-fig-6" class="fig" data-slug="ch15-position"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 734" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="ch15_position" role="img" aria-label="Eight matters set out as two columns, the Council and the Assembly, with a tick for the five matters on which the Council is equal and a cross for the three, the money bill, the no confidence motion and the election of the government, on which it is not."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="734" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Council weighed: five and three</text><text x="40.0" y="86.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">THE MATTER</text>
+<text x="670.0" y="86.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="middle" font-weight="600">THE COUNCIL</text>
+<text x="800.0" y="86.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="middle" font-weight="600">THE ASSEMBLY</text>
+<rect x="40.0" y="108.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="130.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Introduce any bill other than a money bill</text>
+<text x="670.0" y="131.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="131.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="154.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="176.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Amend an ordinary bill</text>
+<text x="670.0" y="177.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="177.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="200.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="222.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Move a resolution</text>
+<text x="670.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="223.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="246.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Ask a question or move an adjournment motion</text>
+<text x="670.0" y="269.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="269.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="292.0" width="560.0" height="36.0" rx="5" fill="#e9eee9" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="314.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Survive the Assembly that elected it: no dissolution</text>
+<text x="670.0" y="315.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<text x="800.0" y="315.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<line x1="40.0" y1="312.0" x2="800.0" y2="312.0" stroke="#ddd5c6" stroke-width="1.2"/>
+<text x="40.0" y="340.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">AND THE THREE THAT DECIDE WHO GOVERNS</text>
+<rect x="40.0" y="378.0" width="560.0" height="36.0" rx="5" fill="#f1e5e5" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="400.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Introduce, amend or reject a money bill</text>
+<text x="670.0" y="401.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle" font-weight="600">no</text>
+<text x="800.0" y="401.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="424.0" width="560.0" height="36.0" rx="5" fill="#f1e5e5" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Remove a ministry by a no confidence motion</text>
+<text x="670.0" y="447.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle" font-weight="600">no</text>
+<text x="800.0" y="447.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<rect x="40.0" y="470.0" width="560.0" height="36.0" rx="5" fill="#f1e5e5" stroke="#ddd5c6" stroke-width="1.0"/>
+<text x="52.0" y="492.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Elect the government on its own floor</text>
+<text x="670.0" y="493.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle" font-weight="600">no</text>
+<text x="800.0" y="493.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="middle" font-weight="600">yes</text>
+<line x1="610.0" y1="486.0" x2="610.0" y2="546.0" stroke="#74383c" stroke-width="1.8" marker-end="url(#ar-6)"/>
+<rect x="40.0" y="540.0" width="760.0" height="44.0" rx="6" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="54.0" y="567.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">The five are a second opinion. The three are where a government stands or falls.</text>
+<rect x="28" y="610" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="610" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="630.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="650.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The five are the Council doing what any second chamber does, and the three are what a government is</text>
+<text x="46.0" y="668.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">made and unmade by. Everything else in this chapter, the four month rule and the fourteen days</text>
+<text x="46.0" y="686.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">included, is procedure inside those eight rows.</text></svg><figcaption><span class="fignum">Fig 6</span><b>The Council weighed: five and three</b>. Eight matters, the Council and the Assembly side by side: five where they are equal, three where the Council has no say.</figcaption></figure>
 
-<p>On eleven matters it does not. A money bill cannot be introduced there. The Council cannot amend or
-reject one. The Assembly decides whether to accept its recommendations. The Speaker decides what a
-money bill is. The Assembly decides the fate of an ordinary bill after four months. The Council may
-discuss the budget but cannot vote the demands. It cannot remove a ministry by a no-confidence motion.
-A bill of its own that the Assembly rejects dies. It does not take part in the election of the
-President or in the election of the state's Rajya Sabha members. It has no effective say in the
-ratification of a constitutional amendment, where the Assembly's will prevails. And its very existence
-depends on the Assembly, which can resolve it out of being.</p>
+<p>On <b>three</b> matters it is not equal, and these three decide who governs. A <b>money bill</b>
+cannot be introduced in the Council and cannot be amended or rejected by it, and the Assembly decides
+whether to accept its recommendations. A ministry <b>cannot be removed</b> by the Council, because the
+no confidence motion lies only in the Assembly. And the government is <b>elected on the floor of the
+Assembly</b>, which is why a Chief Minister may sit in either House and still be answerable to one.
+Every other difference in this chapter is procedure rather than power: the four month rule, the
+fourteen days a money bill gets, the Speaker's certificate on what a money bill is, the Council's own
+bills dying when the Assembly rejects them, its exclusion from the election of the President and of the
+state's Rajya Sabha members, and the fact that its existence depends on an Assembly resolution. A
+reader who lists those as defeats has listed the same defeat six times, which is the trap this station
+is built to close.</p>
 
 <p>The critics have therefore called the Council a secondary chamber, a costly ornamental luxury and a
 white elephant, and have said that it serves as a refuge for politicians defeated in Assembly
@@ -523,52 +675,47 @@ Constitution therefore gives it the shape of a second chamber and the powers of 
 the House of Lords rather than the Senate: a chamber that can hold a bill for four months and cannot
 stop it.</p>
 
-<figure id="state-legislature-fig-5" class="fig"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 386" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Four beats follow the Legislative Council through Andhra Pradesh, which created one in 1957, abolished it in 1985 and revived it in 2007, and Jammu and Kashmir, whose Council was abolished by the Reorganisation Act of 2019."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="386" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">A chamber that comes and goes</text><g style="--step:0">
-<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" font-weight="600">STEP BY STEP</text>
+<figure id="state-legislature-fig-7" class="fig" data-slug="ch15-story"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 451" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Four beats follow the Legislative Council through Andhra Pradesh, whose Assembly resolved for one in 1956 and which had it constituted on 1 July 1958, abolished from 31 May 1985 and reconstituted on 30 March 2007, and Jammu and Kashmir, whose Council was abolished by the Reorganisation Act of 2019."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="451" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">A chamber that comes and goes</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">STEP BY STEP</text>
 </g>
 <g style="--step:1">
-<rect x="60.0" y="88.0" width="201.5" height="131.8" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<rect x="60.0" y="88.0" width="201.5" height="178.6" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
 <circle cx="82.0" cy="110.0" r="11" fill="#96603f"/>
-<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">1</text>
-<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1957</text>
-<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Andhra Pradesh creates a</text>
-<text x="78.0" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Council under the Act of</text>
-<text x="78.0" y="167.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">1956</text>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">1 July 1958</text>
+<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Andhra Pradesh has<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">its Council</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">constituted, two</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">years after the</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Assembly resolved</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">for one</tspan></text>
 </g>
-<line x1="263.5" y1="153.9" x2="275.5" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<line x1="263.5" y1="177.3" x2="275.5" y2="177.3" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-7)"/>
 <g style="--step:2">
-<rect x="279.5" y="88.0" width="201.5" height="131.8" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<rect x="279.5" y="88.0" width="201.5" height="178.6" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
 <circle cx="301.5" cy="110.0" r="11" fill="#33475b"/>
-<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">2</text>
-<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">1985</text>
-<text x="297.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">The same state abolishes</text>
-<text x="297.5" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">the Council it had created</text>
+<text x="301.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">2</text>
+<text x="325.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">31 May 1985</text>
+<text x="297.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The same state<tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">abolishes the</tspan><tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Council it had</tspan><tspan x="297.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">created</tspan></text>
 </g>
-<line x1="483.0" y1="153.9" x2="495.0" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<line x1="483.0" y1="177.3" x2="495.0" y2="177.3" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-7)"/>
 <g style="--step:3">
-<rect x="499.0" y="88.0" width="201.5" height="131.8" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<rect x="499.0" y="88.0" width="201.5" height="178.6" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
 <circle cx="521.0" cy="110.0" r="11" fill="#74383c"/>
-<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">3</text>
-<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">2007</text>
-<text x="517.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">It revives the Council,</text>
-<text x="517.0" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">after the Act of 2005</text>
+<text x="521.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">3</text>
+<text x="545.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">30 March 2007</text>
+<text x="517.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">It revives the<tspan x="517.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Council, after the</tspan><tspan x="517.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act of 2005</tspan></text>
 </g>
-<line x1="702.5" y1="153.9" x2="714.5" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-5)"/>
+<line x1="702.5" y1="177.3" x2="714.5" y2="177.3" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-7)"/>
 <g style="--step:4">
-<rect x="718.5" y="88.0" width="201.5" height="131.8" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
+<rect x="718.5" y="88.0" width="201.5" height="178.6" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
 <circle cx="740.5" cy="110.0" r="11" fill="#8b7434"/>
-<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">4</text>
-<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">2019</text>
-<text x="736.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Jammu and Kashmir loses</text>
-<text x="736.5" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">its Council to the</text>
-<text x="736.5" y="167.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">Reorganisation Act</text>
+<text x="740.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">4</text>
+<text x="764.5" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">2019</text>
+<text x="736.5" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Jammu and Kashmir<tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">loses its Council to</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Reorganisation</tspan><tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act</tspan></text>
 </g>
-<rect x="28" y="262" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="262" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="281.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="301.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Why it happened: the Assembly of 1956 wanted the option of a second chamber and objected to the cost of one, so</text>
-<text x="46.0" y="319.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Article 169 gave every state both. What followed: a chamber abolished and revived inside one state, and a provision</text>
-<text x="46.0" y="337.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">for Madhya Pradesh, made by the 7th Amendment, on which the presidential notification has never issued.</text></svg><figcaption><span class="fignum">Fig 5</span><b>A chamber that comes and goes</b>. The political history of the Legislative Council in four beats, from 1957 to 2019.</figcaption></figure>
+<rect x="28" y="309" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="309" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="328.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="348.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Why it happened: the Assembly of 1956 wanted the option of a second chamber and objected to the cost</text>
+<text x="46.0" y="366.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of one, so Article 169 gave every state both. What followed: a chamber abolished and revived inside</text>
+<text x="46.0" y="384.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">one state, and a provision for Madhya Pradesh, made by the 7th Amendment, on which the presidential</text>
+<text x="46.0" y="402.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">notification has never issued.</text></svg><figcaption><span class="fignum">Fig 7</span><b>A chamber that comes and goes</b>. The political history of the Legislative Council in four beats, from 1958 to 2019.</figcaption></figure>
 
 <h2 id="s14-9" data-num="14.9" data-nav="Seventy years" data-group="Part 3 · The procedure"><span class="n">14.9</span>Seventy years of the same argument</h2>
 
@@ -578,30 +725,28 @@ rather than as an institution. Every state that has had a Council has used it, a
 threatened both, and the states that have never had one have mostly stayed that way. What has changed is the arithmetic and not the argument: a Council costs money, and the argument for it is a better
 quality of legislation, which is difficult to demonstrate and easy to attack.</p>
 
-<figure id="state-legislature-fig-6" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 465" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A vertical timeline of the use of Article 169: the amendment of 1956, the abolition in Andhra Pradesh in 1985, the unenforced Tamil Nadu Act of 2010, the abolition in Jammu and Kashmir in 2019, and the Madhya Pradesh provision that was never activated."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="465" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Article 169, used and unused</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-6)"/>
-<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#96603f" font-weight="600">1956</text>
+<figure id="state-legislature-fig-8" class="fig" data-slug="ch15-timeline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 483" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A vertical timeline of the use of Article 169: the amendment of 1956, the abolition in Andhra Pradesh in 1985 of the Council constituted there in 1958, the unenforced Tamil Nadu Act of 2010, the abolition in Jammu and Kashmir in 2019, and the Madhya Pradesh provision that was never activated."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="483" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Article 169, used and unused</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1956</text>
 <circle cx="172" cy="86" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The 7th Amendment permits one Governor for two states and a Council in</text>
-<text x="198.0" y="109.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Madhya Pradesh</text>
-<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#74383c" font-weight="600">1985</text>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The 7th Amendment permits one Governor for two states and a<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Council in Madhya Pradesh</tspan></text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1985</text>
 <circle cx="172" cy="144" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Andhra Pradesh abolishes the Council it created in 1957</text>
-<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#33475b" font-weight="600">2010</text>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Andhra Pradesh abolishes the Council it had constituted in<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">1958</tspan></text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">2010</text>
 <circle cx="172" cy="202" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Tamil Nadu resolves to revive its Council; the Act of 2010 is never</text>
-<text x="198.0" y="225.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">enforced</text>
-<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#8b7434" font-weight="600">2019</text>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Tamil Nadu resolves to revive its Council; the Act of 2010 is<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">never enforced</tspan></text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">2019</text>
 <circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">The Jammu and Kashmir Reorganisation Act abolishes the state Council</text>
-<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13.5" fill="#3e5a4c" font-weight="600">2023</text>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Jammu and Kashmir Reorganisation Act abolishes the state<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Council</tspan></text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">2023</text>
 <circle cx="172" cy="318" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
-<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">Madhya Pradesh has still had no Council, the notification never having</text>
-<text x="198.0" y="341.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e">issued</text>
-<rect x="28" y="359" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="359" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="379.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="399.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The dates are the answer to a question that looks like trivia and is not: the Constitution permits a second chamber in</text>
-<text x="46.0" y="417.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">a state, the state has to ask twice, and the record shows how rarely the asking has been carried through.</text></svg><figcaption><span class="fignum">Fig 6</span><b>Article 169, in five dates</b>. The record of the provision for creating and abolishing Legislative Councils.</figcaption></figure>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Madhya Pradesh has still had no Council, the notification<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">never having issued</tspan></text>
+<rect x="28" y="359" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="359" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="379.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="399.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The dates are the answer to a question that looks like trivia and is not: the Constitution permits a</text>
+<text x="46.0" y="417.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">second chamber in a state, the state has to ask twice, and the record shows how rarely the asking</text>
+<text x="46.0" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">has been carried through.</text></svg><figcaption><span class="fignum">Fig 8</span><b>Article 169, in five dates</b>. The record of the provision for creating and abolishing Legislative Councils.</figcaption></figure>
 
 <h2 id="s14-10" data-num="14.10" data-nav="The Assembly of 230" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">14.10</span>Madhya Pradesh: the Assembly of 230</h2>
 
@@ -615,8 +760,11 @@ part in the election of the state's <b>11</b> Rajya Sabha members and in the ele
 President.<sup>‡</sup></p>
 <p><b>MP 3 · The result of 2023.</b> The election of November 2023 returned the Bharatiya Janata Party
 with <b>163</b> seats, the Indian National Congress with <b>66</b>, and the Bharat Adivasi Party with
-one, in the Sailana constituency of Ratlam district. The BJP's majority was the largest any party had
-won in the state since 2003.<sup>‡</sup></p>
+one, in the Sailana constituency of Ratlam district. Set beside the two elections before it, the
+result is the party's <b>second best</b> in the state: <b>165</b> seats in <b>2013</b> against a
+Congress of 58, <b>109</b> in <b>2018</b>, and <b>163</b> in <b>2023</b>. On a House of 230 the majority
+is 116, so 163 is a surplus of 47 and 165 was a surplus of 49, and the two figures are close enough
+that a candidate who calls 2023 the largest is two seats out and wrong about the record.<sup>‡</sup></p>
 <p><b>MP 4 · The nominated member.</b> Until 25 January 2020 the Governor nominated one Anglo-Indian
 member to the Assembly. The seat no longer exists, and the Assembly's strength of 230 is now entirely
 elective.</p>
@@ -637,7 +785,7 @@ the reservation of seats, the reason the state has no Council, and the tenure of
 All four are answered above with the state's own numbers.</p>
 </div>
 
-<figure id="state-legislature-fig-7" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" style="display:block;width:100%;height:auto" data-layout="seats" role="img" aria-label="A seat by seat grid of the 230 member Madhya Pradesh Assembly after the election of November 2023: 163 for the Bharatiya Janata Party, 66 for the Congress and 1 for the Bharat Adivasi Party."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="440" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The Madhya Pradesh Assembly, 2023</text><rect x="54.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
+<figure id="state-legislature-fig-9" class="fig" data-slug="ch15-mp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 512" style="display:block;width:100%;height:auto" data-layout="seats" role="img" aria-label="A seat by seat grid of the 230 elective seats of the Madhya Pradesh Assembly after the election of November 2023: 163 for the Bharatiya Janata Party, 66 for the Congress and 1 for the Bharat Adivasi Party. The nominated Anglo-Indian seat has not existed since 25 January 2020, so the grid has no twenty third category in it."><defs><marker id="ar-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="512" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Madhya Pradesh Assembly, 2023</text><rect x="54.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
 <rect x="75.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
 <rect x="96.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
 <rect x="117.0" y="96.0" width="12" height="12" rx="2.5" fill="#96603f" stroke="#fdfcf8" stroke-width="0.7"/>
@@ -867,26 +1015,37 @@ All four are answered above with the state's own numbers.</p>
 <rect x="621.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
 <rect x="642.0" y="201.0" width="12" height="12" rx="2.5" fill="#33475b" stroke="#fdfcf8" stroke-width="0.7"/>
 <rect x="663.0" y="201.0" width="12" height="12" rx="2.5" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="0.7"/>
-<line x1="54.0" y1="238.0" x2="884.0" y2="238.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-7)"/>
-<text x="882.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" text-anchor="end">230 seats, in seating order</text>
+<line x1="54.0" y1="238.0" x2="884.0" y2="238.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-9)"/>
+<text x="882.0" y="254.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">230 seats, in seating order</text>
 <rect x="54.0" y="263.0" width="12" height="12" rx="2.5" fill="#96603f"/>
-<text x="74.0" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Bharatiya Janata Party</text>
-<text x="223.7" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#96603f" font-weight="600">163</text>
+<text x="74.0" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Bharatiya Janata Party</text>
+<text x="223.7" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">163</text>
 <rect x="54.0" y="285.0" width="12" height="12" rx="2.5" fill="#33475b"/>
-<text x="74.0" y="295.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Indian National Congress</text>
-<text x="236.6" y="295.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#33475b" font-weight="600">66</text>
+<text x="74.0" y="295.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Indian National Congress</text>
+<text x="236.6" y="295.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">66</text>
 <rect x="514.0" y="263.0" width="12" height="12" rx="2.5" fill="#3e5a4c"/>
-<text x="534.0" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Bharat Adivasi Party</text>
-<text x="670.8" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#3e5a4c" font-weight="600">1</text>
-<text x="54.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211e">230 seats. A majority is 116. The same voters also choose the 11 members of the Rajya Sabha allotted to the state.</text>
-<rect x="28" y="334" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="334" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="354.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="374.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The House is unicameral, so these 230 members are the whole legislature. Of the seats, 35 are reserved for the</text>
-<text x="46.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Scheduled Castes and 47 for the Scheduled Tribes, and that reservation now runs to 2030 under the 104th Amendment.</text></svg><figcaption><span class="fignum">Fig 7</span><b>The House, seat by seat</b>. The composition of the state Assembly as a grid, so that the majority can be counted rather than read.</figcaption></figure>
+<text x="534.0" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Bharat Adivasi Party</text>
+<text x="670.8" y="273.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">1</text>
+<text x="54.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">230 seats, all of them elective since the nominated seat lapsed on 25 January 2020. A majority is 116.<tspan x="54.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The same voters also choose the 11 members of the Rajya Sabha allotted to the state.</tspan></text>
+<rect x="28" y="352" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="352" width="4" height="124" fill="#8b7434"/>
+<text x="46.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The House is unicameral, so these 230 members are the whole legislature. Every one of the 230 is</text>
+<text x="46.0" y="410.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">elected: the nominated Anglo-Indian seat lapsed on 25 January 2020, so the grid draws the elective</text>
+<text x="46.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">House of 2023 and not the 231 a House with that nomination would have had. Of the seats, 35 are</text>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">reserved for the Scheduled Castes and 47 for the Scheduled Tribes, and that reservation runs to 2030</text>
+<text x="46.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">under the 104th Amendment.</text></svg><figcaption><span class="fignum">Fig 9</span><b>The House, seat by seat</b>. The composition of the state Assembly as a grid, so that the majority can be counted rather than read.</figcaption></figure>
 
 <h2 id="s14-11" data-num="14.11" data-nav="Current affairs" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">14.11</span>Current affairs: two windows</h2>
-
+<article class="ca" data-id="CA-0016" data-date="2020-01-25" data-kind="amendment"
+ data-instrument="the lapse of the nominated Anglo-Indian seat on 25 January 2020 under the One Hundred and Fourth Amendment" data-subject-home="s14-11"
+ data-secondary-homes="s14-0" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-II polity"
+ data-status="in force" data-commenced="the lapse of the nominated Anglo-Indian seat on 25 January 2"
+ data-as-of="2026-11-01" data-review-by="2027-08-28"
+ data-source="The One Hundred and Fourth Amendment and the lapse of 25 January 2020 stated above this block"
+ data-why-it-changes="It removed a nominated seat from every Assembly and from the House of the People, which changes who may sit and not only how many."
+ data-later-status="unchanged">
 <p><b>Window one, 2020 to 2024.</b> On <b>25 January 2020</b> the nominated Anglo-Indian seat in every
 Assembly and in the Lok Sabha lapsed, the 104th Amendment not having extended it. In <b>March 2020</b>
 the Madhya Pradesh Assembly was dissolved after twenty two members resigned, and the Speaker's
@@ -900,12 +1059,21 @@ before this one sets out.<sup>‡</sup></p>
 and Scheduled Tribes runs to <b>2030</b>, and the freeze on the total number of seats imposed by the
 84th Amendment runs to <b>2026</b>, which makes the delimitation question live for every state
 including this one.<sup>‡</sup> In <b>April 2025</b> the Supreme Court decided the Tamil Nadu case and
-deemed ten bills assented to, and in <b>May 2025</b> the President referred the question of timelines
-for assent to the Court under Article 143. For a state legislature the consequence is direct: a bill
-passed by the Assembly now has a judicially enforceable route to assent, and the Governor's option of
-inaction has been narrowed to nothing.<sup>‡</sup> The Maharashtra and Bihar elections of 2024 and 2025
+directed that ten bills be treated as assented to, on timelines fixed by the Court, and in <b>May
+2025</b> the President referred the question of assent to the Court under Article 143. That reference
+was answered on <b>20 November 2025</b>, and the answer took back the consequence a reader would
+otherwise draw from the April order. The Court held that <b>no constitutional court may fix a
+timeline</b> for a Governor under Article 200 or for the President under Article 201, that <b>deemed
+assent does not exist</b> in the Constitution and that <b>Article 142 cannot be used to create it</b>,
+and that the direction of April 2025 was therefore impermissible. It held at the same time that a
+Governor <b>may not sit on a bill indefinitely</b> and must return it with a message, so inaction is
+unconstitutional, and the remedy is a <b>mandamus to decide</b> and not an assent. For a state
+legislature the consequence is now the narrower one: a bill passed by the Assembly has <b>no
+judicially enforceable route to assent</b>, and a Governor who delays can be ordered to act but cannot
+be replaced by a court.<sup>‡</sup> The Maharashtra and Bihar elections of 2024 and 2025
 and the consequent changes in Council strength are the other live material, because every change in the
 size of an Assembly changes the ceiling on its Council.<sup>‡</sup></p>
+</article>
 
 <h2 id="s14-12" data-num="14.12" data-nav="The card" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">14.12</span>The card, and what this chapter admits</h2>
 
@@ -919,8 +1087,9 @@ Scheduled Castes and Tribes until 2030, the Anglo-Indian nomination gone since 2
 six year terms with one third retiring every two years, 30 years of age.</p>
 <p><b>The machine.</b> Three months and one month for an ordinary bill, fourteen days for a money bill,
 no joint sitting, and the Assembly wins in every case.</p>
-<p><b>The eleven.</b> The Council cannot introduce or amend a money bill, vote the demands, move no
-confidence, or survive an Assembly resolution.</p>
+<p><b>The five and the three.</b> Equal on any bill but a money bill, on amendment, on resolutions,
+on questions and adjournment motions, and on its own permanence. Not equal on the money bill, on the
+no confidence motion, and on the election of the government.</p>
 <p><b>The officers.</b> Speaker, Deputy Speaker, Chairman, Deputy Chairman, all charged on the
 Consolidated Fund; defection is decided by the Speaker or Chairman, disqualification by the Governor.</p>
 <p class="hi">संक्षेप में: विधान सभा प्रमुख है, विधान परिषद केवल विलंब कर सकती है, और उसका अस्तित्व भी सभा की इच्छा पर निर्भर है।</p>
@@ -929,13 +1098,43 @@ Consolidated Fund; defection is decided by the Speaker or Chairman, disqualifica
 <p><b>What this chapter admits.</b> The institutional description follows Articles 168 to 212 and the
 shelf's chapter 33, including its own comparison table, and the numbers of seats, years and days are
 taken from the Constitution. The strength of particular Councils changes with every election and every
-Amendment, so the chapter gives the rule and not a table of current numbers, and the reader who needs
-the figure for a named state should take it from that state's own record. The Madhya Pradesh result of
+Amendment, so the chapter gives the rule and not a table of current numbers, and the figure for a named
+state is taken from that state's own record. The Madhya Pradesh result of
 2023 is marked, the 2020 dissolution is stated without attributing motives to any actor, and the
 Maharashtra and Bihar material of 2024 and 2025 is left where it stands until the Council numbers that
 follow from it are settled. Nothing in the chapter is a reconstruction: where the record is silent, the
 sentence says so.</p>
 
+<h2 id="panel-state-legislature">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 169</b></td><td>6</td><td>14.0 One House or two, and the article that lets a state change its mind</td></tr>
+<tr><td><b>Article 168</b></td><td>3</td><td>14.0 One House or two, and the article that lets a state change its mind</td></tr>
+<tr><td><b>Article 200</b></td><td>3</td><td>14.6 The four month machine: how the Assembly always wins</td></tr>
+<tr><td><b>Article 14</b></td><td>1</td><td>14.6 The four month machine: how the Assembly always wins</td></tr>
+<tr><td><b>Article 142</b></td><td>1</td><td>14.11 Current affairs: two windows</td></tr>
+<tr><td><b>Article 143</b></td><td>1</td><td>14.11 Current affairs: two windows</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3>
+<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
+<tr><td><b>R. C. Cooper v. Union of India</b></td><td>1970</td><td>The validity of a law is judged by its effect on a right and not by the form of the statute, so a bank nationalisation law is tested against Article 31 and not only against Article 19(1)(f).</td></tr>
+<tr><td><b>Kihoto Hollohan v. Zachillhu</b></td><td>1992</td><td>The Tenth Schedule is valid, the decision of the presiding officer on a defection is subject to judicial review, and paragraph 7 of the Schedule is struck down for want of ratification.</td></tr>
+</tbody></table></div>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1949</b></td><td>14.0</td></tr>
+<tr><td><b>1950</b></td><td>14.1</td></tr>
+<tr><td><b>1951</b></td><td>14.4</td></tr>
+<tr><td><b>1952</b></td><td>14.1</td></tr>
+<tr><td><b>1956</b></td><td>14.0</td></tr>
+<tr><td><b>1958</b></td><td>14.0</td></tr>
+<tr><td><b>1962</b></td><td>14.1</td></tr>
+<tr><td><b>1964</b></td><td>14.1</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>14.10 Madhya Pradesh: the Assembly of 230</b> names Article 174, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p>
       <div class="prevnext">
       <a href="14-state-executive.html"><span class="dir">Previous</span><span class="nm">← 14 · State Executive</span></a>
       <a href="16-supreme-court.html"><span class="dir">Next</span><span class="nm">16 · Supreme Court →</span></a>

@@ -1,4 +1,4 @@
-# 01 Historical Background, 1773–1947 — Stage 3, the split
+# 01 Historical Background, 1773-1947 : Stage 3, the split
 
 4 parts, each ~550 words of prose, no part carrying more than 2 topics.
 

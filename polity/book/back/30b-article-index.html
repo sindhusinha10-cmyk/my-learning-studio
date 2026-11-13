@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Article Index: every article, and the chapter that reads it</title>
+<style>
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
+}
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
+}
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
+</head>
+<body>
+<div class="page"><div class="bookpage"><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Card B.2 · back matter</span></div><div class="chapopen">
+<span class="chapno">Card B.2 · back matter</span>
+<h1>The Article Index: every article, and the chapter that reads it</h1>
+<p class="dek">506 articles of the Constitution, in number order, with the part, the status and the place in this book that treats each one.</p>
+<div class="settles"><b>What this card is.</b> The shortest way from an article number in a question to the chapter that argues about it, with the omitted articles printed so that a repealed provision is not mistaken for a live one.</div>
+</div><h2 id="b2-list" data-num="B.2.0">The index, in the order of the Constitution</h2><p>Every article as the Constitution prints it, with the Part it sits in, whether it is in force, and the chapter and station of this book that reads it. The count is 506 and it is the count of the ledger, not an estimate.</p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 411" data-kind="plate" data-slots="CLASS, COUNT, CAPTION" data-entries="3" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="Three classes and the number in each. A row that is in force but not read in a chapter is not a defect in the index: the index names the article, and the chapter that treats it is named where one does."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="411" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The articles, by the class this card puts them in</text><text x="32.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">CLASS</text>
+<text x="256.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">COUNT</text>
+<text x="548.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">WHAT THE COUNT IS</text>
+<text x="32.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">read in a chapter</text>
+<text x="296.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">290</text>
+<rect x="334.0" y="90.0" width="180.0" height="16.0" rx="3" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.0"/>
+<text x="548.0" y="98.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a row whose article a station of this book<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">treats</tspan></text>
+<text x="32.0" y="145.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">in force and not treated</text>
+<text x="296.0" y="145.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">188</text>
+<rect x="334.0" y="137.2" width="116.7" height="16.0" rx="3" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.0"/>
+<text x="548.0" y="145.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a row whose article is in force and is named by<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">no station</tspan></text>
+<text x="32.0" y="192.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">omitted by amendment</text>
+<text x="296.0" y="192.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" text-anchor="end" font-weight="600">35</text>
+<rect x="334.0" y="184.4" width="21.7" height="16.0" rx="3" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.0"/>
+<text x="548.0" y="192.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a row whose article an amendment repealed, and<tspan x="548.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">which no chapter can teach as law</tspan></text>
+<line x1="490.0" y1="211.6" x2="490.0" y2="227.6" stroke="#3e5a4c" stroke-width="1.8" marker-end="url(#ar)"/>
+<rect x="40.0" y="233.6" width="900.0" height="39.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="56.0" y="257.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">506 articles over 26 Parts, and 290 of them read in a chapter of this book.</text>
+<rect x="28" y="287" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="287" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="306.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="326.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Every row of this card is a row of a register that the build reads: the office chapter for the</text>
+<text x="46.0" y="344.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">officers, the article ledger for the articles, the amendments register for the Acts and the doctrine</text>
+<text x="46.0" y="362.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">table for the cases. The plate counts the same rows the card prints.</text></svg><div class="tablewrap"><table><thead><tr><th>article</th><th>heading</th><th>part</th><th>status</th><th>read at</th></tr></thead><tbody>
+<tr><td><b>1</b></td><td>Name and territory of the Union</td><td>I</td><td>in force and amended</td><td>07-union-and-territories  s6-1</td></tr>
+<tr><td><b>2</b></td><td>Admission or establishment of new States</td><td>I</td><td>in force</td><td>07-union-and-territories  s6-2</td></tr>
+<tr><td><b>2A</b></td><td>Sikkim to be associated with the Union</td><td>I</td><td>omitted</td><td>07-union-and-territories  s6-4</td></tr>
+<tr><td><b>3</b></td><td>Formation of new States and alteration of areas, boundaries or names of existing States</td><td>I</td><td>in force and amended</td><td>07-union-and-territories  s6-2</td></tr>
+<tr><td><b>4</b></td><td>Laws made under articles 2 and 3 to provide for the amendment of the First and the Fourth Schedules and supplemental, incidental and consequential matters</td><td>I</td><td>in force</td><td>07-union-and-territories  s6-2</td></tr>
+<tr><td><b>5</b></td><td>Citizenship at the commencement of the Constitution</td><td>II</td><td>in force</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>6</b></td><td>Rights of citizenship of certain persons who have migrated to India from Pakistan</td><td>II</td><td>in force</td><td>06-citizenship  s5-1</td></tr>
+<tr><td><b>7</b></td><td>Rights of citizenship of certain migrants to Pakistan</td><td>II</td><td>in force</td><td>06-citizenship  s5-1</td></tr>
+<tr><td><b>8</b></td><td>Rights of citizenship of certain persons of Indian origin residing outside India</td><td>II</td><td>in force</td><td>06-citizenship  s5-1</td></tr>
+<tr><td><b>9</b></td><td>Persons voluntarily acquiring citizenship of a foreign State not to be citizens</td><td>II</td><td>in force</td><td>06-citizenship  s5-1</td></tr>
+<tr><td><b>10</b></td><td>Continuance of the rights of citizenship</td><td>II</td><td>in force</td><td>06-citizenship  s5-1</td></tr>
+<tr><td><b>11</b></td><td>Parliament to regulate the right of citizenship by law</td><td>II</td><td>in force</td><td>06-citizenship  s5-0</td></tr>
+<tr><td><b>12</b></td><td>Definition</td><td>III</td><td>in force</td><td>08a-architecture-of-rights  s7a-1</td></tr>
+<tr><td><b>13</b></td><td>Laws inconsistent with or in derogation of the fundamental rights</td><td>III</td><td>in force and amended</td><td>08a-architecture-of-rights  s7a-2</td></tr>
+<tr><td><b>14</b></td><td>Equality before law</td><td>III</td><td>in force</td><td>08b-equality-and-freedom  s7b-1</td></tr>
+<tr><td><b>15</b></td><td>Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth</td><td>III</td><td>in force and amended</td><td>08b-equality-and-freedom  s7b-2</td></tr>
+<tr><td><b>16</b></td><td>Equality of opportunity in matters of public employment</td><td>III</td><td>in force and amended</td><td>08b-equality-and-freedom  s7b-3</td></tr>
+<tr><td><b>17</b></td><td>Abolition of Untouchability</td><td>III</td><td>in force</td><td>08b-equality-and-freedom  s7b-4</td></tr>
+<tr><td><b>18</b></td><td>Abolition of titles</td><td>III</td><td>in force</td><td>08b-equality-and-freedom  s7b-4</td></tr>
+<tr><td><b>19</b></td><td>Protection of certain rights regarding freedom of speech, etc</td><td>III</td><td>in force and amended</td><td>08b-equality-and-freedom  s7b-5</td></tr>
+<tr><td><b>20</b></td><td>Protection in respect of conviction for offences</td><td>III</td><td>in force</td><td>08b-equality-and-freedom  s7b-6</td></tr>
+<tr><td><b>21</b></td><td>Protection of life and personal liberty</td><td>III</td><td>in force</td><td>08b-equality-and-freedom  s7b-7</td></tr>
+<tr><td><b>21A</b></td><td>Right to education</td><td>III</td><td>in force</td><td>08b-equality-and-freedom  s7b-7</td></tr>
+<tr><td><b>22</b></td><td>Protection against arrest and detention in certain cases</td><td>III</td><td>in force</td><td>08b-equality-and-freedom  s7b-8</td></tr>
+<tr><td><b>23</b></td><td>Prohibition of traffic in human beings and forced labour</td><td>III</td><td>in force</td><td>08c-exploitation-religion-minorities  s7c-1</td></tr>
+<tr><td><b>24</b></td><td>Prohibition of employment of children in factories, etc</td><td>III</td><td>in force</td><td>03b-the-charges  s3b-3</td></tr>
+<tr><td><b>25</b></td><td>Freedom of conscience and free profession, practice and propagation of religion</td><td>III</td><td>in force</td><td>08c-exploitation-religion-minorities  s7c-2</td></tr>
+<tr><td><b>26</b></td><td>Freedom to manage religious affairs</td><td>III</td><td>in force</td><td>08c-exploitation-religion-minorities  s7c-3</td></tr>
+<tr><td><b>27</b></td><td>Freedom as to payment of taxes for promotion of any particular religion</td><td>III</td><td>in force</td><td>08c-exploitation-religion-minorities  s7c-4</td></tr>
+<tr><td><b>28</b></td><td>Freedom as to attendance at religious instruction or religious worship in certain educational institutions</td><td>III</td><td>in force</td><td>08c-exploitation-religion-minorities  s7c-4</td></tr>
+<tr><td><b>29</b></td><td>Protection of interests of minorities</td><td>III</td><td>in force</td><td>08c-exploitation-religion-minorities  s7c-5</td></tr>
+<tr><td><b>30</b></td><td>Right of minorities to establish and administer educational institutions</td><td>III</td><td>in force and amended</td><td>08b-equality-and-freedom  s7b-0</td></tr>
+<tr><td><b>31</b></td><td>Compulsory acquisition of property</td><td>III</td><td>omitted</td><td>03b-the-charges  s3b-6</td></tr>
+<tr><td><b>31A</b></td><td>Saving of Laws providing for acquisition of estates, etc</td><td>III</td><td>in force and amended</td><td>03b-the-charges  s3b-6</td></tr>
+<tr><td><b>31B</b></td><td>Validation of certain Acts and Regulations</td><td>III</td><td>in force and amended</td><td>08c-exploitation-religion-minorities  s7c-4</td></tr>
+<tr><td><b>31C</b></td><td>Saving of laws giving effect to certain directive principles</td><td>III</td><td>in force and amended</td><td>03c-the-legacy  s3c-4</td></tr>
+<tr><td><b>31D</b></td><td>Saving of laws in respect of anti-national activities</td><td>III</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>32</b></td><td>Remedies for enforcement of rights conferred by this Part</td><td>III</td><td>in force</td><td>08a-architecture-of-rights  s7a-4</td></tr>
+<tr><td><b>32A</b></td><td>Constitutional validity of State laws not to be considered in proceedings under article 32</td><td>III</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>33</b></td><td>Power of Parliament to modify the rights conferred by this Part in their application to Forces, etc</td><td>III</td><td>in force and amended</td><td>08a-architecture-of-rights  s7a-6</td></tr>
+<tr><td><b>34</b></td><td>Restriction on rights conferred by this Part while martial law is in force in any area</td><td>III</td><td>in force</td><td>08a-architecture-of-rights  s7a-6</td></tr>
+<tr><td><b>35</b></td><td>Legislation to give effect to the provisions of this Part</td><td>III</td><td>in force</td><td>08a-architecture-of-rights  s7a-0</td></tr>
+<tr><td><b>36</b></td><td>Definition</td><td>IV</td><td>in force</td><td>03a-the-assembly  s3a-9</td></tr>
+<tr><td><b>37</b></td><td>Application of the principles contained in this Part</td><td>IV</td><td>in force</td><td>03a-the-assembly  s3a-9</td></tr>
+<tr><td><b>38</b></td><td>State to secure a social order for the promotion of welfare of the people</td><td>IV</td><td>in force and amended</td><td>03b-the-charges  s3b-3</td></tr>
+<tr><td><b>39</b></td><td>Certain principles of policy to be followed by the State</td><td>IV</td><td>in force and amended</td><td>03b-the-charges  s3b-3</td></tr>
+<tr><td><b>39A</b></td><td>Equal justice and free legal aid</td><td>IV</td><td>in force and amended</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>40</b></td><td>Organisation of village panchayats</td><td>IV</td><td>in force</td><td>03c-the-legacy  s3c-0</td></tr>
+<tr><td><b>41</b></td><td>Right to work, to education and to public assistance in certain cases</td><td>IV</td><td>in force</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>42</b></td><td>Provision for just and humane conditions of work and maternity relief</td><td>IV</td><td>in force</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>43</b></td><td>Living wage, etc., for workers</td><td>IV</td><td>in force</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>43A</b></td><td>Participation of workers in management of Industries</td><td>IV</td><td>in force and amended</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>43B</b></td><td>Promotion of co-operative societies</td><td>IV</td><td>in force and amended</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>44</b></td><td>Uniform civil code for the citizens</td><td>IV</td><td>in force</td><td>01b-company-rule  p2-s4</td></tr>
+<tr><td><b>45</b></td><td>Provision for early childhood care and education to children below the age of six years</td><td>IV</td><td>in force and amended</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>46</b></td><td>Promotion of educational and economic interests of Scheduled Castes, Scheduled Tribes and other weaker sections</td><td>IV</td><td>in force</td><td>03b-the-charges  s3b-3</td></tr>
+<tr><td><b>47</b></td><td>Duty of the State to raise the level of nutrition and the standard of living and to improve public health</td><td>IV</td><td>in force</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>48</b></td><td>Organisation of agriculture and animal husbandry</td><td>IV</td><td>in force</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>48A</b></td><td>Protection and improvement of environment and safeguarding of forests and wild life</td><td>IV</td><td>in force and amended</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>49</b></td><td>Protection of monuments and places and objects of national importance</td><td>IV</td><td>in force and amended</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>50</b></td><td>Separation of judiciary from executive</td><td>IV</td><td>in force</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>51</b></td><td>Promotion of international peace and security</td><td>IV</td><td>in force</td><td>09-dpsp  s8-1</td></tr>
+<tr><td><b>51A</b></td><td>Fundamental duties</td><td>IVA</td><td>in force and amended</td><td>03a-the-assembly  s3a-9</td></tr>
+<tr><td><b>52</b></td><td>The President of India</td><td>V</td><td>in force</td><td>05-preamble  s4-3</td></tr>
+<tr><td><b>53</b></td><td>Executive power of the Union</td><td>V</td><td>in force</td><td>11-system-of-government  s10-0</td></tr>
+<tr><td><b>54</b></td><td>Election of President</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>55</b></td><td>Manner of election of President</td><td>V</td><td>in force and amended</td><td>05-preamble  s4-3</td></tr>
+<tr><td><b>56</b></td><td>Term of office of President</td><td>V</td><td>in force</td><td>12-union-executive  s11-3</td></tr>
+<tr><td><b>57</b></td><td>Eligibility for re-election</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>58</b></td><td>Qualifications for election as President</td><td>V</td><td>in force and amended</td><td>05-preamble  s4-3</td></tr>
+<tr><td><b>59</b></td><td>Conditions of President's office</td><td>V</td><td>in force</td><td>12-union-executive  s11-3</td></tr>
+<tr><td><b>60</b></td><td>Oath or affirmation by the President</td><td>V</td><td>in force</td><td>12-union-executive  s11-3</td></tr>
+<tr><td><b>61</b></td><td>Procedure for impeachment of the President</td><td>V</td><td>in force</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>62</b></td><td>Time of holding election to fill vacancy in the office of President and the term of office of person elected to fill casual vacancy</td><td>V</td><td>in force</td><td>12-union-executive  s11-3</td></tr>
+<tr><td><b>63</b></td><td>The Vice-President of India</td><td>V</td><td>in force</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>64</b></td><td>The Vice-President to be ex officio Chairman of the Council of States</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>65</b></td><td>The Vice-President to act as President or to discharge his functions during casual vacancies in the office, or during the absence, of President</td><td>V</td><td>in force</td><td>12-union-executive  s11-8</td></tr>
+<tr><td><b>66</b></td><td>Election of Vice-President</td><td>V</td><td>in force and amended</td><td>12-union-executive  s11-8</td></tr>
+<tr><td><b>67</b></td><td>Term of office of Vice-President</td><td>V</td><td>in force</td><td>12-union-executive  s11-8</td></tr>
+<tr><td><b>68</b></td><td>Time of holding election to fill vacancy in the office of Vice-President and the term of office of person elected to fill casual vacancy</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>69</b></td><td>Oath or affirmation by the Vice-President</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>70</b></td><td>Discharge of President's functions in other contingencies</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>71</b></td><td>Matters relating to, or connected with, the election of a President or Vice-President</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s20</td></tr>
+<tr><td><b>72</b></td><td>Power of President to grant pardons, etc., and to suspend, remit or commute sentences in certain cases</td><td>V</td><td>in force</td><td>12-union-executive  s11-0</td></tr>
+<tr><td><b>73</b></td><td>Extent of executive power of the Union</td><td>V</td><td>in force and amended</td><td>12-union-executive  s11-4</td></tr>
+<tr><td><b>74</b></td><td>Council of Ministers to aid and advise President</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>75</b></td><td>Other provisions as to Ministers</td><td>V</td><td>in force and amended</td><td>11-system-of-government  s10-1</td></tr>
+<tr><td><b>76</b></td><td>Attorney-General for India</td><td>V</td><td>in force</td><td>11-system-of-government  s10-0</td></tr>
+<tr><td><b>77</b></td><td>Conduct of business of the Government of India</td><td>V</td><td>in force</td><td>01c-crown-and-transfer  p3-s19</td></tr>
+<tr><td><b>78</b></td><td>Duties of Prime Minister as respects the furnishing of information to the President, etc</td><td>V</td><td>in force</td><td>11-system-of-government  s10-3</td></tr>
+<tr><td><b>79</b></td><td>Constitution of Parliament</td><td>V</td><td>in force</td><td>01c-crown-and-transfer  p3-s15</td></tr>
+<tr><td><b>80</b></td><td>Composition of the Council of States</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s4</td></tr>
+<tr><td><b>81</b></td><td>Composition of the House of the People</td><td>V</td><td>in force and amended</td><td>13-union-legislature  s12-1</td></tr>
+<tr><td><b>82</b></td><td>Readjustment after each census</td><td>V</td><td>in force and amended</td><td>24-non-constitutional-bodies  s23-13</td></tr>
+<tr><td><b>83</b></td><td>Duration of Houses of Parliament</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s24</td></tr>
+<tr><td><b>84</b></td><td>Qualification for membership of Parliament</td><td>V</td><td>in force and amended</td><td>26-elections-rpa  s25-1</td></tr>
+<tr><td><b>85</b></td><td>Sessions of Parliament, prorogation and dissolution</td><td>V</td><td>in force and amended</td><td>11-system-of-government  s10-3</td></tr>
+<tr><td><b>86</b></td><td>Right of President to address and send messages to Houses</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>87</b></td><td>Special address by the President</td><td>V</td><td>in force and amended</td><td>11-system-of-government  s10-8</td></tr>
+<tr><td><b>88</b></td><td>Rights of Ministers and Attorney-General as respects Houses</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>89</b></td><td>The Chairman and Deputy Chairman of the Council of States</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>90</b></td><td>Vacation and resignation of, and removal from, the office of Deputy Chairman</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>91</b></td><td>Power of the Deputy Chairman or other person to perform the duties of the office of, or to act as, Chairman</td><td>V</td><td>in force</td><td>13-union-legislature  s12-4</td></tr>
+<tr><td><b>92</b></td><td>The Chairman or the Deputy Chairman not to preside while a resolution for his removal from office is under consideration</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>93</b></td><td>The Speaker and Deputy Speaker of the House of the People</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>94</b></td><td>Vacation and resignation of, and removal from, the offices of Speaker and Deputy Speaker</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>95</b></td><td>Power of the Deputy Speaker or other person to perform the duties of the office of, or to act as, Speaker</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>96</b></td><td>The Speaker or the Deputy Speaker not to preside while a resolution for his removal from office is under consideration</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>97</b></td><td>Salaries and allowances of the Chairman and Deputy Chairman and the Speaker and Deputy Speaker</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>98</b></td><td>Secretariat of Parliament</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>99</b></td><td>Oath or affirmation by members</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>100</b></td><td>Voting in Houses, power of Houses to act notwithstanding vacancies and quorum</td><td>V</td><td>in force and amended</td><td>13-union-legislature  s12-6</td></tr>
+<tr><td><b>101</b></td><td>Vacation of seats</td><td>V</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>102</b></td><td>Disqualifications for membership</td><td>V</td><td>in force and amended</td><td>13-union-legislature  s12-3</td></tr>
+<tr><td><b>103</b></td><td>Decision on questions as to disqualifications of members</td><td>V</td><td>in force and amended</td><td>26-elections-rpa  s25-2</td></tr>
+<tr><td><b>104</b></td><td>Penalty for sitting and voting before making oath or affirmation under article 99 or when not qualified or when disqualified</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>105</b></td><td>Powers, privileges, etc., of the Houses of Parliament and of the members and committees thereof</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>106</b></td><td>Salaries and allowances of members</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>107</b></td><td>Provisions as to introduction and passing of Bills</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>108</b></td><td>Joint sitting of both Houses in certain cases</td><td>V</td><td>in force</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>109</b></td><td>Special procedure in respect of Money Bills</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>110</b></td><td>Definition of "Money Bills"</td><td>V</td><td>in force</td><td>12-union-executive  s11-5</td></tr>
+<tr><td><b>111</b></td><td>Assent to Bills</td><td>V</td><td>in force</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>112</b></td><td>Annual financial statement</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s3</td></tr>
+<tr><td><b>113</b></td><td>Procedure in Parliament with respect to estimates</td><td>V</td><td>in force</td><td>01c-crown-and-transfer  p3-s5</td></tr>
+<tr><td><b>114</b></td><td>Appropriation Bills</td><td>V</td><td>in force</td><td>13-union-legislature  s12-9</td></tr>
+<tr><td><b>115</b></td><td>Supplementary, additional or excess grants</td><td>V</td><td>in force</td><td>13-union-legislature  s12-9</td></tr>
+<tr><td><b>116</b></td><td>Votes on account, votes of credit and exceptional grants</td><td>V</td><td>in force</td><td>13-union-legislature  s12-9</td></tr>
+<tr><td><b>117</b></td><td>Special provisions as to financial Bills</td><td>V</td><td>in force</td><td>13-union-legislature  s12-9</td></tr>
+<tr><td><b>118</b></td><td>Rules of procedure</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>119</b></td><td>Regulation by law of procedure in Parliament in relation to financial business</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>120</b></td><td>Language to be used in Parliament</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>121</b></td><td>Restriction on discussion in Parliament</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>122</b></td><td>Courts not to inquire into proceedings of Parliament</td><td>V</td><td>in force</td><td>13-union-legislature  s12-17</td></tr>
+<tr><td><b>123</b></td><td>Power of President to promulgate Ordinances during recess of Parliament</td><td>V</td><td>in force</td><td>01c-crown-and-transfer  p3-s4</td></tr>
+<tr><td><b>124</b></td><td>Establishment and constitution of the Supreme Court</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>124A</b></td><td>National Judicial Appointments Commission</td><td>V</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>124B</b></td><td>Functions of Commission</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>124C</b></td><td>Power of Parliament to make law</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>125</b></td><td>Salaries, etc., of Judges</td><td>V</td><td>in force and amended</td><td>13-union-legislature  s12-16</td></tr>
+<tr><td><b>126</b></td><td>Appointment of acting Chief Justice</td><td>V</td><td>in force</td><td>16-supreme-court  s15-4</td></tr>
+<tr><td><b>127</b></td><td>Appointment of ad hoc Judges</td><td>V</td><td>in force and amended</td><td>16-supreme-court  s15-4</td></tr>
+<tr><td><b>128</b></td><td>Attendance of retired Judges at sittings of the Supreme Court</td><td>V</td><td>in force and amended</td><td>16-supreme-court  s15-4</td></tr>
+<tr><td><b>129</b></td><td>Supreme Court to be a court of record</td><td>V</td><td>in force</td><td>16-supreme-court  s15-5</td></tr>
+<tr><td><b>130</b></td><td>Seat of Supreme Court</td><td>V</td><td>in force</td><td>16-supreme-court  s15-5</td></tr>
+<tr><td><b>131</b></td><td>Original jurisdiction of the Supreme Court</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s19</td></tr>
+<tr><td><b>131A</b></td><td>Exclusive jurisdiction of the Supreme Court in regard to questions as to constitutional validity of Central laws</td><td>V</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>132</b></td><td>Appellate jurisdiction of the Supreme Court in appeals from High Courts in certain cases</td><td>V</td><td>in force and amended</td><td>16-supreme-court  s15-6</td></tr>
+<tr><td><b>133</b></td><td>Appellate jurisdiction of the Supreme Court in appeals from High Courts in regard to civil matters</td><td>V</td><td>in force and amended</td><td>16-supreme-court  s15-6</td></tr>
+<tr><td><b>134</b></td><td>Appellate jurisdiction of the Supreme Court in regard to criminal matters</td><td>V</td><td>in force and amended</td><td>16-supreme-court  s15-6</td></tr>
+<tr><td><b>134A</b></td><td>Certificate for appeal to the Supreme Court</td><td>V</td><td>in force and amended</td><td>16-supreme-court  s15-6</td></tr>
+<tr><td><b>135</b></td><td>Jurisdiction and powers of the Federal Court under existing law to be exercisable by the Supreme Court</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>136</b></td><td>Special leave to appeal by the Supreme Court</td><td>V</td><td>in force</td><td>16-supreme-court  s15-6</td></tr>
+<tr><td><b>137</b></td><td>Review of judgments or orders by the Supreme Court</td><td>V</td><td>in force</td><td>16-supreme-court  s15-6</td></tr>
+<tr><td><b>138</b></td><td>Enlargement of the jurisdiction of the Supreme Court</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>139</b></td><td>Conferment on the Supreme Court of powers to issue certain writs</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>139A</b></td><td>Transfer of certain cases</td><td>V</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>140</b></td><td>Ancillary powers of the Supreme Court</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>141</b></td><td>Law declared by Supreme Court to be binding on all courts</td><td>V</td><td>in force</td><td>16-supreme-court  s15-6</td></tr>
+<tr><td><b>142</b></td><td>Enforcement of decrees and orders of the Supreme Court and orders as to discovery, etc</td><td>V</td><td>in force</td><td>12-union-executive  s11-4</td></tr>
+<tr><td><b>143</b></td><td>Power of the President to consult the Supreme Court</td><td>V</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>144</b></td><td>Civil and judicial authorities to act in aid of the Supreme Court</td><td>V</td><td>in force</td><td>16-supreme-court  s15-6</td></tr>
+<tr><td><b>144A</b></td><td>Special provisions as to disposal of questions relating to constitutional validity of laws</td><td>V</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>145</b></td><td>Rules of Court, etc</td><td>V</td><td>in force and amended</td><td>12-union-executive  s11-4</td></tr>
+<tr><td><b>146</b></td><td>Officers and servants and the expenses of the Supreme Court</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>147</b></td><td>Interpretation</td><td>V</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>148</b></td><td>Comptroller and Auditor-General of India</td><td>V</td><td>in force</td><td>01c-crown-and-transfer  p3-s3</td></tr>
+<tr><td><b>149</b></td><td>Duties and powers of the Comptroller and Auditor-General</td><td>V</td><td>in force</td><td>13-union-legislature  s12-9</td></tr>
+<tr><td><b>150</b></td><td>Form of accounts of the Union and of the States</td><td>V</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>151</b></td><td>Audit reports</td><td>V</td><td>in force and amended</td><td>13-union-legislature  s12-9</td></tr>
+<tr><td><b>152</b></td><td>Definition</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>153</b></td><td>Governors of States</td><td>VI</td><td>in force and amended</td><td>11-system-of-government  s10-4</td></tr>
+<tr><td><b>154</b></td><td>Executive power of State</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>155</b></td><td>Appointment of Governor</td><td>VI</td><td>in force</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>156</b></td><td>Term of office of Governor</td><td>VI</td><td>in force</td><td>14-state-executive  s13-2</td></tr>
+<tr><td><b>157</b></td><td>Qualifications for appointment as Governor</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>158</b></td><td>Conditions of Governor's office</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>159</b></td><td>Oath or affirmation by the Governor</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>160</b></td><td>Discharge of the functions of the Governor in certain contingencies</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>161</b></td><td>Power of Governor to grant pardons, etc., and to suspend, remit or commute sentences in certain cases</td><td>VI</td><td>in force</td><td>12-union-executive  s11-7</td></tr>
+<tr><td><b>162</b></td><td>Extent of executive power of State</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>163</b></td><td>Council of Ministers to aid and advise Governor</td><td>VI</td><td>in force</td><td>01c-crown-and-transfer  p3-s15</td></tr>
+<tr><td><b>164</b></td><td>Other provisions as to Ministers</td><td>VI</td><td>in force and amended</td><td>11-system-of-government  s10-3</td></tr>
+<tr><td><b>165</b></td><td>Advocate-General for the State</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>166</b></td><td>Conduct of business of the Government of a State</td><td>VI</td><td>in force</td><td>01c-crown-and-transfer  p3-s19</td></tr>
+<tr><td><b>167</b></td><td>Duties of Chief Minister as respects the furnishing of information to Governor, etc</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>168</b></td><td>Constitution of Legislatures in States</td><td>VI</td><td>in force and amended</td><td>15-state-legislature  s14-0</td></tr>
+<tr><td><b>169</b></td><td>Abolition or creation of Legislative Councils in States</td><td>VI</td><td>in force</td><td>15-state-legislature  s14-0</td></tr>
+<tr><td><b>170</b></td><td>Composition of the Legislative Assemblies</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>171</b></td><td>Composition of the Legislative Councils</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>172</b></td><td>Duration of State Legislatures</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>173</b></td><td>Qualification for membership of the State Legislature</td><td>VI</td><td>in force and amended</td><td>26-elections-rpa  s25-1</td></tr>
+<tr><td><b>174</b></td><td>Sessions of the State Legislature, prorogation and dissolution</td><td>VI</td><td>in force and amended</td><td>13-union-legislature  s12-13</td></tr>
+<tr><td><b>175</b></td><td>Right of Governor to address and send messages to the House or Houses</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>176</b></td><td>Special address by the Governor</td><td>VI</td><td>in force and amended</td><td>11-system-of-government  s10-8</td></tr>
+<tr><td><b>177</b></td><td>Rights of Ministers and Advocate-General as respects the Houses</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>178</b></td><td>The Speaker and Deputy Speaker of the Legislative Assembly</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>179</b></td><td>Vacation and resignation of, and removal from, the offices of Speaker and Deputy Speaker</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>180</b></td><td>Power of the Deputy Speaker or other person to perform the duties of the office of, or to act as, Speaker</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>181</b></td><td>The Speaker or the Deputy Speaker not to preside while a resolution for his removal from office is under consideration</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>182</b></td><td>The Chairman and Deputy Chairman of the Legislative Council</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>183</b></td><td>Vacation and resignation of, and removal from, the offices of Chairman and Deputy Chairman</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>184</b></td><td>Power of the Deputy Chairman or other person to perform the duties of the office of, or to act as, Chairman</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>185</b></td><td>The Chairman or the Deputy Chairman not to preside while a resolution for his removal from office is under consideration</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>186</b></td><td>Salaries and allowances of the Speaker and Deputy Speaker and the Chairman and Deputy Chairman</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>187</b></td><td>Secretariat of State Legislature</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>188</b></td><td>Oath or affirmation by members</td><td>VI</td><td>in force</td><td>15-state-legislature  s14-4</td></tr>
+<tr><td><b>189</b></td><td>Voting in Houses, power of Houses to act notwithstanding vacancies and quorum</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>190</b></td><td>Vacation of seats</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>191</b></td><td>Disqualifications for membership</td><td>VI</td><td>in force and amended</td><td>26-elections-rpa  s25-2</td></tr>
+<tr><td><b>192</b></td><td>Decision on questions as to disqualifications of members</td><td>VI</td><td>in force and amended</td><td>15-state-legislature  s14-4</td></tr>
+<tr><td><b>193</b></td><td>Penalty for sitting and voting before making oath or affirmation under article 188 or when not qualified or when disqualified</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>194</b></td><td>Powers, privileges, etc., of the Houses of Legislatures and of the members and committees thereof</td><td>VI</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s20</td></tr>
+<tr><td><b>195</b></td><td>Salaries and allowances of members</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>196</b></td><td>Provisions as to introduction and passing of Bills</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>197</b></td><td>Restriction on powers of Legislative Council as to Bills other than Money Bills</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>198</b></td><td>Special procedure in respect of Money Bills</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>199</b></td><td>Definition of "Money Bills"</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>200</b></td><td>Assent to Bills</td><td>VI</td><td>in force</td><td>14-state-executive  s13-3</td></tr>
+<tr><td><b>201</b></td><td>Bills reserved for consideration</td><td>VI</td><td>in force</td><td>12-union-executive  s11-4</td></tr>
+<tr><td><b>202</b></td><td>Annual financial statement</td><td>VI</td><td>in force</td><td>17-high-courts  s16-3</td></tr>
+<tr><td><b>203</b></td><td>Procedure in Legislature with respect to estimates</td><td>VI</td><td>in force</td><td>17-high-courts  s16-3</td></tr>
+<tr><td><b>204</b></td><td>Appropriation Bills</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>205</b></td><td>Supplementary, additional or excess grants</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>206</b></td><td>Votes on account, votes of credit and exceptional grants</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>207</b></td><td>Special provisions as to financial Bills</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>208</b></td><td>Rules of procedure</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>209</b></td><td>Regulation by law of procedure in the Legislature of the State in relation to financial business</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>210</b></td><td>Language to be used in the Legislature</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>211</b></td><td>Restriction on discussion in the Legislature</td><td>VI</td><td>in force</td><td>17-high-courts  s16-6</td></tr>
+<tr><td><b>212</b></td><td>Courts not to inquire into proceedings of the Legislature</td><td>VI</td><td>in force</td><td>13-union-legislature  s12-17</td></tr>
+<tr><td><b>213</b></td><td>Power of Governor to promulgate Ordinances during recess of Legislature</td><td>VI</td><td>in force</td><td>14-state-executive  s13-6</td></tr>
+<tr><td><b>214</b></td><td>High Courts for States</td><td>VI</td><td>in force and amended</td><td>17-high-courts  s16-0</td></tr>
+<tr><td><b>215</b></td><td>High Courts to be courts of record</td><td>VI</td><td>in force</td><td>16-supreme-court  s15-5</td></tr>
+<tr><td><b>216</b></td><td>Constitution of High Courts</td><td>VI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>217</b></td><td>Appointment and conditions of the office of a Judge of a High Court</td><td>VI</td><td>in force and amended</td><td>17-high-courts  s16-2</td></tr>
+<tr><td><b>218</b></td><td>Application of certain provisions relating to Supreme Court to High Courts</td><td>VI</td><td>in force</td><td>17-high-courts  s16-6</td></tr>
+<tr><td><b>219</b></td><td>Oath or affirmation by Judges of High Courts</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>220</b></td><td>Restriction on practice after being a permanent Judge</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>221</b></td><td>Salaries, etc., of Judges</td><td>VI</td><td>in force and amended</td><td>13-union-legislature  s12-16</td></tr>
+<tr><td><b>222</b></td><td>Transfer of a Judge from one High Court to another</td><td>VI</td><td>in force and amended</td><td>17-high-courts  s16-4</td></tr>
+<tr><td><b>223</b></td><td>Appointment of acting Chief Justice</td><td>VI</td><td>in force</td><td>17-high-courts  s16-5</td></tr>
+<tr><td><b>224</b></td><td>Appointment of additional and acting Judges</td><td>VI</td><td>in force and amended</td><td>17-high-courts  s16-5</td></tr>
+<tr><td><b>224A</b></td><td>Appointment of retired Judges at sittings of High Courts</td><td>VI</td><td>in force</td><td>17-high-courts  s16-3</td></tr>
+<tr><td><b>225</b></td><td>Jurisdiction of existing High Courts</td><td>VI</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s23</td></tr>
+<tr><td><b>226</b></td><td>Power of High Courts to issue certain writs</td><td>VI</td><td>in force and amended</td><td>08a-architecture-of-rights  s7a-5</td></tr>
+<tr><td><b>226A</b></td><td>Constitutional validity of Central laws not to be considered in proceedings under article 226</td><td>VI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>227</b></td><td>Power of superintendence over all courts by the High Court</td><td>VI</td><td>in force and amended</td><td>16-supreme-court  s15-10</td></tr>
+<tr><td><b>228</b></td><td>Transfer of certain cases to High Court</td><td>VI</td><td>in force and amended</td><td>17-high-courts  s16-7</td></tr>
+<tr><td><b>228A</b></td><td>Special provisions as to disposal of questions relating to constitutional validity of State laws</td><td>VI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>229</b></td><td>Officers and servants and the expenses of High Courts</td><td>VI</td><td>in force and amended</td><td>17-high-courts  s16-7</td></tr>
+<tr><td><b>230</b></td><td>Extension of jurisdiction of High Courts to Union territories</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>231</b></td><td>Establishment of a common High Court for two or more States</td><td>VI</td><td>in force</td><td>17-high-courts  s16-0</td></tr>
+<tr><td><b>232</b></td><td>Articles 230, 231 and 232 substituted by articles 230 and 231</td><td>VI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>233</b></td><td>Appointment of district judges</td><td>VI</td><td>in force</td><td>17-high-courts  s16-9</td></tr>
+<tr><td><b>233A</b></td><td>Validation of appointments of, and judgments, etc., delivered by, certain district judges</td><td>VI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>234</b></td><td>Recruitment of persons other than district judges to the judicial service</td><td>VI</td><td>in force</td><td>17-high-courts  s16-9</td></tr>
+<tr><td><b>235</b></td><td>Control over subordinate courts</td><td>VI</td><td>in force</td><td>17-high-courts  s16-9</td></tr>
+<tr><td><b>236</b></td><td>Interpretation</td><td>VI</td><td>in force</td><td>17-high-courts  s16-9</td></tr>
+<tr><td><b>237</b></td><td>Application of the provisions of this Chapter to certain class or classes of magistrates</td><td>VI</td><td>in force</td><td>17-high-courts  s16-9</td></tr>
+<tr><td><b>238</b></td><td>(no marginal heading)</td><td>VII</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>239</b></td><td>Administration of Union territories</td><td>VIII</td><td>in force and amended</td><td>22-uts-scheduled-tribal-areas  s21-0</td></tr>
+<tr><td><b>239A</b></td><td>Creation of local Legislatures or Council of Ministers or both for certain Union territories</td><td>VIII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>239AA</b></td><td>Special provisions with respect to Delhi</td><td>VIII</td><td>in force and amended</td><td>22-uts-scheduled-tribal-areas  s21-1</td></tr>
+<tr><td><b>239AB</b></td><td>Provision in case of failure of constitutional machinery</td><td>VIII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>239B</b></td><td>Power of administrator to promulgate Ordinances during recess of Legislature</td><td>VIII</td><td>in force and amended</td><td>22-uts-scheduled-tribal-areas  s21-2</td></tr>
+<tr><td><b>240</b></td><td>Power of President to make regulations for certain Union territories</td><td>VIII</td><td>in force and amended</td><td>22-uts-scheduled-tribal-areas  s21-2</td></tr>
+<tr><td><b>241</b></td><td>High Courts for Union territories</td><td>VIII</td><td>in force and amended</td><td>17-high-courts  s16-1</td></tr>
+<tr><td><b>242</b></td><td>Coorg</td><td>VIII</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243</b></td><td>Definitions</td><td>IX</td><td>in force</td><td>21-local-government  s20-4</td></tr>
+<tr><td><b>243A</b></td><td>Gram Sabha</td><td>IX</td><td>in force</td><td>21-local-government  s20-1</td></tr>
+<tr><td><b>243B</b></td><td>Constitution of Panchayats</td><td>IX</td><td>in force</td><td>21-local-government  s20-0</td></tr>
+<tr><td><b>243C</b></td><td>Composition of Panchayats</td><td>IX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243D</b></td><td>Reservation of seats</td><td>IX</td><td>in force</td><td>21-local-government  s20-2</td></tr>
+<tr><td><b>243E</b></td><td>Duration of Panchayats, etc</td><td>IX</td><td>in force</td><td>21-local-government  s20-2</td></tr>
+<tr><td><b>243F</b></td><td>Disqualifications for membership</td><td>IX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243G</b></td><td>Powers, authority and responsibilities of Panchayats</td><td>IX</td><td>in force</td><td>21-local-government  s20-3</td></tr>
+<tr><td><b>243H</b></td><td>Powers to impose taxes by, and Funds of, the Panchayats</td><td>IX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243-I</b></td><td>Constitution of Finance Commission to review financial position</td><td>IX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243J</b></td><td>Audit of accounts of Panchayats</td><td>IX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243K</b></td><td>Elections to the Panchayats</td><td>IX</td><td>in force</td><td>21-local-government  s20-4</td></tr>
+<tr><td><b>243L</b></td><td>Application to Union territories</td><td>IX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243M</b></td><td>Part not to apply to certain areas</td><td>IX</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s8</td></tr>
+<tr><td><b>243N</b></td><td>Continuance of existing laws and Panchayats</td><td>IX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243-O</b></td><td>Bar to interference by courts in electoral matters</td><td>IX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243P</b></td><td>Definitions</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243Q</b></td><td>Constitution of Municipalities</td><td>IXA</td><td>in force</td><td>21-local-government  s20-6</td></tr>
+<tr><td><b>243R</b></td><td>Composition of Municipalities</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243S</b></td><td>Constitution and composition of Wards Committees, etc</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243T</b></td><td>Reservation of seats</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243U</b></td><td>Duration of Municipalities, etc</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243V</b></td><td>Disqualifications for membership</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243W</b></td><td>Powers, authority and responsibilities of Municipalities, etc</td><td>IXA</td><td>in force</td><td>21-local-government  s20-6</td></tr>
+<tr><td><b>243X</b></td><td>Power to impose taxes by, and Funds of, the Municipalities</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243Y</b></td><td>Finance Commission</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243Z</b></td><td>Audit of accounts of Municipalities</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZA</b></td><td>Elections to the Municipalities</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZB</b></td><td>Application to Union territories</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZC</b></td><td>Part not to apply to certain areas</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZD</b></td><td>Committee for district planning</td><td>IXA</td><td>in force</td><td>21-local-government  s20-6</td></tr>
+<tr><td><b>243ZE</b></td><td>Committee for Metropolitan planning</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZF</b></td><td>Continuance of existing laws and Municipalities</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZG</b></td><td>Bar to interference by courts in electoral matters</td><td>IXA</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZH</b></td><td>Definitions</td><td>IXB</td><td>in force</td><td>21-local-government  s20-20</td></tr>
+<tr><td><b>243Z-I</b></td><td>Incorporation of co-operative societies</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZJ</b></td><td>Number and term of members of board and its office bearers</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZK</b></td><td>Election of members of board</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZL</b></td><td>Supersession and suspension of board and interim management</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZM</b></td><td>Audit of accounts of co-operative societies</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZN</b></td><td>Convening of general body meetings</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243Z-O</b></td><td>Right of a member to get information</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZP</b></td><td>Returns</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZQ</b></td><td>Offences and penalties</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZR</b></td><td>Application to multi-State co-operative societies</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZS</b></td><td>Application to Union territories</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>243ZT</b></td><td>Continuance of existing laws</td><td>IXB</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>244</b></td><td>Administration of Scheduled Areas and Tribal Areas</td><td>X</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s8</td></tr>
+<tr><td><b>244A</b></td><td>Formation of an autonomous State comprising certain tribal areas in Assam and creation of local Legislature or Council of Ministers or both therefor</td><td>X</td><td>in force and amended</td><td>22-uts-scheduled-tribal-areas  s21-10</td></tr>
+<tr><td><b>245</b></td><td>Extent of laws made by Parliament and by the Legislatures of States</td><td>XI</td><td>in force</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>246</b></td><td>Subject-matter of laws made by Parliament and by the Legislatures of States</td><td>XI</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>246A</b></td><td>Special provision with respect to goods and services tax</td><td>XI</td><td>in force and amended</td><td>19-centre-state-relations  s18-2</td></tr>
+<tr><td><b>247</b></td><td>Power of Parliament to provide for the establishment of certain additional courts</td><td>XI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>248</b></td><td>Residuary powers of legislation</td><td>XI</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s13</td></tr>
+<tr><td><b>249</b></td><td>Power of Parliament to legislate with respect to a matter in the State List in the national interest</td><td>XI</td><td>in force</td><td>13-union-legislature  s12-6</td></tr>
+<tr><td><b>250</b></td><td>Power of Parliament to legislate with respect to any matter in the State List if a Proclamation of Emergency is in operation</td><td>XI</td><td>in force and amended</td><td>19-centre-state-relations  s18-4</td></tr>
+<tr><td><b>251</b></td><td>Inconsistency between laws made by Parliament under articles 249 and 250 and laws made by the Legislatures of States</td><td>XI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>252</b></td><td>Power of Parliament to legislate for two or more States by consent and adoption of such legislation by any other State</td><td>XI</td><td>in force</td><td>19-centre-state-relations  s18-4</td></tr>
+<tr><td><b>253</b></td><td>Legislation for giving effect to international agreements</td><td>XI</td><td>in force</td><td>19-centre-state-relations  s18-4</td></tr>
+<tr><td><b>254</b></td><td>Inconsistency between laws made by Parliament and laws made by the Legislatures of States</td><td>XI</td><td>in force and amended</td><td>15-state-legislature  s14-6</td></tr>
+<tr><td><b>255</b></td><td>Requirements as to recommendations and previous sanctions to be regarded as matters of procedure only</td><td>XI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>256</b></td><td>Obligation of States and the Union</td><td>XI</td><td>in force</td><td>19-centre-state-relations  s18-5</td></tr>
+<tr><td><b>257</b></td><td>Control of the Union over States in certain cases</td><td>XI</td><td>in force</td><td>19-centre-state-relations  s18-6</td></tr>
+<tr><td><b>257A</b></td><td>Assistance to States by deployment of armed forces or other forces of the Union</td><td>XI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>258</b></td><td>Power of the Union to confer powers, etc., on States in certain cases</td><td>XI</td><td>in force</td><td>20-inter-state-relations  s19-3</td></tr>
+<tr><td><b>258A</b></td><td>Power of the States to entrust functions to the Union</td><td>XI</td><td>in force and amended</td><td>19-centre-state-relations  s18-16</td></tr>
+<tr><td><b>259</b></td><td>Armed Forces in States in Part B of the First Schedule</td><td>XI</td><td>omitted</td><td>20-inter-state-relations  s19-3</td></tr>
+<tr><td><b>260</b></td><td>Jurisdiction of the Union in relation to territories outside India</td><td>XI</td><td>in force</td><td>20-inter-state-relations  s19-3</td></tr>
+<tr><td><b>261</b></td><td>Public acts, records and judicial proceedings</td><td>XI</td><td>in force</td><td>20-inter-state-relations  s19-3</td></tr>
+<tr><td><b>262</b></td><td>Adjudication of disputes relating to waters of inter-State rivers or river valleys</td><td>XI</td><td>in force</td><td>19-centre-state-relations  s18-6</td></tr>
+<tr><td><b>263</b></td><td>Provisions with respect to an inter-State Council</td><td>XI</td><td>in force</td><td>19-centre-state-relations  s18-6</td></tr>
+<tr><td><b>264</b></td><td>Interpretation</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>265</b></td><td>Taxes not to be imposed save by authority of law</td><td>XII</td><td>in force</td><td>01c-crown-and-transfer  p3-s3</td></tr>
+<tr><td><b>266</b></td><td>Consolidated Funds and public accounts of India and of the States</td><td>XII</td><td>in force</td><td>01c-crown-and-transfer  p3-s3</td></tr>
+<tr><td><b>267</b></td><td>Contingency Fund</td><td>XII</td><td>in force</td><td>13-union-legislature  s12-9</td></tr>
+<tr><td><b>268</b></td><td>Duties levied by the Union but collected and appropriated by the States</td><td>XII</td><td>in force and amended</td><td>19-centre-state-relations  s18-16</td></tr>
+<tr><td><b>268A</b></td><td>Service tax levied by Union and collected by the Union and the States</td><td>XII</td><td>omitted</td><td>19-centre-state-relations  s18-9</td></tr>
+<tr><td><b>269</b></td><td>Taxes levied and collected by the Union but assigned to the States</td><td>XII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>269A</b></td><td>Levy and collection of goods and services tax in course of inter- State trade or commerce</td><td>XII</td><td>in force and amended</td><td>19-centre-state-relations  s18-2</td></tr>
+<tr><td><b>270</b></td><td>Taxes levied and distributed between the Union and the States</td><td>XII</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s3</td></tr>
+<tr><td><b>271</b></td><td>Surcharge on certain duties and taxes for purposes of the Union</td><td>XII</td><td>in force and amended</td><td>19-centre-state-relations  s18-7</td></tr>
+<tr><td><b>272</b></td><td>Taxes which are levied and collected by the Union and may be distributed between the Union and the States</td><td>XII</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>273</b></td><td>Grants in lieu of export duty on jute and jute products</td><td>XII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>274</b></td><td>Prior recommendation of President required to Bills affecting taxation in which States are interested</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>275</b></td><td>Grants from the Union to certain States</td><td>XII</td><td>in force and amended</td><td>19-centre-state-relations  s18-5</td></tr>
+<tr><td><b>276</b></td><td>Taxes on professions, trades, callings and employments</td><td>XII</td><td>in force and amended</td><td>19-centre-state-relations  s18-17</td></tr>
+<tr><td><b>277</b></td><td>Savings</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>278</b></td><td>Agreement with States in Part B of the First Schedule with regard to certain financial matters</td><td>XII</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>279</b></td><td>Calculation of "net proceeds", etc</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>279A</b></td><td>Goods and Services Tax Council</td><td>XII</td><td>in force and amended</td><td>10-amendment-basic-structure  s9-8</td></tr>
+<tr><td><b>280</b></td><td>Finance Commission</td><td>XII</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s3</td></tr>
+<tr><td><b>281</b></td><td>Recommendations of the Finance Commission</td><td>XII</td><td>in force</td><td>19-centre-state-relations  s18-8</td></tr>
+<tr><td><b>282</b></td><td>Expenditure defrayable by the Union or a State out of its revenues</td><td>XII</td><td>in force</td><td>19-centre-state-relations  s18-7</td></tr>
+<tr><td><b>283</b></td><td>Custody, etc., of Consolidated Funds, Contingency Funds and moneys credited to the public accounts</td><td>XII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>284</b></td><td>Custody of suitors' deposits and other moneys received by public servants and courts</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>285</b></td><td>Exemption of property of the Union from State taxation</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>286</b></td><td>Restrictions as to imposition of tax on the sale or purchase of goods</td><td>XII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>287</b></td><td>Exemption from taxes on electricity</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>288</b></td><td>Exemption from taxation by States in respect of water or electricity in certain cases</td><td>XII</td><td>in force</td><td>15-state-legislature  s14-6</td></tr>
+<tr><td><b>289</b></td><td>Exemption of property and income of a State from Union taxation</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>290</b></td><td>Adjustment in respect of certain expenses and pensions</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>290A</b></td><td>Annual payment to certain Devaswom Funds</td><td>XII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>291</b></td><td>Privy purse sums of Rulers</td><td>XII</td><td>omitted</td><td>12-union-executive  s11-20</td></tr>
+<tr><td><b>292</b></td><td>Borrowing by the Government of India</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>293</b></td><td>Borrowing by States</td><td>XII</td><td>in force</td><td>19-centre-state-relations  s18-7</td></tr>
+<tr><td><b>294</b></td><td>Succession to property, assets, rights, liabilities and obligations in certain cases</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>295</b></td><td>Succession to property, assets, rights, liabilities and obligations in other cases</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>296</b></td><td>Property accruing by escheat or lapse or as bona vacantia</td><td>XII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>297</b></td><td>Things of value within territorial waters or continental shelf and resources of the exclusive economic zone to vest in the Union</td><td>XII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>298</b></td><td>Power to carry on trade, etc</td><td>XII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>299</b></td><td>Contracts</td><td>XII</td><td>in force and amended</td><td>27-administration-governance  s26-26</td></tr>
+<tr><td><b>300</b></td><td>Suits and proceedings</td><td>XII</td><td>in force</td><td>27-administration-governance  s26-26</td></tr>
+<tr><td><b>300A</b></td><td>Persons not to be deprived of property save by authority of law</td><td>XII</td><td>in force</td><td>03c-the-legacy  s3c-0</td></tr>
+<tr><td><b>301</b></td><td>Freedom of trade, commerce and intercourse</td><td>XIII</td><td>in force</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>302</b></td><td>Power of Parliament to impose restrictions on trade, commerce and intercourse</td><td>XIII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>303</b></td><td>Restrictions on the legislative powers of the Union and of the States with regard to trade and commerce</td><td>XIII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>304</b></td><td>Restrictions on trade, commerce and intercourse among States</td><td>XIII</td><td>in force and amended</td><td>15-state-legislature  s14-6</td></tr>
+<tr><td><b>305</b></td><td>Saving of existing laws and laws providing for State monopolies</td><td>XIII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>306</b></td><td>Power of certain States in Part B of the First Schedule to impose restrictions on trade and commerce</td><td>XIII</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>307</b></td><td>Appointment of authority for carrying out the purposes of articles 301 to 304</td><td>XIII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>308</b></td><td>Interpretation</td><td>XIV</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>309</b></td><td>Recruitment and conditions of service of persons serving the Union or a State</td><td>XIV</td><td>in force and amended</td><td>27-administration-governance  s26-0</td></tr>
+<tr><td><b>310</b></td><td>Tenure of office of persons serving the Union or a State</td><td>XIV</td><td>in force and amended</td><td>27-administration-governance  s26-3</td></tr>
+<tr><td><b>311</b></td><td>Dismissal, removal or reduction in rank of persons employed in civil capacities under the Union or a State</td><td>XIV</td><td>in force and amended</td><td>27-administration-governance  s26-3</td></tr>
+<tr><td><b>312</b></td><td>All-India services</td><td>XIV</td><td>in force and amended</td><td>13-union-legislature  s12-6</td></tr>
+<tr><td><b>312A</b></td><td>Power of Parliament to vary or revoke conditions of service of officers of certain services</td><td>XIV</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>313</b></td><td>Transitional provisions</td><td>XIV</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>314</b></td><td>Provision for protection of existing officers of certain services</td><td>XIV</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>315</b></td><td>Public Service Commissions for the Union and for the States</td><td>XIV</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s18</td></tr>
+<tr><td><b>316</b></td><td>Appointment and term of office of members</td><td>XIV</td><td>in force and amended</td><td>23-constitutional-bodies  s22-1</td></tr>
+<tr><td><b>317</b></td><td>Removal and suspension of a member of a Public Service Commission</td><td>XIV</td><td>in force and amended</td><td>23-constitutional-bodies  s22-3</td></tr>
+<tr><td><b>318</b></td><td>Power to make regulations as to conditions of service of members and staff of the Commission</td><td>XIV</td><td>in force</td><td>23-constitutional-bodies  s22-3</td></tr>
+<tr><td><b>319</b></td><td>Prohibition as to the holding of offices by members of Commission on ceasing to be such members</td><td>XIV</td><td>in force</td><td>23-constitutional-bodies  s22-1</td></tr>
+<tr><td><b>320</b></td><td>Functions of Public Service Commissions</td><td>XIV</td><td>in force and amended</td><td>23-constitutional-bodies  s22-3</td></tr>
+<tr><td><b>321</b></td><td>Power to extend functions of Public Service Commissions</td><td>XIV</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>322</b></td><td>Expenses of Public Service Commissions</td><td>XIV</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>323</b></td><td>Reports of Public Service Commissions</td><td>XIV</td><td>in force and amended</td><td>23-constitutional-bodies  s22-3</td></tr>
+<tr><td><b>323A</b></td><td>Administrative tribunals</td><td>XIVA</td><td>in force</td><td>16-supreme-court  s15-13</td></tr>
+<tr><td><b>323B</b></td><td>Tribunals for other matters</td><td>XIVA</td><td>in force and amended</td><td>17-high-courts  s16-10</td></tr>
+<tr><td><b>324</b></td><td>Superintendence, direction and control of elections to be vested in an Election Commission</td><td>XV</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s24</td></tr>
+<tr><td><b>325</b></td><td>No person to be ineligible for inclusion in, or to claim to be included in a special, electoral roll on grounds of religion, race, caste or sex</td><td>XV</td><td>in force</td><td>01c-crown-and-transfer  p3-s9</td></tr>
+<tr><td><b>326</b></td><td>Elections to the House of the People and to the Legislative Assemblies of States to be on the basis of adult suffrage</td><td>XV</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s16</td></tr>
+<tr><td><b>327</b></td><td>Power of Parliament to make provision with respect to elections to Legislatures</td><td>XV</td><td>in force</td><td>26-elections-rpa  s25-0</td></tr>
+<tr><td><b>328</b></td><td>Power of Legislature of a State to make provision with respect to elections to such Legislature</td><td>XV</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>329</b></td><td>Bar to interference by courts in electoral matters</td><td>XV</td><td>in force and amended</td><td>21-local-government  s20-4</td></tr>
+<tr><td><b>329A</b></td><td>Special provision as to elections to Parliament in the case of Prime Minister and Speaker</td><td>XV</td><td>omitted</td><td>10-amendment-basic-structure  s9-3</td></tr>
+<tr><td><b>330</b></td><td>Reservation of seats for Scheduled Castes and Scheduled Tribes in the House of the People</td><td>XVI</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s12</td></tr>
+<tr><td><b>330A</b></td><td>Reservation of seats for women in the House of the People</td><td>XVI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>331</b></td><td>Representation of the Anglo-Indian community in the House of the People</td><td>XVI</td><td>in force</td><td>13-union-legislature  s12-1</td></tr>
+<tr><td><b>332</b></td><td>Reservation of seats for Scheduled Castes and Scheduled Tribes in the Legislative Assemblies of the States</td><td>XVI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>332A</b></td><td>Reservation of seats for women in the Legislative Assemblies of the States</td><td>XVI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>333</b></td><td>Representation of the Anglo-Indian community in the Legislative Assemblies of the States</td><td>XVI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>334</b></td><td>Reservation of seats and special representation to cease after certain period</td><td>XVI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>334A</b></td><td>Reservation of seats for women take effect</td><td>XVI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>335</b></td><td>Claims of Scheduled Castes and Scheduled Tribes to services and posts</td><td>XVI</td><td>in force and amended</td><td>23-constitutional-bodies  s22-20</td></tr>
+<tr><td><b>336</b></td><td>Special provision for Anglo-Indian community in certain services</td><td>XVI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>337</b></td><td>Special provision with respect to educational grants for the benefit of Anglo-Indian Community</td><td>XVI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>338</b></td><td>National Commission for Scheduled Castes</td><td>XVI</td><td>in force and amended</td><td>23-constitutional-bodies  s22-0</td></tr>
+<tr><td><b>338A</b></td><td>National Commission for Scheduled Tribes</td><td>XVI</td><td>in force and amended</td><td>23-constitutional-bodies  s22-2</td></tr>
+<tr><td><b>338B</b></td><td>National Commission for Backward Classes</td><td>XVI</td><td>in force and amended</td><td>23-constitutional-bodies  s22-2</td></tr>
+<tr><td><b>339</b></td><td>Control of the Union over the administration of Scheduled Areas and the welfare of Scheduled Tribes</td><td>XVI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>340</b></td><td>Appointment of a Commission to investigate the conditions of backward classes</td><td>XVI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>341</b></td><td>Scheduled Castes</td><td>XVI</td><td>in force and amended</td><td>16-supreme-court  s15-11</td></tr>
+<tr><td><b>342</b></td><td>Scheduled Tribes</td><td>XVI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>342A</b></td><td>Socially and educationally backward classes</td><td>XVI</td><td>in force and amended</td><td>24-non-constitutional-bodies  s23-4</td></tr>
+<tr><td><b>343</b></td><td>Official language of the Union</td><td>XVII</td><td>in force</td><td>05-preamble  s4-7</td></tr>
+<tr><td><b>344</b></td><td>Commission and Committee of Parliament on official language</td><td>XVII</td><td>in force</td><td>27-administration-governance  s26-21</td></tr>
+<tr><td><b>345</b></td><td>Official language or languages of a State</td><td>XVII</td><td>in force</td><td>05-preamble  s4-9</td></tr>
+<tr><td><b>346</b></td><td>Official language for communication between one State and another or between a State and the Union</td><td>XVII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>347</b></td><td>Special provision relating to language spoken by a section of the population of a State</td><td>XVII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>348</b></td><td>Language to be used in the Supreme Court and in the High Courts and for Acts, Bills, etc</td><td>XVII</td><td>in force and amended</td><td>27-administration-governance  s26-20</td></tr>
+<tr><td><b>349</b></td><td>Special procedure for enactment of certain laws relating to language</td><td>XVII</td><td>in force</td><td>27-administration-governance  s26-20</td></tr>
+<tr><td><b>350</b></td><td>Language to be used in representations for redress of grievances</td><td>XVII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>350A</b></td><td>Facilities for instruction in mother-tongue at primary stage</td><td>XVII</td><td>in force and amended</td><td>03b-the-charges  s3b-5</td></tr>
+<tr><td><b>350B</b></td><td>Special Officer for linguistic minorities</td><td>XVII</td><td>in force</td><td>27-administration-governance  s26-20</td></tr>
+<tr><td><b>351</b></td><td>Directive for development of the Hindi language</td><td>XVII</td><td>in force</td><td>27-administration-governance  s26-20</td></tr>
+<tr><td><b>352</b></td><td>Proclamation of Emergency</td><td>XVIII</td><td>in force and amended</td><td>01a-trading-company  p1-s2</td></tr>
+<tr><td><b>353</b></td><td>Effect of Proclamation of Emergency</td><td>XVIII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>354</b></td><td>Application of provisions relating to distribution of revenues while a Proclamation of Emergency is in operation</td><td>XVIII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>355</b></td><td>Duty of the Union to protect States against external aggression and internal disturbance</td><td>XVIII</td><td>in force</td><td>18-emergency  s17-6</td></tr>
+<tr><td><b>356</b></td><td>Provisions in case of failure of constitutional machinery in States</td><td>XVIII</td><td>in force and amended</td><td>18-emergency  s17-6</td></tr>
+<tr><td><b>357</b></td><td>Exercise of legislative powers under Proclamation issued under article 356</td><td>XVIII</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>358</b></td><td>Suspension of provisions of article 19 during emergencies</td><td>XVIII</td><td>in force and amended</td><td>18-emergency  s17-5</td></tr>
+<tr><td><b>359</b></td><td>Suspension of the enforcement of the rights conferred by Part III during emergencies</td><td>XVIII</td><td>in force and amended</td><td>08a-architecture-of-rights  s7a-4</td></tr>
+<tr><td><b>359A</b></td><td>Application of this Part to the State of Punjab</td><td>XVIII</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>360</b></td><td>Provisions as to financial emergency</td><td>XVIII</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s25</td></tr>
+<tr><td><b>361</b></td><td>Protection of President and Governors and Rajpramukhs</td><td>XIX</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s20</td></tr>
+<tr><td><b>361A</b></td><td>Protection of publication of proceedings of Parliament and State Legislatures</td><td>XIX</td><td>in force and amended</td><td>08b-equality-and-freedom  s7b-1</td></tr>
+<tr><td><b>361B</b></td><td>Disqualification for appointment on remunerative political post</td><td>XIX</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>362</b></td><td>Rights and privileges of Rulers of Indian States</td><td>XIX</td><td>omitted</td><td>12-union-executive  s11-20</td></tr>
+<tr><td><b>363</b></td><td>Bar to interference by courts in disputes arising out of certain treaties, agreements, etc</td><td>XIX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>363A</b></td><td>Recognition granted to Rulers of Indian States to cease and privy purses to be abolished</td><td>XIX</td><td>in force and amended</td><td>12-union-executive  s11-20</td></tr>
+<tr><td><b>364</b></td><td>Special provisions as to major ports and aerodromes</td><td>XIX</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>365</b></td><td>Effect of failure to comply with, or to give effect to, directions given by the Union</td><td>XIX</td><td>in force</td><td>18-emergency  s17-6</td></tr>
+<tr><td><b>366</b></td><td>Definitions</td><td>XIX</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>367</b></td><td>Interpretation</td><td>XIX</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>368</b></td><td>Power of Parliament to amend the Constitution and procedure therefor</td><td>XX</td><td>in force and amended</td><td>08a-architecture-of-rights  s7a-3</td></tr>
+<tr><td><b>369</b></td><td>Temporary power to Parliament to make laws with respect to certain matters in the State List as if they were matters in the Concurrent List</td><td>XXI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>370</b></td><td>Temporary provisions with respect to the State of Jammu and Kashmir</td><td>XXI</td><td>in force and amended</td><td>07-union-and-territories  s6-5</td></tr>
+<tr><td><b>371</b></td><td>Special provision with respect to the States of Maharashtra and Gujarat</td><td>XXI</td><td>in force and amended</td><td>02-making-of-constitution  s2-16</td></tr>
+<tr><td><b>371A</b></td><td>Special provision with respect to the State of Nagaland</td><td>XXI</td><td>in force and amended</td><td>22-uts-scheduled-tribal-areas  s21-9</td></tr>
+<tr><td><b>371B</b></td><td>Special provision with respect to the State of Assam</td><td>XXI</td><td>in force and amended</td><td>22-uts-scheduled-tribal-areas  s21-9</td></tr>
+<tr><td><b>371C</b></td><td>Special provision with respect to the State of Manipur</td><td>XXI</td><td>in force and amended</td><td>22-uts-scheduled-tribal-areas  s21-9</td></tr>
+<tr><td><b>371D</b></td><td>Special provisions with respect to the State of Andhra Pradesh or the State of Telangana</td><td>XXI</td><td>in force and amended</td><td>16-supreme-court  s15-13</td></tr>
+<tr><td><b>371E</b></td><td>Establishment of Central University in Andhra Pradesh</td><td>XXI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>371F</b></td><td>Special provisions with respect to the State of Sikkim</td><td>XXI</td><td>in force and amended</td><td>07-union-and-territories  s6-4</td></tr>
+<tr><td><b>371G</b></td><td>Special provision with respect to the State of Mizoram</td><td>XXI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>371H</b></td><td>Special provision with respect to the State of Arunachal Pradesh</td><td>XXI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>371-I</b></td><td>Special provision with respect to the State of Goa</td><td>XXI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>371J</b></td><td>Special provisions with respect to the State of Karnataka</td><td>XXI</td><td>in force and amended</td><td>22-uts-scheduled-tribal-areas  s21-9</td></tr>
+<tr><td><b>372</b></td><td>Continuance in force of existing laws and their adaptation</td><td>XXI</td><td>in force and amended</td><td>01c-crown-and-transfer  p3-s20</td></tr>
+<tr><td><b>372A</b></td><td>Power of the President to adapt laws</td><td>XXI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>373</b></td><td>Power of President to make order in respect of persons under preventive detention in certain cases</td><td>XXI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>374</b></td><td>Provisions as to Judges of the Federal Court and proceedings pending in the Federal Court or before His Majesty in Council</td><td>XXI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>375</b></td><td>Courts, authorities and officers to continue to function subject to the provisions of the Constitution</td><td>XXI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>376</b></td><td>Provisions as to Judges of High Courts</td><td>XXI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>377</b></td><td>Provisions as to Comptroller and Auditor-General of India</td><td>XXI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>378</b></td><td>Provisions as to Public Service Commissions</td><td>XXI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>378A</b></td><td>Special provision as to duration of Andhra Pradesh Legislative Assembly</td><td>XXI</td><td>in force and amended</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>379</b></td><td>Provisions as to provisional Parliament and the Speaker and Deputy Speaker thereof</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>380</b></td><td>Provision as to President</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>381</b></td><td>Council of Ministers of the President</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>382</b></td><td>Provisions as to provisional Legislatures for States in Part A of the First Schedule</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>383</b></td><td>Provision as to Governors of Provinces</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>384</b></td><td>Council of Ministers of the Governors</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>385</b></td><td>Provision as to provisional Legislatures in States in Part B of the</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>386</b></td><td>Council of Ministers for States in Part B of the First Schedule</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>387</b></td><td>Special provision as to determination of population for the purposes of certain elections</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>388</b></td><td>Provisions as to the filling of casual vacancies in the provisional Parliament and provisional Legislatures of the States</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>389</b></td><td>Provision as to Bills pending in the Dominion Legislatures and in the Legislatures of Provinces and Indian States</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>390</b></td><td>Money received or raised or expenditure incurred between the commencement of the Constitution and the 31st day of March, 1950</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>391</b></td><td>Power of the President to amend the First and Fourth Schedules in certain contingencies</td><td>XXI</td><td>omitted</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>392</b></td><td>Power of the President to remove difficulties</td><td>XXI</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>393</b></td><td>Short title</td><td>XXII</td><td>in force</td><td><i>no chapter reads it</i></td></tr>
+<tr><td><b>394</b></td><td>Commencement</td><td>XXII</td><td>in force</td><td>03c-the-legacy  s3c-4</td></tr>
+<tr><td><b>394A</b></td><td>Authoritative text in the Hindi language</td><td>XXII</td><td>in force and amended</td><td>05-preamble  s4-7</td></tr>
+<tr><td><b>395</b></td><td>Repeals</td><td>XXII</td><td>in force</td><td>01c-crown-and-transfer  p3-s13</td></tr>
+</tbody></table></div></div></div></div>
+<nav class="booknav"><a href="30a-office-cards.html">← Card B.1</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="30c-amendments-register.html">Card B.3 →</a></nav>
+</body>
+</html>

@@ -1,0 +1,590 @@
+{
+ "09-dpsp": {
+  "chain": {
+   "Demand": "A programme for a poor country that a court could not be asked to enforce in 1950: the social and economic promises the Preamble made and the rights chapter could not deliver.",
+   "Actor": "The Assembly's fundamental rights committee, which produced the directives, and the members who argued that a right to work and to education should be enforceable.",
+   "Forum": "The Constituent Assembly, and after 1950 the courts, through the reading of Article 37 and the balance with Part III.",
+   "Instrument": "Articles 36 to 51, especially Article 37 on enforceability, Article 39(b) and (c), Article 44 on a uniform civil code, Article 45, and Article 51A on fundamental duties inserted by the Forty Second Amendment.",
+   "Outcome": "A set of directives that are fundamental in the governance of the country but not enforceable in any court, used to interpret the rights and to uphold legislation that implements them.",
+   "Gap": "The text says the directives cannot be enforced and gives no remedy for their breach, so their force depends on the political process and on judicial interpretation. That gap is why the balance between Part III and Part IV has been litigated from the first reservation case onwards, and why the right to education had to be moved into Part III as Article 21A in 2002."
+  },
+  "questions": [
+   [
+    "F",
+    "Which article states that the directives are not enforceable in any court?",
+    "Article 37, which also says they are nevertheless fundamental in the governance of the country (section on Article 37)."
+   ],
+   [
+    "F",
+    "Which amendment inserted the fundamental duties, and in which year?",
+    "The Forty Second Amendment, 1976, inserting Article 51A (section on fundamental duties)."
+   ],
+   [
+    "F",
+    "Which article now guarantees free and compulsory education to children, and which amendment made it?",
+    "Article 21A, inserted by the Eighty Sixth Amendment in 2002 (section on the amendments)."
+   ],
+   [
+    "A",
+    "Why did the Assembly put the social programme in a separate Part rather than in the rights?",
+    "Because a court cannot order a state to spend money it does not have, and a right that cannot be enforced would discredit the whole bill of rights. The separation is a judgement about what a court can do, not a judgement about what matters."
+   ],
+   [
+    "A",
+    "How do courts use a set of provisions that are not enforceable?",
+    "Three ways: to interpret the fundamental rights, so that a restriction is read in the light of the directive it serves; to uphold a law that implements a directive against a challenge under Part III; and to read a directive into Article 21 as a component of the right to life."
+   ],
+   [
+    "A",
+    "What did Minerva Mills do to the primacy of the directives over the rights?",
+    "The Forty Second Amendment had given every directive primacy over Articles 14 and 19. Minerva Mills in 1980 struck that down and restored the narrower protection, so that only a law implementing Article 39(b) and (c) enjoys the limited immunity of Article 31C."
+   ]
+  ]
+ },
+ "10-amendment-basic-structure": {
+  "chain": {
+   "Demand": "A constitution that had to be amendable to carry a social programme, against a claim that some parts of it must never be amendable at all.",
+   "Actor": "Parliament and the government on one side, the petitioners in the amendment cases on the other, and the Supreme Court as the institution that had to choose.",
+   "Forum": "Parliament under Article 368, and the Court in the cases from Shankari Prasad in 1951 through Golaknath, Kesavananda, Indira Nehru Gandhi, Minerva Mills, Waman Rao, I.R. Coelho and the NJAC judgment.",
+   "Instrument": "Article 368 with its two procedures and its proviso requiring ratification, and the amending Acts that tested it: the First, the Seventeenth, the Twenty Fourth, the Twenty Fifth, the Forty Second and the Forty Fourth.",
+   "Outcome": "An amending power that is wide but not unlimited: three routes, the last of which requires half the states, and a doctrine that the basic structure of the Constitution cannot be destroyed by amendment.",
+   "Gap": "The doctrine names a limit and refuses to list what it protects. No bench has held how many features are basic or which they are, and I.R. Coelho held that laws added to the Ninth Schedule after 24 April 1973 are open to challenge without saying what test they face. The most important limit on the amending power is therefore stated in a form that cannot be applied mechanically, which is the gap the examination section is built on."
+  },
+  "questions": [
+   [
+    "F",
+    "What majority does Article 368(2) require?",
+    "A majority of the total membership of each House and a majority of not less than two thirds of the members present and voting (section on the three routes)."
+   ],
+   [
+    "F",
+    "Which judgment held that the basic structure cannot be destroyed by amendment?",
+    "Kesavananda Bharati v State of Kerala in 1973 (section on the contest from 1951 to 1980)."
+   ],
+   [
+    "F",
+    "What did I.R. Coelho hold about the Ninth Schedule?",
+    "That a law added to the Ninth Schedule after 24 April 1973 is open to challenge for violation of the basic structure (section on the judgment)."
+   ],
+   [
+    "A",
+    "Why was the Twenty Fourth Amendment needed?",
+    "Because Golaknath in 1967 had held that a constitutional amendment is a law within Article 13, which made every amendment subject to the rights. The Twenty Fourth Amendment removed amendments from the reach of Article 13 and gave Article 368 its present form."
+   ],
+   [
+    "A",
+    "What is the difference between the three routes to an amendment?",
+    "Some provisions change by ordinary law outside Article 368. Most change by the special majority of Article 368(2). A listed set, including the election of the President and the distribution of legislative powers, also requires ratification by half the states."
+   ],
+   [
+    "A",
+    "Why does the doctrine not publish the list of basic features?",
+    "Because a list becomes a code, and a code invites an amendment drafted to fit it. The Court keeps the category open so that the question is asked afresh in each case, at the cost of a rule that cannot be applied without argument."
+   ]
+  ]
+ },
+ "11-system-of-government": {
+  "chain": {
+   "Demand": "A choice of executive for a republic that had just replaced a Crown: a president elected by the people, or a prime minister responsible to the House.",
+   "Actor": "The Assembly's Union Constitution Committee under Nehru, and the members who argued for the American presidential model on the floor.",
+   "Forum": "The Constituent Assembly, and after 1950 the courts and the conventions that filled the parts the text left open.",
+   "Instrument": "Articles 74, 75 and 78, with Article 75(3) making the council of ministers collectively responsible to the House of the People, and the Forty Second and Forty Fourth Amendments remaking Article 74.",
+   "Outcome": "A parliamentary executive: a president as head of state acting on advice, a council of ministers responsible to the House of the People, and a prime minister as head of government.",
+   "Gap": "The text does not say what a president may do when advice is repugnant, and it says nothing about a reserve power. The Forty Second Amendment made advice binding, the Forty Fourth allowed one return, and the rest is convention. A constitution that governs by convention leaves its most contested questions to the practice of the office."
+  },
+  "questions": [
+   [
+    "F",
+    "Which article makes the council of ministers responsible to the House of the People?",
+    "Article 75(3), collective responsibility to the Lok Sabha (section on the clauses)."
+   ],
+   [
+    "F",
+    "Which amendments shaped Article 74, and how?",
+    "The Forty Second Amendment made the president bound by advice; the Forty Fourth allowed the president to return advice once for reconsideration (section on the clauses)."
+   ],
+   [
+    "F",
+    "What does Article 78 require the prime minister to do?",
+    "To communicate to the president all decisions of the council of ministers and to furnish such information as the president may call for (section on the clauses)."
+   ],
+   [
+    "A",
+    "Why was the American model rejected?",
+    "Because a president elected for a fixed term with a separate mandate cannot be removed by the legislature, and the Assembly had just seen what an executive unaccountable to a legislature does in a country with a recent history of it. Responsibility to the House was the whole point of the choice."
+   ],
+   [
+    "A",
+    "What does collective responsibility mean in practice?",
+    "That a ministry holds office while it commands the confidence of the House of the People, and that a minister who cannot defend a decision of the government in public must resign. It is a rule of the House, and Article 75(3) is its only textual anchor."
+   ],
+   [
+    "A",
+    "Where does the Constitution place the president's discretion?",
+    "Nowhere explicitly. Article 74 as amended makes advice binding subject to one return, and the discretion that earlier drafts contemplated survives only in the situations a convention has recognised, which is why the office is described as constitutional and not political."
+   ]
+  ]
+ },
+ "12-union-executive": {
+  "chain": {
+   "Demand": "A head of state who would be constitutional and not political, in a republic that had just abolished the Crown without abolishing the office that the Crown had held.",
+   "Actor": "The Assembly's Union Constitution Committee, the electors of the electoral college after 1950, and the courts in the election and removal cases.",
+   "Forum": "The Constituent Assembly, and since 1950 the electoral college and the Supreme Court.",
+   "Instrument": "Articles 52 to 78: Article 54 and 55 for the election by single transferable vote, Article 61 for impeachment, Article 111 for assent, Article 123 for ordinances and Article 72 for mercy.",
+   "Outcome": "A president elected indirectly by an electoral college, removable only for violation of the Constitution, acting on advice, with a suspensive veto, an ordinance power and the mercy power.",
+   "Gap": "The text does not define the president's discretion, and it does not say what an ordinance may not do. Both silences have been filled outside the text: the ordinance power by the requirement to convene Parliament within six weeks and by the judgments that confine it to urgent matters, the discretion by convention and by the reference on assent in 2025."
+  },
+  "questions": [
+   [
+    "F",
+    "How is the president elected, and by what method?",
+    "By an electoral college of the elected members of both Houses of Parliament and the elected members of the state legislative assemblies, by single transferable vote and secret ballot (section on the college)."
+   ],
+   [
+    "F",
+    "On what ground may a president be impeached, and by what majority?",
+    "For violation of the Constitution, by a resolution of one House passed by a majority of not less than two thirds of the total membership, followed by investigation and a resolution of the other House by the same majority (Article 61)."
+   ],
+   [
+    "F",
+    "How long may an ordinance continue?",
+    "It must be laid before Parliament and ceases to operate six weeks after Parliament reassembles, or earlier if a resolution disapproves it (section on the ordinance)."
+   ],
+   [
+    "A",
+    "Why was the president made indirectly elected?",
+    "Because a president with a direct mandate would hold a democratic claim equal to the prime minister's and could use it in a conflict with the ministry. The indirect college gives the office its authority without giving it a rival mandate."
+   ],
+   [
+    "A",
+    "What is the difference between the vetoes the president holds?",
+    "A bill may be assented to, withheld, or returned once with a message if it is not a money bill. The return is a suspensive veto because Parliament may pass the bill again and the president must then assent. A money bill may not be returned, and there is no constitutional time limit for a decision."
+   ],
+   [
+    "A",
+    "Why does the ordinance power raise a question about the separation of powers?",
+    "Because it lets the executive legislate when Parliament is not in session. The Constitution answers with a clock of six weeks and with the courts' requirement that the power be used only for urgent reasons, but the answers are limits on the power and not a substitute for it."
+   ]
+  ]
+ },
+ "13-union-legislature": {
+  "chain": {
+   "Demand": "A legislature that would represent a newly enfranchised electorate and hold the executive to account, in place of a council that could only advise.",
+   "Actor": "The Assembly, and after 1950 the Houses themselves through their rules, their committees and their presiding officers.",
+   "Forum": "Parliament: the two Houses, their committees and the procedures of the House.",
+   "Instrument": "Articles 79 to 122: composition in 80 and 81, duration in 83, sessions in 85, the money bill procedure in 109 and 110, the committees under the rules, and privileges in 105.",
+   "Outcome": "A bicameral Parliament with an indirectly elected Council of States, a directly elected House of the People, a Speaker whose certificate on a money bill is final, and a committee system that does the scrutiny the floor cannot.",
+   "Gap": "The Council of States has no power over the executive and only a delaying power over money, so the second chamber is advisory where it matters. The committees that hold the executive to account are creatures of the rules and not of the Constitution, which means the strongest instrument of scrutiny exists at the pleasure of the House."
+  },
+  "questions": [
+   [
+    "F",
+    "What is the maximum strength of the House of the People?",
+    "550, made up of not more than 530 from the states and 20 from the union territories, after the One Hundred and Fourth Amendment ended the nomination of Anglo-Indian members (section on composition)."
+   ],
+   [
+    "F",
+    "Which article makes the Speaker's decision on a money bill final?",
+    "Article 110(3), which says the decision of the Speaker is final (section on the budget)."
+   ],
+   [
+    "F",
+    "What is the maximum permitted gap between two sessions?",
+    "Six months, under Article 85, so that the House meets at least twice in a year (section on sessions)."
+   ],
+   [
+    "A",
+    "Why is the Council of States weaker than the House of the People?",
+    "Because it has no confidence power and only fourteen days over a money bill, and a chamber that cannot remove a government and cannot stop its money is a revising chamber. Its equality in ordinary legislation does not alter that."
+   ],
+   [
+    "A",
+    "What are the four majorities this chapter distinguishes?",
+    "Simple, absolute, effective, and the special majority with ratification. Each belongs to a different provision, and an answer that names only the special majority of Article 368 has answered one of four."
+   ],
+   [
+    "A",
+    "Why does the committee system matter if the Constitution does not create it?",
+    "Because scrutiny of a bill, a budget or a ministry happens there rather than on the floor. The Constitution gives each House the power to make rules, and the committees are made under those rules, which is why their strength varies with the House and not with the text."
+   ]
+  ]
+ },
+ "14-state-executive": {
+  "chain": {
+   "Demand": "A governor who would be a constitutional head in the state as the president is in the Union, in a federation whose states had once been governed by a Crown appointee with reserve powers.",
+   "Actor": "The Assembly, and after 1950 the state ministries, the governors themselves and the courts.",
+   "Forum": "The Constituent Assembly, then the courts in the cases on discretion, reservation of bills and delay.",
+   "Instrument": "Articles 153 to 167: Article 163 on discretion, Article 200 on assent and reservation, Article 201 on the president's decision, Article 161 on pardon and Article 213 on ordinances.",
+   "Outcome": "A governor appointed by the president, acting on the advice of the state ministry except where the Constitution requires the exercise of discretion, with a power to reserve a bill for the president's consideration.",
+   "Gap": "Article 163 provides for a council of ministers to aid and advise except in so far as the governor is required to act in his discretion, and it never lists the functions in which he is so required, while Article 200 lists four courses and no clock. The gap is filled by judgments and, since 20 November 2025, by the opinion on the Presidential Reference, which holds that a court may review delay but may not decide in the Governor's place."
+  },
+  "questions": [
+   [
+    "F",
+    "Which article requires the governor to act on the advice of the council of ministers, and what is its exception?",
+    "Article 163, whose exception is any function the governor is required to exercise in his discretion (section on discretion)."
+   ],
+   [
+    "F",
+    "What are the courses open to a governor under Article 200?",
+    "To assent, to withhold assent, to return a non money bill with a message, or to reserve the bill for the consideration of the president. Assent cannot be withheld after a re-passage, and reservation is obligatory where the powers of the High Court are affected (section 13.9)."
+   ],
+   [
+    "F",
+    "What is the difference between Article 200 and Article 201?",
+    "Article 200 governs the governor's own decision on a state bill; Article 201 governs the president's decision when a bill has been reserved, and the president may assent or withhold or direct the governor to return it (section on Article 200)."
+   ],
+   [
+    "A",
+    "Why is the governor's discretion so contested?",
+    "Because it is the only power in the Constitution defined by reference to itself: Article 163 says discretion exists where a function requires it and does not say which functions do. Every dispute about reservation is therefore a dispute about the meaning of the office."
+   ],
+   [
+    "A",
+    "Why is the governor described as the Union's agent in the state?",
+    "Because the appointment is by the president, the term is at the president's pleasure, and the report of the governor is the material on which Article 356 may rest. The text makes him a constitutional head of the state and the practice makes him a channel of the Union."
+   ],
+   [
+    "A",
+    "What did the reference of May 2025 decide?",
+    "That a Governor has three options under Article 200 and no fourth option of indefinite inaction, that the courts cannot impose timelines on the Governor or the President, and that a deemed assent cannot be read into Article 200 or Article 201. The reference was answered on 20 November 2025 as Special Reference No. 1 of 2025 (section 13.9)."
+   ]
+  ]
+ },
+ "15-state-legislature": {
+  "chain": {
+   "Demand": "A legislature for each state, with a choice between one House and two, in a country where the states had different sizes and different histories.",
+   "Actor": "The Assembly, the state assemblies through Article 169, and the legislatures themselves through their rules.",
+   "Forum": "The state legislature, and Parliament when a Council is to be created or abolished on a resolution of the Assembly.",
+   "Instrument": "Articles 168 to 212, including Article 169 for the Council, 170 for the Assembly, 172 for duration, 197 for the Council's power over money bills, and 200 for assent.",
+   "Outcome": "A directly elected Assembly of between 60 and 500 members, and an optional Council whose power over money bills is limited to fourteen days.",
+   "Gap": "The Council cannot remove a ministry and can delay a money bill by fourteen days and no more, so where it exists it is a revising chamber with no power of decision. Article 169 makes a second chamber optional in a way no other federal upper house is, and the gap between the theory of bicameralism and the practice of the Council is the examinable point."
+  },
+  "questions": [
+   [
+    "F",
+    "What is the range of strength of a state legislative Assembly?",
+    "A maximum of 500 and a minimum of 60, with lower floors for the small states: 30 for Arunachal Pradesh, Sikkim and Goa, 40 for Mizoram and 46 for Nagaland (section 14.1)."
+   ],
+   [
+    "F",
+    "By what procedure is a Legislative Council created or abolished?",
+    "A resolution of the Assembly passed by a special majority, followed by a law of Parliament under Article 169 (section on one House or two)."
+   ],
+   [
+    "F",
+    "How long may a Council delay a money bill?",
+    "Fourteen days, after which the bill is deemed passed by both Houses (section on money bills)."
+   ],
+   [
+    "A",
+    "Why is the Council described as a revising chamber rather than a second chamber?",
+    "Because it can revise and cannot decide: it has no confidence power, no power over supply beyond delay, and no role in the formation of a ministry. A chamber that cannot end a government is not a check on it."
+   ],
+   [
+    "A",
+    "Why did the Constitution make the second chamber optional?",
+    "Because the states differ in size and history, and a uniform bicameralism would have imposed a cost on small states without a benefit. Article 169 leaves the choice to the state, subject to Parliament, which is a federal answer to a federal question."
+   ],
+   [
+    "A",
+    "What is the four month machine of this chapter?",
+    "The passage of an ordinary bill through a hostile Council: the Council may hold it for three months, the Assembly passes it again, the Council has one month more, and after that the bill is deemed passed by both Houses (section 14.6)."
+   ]
+  ]
+ },
+ "16-supreme-court": {
+  "chain": {
+   "Demand": "A final court for a federation, able to decide disputes between the Union and the states and to enforce the rights against both.",
+   "Actor": "The Assembly, which inherited the Federal Court's jurisdiction, and after 1950 the Court itself through its own doctrines.",
+   "Forum": "The Supreme Court, and in appointments the Court and the executive together through the collegium and the litigation over it.",
+   "Instrument": "Articles 124 to 147: appointment and removal in 124, original jurisdiction in 131, appeals in 132 to 136, review in 137, precedent in 141, complete justice in 142, advisory jurisdiction in 143, with 32 and 226 supplying the writs.",
+   "Outcome": "A court with original, appellate, advisory and writ jurisdiction, a power of judicial review over legislation and administration, and a precedent that binds every court in India.",
+   "Gap": "The Constitution does not say how judges are to be chosen beyond consultation, and it does not define the limits of complete justice under Article 142. The first silence produced the collegium and the judgment that struck down the commission intended to replace it; the second produces the argument about judicial legislation. Both are silences, and both are now governed by case law rather than by text."
+  },
+  "questions": [
+   [
+    "F",
+    "What is the sanctioned strength of the Supreme Court, and by what authority was it raised?",
+    "Thirty eight, the Chief Justice and thirty seven other judges. The strength rose from 31 to 34 in 2019 and from 34 to 38 by Act 14 of 2026 (section on thirty eight judges)."
+   ],
+   [
+    "F",
+    "Which article gives the Supreme Court original jurisdiction in a dispute between the Union and a state?",
+    "Article 131 (section on jurisdiction)."
+   ],
+   [
+    "F",
+    "What does Article 141 provide?",
+    "That the law declared by the Supreme Court is binding on all courts within the territory of India (section on jurisdiction)."
+   ],
+   [
+    "A",
+    "Why does the appointment process matter more than the qualifications in the text?",
+    "Because Article 124 sets a floor of experience and says only that the president shall consult such judges as he thinks necessary. Everything that decides who sits therefore lives in the practice of consultation rather than in the text."
+   ],
+   [
+    "A",
+    "What is the difference between Article 32 and the appellate jurisdiction?",
+    "Article 32 is a right to move the Court for enforcement of Part III and needs no other basis; the appeals under 132 to 136 require a judgment of a court below and a question of law or a certificate. One is a right of the citizen, the other is a jurisdiction of the Court."
+   ],
+   [
+    "A",
+    "Why is Article 142 the most argued provision in this chapter?",
+    "Because complete justice is undefined. It allows the Court to pass any order necessary to do justice in a cause before it, which is the source of much that is praised in public interest litigation and much that is criticised as legislation from the bench."
+   ]
+  ]
+ },
+ "17-high-courts": {
+  "chain": {
+   "Demand": "A court in each state that could issue writs and supervise the courts below, close enough for a citizen to reach.",
+   "Actor": "The Assembly, and after 1950 the states, the chief justices and Parliament, each of which asks for or sanctions a new court or a new bench.",
+   "Forum": "The High Courts, the Supreme Court in the transfer and appointment cases, and the legislatures for the courts below.",
+   "Instrument": "Articles 214 to 237: a High Court for each state in 214, a court of record in 215, appointment in 217, transfer in 222, writs in 226, superintendence in 227, and the subordinate courts in 233 to 237.",
+   "Outcome": "A High Court for each state with a writ jurisdiction wider than Article 32, superintendence over all courts in its territory, and the power to review administrative action.",
+   "Gap": "The Constitution fixes no number of judges and no number of courts, so the size of the judiciary and the reach of its benches are matters of executive decision. The distance between a right of access in Article 226 and a court within reach is the administrative failure that the chapter's cases and its queue of pending matters document."
+  },
+  "questions": [
+   [
+    "F",
+    "Which article requires a High Court for each state?",
+    "Article 214 (section on the court below)."
+   ],
+   [
+    "F",
+    "How does Article 226 differ from Article 32?",
+    "Article 226 lets a High Court issue writs for the enforcement of fundamental rights and for any other purpose, which makes it wider than Article 32 and not itself a fundamental right (section on jurisdiction)."
+   ],
+   [
+    "F",
+    "What does Article 227 confer?",
+    "Superintendence over all courts and tribunals throughout the territories in relation to which the High Court exercises jurisdiction (section on jurisdiction)."
+   ],
+   [
+    "A",
+    "Why is the High Court described as the court that moved?",
+    "Because the Constitution left the number and location of benches to the executive and the judiciary, and benches were created in response to political and regional demand. The court that the text creates for a state is therefore a court that may sit somewhere other than the capital."
+   ],
+   [
+    "A",
+    "What is the significance of the five statutory courts in this chapter?",
+    "They are courts created by statute rather than by the Constitution, which is how the state supplies the tribunals and subordinate forums that the Constitution does not name. Their existence is a measure of how much of the judicial system sits outside the constitutional text."
+   ],
+   [
+    "A",
+    "Why is the transfer power in Article 222 controversial?",
+    "Because it allows a judge to be moved between High Courts without consent, which the Court has read as a power to be exercised in the public interest and not as a disciplinary device. The text gives no reason and no procedure, so the meaning of the power has been settled by the cases."
+   ]
+  ]
+ },
+ "18-emergency": {
+  "chain": {
+   "Demand": "A constitution that had to survive a war, an external aggression or a breakdown of constitutional machinery in a state without becoming a dictatorship.",
+   "Actor": "The Assembly, which borrowed from the Act of 1935 and from the Weimar constitution, and after 1950 the governments that invoked the provisions and the courts that reviewed them.",
+   "Forum": "The President for the proclamation, Parliament for its approval, and the Supreme Court in the cases from Bommai onwards.",
+   "Instrument": "Articles 352, 356 and 360, with the changes made by the Thirty Eighth and Forty Second Amendments and the safeguards restored by the Forty Fourth.",
+   "Outcome": "Three proclamations, each with a parliamentary clock, a set of powers that alters the federal distribution while it runs, and a judicial power to examine the material on which it rests.",
+   "Gap": "The text never defines what a failure of constitutional machinery is, and the Forty Fourth Amendment improved the clock rather than the definition. The gap was closed by the judgment that the proclamation is justiciable on the material, which is a judicial answer to a silence in the drafting and the reason the chapter is built on that case."
+  },
+  "questions": [
+   [
+    "F",
+    "Which article provides for a proclamation of national emergency, and on what grounds?",
+    "Article 352, on the ground of war, external aggression or armed rebellion (section on Article 352)."
+   ],
+   [
+    "F",
+    "What majority does Parliament need to approve a proclamation under Article 352?",
+    "A resolution of each House passed by a special majority, that is a majority of the total membership and two thirds of those present and voting (section on the clock)."
+   ],
+   [
+    "F",
+    "How long may President's rule continue without approval, and for how long in total?",
+    "Two months without parliamentary approval, and three years in total with approvals at intervals, subject to the conditions in Article 356 (section on Article 356)."
+   ],
+   [
+    "A",
+    "Why did the Forty Fourth Amendment change the emergency provisions?",
+    "Because the experience of 1975 showed that a proclamation could be used against the constitution it was meant to protect. The amendment restored the requirement of written advice, introduced armed rebellion in place of internal disturbance, and made the proclamation justiciable."
+   ],
+   [
+    "A",
+    "What did Bommai add to the text?",
+    "The holding that a proclamation under Article 356 is subject to judicial review on the material that supported it, and that the court may restore a ministry that was dismissed. The definition of failure of constitutional machinery is still absent from the text."
+   ],
+   [
+    "A",
+    "Why is a financial emergency different in kind from the other two?",
+    "Because it does not suspend rights or the federal distribution but redirects money: it allows the Union to direct states on financial matters and to reduce salaries, and it has never been used. Its machinery is the strongest and its threshold is the least defined."
+   ]
+  ]
+ },
+ "19-centre-state-relations": {
+  "chain": {
+   "Demand": "A strong centre for a country that had just been partitioned, set against the states' demand for autonomy and for money.",
+   "Actor": "The Assembly, the states after 1950 through the commissions of inquiry, and the courts in the repugnancy and federalism cases.",
+   "Forum": "The Assembly, then the Finance Commission for money, the GST Council for indirect tax, and the courts for the boundaries of the lists.",
+   "Instrument": "Articles 245 to 263, the three lists of the Seventh Schedule, Article 246 with 246A for the goods and services tax, 249, 250, 252 and 254 for the doors and the repugnancy rule, 256 to 263 for administration, and 280 for the Finance Commission.",
+   "Outcome": "A federal division with a union bias: a concurrent list, a residuary power with the Union, five doors through which Parliament may legislate on a state subject, and a Governor who reports to the president.",
+   "Gap": "The Union's legislative reach is wide and the states' fiscal reach is narrow, and the Constitution provides no forum in which the two bargain as equals. The gap is fiscal, and it is measured by the transfers the Finance Commission recommends and by the weighted vote in the GST Council, where the Union holds one third and the states two thirds."
+  },
+  "questions": [
+   [
+    "F",
+    "Which article gives Parliament power to legislate on a state subject, and on what condition?",
+    "Article 249, on a resolution of the Council of States supported by two thirds of the members present and voting that it is necessary in the national interest (section on the five doors)."
+   ],
+   [
+    "F",
+    "What is the rule of repugnancy, and which article states it?",
+    "Article 254: where a state law is repugnant to a Union law on a concurrent subject, the Union law prevails, unless the state law has received the president's assent and is later in time (section on supremacy and repugnancy)."
+   ],
+   [
+    "F",
+    "What does Article 280 require, and how often?",
+    "A Finance Commission every five years, to recommend the distribution of taxes and grants in aid (section on the Finance Commission)."
+   ],
+   [
+    "A",
+    "Why does the residuary power sit with the Union?",
+    "Because the Assembly inherited the arrangement of the Act of 1935 and because a new federation needed a default rule that would not leave a subject unlegislated. The consequence is that every new subject, from data to cyberspace, begins as a Union subject unless the lists are read to reach it."
+   ],
+   [
+    "A",
+    "Why is the concurrent list the place where federal conflict is fought?",
+    "Because both levels may legislate there, so every question becomes a question of repugnancy and of which law prevails. The list is the constitutional device that converts a policy disagreement into a legal one."
+   ],
+   [
+    "A",
+    "What does the GST Council show about Indian federalism?",
+    "That a body created by amendment can bargain where the Constitution provides no forum, and that the bargaining is weighted rather than equal: the Union's vote carries one third and the states together two thirds, with decisions by a three fourths majority of those present and voting."
+   ]
+  ]
+ },
+ "20-inter-state-relations": {
+  "chain": {
+   "Demand": "Disputes between states over water and boundaries, and the need for a forum that is neither a court nor a ministry.",
+   "Actor": "The states, the Union, and the tribunals and councils created under Part XI.",
+   "Forum": "The Inter-State Council, the river water tribunals, the Supreme Court's original jurisdiction, and since 2017 the GST Council.",
+   "Instrument": "Articles 262 for water disputes, 263 for the Inter-State Council, 131 for original jurisdiction, and the Inter-State River Water Disputes Act 1956 made under Article 262.",
+   "Outcome": "A tribunal mechanism for water, a council that advises, and a court that decides, with the GST Council as the newest and most consequential of the forums.",
+   "Gap": "Article 262 allows Parliament to exclude the courts from a water dispute and Parliament has done so, which leaves a tribunal's award with no enforcement behind it. A dispute can therefore be litigated for decades after it has been decided, and the rivers of this chapter are still disputed for that reason."
+  },
+  "questions": [
+   [
+    "F",
+    "Which article allows Parliament to exclude the jurisdiction of the courts in a water dispute?",
+    "Article 262(2) (section on water)."
+   ],
+   [
+    "F",
+    "Which article provides for an Inter-State Council, and on whose recommendation is it created?",
+    "Article 263, on the recommendation of the President, who may define its duties by order (section on the councils)."
+   ],
+   [
+    "F",
+    "Which article gives the Supreme Court original jurisdiction in a dispute between states?",
+    "Article 131 (section on which forum)."
+   ],
+   [
+    "A",
+    "Why do water disputes outlast their awards?",
+    "Because Article 262 lets Parliament bar the courts and the 1956 Act does not give the award a mechanism of enforcement. A tribunal can decide and cannot compel, so the losing state can wait."
+   ],
+   [
+    "A",
+    "What is the difference between a tribunal under Article 262 and a suit under Article 131?",
+    "A tribunal is created by Parliament for a water dispute and its award is protected from the courts; a suit under 131 is decided by the Supreme Court itself. The choice of forum therefore decides whether a court or a statutory body has the last word."
+   ],
+   [
+    "A",
+    "Why is the GST Council the strongest of these forums?",
+    "Because its decisions are made by a weighted majority that the Constitution specifies, and because the tax it administers cannot be levied without it. The other forums advise or adjudicate; this one decides."
+   ]
+  ]
+ },
+ "21-local-government": {
+  "chain": {
+   "Demand": "A constitutional status for the panchayats and municipalities that the states had created and could abolish at will.",
+   "Actor": "The states, the committees of inquiry that produced the model, and the Parliament that carried the two amendments in 1992.",
+   "Forum": "Parliament, through the Seventy Third and Seventy Fourth Amendments, and the state legislatures through the conformity Acts that followed.",
+   "Instrument": "Part IX, Articles 243 to 243O, and Part IXA, Articles 243P to 243ZG, with the Eleventh and Twelfth Schedules, and in Madhya Pradesh the Panchayat Raj Avam Gram Swaraj Adhiniyam 1993 and the PESA Rules notified on 15 November 2022.",
+   "Outcome": "Three tiers, a five year term, reservation including one third of the seats for women, a State Election Commission under Article 243K and a State Finance Commission under Article 243I, and eighteen subjects for the municipalities.",
+   "Gap": "The amendments create institutions and do not grant powers. The functions in the Eleventh Schedule are to be devolved by the state legislature, and the money is to be recommended by a Finance Commission whose advice does not bind. That gap between a constitutional body and a constitutional power is the theme of the chapter, and PESA is the exception that shows what a grant of real power would look like."
+  },
+  "questions": [
+   [
+    "F",
+    "Which articles create the State Election Commission and the State Finance Commission?",
+    "Article 243K for the State Election Commission and Article 243I for the State Finance Commission (sections on the commission and the court)."
+   ],
+   [
+    "F",
+    "What is the term of a panchayat, and what happens if it is dissolved early?",
+    "Five years under Article 243E, and on early dissolution an election must be held within six months (section on reservation and term)."
+   ],
+   [
+    "F",
+    "On what date were the Madhya Pradesh PESA Rules notified, and where?",
+    "15 November 2022, at the State level sammelan at Shahdol, on Janjatiya Gaurav Divas (the Madhya Pradesh section)."
+   ],
+   [
+    "A",
+    "Why are the panchayats described as constitutional bodies without constitutional powers?",
+    "Because the Constitution guarantees their existence, their term and their elections, and leaves their functions and funds to the state. A body that cannot be abolished is not the same as a body that can decide."
+   ],
+   [
+    "A",
+    "What does the Eleventh Schedule do that Part IX does not?",
+    "It lists twenty nine subjects that may be devolved, which is a menu and not a mandate. Part IX secures the institution; the Schedule tells a state what it might give it, and the giving is by state law."
+   ],
+   [
+    "A",
+    "How do Article 243M and the PESA Act of 1996 fit together?",
+    "Article 243M(1) excludes the scheduled areas from Part IX and Article 243M(4)(b) lets Parliament extend the Part to them. PESA extends it by section 3 and sets the standard by section 4, which is why the State's rules of 2022 are the instrument that carries the standard into Madhya Pradesh."
+   ]
+  ]
+ },
+ "22-uts-scheduled-tribal-areas": {
+  "chain": {
+   "Demand": "Government for territories that are not states, and for areas in which the ordinary law was not to apply.",
+   "Actor": "Parliament, the President acting on the Governor's report under the Fifth Schedule, and the autonomous councils under the Sixth.",
+   "Forum": "Parliament for the union territories, the Governor's report and the Tribes Advisory Council for the scheduled areas, and the district councils for the Sixth Schedule areas.",
+   "Instrument": "Articles 239 to 241 for the union territories, Article 244 with the Fifth and Sixth Schedules, Articles 371A to 371J for special provisions, and Article 244A for Assam.",
+   "Outcome": "Union territories administered by the President through an administrator, Fifth Schedule areas administered under a Governor's report with a Tribes Advisory Council, and Sixth Schedule areas with councils that may make laws on land, forests and customary matters.",
+   "Gap": "The Fifth Schedule gives the Governor a power to direct that a law of Parliament or of a state legislature shall not apply to a scheduled area, or shall apply with modifications. It is the one place where an appointed officer may disapply a statute, it is rarely used, and it has never been fully tested, which makes it the most consequential untested power in the Constitution."
+  },
+  "questions": [
+   [
+    "F",
+    "How many union territories are there in this chapter's count, and which is the national capital territory?",
+    "Eight, of which Delhi is the national capital territory under Article 239AA (section on eight territories)."
+   ],
+   [
+    "F",
+    "Which article provides for a Tribes Advisory Council, and in which Schedule?",
+    "Paragraph 4 of the Fifth Schedule, read with Article 244(1) (section on the Fifth Schedule)."
+   ],
+   [
+    "F",
+    "What may an autonomous district council do under the Sixth Schedule?",
+    "Make laws on land, forest, water courses, shifting cultivation, village administration and inheritance, and levy taxes, subject to the Governor's assent (section on the Sixth Schedule)."
+   ],
+   [
+    "A",
+    "What is the difference between a union territory and a state?",
+    "A union territory is administered by the President through an administrator and has no legislature of its own except where Parliament provides one, while a state has a legislature and an executive of its own under the general scheme. Delhi is the exception, with a legislature whose powers are limited by Article 239AA."
+   ],
+   [
+    "A",
+    "Why is the Fifth Schedule described as the stronger protection and the Sixth as the more autonomous one?",
+    "Because the Fifth gives the Governor a power over the application of laws but no institutions of self-government beyond the Council, while the Sixth gives the councils real legislative and financial powers without the power to disapply a statute."
+   ],
+   [
+    "A",
+    "Why does Article 244A exist?",
+    "Because Assam had areas that were neither fully scheduled nor fully autonomous, and the article allowed a body between the two, which is the pattern later followed for other states by Articles 371A to 371J."
+   ]
+  ]
+ }
+}

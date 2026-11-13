@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: a column set in rem, and a line that passes at 980 and fails at the page's own width</title>
+</head>
+<!-- data-fixture="render-rem-column". A page carrying the book's own rules, so
+     check_render.py has to convert rem to px: root 19px, .page 47rem with 3.4rem
+     of side padding, and the svg's own .6rem padding and 1px border. The display
+     that leaves is 739.0px. The line is 11 units on a 980 viewBox, so it renders
+     at 11.00px on an assumed 980 and at 8.29px here. Never served, no register
+     row, and excluded from every other check by this tag. -->
+<style>
+html{font-size:19px}
+.page{max-width:47rem;margin:0 auto;padding:4.5rem 3.4rem 6rem}
+figure.fig{margin:2.3rem 0;padding:0}
+figure.fig svg{width:100%;height:auto;display:block;padding:.6rem;border:1px solid #e0dbd0}
+</style>
+<body>
+<div class="page">
+<figure class="fig" data-slug="fixture-rem-column">
+<svg viewBox="0 0 980 200" role="img" aria-label="fixture">
+<text x="10" y="40" font-size="11">eleven units, which is nine in the column</text>
+</svg>
+<figcaption><span class="fignum">Fig 1</span><b>The column in rem.</b> A line drawn at eleven units on a 980 viewBox, measured at the width the page actually gives it.</figcaption>
+</figure>
+</div>
+</body>
+</html>

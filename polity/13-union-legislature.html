@@ -6,6 +6,31 @@
 <title>Union Legislature | Polity Notes</title>
 <meta name="description" content="Lok Sabha and Rajya Sabha: composition, officers, procedures, committees and the money chain.">
 <link rel="stylesheet" href="assets/notes.css">
+<style>
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+</style>
 </head>
 <body>
 <div class="readbar"></div>
@@ -33,6 +58,8 @@
     <a href="#s12-3" data-spy="1"><span>12.3</span>Membership</a>
     <div class="navgroup">Part 2 · The members</div>
     <a href="#s12-4" data-spy="1"><span>12.4</span>Presiding officers</a>
+    <div class="navgroup">Part 2 · The members</div>
+    <a href="#s12-16" data-spy="1"><span>12.16</span>The Second Schedule</a>
     <div class="navgroup">Part 3 · The procedure</div>
     <a href="#s12-5" data-spy="1"><span>12.5</span>Sessions</a>
     <div class="navgroup">Part 3 · The procedure</div>
@@ -42,14 +69,25 @@
     <div class="navgroup">Part 3 · The procedure</div>
     <a href="#s12-8" data-spy="1"><span>12.8</span>The budget</a>
     <div class="navgroup">Part 3 · The procedure</div>
-    <a href="#s12-9" data-spy="1"><span>12.9</span>Privileges</a>
+    <a href="#s12-9" data-spy="1"><span>12.9</span>From grant to appropriation</a>
+    <div class="navgroup">Part 3 · The procedure</div>
+    <a href="#s12-10" data-spy="1"><span>12.10</span>The committees</a>
+    <div class="navgroup">Part 3 · The procedure</div>
+    <a href="#s12-11" data-spy="1"><span>12.11</span>The devices a member has</a>
+    <div class="navgroup">Part 3 · The procedure</div>
+    <a href="#s12-12" data-spy="1"><span>12.12</span>Privileges</a>
+    <div class="navgroup">Part 3 · The procedure</div>
+    <a href="#s12-17" data-spy="1"><span>12.17</span>The bar on inquiry</a>
     <div class="navgroup">Part 4 · Madhya Pradesh and the present</div>
-    <a href="#s12-10" data-spy="1"><span>12.10</span>Madhya Pradesh</a>
+    <a href="#s12-13" data-spy="1"><span>12.13</span>Madhya Pradesh</a>
     <div class="navgroup">Part 4 · Madhya Pradesh and the present</div>
-    <a href="#s12-11" data-spy="1"><span>12.11</span>Current affairs</a>
+    <a href="#s12-18" data-spy="1"><span>12.18</span>The Indian Parliamentary Group</a>
     <div class="navgroup">Part 4 · Madhya Pradesh and the present</div>
-    <a href="#s12-12" data-spy="1"><span>12.12</span>The card</a>
-    <details class="navbox"><summary>Figures and plates · 9</summary>
+    <a href="#s12-14" data-spy="1"><span>12.14</span>Current affairs</a>
+    <div class="navgroup">Part 4 · Madhya Pradesh and the present</div>
+    <a href="#s12-15" data-spy="1"><span>12.15</span>The card</a>
+    <a href="#panel-union-legislature" data-spy="1">The revision panel</a>
+    <details class="navbox"><summary>Figures and plates · 12</summary>
     <a class="figlink" href="#union-legislature-fig-1" title="Three parts, one institution . Parliament as the Constitution defines it: the President an"><span>1</span> Three parts, one institution . Par…</a>
     <a class="figlink" href="#union-legislature-fig-2" title="The decision that is reviewable . Kihoto Hollohan, 1992: the Speaker decides defection, an"><span>2</span> The decision that is reviewable . …</a>
     <a class="figlink" href="#union-legislature-fig-3" title="Three ways a sitting ends . Adjournment, prorogation and dissolution, separated by what ea"><span>3</span> Three ways a sitting ends . Adjour…</a>
@@ -58,7 +96,10 @@
     <a class="figlink" href="#union-legislature-fig-6" title="A bill, in five stages . The passage of an ordinary bill through the readings, the second "><span>6</span> A bill, in five stages . The passa…</a>
     <a class="figlink" href="#union-legislature-fig-7" title="The five rules of a money bill . What makes a money bill different: one House, one certifi"><span>7</span> The five rules of a money bill . W…</a>
     <a class="figlink" href="#union-legislature-fig-8" title="Three committees of the purse . The three financial committees, their size, and the point "><span>8</span> Three committees of the purse . Th…</a>
-    <a class="figlink" href="#union-legislature-fig-9" title="One bill, five stages . The complete passage of a bill in five beats, using a law of 2025 "><span>9</span> One bill, five stages . The comple…</a>
+    <a class="figlink" href="#union-legislature-fig-9" title="Six gates, one corridor . The money stage from Article 112 to Article 114, with the three "><span>9</span> Six gates, one corridor . The mone…</a>
+    <a class="figlink" href="#union-legislature-fig-10" title="Nine committees, and their sizes . Nine committees by membership, with the three financial"><span>10</span> Nine committees, and their sizes .…</a>
+    <a class="figlink" href="#union-legislature-fig-11" title="Six devices, one consequence . Six parliamentary devices with the rule and the members eac"><span>11</span> Six devices, one consequence . Six…</a>
+    <a class="figlink" href="#union-legislature-fig-12" title="One bill, five stages . The complete passage of a bill in five beats, using a law of 2025 "><span>12</span> One bill, five stages . The comple…</a>
     </details>
     <details class="navbox"><summary>The course · 27 chapters</summary>
     <div class="modnav"><a href="index.html#M1"><span class="mn">M1</span>Foundations</a>
@@ -106,8 +147,17 @@
     <a href="25-regulatory-quasi-judicial.html" class="chap"><span>25</span> Regulatory &amp; Quasi-Judicial Bodies</a>
     <a href="26-elections-rpa.html" class="chap"><span>26</span> Elections &amp; Electoral Reforms</a>
     <a href="27-administration-governance.html" class="chap"><span>27</span> Administration &amp; Governance</a>
-    <a href="28-elite-document.html" class="chap"><span>28</span> “An Elite Document”?</a>
-    <a href="29-mains-answer.html" class="chap"><span>29</span> Mains Answer Lab</a>
+    <a href="28a-prelims-how-and-method.html" class="chap"><span>28a</span> Prelims Bank · How It Works</a>
+    <a href="28b-prelims-upsc.html" class="chap"><span>28b</span> Prelims Bank · The UPSC Track</a>
+    <a href="28c-prelims-mppsc.html" class="chap"><span>28c</span> Prelims Bank · The State Tracks</a>
+    <a href="28d-prelims-mocks.html" class="chap"><span>28d</span> Prelims Bank · Two Mocks</a>
+    <a href="28e-prelims-ledger.html" class="chap"><span>28e</span> Prelims Bank · The Ledger</a>
+    <a href="29a-mains-method.html" class="chap"><span>29a</span> Mains Lab · Form and Budget</a>
+    <a href="29b-mains-upsc-bank.html" class="chap"><span>29b</span> Mains Lab · The Union Bank</a>
+    <a href="29c-mains-models.html" class="chap"><span>29c</span> Mains Lab · Twelve Answers</a>
+    <a href="29d-mains-mppsc.html" class="chap"><span>29d</span> Mains Lab · The State Lab</a>
+    <a href="29e-mains-ledger.html" class="chap"><span>29e</span> Mains Lab · The Ledger</a>
+    <a href="28-mains-answer.html" class="chap"><span>28</span> Mains Answer Lab</a>
     </div>
     </details>
     </aside>
@@ -138,34 +188,35 @@ assent: a bill passed by both Houses is not law until the President signs it. Ad
 prorogation, the dissolution of the Lok Sabha and the ordinance, and the President is doing
 parliamentary work all year.</p>
 
-<figure id="union-legislature-fig-1" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 442" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of the three parts of Parliament under Article 79: the President, the Council of States with its 245 members, and the House of the People with its 543."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="442" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three parts, one institution</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">Article 79: Parliament</text>
+<figure id="union-legislature-fig-1" class="fig" data-slug="ch13-architecture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 408" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of the three parts of Parliament under Article 79: the President, the Council of States with its 245 members, and the House of the People with its 543."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="408" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three parts, one institution</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 79:<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Parliament</tspan></text>
 <line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="109.0" x2="284.0" y2="256.0" stroke="#33475b" stroke-width="1.5"/>
 <line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">The President</text>
+<rect x="310.0" y="88.0" width="288.0" height="52.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The President</text>
 <line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
 <circle cx="636" cy="132" r="3" fill="#74383c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">assent, summons, ordinances</text>
-<line x1="284.0" y1="182.0" x2="310.0" y2="182.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="160.0" width="288.0" height="50.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="184.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Council of States</text>
-<line x1="600.0" y1="184.0" x2="632.0" y2="204.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="204" r="3" fill="#96603f"/>
-<text x="648.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">245: 225 states, 8 UTs, 12 nominated</text>
-<line x1="284.0" y1="254.0" x2="310.0" y2="254.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-1)"/>
-<rect x="310.0" y="232.0" width="288.0" height="50.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">House of the People</text>
-<line x1="600.0" y1="256.0" x2="632.0" y2="276.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
-<circle cx="636" cy="276" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="280.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">543: 524 states, 19 UTs</text>
-<rect x="28" y="318" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="318" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="338.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The Hindi names Rajya Sabha and Lok Sabha were adopted in 1954. The President is not a member of either House and does</text>
-<text x="46.0" y="376.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">not sit in it, and yet is part of Parliament, because no bill becomes law without the assent. That is the British</text>
-<text x="46.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">pattern, and not the American one, in which the President stands outside the Congress.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Three parts, one institution</b>. Parliament as the Constitution defines it: the President and the two Houses, with the present strength of each.</figcaption></figure>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">assent, summons, ordinances</text>
+<line x1="284.0" y1="170.0" x2="310.0" y2="170.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="148.0" width="288.0" height="52.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="172.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Council of States</text>
+<line x1="600.0" y1="172.0" x2="632.0" y2="192.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="192.0" r="3" fill="#96603f"/>
+<text x="648.0" y="196.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">245: 225 states, 8 UTs, 12 nominated</text>
+<line x1="284.0" y1="230.0" x2="310.0" y2="230.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<rect x="310.0" y="208.0" width="288.0" height="52.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">House of the People</text>
+<line x1="600.0" y1="232.0" x2="632.0" y2="252.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-1)"/>
+<circle cx="636" cy="252.0" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="256.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">543: 524 states, 19 UTs</text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="262.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="266" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="266" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Hindi names Rajya Sabha and Lok Sabha were adopted in 1954. The President is not a member of</text>
+<text x="46.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">either House and does not sit in it, and yet is part of Parliament, because no bill becomes law</text>
+<text x="46.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">without the assent. That is the British pattern, and not the American one, in which the President</text>
+<text x="46.0" y="360.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">stands outside the Congress.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Three parts, one institution</b>. Parliament as the Constitution defines it: the President and the two Houses, with the present strength of each.</figcaption></figure>
 
 <p>This is the British pattern and not the American one. In Britain Parliament is the Crown, the
 Lords and the Commons, and the phrase <i>Crown in Parliament</i> describes the same three part
@@ -177,8 +228,10 @@ a Parliament.</p>
 
 <h2 id="s12-1" data-num="12.1" data-nav="Composition" data-group="Part 1 · The institution"><span class="n">12.1</span>The two Houses, and how each is filled</h2>
 
-<p><b>The Rajya Sabha</b> has a maximum strength of 250, of which 238 represent the states and union
-territories and 12 are nominated by the President. It presently has <b>245</b> members: 225 for the
+<p><b>The strength of the Lok Sabha</b> is <b>543</b> members, and the strength of the Rajya Sabha is
+<b>245</b>. The ceiling Article 81 sets for the House of the People is <b>550</b>, and the ceiling Article 80
+sets for the Council of States is <b>250</b>. <b>The Rajya Sabha</b> has a maximum strength of 250, of which 238
+represent the states and union territories and 12 are nominated by the President. It presently has <b>245</b> members: 225 for the
 states, 8 for the union territories and the 12 nominated. The Fourth Schedule allocates the seats.
 Representatives of the states are elected by the <b>elected members</b> of the state legislative
 assemblies, by proportional representation with the single transferable vote, and seats are allotted
@@ -190,13 +243,22 @@ representation. The twelve nominated members are chosen for special knowledge or
 in art, literature, science and social service.</p>
 
 <p><b>The Lok Sabha</b> has a maximum strength of 550, of which 530 represent the states and 20 the
-union territories. It presently has <b>543</b> members: 524 for the states and 19 for the union
+union territories. It presently has <b>543</b> members: <b>530 for the states</b> and <b>13 for the union
 territories. Members from the states are elected directly by the people on the basis of universal
 adult franchise, the voting age having been reduced from twenty one to eighteen by the <b>61st
 Amendment</b> in 1988. Members from the union territories are also directly elected, under the Union
 Territories (Direct Election to the House of the People) Act 1965. The two seats formerly nominated
 for the Anglo-Indian community were discontinued by the <b>104th Amendment</b>, and the provision
 ceased to have effect on 25 January 2020.</p>
+
+<p><b>Five hundred and forty five, five hundred and forty three and five hundred and fifty</b> are three
+numbers and each answers a different question. <b>545</b> was the size of the House while the President could
+nominate two members of the Anglo-Indian community under Article 331, and the 104th Amendment ended that
+nomination. <b>543</b> is the size of the House today, 530 from the states and 13 from the union territories,
+and the <b>strength of the Lok Sabha</b> has been that figure since the general election of 1989. <b>550</b> is the ceiling Article 81 sets
+for the future, 530 from the states and 20 from the union territories, and no House has reached it. The same
+amendment extended the reservation of seats for the Scheduled Castes and the Scheduled Tribes to the year
+<b>2030</b>, so the arithmetic of the House and the arithmetic of the reserved seats changed in one Act. The <b>strength of the Lok Sabha</b> moves only through an allocation of seats under Article 81 and a delimitation, and no delimitation since 1976 has changed it.</p>
 
 <p>The two Houses differ in the way they represent. The Rajya Sabha represents the <b>states</b> as
 political units through their legislators; the Lok Sabha represents the <b>people</b> directly. That
@@ -239,35 +301,27 @@ one-third exception that had protected splits, so that only a merger of two thir
 remains lawful, and added Article 75(1B) so that a disqualified member who is a minister must vacate
 the office.</p>
 
-<figure id="union-legislature-fig-2" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 640" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="bench" role="img" aria-label="A member against the Speaker decision, the question whether the Tenth Schedule excludes the courts, and the holding that it does not."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="640" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">The Speaker decides, but not for ever</text><rect x="160.0" y="78.0" width="660.0" height="52.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="178.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#33475b" font-weight="600">THE BENCH</text>
-<text x="178.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e">Five judges, 1992</text>
-<line x1="490.0" y1="164.0" x2="490.0" y2="134.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
-<rect x="230.0" y="174.0" width="520.0" height="42.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="246.0" y="192.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#8b7434" font-weight="600">THE QUESTION AT THE BAR</text>
-<text x="246.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.6" fill="#23211e">Is the Speaker the last word on defection?</text>
-<rect x="46.0" y="262.0" width="410.0" height="74.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="62.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#96603f" font-weight="600">Kihoto Hollohan</text>
-<text x="62.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">a Speaker who decides who has defected is a judge in his</text>
-<text x="62.0" y="321.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">own cause, and the bar on courts is void</text>
-<path d="M 251.0 258.0 C 251.0 236.0, 300.0 242.0, 300.0 220.0" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
-<rect x="524.0" y="262.0" width="410.0" height="74.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="540.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#74383c" font-weight="600">Zachillhu and others</text>
-<text x="540.0" y="306.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">the Tenth Schedule is a constitutional mechanism and the</text>
-<text x="540.0" y="321.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">Speaker decides it finally</text>
-<path d="M 729.0 258.0 C 729.0 236.0, 680.0 242.0, 680.0 220.0" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
-<rect x="46.0" y="376.0" width="888.0" height="67.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<text x="62.0" y="396.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#3e5a4c" font-weight="600">WHAT THE COURT HELD</text>
-<text x="62.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">The Speaker and the Chairman decide questions of defection, but the decision is subject to judicial review on the grounds of</text>
-<text x="62.0" y="433.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">perversity, mala fides, violation of natural justice and want of jurisdiction. Para 7, which barred the courts, was struck down.</text>
-<rect x="46.0" y="459.0" width="888.0" height="51.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="62.0" y="479.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#74383c" font-weight="600">THE DISSENT</text>
-<text x="62.0" y="499.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#23211e">One judge held that the whole of the Tenth Schedule needed ratification under Article 368 and was therefore invalid.</text>
-<rect x="28" y="534" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="534" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="554.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="574.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The chapter on Parliament and the chapter on the state legislature both rest on this case, because the same schedule</text>
-<text x="46.0" y="592.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">governs both. It is also the reason a disqualification petition is now followed by a writ petition within days.</text></svg><figcaption><span class="fignum">Fig 2</span><b>The decision that is reviewable</b>. Kihoto Hollohan, 1992: the Speaker decides defection, and the courts review the decision.</figcaption></figure>
+<figure id="union-legislature-fig-2" class="fig" data-slug="ch13-kihoto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 772" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="bench" role="img" aria-label="A member against the Speaker decision, the question whether the Tenth Schedule excludes the courts, and the holding that it does not."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="772" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The Speaker decides, but not for ever</text><rect x="160.0" y="78.0" width="660.0" height="58.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="178.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">THE BENCH<tspan x="178.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Five judges, 1992</tspan></text>
+<line x1="490.0" y1="170.0" x2="490.0" y2="140.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="230.0" y="180.0" width="520.0" height="53.7" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="246.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">THE QUESTION AT THE BAR<tspan x="246.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Is the Speaker the last word on defection?</tspan></text>
+<rect x="46.0" y="279.7" width="410.0" height="126.1" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="62.0" y="301.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Kihoto Hollohan<tspan x="62.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a Speaker who decides who has defected is a</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">judge in his own cause, and the bar on courts</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">is void</tspan></text>
+<path d="M 251.0 275.6965 C 251.0 253.69650000000001, 300.0 259.6965, 300.0 237.69650000000001" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<rect x="524.0" y="279.7" width="410.0" height="126.1" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="540.0" y="301.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Zachillhu and others<tspan x="540.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Tenth Schedule is a constitutional</tspan><tspan x="540.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">mechanism and the Speaker decides it finally</tspan></text>
+<path d="M 729.0 275.6965 C 729.0 253.69650000000001, 680.0 259.6965, 680.0 237.69650000000001" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-2)"/>
+<rect x="46.0" y="445.8" width="888.0" height="89.1" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="62.0" y="465.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">WHAT THE COURT HELD<tspan x="62.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Speaker and the Chairman decide questions of defection, but the decision is subject to judicial</tspan><tspan x="62.0" dy="19.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">review on the grounds of perversity, mala fides, violation of natural justice and want of</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">jurisdiction. Para 7, which barred the courts, was struck down.</tspan></text>
+<rect x="46.0" y="550.8" width="888.0" height="73.4" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="62.0" y="570.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">THE DISSENT<tspan x="62.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">One judge held that the whole of the Tenth Schedule needed ratification under Article 368 and was</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">therefore invalid.</tspan></text>
+<rect x="28" y="648" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="648" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="668.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="688.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The chapter on Parliament and the chapter on the state legislature both rest on this case, because</text>
+<text x="46.0" y="706.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the same schedule governs both. It is also the reason a disqualification petition is now followed by</text>
+<text x="46.0" y="724.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">a writ petition within days.</text></svg><figcaption><span class="fignum">Fig 2</span><b>The decision that is reviewable</b>. Kihoto Hollohan, 1992: the Speaker decides defection, and the courts review the decision.</figcaption></figure>
 
 <h2 id="s12-4" data-num="12.4" data-nav="Presiding officers" data-group="Part 2 · The members"><span class="n">12.4</span>The Speaker, the Chairman and the vote that decides a tie</h2>
 
@@ -282,10 +336,36 @@ instance. When the House is dissolved the Speaker does <b>not</b> vacate office 
 the new House meets.</p>
 
 <p>The <b>Chairman of the Rajya Sabha</b> is the Vice-President, ex officio, and is therefore not a
-member of the House. The <b>Deputy Chairman</b> is elected by the Rajya Sabha from among its members,
+member of the House. He is removed the way the Vice-President is removed, by a resolution of the Rajya
+Sabha passed by a majority of all the then members of that House and agreed to by the Lok Sabha,
+after fourteen days notice, under <b>Article 67(b)</b>, and a member elected by the House performs the
+duties of the office while it is vacant or while the Vice-President acts as President, under Article
+91. The <b>Deputy Chairman</b> is elected by the Rajya Sabha from among its members,
 and the same division of labour applies: the Chairman presides, the Deputy Chairman acts in his
 absence. The quorum for either House is <b>one tenth</b> of its total strength, and for a joint
 sitting one tenth of the total membership of the two Houses together.</p>
+
+<h2 id="s12-16" data-station="s12-16" data-num="12.16" data-nav="The Second Schedule" data-group="Part 2 · The members"><span class="n">12.16</span>The Second Schedule, and what a presiding officer is paid</h2>
+
+<p><b>The Second Schedule</b> of the Constitution sets out the emoluments of the offices the Constitution
+creates: the President, the Governors, the Speaker and the Deputy Speaker of the House of the People, the
+Chairman and the Deputy Chairman of the Council of States, the Speaker and the Deputy Speaker of a state
+assembly, the Chairman and the Deputy Chairman of a state council, the judges of the Supreme Court and of the
+High Courts, and the Comptroller and Auditor General. Each entry states a figure, and the schedule also fixes
+the sumptuary allowance and the pension of a judge.<sup>‡</sup></p>
+
+<p><b>Why the figure sits in a Schedule and not in an article.</b> An article creates an office and the
+<b>Second Schedule</b> prices it, and the two are amended in different ways. A change in the emoluments of the
+presiding officers is made by Parliament by law, and a change in the salary of a judge is made by law only to the
+extent the schedule allows, because Article 125 and Article 221 protect the salary of a judge from being reduced
+during his term. The schedule also carries the rule that the emoluments of a presiding officer are not varied to
+his disadvantage during his term, which is the guarantee the entry exists to give.</p>
+
+<p><b>The line to carry.</b> The <b>Second Schedule</b> is the schedule of the <b>emoluments of the presiding
+officers</b>, of the judges and of the Comptroller and Auditor General, and it is the answer to a question that
+asks where a salary is written. The salaries charged on the Consolidated Fund of India are paid without a vote
+of the House under Article 112(3), which is why the figure in the schedule and the charge on the Fund are two
+parts of one arrangement.</p>
 
 <h2 id="s12-5" data-num="12.5" data-nav="Sessions" data-group="Part 3 · The procedure"><span class="n">12.5</span>Sessions, and the four ways of stopping</h2>
 
@@ -296,20 +376,21 @@ which means Parliament must meet at least twice a year. In practice there are th
 prorogation, the interval between the prorogation and the next session is the <b>recess</b>, and a
 sitting may be terminated by adjournment, adjournment sine die, prorogation or dissolution.</p>
 
-<figure id="union-legislature-fig-3" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 292" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Three boxes distinguish adjournment, which ends a sitting, prorogation, which ends a session, and dissolution, which ends the life of the House."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="292" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three ways a sitting ends</text><rect x="60.0" y="88.0" width="269.3" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Adjournment</text>
+<figure id="union-legislature-fig-3" class="fig" data-slug="ch13-sessions"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 310" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="Three boxes distinguish adjournment, which ends a sitting, prorogation, which ends a session, and dissolution, which ends the life of the House."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="310" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three ways a sitting ends</text><rect x="60.0" y="88.0" width="269.3" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Adjournment</text>
 <line x1="329.3" y1="119.0" x2="351.3" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
 <rect x="355.3" y="88.0" width="269.3" height="62.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="367.3" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Prorogation</text>
+<text x="367.3" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Prorogation</text>
 <line x1="624.7" y1="119.0" x2="646.7" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
 <rect x="650.7" y="88.0" width="269.3" height="62.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="662.7" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Dissolution</text>
-<rect x="28" y="168" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="168" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Adjournment and adjournment sine die are the presiding officer business; prorogation is the President business;</text>
-<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">dissolution applies only to the Lok Sabha and is irrevocable. Pending notices, other than notices for introducing</text>
-<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">bills, lapse on prorogation, which is a difference from Britain, where prorogation kills pending bills as well.</text></svg><figcaption><span class="fignum">Fig 3</span><b>Three ways a sitting ends</b>. Adjournment, prorogation and dissolution, separated by what each one ends.</figcaption></figure>
+<text x="662.7" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Dissolution</text>
+<rect x="28" y="168" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="168" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Adjournment and adjournment sine die are the presiding officer business; prorogation is the</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President business; dissolution applies only to the Lok Sabha and is irrevocable. Pending notices,</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">other than notices for introducing bills, lapse on prorogation, which is a difference from Britain,</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">where prorogation kills pending bills as well.</text></svg><figcaption><span class="fignum">Fig 3</span><b>Three ways a sitting ends</b>. Adjournment, prorogation and dissolution, separated by what each one ends.</figcaption></figure>
 
 <p>The distinctions are examined as a set. An <b>adjournment</b> suspends the work of a sitting for a
 specified time and is ordered by the presiding officer. <b>Adjournment sine die</b> ends a sitting for
@@ -319,31 +400,26 @@ bills, and does not kill pending bills, which is a real difference from Britain,
 kills a bill. <b>Dissolution</b> ends the life of the House and applies only to the Lok Sabha. A
 dissolution is irrevocable once made.</p>
 
-<figure id="union-legislature-fig-4" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 582" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Five bands set out which bills lapse when the Lok Sabha is dissolved and which survive: anything pending in the House lapses, anything only in the Council of States or already passed by both Houses survives."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="582" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">What survives a dissolution</text><rect x="44.0" y="88.0" width="300.0" height="49.5" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#74383c" font-weight="600">Pending in the Lok Sabha</text>
-<text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">lapses on dissolution</text>
+<figure id="union-legislature-fig-4" class="fig" data-slug="ch13-lapsing"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 582" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Five bands set out which bills lapse when the Lok Sabha is dissolved and which survive: anything pending in the House lapses, anything only in the Council of States or already passed by both Houses survives."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="582" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">What survives a dissolution</text><rect x="44.0" y="88.0" width="300.0" height="49.5" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Pending in the Lok Sabha<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">lapses on dissolution</tspan></text>
 <rect x="44.0" y="161.5" width="362.0" height="49.5" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="58.0" y="181.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#74383c" font-weight="600">Passed below, held above</text>
-<text x="58.0" y="198.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">lapses</text>
+<text x="58.0" y="181.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Passed below, held above<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">lapses</tspan></text>
 <line x1="194.0" y1="141.5" x2="194.0" y2="161.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-4)"/>
 <rect x="44.0" y="235.0" width="424.0" height="49.5" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="58.0" y="255.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3e5a4c" font-weight="600">Pending in the Rajya Sabha only</text>
-<text x="58.0" y="272.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">survives, because that House is not dissolved</text>
+<text x="58.0" y="255.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Pending in the Rajya Sabha only<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">survives, because that House is not dissolved</tspan></text>
 <line x1="225.0" y1="215.0" x2="225.0" y2="235.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-4)"/>
 <rect x="44.0" y="308.5" width="486.0" height="49.5" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="58.0" y="328.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3e5a4c" font-weight="600">Passed by both Houses, awaiting assent</text>
-<text x="58.0" y="345.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">survives</text>
+<text x="58.0" y="328.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Passed by both Houses, awaiting assent<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">survives</tspan></text>
 <line x1="256.0" y1="288.5" x2="256.0" y2="308.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-4)"/>
 <rect x="44.0" y="382.0" width="548.0" height="49.5" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="58.0" y="402.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3e5a4c" font-weight="600">Returned by the President for reconsideration</text>
-<text x="58.0" y="419.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">survives</text>
+<text x="58.0" y="402.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Returned by the President for reconsideration<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">survives</tspan></text>
 <line x1="287.0" y1="362.0" x2="287.0" y2="382.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-4)"/>
 <rect x="28" y="458" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="458" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="477.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="497.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The rule follows the House and not the bill. A bill waiting in the Rajya Sabha has not been before the House that was</text>
-<text x="46.0" y="515.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">dissolved, so the dissolution cannot kill it, and a bill that has passed both Houses has left the legislature and is</text>
-<text x="46.0" y="533.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">with the President.</text></svg><figcaption><span class="fignum">Fig 4</span><b>What a dissolution kills</b>. Five situations, three of which survive a dissolution of the Lok Sabha, which is a standing prelims question.</figcaption></figure>
+<text x="46.0" y="477.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="497.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The rule follows the House and not the bill. A bill waiting in the Rajya Sabha has not been before</text>
+<text x="46.0" y="515.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the House that was dissolved, so the dissolution cannot kill it, and a bill that has passed both</text>
+<text x="46.0" y="533.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Houses has left the legislature and is with the President.</text></svg><figcaption><span class="fignum">Fig 4</span><b>What a dissolution kills</b>. Five situations, three of which survive a dissolution of the Lok Sabha, which is a standing prelims question.</figcaption></figure>
 
 <p>Lapsing is a favourite question because the rules are not intuitive. A bill pending in the Lok
 Sabha lapses, whether it originated there or was sent to it by the Rajya Sabha; a bill passed by the
@@ -356,32 +432,22 @@ it.</p>
 
 <h2 id="s12-6" data-num="12.6" data-nav="Four majorities" data-group="Part 3 · The procedure"><span class="n">12.6</span>The four majorities, and the article that uses each</h2>
 
-<figure id="union-legislature-fig-5" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 558" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="Four rising rungs define the simple, effective, absolute and special majorities, each with the article that uses it and what it counts."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="558" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Four majorities, and where each is used</text><rect x="58.0" y="278.0" width="200.0" height="104.0" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
-<text x="72.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#33475b" font-weight="600">Article 100</text>
-<text x="72.0" y="323.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#23211e" font-weight="600">Simple</text>
-<text x="72.0" y="344.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">of the members present and</text>
-<text x="72.0" y="359.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">voting</text>
+<figure id="union-legislature-fig-5" class="fig" data-slug="ch13-majority"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 558" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="Four rising rungs define the simple, effective, absolute and special majorities, each with the article that uses it and what it counts."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="558" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four majorities, and where each is used</text><rect x="58.0" y="278.0" width="200.0" height="104.0" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="72.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Article 100<tspan x="72.0" dy="21.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Simple</tspan><tspan x="72.0" dy="21.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">of the members</tspan><tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">present and voting</tspan></text>
 <rect x="290.0" y="216.0" width="200.0" height="104.0" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
-<text x="304.0" y="240.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#96603f" font-weight="600">Article 67</text>
-<text x="304.0" y="261.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#23211e" font-weight="600">Effective</text>
-<text x="304.0" y="282.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">of all the then members</text>
+<text x="304.0" y="240.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Article 67<tspan x="304.0" dy="21.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Effective</tspan><tspan x="304.0" dy="21.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">of all the then</tspan><tspan x="304.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">members</tspan></text>
 <rect x="522.0" y="154.0" width="200.0" height="104.0" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
-<text x="536.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#8b7434" font-weight="600">Article 368</text>
-<text x="536.0" y="199.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#23211e" font-weight="600">Absolute</text>
-<text x="536.0" y="220.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">of the total membership</text>
+<text x="536.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Article 368<tspan x="536.0" dy="21.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Absolute</tspan><tspan x="536.0" dy="21.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">of the total</tspan><tspan x="536.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">membership</tspan></text>
 <rect x="754.0" y="92.0" width="200.0" height="104.0" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="768.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#74383c" font-weight="600">Article 61</text>
-<text x="768.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#23211e" font-weight="600">Special</text>
-<text x="768.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">two thirds, and for 368 two</text>
-<text x="768.0" y="173.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">thirds plus half</text>
+<text x="768.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Article 61<tspan x="768.0" dy="21.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Special</tspan><tspan x="768.0" dy="21.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">two thirds, and for</tspan><tspan x="768.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">368 two thirds plus</tspan><tspan x="768.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">half</tspan></text>
 <line x1="58.0" y1="416.0" x2="954.0" y2="416.0" stroke="#ddd5c6" stroke-width="1.5" marker-end="url(#ar-5)"/>
-<text x="58.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c">earlier · narrower</text>
-<text x="954.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" text-anchor="end">later · wider</text>
+<text x="58.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">earlier · narrower</text>
+<text x="954.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">later · wider</text>
 <rect x="28" y="452" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
 <rect x="28" y="452" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="492.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">The distinctions are arithmetic. Effective counts the seats that are filled, absolute counts every seat, and Article</text>
-<text x="46.0" y="510.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">368 needs both halves at once.</text></svg><figcaption><span class="fignum">Fig 5</span><b>Four majorities</b>. The four majorities of parliamentary practice, from the ordinary vote to the special majority of Article 368.</figcaption></figure>
+<text x="46.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="492.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The distinctions are arithmetic. Effective counts the seats that are filled, absolute counts every</text>
+<text x="46.0" y="510.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">seat, and Article 368 needs both halves at once.</text></svg><figcaption><span class="fignum">Fig 5</span><b>Four majorities</b>. The four majorities of parliamentary practice, from the ordinary vote to the special majority of Article 368.</figcaption></figure>
 
 <p><b>Simple majority</b> is a majority of the members present and voting, and Article 100 makes it
 the general rule for every question in either House or in a joint sitting. Ordinary bills, money
@@ -407,27 +473,27 @@ vote on the bill as a whole. If the other House rejects it, or disagrees finally
 does not pass it within six months, the President may summon a <b>joint sitting</b> under Article
 108.</p>
 
-<figure id="union-legislature-fig-6" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 292" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="An ordinary bill moves through three readings in the originating House, then to the other House, then to the President for assent, with a joint sitting available if the Houses disagree."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="292" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">An ordinary bill, in five stages</text><rect x="60.0" y="88.0" width="151.2" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">First reading</text>
+<figure id="union-legislature-fig-6" class="fig" data-slug="ch13-route"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 310" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="An ordinary bill moves through three readings in the originating House, then to the other House, then to the President for assent, with a joint sitting available if the Houses disagree."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="310" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">An ordinary bill, in five stages</text><rect x="60.0" y="88.0" width="151.2" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">First reading</text>
 <line x1="211.2" y1="119.0" x2="233.2" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-6)"/>
 <rect x="237.2" y="88.0" width="151.2" height="62.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Second reading</text>
+<text x="249.2" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Second reading</text>
 <line x1="388.4" y1="119.0" x2="410.4" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-6)"/>
 <rect x="414.4" y="88.0" width="151.2" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Third reading</text>
+<text x="426.4" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Third reading</text>
 <line x1="565.6" y1="119.0" x2="587.6" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-6)"/>
 <polygon points="667.1999999999999,85.0 711.1999999999999,119.0 667.1999999999999,153.0 623.1999999999999,119.0" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<text x="667.2" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211e" text-anchor="middle">Second</text>
-<text x="667.2" y="129.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211e" text-anchor="middle">House</text>
+<text x="667.2" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle">Second<tspan x="667.2" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle">House</tspan></text>
 <line x1="742.8" y1="119.0" x2="764.8" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-6)"/>
 <rect x="768.8" y="88.0" width="151.2" height="62.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12" fill="#23211e">Assent</text>
-<rect x="28" y="168" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="168" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">A disagreement at the fourth stage is the only point at which the Constitution offers a way out: the President may</text>
-<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">summon a joint sitting under Article 108, which has been used three times, for the Dowry Prohibition Bill in 1960, the</text>
-<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Banking Service Commission (Repeal) Bill in 1977 and the Prevention of Terrorism Bill in 2002.</text></svg><figcaption><span class="fignum">Fig 6</span><b>A bill, in five stages</b>. The passage of an ordinary bill through the readings, the second House and assent, with the joint sitting as the escape clause.</figcaption></figure>
+<text x="780.8" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Assent</text>
+<rect x="28" y="168" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="168" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A disagreement at the fourth stage is the only point at which the Constitution offers a way out: the</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">President may summon a joint sitting under Article 108, which has been used three times, for the</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Dowry Prohibition Bill in 1960, the Banking Service Commission (Repeal) Bill in 1977 and the</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Prevention of Terrorism Bill in 2002.</text></svg><figcaption><span class="fignum">Fig 6</span><b>A bill, in five stages</b>. The passage of an ordinary bill through the readings, the second House and assent, with the joint sitting as the escape clause.</figcaption></figure>
 
 <p>The joint sitting has been used three times: for the <b>Dowry Prohibition Bill</b> in 1960, the
 <b>Banking Service Commission (Repeal) Bill</b> in 1977 and the <b>Prevention of Terrorism Bill</b> in
@@ -437,34 +503,26 @@ he is not a member of either House. It is governed by the rules of the Lok Sabha
 may be moved except those that caused the disagreement or became necessary through delay. The device is rarely used for a reason of arithmetic: the Lok Sabha has 543 members and the Rajya Sabha 245, so the
 larger House wins any joint vote in which the two are divided on party lines.</p>
 
-<figure id="union-legislature-fig-7" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 626" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Five widening bands state the rules of a money bill: introduction only in the Lok Sabha, the Speaker certificate, the fourteen day limit in the Rajya Sabha, the absence of a veto, and the absence of a joint sitting."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="626" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">A money bill, in five rules</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
-<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#33475b" font-weight="600">Lok Sabha only</text>
-<text x="58.0" y="125.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">a money bill may be introduced only in the</text>
-<text x="58.0" y="140.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">House of the People</text>
+<figure id="union-legislature-fig-7" class="fig" data-slug="ch13-money"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 644" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Five widening bands state the rules of a money bill: introduction only in the Lok Sabha, the Speaker certificate, the fourteen day limit in the Rajya Sabha, the absence of a veto, and the absence of a joint sitting."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="644" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">A money bill, in five rules</text><rect x="44.0" y="88.0" width="300.0" height="65.0" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Lok Sabha only<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a money bill may be introduced</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">only in the House of the People</tspan></text>
 <rect x="44.0" y="177.0" width="362.0" height="65.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
-<text x="58.0" y="197.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#96603f" font-weight="600">The Speaker certifies</text>
-<text x="58.0" y="214.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">and the Speaker decision on whether a bill is a</text>
-<text x="58.0" y="229.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">money bill is final</text>
+<text x="58.0" y="197.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">The Speaker certifies<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">and the Speaker decision on whether a</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">bill is a money bill is final</tspan></text>
 <line x1="194.0" y1="157.0" x2="194.0" y2="177.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-7)"/>
 <rect x="44.0" y="266.0" width="424.0" height="65.0" rx="6" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
-<text x="58.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#74383c" font-weight="600">Fourteen days</text>
-<text x="58.0" y="303.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">the Council of States must return it within fourteen days,</text>
-<text x="58.0" y="318.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">with or without recommendations</text>
+<text x="58.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Fourteen days<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Council of States must return it within</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">fourteen days, with or without recommendations</tspan></text>
 <line x1="225.0" y1="246.0" x2="225.0" y2="266.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-7)"/>
 <rect x="44.0" y="355.0" width="486.0" height="65.0" rx="6" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
-<text x="58.0" y="375.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#8b7434" font-weight="600">No veto, no amendment</text>
-<text x="58.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">the Council cannot reject or amend it, and the House may accept or</text>
-<text x="58.0" y="407.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">reject its recommendations</text>
+<text x="58.0" y="375.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">No veto, no amendment<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Council cannot reject or amend it, and the House</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">may accept or reject its recommendations</tspan></text>
 <line x1="256.0" y1="335.0" x2="256.0" y2="355.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-7)"/>
 <rect x="44.0" y="444.0" width="548.0" height="49.5" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
-<text x="58.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#3e5a4c" font-weight="600">No joint sitting</text>
-<text x="58.0" y="481.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.2" fill="#6f675c">there is no deadlock to resolve, so Article 108 does not apply</text>
+<text x="58.0" y="464.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">No joint sitting<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">there is no deadlock to resolve, so Article 108 does not apply</tspan></text>
 <line x1="287.0" y1="424.0" x2="287.0" y2="444.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-7)"/>
-<rect x="28" y="520" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="520" width="4" height="70" fill="#8b7434"/>
-<text x="46.0" y="539.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="559.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Article 110 defines a money bill by six subjects, of which taxation and borrowing are the first two. A financial bill</text>
-<text x="46.0" y="577.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">that is not a money bill is an ordinary bill in procedure, and the difference between the two is examined every year.</text></svg><figcaption><span class="fignum">Fig 7</span><b>The five rules of a money bill</b>. What makes a money bill different: one House, one certificate, fourteen days and no veto.</figcaption></figure>
+<rect x="28" y="520" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="520" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="539.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="559.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 110 defines a money bill by six subjects, of which taxation and borrowing are the first two.</text>
+<text x="46.0" y="577.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A financial bill that is not a money bill is an ordinary bill in procedure, and the difference</text>
+<text x="46.0" y="595.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">between the two is examined every year.</text></svg><figcaption><span class="fignum">Fig 7</span><b>The five rules of a money bill</b>. What makes a money bill different: one House, one certificate, fourteen days and no veto.</figcaption></figure>
 
 <p>A <b>money bill</b> is defined by Article 110 and carries five procedural consequences. It may be
 introduced only in the Lok Sabha, and only by a minister, and only on the recommendation of the
@@ -476,79 +534,275 @@ does not deal only with them, and it is an ordinary bill in procedure except tha
 President's recommendation for introduction. The difference between the three is the single most
 reliable prelims question in this chapter, and the test is the content of the bill and not the expenditure it authorises.</p>
 
-<h2 id="s12-8" data-num="12.8" data-nav="The budget" data-group="Part 3 · The procedure"><span class="n">12.8</span>The budget, and the committees of the purse</h2>
+<h2 id="s12-8" data-num="12.8" data-nav="The budget" data-group="Part 3 · The procedure"><span class="n">12.8</span>The budget, and the word that is not in the Constitution</h2>
 
 <p>The word budget does not appear in the Constitution. Article 112 calls it the <b>annual financial
 statement</b>: the estimated receipts and expenditure of the Government of India for the year, laid
 before both Houses. Expenditure is of two kinds. <b>Charged expenditure</b>, which includes the
 salaries of the President and the judges, the debt charges and the sums required to satisfy a court
 decree, is not submitted to the vote of Parliament, though it can be discussed. The rest is
-<b>voted</b>, after the demands for grants have been considered by the House, and the voting of the
-grants is followed by the <b>Appropriation Bill</b> and then by the <b>Finance Bill</b>, which carries
-the taxes.</p>
+<b>voted</b>, after the demands for grants have been considered by the House; the two statutes that
+end the session are at <b>12.9</b>.</p>
 
-<p>Three cut motions are examined. A <b>policy cut</b> seeks to reduce the demand to one rupee and
-expresses disapproval of the policy. An <b>economy cut</b> seeks a reduction by a specified amount to
-secure economy in expenditure. A <b>token cut</b> seeks a reduction of one hundred rupees to air a
-grievance. All three are moved in the Lok Sabha only, and their admission is in the discretion of the
-Speaker.</p>
+<p><b>Two things this station will not teach twice.</b> The three <b>cut motions</b> a demand
+attracts, and the rule that none may increase it, are stated in full at <b>12.9</b>, in the money
+corridor where they act; the three <b>financial committees</b> are stated with their sizes and terms at
+<b>12.10</b>.</p>
 
-<figure id="union-legislature-fig-8" class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of the three financial committees with their membership and their work: the Public Accounts Committee of 22, the Estimates Committee of 30, and the Committee on Public Undertakings of 22."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="520" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">Three committees of the purse</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
-<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">The financial</text>
-<text x="58.0" y="124.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.6" fill="#23211e" font-weight="600">committees</text>
+<figure id="union-legislature-fig-8" class="fig" data-slug="ch13-committees"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 616" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of the three financial committees with their membership and their work: the Public Accounts Committee of 22, the Estimates Committee of 30, and the Committee on Public Undertakings of 22."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="616" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three committees of the purse</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The financial<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">committees</tspan></text>
 <line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
-<line x1="284.0" y1="109.0" x2="284.0" y2="334.0" stroke="#33475b" stroke-width="1.5"/>
 <line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-8)"/>
-<rect x="310.0" y="88.0" width="288.0" height="50.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
-<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Public Accounts</text>
+<rect x="310.0" y="88.0" width="288.0" height="130.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Public Accounts</text>
 <line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
 <circle cx="636" cy="132" r="3" fill="#74383c"/>
-<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">22 members: 15 Lok Sabha, 7 Rajya Sabha</text>
-<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
-<circle cx="636" cy="158" r="3" fill="#74383c"/>
-<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">set up in 1921, chairman from the Opposition since 1967</text>
-<line x1="284.0" y1="208.0" x2="310.0" y2="208.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-8)"/>
-<rect x="310.0" y="186.0" width="288.0" height="50.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
-<text x="324.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Estimates</text>
-<line x1="600.0" y1="210.0" x2="632.0" y2="230.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
-<circle cx="636" cy="230" r="3" fill="#96603f"/>
-<text x="648.0" y="234.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">30 members, all from the Lok Sabha</text>
-<line x1="600.0" y1="210.0" x2="632.0" y2="256.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
-<circle cx="636" cy="256" r="3" fill="#96603f"/>
-<text x="648.0" y="260.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">the largest committee, examines the budget estimates</text>
-<line x1="284.0" y1="306.0" x2="310.0" y2="306.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-8)"/>
-<rect x="310.0" y="284.0" width="288.0" height="50.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
-<text x="324.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.2" fill="#23211e" font-weight="600">Public Undertakings</text>
-<line x1="600.0" y1="308.0" x2="632.0" y2="328.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
-<circle cx="636" cy="328" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="332.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">22 members: 15 Lok Sabha, 7 Rajya Sabha</text>
-<line x1="600.0" y1="308.0" x2="632.0" y2="354.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
-<circle cx="636" cy="354" r="3" fill="#3e5a4c"/>
-<text x="648.0" y="358.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#6f675c">examines the CAG reports on public sector firms</text>
-<rect x="28" y="396" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="396" width="4" height="88" fill="#8b7434"/>
-<text x="46.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="436.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">A minister cannot be a member of any of the three. The Public Accounts Committee examines the audit reports of the</text>
-<text x="46.0" y="454.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Comptroller and Auditor General, the Estimates Committee examines the estimates before the money is spent, and the</text>
-<text x="46.0" y="472.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Committee on Public Undertakings examines the firms the government owns.</text></svg><figcaption><span class="fignum">Fig 8</span><b>Three committees of the purse</b>. The three financial committees, their size, and the point in the spending cycle at which each one works.</figcaption></figure>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">22 members: 15 Lok Sabha, 7 Rajya<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Sabha</tspan></text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="184.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
+<circle cx="636" cy="184" r="3" fill="#74383c"/>
+<text x="648.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">set up in 1921, chairman from the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Opposition since 1967</tspan></text>
+<line x1="284.0" y1="248.0" x2="310.0" y2="248.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-8)"/>
+<rect x="310.0" y="226.0" width="288.0" height="104.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Estimates</text>
+<line x1="600.0" y1="250.0" x2="632.0" y2="270.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
+<circle cx="636" cy="270.0" r="3" fill="#96603f"/>
+<text x="648.0" y="274.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">30 members, all from the Lok Sabha</text>
+<line x1="600.0" y1="250.0" x2="632.0" y2="296.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
+<circle cx="636" cy="296.0" r="3" fill="#96603f"/>
+<text x="648.0" y="300.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the largest committee, examines the<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">budget estimates</tspan></text>
+<line x1="284.0" y1="360.0" x2="310.0" y2="360.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-8)"/>
+<rect x="310.0" y="338.0" width="288.0" height="130.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="362.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Public Undertakings</text>
+<line x1="600.0" y1="362.0" x2="632.0" y2="382.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
+<circle cx="636" cy="382.0" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="386.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">22 members: 15 Lok Sabha, 7 Rajya<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Sabha</tspan></text>
+<line x1="600.0" y1="362.0" x2="632.0" y2="434.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-8)"/>
+<circle cx="636" cy="434.0" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="438.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">examines the CAG reports on public<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">sector firms</tspan></text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="470.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="474" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="474" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="494.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="514.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A minister cannot be a member of any of the three. The Public Accounts Committee examines the audit</text>
+<text x="46.0" y="532.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">reports of the Comptroller and Auditor General, the Estimates Committee examines the estimates</text>
+<text x="46.0" y="550.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">before the money is spent, and the Committee on Public Undertakings examines the firms the</text>
+<text x="46.0" y="568.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">government owns.</text></svg><figcaption><span class="fignum">Fig 8</span><b>Three committees of the purse</b>. The three financial committees, their size, and the point in the spending cycle at which each one works.</figcaption></figure>
 
-<p>Parliament cannot scrutinise the budget itself, and it delegates the work to three financial
-committees. The <b>Public Accounts Committee</b>, set up in 1921 under the Government of India Act
-1919, has 22 members, 15 from the Lok Sabha and 7 from the Rajya Sabha, elected every year by
-proportional representation, with a one year term and no minister as a member. Its chairman is
-appointed by the Speaker, and since 1967 the convention is that the chairman comes from the
-Opposition. It examines the audit reports of the Comptroller and Auditor General, and it examines expenditure for economy, prudence and propriety as well as for legality. The <b>Estimates
-Committee</b> has 30 members, all from the Lok Sabha, which makes it the largest committee, and it
-examines the estimates before the money is spent. The <b>Committee on Public Undertakings</b> has 22
-members, 15 and 7, and examines the working of public sector firms. Add the 24 <b>department related
-standing committees</b>, which examine bills and the working of ministries, and the committee system
-is the working part of Parliament.</p>
+<h2 id="s12-9" data-station="s12-9" data-num="12.9" data-nav="From grant to appropriation" data-group="Part 3 · The procedure"><span class="n">12.9</span>From grant to appropriation: six gates, three cuts and three funds</h2>
 
-<h2 id="s12-9" data-num="12.9" data-nav="Privileges" data-group="Part 3 · The procedure"><span class="n">12.9</span>Privileges, and the question of sovereignty</h2>
+<p><b>The answer in twenty seconds.</b> The budget is a corridor and not an event. <b>Article 112(1)</b>
+lays the annual financial statement before both Houses, <b>Article 113</b> creates demands for grants in the
+House of the People alone, a demand may be <b>refused or reduced</b> and never increased, <b>Rule 212</b>
+guillotines what is left, and <b>Article 114</b> carries the Appropriation Bill. Two side doors open when
+the year does not wait for the main procedure: <b>Article 115</b> for a supplementary, additional or excess
+grant, and <b>Article 116(1)(a)</b> for a vote on account.</p>
 
-<p>Article 105 gives members freedom of speech in Parliament and immunity from proceedings in any
+<figure id="union-legislature-fig-9" class="fig" data-slug="ch12-budget"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 334" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="The budget drawn as a corridor of six gates. Article 112(1) lays the annual financial statement before both Houses, with charged expenditure discussed and not voted. Article 113 creates demands for grants in the House of the People alone. The departmentally related standing committee on that ministry reports before the demand is taken up. The demand may be refused or cut and never increased. Rule 212 guillotines the outstanding demands together. Article 114 carries the Appropriation Bill, assent and the lock on the Consolidated Fund."><desc>blocks F-007 F-008 F-009 F-034 F-035 V-004 F-010 F-011 F-012. The budget procedure from the annual statement to the Appropriation Act.</desc><defs><marker id="ar-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="334" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Six gates from the statement to the Fund, and each gate has an article</text><rect x="60.0" y="88.0" width="121.7" height="122.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article<tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">112(1): the</tspan><tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">annual</tspan><tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">statement</tspan></text>
+<line x1="181.7" y1="149.0" x2="203.7" y2="149.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-9)"/>
+<rect x="207.7" y="88.0" width="121.7" height="122.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="219.7" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article<tspan x="219.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">113:</tspan><tspan x="219.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">demands,</tspan><tspan x="219.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">House of</tspan><tspan x="219.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the People</tspan><tspan x="219.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">only</tspan></text>
+<line x1="329.3" y1="149.0" x2="351.3" y2="149.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-9)"/>
+<rect x="355.3" y="88.0" width="121.7" height="122.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="367.3" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the<tspan x="367.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">standing</tspan><tspan x="367.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">committee</tspan><tspan x="367.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">reports</tspan><tspan x="367.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">first</tspan></text>
+<line x1="477.0" y1="149.0" x2="499.0" y2="149.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-9)"/>
+<rect x="503.0" y="88.0" width="121.7" height="122.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the vote:<tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">cut or</tspan><tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">refuse,</tspan><tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">never</tspan><tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">increase</tspan></text>
+<line x1="624.7" y1="149.0" x2="646.7" y2="149.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-9)"/>
+<rect x="650.7" y="88.0" width="121.7" height="122.0" rx="8" fill="#edebe6" stroke="#5a544b" stroke-width="1.2"/>
+<text x="662.7" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Rule 212:<tspan x="662.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the</tspan><tspan x="662.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">guillotine</tspan></text>
+<line x1="772.3" y1="149.0" x2="794.3" y2="149.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-9)"/>
+<rect x="798.3" y="88.0" width="121.7" height="122.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="810.3" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article<tspan x="810.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">114: the</tspan><tspan x="810.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Appropriation</tspan><tspan x="810.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Bill</tspan></text>
+<rect x="28" y="228" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="228" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="268.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Two side doors: Article 115 for a supplementary or excess grant, and Article 116(1)(a) for a vote on</text>
+<text x="46.0" y="286.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">account when the year begins before the grants are voted.</text></svg><figcaption><span class="fignum">Fig 9</span><b>Six gates, one corridor</b>. The money stage from Article 112 to Article 114, with the three cut motions, the guillotine, and the two side doors for a supplementary grant and a vote on account.</figcaption></figure>
+
+<p><b>The three cut motions, and the one direction they cannot move.</b> A <b>policy cut</b> moves to
+reduce a demand to <b>Re 1</b> and expresses disapproval of the policy behind it. An <b>economy cut</b>
+reduces the demand by a stated amount. A <b>token cut</b> reduces it by <b>100 rupees</b> to ventilate a
+grievance. Under Rules <b>207 to 211</b> none of the three can <b>increase</b> a demand, because
+<b>Article 113(3)</b> allows a demand only on the recommendation of the President, so every increase has to
+come back as a supplementary demand under Article 115. All three are moved in the House of the People
+only, and their admission is in the discretion of the Speaker.</p>
+
+<p><b>The guillotine, and why the committee matters more than the debate.</b> <b>Rule 212</b> puts all the
+outstanding demands for grants to the vote together on the last of the allotted days, so a demand that has
+not been discussed is nevertheless <b>voted</b>. The consequence is the point of the station: the
+departmentally related standing committee on that ministry reports <b>before</b> the demand is taken up,
+which is why the committee stage and not the floor stage is where a demand is actually read.</p>
+
+<p><b>The three funds, and the tax rule.</b> <b>Article 266</b> creates the <b>Consolidated Fund of
+India</b> and the <b>Public Account of India</b>, and money in the Public Account does not need an
+appropriation. <b>Article 267</b> creates the <b>Contingency Fund</b> in the nature of an imprest, placed
+at the disposal of the President, and an advance from it must be <b>recouped</b> to it by law. And
+<b>Article 265</b> is one sentence that governs everything above it: no tax shall be levied or collected
+except by authority of law, so a levy announced in the budget speech has no force until the Finance Act is
+passed.</p>
+
+<p><b>The two statutes a budget session ends with.</b> The <b>Finance Bill</b> carries the tax proposals
+and is passed under <b>Article 117</b> as a money bill; the <b>Appropriation Bill</b> authorises the
+withdrawal of money under <b>Article 114</b>, so a budget session ends with <b>two</b> statutes and not one.
+The <b>Article 151(1)</b> reports of the Comptroller and Auditor General, laid before each House, are what
+let the Public Accounts Committee examine expenditure rather than policy, and <b>Article 149</b> is the
+article that fixes his duties and so gives the committee something to read.</p>
+
+<p><b>The current instance.</b> The Union Budget for <b>2025-26</b> was presented on <b>1 February
+2025</b>, and the <b>Income-tax Act, 2025</b>, which replaces the Act of <b>1961</b>, was passed in the
+monsoon session of 2025 and comes into force on <b>1 April 2026</b>, so the first budget administered
+under it is the budget of <b>2026-27</b>.</p>
+
+<p><b>Trap pair.</b> Not "the House of the People can amend a demand". It can refuse or reduce one and
+cannot increase one, and the money bill is also the one bill the Council of States cannot amend.</p>
+
+<h2 id="s12-10" data-station="s12-10" data-num="12.10" data-nav="The committees" data-group="Part 3 · The procedure"><span class="n">12.10</span>The committees of the purse, and the twenty four that sit all year</h2>
+
+<p><b>The answer in twenty seconds.</b> Three <b>financial committees</b> and <b>24</b> departmentally
+related standing committees do the work the House cannot do on the floor.</p>
+
+<figure id="union-legislature-fig-10" class="fig" data-slug="ch12-committees"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 632" style="display:block;width:100%;height:auto" data-layout="bars" role="img" aria-label="A bar chart of nine committees by size: the Public Accounts Committee with 22 members, 15 from the House of the People and 7 from the Council of States and chaired by the opposition since 1967; the Estimates Committee with 30 members all from the House of the People; the Committee on Public Undertakings with 22; a departmentally related standing committee with 31, of whom 21 are nominated by the Speaker and 10 by the Chairman, for not more than one year; and the Business Advisory, Rules, Privileges and Absence of Members committees at 15 each."><desc>blocks F-014 F-015 F-016 F-017 F-018 F-019 F-020 F-021 F-036. The committee sizes against the House each draws its members from.</desc><defs><marker id="ar-10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="632" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Nine committees, and the size a question asks for</text><line x1="320.0" y1="74.0" x2="320.0" y2="466.0" stroke="#6f675c" stroke-width="1.4"/>
+<line x1="320.0" y1="466.0" x2="886.0" y2="466.0" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-10)"/>
+<text x="306.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Public Accounts, 22</text>
+<rect x="322.0" y="96.0" width="383.2" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
+<text x="715.2" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">22</text>
+<text x="306.0" y="158.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Estimates, 30</text>
+<rect x="322.0" y="142.0" width="522.6" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
+<text x="854.6" y="159.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">30</text>
+<text x="306.0" y="204.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Public Undertakings, 22</text>
+<rect x="322.0" y="188.0" width="383.2" height="24.0" rx="4" fill="#3e5a4c" stroke="#3e5a4c" stroke-width="0"/>
+<text x="715.2" y="205.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">22</text>
+<text x="306.0" y="250.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">A standing committee, 31</text>
+<rect x="322.0" y="234.0" width="540.0" height="24.0" rx="4" fill="#74383c" stroke="#74383c" stroke-width="0"/>
+<text x="872.0" y="251.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">31</text>
+<text x="306.0" y="296.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Business Advisory, 15</text>
+<rect x="322.0" y="280.0" width="261.3" height="24.0" rx="4" fill="#8b7434" stroke="#8b7434" stroke-width="0"/>
+<text x="593.3" y="297.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">15</text>
+<text x="306.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Rules, 15 in each House</text>
+<rect x="322.0" y="326.0" width="261.3" height="24.0" rx="4" fill="#5a544b" stroke="#5a544b" stroke-width="0"/>
+<text x="593.3" y="343.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">15</text>
+<text x="306.0" y="388.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Privileges, 15</text>
+<rect x="322.0" y="372.0" width="261.3" height="24.0" rx="4" fill="#33475b" stroke="#33475b" stroke-width="0"/>
+<text x="593.3" y="389.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">15</text>
+<text x="306.0" y="434.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="end">Absence of Members, 15</text>
+<rect x="322.0" y="418.0" width="261.3" height="24.0" rx="4" fill="#96603f" stroke="#96603f" stroke-width="0"/>
+<text x="593.3" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">15</text>
+<text x="886.0" y="488.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" text-anchor="end">members, with the House they come from</text>
+<text x="44.0" y="506.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">The financial committees take 15 from the House and 7 from the Council of States; a standing committee takes<tspan x="44.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">21 and 10</tspan></text>
+<rect x="28" y="526" width="924" height="70" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="526" width="4" height="70" fill="#8b7434"/>
+<text x="46.0" y="546.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="566.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Twenty four standing committees, 16 serviced by the Lok Sabha secretariat and 8 by the Rajya Sabha</text>
+<text x="46.0" y="584.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">secretariat, and a Minister may not sit on any of them.</text></svg><figcaption><span class="fignum">Fig 10</span><b>Nine committees, and their sizes</b>. Nine committees by membership, with the three financial committees, the twenty four standing committees and the four House committees.</figcaption></figure>
+
+<p><b>The three financial committees.</b> The <b>Public Accounts Committee</b>, set up in <b>1921</b>
+under the Government of India Act <b>1919</b>, has <b>22</b> members, <b>15</b> from the House of the People
+and <b>7</b> from the Council of States, elected every year by proportional representation for a term of
+<b>one year</b>, and no <b>minister</b> may be a member of it. Its chairman is appointed by the
+<b>Speaker</b>, and by convention he has been a member of the <b>opposition</b> since <b>1967</b>; it
+examines the <b>accounts</b> and the <b>audit reports</b> and not the policy behind a scheme, and it looks
+at expenditure for <b>economy, prudence and propriety</b> as well as for legality. The <b>Estimates
+Committee</b> has <b>30</b> members, all from the House of the People, which makes it the <b>largest</b> of
+the committees, and it suggests <b>economies</b> in expenditure and reports on the organisation of
+ministries, but it cannot question the policy Parliament has approved and it has no counterpart in the
+Council of States. The <b>Committee on Public Undertakings</b> has <b>22</b> on the same 15 and 7 split,
+and it examines the Comptroller and Auditor General's reports on public undertakings and their management.
+A question that asks which of the three can examine policy has the answer: none.</p>
+
+<p><b>The twenty four, and how they came.</b> The two Houses adopted rules on <b>29 March 1993</b> creating
+<b>17</b> departmentally related standing committees, replacing three subject committees set up in
+<b>1989</b>. The system was restructured in <b>July 2004</b>, when the number rose from 17 to <b>24</b> and
+each committee was reduced from <b>45</b> members to <b>31</b>, of whom <b>21</b> are nominated by the
+Speaker from the House of the People and <b>10</b> by the Chairman from the Council of States, holding
+office for not more than <b>one year</b>. A <b>Minister</b> cannot be a member of any of them. Of the 24,
+<b>16</b> are serviced by the Lok Sabha secretariat and <b>8</b> by the Rajya Sabha secretariat, the
+servicing secretariat being that of the House whose presiding officer appoints the chairman.</p>
+
+<p><b>The House committees, in four lines.</b> The <b>Business Advisory Committee</b> of the House of the
+People has <b>15</b> members and is chaired by the Speaker. The <b>Rules Committee</b> has <b>15</b> in
+each House and is chaired by the presiding officer. The <b>Committee on Privileges</b> has <b>15</b> in the
+House of the People and <b>10</b> in the Council of States. The <b>Committee on Absence of Members</b>
+exists only in the House of the People and has <b>15</b> members, and the reason the Council of States has
+no counterpart is a matter of <b>inference</b> and is not stated in any source read for this chapter, so
+it prints as an inference and not as a fact.</p>
+
+<p><b>A joint committee, and the one that changed a text.</b> A <b>joint parliamentary committee</b> is
+created for a single bill and its members are named by the two presiding officers. The Joint Committee on
+the <b>Waqf (Amendment) Bill</b> had <b>31</b> members, more than <b>30</b> sittings and <b>284</b>
+delegations before it reported in <b>January 2025</b>, and the government stated in the House on <b>2 April
+2025</b> that it had accepted its recommendations, which makes it the clearest recent example of a
+committee changing a text. The count of <b>25</b> recommendations is a press figure and is <b>to
+verify</b> against the committee's report.</p>
+
+<p><b>And the number that has fallen, which is not about powers.</b> In the <b>15th</b> Lok Sabha
+<b>71 per cent</b> of bills were referred to a standing committee, and in the <b>17th</b> the figure fell to
+about <b>16 per cent</b>. The committees did not lose powers; the House stopped sending them work.</p>
+
+<h2 id="s12-11" data-station="s12-11" data-num="12.11" data-nav="The devices a member has" data-group="Part 3 · The procedure"><span class="n">12.11</span>The devices a member has, and the one that ends a government</h2>
+
+<p><b>The answer in twenty seconds.</b> <b>Question Hour</b> runs for the first hour of a sitting under
+<b>Rule 32</b> and extracts information. <b>Zero Hour</b> has no rule and no guarantee. An
+<b>adjournment motion</b> under <b>Rule 56</b> needs <b>50</b> members and carries censure. A
+<b>censure motion</b> under <b>Rule 184</b> disapproves of a specific policy and removes nobody. A
+<b>calling attention</b> motion under <b>Rule 197</b> asks a Minister to explain. And a <b>no confidence
+motion</b> under <b>Rule 198</b> needs 50 members and can remove the Council of Ministers.</p>
+
+<figure id="union-legislature-fig-11" class="fig" data-slug="ch12-devices"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 781" style="display:block;width:100%;height:auto" data-layout="ladder" role="img" aria-label="A ladder of six devices a member has. Question Hour under Rule 32 runs for the first hour and extracts information. Zero Hour has no rule and no guarantee. An adjournment motion under Rule 56 needs 50 members and carries censure. A censure motion under Rule 184 disapproves of a policy and removes nobody. A calling attention motion under Rule 197 asks a Minister to explain. Only the no confidence motion under Rule 198, with 50 members, carries the consequence of resignation."><desc>blocks F-044 F-045 F-054 J-002. The devices a member has, from Question Hour to the no confidence motion.</desc><defs><marker id="ar-11" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="781" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Six devices, five rules, and the one that can end a government</text><rect x="54.0" y="88.0" width="812.0" height="70.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="72.0" y="118.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Rule 32 <tspan x="136.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Question Hour</tspan></text>
+<text x="136.0" y="140.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the first hour, information and not a decision</text>
+<line x1="84.0" y1="158.0" x2="98.0" y2="180.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-11)"/>
+<rect x="68.0" y="180.0" width="812.0" height="70.0" rx="8" fill="#edebe6" stroke="#5a544b" stroke-width="1.2"/>
+<text x="86.0" y="210.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#5a544b" font-weight="600">no rule <tspan x="150.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">Zero Hour</tspan></text>
+<text x="150.0" y="232.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">no rule, no guarantee, and no vote</text>
+<line x1="98.0" y1="250.0" x2="112.0" y2="272.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-11)"/>
+<rect x="82.0" y="272.0" width="812.0" height="70.0" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="100.0" y="302.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Rule 56 <tspan x="164.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">adjournment motion</tspan></text>
+<text x="164.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">needs 50 members, and carries censure</text>
+<line x1="112.0" y1="342.0" x2="126.0" y2="364.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-11)"/>
+<rect x="96.0" y="364.0" width="812.0" height="70.0" rx="8" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="114.0" y="394.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Rule 184 <tspan x="178.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">censure motion</tspan></text>
+<text x="178.0" y="416.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">disapproves of a policy, removes nobody</text>
+<line x1="126.0" y1="434.0" x2="140.0" y2="456.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-11)"/>
+<rect x="110.0" y="456.0" width="812.0" height="70.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="128.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Rule 197 <tspan x="192.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">calling attention</tspan></text>
+<text x="192.0" y="508.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a Minister explains, and nothing is voted</text>
+<line x1="140.0" y1="526.0" x2="154.0" y2="548.0" stroke="#6f675c" stroke-width="1.2" marker-end="url(#ar-11)"/>
+<rect x="124.0" y="548.0" width="812.0" height="70.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="142.0" y="578.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Rule 198 <tspan x="206.0" font-size="14.59" fill="#23211e" style="font-family:DejaVu Sans,Segoe UI,Roboto,Helvetica,Arial,sans-serif">no confidence</tspan></text>
+<text x="206.0" y="600.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">needs 50 members, and removes a government</text>
+<path d="M 40 80 L 110 648" fill="none" stroke="#ddd5c6" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="36.0" y="664.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">earlier</text>
+<rect x="28" y="657" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="657" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="676.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="696.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Two more sit below the ladder and produce no vote at all: the half an hour discussion under Rule 55</text>
+<text x="46.0" y="714.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">after three days notice, and the short duration discussion under Rule 193, capped at two and a half</text>
+<text x="46.0" y="732.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">hours.</text></svg><figcaption><span class="fignum">Fig 11</span><b>Six devices, one consequence</b>. Six parliamentary devices with the rule and the members each needs, and the one that can remove a government.</figcaption></figure>
+
+<p><b>The two that produce no vote at all.</b> A <b>half an hour discussion</b> under <b>Rule 55</b> raises
+a matter of urgent public importance after a notice of <b>three days</b> and produces no vote. A <b>short
+duration discussion</b> under <b>Rule 193</b> allows a debate of not more than <b>two and a half hours</b>
+on a matter of public interest, also without a vote. A reader who counts them as motions with consequences
+has four devices too many.</p>
+
+<p><b>The case that made the floor the test.</b> In <b>S.R. Bommai</b> the Supreme Court held that the
+majority of a government is to be tested <b>on the floor of the House</b> and not in the Governor's
+assessment, which converted the no confidence motion and the floor test into the constitutional measure of
+confidence. It is the reason the last item in the plate is the only one whose consequence is a
+resignation.</p>
+
+<p><b>Trap pair.</b> Not "a censure motion and a no confidence motion are the same". A censure motion
+censures a policy and leaves the government in office; a no confidence motion tests the majority and, if it
+passes, ends the government.</p>
+
+<h2 id="s12-12" data-num="12.12" data-nav="Privileges" data-group="Part 3 · The procedure"><span class="n">12.12</span>Privileges, and the question of sovereignty</h2>
+
+<p><b>Article 105</b> gives members freedom of speech in Parliament and immunity from proceedings in any
 court in respect of anything said or any vote given, and it protects the publication of parliamentary
-proceedings. The privileges themselves are not codified, and the House is the judge of its own
+proceedings. <b>Article 194</b> gives the same two freedoms and the same immunity to the members of a state
+legislature, and the two articles are read together because a privilege belongs to the House and is exercised by
+the member. The privileges themselves are not codified, and the House is the judge of its own
 privileges, which is a power the Constitution assumes rather than enumerates. The point to remember
 is the asymmetry: a member is free in the House and answerable outside it, and the immunity covers
 what is said and done in Parliament and not what is said to a journalist afterwards.</p>
@@ -557,9 +811,31 @@ what is said and done in Parliament and not what is said to a journalist afterwa
 Concurrent Lists, and on the State List only in the circumstances the Constitution allows; its laws
 are subject to the fundamental rights and to judicial review; and the Constitution itself can be
 amended only by the procedure of Article 368. The doctrine of parliamentary sovereignty belongs to a
-country without a written constitution, and India deliberately has one.</p>
+country without a written constitution, and India deliberately has one. The privileges named by
+<b>Article 105</b> for Parliament and by <b>Article 194</b> for a state legislature are the whole of the
+immunity, and a court protects them as it protects any other provision of the Constitution.</p>
 
-<h2 id="s12-10" data-num="12.10" data-nav="Madhya Pradesh" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">12.10</span>Madhya Pradesh in Parliament</h2>
+<h2 id="s12-17" data-station="s12-17" data-num="12.17" data-nav="The bar on inquiry" data-group="Part 3 · The procedure"><span class="n">12.17</span>Article 122 and Article 212: the bar on inquiry by courts</h2>
+
+<p><b>Article 122</b> provides that the validity of a proceeding in Parliament shall not be called in question
+on the ground of any alleged irregularity of procedure, and that no officer or member of Parliament in whom
+powers are vested for regulating procedure or the conduct of business shall be subject to the jurisdiction of a
+court in respect of the exercise of those powers. <b>Article 212</b> says the same for a state legislature. The
+bar on inquiry by courts is therefore procedural and not absolute: a court may not ask whether a rule of
+procedure was followed, and it may still ask whether the House had the power to do what it did.<sup>‡</sup></p>
+
+<p><b>Where the bar ends.</b> Article 122 protects procedure and it does not protect a law. In <b>Raja Ram
+Pal</b> in 2007 the Supreme Court held that a court may examine whether a House acted within its constitutional
+powers and whether a fundamental right was violated, while it may not review the merits of a decision on
+procedure. The <b>bar on inquiry by courts</b> in <b>Article 122</b> and in <b>Article 212</b> is a rule about the
+internal working of a House, and the two articles are the answer to a question that asks which court may look at
+what Parliament did.</p>
+
+<p><b>The pair to keep together.</b> Article 122 is the bar for Parliament and Article 212 the bar for a state
+legislature, and one reasoning governs both, so an answer that cites one without the other has cited half the
+rule.</p>
+
+<h2 id="s12-13" data-num="12.13" data-nav="Madhya Pradesh" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">12.13</span>Madhya Pradesh in Parliament</h2>
 
 <div class="box mp"><span class="tag">Madhya Pradesh</span>
 <p><b>MP 1 · The state's seats.</b> Madhya Pradesh sends <b>29</b> members to the Lok Sabha and
@@ -593,8 +869,35 @@ House. That is enough to matter in a close vote and not enough to decide one, wh
 condition of a state in a national legislature.</p>
 </div>
 
-<h2 id="s12-11" data-num="12.11" data-nav="Current affairs" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">12.11</span>Current affairs: two windows</h2>
+<h2 id="s12-18" data-station="s12-18" data-num="12.18" data-nav="The Indian Parliamentary Group" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">12.18</span>The Indian Parliamentary Group, and the bodies that carry Parliament's name</h2>
 
+<p>The <b>Indian Parliamentary Group</b> is the national group of the <b>Inter-Parliamentary Union</b>, and it
+was constituted in <b>1949</b>. Every member of either House belongs to the <b>Indian Parliamentary Group</b>,
+the Speaker of the House of the People is its ex officio president, and a secretary general and an office run it.
+It is a body of the members and not of the House: it cannot legislate, it cannot summon a witness, and no vote
+it takes binds Parliament.<sup>‡</sup></p>
+
+<p><b>What it does.</b> The <b>Indian Parliamentary Group</b> selects the delegations that represent India at
+the assemblies of the Inter-Parliamentary Union and at the conferences of the Commonwealth Parliamentary
+Association, and it arranges the exchanges that run the other way when a foreign delegation visits. It also runs
+the parliamentary fellowship and publishes the reports of the national group. The work is diplomatic and it is
+done in Parliament's name, which is why the Speaker presides over the group rather than a minister.</p>
+
+<p><b>The distinction a question turns on.</b> The <b>Indian Parliamentary Group</b> is one of the bodies that
+carry Parliament's name and are not Parliament, the other being a parliamentary forum on a subject such as the
+Millennium Development Goals. Each is a group of members, each is financed from the same purse, and neither can
+do what the House does.</p>
+
+<h2 id="s12-14" data-num="12.14" data-nav="Current affairs" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">12.14</span>Current affairs: two windows</h2>
+<article class="ca" data-id="CA-0014" data-date="2024-06-26" data-kind="election"
+ data-instrument="the constitution of the Eighteenth Lok Sabha in June 2024 and the election of the Speaker on 26 June 2024" data-subject-home="s12-14"
+ data-secondary-homes="s12-0" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-II polity"
+ data-status="in force" data-commenced="the constitution of the Eighteenth Lok Sabha in June 2024 an"
+ data-as-of="2026-11-01" data-review-by="2027-01-15"
+ data-source="The record of the Eighteenth Lok Sabha and the Speaker election of 26 June 2024 stated above this block"
+ data-why-it-changes="A House with no single party in a majority is the case the chapter is written for, because every procedural question changes with it."
+ data-later-status="unchanged">
 <p><b>Window one, 2020 to 2024.</b> The <b>18th Lok Sabha</b> was constituted in June 2024, with the
 Bharatiya Janata Party at <b>240</b> seats and the Indian National Congress at <b>99</b>, a House in
 which no single party had a majority. On <b>26 June 2024</b> <b>Om Birla</b> was elected Speaker,
@@ -613,59 +916,55 @@ laid before both Houses on <b>13 February 2025</b>. The Lok Sabha passed the bil
 of 3 April 2025 by <b>288 votes to 232</b> after a debate of about twelve hours, and the Rajya Sabha
 passed it on 4 April by <b>128 votes to 95</b>; the President assented on <b>5 April 2025</b>.<sup>‡</sup></p>
 
-<figure id="union-legislature-fig-9" class="fig"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 544" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Five numbered beats follow the Waqf (Amendment) Bill from its introduction in August 2024 through the Joint Committee, its report, the two votes in April 2025, and the assent."><defs><marker id="ar-9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="544" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17" fill="#23211e" font-weight="600">One bill, five stages, 2024 and 2025</text><g style="--step:0">
-<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6f675c" font-weight="600">STEP BY STEP</text>
+<figure id="union-legislature-fig-12" class="fig" data-slug="ch13-story"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 594" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Five numbered beats follow the Waqf (Amendment) Bill from its introduction in August 2024 through the Joint Committee, its report, the two votes in April 2025, and the assent."><defs><marker id="ar-12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="594" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">One bill, five stages, 2024 and 2025</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">STEP BY STEP</text>
 </g>
 <g style="--step:1">
-<rect x="60.0" y="88.0" width="274.7" height="116.2" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<rect x="60.0" y="88.0" width="274.7" height="131.8" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
 <circle cx="82.0" cy="110.0" r="11" fill="#96603f"/>
-<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">1</text>
-<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">Introduced</text>
-<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">the Waqf (Amendment) Bill is</text>
-<text x="78.0" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">introduced on 8 August 2024</text>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Introduced</text>
+<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Waqf (Amendment) Bill is<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">introduced on 8 August 2024</tspan></text>
 </g>
-<line x1="336.7" y1="146.1" x2="348.7" y2="146.1" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-9)"/>
+<line x1="336.7" y1="153.9" x2="348.7" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-12)"/>
 <g style="--step:2">
-<rect x="352.7" y="88.0" width="274.7" height="116.2" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<rect x="352.7" y="88.0" width="274.7" height="131.8" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
 <circle cx="374.7" cy="110.0" r="11" fill="#33475b"/>
-<text x="374.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">2</text>
-<text x="398.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">Committed</text>
-<text x="370.7" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">a Joint Committee of 21 Lok Sabha and</text>
-<text x="370.7" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">10 Rajya Sabha members is set up</text>
+<text x="374.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">2</text>
+<text x="398.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Committed</text>
+<text x="370.7" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a Joint Committee of 21 Lok<tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Sabha and 10 Rajya Sabha</tspan><tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">members is set up</tspan></text>
 </g>
-<line x1="629.3" y1="146.1" x2="641.3" y2="146.1" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-9)"/>
+<line x1="629.3" y1="153.9" x2="641.3" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-12)"/>
 <g style="--step:3">
-<rect x="645.3" y="88.0" width="274.7" height="116.2" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
+<rect x="645.3" y="88.0" width="274.7" height="131.8" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
 <circle cx="667.3" cy="110.0" r="11" fill="#8b7434"/>
-<text x="667.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">3</text>
-<text x="691.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">Reported</text>
-<text x="663.3" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">the report is presented on 31 January</text>
-<text x="663.3" y="152.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">2025 and laid on 13 February</text>
+<text x="667.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">3</text>
+<text x="691.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Reported</text>
+<text x="663.3" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the report is presented on 31<tspan x="663.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">January 2025 and laid on 13</tspan><tspan x="663.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">February</tspan></text>
 </g>
 <g style="--step:4">
-<rect x="60.0" y="244.2" width="274.7" height="116.2" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
-<circle cx="82.0" cy="266.2" r="11" fill="#3e5a4c"/>
-<text x="82.0" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">4</text>
-<text x="106.0" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">Voted</text>
-<text x="78.0" y="293.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">the Lok Sabha passes it 288 to 232,</text>
-<text x="78.0" y="308.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">the Rajya Sabha 128 to 95</text>
+<rect x="60.0" y="259.8" width="274.7" height="131.8" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<circle cx="82.0" cy="281.8" r="11" fill="#3e5a4c"/>
+<text x="82.0" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">4</text>
+<text x="106.0" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Voted</text>
+<text x="78.0" y="308.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Lok Sabha passes it 288<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">to 232, the Rajya Sabha 128</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">to 95</tspan></text>
 </g>
-<line x1="336.7" y1="302.3" x2="348.7" y2="302.3" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-9)"/>
+<line x1="336.7" y1="325.7" x2="348.7" y2="325.7" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-12)"/>
 <g style="--step:5">
-<rect x="352.7" y="244.2" width="274.7" height="116.2" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
-<circle cx="374.7" cy="266.2" r="11" fill="#74383c"/>
-<text x="374.7" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="white" text-anchor="middle" font-weight="600">5</text>
-<text x="398.7" y="271.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e" font-weight="600">Assented</text>
-<text x="370.7" y="293.2" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">the President assents on 5 April 2025</text>
-<text x="370.7" y="308.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.4" fill="#6f675c">and it becomes an Act</text>
+<rect x="352.7" y="259.8" width="274.7" height="131.8" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<circle cx="374.7" cy="281.8" r="11" fill="#74383c"/>
+<text x="374.7" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">5</text>
+<text x="398.7" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Assented</text>
+<text x="370.7" y="308.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the President assents on 5<tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">April 2025 and it becomes an</tspan><tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Act</tspan></text>
 </g>
-<rect x="28" y="402" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
-<rect x="28" y="402" width="4" height="106" fill="#8b7434"/>
-<text x="46.0" y="422.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
-<text x="46.0" y="442.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">Why it happened: a bill with a large opposition objection went to a committee rather than straight to a vote, which is</text>
-<text x="46.0" y="460.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">what committees are for. What followed: the committee reported, the government accepted its own members amendments,</text>
-<text x="46.0" y="478.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">the opposition amendments were voted down, and each House voted separately. What the episode shows is the whole route</text>
-<text x="46.0" y="496.4" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#23211e">of an ordinary bill in one piece of legislation.</text></svg><figcaption><span class="fignum">Fig 9</span><b>One bill, five stages</b>. The complete passage of a bill in five beats, using a law of 2025 as the example.</figcaption></figure>
+<rect x="28" y="434" width="924" height="124" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="434" width="4" height="124" fill="#8b7434"/>
+<text x="46.0" y="453.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="473.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Why it happened: a bill with a large opposition objection went to a committee rather than straight</text>
+<text x="46.0" y="491.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">to a vote, which is what committees are for. What followed: the committee reported, the government</text>
+<text x="46.0" y="509.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">accepted its own members amendments, the opposition amendments were voted down, and each House voted</text>
+<text x="46.0" y="527.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">separately. What the episode shows is the whole route of an ordinary bill in one piece of</text>
+<text x="46.0" y="545.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">legislation.</text></svg><figcaption><span class="fignum">Fig 12</span><b>One bill, five stages</b>. The complete passage of a bill in five beats, using a law of 2025 as the example.</figcaption></figure>
 
 <p>Two lessons come out of that sequence and neither is political. The first is that a joint committee is where a contested bill is in substance drafted: the committee adopted amendments in 14
 clauses, and the opposition amendments, and the dissent notes attached to the report, became the
@@ -673,10 +972,11 @@ material of the debate in both Houses. The second is that the two Houses voted s
 different margins, 288 to 232 in a House of 543 and 128 to 95 in a House with a smaller working
 strength, which is what the Constitution intends when it gives the Houses different compositions and
 the same power over an ordinary bill.</p>
+</article>
 
-<h2 id="s12-12" data-num="12.12" data-nav="The card" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">12.12</span>The card, and what this chapter admits</h2>
+<h2 id="s12-15" data-num="12.15" data-nav="The card" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">12.15</span>The card, and what this chapter admits</h2>
 
-<div class="box card" data-card="s12-12"><span class="tag">The card · Parliament</span>
+<div class="box card" data-card="s12-15"><span class="tag">The card · Parliament</span>
 <p><b>Three parts.</b> President, Council of States, House of the People. Article 79. The President is
 not a member and is part of Parliament.</p>
 <p><b>The numbers.</b> Rajya Sabha 245: 225 states, 8 union territories, 12 nominated. Lok Sabha 543:
@@ -707,6 +1007,36 @@ Constitution. The Leader of the Opposition is described as a statutory office an
 one, because that is what it is: the 1977 Act created it, and the Constitution does not mention
 it.</p>
 
+<h2 id="panel-union-legislature">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 122</b></td><td>5</td><td>12.17 Article 122 and Article 212: the bar on inquiry by courts</td></tr>
+<tr><td><b>Article 112</b></td><td>4</td><td>12.16 The Second Schedule, and what a presiding officer is paid</td></tr>
+<tr><td><b>Article 212</b></td><td>4</td><td>12.17 Article 122 and Article 212: the bar on inquiry by courts</td></tr>
+<tr><td><b>Article 114</b></td><td>3</td><td>12.9 From grant to appropriation: six gates, three cuts and three funds</td></tr>
+<tr><td><b>Article 81</b></td><td>3</td><td>12.1 The two Houses, and how each is filled</td></tr>
+<tr><td><b>Article 102</b></td><td>2</td><td>12.3 Membership, disqualification and the Tenth Schedule</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3>
+<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
+<tr><td><b>Kihoto Hollohan v. Zachillhu</b></td><td>1992</td><td>The Tenth Schedule is valid, the decision of the presiding officer on a defection is subject to judicial review, and paragraph 7 of the Schedule is struck down for want of ratification.</td></tr>
+<tr><td><b>S. R. Bommai v. Union of India</b></td><td>1994</td><td>The floor of the House is the only test of majority, a proclamation under Article 356 is subject to judicial review, and the House may not be dissolved before Parliament has considered the proclamation.</td></tr>
+</tbody></table></div>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1919</b></td><td>12.10</td></tr>
+<tr><td><b>1921</b></td><td>12.10</td></tr>
+<tr><td><b>1949</b></td><td>12.18</td></tr>
+<tr><td><b>1951</b></td><td>12.2</td></tr>
+<tr><td><b>1952</b></td><td>12.2</td></tr>
+<tr><td><b>1960</b></td><td>12.7</td></tr>
+<tr><td><b>1961</b></td><td>12.9</td></tr>
+<tr><td><b>1962</b></td><td>12.13</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>12.13 Madhya Pradesh in Parliament</b> names Article 174, Article 85, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p>
       <div class="prevnext">
       <a href="12-union-executive.html"><span class="dir">Previous</span><span class="nm">← 12 · Union Executive</span></a>
       <a href="14-state-executive.html"><span class="dir">Next</span><span class="nm">14 · State Executive →</span></a>

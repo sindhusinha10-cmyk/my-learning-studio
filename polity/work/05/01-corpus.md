@@ -90,7 +90,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 
 *68 distinct passages, carried by 14 books.*
 
-- 10 Fraternity Sense of brotherhood- to assure two things– the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
+- 10 Fraternity Sense of brotherhood- to assure two things- the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
   <sub>Indian Polity Quick Revision (for  p11</sub>
 - 12 We, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens:  
   <sub>UPSC CSE Smash Mains 2026 X-Factor p12</sub>
@@ -150,7 +150,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 
 *222 distinct passages, carried by 21 books.*
 
-- 10 Fraternity Sense of brotherhood- to assure two things– the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
+- 10 Fraternity Sense of brotherhood- to assure two things- the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
   <sub>Indian Polity Quick Revision (for  p11</sub>
 - 11 PYQs  [UPSC 2015] Discuss each adjective attached to the word ‘Republic’ in the preamble.  
   <sub>UPSC CSE Smash Mains 2026 X-Factor p11</sub>
@@ -180,7 +180,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 
 *145 distinct passages, carried by 18 books.*
 
-- 10 Fraternity Sense of brotherhood- to assure two things– the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
+- 10 Fraternity Sense of brotherhood- to assure two things- the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
   <sub>Indian Polity Quick Revision (for  p11</sub>
 - 20 JUDICIAL PRONOUNCEMENTS - PREAMBLE AS PART OF CONSTITUTION OR NOT? Berubari Union case (1960) Although preamble assists at interpretation of constitution and key to the minds of the makers of the Constitution, Supreme Court specifically opined that Preamble is not a part of the Constitution.  
   <sub>SAMPOORNA INDIAN POLITY AND CONSTI p31</sub>
@@ -210,7 +210,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 
 *626 distinct passages, carried by 26 books.*
 
-- 10 Fraternity Sense of brotherhood- to assure two things– the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
+- 10 Fraternity Sense of brotherhood- to assure two things- the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
   <sub>Indian Polity Quick Revision (for  p11</sub>
 - 14, 15, 19 and 21 or the ‘basic structure’ of the constitution.  
   <sub>SAMPOORNA INDIAN POLITY AND CONSTI p91</sub>
@@ -258,7 +258,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
   <sub>Indian Constitution  Indain Polity p79</sub>
 - Emphasizing on Basic Structure , In the landmark Minerva Mills (1980) ruling, Chief Justice Y.  
   <sub>UPSC Udaan 2026 Polity (Physics Wa p29</sub>
-- Empowers the judiciary to review and nullify unconstitutional amendments.Eg-Minerva Mills case, 1980—SC struck down parts of the 42nd Amendment that curtailed judicial review.  
+- Empowers the judiciary to review and nullify unconstitutional amendments.Eg-Minerva Mills case, 1980 - SC struck down parts of the 42nd Amendment that curtailed judicial review.  
   <sub>UPSC CSE Smash Mains 2026 X-Factor p190</sub>
 - Further, in S R Bommai Case the Supreme Court reiterated that Preamble indicates basic structure of the Constitution.  
   <sub>A Complete Solution to Important J p10</sub>
@@ -305,7 +305,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 
 *11 distinct passages, carried by 11 books.*
 
-- 10 Fraternity Sense of brotherhood- to assure two things– the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
+- 10 Fraternity Sense of brotherhood- to assure two things- the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
   <sub>Indian Polity Quick Revision (for  p11</sub>
 - 3 STATUS OF PREAMBLE • Supreme Court said that Preamble shows the general purpose behind the several provisions in the constitution and is a key to the minds of the makers of the constitution.  
   <sub>Polity (Ufaber, UPSC Pathshala) (z p18</sub>
@@ -332,7 +332,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 
 *40 distinct passages, carried by 15 books.*
 
-- 10 Fraternity Sense of brotherhood- to assure two things– the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
+- 10 Fraternity Sense of brotherhood- to assure two things- the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.  
   <sub>Indian Polity Quick Revision (for  p11</sub>
 - 20 JUDICIAL PRONOUNCEMENTS - PREAMBLE AS PART OF CONSTITUTION OR NOT? Berubari Union case (1960) Although preamble assists at interpretation of constitution and key to the minds of the makers of the Constitution, Supreme Court specifically opined that Preamble is not a part of the Constitution.  
   <sub>SAMPOORNA INDIAN POLITY AND CONSTI p31</sub>
@@ -389,7 +389,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 - 22 Criticism of Basic Structure .............................
 - Perhaps the best summary of the principles that the nationalist movement brought to the Constituent Assembly is the Objectives Resolution moved by ‘Jawaharlal Nehru’ in 1946.
 - SC ruled, constituent power of Parliament doesn’t allow it to change the ‘basic structure’ of the constitution.
-- SC held that “the Indian Constitution is founded on the bedrock of the balance between the Fundamental Rights and the DPSPs” – Basic Structure.
+- SC held that “the Indian Constitution is founded on the bedrock of the balance between the Fundamental Rights and the DPSPs” - Basic Structure.
 
 **Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk).pdf** · 86 unique
 
@@ -442,7 +442,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 - Hence, the Indian Constitution embodies the The term ‘secular’ was added to the Preamble of the Indian Constitution by the 42nd Constitutional Amendment Act of 1976.
 - T CHAPTER 5 Preamble of the Constitution he American Constitution was the first to begin with a Preamble.
 - Democratic A democratic11 polity, as stipulated in the Preamble, is based on the doctrine of popular sovereignty, that is, possession of supreme power by the people.
-- Justice The term ‘justice’ in the Preamble embraces three distinct forms—social, economic and political, secured through various provisions of Fundamental Rights and Directive Principles.
+- Justice The term ‘justice’ in the Preamble embraces three distinct forms - social, economic and political, secured through various provisions of Fundamental Rights and Directive Principles.
 - The Supreme Court, however, held that the Preamble is a part of the Constitution.
 
 **A Complete Solution to Important Judgements and Their Significance for upsc civil services examination (Only IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf** · 13 unique
@@ -495,7 +495,7 @@ Ranked so that the passages fewest books carry come first: a passage in one book
 - 23 BASIC STRUCTURE OF THE CONSTITUTION .................................................................................................................
 - 7 SALIENT FEATURES OF CONSTITUTION 1) Lengthiest Written Constitution Originally (1949), the Constitution contained a Preamble, 395 Articles (divided into 22 Parts) and 8 Schedules 2) Drawn From Various Sources The Constitution of India has borrowed most of its provisions from the Constitutions of various other countries as well as from the Government of India Act of 1935.
 - 9) French Constitution Republic and the ideals of liberty, equality and fraternity in the Preamble 10) South African Constitution Procedure for amendment of the Constitution and election of members of Rajya Sabha.
-- 10 Fraternity Sense of brotherhood- to assure two things– the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.
+- 10 Fraternity Sense of brotherhood- to assure two things- the dignity of the individual and the unity and integrity of the nation word ‘integrity’ has been added to the preamble by the 42nd Constitutional Amendment (1976) PREAMBLE AS PART OF THE CONSTITUTION Berubari Union case(1960) Supreme Court specifically opined that Preamble is not a part of the Constitution.
 - Kesavananda Bharati case (1973) the Supreme Court again held that the Preamble is an integral part of the Constitution STATUS OFPREAMBLE Like any other part of the Constitution, the Preamble was also enacted by the Constituent Assembly;
 - 42nd Amendment Act, 1976 Since the 42nd Amendment Act is the most comprehensive amendment of the Indian Constitution, called the ‘Mini-Constitution,’ candidates can read about it in detail in the linked article.
 

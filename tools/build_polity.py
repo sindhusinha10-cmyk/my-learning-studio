@@ -20,6 +20,7 @@ import inline_svg  # noqa: E402  (local module, next to this file)
 import nodash  # noqa: E402  (punctuation guard; see tools/nodash.py)
 import plates
 import figures_all  # noqa: E402
+import panels  # noqa: E402  (the revision panel every content chapter closes with)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIGS = {}
@@ -149,10 +150,37 @@ CHAPTERS = [
     ('27', 'administration-governance', 'Administration & Governance', 'M6',
      'Civil services, the administrative structure, and the governance themes that dominate Mains GS-II.',
      ['civil services', 'governance', 'transparency'], 40),
-    ('28', 'elite-document', '“An Elite Document”?', 'M6',
-     'Six charges against the Constituent Assembly, six counters, and the verdict that survives both.',
-     ['debate', 'Austin', 'Ambedkar'], 26),
-    ('29', 'mains-answer', 'Mains Answer Lab', 'M6',
+    ('28a', 'prelims-how-and-method', 'Prelims Bank · How It Works', 'M6',
+     'Three tracks, the negative marking arithmetic, the elimination method and the time budget of a paper.',
+     ['prelims', 'negative marking'], 16),
+    ('28b', 'prelims-upsc', 'Prelims Bank · The UPSC Track', 'M6',
+     'The Union prelims items, each with the key, the reason and the trap.',
+     ['UPSC prelims', 'elimination'], 18),
+    ('28c', 'prelims-mppsc', 'Prelims Bank · The State Tracks', 'M6',
+     'The MPPSC items in the State vocabulary, and a column for the other State commissions.',
+     ['MPPSC', 'State PSC'], 18),
+    ('28d', 'prelims-mocks', 'Prelims Bank · Two Mocks', 'M6',
+     'One timed mock in each pattern, with the marking and the key withheld.',
+     ['mock', 'timed'], 12),
+    ('28e', 'prelims-ledger', 'Prelims Bank · The Ledger', 'M6',
+     'The disputed keys, the items by track, and the defect the ledger names.',
+     ['ledger', 'disputed key'], 12),
+    ('29a', 'mains-method', 'Mains Lab · Form and Budget', 'M6',
+     'The facsimile page, the word band, and the four parts of an answer.',
+     ['mains', 'word budget'], 14),
+    ('29b', 'mains-upsc-bank', 'Mains Lab · The Union Bank', 'M6',
+     'Instruction words, the limbs of a question, and the Union questions by chapter.',
+     ['mains question', 'decode'], 14),
+    ('29c', 'mains-models', 'Mains Lab · Twelve Answers', 'M6',
+     'Twelve model answers in facsimile, each inside its band, each with a margin diagram.',
+     ['model answer', 'facsimile'], 30),
+    ('29d', 'mains-mppsc', 'Mains Lab · The State Lab', 'M6',
+     'The State mains question, and where the State material sits.',
+     ['MPPSC mains'], 12),
+    ('29e', 'mains-ledger', 'Mains Lab · The Ledger', 'M6',
+     'Twelve answers against their bands, and the six checks of a page.',
+     ['ledger', 'check'], 12),
+    ('28', 'mains-answer', 'Mains Answer Lab', 'M6',
      'Question decode, word budgets, a 249-word model answer, a Hindi version and the quote bank.',
      ['15 marks', 'answer writing'], 22),
 ]
@@ -319,6 +347,23 @@ FOOTER_GENERAL = ('Sources: M. Laxmikanth, Indian Polity, 8th edition; the Const
 FOOTER_INDEX = ('Polity Notes · complete GS-II course · static HTML, no dependencies, A4 print '
                 'stylesheet.')
 
+FONTS_CSS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         "polity", "assets", "fonts.css")
+
+
+def fonts_block():
+    """The two @font-face rules, with the prefix this build needs.
+
+    The site pages sit in polity/ beside assets/, so from a page here the files are
+    at assets/fonts/. assets/fonts.css carries the token {{A}} because the book build
+    inlines the same file from polity/book/, where the same files are at
+    ../assets/fonts/. A page left holding the token fetches nothing and still looks
+    handwritten, so tools/check_fonts.py resolves every url() after either build.
+    """
+    sheet = open(FONTS_CSS, encoding="utf-8").read()
+    return '<style>\n' + sheet.replace("url({{A}}", "url(assets/") + '</style>\n'
+
+
 PAGE = """<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
@@ -327,7 +372,7 @@ PAGE = """<!DOCTYPE html>
 <title>{title} | Polity Notes</title>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="assets/notes.css">
-</head>
+{fonts}</head>
 <body>
 <div class="readbar"></div>
 
@@ -394,7 +439,25 @@ def build(check=False):
                     'the-charges': '03b-the-charges.html',
                     'the-legacy': '03c-the-legacy.html',
                     'preamble': '05-preamble.html',
-                    'centre-state-relations': '19-centre-state-relations.html'}.get(slug, '')
+                    'centre-state-relations': '19-centre-state-relations.html',
+                    'inter-state-relations': '20-inter-state-relations.html',
+                    'local-government': '21-local-government.html',
+                    'uts-scheduled-tribal-areas': '22-uts-scheduled-tribal-areas.html',
+                    'constitutional-bodies': '23-constitutional-bodies.html',
+                    'non-constitutional-bodies': '24-non-constitutional-bodies.html',
+                    'regulatory-quasi-judicial': '25-regulatory-quasi-judicial.html',
+                    'elections-rpa': '26-elections-rpa.html',
+                    'administration-governance': '27-administration-governance.html',
+                    'prelims-how-and-method': '28a-prelims-how-and-method.html',
+                    'prelims-upsc': '28b-prelims-upsc.html',
+                    'prelims-mppsc': '28c-prelims-mppsc.html',
+                    'prelims-mocks': '28d-prelims-mocks.html',
+                    'prelims-ledger': '28e-prelims-ledger.html',
+                    'mains-method': '29a-mains-method.html',
+                    'mains-upsc-bank': '29b-mains-upsc-bank.html',
+                    'mains-models': '29c-mains-models.html',
+                    'mains-mppsc': '29d-mains-mppsc.html',
+                    'mains-ledger': '29e-mains-ledger.html'}.get(slug, '')
         if BOOK_SRC:
             BOOK_SRC = os.path.join(ROOT, 'book', 'src', BOOK_SRC)
         if BOOK_SRC and os.path.exists(BOOK_SRC):
@@ -406,14 +469,14 @@ def build(check=False):
         # by inline_svg.number_figures, so drawings and photographs share one
         # sequence (Fig 1 to Fig N) instead of two competing ones.
         def _marker(m):
-            kind, name = m.group(1), m.group(2)
+            kind, name, flag = m.group(1), m.group(2), (m.group(3) or '')
             if kind == 'SCENE':
                 return figures_all.scene_html(name, '')
             if kind == 'PLATE':
                 return plates.plate_html(name, '')
-            return figures_all.figure_html(name, '')
+            return figures_all.figure_html(name, '', bare=(flag == 'bare'))
 
-        body = re.sub(r'<!--(FIG|SCENE|PLATE):([\w][\w -]*?)(?:#[\w.]+)?-->', _marker, body)
+        body = re.sub(r'<!--(FIG|SCENE|PLATE):([\w][\w -]*?)(?:#([\w.]+))?-->', _marker, body)
 
         # A marker the substitution did not recognise stays behind as an HTML
         # comment: an invisible hole where a figure should be. Say so loudly.
@@ -429,6 +492,11 @@ def build(check=False):
 
         # every figure carries its own appearance, an id, and a visible label
         body = inline_svg.inline_all(body)
+        # the same revision panel the book closes each content chapter with, so the
+        # two surfaces of a chapter are one text and not two (D-52)
+        _ch = re.search(r'data-chapter="(\d+)"', body)
+        if _ch and 0 < int(_ch.group(1)) <= 26 and 'id="panel-' not in body:
+            body = body + '\n' + panels.panel(body, slug)
         body, figs = inline_svg.anchor_figures(body, slug)
         body = inline_svg.number_figures(body)
         FIGS[slug] = figs
@@ -456,7 +524,7 @@ def build(check=False):
 
         page = PAGE.format(
             title=html.escape(chapter[2]), desc=desc, topbar=topbar(slug),
-            sidebar=sb, body=body, prevnext=pn, footer=footer)
+            sidebar=sb, body=body, prevnext=pn, footer=footer, fonts=fonts_block())
 
         out_path = os.path.join(ROOT, name)
         hits = nodash.enforce(page, name, soft=True)
@@ -554,7 +622,8 @@ def scenes_page():
     page = PAGE.format(title='The scenes', desc='Every illustrated event in the polity course',
                        topbar=topbar('scenes'), sidebar=sb, body=body, prevnext='',
                        footer='Generated illustrations in one house style. No date, name or '
-                              'number appears inside a picture; the caption carries it.')
+                              'number appears inside a picture; the caption carries it.',
+                       fonts=fonts_block())
     nodash.enforce(page, 'scenes.html')
     open(os.path.join(ROOT, 'scenes.html'), 'w', encoding='utf-8').write(page)
     print(f'  built: scenes.html')
@@ -573,9 +642,9 @@ def write_gallery():
         # every figure carries the same internal marker ids; make them unique on
         # this page, or two figures on one page share a marker and one renders wrong
         nfig += 1
-        for mid in set(re.findall(r'id="(ar-\d+)"', blk)):
-            blk = blk.replace(f'id="{mid}"', f'id="{mid}-{nfig}"')
-            blk = blk.replace(f'url(#{mid})', f'url(#{mid}-{nfig})')
+        # every figkit figure numbers its marker ar-1 and every hand-drawn one
+        # calls its markers ah and ahr, so both families collide on one page
+        blk = inline_svg.unique_ids(blk, nfig)
         if slug != seen:
             seen = slug
             out.append(f'<h2 id="{slug}"><span class="num">{num}</span>'
@@ -588,7 +657,8 @@ def write_gallery():
     page = PAGE.format(title='All figures', desc='Every diagram in the Polity Notes course',
                        topbar=topbar('figures'), sidebar=sb, body=body, prevnext='',
                        footer='Hand-authored SVG. Each figure is self-contained: no stylesheet '
-                              'needed, so it prints, exports and embeds correctly.')
+                              'needed, so it prints, exports and embeds correctly.',
+                       fonts=fonts_block())
     nodash.enforce(page, 'figures.html')
     open(os.path.join(ROOT, 'figures.html'), 'w', encoding='utf-8').write(page)
     print(f'  built: figures.html  ({len(GALLERY)} figures)')

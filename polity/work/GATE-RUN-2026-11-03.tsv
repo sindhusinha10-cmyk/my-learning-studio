@@ -1,0 +1,24 @@
+band	gate	script	flags	exit	last line
+twelve	figures	figcheck.py	--strict	0	818 figures · 0 fail · 818 pass
+twelve	chapters	check_chapter.py	--strict	0	29 chapters checked, 29 pass, 0 fail
+twelve	gaps	coverage_audit.py	--gaps --strict	0	GAP GATE: TREATED 36, TREATED ELSEWHERE 0, PARTIAL 0, ABSENT 0, UNMEASURED 0 over 36 row(s)
+twelve	parity	check_parity.py	none	0	PARITY: 7 rule(s), 0 finding(s)
+twelve	render	check_render.py	none	0	  display 697.2px on 3 page(s) and 40 figure(s): root html{font-size:19px}; .page{max-width:47re
+twelve	markers	check_markers.py	none	0	MARKERS: no marker survived into the 46 built page(s)
+twelve	numbering	check_numbering.py	none	0	SWEEP: labels, blueprints and references agree
+twelve	units	check_units.py	none	0	UNIT CHECK: 1 count(s) without a base on 42 page(s).
+twelve	keys	check_keys.py	--quiet	0	SUMMARY: 30 keyed answers and 12 mains items checked; 0 disagree.
+twelve	images	check_images.py	none	0	IMAGE LEDGER: every file has a status and every reference resolves
+twelve	plate context	check_plate_context.py	none	0	PLATES: every plate that declares its slots carries them
+twelve	dashes	nodash.py	none	0	no dashes on the served surfaces
+open	current affairs	check_current_affairs.py	none	0	CURRENT AFFAIRS: every block carries seventeen fields, a derived window and a live review date
+open	links	check_links.py	none	0	LINKS: every block carries twelve fields, a reason in the band and a target that resolves
+open	plates	check_plates.py	none	0	PASS: every plate meets the budget and every promised station has one.
+open	copy	check_copy.py	none	0	42 file(s) scanned, 0 line(s) that talk about the page.
+open	annot	check_annot.py	none	0	SELFTEST: the clean plate passes all seven and the broken one trips four rules: BAD, BELOW, MISS
+open	fonts	check_fonts.py	none	0	FONTS: every face URL resolves from the page that carries it
+open	self contained	check_selfcontained.py	none	0	SELF CONTAINMENT: reported, not failed. --strict is the gate for the round that does the expansi
+open	facsimile	check_facsimile.py	none	0	THE PAGE: text, ruled in CSS, seven marks found, inside the word band
+open	station words	station_words.py	none	0	  s28-9          198  28.9Checking an answer: the six checks to make on a page b
+open	register	register_check.py	none	0	44 pages, mean 1.3 per 1000, 2 above the ceiling of 3.0
+open	by hand	byhand_check.py	none	0	all three rules hold

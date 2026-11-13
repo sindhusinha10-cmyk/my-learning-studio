@@ -1,0 +1,56 @@
+{
+ "sources": [
+  {
+   "id": "coi-117-3",
+   "status": "verified",
+   "kind": "constitution",
+   "citation": "Constitution of India, Article 117(3)",
+   "locator": "Article 117(3)",
+   "url": "https://indiankanoon.org/doc/99446/",
+   "retrieved": "2026-10-28",
+   "text": "(3) A Bill which, if enacted and brought into operation, would involve expenditure from the Consolidated Fund of India shall not be passed by either House of Parliament unless the President has recommended to that House the consideration of the Bill.",
+   "must_match_terms": [
+    "Consolidated Fund of India"
+   ],
+   "never_terms": [
+    "Consolidated Fund of the State"
+   ],
+   "assertions": [
+    {
+     "pattern": "unless the President has recommended",
+     "note": "a condition of passage"
+    },
+    {
+     "pattern": "(either House|neither House)",
+     "note": "the bar binds whichever House holds the bill"
+    }
+   ]
+  },
+  {
+   "id": "coi-262",
+   "status": "unverified",
+   "kind": "constitution",
+   "citation": "Constitution of India, Article 262",
+   "locator": "Article 262(1) and 262(2)",
+   "url": "to fetch",
+   "retrieved": "",
+   "text": "",
+   "must_match_terms": [],
+   "never_terms": [],
+   "assertions": []
+  },
+  {
+   "id": "coi-263",
+   "status": "unverified",
+   "kind": "constitution",
+   "citation": "Constitution of India, Article 263",
+   "locator": "Article 263",
+   "url": "to fetch",
+   "retrieved": "",
+   "text": "",
+   "must_match_terms": [],
+   "never_terms": [],
+   "assertions": []
+  }
+ ]
+}
