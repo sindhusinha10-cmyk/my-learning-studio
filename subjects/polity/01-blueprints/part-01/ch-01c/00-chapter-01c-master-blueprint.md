@@ -169,3 +169,4 @@ Unlike the commercial monopoly and parliamentary regulation of the Company perio
 | **Communal Franchise** | None | None | Muslims only | Sikhs, Christians, Europeans | SCs, Women, Labor | Universal (via Assembly mandate) |
 | **Judicial Body** | Crown chartered courts | High Courts Act 1861 | Privy Council appeals | Privy Council appeals | Federal Court (1937) | Supreme Court predecessor |
 | **Modern Legacy** | Civil Service control | Ordinance (Art 123) | Communal sensitivities | Bicameralism (Arts 79-80) | 60% of 1950 Constitution | Sovereign transfer of power |
+

@@ -21,3 +21,4 @@
 2. **Retrieve Primary Case Files & Commissions:**
    - Compile deep research briefs on the Trial of Maharaja Nand Kumar (1775), the Patna Case (1777), the Kasijora Case (1779), and the Lee Commission (1924).
    - Write structured dossiers to `subjects/polity/04-research/` and push to branch `arena/457a4487-mp`.
+

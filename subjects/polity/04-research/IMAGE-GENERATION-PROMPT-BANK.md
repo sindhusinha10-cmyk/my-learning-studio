@@ -84,3 +84,4 @@
 - **Aspect Ratio:** 16:9 widescreen (`--ar 16:9`).
 - **Prompt:**
   > *Historic 1947 photojournalistic engraving style. Viceroy House, New Delhi, 2 June 1947. Viceroy Lord Mountbatten sits at the head of a large circular conference table presenting the 3 June Partition Plan. Seated around the table are Jawaharlal Nehru, Sardar Vallabhbhai Patel, Muhammad Ali Jinnah, Liaquat Ali Khan, and Acharya Kripalani. Serious historical expressions, maps of undivided India spread on table, intense historic gravity, detailed realistic ink hatching. Zero text, zero map labels, zero typography.*
+

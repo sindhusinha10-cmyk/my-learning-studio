@@ -88,6 +88,13 @@
 | **F-01B-061** | Introduced local provincial representation: 4 of 6 councilors appointed by Madras, Bombay, Bengal, Agra | Laxmikanth 8e | p. 29 | Tier A | Federal representation origin |
 | **F-01B-062** | Introduced open competitive examination for civil service recruitment (Macaulay Committee formed in 1854) | Laxmikanth 8e | p. 29 | Tier A | High frequency Prelims fact |
 | **F-01B-063** | Renewed Company rule without specifying fixed twenty-year tenure, signaling impending Crown takeover | Laxmikanth 8e | p. 29 | Tier A | Constitutional transition sign |
+| **F-01B-064** | Bengal Regulation I of 1793 enacted by Lord Cornwallis, establishing the Permanent Settlement | Spectrum / Bare Acts | Ch. 3 | Tier A | Agrarian revenue constitution |
+| **F-01B-065** | Fixed state revenue demand in perpetuity: 10/11th to East India Company, 1/11th retained by Zamindar | Spectrum / Basu | Ch. 3 | Tier A | Fiscal extraction formula |
+| **F-01B-066** | Introduced the Sunset Law: failure to pay revenue by sunset of the specified date led to public auction | Spectrum / Bare Acts | Ch. 3 | Tier A | Strict property alienation rule |
+| **F-01B-067** | Cornwallis Code separated revenue administration from judicial authority, establishing Collector supremacy | Spectrum / Basu | Ch. 3 | Tier A | Institutional bifurcation |
+| **F-01B-068** | Charter Act of 1793 gave Governor-General power to override Madras and Bombay Governors when present | Bare Act 1793 | 33 Geo. III c. 52 | Tier A | All-India executive primacy |
+| **F-01B-069** | Charter Act of 1793 charged salaries and expenses of Board of Control staff to Indian revenues | Bare Act 1793 | 33 Geo. III c. 52 | Tier A | Statutory Drain of Wealth |
+| **F-01B-070** | Tribal revolts (Chuar, Paharia, Kol) forced creation of Non-Regulation Tracts (precursor to Schedules 5 & 6) | Spectrum / MPPSC History | Ch. 6 | Tier A | Tribal governance origin |
 
 ---
 
