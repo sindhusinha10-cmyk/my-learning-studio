@@ -16,3 +16,4 @@ for i, s in enumerate(scripts):
         print(f'Script {i} ERROR:\n', res.stderr)
     if os.path.exists(fname):
         os.remove(fname)
+

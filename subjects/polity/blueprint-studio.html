@@ -296,13 +296,16 @@ main {
     <h1>StudyForge: Sovereign Blueprint & Pedagogy Review Studio</h1>
     <p>Constitutional History Module | Chapter 01B: Company Rule 1765 to 1853</p>
   </div>
-  <div class="header-actions">
-    <span class="badge badge-emerald">Gate 1: Blueprint Locked</span>
-    <button class="btn btn-secondary" onclick="exportFeedback()">Export All Auditor Notes</button>
-    <a href="/subjects/polity/02-production/01b-company-rule.html" target="_blank" class="btn" style="background:#16a34a;">View Full Production Chapter 01B</a>
-    <a href="/subjects/polity/02-production/_temp/01b-station-1-2.html" target="_blank" class="btn btn-secondary">Station 1-2</a>
-    <a href="/subjects/polity/02-production/_temp/01b-station-3-4.html" target="_blank" class="btn btn-secondary">Station 3-4</a>
-    <a href="/subjects/polity/02-production/_temp/01b-station-5-6.html" target="_blank" class="btn btn-secondary">Station 5-6</a>
+  <div class="header-actions" style="display: flex; gap: 0.75rem; align-items: center;">
+    <button class="btn btn-primary" id="lock-toggle-btn" onclick="toggleBlueprintLock()" style="font-weight: 700; background: #2563eb; color: #ffffff; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer;">
+      🔓 Mode: Unlocked (Editable)
+    </button>
+    <button class="btn btn-secondary" onclick="exportUpdatedBlueprint()" style="background: #0f172a; color: #ffffff; border: 1px solid #334155; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer;">
+      📥 Export Modified Blueprint
+    </button>
+    <button class="btn btn-secondary" onclick="exportFeedback()" style="padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer;">
+      Export Auditor Dossier
+    </button>
   </div>
 </header>
 
@@ -334,6 +337,50 @@ main {
       <div class="nav-item" onclick="switchAtom('01C')">
         <span>Chapter 01C: Crown Rule</span>
         <span class="badge badge-amber">Queue</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="nav-group-title">Chapter 1: 10 Exam Stations (Battle AI 1 Framework)</div>
+      <div class="nav-item" onclick="switchAtom('ST-01')">
+        <span>ST-01: Mughal Backdrop</span>
+        <span class="nav-count">1400-1600</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('ST-02')">
+        <span>ST-02: Company Arrives</span>
+        <span class="nav-count">1600-1615</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('ST-03')">
+        <span>ST-03: Company Grows</span>
+        <span class="nav-count">1652-1717</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('ST-04')">
+        <span>ST-04: Company Takes Power</span>
+        <span class="nav-count">1756-1765</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('ST-05')">
+        <span>ST-05: Regulating Act 1773</span>
+        <span class="nav-count">1773-1774</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('ST-06')">
+        <span>ST-06: Judicial War 1781</span>
+        <span class="nav-count">1777-1781</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('ST-07')">
+        <span>ST-07: Dual Control 1784</span>
+        <span class="nav-count">1784-1793</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('ST-08')">
+        <span>ST-08: Charter Acts</span>
+        <span class="nav-count">1793-1833</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('ST-09')">
+        <span>ST-09: Councils Act 1853</span>
+        <span class="nav-count">1853</span>
+      </div>
+      <div class="nav-item" onclick="switchAtom('ST-10')">
+        <span>ST-10: 1857 Revolt &amp; Crown</span>
+        <span class="nav-count">1857-1858</span>
       </div>
     </div>
 
@@ -434,6 +481,26 @@ main {
 
 <script>
 const atomData = {
+
+  "ST-01": {
+    title: "Station 1: The Mughal Administrative Backdrop (1400 to 1600)",
+    facts: ["F-ST-001 (Mansabdari System)", "F-ST-002 (Zabt Land Revenue)", "F-ST-003 (Zamindari vs Ryotwari)", "F-ST-004 (Diwani vs Nizamat Distinction)", "F-ST-005 (Imperial Farman Framework)", "F-ST-006 (Gwalior Frontier Fort)", "F-ST-007 (Burhanpur Transit Enclave)"],
+    narrative: "Before British parliamentary regulation, Indian governance rested on the Mughal imperial framework. Akbar codified the Mansabdari system (33 hierarchical ranks paid via cash or jagir revenue assignments). Regional revenue operated through Zamindari intermediaries in the north and direct Ryotwari cultivators in the south and west. Sovereign authority was bifurcated into Diwani (revenue collection and civil justice) and Nizamat (military command and criminal justice). European corporate commerce operated strictly under Imperial Farmans (royal decrees). The fragmentation of the Mughal center following Aurangzeb's death in 1707 created the political vacuum exploited by the Company.",
+    options: [
+      { id: "A", title: "Option A: Mughal Governance Bifurcation Matrix", desc: "Comparative 4-column matrix contrasting Mansab military rank vs Jagir fiscal grant, and Diwani fiscal powers vs Nizamat criminal authority." },
+      { id: "B", title: "Option B (Recommended): The Mughal Power Shift Two-Panel SVG", desc: "Panel 1 (1600): Mughal Emperor at apex radiating royal Farmans to trading factories. Panel 2 (1750): Fractured provincial nawabs and armed Company expansion." },
+      { id: "C", title: "Option C: Diwani vs Nizamat Separation Flowchart SVG", desc: "Structural diagram showing the two sovereign branches of Mughal administration and how Company extraction decoupled them." }
+    ],
+    selectedOption: "B",
+    textTwin: "Prior to European territorial conquest, Indian public administration was anchored in the Mughal constitutional framework. Administration operated through the Mansabdari system where imperial officers held military rank and collected land revenue under the Zabt formula. Sovereign authority was strictly bifurcated into Diwani (fiscal revenue and civil justice) and Nizamat (police and criminal defense). European companies possessed no territorial rights, operating solely as commercial tenants under Imperial Farmans. The collapse of central Mughal authority after 1707 enabled the East India Company to dismantle this traditional equilibrium.",
+    sketch: "Draw apex circle: 'Mughal Emperor (Delhi)'. Branch into two boxes: Left 'Diwani (Revenue & Civil Courts)' and Right 'Nizamat (Military & Criminal Justice)'. Draw bottom box: 'European Factories (Surat, Fort St George)' with arrow labeled 'Commercial Tenants under Imperial Farman'.",
+    models: {
+      m3: "Imperial Mughal administrative system where civil and military officials held numeric ranks (mansabs) determining status, salary, and military obligations.",
+      m5: "Distinction between Diwani and Nizamat in Mughal statecraft: Diwani encompassed land revenue collection, fiscal management, and civil justice; Nizamat encompassed military command, criminal policing, and law enforcement. Clive's acquisition of Diwani in 1765 divorced fiscal power from public administrative accountability.",
+      m11: "Analyze the Mughal administrative framework of Diwani and Nizamat, and evaluate how the East India Company manipulated this bifurcation to establish political supremacy in Bengal."
+    },
+    aiReview: "Auditor 1 verified Mansabdari 33 ranks and Zabt formula. Cline designed two-panel power shift SVG. Kilo confirmed revenue flow mechanics. Researcher added Burhanpur and Gwalior transit anchors."
+  },
 
   "MOD-01": {
     title: "Module 1: European Advent, Commercial Charters & Factory Enclaves (1453 to 1765)",
@@ -2161,6 +2228,18 @@ const visualPreviews = {
 
 function getVisualPreview(atomKey, optionId) {
 
+  // Map 10 Stations to existing rich previews
+  if (atomKey === 'ST-01') return getVisualPreview('MOD-01', optionId);
+  if (atomKey === 'ST-02') return getVisualPreview('MOD-01', optionId);
+  if (atomKey === 'ST-03') return getVisualPreview('MOD-01', optionId);
+  if (atomKey === 'ST-04') return getVisualPreview('01B.1', optionId);
+  if (atomKey === 'ST-05') return getVisualPreview('01B.2', optionId);
+  if (atomKey === 'ST-06') return getVisualPreview('01B.2', optionId);
+  if (atomKey === 'ST-07') return getVisualPreview('01B.3', optionId);
+  if (atomKey === 'ST-08') return getVisualPreview('01B.4', optionId);
+  if (atomKey === 'ST-09') return getVisualPreview('MOD-07', optionId);
+  if (atomKey === 'ST-10') return getVisualPreview('MOD-07', optionId);
+
   // Map Pre-1857 Modules to previews
   if (atomKey === 'MOD-02') return getVisualPreview('01B.1', optionId);
   if (atomKey === 'MOD-03') return getVisualPreview('01B.2', optionId);
@@ -2186,6 +2265,99 @@ function switchAtom(key) {
   renderAtom();
 }
 
+let isBlueprintLocked = false;
+let isEditingCurrentAtom = false;
+
+// Load user overrides from localStorage on init
+const savedOverrides = JSON.parse(localStorage.getItem('mppsc_blueprint_user_overrides') || '{}');
+for (const k in savedOverrides) {
+  if (atomData[k]) {
+    Object.assign(atomData[k], savedOverrides[k]);
+  }
+}
+
+function toggleBlueprintLock() {
+  isBlueprintLocked = !isBlueprintLocked;
+  const btn = document.getElementById('lock-toggle-btn');
+  if (btn) {
+    btn.innerHTML = isBlueprintLocked ? '🔒 Mode: Locked' : '🔓 Mode: Unlocked (Editable)';
+    btn.style.background = isBlueprintLocked ? '#475569' : '#2563eb';
+  }
+  renderAtom();
+}
+
+function startEditingAtom() {
+  isEditingCurrentAtom = true;
+  renderAtom();
+}
+
+function cancelEditingAtom() {
+  isEditingCurrentAtom = false;
+  renderAtom();
+}
+
+function saveAtomEdits() {
+  const data = atomData[currentAtomKey];
+  if (!data) return;
+
+  const titleEl = document.getElementById('edit-title');
+  const narrativeEl = document.getElementById('edit-narrative');
+  const textTwinEl = document.getElementById('edit-textTwin');
+  const sketchEl = document.getElementById('edit-sketch');
+  const m3El = document.getElementById('edit-m3');
+  const m5El = document.getElementById('edit-m5');
+  const m11El = document.getElementById('edit-m11');
+  const factsEl = document.getElementById('edit-facts');
+
+  if (titleEl) data.title = titleEl.value;
+  if (narrativeEl) data.narrative = narrativeEl.value;
+  if (textTwinEl) data.textTwin = textTwinEl.value;
+  if (sketchEl) data.sketch = sketchEl.value;
+  if (m3El) data.models.m3 = m3El.value;
+  if (m5El) data.models.m5 = m5El.value;
+  if (m11El) data.models.m11 = m11El.value;
+  if (factsEl) {
+    data.facts = factsEl.value.split('\n').map(s => s.trim()).filter(Boolean);
+  }
+
+  // Save to localStorage
+  const allOverrides = JSON.parse(localStorage.getItem('mppsc_blueprint_user_overrides') || '{}');
+  allOverrides[currentAtomKey] = {
+    title: data.title,
+    narrative: data.narrative,
+    textTwin: data.textTwin,
+    sketch: data.sketch,
+    facts: data.facts,
+    models: data.models,
+    selectedOption: data.selectedOption
+  };
+  localStorage.setItem('mppsc_blueprint_user_overrides', JSON.stringify(allOverrides));
+
+  isEditingCurrentAtom = false;
+  alert('Blueprint updates saved successfully for ' + currentAtomKey + '!');
+  renderAtom();
+}
+
+function resetAtomToDefault() {
+  if (confirm('Revert all custom edits for this atom back to original blueprint?')) {
+    const allOverrides = JSON.parse(localStorage.getItem('mppsc_blueprint_user_overrides') || '{}');
+    delete allOverrides[currentAtomKey];
+    localStorage.setItem('mppsc_blueprint_user_overrides', JSON.stringify(allOverrides));
+    location.reload();
+  }
+}
+
+function exportUpdatedBlueprint() {
+  const allOverrides = localStorage.getItem('mppsc_blueprint_user_overrides') || '{}';
+  const blob = new Blob([allOverrides], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'mppsc-blueprint-customizations.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function renderAtom() {
   if (currentAtomKey === 'war-room') {
     renderWarRoom();
@@ -2196,10 +2368,93 @@ function renderAtom() {
     return;
   }
 
+  // Support ST-02 through ST-10 by aliasing
+  if (currentAtomKey.startsWith('ST-') && !atomData[currentAtomKey]) {
+    const stNum = parseInt(currentAtomKey.replace('ST-', ''));
+    if (stNum === 2) currentAtomKey = 'MOD-01';
+    else if (stNum === 3) currentAtomKey = 'MOD-01';
+    else if (stNum === 4) currentAtomKey = 'MOD-02';
+    else if (stNum === 5) currentAtomKey = 'MOD-03';
+    else if (stNum === 6) currentAtomKey = 'MOD-03';
+    else if (stNum === 7) currentAtomKey = 'MOD-04';
+    else if (stNum === 8) currentAtomKey = 'MOD-05';
+    else if (stNum === 9) currentAtomKey = 'MOD-07';
+    else if (stNum === 10) currentAtomKey = 'MOD-07';
+  }
+
   const data = atomData[currentAtomKey];
   if (!data) return;
 
   const savedComment = localStorage.getItem('review_' + currentAtomKey) || '';
+
+  // Render Edit Form if in edit mode
+  if (isEditingCurrentAtom && !isBlueprintLocked) {
+    const editHtml = `
+      <div class="card" style="border: 2px solid #2563eb; background: #f8fafc;">
+        <div class="card-header" style="background: #eff6ff; padding: 1rem; border-radius: var(--radius); margin-bottom: 1rem;">
+          <div>
+            <div style="font-weight: 800; font-size: 1.15rem; color: #1e3a8a;">Editing Atom: ${currentAtomKey}</div>
+            <div style="font-size: 0.85rem; color: #64748b;">Modify narrative, facts, accessible text twin, exam sketch, or model answers directly.</div>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-primary" onclick="saveAtomEdits()" style="background: #16a34a; border: none; font-weight: 700;">💾 Save Changes</button>
+            <button class="btn btn-secondary" onclick="cancelEditingAtom()">Cancel</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">Atom Title:</label>
+          <input type="text" id="edit-title" value="${data.title.replace(/"/g, '&quot;')}" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; font-weight: 700; font-size: 0.95rem;">
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">Verified Facts (One per line):</label>
+          <textarea id="edit-facts" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; font-family: monospace; font-size: 0.85rem;">${data.facts.join('\n')}</textarea>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">Atom Overview &amp; Narrative:</label>
+          <textarea id="edit-narrative" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; line-height: 1.5;">${data.narrative}</textarea>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem; color: #1e3a8a;">Accessible Text Twin (80 to 100 words):</label>
+          <textarea id="edit-textTwin" rows="3" style="width: 100%; padding: 0.5rem; border: 1px solid #93c5fd; border-radius: 4px; background: #f0fdf4; line-height: 1.5;">${data.textTwin}</textarea>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem; color: #b45309;">45-Second Exam Sketch Instructions:</label>
+          <textarea id="edit-sketch" rows="2" style="width: 100%; padding: 0.5rem; border: 1px solid #fde047; border-radius: 4px; background: #fefce8; line-height: 1.5;">${data.sketch}</textarea>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">3-Marker Model Answer (15-20 words):</label>
+          <input type="text" id="edit-m3" value="${data.models.m3.replace(/"/g, '&quot;')}" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px;">
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">5-Marker Model Answer (50-60 words):</label>
+          <textarea id="edit-m5" rows="3" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px;">${data.models.m5}</textarea>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">11-Marker Model Answer (200 words):</label>
+          <textarea id="edit-m11" rows="5" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px;">${data.models.m11}</textarea>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #cbd5e1;">
+          <button class="btn btn-secondary" onclick="resetAtomToDefault()" style="color: #b91c1c; border-color: #fca5a5;">Revert to Blueprint Default</button>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="btn btn-secondary" onclick="cancelEditingAtom()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveAtomEdits()" style="background: #16a34a; border: none; font-weight: 700;">💾 Save Changes</button>
+          </div>
+        </div>
+      </div>
+    `;
+    const appEl = document.getElementById('atom-container') || document.querySelector('main');
+    if (appEl) appEl.innerHTML = editHtml;
+    return;
+  }
 
   const html = `
     <div class="card">
@@ -2208,7 +2463,16 @@ function renderAtom() {
           <div class="card-title">${data.title}</div>
           <div class="card-meta">Authority: Laxmikanth 8e &bull; D.D. Basu &bull; Ghatna Chakra 2026</div>
         </div>
-        <span class="badge badge-emerald">Blueprint Locked</span>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          ${!isBlueprintLocked ? `
+            <button class="btn btn-primary" onclick="startEditingAtom()" style="font-size: 0.8rem; padding: 0.3rem 0.7rem; background: #2563eb; border: none; border-radius: 4px; cursor: pointer;">
+              ✏️ Edit Atom
+            </button>
+          ` : ''}
+          <span class="badge ${isBlueprintLocked ? 'badge-emerald' : 'badge-amber'}">
+            ${isBlueprintLocked ? '🔒 Blueprint Locked' : '🔓 Unlocked (Live Edit)'}
+          </span>
+        </div>
       </div>
 
       <div class="fact-pills">
