@@ -164,7 +164,7 @@ Every active working subfolder has a direct `temp/` child for disposable files. 
 - Check that production files do not link to or import anything under a temp path.
 - Test nested directories, symlink escapes, absent pillars, ignored files, and clean production output.
 
-The current `tools/check_temp_isolation.py` checks pillar-level temp folders and scratch leaks, but does not yet prove the recursive direct-temp rule. A repository scan found three existing directories without a direct temp child, including an Auditor-owned directory. Do not edit the Auditor-owned folder to conceal the gap. Assign the correction to its owner and extend the checker under a separate reviewed task.
+The current `tools/check_temp_isolation.py` checks pillar-level temp folders and scratch leaks, but does not yet prove the recursive direct-temp rule. A repository scan found one remaining directory without a direct temp child: `polity-New/04-analysis-and-audits/forensic-audits/auditor-2/`. Chief-owned communication folders found in the same scan now have local temp markers. Do not edit the Auditor-owned folder to conceal the gap. Assign the correction to its owner and extend the checker under a separate reviewed task.
 
 ## 12. Relationship to subject publication rules
 
