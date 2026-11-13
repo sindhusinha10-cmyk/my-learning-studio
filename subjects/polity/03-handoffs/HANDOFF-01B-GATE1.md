@@ -30,3 +30,4 @@ DATE: 2026-11-13T22:02:00+05:30
 
 ## 3. Builder Directive (For Kilo / Cline)
 The blueprint is fully locked. You may begin compiling `subjects/polity/02-production/01b-company-rule.html` station by station following `.clinerules`.
+
