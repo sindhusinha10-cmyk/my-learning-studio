@@ -8,6 +8,15 @@
 
 ## 1. Active In-Flight Communications
 
+### Polity Blueprint Coverage Specification and Acceptance Gate
+
+- **Status:** Specifications and a copy-ready handoff are prepared. They have not been dispatched or independently reviewed.
+- **Requirements:** `polity-New/00-specs/POLITY-BLUEPRINT-COVERAGE-SPEC-01.md`
+- **Acceptance criteria:** `polity-New/00-specs/POLITY-BLUEPRINT-COVERAGE-AC-01.md`
+- **Execution, evidence contract and handoff:** `polity-New/00-specs/POLITY-BLUEPRINT-COVERAGE-EXECUTION-01.md`
+- **Collection blocker:** The primary uploaded book has not yet been identified. Progress using identifiable sources must not be presented as complete uploaded-book coverage.
+- **Scope:** Every inventory chapter and subtopic, including chapter 05 in Part 2, plus reconciled discoveries from prior book and selected source coverage.
+
 ### Orchestrator WebApp Planning Bundle on the Implementor 1 Branch
 
 - **Branch:** `arena/fee670f7-mp`

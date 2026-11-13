@@ -1,0 +1,45 @@
+# Polity Blueprint Coverage Acceptance Criteria
+
+**Companion specification:** [POLITY-BLUEPRINT-COVERAGE-SPEC-01.md](POLITY-BLUEPRINT-COVERAGE-SPEC-01.md).
+**Execution contract:** [POLITY-BLUEPRINT-COVERAGE-EXECUTION-01.md](POLITY-BLUEPRINT-COVERAGE-EXECUTION-01.md).
+
+These criteria supplement the existing master register. They govern the blueprint coverage task and do not assert that the listed checks or validators already exist. A pass requires linked evidence at the exact frozen revision reviewed. Missing, unreviewed, conflicting, inaccessible or stale evidence is not a pass. A score is not a substitute for an individual criterion.
+
+## 1. Per-chapter and per-subtopic criteria
+
+| ID | Required outcome | How to verify and pass |
+|---|---|---|
+| BP-01 | Inventory reconciliation | A revision and hash identify the frozen inventory. A manifest lists every chapter ID and subtopic ID exactly once, their expected part and blueprint paths, and the old book and source paths. Compare IDs and counts programmatically; missing, duplicate, orphaned or wrongly assigned records fail. Record separately any discovered extra coverage and do not discard it. |
+| BP-02 | Existing book coverage | Enumerate and inspect the relevant content units of the prior `polity/book/` chapter and corresponding available `polity/src/`. Each unit has a locator and a destination or a reviewed, evidenced correction, consolidation, move or exclusion. Inspect missing and redirect pages; an unresolved unit fails. |
+| BP-03 | Uploaded reference coverage | The selected uploaded books and editions, access status, examined chapter ranges and page locations are registered. Every relevant unit from each selected source maps to a blueprint or a reviewed disposition. The primary uploaded book is not yet identified; collection-level completion is blocked until selection and examination are recorded. Missing or unreadable required source ranges fail. |
+| BP-04 | Verified facts and attribution | Every material factual claim and proposed correction has a specific source location, appropriate primary authority where applicable, and a verification record. Conflicts, uncertain claims and current status have explicit dispositions and checked dates. Open or unsupported claims fail; neither the prior book nor the inventory verifies itself. |
+| BP-05 | Chapter blueprint | The file exists under the correct part, identifies the chapter and frozen revision, includes all required sections in specification section 3, links all subtopics, maps any topic groups, synthesizes sources, and records missing or additional scope. A reviewer can trace each source unit to an actual location in a substantive blueprint. |
+| BP-06 | Atomic blueprints | A unique file exists for each subtopic ID and includes concrete, topic-specific content for all six stations, source references and full answer models. Check IDs and paths mechanically; manually assess the substance, relevance and completeness. Missing files, headings without content and generic outlines fail. |
+| BP-07 | Teaching and cross-topic links | Each unit provides a coherent learning sequence with mechanism, explanation, applicable examples and traps. The chapter map records useful relationships within and across chapters with the nature of each relationship and evidence for factual claims. Reviewer checks that analogies and historical connections do not assert unsupported equivalence or causation. |
+| BP-08 | Visual design and accessibility | Every chapter has a visual map and each subtopic has appropriate scaffolding. For each applicable SVG or other static visual, review concept, structure, text equivalent, legibility and print plan; for applicable scenes review historical evidence, no embedded text and four observation points. Test any built visual separately. A period-inaccurate detail, reliance on colour alone or unexplained omission fails. |
+| BP-09 | Law, MP and examination relevance | Applicable law, current developments, MP context and past papers are precisely cited and current as of a stated check date. Unrelated examples are not forced in. Authored practice questions are labelled as such. Any not-applicable disposition includes checked scope and topic-specific reasoning and is independently reviewed. Unavailable evidence is blocked, not not-applicable. |
+| BP-10 | Answer models | Each subtopic contains actual 3-mark, 5-mark and approximately 200-word 11-mark answers, not outlines. Review their factual accuracy, relevance, structure and supported legal pins. The 11-mark answer includes an introduction, analytical body and conclusion; its sketch is included where applicable. Completeness takes priority over a strict word ceiling. |
+| BP-11 | Static, punctuation and temp rules | Authored text has zero em dashes and en dashes. Book publication plans are static semantic HTML5, inline SVG or HTML tables with print CSS, without JS, WebGL, canvas or dynamic teaching DOM. Scratch stays in local temp and no production artifact depends on temp. Run the existing checks plus an explicit recursive audit because the temp checker does not verify every subfolder. |
+| BP-12 | Independent review and closure | Author records self-checks. Auditor 1 disposes new content findings and the assigned independent reviewer examines coverage, source pins, teaching, visuals and all applicable criteria. All findings are resolved and rechecked at the candidate revision. A missing review, open finding or stale review fails. Do not write review results on an auditor's behalf. |
+
+## 2. Collection completion gate
+
+The whole blueprint collection passes only when all conditions hold:
+
+1. The current frozen inventory, registered source set, existing-book map and discovered coverage gap register have been reconciled. Every inventory ID and every additional in-scope coverage unit has a destination and reviewed disposition. A changed inventory or source selection triggers a new comparison and review of affected chapters.
+2. Every chapter and every atomic subtopic passes BP-01 through BP-12, including chapter 05. No required chapter or subtopic is omitted merely because a priority wave excludes it.
+3. Each required source and relevant range is accessible and examined. Unknown source selection, failed extraction, unverified conflicts or open content findings block the affected item and collection. A permitted not-applicable decision is reasoned and reviewed, not a workaround for missing evidence.
+4. Evidence is durable, linked, scoped to the reviewed revision and independently reviewable. Reports list exact failures, owners, next actions and rerun results. No missing report, zero-row report, partial set of IDs or stale evidence can produce a pass.
+5. The completion report summarizes the inventory baseline and reconciled totals, source set, evidence and review references, commands and results, all blockers and disposition of discovered units. The report does not claim publication certification or book completion merely because blueprints pass.
+
+## 3. Existing criterion conflicts
+
+The existing master register specifies a 1931 flag for pre-1947 events and broad 2020 to 2024+ coverage. Anachronistic flags and unrelated current developments must not be invented to satisfy a blanket reading. Log the exact affected criterion, explain the factual conflict, and request an independent disposition and formal reconciliation of the governing requirements. Until the conflict is resolved for the affected item, its gate is blocked, not passed by silently treating the older rule as removed. Do not edit read-only legacy blueprints or SpecKits to resolve this.
+
+## 4. Validation levels
+
+- **Mechanical checks:** Compare manifest IDs, names, paths, uniqueness, required fields, required links, reviewed revisions and completion statuses. Scan authored text for forbidden dash codepoints and check local links. Check temp isolation and production references. A future validator must fail nonzero on missing data, malformed records, empty evidence sets and unmet mandatory checks. Its absence itself leaves mechanical coverage unproven.
+- **Human checks:** Examine source ranges, content units, claim pinpoints, fidelity of synthesis, appropriate exclusions, visual suitability, static rendering plan, answer quality and independent audit disposition. Keyword matches or file existence cannot prove semantic coverage.
+- **Recheck:** After each repair, rerun the failed mechanical checks and request reinspection of changed content and dependent review findings. Record revision, command, outcome and reviewer reference. Stop only on pass or on an explicit external blocker; work on unrelated unblocked units may continue.
+
+No special not-applicable status is available for inventory reconciliation, required chapter and subtopic files, source selection, source coverage, provenance, the six-station structure, the three answer models, zero-dash rules or independent review. Topic-specific visual, MP, CAD, past-paper or modern-law details may be not applicable only under BP-09 and the specification, with review.

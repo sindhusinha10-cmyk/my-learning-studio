@@ -47,3 +47,12 @@ Auditor 2 already has `AUDITOR2-SWARM-ORCHESTRATION-PLAN-01.md` and `AUDITOR2-WE
 
 **Immediate next action:** copy and dispatch the reviewer packets, receive each response on its named return path, record branch and commit metadata, then reconcile findings before selecting the first app implementation slice. No reviewer report or user decision is implied by the prepared packets.
 
+## 4. Polity blueprint coverage requirements
+
+The blueprint coverage specification, measurable acceptance criteria and execution contract are now in:
+
+- `polity-New/00-specs/POLITY-BLUEPRINT-COVERAGE-SPEC-01.md`
+- `polity-New/00-specs/POLITY-BLUEPRINT-COVERAGE-AC-01.md`
+- `polity-New/00-specs/POLITY-BLUEPRINT-COVERAGE-EXECUTION-01.md`
+
+They require source-level reconciliation of the prior book and selected uploaded references, a master blueprint for every inventory chapter, an atomic blueprint for every subtopic, independent review and explicit blocker tracking. Part 2 includes chapter 05. The primary uploaded book has not yet been identified, so collection-level source coverage is blocked until the selection is recorded. The handoff in the execution contract is prepared, not dispatched. No new blueprints or reviews are implied by these requirements.
