@@ -44,3 +44,4 @@ Every topic and atom within Chapter 03 must systematically follow the 4-pillar p
    - Layer 1: Three structured options (Matrix, Matte SVG, Radial/Flow).
    - Layer 2: An accessible text twin explaining the visual logic for screen readers and quick revision.
    - Layer 3: A 45-second ballpoint exam sketch with actionable drafting steps for 5-marker and 11-marker answer writing.
+

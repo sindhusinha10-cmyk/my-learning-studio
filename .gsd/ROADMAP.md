@@ -36,11 +36,11 @@ updated: 2026-11-14T01:08:00+05:30
 ---
 
 ### Phase 2: The Making of the Constitution & Constitutional Philosophy (Chapters 02, 03, 04)
-**Status:** ⬜ Not Started  
+**Status:** Complete
 **Objective:** Blueprint the Constituent Assembly, Committees, Drafting Process, Salient Features, and Preamble doctrines.
-- [ ] **Plan 2.1:** Chapter 02: Making of the Constitution (Cabinet Mission, Assembly elections, Committees, Drafting).
-- [ ] **Plan 2.2:** Chapter 03: Salient Features of the Constitution (Sources, Nature, Structural pillars).
-- [ ] **Plan 2.3:** Chapter 04: Preamble to the Constitution (Sovereign, Socialist, Secular, Democratic, Republic, Basic Structure doctrine).
+- [x] **Plan 2.1:** Chapter 02: Making of the Constitution (Cabinet Mission, Assembly elections, Committees, Drafting, Production HTML).
+- [x] **Plan 2.2:** Chapter 03: Salient Features of the Constitution (Sources, Nature, Structural pillars, Atom blueprints).
+- [x] **Plan 2.3:** Chapter 04: Preamble to the Constitution (Sovereign, Socialist, Secular, Democratic, Republic, Case Law Triad, Basic Structure). doctrine).
 
 ---
 

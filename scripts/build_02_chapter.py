@@ -1231,3 +1231,4 @@ with open(out_file, 'w', encoding='utf-8') as f:
     f.write(clean_html)
 
 print("Assembled Chapter 02 production textbook HTML successfully!")
+
