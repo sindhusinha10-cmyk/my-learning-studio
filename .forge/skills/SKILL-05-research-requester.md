@@ -27,3 +27,4 @@ Structure and dispatch targeted research requests for gaps discovered during sou
 
 4. **Integration**:
    - Upon receipt of the research response, update the Fact Inventory and replace `[VERIFY]` tags with verified facts.
+

@@ -35,3 +35,4 @@ Design high-density, accessible, self-explanatory educational SVGs. Diagrams mus
    - [ ] Are all coordinates non-overlapping?
    - [ ] Are question marks completely absent?
    - [ ] Zero em-dashes and zero en-dashes in any text node.
+

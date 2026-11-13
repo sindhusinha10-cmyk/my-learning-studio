@@ -112,3 +112,4 @@ Part 1: Constitutional History
 - **1833 Section 87 Non-Discrimination** -> **Articles 15 and 16** (Prohibition of discrimination and equal opportunity).
 - **1853 Central Legislative Council** -> **Articles 79 to 122** (Parliament of India architecture).
 - **1853 Macaulay Committee Open Competition** -> **Articles 315 to 323** (Union Public Service Commission and State PSCs).
+

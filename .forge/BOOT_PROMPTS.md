@@ -98,3 +98,4 @@ Your operational laws:
 4. Run python tools/nodash.py to ensure zero dashes.
 5. Verify output visually against the StudyForge design standard.
 ```
+

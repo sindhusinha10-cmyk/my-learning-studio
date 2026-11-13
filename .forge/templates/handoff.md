@@ -26,3 +26,4 @@ DATE: [ISO timestamp]
 2. Check visual eye-path and 60-second retell clarity.
 3. Edit the file directly or specify line-by-line fixes.
 4. Do NOT write an independent critique memo. Approve or patch in-place.
+

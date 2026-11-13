@@ -18,3 +18,4 @@ OUTPUT FORMAT:
 CHECKS: python tools/nodash.py, Zero uncontextualized facts, Zero question marks
 IF STUCK: Tag [VERIFY] or create research ticket in 04-research/requests/, continue next atom
 DONE MEANS: All atoms 01B.1 through 01B.4 blueprinted and committed to arena/fee670f7-mp
+

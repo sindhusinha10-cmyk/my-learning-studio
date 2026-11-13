@@ -29,3 +29,4 @@ Conduct forensic, source-grounded verification of compiled chapter HTML files ag
 
 4. **Tri-Party Matrix Execution**:
    - Table sign-off with Chief, Auditor, and Researcher before setting chapter status to PUBLISHED.
+

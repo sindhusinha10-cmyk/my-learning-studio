@@ -37,3 +37,4 @@ Convert source maps into modular, highly engaging pedagogical blueprints for a c
    - [ ] No question marks inside diagrams or specs.
    - [ ] No [BLOCKED] tags (only [VERIFY] or [RESEARCH]).
    - [ ] All model answers are within specified word limits.
+
