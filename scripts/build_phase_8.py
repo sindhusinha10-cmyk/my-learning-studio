@@ -289,3 +289,4 @@ with open('subjects/polity/01-blueprints/part-06-local-tribal/ch-40/40-001-pesa-
     f.write(ch40_atom)
 
 print("All Phase 8 Blueprints written successfully!")
+

@@ -14,3 +14,4 @@ for p in data:
                 print(f"     SVG Recommendation: {s.get('svg_recommendation')}")
                 print(f"     Image Recommendation: {s.get('image_recommendation')}")
                 print(f"     MPPSC Connection: {s.get('mp_connection')}")
+

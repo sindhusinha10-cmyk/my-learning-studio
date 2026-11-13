@@ -598,3 +598,4 @@ with open('polity/book/28-exam-laboratories.html', 'w', encoding='utf-8') as f:
     f.write(ch28_html)
 
 print("Phase 10 Production HTML files generated successfully!")
+

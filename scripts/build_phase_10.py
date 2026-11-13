@@ -280,3 +280,4 @@ with open('subjects/polity/01-blueprints/part-08-elections-labs/ch-28-29/28-001-
     f.write(ch28_atom)
 
 print("All Phase 10 Blueprints written successfully!")
+

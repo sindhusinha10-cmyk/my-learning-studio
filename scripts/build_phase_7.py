@@ -295,3 +295,4 @@ with open('subjects/polity/01-blueprints/part-05-federal-emergency/ch-16/16-001-
     f.write(ch16_atom)
 
 print("All Phase 7 Blueprints written successfully!")
+

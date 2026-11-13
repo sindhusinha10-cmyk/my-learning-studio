@@ -13,3 +13,4 @@ for p in data:
         c_title = c.get('chapter_title')
         subs = c.get('subtopics', [])
         print(f"   - {c_id}: {c_title} ({len(subs)} subtopics)")
+

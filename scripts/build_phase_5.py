@@ -391,3 +391,4 @@ with open('subjects/polity/01-blueprints/part-03-state-government/ch-33/33-001-a
     f.write(ch33_atom)
 
 print("All Phase 5 Blueprints written successfully!")
+

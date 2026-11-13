@@ -289,3 +289,4 @@ with open('subjects/polity/01-blueprints/part-04-judiciary/ch-35/35-001-subordin
     f.write(ch35_atom)
 
 print("All Phase 6 Blueprints written successfully!")
+

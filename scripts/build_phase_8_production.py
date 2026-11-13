@@ -304,3 +304,4 @@ with open('polity/book/21-local-government.html', 'w', encoding='utf-8') as f:
     f.write(ch21_html)
 
 print("Phase 8 Production HTML file generated successfully!")
+

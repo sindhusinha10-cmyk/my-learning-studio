@@ -163,3 +163,4 @@ with open(".gsd/phases/1/VERIFICATION.md", "w", encoding="utf-8") as f:
     f.write(verif)
 
 print("Phase 1 wave summaries and verification report written successfully!")
+

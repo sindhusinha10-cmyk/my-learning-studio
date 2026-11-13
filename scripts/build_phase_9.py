@@ -229,3 +229,4 @@ with open('subjects/polity/01-blueprints/part-07-bodies/ch-24/24-001-statutory-b
     f.write(ch24_atom)
 
 print("All Phase 9 Blueprints written successfully!")
+

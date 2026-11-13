@@ -1,0 +1,450 @@
+[
+  {
+    "sub_id": "01A.1",
+    "title": "The Royal Charter of 1600 and The Surat Mercantile Foothold (1600-1615)",
+    "part_id": "PART-1",
+    "chapter_id": "01A",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-01/ch-01a/subtopics/subtopic-01A.1.md"
+  },
+  {
+    "sub_id": "01A.2",
+    "title": "The Farrukhsiyar Farman of 1717 and The Dastak Friction (1717-1757)",
+    "part_id": "PART-1",
+    "chapter_id": "01A",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-01/ch-01a/subtopics/subtopic-01A.2.md"
+  },
+  {
+    "sub_id": "01B.1",
+    "title": "The 1765 Treaty of Allahabad, Diwani Settlement and Dual Government",
+    "part_id": "PART-1",
+    "chapter_id": "01B",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-01/ch-01b/subtopics/subtopic-01B.1.md"
+  },
+  {
+    "sub_id": "01B.2",
+    "title": "The Regulating Act of 1773 and The Crisis of 1774 to 1781",
+    "part_id": "PART-1",
+    "chapter_id": "01B",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-01/ch-01b/subtopics/subtopic-01B.2.md"
+  },
+  {
+    "sub_id": "01B.3",
+    "title": "Pitt's India Act of 1784 to Charter Act of 1853: Progressive Centralization",
+    "part_id": "PART-1",
+    "chapter_id": "01B",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-01/ch-01b/subtopics/subtopic-01B.3.md"
+  },
+  {
+    "sub_id": "01C.1",
+    "title": "The Government of India Act 1858 and The Indian Councils Acts of 1861 and 1892",
+    "part_id": "PART-1",
+    "chapter_id": "01C",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-01/ch-01c/subtopics/subtopic-01C.1.md"
+  },
+  {
+    "sub_id": "01C.2",
+    "title": "Morley-Minto Reforms 1909 to Montagu-Chelmsford Reforms 1919 (Dyarchy)",
+    "part_id": "PART-1",
+    "chapter_id": "01C",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-01/ch-01c/subtopics/subtopic-01C.2.md"
+  },
+  {
+    "sub_id": "01C.3",
+    "title": "The Government of India Act 1935 and Indian Independence Act 1947",
+    "part_id": "PART-1",
+    "chapter_id": "01C",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-01/ch-01c/subtopics/subtopic-01C.3.md"
+  },
+  {
+    "sub_id": "02.1",
+    "title": "Cabinet Mission Plan to Assembly Elections: Representation Mathematics",
+    "part_id": "PART-2",
+    "chapter_id": "02",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-02/ch-02/subtopics/subtopic-02.1.md"
+  },
+  {
+    "sub_id": "02.2",
+    "title": "The Drafting Process, Committees and Enactment (1947-1949)",
+    "part_id": "PART-2",
+    "chapter_id": "02",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-02/ch-02/subtopics/subtopic-02.2.md"
+  },
+  {
+    "sub_id": "03A.1",
+    "title": "Key Personalities, Philosophical Anchors and Major Committees",
+    "part_id": "PART-2",
+    "chapter_id": "03A",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-02/ch-03a/subtopics/subtopic-03A.1.md"
+  },
+  {
+    "sub_id": "03A.2",
+    "title": "Debates on National Language, Secularism and Uniform Civil Code",
+    "part_id": "PART-2",
+    "chapter_id": "03A",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-02/ch-03a/subtopics/subtopic-03A.2.md"
+  },
+  {
+    "sub_id": "03B.1",
+    "title": "Churchill Charges and The Forensic Assembly Defense",
+    "part_id": "PART-2",
+    "chapter_id": "03B",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-02/ch-03b/subtopics/subtopic-03B.1.md"
+  },
+  {
+    "sub_id": "03C.1",
+    "title": "The Living Constitution and Transformative Constitutionalism",
+    "part_id": "PART-2",
+    "chapter_id": "03C",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-02/ch-03c/subtopics/subtopic-03C.1.md"
+  },
+  {
+    "sub_id": "05.1",
+    "title": "Textual Architecture, Sovereign Values and 42nd Amendment",
+    "part_id": "PART-2",
+    "chapter_id": "05",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-02/ch-05/subtopics/subtopic-05.1.md"
+  },
+  {
+    "sub_id": "05.2",
+    "title": "The Legal Status of the Preamble: Berubari to Kesavananda and Beyond",
+    "part_id": "PART-2",
+    "chapter_id": "05",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-02/ch-05/subtopics/subtopic-05.2.md"
+  },
+  {
+    "sub_id": "06.1",
+    "title": "Constitutional Provisions at Commencement (Articles 5 to 11)",
+    "part_id": "PART-3",
+    "chapter_id": "06",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-03/ch-06/subtopics/subtopic-06.1.md"
+  },
+  {
+    "sub_id": "06.2",
+    "title": "Citizenship Act 1955, CAA 2019 and The 2024 Rules Implementation",
+    "part_id": "PART-3",
+    "chapter_id": "06",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-03/ch-06/subtopics/subtopic-06.2.md"
+  },
+  {
+    "sub_id": "07.1",
+    "title": "Territorial Organization, Cession and Article 3 Safeguards",
+    "part_id": "PART-3",
+    "chapter_id": "07",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-03/ch-07/subtopics/subtopic-07.1.md"
+  },
+  {
+    "sub_id": "07.2",
+    "title": "State Reorganization: 1956 to J&K Reorganization and 2023 SC Verdict",
+    "part_id": "PART-3",
+    "chapter_id": "07",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-03/ch-07/subtopics/subtopic-07.2.md"
+  },
+  {
+    "sub_id": "08A.1",
+    "title": "Definition of State under Article 12 and Judicial Expansion",
+    "part_id": "PART-4",
+    "chapter_id": "08A",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-08a/subtopics/subtopic-08A.1.md"
+  },
+  {
+    "sub_id": "08A.2",
+    "title": "Judicial Review, Doctrine of Eclipse and Severability under Article 13",
+    "part_id": "PART-4",
+    "chapter_id": "08A",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-08a/subtopics/subtopic-08A.2.md"
+  },
+  {
+    "sub_id": "08B.1",
+    "title": "Right to Equality (Articles 14 to 18) and Affirmative Action",
+    "part_id": "PART-4",
+    "chapter_id": "08B",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-08b/subtopics/subtopic-08B.1.md"
+  },
+  {
+    "sub_id": "08B.2",
+    "title": "Six Fundamental Freedoms (Article 19) and Reasonable Restrictions",
+    "part_id": "PART-4",
+    "chapter_id": "08B",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-08b/subtopics/subtopic-08B.2.md"
+  },
+  {
+    "sub_id": "08B.3",
+    "title": "Protection of Life, Liberty and Due Process (Articles 20, 21, 22)",
+    "part_id": "PART-4",
+    "chapter_id": "08B",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-08b/subtopics/subtopic-08B.3.md"
+  },
+  {
+    "sub_id": "08C.1",
+    "title": "Anti-Exploitation and Freedom of Religion (Articles 23 to 28)",
+    "part_id": "PART-4",
+    "chapter_id": "08C",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-08c/subtopics/subtopic-08C.1.md"
+  },
+  {
+    "sub_id": "08C.2",
+    "title": "Cultural Rights, Minority Rights and Constitutional Remedies (Articles 29 to 32)",
+    "part_id": "PART-4",
+    "chapter_id": "08C",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-08c/subtopics/subtopic-08C.2.md"
+  },
+  {
+    "sub_id": "09.1",
+    "title": "Classification, Philosophical Triad and Non-Justiciable Primacy",
+    "part_id": "PART-4",
+    "chapter_id": "09",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-09/subtopics/subtopic-09.1.md"
+  },
+  {
+    "sub_id": "09.2",
+    "title": "Fundamental Rights vs DPSP: Harmonious Construction Odyssey",
+    "part_id": "PART-4",
+    "chapter_id": "09",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-09/subtopics/subtopic-09.2.md"
+  },
+  {
+    "sub_id": "10.1",
+    "title": "Article 368 Procedure, Special Majorities and Federal Ratification",
+    "part_id": "PART-4",
+    "chapter_id": "10",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-10/subtopics/subtopic-10.1.md"
+  },
+  {
+    "sub_id": "10.2",
+    "title": "The Basic Structure Odyssey: Shankari Prasad to Kesavananda and 2024 Benches",
+    "part_id": "PART-4",
+    "chapter_id": "10",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-04/ch-10/subtopics/subtopic-10.2.md"
+  },
+  {
+    "sub_id": "11.1",
+    "title": "Parliamentary vs Presidential Architecture (Westminster Adaptation)",
+    "part_id": "PART-5",
+    "chapter_id": "11",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-11/subtopics/subtopic-11.1.md"
+  },
+  {
+    "sub_id": "11.2",
+    "title": "Federal vs Unitary Dynamics (Quasi-Federal Matrix and Cooperative Federalism)",
+    "part_id": "PART-5",
+    "chapter_id": "11",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-11/subtopics/subtopic-11.2.md"
+  },
+  {
+    "sub_id": "12.1",
+    "title": "The President of India: Election Mathematics, Pardoning and Ordinance Powers",
+    "part_id": "PART-5",
+    "chapter_id": "12",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-12/subtopics/subtopic-12.1.md"
+  },
+  {
+    "sub_id": "12.2",
+    "title": "Prime Minister, Council of Ministers and Real Executive Authority",
+    "part_id": "PART-5",
+    "chapter_id": "12",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-12/subtopics/subtopic-12.2.md"
+  },
+  {
+    "sub_id": "13.1",
+    "title": "Two Houses of Parliament: Composition, Representation and Federal Balance",
+    "part_id": "PART-5",
+    "chapter_id": "13",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-13/subtopics/subtopic-13.1.md"
+  },
+  {
+    "sub_id": "13.2",
+    "title": "Parliamentary Lawmaking, Money Bills and Budgetary Procedure",
+    "part_id": "PART-5",
+    "chapter_id": "13",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-13/subtopics/subtopic-13.2.md"
+  },
+  {
+    "sub_id": "13.3",
+    "title": "Parliamentary Committees and Tenth Schedule Anti-Defection Machinery",
+    "part_id": "PART-5",
+    "chapter_id": "13",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-13/subtopics/subtopic-13.3.md"
+  },
+  {
+    "sub_id": "14.1",
+    "title": "The Governor: Constitutional Role, Discretionary Powers and Bill Assent Stand-offs",
+    "part_id": "PART-5",
+    "chapter_id": "14",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-14/subtopics/subtopic-14.1.md"
+  },
+  {
+    "sub_id": "14.2",
+    "title": "Chief Minister, State Council of Ministers and Advocate General",
+    "part_id": "PART-5",
+    "chapter_id": "14",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-14/subtopics/subtopic-14.2.md"
+  },
+  {
+    "sub_id": "15.1",
+    "title": "Vidhan Sabha vs Vidhan Parishad: Creation, Abolition and Power Imbalance",
+    "part_id": "PART-5",
+    "chapter_id": "15",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-05/ch-15/subtopics/subtopic-15.1.md"
+  },
+  {
+    "sub_id": "16.1",
+    "title": "Composition, Appointment (Collegium vs NJAC) and Removal of Judges",
+    "part_id": "PART-6",
+    "chapter_id": "16",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-06/ch-16/subtopics/subtopic-16.1.md"
+  },
+  {
+    "sub_id": "16.2",
+    "title": "Jurisdictional Matrix: Original, Appellate, Advisory and Curative Jurisdiction",
+    "part_id": "PART-6",
+    "chapter_id": "16",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-06/ch-16/subtopics/subtopic-16.2.md"
+  },
+  {
+    "sub_id": "17.1",
+    "title": "High Courts: Writ Jurisdiction (Art 226 vs Art 32) and Supervisory Control",
+    "part_id": "PART-6",
+    "chapter_id": "17",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-06/ch-17/subtopics/subtopic-17.1.md"
+  },
+  {
+    "sub_id": "18.1",
+    "title": "National Emergency (Article 352) and The 44th Amendment Firewall",
+    "part_id": "PART-7",
+    "chapter_id": "18",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-07/ch-18/subtopics/subtopic-18.1.md"
+  },
+  {
+    "sub_id": "18.2",
+    "title": "President's Rule (Article 356) and The S.R. Bommai Landmark Shield",
+    "part_id": "PART-7",
+    "chapter_id": "18",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-07/ch-18/subtopics/subtopic-18.2.md"
+  },
+  {
+    "sub_id": "19.1",
+    "title": "Legislative Relations and Seventh Schedule Subject Distribution",
+    "part_id": "PART-7",
+    "chapter_id": "19",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-07/ch-19/subtopics/subtopic-19.1.md"
+  },
+  {
+    "sub_id": "19.2",
+    "title": "Financial Relations: GST Council and 16th Finance Commission Dynamics",
+    "part_id": "PART-7",
+    "chapter_id": "19",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-07/ch-19/subtopics/subtopic-19.2.md"
+  },
+  {
+    "sub_id": "20.1",
+    "title": "Inter-State Water Disputes and Zonal Councils",
+    "part_id": "PART-7",
+    "chapter_id": "20",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-07/ch-20/subtopics/subtopic-20.1.md"
+  },
+  {
+    "sub_id": "21.1",
+    "title": "The 73rd Amendment Act 1992: Three-Tier Panchayati Raj Architecture",
+    "part_id": "PART-8",
+    "chapter_id": "21",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-08/ch-21/subtopics/subtopic-21.1.md"
+  },
+  {
+    "sub_id": "21.2",
+    "title": "74th Amendment Act Municipalities and PESA Act 1996 (MP PESA Rules 2022)",
+    "part_id": "PART-8",
+    "chapter_id": "21",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-08/ch-21/subtopics/subtopic-21.2.md"
+  },
+  {
+    "sub_id": "22.1",
+    "title": "Fifth and Sixth Schedules: Tribal Advisory Councils vs Autonomous District Councils",
+    "part_id": "PART-8",
+    "chapter_id": "22",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-08/ch-22/subtopics/subtopic-22.1.md"
+  },
+  {
+    "sub_id": "23.1",
+    "title": "Election Commission of India (Article 324) and The 2023 Appointment Act",
+    "part_id": "PART-9",
+    "chapter_id": "23",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-09/ch-23/subtopics/subtopic-23.1.md"
+  },
+  {
+    "sub_id": "23.2",
+    "title": "Comptroller and Auditor General of India (Articles 148 to 151)",
+    "part_id": "PART-9",
+    "chapter_id": "23",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-09/ch-23/subtopics/subtopic-23.2.md"
+  },
+  {
+    "sub_id": "23.3",
+    "title": "UPSC, MP SPSC (Articles 315 to 323) and National Commissions (SC, ST, BC)",
+    "part_id": "PART-9",
+    "chapter_id": "23",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-09/ch-23/subtopics/subtopic-23.3.md"
+  },
+  {
+    "sub_id": "24.1",
+    "title": "NITI Aayog: Cooperative Federalism, Team India and Think Tank Architecture",
+    "part_id": "PART-9",
+    "chapter_id": "24",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-09/ch-24/subtopics/subtopic-24.1.md"
+  },
+  {
+    "sub_id": "24.2",
+    "title": "Anti-Corruption and Rights Machinery: Lokpal, CVC, CIC and NHRC",
+    "part_id": "PART-9",
+    "chapter_id": "24",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-09/ch-24/subtopics/subtopic-24.2.md"
+  },
+  {
+    "sub_id": "25.1",
+    "title": "Regulatory Authorities: CCI, SEBI, TRAI and The National Green Tribunal (NGT)",
+    "part_id": "PART-9",
+    "chapter_id": "25",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-09/ch-25/subtopics/subtopic-25.1.md"
+  },
+  {
+    "sub_id": "26.1",
+    "title": "Representation of the People Acts (RPA 1950 vs RPA 1951) and Disqualifications",
+    "part_id": "PART-10",
+    "chapter_id": "26",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-10/ch-26/subtopics/subtopic-26.1.md"
+  },
+  {
+    "sub_id": "26.2",
+    "title": "Electoral Reforms, Simultaneous Elections (Kovind Committee) and Electoral Bonds",
+    "part_id": "PART-10",
+    "chapter_id": "26",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-10/ch-26/subtopics/subtopic-26.2.md"
+  },
+  {
+    "sub_id": "27.1",
+    "title": "Citizen's Charter, Sevottam Model and Digital Public Infrastructure (DPI)",
+    "part_id": "PART-10",
+    "chapter_id": "27",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-10/ch-27/subtopics/subtopic-27.1.md"
+  },
+  {
+    "sub_id": "27.2",
+    "title": "Right to Information (RTI Act 2005) and The DPDP Act 2023 Interface",
+    "part_id": "PART-10",
+    "chapter_id": "27",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-10/ch-27/subtopics/subtopic-27.2.md"
+  },
+  {
+    "sub_id": "28.1",
+    "title": "Prelims Elimination Architecture and MPPSC Past 15-Year Trend Matrix",
+    "part_id": "PART-10",
+    "chapter_id": "28",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-10/ch-28/subtopics/subtopic-28.1.md"
+  },
+  {
+    "sub_id": "29.1",
+    "title": "3-Marker, 5-Marker and 11-Marker Execution Frameworks with Strict Word Limits",
+    "part_id": "PART-10",
+    "chapter_id": "29",
+    "blueprint_file": "subjects/polity/01-blueprints/canonical/part-10/ch-29/subtopics/subtopic-29.1.md"
+  }
+]

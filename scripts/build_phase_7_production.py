@@ -595,3 +595,4 @@ with open('polity/book/19-centre-state-relations.html', 'w', encoding='utf-8') a
     f.write(ch19_html)
 
 print("Phase 7 Production HTML files generated successfully!")
+
