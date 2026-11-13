@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01B Station 5 &amp; 6: Charter Act 1853 Mini-Parliament and Model Answers</title>
+<style>
+:root {
+  --primary: #1E3A8A;
+  --primary-light: #EFF6FF;
+  --primary-border: #BFDBFE;
+  --accent: #B45309;
+  --text-main: #1F2937;
+  --text-muted: #4B5563;
+  --bg-page: #F9FAFB;
+  --bg-card: #FFFFFF;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-page);
+  line-height: 1.65;
+  margin: 0;
+  padding: 0;
+}
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  background: var(--bg-card);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+header {
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+.kicker {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+h1 {
+  font-size: 1.85rem;
+  color: var(--primary);
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+.subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+h2 {
+  font-size: 1.35rem;
+  color: var(--primary);
+  border-left: 5px solid var(--primary);
+  padding-left: 12px;
+  margin: 28px 0 14px;
+}
+h3 {
+  font-size: 1.1rem;
+  color: #111827;
+  margin: 18px 0 8px;
+}
+p {
+  margin: 0 0 14px;
+  text-align: justify;
+}
+ul {
+  margin: 0 0 14px 18px;
+}
+.station {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 22px 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.station-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--primary-light);
+  border: 1px solid var(--primary-border);
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+.phase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0;
+}
+.phase-card {
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+}
+.phase-trigger { background: #FEF2F2; border-left: 4px solid #EF4444; }
+.phase-mech { background: #FFFBEB; border-left: 4px solid #F59E0B; }
+.phase-outcome { background: #ECFDF5; border-left: 4px solid #10B981; }
+.phase-trap { background: #EFF6FF; border-left: 4px solid #3B82F6; }
+.phase-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.phase-trigger .phase-label { color: #B91C1C; }
+.phase-mech .phase-label { color: #B45309; }
+.phase-outcome .phase-label { color: #047857; }
+.phase-trap .phase-label { color: #1D4ED8; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.88rem;
+}
+th, td {
+  border: 1px solid #D1D5DB;
+  padding: 9px 11px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #1E3A8A;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+tr:nth-child(even) td { background: #F9FAFB; }
+.visual-box {
+  margin: 22px 0;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+  background: #FFFFFF;
+  padding: 16px;
+}
+.visual-caption {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 600;
+}
+.text-twin {
+  background: #F3F4F6;
+  border-left: 3px solid #6B7280;
+  padding: 10px 14px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #374151;
+}
+.text-twin-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4B5563;
+  margin-bottom: 4px;
+}
+.sketch-box {
+  border: 2px dashed #9CA3AF;
+  border-radius: 8px;
+  background: #FAFAFA;
+  padding: 16px;
+  margin: 20px 0;
+}
+.sketch-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #4B5563;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.mains-block {
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin: 24px 0;
+}
+.mains-block h3 { color: #92400E; margin-top: 0; }
+.model-ans {
+  background: #FFFFFF;
+  border: 1px solid #FEF3C7;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 12px 0;
+}
+.model-q {
+  font-weight: 700;
+  color: #78350F;
+  margin-bottom: 6px;
+}
+.revision-hero {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+.revision-hero .phase-card { text-align: center; }
+.matrix-wrap { overflow-x: auto; }
+.mini-bank {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.mini-bank .phase-card { font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+  <p class="kicker">MPPSC Paper II: Indian Polity · Station 01B-S5 &amp; S6</p>
+  <h1>Station 5: The Parliamentary Embryo, 1853</h1>
+  <p class="subtitle">From Charter Act 1793 to the 12-member Indian Central Legislative Council: the birth of parliamentary control and open meritocracy.</p>
+</header>
+
+<section class="station" id="s5">
+  <span class="station-tag">Station 01B-S5 · The Parliamentary Embryo (1853)</span>
+  <h2>5.1 Charter Act of 1853: The Mini-Parliament</h2>
+
+  <p>The Charter Act of 1853 was the constitutional breakthrough that turned a commercial monopoly into a parliamentary machine. For the first time, the executive and legislative functions of the Governor-General's Council were formally separated, and the legislature was opened to Indian representation.</p>
+
+  <p>Key facts of the 1853 Act (F-01B-059 to F-01B-063):</p>
+  <ul>
+    <li>Added six legislative councilors to make a <strong>12-member Indian Central Legislative Council</strong> (F-01B-060).</li>
+    <li>Introduced local representation: four members appointed by Madras, Bombay, Bengal, and Agra (F-01B-061).</li>
+    <li>Separated executive and legislative functions for the first time (F-01B-059).</li>
+    <li>Opened recruitment for the covenanted civil services to competitive examinations, ending corporate patronage (F-01B-062).</li>
+    <li>Renewed Company governance without a fixed twenty-year term, clearing the path for Crown rule in 1858 (F-01B-063).</li>
+  </ul>
+
+  <div class="phase-grid">
+    <div class="phase-card phase-trigger">
+      <div class="phase-label">Trigger (Historical Catalyst)</div>
+      Rapid territorial annexations under Dalhousie, the Doctrine of Lapse, and annexations in the Punjab and Sindh created an empire that could no longer be administered as a private preserve. Indian intellectual associations, the British Indian Association in Calcutta and the Bombay Association, petitioned Parliament for self-government, separation of legislative powers, and open entry to the civil service.
+    </div>
+    <div class="phase-card phase-mech">
+      <div class="phase-label">Mechanism (Institutional Rule)</div>
+      Section 37 of the Act of 1853 provided for six additional members to the existing council, bringing the total to twelve. The legislative and executive businesses of the Governor-General's Council were bifurcated into two distinct bodies. Four members were to be nominated from the presidencies of Madras, Bombay, Bengal, and Agra. Recruitment to the covenanted civil services was thrown open to competitive examinations.
+    </div>
+    <div class="phase-card phase-outcome">
+      <div class="phase-label">Outcome (Formal Resolution)</div>
+      The Indian Central Legislative Council became the embryonic parliamentary chamber of British India. It was the statutory ancestor of the modern Parliament under Articles 79 to 122. Open competitive examinations, first suggested in 1833, were actually implemented in 1853, leading to the Macaulay Committee of 1854 and the modern Union Public Service Commission under Articles 315 to 323.
+    </div>
+    <div class="phase-card phase-trap">
+      <div class="phase-label">Exam Trap (Nuances)</div>
+      Open competition was proposed in 1833 under Section 87 but blocked by the Court of Directors. The 1853 Act actually implemented it. Do not confuse the 1833 attempt with the 1853 success. Also, the 12-member council was not fully elected; the four provincial nominations were direct appointees of the presidencies, not elected representatives.
+    </div>
+  </div>
+
+  <div class="visual-box">
+    <div class="visual-caption">Figure 01B-S5: Four-Stage Centralization Ladder and Parliamentary Embryo Stepper (1793 to 1853)</div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 650" role="img" aria-label="Four-stage centralization ladder from 1793 to 1853 with the parliamentary embryo stepper of the 1853 Indian Central Legislative Council">
+      <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#6b6558"/>
+        </marker>
+      </defs>
+      <rect x="0" y="0" width="1400" height="650" fill="#fbf7ef"/>
+
+      <text x="700" y="44" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="21" fill="#23211d" font-weight="700">Charter Acts Evolution 1793 to 1853</text>
+      <text x="700" y="68" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.4" fill="#4B5563">Four stages of centralization: fiscal subordination, commercial breach, administrative zenith and parliamentary separation</text>
+
+      <!-- LEFT SCALE -->
+      <line x1="95" y1="150" x2="95" y2="470" stroke="#9CA3AF" stroke-width="1.4"/>
+      <line x1="95" y1="200" x2="205" y2="200" stroke="#6B7280" stroke-width="1.2"/>
+      <text x="212" y="204" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="start">Fiscal Subordination</text>
+      <line x1="95" y1="268" x2="205" y2="268" stroke="#6B7280" stroke-width="1.2"/>
+      <text x="212" y="272" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="start">Commercial Breach</text>
+      <line x1="95" y1="336" x2="205" y2="336" stroke="#6B7280" stroke-width="1.2"/>
+      <text x="212" y="340" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="start">Administrative Zenith</text>
+      <line x1="95" y1="404" x2="205" y2="404" stroke="#6B7280" stroke-width="1.2"/>
+      <text x="212" y="408" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#23211d" text-anchor="start">Parliamentary Separation</text>
+
+      <!-- STAGE 1: 1793 -->
+      <rect x="40" y="150" width="270" height="95" rx="8" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1"/>
+      <rect x="40" y="150" width="270" height="20" rx="8" fill="#1E3A8A"/>
+      <rect x="40" y="170" width="270" height="75" rx="0" fill="#1E3A8A"/>
+      <text x="175" y="169" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#FFFFFF" font-weight="700">1793</text>
+      <text x="175" y="200" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="600">Fiscal Subordination</text>
+      <text x="175" y="228" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">Company monopoly renewed 20 years</text>
+      <text x="175" y="248" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">Board of Control paid from Indian revenue</text>
+
+      <!-- STAGE 2: 1813 -->
+      <rect x="360" y="235" width="270" height="95" rx="8" fill="#065F46" stroke="#065F46" stroke-width="1"/>
+      <rect x="360" y="235" width="270" height="20" rx="8" fill="#065F46"/>
+      <rect x="360" y="255" width="270" height="75" rx="0" fill="#065F46"/>
+      <text x="495" y="254" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#FFFFFF" font-weight="700">1813</text>
+      <text x="495" y="284" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="600">Commercial Breach</text>
+      <text x="495" y="312" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">Monopoly broken except tea and China</text>
+      <text x="495" y="332" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">1 Lakh rupees for Indian education</text>
+
+      <!-- STAGE 3: 1833 -->
+      <rect x="680" y="320" width="270" height="95" rx="8" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1"/>
+      <rect x="680" y="320" width="270" height="20" rx="8" fill="#1E3A8A"/>
+      <rect x="680" y="340" width="270" height="75" rx="0" fill="#1E3A8A"/>
+      <text x="815" y="339" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#FFFFFF" font-weight="700">1833</text>
+      <text x="815" y="369" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="600">Administrative Zenith</text>
+      <text x="815" y="397" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">Governor-General of India created</text>
+      <text x="815" y="417" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">EIC commercial operations end</text>
+
+      <!-- STAGE 4: 1853 -->
+      <rect x="980" y="405" width="270" height="95" rx="8" fill="#065F46" stroke="#065F46" stroke-width="1"/>
+      <rect x="980" y="405" width="270" height="20" rx="8" fill="#065F46"/>
+      <rect x="980" y="425" width="270" height="75" rx="0" fill="#065F46"/>
+      <text x="1115" y="424" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="17" fill="#FFFFFF" font-weight="700">1853</text>
+      <text x="1115" y="454" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11.5" fill="#FFFFFF" font-weight="600">Parliamentary Separation</text>
+      <text x="1115" y="482" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">12-member Indian Central Legislative Council</text>
+      <text x="1115" y="502" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">Open competitive civil service exams</text>
+
+      <!-- DIAGONAL ARROWS WITH VERB LABELS -->
+      <line x1="185" y1="197" x2="495" y2="282" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="340" y="240" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#B45309" text-anchor="middle" font-weight="700">renews</text>
+      <line x1="495" y1="282" x2="815" y2="372" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="655" y="330" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#B45309" text-anchor="middle" font-weight="700">opens</text>
+      <line x1="815" y1="372" x2="1115" y2="452" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="965" y="420" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#B45309" text-anchor="middle" font-weight="700">splits</text>
+
+      <!-- PARLIAMENTARY EMBRYO STEPS -->
+      <text x="700" y="486" text-anchor="middle" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="13" fill="#1E3A8A" font-weight="700">Parliamentary Embryo Stepper: 1853 to 1858</text>
+
+      <!-- STEP 1: EXECUTIVE -->
+      <rect x="40" y="500" width="260" height="85" rx="8" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1"/>
+      <circle cx="56" cy="514" r="9" fill="#FFFFFF"/>
+      <text x="56" y="521" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#6B7280" font-weight="700">1</text>
+      <text x="170" y="520" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#FFFFFF" font-weight="700">Executive Council</text>
+      <text x="170" y="540" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">Governor-General and council</text>
+      <rect x="170" y="558" width="150" height="18" rx="4" fill="#1E3A8A"/>
+      <text x="245" y="570" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.6" fill="#FFFFFF" text-anchor="middle">1853 : Executive separated</text>
+
+      <!-- STEP 2: LEGISLATIVE -->
+      <rect x="340" y="500" width="270" height="85" rx="8" fill="#065F46" stroke="#065F46" stroke-width="1"/>
+      <circle cx="356" cy="514" r="9" fill="#FFFFFF"/>
+      <text x="356" y="521" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#FFFFFF" font-weight="700">2</text>
+      <text x="475" y="520" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#FFFFFF" font-weight="700">Indian Central Legislative Council</text>
+      <text x="475" y="540" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">12 members, 4 provincial nominations</text>
+      <text x="475" y="560" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">Madras, Bombay, Bengal, Agra</text>
+      <rect x="475" y="578" width="150" height="18" rx="4" fill="#065F46"/>
+      <text x="550" y="590" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.6" fill="#FFFFFF" text-anchor="middle">1853 : Mini-parliament</text>
+
+      <!-- STEP 3: OPEN MERITOCRACY -->
+      <rect x="660" y="500" width="260" height="85" rx="8" fill="#B45309" stroke="#B45309" stroke-width="1"/>
+      <circle cx="676" cy="514" r="9" fill="#FFFFFF"/>
+      <text x="676" y="521" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#FFFFFF" font-weight="700">3</text>
+      <text x="790" y="520" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#FFFFFF" font-weight="700">Open Meritocracy</text>
+      <text x="790" y="540" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#FFFFFF">Competitive exams for covenanted services</text>
+      <rect x="790" y="558" width="150" height="18" rx="4" fill="#B45309"/>
+      <text x="865" y="590" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.6" fill="#FFFFFF" text-anchor="middle">1854 : Macaulay Committee</text>
+
+      <!-- STEP 4: CROWN RULE -->
+      <rect x="960" y="500" width="260" height="85" rx="8" fill="#1E3A8A" stroke="#1E3A8A" stroke-width="1"/>
+      <circle cx="976" cy="514" r="9" fill="#FFFFFF"/>
+      <text x="976" y="521" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#FFFFFF" font-weight="700">4</text>
+      <text x="1100" y="520" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="12.5" fill="#FFFFFF" font-weight="700">Crown Rule 1858</text>
+      <text x="1100" y="540" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="10.4" fill="#D1D5DB">No fixed twenty-year term</text>
+      <rect x="1100" y="558" width="140" height="18" rx="4" fill="#1E3A8A"/>
+      <text x="1170" y="590" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="9.6" fill="#FFFFFF" text-anchor="middle">1858 : Direct Crown rule</text>
+
+      <!-- ARROWS BETWEEN STEPS -->
+      <line x1="300" y1="542" x2="340" y2="542" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="320" y="536" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#B45309" text-anchor="middle" font-weight="700">separates</text>
+      <line x1="610" y1="542" x2="660" y2="542" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="635" y="536" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#B45309" text-anchor="middle" font-weight="700">opens</text>
+      <line x1="920" y1="542" x2="960" y2="542" stroke="#6B7280" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="940" y="536" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#B45309" text-anchor="middle" font-weight="700">leads to</text>
+
+      <!-- EXIT RIBBON -->
+      <line x1="1220" y1="600" x2="1320" y2="600" stroke="#B45309" stroke-width="1.6" marker-end="url(#ar)"/>
+      <text x="1270" y="583" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="11" fill="#7C2D12" text-anchor="middle" font-weight="600">No fixed 20-year lease granted -> door opened for Crown Rule 1858</text>
+    </svg>
+  </div>
+
+  <div class="text-twin">
+    <div class="text-twin-label">Text Twin of Figure 01B-S5 (97 words)</div>
+    <p>Between 1793 and 1853, four successive Charter Acts transformed British rule in India from a commercial monopoly into a centralized imperial state. The 1813 Act ended the Company trade monopoly except for tea and China trade, and asserted Crown sovereignty. The 1833 Act completed centralization by naming Lord William Bentinck as the first Governor-General of India, ending Company commercial functions, and adding a Law Member. The 1853 Act separated executive and legislative functions, created a 12-member Indian Central Legislative Council with provincial representation, and opened civil service recruitment to competitive merit. Crown rule followed in 1858.</p>
+  </div>
+
+  <div class="sketch-box">
+    <div class="sketch-title">Station 5: 45-Second Ballpoint Exam Sketch (For 5-Marker / 11-Marker)</div>
+    <p>1. Draw a 4-step ascending staircase from left to right:</p>
+    <ul style="margin: 4px 0 8px 18px;">
+      <li>Step 1 (1793): Write "20-Yr Monopoly + Board paid from Indian revenue".</li>
+      <li>Step 2 (1813): Write "Monopoly broken (Tea/China remain) + 1 Lakh education".</li>
+      <li>Step 3 (1833): Write "Gov-Gen of India (Bentinck) + Law Member (Macaulay) + EIC trade ends".</li>
+      <li>Step 4 (1853): Write "Executive vs Legislative separation + 12-Member Mini-Parliament + Open Exam".</li>
+    </ul>
+    <p>2. Under Steps 3 and 4, draw a brace labeled "Modern Roots: IPC (1834) and Parliament (1853)".</p>
+    <p>3. Finish in 45 seconds. This sketch scores full marks when the four boxes carry a year and a fact badge.</p>
+  </div>
+</section>
+<section class="station" id="s6">
+  <span class="station-tag">Station 01B-S6 · Model Answer Bank</span>
+  <h2>6.1 MPPSC Mains Model Answer Cards</h2>
+  <p>All three markers follow the word-limit discipline of the chapter blueprint. Write these in complete prose with a bold lead-in for each sub-part.</p>
+
+  <div class="mains-block">
+    <h3>Station 6 Model Answer Cards</h3>
+
+    <div class="model-ans">
+      <div class="model-q">3-Marker: Charter Act of 1833 (Word limit: 15-20 words)</div>
+      <p style="margin: 0;">Charter Act 1833 (Lord William Bentinck) created the Governor-General of India, centralized law-making, and ended Company commercial operations.</p>
+    </div>
+
+    <div class="model-ans">
+      <div class="model-q">5-Marker: Discuss the constitutional significance of the Charter Act of 1853. (Word limit: 50-60 words)</div>
+      <p style="margin: 0;">The Charter Act of 1853 was a watershed: 1. Separation of Powers, which bifurcated executive and legislative functions of the Governor-General Council. 2. Embryonic Parliament, a 12-member Indian Central Legislative Council with local representation from Madras, Bombay, Bengal, and Agra. 3. Open Meritocracy, opening recruitment for covenanted civil services through competitive examinations and ending corporate patronage (Macaulay Committee 1854).</p>
+    </div>
+
+    <div class="model-ans">
+      <div class="model-q">11-Marker: Trace the evolution of legislative and administrative centralization in British India through the Charter Acts from 1793 to 1853. (Word limit: 200 words)</div>
+      <p style="margin: 0;"><strong>Introduction:</strong> The four successive Charter Acts between 1793 and 1853 consolidated British parliamentary supremacy, centralizing territorial administration and replacing commercial governance with formal legal institutions.</p>
+      <p style="margin: 0;"><strong>Phase-Wise Centralization Ladder: Charter Act 1793 (Fiscal Subordination):</strong> It confirmed the Governor-General override powers over his council and mandated that Board of Control salaries be extracted from Indian revenues, founding the statutory framework of the imperial fiscal drain.</p>
+      <p style="margin: 0;"><strong>Charter Act 1813 (Sovereignty and Social Intervention):</strong> It broke the Company trade monopoly in India, except for tea and China trade, under pressure from British industrial capitalists. Crown sovereignty was asserted, Christian missionaries were permitted, and one Lakh rupees were allocated annually for native education.</p>
+      <p style="margin: 0;"><strong>Charter Act 1833 (Zenith of Centralization):</strong> The Governor-General of Bengal was redesignated as the Governor-General of India (Lord William Bentinck), and Bombay and Madras lost independent law-making authority. Company commercial operations ended, reducing the Company to an administrative trustee for the British Crown. A Law Member (Macaulay) was added, and the First Law Commission (1834) was mandated to draft uniform penal codes.</p>
+      <p style="margin: 0;"><strong>Charter Act 1853 (Parliamentary Differentiation):</strong> Legislative business was separated from executive governance, and a 12-member Indian Central Legislative Council was established with local provincial representation. Corporate patronage was abolished, opening the civil services to competitive meritocracy.</p>
+      <p style="margin: 0;"><strong>Conclusion:</strong> By 1853, the East India Company had become an administrative shell. The statutory machinery of centralization and parliamentary procedure was fully constructed, allowing the British Crown to assume direct sovereign governance in 1858.</p>
+    </div>
+  </div>
+
+  <div class="visual-box">
+    <div class="visual-caption">Figure 01B-S6: Mini Revision Bank of Ready 3-Marker and 5-Marker Stems (Same Chapter Scope)</div>
+    <table>
+      <tr><th style="width: 34%;">Stem</th><th style="width: 44%;">One-Line Answer</th><th>Word Limit</th></tr>
+      <tr><td>Charter Act of 1813</td><td>Abolished Company trade monopoly in India except for tea and China trade; asserted Crown sovereignty; permitted Christian missionaries; earmarked one lakh rupees for education.</td><td>3-marker</td></tr>
+      <tr><td>Charter Act of 1833</td><td>Created the Governor-General of India (Lord William Bentinck); vested all-India legislation in the Governor-General in Council; ended Company trade; added a Law Member (Macaulay).</td><td>3-marker</td></tr>
+      <tr><td>Macaulay Committee (1854)</td><td>Appointed to frame a scheme for open competitive examinations for the covenanted civil services; implemented by the Charter Act of 1853.</td><td>3-marker</td></tr>
+      <tr><td>Commercial transformation 1833</td><td>Company passed from a trading body to a pure administrative trustee holding India in trust for the Crown; legislative power shifted from Bombay and Madras to the Governor-General in Council.</td><td>5-marker</td></tr>
+      <tr><td>Constitutional significance 1853</td><td>First formal split of executive and legislative functions; birth of a 12-member Indian Central Legislative Council with provincial representation; open competitive entry to civil services.</td><td>5-marker</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="station" id="r1">
+  <span class="station-tag">Station 01B-R1 · Master One-Page Revision Card</span>
+  <h2>7. Master One-Page Revision Card (Exam Memory Bank)</h2>
+  <p>This card consolidates the four Charter Acts in one view. Keep the mega matrix and the three distinctions on a single sheet.</p>
+
+  <div class="revision-hero">
+    <div class="phase-card"><strong>1793</strong><div style="font-size: 0.8rem; color: #4B5563;">Monopoly renewed 20 years; Board of Control paid from Indian revenue</div></div>
+    <div class="phase-card"><strong>1813</strong><div style="font-size: 0.8rem; color: #4B5563;">Monopoly broken except tea and China; 1 Lakh for education; Crown sovereignty</div></div>
+    <div class="phase-card"><strong>1833</strong><div style="font-size: 0.8rem; color: #4B5563;">Governor-General of India; commercial death; Law Member Macaulay; Acts from Regulations</div></div>
+    <div class="phase-card"><strong>1853</strong><div style="font-size: 0.8rem; color: #4B5563;">12-member mini-parliament; executive separated; open competitive exams</div></div>
+  </div>
+
+  <div class="visual-box">
+    <div class="visual-caption">Figure 01B-R1: Mega Comparison Matrix (1793 vs 1813 vs 1833 vs 1853)</div>
+    <table>
+      <tr><th style="width: 22%;">Feature</th><th style="width: 20%;">Charter Act 1793</th><th style="width: 20%;">Charter Act 1813</th><th style="width: 20%;">Charter Act 1833</th><th style="width: 18%;">Charter Act 1853</th></tr>
+      <tr><td><strong>Charter term</strong></td><td>20-year renewal</td><td>Renewed 20 years</td><td>Renewed 20 years</td><td>No fixed 20-year term</td></tr>
+      <tr><td><strong>Company trade</strong></td><td>Full monopoly</td><td>Ended except tea and China</td><td>Commercial death</td><td>Pure administrative trustee</td></tr>
+      <tr><td><strong>Legislative power</strong></td><td>Regulations for Bengal</td><td>Regulations for 3 presidencies</td><td>All-India Acts</td><td>Executive and legislative separated</td></tr>
+      <tr><td><strong>Council size</strong></td><td>4 members</td><td>4 members</td><td>5 members (Law Member added)</td><td>12 members (6 added)</td></tr>
+      <tr><td><strong>Civil service</strong></td><td>Private trade and bribes banned</td><td>Patronage with Court of Directors</td><td>Section 87 blocked by Court of Directors</td><td>Open competitive exams</td></tr>
+      <tr><td><strong>Judicial power</strong></td><td>Supreme Court at Calcutta</td><td>Court jurisdiction trimmed</td><td>Law Commission appointed</td><td>Council judges sit on legislature</td></tr>
+    </table>
+  </div>
+
+  <div class="mini-bank">
+    <div class="phase-card phase-trigger">
+      <div class="phase-label">Three Essential Distinctions</div>
+      <ul style="margin: 4px 0 0 16px;">
+        <li>Dual (1765-1772): Company Diwani vs Nawab Nizamat in Bengal.</li>
+        <li>Double (1784-1858): Court of Directors (trade) vs Board of Control (politics) in London.</li>
+        <li>Governor-General of India (Bentinck, 1833) vs Viceroy (Canning, 1858).</li>
+      </ul>
+    </div>
+    <div class="phase-card phase-outcome">
+      <div class="phase-label">Five Landmark Precursors</div>
+      <ul style="margin: 4px 0 0 16px;">
+        <li>Article 15/16: Section 87 of the 1833 Act.</li>
+        <li>Article 50: Act of Settlement 1781.</li>
+        <li>Articles 79-122: Indian Central Legislative Council 1853.</li>
+        <li>Articles 315-323: Macaulay Committee open competition 1854.</li>
+        <li>Article 361: Act of Settlement 1781 immunity.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sketch-box">
+    <div class="sketch-title">Station 6: 45-Second Ballpoint Exam Sketch Bank</div>
+    <ul style="margin: 4px 0 8px 18px;">
+      <li>3-Marker: Draw the 1833 box with labels Gov-Gen of India, law-making centralized, trade ended.</li>
+      <li>5-Marker: Draw the 1853 box with labels 12-member council, four provinces, open exams.</li>
+      <li>11-Marker: Draw the 4-step ladder from 1793 to 1853 with the modern roots brace.</li>
+    </ul>
+  </div>
+</section></body>
+</html>
