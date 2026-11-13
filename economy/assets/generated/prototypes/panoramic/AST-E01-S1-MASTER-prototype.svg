@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E01-S1-MASTER" role="img" aria-labelledby="d01a-title d01a-desc">
+  <title id="d01a-title">Circular flow and the three approaches to GDP</title>
+  <desc id="d01a-desc">Households, firms, government, financial institutions and the rest of the world exchange goods, services, income and expenditure. Production, income and expenditure approaches measure the same aggregate.</desc>
+  <defs>
+    <marker id="d01a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01a-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01a-node { font: 700 24px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d01a-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01a-box { fill: #FFFFFF; stroke: #12355B; stroke-width: 3; }
+      .d01a-flow { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d01a-arrow); }
+      .d01a-money { stroke: #0E7C7B; stroke-width: 4; fill: none; marker-end: url(#d01a-arrow); }
+      .d01a-door { font: 700 22px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d01a-title">One Economy, Three Measurement Doors</text>
+  <rect x="80" y="120" width="250" height="105" rx="18" fill="#12355B"/>
+  <text x="205" y="164" class="d01a-node">HOUSEHOLDS</text>
+  <text x="205" y="198" class="d01a-small" style="fill:#FFFFFF">labour and spending</text>
+  <rect x="475" y="90" width="250" height="105" rx="18" fill="#0E7C7B"/>
+  <text x="600" y="134" class="d01a-node">FIRMS</text>
+  <text x="600" y="168" class="d01a-small" style="fill:#FFFFFF">output and value added</text>
+  <rect x="870" y="120" width="250" height="105" rx="18" fill="#B45309"/>
+  <text x="995" y="164" class="d01a-node">GOVERNMENT</text>
+  <text x="995" y="198" class="d01a-small" style="fill:#FFFFFF">tax, spend, transfer</text>
+  <rect x="250" y="300" width="280" height="95" rx="18" fill="#334155"/>
+  <text x="390" y="340" class="d01a-node" textLength="250" lengthAdjust="spacingAndGlyphs">FINANCIAL SYSTEM</text>
+  <text x="390" y="371" class="d01a-small" style="fill:#FFFFFF">savings to investment</text>
+  <rect x="670" y="300" width="280" height="95" rx="18" fill="#7C2D12"/>
+  <text x="810" y="340" class="d01a-node">REST OF WORLD</text>
+  <text x="810" y="371" class="d01a-small" style="fill:#FFFFFF">exports and imports</text>
+  <path d="M 330 150 C 385 120, 420 120, 468 132" class="d01a-flow"/>
+  <path d="M 468 175 C 420 205, 385 205, 337 190" class="d01a-money"/>
+  <path d="M 730 140 C 790 135, 820 140, 863 155" class="d01a-flow"/>
+  <path d="M 863 190 C 815 205, 780 198, 732 178" class="d01a-money"/>
+  <path d="M 532 350 C 565 300, 575 250, 580 202" class="d01a-money"/>
+  <path d="M 700 300 C 660 255, 645 225, 638 200" class="d01a-flow"/>
+  <text x="398" y="112" class="d01a-small">factor services</text>
+  <text x="410" y="246" class="d01a-small">goods and services</text>
+  <text x="798" y="98" class="d01a-small">public</text>
+  <text x="798" y="122" class="d01a-small">purchases</text>
+  <text x="798" y="242" class="d01a-small">taxes and fees</text>
+  <rect x="70" y="475" width="320" height="120" rx="16" class="d01a-box"/>
+  <text x="230" y="520" class="d01a-door">PRODUCTION</text>
+  <text x="230" y="553" class="d01a-small">sum of value added</text>
+  <rect x="440" y="475" width="320" height="120" rx="16" class="d01a-box"/>
+  <text x="600" y="520" class="d01a-door">INCOME</text>
+  <text x="600" y="553" class="d01a-small">wages, rent, interest, profit</text>
+  <rect x="810" y="475" width="320" height="120" rx="16" class="d01a-box"/>
+  <text x="970" y="520" class="d01a-door">EXPENDITURE</text>
+  <text x="970" y="553" class="d01a-small">C + I + G + (X - M)</text>
+  <path d="M 250 475 C 360 458, 450 452, 512 448" class="d01a-flow"/>
+  <path d="M 600 475 L 600 458" class="d01a-flow"/>
+  <path d="M 950 475 C 840 458, 750 452, 688 448" class="d01a-flow"/>
+  <rect x="510" y="410" width="180" height="46" rx="23" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="600" y="441" class="d01a-door">SAME GDP</text>
+  <text x="600" y="638" class="d01a-small">The three approaches should agree in concept. Published estimates may show a statistical discrepancy.</text>
+</svg>

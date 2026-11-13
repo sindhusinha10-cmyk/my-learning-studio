@@ -1,0 +1,64 @@
+--- a/language/english/book/src/07-articles-determiners-modifiers.html
++++ b/language/english/book/src/07-articles-determiners-modifiers.html
+@@ -75,7 +75,7 @@
+ 
+   <div data-part="application">
+     <h3>Application</h3>
+-    <p>Choose the correct article and explain why: 1) Fill in the blank: I saw __ European visiting my office. Options: (a) a, (b) an, (c) the, (d) no article. Answer: (b) an. Explanation: Although Eu- begins with the letter E, the pronunciation starts with a y sound (you-ropean), which is a consonant sound, so a is correct. The task says: "Never present a universal claim that 'an EU official' is wrong merely because EU starts with the letter E." 2) Which of the following is grammatically acceptable? Options: (a) "funeral service" is always wrong, (b) "mutual friend" is always wrong, (c) both are acceptable in standard English, (d) neither is grammatically wrong. Answer: (d) Neither is grammatically wrong. Explanation: Cambridge Dictionary defines both "funeral service" and "mutual friend" as valid expressions. Do not publish a universal prohibition.</p>
++    <p>Choose the correct article and explain why: 1) Choose the indefinite article before European: (a) a, (b) an. Answer: (a) a. European begins with a consonant sound. EU begins with a vowel sound, so an EU official is correct. 2) Which of the following is grammatically acceptable? Options: (a) "funeral service" is always wrong, (b) "mutual friend" is always wrong, (c) both are acceptable in standard English, (d) both are unacceptable. Answer: (c) both are acceptable. Cambridge Dictionary lists both expressions.</p>
+   </div>
+ </section>
+ </main>
+--- a/language/english/book/src/08-sentence-correction.html
++++ b/language/english/book/src/08-sentence-correction.html
+@@ -137,16 +137,16 @@
+         <tr><td><b>onto</b></td><td>Movement toward a surface</td><td>He climbed <b>onto</b> the roof.</td></tr>
+         <tr><td><b>in</b></td><td>Static location enclosed within</td><td>The key is <b>in</b> the lock.</td></tr>
+         <tr><td><b>into</b></td><td>Movement from outside to inside</td><td>She walked <b>into</b> the room.</td></tr>
+-        <tr><td><b>between</b></td><td>Two distinct entities</td><td>Divide the cake <b>between</b> Ram and Shyam.</td></tr>
+-        <tr><td><b>among</b></td><td>More than two, surrounded by</td><td>Distribute sweets <b>among</b> the children.</td></tr>
+-      </tbody>
+-    </table>
+-    <p><b>Rule:</b> Use <b>on</b> for static surface location; <b>onto</b> for movement toward a surface. Use <b>in</b> for enclosed location; <b>into</b> for movement from outside to inside. Use <b>between</b> for two entities; <b>among</b> for more than two.</p>
++        <tr><td><b>between</b></td><td>Distinct entities or relationships</td><td>Divide the cake <b>between</b> Ram and Shyam.</td></tr>
++        <tr><td><b>among</b></td><td>Part of or surrounded by a group</td><td>Distribute sweets <b>among</b> the children.</td></tr>
++      </tbody>
++    </table>
++    <p><b>Rule:</b> Use <b>on</b> for static surface location; <b>onto</b> for movement toward a surface. Use <b>in</b> for enclosed location; <b>into</b> for movement from outside to inside. Use <b>between</b> for distinct entities or relationships; <b>among</b> often describes being part of a group. Between can refer to more than two entities.</p>
+   </div>
+ 
+   <div data-part="trap">
+     <h3>Trap</h3>
+-    <p>The most common error is confusing <b>between</b> and <b>among</b>. Use <b>between</b> when referring to two distinct entities, and <b>among</b> when referring to more than two entities that are surrounded by or part of a group.</p>
++    <p>The most common error is confusing <b>between</b> and <b>among</b>. Use <b>between</b> for distinct relationships, including some involving more than two entities. Use <b>among</b> for being part of or surrounded by a group.</p>
+   </div>
+ 
+   <div data-part="application">
+@@ -186,21 +186,21 @@
+     
+     <div class="box trap">
+       <div class="box.tag-line">Trap 1: a/an with historical nouns</div>
+-      <p><b>Q.</b> Fill in the blank: I saw - European visiting my office.</p>
+-      <p><b>Options:</b> (a) a, (b) an, (c) the, (d) no article</p>
+-      <p><b>Answer:</b> (b) an. <b>Explanation:</b> Although Eu- begins with the letter E, the pronunciation starts with a <b>y</b> sound (you-ropean), which is a consonant sound, so <b>a</b> is correct. The task says: "Never present a universal claim that 'an EU official' is wrong merely because EU starts with the letter E."</p>
++      <p><b>Q.</b> Choose the indefinite article before European.</p>
++      <p><b>Options:</b> (a) a, (b) an</p>
++      <p><b>Answer:</b> (a) a. <b>Explanation:</b> European begins with a consonant sound, so it takes <b>a</b>. EU begins with a vowel sound, so <b>an EU official</b> is correct.</p>
+     </div>
+     
+     <div class="box trap">
+       <div class="box.tag-line">Trap 2: mutual friend / funeral service</div>
+       <p><b>Q.</b> Which of the following is grammatically acceptable?</p>
+-      <p><b>Options:</b> (a) "funeral service" is always wrong, (b) "mutual friend" is always wrong, (c) both are acceptable in standard English, (d) neither is grammatically wrong</p>
+-      <p><b>Answer:</b> (d) Neither is grammatically wrong. <b>Explanation:</b> Cambridge Dictionary defines both "funeral service" and "mutual friend" as valid expressions. Do not publish a universal prohibition.</p>
++      <p><b>Options:</b> (a) "funeral service" is always wrong, (b) "mutual friend" is always wrong, (c) both are acceptable in standard English, (d) both are unacceptable</p>
++      <p><b>Answer:</b> (c) both are acceptable. <b>Explanation:</b> Cambridge Dictionary lists both expressions.</p>
+     </div>
+     
+     <div class="box trap">
+       <div class="box.tag-line">Trap 3: get someone to do vs have someone do</div>
+-      <p><b>Q.</b> Complete the sentence: I got him <u>__</u> sign the document.</p>
++      <p><b>Q.</b> Complete the sentence: I got him <u>__</u> the document.</p>
+       <p><b>Options:</b> (a) to sign, (b) signing, (c) sign, (d) signed</p>
+       <p><b>Answer:</b> (a) to sign. <b>Explanation:</b> Standard construction: "get someone to do something." This differs from "have someone do something," which uses the bare infinitive without "to."</p>
+     </div>

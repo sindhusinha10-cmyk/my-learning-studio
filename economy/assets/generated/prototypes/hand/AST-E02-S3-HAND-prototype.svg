@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="e02s3-title e02s3-desc" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E02-S3-HAND">
+  <title id="e02s3-title">Volume Before Index</title>
+  <desc id="e02s3-desc">Item production relatives are weighted into the IIP.</desc>
+  <defs>
+    <marker id="e02s3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .e02s3-title { font: 700 31px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .e02s3-node { font: 700 20px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .e02s3-rule { font: 700 20px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .e02s3-line { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#e02s3-arrow); }
+    </style>
+  </defs>
+  <rect width="800" height="600" fill="#FFFFFF"/>
+  <text x="400" y="52" class="e02s3-title">Volume Before Index</text>
+  <rect x="19" y="230" width="138" height="112" rx="16" fill="#12355B"/>
+  <text x="88" y="282" class="e02s3-node">ITEM</text>
+  <text x="88" y="310" class="e02s3-node">VOLUMES</text>
+  <path d="M 159 286 L 172 286" class="e02s3-line"/>
+  <rect x="175" y="230" width="138" height="112" rx="16" fill="#0E7C7B"/>
+  <text x="244" y="294" class="e02s3-node" textLength="122" lengthAdjust="spacingAndGlyphs">RELATIVES</text>
+  <path d="M 315 286 L 328 286" class="e02s3-line"/>
+  <rect x="331" y="230" width="138" height="112" rx="16" fill="#B45309"/>
+  <text x="400" y="294" class="e02s3-node">WEIGHTS</text>
+  <path d="M 471 286 L 484 286" class="e02s3-line"/>
+  <rect x="487" y="230" width="138" height="112" rx="16" fill="#6D28D9"/>
+  <text x="556" y="294" class="e02s3-node" textLength="122" lengthAdjust="spacingAndGlyphs">CONTRIBUTIONS</text>
+  <path d="M 627 286 L 640 286" class="e02s3-line"/>
+  <rect x="643" y="230" width="138" height="112" rx="16" fill="#7C2D12"/>
+  <text x="712" y="294" class="e02s3-node">IIP</text>
+  <rect x="90" y="500" width="620" height="58" rx="16" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="400" y="537" class="e02s3-rule">IIP is not sales value or profit.</text>
+</svg>

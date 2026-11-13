@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="badge-e01-s3-title badge-e01-s3-desc" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E01-S3-MASTER">
+  <title id="badge-e01-s3-title">Generic educational motif for E01-S3: Volume and Price</title>
+  <desc id="badge-e01-s3-desc">A generic educational station motif. It is not an official emblem and carries no data value.</desc>
+  <defs>
+    <marker id="badge-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .badge-code { font: 700 30px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .badge-label { font: 700 24px Arial, Helvetica, sans-serif; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+  <rect width="600" height="600" fill="#FFFFFF"/>
+  <circle cx="300" cy="285" r="215" fill="#FFF9E8" stroke="#12355B" stroke-width="9"/>
+  <circle cx="300" cy="285" r="188" fill="none" stroke="#0E7C7B" stroke-width="4"/>
+  <rect x="190" y="315" width="72" height="72" fill="#0E7C7B"/><rect x="228" y="255" width="72" height="72" fill="#12355B"/><rect x="150" y="255" width="72" height="72" fill="#64748B"/><path d="M 350 245 L 430 285 L 390 375 L 310 335 z" fill="#F59E0B" stroke="#92400E" stroke-width="6"/><circle cx="365" cy="278" r="11" fill="#FFF9E8"/>
+  <text x="300" y="545" class="badge-code">E01-S3</text>
+  <text x="300" y="578" class="badge-label">Volume and Price</text>
+</svg>

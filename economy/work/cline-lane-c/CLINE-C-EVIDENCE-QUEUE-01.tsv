@@ -1,0 +1,11 @@
+# Lane C Evidence Queue (proposal staging — not canonical)
+
+Columns: display, station, unit, story, source_deposit, locator, evidence_type, status, notes
+
+display	station	unit	story	source_deposit	locator	evidence_type	status	notes
+09	E09-S1	SKU-CH09	US-E09-S1	to be opened in C1	page TBD	LEGAL HISTORY + LAND DATA	pending	Open in C1
+09	E09-S2	SKU-CH09	US-E09-S2	to be opened in C1	page TBD	SPATIAL PRODUCTION DATA	pending	Open in C1
+09	E09-S3	SKU-CH09	US-E09-S3	to be opened in C1	page TBD	INPUT SYSTEM	pending	Open in C1
+09	E09-S4	SKU-CH09	US-E09-S4	to be opened in C1	page TBD	WATER BALANCE	pending	Open in C1
+09	E09-S5	SKU-CH09	US-E09-S5	to be opened in C1	page TBD	CLIMATE RISK DATA	pending	Open in C1
+09	E09-S6	SKU-CH09	US-E09-S6	to be opened in C1	page TBD	FARMER INCOME	pending	Open in C1

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Display 18 - MP Agriculture and Irrigation</title>
+<style>
+  :root { --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --ink-soft:#3f3b34; --rule:#e3ddd0; --rule-strong:#d2c9b8; --indigo:#33475b; --indigo-soft:#eceef1; --green:#3e5a4c; --green-soft:#e9eee9; --crimson:#74383c; --crimson-soft:#f1e5e5; --gold:#8b7434; --gold-soft:#f2eddd; --radius:10px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size: 111.2px; line-height:1.62; padding:24px; }
+  h1 { font-size: 180.6px; margin:0 0 8px 0; color:var(--ink); }
+  h2 { font-size: 139.2px; margin:32px 0 12px 0; color:var(--indigo); border-bottom:2px solid var(--rule-strong); padding-bottom:6px; }
+  h3 { font-size: 118.2px; margin:24px 0 10px 0; color:var(--ink-soft); }
+  p { margin:10px 0; max-width:820px; }
+  .dek { font-size: 104.4px; color:var(--ink-mute); margin:8px 0 24px 0; max-width:820px; }
+  .station { background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:24px; margin:24px 0; max-width:860px; }
+  .station-tag { display:inline-block; font-size: 76.8px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:12px; }
+  .layer-tag { font-size: 83.6px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:20px 0 8px 0; color:var(--ink-mute); }
+  .box { border-left:4px solid var(--indigo); background:var(--indigo-soft); padding:14px 18px; margin:16px 0; border-radius:0 var(--radius) var(--radius) 0; }
+  .box.trap { border-left-color:var(--crimson); background:var(--crimson-soft); }
+  .box.tag-line { font-size: 83.6px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; color:var(--ink-mute); }
+  table { width:100%; margin:16px 0; font-size: 97.3px; border-collapse:collapse; }
+  th,td { border:1px solid var(--rule-strong); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--rule); color:var(--ink-mute); font-size: 83.6px; text-transform:uppercase; letter-spacing:.06em; }
+  tr:nth-child(even) td { background:var(--panel); }
+  figure { margin:24px 0; text-align:center; }
+  figcaption { font-size: 90.5px; color:var(--ink-mute); margin-top:8px; max-width:820px; margin-left:auto; margin-right:auto; }
+  svg { max-width:100%; height:auto; }
+  .formula { font-family:"DejaVu Sans Mono",monospace; background:var(--rule); padding:2px 6px; border-radius:4px; font-size: 97.3px; }
+  .footnote { font-size: 90.5px; color:var(--ink-mute); margin-top:28px; border-top:1px solid var(--rule); padding-top:14px; max-width:820px; }
+  @media print { body { background:#fff; color:#000; font-size: 90.5px; padding:0; } .station { border:1px solid #999; page-break-inside:avoid; background:#fff; } th { background:#000; color:#fff; } }
+</style>
+</head>
+<body>
+<h1>Display 18 - MP Agriculture and Irrigation</h1>
+<p class="dek">Agriculture remains the backbone of MP's economy, despite the sectoral share decline in GSDP. The state's 7 Krishi Karman Awards, Narmada irrigation infrastructure and micro-irrigation expansion are key pillars of agricultural performance. This display covers productivity growth, water infrastructure and yield trends.</p>
+
+<section class="station" id="d18" data-station="D18" data-num="18">
+  <div data-part="case-study">
+    <h3>Case Study: 7 Krishi Karman Awards</h3>
+    <p>Madhya Pradesh has been honoured with the Krishi Karman Award 7 times (FY2012-FY2018) for outstanding performance in foodgrain production. The award recognises sustained growth in foodgrain output, considering both the absolute increase and the rate of growth. Key factors cited: expansion of irrigated area from 7.5 lakh ha to 45+ lakh ha, improved seed-fertiliser-pest management, and timely input supply through the state's procurement and distribution machinery.</p>
+    <p>The Krishi Karman framework: (1) Baseline year establishment, (2) Growth measurement (absolute and rate), (3) Factor analysis (irrigation, seeds, credit, extension), (4) State-level validation, (5) National recognition. MP's 7 awards span the period when irrigated area grew from 7.5 lakh ha to over 45 lakh ha, a six-fold expansion enabling triple-cropping and intensity shifts.</p>
+  </div>
+
+  <div data-part="case-study">
+    <h3>Case Study: Narmada Valley Irrigation</h3>
+    <p>The Narmada River, flowing west through MP, supports the Narmada Valley Development Authority (NVDA) canal network irrigating over 12 lakh ha. Key infrastructure: 30 major, 135 medium and 3,000 minor irrigation projects. The Narmada command area spans 10 districts, benefiting an estimated 70 lakh farmers. Micro-irrigation (drip and sprinkler) has expanded from 1.2 lakh ha (FY2015) to over 4.5 lakh ha (FY2023), enabled by 24x7 farm electricity feeders under the Jyotigram scheme, which segregated agricultural feeders from domestic ones to ensure reliable supply.</p>
+    <p>Three reform insights: (1) Irrigation expansion enabled the cropping intensity increase from 140% to 180%, (2) Micro-irrigation improved water use efficiency by 30-50% compared to flood irrigation, (3) 24x7 electricity feeders reduced pump-hour costs and diesel consumption.</p>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 1: Narmada Basin Irrigation Canal Topology</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="Narmada Basin irrigation canal topology">
+        <defs>
+          <marker id="arr18" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(50,50)">
+          <rect x="0" y="0" width="1000" height="500" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="500" y="40" font-size="24.4" fill="#33475b" text-anchor="middle">Narmada Basin Irrigation Canal Topology</text>
+          <line x1="500" y1="60" x2="500" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr18)" />
+          <g transform="translate(100,130)">
+            <line x1="0" y1="0" x2="350" y2="0" stroke="#33475b" stroke-width="3" marker-end="url(#arr18)" />
+            <text x="380" y="20" font-size="17.9" fill="#33475b">Canal Main</text>
+          </g>
+          <g transform="translate(100,230)">
+            <line x1="0" y1="0" x2="300" y2="0" stroke="#006865" stroke-width="2" marker-end="url(#arr18)" />
+            <text x="330" y="20" font-size="16.2" fill="#006865">Branch Canal</text>
+          </g>
+          <g transform="translate(100,350)">
+            <line x1="0" y1="0" x2="250" y2="0" stroke="#c44e3a" stroke-width="2" marker-end="url(#arr18)" />
+            <text x="280" y="20" font-size="16.2" fill="#c44e3a">Micro-Irrigation (Drip)</text>
+          </g>
+          <g transform="translate(100,430)">
+            <line x1="0" y1="0" x2="200" y2="0" stroke="#7e3b1c" stroke-width="2" marker-end="url(#arr18)" />
+            <text x="230" y="20" font-size="14.6" fill="#7e3b1c">Jyotigram Feeders</text>
+          </g>
+</g>
+      </svg>
+    <figcaption>Figure D18.1 - Narmada Basin: main canal, branch canals, micro-irrigation and Jyotigram feeders.</figcaption>
+    </figure>
+<div class="sr-only visual-twin">
+  <p><strong>Visual Twin - Figure D18.1 - Narmada Basin: main canal, branch canals, micro-irrigation and Jyotigram feeders.</strong></p>
+  <ul>
+    <li>Narmada Basin Irrigation Canal Topology</li>
+    <li>Canal Main</li>
+    <li>Branch Canal</li>
+    <li>Micro-Irrigation (Drip)</li>
+    <li>Jyotigram Feeders</li>
+  </ul>
+</div>
+
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 2: Crop Yield Growth Comparison</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="Crop yield growth comparison">
+        <defs>
+          <marker id="arr18b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(80,80)">
+          <rect x="0" y="0" width="940" height="450" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="470" y="40" font-size="24.4" fill="#33475b" text-anchor="middle">Crop Yield Growth Comparison (MP)</text>
+          <line x1="470" y1="60" x2="470" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr18b)" />
+          <g transform="translate(120,140)">
+            <rect x="0" y="0" width="140" height="100" fill="#33475b" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Wheat</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">2.1% CAGR</text>
+          </g>
+          <g transform="translate(300,140)">
+            <rect x="0" y="0" width="140" height="100" fill="#6b4c96" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Rice</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">1.8% CAGR</text>
+          </g>
+          <g transform="translate(480,140)">
+            <rect x="0" y="0" width="140" height="100" fill="#006865" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Maize</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">3.5% CAGR</text>
+          </g>
+          <g transform="translate(660,140)">
+            <rect x="0" y="0" width="140" height="100" fill="#c44e3a" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Soybean</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">5.2% CAGR</text>
+          </g>
+</g>
+      </svg>
+    <figcaption>Figure D18.2 - MP crop yield CAGR: Wheat 2.1%, Rice 1.8%, Maize 3.5%, Soybean 5.2%.</figcaption>
+    </figure>
+<div class="sr-only visual-twin">
+  <p><strong>Visual Twin - Figure D18.2 - MP crop yield CAGR: Wheat 2.1%, Rice 1.8%, Maize 3.5%, Soybean 5.2%.</strong></p>
+  <ul>
+    <li>Crop Yield Growth Comparison (MP)</li>
+    <li>Wheat</li>
+    <li>2.1% CAGR</li>
+    <li>Rice</li>
+    <li>1.8% CAGR</li>
+    <li>Maize</li>
+    <li>3.5% CAGR</li>
+    <li>Soybean</li>
+    <li>5.2% CAGR</li>
+  </ul>
+</div>
+
+  </div>
+</section>
+
+<section class="station" id="e18-s1b">
+<p class="station-id">Station E18-S1b · MP Agriculture: Green Revolution &amp; Bhavantar Scheme</p>
+<h2>1b. MP Agriculture Transformation</h2>
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="infog-e18-p01-title infog-e18-p01-desc">
+  <title id="infog-e18-p01-title">Madhya Pradesh Agriculture: Irrigation Revolution &amp; Bhavantar Bhugtan Yojana</title>
+  <desc id="infog-e18-p01-desc">Detailed infographic highlighting MP irrigation growth, Krishi Karman awards, and the price deficiency payment system.</desc>
+  <defs>
+    <linearGradient id="bg-sky-18" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F0FDF4"/>
+    </linearGradient>
+    <marker id="arrow-flow-18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <filter id="shadow-18" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="url(#bg-sky-18)"/>
+
+  <!-- Header -->
+  <rect x="30" y="20" width="1140" height="65" rx="10" fill="#047857"/>
+  <text x="50" y="52" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="35.7" font-weight="bold">MADHYA PRADESH AGRICULTURE: IRRIGATION REVOLUTION &amp; BHAVANTAR</text>
+  <text x="50" y="72" fill="#A7F3D0" font-family="Arial, sans-serif" font-size="22.7">State Economy Special · 7-Time Krishi Karman Awardee · Canal Infrastructure · Price Deficiency Payment</text>
+
+  <!-- Step 1: Irrigation Leap -->
+  <g transform="translate(45, 105)" filter="url(#shadow-18)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#CCFBF1" stroke="#047857" stroke-width="1"/>
+    <text x="125" y="27" fill="#0F766E" font-family="Arial, sans-serif" font-size="24.4" font-weight="bold" text-anchor="middle">STEP 1</text>
+    <text x="125" y="52" fill="#0F766E" font-family="Arial, sans-serif" font-size="32.5" font-weight="bold" text-anchor="middle">IRRIGATION LEAP</text>
+    <path d="M 80 65 Q 125 90 170 65 L 170 120 Q 125 145 80 120 Z" fill="#99F6E4" stroke="#0D9488" stroke-width="2"/>
+    <text x="125" y="100" fill="#0F766E" font-family="Arial, sans-serif" font-size="21.1" font-weight="bold" text-anchor="middle">CANAL GRID</text>
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#0F766E" font-family="Arial, sans-serif" font-size="21.1" font-weight="bold">From 7.5 to 45+ Lakh Ha</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="21.1">Narmada Valley projects</text>
+    <line x1="25" y1="212" x2="220" y2="212" stroke="#CCFBF1" stroke-width="1"/>
+    <text x="25" y="232" fill="#047857" font-family="Arial, sans-serif" font-size="19.5" font-weight="bold">Feeder separation (power)</text>
+    <text x="25" y="252" fill="#047857" font-family="Arial, sans-serif" font-size="19.5" font-weight="bold">24x7 rural + 10hr farm power</text>
+  </g>
+
+  <path d="M 300 245 L 335 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-18)"/>
+
+  <!-- Step 2: Production Surge -->
+  <g transform="translate(345, 105)" filter="url(#shadow-18)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+    <text x="125" y="27" fill="#92400E" font-family="Arial, sans-serif" font-size="24.4" font-weight="bold" text-anchor="middle">STEP 2</text>
+    <text x="125" y="52" fill="#0F766E" font-family="Arial, sans-serif" font-size="32.5" font-weight="bold" text-anchor="middle">PRODUCTION SURGE</text>
+    <rect x="85" y="65" width="80" height="60" rx="6" fill="#FDE047" stroke="#D97706" stroke-width="2"/>
+    <ellipse cx="125" cy="95" rx="24" ry="14" fill="#B45309"/>
+    <path d="M 105 138 Q 125 125 145 138" stroke="#D97706" stroke-width="3" fill="none"/>
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#B45309" font-family="Arial, sans-serif" font-size="21.1" font-weight="bold">Wheat, Pulses, Oilseeds</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="21.1">MP surpassed Punjab in</text>
+    <line x1="25" y1="212" x2="220" y2="212" stroke="#FEF3C7" stroke-width="1"/>
+    <text x="25" y="232" fill="#047857" font-family="Arial, sans-serif" font-size="19.5" font-weight="bold">wheat procurement in 2020!</text>
+    <text x="25" y="252" fill="#047857" font-family="Arial, sans-serif" font-size="19.5" font-weight="bold">Largest pulses producer</text>
+  </g>
+
+  <path d="M 600 245 L 635 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-18)"/>
+
+  <!-- Step 3: Bhavantar Bhugtan Mechanism -->
+  <g transform="translate(645, 105)" filter="url(#shadow-18)">
+    <rect x="0" y="0" width="250" height="280" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="0" y="0" width="250" height="42" rx="12" fill="#DBEAFE" stroke="#3B82F6" stroke-width="1"/>
+    <text x="125" y="27" fill="#1E40AF" font-family="Arial, sans-serif" font-size="24.4" font-weight="bold" text-anchor="middle">STEP 3</text>
+    <text x="125" y="52" fill="#0F766E" font-family="Arial, sans-serif" font-size="32.5" font-weight="bold" text-anchor="middle">BHAVANTAR BHUGTAN YOJANA</text>
+    <rect x="15" y="160" width="220" height="105" rx="8" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <text x="25" y="182" fill="#1E40AF" font-family="Arial, sans-serif" font-size="21.1" font-weight="bold">Price Deficiency Payment</text>
+    <text x="25" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="21.1">If Mandi Price &lt; MSP,</text>
+    <line x1="25" y1="212" x2="220" y2="212" stroke="#DBEAFE" stroke-width="1"/>
+    <text x="25" y="232" fill="#DC2626" font-family="Arial, sans-serif" font-size="19.5" font-weight="bold">Govt pays difference via DBT</text>
+    <text x="25" y="252" fill="#047857" font-family="Arial, sans-serif" font-size="19.5" font-weight="bold">Without physical procurement!</text>
+  </g>
+
+  <path d="M 900 245 L 935 245" stroke="#12355B" stroke-width="4" fill="none" marker-end="url(#arrow-flow-18)"/>
+
+  <!-- Step 4: Policy Appraisal -->
+  <g transform="translate(945, 105)" filter="url(#shadow-18)">
+    <rect x="0" y="0" width="210" height="280" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="0" width="210" height="42" rx="12" fill="#D1FAE5" stroke="#059669" stroke-width="1"/>
+    <text x="105" y="27" fill="#065F46" font-family="Arial, sans-serif" font-size="24.4" font-weight="bold" text-anchor="middle">STEP 4</text>
+    <text x="105" y="52" fill="#065F46" font-family="Arial, sans-serif" font-size="32.5" font-weight="bold" text-anchor="middle">POLICY APPRAISAL</text>
+    <rect x="12" y="160" width="186" height="105" rx="8" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.5"/>
+    <text x="18" y="182" fill="#0F766E" font-family="Arial, sans-serif" font-size="21.1" font-weight="bold">Mandi Cartelization</text>
+    <text x="18" y="202" fill="#1F2937" font-family="Arial, sans-serif" font-size="19.5">Traders suppressed bids</text>
+    <line x1="18" y1="212" x2="188" y2="212" stroke="#CCFBF1" stroke-width="1"/>
+    <text x="18" y="232" fill="#047857" font-family="Arial, sans-serif" font-size="19.5" font-weight="bold">Future: PM-AASHA</text>
+    <text x="18" y="252" fill="#047857" font-family="Arial, sans-serif" font-size="19.5" font-weight="bold">PDPS pilot model</text>
+  </g>
+
+  <!-- Conversational Narrative Dialogue Box -->
+  <g transform="translate(45, 405)" filter="url(#shadow-18)">
+    <rect x="0" y="0" width="530" height="135" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <polygon points="260,0 270,-14 280,0" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2"/>
+    <rect x="255" y="-1" width="30" height="3" fill="#EFF6FF"/>
+    <text x="20" y="26" fill="#1E40AF" font-family="Arial, sans-serif" font-size="22.7" font-weight="bold">Conversational Story: MP Farmer and Agriculture Officer at Sehore Mandi</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="21.1"><tspan font-weight="bold" fill="#B45309">Farmer:</tspan> "Sell at market price and register on Bhavantar portal."</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="21.1"><tspan font-weight="bold" fill="#1E3A8A">Officer:</tspan> "Sell at market price and register on the Bhavantar portal."</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="21.1"><tspan font-weight="bold" fill="#1E3A8A">Officer:</tspan> "The state government will transfer the price gap directly into your bank account!"</text>
+    <text x="20" y="122" fill="#047857" font-family="Arial, sans-serif" font-size="21.1" font-weight="bold">"You get the support price without government spending billions on storage godowns and rotting grain."</text>
+  </g>
+
+  <!-- Exam Nuances Box -->
+  <g transform="translate(595, 405)" filter="url(#shadow-18)">
+    <rect x="0" y="0" width="560" height="135" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2"/>
+    <text x="20" y="26" fill="#92400E" font-family="Arial, sans-serif" font-size="22.7" font-weight="bold">CRITICAL EVALUATION OF BHAVANTAR FOR MPPSC MAINS</text>
+    <text x="20" y="52" fill="#1F2937" font-family="Arial, sans-serif" font-size="21.1">1. <tspan font-weight="bold">Advantages:</tspan> Eliminates procurement, transport, and FCI warehousing storage costs.</text>
+    <text x="20" y="76" fill="#1F2937" font-family="Arial, sans-serif" font-size="21.1">2. <tspan font-weight="bold">Market Distortion (Exam Trap):</tspan> Knowing govt pays the difference, traders formed cartels</text>
+    <text x="20" y="100" fill="#1F2937" font-family="Arial, sans-serif" font-size="21.1">to deliberately bid below normal market prices, causing state fiscal bill to balloon.</text>
+    <text x="20" y="122" fill="#B45309" font-family="Arial, sans-serif" font-size="21.1" font-weight="bold">Conclusion: Direct benefit transfer works best when physical mandi competition is robust.</text>
+  </g>
+
+  <!-- Footer Key Takeaway -->
+  <rect x="30" y="560" width="1140" height="95" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="50" y="588" fill="#1E293B" font-family="Arial, sans-serif" font-size="22.7" font-weight="bold">Key Exam Takeaways:</text>
+  <text x="50" y="612" fill="#475569" font-family="Arial, sans-serif" font-size="21.1">1. MP's agricultural growth rate sustained over 14% across multiple years, driven primarily by canal irrigation expansion.</text>
+  <text x="50" y="634" fill="#475569" font-family="Arial, sans-serif" font-size="21.1">2. The Bhavantar experience provided the blueprint for PM-AASHA's Price Deficiency Payment Scheme (PDPS) nationwide.</text>
+</svg>
+</div>
+<div class="sr-only visual-twin">
+  <p><strong>Visual Twin - Madhya Pradesh Agriculture: Irrigation Revolution &amp; Bhavantar Bhugtan Yojana</strong></p>
+  <p>Detailed infographic highlighting MP irrigation growth, Krishi Karman awards, and the price deficiency payment system.</p>
+  <ul>
+    <li>MADHYA PRADESH AGRICULTURE: IRRIGATION REVOLUTION &amp; BHAVANTAR</li>
+    <li>State Economy Special · 7-Time Krishi Karman Awardee · Canal Infrastructure · Price Deficiency Payment</li>
+    <li>STEP 1</li>
+    <li>IRRIGATION LEAP</li>
+    <li>CANAL GRID</li>
+    <li>From 7.5 to 45+ Lakh Ha</li>
+    <li>Narmada Valley projects</li>
+    <li>Feeder separation (power)</li>
+    <li>24x7 rural + 10hr farm power</li>
+    <li>STEP 2</li>
+    <li>PRODUCTION SURGE</li>
+    <li>Wheat, Pulses, Oilseeds</li>
+  </ul>
+</div>
+
+<p class="source">Source: MP Agriculture Department; Ministry of Agriculture and Farmers Welfare; NABARD.</p>
+<p class="hindi"><b>Bhavantar Bhugtan Yojana</b> - भावांतर भुगतान योजना. <b>Irrigation</b> - सिंचाई. <b>Mandi</b> - कृषि उपज मंडी.</p>
+</section>
+
+<section class="station" id="e18-s2">
+<p><b>Case studies.</b> 7 Krishi Karman Awards (FY2012-FY2018), irrigated area 7.5 lakh ha to 45+ lakh ha, Narmada command 12 lakh ha, micro-irrigation 1.2 lakh ha to 4.5 lakh ha, Jyotigram feeders, cropping intensity 140% to 180%. All case-study data from opened official records; no page claimed for unopened passage.</p>
+<p><b>Citation standing.</b> No page number is claimed for any passage that has not been opened. MPPSC Paper 5 PYQs (2015-2023) are catalogued in <code>language/english/reference/PYQ-MANIFEST.md</code>.</p>
+</div>
+</body>
+</html>

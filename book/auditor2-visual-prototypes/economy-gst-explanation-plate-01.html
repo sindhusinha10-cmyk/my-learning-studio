@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototype: GST input tax credit walkthrough</title>
+<style>
+:root { color-scheme: light; --ink:#132d3c; --muted:#405866; --line:#bacbd0; --teal:#075d59; --gold:#955b05; --paper:#f5f2ea; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 Georgia,serif; }
+main { max-width:980px; margin:0 auto; padding:28px 22px 60px; }
+.kicker,.label,th { font-family:Arial,sans-serif; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+.kicker { font-size:.72rem; color:var(--teal); }
+h1,h2,h3 { line-height:1.2; } h1 { font-size:clamp(2rem,5vw,3.3rem); margin:.3em 0; } h2 { margin:1.5em 0 .5em; }
+.lead { max-width:68ch; font-size:1.15rem; color:var(--muted); }
+.notice { border-left:4px solid var(--gold); background:#fff8e5; padding:12px 16px; }
+.panel { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; margin:22px 0; }
+.question { border-left:5px solid var(--teal); padding-left:16px; font-size:1.12rem; }
+figure { margin:22px 0; } svg { display:block; width:100%; height:auto; } figcaption { color:var(--muted); font-size:.9rem; margin-top:8px; }
+table { border-collapse:collapse; width:100%; font-family:Arial,sans-serif; font-size:.9rem; } th,td { border:1px solid var(--line); padding:10px; text-align:left; } th { background:#e4f1ee; font-size:.73rem; } .numeric { text-align:right; white-space:nowrap; }
+.table-wrap { overflow-x:auto; } .trap { border-left:5px solid #a04431; padding-left:16px; } .small { font-size:.9rem; color:var(--muted); }
+@media print { body { background:white; color:black; } main { max-width:none; padding:0; } .panel,figure,table { break-inside:avoid; page-break-inside:avoid; } .panel { border:1px solid #777; } a { color:black; } }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Auditor 2 prototype | Economy | Not approved for publication</p>
+<h1>How does input tax credit prevent repeated taxation?</h1>
+<p class="lead">A supplier, a manufacturer and a retailer each collect tax. The credit mechanism offsets eligible tax paid at an earlier stage, so the remittance at each stage is not simply the full tax shown on its invoice.</p>
+<p class="notice"><strong>Illustrative scenario.</strong> This is hypothetical arithmetic, not legal advice or a full statement of current GST rules. Eligibility, the applicable rate and the utilisation of credits must be verified against the operative law.</p>
+<section aria-labelledby="question">
+<h2 id="question">1. The question</h2>
+<p class="question">A manufacturer sees Rs 27 of tax on the sale invoice and asks: "Must I pay all Rs 27 again after my supplier has already paid tax?"</p>
+<p>In this example, the manufacturer can use an eligible input tax credit. The amount newly remitted is the output tax minus the available credit.</p>
+</section>
+<section class="panel" aria-labelledby="assumptions">
+<h2 id="assumptions">2. Assumptions and sequence</h2>
+<p>All three businesses are registered and make eligible taxable intra-state supplies. The assumed GST rate is 18%, split into 9% Central GST and 9% State GST. All prices below are before tax. Credits are fully eligible and available; there is no opening credit, inventory change or other adjustment.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="gst-title gst-desc">
+<title id="gst-title">Three-stage GST credit walkthrough</title>
+<desc id="gst-desc">Supplier sells for 100 rupees and remits 18 rupees tax. Manufacturer sells for 150, charges 27 tax, credits 18 and remits 9. Retailer sells for 200, charges 36 tax, credits 27 and remits 9. Total tax remitted is 36 rupees, equal to tax on the final price.</desc>
+<defs><marker id="gst-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#075d59"/></marker></defs>
+<g transform="translate(0,24) scale(1.333333)">
+<rect width="900" height="470" fill="#ffffff"/>
+<g font-family="Arial, sans-serif" fill="#132d3c">
+<text x="30" y="38" font-size="22" font-weight="bold">Follow each invoice and each eligible credit</text>
+<rect x="30" y="65" width="250" height="230" rx="12" fill="#e4f1ee" stroke="#075d59" stroke-width="2"/>
+<rect x="325" y="65" width="250" height="230" rx="12" fill="#fff7e5" stroke="#955b05" stroke-width="2"/>
+<rect x="620" y="65" width="250" height="230" rx="12" fill="#eef1f7" stroke="#344e6e" stroke-width="2"/>
+<text x="48" y="98" font-size="19" font-weight="bold">1. SUPPLIER</text>
+<text x="48" y="138" font-size="17">Before-tax sale: Rs 100</text>
+<text x="48" y="170" font-size="17">Output tax: Rs 18</text>
+<text x="48" y="202" font-size="17">Input credit: Rs 0</text>
+<text x="48" y="252" font-size="19" font-weight="bold">Remits Rs 18</text>
+<text x="343" y="98" font-size="19" font-weight="bold">2. MANUFACTURER</text>
+<text x="343" y="138" font-size="17">Before-tax sale: Rs 150</text>
+<text x="343" y="170" font-size="17">Output tax: Rs 27</text>
+<text x="343" y="202" font-size="17">Input credit: Rs 18</text>
+<text x="343" y="252" font-size="19" font-weight="bold">Remits Rs 9</text>
+<text x="638" y="98" font-size="19" font-weight="bold">3. RETAILER</text>
+<text x="638" y="138" font-size="17">Before-tax sale: Rs 200</text>
+<text x="638" y="170" font-size="17">Output tax: Rs 36</text>
+<text x="638" y="202" font-size="17">Input credit: Rs 27</text>
+<text x="638" y="252" font-size="19" font-weight="bold">Remits Rs 9</text>
+<path d="M 282 180 L 320 180" stroke="#075d59" stroke-width="3" marker-end="url(#gst-arrow)"/>
+<path d="M 577 180 L 615 180" stroke="#075d59" stroke-width="3" marker-end="url(#gst-arrow)"/>
+<rect x="30" y="326" width="840" height="110" rx="12" fill="#f4f7f5" stroke="#bacbd0"/>
+<text x="50" y="362" font-size="19" font-weight="bold">Reconciliation: Rs 18 + Rs 9 + Rs 9 = Rs 36</text>
+<text x="50" y="395" font-size="17">Final consumer price: Rs 200 + Rs 36 tax = Rs 236</text>
+</g>
+</g>
+</svg>
+<figcaption>Figure 1. A hypothetical eligible supply chain. Arrows follow the order of sales and the transfer of eligible credit.</figcaption>
+</figure>
+<h3>Complete text twin</h3>
+<ol>
+<li>The supplier sells for Rs 100 before tax, charges Rs 18 tax and remits Rs 18, assuming no input credit.</li>
+<li>The manufacturer sells for Rs 150 before tax and charges Rs 27 tax. The manufacturer offsets the eligible Rs 18 input credit and remits Rs 9.</li>
+<li>The retailer sells for Rs 200 before tax and charges Rs 36 tax. The retailer offsets the eligible Rs 27 input credit and remits Rs 9.</li>
+<li>The remittances total Rs 36. The final consumer pays Rs 200 plus Rs 36 tax, or Rs 236. The 18% rate is split equally into 9% Central GST and 9% State GST under the stated assumptions.</li>
+</ol>
+</section>
+<section aria-labelledby="check">
+<h2 id="check">3. Check the calculation</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Stage</th><th scope="col" class="numeric">Sale before tax</th><th scope="col" class="numeric">Output tax</th><th scope="col" class="numeric">Credit</th><th scope="col" class="numeric">Net remitted</th></tr></thead><tbody>
+<tr><th scope="row">Supplier</th><td class="numeric">Rs 100</td><td class="numeric">Rs 18</td><td class="numeric">Rs 0</td><td class="numeric">Rs 18</td></tr>
+<tr><th scope="row">Manufacturer</th><td class="numeric">Rs 150</td><td class="numeric">Rs 27</td><td class="numeric">Rs 18</td><td class="numeric">Rs 9</td></tr>
+<tr><th scope="row">Retailer</th><td class="numeric">Rs 200</td><td class="numeric">Rs 36</td><td class="numeric">Rs 27</td><td class="numeric">Rs 9</td></tr>
+</tbody></table></div>
+</section>
+<section class="trap" aria-labelledby="trap">
+<h2 id="trap">4. Exam trap</h2>
+<p><strong>Wrong:</strong> The manufacturer must remit the full Rs 27 as a new payment regardless of earlier tax.</p>
+<p><strong>Correct for this example:</strong> The manufacturer remits Rs 9 after offsetting Rs 18 of eligible credit. This does not establish that credit is available in every case or that all categories of tax credit can be used interchangeably.</p>
+</section>
+<section aria-labelledby="review">
+<h2 id="review">Review before production</h2>
+<p class="small">Verify the applicable provisions, credit eligibility and utilisation rules against current official law. Add syllabus mapping, official source locators, an independent legal review and actual A4, grayscale, mobile and screen-reader proofs. The present page is a visual prototype, not evidence that those checks have been completed.</p>
+</section>
+</main>
+</body>
+</html>

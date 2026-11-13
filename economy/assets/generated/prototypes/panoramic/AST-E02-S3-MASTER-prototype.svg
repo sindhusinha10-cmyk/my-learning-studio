@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E02-S3-MASTER" role="img" aria-labelledby="d02c-title d02c-desc">
+  <title id="d02c-title">Index of Industrial Production as a volume measure</title>
+  <desc id="d02c-desc">Mining, manufacturing and electricity quantities are converted into production relatives, weighted and combined into IIP. Use based groups show where output enters demand.</desc>
+  <defs>
+    <marker id="d02c-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d02c-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d02c-node { font: 700 23px Arial, Helvetica, sans-serif; fill: #FFFFFF; text-anchor: middle; }
+      .d02c-small { font: 400 20px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d02c-chip { font: 700 19px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .d02c-line { stroke: #12355B; stroke-width: 4; fill: none; marker-end: url(#d02c-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d02c-title">IIP Counts Volume, Not Price or Profit</text>
+  <rect x="70" y="110" width="300" height="105" rx="18" fill="#334155"/>
+  <text x="220" y="150" class="d02c-node">MINING</text>
+  <text x="220" y="184" class="d02c-small" style="fill:#FFFFFF">quantity extracted</text>
+  <rect x="450" y="110" width="300" height="105" rx="18" fill="#0E7C7B"/>
+  <text x="600" y="150" class="d02c-node">MANUFACTURING</text>
+  <text x="600" y="184" class="d02c-small" style="fill:#FFFFFF">factory output volume</text>
+  <rect x="830" y="110" width="300" height="105" rx="18" fill="#B45309"/>
+  <text x="980" y="150" class="d02c-node">ELECTRICITY</text>
+  <text x="980" y="184" class="d02c-small" style="fill:#FFFFFF">generation volume</text>
+  <path d="M 220 220 C 260 285, 390 315, 525 335" class="d02c-line"/>
+  <path d="M 600 220 L 600 325" class="d02c-line"/>
+  <path d="M 980 220 C 940 285, 810 315, 675 335" class="d02c-line"/>
+  <rect x="390" y="335" width="420" height="105" rx="20" fill="#12355B"/>
+  <text x="600" y="378" class="d02c-node">WEIGHTED PRODUCTION INDEX</text>
+  <text x="600" y="411" class="d02c-small" style="fill:#FFFFFF">base 2022-23 after deposit</text>
+  <rect x="55" y="500" width="190" height="72" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+  <text x="150" y="545" class="d02c-chip">PRIMARY</text>
+  <rect x="270" y="500" width="190" height="72" rx="14" fill="#CCFBF1" stroke="#0F766E" stroke-width="3"/>
+  <text x="365" y="545" class="d02c-chip">CAPITAL</text>
+  <rect x="485" y="500" width="230" height="72" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+  <text x="600" y="545" class="d02c-chip">INTERMEDIATE</text>
+  <rect x="740" y="500" width="190" height="72" rx="14" fill="#FCE7F3" stroke="#BE185D" stroke-width="3"/>
+  <text x="835" y="545" class="d02c-chip">INFRASTRUCTURE</text>
+  <rect x="955" y="500" width="190" height="72" rx="14" fill="#DCFCE7" stroke="#15803D" stroke-width="3"/>
+  <text x="1050" y="545" class="d02c-chip">CONSUMER</text>
+  <path d="M 600 445 L 600 490" class="d02c-line"/>
+  <text x="600" y="625" class="d02c-small">Use based groups help ask whether output supports investment, construction or household demand.</text>
+</svg>

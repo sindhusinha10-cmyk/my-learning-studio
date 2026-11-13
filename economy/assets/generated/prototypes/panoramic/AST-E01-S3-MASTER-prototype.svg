@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" data-prototype-status="AUDITOR2_REVIEWED_NOT_SERVED" data-controlled-asset="AST-E01-S3-MASTER" role="img" aria-labelledby="d01d-title d01d-desc">
+  <title id="d01d-title">Nominal GDP, real GDP and the GDP deflator</title>
+  <desc id="d01d-desc">Nominal GDP combines quantities and current prices. Real GDP values quantities at base prices. Their ratio gives the GDP deflator.</desc>
+  <defs>
+    <marker id="d01d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#12355B"/>
+    </marker>
+    <style>
+      .d01d-title { font: 700 34px Arial, Helvetica, sans-serif; fill: #12355B; }
+      .d01d-big { font: 700 27px Arial, Helvetica, sans-serif; fill: #12355B; text-anchor: middle; }
+      .d01d-small { font: 400 21px Arial, Helvetica, sans-serif; fill: #1F2937; text-anchor: middle; }
+      .d01d-formula { font: 700 25px Arial, Helvetica, sans-serif; fill: #7C2D12; text-anchor: middle; }
+      .d01d-line { stroke: #12355B; stroke-width: 4; marker-end: url(#d01d-arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="675" fill="#FFFFFF"/>
+  <text x="600" y="52" text-anchor="middle" class="d01d-title">Separate More Output from Higher Prices</text>
+  <rect x="60" y="105" width="315" height="155" rx="18" fill="#E0F2FE" stroke="#12355B" stroke-width="3"/>
+  <text x="217" y="150" class="d01d-big">NOMINAL GDP</text>
+  <text x="217" y="190" class="d01d-small">current quantities</text>
+  <text x="217" y="222" class="d01d-small">at current prices</text>
+  <rect x="443" y="105" width="315" height="155" rx="18" fill="#CCFBF1" stroke="#0E7C7B" stroke-width="3"/>
+  <text x="600" y="150" class="d01d-big">REAL GDP</text>
+  <text x="600" y="190" class="d01d-small">current quantities</text>
+  <text x="600" y="222" class="d01d-small">at base year prices</text>
+  <rect x="826" y="105" width="315" height="155" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+  <text x="983" y="150" class="d01d-big">GDP DEFLATOR</text>
+  <text x="983" y="190" class="d01d-small">implicit price level</text>
+  <text x="983" y="222" class="d01d-small">for domestic output</text>
+  <line x1="380" y1="182" x2="435" y2="182" class="d01d-line"/>
+  <line x1="763" y1="182" x2="818" y2="182" class="d01d-line"/>
+  <rect x="150" y="320" width="900" height="105" rx="18" fill="#FFFFFF" stroke="#7C2D12" stroke-width="3"/>
+  <text x="600" y="363" class="d01d-formula">Deflator = Nominal GDP / Real GDP x 100</text>
+  <text x="600" y="398" class="d01d-small">Teaching example only: 1320 / 1100 x 100 = 120</text>
+  <rect x="85" y="475" width="300" height="105" rx="16" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+  <text x="235" y="516" class="d01d-big">2004-05</text>
+  <text x="235" y="549" class="d01d-small">older teaching base</text>
+  <rect x="450" y="475" width="300" height="105" rx="16" fill="#F8FAFC" stroke="#64748B" stroke-width="3"/>
+  <text x="600" y="516" class="d01d-big">2011-12</text>
+  <text x="600" y="549" class="d01d-small">legacy benchmark</text>
+  <rect x="815" y="475" width="300" height="105" rx="16" fill="#DCFCE7" stroke="#15803D" stroke-width="4"/>
+  <text x="965" y="516" class="d01d-big">2022-23</text>
+  <text x="965" y="549" class="d01d-small">current teaching base</text>
+  <line x1="390" y1="528" x2="442" y2="528" class="d01d-line"/>
+  <line x1="755" y1="528" x2="807" y2="528" class="d01d-line"/>
+  <text x="600" y="632" class="d01d-small">A base revision changes valuation and coverage. It does not create factories or harvests by itself.</text>
+</svg>

@@ -1,0 +1,6 @@
+# Lane C Visual Proposals (proposal staging — not canonical)
+
+Columns: display, station, visual_id, visual_type, data_form, source_basis, text_twin_required, candidate_status, notes
+
+display	station	visual_id	visual_type	data_form	source_basis	text_twin_required	candidate_status	notes
+(no rows yet — staged during D2 work)

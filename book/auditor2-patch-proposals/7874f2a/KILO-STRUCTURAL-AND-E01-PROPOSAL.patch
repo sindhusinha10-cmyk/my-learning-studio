@@ -1,0 +1,285 @@
+--- a/economy/book/src/01-national-income-aggregates.html
++++ b/economy/book/src/01-national-income-aggregates.html
+@@ -186,16 +186,16 @@
+ <tr><th>Measure</th><th>Definition</th><th>Formula</th><th>What it captures</th></tr>
+ </thead>
+ <tbody>
+-<tr><td>GDP at Market Prices</td><td>Market value of all final goods and services produced within the domestic territory</td><td>GVA at Market Prices + Net Product Taxes</td><td>Domestic production</td></tr>
+-<tr><td>GVA at Factor Cost</td><td>Value of output minus intermediate consumption, valued at factor cost</td><td>GDP at Market Prices - Net Product Taxes</td><td>Value added by factors</td></tr>
++<tr><td>GDP at Market Prices</td><td>Market value of all final goods and services produced within the domestic territory</td><td>GVA at Basic Prices + Net Product Taxes</td><td>Domestic production</td></tr>
++<tr><td>GVA at Basic Prices</td><td>Output less intermediate consumption, valued at basic prices</td><td>GDP at Market Prices - Net Product Taxes</td><td>Value added before net product taxes</td></tr>
+ <tr><td>NDP at Factor Cost</td><td>GDP at factor cost minus depreciation</td><td>GDP at FC - Depreciation</td><td>Net output after capital consumption</td></tr>
+-<tr><td>GNP at Factor Cost</td><td>GDP at factor cost plus net factor income from abroad</td><td>GDP at FC + NFIA</td><td>Income of nationals worldwide</td></tr>
++<tr><td>GNP at Factor Cost</td><td>GDP at factor cost plus net factor income from abroad</td><td>GDP at FC + NFIA</td><td>Domestic income plus net factor income from abroad</td></tr>
+ <tr><td>NNP at Factor Cost</td><td>GNP at factor cost minus depreciation</td><td>GNP at FC - Depreciation</td><td>Net national income</td></tr>
+ </tbody>
+ </table>
+-<p class="d2-twin">Data twin: table + formula card + numeric example. Grayscale/print plan: @media print retains table structure; formula-card uses #000 on #FFF. Rejected alternative: double-depreciation deduction (GNP = NDP + NFIA then NNP = GNP - D would count depreciation twice). Component IDs: GDP_MP, GVA_MP, Net_Product_Taxes, NFIA, Depreciation, GNP_FC, NNP_FC. Mobile: formulas reformatted to single-line for narrow screens.</p>
++<p class="d2-twin">Data twin: table + formula card + numeric example. Grayscale/print plan: @media print retains table structure; formula-card uses #000 on #FFF. Rejected alternative: double-depreciation deduction (GNP = NDP + NFIA then NNP = GNP - D would count depreciation twice). Component IDs: GDP_MP, GVA_BASIC, Net_Product_Taxes, NFIA, Depreciation, GNP_FC, NNP_FC. Mobile: formulas reformatted to single-line for narrow screens.</p>
+ <p class="note">Numeric example (eliminating double-depreciation deduction): GDP at Factor Cost = 100, Depreciation = 10, Net Factor Income from Abroad (NFIA) = 5 → Gross National Product at Factor Cost = 105, Net National Product at Factor Cost = 95.</p>
+-<p class="source">MOSPI National Accounts Statistics, Table 2.3 (latest released edition); IMF BOP/MF-DSGE India model validation; RBI Statistical Supplement, 2023-24. Opened: 2024-03-15, pages 42-48. Denominator: All-India state domestic product, FY23 constant prices. Revision status: Revised 2022 figures, first advance 2023 estimates.</p>
++<p class="source">Source check pending: verify the applicable national accounts release and exact table, edition and page before publication. The example above is hypothetical.</p>
+ <p class="hindi"><b>Gross Domestic Product</b> - Sakal Gharelu Utpad. <b>Gross Value Added</b> - Sakal Mulya Vardhan.</p>
+ </section>
+ 
+@@ -357,11 +357,11 @@
+ 
+ <section class="mains" id="e01-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">3-Marker: Define Gross Value Added (GVA) and explain how it differs from Gross Domestic Product (GDP).</h3>
++<div class="q-header">3-Marker: Define Gross Value Added (GVA) and explain how it differs from Gross Domestic Product (GDP).</div>
+ <p><b>Model answer:</b> Gross Value Added measures the value of output produced by an enterprise, sector or economy after deducting the cost of intermediate goods and services consumed in production. GDP at market prices equals the sum of GVA across all production units in the economy, plus taxes on products, minus subsidies on products. GVA focuses on the production side from the perspective of the producer, whereas GDP at market prices includes the full market value of final goods and services including indirect taxes net of subsidies. A comparison is valid only after the product tax and subsidy bridge is named.</p>
+-<div class="q-header">5-Marker: Why national income estimates get revised</h3>
++<div class="q-header">5-Marker: Why national income estimates get revised</div>
+ <p><b>Model answer core:</b> National accounts are built from incomplete information that arrives at different speeds. Advance estimates use part-year indicators because budgets and policy cannot wait for audited data. Provisional estimates add fuller production, trade, tax and government information. Later estimates absorb audited accounts, enterprise and household surveys, crop finalisation and improved State data. Updates can also follow a base year change, when weights, prices and coverage are updated. An update is therefore not automatically evidence of manipulation. The responsible reading names the release vintage, compares growth on one linked basis and asks whether the update changes level, growth, sector story or only classification.</p>
+-<div class="q-header">11-Marker: Does GDP growth adequately measure economic progress in Madhya Pradesh Discuss with measurement limits and better district evidence</h3>
++<div class="q-header">11-Marker: Does GDP growth adequately measure economic progress in Madhya Pradesh Discuss with measurement limits and better district evidence</div>
+ <p><b>Introduction:</b> GDP and GSDP measure market and near market production inside a territory. They are indispensable for output, tax capacity and macroeconomic management, but they are not a welfare census.</p>
+ <ul>
+ <li>GSDP measures production scale, sector shift, fiscal capacity and comparison through time on a linked base.</li>
+--- a/economy/book/src/02-price-indices-and-macro-stability.html
++++ b/economy/book/src/02-price-indices-and-macro-stability.html
+@@ -313,11 +313,11 @@
+ 
+ <section class="mains" id="e02-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">3-Marker: Distinguish CPI from WPI.</h3>
++<div class="q-header">3-Marker: Distinguish CPI from WPI.</div>
+ <p><b>Model answer:</b> CPI measures retail prices paid by households for a consumption basket of goods and services. WPI measures price change at the wholesale or bulk transaction stage for goods. CPI is the inflation targeting lens because it is closer to cost of living. WPI is useful for pipeline and producer cost pressure. Their inflation rates can diverge because baskets, weights, services coverage and valuation stages differ.</p>
+-<div class="q-header">5-Marker: Why food inflation can remain high while core inflation falls</h3>
++<div class="q-header">5-Marker: Why food inflation can remain high while core inflation falls</div>
+ <p><b>Model answer core:</b> Food prices respond quickly to rainfall, crop damage, perishability, transport bottlenecks and administered or support price decisions. Core inflation, after removing the more volatile food and fuel components under the stated convention, better reflects demand, wages, rents and service pricing. Tight monetary policy and softer demand can therefore cool core while a vegetable or pulse shock raises food inflation. The policy problem is persistence. If households expect food inflation to spread into wages and services, a supply shock becomes generalised inflation. The correct response pairs supply repair, buffer stock and logistics action by government with a monetary stance that prevents second round effects.</p>
+-<div class="q-header">11-Marker: Inflation control in India needs monetary discipline, fiscal support and supply reform. Discuss with reference to Madhya Pradesh.</h3>
++<div class="q-header">11-Marker: Inflation control in India needs monetary discipline, fiscal support and supply reform. Discuss with reference to Madhya Pradesh.</div>
+ <p><b>Introduction:</b> Price stability is a public good because inflation taxes cash savings, distorts contracts and hits food heavy households hardest. Yet the source of inflation decides the instrument.</p>
+ <ul>
+ <li>Measurement discipline: read CPI by food, fuel and core contribution; compare WPI or PPI pipeline pressure; use IIP and demand indicators before diagnosing overheating.</li>
+--- a/economy/book/src/03-growth-planning-structural-change.html
++++ b/economy/book/src/03-growth-planning-structural-change.html
+@@ -280,9 +280,9 @@
+ 
+ <section class="mains" id="e03-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Why employment growth lags behind output growth in India structural transition</h3>
++<div class="q-header">5-Marker: Why employment growth lags behind output growth in India structural transition</div>
+ <p><b>Model answer core:</b> Output can shift from agriculture to services while workers remain in agriculture because services need fewer workers per unit of output. Agriculture has low productivity and surplus labour. Industry and services absorb labour slowly. Skill gaps, informal work and regional differences also slow job creation. The gap between output transition and employment transition is measured by employment elasticity.</p>
+-<div class="q-header">11-Marker: Is the Planning Commission to NITI Aayog change a real shift in development thinking or only a name change</h3>
++<div class="q-header">11-Marker: Is the Planning Commission to NITI Aayog change a real shift in development thinking or only a name change</div>
+ <p><b>Introduction:</b> The Planning Commission allocated resources through Five Year Plans. NITI Aayog advises and monitors without allocating resources. This is more than a name change because the resource allocation role moved to the Ministry of Finance and States. But plan targets and outcomes must be read separately.</p>
+ <ul>
+ <li>Planning Commission: plan allocation, resource distribution, Five Year Plans.</li>
+--- a/economy/book/src/04-poverty-work-human-development.html
++++ b/economy/book/src/04-poverty-work-human-development.html
+@@ -287,9 +287,9 @@
+ 
+ <section class="mains" id="e04-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Why employment growth lags behind output growth in India structural transition</h3>
++<div class="q-header">5-Marker: Why employment growth lags behind output growth in India structural transition</div>
+ <p><b>Model answer core:</b> Output can shift from agriculture to services while workers remain in agriculture because services need fewer workers per unit of output. Agriculture has low productivity and surplus labour. Industry and services absorb labour slowly. Skill gaps, informal work and regional differences also slow job creation. The gap between output transition and employment transition is measured by employment elasticity.</p>
+-<div class="q-header">11-Marker: Is the Planning Commission to NITI Aayog change a real shift in development thinking or only a name change</h3>
++<div class="q-header">11-Marker: Is the Planning Commission to NITI Aayog change a real shift in development thinking or only a name change</div>
+ <p><b>Introduction:</b> The Planning Commission allocated resources through Five Year Plans. NITI Aayog advises and monitors without allocating resources. This is more than a name change because the resource allocation role moved to the Ministry of Finance and States. But plan targets and outcomes must be read separately.</p>
+ <ul>
+ <li>Planning Commission: plan allocation, resource distribution, Five Year Plans.</li>
+--- a/economy/book/src/05-budget-tax-expenditure.html
++++ b/economy/book/src/05-budget-tax-expenditure.html
+@@ -284,9 +284,9 @@
+ 
+ <section class="mains" id="e05-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between revenue expenditure and capital outlay Can capital expenditure alone prove asset creation</h3>
++<div class="q-header">5-Marker: Distinguish between revenue expenditure and capital outlay Can capital expenditure alone prove asset creation</div>
+ <p><b>Model answer core:</b> Revenue expenditure is consumption and transfer spending that does not create assets. Capital outlay is spending intended to create assets. However, capital expenditure can include loans and advances, which do not necessarily create productive assets. Asset creation must be verified separately through physical and financial tracking.</p>
+-<div class="q-header">11-Marker: Is GST a destination-based tax that benefits consuming States or does it redistribute revenue away from producing States</h3>
++<div class="q-header">11-Marker: Is GST a destination-based tax that benefits consuming States or does it redistribute revenue away from producing States</div>
+ <p><b>Introduction:</b> GST is a destination-based consumption tax. Revenue accrues to the State where goods and services are consumed, not where they are produced. This benefits consuming States but may reduce revenue for producing States.</p>
+ <ul>
+ <li>Destination principle: tax revenue goes to the State of consumption.</li>
+--- a/economy/book/src/06-deficits-debt-fiscal-federalism.html
++++ b/economy/book/src/06-deficits-debt-fiscal-federalism.html
+@@ -328,9 +328,9 @@
+ 
+ <section class="mains" id="e06-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between revenue deficit, fiscal deficit and primary deficit.</h3>
++<div class="q-header">5-Marker: Distinguish between revenue deficit, fiscal deficit and primary deficit.</div>
+ <p><b>Model answer core:</b> Revenue deficit is revenue expenditure minus revenue receipts. Fiscal deficit is total expenditure minus total receipts excluding borrowings. Primary deficit is fiscal deficit minus interest payments. Revenue deficit shows current consumption is not covered by current receipts. Fiscal deficit shows total borrowing need. Primary deficit shows borrowing need excluding interest burden. Fiscal deficit is a flow; public debt is the accumulated stock.</p>
+-<div class="q-header">11-Marker: Do FRBM targets and escape clauses provide adequate discipline for Centre and State finances</h3>
++<div class="q-header">11-Marker: Do FRBM targets and escape clauses provide adequate discipline for Centre and State finances</div>
+ <p><b>Introduction:</b> FRBM targets set legal limits on deficits and debt. Escape clauses allow deviation during shocks. Centre and State fiscal laws operate separately. Discipline depends on targets being credible and escape clauses being used only for genuine shocks.</p>
+ <ul>
+ <li>FRBM targets: revenue deficit, fiscal deficit and debt targets set in law.</li>
+--- a/economy/book/src/07-money-inflation-rbi.html
++++ b/economy/book/src/07-money-inflation-rbi.html
+@@ -317,9 +317,9 @@
+ 
+ <section class="mains" id="e07-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between CPI, WPI and GDP deflator.</h3>
++<div class="q-header">5-Marker: Distinguish between CPI, WPI and GDP deflator.</div>
+ <p><b>Model answer core:</b> CPI measures retail prices paid by consumers for a basket of goods and services. WPI measures wholesale prices of goods at the first transaction stage. The GDP deflator measures the price level of all domestically produced output. They cover different baskets, populations and price stages, so their values can diverge and none is universally the true inflation.</p>
+-<div class="q-header">11-Marker: Is monetary policy transmission effective in India given the dominance of informal work and cash</h3>
++<div class="q-header">11-Marker: Is monetary policy transmission effective in India given the dominance of informal work and cash</div>
+ <p><b>Introduction:</b> Monetary transmission works when repo rate changes pass through to bank lending and deposit rates, bond yields and credit growth. In India, informal work and cash weaken the transmission chain because many transactions are outside the formal banking system.</p>
+ <ul>
+ <li>Transmission channels: repo rate to liquidity, to lending rates, to bond yields, to credit growth.</li>
+--- a/economy/book/src/08-banking-markets-inclusion.html
++++ b/economy/book/src/08-banking-markets-inclusion.html
+@@ -58,7 +58,7 @@
+ 
+ <section class="station" id="e08-s1">
+ <p class="station-id">Station E08-S1 · Bank Types and the Credit Creation Chain</p>
+-<h2>1. Banks, Deposits and Loans</p>
++<h2>1. Banks, Deposits and Loans</h2>
+ <p>Commercial banks accept deposits and make loans. Specialised banks serve specific sectors. A loan creates a deposit, but liquidity, capital adequacy and credit demand constrain banks. Bank deposits are liabilities; capital (equity) is shown separately on the liabilities side of the balance sheet.</p>
+ <div class="svg-wrap">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="d08a-title d08a-desc">
+@@ -82,8 +82,8 @@
+   <text x="190" y="150" class="d08a-label" style="font-size: 20px" font-size="20">ASSETS</text>
+   <text x="190" y="185" class="d08a-small" style="font-size: 20px" font-size="20">loans reserves</text>
+   <rect x="380" y="110" width="260" height="130" rx="18" class="d08a-box"/>
+-  <text x="510" y="150" class="d08a-label" style="font-size: 20px" font-size="20">LIABILITIES & EQUITY</text>
+-<text x="510" y="185" class="d08a-small" style="font-size: 20px" font-size="20">Deposits & Borrowings</text>
++  <text x="510" y="150" class="d08a-label" style="font-size: 20px" font-size="20">LIABILITIES &amp; EQUITY</text>
++<text x="510" y="185" class="d08a-small" style="font-size: 20px" font-size="20">Deposits &amp; Borrowings</text>
+ <text x="510" y="205" class="d08a-small" style="font-size: 20px" font-size="20">Shareholder Equity</text>
+   <line x1="325" y1="175" x2="372" y2="175" class="d08a-flow"/>
+   <rect x="150" y="300" width="300" height="140" rx="18" fill="#FEF3C7" stroke="#B45309" stroke-width="3"/>
+@@ -154,7 +154,7 @@
+ 
+ <section class="station" id="e08-s3">
+ <p class="station-id">Station E08-S3 · Cooperative, Small Finance and Payment Institutions</p>
+-<h2>3. Different Banks, Different Mandates</p>
++<h2>3. Different Banks, Different Mandates</h2>
+ <h3>Institutional Comparison</h3>
+ <table>
+ <thead>
+@@ -174,7 +174,7 @@
+ 
+ <section class="station" id="e08-s4">
+ <p class="station-id">Station E08-S4 · Capital Market, Insurance and Pension Regulators</p>
+-<h2>4. Market Regulators and Their Roles</p>
++<h2>4. Market Regulators and Their Roles</h2>
+ <h3>Capital Market Plumbing</h3>
+ <table>
+ <thead>
+@@ -215,7 +215,7 @@
+ 
+ <section class="station" id="e08-s6">
+ <p class="station-id">Station E08-S6 · Madhya Pradesh Credit Access, SHGs and District Banking</p>
+-<h2>6. MP District Finance</p>
++<h2>6. MP District Finance</h2>
+ <h3>District Credit Access</h3>
+ <table>
+ <thead>
+@@ -236,9 +236,9 @@
+ 
+ <section class="mains" id="e08-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between gross NPA and net NPA.</h3>
++<div class="q-header">5-Marker: Distinguish between gross NPA and net NPA.</div>
+ <p><b>Model answer core:</b> Gross NPA is the total value of non-performing assets before provisions. Net NPA is gross NPA minus provisions set aside for expected losses. Gross NPA shows the scale of problem loans. Net NPA shows the actual loss burden on the bank after provisions. A high gross NPA with high provisions may be less worrying than a moderate gross NPA with low provisions.</p>
+-<div class="q-header">11-Marker: Do payments banks and small finance banks improve financial inclusion or add regulatory complexity</h3>
++<div class="q-header">11-Marker: Do payments banks and small finance banks improve financial inclusion or add regulatory complexity</div>
+ <p><b>Introduction:</b> Payments banks accept deposits and enable remittances but cannot lend. Small finance banks accept deposits and lend to underserved segments. Both expand reach to unserved customers but add institutions to regulate.</p>
+ <ul>
+ <li>Payments bank: deposits remittances no loans serves migrants low income.</li>
+--- a/economy/book/src/09-land-agriculture-climate.html
++++ b/economy/book/src/09-land-agriculture-climate.html
+@@ -178,9 +178,9 @@
+ 
+ <section class="mains" id="e09-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between ownership possession tenancy and land records.</h3>
++<div class="q-header">5-Marker: Distinguish between ownership possession tenancy and land records.</div>
+ <p><b>Model answer core:</b> Ownership is legal title. Possession is physical control. Tenancy is cultivation by another's land under terms. Land records document all three but may not agree. A digitised record updates the document but does not resolve conflicts between ownership and possession.</p>
+-<div class="q-header">11-Marker: Does digitisation of land records resolve tenancy and title disputes</h3>
++<div class="q-header">11-Marker: Does digitisation of land records resolve tenancy and title disputes</div>
+ <p><b>Introduction:</b> Digitisation makes land records accessible and searchable but does not by itself resolve title disputes. Ownership, possession and tenancy may differ across documents. Mutation records transfers but does not create title.</p>
+ <ul>
+ <li>Digitisation: converts paper records to electronic form with search access.</li>
+--- a/economy/book/src/10-agri-inputs-institutions-innovation.html
++++ b/economy/book/src/10-agri-inputs-institutions-innovation.html
+@@ -178,9 +178,9 @@
+ 
+ <section class="mains" id="e10-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between crop loan Kisan Credit Card and cooperative credit tiers</h3>
++<div class="q-header">5-Marker: Distinguish between crop loan Kisan Credit Card and cooperative credit tiers</div>
+ <p><b>Model answer core:</b> Crop loan and Kisan Credit Card provide short-term credit for cultivation expenses. Cooperative credit tiers include primary agricultural credit societies district central cooperative banks and state cooperative banks operating at different levels. KCC is a product within the credit system while cooperative tiers are institutional levels. Credit target achievement does not prove timely or adequate end use.</p>
+-<div class="q-header">11-Marker: Does agricultural credit reach small and marginal farmers or does it concentrate among larger borrowers</h3>
++<div class="q-header">11-Marker: Does agricultural credit reach small and marginal farmers or does it concentrate among larger borrowers</div>
+ <p><b>Introduction:</b> Agricultural credit through KCC and cooperative banks is intended to reach all farmers including small and marginal borrowers. However credit may concentrate among larger borrowers who have better collateral documentation and banking relationships.</p>
+ <ul>
+ <li>KCC: provides crop loan to farmers with simplified documentation.</li>
+--- a/economy/book/src/11-agri-markets-value-chains.html
++++ b/economy/book/src/11-agri-markets-value-chains.html
+@@ -178,9 +178,9 @@
+ 
+ <section class="mains" id="e11-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between MSP procurement and price deficiency payment</h3>
++<div class="q-header">5-Marker: Distinguish between MSP procurement and price deficiency payment</div>
+ <p><b>Model answer core:</b> MSP is the price at which government offers to buy crops. Procurement is actual government buying at MSP. Price deficiency payment compensates farmers when market price falls below MSP without government buying. Announced MSP without procurement or payment is not effective support.</p>
+-<div class="q-header">11-Marker: Is APMC market reform through eNAM effective or does it add complexity for small farmers</h3>
++<div class="q-header">11-Marker: Is APMC market reform through eNAM effective or does it add complexity for small farmers</div>
+ <p><b>Introduction:</b> APMC markets provide regulated mandi space with fees and commissions. eNAM provides an online trading platform connecting mandis across States. eNAM expands market access but requires digital literacy and infrastructure.</p>
+ <ul>
+ <li>APMC: regulated market with fees, licences and physical auction.</li>
+--- a/economy/book/src/12-food-security-allied-livelihoods.html
++++ b/economy/book/src/12-food-security-allied-livelihoods.html
+@@ -178,9 +178,9 @@
+ 
+ <section class="mains" id="e12-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between legal entitlement identification and actual receipt under NFSA</h3>
++<div class="q-header">5-Marker: Distinguish between legal entitlement identification and actual receipt under NFSA</div>
+ <p><b>Model answer core:</b> Legal entitlement under NFSA defines who is eligible and how much grain they can buy. Identification determines which households qualify. Actual receipt is grain physically received through fair price shops. These three steps are separate and legal cover does not guarantee receipt.</p>
+-<div class="q-header">11-Marker: Does PDS portability and authentication reduce leakage or does exclusion remain a problem</h3>
++<div class="q-header">11-Marker: Does PDS portability and authentication reduce leakage or does exclusion remain a problem</div>
+ <p><b>Introduction:</b> PDS portability allows beneficiaries to buy grain from any fair price shop. Authentication through biometric verification prevents ghost beneficiaries. Exclusion occurs when genuine beneficiaries are denied grain due to authentication failure or missing documents.</p>
+ <ul>
+ <li>Allocation: grain assigned to State by Central government.</li>
+--- a/economy/book/src/24-statistics-evidence.html
++++ b/economy/book/src/24-statistics-evidence.html
+@@ -371,9 +371,9 @@
+ 
+ <section class="mains" id="e24-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between mean median and mode.</h3>
++<div class="q-header">5-Marker: Distinguish between mean median and mode.</div>
+ <p><b>Model answer core:</b> Mean adds all values and divides by count. Median is the middle value when sorted. Mode is the most frequent value. Mean uses every observation. Median ignores extreme values. Mode shows the most common result. Each tells a different story about the same distribution.</p>
+-<div class="q-header">11-Marker: Does statistical significance prove practical importance</h3>
++<div class="q-header">11-Marker: Does statistical significance prove practical importance</div>
+ <p><b>Introduction:</b> Statistical significance means an observed result is unlikely to arise by chance alone. Practical importance asks whether the result matters for decisions. A result can be statistically significant but too small to change policy.</p>
+ <ul>
+ <li>Statistical significance: result unlikely due to sampling chance.</li>
+--- a/economy/book/src/25-schemes-delivery-systems.html
++++ b/economy/book/src/25-schemes-delivery-systems.html
+@@ -178,9 +178,9 @@
+ 
+ <section class="mains" id="e25-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between inclusion error and exclusion error in scheme targeting</h3>
++<div class="q-header">5-Marker: Distinguish between inclusion error and exclusion error in scheme targeting</div>
+ <p><b>Model answer core:</b> Inclusion error occurs when ineligible beneficiaries are included in the scheme. Exclusion error occurs when eligible beneficiaries are left out. Both are measured as percentages: inclusion error is included ineligible divided by total included; exclusion error is excluded eligible divided by total eligible. Both must be reported with denominators.</p>
+-<div class="q-header">11-Marker: Does DBT reduce leakage in welfare schemes or does it create new exclusion problems</h3>
++<div class="q-header">11-Marker: Does DBT reduce leakage in welfare schemes or does it create new exclusion problems</div>
+ <p><b>Introduction:</b> Direct Benefit Transfer (DBT) credits money directly to beneficiary bank accounts, reducing intermediary leakage. However, DBT creates new exclusion problems when beneficiaries lack bank accounts, Aadhaar linkage or digital literacy.</p>
+ <ul>
+ <li>Leakage: diversion of benefits before reaching the intended beneficiary.</li>
+--- a/economy/book/src/26-budgets-surveys-current-economy.html
++++ b/economy/book/src/26-budgets-surveys-current-economy.html
+@@ -178,9 +178,9 @@
+ 
+ <section class="mains" id="e26-mains">
+ <h3>Main Practice Questions</h3>
+-<div class="q-header">5-Marker: Distinguish between Budget headline and actual outcome</h3>
++<div class="q-header">5-Marker: Distinguish between Budget headline and actual outcome</div>
+ <p><b>Model answer core:</b> Budget headline is the government's announced estimate of receipts and expenditure. Actual outcome is what is realised after release, utilisation and collection. Headline and outcome can differ due to under-spending, revenue shortfall or supplementary demands.</p>
+-<div class="q-header">11-Marker: Does survey argument and Budget accounting serve the same purpose or are they different functions</h3>
++<div class="q-header">11-Marker: Does survey argument and Budget accounting serve the same purpose or are they different functions</div>
+ <p><b>Introduction:</b> Survey argument describes trends, issues and policy recommendations based on survey data. Budget accounting records sanctioned receipts and expenditure by stage. They serve different functions and should not be conflated.</p>
+ <ul>
+ <li>Survey argument: describes trends, identifies issues, recommends policy.</li>

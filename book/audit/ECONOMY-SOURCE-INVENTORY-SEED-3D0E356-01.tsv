@@ -1,0 +1,35 @@
+source_id	source_group	path_at_3d0e356	sha256	physical_page_count	scope_candidate	review_status
+ECOSRC-01	STUDYIQ	economy/studyiq upsc economics crux/Basics-of-Economy-4-Final_1694077216.pdf	b76b527ee1c968e83f6ec2132377a0c1db2e8a659c730d20f0f24a5ee8185738	19	IN_SCOPE	NOT_REVIEWED
+ECOSRC-02	STUDYIQ	economy/studyiq upsc economics crux/Budget-and-Fiscal-Policy_1694077426.pdf	b4d02341fb04fc7b4b9c165ad91887924fe650b6f1a3aeef913367ebab1b9243	41	IN_SCOPE	NOT_REVIEWED
+ECOSRC-03	STUDYIQ	economy/studyiq upsc economics crux/Class-24-Unemployment-and-Labour-Reforms-final-File_1694077689.pdf	9c1961af933bd174353d3abf7f579584e2d196733b1c7fde51992ee7544d2f2b	31	IN_SCOPE	NOT_REVIEWED
+ECOSRC-04	STUDYIQ	economy/studyiq upsc economics crux/Copy-of-Banking-Final-Final_1694077251.pdf	d2e119fc2d826c0ce6520b396b836ed3493443fcd460857545090fcab5b77158	61	IN_SCOPE	NOT_REVIEWED
+ECOSRC-05	STUDYIQ	economy/studyiq upsc economics crux/External-Sector-Final---Copy_1694077452.pdf	bce729ae86e70ebe95f0569130bc0249c03dd17784e17381428aa85e44784677	40	IN_SCOPE	NOT_REVIEWED
+ECOSRC-06	STUDYIQ	economy/studyiq upsc economics crux/Financial-Market--FINAL-Final_1694077441.pdf	529d273c61b3ff4c9f33693ba3408187b2bb4ef97d7f29d88d618aab505171c3	35	IN_SCOPE	NOT_REVIEWED
+ECOSRC-07	STUDYIQ	economy/studyiq upsc economics crux/Growth-and-Development--FINAL-Final_1694077628.pdf	19679f25f00b12d59562212502baf918bee9bee83dbfbced4aa00ebb73957392	32	IN_SCOPE	NOT_REVIEWED
+ECOSRC-08	STUDYIQ	economy/studyiq upsc economics crux/Inclusive-Growth-FINAL-Final_1704623568.pdf	9ed38dc262bf67e9e47ec20afa30a0113b85b91475e3fcce8ebf6a3b40a3d502	17	IN_SCOPE	NOT_REVIEWED
+ECOSRC-09	STUDYIQ	economy/studyiq upsc economics crux/Industrial-Policy-and-Manufacturing-FINAL-Final_1694077701.pdf	b62f1276bd01c28adbb7af0e6fa54b7ffd6ded1fd7c1f678e9e502075882b5c8	55	IN_SCOPE	NOT_REVIEWED
+ECOSRC-10	STUDYIQ	economy/studyiq upsc economics crux/Inflation-Final-Final_1694077267.pdf	bcd3e0946f019c5ae16b1dfcb5852ea10e44dede918016f09e6b8ae4be343fc9	27	IN_SCOPE	NOT_REVIEWED
+ECOSRC-11	STUDYIQ	economy/studyiq upsc economics crux/Monetary-Policy-Final-Final_1694077282.pdf	370085cf263ae6fab779fca07b04a8020280f6de10d7f508d260749be4693f35	20	IN_SCOPE	NOT_REVIEWED
+ECOSRC-12	STUDYIQ	economy/studyiq upsc economics crux/Money-Final_1694077237.pdf	b0246524de68844e728f4016d0fc837f88c5d302a0f1a67dcdaff41fd09a739b	19	IN_SCOPE	NOT_REVIEWED
+ECOSRC-13	STUDYIQ	economy/studyiq upsc economics crux/National-Income-Final_1694077226.pdf	fffddac0900b3a24224a6381d7a1fdb2c7ed988d521e1584abfc10834fc027f2	22	IN_SCOPE	NOT_REVIEWED
+ECOSRC-14	STUDYIQ	economy/studyiq upsc economics crux/Population-and-Demographic-dividend-Final_1694077676.pdf	27a6da6873832fef45a40831c0beafef071fc9a097df3d5d57abf94dbc8e061a	21	IN_SCOPE	NOT_REVIEWED
+ECOSRC-15	STUDYIQ	economy/studyiq upsc economics crux/Poverty-Inequality--Hunger-Final_1694077655.pdf	2d9300062ed7528399407b7a9507deeb115bcfaa471625e21e3ab4d93de4aedb	26	IN_SCOPE	NOT_REVIEWED
+ECOSRC-16	STUDYIQ	economy/studyiq upsc economics crux/Taxation-FINAL_1694077297.pdf	5765934fe2bf9598c0fbe89fe82d50fdee5a71a7fbd2db530d204bd9a3332349	42	IN_SCOPE	NOT_REVIEWED
+ECOSRC-17	OTHER_BOOK	economy/resource/1. Drishti_Indian_Economy.pdf	719ee1cfbbc0793f00d125cbc010ec102710261b7747e3190cb28340efc0a858	274	IN_SCOPE	NOT_REVIEWED
+ECOSRC-18	MRUNAL_NOTES	economy/resource/EF7_HDT_MicroEconomics_PCB9.pdf	50a96fb781622be3428310f95274361a12d98e8033640a51578004ce2b02ba9c	29	IN_SCOPE	NOT_REVIEWED
+ECOSRC-19	OTHER_BOOK	economy/resource/Economics By Afreen Ma'am.pdf	68d7a5cf72c88249db14356234a5c671aff65a5324acb85a0e645cb9276a4044	89	IN_SCOPE	NOT_REVIEWED
+ECOSRC-20	OTHER_BOOK	economy/resource/Economics_NCERT_Class_X__Economics_Understanding_Economic_Development_with_anno.pdf	90d36864de222a9660b322ba8204ea784debb792a977d4638a3a7cbd2fd67087	44	IN_SCOPE	NOT_REVIEWED
+ECOSRC-21	OTHER_BOOK	economy/resource/Economics_Updated_Notes_by_Afreen Mam(@yoursmahboob).pdf	d10d3a4af5b6f55495becbe98ec5385554625f6e94089d1feb925058cf3541cd	89	IN_SCOPE	NOT_REVIEWED
+ECOSRC-22	MRUNAL_NOTES	economy/resource/FAQ_MASTERFILE_PCB5_Mrunal_Economy.pdf	22dc941636b066b8d072db66bafed7200190c57cc21726a96bd6f51e9fe27d93	321	IN_SCOPE	NOT_REVIEWED
+ECOSRC-23	OTHER_BOOK	economy/resource/General Studies for Civil Services Preliminary Examination Vol II Indian Polity and Economy by Edgar Thorpe, Showick Thorpe (z-lib.org).pdf	59283f71d6b4695b1a935e8e994440cef71690d0c36ca5b4626032d75213c1ca	505	IN_SCOPE	NOT_REVIEWED
+ECOSRC-24	OTHER_BOOK	economy/resource/Indian Economy (Vivek Singh) (z-library.sk, 1lib.sk, z-lib.sk).pdf	cf918e7e600789cac608601927509c5975148341220a95cfcd72046fabc54d34	475	IN_SCOPE	NOT_REVIEWED
+ECOSRC-25	OTHER_BOOK	economy/resource/Indian Economy Principles, Policies and Progress by Srirangam Sri Ram (z-lib.org).pdf	97852e94962370d686eab66a877b708ae4bf7eaf1b6dcc143cc7d22723d654fd	528	IN_SCOPE	NOT_REVIEWED
+ECOSRC-26	OTHER_BOOK	economy/resource/Indian Economy Quick Revision (for Competitive Exams) (AKS IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf	af3467525aa49c848a77a1d2bd1b54b60647b99bfda6a038676791bc8ed5e91c	46	IN_SCOPE	NOT_REVIEWED
+ECOSRC-27	OTHER_BOOK	economy/resource/Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf	b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32	800	IN_SCOPE	NOT_REVIEWED
+ECOSRC-28	OTHER_BOOK	economy/resource/OnlyIAS - PRAHAAR - Economy.pdf	a1c7dc64320b9621a0560d241ec139f7816bb703ce2f34e5d84c51dc9607e957	188	IN_SCOPE	NOT_REVIEWED
+ECOSRC-29	OTHER_BOOK	economy/resource/PMF IAS Economic Geography - Mineral Resources (PMF IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf	c1f237b4c91a7a0c0b09691fe36350133b081bbb9009d46fe6de1fcc50730c2a	168	IN_SCOPE	NOT_REVIEWED
+ECOSRC-30	OTHER_BOOK	economy/resource/Sankarganesh - Indian Economy - Key Concepts.pdf	6fc4d0a95935dcf33182ae27f4b24ea55ef095d0c5a6215af41fe50c58d08fd8	102	IN_SCOPE	NOT_REVIEWED
+ECOSRC-31	OTHER_BOOK	economy/resource/The Indian Economy by Sanjiv Verma (z-lib.org).pdf	abe925232457be10b59622d2daaab9bdad15a9746b6e29a541fedcb3e7d4d87d	350	IN_SCOPE	NOT_REVIEWED
+ECOSRC-32	OTHER_BOOK	economy/resource/UPSC Wallah Economics-I (UPSC Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf	5138343c8eab667c70c28ffab900ce16247825b381632d009dad58e011f420ca	278	IN_SCOPE	NOT_REVIEWED
+ECOSRC-33	OTHER_BOOK	economy/resource/UPSC Wallah Economics-II (UPSC Wallah) (z-library.sk, 1lib.sk, z-lib.sk).pdf	d91e8b3eb112a2715205c754b1b4810ead03adaf0c18655fd0e0067b73aed4f6	282	IN_SCOPE	NOT_REVIEWED
+ECOSRC-34	OTHER_BOOK	economy/resource/VISION IAS MAINS 365 ECONOMY 2020.pdf	ae4ac10c6d8d79a2a0fb2aa5d3446a51c4c4b0289f5240369c350f143421a01b	149	IN_SCOPE	NOT_REVIEWED
