@@ -80,3 +80,4 @@ issues:
 ## 5. Auditor Recommendation
 
 The current plan is formally marked **DEFECTIVE**. Execution of subsequent chapters must not proceed until a comprehensive, gap-closed milestone plan (`.gsd/milestones/gap-closure-plan.md`) is authored and approved by all auditors.
+

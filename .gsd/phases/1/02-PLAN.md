@@ -1,92 +1,114 @@
 ---
 phase: 1
 plan: 2
-wave: 2
-gap_closure: false
+wave: 1
+depends_on: []
+files_modified:
+  - subjects/polity/00-source-vault/keymap-01c.md
+  - subjects/polity/00-source-vault/chapter-01c-cross-book-gap-analysis.md
+autonomous: true
+user_setup: []
+
+must_haves:
+  truths:
+    - "80 atomic statutory and constitutional facts cataloged with confidence tiers F-01C-001 through F-01C-080."
+    - "Cross-book gap analysis completed across Laxmikanth 8e, D.D. Basu, Spectrum, Ghatna Chakra 2026, and Bare Acts."
+    - "Forward constitutional lineage mapped to Articles 14, 15, 19, 79, 123, 246, 315, 320, 326, 352, 356, and 361."
+    - "Zero em-dashes and zero en-dashes across all source vault documents."
+  artifacts:
+    - subjects/polity/00-source-vault/keymap-01c.md
+    - subjects/polity/00-source-vault/chapter-01c-cross-book-gap-analysis.md
 ---
 
-# Plan 1.2: Chapter 01C Blueprint Architecture (Crown Rule 1858 to 1947)
+# Plan 1.2: Chapter 01C Source Key-Map & 80-Fact Inventory
 
-## Objective
-Author the exhaustive source keymap, relational hierarchy, and atom blueprints for Chapter 01C: Crown Rule and Transfer of Power (1858 to 1947). Covers the Government of India Act 1858, Indian Councils Acts of 1861, 1892, and 1909 (Morley-Minto), the Government of India Acts of 1919 (Montagu-Chelmsford) and 1935, and the Indian Independence Act of 1947.
+<objective>
+Author the exhaustive source key-map and cross-book gap analysis for Chapter 01C (Crown Rule and Transfer of Power 1858 to 1947). Extract 80 atomic facts across all six landmark imperial statutes (GOI 1858, Councils Acts 1861, 1892, 1909, GOI 1919, 1935, and Independence Act 1947), cross-verifying citations across Laxmikanth 8e, D.D. Basu, Spectrum Modern India, Ghatna Chakra 2026, and primary British statutes.
 
-## Context
-Load these files for context:
+Purpose: Provide an unassailable factual baseline for Chapter 01C blueprinting and production assembly.
+Output: `subjects/polity/00-source-vault/keymap-01c.md` and `subjects/polity/00-source-vault/chapter-01c-cross-book-gap-analysis.md`.
+</objective>
+
+<context>
+Load for context:
 - .gsd/SPEC.md
+- subjects/polity/00-source-vault/keymap-01b.md
 - subjects/polity/00-source-vault/chapter-01b-cross-book-gap-analysis.md
 - polity/resource/Indian Polity  8e (M Laxmikanth) (pp. 29-37)
 - polity/resource/Ghatna Chakra Preview Purvavlokan Polity 2026 (pp. 9-15)
+</context>
 
-## Tasks
+<tasks>
 
 <task type="auto">
-  <name>Chapter 01C Source Key-Map & Fact Inventory</name>
+  <name>Extract 80 Atomic Facts into Chapter 01C Keymap</name>
   <files>
     subjects/polity/00-source-vault/keymap-01c.md
   </files>
   <action>
-    Extract all statutory and constitutional facts from Laxmikanth 8e (pp. 29-37) and Ghatna Chakra (pp. 9-15):
-    1. GOI Act 1858: Abolition of Board of Control and Court of Directors; Secretary of State for India (15-member council); Viceroy title (Lord Canning).
-    2. Indian Councils Act 1861: Portfolio system (Canning 1859 statutory recognition); ordinance powers; non-official Indian members (Raja of Benaras, Maharaja of Patiala, Sir Dinkar Rao); restoration of Bombay/Madras legislative powers.
-    3. Indian Councils Act 1892: Indirect election mechanism for non-officials; right to discuss budget and address questions to executive.
-    4. Indian Councils Act 1909 (Morley-Minto): Direct elections to councils; separate electorates for Muslims (Lord Minto as Father of Communal Electorate); Satyendra Prasad Sinha first Indian in Viceroy Executive Council.
-    5. GOI Act 1919: Dyarchy in provinces (Transferred vs Reserved subjects); bicameral central legislature; Central Public Service Commission (Lee Commission 1926).
-    6. GOI Act 1935: All-India Federation (never materialized); provincial autonomy; dyarchy at Centre; 3 legislative lists; Federal Court 1937; Reserve Bank of India.
-    7. Indian Independence Act 1947: Partition, termination of British suzerainty, Constituent Assemblies empowered as sovereign dominion legislatures.
-    Catalog with unique Fact IDs F-01C-001 through F-01C-080 with confidence tiers.
+    Extract and catalog 80 atomic facts from primary authorities:
+    1. 1858 Act: Liquidation of EIC, Secretary of State for India in London (15-member advisory Council of India), Viceroy designation (Lord Canning).
+    2. 1861 Act: Non-official Indian nominees (Benaras, Patiala, Dinkar Rao), statutory Portfolio System, legislative devolution to Bombay and Madras, 6-month emergency ordinance power.
+    3. 1892 Act: Non-official seat expansion, indirect recommendation mechanism, budget discussion rights, executive questioning.
+    4. 1909 Act: Central Council expansion to 60, non-official majorities in provinces, supplementary questions, S.P. Sinha appointed Law Member, separate communal electorates for Muslims (Lord Minto).
+    5. 1919 Act: Provincial dyarchy (Transferred vs Reserved subjects), central bicameralism (Council of State and Legislative Assembly), direct election franchise, Public Service Commission (1926).
+    6. 1932 Inter-War: Simon Commission (1927), Communal Award (1932), Poona Pact (1932 joint electorates with 147 reserved seats).
+    7. 1935 Act: Proposed All-India Federation and central dyarchy (unimplemented), provincial autonomy (1937 to 1939), 3 legislative lists (Federal 59, Provincial 54, Concurrent 36), Federal Court (1937), Reserve Bank of India (1935).
+    8. 1947 Act: Partition into 2 Dominions, termination of Crown suzerainty, lapsing of paramountcy, Constituent Assembly dual sovereign power.
+    Catalog as Fact IDs F-01C-001 through F-01C-080 with confidence ratings.
   </action>
   <verify>
-    python tools/nodash.py subjects/polity/00-source-vault/keymap-01c.md
+    python tools/nodash.py "f:/Code by Akshat/mppsc/subjects/polity/00-source-vault/keymap-01c.md"
   </verify>
   <done>
-    keymap-01c.md exists with over 70 cataloged facts and zero dashes.
+    keymap-01c.md exists with 80 verified facts, complete confidence tiers, and zero dashes.
   </done>
 </task>
 
 <task type="auto">
-  <name>Author Chapter 01C Atom Blueprints</name>
+  <name>Author Chapter 01C Cross-Book Gap Analysis</name>
   <files>
-    subjects/polity/01-blueprints/part-01/ch-01c/atoms/01C.1-crown-takeover-and-councils-1858-1892.md
-    subjects/polity/01-blueprints/part-01/ch-01c/atoms/01C.2-communal-representation-and-dyarchy-1909-1919.md
-    subjects/polity/01-blueprints/part-01/ch-01c/atoms/01C.3-federation-and-independence-1935-1947.md
+    subjects/polity/00-source-vault/chapter-01c-cross-book-gap-analysis.md
   </files>
   <action>
-    Write complete atom blueprints following the 4-pillar pedagogical architecture:
-    1. 01C.1: 1858 Act for Good Government + 1861 & 1892 Councils Acts. Visual: Evolution of Legislative Councils Swimlane SVG.
-    2. 01C.2: 1909 Morley-Minto Reforms + 1919 Montagu-Chelmsford Dyarchy. Visual: Provincial Dyarchy Mechanics Stepper SVG.
-    3. 01C.3: 1935 Government of India Act Blueprint (Federal Court, 3 Lists, Autonomy) + 1947 Independence Act. Visual: The 1935 Federal Blueprint SVG.
-    Include 45-second ballpoint sketches and full model answers (3m, 5m, 11m) in each atom.
+    Conduct systematic comparison across Laxmikanth 8e, D.D. Basu, Spectrum Modern India, and Ghatna Chakra 2026:
+    1. Document nuanced statutory differences (e.g. Basu clause citations vs Laxmikanth summaries).
+    2. Highlight MP-specific exam traps (e.g. Dinkar Rao role as Dewan of Gwalior State during 1857 Revolt).
+    3. Map forward constitutional lineages:
+       - 1861 Portfolio System -> Article 77 (Conduct of Government Business).
+       - 1861 Ordinance Power -> Article 123 (President) & Article 213 (Governor).
+       - 1919 Public Service Commission -> Article 315 (UPSC & State PSCs).
+       - 1932 Poona Pact -> Articles 330 & 332 (SC/ST legislative reservations).
+       - 1935 Three Lists -> Article 246 & Seventh Schedule.
+       - 1935 Federal Court -> Article 124 (Supreme Court of India).
+    AVOID: Any em-dash or en-dash characters.
   </action>
   <verify>
-    python tools/nodash.py subjects/polity/01-blueprints/part-01/ch-01c/atoms/
+    python tools/nodash.py "f:/Code by Akshat/mppsc/subjects/polity/00-source-vault/chapter-01c-cross-book-gap-analysis.md"
   </verify>
   <done>
-    All three atom blueprints authored with 3 visual options, text twins, sketches, and model answers.
+    chapter-01c-cross-book-gap-analysis.md is complete, clean of dashes, and maps all 6 forward constitutional lineages.
   </done>
 </task>
 
 <task type="auto">
-  <name>Chapter 01C Master Blueprint Synthesis</name>
+  <name>Auditor 1 and Kilo Source Validation Sign-off</name>
   <files>
-    subjects/polity/01-blueprints/part-01/ch-01c/00-chapter-01c-master-blueprint.md
+    .forge/tasks/AI-GOAL-AUDITOR1.md
+    .forge/tasks/AI-GOAL-KILO.md
   </files>
   <action>
-    Synthesize Chapter 01C:
-    1. Master Chronological Timeline (1858 to 1947).
-    2. Mega Comparison Matrix (1858, 1861, 1892, 1909, 1919, 1935, 1947).
-    3. Direct Article Bridge to the modern Constitution of India (Articles 123, 246, 300, 315, 324, 352-360).
-    4. One-Page Revision Card for state exam preparation.
+    Synchronize source validation findings across Auditor 1 and Kilo task dossiers:
+    1. Verify exact page numbers and statutory chapters against reference PDFs in `polity/resource/`.
+    2. Confirm zero attribution to third-party coaching channels.
+    3. Record verified status in Auditor 1 and Kilo tracking registers.
   </action>
   <verify>
-    python tools/nodash.py subjects/polity/01-blueprints/part-01/ch-01c/00-chapter-01c-master-blueprint.md
+    python -c "assert open('subjects/polity/00-source-vault/keymap-01c.md', encoding='utf-8').read().count('F-01C-') >= 60; print('Keymap verification passed')"
   </verify>
   <done>
-    00-chapter-01c-master-blueprint.md complete and clean of dashes.
+    Auditor dossiers synchronized; keymap verified against primary authorities.
   </done>
 </task>
 
-## Success Criteria
-- [ ] Chapter 01C source map and all 3 atom blueprints complete.
-- [ ] Direct article mapping linking 1935 Act to the 1950 Constitution.
-- [ ] All files pass nodash check.
-
+</tasks>

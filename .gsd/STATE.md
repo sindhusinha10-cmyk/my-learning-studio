@@ -8,8 +8,8 @@ updated: 2026-11-14T01:25:00+05:30
 
 **Milestone:** Polity Master Blueprint Architecture (All Chapters)  
 **Phase:** Phase 1: Constitutional History Foundations (Chapters 01A, 01B, 01C)  
-**Status:** In Progress (All 10 Phases Planned; Chapter 01B Complete & Published)  
-**Active Plan:** Plan 1.3: Chapter 01C Blueprint Architecture & Production Assembly  
+**Status:** In Progress (Phase 1 Realignment Complete; 5 Atomic Plans Configured)  
+**Active Plan:** Plan 1.1: Chapter 01B Gap Closure & Master Production Alignment  
 **Active Working Branches:**
 - Antigravity / Main Hub: `arena/fee670f7-mp`
 - Auditor 1: `arena/edcf8c4f-mp`
@@ -20,19 +20,20 @@ updated: 2026-11-14T01:25:00+05:30
 ---
 
 ## Last Action Completed
-1. Completed, compiled, and verified Stations 1 and 2 (`subjects/polity/02-production/_temp/01b-station-1-2.html`).
-2. Successfully merged all 6 stations into production master chapter `subjects/polity/02-production/01b-company-rule.html` (64,356 bytes, HTTP 200).
-3. Validated strict Zero-Dash rule across all production assets using `python tools/nodash.py` (clean).
-4. Updated `subjects/polity/blueprint-studio.html` with direct navigation to the compiled production chapter.
-5. Decomposed and authored complete, rigorous executable `PLAN.md` files across all 10 phases in `.gsd/phases/` (Phases 1 through 10 fully mapped).
-6. Updated `LEDGER.json` marking Chapter 01B as `PUBLISHED` and unblocking Chapter 01C.
+1. Completed full `/plan-checker` audit identifying syllabus coverage gaps across 1793 Permanent Settlement, 1793 override, and Section 87 vs 1853 open competition.
+2. Authored comprehensive gap closure plan (`.gsd/milestones/gap-closure-plan.md`) and expanded Fact Inventory to 70 facts in `keymap-01b.md`.
+3. Ingested Researcher 12-question practice bank (`subjects/polity/04-research/PART-1-COMPANY-RULE-PRACTICE-BANK.md`) with confidence ratings.
+4. Embedded dynamic visual renderers for Option A (Table), Option B (Primary SVG), and Option C (Alternative SVG) across all atoms in `subjects/polity/blueprint-studio.html`.
+5. Restructured and properly planned Phase 1 into 5 atomic, dependency-ordered plans (`01-PLAN.md` through `05-PLAN.md`).
 
 ---
 
 ## Next Steps
-1. **Immediate:** Author Chapter 01C keymap (`subjects/polity/00-source-vault/keymap-01c.md`) and atom blueprints covering Crown Rule 1858 to 1947 (GOI 1858, Councils Acts 1861/1892/1909, GOI 1919/1935, Independence Act 1947).
-2. **Phase 1 Validation:** Merge Chapter 01C production HTML to complete Phase 1.
-3. **Phase 2 Execution:** Execute Phase 2 Plan 2.1 (Making of the Constitution & Drafting Committee).
+1. **Immediate (Plan 1.1):** Update Chapter 01B production HTML to incorporate the 1793 Permanent Settlement, 1793 override, Section 87 disambiguation, and 12-question practice bank into Station 6.
+2. **Wave 1 Parallel (Plan 1.2):** Expand Chapter 01C keymap (`keymap-01c.md`) to 80 verified facts across Crown Rule 1858-1947 and compile cross-book gap analysis.
+3. **Wave 2 (Plan 1.3):** Author Chapter 01C 4-atom blueprints and master blueprint.
+4. **Wave 3 (Plan 1.4):** Assemble Chapter 01C production HTML with 4 inline SVGs.
+5. **Wave 4 (Plan 1.5):** Conduct Tri-Party Forensic Sign-off for the entire Constitutional History Trilogy (01A, 01B, 01C) and advance to Phase 2.
 
 ---
 

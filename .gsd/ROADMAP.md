@@ -26,10 +26,12 @@ updated: 2026-11-14T01:08:00+05:30
 
 ### Phase 1: Constitutional History Foundations (Chapters 01A, 01B, 01C)
 **Status:** 🔄 In Progress  
-**Objective:** Complete British colonial statutory evolution from mercantile trading guild to sovereign transfer of power.
-- [x] **Plan 1.1:** Chapter 01A: Trading Company (1600 to 1765) -> [✅ PUBLISHED]
-- [x] **Plan 1.2:** Chapter 01B: Company Rule (1765 to 1853) -> [✅ BLUEPRINT 100% LOCKED] (Stations 3 to 6 compiled, Station 1-2 build pending)
-- [ ] **Plan 1.3:** Chapter 01C: Crown Rule & Transfer of Power (1858 to 1947) -> [🔄 BLUEPRINTING] (GOI 1858, Councils Acts 1861/1892/1909, GOI 1919/1935, Independence Act 1947)
+**Objective:** Complete British colonial statutory evolution from mercantile trading guild to sovereign transfer of power across the complete trilogy.
+- [ ] **Plan 1.1:** Chapter 01B Gap Closure & Master Production Alignment (Permanent Settlement 1793, 1793 override, Section 87 vs 1853 civil services, tribal tracts, 12-question practice bank).
+- [ ] **Plan 1.2:** Chapter 01C Source Key-Map & 80-Fact Inventory (Laxmikanth 8e, D.D. Basu, Spectrum, Ghatna Chakra 2026, Bare Acts).
+- [ ] **Plan 1.3:** Chapter 01C 4-Atom Pedagogical Blueprints & 3 Visual Options (1858, 1861, 1892, 1909, 1919, 1932, 1935, 1947).
+- [ ] **Plan 1.4:** Chapter 01C Multi-Agent Production Assembly & Inline SVGs (Crown Command Architecture, Separate Electorates Matrix, Dyarchy Swimlane, 1935 Federal Chassis Stepper).
+- [ ] **Plan 1.5:** Phase 1 Trilogy Forensic Validation & Gate 5 Sign-off (150+ Fact IDs audited, zero dashes, unblock Phase 2).
 
 ---
 

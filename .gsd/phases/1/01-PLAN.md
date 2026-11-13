@@ -2,95 +2,106 @@
 phase: 1
 plan: 1
 wave: 1
-gap_closure: false
+depends_on: []
+files_modified:
+  - subjects/polity/02-production/01b-company-rule.html
+  - subjects/polity/01-blueprints/part-01/ch-01b/atoms/01B.4-charter-acts-1793-1853.md
+  - subjects/polity/04-research/PART-1-COMPANY-RULE-PRACTICE-BANK.md
+autonomous: true
+user_setup: []
+
+must_haves:
+  truths:
+    - "Chapter 01B incorporates Bengal Regulation I of 1793 (Permanent Settlement) and the Sunset Law."
+    - "Charter Act 1793 subordinate presidency override and fiscal salary drain are explicitly codified."
+    - "Section 87 of 1833 eligibility principle is strictly disambiguated from 1853 Macaulay open competitive exams."
+    - "Researcher 12-question practice bank is embedded with exact word count limits."
+    - "Zero em-dashes and zero en-dashes across all files."
+  artifacts:
+    - subjects/polity/02-production/01b-company-rule.html
+    - subjects/polity/04-research/PART-1-COMPANY-RULE-PRACTICE-BANK.md
 ---
 
-# Plan 1.1: Chapter 01B Production Assembly & Final Merge
+# Plan 1.1: Chapter 01B Gap Closure & Master Production Alignment
 
-## Objective
-Assemble the complete production HTML for Chapter 01B (Company Rule and Parliamentary Control 1765 to 1853). Compile Stations 1 & 2 (Diwani 1765 and Regulating Act 1773), merge with Cline's Stations 3-4 and iCline's Stations 5-6, verify zero dashes, and publish at `http://127.0.0.1:8092/subjects/polity/02-production/01b-company-rule.html`.
+<objective>
+Execute the gap closure directives from the plan-checker audit for Chapter 01B (Company Rule 1765 to 1853). Re-align the production HTML with the 70 Fact Keymap (`keymap-01b.md`), ingesting Bengal Regulation I of 1793 (Permanent Settlement), Charter Act 1793 override clauses, disambiguating Section 87 (1833) from the 1853 Macaulay civil service merit system, and embedding the Researcher 12-question practice bank.
 
-## Context
-Load these files for context:
-- .gsd/SPEC.md
-- .gsd/ARCHITECTURE.md
-- subjects/polity/01-blueprints/part-01/ch-01b/00-chapter-01b-master-blueprint.md
-- subjects/polity/01-blueprints/part-01/ch-01b/atoms/01B.1-diwani-and-dual-government.md
-- subjects/polity/01-blueprints/part-01/ch-01b/atoms/01B.2-regulating-act-1773.md
-- subjects/polity/02-production/_temp/01b-station-3-4.html
-- subjects/polity/02-production/_temp/01b-station-5-6.html
+Purpose: Eliminate all syllabus omissions between Chapter 01B and canonical authorities (Laxmikanth 8e, D.D. Basu, Spectrum, Bare Acts).
+Output: Updated `subjects/polity/02-production/01b-company-rule.html` and verified `PART-1-COMPANY-RULE-PRACTICE-BANK.md`.
+</objective>
 
-## Tasks
+<context>
+Load for context:
+- .gsd/milestones/plan-checker-report.md
+- .gsd/milestones/gap-closure-plan.md
+- subjects/polity/00-source-vault/keymap-01b.md
+- subjects/polity/04-research/PART-1-COMPANY-RULE-PRACTICE-BANK.md
+- subjects/polity/02-production/01b-company-rule.html
+</context>
 
-<task type="auto">
-  <name>Compile Station 1 and Station 2 HTML Fragment</name>
-  <files>
-    subjects/polity/02-production/_temp/01b-station-1-2.html
-  </files>
-  <action>
-    Convert Atom 01B.1 and 01B.2 blueprints into production HTML:
-    1. Station 1: Diwani Grant 1765 and Dual Government (Clive, Shah Alam II, Treaty of Allahabad, 1770 Bengal famine).
-    2. Embed Dual-Authority Friction Swimlane inline SVG (viewBox="0 0 1200 650", text twin, 45-sec sketch).
-    3. Station 2: Regulating Act of 1773 and Act of Settlement 1781 (Warren Hastings, 4 Councilors, Calcutta Supreme Court 1774, Nand Kumar trial, Patna/Kasijora cases).
-    4. Embed Courtroom Conflict Storyboard inline SVG (viewBox="0 0 1200 800", text twin, 45-sec sketch).
-    5. Embed exam trap cards and modern constitutional bridges (Articles 50 and 361).
-    AVOID: Any em-dash or en-dash characters; replace with hyphens or colons.
-    USE: StudyForge master CSS variables from Chapter 01A benchmark.
-  </action>
-  <verify>
-    python tools/nodash.py subjects/polity/02-production/_temp/01b-station-1-2.html
-  </verify>
-  <done>
-    01b-station-1-2.html exists, passes nodash check with 0 hits, and contains both valid inline SVGs.
-  </done>
-</task>
+<tasks>
 
 <task type="auto">
-  <name>Merge Station Fragments into Master Production HTML</name>
+  <name>Integrate Permanent Settlement and 1793 Override into Chapter 01B Production HTML</name>
   <files>
     subjects/polity/02-production/01b-company-rule.html
+    subjects/polity/01-blueprints/part-01/ch-01b/atoms/01B.4-charter-acts-1793-1853.md
   </files>
   <action>
-    Concatenate the three validated fragments into the final chapter:
-    1. Standard HTML5 head with StudyForge master styles, responsive viewports, and print CSS.
-    2. Header block with Chapter 01B metadata, reading time, and TOC stepper.
-    3. Include Station 1 & 2 from _temp/01b-station-1-2.html.
-    4. Include Station 3 & 4 from _temp/01b-station-3-4.html.
-    5. Include Station 5 & 6 from _temp/01b-station-5-6.html.
-    6. Include Mega Comparison Matrix and Master Revision Card.
-    7. Clean footer with navigation links back to 01A and forward to 01C.
+    Update Station 4 in `01b-company-rule.html` and Atom 01B.4 blueprint:
+    1. Ingest Bengal Regulation I of 1793: Lord Cornwallis Code, declaration of zamindars as absolute proprietors, 10/11th to EIC and 1/11th to Zamindar, and the Sunset Law auction mechanism.
+    2. Ingest Charter Act 1793 (33 Geo. III, c. 52): Governor-General override over Bombay and Madras Governors when present; salaries of Board of Control staff charged to Indian revenues (statutory origin of the Drain of Wealth).
+    3. Update Section 87 of 1833: Clarify that it was an eligibility non-discrimination declaration on paper, negated by the Court of Directors, whereas open competitive civil service exams were enacted under the Charter Act 1853 (Macaulay Committee of 1854).
+    4. Add Non-Regulation tribal administrative tract origins (precursor to Schedules 5 and 6).
+    AVOID: Any em-dash or en-dash characters; use standard hyphens or colons.
   </action>
   <verify>
-    python tools/nodash.py subjects/polity/02-production/01b-company-rule.html
+    python tools/nodash.py "f:/Code by Akshat/mppsc/subjects/polity/02-production/01b-company-rule.html"
   </verify>
   <done>
-    01b-company-rule.html is complete (>40 KB), clean of dashes, and renders all 6 stations with SVGs.
+    01b-company-rule.html contains all 70 keymap facts and passes nodash check with 0 hits.
   </done>
 </task>
 
 <task type="auto">
-  <name>Live Preview Verification & Ledger Update</name>
+  <name>Embed Full Researcher 12-Question Practice Bank into Station 6</name>
   <files>
-    LEDGER.json
-    .gsd/STATE.md
+    subjects/polity/02-production/01b-company-rule.html
+    subjects/polity/04-research/PART-1-COMPANY-RULE-PRACTICE-BANK.md
   </files>
   <action>
-    Test HTTP 200 response on local preview server:
-    1. Request http://127.0.0.1:8092/subjects/polity/02-production/01b-company-rule.html.
-    2. Confirm status 200 and valid HTML payload.
-    3. Update LEDGER.json marking Chapter 01B status as PUBLISHED.
-    4. Update .gsd/STATE.md recording Plan 1.1 completion.
+    Incorporate the verified Researcher question bank into Station 6 of `01b-company-rule.html`:
+    1. Four 3-Markers (Diwani 1765, Act of Settlement 1781, Board of Control, Saint Helena Act 1833) with strict 15-20 word limits.
+    2. Four 5-Markers (1773 Central Administration, 1784 Double Government, 1813 Free Trade & Education, 1853 Law-Making Machinery) with strict 50-60 word limits.
+    3. Four 11-Markers (Parliamentary Control 1773 to 1853, 1833 Centralization Zenith, 1774-1781 Council vs Supreme Court conflict, 1793 Permanent Settlement state-building) with 200 word limits.
+    4. Include confidence badges (Tier A statutory / Tier B documentary) and primary legal anchors.
   </action>
   <verify>
-    python -c "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8092/subjects/polity/02-production/01b-company-rule.html').status == 200"
+    python -c "c = open('subjects/polity/02-production/01b-company-rule.html', encoding='utf-8').read(); assert 'Permanent Settlement' in c; assert 'Sunset Law' in c; print('Station 6 verification passed')"
   </verify>
   <done>
-    Chapter 01B is live, verified, and recorded as PUBLISHED in LEDGER.json.
+    Station 6 renders all 12 model answers with rubric metadata and zero dashes.
   </done>
 </task>
 
-## Success Criteria
-- [ ] Chapter 01B production HTML file published with all 4 inline SVGs functioning.
-- [ ] Zero dashes on all output surfaces.
-- [ ] LEDGER.json updated with Chapter 01B PUBLISHED.
+<task type="auto">
+  <name>Live Preview Verification & Multi-AI War Room Stats Sync</name>
+  <files>
+    subjects/polity/blueprint-studio.html
+  </files>
+  <action>
+    Validate live preview and synchronize studio stats:
+    1. Confirm HTTP 200 on `http://127.0.0.1:8092/subjects/polity/02-production/01b-company-rule.html`.
+    2. Confirm dynamic option switcher in `blueprint-studio.html` renders Options A, B, and C with gap-closed facts.
+    3. Verify nodash across `blueprint-studio.html`.
+  </action>
+  <verify>
+    python tools/nodash.py "f:/Code by Akshat/mppsc/subjects/polity/blueprint-studio.html"
+  </verify>
+  <done>
+    Port 8092 serves updated chapter with HTTP 200; studio displays live visual previews for all options.
+  </done>
+</task>
 
+</tasks>

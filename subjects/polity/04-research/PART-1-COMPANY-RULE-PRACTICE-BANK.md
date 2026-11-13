@@ -131,3 +131,4 @@
   2. Elite dislocation: Within two decades, nearly half of Bengal zamindaris were auctioned due to rigid revenue demands.
   3. Fiscal inflexibility: The perpetual fixation deprived the colonial state of sharing in future agricultural increments, forcing heavier taxation elsewhere.
 - **Word Count:** 198 words.
+
