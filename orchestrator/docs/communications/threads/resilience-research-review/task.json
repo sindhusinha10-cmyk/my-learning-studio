@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "id": "resilience-research-01",
+  "subject": "Multi-subject",
+  "chapter": "PDF retrieval evaluation",
+  "owner": "Implementor 1",
+  "recipient": "Researcher",
+  "mode": "branch",
+  "objective": "Independently assess private PDF extraction and page retrieval, propose an evaluation dataset and source quality checks, and identify realistic OCR and multilingual gaps.",
+  "repo": "https://github.com/sindhusinha10-cmyk/mp.git",
+  "requester_branch": "arena/fee670f7-mp",
+  "input_commit": "3912801e70ff1c0e436037b7da0b66e71b667ce7",
+  "recipient_branch": "arena/457a4487-mp",
+  "inputs": [
+    {
+      "path": "orchestrator/RESILIENT-EXECUTION-AND-PDF-RETRIEVAL.md",
+      "sha256": "4941ffbdc780dad13884c8139b9a0e2439f3ecbb7cc44890ba4bd4d4ca1b1416",
+      "tracked": true,
+      "matches_input_commit": true
+    },
+    {
+      "path": "orchestrator/local_pdf_search.py",
+      "sha256": "7d269ea225adf1783d76e585c0db71ef78f413118facb74985a11801d730709b",
+      "tracked": true,
+      "matches_input_commit": true
+    },
+    {
+      "path": "orchestrator/tests/test_local_pdf_search.py",
+      "sha256": "e91ff278e8aa921dd3b36b8411ab5d69cdd0f877f2d025a7c89b398fce38aa7e",
+      "tracked": true,
+      "matches_input_commit": true
+    },
+    {
+      "path": "polity-New/02-research-and-data/pilot-01A/01A-source-key-map.md",
+      "sha256": "dc2e1d0811966ecd104d54fc2e82da22741c538ab75bdb2b645b8daf7ec03889",
+      "tracked": true,
+      "matches_input_commit": true
+    }
+  ],
+  "task_directory": "orchestrator/docs/communications/threads/resilience-research-review",
+  "state": "prepared"
+}
