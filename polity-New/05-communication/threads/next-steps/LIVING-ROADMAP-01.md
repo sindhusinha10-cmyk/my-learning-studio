@@ -1,0 +1,33 @@
+# Living Swarm Roadmap and Backlog (What To Do Further)
+**Repository:** `sindhusinha10-cmyk/mp`  
+**Execution Branch:** `arena/861081c9-mp`  
+**Current Phase:** Phase 1 (Swarm Architecture, Multi-Subject Isolation & Auditor 2 Co-Planning)  
+**Punctuation Rule:** Strict Zero-Dash Invariant (0 em-dashes, 0 en-dashes).
+
+---
+
+## 1. Living Multi-Stage Progress Kanban
+
+| Task / Deliverable | Owner | Active Branch | Status | Next Trigger |
+|---|---|---|---|---|
+| Standardized 8-Pillar Directory Tree Setup | Chief Antigravity | `arena/861081c9-mp` | **COMPLETED** (84 dirs initialized with temp/ folders) | Done |
+| Master Swarm Orchestration Spec | Chief Antigravity | `arena/861081c9-mp` | **COMPLETED** (`00-specs/...`) | Done |
+| Acceptance Criteria Master Register (AC-1 to AC-7) | Chief Antigravity & Auditor 2 | `arena/861081c9-mp` | **COMPLETED** (`00-specs/...`) | Done |
+| Master 10-Part Blueprint Inventory (64 Sub-topics) | Chief Antigravity | `arena/861081c9-mp` | **COMPLETED** (`01-blueprints/master-inventory.json`) | Done |
+| Auditor 2 Orchestrator Planning Dispatch | Chief Antigravity | `arena/861081c9-mp` | **DISPATCHED** (`05-communication/threads/chief-to-auditor2/`) | Awaiting Auditor 2 Plan |
+| Auditor 2 Swarm Orchestration Plan | Auditor 2 | `arena/861081c9-mp` | **IN PROGRESS** | Auditor 2 writes plan |
+| Kilo Blueprint Review (Parts 1 and 2) | Kilo | Roaming (`arena/861081c9-mp`) | **QUEUED** | Triggers upon Auditor 2 spec |
+| Master Swarm Orchestration WebApp Deployment | Chief Antigravity | `arena/861081c9-mp` | **IN PROGRESS** (port 8092 preview) | Ready to integrate Auditor 2 UI specs |
+| User Interactive Blueprint Approval | User | Browser Studio | **ONGOING** | User clicks Approve / Revision |
+| Production HTML Authoring (Chapters 01A to 29) | Implementors (Cline / Kilo) | `arena/861081c9-mp` | **LOCKED** | Unlocks upon 100/100 audit & user sign-off |
+
+---
+
+## 2. Immediate Next Steps Queue
+
+1. **Step 1:** Auditor 2 analyzes the 4 core problems (Multi-AI UI layout, Git branch backend state, parallel part consolidation, and temp folder hygiene) and submits `AUDITOR2-SWARM-ORCHESTRATION-PLAN-01.md`.
+2. **Step 2:** Chief Antigravity updates the Master Orchestrator WebApp incorporating Auditor 2 structural feedback and 1-click prompt dispatch desks.
+3. **Step 3:** Dispatch task packet to Kilo to review blueprints for Part 1 (01A, 01B, 01C) and Part 2 (02, 03A, 03B, 03C, 05).
+4. **Step 4:** Auditor 2 audits Kilo's review against AC-1 to AC-7.
+5. **Step 5:** Present ratified blueprints in the webapp for user review and approval.
+
