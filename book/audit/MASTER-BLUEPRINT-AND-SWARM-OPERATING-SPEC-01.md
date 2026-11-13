@@ -140,3 +140,31 @@ PART 4: NON-NEGOTIABLE REPOSITORY INVARIANTS
 4. Canonical Attribution Only:
    - Sourced exclusively from official Constituent Assembly Debates, Gazette of India, Supreme Court law reports, and standard academic authorities (Dr. B.R. Ambedkar, Granville Austin, D.D. Basu, Dr. J.N. Pandey, M. Laxmikanth).
    - Prohibit citing or referencing third-party coaching handles or informal internet sources.
+
+
+
+================================================================================
+PART 5: DEFINITIVE USER DIRECTIVES AND OPERATIONAL MANDATES
+================================================================================
+
+Ratified on 13 November 2026:
+1. Blueprint Format:
+   - Formatted in both Markdown (.md) dossiers in `polity/blueprints/` and interactive HTML dashboards as applicable.
+2. Granularity and Efficiency:
+   - Every atomic sub-topic has its own dedicated blueprint.
+   - One AI authors the blueprint, peer agents refine it, auditor validates it against facts and acceptance criteria, and implementation proceeds immediately without bureaucratic stalling.
+3. Unconstrained Explanatory Freedom:
+   - No forced or rigid templates. The authoring AI decides the best pedagogical vehicle dynamically for each specific topic (historical narratives, actual incident breakdowns, relatable everyday analogies, visual timelines, dilemma chambers).
+4. Swarm Roaming Allocation:
+   - Chief Antigravity, Kilo, Cline, and iCline possess cross-branch roaming authority to assist, review, code SVGs, and merge code across all branches.
+   - Specialist agents (Implementor 1 on `arena/fee670f7-mp`, Auditor 1 on `arena/edcf8c4f-mp`, Auditor 3 on `arena/74dbb66f-mp`, Researcher 1 on `arena/457a4487-mp`) remain anchored to their assigned branches.
+5. Visual Diversity:
+   - Total visual freedom: Deploy single high-impact scene plates, multiple visual scenes where warranted, technical inline SVGs, infographics, comic narrative panels, and tactical storyboards.
+6. Deep Current Affairs (2020 to 2024 and Beyond):
+   - 2020 to 2024 major incidents covered.
+   - 2024 onwards covered in exhaustive, granular detail.
+   - Current affairs must be treated as a substantive standalone topic with full statutory sections and ratio decidendi, not generic summaries.
+7. Mains Exam Priority:
+   - Heavy focus on detailed Mains answer models (for UPSC and State PSCs) covering the complete syllabus with reproducible diagrams ready for the exam hall.
+8. Natural Curriculum Progression:
+   - No dictating or asking which topic to pick. Work proceeds in natural syllabus order, beginning with the foundations of Constitutional History in Chapter 01.
