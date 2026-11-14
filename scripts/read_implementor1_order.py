@@ -3,3 +3,4 @@ with open('polity/work/ORDER-IMPLEMENTOR1-POLITY-ONLY-ONE-PASS-01.md', 'r', enco
 
 print("Length:", len(text))
 print("First 2000 chars:\n", text[:2000])
+

@@ -58,3 +58,4 @@ for name, script, flags in OPEN:
     run_gate(name, script, flags)
 
 print(f"\nVerdict: {fails} gate failure(s) in the Twelve Gates.")
+

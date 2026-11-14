@@ -5,3 +5,4 @@ import re
 sections = re.findall(r'##\s+[0-9]+\.\s+.*', text)
 for s in sections:
     print(s)
+
