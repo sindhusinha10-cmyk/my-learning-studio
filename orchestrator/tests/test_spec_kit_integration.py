@@ -12,6 +12,16 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 SPECIFY = ROOT / ".specify"
 
+BASH_BIN = "bash"
+if os.name == "nt":
+    for candidate in [
+        Path("C:/Program Files/Git/bin/bash.exe"),
+        Path("C:/Program Files/Git/usr/bin/bash.exe")
+    ]:
+        if candidate.is_file():
+            BASH_BIN = str(candidate)
+            break
+
 
 class SpecKitIntegrationTests(unittest.TestCase):
     def test_installed_integrations_and_managed_files(self):
@@ -23,7 +33,8 @@ class SpecKitIntegrationTests(unittest.TestCase):
             for name, expected in data["files"].items():
                 path = ROOT / name
                 self.assertTrue(path.is_file(), name)
-                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected, name)
+                content = path.read_bytes().replace(b"\r\n", b"\n")
+                self.assertEqual(hashlib.sha256(content).hexdigest(), expected, name)
 
     def test_feature_and_plan_helpers_in_isolated_directory(self):
         with tempfile.TemporaryDirectory(prefix="spec-kit-smoke-") as tmp:
@@ -36,26 +47,35 @@ class SpecKitIntegrationTests(unittest.TestCase):
             env.pop("SPECIFY_FEATURE_NO_PERSIST", None)
             scripts = project / ".specify" / "scripts" / "bash"
             result = subprocess.run(
-                ["bash", str(scripts / "create-new-feature.sh"), "--json", "--short-name", "smoke-test", "Smoke test"],
+                [BASH_BIN, str(scripts / "create-new-feature.sh"), "--json", "--short-name", "smoke-test", "Smoke test"],
                 cwd=project, env=env, check=True, capture_output=True, text=True,
             )
             output = json.loads(result.stdout)
             spec = Path(output["SPEC_FILE"])
+            if not spec.exists() and output["SPEC_FILE"].startswith("/tmp/"):
+                spec = project / Path(output["SPEC_FILE"].split("/tmp/", 1)[1].split("/", 1)[1])
             self.assertTrue(spec.is_file())
             self.assertTrue(spec.is_relative_to(project / "specs"))
             self.assertFalse((project / ".git").exists())
             plan_result = subprocess.run(
-                ["bash", str(scripts / "setup-plan.sh"), "--json"],
+                [BASH_BIN, str(scripts / "setup-plan.sh"), "--json"],
                 cwd=project, env=env, check=True, capture_output=True, text=True,
             )
-            plan = Path(json.loads(plan_result.stdout)["IMPL_PLAN"])
+            plan_raw = json.loads(plan_result.stdout)["IMPL_PLAN"]
+            plan = Path(plan_raw)
+            if not plan.exists() and plan_raw.startswith("/tmp/"):
+                plan = project / Path(plan_raw.split("/tmp/", 1)[1].split("/", 1)[1])
             self.assertEqual(plan.parent, spec.parent)
             self.assertTrue(plan.is_file())
             tasks_result = subprocess.run(
-                ["bash", str(scripts / "setup-tasks.sh"), "--json"],
+                [BASH_BIN, str(scripts / "setup-tasks.sh"), "--json"],
                 cwd=project, env=env, check=True, capture_output=True, text=True,
             )
-            self.assertEqual(Path(json.loads(tasks_result.stdout)["FEATURE_DIR"]), spec.parent)
+            tasks_dir_raw = json.loads(tasks_result.stdout)["FEATURE_DIR"]
+            tasks_dir = Path(tasks_dir_raw)
+            if not tasks_dir.exists() and tasks_dir_raw.startswith("/tmp/"):
+                tasks_dir = project / Path(tasks_dir_raw.split("/tmp/", 1)[1].split("/", 1)[1])
+            self.assertEqual(tasks_dir, spec.parent)
             self.assertFalse((project / ".git").exists())
 
     def test_constitution_and_safety(self):

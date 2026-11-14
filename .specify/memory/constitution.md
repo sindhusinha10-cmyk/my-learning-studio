@@ -22,7 +22,7 @@ Every chapter across the curriculum must execute the automated 7-step multi-agen
 
 ## III. Strict Non-Negotiable Invariants
 
-1. **Zero-Dash Punctuation Rule:** Absolutely zero em-dashes and zero en-dashes across all prose, markdown, HTML, and SVG assets. Every file must exit 0 under `python tools/nodash.py`.
+1. **Zero-Dash Punctuation Rule:** Absolutely no em-dash or en-dash across all prose, markdown, HTML, and SVG assets. Every file must exit 0 under `python tools/nodash.py`.
 2. **Calm Matte Editorial Palette:** Use soft slate (`#f8fafc`, `#eff6ff`), soft sage (`#f0fdf4`), warm amber (`#fffbeb`), and soft rose (`#fff1f2`) with deep readable slate typography (`#0f172a`, `#1e293b`). Strictly forbid solid pitch-black cards, electric bright neon yellows, and aggressive saturated reds.
 3. **Pedagogical 4-Pillar Scaffolding:** Every stage must be subdivided into Trigger (the crisis), Mechanism (the institutional rule), Outcome (the constitutional resolution), and Exam Trap (nuances and state PSC pitfalls).
 4. **Best Visual Recommendation & Triple Representation:** Every atom must present 3 distinct visual options (Option A: Matrix/Table, Option B: Matte Process SVG, Option C: Radial/Flow), with a designated recommended option, an accessible text twin (80-100 words), and a 45-second ballpoint exam sketch.
