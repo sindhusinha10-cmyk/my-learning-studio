@@ -1,0 +1,197 @@
+id,category,fact,canonical_source,regex,status
+CH02-001,C1,Swaraj Bill 1895: first Indian authored constitutional draft linked to Tilak era demand,"Austin, Cornerstone of a Nation, ch. 1; Laxmikanth, Indian Polity, Making of the Constitution","Swaraj Bill.{0,50}1895|1895.{0,50}Swaraj Bill",Absent
+CH02-002,C1,Gandhi 1922 Young India: constitution to be framed by Indians alone,"Austin, Cornerstone, ch. 1; CAD background in Laxmikanth","Gandhi.{0,80}1922|Young India.{0,80}(constitution|swaraj)",Absent
+CH02-003,C1,Commonwealth of India Bill 1925 as an early Indian draft constitution,"Austin, Cornerstone, ch. 1","Commonwealth of India Bill|1925.{0,60}Besant",Absent
+CH02-004,C1,Nehru Report 1928 under Motilal Nehru as first comprehensive Indian constitutional framework,"Austin, Cornerstone, ch. 1; Basu, Introduction to the Constitution of India, historical background","Nehru Report.{0,60}1928|Motilal.{0,80}(Report|1928)",Absent
+CH02-005,C1,Nehru Report content taught: dominion status demand with fundamental rights chapter,"Austin, Cornerstone, ch. 1","Nehru Report.{0,140}(dominion|fundamental rights)",Absent
+CH02-006,C1,M. N. Roy first formally proposed a Constituent Assembly in 1934,"Laxmikanth, Making of the Constitution (demand for Constituent Assembly)","M\.?\s*N\.?\s*Roy.{0,90}1934",Thin
+CH02-007,C1,Indian National Congress officially adopted the Constituent Assembly demand in 1935,"Laxmikanth, Making of the Constitution","Congress.{0,90}1935.{0,40}(demand|adopted)|adopted the demand.{0,50}1935",Thin
+CH02-008,C1,Congress resolutions of Patna 1934 and Faizpur 1936 pressed the demand organisationally,"Austin, Cornerstone, ch. 1; Laxmikanth","(Patna|Faizpur).{0,80}(1934|1936|[Cc]onstituent)",Absent
+CH02-009,C1,Nehru 1938 formulation: constitution framed without outside interference by assembly elected on adult franchise,Laxmikanth quoting Nehru 1938 declaration,"1938.{0,140}adult franchise|without outside interference",Thin
+CH02-010,C1,August Offer 1940: first British acceptance in principle of Indian constitution making,"Laxmikanth; Basu, historical background","August Offer.{0,60}1940",Absent
+CH02-011,C1,Cripps Mission 1942 offered an elected constitution making body after the war,Laxmikanth (Cripps proposals 1942),"Cripps.{0,140}(constitution|1942)",Thin
+CH02-012,C1,Why Cripps failed taught as mechanism: provinces could refuse to accede to the union,"Austin, Cornerstone, ch. 1","Cripps.{0,200}(refuse to join|opt out|not accede|failed)",Thin
+CH02-013,C1,Wavell Plan and Simla Conference 1945 in the road to the Cabinet Mission,"Basu, historical background; Laxmikanth",Wavell|Simla Conference,Absent
+CH02-014,C1,Sapru Committee 1945 constitutional proposals in the demand lineage,"Austin, Cornerstone, ch. 1",Sapru,Absent
+CH02-015,C1,"Cabinet Mission 1946 context taught: Labour government, war over, transfer unavoidable",CAD Vol. I background; Austin ch. 2,"Cabinet Mission.{0,140}(Labour|1946)",Worked
+CH02-016,C1,"Cabinet Mission members named: Pethick-Lawrence, Stafford Cripps, A. V. Alexander",Laxmikanth (Cabinet Mission 1946 composition),Pethick|A\.?\s*V\.?\s*Alexander,Absent
+CH02-017,C1,Cabinet Mission Plan published 16 May 1946 created the Assembly and fixed its arithmetic,CAD Vol. I; Laxmikanth,16 May 1946,Worked
+CH02-018,C1,Mission rejected sovereign Pakistan and proposed grouping of provinces in Sections,Cabinet Mission Plan 16 May 1946 statement; Austin ch. 2,"grouping.{0,100}([Ss]ection|province)|Sections?\s*A.{0,20}B.{0,20}C",Absent
+CH02-019,C1,Interim Government formed September 1946 with Nehru as head of the executive council,Laxmikanth; Austin ch. 2,"[Ii]nterim [Gg]overnment.{0,90}(September 1946|Nehru)",Worked
+CH02-020,C1,Muslim League joined the Interim Government in October 1946 while boycotting the Assembly,Austin ch. 2; Laxmikanth,"Liaquat|October 1946.{0,80}League|League.{0,80}October 1946",Absent
+CH02-021,C2,Total strength designed at 389 seats,Cabinet Mission Plan; Laxmikanth Table on composition,389\s*(seats|members),Worked
+CH02-022,C2,296 seats allotted to British India,Cabinet Mission Plan para on composition; Laxmikanth,"296.{0,70}British India",Worked
+CH02-023,C2,292 seats from the eleven Governors Provinces,Cabinet Mission Plan; Laxmikanth,"292.{0,90}(Governors|eleven|[Pp]rovinces)",Worked
+CH02-024,C2,"Four Chief Commissioners Provinces named: Delhi, Ajmer-Merwara, Coorg, British Baluchistan",Cabinet Mission Plan; Laxmikanth,"Chief Commissioners.{0,140}(Delhi|Ajmer|Coorg|Baluchistan)",Worked
+CH02-025,C2,"93 seats for princely states, to be filled by nomination not election",Cabinet Mission Plan; CAD Vol. I,"93.{0,90}(princely|nominated)",Worked
+CH02-026,C2,Allotment ratio of roughly one seat per million of population,Cabinet Mission Plan; Laxmikanth,one seat (for|per) (every )?million|one seat per million,Worked
+CH02-027,C2,"British Indian seats divided by community: General, Muslim and Sikh electors voting separately",Cabinet Mission Plan; Austin ch. 2,"by community|community-wise|Muslim seat.{0,80}general",Worked
+CH02-028,C2,"Exact communal split taught numerically: General 210, Muslim 78, Sikh 4 within the 292",Cabinet Mission Plan schedule; Laxmikanth,"210.{0,60}78|78.{0,70}(Sikh|General)|General.{0,50}210",Absent
+CH02-029,C2,Election method named in full: proportional representation by single transferable vote,Laxmikanth (method of election); CAD Vol. I,"proportional representation.{0,80}single transferable|single transferable vote",Worked
+CH02-030,C2,"Members chosen indirectly by provincial legislative assemblies, not by voters directly",CAD Vol. I; Austin ch. 2,"provincial (assemblies|legislators|assembly).{0,90}(chose|chosen|elect)",Worked
+CH02-031,C2,"Provincial franchise itself restricted under the 1935 Act by property, tax and education tests",Government of India Act 1935 franchise provisions; Austin ch. 2,"franchise.{0,140}(property|1935)",Worked
+CH02-032,C2,"Electorate size quantified: about 30 million in 1937 rising to about 41 million by 1946, near one adult in six",Austin ch. 2 franchise discussion,30 million|41 million|one adult in six|one sixth of (the )?adult,Worked
+CH02-033,C2,Constituent Assembly elections held in July to August 1946,Laxmikanth; CAD Vol. I,July and August 1946|through July and August,Worked
+CH02-034,C2,Result taught: Congress won 208 of the British Indian seats,Laxmikanth election results table; Austin ch. 2,"Congress.{0,40}208|208.{0,40}Congress",Worked
+CH02-035,C2,"Result taught: Muslim League won 73 seats, almost all reserved Muslim seats",Laxmikanth; Austin ch. 2,"League.{0,40}73|73.{0,50}(League|Muslim seats)",Worked
+CH02-036,C2,Result taught: others and independents held only 15 seats,Laxmikanth election results,"(others|independents).{0,40}15|15.{0,40}(others|independents)",Worked
+CH02-037,C2,Congress share expressed as about seventy percent or 208 of 296 for the one party charge,CAD based computation in Austin ch. 2,seventy per cent|208 of 296,Worked
+CH02-038,C2,Princely seats largely empty at the first sitting because rulers delayed nomination,CAD Vol. I proceedings; Austin ch. 2,seats were still empty|never filled|still empty when,Worked
+CH02-039,C2,Nomination by rulers specified as the method for princely representation,Cabinet Mission Plan; Laxmikanth,nominated by (the )?rulers,Worked
+CH02-040,C2,Assembly designed as a population map of a country of about 340 million,Cabinet Mission arithmetic explained in Austin ch. 2,population map|340 million,Worked
+CH02-041,C3,Mountbatten Plan of 3 June 1947 announced partition and transfer date,Indian Independence Act background in Basu; Laxmikanth,"3 June 1947|Mountbatten Plan.{0,60}1947",Worked
+CH02-042,C3,Indian Independence Act received form in July 1947 (18 July) ending British authority,Indian Independence Act 1947; Basu,"Indian Independence Act.{0,70}(18 July|1947)",Thin
+CH02-043,C3,15 August 1947: power transferred to two dominions and the Assembly became sovereign,Indian Independence Act 1947 s. on Constituent Assemblies,"15 August 1947.{0,90}(dominion|sovereign)|two dominions",Thin
+CH02-044,C3,Membership drop taught as one movement: 389 designed to 299 after Partition,Laxmikanth (changes by the Independence Act),"389.{0,90}299|299 members",Worked
+CH02-045,C3,Post Partition composition: 229 from provinces and 70 from princely states,Laxmikanth,"229.{0,80}70|229 from the provinces",Worked
+CH02-046,C3,Sovereignty consequence: after August 1947 no British Parliament enactment was needed for the text,Indian Independence Act 1947; Austin ch. 3,became sovereign|subject to nobody,Worked
+CH02-047,C3,Dual function named: same body worked as Dominion Legislature alongside constitution making,Laxmikanth (other functions); Basu,Dominion Legislature|two bodies in one,Worked
+CH02-048,C3,G. V. Mavalankar presided over the Assembly in its legislative capacity,Laxmikanth (dual role of the Assembly),Mavalankar,Absent
+CH02-049,C3,"Dual chairs paired in one teaching point: Prasad for constituent sittings, Mavalankar for legislative sittings",Laxmikanth; CAD legislative proceedings,"Mavalankar.{0,140}Prasad|Prasad.{0,140}Mavalankar",Absent
+CH02-050,C3,Assembly continued as Provisional Parliament until the first elected Parliament in 1952,Article 379 background in Basu; Laxmikanth,"Provisional Parliament.{0,100}1952|1952.{0,80}Provisional Parliament",Thin
+CH02-051,C3,"Boundary commission award came after independence (reported 17 August), not decided in the 3 June room",Mountbatten Plan follow up; Austin ch. 2,"Radcliffe|reported on 17 August|boundary.{0,80}17 August",Thin
+CH02-052,C3,Bengal and Punjab assemblies voted in parts; NWFP and Sylhet decided by referendum,Mountbatten Plan text summary in Basu,"(Sylhet|North West Frontier).{0,90}referendum",Thin
+CH02-053,C3,Paramountcy lapsed and states were free to accede or stand aside,Indian Independence Act 1947; Austin,"[Pp]aramountcy would lapse|paramountcy.{0,60}lapse",Thin
+CH02-054,C3,"League absence correctly characterised as boycott and refusal, not exclusion by the Assembly",CAD Vol. I; Austin ch. 2,not excluded|declined to sit|stayed away|boycott,Worked
+CH02-055,C3,Members from territories that became Pakistan ceased to sit in the Indian Assembly,Indian Independence Act effect in Laxmikanth,belonged to a state that had left|seats of the provinces that went to Pakistan|ceased,Worked
+CH02-056,C3,"Seventy princely representatives entered through accession, replacing the 93 of the plan",Laxmikanth composition after Partition,"70 from the acceding|acceding states.{0,50}70",Worked
+CH02-057,C3,Assembly as legislature ratified Commonwealth membership as a republic in May 1949,Laxmikanth (other functions performed),"Commonwealth.{0,100}May 1949|May 1949.{0,100}Commonwealth",Thin
+CH02-058,C3,Hindu Code Bill failure used to show limits of the Assembly in its legislative capacity,Austin; Ambedkar resignation 1951 record,Hindu Code Bill,Thin
+CH02-059,C4,Objectives Resolution moved by Nehru on 13 December 1946,"CAD Vol. I, 13 December 1946","13 December 1946.{0,90}(Nehru|moved|Objectives)|(Nehru|moved).{0,90}13 December 1946",Worked
+CH02-060,C4,Objectives Resolution adopted on 22 January 1947,"CAD Vol. II, 22 January 1947","adopted on 22 January 1947|22 January 1947.{0,50}adopted",Worked
+CH02-061,C4,First resolve quoted: India proclaimed an independent sovereign republic,"Objectives Resolution text, CAD Vol. I",independent sovereign republic,Thin
+CH02-062,C4,All power and authority derived from the people stated as the sovereignty clause,Objectives Resolution clause on source of power,derived from the people|power from the people,Worked
+CH02-063,C4,"Justice promised as social, economic and political together",Objectives Resolution guarantees clause,"social, economic and political",Worked
+CH02-064,C4,"Equality of status, opportunity and before the law in the Resolution list",Objectives Resolution text,Equality of status,Worked
+CH02-065,C4,"Freedoms list taught in full including vocation, association and action","Objectives Resolution text, CAD Vol. I","vocation, association",Worked
+CH02-066,C4,"Safeguards promised to minorities, backward classes and tribal areas",Objectives Resolution safeguards clause,"Safeguards for minorities|safeguards.{0,80}minorities",Worked
+CH02-067,C4,Closing clauses taught: judicial independence and territorial integrity assured,Objectives Resolution closing clauses,independence of the judiciary|integrity of the territory,Worked
+CH02-068,C4,Debate duration taught: discussed for days across December and January before adoption,CAD Vols. I and II record,debated for six days|six weeks of debate,Worked
+CH02-069,C4,Resolution named as ancestor of the Preamble in modified and shortened form,Basu on the Preamble source; CAD Vol. X Preamble debate,"ancestor of the Preamble|reappears in the Preamble|modified.{0,60}Preamble",Worked
+CH02-070,C4,"Preamble dropped vocation, association and action because enforceable freedoms went to Part III","CAD Vol. X, 17 October 1949; Pandey on Part III scheme","drops vocation|left out of the Preamble.{0,100}Part III",Worked
+CH02-071,C4,Federal clause of the Resolution taught: autonomous units with residuary powers before Partition changed the design,Objectives Resolution union clause; Austin chs. 3 to 5,"autonomous (units|territories)|residuary powers.{0,80}(unit|units|provinces)",Absent
+CH02-072,C4,Resolution pledged India to world peace and welfare of mankind in its final clause,"Objectives Resolution final clause, CAD Vol. I",world peace,Absent
+CH02-073,C4,Preamble separately carried on 17 October 1949 on the question that it stand part of the Constitution,"CAD Vol. X, 17 October 1949","Preamble stand part|17 October 1949.{0,90}Preamble",Thin
+CH02-074,C4,Kamath amendment to prefix In the name of God defeated with division figures on the Preamble,"CAD Vol. X, 17 October 1949 (41 ayes to 68 noes)","In the name of God.{0,140}(41|negatived)",Worked
+CH02-075,C5,Eight major committees carried the substantive work before plenary voting,Laxmikanth major committees table,[Ee]ight (major )?committees,Worked
+CH02-076,C5,Union Powers Committee chaired by Nehru,Laxmikanth committees table; CAD committee reports,"Union Powers.{0,80}Nehru|Nehru.{0,80}Union Powers",Worked
+CH02-077,C5,Union Constitution Committee chaired by Nehru,Laxmikanth committees table,"Union Constitution.{0,80}Nehru",Worked
+CH02-078,C5,States Committee for negotiating with princely states chaired by Nehru,Laxmikanth committees table,"(States|negotiat).{0,80}Nehru.{0,40}(princes|states)|States Committee",Thin
+CH02-079,C5,Provincial Constitution Committee chaired by Patel,Laxmikanth committees table,"Provincial Constitution.{0,90}Patel",Thin
+CH02-080,C5,"Advisory Committee on Fundamental Rights, Minorities and Tribal Areas chaired by Patel",Laxmikanth; CAD Advisory Committee reports,"Advisory.{0,120}Patel|Fundamental Rights and Minorities.{0,80}Patel",Worked
+CH02-081,C5,Steering Committee chaired by Rajendra Prasad controlled order of business,Laxmikanth committees table,"Steering.{0,90}Prasad",Thin
+CH02-082,C5,Rules of Procedure Committee chaired by Rajendra Prasad,Laxmikanth committees table,"Rules of Procedure.{0,90}Prasad",Thin
+CH02-083,C5,Drafting Committee chaired by Ambedkar,CAD Vol. V appointment; Laxmikanth,"Drafting.{0,70}Ambedkar",Worked
+CH02-084,C5,Concentration taught explicitly: eight committees under only four chairmen,Austin on committee leadership; CAD record,four chairmen|four Chairmen,Worked
+CH02-085,C5,"Minor committees named individually (Finance and Staff, Credentials, House, Flag ad hoc)",Laxmikanth minor committees table,Finance and Staff|Credentials Committee|House Committee|Flag (ad hoc|Ad-hoc|Ad hoc),Absent
+CH02-086,C5,Circulating count of twenty two committees handled with source caution,Laxmikanth total committees note,twenty two|22 committees,Thin
+CH02-087,C5,Drafting Committee appointed on 29 August 1947,CAD 29 August 1947 resolution; Laxmikanth,"appointed on 29 August 1947|29 August 1947.{0,60}Drafting",Worked
+CH02-088,C5,Drafting Committee strength fixed at seven members including the chairman,CAD appointment resolution; Laxmikanth,"seven members.{0,70}(Drafting|Ambedkar)|Drafting Committee of seven",Worked
+CH02-089,C5,Original member N. Gopalaswami Ayyangar named in the seven,Laxmikanth Drafting Committee list,Gopalaswami|Gopalaswamy,Worked
+CH02-090,C5,Original member Alladi Krishnaswamy Ayyar named in the seven,Laxmikanth Drafting Committee list,Alladi,Worked
+CH02-091,C5,Original member K. M. Munshi named in the seven,Laxmikanth Drafting Committee list,"K\.?\s*M\.?\s*Munshi|Munshi.{0,70}Drafting",Worked
+CH02-092,C5,Original member Syed Mohammad Saadulla named in the seven,Laxmikanth Drafting Committee list,Saadulla|Saadullah,Thin
+CH02-093,C5,"Replacement one taught with reason: B. L. Mitter resigned on health grounds, replaced by N. Madhava Rau",Laxmikanth Drafting Committee notes,"Mitter.{0,120}(resigned|health|replaced)",Worked
+CH02-094,C5,"Replacement two taught with reason: D. P. Khaitan died in 1948, replaced by T. T. Krishnamachari",Laxmikanth Drafting Committee notes,"Khaitan.{0,120}(died|replaced)",Worked
+CH02-095,C5,Drafting Committee sat for 141 days in preparing the draft,Laxmikanth; CAD Vol. XI Ambedkar account,141 (days|sittings),Thin
+CH02-096,C5,"Drafting Committee role bounded: it settled wording, policy decisions belonged to committees and the House",Austin on drafting process; CAD Vol. VII Ambedkar introductory speech,no power to decide a question of policy,Thin
+CH02-097,C6,Fundamental Rights Sub-Committee chaired by J. B. Kripalani under the Advisory Committee,Laxmikanth sub committees under Advisory Committee,"Kripalani.{0,90}(Fundamental Rights|subcommittee|sub-committee|Sub-Committee)",Thin
+CH02-098,C6,Minorities Sub-Committee chaired by H. C. Mookherjee,Laxmikanth sub committees list,"Mookherjee.{0,90}Minorities|Minorities (subcommittee|Sub-Committee).{0,70}Mookherjee",Thin
+CH02-099,C6,North-East Frontier (Assam) Tribal and Excluded Areas Sub-Committee chaired by Gopinath Bardoloi,Laxmikanth sub committees list,Bardoloi,Absent
+CH02-100,C6,Excluded and Partially Excluded Areas (other than Assam) Sub-Committee chaired by A. V. Thakkar,Laxmikanth sub committees list,Thakkar,Absent
+CH02-101,C6,Sir B. N. Rau appointed Constitutional Adviser to the Assembly,CAD Vol. I; Laxmikanth functionaries,"Rau.{0,70}(Constitutional Adviser|constitutional adviser)",Worked
+CH02-102,C6,Rau produced the first working draft in October 1947 for the Drafting Committee,Austin drafting narrative; Laxmikanth,"Rau.{0,120}(October 1947|first (working )?draft)",Worked
+CH02-103,C6,Rau comparative tour and Justice Frankfurter advice against due process taught as source of Article 21 wording,Austin ch. on fundamental rights; Pandey on Article 21 history,"Frankfurter|Rau.{0,120}(toured|visited|United States|America)",Absent
+CH02-104,C6,S. N. Mukherjee served as Chief Draftsman of the Constitution,Laxmikanth functionaries list,"Mukherjee.{0,70}[Dd]raftsman|Chief Draftsman",Absent
+CH02-105,C6,H. V. R. Iengar served as Secretary to the Constituent Assembly,Laxmikanth functionaries list,"Iengar|Iyengar.{0,50}Secretary",Absent
+CH02-106,C6,Elephant adopted as the seal or symbol of the Constituent Assembly,Laxmikanth miscellaneous facts on the Assembly,"elephant.{0,70}seal|seal.{0,70}elephant",Absent
+CH02-107,C6,Vice Presidents named: H. C. Mookherjee and V. T. Krishnamachari elected with the President,"CAD Vol. I, 11 December 1946; Laxmikanth","Krishnamachari.{0,70}Vice|Vice Presidents.{0,90}Krishnamachari",Worked
+CH02-108,C6,Frank Anthony nominated as temporary deputy chairman by the interim chairman at the first sitting,"CAD Vol. I, 9 December 1946 proceedings","Frank Anthony.{0,100}(deputy|nominated|Vice)",Absent
+CH02-109,C6,Sachchidananda Sinha as oldest member took the chair temporarily following the French practice,Laxmikanth; CAD Vol. I,"Sinha.{0,140}(French practice|oldest member|temporary)",Worked
+CH02-110,C6,"Assembly secretariat and drafting support apparatus described as an institution, not only named chairmen",Austin drafting narrative,"Drafting Secretariat|Assembly.{0,50}[Ss]ecretariat",Absent
+CH02-111,C7,Draft Constitution first published in February 1948,CAD draft publication; Laxmikanth readings table,"(draft|Draft).{0,70}February 1948|published in February 1948",Worked
+CH02-112,C7,Published draft circulated for public comment and comments were placed before the House,CAD Vol. VII introduction; Austin,comments were invited|public comment|country comments|for comment,Worked
+CH02-113,C7,First reading opened 4 November 1948 as general discussion without clause amendment,"CAD Vol. VII, 4 to 9 November 1948","first reading.{0,90}(4 November 1948|general)|opened on 4 November 1948",Worked
+CH02-114,C7,Second reading ran 15 November 1948 to 17 October 1949 clause by clause,CAD Vols. VII to X; Laxmikanth,"second reading.{0,140}15 November 1948|15 November 1948 to 17 October 1949",Worked
+CH02-115,C7,Third reading ran 14 to 26 November 1949 and closed with adoption,CAD Vol. XI; Laxmikanth,"third reading.{0,90}14 November 1949|14 to 26 November 1949",Worked
+CH02-116,C7,Constitution adopted and enacted on 26 November 1949,"CAD Vol. XI, 26 November 1949; Preamble enactment clause","adopted (on )?26 November 1949|adoption.{0,40}26 November 1949",Worked
+CH02-117,C7,Eleven sessions consumed 165 sitting days by Ambedkar floor account,"CAD Vol. XI, 25 November 1949 Ambedkar speech","eleven sessions.{0,80}165|11 sessions.{0,80}165",Worked
+CH02-118,C7,"Of the sitting days, 114 were spent considering the Draft Constitution",CAD Vol. XI Ambedkar account,"114.{0,70}(Draft|draft)",Worked
+CH02-119,C7,Textbook variant of 166 days and 18 days explained against the floor count of 165 and 17,CAD Vol. XI compared with Laxmikanth figure,"(166|eighteen days).{0,90}(textbook|variant|circulate)",Worked
+CH02-120,C7,"Amendment load quantified: about 7,635 amendments tabled and 2,473 moved and discussed",CAD Vol. XI Ambedkar account; Laxmikanth,"7,?635|7,?653|2,?473",Absent
+CH02-121,C7,Total expenditure on constitution making about 64 lakh rupees,Laxmikanth miscellaneous facts,64 lakh|63\.96,Absent
+CH02-122,C7,K. T. Shah amendment for Secular Federal Socialist Union defeated on 15 November 1948,"CAD Vol. VII, 15 November 1948","Shah.{0,120}(Secular, Federal, Socialist|15 November 1948)",Worked
+CH02-123,C7,"Ambedkar doctrine quoted: constitution is a mechanism to regulate organs of state, not to install a policy","CAD Vol. VII, 15 November 1948 Ambedkar reply",mechanism for regulating|destroy democracy,Worked
+CH02-124,C7,Due process substitution moved by Kazi Syed Karimuddin and defeated in December 1948,"CAD Vol. VII, 6 and 13 December 1948","Karimuddin.{0,110}due process|due process.{0,90}Karimuddin",Worked
+CH02-125,C7,Procedure established by law retained and its narrowing effect on Article 21 stated,CAD Vol. VII; Pandey on Article 21,"procedure established by law.{0,120}(Article 21|narrower|stayed|kept)",Thin
+CH02-126,C7,Preventive detention safeguards fought in September 1949; bar on ill treatment of detenues negatived,"CAD Vol. IX, 15 and 16 September 1949","ill treatment.{0,90}(negatived|deten)",Worked
+CH02-127,C7,Language compromise named as the Munshi-Ayyangar formula,"CAD Vol. IX, 14 September 1949; Laxmikanth official language note","Munshi.{0,40}Ayyangar",Worked
+CH02-128,C7,"Hindi made official language of the Union, expressly not the national language",Article 343 Constitution of India; CAD Vol. IX,official language and not the national|not (its |the )?national language,Worked
+CH02-129,C7,Devanagari script adopted with international form of Indian numerals,Article 343(1) Constitution of India,"Devanagari.{0,90}(numerals|international form)",Worked
+CH02-130,C7,English to continue for official purposes for fifteen years from commencement,Article 343(2) Constitution of India,"English.{0,80}fifteen years|fifteen years.{0,80}English",Worked
+CH02-131,C7,Language settlement anchored to Article 343 by number for prelims recall,Constitution of India Part XVII Article 343,Article 343,Absent
+CH02-132,C7,"Language divisions quantified on 14 September 1949 (Hindustani 14 ayes, Urdu 12 ayes)","CAD Vol. IX, 14 September 1949 divisions","14 ayes.{0,90}12 ayes|14 September 1949.{0,90}14 ayes",Thin
+CH02-133,C7,Universal adult franchise enacted in Article 326 for Lok Sabha and state assemblies,Constitution of India Article 326; CAD franchise debate,"Article 326.{0,90}(adult suffrage|adult franchise|House of the People)",Worked
+CH02-134,C7,Article 325 one general electoral roll abolished separate electorates in the new text,Constitution of India Article 325; Pandey elections chapter,"Article 325.{0,90}(one general|roll)",Worked
+CH02-135,C7,Franchise leap quantified: electorate rose to about 173 million for the first general election,Election Commission first general election statistics via Austin,173 million,Worked
+CH02-136,C7,Part III enforceable rights versus Part IV directive principles taught as a deliberate division,Pandey Parts III and IV scheme; CAD Advisory Committee history,"Part III.{0,120}Part IV|justiciable|non-justiciable|non justiciable",Absent
+CH02-137,C7,Uniform Civil Code debated and placed in the Directive Principles as Article 44,CAD Vol. VII draft Article 35 debate; Constitution Article 44,Uniform Civil Code|Article 44,Absent
+CH02-138,C7,Property compromise taught: Articles 19(1)(f) and 31 protected property until removal in 1978,CAD property debate; 44th Amendment 1978 in Basu,"19\(1\)\(f\).{0,120}property|property.{0,70}Article 31|Article 31.{0,90}(deprivation|property)",Worked
+CH02-139,C7,"Articles that commenced at once on 26 November 1949 listed under Article 394 (citizenship, elections, provisional parliament group)",Constitution of India Article 394; Laxmikanth commencement note,"Article 394.{0,120}(Articles 5|324|immediate|came into force at once)",Absent
+CH02-140,C7,Article 395 repealed the Indian Independence Act 1947 and the Government of India Act 1935,Constitution of India Article 395,"Article 395|repealed.{0,90}(Independence Act|Government of India Act 1935)",Absent
+CH02-141,C7,Borrowed features charge answered with a source mapping beyond the single 1935 Act machinery claim,Basu sources of the Constitution; Laxmikanth salient features sources table,"(Ireland|Irish).{0,80}(Directive|borrow)|borrowed.{0,120}(Britain|United States|1935)",Thin
+CH02-142,C7,Ambedkar closing warning of 25 November 1949 quoted on entering a life of contradictions,"CAD Vol. XI, 25 November 1949",life of contradictions,Thin
+CH02-143,C7,Ambedkar grammar of anarchy and hero worship (bhakti) warnings from the closing speech taught,"CAD Vol. XI, 25 November 1949 closing speech",grammar of anarchy|[Bb]hakti|hero worship|hero-worship,Absent
+CH02-144,C8,Central Provinces and Berar identified as the provinceside base of the present state delegation,CAD membership lists; MPPSC state history compilations,Central Provinces and Berar,Worked
+CH02-145,C8,Strength of the Central Provinces and Berar contingent quantified (seventeen seats under the plan),Cabinet Mission provincial allotment schedule,"(Central Provinces|C\.P\.).{0,90}\b17\b|\b17\b.{0,50}Central Provinces",Absent
+CH02-146,C8,Ravi Shankar Shukla taught with offices: Premier of Central Provinces and Berar and first Chief Minister in 1956,MPPSC state records; CAD membership,"Ravi Shankar Shukla.{0,120}(Premier|Chief Minister|1956)",Thin
+CH02-147,C8,Seth Govind Das of Jabalpur identified as the leading Hindi advocate from the region,CAD Vol. IX language debate; MPPSC compilations,"Seth Govind Das.{0,120}(Jabalpur|Hindi)",Worked
+CH02-148,C8,Govind Das one language one script intervention of 14 September 1949 quoted,"CAD Vol. IX, 14 September 1949",one language and one script,Thin
+CH02-149,C8,"Hari Singh Gour taught with a contribution (Sagar jurist and Assembly interventions), not as a bare name in a list",CAD membership and debates; MPPSC compilations,"Hari Singh Gour.{0,120}(Sagar|jurist|Federal Court|Privy Council|spoke|argued|interven)",Absent
+CH02-150,C8,Frank Anthony taught as Anglo-Indian voice linked to minority educational safeguards in Article 30,CAD minority rights debates; Article 30 history in Pandey,"Frank Anthony.{0,120}(Anglo-Indian|Article 30|nominated|minority)",Absent
+CH02-151,C8,H. V. Kamath from Central Provinces and Berar tracked as mover of the great defeated amendments,CAD Vols. IX and X amendment record,"Kamath.{0,120}(Central Provinces|lost|negatived|amendment)",Worked
+CH02-152,C8,Kazi Syed Karimuddin linked to the region and to the due process amendment,CAD Vol. VII December 1948,"Karimuddin.{0,100}(due process|moved)",Worked
+CH02-153,C8,Panjabrao Deshmukh and R. K. Sidhwa interventions on detention and language recorded,CAD Vols. IX debates,"(Deshmukh|Sidhwa).{0,100}(detention|language|spoke)",Thin
+CH02-154,C8,"Madhya Bharat union of 1948 formed from Gwalior, Indore and smaller central Indian states",States integration record; MPPSC state formation notes,"Madhya Bharat.{0,90}(1948|Gwalior)",Thin
+CH02-155,C8,Vindhya Pradesh formed in 1948 from Baghelkhand and Bundelkhand states,States integration record; MPPSC notes,"Vindhya Pradesh.{0,90}(Baghelkhand|Bundelkhand|1948)",Thin
+CH02-156,C8,"Bhopal became a Part C state in 1949 after accession and central takeover, distinct from the old province",Bhopal merger agreement 1949; MPPSC notes,"Bhopal.{0,110}(Part C|acceded in 1949|1949)",Thin
+CH02-157,C8,"State of 1 November 1956 assembled from Madhya Bharat, Vindhya Pradesh, Bhopal and Mahakoshal",States Reorganisation Act 1956; MPPSC notes,"1 November 1956.{0,120}(Madhya Bharat|merger|reorganis)",Thin
+CH02-158,C8,Present state numbers taught together: 230 assembly seats with SC 35 and ST 47 reservation,Delimitation and MP Legislative Assembly official data,"230 members.{0,90}(35|Scheduled)",Thin
+CH02-159,C8,Madhya Pradesh High Court at Jabalpur traced to the Nagpur High Court of 1936,MP High Court official history,"High Court.{0,90}(Jabalpur|Nagpur)",Thin
+CH02-160,C9,Prem Behari Narain Raizada calligraphed the English original in italic hand,Ministry of Law original Constitution records; Laxmikanth miscellaneous facts,"calligraph\w*.{0,60}Raizada|Raizada.{0,90}(calligraph|English original)",Thin
+CH02-161,C9,Vasant Krishan Vaidya calligraphed the Hindi original,Ministry of Law records on the Hindi original,"Vaidya.{0,90}(Hindi|calligraph)",Thin
+CH02-162,C9,Illumination and decoration supervised by Nandalal Bose of Santiniketan,Original Constitution artwork records,Nandalal Bose,Absent
+CH02-163,C9,Beohar Rammanohar Sinha of Jabalpur illuminated the Preamble page,Original Constitution artwork records; MPPSC art heritage notes,Beohar|Rammanohar Sinha|Ram Manohar Sinha,Absent
+CH02-164,C9,Physical specifications taught: parchment sheets about 16 by 22 inches and 251 pages,Parliament Library preservation records,"16.{0,25}22.{0,20}inch|251 pages|parchment",Absent
+CH02-165,C9,Originals preserved in helium filled cases in the Parliament Library,Parliament Library preservation records,helium,Absent
+CH02-166,C9,284 members signed the Constitution at the last sitting on 24 January 1950,"CAD Vol. XII, 24 January 1950; Ministry of Law factsheet","284.{0,90}(sign|24 January 1950)|sign.{0,70}284",Worked
+CH02-167,C9,"Two handwritten originals, English and Hindi, were both signed the same day",CAD Vol. XII; Article 394A history in Basu,"(two|both).{0,70}(originals|calligraphed).{0,90}(English|Hindi)|English original.{0,90}Hindi original",Worked
+CH02-168,C9,"Original text size stated: 395 articles, 22 parts and 8 schedules",Constitution of India as adopted 1949; Laxmikanth,"395.{0,90}(22|articles).{0,50}(8 schedules|parts)|395 articles",Worked
+CH02-169,C9,Assembly adopted the National Flag on 22 July 1947 as one of its other functions,"CAD Vol. IV, 22 July 1947 flag resolution; Laxmikanth other functions","(National Flag|flag).{0,70}22 July 1947|22 July 1947",Absent
+CH02-170,C9,Jana Gana Mana adopted as national anthem and Vande Mataram as national song on 24 January 1950,"CAD Vol. XII, 24 January 1950 presidential statement",Jana Gana Mana|Vande Mataram,Absent
+CH02-171,C9,Rajendra Prasad elected first President of India at the same last sitting of 24 January 1950,"CAD Vol. XII, 24 January 1950","first President.{0,90}(24 January 1950|elected)|elected Rajendra Prasad the first President",Thin
+CH02-172,C9,Commencement date chosen as the anniversary of the 1930 Lahore Purna Swaraj observance,Lahore session 1929 to 1930 observance; Laxmikanth commencement note,"Purna Swaraj.{0,120}(Lahore|1930|anniversary)|(Lahore|anniversary).{0,140}Purna Swaraj",Thin
+CH02-173,C10,A full model Mains answer is supplied with marks and word limit framing,MPPSC and UPSC mains pattern archives,"15 marks.{0,50}250 words|Mains answer",Worked
+CH02-174,C10,"Marking note distributes marks across charge, evidence, amendments and verdict",Examiner rubric practice in official model answers,Marking note|where the marks are,Worked
+CH02-175,C10,Prelims items are supplied each with the single deciding sentence,UPSC and MPPSC prelims archives,prelims items|sentence that decides,Worked
+CH02-176,C10,Examiner trap variants are isolated and resolved (165 or 166 and companion traps),CAD Vol. XI against textbook variants,errors which the examiner sets|165 or 166,Worked
+CH02-177,C10,"Memory structure repeats the chapter in three passes of dates, numbers and sentences",Course revision system requirement,memory hall|Pass (one|two|three),Worked
+CH02-178,C10,Each part closes with a one card summary for revision,Course revision system requirement,The card,Worked
+CH02-179,C10,Hindi terminology strip supplied for MPPSC Hindi medium answer writing,MPPSC bilingual paper practice,हिंदी में,Worked
+CH02-180,C10,CAD citations carry volume level locators so a candidate can verify the record,Constituent Assembly Debates official reports,"CAD (VII|IX|XI|X|V|I{1,3})\b",Worked
+CH02-181,C10,Both Austin sentences taught as a pair: Congress was India and first and foremost a social document,"Austin, Cornerstone of a Nation, introduction and ch. 2","Congress was India.{0,260}social document|social document.{0,260}Congress was India",Thin
+CH02-182,C10,Austin oligarchy assessment of Assembly leadership named for the one party critique,"Austin, Cornerstone on the Congress oligarchy",oligarchy,Absent
+CH02-183,C10,Source ledger declares what each source gave and what gaps remain open,Course evidence discipline requirement,source by source|what each source gave|gaps this chapter still declares,Worked
+CH02-184,C7,"Borrowed from Government of India Act 1935 taught with features: federal scheme, Governor, Public Service Commissions, emergency provisions",Basu sources of the Constitution; Laxmikanth sources table,"(Government of India Act 1935|1935 Act).{0,160}(borrow|federal scheme|Public Service Commission|emergency)",Absent
+CH02-185,C7,"Borrowed from the United Kingdom taught: parliamentary cabinet system, rule of law, single citizenship",Laxmikanth sources table; Basu,"(United Kingdom|British).{0,120}(parliamentary (government|system)|rule of law|single citizenship).{0,80}(borrow|taken|Article)|parliamentary.{0,80}Article 74",Absent
+CH02-186,C7,Borrowed from the United States taught: fundamental rights and judicial review with Indian Article homes,Laxmikanth sources table; Pandey on judicial review,"(United States|American).{0,120}(fundamental rights|judicial review).{0,80}(Article|Part III)",Absent
+CH02-187,C7,Borrowed from Japan taught: procedure established by law is the Japanese phrase in Article 21,Japanese Constitution Article 31; Pandey on Article 21,"Japan.{0,100}procedure established by law|procedure established by law.{0,100}Japan",Absent
+CH02-188,C7,Borrowed from Ireland taught: Directive Principles in Part IV and nomination to Rajya Sabha,Irish Constitution 1937; Laxmikanth sources table,"Ireland|Irish.{0,100}(Directive|nominat)|Directive Principles.{0,100}(Ireland|Irish|Article 37)",Absent
+CH02-189,C7,"Borrowed from Canada taught: strong Centre federation, residuary powers to the Centre under Article 248, advisory jurisdiction Article 143",Laxmikanth sources table; Basu,"Canada.{0,140}(residuary|strong Centre|advisory)|residuary.{0,80}Article 248",Absent
+CH02-190,C7,Borrowed from Australia taught: Concurrent List and joint sitting under Article 108,Laxmikanth sources table,"Australia.{0,140}(Concurrent|joint sitting)|joint sitting.{0,80}Article 108",Absent
+CH02-191,C7,Borrowed from Weimar Germany taught: suspension of fundamental rights during emergency with the 44th Amendment protection of Articles 20 and 21,Weimar Constitution emergency article; 44th Amendment 1978 in Basu,"Weimar.{0,140}(suspension|emergency)|(suspension|suspend).{0,100}(Article 359|Articles 20 and 21)",Absent
+CH02-192,C7,Borrowed from the USSR taught with date honesty: justice ideal 1950 against Fundamental Duties inserted in 1976,Preamble; 42nd Amendment 1976 and Swaran Singh Committee in Laxmikanth,"(USSR|Soviet).{0,120}(duties|justice)|Fundamental Duties.{0,100}(1976|42nd|Swaran Singh)",Absent
+CH02-193,C7,"Borrowed from France taught: Republic with liberty, equality and fraternity carried from Preamble into Articles 14 to 19",Laxmikanth sources table; Preamble text,"France|French.{0,100}(liberty|fraternity|Republic)|fraternity.{0,100}(Preamble|dignity)",Absent
+CH02-194,C7,Borrowed from South Africa taught: amendment procedure in Article 368 later limited by basic structure in 1973,Laxmikanth sources table; Kesavananda Bharati 1973,"South Africa.{0,140}(amendment|Rajya Sabha)|Article 368.{0,100}(basic structure|Kesavananda|South Africa)",Absent
+CH02-195,C7,Rau tour and Frankfurter warning taught as the documented reason due process was refused (full chain to Article 21),Austin on fundamental rights drafting; CAD Vol. VII December 1948,"Frankfurter.{0,160}(due process|Rau)|Rau.{0,120}Frankfurter",Absent
+CH02-196,C7,"Borrowed features verdict taught as a form taxonomy: features adopted, adapted, transformed or refused, not copied whole",CAD Vol. VII Ambedkar on borrowing; Austin,"(borrowed|copied).{0,140}(refused|adapted|modified|transformed|machinery)",Worked

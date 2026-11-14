@@ -58,7 +58,7 @@ You must output a structured research dossier titled `02-supplementary-research.
    - Tabulate all major actors, their official posts, and their institutional actions.
 
 ### OPERATING CONSTRAINTS:
-- ZERO EM-DASHES AND ZERO EN-DASHES: Never use the em-dash ( - ) or en-dash ( - ) character. Use hyphens (-), colons (:), or parentheses.
+- ZERO EM-DASHES AND ZERO EN-DASHES: Never use the em-dash (—) or en-dash (–) character. Use hyphens (-), colons (:), or parentheses.
 - ZERO THIRD-PARTY REFERENCES: Cite only primary statutes, CAD official reports, standard academic authorities, or official PSC papers.
 - Do not abbreviate names or skip details; provide deep, granular legal and historical facts.
 ```
@@ -150,7 +150,7 @@ You must issue a formal audit report titled `04-audit-and-scorecard.md` containi
    List every single defect found:
    - Level 1 Defects (Factual errors, wrong dates, incorrect seat counts, wrong article links).
    - Level 2 Defects (Missing exam traps, ungrounded generalities, weak causal links).
-   - Invariant Violations (Any occurrence of em-dashes  - , en-dashes  - , or unauthorized coaching names).
+   - Invariant Violations (Any occurrence of em-dashes —, en-dashes –, or unauthorized coaching names).
 
 3. LINE-BY-LINE PATCH DIRECTIVES:
    Provide exact replacement chunks: specify Target Content and Replacement Content so Antigravity 

@@ -108,7 +108,7 @@ Every event in this chapter follows a strict **4-part causal architecture**:
 
 ### SCENE 05: The Judicial Murder of Raja Nandakumar (5 August 1775)
 - **Catalyst (Why)**: Raja Nandakumar (former Diwan of Bengal) submitted evidence to the Governor-General's Council accusing Warren Hastings of taking bribes worth 3.5 lakh rupees from Munni Begum. Hastings' Council majority (Francis, Clavering, Monson) voted to investigate Hastings.
-- **The Scene**: The newly established Supreme Court at Calcutta. Chief Justice Elijah Impey (Hastings' close friend from Westminster School) sentenced Nandakumar to death by hanging under an obscure 1728 English statute for forgery - a crime not punishable by death under Indian law.
+- **The Scene**: The newly established Supreme Court at Calcutta. Chief Justice Elijah Impey (Hastings' close friend from Westminster School) sentenced Nandakumar to death by hanging under an obscure 1728 English statute for forgery—a crime not punishable by death under Indian law.
 - **Immediate Result**: Nandakumar was hanged at Cooly Bazar, Calcutta, on 5 August 1775. Indian witnesses were terrified; Hastings' corruption investigations were halted.
 - **Constitutional Impact**: The primary historical precedent illustrating the catastrophic danger of applying alien foreign laws to Indian subjects and the collusion between the executive and judiciary. It was later a central charge in Hastings' and Impey's parliamentary impeachment.
 - **Visual Prompt**:
@@ -200,7 +200,7 @@ Every event in this chapter follows a strict **4-part causal architecture**:
 - **Catalyst (Why)**: In 1923, the Jabalpur Municipal Committee (under Congress majority) passed a resolution to hoist the national tricolor over the Victoria Town Hall during a reception for the Congress Working Committee. The British Deputy Commissioner prohibited it and ordered colonial police to tear down the flag.
 - **The Scene**: Victoria Town Hall, Jabalpur. Sunderlal, Subhadra Kumari Chauhan, and Nathuram Modi leading disciplined satyagrahis marching through police cordons with the tricolor held high, scaling the municipal steps to hoist the flag.
 - **Immediate Result**: Mass arrests. Sardar Vallabhbhai Patel turned the agitation into an All-India Flag Satyagraha, drawing thousands to Nagpur and Jabalpur until the British conceded the right to carry the flag.
-- **Constitutional Impact**: The signature constitutional agitation of Madhya Pradesh, affirming the fundamental civil right to fly the national symbol on public civic spaces - a right codified under **Article 19(1)(a)** and confirmed in the landmark Supreme Court ruling in *Union of India v. Naveen Jindal (2004)*.
+- **Constitutional Impact**: The signature constitutional agitation of Madhya Pradesh, affirming the fundamental civil right to fly the national symbol on public civic spaces—a right codified under **Article 19(1)(a)** and confirmed in the landmark Supreme Court ruling in *Union of India v. Naveen Jindal (2004)*.
 - **Visual Prompt**:
   > *Inspiring civic resistance scene at Victoria Town Hall, Jabalpur, March 1923. Early Indian nationalists led by poet Subhadra Kumari Chauhan and Pandit Sunderlal carrying the early khadi Charkha tricolor flag through rows of colonial lathi police on the buff-stone steps of the municipal building. Sunny morning light, enthusiastic Indian townspeople cheering from verandas, disciplined non-violent courage.*
 
@@ -247,7 +247,7 @@ Every event in this chapter follows a strict **4-part causal architecture**:
 ---
 
 ### SCENE 19: The Ilbert Bill Controversy & "White Mutiny" (1883)
-- **Catalyst (Why)**: Under colonial criminal procedure, Indian District Magistrates and Sessions Judges - even after rising through the elite open Indian Civil Service - were legally barred from trying European British subjects in mofussil (rural) courts. Sir Courtenay Ilbert (Law Member under Viceroy Lord Ripon) introduced a bill in 1883 to remove this racial disqualification.
+- **Catalyst (Why)**: Under colonial criminal procedure, Indian District Magistrates and Sessions Judges—even after rising through the elite open Indian Civil Service—were legally barred from trying European British subjects in mofussil (rural) courts. Sir Courtenay Ilbert (Law Member under Viceroy Lord Ripon) introduced a bill in 1883 to remove this racial disqualification.
 - **The Scene**: Town Hall, Calcutta, 1883. An enraged gathering of Anglo-Indian merchants, tea planters, and barristers shouting down the bill, forming a Defence Association, raising £15,000 to oppose racial equality in the judiciary, and threatening to kidnap Viceroy Ripon.
 - **Immediate Result**: The British government capitulated. The Ilbert Bill was amended to grant European defendants the right to demand a trial by a jury containing at least 50% Europeans, gutting judicial equality.
 - **Constitutional Impact**: The defining catalyst of modern Indian nationalism. It proved to educated Indians that a colonial administration would never grant racial equality under law voluntarily. Directly triggered the founding of the **Indian National Congress in December 1885** and gave birth to the demand for **Article 14 (Equality before the Law)** and **Article 15 (Prohibition of discrimination on grounds of race)**.

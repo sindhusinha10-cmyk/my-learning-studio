@@ -28,57 +28,29 @@
   },
   {
    "id": "coi-262",
-   "status": "verified",
+   "status": "unverified",
    "kind": "constitution",
    "citation": "Constitution of India, Article 262",
    "locator": "Article 262(1) and 262(2)",
-   "url": "https://indiankanoon.org/doc/1712542/",
-   "retrieved": "2026-11-14",
-   "text": "262. Adjudication of disputes relating to waters of inter-State rivers or river valleys: (1) Parliament may by law provide for the adjudication of any dispute or complaint with respect to the use, distribution or control of the waters of, or in, any inter-State river or river valley. (2) Notwithstanding anything in this Constitution, Parliament may by law provide that neither the Supreme Court nor any other court shall exercise jurisdiction in respect of any such dispute or complaint as is referred to in clause (1).",
-   "must_match_terms": [
-    "inter-State river or river valley",
-    "neither the Supreme Court nor any other court"
-   ],
-   "never_terms": [
-    "High Court original jurisdiction"
-   ],
-   "assertions": [
-    {
-     "pattern": "neither the Supreme Court nor any other court shall exercise jurisdiction",
-     "note": "ouster of judicial jurisdiction when Parliament so enacts"
-    },
-    {
-     "pattern": "Parliament may by law provide",
-     "note": "parliamentary statutory power"
-    }
-   ]
+   "url": "to fetch",
+   "retrieved": "",
+   "text": "",
+   "must_match_terms": [],
+   "never_terms": [],
+   "assertions": []
   },
   {
    "id": "coi-263",
-   "status": "verified",
+   "status": "unverified",
    "kind": "constitution",
    "citation": "Constitution of India, Article 263",
    "locator": "Article 263",
-   "url": "https://indiankanoon.org/doc/674753/",
-   "retrieved": "2026-11-14",
-   "text": "263. Provisions with respect to an inter-State Council: If at any time it appears to the President that the public interests would be served by the establishment of a Council charged with the duty of: (a) inquiring into and advising upon disputes which may have arisen between States; (b) investigating and discussing subjects in which some or all of the States, or the Union and one or more of the States, have a common interest; or (c) making recommendations upon any such subject and, in particular, recommendations for the better co-ordination of policy and action with respect to that subject, it shall be lawful for the President by order to establish such a Council, and to define the nature of the duties to be performed by it and its organisation and procedure.",
-   "must_match_terms": [
-    "inter-State Council",
-    "lawful for the President by order to establish"
-   ],
-   "never_terms": [
-    "mandatory annual meeting by statute"
-   ],
-   "assertions": [
-    {
-     "pattern": "lawful for the President by order",
-     "note": "presidential order creates the council"
-    },
-    {
-     "pattern": "inquiring into and advising upon disputes",
-     "note": "advisory and consultative role"
-    }
-   ]
+   "url": "to fetch",
+   "retrieved": "",
+   "text": "",
+   "must_match_terms": [],
+   "never_terms": [],
+   "assertions": []
   }
  ]
 }

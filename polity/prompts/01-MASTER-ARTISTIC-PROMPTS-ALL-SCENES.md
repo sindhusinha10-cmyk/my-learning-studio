@@ -187,7 +187,7 @@
   2. **Raja Deo Narain Singh of Benaras** (Robed Indian noble sitting quietly at the council table).
   3. **Maharaja Narendra Singh of Patiala** (Majestic Sikh prince in turban and jewels, listening politely).
   4. **Sir Dinkar Rao** (Former Diwan of Gwalior, shrewd statesman with folded hands).
-- **Setting & Action**: Council chamber at Government House, Calcutta, 1862. The three nominated Indian members seated at the long mahogany table, completely surrounded by British officials - permitted to speak only when invited, with zero power to vote on budgets.
+- **Setting & Action**: Council chamber at Government House, Calcutta, 1862. The three nominated Indian members seated at the long mahogany table, completely surrounded by British officials—permitted to speak only when invited, with zero power to vote on budgets.
 - **Complete Image Generation Prompt**:
   > *A 16:9 satirical historical graphic novel illustration of the 1862 Imperial Legislative Council in Calcutta. In a grand high-ceilinged chamber, Viceroy Lord Canning presides over a long mahogany table. Seated among uniform British administrators are the first three nominated Indian members: the Maharaja of Patiala in magnificent turban and pearls, the Raja of Benaras in brocade, and Sir Dinkar Rao in formal Maratha dress. The Indian members sit decorously, hands folded, treated as decorative spectators while British officials shuffle legislative documents. Satirical woodcut engraving style, subtle political irony, deep mahogany, dark indigo, and gold velvet tones. Expressive character faces, zero text.*
 

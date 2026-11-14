@@ -27,7 +27,7 @@ When executing this prompt, you must **not** pause to ask clarifying questions. 
 3. **Pillar & Causal Exhaustiveness**: Trace all 15 imperial instruments across the 6 Structural Pillars using the Stage A (Crisis) -> Stage B (6-Pillar Processing) -> Stage C (Defect/Feed-Forward) sequence.
 4. **Subaltern & State Footprint**: Integrate tribal revolts (Tilka Manjhi, Santhal Hool, Birsa Munda) and the full Madhya Pradesh historical timeline (1857 martyrs, 1923 Flag Satyagraha, 1930 Jungle Satyagraha, 1931 Charan Paduka massacre, CP&Berar lineage).
 5. **Exam Mastery**: Answer the 15 Cross-Examination Questions and provide the model structural skeletons for Mains.
-6. **Typographical Zero-Dash Rule**: Strictly zero em-dashes (` - `) and zero en-dashes (` - `). Use commas, colons, parentheses, or the word "to" for ranges and interruptions. Hyphens are permitted only for compound words (e.g. Governor-General, non-official).
+6. **Typographical Zero-Dash Rule**: Strictly zero em-dashes (`—`) and zero en-dashes (`–`). Use commas, colons, parentheses, or the word "to" for ranges and interruptions. Hyphens are permitted only for compound words (e.g. Governor-General, non-official).
 
 ```
 THE CARDINAL CAUSAL LAW OF CONSTITUTIONAL EVOLUTION:
