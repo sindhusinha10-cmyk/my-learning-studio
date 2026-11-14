@@ -35,8 +35,14 @@ import {
   Settings,
   Copy as CopyIcon
 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { 
+  fetchBackendStats, 
+  fetchPipelinePhases, 
+  BackendStats, 
+  PipelinePhase 
+} from '@/lib/polityApi';
 
 interface SubjectDetailProps {
   subjectSlug: string;
@@ -121,6 +127,36 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
   
   const [viewMode, setViewMode] = useState<'overview' | 'pipeline' | 'blueprints' | 'chapters' | 'assets' | 'comms' | 'hierarchy'>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [backendStats, setBackendStats] = useState<BackendStats | null>(null);
+  const [backendConnected, setBackendConnected] = useState<boolean>(false);
+  const [pipelinePhases, setPipelinePhases] = useState<PipelinePhase[]>([]);
+
+  useEffect(() => {
+    if (subjectSlug === 'polity') {
+      let isMounted = true;
+      const loadPolityBackend = async () => {
+        try {
+          const stats = await fetchBackendStats();
+          if (stats && isMounted) {
+            setBackendStats(stats);
+            setBackendConnected(true);
+          }
+          const pipe = await fetchPipelinePhases();
+          if (pipe && pipe.phases && isMounted) {
+            setPipelinePhases(pipe.phases);
+          }
+        } catch {
+          if (isMounted) setBackendConnected(false);
+        }
+      };
+      loadPolityBackend();
+      const interval = setInterval(loadPolityBackend, 15000);
+      return () => {
+        isMounted = false;
+        clearInterval(interval);
+      };
+    }
+  }, [subjectSlug]);
   
   const chaptersByPart = groupChaptersByPart(chapters);
   const completedChapters = chapters.filter(c => c.status === 'completed').length;
@@ -258,6 +294,14 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
             </div>
             
             <div className="flex items-center gap-3">
+              {subjectSlug === 'polity' && (
+                <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs shadow-inner">
+                  <span className={cn("w-2 h-2 rounded-full", backendConnected ? "bg-emerald-500 animate-pulse" : "bg-amber-500")} />
+                  <span className="font-mono font-medium text-ink-700">
+                    {backendConnected ? "FastAPI 8095: Live" : "FastAPI 8095: Connecting"}
+                  </span>
+                </div>
+              )}
               <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-parchment-50 text-sm text-ink-600">
                 <GitBranch className="w-4 h-4" />
                 <span>arena/fee670f7-mp</span>
@@ -277,7 +321,9 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
             <div>
               <h1 className="text-2xl font-bold text-ink-900">{subject.name}  -  {viewMode.charAt(0).toUpperCase() + viewMode.slice(1)}</h1>
-              <p className="text-ink-600 mt-1">{subject.totalChapters} chapters • {subject.completedChapters} completed • {subject.progress}% progress</p>
+              <p className="text-ink-600 mt-1">
+                {backendStats ? `${backendStats.chapters} chapters cataloged • ${backendStats.subtopics} subtopics mapped` : `${subject.totalChapters} chapters • ${subject.completedChapters} completed • ${subject.progress}% progress`}
+              </p>
             </div>
             <div className="flex items-center gap-2">
               <select 
@@ -296,8 +342,8 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
             </div>
           </div>
 
-          {viewMode === 'overview' && <OverviewTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} />}
-          {viewMode === 'pipeline' && <PipelineTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} />}
+          {viewMode === 'overview' && <OverviewTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} backendStats={backendStats} backendConnected={backendConnected} />}
+          {viewMode === 'pipeline' && <PipelineTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} livePhases={pipelinePhases} />}
           {viewMode === 'blueprints' && <BlueprintsTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} />}
           {viewMode === 'chapters' && <ChaptersTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} />}
           {viewMode === 'hierarchy' && <HierarchyTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} />}
@@ -309,7 +355,7 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
   );
 }
 
-function OverviewTab({ subject, chapters }: { subject: any; chapters: any[] }) {
+function OverviewTab({ subject, chapters, backendStats, backendConnected }: { subject: any; chapters: any[]; backendStats?: BackendStats | null; backendConnected?: boolean }) {
   const completedChapters = chapters.filter(c => c.status === 'completed').length;
   const inProgressChapters = chapters.filter(c => c.status === 'in-progress').length;
   const queuedChapters = chapters.filter(c => c.status === 'queued').length;
@@ -317,12 +363,49 @@ function OverviewTab({ subject, chapters }: { subject: any; chapters: any[] }) {
 
   return (
     <div className="space-y-6 animate-fade-in">
+      {/* Live Backend Connection Ribbon for Polity */}
+      {backendConnected && backendStats && (
+        <div className="p-4 rounded-xl bg-blue/10 border border-blue/30 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
+            <div>
+              <p className="text-sm font-bold text-ink-900">
+                Connected to FastAPI Polity Engine on Port 8095
+              </p>
+              <p className="text-xs text-ink-600">
+                {backendStats.chapters} Chapters Cataloged • {backendStats.subtopics} Subtopics Mapped • {backendStats.pdfs_count} Evidence PDFs • {backendStats.canonical_books_count} Canonical Authorities
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <a 
+              href="http://127.0.0.1:8095/blueprint" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="btn-primary text-xs px-3 py-1.5"
+            >
+              Launch Blueprint Studio &rarr;
+            </a>
+            <a 
+              href="http://127.0.0.1:8095/book/read.html" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="btn-secondary text-xs px-3 py-1.5"
+            >
+              Open Book Reader &rarr;
+            </a>
+          </div>
+        </div>
+      )}
+
       {/* Progress Header */}
       <div className="card p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-ink-900">{subject.name} Progress</h2>
-            <p className="text-ink-600 mt-1">{subject.completedChapters}/{subject.totalChapters} chapters completed • {subject.progress}% overall</p>
+            <p className="text-ink-600 mt-1">
+              {backendStats ? `${backendStats.chapters} chapters cataloged • ${backendStats.subtopics} mapped stations` : `${subject.completedChapters}/${subject.totalChapters} chapters completed • ${subject.progress}% overall`}
+            </p>
           </div>
           <div className="flex items-center gap-4">
             <div className="w-48">
@@ -337,10 +420,10 @@ function OverviewTab({ subject, chapters }: { subject: any; chapters: any[] }) {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <StatCard title="Completed" value={completedChapters} icon="✓" color="sage" />
-        <StatCard title="In Progress" value={inProgressChapters} icon="⏳" color="blue" />
-        <StatCard title="Queued" value={queuedChapters} icon="⏱" color="gold" />
-        <StatCard title="Total Parts" value={subject.parts?.length || 0} icon="📚" color="crimson" />
+        <StatCard title="Chapters" value={backendStats ? backendStats.chapters : completedChapters} icon="📚" color="blue" />
+        <StatCard title="Mapped Stations" value={backendStats ? backendStats.subtopics : inProgressChapters} icon="🔬" color="sage" />
+        <StatCard title="Evidence Vault" value={backendStats ? `${backendStats.pdfs_count} PDFs` : queuedChapters} icon="✓" color="gold" />
+        <StatCard title="Total Parts" value={subject.parts?.length || 0} icon="🏛️" color="crimson" />
       </div>
 
       {/* Current Chapter Focus */}
@@ -647,29 +730,31 @@ function SubtopicTreeNode({ subtopic, level }: any) {
   );
 }
 
-function PipelineTab({ subject, chapters }: { subject: any; chapters: any[] }) {
-  const PHASES = [
-    { id: 0, name: 'Setup', short: 'P0' },
-    { id: 1, name: 'Source Ingestion', short: 'P1' },
-    { id: 1.5, name: 'Source Validation', short: 'P1.5' },
-    { id: 2, name: 'Syllabus Construction', short: 'P2' },
-    { id: 2.5, name: 'Syllabus Reconciliation', short: 'P2.5' },
-    { id: 3, name: 'Coverage Analysis', short: 'P3' },
-    { id: 4, name: 'Visual Planning', short: 'P4' },
-    { id: 5, name: 'Blueprint Creation', short: 'P5' },
-    { id: 6, name: 'Content Authoring', short: 'P6' },
-    { id: 7, name: 'Visual Production', short: 'P7' },
-    { id: 7.5, name: 'Content Consolidation', short: 'P7.5' },
-    { id: 8, name: 'Depth Enhancement', short: 'P8' },
-    { id: 9, name: 'Artistic Refinement', short: 'P9' },
-    { id: 10, name: 'Validation', short: 'P10' },
-    { id: 10.5, name: 'Regression Testing', short: 'P10.5' },
-    { id: 11, name: 'Cross-Chapter Consistency', short: 'P11' },
-    { id: 12, name: 'Accessibility + Print', short: 'P12' },
-    { id: 13, name: 'Final Assembly', short: 'P13' },
-    { id: 14, name: 'Deployment', short: 'P14' },
-    { id: 15, name: 'User Feedback Loop', short: 'P15' },
-    { id: 16, name: 'Quality Benchmarking', short: 'P16' },
+function PipelineTab({ subject, chapters, livePhases }: { subject: any; chapters: any[]; livePhases?: PipelinePhase[] }) {
+  const PHASES = (livePhases && livePhases.length > 0)
+    ? livePhases.map((p, idx) => ({ id: idx, name: p.name, short: p.num || p.id, status: p.status, deliverables: p.deliverables, agent: p.responsible }))
+    : [
+    { id: 0, name: 'Setup', short: 'P0', status: 'completed', deliverables: ['configs', 'schemas'], agent: 'Antigravity Chief' },
+    { id: 1, name: 'Source Ingestion', short: 'P1', status: 'completed', deliverables: ['markdown dossiers', 'sqlite index'], agent: 'Antigravity' },
+    { id: 1.5, name: 'Source Validation', short: 'P1.5', status: 'completed', deliverables: ['atomic facts', 'statutory tables'], agent: 'Kilo Code' },
+    { id: 2, name: 'Syllabus Construction', short: 'P2', status: 'completed', deliverables: ['syllabus tree', 'station IDs'], agent: 'Arena AI Architect' },
+    { id: 2.5, name: 'Syllabus Reconciliation', short: 'P2.5', status: 'completed', deliverables: ['MP linkages', 'state judicial footprints'], agent: 'Researcher' },
+    { id: 3, name: 'Coverage Analysis', short: 'P3', status: 'completed', deliverables: ['coverage matrix', 'gap analysis'], agent: 'iCline + Auditor 1' },
+    { id: 4, name: 'Visual Planning', short: 'P4', status: 'active', deliverables: ['SVG blueprints', 'scene prompts'], agent: 'Cline' },
+    { id: 5, name: 'Blueprint Creation', short: 'P5', status: 'active', deliverables: ['pedagogy scaffolds', 'exam traps'], agent: 'Implementor 1' },
+    { id: 6, name: 'Content Authoring', short: 'P6', status: 'active', deliverables: ['HTML chapters', 'verified copy'], agent: 'Implementor 1' },
+    { id: 7, name: 'Visual Production', short: 'P7', status: 'active', deliverables: ['production SVGs', 'textual twins'], agent: 'Cline + Antigravity' },
+    { id: 7.5, name: 'Content Consolidation', short: 'P7.5', status: 'pending', deliverables: ['cross references', 'subtopic anchors'], agent: 'Antigravity Hub' },
+    { id: 8, name: 'Depth Enhancement', short: 'P8', status: 'pending', deliverables: ['case law citations', 'statutory mechanisms'], agent: 'Implementor 1' },
+    { id: 9, name: 'Artistic Refinement', short: 'P9', status: 'pending', deliverables: ['matte styling', 'typography audits'], agent: 'Auditor 1' },
+    { id: 10, name: 'Validation', short: 'P10', status: 'pending', deliverables: ['scorecards', 'patch directives'], agent: 'Auditors 1, 2, 3' },
+    { id: 10.5, name: 'Regression Testing', short: 'P10.5', status: 'pending', deliverables: ['regression tests', 'parity audits'], agent: 'Auditor 2' },
+    { id: 11, name: 'Cross-Chapter Consistency', short: 'P11', status: 'pending', deliverables: ['timeline sync', 'cross volume alignment'], agent: 'Auditor 2' },
+    { id: 12, name: 'Accessibility + Print', short: 'P12', status: 'completed', deliverables: ['accessible SVGs', 'print CSS'], agent: 'Antigravity' },
+    { id: 13, name: 'Final Assembly', short: 'P13', status: 'completed', deliverables: ['compiled books', 'reading surfaces'], agent: 'Antigravity' },
+    { id: 14, name: 'Deployment', short: 'P14', status: 'completed', deliverables: ['FastAPI services', 'Next.js portals'], agent: 'Chief' },
+    { id: 15, name: 'User Feedback Loop', short: 'P15', status: 'active', deliverables: ['feedback engine', 'issue triage'], agent: 'Chief Auditor' },
+    { id: 16, name: 'Quality Benchmarking', short: 'P16', status: 'completed', deliverables: ['consensus certificate', 'gate audits'], agent: 'Chief Auditor' },
   ];
 
   const activeChapter = chapters.find(c => c.status === 'in-progress');

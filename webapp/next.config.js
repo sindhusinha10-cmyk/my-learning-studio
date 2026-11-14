@@ -8,8 +8,20 @@ const nextConfig = {
   async rewrites() {
     return [
       {
-        source: '/polity/:path*',
-        destination: '/polity/:path*',
+        source: '/api/polity/:path*',
+        destination: 'http://127.0.0.1:8095/api/:path*',
+      },
+      {
+        source: '/api/backend/:path*',
+        destination: 'http://127.0.0.1:8095/api/:path*',
+      },
+      {
+        source: '/fastapi/:path*',
+        destination: 'http://127.0.0.1:8095/:path*',
+      },
+      {
+        source: '/polity-book/:path*',
+        destination: 'http://127.0.0.1:8095/book/:path*',
       },
     ];
   },

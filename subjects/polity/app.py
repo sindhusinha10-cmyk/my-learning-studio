@@ -15,6 +15,7 @@ import json
 import urllib.parse
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse, FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from subjects.polity.hierarchical_catalog import CHAPTERS_CATALOG, TOPICS_CATALOG, SUBTOPICS_CATALOG, SUBATOMIC_ATOMS_ENRICHED
 
@@ -36,9 +37,19 @@ app.add_middleware(
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RESOURCE_DIR = os.path.join(BASE_DIR, "polity", "resource")
 RESEARCH_DIR = os.path.join(BASE_DIR, "polity", "research")
+BOOK_DIR = os.path.join(BASE_DIR, "polity", "book")
+ASSETS_DIR = os.path.join(BASE_DIR, "polity", "assets")
+IMG_DIR = os.path.join(BASE_DIR, "image repo")
 TAXONOMY_PATH = os.path.join(BASE_DIR, "subjects", "polity", "all-chapters-stations.json")
 EXTRACTED_TXT_PATH = os.path.join(BASE_DIR, "subjects", "polity", "00-source-vault", "laxmikanth-8e-chapter-01-extracted.txt")
 STUDIO_HTML_PATH = os.path.join(BASE_DIR, "subjects", "polity", "blueprint-studio.html")
+
+if os.path.isdir(BOOK_DIR):
+    app.mount("/book", StaticFiles(directory=BOOK_DIR, html=True), name="book")
+if os.path.isdir(ASSETS_DIR):
+    app.mount("/assets", StaticFiles(directory=ASSETS_DIR), name="assets")
+if os.path.isdir(IMG_DIR):
+    app.mount("/images", StaticFiles(directory=IMG_DIR), name="images")
 
 def sanitize(text: str) -> str:
     if not isinstance(text, str):
@@ -3304,6 +3315,76 @@ async def api_topic_breakdown():
 @app.get("/api/books")
 async def api_books():
     return JSONResponse(content=book_coverage_matrix)
+
+
+@app.get("/api/search")
+async def api_search(q: str = Query(..., min_length=1)):
+    query_tokens = [t.lower() for t in q.split() if len(t) > 2]
+    if not query_tokens:
+        query_tokens = [q.lower()]
+    
+    results = []
+    
+    # 1. Search taxonomy stations
+    if os.path.exists(TAXONOMY_PATH):
+        try:
+            with open(TAXONOMY_PATH, "r", encoding="utf-8") as f:
+                tax_data = json.load(f)
+                stations = tax_data.get("stations", [])
+                for st in stations:
+                    text_blob = f"{st.get('title', '')} {st.get('summary', '')} {st.get('chapter', '')}".lower()
+                    matches = sum(1 for tok in query_tokens if tok in text_blob)
+                    if matches > 0:
+                        results.append({
+                            "title": st.get("title", "Station"),
+                            "chapter": st.get("chapter", "Polity"),
+                            "chunk": st.get("summary", "") or st.get("title", ""),
+                            "score": round(matches / len(query_tokens), 2),
+                            "url": f"/book/{st.get('file', 'read.html')}#{st.get('id', '')}"
+                        })
+        except Exception:
+            pass
+
+    # 2. Search compiled book chapters
+    if os.path.isdir(BOOK_DIR):
+        import re
+        for fname in sorted(os.listdir(BOOK_DIR)):
+            if not fname.endswith(".html") or fname == "read.html":
+                continue
+            fpath = os.path.join(BOOK_DIR, fname)
+            try:
+                with open(fpath, "r", encoding="utf-8") as bf:
+                    content = bf.read()
+                    content_lower = content.lower()
+                    matches = sum(1 for tok in query_tokens if tok in content_lower)
+                    if matches > 0:
+                        pos = -1
+                        for tok in query_tokens:
+                            pos = content_lower.find(tok)
+                            if pos != -1:
+                                break
+                        if pos != -1:
+                            start = max(0, pos - 100)
+                            end = min(len(content), pos + 220)
+                            raw_snippet = content[start:end]
+                            clean_snippet = re.sub(r'<[^>]+>', ' ', raw_snippet).strip()
+                            clean_snippet = ' '.join(clean_snippet.split())
+                            results.append({
+                                "title": f"Chapter: {fname.replace('.html', '').replace('-', ' ').title()}",
+                                "chapter": fname,
+                                "chunk": f"...{clean_snippet}...",
+                                "score": round(matches / len(query_tokens), 2),
+                                "url": f"/book/{fname}"
+                            })
+            except Exception:
+                continue
+
+    results.sort(key=lambda x: x.get("score", 0), reverse=True)
+    return {
+        "query": q,
+        "total_results": len(results),
+        "results": results[:15]
+    }
 
 
 # ==============================================================================

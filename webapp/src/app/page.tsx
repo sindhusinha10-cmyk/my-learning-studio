@@ -1,7 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { 
+  fetchBackendStats, 
+  fetchPipelinePhases, 
+  fetchFreeModels, 
+  searchPolityKnowledge, 
+  BackendStats, 
+  PipelinePhase 
+} from '@/lib/polityApi';
 import { 
   BookOpen, 
   FolderOpen, 
@@ -28,7 +36,8 @@ import {
   FileCode,
   Image,
   Copy as CopyIcon,
-  Layers
+  Layers,
+  Sparkles
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -133,26 +142,26 @@ const SUBJECTS: Subject[] = [
   },
 ];
 
-const PHASES = [
-  { id: 0, name: 'Setup & Scaffold', short: 'P0', desc: 'Environment, .forge configs, templates', agent: 'Antigravity Chief' },
-  { id: 1, name: 'Source Ingestion', short: 'P1', desc: 'PDFs to Markdown & JSON knowledge', agent: 'Antigravity' },
-  { id: 1.5, name: 'Fact Dossier Extraction', short: 'P1.5', desc: 'Atomic historical & legal data points', agent: 'Kilo Code' },
-  { id: 2, name: 'Syllabus Taxonomy', short: 'P2', desc: 'Master tree: 39 Chapters, 369 Stations', agent: 'Arena AI Architect' },
-  { id: 2.5, name: 'Subaltern & MP Linkage', short: 'P2.5', desc: 'CP&Berar archives & MP judicial footprint', agent: 'Researcher' },
-  { id: 3, name: 'Coverage & Gap Matrix', short: 'P3', desc: 'Cross-reference across 4 canonical authorities', agent: 'iCline + Auditor 1' },
-  { id: 4, name: 'Visual Planning', short: 'P4', desc: 'SVGs, 16:9 scene plates, 45s exam sketches', agent: 'Cline' },
-  { id: 5, name: 'Deep Blueprint Creation', short: 'P5', desc: '4-Pillar Scaffolding (Why, How, Result, Trap)', agent: 'Implementor 1' },
-  { id: 6, name: 'Content Authoring', short: 'P6', desc: 'Authoritative prose adhering to Zero-Dash rule', agent: 'Implementor 1' },
-  { id: 7, name: 'Visual Production', short: 'P7', desc: 'Static zero-JS SVGs & accessible text twins', agent: 'Cline + Antigravity' },
-  { id: 7.5, name: 'Consolidation & Anchors', short: 'P7.5', desc: 'Anchor deep-linking and cross-chapter ties', agent: 'Antigravity Hub' },
-  { id: 8, name: 'Depth Enhancement', short: 'P8', desc: 'Editorial depth & statutory mechanisms', agent: 'Implementor 1' },
-  { id: 9, name: 'Artistic Refinement', short: 'P9', desc: 'Pacing, calm matte styling, visual hierarchy', agent: 'Auditor 1' },
-  { id: 10, name: 'Multi-Stage Validation', short: 'P10', desc: 'Stage I Blueprint + Stage II Factual & CA Audit', agent: 'Auditors 1, 2, 3' },
-  { id: 11, name: 'Cross-Volume Consistency', short: 'P11', desc: 'Polity-History-Economy timeline coherence', agent: 'Auditor 2' },
-  { id: 12, name: 'Production Build', short: 'P12', desc: 'Compile standalone production HTML books', agent: 'Antigravity' },
-  { id: 13, name: 'Live Deployment', short: 'P13', desc: 'Deploy subject portal and API services', agent: 'Chief' },
-  { id: 14, name: 'Sovereign Consensus', short: 'P14', desc: 'Definitive 100/100 publication scorecard', agent: 'Chief Auditor' },
-  { id: 15, name: 'Continuous CA Engine', short: 'P15', desc: '2020-2026 Supreme Court updates', agent: 'Automated Scanner' },
+const PHASES_FALLBACK = [
+  { id: '0', num: 'P0', name: 'Setup & Scaffold', group: 'Foundation', desc: 'Environment, .forge configs, templates', agent: 'Antigravity Chief', status: 'completed', deliverables: ['configs', 'schemas'] },
+  { id: '1', num: 'P1', name: 'Source Ingestion', group: 'Foundation', desc: 'PDFs to Markdown & JSON knowledge', agent: 'Antigravity', status: 'completed', deliverables: ['markdown dossiers', 'sqlite index'] },
+  { id: '1.5', num: 'P1.5', name: 'Fact Dossier Extraction', group: 'Foundation', desc: 'Atomic historical & legal data points', agent: 'Kilo Code', status: 'completed', deliverables: ['atomic facts', 'statutory tables'] },
+  { id: '2', num: 'P2', name: 'Syllabus Taxonomy', group: 'Foundation', desc: 'Master tree: 39 Chapters, 369 Stations', agent: 'Arena AI Architect', status: 'completed', deliverables: ['syllabus tree', 'station IDs'] },
+  { id: '2.5', num: 'P2.5', name: 'Subaltern & MP Linkage', group: 'Foundation', desc: 'CP&Berar archives & MP judicial footprint', agent: 'Researcher', status: 'completed', deliverables: ['MP linkages', 'state judicial footprints'] },
+  { id: '3', num: 'P3', name: 'Coverage & Gap Matrix', group: 'Foundation', desc: 'Cross-reference across 4 canonical authorities', agent: 'iCline + Auditor 1', status: 'completed', deliverables: ['coverage matrix', 'gap analysis'] },
+  { id: '4', num: 'P4', name: 'Visual Planning', group: 'Micro Synthesis', desc: 'SVGs, 16:9 scene plates, 45s exam sketches', agent: 'Cline', status: 'in-progress', deliverables: ['SVG blueprints', 'scene prompts'] },
+  { id: '5', num: 'P5', name: 'Deep Blueprint Creation', group: 'Micro Synthesis', desc: '4-Pillar Scaffolding (Why, How, Result, Trap)', agent: 'Implementor 1', status: 'in-progress', deliverables: ['pedagogy scaffolds', 'exam traps'] },
+  { id: '6', num: 'P6', name: 'Content Authoring', group: 'Micro Synthesis', desc: 'Authoritative prose adhering to Zero-Dash rule', agent: 'Implementor 1', status: 'in-progress', deliverables: ['HTML chapters', 'verified copy'] },
+  { id: '7', num: 'P7', name: 'Visual Production', group: 'Micro Synthesis', desc: 'Static zero-JS SVGs & accessible text twins', agent: 'Cline + Antigravity', status: 'in-progress', deliverables: ['production SVGs', 'textual twins'] },
+  { id: '7.5', num: 'P7.5', name: 'Consolidation & Anchors', group: 'Micro Synthesis', desc: 'Anchor deep-linking and cross-chapter ties', agent: 'Antigravity Hub', status: 'ready', deliverables: ['cross references', 'subtopic anchors'] },
+  { id: '8', num: 'P8', name: 'Depth Enhancement', group: 'Micro Synthesis', desc: 'Editorial depth & statutory mechanisms', agent: 'Implementor 1', status: 'ready', deliverables: ['case law citations', 'statutory mechanisms'] },
+  { id: '9', num: 'P9', name: 'Artistic Refinement', group: 'Micro Synthesis', desc: 'Pacing, calm matte styling, visual hierarchy', agent: 'Auditor 1', status: 'ready', deliverables: ['matte styling', 'typography audits'] },
+  { id: '10', num: 'P10', name: 'Multi-Stage Validation', group: 'Verification', desc: 'Stage I Blueprint + Stage II Factual & CA Audit', agent: 'Auditors 1, 2, 3', status: 'ready', deliverables: ['scorecards', 'patch directives'] },
+  { id: '11', num: 'P11', name: 'Cross-Volume Consistency', group: 'Verification', desc: 'Polity-History-Economy timeline coherence', agent: 'Auditor 2', status: 'ready', deliverables: ['timeline sync', 'cross volume alignment'] },
+  { id: '12', num: 'P12', name: 'Production Build', group: 'Publication', desc: 'Compile standalone production HTML books', agent: 'Antigravity', status: 'completed', deliverables: ['compiled books', 'reading surfaces'] },
+  { id: '13', num: 'P13', name: 'Live Deployment', group: 'Publication', desc: 'Deploy subject portal and API services', agent: 'Chief', status: 'completed', deliverables: ['FastAPI services', 'Next.js portals'] },
+  { id: '14', num: 'P14', name: 'Sovereign Consensus', group: 'Publication', desc: 'Definitive 100/100 publication scorecard', agent: 'Chief Auditor', status: 'in-progress', deliverables: ['consensus certificate', 'gate audits'] },
+  { id: '15', num: 'P15', name: 'Continuous CA Engine', group: 'Publication', desc: '2020-2026 Supreme Court updates', agent: 'Automated Scanner', status: 'completed', deliverables: ['Assam Accord 2024', 'Electoral Bonds 2024'] },
 ];
 
 const CHAPTERS: Chapter[] = [
@@ -173,14 +182,64 @@ const CHAPTERS: Chapter[] = [
 ];
 
 export default function Home() {
-  const [viewMode, setViewMode] = useState<'dashboard' | 'pipeline' | 'hierarchy' | 'agents' | 'comms'>('dashboard');
+  const [viewMode, setViewMode] = useState<'dashboard' | 'pipeline' | 'hierarchy' | 'agents' | 'search'>('dashboard');
   const [activeSubject, setActiveSubject] = useState<string>('polity');
+  const [backendStats, setBackendStats] = useState<BackendStats | null>(null);
+  const [backendConnected, setBackendConnected] = useState<boolean>(false);
+  const [pipelinePhases, setPipelinePhases] = useState<PipelinePhase[]>([]);
+  const [freeModelsCount, setFreeModelsCount] = useState<number>(20);
+  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [isSearching, setIsSearching] = useState<boolean>(false);
+  const [searchHasExecuted, setSearchHasExecuted] = useState<boolean>(false);
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+
+  const loadBackendData = async () => {
+    setIsRefreshing(true);
+    try {
+      const stats = await fetchBackendStats();
+      if (stats) {
+        setBackendStats(stats);
+        setBackendConnected(true);
+      } else {
+        setBackendConnected(false);
+      }
+      const pipe = await fetchPipelinePhases();
+      if (pipe && pipe.phases) {
+        setPipelinePhases(pipe.phases);
+      }
+      const models = await fetchFreeModels();
+      if (models && models.total_free_models) {
+        setFreeModelsCount(models.total_free_models);
+      }
+    } catch (err) {
+      setBackendConnected(false);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
+  useEffect(() => {
+    loadBackendData();
+    const interval = setInterval(loadBackendData, 15000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const handleSearch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!searchQuery.trim()) return;
+    setIsSearching(true);
+    setSearchHasExecuted(true);
+    const data = await searchPolityKnowledge(searchQuery);
+    setSearchResults(data.results || []);
+    setIsSearching(false);
+  };
 
   const subject = SUBJECTS.find(s => s.slug === activeSubject) || SUBJECTS[0];
   const activeChapter = CHAPTERS.find(c => c.status === 'in-progress');
-  const currentPhase = activeChapter ? PHASES.find(p => p.short === activeChapter.phase) : PHASES[7];
   const completedChapters = CHAPTERS.filter(c => c.status === 'completed').length;
-  const inProgressChapters = CHAPTERS.filter(c => c.status === 'in-progress').length;
+
+  const displayPhases = pipelinePhases.length > 0 ? pipelinePhases : PHASES_FALLBACK;
 
   return (
     <div className="min-h-screen bg-parchment-50 flex flex-col font-sans">
@@ -212,6 +271,13 @@ export default function Home() {
               16-Phase Pipeline
             </button>
             <button
+              onClick={() => setViewMode('search')}
+              className={cn('px-3 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5', viewMode === 'search' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
+            >
+              <Search className="w-3.5 h-3.5" />
+              <span>RAG Search</span>
+            </button>
+            <button
               onClick={() => setViewMode('hierarchy')}
               className={cn('px-3 py-1.5 rounded-md font-medium transition-colors', viewMode === 'hierarchy' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
             >
@@ -227,14 +293,25 @@ export default function Home() {
 
           {/* RIGHT UTILITIES */}
           <div className="flex items-center gap-3">
-            <span className="badge badge-success text-xs font-mono">20 Free Models Active</span>
+            <button 
+              onClick={loadBackendData}
+              title="Refresh connection to FastAPI port 8095"
+              className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs shadow-inner transition-colors"
+            >
+              <span className={cn("w-2 h-2 rounded-full", backendConnected ? "bg-emerald-500 animate-pulse" : "bg-amber-500")} />
+              <span className="font-mono font-medium text-ink-700">
+                {backendConnected ? "FastAPI 8095: Connected" : "FastAPI 8095: Reconnecting"}
+              </span>
+              <RefreshCw className={cn("w-3 h-3 text-ink-500", isRefreshing && "animate-spin")} />
+            </button>
+            <span className="badge badge-success text-xs font-mono">{freeModelsCount} Free Models</span>
             <a 
               href="http://127.0.0.1:8095/blueprint" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn-primary text-xs px-3 py-1.5 flex items-center gap-1.5"
             >
-              <span>Live Subject Studio (8095)</span>
+              <span>Live Subject Studio</span>
               <span>&rarr;</span>
             </a>
           </div>
@@ -245,10 +322,124 @@ export default function Home() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         {/* METRICS ROW */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <StatCard title="Active Curriculum" value="Polity (Paper 2A)" icon="📚" color="blue" />
-          <StatCard title="Mapped Stations" value="369 Sub-Atomic Topics" icon="🔬" color="sage" />
-          <StatCard title="Completed Chapters" value={`${completedChapters} / ${CHAPTERS.length} Chapters`} icon="✓" color="gold" />
-          <StatCard title="Quality Standard" value="100/100 (Zero-Dash Rule)" icon="🛡️" color="sage" />
+          <StatCard 
+            title="Active Curriculum" 
+            value={backendStats ? `${backendStats.chapters} Chapters Cataloged` : "Polity (Paper 2A)"} 
+            subtitle="Canonical bare act coverage"
+            icon="📚" 
+            color="blue" 
+          />
+          <StatCard 
+            title="Mapped Stations" 
+            value={backendStats ? `${backendStats.subtopics} Subtopics Live` : "369 Sub-Atomic Topics"} 
+            subtitle="Full pedagogical blueprint"
+            icon="🔬" 
+            color="sage" 
+          />
+          <StatCard 
+            title="Evidence Vault" 
+            value={backendStats ? `${backendStats.pdfs_count} PDFs / ${backendStats.research_docs_count} Vaults` : `${completedChapters} / ${CHAPTERS.length} Chapters`} 
+            subtitle="Canonical reference library"
+            icon="✓" 
+            color="gold" 
+          />
+          <StatCard 
+            title="Backend Pipeline" 
+            value={backendConnected ? "Live Connected (8095)" : "Zero-Dash Compliant"} 
+            subtitle="Reverse proxy active on /api/polity"
+            icon="🛡️" 
+            color="sage" 
+          />
+        </div>
+
+        {/* SEARCH BAR WIDGET (Always visible or in Search view) */}
+        <div className="card p-5 mb-8 border-l-4 border-blue bg-white shadow-sm">
+          <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search Polity Knowledge RAG (e.g., Preamble, Assam Accord, Article 21, Basic Structure)..."
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-parchment-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue/50 text-ink-900 bg-parchment-50/50"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={isSearching}
+              className="btn-primary text-xs px-5 py-2.5 flex items-center justify-center gap-2 whitespace-nowrap"
+            >
+              {isSearching ? (
+                <>
+                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                  <span>Searching FastAPI RAG...</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Search Knowledge Base</span>
+                </>
+              )}
+            </button>
+          </form>
+
+          {/* REAL TIME SEARCH RESULTS */}
+          {searchHasExecuted && (
+            <div className="mt-5 pt-5 border-t border-parchment-200">
+              <div className="flex justify-between items-center mb-3">
+                <span className="text-xs font-semibold text-ink-700">
+                  Search Results for &ldquo;{searchQuery}&rdquo;: {searchResults.length} matching passages found
+                </span>
+                <span className="text-xs text-ink-500">FastAPI Vector RAG Engine</span>
+              </div>
+
+              {searchResults.length === 0 ? (
+                <div className="p-4 rounded-lg bg-parchment-100 text-center text-xs text-ink-600">
+                  No direct vector matches found for this query in the current indexed chapters. Try terms like &ldquo;Preamble&rdquo;, &ldquo;Citizenship&rdquo;, &ldquo;Assam Accord&rdquo;, or &ldquo;Article 14&rdquo;.
+                </div>
+              ) : (
+                <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
+                  {searchResults.map((item, idx) => (
+                    <div key={idx} className="p-3.5 rounded-lg bg-parchment-100/70 border border-parchment-200 text-xs">
+                      <div className="flex justify-between items-center mb-1.5">
+                        <span className="font-semibold text-ink-900">{item.title || item.chapter || `Result ${idx + 1}`}</span>
+                        {item.score && (
+                          <span className="badge badge-success text-[10px]">Match: {(item.score * 100).toFixed(0)}%</span>
+                        )}
+                      </div>
+                      <p className="text-ink-700 line-clamp-3 leading-relaxed mb-2 font-serif">
+                        {item.chunk || item.content || item.text || JSON.stringify(item)}
+                      </p>
+                      <div className="flex justify-end gap-2">
+                        {item.url ? (
+                          <a 
+                            href={item.url} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="text-blue font-semibold hover:underline flex items-center gap-1"
+                          >
+                            <span>Read Section in Book</span>
+                            <span>&rarr;</span>
+                          </a>
+                        ) : (
+                          <a 
+                            href="http://127.0.0.1:8095/book/read.html" 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="text-blue font-semibold hover:underline flex items-center gap-1"
+                          >
+                            <span>Open Book Reader</span>
+                            <span>&rarr;</span>
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* TAB VIEWS */}
@@ -273,9 +464,19 @@ export default function Home() {
                     </div>
                     <div className="flex justify-between items-center pt-3 border-t border-parchment-200 text-xs">
                       <span className="font-semibold text-ink-700">{s.progress}% Done</span>
-                      <Link href={`/subject/${s.slug}/blueprints/01b`} className="text-blue font-semibold hover:underline">
-                        Open Blueprint Studio &rarr;
-                      </Link>
+                      <div className="flex items-center gap-3">
+                        <Link href={`/subject/${s.slug}`} className="text-blue font-semibold hover:underline">
+                          View Details &rarr;
+                        </Link>
+                        <a 
+                          href="http://127.0.0.1:8095/blueprint" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="text-ink-600 hover:text-ink-900 text-xs"
+                        >
+                          Studio &rarr;
+                        </a>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -329,16 +530,68 @@ export default function Home() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {PHASES.map((p) => (
-                <div key={p.id} className="card p-5 border-l-4 border-blue">
-                  <div className="flex justify-between items-start mb-2">
-                    <span className="badge badge-info text-xs font-mono">{p.short}</span>
-                    <span className="text-xs text-ink-500">Agent: <strong>{p.agent}</strong></span>
+              {displayPhases.map((p: any) => (
+                <div key={p.id} className="card p-5 border-l-4 border-blue flex flex-col justify-between">
+                  <div>
+                    <div className="flex justify-between items-start mb-2">
+                      <span className="badge badge-info text-xs font-mono">{p.num || p.short}</span>
+                      <span className={cn(
+                        "badge text-[10px]",
+                        p.status === 'completed' || p.status === 'done' ? 'badge-success' :
+                        p.status === 'in-progress' || p.status === 'active' ? 'badge-info' :
+                        'badge-warning'
+                      )}>
+                        {p.status || 'active'}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-ink-900 text-base mb-1">{p.name}</h3>
+                    <p className="text-xs text-ink-600 mb-3 line-clamp-2">{p.desc}</p>
+                    
+                    {p.deliverables && p.deliverables.length > 0 && (
+                      <div className="flex flex-wrap gap-1 mb-3">
+                        {p.deliverables.map((d: string, dIdx: number) => (
+                          <span key={dIdx} className="bg-parchment-200/80 text-ink-700 text-[10px] px-1.5 py-0.5 rounded">
+                            {d}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  <h3 className="font-bold text-ink-900 text-base mb-1">{p.name}</h3>
-                  <p className="text-xs text-ink-600 line-clamp-2">{p.desc}</p>
+
+                  <div className="pt-2 border-t border-parchment-200 flex justify-between items-center text-xs text-ink-500">
+                    <span>Agent: <strong className="text-ink-700">{p.responsible || p.agent}</strong></span>
+                    <span className="text-[11px] font-mono text-ink-400">{p.group || 'Synthesis'}</span>
+                  </div>
                 </div>
               ))}
+            </div>
+          </div>
+        )}
+
+        {viewMode === 'search' && (
+          <div className="space-y-6 animate-fade-in">
+            <div>
+              <h2 className="text-2xl font-bold text-ink-900">Knowledge RAG &amp; Bare Act Search</h2>
+              <p className="text-sm text-ink-600 mt-1">
+                Real-time query engine connected to the FastAPI SQLite vector index and indexed bare acts.
+              </p>
+            </div>
+            
+            <div className="card p-6 bg-parchment-100/50">
+              <h3 className="text-sm font-bold text-ink-900 mb-2">Suggested Constitutional Research Queries:</h3>
+              <div className="flex flex-wrap gap-2 text-xs">
+                {['Assam Accord Section 6A', 'Preamble Single Citizenship', 'Article 21 Procedure Established by Law', 'Kesavananda Bharati Basic Structure', 'Governor Discretionary Powers', 'Electoral Bonds Strike Down'].map((q) => (
+                  <button
+                    key={q}
+                    onClick={() => {
+                      setSearchQuery(q);
+                    }}
+                    className="px-2.5 py-1 rounded bg-white hover:bg-parchment-200 border border-parchment-300 text-ink-700 font-medium transition-colors"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         )}
@@ -473,15 +726,18 @@ export default function Home() {
   );
 }
 
-function StatCard({ title, value, icon, color }: { title: string; value: string; icon: string; color: string }) {
+function StatCard({ title, value, subtitle, icon, color }: { title: string; value: string; subtitle?: string; icon: string; color: string }) {
   return (
-    <div className="card p-4 flex items-center justify-between">
-      <div>
+    <div className="card p-4 flex flex-col justify-between">
+      <div className="flex items-center justify-between mb-2">
         <p className="text-xs text-ink-500 uppercase tracking-wider font-semibold">{title}</p>
-        <p className="text-xl font-bold text-ink-900 mt-1">{value}</p>
+        <div className={`w-8 h-8 rounded-lg flex items-center justify-center bg-${color}/10 text-${color}`}>
+          <span className="text-lg">{icon}</span>
+        </div>
       </div>
-      <div className={`w-10 h-10 rounded-lg flex items-center justify-center bg-${color}/10 text-${color}`}>
-        <span className="text-xl">{icon}</span>
+      <div>
+        <p className="text-xl font-bold text-ink-900">{value}</p>
+        {subtitle && <p className="text-[11px] text-ink-500 mt-0.5">{subtitle}</p>}
       </div>
     </div>
   );
