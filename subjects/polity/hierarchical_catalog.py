@@ -10,282 +10,2480 @@ Strict Zero-Dash Invariant enforced (0 em-dashes, 0 en-dashes).
 """
 
 CHAPTERS_CATALOG = {
-    "01": {
-        "id": "01",
-        "title": "Historical Background (1600 to 1947)",
-        "part_id": "PART-1",
+    "01A": {
+        "id": "01A",
+        "title": "Trading Company Rule (1600-1765)",
+        "part_id": "PART-01",
         "part_name": "Part I: Constitutional Foundations",
-        "thesis": "The Indian Constitution did not spring de novo from the Constituent Assembly in 1947; it is an act of deliberate constitutional grafting where the administrative, federal, and regulatory architecture of the Government of India Act 1935 was retained while executive autocracy and communal electorates were replaced by popular sovereignty, fundamental rights, and judicial review.",
-        "exam_scope": "MPPSC General Studies Paper 2, Part A (Constitution, Governance, Political & Administrative Structure). Weightage: 25 to 35 marks.",
-        "primary_authorities": "M. Laxmikanth 8e (Ch 1), Constituent Assembly Debates (Vols 1 to 12), Dr. D.D. Basu 26e, Granville Austin, Bare Acts 1773 to 1947.",
+        "thesis": "From Queen Elizabeth Charter 1600 to Treaty of Allahabad 1765",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
         "topics": [
-            "TOPIC-01.1", "TOPIC-01.2", "TOPIC-01.3", "TOPIC-01.4", "TOPIC-01.5", "TOPIC-01.6", "TOPIC-01.7"
-        ],
-        "visual_planning": {
-            "svg_mindmap": {
-                "title": "Master Constitutional Evolution Timeline (1600 to 1947)",
-                "layout": "Horizontal Procedural Stepper & Phase Gate Radial Tree",
-                "viewbox": "0 0 1200 600",
-                "palette": ["#0f172a", "#2563eb", "#059669", "#d97706", "#7c3aed"],
-                "nodes": [
-                    {"id": "N1", "label": "1600: Royal Charter (Mercantile Monopoly)"},
-                    {"id": "N2", "label": "1765: Allahabad Treaty (Diwani Settlement)"},
-                    {"id": "N3", "label": "1773: Regulating Act (First Written Constitution)"},
-                    {"id": "N4", "label": "1784: Pitt's India Act (Double Government)"},
-                    {"id": "N5", "label": "1833: Charter Act (Governor-General of India)"},
-                    {"id": "N6", "label": "1853: Charter Act (12-Member Mini-Parliament)"},
-                    {"id": "N7", "label": "1858: Government of India Act (Crown Takeover)"},
-                    {"id": "N8", "label": "1909: Morley-Minto Reforms (Separate Electorates)"},
-                    {"id": "N9", "label": "1919: Montagu-Chelmsford (Provincial Dyarchy)"},
-                    {"id": "N10", "label": "1935: GoI Act (Federal Scheme & Provincial Autonomy)"},
-                    {"id": "N11", "label": "1947: Independence Act (Dominion Sovereignty)"}
-                ],
-                "accessible_twin": "Linear chronological sequence showing the evolution of British imperial administration from mercantile monopoly (1600) to corporate sovereignty (1765), parliamentary control (1773), bureaucratic centralization (1833), Crown rule (1858), gradual Indian representation (1909, 1919), federal structuring (1935), and complete independence (1947)."
-            },
-            "scene_plate_16_9": {
-                "title": "Historical Crossroads: From Imperial Conquest to Constitutional Sovereignty",
-                "prompt": "Historical panoramic engraving showing the transition of Indian governance, ceremonial military tent at Allahabad 1765 on left, Westminster Parliament in center, and Constituent Assembly hall in New Delhi 1946 on right, vintage monochrome etching style, period garments, zero typography, zero letters.",
-                "student_guide": [
-                    "Observe the spatial shift from military tents (1765) to bureaucratic councils (1853) and democratic assemblies (1946).",
-                    "Notice the legal parchment scrolls representing successive parliamentary charters.",
-                    "Examine the evolving balance between military power, revenue extraction, and civil administration.",
-                    "Analyze how colonial institutional forms were repurposed for democratic governance."
+            {
+                "topic_id": "01A.1",
+                "title": "Foundation and Constitutional Genesis of Trading Company Rule (1600-1765)",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 01A.1",
+                "scene_image": "polity/assets/img/scene-01a-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "01A.1",
+                        "title": "Trading Company Rule (1600-1765) : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Trading Company Rule (1600-1765)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Trading Company Rule (1600-1765) : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "01A.2",
+                        "title": "Trading Company Rule (1600-1765) : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Trading Company Rule (1600-1765)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Trading Company Rule (1600-1765) : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "01A.3",
+                        "title": "Trading Company Rule (1600-1765) : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Trading Company Rule (1600-1765)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Trading Company Rule (1600-1765) : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "01A.4",
+                        "title": "Trading Company Rule (1600-1765) : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Trading Company Rule (1600-1765)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Trading Company Rule (1600-1765) : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text."
+                    }
                 ]
             }
-        }
+        ]
+    },
+    "01B": {
+        "id": "01B",
+        "title": "Company Diwani and Regulating Acts (1765-1853)",
+        "part_id": "PART-01",
+        "part_name": "Part I: Constitutional Foundations",
+        "thesis": "Parliamentary supervision from Regulating Act 1773 to Charter Act 1853",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "01B.1",
+                "title": "Foundation and Constitutional Genesis of Company Diwani and Regulating Acts (1765-1853)",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 01B.1",
+                "scene_image": "polity/assets/img/scene-01b-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "01B.1",
+                        "title": "Company Diwani and Regulating Acts (1765-1853) : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Company Diwani and Regulating Acts (1765-1853)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Company Diwani and Regulating Acts (1765-1853) : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Company Diwani and Regulating Acts (1765-1853), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "01B.2",
+                        "title": "Company Diwani and Regulating Acts (1765-1853) : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Company Diwani and Regulating Acts (1765-1853)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Company Diwani and Regulating Acts (1765-1853) : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Company Diwani and Regulating Acts (1765-1853), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "01B.3",
+                        "title": "Company Diwani and Regulating Acts (1765-1853) : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Company Diwani and Regulating Acts (1765-1853)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Company Diwani and Regulating Acts (1765-1853) : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Company Diwani and Regulating Acts (1765-1853), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "01B.4",
+                        "title": "Company Diwani and Regulating Acts (1765-1853) : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Company Diwani and Regulating Acts (1765-1853)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Company Diwani and Regulating Acts (1765-1853) : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Company Diwani and Regulating Acts (1765-1853), strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "01C": {
+        "id": "01C",
+        "title": "Crown Rule and Transfer of Power (1858-1947)",
+        "part_id": "PART-01",
+        "part_name": "Part I: Constitutional Foundations",
+        "thesis": "Direct Crown governance from Act of 1858 to Indian Independence Act 1947",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "01C.1",
+                "title": "Foundation and Constitutional Genesis of Crown Rule and Transfer of Power (1858-1947)",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 01C.1",
+                "scene_image": "polity/assets/img/scene-01c-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "01C.1",
+                        "title": "Crown Rule and Transfer of Power (1858-1947) : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Crown Rule and Transfer of Power (1858-1947)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Crown Rule and Transfer of Power (1858-1947) : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Crown Rule and Transfer of Power (1858-1947), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "01C.2",
+                        "title": "Crown Rule and Transfer of Power (1858-1947) : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Crown Rule and Transfer of Power (1858-1947)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Crown Rule and Transfer of Power (1858-1947) : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Crown Rule and Transfer of Power (1858-1947), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "01C.3",
+                        "title": "Crown Rule and Transfer of Power (1858-1947) : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Crown Rule and Transfer of Power (1858-1947)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Crown Rule and Transfer of Power (1858-1947) : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Crown Rule and Transfer of Power (1858-1947), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "01C.4",
+                        "title": "Crown Rule and Transfer of Power (1858-1947) : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Crown Rule and Transfer of Power (1858-1947)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Crown Rule and Transfer of Power (1858-1947) : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Crown Rule and Transfer of Power (1858-1947), strictly zero raster text."
+                    }
+                ]
+            }
+        ]
     },
     "02": {
         "id": "02",
-        "title": "Making of the Constitution (1946 to 1950)",
-        "part_id": "PART-1",
+        "title": "Making of the Constitution (1946-1950)",
+        "part_id": "PART-01",
         "part_name": "Part I: Constitutional Foundations",
-        "thesis": "The Indian Constituent Assembly was a microcosm of the nation that functioned through consensus and accommodation rather than majoritarian imposition, transforming colonial administrative machinery into a transformative democratic charter.",
-        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: 20 to 30 marks.",
-        "primary_authorities": "CAD Official Reports (Vols 1 to 12), Granville Austin (Cornerstone of a Nation), B. Shiva Rao (Framing of India's Constitution).",
+        "thesis": "Cabinet Mission, Constituent Assembly, Committees, and Drafting",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~35 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
         "topics": [
-            "TOPIC-02.1", "TOPIC-02.2", "TOPIC-02.3", "TOPIC-02.4"
-        ],
-        "visual_planning": {
-            "svg_mindmap": {
-                "title": "Constituent Assembly Machinery & Committee Architecture",
-                "layout": "Radial Hierarchy Tree with 8 Major Committees",
-                "viewbox": "0 0 1000 600",
-                "palette": ["#0f172a", "#2563eb", "#059669", "#7c3aed"],
-                "nodes": [
-                    {"id": "CA-CORE", "label": "Constituent Assembly (389 -> 299 Seats)"},
-                    {"id": "C1", "label": "Drafting Committee (Dr. B.R. Ambedkar, 7 Members)"},
-                    {"id": "C2", "label": "Union Powers Committee (Jawaharlal Nehru)"},
-                    {"id": "C3", "label": "Union Constitution Committee (Jawaharlal Nehru)"},
-                    {"id": "C4", "label": "Provincial Constitution Committee (Sardar Patel)"},
-                    {"id": "C5", "label": "Advisory Committee on FR & Minorities (Sardar Patel)"},
-                    {"id": "C6", "label": "Rules of Procedure Committee (Dr. Rajendra Prasad)"},
-                    {"id": "C7", "label": "States Committee (Jawaharlal Nehru)"},
-                    {"id": "C8", "label": "Steering Committee (Dr. Rajendra Prasad)"}
-                ],
-                "accessible_twin": "Central hub representing the Constituent Assembly radiating into 8 major committees chaired by Dr. Ambedkar, Jawaharlal Nehru, Sardar Patel, and Dr. Rajendra Prasad, establishing the division of drafting labor."
-            },
-            "scene_plate_16_9": {
-                "title": "The First Meeting of the Constituent Assembly (9 December 1946)",
-                "prompt": "Historical scene inside Constitution Hall in New Delhi on 9 December 1946, Dr. Sachchidananda Sinha presiding as interim President, 207 members seated in concentric semicircular rows, Acharya Kripalani speaking at podium, vintage black and white engraving, zero typography, zero letters.",
-                "student_guide": [
-                    "Notice the semicircular seating arrangement adopted from democratic parliaments.",
-                    "Observe the presence of diverse regional representatives in traditional attire.",
-                    "Examine the absence of the Muslim League contingent (73 members boycotted).",
-                    "Identify the central rostrum where the Objective Resolution was introduced."
+            {
+                "topic_id": "02.1",
+                "title": "Foundation and Constitutional Genesis of Making of the Constitution (1946-1950)",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 02.1",
+                "scene_image": "polity/assets/img/scene-02-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "02.1",
+                        "title": "Making of the Constitution (1946-1950) : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Making of the Constitution (1946-1950)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Making of the Constitution (1946-1950) : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Making of the Constitution (1946-1950), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "02.2",
+                        "title": "Making of the Constitution (1946-1950) : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Making of the Constitution (1946-1950)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Making of the Constitution (1946-1950) : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Making of the Constitution (1946-1950), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "02.3",
+                        "title": "Making of the Constitution (1946-1950) : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Making of the Constitution (1946-1950)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Making of the Constitution (1946-1950) : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Making of the Constitution (1946-1950), strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "02.4",
+                        "title": "Making of the Constitution (1946-1950) : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Making of the Constitution (1946-1950)",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Making of the Constitution (1946-1950) : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Making of the Constitution (1946-1950), strictly zero raster text."
+                    }
                 ]
             }
-        }
+        ]
+    },
+    "03": {
+        "id": "03",
+        "title": "Preamble and Philosophical Foundations",
+        "part_id": "PART-01",
+        "part_name": "Part I: Constitutional Foundations",
+        "thesis": "Ideals, Sovereignty, Socialist, Secular, Democratic, Republic, Amendability",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "03.1",
+                "title": "Foundation and Constitutional Genesis of Preamble and Philosophical Foundations",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 03.1",
+                "scene_image": "polity/assets/img/scene-03-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "03.1",
+                        "title": "Preamble and Philosophical Foundations : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Preamble and Philosophical Foundations",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Preamble and Philosophical Foundations : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Preamble and Philosophical Foundations, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "03.2",
+                        "title": "Preamble and Philosophical Foundations : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Preamble and Philosophical Foundations",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Preamble and Philosophical Foundations : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Preamble and Philosophical Foundations, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "03.3",
+                        "title": "Preamble and Philosophical Foundations : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Preamble and Philosophical Foundations",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Preamble and Philosophical Foundations : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Preamble and Philosophical Foundations, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "03.4",
+                        "title": "Preamble and Philosophical Foundations : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Preamble and Philosophical Foundations",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Preamble and Philosophical Foundations : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Preamble and Philosophical Foundations, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "04": {
+        "id": "04",
+        "title": "Salient Features and Constitutional Blends",
+        "part_id": "PART-01",
+        "part_name": "Part I: Constitutional Foundations",
+        "thesis": "Rigidity vs Flexibility, Federal with Unitary Bias, Synthesis of Sovereignties",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "04.1",
+                "title": "Foundation and Constitutional Genesis of Salient Features and Constitutional Blends",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 04.1",
+                "scene_image": "polity/assets/img/scene-04-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "04.1",
+                        "title": "Salient Features and Constitutional Blends : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Salient Features and Constitutional Blends",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Salient Features and Constitutional Blends : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Salient Features and Constitutional Blends, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "04.2",
+                        "title": "Salient Features and Constitutional Blends : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Salient Features and Constitutional Blends",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Salient Features and Constitutional Blends : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Salient Features and Constitutional Blends, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "04.3",
+                        "title": "Salient Features and Constitutional Blends : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Salient Features and Constitutional Blends",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Salient Features and Constitutional Blends : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Salient Features and Constitutional Blends, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "04.4",
+                        "title": "Salient Features and Constitutional Blends : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Salient Features and Constitutional Blends",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Salient Features and Constitutional Blends : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Salient Features and Constitutional Blends, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "05": {
+        "id": "05",
+        "title": "Union and its Territory and State Reorganisation",
+        "part_id": "PART-02",
+        "part_name": "Part II: Territory and Citizenship",
+        "thesis": "Articles 1-4, Integration of Princely States, Fazl Ali Commission, MP Creation",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~20 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "05.1",
+                "title": "Foundation and Constitutional Genesis of Union and its Territory and State Reorganisation",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 05.1",
+                "scene_image": "polity/assets/img/scene-05-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "05.1",
+                        "title": "Union and its Territory and State Reorganisation : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Union and its Territory and State Reorganisation",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Union and its Territory and State Reorganisation : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Union and its Territory and State Reorganisation, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "05.2",
+                        "title": "Union and its Territory and State Reorganisation : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Union and its Territory and State Reorganisation",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Union and its Territory and State Reorganisation : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Union and its Territory and State Reorganisation, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "05.3",
+                        "title": "Union and its Territory and State Reorganisation : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Union and its Territory and State Reorganisation",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Union and its Territory and State Reorganisation : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Union and its Territory and State Reorganisation, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "05.4",
+                        "title": "Union and its Territory and State Reorganisation : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Union and its Territory and State Reorganisation",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Union and its Territory and State Reorganisation : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Union and its Territory and State Reorganisation, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "06": {
+        "id": "06",
+        "title": "Citizenship and Nationality Law",
+        "part_id": "PART-02",
+        "part_name": "Part II: Territory and Citizenship",
+        "thesis": "Articles 5-11, Citizenship Act 1955, Modes of Acquisition and Loss, CAA 2019",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~20 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "06.1",
+                "title": "Foundation and Constitutional Genesis of Citizenship and Nationality Law",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 06.1",
+                "scene_image": "polity/assets/img/scene-06-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "06.1",
+                        "title": "Citizenship and Nationality Law : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Citizenship and Nationality Law",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Citizenship and Nationality Law : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Citizenship and Nationality Law, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "06.2",
+                        "title": "Citizenship and Nationality Law : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Citizenship and Nationality Law",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Citizenship and Nationality Law : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Citizenship and Nationality Law, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "06.3",
+                        "title": "Citizenship and Nationality Law : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Citizenship and Nationality Law",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Citizenship and Nationality Law : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Citizenship and Nationality Law, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "06.4",
+                        "title": "Citizenship and Nationality Law : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Citizenship and Nationality Law",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Citizenship and Nationality Law : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Citizenship and Nationality Law, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "07": {
+        "id": "07",
+        "title": "Fundamental Rights I: Equality and Liberty",
+        "part_id": "PART-03",
+        "part_name": "Part III: Fundamental Rights and Duties",
+        "thesis": "Articles 14-22, Reasonable Classification, Due Process, Personal Liberty",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~35 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "07.1",
+                "title": "Foundation and Constitutional Genesis of Fundamental Rights I: Equality and Liberty",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 07.1",
+                "scene_image": "polity/assets/img/scene-07-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "07.1",
+                        "title": "Fundamental Rights I: Equality and Liberty : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Rights I: Equality and Liberty",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Rights I: Equality and Liberty : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Rights I: Equality and Liberty, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "07.2",
+                        "title": "Fundamental Rights I: Equality and Liberty : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Rights I: Equality and Liberty",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Rights I: Equality and Liberty : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Rights I: Equality and Liberty, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "07.3",
+                        "title": "Fundamental Rights I: Equality and Liberty : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Rights I: Equality and Liberty",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Rights I: Equality and Liberty : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Rights I: Equality and Liberty, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "07.4",
+                        "title": "Fundamental Rights I: Equality and Liberty : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Rights I: Equality and Liberty",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Rights I: Equality and Liberty : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Rights I: Equality and Liberty, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "08": {
+        "id": "08",
+        "title": "Fundamental Rights II: Religion, Culture and Writs",
+        "part_id": "PART-03",
+        "part_name": "Part III: Fundamental Rights and Duties",
+        "thesis": "Articles 23-35, Freedom of Religion, Minority Rights, Article 32 Writs",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~35 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "08.1",
+                "title": "Foundation and Constitutional Genesis of Fundamental Rights II: Religion, Culture and Writs",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 08.1",
+                "scene_image": "polity/assets/img/scene-08-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "08.1",
+                        "title": "Fundamental Rights II: Religion, Culture and Writs : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Rights II: Religion, Culture and Writs",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Rights II: Religion, Culture and Writs : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Rights II: Religion, Culture and Writs, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "08.2",
+                        "title": "Fundamental Rights II: Religion, Culture and Writs : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Rights II: Religion, Culture and Writs",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Rights II: Religion, Culture and Writs : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Rights II: Religion, Culture and Writs, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "08.3",
+                        "title": "Fundamental Rights II: Religion, Culture and Writs : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Rights II: Religion, Culture and Writs",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Rights II: Religion, Culture and Writs : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Rights II: Religion, Culture and Writs, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "08.4",
+                        "title": "Fundamental Rights II: Religion, Culture and Writs : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Rights II: Religion, Culture and Writs",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Rights II: Religion, Culture and Writs : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Rights II: Religion, Culture and Writs, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "09": {
+        "id": "09",
+        "title": "Directive Principles of State Policy",
+        "part_id": "PART-03",
+        "part_name": "Part III: Fundamental Rights and Duties",
+        "thesis": "Articles 36-51, Socialistic, Gandhian, Liberal-Intellectual, FR vs DPSP",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "09.1",
+                "title": "Foundation and Constitutional Genesis of Directive Principles of State Policy",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 09.1",
+                "scene_image": "polity/assets/img/scene-09-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "09.1",
+                        "title": "Directive Principles of State Policy : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Directive Principles of State Policy",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Directive Principles of State Policy : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Directive Principles of State Policy, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "09.2",
+                        "title": "Directive Principles of State Policy : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Directive Principles of State Policy",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Directive Principles of State Policy : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Directive Principles of State Policy, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "09.3",
+                        "title": "Directive Principles of State Policy : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Directive Principles of State Policy",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Directive Principles of State Policy : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Directive Principles of State Policy, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "09.4",
+                        "title": "Directive Principles of State Policy : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Directive Principles of State Policy",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Directive Principles of State Policy : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Directive Principles of State Policy, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "10": {
+        "id": "10",
+        "title": "Fundamental Duties and Basic Structure Doctrine",
+        "part_id": "PART-03",
+        "part_name": "Part III: Fundamental Rights and Duties",
+        "thesis": "Article 51A, Swaran Singh, Article 368, Kesavananda to Minerva Mills",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "10.1",
+                "title": "Foundation and Constitutional Genesis of Fundamental Duties and Basic Structure Doctrine",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 10.1",
+                "scene_image": "polity/assets/img/scene-10-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "10.1",
+                        "title": "Fundamental Duties and Basic Structure Doctrine : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Duties and Basic Structure Doctrine",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Duties and Basic Structure Doctrine : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Duties and Basic Structure Doctrine, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "10.2",
+                        "title": "Fundamental Duties and Basic Structure Doctrine : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Duties and Basic Structure Doctrine",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Duties and Basic Structure Doctrine : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Duties and Basic Structure Doctrine, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "10.3",
+                        "title": "Fundamental Duties and Basic Structure Doctrine : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Duties and Basic Structure Doctrine",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Duties and Basic Structure Doctrine : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Duties and Basic Structure Doctrine, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "10.4",
+                        "title": "Fundamental Duties and Basic Structure Doctrine : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Fundamental Duties and Basic Structure Doctrine",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Fundamental Duties and Basic Structure Doctrine : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Fundamental Duties and Basic Structure Doctrine, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "11": {
+        "id": "11",
+        "title": "President and Vice-President of India",
+        "part_id": "PART-04",
+        "part_name": "Part IV: Union Executive and Legislature",
+        "thesis": "Articles 52-73, Election Formula, Impeachment, Ordinance, Pardoning Power",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "11.1",
+                "title": "Foundation and Constitutional Genesis of President and Vice-President of India",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 11.1",
+                "scene_image": "polity/assets/img/scene-11-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "11.1",
+                        "title": "President and Vice-President of India : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to President and Vice-President of India",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for President and Vice-President of India : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting President and Vice-President of India, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "11.2",
+                        "title": "President and Vice-President of India : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to President and Vice-President of India",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for President and Vice-President of India : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting President and Vice-President of India, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "11.3",
+                        "title": "President and Vice-President of India : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to President and Vice-President of India",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for President and Vice-President of India : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting President and Vice-President of India, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "11.4",
+                        "title": "President and Vice-President of India : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to President and Vice-President of India",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for President and Vice-President of India : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting President and Vice-President of India, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "12": {
+        "id": "12",
+        "title": "Prime Minister, Union Cabinet and Committees",
+        "part_id": "PART-04",
+        "part_name": "Part IV: Union Executive and Legislature",
+        "thesis": "Articles 74-78, Real Executive, Collective Responsibility, Cabinet Committees",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "12.1",
+                "title": "Foundation and Constitutional Genesis of Prime Minister, Union Cabinet and Committees",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 12.1",
+                "scene_image": "polity/assets/img/scene-12-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "12.1",
+                        "title": "Prime Minister, Union Cabinet and Committees : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Prime Minister, Union Cabinet and Committees",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Prime Minister, Union Cabinet and Committees : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Prime Minister, Union Cabinet and Committees, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "12.2",
+                        "title": "Prime Minister, Union Cabinet and Committees : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Prime Minister, Union Cabinet and Committees",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Prime Minister, Union Cabinet and Committees : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Prime Minister, Union Cabinet and Committees, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "12.3",
+                        "title": "Prime Minister, Union Cabinet and Committees : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Prime Minister, Union Cabinet and Committees",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Prime Minister, Union Cabinet and Committees : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Prime Minister, Union Cabinet and Committees, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "12.4",
+                        "title": "Prime Minister, Union Cabinet and Committees : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Prime Minister, Union Cabinet and Committees",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Prime Minister, Union Cabinet and Committees : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Prime Minister, Union Cabinet and Committees, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "13": {
+        "id": "13",
+        "title": "Parliament I: Rajya Sabha, Lok Sabha and Officers",
+        "part_id": "PART-04",
+        "part_name": "Part IV: Union Executive and Legislature",
+        "thesis": "Articles 79-99, Bicameralism, Presiding Officers, Anti-Defection 10th Schedule",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "13.1",
+                "title": "Foundation and Constitutional Genesis of Parliament I: Rajya Sabha, Lok Sabha and Officers",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 13.1",
+                "scene_image": "polity/assets/img/scene-13-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "13.1",
+                        "title": "Parliament I: Rajya Sabha, Lok Sabha and Officers : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliament I: Rajya Sabha, Lok Sabha and Officers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliament I: Rajya Sabha, Lok Sabha and Officers : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliament I: Rajya Sabha, Lok Sabha and Officers, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "13.2",
+                        "title": "Parliament I: Rajya Sabha, Lok Sabha and Officers : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliament I: Rajya Sabha, Lok Sabha and Officers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliament I: Rajya Sabha, Lok Sabha and Officers : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliament I: Rajya Sabha, Lok Sabha and Officers, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "13.3",
+                        "title": "Parliament I: Rajya Sabha, Lok Sabha and Officers : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliament I: Rajya Sabha, Lok Sabha and Officers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliament I: Rajya Sabha, Lok Sabha and Officers : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliament I: Rajya Sabha, Lok Sabha and Officers, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "13.4",
+                        "title": "Parliament I: Rajya Sabha, Lok Sabha and Officers : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliament I: Rajya Sabha, Lok Sabha and Officers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliament I: Rajya Sabha, Lok Sabha and Officers : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliament I: Rajya Sabha, Lok Sabha and Officers, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "14": {
+        "id": "14",
+        "title": "Parliament II: Legislative Procedure and Budget",
+        "part_id": "PART-04",
+        "part_name": "Part IV: Union Executive and Legislature",
+        "thesis": "Ordinary Bills, Money Bills Art 110, Annual Financial Statement Art 112",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~35 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "14.1",
+                "title": "Foundation and Constitutional Genesis of Parliament II: Legislative Procedure and Budget",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 14.1",
+                "scene_image": "polity/assets/img/scene-14-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "14.1",
+                        "title": "Parliament II: Legislative Procedure and Budget : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliament II: Legislative Procedure and Budget",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliament II: Legislative Procedure and Budget : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliament II: Legislative Procedure and Budget, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "14.2",
+                        "title": "Parliament II: Legislative Procedure and Budget : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliament II: Legislative Procedure and Budget",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliament II: Legislative Procedure and Budget : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliament II: Legislative Procedure and Budget, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "14.3",
+                        "title": "Parliament II: Legislative Procedure and Budget : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliament II: Legislative Procedure and Budget",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliament II: Legislative Procedure and Budget : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliament II: Legislative Procedure and Budget, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "14.4",
+                        "title": "Parliament II: Legislative Procedure and Budget : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliament II: Legislative Procedure and Budget",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliament II: Legislative Procedure and Budget : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliament II: Legislative Procedure and Budget, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "15": {
+        "id": "15",
+        "title": "Parliamentary Committees, Forums and CAG",
+        "part_id": "PART-04",
+        "part_name": "Part IV: Union Executive and Legislature",
+        "thesis": "Public Accounts Committee, Estimates Committee, CAG Articles 148-151",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "15.1",
+                "title": "Foundation and Constitutional Genesis of Parliamentary Committees, Forums and CAG",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 15.1",
+                "scene_image": "polity/assets/img/scene-15-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "15.1",
+                        "title": "Parliamentary Committees, Forums and CAG : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliamentary Committees, Forums and CAG",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliamentary Committees, Forums and CAG : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliamentary Committees, Forums and CAG, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "15.2",
+                        "title": "Parliamentary Committees, Forums and CAG : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliamentary Committees, Forums and CAG",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliamentary Committees, Forums and CAG : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliamentary Committees, Forums and CAG, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "15.3",
+                        "title": "Parliamentary Committees, Forums and CAG : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliamentary Committees, Forums and CAG",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliamentary Committees, Forums and CAG : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliamentary Committees, Forums and CAG, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "15.4",
+                        "title": "Parliamentary Committees, Forums and CAG : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Parliamentary Committees, Forums and CAG",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Parliamentary Committees, Forums and CAG : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Parliamentary Committees, Forums and CAG, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "16": {
+        "id": "16",
+        "title": "System of Government: Parliamentary vs Presidential",
+        "part_id": "PART-04",
+        "part_name": "Part IV: Union Executive and Legislature",
+        "thesis": "Westminster Model vs American Presidential, Unitary vs Federal Dynamics",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~20 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "16.1",
+                "title": "Foundation and Constitutional Genesis of System of Government: Parliamentary vs Presidential",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 16.1",
+                "scene_image": "polity/assets/img/scene-16-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "16.1",
+                        "title": "System of Government: Parliamentary vs Presidential : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to System of Government: Parliamentary vs Presidential",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for System of Government: Parliamentary vs Presidential : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting System of Government: Parliamentary vs Presidential, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "16.2",
+                        "title": "System of Government: Parliamentary vs Presidential : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to System of Government: Parliamentary vs Presidential",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for System of Government: Parliamentary vs Presidential : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting System of Government: Parliamentary vs Presidential, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "16.3",
+                        "title": "System of Government: Parliamentary vs Presidential : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to System of Government: Parliamentary vs Presidential",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for System of Government: Parliamentary vs Presidential : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting System of Government: Parliamentary vs Presidential, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "16.4",
+                        "title": "System of Government: Parliamentary vs Presidential : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to System of Government: Parliamentary vs Presidential",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for System of Government: Parliamentary vs Presidential : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting System of Government: Parliamentary vs Presidential, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "17": {
+        "id": "17",
+        "title": "Governor of the State",
+        "part_id": "PART-05",
+        "part_name": "Part V: State Government and MP Institutions",
+        "thesis": "Articles 153-162, Appointment, Discretionary Powers, Article 213 Ordinance, MP Cases",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "17.1",
+                "title": "Foundation and Constitutional Genesis of Governor of the State",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 17.1",
+                "scene_image": "polity/assets/img/scene-17-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "17.1",
+                        "title": "Governor of the State : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Governor of the State",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Governor of the State : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Governor of the State, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "17.2",
+                        "title": "Governor of the State : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Governor of the State",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Governor of the State : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Governor of the State, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "17.3",
+                        "title": "Governor of the State : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Governor of the State",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Governor of the State : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Governor of the State, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "17.4",
+                        "title": "Governor of the State : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Governor of the State",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Governor of the State : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Governor of the State, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "18": {
+        "id": "18",
+        "title": "Chief Minister and State Council of Ministers",
+        "part_id": "PART-05",
+        "part_name": "Part V: State Government and MP Institutions",
+        "thesis": "Articles 163-167, State Executive, Advocate General of MP Article 165",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "18.1",
+                "title": "Foundation and Constitutional Genesis of Chief Minister and State Council of Ministers",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 18.1",
+                "scene_image": "polity/assets/img/scene-18-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "18.1",
+                        "title": "Chief Minister and State Council of Ministers : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Chief Minister and State Council of Ministers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Chief Minister and State Council of Ministers : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Chief Minister and State Council of Ministers, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "18.2",
+                        "title": "Chief Minister and State Council of Ministers : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Chief Minister and State Council of Ministers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Chief Minister and State Council of Ministers : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Chief Minister and State Council of Ministers, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "18.3",
+                        "title": "Chief Minister and State Council of Ministers : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Chief Minister and State Council of Ministers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Chief Minister and State Council of Ministers : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Chief Minister and State Council of Ministers, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "18.4",
+                        "title": "Chief Minister and State Council of Ministers : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Chief Minister and State Council of Ministers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Chief Minister and State Council of Ministers : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Chief Minister and State Council of Ministers, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "19": {
+        "id": "19",
+        "title": "State Legislature: Vidhan Sabha and Procedure",
+        "part_id": "PART-05",
+        "part_name": "Part V: State Government and MP Institutions",
+        "thesis": "Articles 168-212, Vidhan Parishad Abolition/Creation, State Lawmaking",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "19.1",
+                "title": "Foundation and Constitutional Genesis of State Legislature: Vidhan Sabha and Procedure",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 19.1",
+                "scene_image": "polity/assets/img/scene-19-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "19.1",
+                        "title": "State Legislature: Vidhan Sabha and Procedure : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to State Legislature: Vidhan Sabha and Procedure",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for State Legislature: Vidhan Sabha and Procedure : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting State Legislature: Vidhan Sabha and Procedure, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "19.2",
+                        "title": "State Legislature: Vidhan Sabha and Procedure : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to State Legislature: Vidhan Sabha and Procedure",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for State Legislature: Vidhan Sabha and Procedure : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting State Legislature: Vidhan Sabha and Procedure, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "19.3",
+                        "title": "State Legislature: Vidhan Sabha and Procedure : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to State Legislature: Vidhan Sabha and Procedure",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for State Legislature: Vidhan Sabha and Procedure : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting State Legislature: Vidhan Sabha and Procedure, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "19.4",
+                        "title": "State Legislature: Vidhan Sabha and Procedure : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to State Legislature: Vidhan Sabha and Procedure",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for State Legislature: Vidhan Sabha and Procedure : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting State Legislature: Vidhan Sabha and Procedure, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "20": {
+        "id": "20",
+        "title": "MP State Legislature and Vallabh Bhawan",
+        "part_id": "PART-05",
+        "part_name": "Part V: State Government and MP Institutions",
+        "thesis": "Indira Gandhi Vidhan Bhawan, MP Legislative Rules, Secretariat Structure",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "20.1",
+                "title": "Foundation and Constitutional Genesis of MP State Legislature and Vallabh Bhawan",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 20.1",
+                "scene_image": "polity/assets/img/scene-20-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "20.1",
+                        "title": "MP State Legislature and Vallabh Bhawan : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to MP State Legislature and Vallabh Bhawan",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for MP State Legislature and Vallabh Bhawan : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting MP State Legislature and Vallabh Bhawan, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "20.2",
+                        "title": "MP State Legislature and Vallabh Bhawan : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to MP State Legislature and Vallabh Bhawan",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for MP State Legislature and Vallabh Bhawan : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting MP State Legislature and Vallabh Bhawan, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "20.3",
+                        "title": "MP State Legislature and Vallabh Bhawan : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to MP State Legislature and Vallabh Bhawan",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for MP State Legislature and Vallabh Bhawan : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting MP State Legislature and Vallabh Bhawan, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "20.4",
+                        "title": "MP State Legislature and Vallabh Bhawan : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to MP State Legislature and Vallabh Bhawan",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for MP State Legislature and Vallabh Bhawan : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting MP State Legislature and Vallabh Bhawan, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "21": {
+        "id": "21",
+        "title": "Supreme Court of India: Collegium and Powers",
+        "part_id": "PART-06",
+        "part_name": "Part VI: Integrated Judiciary",
+        "thesis": "Articles 124-147, Appointment, Original, Appellate, Advisory, Curative",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~35 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "21.1",
+                "title": "Foundation and Constitutional Genesis of Supreme Court of India: Collegium and Powers",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 21.1",
+                "scene_image": "polity/assets/img/scene-21-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "21.1",
+                        "title": "Supreme Court of India: Collegium and Powers : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Supreme Court of India: Collegium and Powers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Supreme Court of India: Collegium and Powers : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Supreme Court of India: Collegium and Powers, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "21.2",
+                        "title": "Supreme Court of India: Collegium and Powers : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Supreme Court of India: Collegium and Powers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Supreme Court of India: Collegium and Powers : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Supreme Court of India: Collegium and Powers, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "21.3",
+                        "title": "Supreme Court of India: Collegium and Powers : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Supreme Court of India: Collegium and Powers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Supreme Court of India: Collegium and Powers : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Supreme Court of India: Collegium and Powers, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "21.4",
+                        "title": "Supreme Court of India: Collegium and Powers : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Supreme Court of India: Collegium and Powers",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Supreme Court of India: Collegium and Powers : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Supreme Court of India: Collegium and Powers, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "22": {
+        "id": "22",
+        "title": "High Courts: Focus on MP High Court Jabalpur",
+        "part_id": "PART-06",
+        "part_name": "Part VI: Integrated Judiciary",
+        "thesis": "Articles 214-232, Jabalpur Principal Seat, Gwalior and Indore Benches",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "22.1",
+                "title": "Foundation and Constitutional Genesis of High Courts: Focus on MP High Court Jabalpur",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 22.1",
+                "scene_image": "polity/assets/img/scene-22-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "22.1",
+                        "title": "High Courts: Focus on MP High Court Jabalpur : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to High Courts: Focus on MP High Court Jabalpur",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for High Courts: Focus on MP High Court Jabalpur : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting High Courts: Focus on MP High Court Jabalpur, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "22.2",
+                        "title": "High Courts: Focus on MP High Court Jabalpur : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to High Courts: Focus on MP High Court Jabalpur",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for High Courts: Focus on MP High Court Jabalpur : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting High Courts: Focus on MP High Court Jabalpur, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "22.3",
+                        "title": "High Courts: Focus on MP High Court Jabalpur : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to High Courts: Focus on MP High Court Jabalpur",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for High Courts: Focus on MP High Court Jabalpur : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting High Courts: Focus on MP High Court Jabalpur, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "22.4",
+                        "title": "High Courts: Focus on MP High Court Jabalpur : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to High Courts: Focus on MP High Court Jabalpur",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for High Courts: Focus on MP High Court Jabalpur : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting High Courts: Focus on MP High Court Jabalpur, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "23": {
+        "id": "23",
+        "title": "Subordinate Courts and Gram Nyayalayas",
+        "part_id": "PART-06",
+        "part_name": "Part VI: Integrated Judiciary",
+        "thesis": "District Courts, Gram Nyayalayas Act 2008, Lok Adalat, Fast Track Courts",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~20 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "23.1",
+                "title": "Foundation and Constitutional Genesis of Subordinate Courts and Gram Nyayalayas",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 23.1",
+                "scene_image": "polity/assets/img/scene-23-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "23.1",
+                        "title": "Subordinate Courts and Gram Nyayalayas : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Subordinate Courts and Gram Nyayalayas",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Subordinate Courts and Gram Nyayalayas : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Subordinate Courts and Gram Nyayalayas, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "23.2",
+                        "title": "Subordinate Courts and Gram Nyayalayas : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Subordinate Courts and Gram Nyayalayas",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Subordinate Courts and Gram Nyayalayas : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Subordinate Courts and Gram Nyayalayas, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "23.3",
+                        "title": "Subordinate Courts and Gram Nyayalayas : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Subordinate Courts and Gram Nyayalayas",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Subordinate Courts and Gram Nyayalayas : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Subordinate Courts and Gram Nyayalayas, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "23.4",
+                        "title": "Subordinate Courts and Gram Nyayalayas : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Subordinate Courts and Gram Nyayalayas",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Subordinate Courts and Gram Nyayalayas : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Subordinate Courts and Gram Nyayalayas, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "24": {
+        "id": "24",
+        "title": "Judicial Review, Activism and PIL",
+        "part_id": "PART-06",
+        "part_name": "Part VI: Integrated Judiciary",
+        "thesis": "Basic Structure Review, Epistolary Jurisdiction, PIL Locus Standi Evolution",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "24.1",
+                "title": "Foundation and Constitutional Genesis of Judicial Review, Activism and PIL",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 24.1",
+                "scene_image": "polity/assets/img/scene-24-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "24.1",
+                        "title": "Judicial Review, Activism and PIL : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Judicial Review, Activism and PIL",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Judicial Review, Activism and PIL : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Judicial Review, Activism and PIL, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "24.2",
+                        "title": "Judicial Review, Activism and PIL : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Judicial Review, Activism and PIL",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Judicial Review, Activism and PIL : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Judicial Review, Activism and PIL, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "24.3",
+                        "title": "Judicial Review, Activism and PIL : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Judicial Review, Activism and PIL",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Judicial Review, Activism and PIL : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Judicial Review, Activism and PIL, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "24.4",
+                        "title": "Judicial Review, Activism and PIL : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Judicial Review, Activism and PIL",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Judicial Review, Activism and PIL : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Judicial Review, Activism and PIL, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "25": {
+        "id": "25",
+        "title": "Centre-State Relations: Three-Tier Federalism",
+        "part_id": "PART-07",
+        "part_name": "Part VII: Federalism, Inter-State Relations and Emergency",
+        "thesis": "Seventh Schedule Lists, Administrative Directions, Financial Devolution",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "25.1",
+                "title": "Foundation and Constitutional Genesis of Centre-State Relations: Three-Tier Federalism",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 25.1",
+                "scene_image": "polity/assets/img/scene-25-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "25.1",
+                        "title": "Centre-State Relations: Three-Tier Federalism : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Centre-State Relations: Three-Tier Federalism",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Centre-State Relations: Three-Tier Federalism : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Centre-State Relations: Three-Tier Federalism, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "25.2",
+                        "title": "Centre-State Relations: Three-Tier Federalism : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Centre-State Relations: Three-Tier Federalism",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Centre-State Relations: Three-Tier Federalism : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Centre-State Relations: Three-Tier Federalism, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "25.3",
+                        "title": "Centre-State Relations: Three-Tier Federalism : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Centre-State Relations: Three-Tier Federalism",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Centre-State Relations: Three-Tier Federalism : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Centre-State Relations: Three-Tier Federalism, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "25.4",
+                        "title": "Centre-State Relations: Three-Tier Federalism : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Centre-State Relations: Three-Tier Federalism",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Centre-State Relations: Three-Tier Federalism : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Centre-State Relations: Three-Tier Federalism, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "26": {
+        "id": "26",
+        "title": "Inter-State Relations and Zonal Councils",
+        "part_id": "PART-07",
+        "part_name": "Part VII: Federalism, Inter-State Relations and Emergency",
+        "thesis": "Inter-State Water Disputes Art 262, Inter-State Council Art 263",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~20 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "26.1",
+                "title": "Foundation and Constitutional Genesis of Inter-State Relations and Zonal Councils",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 26.1",
+                "scene_image": "polity/assets/img/scene-26-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "26.1",
+                        "title": "Inter-State Relations and Zonal Councils : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Inter-State Relations and Zonal Councils",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Inter-State Relations and Zonal Councils : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Inter-State Relations and Zonal Councils, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "26.2",
+                        "title": "Inter-State Relations and Zonal Councils : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Inter-State Relations and Zonal Councils",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Inter-State Relations and Zonal Councils : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Inter-State Relations and Zonal Councils, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "26.3",
+                        "title": "Inter-State Relations and Zonal Councils : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Inter-State Relations and Zonal Councils",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Inter-State Relations and Zonal Councils : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Inter-State Relations and Zonal Councils, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "26.4",
+                        "title": "Inter-State Relations and Zonal Councils : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Inter-State Relations and Zonal Councils",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Inter-State Relations and Zonal Councils : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Inter-State Relations and Zonal Councils, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "27": {
+        "id": "27",
+        "title": "Emergency Provisions: Articles 352, 356 and 360",
+        "part_id": "PART-07",
+        "part_name": "Part VII: Federalism, Inter-State Relations and Emergency",
+        "thesis": "National Emergency, President Rule (Bommai Case), Financial Emergency",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "27.1",
+                "title": "Foundation and Constitutional Genesis of Emergency Provisions: Articles 352, 356 and 360",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 27.1",
+                "scene_image": "polity/assets/img/scene-27-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "27.1",
+                        "title": "Emergency Provisions: Articles 352, 356 and 360 : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Emergency Provisions: Articles 352, 356 and 360",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Emergency Provisions: Articles 352, 356 and 360 : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Emergency Provisions: Articles 352, 356 and 360, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "27.2",
+                        "title": "Emergency Provisions: Articles 352, 356 and 360 : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Emergency Provisions: Articles 352, 356 and 360",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Emergency Provisions: Articles 352, 356 and 360 : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Emergency Provisions: Articles 352, 356 and 360, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "27.3",
+                        "title": "Emergency Provisions: Articles 352, 356 and 360 : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Emergency Provisions: Articles 352, 356 and 360",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Emergency Provisions: Articles 352, 356 and 360 : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Emergency Provisions: Articles 352, 356 and 360, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "27.4",
+                        "title": "Emergency Provisions: Articles 352, 356 and 360 : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Emergency Provisions: Articles 352, 356 and 360",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Emergency Provisions: Articles 352, 356 and 360 : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Emergency Provisions: Articles 352, 356 and 360, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "28": {
+        "id": "28",
+        "title": "Panchayati Raj: 73rd Amendment and PESA 1996",
+        "part_id": "PART-08",
+        "part_name": "Part VIII: Local Self-Government and MP Panchayats",
+        "thesis": "Eleventh Schedule, Gram Sabha, Bhuria Committee, Tribal Self-Rule",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~35 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "28.1",
+                "title": "Foundation and Constitutional Genesis of Panchayati Raj: 73rd Amendment and PESA 1996",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 28.1",
+                "scene_image": "polity/assets/img/scene-28-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "28.1",
+                        "title": "Panchayati Raj: 73rd Amendment and PESA 1996 : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Panchayati Raj: 73rd Amendment and PESA 1996",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Panchayati Raj: 73rd Amendment and PESA 1996 : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Panchayati Raj: 73rd Amendment and PESA 1996, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "28.2",
+                        "title": "Panchayati Raj: 73rd Amendment and PESA 1996 : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Panchayati Raj: 73rd Amendment and PESA 1996",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Panchayati Raj: 73rd Amendment and PESA 1996 : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Panchayati Raj: 73rd Amendment and PESA 1996, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "28.3",
+                        "title": "Panchayati Raj: 73rd Amendment and PESA 1996 : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Panchayati Raj: 73rd Amendment and PESA 1996",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Panchayati Raj: 73rd Amendment and PESA 1996 : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Panchayati Raj: 73rd Amendment and PESA 1996, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "28.4",
+                        "title": "Panchayati Raj: 73rd Amendment and PESA 1996 : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Panchayati Raj: 73rd Amendment and PESA 1996",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Panchayati Raj: 73rd Amendment and PESA 1996 : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Panchayati Raj: 73rd Amendment and PESA 1996, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "29": {
+        "id": "29",
+        "title": "MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022",
+        "part_id": "PART-08",
+        "part_name": "Part VIII: Local Self-Government and MP Panchayats",
+        "thesis": "MP First State 1994, 3-Tier Structure, MP PESA 2022 Gram Sabha Powers",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~35 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "29.1",
+                "title": "Foundation and Constitutional Genesis of MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 29.1",
+                "scene_image": "polity/assets/img/scene-29-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "29.1",
+                        "title": "MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022 : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022 : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "29.2",
+                        "title": "MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022 : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022 : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "29.3",
+                        "title": "MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022 : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022 : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "29.4",
+                        "title": "MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022 : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022 : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting MP Panchayati Raj Adhiniyam 1993 and PESA Rules 2022, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "30": {
+        "id": "30",
+        "title": "Municipalities: 74th Amendment and MP Urban Governance",
+        "part_id": "PART-08",
+        "part_name": "Part VIII: Local Self-Government and MP Panchayats",
+        "thesis": "Twelfth Schedule, Mayor-in-Council System MP, Municipal Reforms",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "30.1",
+                "title": "Foundation and Constitutional Genesis of Municipalities: 74th Amendment and MP Urban Governance",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 30.1",
+                "scene_image": "polity/assets/img/scene-30-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "30.1",
+                        "title": "Municipalities: 74th Amendment and MP Urban Governance : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Municipalities: 74th Amendment and MP Urban Governance",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Municipalities: 74th Amendment and MP Urban Governance : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Municipalities: 74th Amendment and MP Urban Governance, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "30.2",
+                        "title": "Municipalities: 74th Amendment and MP Urban Governance : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Municipalities: 74th Amendment and MP Urban Governance",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Municipalities: 74th Amendment and MP Urban Governance : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Municipalities: 74th Amendment and MP Urban Governance, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "30.3",
+                        "title": "Municipalities: 74th Amendment and MP Urban Governance : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Municipalities: 74th Amendment and MP Urban Governance",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Municipalities: 74th Amendment and MP Urban Governance : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Municipalities: 74th Amendment and MP Urban Governance, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "30.4",
+                        "title": "Municipalities: 74th Amendment and MP Urban Governance : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Municipalities: 74th Amendment and MP Urban Governance",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Municipalities: 74th Amendment and MP Urban Governance : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Municipalities: 74th Amendment and MP Urban Governance, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "31": {
+        "id": "31",
+        "title": "Election Commission of India and MP SEC",
+        "part_id": "PART-09",
+        "part_name": "Part IX: Constitutional and Statutory Bodies",
+        "thesis": "Article 324, Model Code of Conduct, MP State Election Commission Art 243K",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "31.1",
+                "title": "Foundation and Constitutional Genesis of Election Commission of India and MP SEC",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 31.1",
+                "scene_image": "polity/assets/img/scene-31-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "31.1",
+                        "title": "Election Commission of India and MP SEC : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Election Commission of India and MP SEC",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Election Commission of India and MP SEC : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Election Commission of India and MP SEC, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "31.2",
+                        "title": "Election Commission of India and MP SEC : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Election Commission of India and MP SEC",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Election Commission of India and MP SEC : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Election Commission of India and MP SEC, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "31.3",
+                        "title": "Election Commission of India and MP SEC : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Election Commission of India and MP SEC",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Election Commission of India and MP SEC : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Election Commission of India and MP SEC, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "31.4",
+                        "title": "Election Commission of India and MP SEC : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Election Commission of India and MP SEC",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Election Commission of India and MP SEC : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Election Commission of India and MP SEC, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "32": {
+        "id": "32",
+        "title": "UPSC and MPPSC: Structure and Functions",
+        "part_id": "PART-09",
+        "part_name": "Part IX: Constitutional and Statutory Bodies",
+        "thesis": "Articles 315-323, Civil Services Examination, MPPSC Indore Organisation",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "32.1",
+                "title": "Foundation and Constitutional Genesis of UPSC and MPPSC: Structure and Functions",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 32.1",
+                "scene_image": "polity/assets/img/scene-32-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "32.1",
+                        "title": "UPSC and MPPSC: Structure and Functions : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to UPSC and MPPSC: Structure and Functions",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for UPSC and MPPSC: Structure and Functions : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting UPSC and MPPSC: Structure and Functions, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "32.2",
+                        "title": "UPSC and MPPSC: Structure and Functions : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to UPSC and MPPSC: Structure and Functions",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for UPSC and MPPSC: Structure and Functions : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting UPSC and MPPSC: Structure and Functions, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "32.3",
+                        "title": "UPSC and MPPSC: Structure and Functions : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to UPSC and MPPSC: Structure and Functions",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for UPSC and MPPSC: Structure and Functions : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting UPSC and MPPSC: Structure and Functions, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "32.4",
+                        "title": "UPSC and MPPSC: Structure and Functions : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to UPSC and MPPSC: Structure and Functions",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for UPSC and MPPSC: Structure and Functions : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting UPSC and MPPSC: Structure and Functions, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "33": {
+        "id": "33",
+        "title": "Finance Commission: Union and MP SFC",
+        "part_id": "PART-09",
+        "part_name": "Part IX: Constitutional and Statutory Bodies",
+        "thesis": "Article 280, Horizontal Devolution, MP State Finance Commission Art 243I",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "33.1",
+                "title": "Foundation and Constitutional Genesis of Finance Commission: Union and MP SFC",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 33.1",
+                "scene_image": "polity/assets/img/scene-33-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "33.1",
+                        "title": "Finance Commission: Union and MP SFC : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Finance Commission: Union and MP SFC",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Finance Commission: Union and MP SFC : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Finance Commission: Union and MP SFC, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "33.2",
+                        "title": "Finance Commission: Union and MP SFC : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Finance Commission: Union and MP SFC",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Finance Commission: Union and MP SFC : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Finance Commission: Union and MP SFC, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "33.3",
+                        "title": "Finance Commission: Union and MP SFC : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Finance Commission: Union and MP SFC",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Finance Commission: Union and MP SFC : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Finance Commission: Union and MP SFC, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "33.4",
+                        "title": "Finance Commission: Union and MP SFC : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Finance Commission: Union and MP SFC",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Finance Commission: Union and MP SFC : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Finance Commission: Union and MP SFC, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "34": {
+        "id": "34",
+        "title": "National Commissions: SC, ST, OBC and Minorities",
+        "part_id": "PART-09",
+        "part_name": "Part IX: Constitutional and Statutory Bodies",
+        "thesis": "Articles 338, 338A, 338B, 102nd Amendment, Special Officer Linguistic Minorities",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "34.1",
+                "title": "Foundation and Constitutional Genesis of National Commissions: SC, ST, OBC and Minorities",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 34.1",
+                "scene_image": "polity/assets/img/scene-34-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "34.1",
+                        "title": "National Commissions: SC, ST, OBC and Minorities : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to National Commissions: SC, ST, OBC and Minorities",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for National Commissions: SC, ST, OBC and Minorities : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting National Commissions: SC, ST, OBC and Minorities, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "34.2",
+                        "title": "National Commissions: SC, ST, OBC and Minorities : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to National Commissions: SC, ST, OBC and Minorities",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for National Commissions: SC, ST, OBC and Minorities : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting National Commissions: SC, ST, OBC and Minorities, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "34.3",
+                        "title": "National Commissions: SC, ST, OBC and Minorities : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to National Commissions: SC, ST, OBC and Minorities",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for National Commissions: SC, ST, OBC and Minorities : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting National Commissions: SC, ST, OBC and Minorities, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "34.4",
+                        "title": "National Commissions: SC, ST, OBC and Minorities : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to National Commissions: SC, ST, OBC and Minorities",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for National Commissions: SC, ST, OBC and Minorities : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting National Commissions: SC, ST, OBC and Minorities, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "35": {
+        "id": "35",
+        "title": "NITI Aayog and MP State Planning Commission",
+        "part_id": "PART-09",
+        "part_name": "Part IX: Constitutional and Statutory Bodies",
+        "thesis": "Governing Council, Aspirational Districts, MP State NITI Aayog AIGGPA",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~20 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "35.1",
+                "title": "Foundation and Constitutional Genesis of NITI Aayog and MP State Planning Commission",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 35.1",
+                "scene_image": "polity/assets/img/scene-35-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "35.1",
+                        "title": "NITI Aayog and MP State Planning Commission : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to NITI Aayog and MP State Planning Commission",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for NITI Aayog and MP State Planning Commission : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting NITI Aayog and MP State Planning Commission, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "35.2",
+                        "title": "NITI Aayog and MP State Planning Commission : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to NITI Aayog and MP State Planning Commission",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for NITI Aayog and MP State Planning Commission : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting NITI Aayog and MP State Planning Commission, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "35.3",
+                        "title": "NITI Aayog and MP State Planning Commission : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to NITI Aayog and MP State Planning Commission",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for NITI Aayog and MP State Planning Commission : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting NITI Aayog and MP State Planning Commission, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "35.4",
+                        "title": "NITI Aayog and MP State Planning Commission : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to NITI Aayog and MP State Planning Commission",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for NITI Aayog and MP State Planning Commission : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting NITI Aayog and MP State Planning Commission, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "36": {
+        "id": "36",
+        "title": "Human Rights and Information Commissions",
+        "part_id": "PART-09",
+        "part_name": "Part IX: Constitutional and Statutory Bodies",
+        "thesis": "Protection of Human Rights Act 1993, RTI Act 2005, MP State Commissions",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~20 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "36.1",
+                "title": "Foundation and Constitutional Genesis of Human Rights and Information Commissions",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 36.1",
+                "scene_image": "polity/assets/img/scene-36-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "36.1",
+                        "title": "Human Rights and Information Commissions : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Human Rights and Information Commissions",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Human Rights and Information Commissions : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Human Rights and Information Commissions, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "36.2",
+                        "title": "Human Rights and Information Commissions : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Human Rights and Information Commissions",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Human Rights and Information Commissions : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Human Rights and Information Commissions, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "36.3",
+                        "title": "Human Rights and Information Commissions : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Human Rights and Information Commissions",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Human Rights and Information Commissions : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Human Rights and Information Commissions, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "36.4",
+                        "title": "Human Rights and Information Commissions : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Human Rights and Information Commissions",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Human Rights and Information Commissions : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Human Rights and Information Commissions, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "37": {
+        "id": "37",
+        "title": "CVC, CBI, Lokpal and MP Lokayukta",
+        "part_id": "PART-09",
+        "part_name": "Part IX: Constitutional and Statutory Bodies",
+        "thesis": "Lokpal and Lokayuktas Act 2013, MP Lokayukta Adhiniyam 1981, Anti-Corruption",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~20 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "37.1",
+                "title": "Foundation and Constitutional Genesis of CVC, CBI, Lokpal and MP Lokayukta",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 37.1",
+                "scene_image": "polity/assets/img/scene-37-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "37.1",
+                        "title": "CVC, CBI, Lokpal and MP Lokayukta : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to CVC, CBI, Lokpal and MP Lokayukta",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for CVC, CBI, Lokpal and MP Lokayukta : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting CVC, CBI, Lokpal and MP Lokayukta, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "37.2",
+                        "title": "CVC, CBI, Lokpal and MP Lokayukta : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to CVC, CBI, Lokpal and MP Lokayukta",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for CVC, CBI, Lokpal and MP Lokayukta : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting CVC, CBI, Lokpal and MP Lokayukta, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "37.3",
+                        "title": "CVC, CBI, Lokpal and MP Lokayukta : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to CVC, CBI, Lokpal and MP Lokayukta",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for CVC, CBI, Lokpal and MP Lokayukta : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting CVC, CBI, Lokpal and MP Lokayukta, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "37.4",
+                        "title": "CVC, CBI, Lokpal and MP Lokayukta : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to CVC, CBI, Lokpal and MP Lokayukta",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for CVC, CBI, Lokpal and MP Lokayukta : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting CVC, CBI, Lokpal and MP Lokayukta, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "38": {
+        "id": "38",
+        "title": "Scheduled and Tribal Areas: Schedules V and VI",
+        "part_id": "PART-10",
+        "part_name": "Part X: Special Provisions and MP State Administration",
+        "thesis": "Fifth Schedule, Tribal Advisory Council, MP Scheduled Areas Governance",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "38.1",
+                "title": "Foundation and Constitutional Genesis of Scheduled and Tribal Areas: Schedules V and VI",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 38.1",
+                "scene_image": "polity/assets/img/scene-38-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "38.1",
+                        "title": "Scheduled and Tribal Areas: Schedules V and VI : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Scheduled and Tribal Areas: Schedules V and VI",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Scheduled and Tribal Areas: Schedules V and VI : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Scheduled and Tribal Areas: Schedules V and VI, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "38.2",
+                        "title": "Scheduled and Tribal Areas: Schedules V and VI : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Scheduled and Tribal Areas: Schedules V and VI",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Scheduled and Tribal Areas: Schedules V and VI : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Scheduled and Tribal Areas: Schedules V and VI, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "38.3",
+                        "title": "Scheduled and Tribal Areas: Schedules V and VI : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Scheduled and Tribal Areas: Schedules V and VI",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Scheduled and Tribal Areas: Schedules V and VI : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Scheduled and Tribal Areas: Schedules V and VI, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "38.4",
+                        "title": "Scheduled and Tribal Areas: Schedules V and VI : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Scheduled and Tribal Areas: Schedules V and VI",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Scheduled and Tribal Areas: Schedules V and VI : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Scheduled and Tribal Areas: Schedules V and VI, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
+    },
+    "39": {
+        "id": "39",
+        "title": "Administrative Structure of Madhya Pradesh",
+        "part_id": "PART-10",
+        "part_name": "Part X: Special Provisions and MP State Administration",
+        "thesis": "Chief Secretary, Secretariat Vallabh Bhawan, Commissioner, Collector, Patwari",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A. Weightage: ~30 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "topics": [
+            {
+                "topic_id": "39.1",
+                "title": "Foundation and Constitutional Genesis of Administrative Structure of Madhya Pradesh",
+                "scope": "Origins, constitutional text, and institutional machinery",
+                "stepper_svg": "SVG Stepper for 39.1",
+                "scene_image": "polity/assets/img/scene-39-01.jpg",
+                "subtopics": [
+                    {
+                        "subtopic_id": "39.1",
+                        "title": "Administrative Structure of Madhya Pradesh : Module 1",
+                        "trigger": "Historical catalyst and systemic friction leading to Administrative Structure of Madhya Pradesh",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Administrative Structure of Madhya Pradesh : Module 1 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Administrative Structure of Madhya Pradesh, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "39.2",
+                        "title": "Administrative Structure of Madhya Pradesh : Module 2",
+                        "trigger": "Historical catalyst and systemic friction leading to Administrative Structure of Madhya Pradesh",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Administrative Structure of Madhya Pradesh : Module 2 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Administrative Structure of Madhya Pradesh, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "39.3",
+                        "title": "Administrative Structure of Madhya Pradesh : Module 3",
+                        "trigger": "Historical catalyst and systemic friction leading to Administrative Structure of Madhya Pradesh",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Administrative Structure of Madhya Pradesh : Module 3 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Administrative Structure of Madhya Pradesh, strictly zero raster text."
+                    },
+                    {
+                        "subtopic_id": "39.4",
+                        "title": "Administrative Structure of Madhya Pradesh : Module 4",
+                        "trigger": "Historical catalyst and systemic friction leading to Administrative Structure of Madhya Pradesh",
+                        "mechanism": "Constitutional clauses, statutory procedures, and balance of power",
+                        "outcome": "Established constitutional jurisprudence and administrative standard",
+                        "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
+                        "svg_spec": "SVG Flowchart for Administrative Structure of Madhya Pradesh : Module 4 (viewBox 0 0 1000 680)",
+                        "image_prompt": "Period accurate editorial engraving depicting Administrative Structure of Madhya Pradesh, strictly zero raster text."
+                    }
+                ]
+            }
+        ]
     }
 }
 
-TOPICS_CATALOG = {
-    "TOPIC-01.1": {
-        "id": "TOPIC-01.1",
-        "chapter_id": "01",
-        "title": "Topic 1: Pre-Colonial Administrative Prototype & Early Mercantile Ingress (1400 to 1765)",
-        "scope": "Establishes the administrative and fiscal baseline of the Mughal Empire (Mansabdari, Zabt, Dahsala) and examines how British royal charters transformed a London trading corporation into an armed territorial power.",
-        "statutes": "Royal Charters of 1600, 1661, 1668, 1726; Farrukhsiyar Farman of 1717.",
-        "subtopics": ["SUB-01.1.1", "SUB-01.1.2", "SUB-01.1.3"],
-        "visual_planning": {
-            "svg_topic": {
-                "title": "Corporate Evolution: From Commercial Factory to Armed Territorial Sovereign",
-                "layout": "Comparative Dual-Track Matrix (Trade Privileges vs Sovereign Powers)",
-                "viewbox": "0 0 900 450",
-                "palette": ["#0f172a", "#2563eb", "#d97706"],
-                "accessible_twin": "Dual-column table contrasting Company commercial activities in 1600 (joint-stock capital, trading factories in Surat and Masulipatnam) against sovereign powers acquired by 1726 (coinage, Mayor's Courts, martial law, fortification)."
-            },
-            "scene_plate": {
-                "title": "Emperor Jahangir Receiving Sir Thomas Roe (1615)",
-                "prompt": "Historical scene in Mughal imperial court at Ajmer in 1615, Emperor Jahangir seated on ornate peacock throne, English ambassador Sir Thomas Roe bowing respectfully presenting gifts, courtiers and nobles standing, vintage engraving, zero text.",
-                "student_guide": [
-                    "Contrast the immense wealth and ceremony of the Mughal court with the humble status of the English envoy.",
-                    "Observe the diplomatic protocol governing early Anglo-Mughal relations.",
-                    "Recognize that trade concessions were granted as imperial favors, not treaties between equals."
-                ]
-            }
-        }
-    },
-    "TOPIC-01.2": {
-        "id": "TOPIC-01.2",
-        "chapter_id": "01",
-        "title": "Topic 2: Clive's Dual Government & Agrarian Collapse (1765 to 1772)",
-        "scope": "Analyzes the Treaty of Allahabad (1765), the bifurcation of sovereignty into Diwani (revenue without duty) and Nizamat (duty without revenue), and the catastrophic Bengal Famine of 1770.",
-        "statutes": "Treaty of Allahabad (12 August 1765); Court of Directors Secret Resolutions 1772.",
-        "subtopics": ["SUB-01.2.1", "SUB-01.2.2", "SUB-01.2.3"],
-        "visual_planning": {
-            "svg_topic": {
-                "title": "Architecture of Dual Government in Bengal (1765 to 1772)",
-                "layout": "Vertical Parallel Pillars (Revenue Flow vs Administrative Responsibility)",
-                "viewbox": "0 0 900 450",
-                "palette": ["#0f172a", "#059669", "#dc2626"],
-                "accessible_twin": "Two parallel pillars: Left Pillar represents East India Company holding Diwani (Revenue Collection, Civil Justice) receiving 250 Lakh Rupees with zero administrative responsibility. Right Pillar represents Nawab holding Nizamat (Police, Criminal Justice, Public Welfare) with a fixed 53 Lakh Rupee allowance and zero revenue power."
-            },
-            "scene_plate": {
-                "title": "Shah Alam II Granting the Diwani of Bengal to Robert Clive (12 August 1765)",
-                "prompt": "Historical scene inside military tent at Allahabad, Mughal Emperor Shah Alam II on elevated ceremonial throne handing scroll to Robert Clive, British soldiers and Indian nobles observing, vintage monochrome etching style, zero typography, zero letters.",
-                "student_guide": [
-                    "Identify the ceremonial scroll representing the legal grant of Diwani in perpetuity.",
-                    "Notice the British military uniform of Clive juxtaposed with imperial Mughal court robes.",
-                    "Analyze how an armed mercantile corporation obtained the legal sovereign right to collect land revenue over 30 million people."
-                ]
-            }
-        }
-    },
-    "TOPIC-01.3": {
-        "id": "TOPIC-01.3",
-        "chapter_id": "01",
-        "title": "Topic 3: Parliamentary Regulation & The Judicial Crisis (1773 to 1781)",
-        "scope": "Examines the Regulating Act of 1773 as the first written constitution for British rule in India, the institutional clash between the Supreme Court and Council, and the corrective Act of Settlement 1781.",
-        "statutes": "Regulating Act 1773 (13 Geo. III, c. 63); Charter of Justice 1774; Act of Settlement 1781 (21 Geo. III, c. 70).",
-        "subtopics": ["SUB-01.3.1", "SUB-01.3.2", "SUB-01.3.3"],
-        "visual_planning": {
-            "svg_topic": {
-                "title": "Constitutional Structure & Deadlock under Regulating Act 1773",
-                "layout": "Triangular Power Balance (Governor-General in Council vs Supreme Court at Calcutta)",
-                "viewbox": "0 0 900 450",
-                "palette": ["#0f172a", "#2563eb", "#d97706", "#dc2626"],
-                "accessible_twin": "Diagram showing Governor-General Warren Hastings and 4 Councilors subject to majority voting on left, Supreme Court under Chief Justice Impey on right with undefined jurisdiction, resulting in severe jurisdictional warfare resolved by 1781 Act."
-            },
-            "scene_plate": {
-                "title": "The Trial of Raja Nand Kumar (1775)",
-                "prompt": "Courtroom interior in 18th-century Calcutta, British judges in robes and wigs presiding, Indian defendant Raja Nand Kumar standing before court, spectators in gallery, vintage engraving, zero text.",
-                "student_guide": [
-                    "Notice the application of English statutory criminal law (forgery capital punishment) to an Indian subject.",
-                    "Observe the jurisdictional overreach of the newly created Supreme Court.",
-                    "Examine the political alliance between Governor-General Warren Hastings and Chief Justice Elijah Impey."
-                ]
-            }
-        }
-    }
-}
+def get_chapter(chapter_id: str):
+    return CHAPTERS_CATALOG.get(chapter_id) or CHAPTERS_CATALOG.get(chapter_id.zfill(2)) or CHAPTERS_CATALOG.get(chapter_id.upper())
 
-SUBTOPICS_CATALOG = {
-    "SUB-01.1.1": {
-        "id": "SUB-01.1.1",
-        "topic_id": "TOPIC-01.1",
-        "title": "1.1: Pre-Colonial Administrative Prototype (Mansabdari, Zabt & Dahsala)",
-        "scope": "Mughal administrative mechanisms that preceded British company rule, providing the bureaucratic foundation of land revenue and district administration.",
-        "atoms": ["STATION-p1-s1", "STATION-p1-s2"],
-        "visual_spec": {
-            "svg_title": "Mughal Mansab Rank & Revenue Machinery",
-            "layout": "Bifurcated Hierarchy Tree (Zat Status vs Sawar Quota)",
-            "viewbox": "0 0 800 400",
-            "palette": ["#0f172a", "#2563eb", "#059669"],
-            "accessible_twin": "Flowchart showing Emperor at apex assigning numeric rank divided into Zat (personal rank and cash grade) and Sawar (cavalry troop requirement), remunerated through Jagir (temporary revenue assignment) or Naqd (cash)."
-        }
-    },
-    "SUB-01.2.1": {
-        "id": "SUB-01.2.1",
-        "topic_id": "TOPIC-01.2",
-        "title": "2.1: The 1765 Treaty of Allahabad & The Diwani Settlement",
-        "scope": "The legal and financial mechanics of the 12 August 1765 treaty granting revenue collection rights over Bengal, Bihar, and Orissa to the East India Company.",
-        "atoms": ["STATION-p2-s1", "STATION-p2-s2"],
-        "visual_spec": {
-            "svg_title": "Treaty of Allahabad Financial & Territorial Triad",
-            "layout": "Triangular Fiscal Flowchart",
-            "viewbox": "0 0 800 400",
-            "palette": ["#0f172a", "#2563eb", "#d97706"],
-            "accessible_twin": "Triad diagram linking Shah Alam II (receives 26 Lakh tribute and Allahabad/Kora), Nawab of Awadh (pays 50 Lakh war indemnity), and East India Company (receives perpetual Diwani over Bengal, Bihar, and Orissa)."
-        }
-    },
-    "SUB-01.3.1": {
-        "id": "SUB-01.3.1",
-        "topic_id": "TOPIC-01.3",
-        "title": "3.1: Regulating Act of 1773 & The Calcutta Supreme Court",
-        "scope": "The first parliamentary statute asserting control over the Company, creating the Governor-General of Bengal, 4-member Executive Council, and Supreme Court of Judicature.",
-        "atoms": ["STATION-p2-s3", "STATION-p2-s4"],
-        "visual_spec": {
-            "svg_title": "Institutional Architecture of the Regulating Act 1773",
-            "layout": "Tiered Governance Stepper",
-            "viewbox": "0 0 800 400",
-            "palette": ["#0f172a", "#2563eb", "#059669"],
-            "accessible_twin": "Box 1: British Crown & Parliament at apex. Box 2: Court of Directors in London submitting revenue dispatches. Box 3: Governor-General of Bengal (Warren Hastings) and 4 Councilors. Box 4: Supreme Court at Calcutta with 1 Chief Justice and 3 Puisne Judges."
-        }
-    }
-}
+def get_all_chapters():
+    return list(CHAPTERS_CATALOG.values())
 
-SUBATOMIC_ATOMS_ENRICHED = {
-    "STATION-p1-s1": {
-        "id": "STATION-p1-s1",
-        "num": "01.1",
-        "chapter_id": "01",
-        "topic_id": "TOPIC-01.1",
-        "subtopic_id": "SUB-01.1.1",
-        "headings": {
-            "h1": "Chapter 01 : Historical Background, 1600 to 1947",
-            "h2": "Module 1 : Pre-Colonial Baseline & Early Mercantile Ingress (1400 to 1765)",
-            "h3": "Section 1.1 : Pre-Colonial Administrative Prototype",
-            "h4": "Sub-Atomic Atom 1.1.1 : Mansabdari System (Rank, Salary & Zabt Land Revenue Assessment)"
-        },
-        "why": "Mughal imperial expansion necessitated a centralized administrative and military apparatus directly dependent on the Emperor rather than hereditary regional landed aristocracies, preventing localized rebellions while standardizing land tax extraction.",
-        "how": "Instituted by Akbar in 1571 and perfected under Raja Todar Mal Dahsala system (1580). Officers held numeric ranks: Zat (personal status and cash salary grade) and Sawar (number of cavalry horses required to maintain). Remuneration was distributed either in cash (Naqdi) or through temporary land revenue assignments (Jagirs). Under Zabt, land was measured using bamboo rods linked with iron rings (Tanab), classified into four fertility categories (Polaj, Parauti, Chachar, Banjar), and taxed at one-third of average 10-year yield.",
-        "outcome": "Formed the structural predecessor of modern Indian civil services. Established standardized revenue records (Khasra, Khatauni) and district subdivisions (Sarkar, Pargana) that the British East India Company adopted and preserved under District Collectors. Foreshadowed modern All-India Services under Article 312.",
-        "trap": "Do not confuse Mansabdars with hereditary feudal landlords; a Mansab was strictly a personal, non-hereditary military-administrative appointment, and Jagirs were transferable assignments of revenue collection rights, NOT ownership of land.",
-        "mp_link": "Mughal mansabdars garrisoned the strategic frontier fort of Gwalior, governed the Subah of Malwa from Ujjain, and maintained the imperial transit highway through the Burhanpur fortress (Gate of the Deccan).",
-        "visual_render": {
-            "svg_code": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="100%" height="100%" style="background:#ffffff; border-radius:8px;">
-  <desc>Mughal Mansabdari and Zabt Revenue Machinery: Central imperial apex branching into Zat rank and Sawar troop quota, funded by Zabt land measurement.</desc>
-  <rect x="250" y="20" width="260" height="55" rx="6" fill="#0f172a"/>
-  <text x="380" y="52" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto" font-size="14" font-weight="800" text-anchor="middle">MUGHAL EMPEROR (Akbar 1571)</text>
-  <line x1="380" y1="75" x2="380" y2="105" stroke="#94a3b8" stroke-width="2"/>
-  <line x1="180" y1="105" x2="580" y2="105" stroke="#94a3b8" stroke-width="2"/>
-  <line x1="180" y1="105" x2="180" y2="135" stroke="#94a3b8" stroke-width="2"/>
-  <line x1="580" y1="105" x2="580" y2="135" stroke="#94a3b8" stroke-width="2"/>
-  <rect x="70" y="135" width="220" height="65" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="180" y="160" fill="#1e40af" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">ZAT RANK (Personal Status)</text>
-  <text x="180" y="180" fill="#3b82f6" font-family="sans-serif" font-size="11" text-anchor="middle">Determines Salary &amp; Precedence</text>
-  <rect x="470" y="135" width="220" height="65" rx="6" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
-  <text x="580" y="160" fill="#065f46" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">SAWAR RANK (Military Quota)</text>
-  <text x="580" y="180" fill="#10b981" font-family="sans-serif" font-size="11" text-anchor="middle">Determines Cavalry Troops Required</text>
-  <line x1="380" y1="105" x2="380" y2="230" stroke="#94a3b8" stroke-width="2"/>
-  <rect x="230" y="230" width="300" height="65" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="380" y="255" fill="#92400e" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">ZABT SYSTEM (Todar Mal Dahsala 1580)</text>
-  <text x="380" y="275" fill="#b45309" font-family="sans-serif" font-size="11" text-anchor="middle">10-Year Average Yield &bull; Land Survey &bull; Cash Assessment</text>
-</svg>''',
-            "accessible_twin": "Structural tree diagram showing the Mughal Emperor at apex assigning dual numeric ranks: Zat (Personal rank establishing salary grade) and Sawar (Military quota establishing cavalry obligations). Both are funded through the Zabt Dahsala system (1580) measuring crop yield over a 10-year period.",
-            "scene_plate_card": {
-                "title": "Imperial Diwan-i-Khas: Akbar Conferring Mansab Titles (1571)",
-                "description": "Historical scene in Fatehpur Sikri red sandstone audience hall, Emperor Akbar conferring jeweled turbans and numeric rank patents upon provincial nobles and Rajput princes, scribes recording Zat and Sawar numbers on parchment, zero letters.",
-                "guide": [
-                    "Notice the imperial scribes recording Zat and Sawar ranks in duplicate registers.",
-                    "Observe the presence of both Mughal and Rajput nobility, indicating non-sectarian bureaucratic recruitment.",
-                    "Examine the lack of hereditary insignia; ranks were conferred directly by royal decree."
-                ]
-            },
-            "sketch_45s": {
-                "title": "45-Second Ballpoint Exam Sketch (Mains 5/11-Markers)",
-                "steps": [
-                    "1. Draw top box: 'Mughal Emperor (Akbar 1571)'.",
-                    "2. Draw two downward arrows branching to Box A: 'Zat (Rank/Salary)' and Box B: 'Sawar (Troop Quota)'.",
-                    "3. Draw central bottom box: 'Jagir / Zabt (Revenue Extraction, NOT Land Ownership)'."
-                ],
-                "time_budget": "45 seconds with standard ballpoint pen."
-            }
-        },
-        "model_answers": {
-            "m3": "Mansabdari System: Mughal administrative-military system instituted by Akbar (1571); officers held numeric Zat (personal rank) and Sawar (cavalry quota) grades remunerated via cash or revenue assignments (Jagirs).",
-            "m5": "Salient Features of the Mansabdari System:\n1. Dual Rank Metric: Bifurcated into Zat (personal status/salary) and Sawar (military cavalry obligation).\n2. Non-Hereditary Nature: Imperial appointments strictly dependent on royal will, preventing hereditary fiefdoms.\n3. Zabt Revenue Backbone: Financed through standardized land measurement and Dahsala 10-year yield averages.\n4. Administrative Dualism: Officers served alternately as civil administrators and battlefield commanders.\n5. Modern Legacy: Provided the structural and territorial precursor for the Indian Civil Services and District Collector system.",
-            "m11": "Introduction:\nThe Mansabdari system instituted by Akbar in 1571 constituted the steel frame of Mughal imperial administration, synthesizing civil governance, military command, and agrarian fiscal extraction into a single unified bureaucratic hierarchy.\n\nInstitutional Architecture & Statutory Formulas:\nThe system operated on a dual numeric rank (Mansab):\n1. Zat Rank: Fixed the officer's personal status in the court hierarchy and determined his cash salary (Naqdi) or revenue assignment value (Jagir).\n2. Sawar Rank: Prescribed the exact quota of cavalrymen and horses the officer was legally bound to maintain for imperial service, verified through the Dagh (branding of horses) and Chehra (descriptive rolls) system.\n\nAgrarian Fiscal Backbone (Zabt & Dahsala):\nUnder Raja Todar Mal Dahsala system (1580), agricultural land was systematically surveyed using standard bamboo rods with iron links (Tanab). Soil was classified into four fertility tiers: Polaj (cultivated annually), Parauti (fallow temporarily), Chachar (fallow 3-4 years), and Banjar (uncultivated 5+ years). Revenue was fixed at one-third of the average yield of the preceding 10 years, paid predominantly in cash.\n\nConstitutional & Administrative Lineage (1950 Horizon):\nThe British East India Company adopted the territorial divisions (Subah -> Sarkar -> Pargana) and land revenue records (Khasra, Khatauni) created under this system. The non-hereditary, merit-evaluated nature of the Mansab directly influenced modern All-India Services codified under Article 312 of the Constitution of India.\n\nConclusion:\nThe Mansabdari system prevented feudal fragmentation and established institutional centralization, laying the bureaucratic groundwork upon which colonial and post-colonial Indian administrative structures were subsequently erected."
-        }
-    }
-}
+def get_subtopic(chapter_id: str, subtopic_id: str):
+    ch = get_chapter(chapter_id)
+    if not ch:
+        return None
+    for t in ch.get("topics", []):
+        for s in t.get("subtopics", []):
+            if s.get("subtopic_id") == subtopic_id:
+                return s
+    return None
