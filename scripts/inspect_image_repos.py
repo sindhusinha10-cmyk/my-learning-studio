@@ -16,3 +16,4 @@ for f in img_01[:8]:
 print("\nSample files in image repo/02 chapter:")
 for f in img_02[:8]:
     print("  -", f)
+

@@ -25,3 +25,4 @@ if link2.strip() not in s2:
     with open('polity/work/POLITY-MASTER-BLUEPRINT-STUDIO.html', 'w', encoding='utf-8') as f:
         f.write(s2)
     print("Added composite-visuals link to POLITY-MASTER-BLUEPRINT-STUDIO.html.")
+

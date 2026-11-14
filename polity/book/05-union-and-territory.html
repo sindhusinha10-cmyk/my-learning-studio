@@ -2,349 +2,339 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 05: Union and its Territory (Articles 1 to 4) - StudyForge Polity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 05: Union and its Territory (Articles 1 to 4) - Indian Polity</title>
 <style>
 :root {
-  --primary: #1e293b;
-  --primary-accent: #2563eb;
-  --primary-light: #eff6ff;
-  --primary-border: #bfdbfe;
-  --accent: #b45309;
-  --text-main: #1f2937;
-  --text-muted: #4b5563;
   --bg-page: #f8fafc;
   --bg-card: #ffffff;
-  --radius: 8px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --primary-blue: #1d4ed8;
+  --primary-bg: #eff6ff;
+  --amber-bg: #fffbeb;
+  --emerald-bg: #f0fdf4;
+  --rose-bg: #fff1f2;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.65;
-  color: var(--text-main);
-  background: var(--bg-page);
+  margin: 0;
   padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+  line-height: 1.65;
 }
 .header-bar {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 0.75rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 2rem 2.5rem;
+  border-bottom: 3px solid #2563eb;
 }
-.header-bar .brand { font-size: 1rem; font-weight: 800; color: #1e3a8a; }
-.header-bar .nav-links a {
-  color: #475569;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-left: 1.25rem;
+.container {
+  max-width: 1040px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
 }
-.header-bar .nav-links a:hover { color: #1e3a8a; }
-.container { max-width: 1040px; margin: 2rem auto; padding: 0 1.5rem; }
-.hero-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 2.5rem;
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.75rem;
   margin-bottom: 2rem;
-  box-shadow: var(--shadow);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
 }
-.hero-badge {
+.badge {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
+  padding: 0.2rem 0.6rem;
   font-size: 0.75rem;
   font-weight: 700;
-  text-transform: uppercase;
-  border-radius: 9999px;
-  background: var(--primary-light);
-  color: var(--primary-accent);
-  margin-bottom: 1rem;
-}
-.hero-title { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; }
-.hero-desc { font-size: 1.05rem; color: #475569; max-width: 800px; margin-bottom: 1.5rem; }
-.station-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 2rem;
-  margin-bottom: 2.5rem;
-  box-shadow: var(--shadow);
-}
-.station-header {
-  border-bottom: 1px solid #f1f5f9;
-  padding-bottom: 1rem;
-  margin-bottom: 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-.station-number { font-size: 0.85rem; font-weight: 800; color: var(--primary-accent); text-transform: uppercase; }
-.station-title { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-top: 0.25rem; }
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
-@media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
-.scaffold-block {
-  padding: 1.25rem;
-  border-radius: 6px;
-  background: #f8fafc;
-  border-left: 4px solid #94a3b8;
-}
-.scaffold-block.trigger { border-left-color: #3b82f6; background: #eff6ff; }
-.scaffold-block.mechanism { border-left-color: #10b981; background: #f0fdf4; }
-.scaffold-block.outcome { border-left-color: #f59e0b; background: #fffbeb; }
-.scaffold-block.trap { border-left-color: #ef4444; background: #fff1f2; }
-.scaffold-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; }
-.scaffold-block.trigger .scaffold-title { color: #1e40af; }
-.scaffold-block.mechanism .scaffold-title { color: #166534; }
-.scaffold-block.outcome .scaffold-title { color: #b45309; }
-.scaffold-block.trap .scaffold-title { color: #b91c1c; }
-.scaffold-text { font-size: 0.95rem; color: #334155; }
-.visual-container {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin: 1.5rem 0;
-}
-.visual-title { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 1rem; }
-.text-twin {
-  background: #f8fafc;
-  border-left: 3px solid #64748b;
-  padding: 1rem 1.25rem;
-  font-size: 0.9rem;
-  color: #475569;
-  margin: 1rem 0;
-  border-radius: 0 6px 6px 0;
-}
-.sketch-card {
-  background: #fafaf9;
-  border: 1px dashed #d6d3d1;
-  padding: 1.25rem;
-  border-radius: 6px;
-  margin: 1rem 0;
-  font-size: 0.9rem;
-  color: #44403c;
-}
-.sketch-title { font-weight: 700; color: #292524; margin-bottom: 0.5rem; }
-.qa-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-  padding: 1.25rem;
-  margin-top: 1rem;
-}
-.qa-badge {
-  display: inline-block;
-  padding: 0.2rem 0.5rem;
-  font-size: 0.7rem;
-  font-weight: 800;
   border-radius: 4px;
-  background: #f1f5f9;
-  color: #475569;
-  margin-bottom: 0.5rem;
+  text-transform: uppercase;
 }
-.qa-q { font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; font-size: 0.95rem; }
-.qa-a { font-size: 0.9rem; color: #334155; line-height: 1.6; }
+.badge-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.badge-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.badge-emerald { background: #f0fdf4; color: #047857; border: 1px solid #a7f3d0; }
+.scaffold-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+.scaffold-box {
+  padding: 1rem;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+}
+.diagram-container {
+  margin: 2rem 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
 </style>
 </head>
 <body>
 
 <header class="header-bar">
-  <div class="brand">StudyForge Sovereign Polity</div>
-  <nav class="nav-links">
-    <a href="../blueprint-studio.html">Blueprint Studio</a>
-    <a href="02-making-of-constitution.html">Chapter 02</a>
-    <a href="05-union-and-territory.html" style="color: #2563eb;">Chapter 05</a>
-    <a href="06-citizenship.html">Chapter 06</a>
-  </nav>
+  <div class="badge badge-blue">PART I : CONSTITUTIONAL FRAMEWORK</div>
+  <h1 style="margin: 0.5rem 0; font-size: 2rem;">Chapter 05: Union and its Territory (Articles 1 to 4)</h1>
+  <p style="margin: 0; color: #cbd5e1; font-size: 1rem;">
+    The Story of Territorial Integration, Article 3 Boundary Reorganisation, the Berubari Crisis, and the Creation of Madhya Pradesh.
+  </p>
 </header>
 
 <main class="container">
 
-  <section class="hero-card">
-    <span class="hero-badge">Part I: Constitutional Framework</span>
-    <h1 class="hero-title">Chapter 05: Union and its Territory</h1>
-    <p class="hero-desc">Articles 1 to 4 of the Constitution establish India as an indestructible Union composed of destructible states. Discover the constitutional mechanics of state reorganization, the integration of 552 princely states, and the specific statutory creation of Madhya Pradesh on 1 November 1956.</p>
-  </section>
+  <!-- STORYTELLING SECTION: THE DRAMA OF INTEGRATION -->
+  <article class="card">
+    <div class="badge badge-amber">HISTORICAL STORYTELLING &amp; CATALYST</div>
+    <h2 style="color: #0f172a; margin-top: 0.5rem;">The Crisis of 552 Princely States: Patel, Menon and the Balkanization Threat</h2>
+    <p>
+      On the eve of 15 August 1947, India stood on the precipice of catastrophic Balkanization. The British Indian Empire had abruptly collapsed, leaving behind not just two dominion states, but 552 sovereign princely enclaves legally released from British paramountcy under Section 7 of the Indian Independence Act 1947. Rulers of strategic states like Hyderabad, Junagadh, Travancore, and Bhopal flirted with total independence or accession to Pakistan.
+    </p>
+    <p>
+      In Central India, Nawab Hamidullah Khan of Bhopal, who served as Chancellor of the Chamber of Princes, actively sought to forge a separate confederation of princely states. It was Sardar Vallabhbhai Patel, armed with the bureaucratic brilliance of V.P. Menon, who deployed the twin strategy of the Privy Purse carrot and the military iron fist. Patel appealed to their patriotism while making it unmistakable that the rising democratic consciousness of their people would sweep their thrones away if they resisted. By 15 August 1947, all 549 states geographically contiguous to India had signed the Instrument of Accession, ceding Defence, External Affairs, and Communications. Bhopal eventually acceded on 1 June 1949 after intense public agitations led by local Praja Mandals.
+    </p>
+  </article>
 
-  <!-- STATION 1 -->
-  <article class="station-card">
-    <div class="station-header">
-      <div>
-        <div class="station-number">Station 05.1 - Constitutional Machinery</div>
-        <h2 class="station-title">Articles 1 to 4: The Sovereign Territorial Framework</h2>
+  <!-- SVG DIAGRAM 1: ARTICLE 1 TO 4 TERRITORIAL MATRIX -->
+  <div class="diagram-container">
+    <h3 style="margin-top:0; color:#1e293b;">Figure 5.1: The Statutory Architecture of Articles 1 to 4</h3>
+    <svg viewBox="0 0 960 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Articles 1 to 4 Architectural Flowchart">
+      <rect width="960" height="280" fill="#f8fafc" rx="8" stroke="#cbd5e1"/>
+      
+      <!-- Box 1: Article 1 -->
+      <g transform="translate(20, 30)">
+        <rect width="210" height="210" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+        <rect width="210" height="32" rx="6" fill="#eff6ff"/>
+        <text x="15" y="22" fill="#1d4ed8" font-size="12" font-weight="700">ARTICLE 1 : NAME &amp; UNION</text>
+        <text x="15" y="60" fill="#0f172a" font-size="11" font-weight="600">"India, that is Bharat"</text>
+        <text x="15" y="80" fill="#475569" font-size="10.5">Indestructible Union of</text>
+        <text x="15" y="98" fill="#475569" font-size="10.5">destructible states.</text>
+        <rect x="12" y="120" width="186" height="55" fill="#f8fafc" stroke="#e2e8f0" rx="4"/>
+        <text x="18" y="138" fill="#1e40af" font-size="10" font-weight="600">Territory of India is</text>
+        <text x="18" y="154" fill="#1e40af" font-size="10">wider than Union (includes</text>
+        <text x="18" y="168" fill="#1e40af" font-size="10">UTs &amp; acquired lands).</text>
+        <text x="15" y="200" fill="#64748b" font-size="9.5">CAD Vol. VII: Unanimous</text>
+      </g>
+
+      <!-- Arrow 1 to 2 -->
+      <line x1="230" y1="135" x2="255" y2="135" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <!-- Box 2: Article 2 -->
+      <g transform="translate(260, 30)">
+        <rect width="210" height="210" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+        <rect width="210" height="32" rx="6" fill="#f0fdf4"/>
+        <text x="15" y="22" fill="#166534" font-size="12" font-weight="700">ARTICLE 2 : ADMISSION</text>
+        <text x="15" y="60" fill="#0f172a" font-size="11" font-weight="600">Admission / Establishment</text>
+        <text x="15" y="80" fill="#475569" font-size="10.5">Applies to territories NOT</text>
+        <text x="15" y="98" fill="#475569" font-size="10.5">part of India previously.</text>
+        <rect x="12" y="120" width="186" height="55" fill="#f8fafc" stroke="#e2e8f0" rx="4"/>
+        <text x="18" y="138" fill="#14532d" font-size="10" font-weight="600">Foreign Territory Ingress</text>
+        <text x="18" y="154" fill="#14532d" font-size="10">Example: Sikkim (35th &amp;</text>
+        <text x="18" y="168" fill="#14532d" font-size="10">36th CAA 1974-1975).</text>
+        <text x="15" y="200" fill="#64748b" font-size="9.5">Parliamentary Law simple</text>
+      </g>
+
+      <!-- Arrow 2 to 3 -->
+      <line x1="470" y1="135" x2="495" y2="135" stroke="#94a3b8" stroke-width="2"/>
+
+      <!-- Box 3: Article 3 -->
+      <g transform="translate(500, 30)">
+        <rect width="210" height="210" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+        <rect width="210" height="32" rx="6" fill="#fffbeb"/>
+        <text x="15" y="22" fill="#92400e" font-size="12" font-weight="700">ARTICLE 3 : INTERNAL MAP</text>
+        <text x="15" y="60" fill="#0f172a" font-size="11" font-weight="600">Internal Reorganisation</text>
+        <text x="15" y="80" fill="#475569" font-size="10.5">Form new state, alter area,</text>
+        <text x="15" y="98" fill="#475569" font-size="10.5">boundaries or names.</text>
+        <rect x="12" y="120" width="186" height="55" fill="#f8fafc" stroke="#e2e8f0" rx="4"/>
+        <text x="18" y="138" fill="#78350f" font-size="10" font-weight="600">Safeguards:</text>
+        <text x="18" y="154" fill="#78350f" font-size="10">1. Prior President consent</text>
+        <text x="18" y="168" fill="#78350f" font-size="10">2. State view non-binding</text>
+        <text x="15" y="200" fill="#64748b" font-size="9.5">Simple Majority in House</text>
+      </g>
+
+      <!-- Arrow 3 to 4 -->
+      <line x1="710" y1="135" x2="735" y2="135" stroke="#94a3b8" stroke-width="2"/>
+
+      <!-- Box 4: Article 4 -->
+      <g transform="translate(740, 30)">
+        <rect width="200" height="210" rx="6" fill="#ffffff" stroke="#fda4af" stroke-width="1.5"/>
+        <rect width="200" height="32" rx="6" fill="#fff1f2"/>
+        <text x="15" y="22" fill="#9f1239" font-size="12" font-weight="700">ARTICLE 4 : EXEMPTION</text>
+        <text x="15" y="60" fill="#0f172a" font-size="11" font-weight="600">Exempt from Art 368</text>
+        <text x="15" y="80" fill="#475569" font-size="10.5">Laws made under Art 2 &amp;</text>
+        <text x="15" y="98" fill="#475569" font-size="10.5">3 are NOT amendments.</text>
+        <rect x="12" y="120" width="176" height="55" fill="#f8fafc" stroke="#e2e8f0" rx="4"/>
+        <text x="18" y="138" fill="#881337" font-size="10" font-weight="600">Berubari Limit (1960):</text>
+        <text x="18" y="154" fill="#881337" font-size="10">Cession of territory</text>
+        <text x="18" y="168" fill="#881337" font-size="10">REQUIRES Art 368 law!</text>
+        <text x="15" y="200" fill="#64748b" font-size="9.5">Special Majority needed</text>
+      </g>
+    </svg>
+    <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem; text-align: center;">
+      Visual Twin: Comparative flow showing Article 1 sovereign definition, Article 2 foreign acquisition, Article 3 internal reorganisation, and Article 4 procedural simple-majority exemption.
+    </div>
+  </div>
+
+  <!-- THE BERUBARI CRISIS & 100TH AMENDMENT -->
+  <article class="card">
+    <div class="badge badge-emerald">LANDMARK JURISPRUDENCE</div>
+    <h2 style="color: #0f172a; margin-top: 0.5rem;">The Berubari Union Crisis (1960) and Cession of Territory</h2>
+    <p>
+      In 1958, Prime Minister Jawaharlal Nehru signed the Nehru-Noon Pact with Pakistan to resolve enclaves, agreeing to divide the Berubari Union No. 12 in West Bengal between India and East Pakistan. Severe political opposition erupted, questioning whether the Executive or Parliament could give away Indian territory to a foreign power under Article 3.
+    </p>
+    <p>
+      President Dr. Rajendra Prasad referred the question to the Supreme Court under Article 143 (Presidential Reference). The Supreme Court, in <em>In re Berubari Union (1960)</em>, delivered a historic verdict:
+    </p>
+    <ul>
+      <li><strong>Article 3 Scope:</strong> Parliament's power under Article 3 to diminish the area of a state applies <em>only to internal redrawing of state boundaries</em>; it does NOT authorize ceding Indian territory to a foreign nation.</li>
+      <li><strong>Mandatory Amendment:</strong> Ceding Indian territory to a foreign power requires an amendment of the Constitution under Article 368. Parliament enacted the 9th Constitutional Amendment Act 1960 to transfer Berubari.</li>
+      <li><strong>Boundary Settlement Exception:</strong> In <em>Maganbhai Patel v Union of India (1969)</em>, the Court clarified that settlement of a disputed border does not amount to cession, and can be executed by executive order without a constitutional amendment.</li>
+      <li><strong>The 100th Amendment (2015):</strong> Operationalized the 1974 Land Boundary Agreement with Bangladesh, transferring 111 enclaves to Bangladesh and receiving 51 enclaves into India.</li>
+    </ul>
+  </article>
+
+  <!-- SVG DIAGRAM 2: MADHYA PRADESH REORGANISATION EVOLUTION -->
+  <div class="diagram-container">
+    <h3 style="margin-top:0; color:#1e293b;">Figure 5.2: Evolution of Madhya Pradesh (1947 to 2000)</h3>
+    <svg viewBox="0 0 960 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Madhya Pradesh Reorganisation Stepper">
+      <rect width="960" height="260" fill="#f8fafc" rx="8" stroke="#cbd5e1"/>
+      
+      <!-- Stage 1: 1947-1956 Part States -->
+      <g transform="translate(30, 30)">
+        <rect width="260" height="195" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect width="260" height="30" rx="6" fill="#f1f5f9"/>
+        <text x="15" y="20" fill="#0f172a" font-size="11.5" font-weight="700">STAGE 1: FOUR PART-STATES (1947-56)</text>
+        <text x="15" y="55" fill="#1e293b" font-size="11" font-weight="600">&bull; Part A: CP &amp; Berar</text>
+        <text x="25" y="72" fill="#64748b" font-size="10">Capital: Nagpur (Gov: Raghavendra Rao)</text>
+        <text x="15" y="95" fill="#1e293b" font-size="11" font-weight="600">&bull; Part B: Madhya Bharat</text>
+        <text x="25" y="112" fill="#64748b" font-size="10">Gwalior (Winter) / Indore (Summer)</text>
+        <text x="15" y="135" fill="#1e293b" font-size="11" font-weight="600">&bull; Part C: Vindhya Pradesh</text>
+        <text x="25" y="152" fill="#64748b" font-size="10">Capital: Rewa (38 princely states)</text>
+        <text x="15" y="175" fill="#1e293b" font-size="11" font-weight="600">&bull; Part C: Bhopal State (Acceded 1949)</text>
+      </g>
+
+      <!-- Arrow 1 to 2 -->
+      <line x1="290" y1="125" x2="330" y2="125" stroke="#2563eb" stroke-width="2.5"/>
+
+      <!-- Stage 2: 1 November 1956 -->
+      <g transform="translate(340, 30)">
+        <rect width="270" height="195" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+        <rect width="270" height="30" rx="6" fill="#f0fdf4"/>
+        <text x="15" y="20" fill="#166534" font-size="11.5" font-weight="700">STAGE 2: BIRTH OF MP (1 NOV 1956)</text>
+        <text x="15" y="55" fill="#14532d" font-size="11" font-weight="600">&bull; Fazal Ali Commission (SRC 1955)</text>
+        <text x="25" y="72" fill="#64748b" font-size="10">8 Marathi districts given to Bombay State</text>
+        <text x="15" y="95" fill="#14532d" font-size="11" font-weight="600">&bull; 43 Districts Unified</text>
+        <text x="25" y="112" fill="#64748b" font-size="10">Bhopal chosen as capital (Minto Hall)</text>
+        <text x="15" y="135" fill="#14532d" font-size="11" font-weight="600">&bull; High Court at Jabalpur</text>
+        <text x="25" y="152" fill="#64748b" font-size="10">Nagpur Letters Patent 1936 shifted</text>
+        <text x="15" y="175" fill="#14532d" font-size="11" font-weight="600">&bull; 1st CM: Pt. Ravishankar Shukla</text>
+      </g>
+
+      <!-- Arrow 2 to 3 -->
+      <line x1="610" y1="125" x2="650" y2="125" stroke="#2563eb" stroke-width="2.5"/>
+
+      <!-- Stage 3: 1 November 2000 -->
+      <g transform="translate(660, 30)">
+        <rect width="270" height="195" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+        <rect width="270" height="30" rx="6" fill="#eff6ff"/>
+        <text x="15" y="20" fill="#1d4ed8" font-size="11.5" font-weight="700">STAGE 3: CHHATTISGARH SPLIT (2000)</text>
+        <text x="15" y="55" fill="#1e40af" font-size="11" font-weight="600">&bull; MP Reorganisation Act 2000</text>
+        <text x="25" y="72" fill="#64748b" font-size="10">Passed under Article 3 simple majority</text>
+        <text x="15" y="95" fill="#1e40af" font-size="11" font-weight="600">&bull; 16 Districts Ceded</text>
+        <text x="25" y="112" fill="#64748b" font-size="10">Chhattisgarh becomes 26th Indian State</text>
+        <text x="15" y="135" fill="#1e40af" font-size="11" font-weight="600">&bull; MP Retains 45 Districts</text>
+        <text x="25" y="152" fill="#64748b" font-size="10">Now 55 districts (Mauganj, Maihar, Pandhurna)</text>
+        <text x="15" y="175" fill="#1e40af" font-size="11" font-weight="600">&bull; Vidhan Sabha: 320 down to 230</text>
+      </g>
+    </svg>
+    <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem; text-align: center;">
+      Visual Twin: Three-stage chronological evolution showing Madhya Pradesh transition from four Part-states in 1947 to unified state on 1 Nov 1956 and post-Chhattisgarh reorganization on 1 Nov 2000.
+    </div>
+  </div>
+
+  <!-- FOUR-PILLAR PEDAGOGY -->
+  <article class="card">
+    <div class="badge badge-blue">EXAMINATION SCAFFOLDING</div>
+    <h2 style="color: #0f172a; margin-top: 0.5rem;">Four-Pillar Structural Breakdown of State Reorganisation</h2>
+    <div class="scaffold-grid">
+      <div class="scaffold-box">
+        <strong style="color: #1e293b;">1. TRIGGER</strong>
+        <p style="font-size: 0.85rem; margin-top: 0.35rem; color: #475569;">
+          Potti Sreeramulu's 56-day hunger strike death (1952) forcing creation of Andhra State, triggering nationwide demands for linguistic reorganization.
+        </p>
       </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="scaffold-block trigger">
-        <div class="scaffold-title">1. Catalyst / Dilemma</div>
-        <div class="scaffold-text">At independence, India inherited 552 princely states and diverse British provinces. The framers needed to ensure national unity while preventing balkanization, avoiding a contractual federation where states could secede.</div>
+      <div class="scaffold-box">
+        <strong style="color: #1d4ed8;">2. MECHANISM</strong>
+        <p style="font-size: 0.85rem; margin-top: 0.35rem; color: #1e3a8a;">
+          Article 3 procedure: Presidential reference to affected state legislature; views are purely consultative and non-binding (<em>Babulal Parate 1960</em>).
+        </p>
       </div>
-      <div class="scaffold-block mechanism">
-        <div class="scaffold-title">2. Statutory Mechanism</div>
-        <div class="scaffold-text">Article 1 declares India a "Union of States". Article 2 permits admission of new foreign areas. Article 3 empowers Parliament to reorganize internal boundaries by simple majority after Presidential referral to state assemblies (views non-binding per Babulal Parate 1960). Article 4 exempts such laws from Article 368.</div>
+      <div class="scaffold-box">
+        <strong style="color: #047857;">3. OUTCOME</strong>
+        <p style="font-size: 0.85rem; margin-top: 0.35rem; color: #14532d;">
+          7th Constitutional Amendment Act 1956 abolishing Part A, B, C, D distinction; creating 14 States and 6 Union Territories.
+        </p>
       </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="scaffold-block outcome">
-        <div class="scaffold-title">3. Institutional Outcome</div>
-        <div class="scaffold-text">India became an "indestructible Union of destructible states", granting Parliament plenary flexibility to redraw internal borders for administrative efficiency without compromising national sovereignty.</div>
-      </div>
-      <div class="scaffold-block trap">
-        <div class="scaffold-title">4. Exam Trap &amp; PSC Pitfall</div>
-        <div class="scaffold-text">Under the 1960 Berubari precedent, ceding Indian territory to a foreign power cannot be done under Article 3; it requires a constitutional amendment under Article 368 (e.g. 9th Amendment 1960 and 100th Amendment 2015).</div>
-      </div>
-    </div>
-
-    <!-- Visual Container -->
-    <div class="visual-container">
-      <div class="visual-title">Recommended Visual: Article 3 Reorganisation Flowchart vs Article 368 Cession Limit</div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 320" width="100%">
-        <rect width="1100" height="320" fill="#f8fafc" rx="10"/>
-        <!-- Step 1 -->
-        <rect x="30" y="50" width="220" height="150" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
-        <text x="140" y="85" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="700" fill="#1e40af">1. Prior Recommendation</text>
-        <text x="140" y="115" text-anchor="middle" font-family="system-ui" font-size="12" fill="#334155">Presidential sanction</text>
-        <text x="140" y="135" text-anchor="middle" font-family="system-ui" font-size="12" fill="#334155">mandatory before bill</text>
-        <text x="140" y="155" text-anchor="middle" font-family="system-ui" font-size="12" fill="#334155">introduction in Parliament</text>
-
-        <!-- Step 2 -->
-        <rect x="290" y="50" width="230" height="150" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
-        <text x="405" y="85" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="700" fill="#b45309">2. State Referral</text>
-        <text x="405" y="115" text-anchor="middle" font-family="system-ui" font-size="12" fill="#334155">Referred to State Assembly</text>
-        <text x="405" y="135" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="600" fill="#b91c1c">Views are NOT binding!</text>
-        <text x="405" y="155" text-anchor="middle" font-family="system-ui" font-size="12" fill="#334155">Babulal Parate 1960 rule</text>
-
-        <!-- Step 3 -->
-        <rect x="560" y="50" width="240" height="150" rx="8" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
-        <text x="680" y="85" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="700" fill="#166534">3. Simple Majority</text>
-        <text x="680" y="115" text-anchor="middle" font-family="system-ui" font-size="12" fill="#334155">Parliament enacts bill by</text>
-        <text x="680" y="135" text-anchor="middle" font-family="system-ui" font-size="12" fill="#334155">simple 50% majority</text>
-        <text x="680" y="155" text-anchor="middle" font-family="system-ui" font-size="12" fill="#15803d">Article 4(2) exempts 368</text>
-
-        <!-- Step 4 -->
-        <rect x="840" y="50" width="230" height="150" rx="8" fill="#faf5ff" stroke="#e9d5ff" stroke-width="1.5"/>
-        <text x="955" y="85" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="700" fill="#7e22ce">4. Altered Boundary</text>
-        <text x="955" y="115" text-anchor="middle" font-family="system-ui" font-size="12" fill="#334155">New state formed or named</text>
-        <text x="955" y="135" text-anchor="middle" font-family="system-ui" font-size="12" fill="#334155">First and Fourth Schedules</text>
-        <text x="955" y="155" text-anchor="middle" font-family="system-ui" font-size="12" fill="#6b21a8">consequentially amended</text>
-
-        <!-- Berubari Limit Bar -->
-        <rect x="30" y="230" width="1040" height="65" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
-        <text x="50" y="258" font-family="system-ui" font-size="13" font-weight="700" fill="#be123c">Cession Exception (Berubari Precedent 1960):</text>
-        <text x="50" y="278" font-family="system-ui" font-size="12" fill="#334155">Article 3 does NOT permit ceding Indian territory to a foreign power. Cession mandates an Article 368 Constitutional Amendment (e.g. 9th and 100th Amendments).</text>
-      </svg>
-    </div>
-
-    <div class="text-twin">
-      <strong>Accessible Text Twin:</strong> Article 3 governs internal state reorganization through a four-stage process. First, the President provides mandatory prior recommendation before the bill is introduced. Second, the President refers the bill to the concerned State Legislature to obtain views within a set period. These views are advisory and non-binding on Parliament, as affirmed in Babulal Parate 1960. Third, Parliament votes on the bill, which requires only a simple majority. Under Article 4(2), this bill is exempt from Article 368 procedures. Fourth, the political map is altered and the First and Fourth Schedules are amended. Crucially, under the 1960 Berubari precedent, Article 3 cannot cede Indian territory; foreign cession mandates an Article 368 constitutional amendment.
-    </div>
-
-    <div class="sketch-card">
-      <div class="sketch-title">45-Second Exam Sketch (Mains Strategy)</div>
-      <div>1. Draw 4 horizontal boxes: Pres. Consent -&gt; State Referral (Non-Binding) -&gt; Simple Majority -&gt; New State.</div>
-      <div>2. Draw a bottom boundary box: "Berubari Exception: Cession to foreign nation = Article 368 Amendment."</div>
-    </div>
-
-    <div class="qa-card">
-      <span class="qa-badge">5-Marker Model Answer</span>
-      <div class="qa-q">Explain the procedure for the formation of new states under Article 3. Is state legislature consent mandatory?</div>
-      <div class="qa-a">
-        Under Article 3, Parliament forms new states or alters boundaries via four steps: (1) Prior recommendation of the President is mandatory before bill introduction; (2) The President refers the bill to the affected State Legislature for views within a specified timeframe; (3) Consent is not mandatory: state views are advisory, and Parliament can accept or reject them (Babulal Parate 1960); (4) Enactment requires a simple majority in Parliament, exempted from Article 368 by Article 4(2).
+      <div class="scaffold-box">
+        <strong style="color: #b45309;">4. EXAM TRAP</strong>
+        <p style="font-size: 0.85rem; margin-top: 0.35rem; color: #78350f;">
+          Union of India includes ONLY States; Territory of India includes States, Union Territories, and any acquired foreign lands.
+        </p>
       </div>
     </div>
   </article>
 
-  <!-- STATION 2 -->
-  <article class="station-card">
-    <div class="station-header">
-      <div>
-        <div class="station-number">Station 05.2 - State Evolution &amp; Reorganisation</div>
-        <h2 class="station-title">Linguistic Reorganisation &amp; Creation of Madhya Pradesh (1956)</h2>
-      </div>
+  <!-- MODEL ANSWERS -->
+  <article class="card">
+    <div class="badge badge-emerald">MPPSC MODEL ANSWER VAULT</div>
+    <h2 style="color: #0f172a; margin-top: 0.5rem;">Model Answers for Mains Examination</h2>
+    
+    <div style="margin-bottom: 1.25rem; background: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid #cbd5e1;">
+      <strong style="color: #1d4ed8;">3-MARKER: 'India, that is Bharat, shall be a Union of States' (Article 1)</strong>
+      <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: #334155;">
+        Signifies two core principles: 1) Dual nomenclature combining ancient civilizational heritage with modern international identity; 2) The federation is not the result of an agreement among states, and no state possesses the right to secede.
+      </p>
     </div>
 
-    <div class="grid-2">
-      <div class="scaffold-block trigger">
-        <div class="scaffold-title">1. Catalyst / Dilemma</div>
-        <div class="scaffold-text">Post-1947 administrative units (Part A, B, C, D states) were artificial. Linguistic agitation peaked after the 56-day hunger strike and death of Potti Sreeramulu, compelling the Union Government to form Andhra State in 1953.</div>
-      </div>
-      <div class="scaffold-block mechanism">
-        <div class="scaffold-title">2. Statutory Mechanism</div>
-        <div class="scaffold-text">The States Reorganisation Commission (Fazl Ali, Panikkar, Kunzru) accepted language as a primary criterion but rejected "one language, one state". The 7th Amendment Act and States Reorganisation Act 1956 abolished 4-fold classification, creating 14 states and 6 UTs.</div>
-      </div>
+    <div style="margin-bottom: 1.25rem; background: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid #cbd5e1;">
+      <strong style="color: #b45309;">5-MARKER: Explain the constitutional procedure for creating a new state under Article 3.</strong>
+      <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: #334155;">
+        1. <strong>Presidential Recommendation:</strong> A bill to alter state borders or names can be introduced in either House of Parliament only on the prior recommendation of the President.<br>
+        2. <strong>State Legislature Reference:</strong> The President must refer the bill to the affected state legislature for expressing its views within a specified period.<br>
+        3. <strong>Non-Binding Character:</strong> Parliament is not bound by the state legislature's opinion and may accept or reject it (<em>Babulal Parate v State of Bombay 1960</em>).<br>
+        4. <strong>Enactment:</strong> The bill is passed by a simple majority in both Houses of Parliament, exempted from Article 368 by Article 4.
+      </p>
     </div>
 
-    <div class="grid-2">
-      <div class="scaffold-block outcome">
-        <div class="scaffold-title">3. Institutional Outcome</div>
-        <div class="scaffold-text">On 1 November 1956, Madhya Pradesh was created under Section 9 of the SRC Act by merging Mahakoshal, Madhya Bharat, Vindhya Pradesh, and Bhopal State, with capital at Bhopal and High Court at Jabalpur.</div>
-      </div>
-      <div class="scaffold-block trap">
-        <div class="scaffold-title">4. Exam Trap &amp; PSC Pitfall</div>
-        <div class="scaffold-text">In 1956, Bhopal was not a district; it was a tehsil of Sehore district (made a separate district in 1972). Also remember enclave swaps: Sironj came from Rajasthan to Vidisha (MP); Sunel Tappa went from Mandsaur (MP) to Rajasthan.</div>
-      </div>
-    </div>
+    <div style="background: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid #cbd5e1;">
+      <strong style="color: #047857;">11-MARKER: 'Parliament has the sovereign authority to alter the internal political map of India without the consent of the States.' Critically analyze this constitutional reality with reference to Article 3, judicial decisions, and the reorganisation of Madhya Pradesh in 2000.</strong>
+      <div style="font-size: 0.9rem; color: #334155; margin-top: 0.5rem; line-height: 1.6;">
+        <p><strong>Introduction:</strong> Dr. B.R. Ambedkar famously characterized India as an 'indestructible Union of destructible States'. Unlike the American Constitution where territorial integrity of states is constitutionally safeguarded, the Indian Constitution deliberately equips Parliament with plenary powers under Article 3 to reconfigure the internal political map.</p>
+        
+        <p><strong>Constitutional Mechanics of Article 3:</strong><br>
+        Parliament may by ordinary law form a new state, increase or diminish state areas, alter boundaries, or change state names. While Article 3 mandates prior Presidential recommendation and reference to the concerned State Legislature, judicial interpretations have firmly established the unitary tilt:
+        <br>&bull; <em>Babulal Parate v State of Bombay (1960):</em> The Supreme Court held that the views of the state legislature are purely consultative; Parliament is not required to re-refer amendments made after state consultation.
+        <br>&bull; <em>In re Berubari Union (1960):</em> Established that Article 3 does not extend to ceding Indian territory to a foreign power, which requires an Article 368 constitutional amendment.</p>
 
-    <!-- Stepper Visual -->
-    <div class="visual-container">
-      <div class="visual-title">Recommended Visual: Reorganisation Milestones Stepper (1948 to 1956)</div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 240" width="100%">
-        <rect width="1100" height="240" fill="#f8fafc" rx="10"/>
-        <line x1="80" y1="110" x2="1020" y2="110" stroke="#cbd5e1" stroke-width="4"/>
+        <p><strong>The Madhya Pradesh Reorganisation (2000):</strong><br>
+        The enactment of the Madhya Pradesh Reorganisation Act 2000 exemplified this mechanism. Parliament carved out 16 south-eastern districts to form Chhattisgarh as India's 26th State on 1 November 2000. While the MP Vidhan Sabha concurred with the resolution, Parliament retained ultimate constituent authority over asset distribution, civil service cadre division, and seat re-allocations (reducing MP assembly seats from 320 to 230).</p>
 
-        <!-- 1948 -->
-        <circle cx="120" cy="110" r="24" fill="#eff6ff" stroke="#3b82f6" stroke-width="3"/>
-        <text x="120" y="115" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#1d4ed8">1948</text>
-        <text x="120" y="155" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="700" fill="#0f172a">Dhar Commission</text>
-        <text x="120" y="175" text-anchor="middle" font-family="system-ui" font-size="11" fill="#64748b">Rejected language basis</text>
-
-        <!-- 1949 -->
-        <circle cx="340" cy="110" r="24" fill="#fffbeb" stroke="#f59e0b" stroke-width="3"/>
-        <text x="340" y="115" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#b45309">1949</text>
-        <text x="340" y="155" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="700" fill="#0f172a">JVP Committee</text>
-        <text x="340" y="175" text-anchor="middle" font-family="system-ui" font-size="11" fill="#64748b">Nehru, Patel, Sitaramayya</text>
-
-        <!-- 1953 -->
-        <circle cx="560" cy="110" r="24" fill="#fff1f2" stroke="#f43f5e" stroke-width="3"/>
-        <text x="560" y="115" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#be123c">1953</text>
-        <text x="560" y="155" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="700" fill="#0f172a">Andhra State</text>
-        <text x="560" y="175" text-anchor="middle" font-family="system-ui" font-size="11" fill="#64748b">First linguistic state</text>
-
-        <!-- 1955 -->
-        <circle cx="780" cy="110" r="24" fill="#f0fdf4" stroke="#10b981" stroke-width="3"/>
-        <text x="780" y="115" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#047857">1955</text>
-        <text x="780" y="155" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="700" fill="#0f172a">Fazl Ali SRC</text>
-        <text x="780" y="175" text-anchor="middle" font-family="system-ui" font-size="11" fill="#64748b">Accepted language balance</text>
-
-        <!-- 1956 -->
-        <circle cx="980" cy="110" r="24" fill="#faf5ff" stroke="#a855f7" stroke-width="3"/>
-        <text x="980" y="115" text-anchor="middle" font-family="system-ui" font-size="12" font-weight="700" fill="#7e22ce">1956</text>
-        <text x="980" y="155" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="700" fill="#0f172a">MP Created</text>
-        <text x="980" y="175" text-anchor="middle" font-family="system-ui" font-size="11" fill="#64748b">1 Nov 1956 (7th Amendment)</text>
-      </svg>
-    </div>
-
-    <div class="text-twin">
-      <strong>Accessible Text Twin:</strong> The evolution of Indian states progressed from the June 1948 Dhar Commission, which rejected language as a basis, to the April 1949 JVP Committee, which reiterated national security over linguistic states. The creation of Andhra State on 1 October 1953 following Potti Sreeramulu's martyrdom catalyzed the appointment of the Fazl Ali Commission. Their 1955 report led to the 7th Constitutional Amendment and States Reorganisation Act 1956, establishing 14 states and 6 UTs. On 1 November 1956, Madhya Pradesh was created under Section 9 of the Act, merging Mahakoshal, Madhya Bharat, Vindhya Pradesh, and Bhopal State.
-    </div>
-
-    <div class="qa-card">
-      <span class="qa-badge">5-Marker Model Answer</span>
-      <div class="qa-q">Describe the territorial composition of Madhya Pradesh as formed on 1 November 1956.</div>
-      <div class="qa-a">
-        Madhya Pradesh was formed on 1 November 1956 under Section 9 of the States Reorganisation Act 1956: (1) Merged Mahakoshal (14 Hindi-speaking districts of CP &amp; Berar), Madhya Bharat (excluding Sunel Tappa), Vindhya Pradesh, and Bhopal State; (2) Enclave swaps: Sironj enclave from Rajasthan merged into Vidisha district; Sunel Tappa from Mandsaur merged into Rajasthan; (3) Bhopal became the capital (then a tehsil of Sehore), and the High Court was seated at Jabalpur.
+        <p><strong>Conclusion:</strong> Article 3 reflects the framers' deliberate design to preserve national unity and socio-economic planning flexibility against sub-national balkanization, ensuring that federalism remains cooperative rather than contractual.</p>
       </div>
     </div>
   </article>
 
 </main>
+
+<footer style="text-align: center; padding: 2rem; color: #64748b; font-size: 0.85rem; border-top: 1px solid #cbd5e1; background: #ffffff;">
+  StudyForge Sovereign Production Series &bull; Zero-Dash Invariant &bull; MPPSC Paper 2 Part A
+</footer>
+
 </body>
 </html>

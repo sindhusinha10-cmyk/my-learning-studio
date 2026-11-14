@@ -7,3 +7,4 @@ figs = re.findall(r'<figure.*?</figure>', text, re.DOTALL)
 print('Total figures in scenes.html:', len(figs))
 if figs:
     print('First figure in scenes.html:\n', figs[0][:800])
+

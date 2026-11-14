@@ -21,3 +21,4 @@ for name, path in plates:
         basename = os.path.basename(path).split('_')[0]
         matches = [f for f in os.listdir('polity/assets/img') if basename in f]
         print(f"   Matches: {matches}")
+

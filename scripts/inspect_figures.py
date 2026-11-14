@@ -7,3 +7,4 @@ figs = re.findall(r'<figure.*?</figure>', text, re.DOTALL)
 print('Total figures in polity/figures.html:', len(figs))
 if figs:
     print('First figure in polity/figures.html (first 1000 chars):\n', figs[0][:1000])
+

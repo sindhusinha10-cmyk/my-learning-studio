@@ -2,283 +2,246 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 16: The Supreme Court of India (Articles 124 to 147) - StudyForge Polity</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 16: The Supreme Court of India - Indian Polity</title>
 <style>
 :root {
-  --primary: #1e293b;
-  --primary-accent: #2563eb;
-  --primary-light: #eff6ff;
-  --primary-border: #bfdbfe;
-  --accent: #b45309;
-  --text-main: #1f2937;
-  --text-muted: #4b5563;
   --bg-page: #f8fafc;
   --bg-card: #ffffff;
-  --radius: 8px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border: #cbd5e1;
+  --primary-blue: #1d4ed8;
+  --primary-bg: #eff6ff;
+  --amber-bg: #fffbeb;
+  --emerald-bg: #f0fdf4;
+  --rose-bg: #fff1f2;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.65;
-  color: var(--text-main);
-  background: var(--bg-page);
+  margin: 0;
   padding: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+  line-height: 1.65;
 }
 .header-bar {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 0.75rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 50;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 2rem 2.5rem;
+  border-bottom: 3px solid #2563eb;
 }
-.header-bar .brand { font-size: 1rem; font-weight: 800; color: #1e3a8a; }
-.header-bar .nav-links a {
-  color: #475569;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-left: 1.25rem;
+.container {
+  max-width: 1040px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
 }
-.header-bar .nav-links a:hover { color: #1e3a8a; }
-.container { max-width: 1040px; margin: 2rem auto; padding: 0 1.5rem; }
-.hero-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 2.5rem;
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.75rem;
   margin-bottom: 2rem;
-  box-shadow: var(--shadow);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
 }
-.hero-badge {
+.badge {
   display: inline-block;
-  padding: 0.25rem 0.75rem;
+  padding: 0.2rem 0.6rem;
   font-size: 0.75rem;
   font-weight: 700;
+  border-radius: 4px;
   text-transform: uppercase;
-  border-radius: 9999px;
-  background: var(--primary-light);
-  color: var(--primary-accent);
-  margin-bottom: 1rem;
 }
-.hero-title { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; }
-.hero-desc { font-size: 1.05rem; color: #475569; max-width: 800px; margin-bottom: 1.5rem; }
-.station-card {
+.badge-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.badge-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.badge-emerald { background: #f0fdf4; color: #047857; border: 1px solid #a7f3d0; }
+.diagram-container {
+  margin: 2rem 0;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 2rem;
-  margin-bottom: 2.5rem;
-  box-shadow: var(--shadow);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
-.station-header {
-  border-bottom: 1px solid #f1f5f9;
-  padding-bottom: 1rem;
-  margin-bottom: 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-.station-title { font-size: 1.4rem; font-weight: 700; color: #1e293b; }
-.station-tag { font-size: 0.8rem; font-weight: 600; color: #64748b; background: #f1f5f9; padding: 0.2rem 0.6rem; border-radius: 4px; }
 .scaffold-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
 }
 .scaffold-box {
-  background: #f8fafc;
-  border-left: 4px solid #cbd5e1;
-  padding: 1rem 1.25rem;
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-.scaffold-box.trigger { border-left-color: #3b82f6; background: #eff6ff; }
-.scaffold-box.mechanism { border-left-color: #10b981; background: #f0fdf4; }
-.scaffold-box.outcome { border-left-color: #8b5cf6; background: #f5f3ff; }
-.scaffold-box.trap { border-left-color: #f59e0b; background: #fffbeb; }
-.scaffold-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem; color: #475569; }
-.scaffold-text { font-size: 0.92rem; color: #334155; }
-.visual-section {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  margin: 1.75rem 0;
-}
-.visual-title { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; }
-.svg-wrap { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; margin-top: 1rem; overflow-x: auto; }
-.svg-wrap svg { width: 100%; height: auto; display: block; }
-.text-twin {
-  background: #f1f5f9;
-  border-left: 3px solid #64748b;
-  padding: 0.85rem 1.2rem;
-  font-size: 0.88rem;
-  color: #334155;
-  margin-top: 1rem;
-  border-radius: 0 4px 4px 0;
-}
-.sketch-box {
-  background: #fffdf5;
-  border: 1px dashed #d97706;
+  padding: 1rem;
   border-radius: 6px;
-  padding: 1rem 1.25rem;
-  margin-top: 1rem;
-  font-size: 0.88rem;
-  color: #78350f;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
 }
-.qa-box {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-top: 1.5rem;
-}
-.qa-header { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem; }
-.qa-item { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; }
-.qa-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-.qa-q { font-weight: 600; font-size: 0.88rem; color: #1e3a8a; margin-bottom: 0.25rem; }
-.qa-a { font-size: 0.88rem; color: #334155; }
 </style>
 </head>
 <body>
 
 <header class="header-bar">
-  <div class="brand">StudyForge Polity . Part V: The Union</div>
-  <nav class="nav-links">
-    <a href="15-state-legislature.html">Prev: State Legislature</a>
-    <a href="../blueprint-studio.html">Blueprint Studio</a>
-    <a href="17-high-courts.html">Next: High Courts</a>
-  </nav>
+  <div class="badge badge-blue">PART V : THE UNION JUDICIARY</div>
+  <h1 style="margin: 0.5rem 0; font-size: 2rem;">Chapter 16: The Supreme Court of India</h1>
+  <p style="margin: 0; color: #cbd5e1; font-size: 1rem;">
+    The Bastion of Constitutional Review: The Four Judges Cases, Collegium vs NJAC, Jurisdictional Matrix (Articles 131 to 143), and the Article 142 Complete Justice Doctrine.
+  </p>
 </header>
 
 <main class="container">
-  <section class="hero-card">
-    <span class="hero-badge">Part V . Chapter IV: The Union Judiciary (Articles 124 to 147)</span>
-    <h1 class="hero-title">Chapter 16: The Supreme Court of India</h1>
-    <p class="hero-desc">
-      A forensic examination of the apex constitutional court of India. Covers the 4-phase Collegium lineage (First Judges 1981 to NJAC strike down 2015), the removal procedure under the Judges (Inquiry) Act 1968, Original Federal Jurisdiction (Article 131), Special Leave Petitions (Article 136), Complete Justice (Article 142), and Curative Petitions (Rupa Ashok Hurra 2002).
+
+  <!-- STORYTELLING: COLLEGIUM VS NJAC CLASH -->
+  <article class="card">
+    <div class="badge badge-amber">CONSTITUTIONAL CLASH &amp; STORYTELLING</div>
+    <h2 style="color: #0f172a; margin-top: 0.5rem;">The Appointment Odyssey: From Executive Primacy to the Collegium Citadel</h2>
+    <p>
+      In the 1970s, the executive weaponized judicial appointments through punitive transfers and the supersession of senior judges (Justice A.N. Ray in 1973 and Justice M.U. Beg in 1977). This led to a four-decade tug-of-war over who holds primacy under Article 124(2):
     </p>
-  </section>
+    <ul>
+      <li><strong>First Judges Case (1981):</strong> S.P. Gupta v Union of India held that 'consultation' does not mean 'concurrence'; the executive held the ultimate whip hand in appointments.</li>
+      <li><strong>Second Judges Case (1993):</strong> The Supreme Court Advocates-on-Record Association (SCAORA) overruled S.P. Gupta, inventing the <em>Collegium System</em>. 'Consultation' was rewritten to mean 'concurrence', giving primacy to the Chief Justice of India and two senior-most colleagues.</li>
+      <li><strong>Third Judges Case (1998):</strong> Presidential Reference under Article 143 expanded the Collegium to the CJI and <em>four</em> senior-most judges.</li>
+      <li><strong>Fourth Judges Case (2015):</strong> When Parliament unanimously passed the 99th Constitutional Amendment Act 2014 creating the National Judicial Appointments Commission (NJAC), a 5-judge bench struck it down as unconstitutional, ruling that judicial primacy in appointments is an unalterable facet of the Basic Structure.</li>
+    </ul>
+  </article>
 
-  <!-- STATION 16.1: SUPREME COURT JURISDICTION & COLLEGIUM -->
-  <article class="station-card" id="station-16-1">
-    <div class="station-header">
-      <h2 class="station-title">Station 16.1: Collegium Lineage &amp; Supreme Court Jurisdictional Architecture</h2>
-      <span class="station-tag">Fact Range: F-16-001 to F-16-013</span>
+  <!-- SVG DIAGRAM 16.1: COLLEGIUM EVOLUTION TIMELINE -->
+  <div class="diagram-container">
+    <h3 style="margin-top:0; color:#1e293b;">Figure 16.1: Evolution of Judicial Appointments (1981 to 2015)</h3>
+    <svg viewBox="0 0 960 260" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Judicial Appointments Evolution Flowchart">
+      <rect width="960" height="260" fill="#f8fafc" rx="8" stroke="#cbd5e1"/>
+      
+      <!-- Stage 1 -->
+      <g transform="translate(20, 25)">
+        <rect width="210" height="210" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <rect width="210" height="28" rx="6" fill="#f1f5f9"/>
+        <text x="12" y="19" fill="#0f172a" font-size="10.5" font-weight="700">1ST JUDGES CASE (1981)</text>
+        <text x="12" y="52" fill="#1e293b" font-size="10.5" font-weight="600">S.P. Gupta v UOI</text>
+        <text x="12" y="75" fill="#475569" font-size="10">&bull; 'Consultation' != 'Concurrence'</text>
+        <text x="12" y="93" fill="#475569" font-size="10">&bull; Executive holds primacy</text>
+        <text x="12" y="111" fill="#475569" font-size="10">&bull; President can reject CJI advice</text>
+        <rect x="8" y="140" width="194" height="45" fill="#fff1f2" rx="4"/>
+        <text x="12" y="158" fill="#9f1239" font-size="9.5" font-weight="700">RESULT: Executive Primacy</text>
+        <text x="12" y="172" fill="#881337" font-size="9">Mass transfers &amp; supersessions</text>
+      </g>
+
+      <!-- Arrow 1 to 2 -->
+      <line x1="230" y1="130" x2="255" y2="130" stroke="#94a3b8" stroke-width="2"/>
+
+      <!-- Stage 2 -->
+      <g transform="translate(260, 25)">
+        <rect width="210" height="210" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+        <rect width="210" height="28" rx="6" fill="#eff6ff"/>
+        <text x="12" y="19" fill="#1d4ed8" font-size="10.5" font-weight="700">2ND JUDGES CASE (1993)</text>
+        <text x="12" y="52" fill="#1e293b" font-size="10.5" font-weight="600">SCAORA Case (9-Judge)</text>
+        <text x="12" y="75" fill="#475569" font-size="10">&bull; Overruled S.P. Gupta</text>
+        <text x="12" y="93" fill="#475569" font-size="10">&bull; 'Consultation' = 'Concurrence'</text>
+        <text x="12" y="111" fill="#475569" font-size="10">&bull; CJI + 2 senior-most judges</text>
+        <rect x="8" y="140" width="194" height="45" fill="#eff6ff" rx="4"/>
+        <text x="12" y="158" fill="#1d4ed8" font-size="9.5" font-weight="700">BIRTH OF COLLEGIUM</text>
+        <text x="12" y="172" fill="#1e40af" font-size="9">Judicial primacy established</text>
+      </g>
+
+      <!-- Arrow 2 to 3 -->
+      <line x1="470" y1="130" x2="495" y2="130" stroke="#94a3b8" stroke-width="2"/>
+
+      <!-- Stage 3 -->
+      <g transform="translate(500, 25)">
+        <rect width="210" height="210" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+        <rect width="210" height="28" rx="6" fill="#f0fdf4"/>
+        <text x="12" y="19" fill="#166534" font-size="10.5" font-weight="700">3RD JUDGES CASE (1998)</text>
+        <text x="12" y="52" fill="#1e293b" font-size="10.5" font-weight="600">Presidential Reference 143</text>
+        <text x="12" y="75" fill="#475569" font-size="10">&bull; Expanded Collegium:</text>
+        <text x="18" y="93" fill="#14532d" font-size="9.5">CJI + 4 Senior-most Judges</text>
+        <text x="12" y="111" fill="#475569" font-size="10">&bull; High Court: CJI + 2 Judges</text>
+        <rect x="8" y="140" width="194" height="45" fill="#f0fdf4" rx="4"/>
+        <text x="12" y="158" fill="#166534" font-size="9.5" font-weight="700">PLURAL CONSENSUS</text>
+        <text x="12" y="172" fill="#14532d" font-size="9">If 2 judges dissent, CJI stops</text>
+      </g>
+
+      <!-- Arrow 3 to 4 -->
+      <line x1="710" y1="130" x2="735" y2="130" stroke="#94a3b8" stroke-width="2"/>
+
+      <!-- Stage 4 -->
+      <g transform="translate(740, 25)">
+        <rect width="200" height="210" rx="6" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+        <rect width="200" height="28" rx="6" fill="#fffbeb"/>
+        <text x="12" y="19" fill="#92400e" font-size="10.5" font-weight="700">4TH JUDGES CASE (2015)</text>
+        <text x="12" y="52" fill="#1e293b" font-size="10.5" font-weight="600">NJAC Act Invalidation</text>
+        <text x="12" y="75" fill="#475569" font-size="10">&bull; 99th CAA struck down</text>
+        <text x="12" y="93" fill="#475569" font-size="10">&bull; Judicial primacy is part of</text>
+        <text x="12" y="111" fill="#78350f" font-size="9.5">Basic Structure Doctrine</text>
+        <rect x="8" y="140" width="184" height="45" fill="#fffbeb" rx="4"/>
+        <text x="12" y="158" fill="#92400e" font-size="9.5" font-weight="700">COLLEGIUM RESTORED</text>
+        <text x="12" y="172" fill="#78350f" font-size="9">Sole authority in appointment</text>
+      </g>
+    </svg>
+    <div style="font-size: 0.85rem; color: #64748b; margin-top: 0.5rem; text-align: center;">
+      Visual Twin: Four-stage chronological stepper tracing the evolution of judicial appointments from executive dominance in 1981 to Collegium consolidation in 2015.
+    </div>
+  </div>
+
+  <!-- JURISDICTIONAL MATRIX -->
+  <article class="card">
+    <div class="badge badge-emerald">JURISDICTIONAL POWERS</div>
+    <h2 style="color: #0f172a; margin-top: 0.5rem;">The Supreme Court Jurisdictional Matrix</h2>
+    <p>
+      The Supreme Court possesses the widest jurisdiction of any constitutional court in the world:
+    </p>
+    <ul>
+      <li><strong>Original Federal Jurisdiction (Article 131):</strong> Exclusive authority to adjudicate disputes between Union vs State or State vs State involving legal rights.</li>
+      <li><strong>Appellate Jurisdiction (Articles 132-134):</strong> Constitutional, civil, and criminal appeals from High Courts on substantial questions of law.</li>
+      <li><strong>Special Leave to Appeal (Article 136):</strong> Extraordinary, discretionary plenary power to grant leave against any judgment or order from any court or tribunal in India (except military tribunals).</li>
+      <li><strong>Advisory Jurisdiction (Article 143):</strong> President can refer questions of law or fact of public importance; the Court's opinion is advisory and not binding law (e.g. <em>In re Berubari 1960</em>, <em>Ayodhya Reference 1994</em>).</li>
+      <li><strong>Complete Justice (Article 142):</strong> The Court may pass any decree or order necessary for doing 'complete justice' in any cause or matter before it, functioning as an equity jurisdiction above ordinary statutes.</li>
+    </ul>
+  </article>
+
+  <!-- MODEL ANSWERS -->
+  <article class="card">
+    <div class="badge badge-blue">MPPSC EXAMINATION MODEL ANSWERS</div>
+    <h2 style="color: #0f172a; margin-top: 0.5rem;">Model Answers for Mains Examination</h2>
+    
+    <div style="margin-bottom: 1.25rem; background: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid #cbd5e1;">
+      <strong style="color: #1d4ed8;">3-MARKER: Curative Petition (Supreme Court)</strong>
+      <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: #334155;">
+        Conceived by the Supreme Court in <em>Rupa Ashok Hurra v Ashok Hurra (2002)</em> under Article 142; the final legal remedy against dismissal of a review petition to prevent abuse of process and gross miscarriage of justice.
+      </p>
     </div>
 
-    <div class="scaffold-grid">
-      <div class="scaffold-box trigger">
-        <div class="scaffold-label">1. Catalyst / Trigger</div>
-        <div class="scaffold-text">
-          Preserving constitutional supremacy in a federal republic required an insulated apex court with final interpretive authority, free from executive packing and political retribution.
-        </div>
-      </div>
-      <div class="scaffold-box mechanism">
-        <div class="scaffold-label">2. Statutory Mechanism</div>
-        <div class="scaffold-text">
-          Article 124(2): Appointed after consultation with CJI. In Second (1993) and Third (1998) Judges Cases, consultation equated to concurrence, forming the CJI + 4 senior judges Collegium. 99th Amendment (NJAC) struck down in 2015. Article 131 covers federal disputes. Article 136 grants discretionary leave. Article 142 provides complete justice.
-        </div>
-      </div>
-      <div class="scaffold-box outcome">
-        <div class="scaffold-label">3. Institutional Outcome</div>
-        <div class="scaffold-text">
-          Establishes judicial independence as a non-negotiable basic feature, vesting exclusive appointment authority in the judiciary and guaranteeing constitutional review over all organs of state.
-        </div>
-      </div>
-      <div class="scaffold-box trap">
-        <div class="scaffold-label">4. Exam Trap & PSC Pitfall</div>
-        <div class="scaffold-text">
-          Article 131 original jurisdiction excludes private citizen suits against the Union, pre-constitution treaties, and inter-state river disputes (Article 262). Article 136 SLP does NOT apply to military tribunals.
-        </div>
-      </div>
+    <div style="margin-bottom: 1.25rem; background: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid #cbd5e1;">
+      <strong style="color: #b45309;">5-MARKER: Explain the scope and significance of Article 142 ('Complete Justice').</strong>
+      <p style="margin: 0.25rem 0 0 0; font-size: 0.9rem; color: #334155;">
+        1. <strong>Plenary Equity Power:</strong> Empowers Supreme Court to pass any decree necessary for doing complete justice where statutory law is silent or inadequate.<br>
+        2. <strong>Enforceability:</strong> Such decrees are enforceable throughout India until Parliament enacts specific legislation.<br>
+        3. <strong>Landmark Invocations:</strong> Union Carbide Bhopal Gas Disaster (1989 compensation payout), Babri Masjid land dispute resolution (2019), and granting divorce on ground of irretrievable breakdown of marriage (<em>Shilpa Sailesh 2023</em>).
+      </p>
     </div>
 
-    <!-- CALM MATTE SVG -->
-    <div class="visual-section">
-      <div class="visual-title">
-        <span>Recommended Visual: Supreme Court Jurisdictional Pyramid &amp; Four Judges Cases Timeline</span>
-        <span style="font-size:0.75rem; color:#2563eb; font-weight:600;">SVG Architecture</span>
-      </div>
-      <div class="svg-wrap">
-        <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
-          <rect width="1000" height="320" fill="#f8fafc" rx="8"/>
-          <!-- Block 1: Collegium Evolution -->
-          <rect x="30" y="30" width="310" height="260" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" rx="6"/>
-          <text x="185" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">Collegium System Evolution</text>
-          <line x1="45" y1="80" x2="325" y2="80" stroke="#bfdbfe" stroke-width="1"/>
-          <text x="50" y="105" font-size="10" font-weight="700" fill="#1e40af">1. First Judges Case (1981):</text>
-          <text x="50" y="120" font-size="9" fill="#475569">Consultation != Concurrence (Exec Primacy)</text>
-          <text x="50" y="145" font-size="10" font-weight="700" fill="#1e40af">2. Second Judges Case (1993):</text>
-          <text x="50" y="160" font-size="9" fill="#475569">Consultation = Concurrence; CJI + 2 Collegium</text>
-          <text x="50" y="185" font-size="10" font-weight="700" fill="#1e40af">3. Third Judges Case (1998):</text>
-          <text x="50" y="200" font-size="9" fill="#475569">Expanded to CJI + 4 senior-most judges</text>
-          <text x="50" y="225" font-size="10" font-weight="700" fill="#b91c1c">4. Fourth Judges Case (2015):</text>
-          <text x="50" y="240" font-size="9" fill="#991b1b">99th Am &amp; NJAC Struck Down (Basic Structure)</text>
-          <text x="50" y="265" font-size="9" fill="#1e3a8a">Judicial Primacy Non-Negotiable</text>
+    <div style="background: #f8fafc; padding: 1rem; border-radius: 6px; border: 1px solid #cbd5e1;">
+      <strong style="color: #047857;">11-MARKER: Critically examine the working of the Collegium system for judicial appointments in India. Why was the NJAC struck down, and what reforms are necessary to balance judicial independence with democratic accountability?</strong>
+      <div style="font-size: 0.9rem; color: #334155; margin-top: 0.5rem; line-height: 1.6;">
+        <p><strong>Introduction:</strong> The Collegium system is a unique Indian judicial innovation wherein judges appoint judges, with no explicit mention in the text of the Constitution of India.</p>
+        
+        <p><strong>The Fall of NJAC (Fourth Judges Case 2015):</strong><br>
+        The 99th Constitutional Amendment Act 2014 established the National Judicial Appointments Commission (NJAC) comprising the CJI, two senior judges, Union Law Minister, and two eminent persons. The Supreme Court struck down the NJAC by a 4:1 majority on the grounds that:
+        <br>&bull; Inclusion of the Law Minister gave the largest litigant (the Executive) veto power over appointments.
+        <br>&bull; Judicial independence is an inviolable basic feature that requires judicial primacy in appointment selections.</p>
 
-          <!-- Block 2: Jurisdictional Matrix -->
-          <rect x="360" y="30" width="310" height="260" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5" rx="6"/>
-          <text x="515" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">Jurisdictional Spectrum</text>
-          <line x1="375" y1="80" x2="655" y2="80" stroke="#bbf7d0" stroke-width="1"/>
-          <rect x="375" y="95" width="280" height="38" fill="#ffffff" stroke="#86efac" rx="4"/>
-          <text x="385" y="115" font-size="10" font-weight="700" fill="#15803d">Original Jurisdiction (Art 131)</text>
-          <text x="385" y="127" font-size="9" fill="#475569">Centre vs States, State vs State (Federal disputes)</text>
-          <rect x="375" y="140" width="280" height="38" fill="#ffffff" stroke="#86efac" rx="4"/>
-          <text x="385" y="160" font-size="10" font-weight="700" fill="#15803d">Writ Jurisdiction (Art 32)</text>
-          <text x="385" y="172" font-size="9" fill="#475569">Enforcement of Fundamental Rights</text>
-          <rect x="375" y="185" width="280" height="42" fill="#ffffff" stroke="#86efac" rx="4"/>
-          <text x="385" y="205" font-size="10" font-weight="700" fill="#15803d">Appellate &amp; SLP (Arts 132-136)</text>
-          <text x="385" y="219" font-size="9" fill="#475569">Plenary review; excludes Military Courts</text>
-          <rect x="375" y="235" width="280" height="42" fill="#dcfce7" stroke="#22c55e" rx="4"/>
-          <text x="385" y="255" font-size="10" font-weight="700" fill="#166534">Advisory &amp; Complete Justice</text>
-          <text x="385" y="269" font-size="9" fill="#14532d">Art 143 Advisory (Non-binding); Art 142 Decrees</text>
+        <p><strong>Critique of the Collegium System:</strong><br>
+        1. <em>Lack of Transparency:</em> Deliberations occur behind closed doors without published criteria or interview protocols.
+        <br>2. <em>Nepotism Concerns:</em> Allegations of 'Uncle Judge Syndrome' in High Court elevations.
+        <br>3. <em>Memorandum of Procedure (MoP) Impasse:</em> Stalemate between Executive and Judiciary since 2015 over vetting timelines and intelligence inputs.</p>
 
-          <!-- Block 3: Removal Procedure -->
-          <rect x="690" y="30" width="280" height="260" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" rx="6"/>
-          <text x="830" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">Judges Removal (Art 124(4))</text>
-          <line x1="705" y1="80" x2="955" y2="80" stroke="#fde68a" stroke-width="1"/>
-          <text x="710" y="105" font-size="10" fill="#475569">- Ground: Proved misbehavior / incapacity</text>
-          <text x="710" y="130" font-size="10" fill="#475569">- Notice: 100 LS MPs or 50 RS MPs</text>
-          <text x="710" y="155" font-size="10" fill="#475569">- 3-Member Judicial Committee inquiry</text>
-          <rect x="705" y="175" width="250" height="55" fill="#ffffff" stroke="#fcd34d" rx="4"/>
-          <text x="715" y="195" font-size="10" font-weight="700" fill="#92400e">Special Majority Requirement</text>
-          <text x="715" y="210" font-size="9" fill="#b45309">Majority of total membership AND 2/3rd</text>
-          <text x="715" y="222" font-size="9" fill="#b45309">of members present and voting</text>
-          <rect x="705" y="240" width="250" height="40" fill="#fef3c7" stroke="#f59e0b" rx="4"/>
-          <text x="715" y="258" font-size="9" font-weight="700" fill="#92400e">Pres Address in same session</text>
-          <text x="715" y="271" font-size="8" fill="#475569">No SC judge has been removed to date.</text>
-        </svg>
-      </div>
-
-      <div class="text-twin">
-        <strong>Accessible Text Twin:</strong> The Supreme Court of India consists of 34 judges who retire at 65. The Collegium system evolved through three Judges Cases (1981, 1993, 1998), establishing that consultation means concurrence by the CJI and four senior judges. In 2015, the Supreme Court struck down the NJAC Act to protect judicial independence. The Court possesses exclusive original jurisdiction under Article 131 over federal disputes, writ jurisdiction under Article 32, discretionary appellate leave under Article 136 excluding courts-martial, non-binding advisory jurisdiction under Article 143, and complete justice power under Article 142.
-      </div>
-
-      <div class="sketch-box">
-        <strong>45-Second Exam Sketch:</strong> Draw a pyramid divided into 4 horizontal tiers: Base: "Appellate &amp; SLP (Arts 132-136)". Tier 2: "Original Federal Disputes (Art 131)". Tier 3: "Writ Jurisdiction (Art 32)". Apex: "Complete Justice &amp; Basic Structure (Arts 141, 142)". On the side, sketch a 4-step staircase labeled "1981 -> 1993 -> 1998 -> 2015 (NJAC Invalidated)".
-      </div>
-    </div>
-
-    <!-- MODEL ANSWERS -->
-    <div class="qa-box">
-      <div class="qa-header">Model Exam Practice &amp; Evaluator Criteria</div>
-      <div class="qa-item">
-        <div class="qa-q">3-Marker: Define the scope of Article 142 of the Constitution of India.</div>
-        <div class="qa-a">Empowers the Supreme Court to pass any decree or order necessary for doing complete justice in any cause or matter pending before it, enforceable throughout India.</div>
-      </div>
-      <div class="qa-item">
-        <div class="qa-q">5-Marker: What are the exclusions from the Supreme Court original jurisdiction under Article 131?</div>
-        <div class="qa-a">1. Pre-Constitution Treaties: Disputes arising out of any treaty, agreement, covenant, or engagement entered into before the commencement of the Constitution. 2. Commercial / Private Disputes: Suits brought by private individuals or commercial bodies against the Union or States. 3. Inter-State River Water Disputes: Disputes regarding the use, distribution, or control of inter-state rivers excluded by Parliament under Article 262. 4. Finance Commission Matters: Matters referred to the Finance Commission under Article 280.</div>
+        <p><strong>Way Forward:</strong> India needs a reformed institutional mechanism: an independent secretariat, published eligibility criteria, objective selection matrices, and time-bound government clearance, preserving judicial primacy while infusing institutional transparency.</p>
       </div>
     </div>
   </article>
+
 </main>
+
+<footer style="text-align: center; padding: 2rem; color: #64748b; font-size: 0.85rem; border-top: 1px solid #cbd5e1; background: #ffffff;">
+  StudyForge Sovereign Production Series &bull; Zero-Dash Invariant &bull; MPPSC Paper 2 Part A
+</footer>
+
 </body>
 </html>
