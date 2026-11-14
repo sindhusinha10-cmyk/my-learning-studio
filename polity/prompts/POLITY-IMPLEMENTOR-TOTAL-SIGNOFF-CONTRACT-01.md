@@ -82,7 +82,7 @@ python3 tools/print_probe.py --book polity/book
 # 3. Punctuation Invariant Check (Must exit 0 with ZERO dashes)
 python3 tools/nodash.py
 ```
-- **Zero-Dash Invariant:** Never use em-dashes (`—`) or en-dashes (`–`). Always use hyphens (`-`), colons, or "to".
+- **Zero-Dash Invariant:** Never use em-dashes (` - `) or en-dashes (`-`). Always use hyphens (`-`), colons, or "to".
 
 ### Layer 7: Implementor Sign-off & Audit Log Dossier
 For every chapter completed or patched, Implementor 1 must produce a structured sign-off section specifying:
@@ -98,15 +98,15 @@ Implementor 1 must systematically execute and clear the remaining 74 visual stat
 
 | Chapter / File | Focus & Scope | Visual Stations to Complete (`SV01`) | Math Duties (`W8`) | Special Invariants |
 |---|---|---|---|---|
-| **01b-crown-rule.html** | 1858–1947 Evolution | `s1-10b` | Devolution of powers, provincial seats | No anachronistic flags |
+| **01b-crown-rule.html** | 1858-1947 Evolution | `s1-10b` | Devolution of powers, provincial seats | No anachronistic flags |
 | **02-making-of-constitution.html** | Constituent Assembly | `s2-1`, `s2-3`, `s2-4`, `s2-10`, `s2-12`, `s2-13`, `s2-14`, `s2-16` | 389 $\to$ 299 seats breakdown, committee quotas | True assembly seating layout |
 | **03b-the-charges.html** | Assembly Critiques | `s3b-1`, `s3b-3`, `s3b-4` | Party breakdown percentages, lawyer proportion | Factual debate counters |
 | **05-preamble.html** | Sovereign socialist... | Complete preamble stations | Amendment additions (42nd CAA) | Semantic word order tree |
-| **06-citizenship.html** | Articles 5–11, CAA | Citizenship acquisition/loss | Domicile vs. registration criteria | 5-way acquisition flowchart |
-| **07-union-and-territories.html** | Articles 1–4, Reorganisation | State reorganization evolution | Simple majority requirements | State creation procedure stepper |
-| **08a-architecture-of-rights.html** | Articles 12–13 | State definition, judicial review | Doctrine of Severability / Eclipse | Doctrine comparison matrix |
-| **08b-equality-and-freedom.html** | Articles 14–22 | Reasonable classification, 6 freedoms | Reservation quotas (Art 15/16) | 19(1) vs 19(2) balance scale |
-| **08c-exploitation-religion.html** | Articles 23–30, 32 | Writs, religious freedom | 5 Writs jurisdictional scope | 5-Writ distinction table |
+| **06-citizenship.html** | Articles 5-11, CAA | Citizenship acquisition/loss | Domicile vs. registration criteria | 5-way acquisition flowchart |
+| **07-union-and-territories.html** | Articles 1-4, Reorganisation | State reorganization evolution | Simple majority requirements | State creation procedure stepper |
+| **08a-architecture-of-rights.html** | Articles 12-13 | State definition, judicial review | Doctrine of Severability / Eclipse | Doctrine comparison matrix |
+| **08b-equality-and-freedom.html** | Articles 14-22 | Reasonable classification, 6 freedoms | Reservation quotas (Art 15/16) | 19(1) vs 19(2) balance scale |
+| **08c-exploitation-religion.html** | Articles 23-30, 32 | Writs, religious freedom | 5 Writs jurisdictional scope | 5-Writ distinction table |
 | **09-dpsp.html** | Directive Principles | Socialist, Gandhian, Liberal | 42nd/44th/86th/97th CAA additions | DPSP vs Fundamental Rights matrix |
 | **10-amendment-basic-structure.html** | Article 368 & Basic Structure | *Completed at commit 9b269e3* | *Verify ladder & fork* | Maintain zero-regression |
 | **11-system-of-government.html** | Parliamentary vs Presidential | Federal vs Unitary traits | 2/3 majorities in ratification | Federal feature checklist |

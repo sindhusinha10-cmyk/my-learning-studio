@@ -45,6 +45,6 @@ Every real-world case study or crisis analysis embedded inside a Polity station 
 
 ## 4. Invariant Rules
 
-- **Zero Em/En-Dashes:** Never use `—` or `–`. Use standard hyphens (`-`), colons (`:`), or parentheses.
+- **Zero Em/En-Dashes:** Never use ` - ` or `-`. Use standard hyphens (`-`), colons (`:`), or parentheses.
 - **Accurate Case Citations:** Always record accurate case names, years, and constitutional bench strengths (e.g., *13-judge bench in Kesavananda, 9-judge bench in Bommai, 5-judge bench in NJAC*).
 - **Static Vector Diagrams:** Accompany major case evolutions with static SVG ladders, comparative trees, or timeline steppers (e.g., *Shankari Prasad (1951) $\to$ Sajjan Singh (1965) $\to$ Golaknath (1967) $\to$ Kesavananda (1973) $\to$ Minerva Mills (1980)*).

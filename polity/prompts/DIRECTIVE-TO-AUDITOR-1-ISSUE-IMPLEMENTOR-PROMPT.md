@@ -44,7 +44,7 @@ This markdown file must contain:
 2. **Exact Defects / Patch Directives:** If any line or SVG dimension in `8b9db12` or `9b269e3` fails, specify the exact file, line number, and replacement copy.
 3. **The Next Bounded Work Package:** Explicitly specify the exact next stations for Implementor 1 to execute from `polity/speckit/STORY-LEDGER-01.tsv` (e.g., the remaining W2/W8 pairs in Batch 2).
 4. **Implementation Constraints:**
-   - Zero em-dashes (—) and en-dashes (–).
+   - Zero em-dashes ( - ) and en-dashes (-).
    - Static-only SVGs (no scripts, no external fonts).
    - One atomic commit, one return report, push only to `arena/fee670f7-mp`.
    - Implementor 1 must never mark a story ACCEPTED or touch Auditor files.

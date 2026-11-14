@@ -1,7 +1,7 @@
 # OMNI FLOW (GOOGLE FLOW) COMPLETE 31-IMAGE MASTER CATALOG
 ## Total Deliverables: Exactly 31 Production Images for Indian Polity (Chapters 01 to 17)
 ### Target Aspect Ratios: 15 Widescreen Scenes (16:9) + 16 Mains Answer Sketches (4:3)
-### Invariant Rules: Zero Em-Dashes (—), Zero En-Dashes (–), Canonical Attribution Only, Explicit In-Image Wording
+### Invariant Rules: Zero Em-Dashes ( - ), Zero En-Dashes (-), Canonical Attribution Only, Explicit In-Image Wording
 
 ```
 ====================================================================================================

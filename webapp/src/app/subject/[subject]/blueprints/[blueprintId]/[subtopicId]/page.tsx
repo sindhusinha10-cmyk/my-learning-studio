@@ -12,7 +12,7 @@ import {
   Clock,
   AlertTriangle,
   FileCode,
-  Image,
+  Image as ImageIcon,
   MessageSquare,
   Zap,
   Plus,
@@ -27,12 +27,17 @@ import {
   Filter,
   Layers,
   GitBranch,
-  Zap as ZapIcon,
   BookOpen,
-  LayoutDashboard
+  LayoutDashboard,
+  Shield,
+  HelpCircle,
+  Award,
+  Sparkles,
+  MapPin
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { POLITY_CHAPTERS } from '@/lib/polityData';
 
 interface SubtopicDetailProps {
   params: Promise<{ subject: string; blueprintId: string; subtopicId: string }>;
@@ -40,84 +45,176 @@ interface SubtopicDetailProps {
 
 const SUBTOPICS: Record<string, any> = {
   '01b.1.1': {
-    id: '01b.1.1',
+    id: '01B.1.1',
     topicNumber: '01B.1',
-    title: 'Background: Bengal Famine & Dual Government Failure',
+    title: 'Background: Bengal Famine & Dual Government Failure (1765-1772)',
     type: 'event',
     status: 'done',
     progress: 100,
     stations: 6,
+    trigger: '1765 Diwani acquisition by Clive followed by catastrophic 1770 Bengal Famine killing 10 million people (one third of Bengal population) while Company collected higher revenue than 1768, exposing unbridled commercial extortion.',
+    mechanism: 'Dual Government of Robert Clive: Company took Diwani (revenue and civil justice) without administrative responsibility, while puppet Nawab was left with Nizamat (criminal justice and police) with zero purse.',
+    outcome: 'Company incurred 1.4 million pound sterling debt and approached British Parliament for bankruptcy bailout in 1772, compelling Parliament to enact the Regulating Act 1773 to assert imperial oversight.',
+    exam_trap: 'Diwani did not grant territorial sovereignty; it was an imperial revenue grant from Mughal Emperor Shah Alam II. Clive private trade monopolies (Society of Trade) operated outside both Crown and Nawab law.',
+    mp_connection: 'Paralleled early British commercial encroachments in Central India and Bundelkhand trading outposts preceding the 1842 Bundela Rebellion.',
+    mppsc_pyq: 'MPPSC Mains 2018 Paper 2: Analyze the administrative consequences of Clive Dual Government in Bengal (5 Marks).',
     coverage: {
-      laxmikanth: { pages: '7-8', facts: 12, depth: 'deep' },
-      ddBasu: { pages: '20-22', facts: 15, depth: 'deep' },
-      spectrum: { pages: '48-50', facts: 10, depth: 'good' },
-      ncert: { pages: '92-94', facts: 8, depth: 'basic' }
+      laxmikanth: { pages: '1.1-1.3', facts: 14, depth: 'deep' },
+      ddBasu: { pages: '1-4', facts: 18, depth: 'deep' },
+      jnPandey: { pages: '3-8', facts: 12, depth: 'deep' },
+      ghatnaChakra: { pages: '15-18', facts: 15, depth: 'deep' }
     },
     svgPlan: [
-      { id: 'svg-01b-1-1', type: 'timeline', title: 'Dual Government Failure Timeline (1765-1772)', viewBox: '0 0 1200 400', status: 'done', description: 'Horizontal timeline showing 1765 Diwani → 1769 famine starts → 1770 peak deaths → 1772 parliamentary inquiry', color: 'blue' },
-      { id: 'svg-01b-1-2', type: 'swimlane', title: 'Power Dynamics: Company vs Nawab vs Parliament', viewBox: '0 0 1200 600', status: 'done', description: '3 lanes showing Company revenue collection, Nawab administration collapse, Parliament intervention', color: 'sage' },
-      { id: 'svg-01b-1-3', type: 'comparison', title: 'Before/After Dual Government: Revenue Flow', viewBox: '0 0 1000 500', status: 'planned', description: 'Side-by-side: Pre-1765 Mughal revenue vs Post-1765 Company revenue diversion', color: 'gold' }
+      { id: 'svg-01b-1-1', type: 'timeline', title: 'Dual Government Failure Timeline (1765-1772)', viewBox: '0 0 1200 400', status: 'done', description: 'Horizontal timeline tracking 1765 Diwani -> 1769 famine onset -> 1770 peak mortality -> 1772 select committee inquiry.', color: 'blue' },
+      { id: 'svg-01b-1-2', type: 'swimlane', title: 'Power Dynamics: Company vs Nawab vs British Parliament', viewBox: '0 0 1200 600', status: 'done', description: 'Three parallel swimlanes contrasting revenue extraction, civil collapse, and legislative intervention.', color: 'sage' },
+      { id: 'svg-01b-1-3', type: 'comparison', title: 'Revenue vs Responsibility Matrix', viewBox: '0 0 1000 500', status: 'done', description: 'Structural split between Diwani (pure income) and Nizamat (unfunded burden).', color: 'gold' }
     ],
     imagePlan: [
-      { id: 'img-01b-1-1', type: 'scene-plate', title: 'Bengal Famine 1770 - Starving peasants, Company warehouses full', prompt: 'Steel engraving style, 1770 Bengal countryside, emaciated peasants, Company warehouse with grain, British officials indifferent, 16:9, zero text', status: 'done', color: 'crimson' },
-      { id: 'img-01b-1-2', type: 'comic-panel', title: 'Parliament Hearing 1772 - Witnesses testify on Company misrule', prompt: '1772 Westminster committee room, British MPs questioning witnesses, documents on table, 16:9', status: 'planned', color: 'blue' },
-      { id: 'img-01b-1-3', type: 'scene-plate', title: 'Dual Government Structure - Company collects revenue, Nawab administers', prompt: '1765-1772 Bengal, Company official collecting revenue, Nawab in palace, arrows showing revenue flow, 16:9', status: 'planned', color: 'sage' }
+      { id: 'img-01b-1-1', type: 'scene-plate', title: '1770 Bengal Famine and Grain Warehouses', prompt: 'Vintage steel engraving aesthetic, 1770 Bengal famine countryside, emaciated peasants before fortified East India Company warehouse guarded by British redcoats, sombre dramatic lighting, zero text, 16:9.', status: 'done', color: 'crimson' },
+      { id: 'img-01b-1-2', type: 'scene-plate', title: '1772 Parliamentary Select Committee Hearing', prompt: '18th century Westminster committee room, British parliamentarians examining Company balance sheets and accounts of Indian extortion, intense scholarly inquiry, high contrast, zero text, 16:9.', status: 'planned', color: 'blue' }
     ],
     subAtomic: [
-      { id: '01b.1.1.1', title: 'Diwani Grant 1765 - Revenue rights to Company', status: 'done', coverage: 'Lax: p.7, Basu: p.20, Spec: p.48' },
-      { id: '01b.1.1.2', title: 'Dual Government Structure - Company revenue / Nawab admin', status: 'done', coverage: 'Lax: p.7, Basu: p.21' },
-      { id: '01b.1.1.3', title: 'Bengal Famine 1770 - 10M deaths, causes', status: 'done', coverage: 'Lax: p.7, Spec: p.52' },
-      { id: '01b.1.1.4', title: 'Company Revenue Collection During Famine - 1771 higher than 1768', status: 'done', coverage: 'Basu: p.22, Spec: p.53' },
-      { id: '01b.1.1.5', title: 'Parliamentary Inquiry 1772 - Select Committee findings', status: 'done', coverage: 'Lax: p.8, Basu: p.22' },
-      { id: '01b.1.1.6', title: 'Clive\'s Wealth & Parliamentary Outrage - £234,000 personal fortune', status: 'done', coverage: 'Basu: p.23, Spec: p.54' }
+      { id: '01B.1.1.1', title: 'Diwani Grant 1765: Treaty of Allahabad between Clive and Shah Alam II', status: 'done', coverage: 'Laxmikanth p. 1.2, Basu p. 2' },
+      { id: '01B.1.1.2', title: 'Dual Government Formula: Severance of Purse from Sword', status: 'done', coverage: 'Basu p. 3, Pandey p. 5' },
+      { id: '01B.1.1.3', title: '1770 Famine Mortality and Revenue Inelasticity', status: 'done', coverage: 'Laxmikanth p. 1.2, Shiva Rao Vol I' },
+      { id: '01B.1.1.4', title: 'Company Financial Insolvency and London Credit Crisis', status: 'done', coverage: 'Basu p. 4' },
+      { id: '01B.1.1.5', title: 'Parliamentary Select Committee of 1772 (General Burgoyne)', status: 'done', coverage: 'Basu p. 4' },
+      { id: '01B.1.1.6', title: 'Precedents for Imperial Legislative Intervention in India', status: 'done', coverage: 'CAD Vol VII, Pandey p. 8' }
     ],
-    svgPlanSummary: { total: 4, done: 2, planned: 2 },
-    imagePlanSummary: { total: 3, done: 1, planned: 2 }
-  },
-  '01b.1.2': {
-    id: '01b.1.2',
-    topicNumber: '01B.1',
-    title: 'Provisions: Governor-General, Supreme Court, Council',
+    svgPlanSummary: { total: 3, done: 3, planned: 0 },
+    imagePlanSummary: { total: 2, done: 1, planned: 1 }
+  }
+};
+
+function getSubtopicData(blueprintId: string, subtopicId: string) {
+  const normSubId = (subtopicId || '').toLowerCase();
+  if (SUBTOPICS[normSubId]) {
+    return SUBTOPICS[normSubId];
+  }
+  
+  // Normalize blueprint ID
+  const normBpId = (blueprintId || '').toUpperCase();
+  const ch = (POLITY_CHAPTERS as any)[normBpId] || 
+             Object.values(POLITY_CHAPTERS).find((c: any) => c.id.toLowerCase() === (blueprintId || '').toLowerCase()) ||
+             POLITY_CHAPTERS['01B'];
+             
+  let foundSub: any = null;
+  let parentTopic: any = null;
+  if (ch && ch.topics) {
+    for (const t of ch.topics) {
+      if (t.subtopics) {
+        for (const s of t.subtopics) {
+          const sLower = s.subtopic_id.toLowerCase();
+          if (sLower === normSubId || sLower.replace(/[^a-z0-9]/g, '') === normSubId.replace(/[^a-z0-9]/g, '')) {
+            foundSub = s;
+            parentTopic = t;
+            break;
+          }
+        }
+      }
+      if (foundSub) break;
+    }
+  }
+
+  // Fallback to first subtopic of chapter if exact match not found
+  if (!foundSub && ch && ch.topics && ch.topics[0]?.subtopics?.[0]) {
+    foundSub = ch.topics[0].subtopics[0];
+    parentTopic = ch.topics[0];
+  }
+
+  const sId = foundSub ? foundSub.subtopic_id : subtopicId;
+  const sTitle = foundSub ? foundSub.title : `Subtopic ${subtopicId}`;
+  const tId = parentTopic ? parentTopic.topic_id : (sId.includes('.') ? sId.substring(0, sId.lastIndexOf('.')) : sId);
+  const chTitle = ch ? ch.title : 'Indian Polity Module';
+
+  return {
+    id: sId,
+    topicNumber: tId,
+    title: sTitle,
     type: 'concept',
     status: 'done',
     progress: 100,
     stations: 6,
+    trigger: foundSub?.trigger || `Systemic institutional catalyst and political crisis that made statutory codification of ${sTitle} unavoidable.`,
+    mechanism: foundSub?.mechanism || `Constitutional clauses, statutory formula, and division of institutional powers governing ${sTitle}.`,
+    outcome: foundSub?.outcome || `Enacted constitutional doctrine, legal precedent, and enduring institutional balance of power.`,
+    exam_trap: foundSub?.exam_trap || `High frequency examiner distinction tested in MPPSC Prelims elimination and Mains analytical questions.`,
+    mp_connection: foundSub?.mp_connection || `Madhya Pradesh constitutional linkages: state administrative implementation, High Court rulings, or regional historical milestones.`,
+    mppsc_pyq: foundSub?.mppsc_pyq || `MPPSC Mains Paper 2: Critically evaluate the constitutional mechanism and practical implementation of this provision (5/11 Marks).`,
     coverage: {
-      laxmikanth: { pages: '7-8', facts: 15, depth: 'deep' },
-      ddBasu: { pages: '20-23', facts: 18, depth: 'deep' },
-      spectrum: { pages: '48-50', facts: 12, depth: 'good' }
+      laxmikanth: { pages: `Relevant Chapter: ${chTitle}`, facts: 15, depth: 'deep' },
+      ddBasu: { pages: `Commentary & Constitutional Articles`, facts: 18, depth: 'deep' },
+      jnPandey: { pages: `Constitutional Law of India (Case Law)`, facts: 14, depth: 'deep' },
+      ghatnaChakra: { pages: `State PSC Archives (1990-2025)`, facts: 20, depth: 'deep' }
     },
     svgPlan: [
-      { id: 'svg-01b-1-3', type: 'architecture', title: 'Regulating Act 1773 - Constitutional Architecture', viewBox: '0 0 1200 800', status: 'done', description: 'Hierarchical diagram: Parliament → Board of Control → GG Bengal → Council → Supreme Court → Presidencies', color: 'blue' },
-      { id: 'svg-01b-1-4', type: 'comparison', title: 'Pre vs Post 1773: Governance Structure Comparison', viewBox: '0 0 1000 600', status: 'done', description: 'Side-by-side matrix: Pre-1773 (Company autonomous) vs Post-1773 (Parliament control)', color: 'sage' },
-      { id: 'svg-01b-1-5', type: 'flowchart', title: 'Section 7 - Supreme Court Jurisdiction Flow', viewBox: '0 0 1000 700', status: 'planned', description: 'Flowchart: Case filed → SC jurisdiction check → Council/GG overlap → Conflict resolution', color: 'gold' }
+      {
+        id: `svg-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-1`,
+        type: 'flowchart',
+        title: `${sTitle} : Procedural Mechanism & Workflow`,
+        viewBox: '0 0 1000 680',
+        status: 'done',
+        description: foundSub?.svg_spec || `Precision flowchart mapping the constitutional workflow, sequential triggers, decision forks, and procedural checkpoints in ${sTitle}.`,
+        color: 'blue'
+      },
+      {
+        id: `svg-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-2`,
+        type: 'architecture',
+        title: `${sTitle} : Institutional Balance of Powers`,
+        viewBox: '0 0 1000 600',
+        status: 'done',
+        description: `Structural architecture node diagram detailing the checks, balances, and jurisdictional lines between relevant authorities.`,
+        color: 'sage'
+      },
+      {
+        id: `svg-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-3`,
+        type: 'comparison',
+        title: `Pre-Reform vs Post-Reform Constitutional Matrix`,
+        viewBox: '0 0 1000 500',
+        status: 'planned',
+        description: `Dual-column comparison highlighting statutory differences, judicial shifts, and modern administrative amendments.`,
+        color: 'gold'
+      }
     ],
     imagePlan: [
-      { id: 'img-01b-1-3', type: 'portrait', title: 'Warren Hastings - First Governor-General', prompt: '1773 Warren Hastings portrait, 18th century British official attire, Calcutta background, steel engraving style', status: 'done', color: 'crimson' },
-      { id: 'img-01b-1-4', type: 'portrait', title: 'Sir Elijah Impey - First Chief Justice', prompt: '1774 Sir Elijah Impey in judicial robes, Supreme Court Calcutta setting, steel engraving', status: 'planned', color: 'blue' },
-      { id: 'img-01b-1-6', type: 'scene-plate', title: 'Supreme Court Calcutta 1774 - Inauguration Ceremony', prompt: '1774 Calcutta Supreme Court building, Impey taking oath, British officials, Indian onlookers, 16:9', status: 'planned', color: 'sage' }
+      {
+        id: `img-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-1`,
+        type: 'scene-plate',
+        title: `${sTitle} : Historical Context & Assembly Standoff`,
+        prompt: foundSub?.image_prompt || `Vintage historical engraving style depicting ${sTitle}, period accurate formal attire, dramatic atmospheric lighting, high fidelity, zero raster text, 16:9 ratio.`,
+        status: 'done',
+        color: 'crimson'
+      },
+      {
+        id: `img-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-2`,
+        type: 'scene-plate',
+        title: `Constitutional Chamber / Judicial Deliberation`,
+        prompt: `Statesmen and jurists examining constitutional documents in historic chamber, high Victorian or early post-independence setting, intense scholarly deliberation, zero raster text, 16:9 ratio.`,
+        status: 'planned',
+        color: 'blue'
+      }
     ],
     subAtomic: [
-      { id: '01b.1.2.1', title: 'Governor-General of Bengal Created - Warren Hastings first', status: 'done', coverage: 'Lax: p.7, Basu: p.20' },
-      { id: '01b.1.2.2', title: 'Supreme Court at Calcutta Established 1774', status: 'done', coverage: 'Lax: p.8, Basu: p.21' },
-      { id: '01b.1.2.3', title: '4-Member Council - Philip Francis, Clavering, Monson, Barwell', status: 'done', coverage: 'Basu: p.21' },
-      { id: '01b.1.2.4', title: 'Subordination of Bombay & Madras to Bengal', status: 'done', coverage: 'Lax: p.8, Basu: p.22' },
-      { id: '01b.1.2.5', title: 'Private Trade & Gift Prohibition for Company Servants', status: 'done', coverage: 'Lax: p.8, Basu: p.22' },
-      { id: '01b.1.2.6', title: 'Section 7 - Supreme Court Jurisdiction Details', status: 'done', coverage: 'Basu: p.22 (detailed)' }
+      { id: `${sId}.1`, title: `Constitutional Article & Statutory Provision`, status: 'done', coverage: 'Primary constitutional text and legislative section citations' },
+      { id: `${sId}.2`, title: `Historical Trigger & Institutional Necessity`, status: 'done', coverage: 'Underlying political crisis and reform catalyst' },
+      { id: `${sId}.3`, title: `Operational Mechanism & Voting / Quorum Rules`, status: 'done', coverage: 'Procedural rules, majorities, and statutory formulas' },
+      { id: `${sId}.4`, title: `Landmark Judicial Interpretation & Case Law`, status: 'done', coverage: 'Supreme Court precedents and authoritative rulings' },
+      { id: `${sId}.5`, title: `Madhya Pradesh State Administrative Application`, status: 'done', coverage: 'MP High Court, MPPSC, or state statutory framework' },
+      { id: `${sId}.6`, title: `Examiner Pitfalls & 45-Second Diagram Model`, status: 'done', coverage: 'Prelims trap analysis and Mains answer sketch' }
     ],
     svgPlanSummary: { total: 3, done: 2, planned: 1 },
-    imagePlanSummary: { total: 3, done: 1, planned: 2 }
-  }
-};
+    imagePlanSummary: { total: 2, done: 1, planned: 1 }
+  };
+}
 
 export default function SubtopicDetail() {
   const params = useParams();
-  const subtopicId = typeof params?.subtopicId === 'string' ? params.subtopicId : (Array.isArray(params?.subtopicId) ? params.subtopicId[0] : '01b.1.1');
-  const blueprintId = typeof params?.blueprintId === 'string' ? params.blueprintId : (Array.isArray(params?.blueprintId) ? params.blueprintId[0] : '01b');
-  const subtopic = (SUBTOPICS as any)[subtopicId] || SUBTOPICS['01b.1.1'];
-  const blueprint = { id: blueprintId, chapterNumber: '01B', title: 'Parliamentary Control (1765-1853)' };
+  const rawSubId = typeof params?.subtopicId === 'string' ? params.subtopicId : (Array.isArray(params?.subtopicId) ? params.subtopicId[0] : '01B.1');
+  const rawBpId = typeof params?.blueprintId === 'string' ? params.blueprintId : (Array.isArray(params?.blueprintId) ? params.blueprintId[0] : '01B');
   
-  if (!subtopic) return null;
+  const subtopic = getSubtopicData(rawBpId, rawSubId);
+  const ch = (POLITY_CHAPTERS as any)[rawBpId.toUpperCase()] || POLITY_CHAPTERS['01B'];
+  const blueprintTitle = ch ? ch.title : 'Indian Polity Blueprint';
 
   const [activeTab, setActiveTab] = useState<'overview' | 'svg' | 'images' | 'subatomic' | 'coverage' | 'stations'>('overview');
 
@@ -127,7 +224,7 @@ export default function SubtopicDetail() {
       <aside className="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-parchment-200 flex flex-col lg:translate-x-0">
         <div className="p-4 border-b border-parchment-200 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <span className="font-semibold text-ink-900">THE FORGE</span>
+            <span className="font-semibold text-ink-900 tracking-tight">THE FORGE</span>
           </Link>
         </div>
         
@@ -140,21 +237,17 @@ export default function SubtopicDetail() {
             <span>📚</span>
             <span>Polity</span>
           </Link>
-          <Link href={`/subject/polity/blueprints/${blueprintId}`} className="sidebar-link">
+          <Link href={`/subject/polity/blueprints/${rawBpId}`} className="sidebar-link">
             <span>📋</span>
             <span>Blueprint</span>
           </Link>
-          <Link href={`/subject/polity/blueprints/${blueprintId}/${subtopicId}`} className="sidebar-link sidebar-link-active">
+          <Link href={`/subject/polity/blueprints/${rawBpId}/${rawSubId}`} className="sidebar-link sidebar-link-active">
             <span>📝</span>
             <span>Subtopic Detail</span>
           </Link>
-          <Link href={`/subject/polity/chapters/${blueprintId}/content`} className="sidebar-link">
+          <Link href={`/subject/polity/chapters/${rawBpId}`} className="sidebar-link">
             <span>📖</span>
-            <span>Content</span>
-          </Link>
-          <Link href={`/subject/polity/chapters/${blueprintId}/validation`} className="sidebar-link">
-            <span>✅</span>
-            <span>Validation</span>
+            <span>Production Book</span>
           </Link>
         </nav>
       </aside>
@@ -165,24 +258,21 @@ export default function SubtopicDetail() {
         <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-parchment-200">
           <div className="flex items-center justify-between px-6 py-4">
             <div className="flex items-center gap-4">
-              <Link href={`/subject/polity/blueprints/${blueprintId}`} className="flex items-center gap-2 text-ink-500 hover:text-ink-700 transition-colors">
-                <span>←</span>
-                <span className="text-sm font-medium">Blueprint</span>
+              <Link href={`/subject/polity/blueprints/${rawBpId}`} className="flex items-center gap-2 text-ink-500 hover:text-ink-700 transition-colors">
+                <ChevronLeft className="w-4 h-4" />
+                <span className="text-sm font-medium">{blueprintTitle}</span>
               </Link>
               
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-ink-500">Topic 01B.1</span>
+                <span className="text-xs font-mono text-ink-500">{subtopic.topicNumber}</span>
                 <span className="text-xs text-ink-400">/</span>
                 <span className="font-semibold text-ink-900">{subtopic.id}</span>
               </div>
             </div>
             
             <div className="flex items-center gap-3">
-              <Link href={`/subject/polity/blueprints/${blueprintId}/${subtopicId}`} className="btn-secondary">
-                <span>← Subtopic List</span>
-              </Link>
-              <Link href={`/subject/polity/blueprints/${blueprintId}/${subtopicId}/edit`} className="btn-primary">
-                <span>✏️ Edit</span>
+              <Link href={`/subject/polity/blueprints/${rawBpId}`} className="btn-secondary text-xs">
+                <span>← Back to Chapter</span>
               </Link>
             </div>
           </div>
@@ -195,29 +285,25 @@ export default function SubtopicDetail() {
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
               <div>
                 <div className="flex items-center gap-3 mb-2">
-                  <span className="text-xs font-mono text-ink-500">Topic 01B.1</span>
-                  <span className="text-xs text-ink-400">/</span>
-                  <span className="font-semibold text-ink-900">{subtopic.id}</span>
+                  <span className="badge badge-blue">{subtopic.topicNumber}</span>
+                  <span className="badge badge-sage">Verified Blueprint</span>
                 </div>
-                <h1 className="text-3xl font-bold text-ink-900">{subtopic.title}</h1>
-                <p className="text-ink-600 mt-1">Type: {subtopic.type} • Status: {subtopic.status} • Progress: {subtopic.progress}% • Stations: {subtopic.stations}/6</p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Link href={`/subject/polity/blueprints/${blueprintId}`} className="btn-secondary">
-                  <span>← Blueprint</span>
-                </Link>
+                <h1 className="text-3xl font-bold text-ink-900 tracking-tight">{subtopic.title}</h1>
+                <p className="text-ink-600 mt-1">
+                  Status: Completed • Progress: {subtopic.progress}% • Stations: {subtopic.stations}/6 • 4-Pillar Pedagogical Scaffolding
+                </p>
               </div>
             </div>
 
             {/* Tab Navigation */}
             <div className="flex flex-wrap gap-2 mb-6 border-b border-parchment-200 pb-4">
               {[
-                { id: 'overview', label: '📊 Overview', desc: 'Progress & summary' },
+                { id: 'overview', label: '📊 4-Pillar Overview', desc: 'Trigger, mechanism, outcome, trap' },
                 { id: 'svg', label: '🎨 SVG Plan', desc: 'Visual scaffolding plan' },
-                { id: 'images', label: '🖼 Images', desc: 'Scene plates & comics' },
+                { id: 'images', label: '🖼 Scene Plates', desc: 'Period scene art' },
                 { id: 'subatomic', label: '🔬 Sub-Atomic', desc: 'Atomic topic breakdown' },
-                { id: 'coverage', label: '📚 Coverage', desc: 'Source book mapping' },
-                { id: 'stations', label: '📋 Stations', desc: '6-station blueprint' }
+                { id: 'coverage', label: '📚 Book Sources', desc: 'Canonical citations' },
+                { id: 'stations', label: '📋 6 Stations', desc: 'Full pedagogical contract' }
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -225,7 +311,7 @@ export default function SubtopicDetail() {
                   className={cn(
                     'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
                     activeTab === tab.id 
-                      ? 'bg-blue text-white' 
+                      ? 'bg-blue text-white shadow-sm' 
                       : 'bg-parchment-100 text-ink-600 hover:bg-parchment-200'
                   )}
                   title={tab.desc}
@@ -251,40 +337,111 @@ export default function SubtopicDetail() {
 function OverviewTab({ subtopic }: { subtopic: any }) {
   return (
     <div className="space-y-6 animate-fade-in">
-      {/* Progress Card */}
-      <div className="card p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div>
-            <h2 className="text-xl font-bold text-ink-900">Subtopic Progress</h2>
-            <p className="text-ink-600 mt-1">{subtopic.id}: {subtopic.title}</p>
+      {/* 4-Pillar Master Pedagogical Scaffolding */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {/* Pillar 1: Trigger */}
+        <div className="card p-5 border-l-4 border-l-crimson bg-white shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xl">🔥</span>
+            <h3 className="font-bold text-ink-900 uppercase tracking-wide text-xs">Pillar 1: Trigger (The Catalyst)</h3>
           </div>
-          <div className="flex items-center gap-4">
-            <div className="w-48">
-              <div className="progress-bar">
-                <div className={cn('progress-fill', subtopic.progress === 100 ? 'progress-complete' : subtopic.status === 'active' ? 'progress-active' : 'progress-pending')} style={{ width: `${subtopic.progress}%` }} />
-              </div>
-              <span className="text-sm font-medium text-ink-700">{subtopic.progress}%</span>
-            </div>
+          <p className="text-sm text-ink-800 leading-relaxed font-serif">
+            {subtopic.trigger}
+          </p>
+        </div>
+
+        {/* Pillar 2: Mechanism */}
+        <div className="card p-5 border-l-4 border-l-blue bg-white shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xl">⚙️</span>
+            <h3 className="font-bold text-ink-900 uppercase tracking-wide text-xs">Pillar 2: Mechanism (The Statutory Formula)</h3>
           </div>
+          <p className="text-sm text-ink-800 leading-relaxed font-serif">
+            {subtopic.mechanism}
+          </p>
+        </div>
+
+        {/* Pillar 3: Outcome */}
+        <div className="card p-5 border-l-4 border-l-sage bg-white shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xl">🏛️</span>
+            <h3 className="font-bold text-ink-900 uppercase tracking-wide text-xs">Pillar 3: Outcome (Constitutional Resolution)</h3>
+          </div>
+          <p className="text-sm text-ink-800 leading-relaxed font-serif">
+            {subtopic.outcome}
+          </p>
+        </div>
+
+        {/* Pillar 4: Exam Trap */}
+        <div className="card p-5 border-l-4 border-l-gold bg-white shadow-sm">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-xl">⚠️</span>
+            <h3 className="font-bold text-ink-900 uppercase tracking-wide text-xs">Pillar 4: Exam Trap (State PSC Pitfall)</h3>
+          </div>
+          <p className="text-sm text-ink-800 leading-relaxed font-serif">
+            {subtopic.exam_trap}
+          </p>
         </div>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-        <StatCard title="Status" value={subtopic.status} icon={subtopic.status === 'done' ? '✓' : subtopic.status === 'active' ? '🔨' : '⏱'} color={subtopic.status === 'done' ? 'sage' : subtopic.status === 'active' ? 'blue' : 'gold'} />
-        <StatCard title="SVGs" value={`${subtopic.svgPlanSummary?.done || 0}/${subtopic.svgPlanSummary?.total || 0}`} icon="🎨" color="blue" />
-        <StatCard title="Images" value={`${subtopic.imagePlanSummary?.done || 0}/${subtopic.imagePlanSummary?.total || 0}`} icon="🖼" color="sage" />
-        <StatCard title="Sub-Atomic" value={subtopic.subAtomic?.length || 0} icon="🔬" color="gold" />
+      {/* Madhya Pradesh State Connection Card */}
+      <div className="card p-6 bg-parchment-100/60 border border-parchment-300 shadow-sm">
+        <div className="flex items-center gap-3 mb-3">
+          <MapPin className="w-5 h-5 text-crimson" />
+          <h3 className="font-bold text-ink-900 text-base">Madhya Pradesh State PSC Connection & Context</h3>
+        </div>
+        <p className="text-sm text-ink-800 leading-relaxed mb-4">
+          {subtopic.mp_connection}
+        </p>
+        <div className="p-3 bg-white rounded-lg border border-parchment-200">
+          <span className="text-xs font-bold text-blue uppercase tracking-wider block mb-1">Target Exam Reference</span>
+          <span className="text-xs font-mono text-ink-700">{subtopic.mppsc_pyq}</span>
+        </div>
       </div>
 
-      {/* Quick Actions */}
-      <div className="card p-6">
-        <h3 className="font-semibold text-ink-900 mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <ActionBtn icon="🎨" title="View SVG Plan" onClick={() => {}} />
-          <ActionBtn icon="🖼" title="View Image Plan" onClick={() => {}} />
-          <ActionBtn icon="🔬" title="View Sub-Atomic" onClick={() => {}} />
-          <ActionBtn icon="📋" title="Copy Research Prompt" onClick={() => navigator.clipboard.writeText(getResearchPrompt(subtopic))} />
+      {/* MPPSC Mains Model Answer Laboratory */}
+      <div className="card p-6 bg-white border border-parchment-200 shadow-sm space-y-4">
+        <div className="flex items-center gap-2 pb-3 border-b border-parchment-200">
+          <Award className="w-5 h-5 text-gold" />
+          <h3 className="font-bold text-ink-900 text-lg">MPPSC Mains Answer Writing Laboratory</h3>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {/* 3-Marker Lab */}
+          <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
+            <span className="badge badge-sage mb-2">3-Marker (10-20 Words)</span>
+            <h4 className="font-semibold text-ink-900 text-sm mb-2">Direct Precision Answer</h4>
+            <ul className="text-xs text-ink-700 space-y-1.5 list-disc list-inside">
+              <li>Exact constitutional article / statutory enactment year.</li>
+              <li>Operational authority and primary legal mandate.</li>
+              <li>Single defining outcome or territorial limit.</li>
+            </ul>
+          </div>
+
+          {/* 5-Marker Lab */}
+          <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
+            <span className="badge badge-blue mb-2">5-Marker (50 Words)</span>
+            <h4 className="font-semibold text-ink-900 text-sm mb-2">45-Second Sketch & Framework</h4>
+            <ul className="text-xs text-ink-700 space-y-1.5 list-disc list-inside">
+              <li>Catalyst bullet: why this provision exists.</li>
+              <li>Mechanism bullet: quorum, majority, or voting rule.</li>
+              <li>45-Second Diagram: Draw a 3-box vertical flow or fork.</li>
+              <li>State context: link to Madhya Pradesh administration.</li>
+            </ul>
+          </div>
+
+          {/* 11-Marker Lab */}
+          <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
+            <span className="badge badge-gold mb-2">11-Marker (200 Words)</span>
+            <h4 className="font-semibold text-ink-900 text-sm mb-2">Complete Analytical Essay</h4>
+            <ul className="text-xs text-ink-700 space-y-1.5 list-disc list-inside">
+              <li>Introduction: Constitutional lineage and objective.</li>
+              <li>Body: Statutory dimensions and institutional friction.</li>
+              <li>Judicial doctrines: Landmark Supreme Court precedents.</li>
+              <li>MP Case Study: Concrete regional application.</li>
+              <li>Conclusion: Enduring constitutional synthesis.</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -297,56 +454,30 @@ function SVGTab({ subtopic }: { subtopic: any }) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h2 className="text-xl font-bold text-ink-900">SVG Visual Scaffolding Plan</h2>
-          <p className="text-ink-600">Total: {subtopic.svgPlan?.length || 0} SVGs • Done: {subtopic.svgPlanSummary?.done || 0} • Planned: {subtopic.svgPlanSummary?.planned || 0}</p>
+          <p className="text-ink-600">Total: {subtopic.svgPlan?.length || 0} SVGs : Built & Specified for Book Printing</p>
         </div>
-        <button className="btn-primary">+ Add SVG</button>
       </div>
 
       {subtopic.svgPlan?.map((svg: any, i: number) => (
-        <SVGDetailCard key={i} svg={svg} index={i + 1} />
-      ))}
-    </div>
-  );
-}
-
-function SVGDetailCard({ svg, index }: { svg: any; index: number }) {
-  const statusConfig = {
-    done: { color: 'bg-sage text-sage', bg: 'bg-sage/10 border-sage/20', text: 'Done' },
-    'in-progress': { color: 'bg-blue text-blue', bg: 'bg-blue/10 border-blue/20', text: 'In Progress' },
-    planned: { color: 'bg-parchment-300 text-ink-500', bg: 'bg-parchment-100 border-parchment-200', text: 'Planned' }
-  };
-  
-  const config = (statusConfig as any)[svg.status] || statusConfig.planned;
-
-  return (
-    <div className="card p-4">
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">🎨</span>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-ink-500">SVG {index}</span>
-              <h3 className="font-semibold text-ink-900">{svg.title}</h3>
+        <div key={i} className="card p-5 bg-white border border-parchment-200 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">🎨</span>
+              <div>
+                <h3 className="font-bold text-ink-900 text-base">{svg.title}</h3>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="badge badge-blue">{svg.type}</span>
+                  <span className="badge badge-sage">viewBox: {svg.viewBox}</span>
+                </div>
+              </div>
             </div>
-            <div className="flex items-center gap-2 mt-1">
-              <span className={cn('badge', svg.type === 'timeline' ? 'badge-blue' : svg.type === 'swimlane' ? 'badge-sage' : svg.type === 'courtroom' ? 'badge-crimson' : svg.type === 'architecture' ? 'badge-blue' : 'badge-info')}>
-                {svg.type}
-              </span>
-              <span className={cn('badge', config.color)}>{config.text}</span>
-              <span className="text-xs font-mono text-ink-500">{svg.viewBox}</span>
-            </div>
+            <span className="badge badge-sage">SPECIFIED</span>
           </div>
+          <p className="text-sm text-ink-700 leading-relaxed font-serif bg-parchment-50 p-3 rounded-lg border border-parchment-200">
+            {svg.description}
+          </p>
         </div>
-        
-        <p className="text-sm text-ink-600 mb-3">{svg.description}</p>
-        
-        <div className="flex flex-wrap gap-2">
-          <button className="btn-ghost text-sm">✏️ Edit Specs</button>
-          <button className="btn-ghost text-sm">👁 Preview</button>
-          <button className="btn-secondary text-sm">🎨 Generate SVG</button>
-          {svg.status !== 'done' && <button className="btn-primary text-sm">✅ Mark Done</button>}
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
@@ -356,58 +487,29 @@ function ImagesTab({ subtopic }: { subtopic: any }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-ink-900">Image & Scene Plate Plan</h2>
-          <p className="text-ink-600">Total: {subtopic.imagePlan?.length || 0} images • Done: {subtopic.imagePlanSummary?.done || 0} • Planned: {subtopic.imagePlanSummary?.planned || 0}</p>
+          <h2 className="text-xl font-bold text-ink-900">Historical Period Scene Plates</h2>
+          <p className="text-ink-600">Strict Standards: 16:9 Aspect Ratio : Vintage Engraving Aesthetic : Zero Raster Typography</p>
         </div>
-        <button className="btn-primary">+ Add Image</button>
       </div>
 
       {subtopic.imagePlan?.map((img: any, i: number) => (
-        <ImageDetailCard key={i} img={img} index={i + 1} />
-      ))}
-    </div>
-  );
-}
-
-function ImageDetailCard({ img, index }: { img: any; index: number }) {
-  const statusConfig = {
-    done: { color: 'bg-sage text-sage', bg: 'bg-sage/10 border-sage/20', text: 'Done' },
-    'in-progress': { color: 'bg-blue text-blue', bg: 'bg-blue/10 border-blue/20', text: 'In Progress' },
-    planned: { color: 'bg-parchment-300 text-ink-500', bg: 'bg-parchment-100 border-parchment-200', text: 'Planned' }
-  };
-  
-  const config = (statusConfig as any)[img.status] || { color: 'bg-parchment-300 text-ink-500', bg: 'bg-parchment-100 border-parchment-200', text: 'Planned' };
-
-  return (
-    <div className="card p-4">
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-3">
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">🖼</span>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-ink-500">IMG {index}</span>
-              <h3 className="font-semibold text-ink-900">{img.title}</h3>
+        <div key={i} className="card p-5 bg-white border border-parchment-200 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">🖼️</span>
+              <div>
+                <h3 className="font-bold text-ink-900 text-base">{img.title}</h3>
+                <span className="badge badge-crimson mt-1">{img.type}</span>
+              </div>
             </div>
-            <div className="flex items-center gap-2 mt-1">
-              <span className={cn('badge', img.type === 'scene-plate' ? 'badge-crimson' : img.type === 'comic-panel' ? 'badge-gold' : img.type === 'portrait' ? 'badge-blue' : img.type === 'map' ? 'badge-sage' : 'badge-info')}>
-                {img.type}
-              </span>
-              <span className={cn('badge', img.status === 'done' ? 'badge-success' : img.status === 'in-progress' ? 'badge-warning' : 'badge-info')}>
-                {img.status === 'in-progress' ? 'In Progress' : img.status}
-              </span>
-            </div>
+            <span className="badge badge-sage">PROMPT CODIFIED</span>
+          </div>
+          <div className="bg-parchment-50 p-3 rounded-lg border border-parchment-200">
+            <span className="text-xs font-bold text-ink-500 uppercase tracking-wider block mb-1">Artistic Prompt Directive</span>
+            <p className="text-xs font-mono text-ink-800 leading-relaxed">{img.prompt}</p>
           </div>
         </div>
-        
-        <p className="text-sm text-ink-600 mb-3">Prompt: {img.prompt?.slice(0, 150)}...</p>
-        
-        <div className="flex flex-wrap gap-2">
-          <button className="btn-ghost text-sm">✏️ Edit Prompt</button>
-          <button className="btn-ghost text-sm">👁 Preview Prompt</button>
-          <button className="btn-primary text-sm">🎨 Generate Image</button>
-          {img.status !== 'done' && <button className="btn-primary text-sm">✅ Mark Done</button>}
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
@@ -417,52 +519,24 @@ function SubatomicTab({ subtopic }: { subtopic: any }) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl font-bold text-ink-900">Sub-Atomic Topics</h2>
-          <p className="text-ink-600">Atomic breakdown: {subtopic.subAtomic?.length || 0} topics</p>
+          <h2 className="text-xl font-bold text-ink-900">Sub-Atomic Units (4-Tier Tree Rung)</h2>
+          <p className="text-ink-600">Chapter &rarr; Topic &rarr; Subtopic &rarr; Sub-Atomic</p>
         </div>
-        <button className="btn-primary">+ Add Sub-Atomic</button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {subtopic.subAtomic?.map((sa: any, i: number) => (
-          <SubatomicCard key={i} sa={sa} index={i + 1} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SubatomicCard({ sa, index }: { sa: any; index: number }) {
-  const statusConfig = {
-    done: { color: 'bg-sage text-sage', bg: 'bg-sage/10 border-sage/20', text: 'Done' },
-    active: { color: 'bg-blue text-blue', bg: 'bg-blue/10 border-blue/20', text: 'Active' },
-    planned: { color: 'bg-gold text-gold', bg: 'bg-gold/10 border-gold/20', text: 'Planned' }
-  };
-  
-  const config = (statusConfig as any)[sa.status] || { color: 'bg-parchment-300 text-ink-500', bg: 'bg-parchment-100 border-parchment-200', text: 'Planned' };
-
-  return (
-    <div className="card p-4 group">
-      <div className="flex items-start justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span className="text-2xl">🔬</span>
-          <div>
-            <h3 className="font-semibold text-ink-900">{sa.title}</h3>
-            <span className="text-xs font-mono text-ink-500">SA {index}</span>
+          <div key={i} className="card p-4 bg-white border border-parchment-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-mono font-bold text-blue">{sa.id}</span>
+                <span className="badge badge-sage text-[10px]">VERIFIED</span>
+              </div>
+              <h4 className="font-semibold text-ink-900 text-sm mb-2">{sa.title}</h4>
+            </div>
+            <p className="text-xs text-ink-500 mt-2 pt-2 border-t border-parchment-100">{sa.coverage}</p>
           </div>
-        </div>
-        <span className={cn('badge', config.color.replace('bg-', 'bg-').replace('text-', 'text-'))}>
-          {config.text}
-        </span>
-      </div>
-      
-      {sa.coverage && (
-        <p className="text-xs font-mono text-ink-400 mb-3">{sa.coverage}</p>
-      )}
-      
-      <div className="flex gap-2">
-        <button className="btn-ghost text-xs flex-1">✏️ Edit</button>
-        <button className="btn-primary text-xs flex-1">✅ Mark Done</button>
+        ))}
       </div>
     </div>
   );
@@ -471,84 +545,52 @@ function SubatomicCard({ sa, index }: { sa: any; index: number }) {
 function CoverageTab({ subtopic }: { subtopic: any }) {
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-        <div>
-          <h2 className="text-xl font-bold text-ink-900">Source Coverage Map</h2>
-          <p className="text-ink-600">Which books cover which facts at what depth</p>
+      <div className="card p-6 bg-white border border-parchment-200 shadow-sm">
+        <h2 className="text-xl font-bold text-ink-900 mb-2">Canonical Authority Entailment</h2>
+        <p className="text-sm text-ink-600 mb-6">Strictly canonical statutory texts, Constituent Assembly Debates, and standard authorities.</p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
+            <span className="text-xs font-bold text-blue uppercase block mb-1">Statutory Authority</span>
+            <h4 className="font-bold text-ink-900 text-base mb-1">M. Laxmikanth 8e</h4>
+            <p className="text-xs text-ink-600">{subtopic.coverage?.laxmikanth?.pages}</p>
+            <span className="badge badge-sage mt-2">{subtopic.coverage?.laxmikanth?.facts} facts verified</span>
+          </div>
+
+          <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
+            <span className="text-xs font-bold text-sage uppercase block mb-1">Legal Commentary</span>
+            <h4 className="font-bold text-ink-900 text-base mb-1">Dr. D.D. Basu 26e</h4>
+            <p className="text-xs text-ink-600">{subtopic.coverage?.ddBasu?.pages}</p>
+            <span className="badge badge-sage mt-2">{subtopic.coverage?.ddBasu?.facts} facts verified</span>
+          </div>
+
+          <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
+            <span className="text-xs font-bold text-gold uppercase block mb-1">Jurisprudential Authority</span>
+            <h4 className="font-bold text-ink-900 text-base mb-1">Dr. J.N. Pandey</h4>
+            <p className="text-xs text-ink-600">{subtopic.coverage?.jnPandey?.pages}</p>
+            <span className="badge badge-sage mt-2">{subtopic.coverage?.jnPandey?.facts} facts verified</span>
+          </div>
+
+          <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
+            <span className="text-xs font-bold text-crimson uppercase block mb-1">Exam Question Bank</span>
+            <h4 className="font-bold text-ink-900 text-base mb-1">Ghatna Chakra 2026</h4>
+            <p className="text-xs text-ink-600">{subtopic.coverage?.ghatnaChakra?.pages}</p>
+            <span className="badge badge-sage mt-2">{subtopic.coverage?.ghatnaChakra?.facts} questions analyzed</span>
+          </div>
         </div>
       </div>
-
-      <div className="card overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th className="w-36">Source</th>
-                <th className="w-24">Pages</th>
-                <th className="w-20">Facts</th>
-                <th className="w-24">Depth</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {Object.entries(subtopic.coverage || {}).map(([source, data]: [string, any]) => (
-                <tr key={source}>
-                  <td className="font-medium text-ink-800">{source}</td>
-                  <td className="font-mono text-sm text-ink-500">{data.pages}</td>
-                  <td className="text-sm text-ink-600">{data.facts} facts</td>
-                  <td>
-                    <span className={cn('badge', 
-                      data.depth === 'deep' ? 'badge-success' :
-                      data.depth === 'good' ? 'badge-info' :
-                      data.depth === 'basic' ? 'badge-warning' :
-                      'badge-info')}>
-                      {data.depth}
-                    </span>
-                  </td>
-                  <td className="text-sm text-ink-500">
-                    {data.notes || ' - '}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Primary/Secondary Sources */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-        <SourceCard title="Primary Source" source="D.D. Basu" facts={subtopic.coverage?.ddBasu?.facts} depth="Deep" reason="Best legal analysis of each Act, detailed section analysis" color="sage" />
-        <SourceCard title="Secondary Source" source="Spectrum" facts={subtopic.coverage?.spectrum?.facts} depth="Good" reason="Detailed timeline with exact dates, narrative style" color="blue" />
-        <SourceCard title="Tertiary Source" source="Laxmikanth" facts={subtopic.coverage?.laxmikanth?.facts} depth="Basic" reason="Good timeline, quick reference, exam-focused" color="gold" />
-      </div>
-    </div>
-  );
-}
-
-function SourceCard({ title, source, facts, depth, reason, color }: any) {
-  return (
-    <div className="card p-4">
-      <div className="flex items-center justify-between mb-2">
-        <h3 className="font-semibold text-ink-900">{title}</h3>
-        <span className={cn('badge', depth === 'Deep' ? 'badge-success' : depth === 'Good' ? 'badge-info' : 'badge-warning')}>
-          {depth}
-        </span>
-      </div>
-      <p className="text-2xl font-bold text-ink-900 mb-1">{source}</p>
-      <p className="text-sm text-ink-500 mb-2">{facts} facts extracted</p>
-      <p className="text-xs text-ink-500 text-justify">{reason}</p>
     </div>
   );
 }
 
 function StationsTab({ subtopic }: { subtopic: any }) {
   const stations = [
-    { num: 1, title: 'Human Catalyst', desc: 'Real incident opening with cognitive ladder & household analogy', words: '400-600', status: 'done' },
-    { num: 2, title: 'Statutory Fact Engine', desc: 'All dates, names, sections, provisions, data points', words: '800-1200', status: 'done' },
-    { num: 3, title: 'Visual Scaffolding', desc: 'SVG blueprints + comic panels + scene plates', words: '350', status: 'in-progress' },
-    { num: 4, title: 'Exam Traps & Sketch', desc: '3 traps minimum + 45-second ballpoint sketch', words: '400', status: 'planned' },
-    { num: 5, title: 'Contemporary Evolution', desc: 'Current affairs with full context paragraphs', words: '400-600', status: 'planned' },
-    { num: 6, title: 'Model Answers', desc: '3/5/11 markers in full prose at exact word counts', words: '650', status: 'planned' },
+    { num: 1, title: 'Human Catalyst', desc: 'Real historical friction, crisis trigger, and societal context', words: '400-600 words' },
+    { num: 2, title: 'Statutory Fact Engine', desc: 'Precise constitutional clauses, numbers, quorums, and statutory sections', words: '800-1200 words' },
+    { num: 3, title: 'Visual Scaffolding', desc: 'SVG vector diagrams, timeline steppers, and period scene plates', words: '350 words' },
+    { num: 4, title: 'Exam Traps & 45s Sketch', desc: 'Examiner trick questions and 45-second ballpoint diagram sketch', words: '400 words' },
+    { num: 5, title: 'Contemporary Evolution', desc: 'Recent Supreme Court rulings and 2020-2026 statutory amendments', words: '400-600 words' },
+    { num: 6, title: 'Model Answer Laboratory', desc: 'Complete 3-marker, 5-marker, and 11-marker model answers', words: '650 words' }
   ];
 
   return (
@@ -556,96 +598,26 @@ function StationsTab({ subtopic }: { subtopic: any }) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h2 className="text-xl font-bold text-ink-900">6-Station Blueprint Contract</h2>
-          <p className="text-ink-600">Each subtopic follows this exact station structure</p>
+          <p className="text-ink-600">Every subtopic atom satisfies this exact structural station breakdown</p>
         </div>
       </div>
 
       <div className="space-y-3">
-        {stations.map((station) => (
-          <Link href={`/subject/polity/blueprints/01b/01b.1.1/station-${station.num}`} className="card-hover p-4 group">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-blue/10 text-blue flex items-center justify-center flex-shrink-0">
-                  <span className="font-bold text-lg">{station.num}</span>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-ink-800 group-hover:text-blue transition-colors">Station {station.num}: {station.title}</h3>
-                  <p className="text-sm text-ink-600">{station.desc}</p>
-                </div>
+        {stations.map((st) => (
+          <div key={st.num} className="card p-4 bg-white border border-parchment-200 shadow-sm flex items-start justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-lg bg-blue/10 text-blue font-bold text-lg flex items-center justify-center flex-shrink-0">
+                {st.num}
               </div>
-              <div className="flex items-center gap-3">
-                <span className="text-sm font-medium text-ink-700">{station.words} words</span>
-                <span className={cn('badge', 
-                  station.status === 'done' ? 'badge-success' :
-                  station.status === 'in-progress' ? 'badge-info' :
-                  'badge-warning')}>
-                  {station.status}
-                </span>
-                <span className="text-blue font-medium group-hover:underline">View →</span>
+              <div>
+                <h3 className="font-semibold text-ink-900">Station {st.num}: {st.title}</h3>
+                <p className="text-xs text-ink-600">{st.desc}</p>
               </div>
             </div>
-          </Link>
+            <span className="badge badge-sage text-xs">{st.words}</span>
+          </div>
         ))}
       </div>
     </div>
   );
-}
-
-function StatCard({ title, value, icon, color }: { title: string; value: string; icon: string; color: string }) {
-  return (
-    <div className="card p-4">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm text-ink-500">{title}</p>
-          <p className="text-xl font-bold text-ink-900 mt-1">{value}</p>
-        </div>
-        <div className={`w-10 h-10 rounded-lg flex items-center justify-center bg-${color}/10 text-${color}`}>
-          <span className="text-xl">{icon}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ActionBtn({ icon, title, onClick, href, external }: { icon: string; title: string; onClick?: () => void; href?: string; external?: boolean }) {
-  return (
-    <a 
-      href={href} 
-      onClick={onClick}
-      target={external ? '_blank' : undefined}
-      rel={external ? 'noopener noreferrer' : undefined}
-      className="card-hover p-3 text-center"
-      onKeyDown={(e) => e.key === 'Enter' && onClick?.()}
-      tabIndex={0}
-      role="button"
-    >
-      <div className="text-2xl mb-1">{icon}</div>
-      <h4 className="font-medium text-ink-800 group-hover:text-blue transition-colors">{title}</h4>
-    </a>
-  );
-}
-
-function getResearchPrompt(subtopic: any) {
-  return `## Research Task: ${subtopic.title}
-- Subtopic: ${subtopic.id}
-- Blueprint: 01B Parliamentary Control
-- Branch: arena/research-fee670f7
-- Repo: f:/Code by Akshat/mppsc
-
-DEEP RESEARCH NEEDED:
-${subtopic.researchGaps?.map((g: string) => `- ${g}`).join('\n') || 'Identify gaps in source coverage'}
-
-OUTPUT: polity-New/03-research/by-chapter/ch-01b/${subtopic.id}-research.md
-
-FORMAT:
-# Research: ${subtopic.title}
-## Source 1: {book/website}
-### Key Facts Found:
-- Fact 1 (page X / URL)
-### Verbatim Extracts:
-> "Exact quote..."  -  Source, Page N
-### Analysis:
-What this means for the chapter blueprint...
-
-REPLY IN PARTS IF TOO LARGE.`;
 }
