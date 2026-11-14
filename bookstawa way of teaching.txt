@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Bookstawa Teaches Indian Polity: Topic Coverage, Cross-Topic Connections, and Book Design Guide</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-alt: #f1f5f9;
+      --text: #1e293b;
+      --muted: #475569;
+      --primary: #1e3a8a;
+      --accent: #b45309;
+      --border: #cbd5e1;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    header {
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      color: var(--primary);
+      margin: 0 0 0.5rem;
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    h2 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.35rem;
+      margin-top: 2.5rem;
+    }
+    h3 {
+      font-size: 1.2rem;
+      color: #0f172a;
+      margin-top: 1.5rem;
+    }
+    h4 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin-top: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+    a {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+    a:hover {
+      color: #1e40af;
+    }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    nav.toc h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    nav.toc ol {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    nav.toc li {
+      margin-bottom: 0.35rem;
+    }
+    .callout {
+      padding: 1rem 1.25rem;
+      border-left: 4px solid var(--info-border);
+      background: var(--info-bg);
+      margin: 1.25rem 0;
+      border-radius: 0 4px 4px 0;
+    }
+    .callout.warn {
+      border-left-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: #0f172a;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      margin: 1.25rem 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 3px;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .badge.ok { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .badge.partial { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
+    .badge.none { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+    .svg-box {
+      margin: 1.25rem 0;
+      padding: 1rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    figure { margin: 1.5rem 0; }
+    figcaption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    blockquote {
+      margin: 0.75rem 0;
+      padding: 0.6rem 1rem;
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      font-style: italic;
+    }
+    @media (max-width: 700px) {
+      nav.toc ol { columns: 1; }
+      h1 { font-size: 1.6rem; }
+    }
+    @media print {
+      body { font-size: 11pt; }
+      .container { max-width: 100%; padding: 0; }
+      a { text-decoration: none; color: #000; }
+      .card, .callout, .svg-box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>How Bookstawa Teaches Indian Polity: Topic Coverage, Cross-Topic Connections, and Book Design Guide</h1>
+  <p class="subtitle">Independent pedagogical and learning-design analysis of the <a href="https://www.youtube.com/playlist?list=PLZfz5K8XpMW3GJh8_UBwcIg9Xiv2B2bUa">Bookstawa Indian Polity YouTube Playlist</a> and companion Acts Marathon, focused on how topics are explained, chained, compared, and turned into memorable mental models.</p>
+</header>
+
+<nav class="toc" aria-label="Table of Contents">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#sec-purpose">Title, Purpose, and Core Thesis</a></li>
+    <li><a href="#sec-scope">Scope, Access Limitations, and Methodology</a></li>
+    <li><a href="#sec-inventory">Playlist Inventory and Analysis Status</a></li>
+    <li><a href="#sec-topic-map">Topic-to-Topic Connection Map</a></li>
+    <li><a href="#sec-video-analysis">Video-by-Video and Topic-by-Topic Analysis</a></li>
+    <li><a href="#sec-storytelling">Detailed Analysis of Teaching Stories, Analogies, and Examples</a></li>
+    <li><a href="#sec-acts-1947">Before-1947 Constitutional Acts: Records and Comparative Matrix</a></li>
+    <li><a href="#sec-patterns">Teaching Patterns: Acts Video Engine vs. Other Polity Videos Engine</a></li>
+    <li><a href="#sec-book-guide">Book Implementation Recommendations and Visual Options</a></li>
+    <li><a href="#sec-fact-check">Fact-Check and Source-Verification Queue</a></li>
+    <li><a href="#sec-gaps">Unavailable Videos, Gaps, and Next Actions</a></li>
+    <li><a href="#sec-index">Source and Timestamp Index</a></li>
+    <li><a href="#sec-ch1-blueprint">Pre-1857 Epistemological Framework &amp; Current Constitutional Links</a></li>
+    <li><a href="#sec-ch1-full">Complete Pre-1857 Research Compendium (7 Topics, 20 Subtopics, 1400-1857)</a></li>
+  </ol>
+</nav>
+
+<section id="sec-purpose">
+  <h2>1. Title, Purpose, and Core Thesis</h2>
+  <p>This report examines how the YouTube channel <strong>Bookstawa</strong> teaches Indian Polity to UPSC and competitive-exam learners, with primary emphasis on <em>how each topic is introduced, sequenced, and connected to prior and subsequent topics</em>. Rather than treating Indian Polity as a static list of constitutional articles or isolated statutory facts, Bookstawa consistently constructs a <strong>causal and structural chain</strong>: every constitutional provision, institution, or pre-1947 British Act is taught as an answer to a concrete problem created by the preceding stage.</p>
+  <p>The goal of this document is practical: to give an author, editor, or curriculum designer a transparent, evidence-grounded blueprint of Bookstawa's pedagogical mechanics so its strongest techniques (problem-first openings, fixed multi-pillar Act comparisons, real-world hypothetical stress tests, and explicit inter-chapter bridges) can be adapted into an original, source-verified Polity textbook.</p>
+</section>
+
+<section id="sec-scope">
+  <h2>2. Scope, Access Limitations, and Methodology</h2>
+  <div class="callout warn">
+    <strong>Honest Access Disclosure:</strong> All observations in this report come strictly from <strong>YouTube video metadata and timestamped Hindi/Hinglish transcripts</strong> retrieved via YouTube metadata tools. Raw video frames, on-screen animations, mind maps, and audio vocal tone were <strong>not</strong> directly viewed or listened to. Where a transcript mentions a map color, highlighted text, or diagram (for example, "this blue-colored area" or "highlighted portion"), that visual cue is recorded as a <em>transcript-inferred visual reference</em> rather than a directly inspected frame.
+  </div>
+  <ul>
+    <li><strong>Playlist inspected:</strong> <a href="https://www.youtube.com/playlist?list=PLZfz5K8XpMW3GJh8_UBwcIg9Xiv2B2bUa">Indian Polity for UPSC | Bookstawa</a> (reported on YouTube playlist listings as ~74 videos).</li>
+    <li><strong>Videos with full transcripts analyzed (17 videos):</strong> Preamble (Parts 1, 2, 4), Union and Its Territory (Parts 1, 2, 3), Citizenship (Part 1 and Citizenship Act 1955), Fundamental Rights (Articles 12-13, 14, 15, 16, 32), President Election Process, Sessions of Parliament, Emergency Provisions, and the 2-hour-19-minute <a href="https://www.youtube.com/watch?v=17QO-keFiAY">All Acts in 1 Video Marathon (1773 to 1935 + 1947)</a>.</li>
+    <li><strong>Videos with metadata only (no transcript available, 4 early 2020 videos):</strong> Historical Background Part 1 (<a href="https://www.youtube.com/watch?v=AjdOT_wNo0k">AjdOT_wNo0k</a>), Historical Background Part 2 (<a href="https://www.youtube.com/watch?v=j-QUNy3sPz8">j-QUNy3sPz8</a>), Making of the Constitution Part 1 (<a href="https://www.youtube.com/watch?v=7BhltHb6sFQ">7BhltHb6sFQ</a>), and Making of the Constitution Part 2 (<a href="https://www.youtube.com/watch?v=hlKfj03Dw8o">hlKfj03Dw8o</a>), plus Preamble Part 3 (<a href="https://www.youtube.com/watch?v=2ejlRrF8S2s">2ejlRrF8S2s</a>). Because Historical Background Parts 1 and 2 lacked transcripts, Bookstawa's companion Pre-1947 Acts Marathon (<a href="https://www.youtube.com/watch?v=17QO-keFiAY">17QO-keFiAY</a>) was analyzed in depth to capture the channel's exact pre-1947 constitutional teaching method.</li>
+    <li><strong>Analytical separation:</strong> Every section separates (a) what the teacher explicitly states in the transcript, (b) pedagogical interpretation of why the device works, and (c) factual/legal verification notes where simplified or imprecise claims require checking against primary constitutional text or historical records.</li>
+  </ul>
+</section>
+
+<section id="sec-inventory">
+  <h2>3. Playlist Inventory and Analysis Status</h2>
+  <p>The table below records the core videos identified across the playlist and Bookstawa's Polity series, their access status, and which portions were analyzed.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Topic Group</th>
+          <th>Exact Video Title &amp; Link</th>
+          <th>Duration</th>
+          <th>Materials Accessed</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Historical Background</td>
+          <td><a href="https://www.youtube.com/watch?v=AjdOT_wNo0k">Part-1 Historical Background | Indian Polity for UPSC</a></td>
+          <td>7:29</td>
+          <td>Metadata only (no transcript)</td>
+          <td><span class="badge none">Blocked (No Transcript)</span></td>
+        </tr>
+        <tr>
+          <td>Historical Background</td>
+          <td><a href="https://www.youtube.com/watch?v=j-QUNy3sPz8">Part-2 Historical Background | Indian Polity for UPSC</a></td>
+          <td>8:40</td>
+          <td>Metadata only (no transcript)</td>
+          <td><span class="badge none">Blocked (No Transcript)</span></td>
+        </tr>
+        <tr>
+          <td>Pre-1947 Acts (Companion)</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY">[ MARATHON ] All Acts in 1 video | Regulating/Pitts/Charter &amp; GOI Acts (1773 to1935)</a></td>
+          <td>2:19:45</td>
+          <td>Metadata + Timestamped Transcript (key Act segments)</td>
+          <td><span class="badge partial">Partially Analyzed (Key Acts Covered)</span></td>
+        </tr>
+        <tr>
+          <td>Making of Constitution</td>
+          <td><a href="https://www.youtube.com/watch?v=7BhltHb6sFQ">Part 1 - Making of the Constitution | Indian Polity for UPSC in Hindi</a></td>
+          <td>6:05</td>
+          <td>Metadata only (no transcript)</td>
+          <td><span class="badge none">Blocked (No Transcript)</span></td>
+        </tr>
+        <tr>
+          <td>Making of Constitution</td>
+          <td><a href="https://www.youtube.com/watch?v=hlKfj03Dw8o">Part 2 - Making of the Constitution | Indian Polity for UPSC in Hindi</a></td>
+          <td>8:55</td>
+          <td>Metadata only (no transcript)</td>
+          <td><span class="badge none">Blocked (No Transcript)</span></td>
+        </tr>
+        <tr>
+          <td>Preamble (Part 1)</td>
+          <td><a href="https://www.youtube.com/watch?v=RpYA9bMY6So">Preamble of Indian Constitution in Hindi [ Indian Polity ] Part 1</a></td>
+          <td>5:36</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Preamble (Part 2)</td>
+          <td><a href="https://www.youtube.com/watch?v=TnfTjvAZZIk">Preamble of Indian Constitution in Hindi [ Indian Polity ] Part 2</a></td>
+          <td>5:49</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Preamble (Part 3)</td>
+          <td><a href="https://www.youtube.com/watch?v=2ejlRrF8S2s">Preamble of Indian Constitution in Hindi [ Indian Polity ] Part 3 UPSC | Socialism vs Capitalism</a></td>
+          <td>8:55</td>
+          <td>Metadata only (no transcript)</td>
+          <td><span class="badge none">Blocked (No Transcript)</span></td>
+        </tr>
+        <tr>
+          <td>Preamble (Part 4)</td>
+          <td><a href="https://www.youtube.com/watch?v=mzH4ZGpbMq4">Preamble of Indian Constitution in Hindi [ Indian Polity ] Part 4 UPSC</a></td>
+          <td>8:52</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Union &amp; Territory (Part 1)</td>
+          <td><a href="https://www.youtube.com/watch?v=Yc1KCekOok4">Union and Its Territory in Hindi | Article 1 to 4 of Indian Constitution</a></td>
+          <td>4:24</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Union &amp; Territory (Part 2)</td>
+          <td><a href="https://www.youtube.com/watch?v=de9YBJaZwqU">P2 - Union and Its Territory [ Evolution of States and Union Territories ]</a></td>
+          <td>4:52</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Union &amp; Territory (Part 3)</td>
+          <td><a href="https://www.youtube.com/watch?v=3Z_qEN00OeI">Union and Its Territory Part 3 [ Evolution of States and Union Territories ]</a></td>
+          <td>7:47</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Citizenship (Part 1)</td>
+          <td><a href="https://www.youtube.com/watch?v=ztgiOxxdkMg">Citizenship in Indian Constitution Part 1 - Article 5</a></td>
+          <td>6:30</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Citizenship (Act 1955)</td>
+          <td><a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k">Citizenship Act 1955 | Acquisition of Citizenship - Indian Polity for UPSC</a></td>
+          <td>10:34</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Fundamental Rights (Art 12-13)</td>
+          <td><a href="https://www.youtube.com/watch?v=a7vFIJzbkaI">Fundamental Rights in Indian Constitution | Article 12 &amp; Article 13</a></td>
+          <td>9:15</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Fundamental Rights (Art 14)</td>
+          <td><a href="https://www.youtube.com/watch?v=g7rNnT_QuLI">Article 14 | Fundamental Rights | Equality Before Law &amp; Equal Protection of Laws</a></td>
+          <td>7:26</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Fundamental Rights (Art 15)</td>
+          <td><a href="https://www.youtube.com/watch?v=FAVAYx3TspY">Article 15 | Fundamental Rights | Right Against Discrimination</a></td>
+          <td>7:37</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Fundamental Rights (Art 16)</td>
+          <td><a href="https://www.youtube.com/watch?v=iZn8LO--ZXY">Article 16 | Fundamental Rights | Equality of Opportunity in Public Employment</a></td>
+          <td>9:32</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Fundamental Rights (Art 32)</td>
+          <td><a href="https://www.youtube.com/watch?v=buSFQ1Gf7XA">Article 32 | Right to Constitutional Remedies | Indian Polity</a></td>
+          <td>7:12</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Union Executive</td>
+          <td><a href="https://www.youtube.com/watch?v=GaDq819b61k">President Election Process | Indian Polity for UPSC | GS Paper 2</a></td>
+          <td>17:05</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Parliament</td>
+          <td><a href="https://www.youtube.com/watch?v=Kk0aAiO_cxs">Sessions of Parliament | Indian Polity for UPSC</a></td>
+          <td>5:00</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+        <tr>
+          <td>Emergency Provisions</td>
+          <td><a href="https://www.youtube.com/watch?v=NvTdUsSkDJA">Emergency Provisions | Indian Polity for UPSC</a></td>
+          <td>4:22</td>
+          <td>Metadata + Full Transcript</td>
+          <td><span class="badge ok">Analyzed</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sec-topic-map">
+  <h2>4. Topic-to-Topic Connection Map</h2>
+  <p>A defining strength of Bookstawa's Polity pedagogy is that <strong>no chapter is taught as an isolated island</strong>. Instead, the opening 30 to 60 seconds of almost every video explicitly anchor the new topic onto the logical output of the previous topic. This creates a continuous narrative arc from colonial administration to constitutional philosophy, territory, people, rights, enforcement, and governance.</p>
+
+  <figure class="svg-box">
+    <svg viewBox="0 0 960 320" width="100%" height="auto" role="img" aria-labelledby="svg-map-title svg-map-desc">
+      <title id="svg-map-title">Bookstawa's Inter-Topic Conceptual Chain in Indian Polity</title>
+      <desc id="svg-map-desc">Flow diagram showing how Bookstawa chains Modern History and Pre-1947 Acts into the Preamble, Union and Territory, Citizenship, Fundamental Rights, Constitutional Remedies, Executive/Parliament, and Emergency Provisions.</desc>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+        </marker>
+      </defs>
+      <rect x="15" y="25" width="165" height="72" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="97" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">1. Pre-1947 Acts</text>
+      <text x="97" y="67" text-anchor="middle" font-size="11" fill="#334155">1773 to 1947 evolution</text>
+      <text x="97" y="83" text-anchor="middle" font-size="11" fill="#334155">Foundation of institutions</text>
+
+      <line x1="180" y1="61" x2="215" y2="61" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="218" y="25" width="165" height="72" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="300" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">2. Preamble</text>
+      <text x="300" y="67" text-anchor="middle" font-size="11" fill="#334155">Recipe / Ingredients</text>
+      <text x="300" y="83" text-anchor="middle" font-size="11" fill="#334155">Basic Structure link</text>
+
+      <line x1="383" y1="61" x2="418" y2="61" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="421" y="25" width="165" height="72" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="503" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">3. Part I: Territory</text>
+      <text x="503" y="67" text-anchor="middle" font-size="11" fill="#334155">Art 1-4: Defines land</text>
+      <text x="503" y="83" text-anchor="middle" font-size="11" fill="#334155">States &amp; UTs evolution</text>
+
+      <line x1="586" y1="61" x2="621" y2="61" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="624" y="25" width="165" height="72" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="706" y="49" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">4. Part II: Citizenship</text>
+      <text x="706" y="67" text-anchor="middle" font-size="11" fill="#334155">People on that land</text>
+      <text x="706" y="83" text-anchor="middle" font-size="11" fill="#334155">Art 5-11 vs Act 1955</text>
+
+      <path d="M 706 97 L 706 135 L 97 135 L 97 165" fill="none" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="15" y="168" width="175" height="76" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+      <text x="102" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">5. Part III: Fund. Rights</text>
+      <text x="102" y="210" text-anchor="middle" font-size="11" fill="#334155">Now a citizen, needs rights</text>
+      <text x="102" y="226" text-anchor="middle" font-size="11" fill="#334155">Art 12 (State), Art 13-16</text>
+
+      <line x1="190" y1="206" x2="225" y2="206" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="228" y="168" width="175" height="76" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+      <text x="315" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">6. Art 32: Remedies</text>
+      <text x="315" y="210" text-anchor="middle" font-size="11" fill="#334155">Rights need enforcement</text>
+      <text x="315" y="226" text-anchor="middle" font-size="11" fill="#334155">SC vs HC (Art 226)</text>
+
+      <line x1="403" y1="206" x2="438" y2="206" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="441" y="168" width="175" height="76" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+      <text x="528" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">7. Executive &amp; Parl.</text>
+      <text x="528" y="210" text-anchor="middle" font-size="11" fill="#334155">President as job seeker</text>
+      <text x="528" y="226" text-anchor="middle" font-size="11" fill="#334155">Sessions, 42nd/44th Amend.</text>
+
+      <line x1="616" y1="206" x2="651" y2="206" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+      <rect x="654" y="168" width="185" height="76" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+      <text x="746" y="192" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">8. Emergency (Part XVIII)</text>
+      <text x="746" y="210" text-anchor="middle" font-size="11" fill="#334155">Federal turns Unitary</text>
+      <text x="746" y="226" text-anchor="middle" font-size="11" fill="#334155">Links Center-State &amp; Art 32</text>
+    </svg>
+    <figcaption><strong>Text Equivalent of Topic Chain:</strong> Bookstawa links Pre-1947 Acts (colonial institutional evolution) to the Preamble (constitutional ingredients), then moves from Part I Territory (defining the land) to Part II Citizenship (defining the people on that land), then Part III Fundamental Rights (protections for citizens and aliens), Article 32 Remedies (enforcement machinery), Union Executive and Parliament (decision-making machinery), and Emergency Provisions (how federal power shifts to unitary power during crises).</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>From Topic</th>
+          <th>To Topic</th>
+          <th>Exact Bridging Logic Used by Bookstawa</th>
+          <th>Source &amp; Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Modern History (Plassey, Buxar, 1600 Charter)</td>
+          <td>Regulating Act 1773</td>
+          <td>Explains that after 1765 Diwani, EIC was no longer just a trader but a territorial power with an army and revenue, triggering Parliamentary regulation.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=62s">Acts Marathon (01:02)</a></td>
+        </tr>
+        <tr>
+          <td>Objective Resolution (Making of Constitution)</td>
+          <td>Preamble (Part 1)</td>
+          <td>States explicitly that India's Preamble was prepared on the basis of the Objective Resolution, and links to that prior video.</td>
+          <td><a href="https://www.youtube.com/watch?v=RpYA9bMY6So&amp;t=130s">Preamble Part 1 (02:10)</a></td>
+        </tr>
+        <tr>
+          <td>Union &amp; Its Territory (Part I)</td>
+          <td>Citizenship (Part II)</td>
+          <td>"Our Constitution applies to our country's territory and the people living in it. In the previous video we covered Union and Territories, and now we will talk about the people living in this territory."</td>
+          <td><a href="https://www.youtube.com/watch?v=ztgiOxxdkMg&amp;t=4s">Citizenship Part 1 (00:04)</a></td>
+        </tr>
+        <tr>
+          <td>Citizenship (Art 5-8)</td>
+          <td>Citizenship Act 1955</td>
+          <td>Splits the timeline cleanly: Articles 5-8 tell who was a citizen on or before 26 Jan 1950; Citizenship Act 1955 answers how citizenship is acquired or lost after 26 Jan 1950.</td>
+          <td><a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k&amp;t=12s">Citizenship Act 1955 (00:12)</a></td>
+        </tr>
+        <tr>
+          <td>Citizenship (Part II)</td>
+          <td>Fundamental Rights (Art 12-13)</td>
+          <td>"Now you have become a citizen, and for any person to live with dignity and grow intellectually, spiritually, and physically, some basic rights are needed."</td>
+          <td><a href="https://www.youtube.com/watch?v=a7vFIJzbkaI&amp;t=31s">FR Art 12-13 (00:31)</a></td>
+        </tr>
+        <tr>
+          <td>Preamble (Objectives)</td>
+          <td>Article 14 (Equality)</td>
+          <td>Connects Right to Equality directly back to the Preamble's promise of "equality of status and opportunity."</td>
+          <td><a href="https://www.youtube.com/watch?v=g7rNnT_QuLI&amp;t=19s">Article 14 (00:19)</a></td>
+        </tr>
+        <tr>
+          <td>Fundamental Rights (Art 12-31)</td>
+          <td>Article 32 (Remedies)</td>
+          <td>"Our Constitution gives 6 Fundamental Rights, but to make them meaningful and enforceable, an enforcement machine is needed."</td>
+          <td><a href="https://www.youtube.com/watch?v=buSFQ1Gf7XA&amp;t=20s">Article 32 (00:20)</a></td>
+        </tr>
+        <tr>
+          <td>Fundamental Rights (Office of Profit)</td>
+          <td>President Election Process</td>
+          <td>Recalls "Office of Profit" from the Fundamental Rights videos as an already-learned prerequisite for Presidential eligibility.</td>
+          <td><a href="https://www.youtube.com/watch?v=GaDq819b61k&amp;t=210s">President Election (03:30)</a></td>
+        </tr>
+        <tr>
+          <td>Center-State Relations</td>
+          <td>Emergency Provisions (Part XVIII)</td>
+          <td>Links back to federal power distribution in Center-State Relations, then asks what happens when external aggression or internal paralysis breaks state capacity.</td>
+          <td><a href="https://www.youtube.com/watch?v=NvTdUsSkDJA&amp;t=5s">Emergency Provisions (00:05)</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sec-video-analysis">
+  <h2>5. Video-by-Video and Topic-by-Topic Analysis</h2>
+
+  <div class="card">
+    <h3>5.1 Preamble of the Indian Constitution (Parts 1, 2, and 4)</h3>
+    <p><strong>Source:</strong> <a href="https://www.youtube.com/watch?v=RpYA9bMY6So">Part 1</a> (5:36), <a href="https://www.youtube.com/watch?v=TnfTjvAZZIk">Part 2</a> (5:49), <a href="https://www.youtube.com/watch?v=mzH4ZGpbMq4">Part 4</a> (8:52). <em>Evidence: Full transcripts; Part 3 transcript unavailable.</em></p>
+    <h4>Explanation Sequence</h4>
+    <ol>
+      <li><strong>Zero-assumption definition (Part 1, 00:05):</strong> Starts from what a Constitution is ("a set of rules, principles, or guidelines"), distinguishes written vs. unwritten (noting ~190 of ~195 countries have written constitutions, and ~70% begin with a Preamble).</li>
+      <li><strong>Everyday analogy (Part 1, 01:05):</strong> Compares the Preamble to the opening ingredient shot of a YouTube cooking video (coriander, green chili, salt) before the dish is cooked.</li>
+      <li><strong>Structural decomposition (Part 1, 02:41):</strong> Breaks the Preamble text into three functional components: (a) Nature of the Indian State, (b) Objectives of the Constitution, and (c) Date of Adoption (26 Nov 1949). Adds a counterfactual test on "We, the people of India" vs. "We, the members of Constituent Assembly" (04:09) to prove popular sovereignty.</li>
+      <li><strong>Etymology + Classification (Part 2, 00:26, 03:24):</strong> Defines <em>Sovereign</em> via Latin <em>superanus</em> (internal vs. external sovereignty) and <em>Democratic</em> via Greek <em>demos + kratia</em> (direct vs. indirect), then pairs Head-of-State selection to separate Monarchy (Britain) from Republic (India).</li>
+      <li><strong>Semantic Contrast + Case-Law Timeline (Part 4, 03:11, 06:29):</strong> Contrasts <em>Freedom</em> (granted by an authority, e.g., GOI Act 1947 or parents) with <em>Liberty</em> (inherent right without permission). Resolves the "Is Preamble part of the Constitution?" controversy via a three-case arc: Berubari Union (1960) -> Kesavananda Bharati (1973) -> LIC of India (1995).</li>
+    </ol>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>What Teacher Explains</th><th>Timestamp</th><th>Why It Matters</th><th>Verification Needed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Written constitutions count</td><td>~190 of 195 countries have written constitutions; ~70% have preambles.</td><td><a href="https://www.youtube.com/watch?v=RpYA9bMY6So&amp;t=45s">Pt 1, 00:45</a></td><td>Normalizes the Preamble as a global constitutional convention, starting with the USA.</td><td>Exact current count of written constitutions and preambles globally.</td></tr>
+          <tr><td>42nd Amendment additions</td><td>Socialist, Secular, Integrity added in 1976; Preamble amended only once.</td><td><a href="https://www.youtube.com/watch?v=RpYA9bMY6So&amp;t=280s">Pt 1, 04:40</a>; <a href="https://www.youtube.com/watch?v=mzH4ZGpbMq4&amp;t=495s">Pt 4, 08:15</a></td><td>Prevents exam trap of assuming all current Preamble words existed on 26 Nov 1949.</td><td>Verify exact wording of 42nd Amendment Act 1976 ("unity and integrity of the Nation").</td></tr>
+          <tr><td>Commonwealth &amp; Sovereignty</td><td>UN (1945) and Commonwealth (1949) membership are voluntary and non-binding, so sovereignty is intact.</td><td><a href="https://www.youtube.com/watch?v=TnfTjvAZZIk&amp;t=155s">Pt 2, 02:35</a></td><td>Addresses common learner confusion about the British Crown heading the Commonwealth.</td><td>Transcript says "1948" for Commonwealth declaration; London Declaration was April 1949.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>5.2 Union and Its Territory (Parts 1, 2, and 3)</h3>
+    <p><strong>Source:</strong> <a href="https://www.youtube.com/watch?v=Yc1KCekOok4">Part 1</a> (4:24), <a href="https://www.youtube.com/watch?v=de9YBJaZwqU">Part 2</a> (4:52), <a href="https://www.youtube.com/watch?v=3Z_qEN00OeI">Part 3</a> (7:47). <em>Evidence: Full transcripts.</em></p>
+    <h4>Explanation Sequence</h4>
+    <ul>
+      <li><strong>Article 1 Triplet (Part 1, 00:12):</strong> Splits Article 1 into Name ("India, that is Bharat" as a compromise between traditionalists and modernists), Type of Polity (Union of States vs. American Federation, emphasizing no right to secede), and Territory of India (States + UTs + Acquired Territories, contrasting the narrower "Union of India" with the wider "Territory of India").</li>
+      <li><strong>Article 2 vs. Article 3 Contrast (Part 1, 02:06):</strong> Uses concrete cases: Article 2 admits external/non-state territories (Sikkim 1975, or hypothetically elevating Delhi UT to a State), whereas Article 3 reorganizes <em>existing</em> states internally (Telangana carved from Andhra Pradesh in 2014) without requiring state consent. Article 4 removes Constitutional Amendment requirements under Art 368.</li>
+      <li><strong>Chronological Reorganization Story (Parts 2-3):</strong> Traces 1947 British Provinces + Princely States -> 1948 Dhar Commission (administrative convenience over language) -> 1948 JVP Committee (rejects language) -> 1950 Part A/B/C/D classification (29 units) -> Potti Sriramulu's 56-day fast &amp; 1953 Andhra State -> Fazl Ali Commission (1953-1955, accepts language but rejects "One Language, One State") -> States Reorganisation Act 1956 (14 States, 6 UTs) -> post-1956 timeline through 2019 J&amp;K Reorganization (28 States, 8 UTs).</li>
+    </ul>
+    <p><strong>Verification Note:</strong> In Part 2 (<a href="https://www.youtube.com/watch?v=de9YBJaZwqU&amp;t=155s">02:35</a>), the transcript says JVP Committee submitted its report in "April 1948" (historically April 1949, after being formed in Dec 1948), and in Part 3 (<a href="https://www.youtube.com/watch?v=3Z_qEN00OeI&amp;t=420s">07:00</a>), "2002" appears in auto-captions for the year 2000 creation of Chhattisgarh, Uttarakhand, and Jharkhand. Both should be corrected in a book.</p>
+  </div>
+
+  <div class="card">
+    <h3>5.3 Citizenship (Part 1 &amp; Citizenship Act 1955)</h3>
+    <p><strong>Source:</strong> <a href="https://www.youtube.com/watch?v=ztgiOxxdkMg">Citizenship Part 1</a> (6:30), <a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k">Citizenship Act 1955</a> (10:34). <em>Evidence: Full transcripts.</em></p>
+    <h4>Explanation Sequence &amp; Teaching Devices</h4>
+    <ul>
+      <li><strong>Problem-First Historical Framing (<a href="https://www.youtube.com/watch?v=ztgiOxxdkMg&amp;t=16s">Part 1, 00:16</a>):</strong> Before touching Article 5, Bookstawa asks why Citizenship is so complex: 1947 Partition triggered massive two-way migration, with free movement until the 19 July 1948 Permit System (an interim alternative to passports/visas, which became mandatory in 1950). In the 2.5-year gap before 26 Jan 1950, edge cases piled up (migrants who returned, Britishers who stayed, Indians abroad).</li>
+      <li><strong>Two-Step Filtering Matrix (<a href="https://www.youtube.com/watch?v=ztgiOxxdkMg&amp;t=195s">Part 1, 03:15</a>):</strong> Teaches Articles 5-8 using a reusable two-question method: (1) <em>Applicability</em> (who does the article cover?), and (2) <em>Conditions</em> (what must they satisfy?). Tests this immediately with a "Britishers in India" stress test (<a href="https://www.youtube.com/watch?v=ztgiOxxdkMg&amp;t=345s">05:45</a>): British residents had Indian domicile, so Art 5 applied to them, yet they failed all three conditions (birth, parents' birth, 5 years' prior residence).</li>
+      <li><strong>Fictional Multi-Family Narrative for Registration (<a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k&amp;t=421s">Act 1955, 07:01</a>):</strong> Uses two Indian couples in the USA (A-B with child C, and X-Y with child Z) to walk through all six statutory routes of Citizenship by Registration in one continuous story (minor consular registration, adult child of Indian citizens, former citizens returning after 5 years or 1 year with OCI, child of former citizens, and foreign spouse after 7 years).</li>
+    </ul>
+    <p><strong>Verification Note:</strong> In the Citizenship Act 1955 video (<a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k&amp;t=177s">02:57</a>), auto-captions render "1987" as "1997" (the cutoff date for birthright citizenship without parental citizenship check is 1 July 1987, and the second cutoff is 3 Dec 2004). Verify exact statutory dates in the Citizenship Act, 1955 (as amended).</p>
+  </div>
+
+  <div class="card">
+    <h3>5.4 Fundamental Rights (Articles 12-16 and Article 32)</h3>
+    <p><strong>Source:</strong> <a href="https://www.youtube.com/watch?v=a7vFIJzbkaI">Art 12-13</a> (9:15), <a href="https://www.youtube.com/watch?v=g7rNnT_QuLI">Art 14</a> (7:26), <a href="https://www.youtube.com/watch?v=FAVAYx3TspY">Art 15</a> (7:37), <a href="https://www.youtube.com/watch?v=iZn8LO--ZXY">Art 16</a> (9:32), <a href="https://www.youtube.com/watch?v=buSFQ1Gf7XA">Art 32</a> (7:12). <em>Evidence: Full transcripts.</em></p>
+    <ul>
+      <li><strong>Art 12-13:</strong> Connects Part III to Magna Carta (1215), INC Karachi Session (1931, Sardar Patel), and the US Bill of Rights. Distinguishes Constitutional Rights vs. Fundamental Rights via direct Supreme Court access. Explains "State" (Art 12) as both law-making and law-implementing agencies (including PSUs like LIC/ONGC), then frames Art 13 + Kesavananda Bharati (1973) as the Basic Structure shield.</li>
+      <li><strong>Art 14:</strong> Uses Lady Justice (scales + blindfold) for <em>Equality Before Law</em> (British, negative concept, A.V. Dicey's Rule of Law), then breaks it with a <strong>Rs. 4,000/month vs. Rs. 4,00,000/month earner</strong> fined Rs. 1,00,000 (<a href="https://www.youtube.com/watch?v=g7rNnT_QuLI&amp;t=163s">02:43</a>) to prove why <em>Equal Protection of Laws</em> (American, positive concept, reasonable classification) is essential. Lists exact immunities (President, Governors, MPs/MLAs, foreign sovereigns, UN).</li>
+      <li><strong>Art 15 &amp; 16:</strong> Opens Art 15 with a hypothetical biased politician putting "Only for Hindus" on schools/roads and a restaurant owner putting "Only for Muslims" to show Art 15 binds <em>both</em> State and private public-access spaces on 5 grounds (Religion, Race, Caste, Sex, Place of Birth). Distinguishes permissible discrimination ("No heavy vehicles on this road") and protective discrimination (reservation as social justice, not poverty alleviation). Art 16 adds Descent and Place of Residence (7 grounds), then traces Kaka Kalelkar (1953) -> 50% cap (1963) -> Mandal Commission (1979) -> Indra Sawhney (1992) -> 77th &amp; 81st Amendments.</li>
+      <li><strong>Art 32:</strong> Defines "Remedy = medicine/treatment," then uses a 3-question Socratic drill to bust a major UPSC misconception: <em>Can only the Supreme Court restore a violated Fundamental Right?</em> Answers "No" using the Criminal Law Amendment Act 2013 for Article 21 rape victims (lower courts enforce statutory remedies; Art 32 is the direct fallback). Ends by comparing Art 32 (SC, FRs only, all-India, mandatory to hear) vs. Art 226 (HC, FRs + legal rights, territorial, discretionary).</li>
+    </ul>
+    <p><strong>Verification Note:</strong> In Art 15 (<a href="https://www.youtube.com/watch?v=FAVAYx3TspY&amp;t=420s">07:00</a>), the creamy-layer income threshold is stated as Rs. 6 lakh (it was Rs. 6 lakh in 2013 and raised to Rs. 8 lakh in 2017; the video was published Dec 2020). Also, in Art 16, 103rd Amendment (2019 EWS 10% quota) is not discussed in that segment.</p>
+  </div>
+
+  <div class="card">
+    <h3>5.5 Union Executive, Parliament, and Emergency Provisions</h3>
+    <p><strong>Source:</strong> <a href="https://www.youtube.com/watch?v=GaDq819b61k">President Election Process</a> (17:05), <a href="https://www.youtube.com/watch?v=Kk0aAiO_cxs">Sessions of Parliament</a> (5:00), <a href="https://www.youtube.com/watch?v=NvTdUsSkDJA">Emergency Provisions</a> (4:22). <em>Evidence: Full transcripts.</em></p>
+    <ul>
+      <li><strong>President Election (<a href="https://www.youtube.com/watch?v=GaDq819b61k">GaDq819b61k</a>):</strong> Uses an end-to-end <strong>"Job Application"</strong> frame: Job Description (nominal vs. real executive via 42nd &amp; 44th Amendments) -> Vacancy check (5-year term, death, resignation, impeachment) -> Eligibility Criteria (Art 58) -> Application/Nomination (50 proposers + 50 seconders + Rs. 15,000 RBI deposit) -> Selection/Election (Electoral College, MLA/MP vote value formulas with Andhra/Delhi/UP numbers, 1971 census freeze till 2026 via 84th Amendment, worked 8-voter 4-candidate STV elimination walkthrough) -> Appointment (Oath).</li>
+      <li><strong>Sessions of Parliament (<a href="https://www.youtube.com/watch?v=Kk0aAiO_cxs">Kk0aAiO_cxs</a>):</strong> Starts by challenging the assumption that MPs work 365 days/year (~120 working days average). Separates constitutional rule (max 6-month gap = min 2 sessions) from convention (3 sessions: Budget, Monsoon, Winter). Uses <strong>Aladdin's Lamp</strong> for Presidential Summoning, contrasts Prorogation vs. Dissolution, and notes Special Sessions (Cabinet advice or 1/10th Lok Sabha 14-day notice to revoke National Emergency).</li>
+      <li><strong>Emergency Provisions (<a href="https://www.youtube.com/watch?v=NvTdUsSkDJA">NvTdUsSkDJA</a>):</strong> Uses a hypothetical <strong>"China entering Arunachal Pradesh"</strong> scenario to demonstrate why states cannot handle external aggression alone and why a federal structure must temporarily convert to unitary. Maps Articles 352-360 into three buckets and highlights the 44th Amendment shift from "Internal Disturbance" to "Armed Rebellion."</li>
+    </ul>
+    <p><strong>Verification Note:</strong> In President Election (<a href="https://www.youtube.com/watch?v=GaDq819b61k&amp;t=225s">03:45</a>), the speaker says President/VP/Governor/Ministers "hold an office of profit yet are allowed to contest," whereas Article 58(2) Explanation explicitly deems them <em>not</em> to hold an office of profit for that purpose. Also, in 2022, Electoral College counts updated slightly after J&amp;K reorganization.</p>
+  </div>
+</section>
+
+<section id="sec-storytelling">
+  <h2>6. Detailed Analysis of Teaching Stories, Analogies, and Examples</h2>
+  <p>Bookstawa uses narratives and analogies functionally rather than decoratively: every story is engineered to resolve a specific conceptual hurdle or exam trap.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Story / Analogy</th>
+          <th>Topic &amp; Timestamp</th>
+          <th>Type</th>
+          <th>Concept Taught</th>
+          <th>Book Adaptation Idea</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cooking Show Ingredients</strong></td>
+          <td>Preamble Pt 1 (<a href="https://www.youtube.com/watch?v=RpYA9bMY6So&amp;t=65s">01:05</a>)</td>
+          <td>Everyday Analogy</td>
+          <td>Preamble as a summary of constitutional values before the full text.</td>
+          <td>Opening "Constitution at a Glance" box showing key terms as building blocks.</td>
+        </tr>
+        <tr>
+          <td><strong>Parents vs. Inherent Liberty</strong></td>
+          <td>Preamble Pt 4 (<a href="https://www.youtube.com/watch?v=mzH4ZGpbMq4&amp;t=195s">03:15</a>)</td>
+          <td>Conceptual Contrast</td>
+          <td><em>Freedom</em> (permission granted by authority, e.g., 1947 Act) vs. <em>Liberty</em> (inherent right).</td>
+          <td>Side-by-side terminology box: Freedom vs. Liberty with 1947 vs. Part III contrast.</td>
+        </tr>
+        <tr>
+          <td><strong>British Residents After Independence</strong></td>
+          <td>Citizenship Pt 1 (<a href="https://www.youtube.com/watch?v=ztgiOxxdkMg&amp;t=345s">05:45</a>)</td>
+          <td>Historical Stress Test</td>
+          <td>Why having Indian domicile alone did not grant citizenship under Article 5.</td>
+          <td>Two-column worked example ("Does Domicile = Citizenship?") testing Art 5's 3 clauses.</td>
+        </tr>
+        <tr>
+          <td><strong>Couples A-B &amp; X-Y in the USA</strong></td>
+          <td>Citizenship Act 1955 (<a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k&amp;t=421s">07:01</a>)</td>
+          <td>Fictional Case Study</td>
+          <td>All 6 statutory conditions for Citizenship by Registration.</td>
+          <td>Clearly labeled "Fictional Case Study: Two Families Abroad" decision flowchart.</td>
+        </tr>
+        <tr>
+          <td><strong>Rs. 4,000 vs. Rs. 4,00,000 Fine</strong></td>
+          <td>Article 14 (<a href="https://www.youtube.com/watch?v=g7rNnT_QuLI&amp;t=163s">02:43</a>)</td>
+          <td>Hypothetical Example</td>
+          <td>Why formal Equality Before Law needs Equal Protection of Laws (reasonable classification).</td>
+          <td>Short numerical box comparing identical penalties across unequal incomes.</td>
+        </tr>
+        <tr>
+          <td><strong>"Hindus Only" School / "Muslims Only" Restaurant</strong></td>
+          <td>Article 15 (<a href="https://www.youtube.com/watch?v=FAVAYx3TspY&amp;t=44s">00:44</a>, <a href="https://www.youtube.com/watch?v=FAVAYx3TspY&amp;t=161s">02:41</a>)</td>
+          <td>Hypothetical Scenario</td>
+          <td>Art 15(1) binds the State; Art 15(2) binds private public-access businesses.</td>
+          <td>Two-panel scenario card: State Action vs. Private Public-Access Space.</td>
+        </tr>
+        <tr>
+          <td><strong>Rape Victim &amp; Criminal Law Amendment 2013</strong></td>
+          <td>Article 32 (<a href="https://www.youtube.com/watch?v=buSFQ1Gf7XA&amp;t=165s">02:45</a>)</td>
+          <td>Legal Counterexample</td>
+          <td>Supreme Court is not the <em>only</em> court enforcing Fundamental Rights when statutes exist.</td>
+          <td>"Exam Trap" callout box separating statutory enforcement from Art 32 writ jurisdiction.</td>
+        </tr>
+        <tr>
+          <td><strong>President Election as a Job Application</strong></td>
+          <td>President Election (<a href="https://www.youtube.com/watch?v=GaDq819b61k&amp;t=0s">00:00</a>)</td>
+          <td>Structural Metaphor</td>
+          <td>Turns Art 54-60 procedures into a familiar 5-stage career workflow.</td>
+          <td>Chapter roadmap structured as Job Role -> Vacancy -> Eligibility -> Nomination -> Election -> Oath.</td>
+        </tr>
+        <tr>
+          <td><strong>Aladdin's Lamp (Summoning)</strong></td>
+          <td>Sessions of Parliament (<a href="https://www.youtube.com/watch?v=Kk0aAiO_cxs&amp;t=148s">02:28</a>)</td>
+          <td>Pop-Culture Analogy</td>
+          <td>President's formal power to summon MPs to assemble.</td>
+          <td>Brief note: clarify that under Art 85 + Art 74, the President summons on Cabinet advice, not personal whim.</td>
+        </tr>
+        <tr>
+          <td><strong>Saint Helena Island (16 x 8 km)</strong></td>
+          <td>Charter Act 1833 (<a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=3342s">55:42</a>)</td>
+          <td>Historical Curiosity</td>
+          <td>Why Charter Act 1833 is also called the Saint Helena Act (maritime stopover control).</td>
+          <td>"Why the Name?" margin sidebar with a world-route map showing St. Helena between Europe and Asia.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sec-acts-1947">
+  <h2>7. Before-1947 Constitutional Acts: Individual Records and Comparative Matrix</h2>
+  <p>Bookstawa's signature pedagogical innovation for Pre-1947 Acts (observed in the 2h19m <a href="https://www.youtube.com/watch?v=17QO-keFiAY">All Acts Marathon</a>) is applying a <strong>consistent 6-pillar comparative template</strong> to every single Act from 1773 to 1935. Instead of memorizing isolated bullet lists for each Act, learners track how the <em>same six institutional dimensions</em> mutate from one Act to the next.</p>
+
+  <figure class="svg-box">
+    <svg viewBox="0 0 920 190" width="100%" height="auto" role="img" aria-labelledby="svg-pillars-title svg-pillars-desc">
+      <title id="svg-pillars-title">Bookstawa's 6-Pillar Comparative Framework for Pre-1947 Acts</title>
+      <desc id="svg-pillars-desc">Six boxes showing the recurring analytical dimensions Bookstawa uses across every Pre-1947 Act: 1. Trade Monopoly or Background, 2. Control of Company or GOI, 3. Administration, 4. Central Legislature, 5. Provincial Legislature, 6. Revenue or Assessment.</desc>
+      <rect x="10" y="20" width="140" height="145" rx="6" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="80" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Pillar 1</text>
+      <text x="80" y="70" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Trade Monopoly</text>
+      <text x="80" y="88" text-anchor="middle" font-size="11" fill="#475569">(1773-1833)</text>
+      <text x="80" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Background</text>
+      <text x="80" y="130" text-anchor="middle" font-size="11" fill="#475569">(1858-1935)</text>
+
+      <rect x="162" y="20" width="140" height="145" rx="6" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="232" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Pillar 2</text>
+      <text x="232" y="72" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Control of EIC</text>
+      <text x="232" y="90" text-anchor="middle" font-size="11" fill="#475569">Court of Directors</text>
+      <text x="232" y="108" text-anchor="middle" font-size="11" fill="#475569">Board of Control</text>
+      <text x="232" y="126" text-anchor="middle" font-size="11" fill="#475569">Secretary of State</text>
+
+      <rect x="314" y="20" width="140" height="145" rx="6" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="384" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Pillar 3</text>
+      <text x="384" y="72" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Administration</text>
+      <text x="384" y="92" text-anchor="middle" font-size="11" fill="#475569">GG of Bengal -> India</text>
+      <text x="384" y="110" text-anchor="middle" font-size="11" fill="#475569">-> Viceroy</text>
+      <text x="384" y="128" text-anchor="middle" font-size="11" fill="#475569">Executive Council</text>
+
+      <rect x="466" y="20" width="140" height="145" rx="6" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="536" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Pillar 4</text>
+      <text x="536" y="72" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Central Legislature</text>
+      <text x="536" y="92" text-anchor="middle" font-size="11" fill="#475569">Veto &amp; voting rules</text>
+      <text x="536" y="110" text-anchor="middle" font-size="11" fill="#475569">Mini-Parliament</text>
+      <text x="536" y="128" text-anchor="middle" font-size="11" fill="#475569">Bicameralism</text>
+
+      <rect x="618" y="20" width="140" height="145" rx="6" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="688" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Pillar 5</text>
+      <text x="688" y="72" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Provincial Leg.</text>
+      <text x="688" y="92" text-anchor="middle" font-size="11" fill="#475569">Madras/Bombay</text>
+      <text x="688" y="110" text-anchor="middle" font-size="11" fill="#475569">Centralization vs.</text>
+      <text x="688" y="128" text-anchor="middle" font-size="11" fill="#475569">Dyarchy &amp; Autonomy</text>
+
+      <rect x="770" y="20" width="140" height="145" rx="6" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="840" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Pillar 6</text>
+      <text x="840" y="72" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">Revenue / Other</text>
+      <text x="840" y="92" text-anchor="middle" font-size="11" fill="#475569">Trade vs. Tax</text>
+      <text x="840" y="110" text-anchor="middle" font-size="11" fill="#475569">Federal Court, RBI</text>
+      <text x="840" y="128" text-anchor="middle" font-size="11" fill="#475569">Assessment notes</text>
+    </svg>
+    <figcaption><strong>Text Equivalent of 6-Pillar Framework:</strong> For 1773-1853 Acts, Bookstawa repeats: (1) Monopoly of Trade, (2) Control of Company, (3) Administration, (4) Central Legislation, (5) Provincial Legislation, and (6) Revenue (+ Other Points). From 1858 onward, Pillar 1 becomes Historical Background (1857 Revolt, INC demands, Lucknow Pact, Simon Commission/RTCs) and Pillar 6 becomes Other Important Points / Assessment.</figcaption>
+  </figure>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Act</th>
+          <th>Background / Problem Taught</th>
+          <th>Main Change Taught</th>
+          <th>What Remained / Limited</th>
+          <th>Comparison / Device Used</th>
+          <th>Timestamp &amp; Verification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Charter of 1600</strong></td>
+          <td>Baseline before 1773 regulation.</td>
+          <td>15-year exclusive trade monopoly (Cape of Good Hope to Strait of Magellan), renewed ~every 20 yrs.</td>
+          <td>Purely commercial; no Parliamentary oversight.</td>
+          <td>Baseline anchor for all Charter Acts up to 1833.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=135s">02:15</a></td>
+        </tr>
+        <tr>
+          <td><strong>Regulating Act 1773</strong></td>
+          <td>Post-Plassey/Buxar (1765 Diwani), EIC became a territorial power with army &amp; tax.</td>
+          <td>Governor of Bengal -> GG of Bengal + 4-member Council; Madras/Bombay report to Bengal.</td>
+          <td>Trade monopoly untouched; 24-member Court of Directors still controls EIC; GG lacks veto (needs 2/4 council votes).</td>
+          <td>Notes salt tax continuity from Mauryan era to Gandhi's Dandi March.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=0s">00:00-16:59</a></td>
+        </tr>
+        <tr>
+          <td><strong>Act of Settlement 1781</strong></td>
+          <td>Touchet Committee findings on GG vs. Supreme Court friction.</td>
+          <td>Exempted revenue matters from SC; mandated Hindu/Muslim personal laws for natives.</td>
+          <td>Established GG-in-Council superiority over SC; other 1773 flaws left for 1784.</td>
+          <td>Causal bridge directly into Pitt's India Act 1784.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=1249s">20:49-21:56</a></td>
+        </tr>
+        <tr>
+          <td><strong>Pitt's India Act 1784</strong></td>
+          <td>1773 left real control with Court of Directors; Crown wanted oversight.</td>
+          <td>Split Commercial (Court of Directors) vs. Political (6-member Board of Control); Council cut 4 -> 3; EIC territories called "British Possessions."</td>
+          <td>Trade monopoly untouched; created overlapping Dual Government &amp; blurred accountability.</td>
+          <td>Dedicated drawback video: revenue &amp; war were both commercial and political, causing blame-shifting.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=1320s">22:00-30:37</a></td>
+        </tr>
+        <tr>
+          <td><strong>Act of 1786</strong></td>
+          <td>Cornwallis demanded override power before accepting GG post.</td>
+          <td>Granted Cornwallis personal override/veto power over Council.</td>
+          <td>Personal to Cornwallis, not yet permanent for all future GGs.</td>
+          <td>Explains why 1793 made this temporary concession permanent.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=2136s">35:36-36:01</a></td>
+        </tr>
+        <tr>
+          <td><strong>Charter Act 1793</strong></td>
+          <td>Fix 1784 loopholes &amp; renew charter for 20 years.</td>
+          <td>Crown approval for GG/Governors/C-in-C; permanent GG &amp; Governor veto; abolished Maal Adalats (collector judicial conflict).</td>
+          <td>Trade monopoly renewed 20 yrs; Dual Control made legally permanent; C-in-C no longer ex-officio member.</td>
+          <td>Explains Maal Adalats as a "conflict of interest" (tax collector acting as judge).</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=1837s">30:37-38:52</a></td>
+        </tr>
+        <tr>
+          <td><strong>Charter Act 1813</strong></td>
+          <td>(Middle segment truncated in tool; end covered.)</td>
+          <td>Courts gained jurisdiction over Europeans; Christian missionaries permitted.</td>
+          <td>Retained monopoly only on tea trade and trade with China.</td>
+          <td>Used as contrast baseline for 1833 ("only tea and China left").</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=2922s">48:42-49:14</a></td>
+        </tr>
+        <tr>
+          <td><strong>Charter Act 1833</strong></td>
+          <td>20-year renewal; conflicting laws across Bengal/Madras/Bombay; rising British population.</td>
+          <td>Ended all EIC trade monopoly ("shutter closed"); GG of Bengal -> GG of India (Bentinck); 4th Law Member (Macaulay); centralized law-making ("Acts" vs. "Regulations").</td>
+          <td>EIC became purely administrative; Provincial legislatures abolished; Law Member lacked vote.</td>
+          <td>Saint Helena story + "Alia Bhatt ticked Bentinck" memory hook.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=2954s">49:14-56:52</a></td>
+        </tr>
+        <tr>
+          <td><strong>Charter Act 1853</strong></td>
+          <td>Territorial expansion overloaded GG of India.</td>
+          <td>Separate Bengal Governor; Law Member given full vote; open civil service exam; 6 Legislative Councillors ("Mini-Parliament").</td>
+          <td>No 20-year end date (signaling imminent end of Company rule); provincial legislatures still absent.</td>
+          <td>Contrasts Covenanted (higher) vs. Uncovenanted (lower) civil services.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=3619s">01:00:19-01:04:52</a></td>
+        </tr>
+        <tr>
+          <td><strong>GOI Act 1858</strong></td>
+          <td>1857 Revolt proved EIC could not govern India.</td>
+          <td>Abolished EIC &amp; 1784 Dual Government; created Secretary of State (Lord Stanley) + 15-member council; GG became Viceroy (Canning).</td>
+          <td>Queen's Proclamation (1 Nov 1858, Allahabad) used to calm princes, soldiers, and public.</td>
+          <td>Narrates confusion of soldiers/princes ("will my treaty/job survive?") to explain the Darbar.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=3892s">01:04:52-01:11:03</a></td>
+        </tr>
+        <tr>
+          <td><strong>Indian Councils Act 1861</strong></td>
+          <td>Crown needed structural updates after 1858 takeover.</td>
+          <td>5th Executive member; Portfolio system; Viceroy 6-month Ordinance power; 6-12 nominated Additional Members; restored provincial law-making.</td>
+          <td>Officials kept majority; no finance discussion or executive questioning allowed.</td>
+          <td>Sets up the exact baseline that INC criticized in 1892.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=4263s">01:11:03-01:24:25</a></td>
+        </tr>
+        <tr>
+          <td><strong>Indian Councils Act 1892</strong></td>
+          <td>INC petitioned Viceroy Lansdowne against 1861 limits.</td>
+          <td>Expanded legislative councils (exact 1892 details follow 01:26:24 in full video).</td>
+          <td>No change to Control of GOI or Executive Council (marked with "green ticks").</td>
+          <td>Visual "green tick" continuity checklist across unchanged pillars.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=4945s">01:22:25-01:26:24</a></td>
+        </tr>
+        <tr>
+          <td><strong>GOI Act 1919</strong></td>
+          <td>Lucknow Pact (1916) demands (1/3 Muslim seats, SoS salary).</td>
+          <td>High Commissioner in London (agency work); Central Bicameralism (145 LA, 60 CoS); Central vs. Provincial lists; Provincial Dyarchy (Reserved vs. Transferred); 1920 direct elections.</td>
+          <td>Franchise restricted (~17,000 voters); only LA had vote-on-supply. (Note: verify franchise count; historical electorate was ~5M provincial / ~1M central, ~17,000 may refer to Council of State!).</td>
+          <td>Uses concrete seat arithmetic (137 - 12 = 125 Indian seats; 41 Muslim = 1/3) to show Lucknow Pact link.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=6317s">01:45:17-01:58:19</a></td>
+        </tr>
+        <tr>
+          <td><strong>GOI Act 1935</strong></td>
+          <td>Simon Commission (1927), Nehru Report, Jinnah 14 Points, 3 RTCs, 1933 White Paper.</td>
+          <td>3 Lists (59 Federal, 36 Concurrent, 54 Provincial); abolished Provincial Dyarchy, introduced Central Dyarchy; 11 Provinces (Orissa, Sindh); Federal Court (1937) &amp; RBI; 321 sections, 10 schedules.</td>
+          <td>All-India Federation never implemented (Princely States did not join); Preamble missing.</td>
+          <td>Contrasts 1919 (Provincial Dyarchy) vs. 1935 (Central Dyarchy + Provincial Autonomy).</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=7099s">01:58:19-02:11:38</a></td>
+        </tr>
+        <tr>
+          <td><strong>Mountbatten Plan / 1947</strong></td>
+          <td>Attlee's 20 Feb 1947 statement; Mountbatten 3 June Plan.</td>
+          <td>Partition (15 Aug 1947); Radcliffe Commission; NWFP &amp; Sylhet referendums; 563 Princely States; Hari Singh Instrument of Accession (26 Oct 1947).</td>
+          <td>Mountbatten stayed GG of India till 21 June 1948; King dropped Emperor title 22 June 1948.</td>
+          <td>Verify exact Indian Independence Act 1947 statutory clauses vs. Mountbatten Plan narrative.</td>
+          <td><a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=7898s">02:11:38-02:19:39</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sec-patterns">
+  <h2>8. Teaching Patterns: Bookstawa's Acts Video Engine vs. Other Polity Videos Engine</h2>
+  <p>A close transcript-level comparison reveals that Bookstawa does <strong>not</strong> use a single generic style. Instead, the channel runs <strong>two distinct, highly disciplined pedagogical engines</strong>: one engineered for historical-statutory sequences (the <a href="https://www.youtube.com/watch?v=17QO-keFiAY">Pre-1947 Acts Marathon</a>) and a second engineered for conceptual, constitutional Articles (Preamble, Territory, Citizenship, Fundamental Rights, President, Parliament, Emergency).</p>
+
+  <figure class="svg-box">
+    <svg viewBox="0 0 940 270" width="100%" height="auto" role="img" aria-labelledby="svg-pat-title svg-pat-desc">
+      <title id="svg-pat-title">Bookstawa's Two Distinct Pedagogical Engines</title>
+      <desc id="svg-pat-desc">Side-by-side comparison of Bookstawa's Acts Video Engine (Fixed-Slot Diff Engine) and Core Polity Video Engine (Concept-to-Stress-Test Engine).</desc>
+      <rect x="15" y="15" width="440" height="240" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="235" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">Engine 1: Acts Video Pattern (1773-1947)</text>
+      <text x="235" y="64" text-anchor="middle" font-size="11.5" fill="#334155">1. Catalyst Trigger (What broke in the prior Act?)</text>
+      <text x="235" y="88" text-anchor="middle" font-size="11.5" fill="#334155">2. Previous-State Recap (Baseline before the new Act)</text>
+      <text x="235" y="112" text-anchor="middle" font-size="11.5" fill="#334155">3. Fixed 6-Slot Scan (Trade/Bg, Control, Admin, Central, Prov, Rev)</text>
+      <text x="235" y="136" text-anchor="middle" font-size="11.5" fill="#334155">4. "Green-Tick" Continuity (Explicitly mark unchanged slots)</text>
+      <text x="235" y="160" text-anchor="middle" font-size="11.5" fill="#334155">5. Demand-to-Clause Audit (INC / Lucknow Pact / 14 Points)</text>
+      <text x="235" y="184" text-anchor="middle" font-size="11.5" fill="#334155">6. Named Hook / Flaw Preview (St. Helena, Dual Govt Blame)</text>
+      <text x="235" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">Goal: Prevent mixing up 14 similar Acts over 175 years</text>
+
+      <rect x="485" y="15" width="440" height="240" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+      <text x="705" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">Engine 2: Core Polity Videos Pattern</text>
+      <text x="705" y="64" text-anchor="middle" font-size="11.5" fill="#334155">1. Output-to-Input Bridge ("Last video gave X, so now we need Y")</text>
+      <text x="705" y="88" text-anchor="middle" font-size="11.5" fill="#334155">2. Everyday Metaphor (Cooking, Job Application, Aladdin, Medicine)</text>
+      <text x="705" y="112" text-anchor="middle" font-size="11.5" fill="#334155">3. 2-Step Legal Parse (Who does it apply to? -> Conditions/Exceptions)</text>
+      <text x="705" y="136" text-anchor="middle" font-size="11.5" fill="#334155">4. "Break the Naive Rule" Stress Test (Rs 4k vs 4L; Britishers Art 5)</text>
+      <text x="705" y="160" text-anchor="middle" font-size="11.5" fill="#334155">5. Worked Toy Simulation (8-voter STV, A-B/X-Y families)</text>
+      <text x="705" y="184" text-anchor="middle" font-size="11.5" fill="#334155">6. Explicit Next-Video Handoff (Creates curiosity cliffhanger)</text>
+      <text x="705" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">Goal: Turn abstract Articles into intuitive decision rules</text>
+    </svg>
+    <figcaption><strong>Text Equivalent:</strong> In the Acts Marathon, Bookstawa uses a fixed 6-slot diffing algorithm (catalyst, prior baseline, 6 recurring pillars, green-tick unchanged markers, demand-to-clause accounting, and flaw previews). In standalone Polity videos, he uses an output-to-input bridge, everyday metaphor, 2-step legal parsing, counterexample stress tests, and worked numerical/family simulations.</figcaption>
+  </figure>
+
+  <h3>8.1 The Exact Pattern Inside the Acts Video (Fixed-Slot State-Mutation Algorithm)</h3>
+  <ol>
+    <li><strong>Causal Trigger Before Clauses:</strong> Every Act opens with the concrete failure or political pressure that forced London to legislate: 1765 Diwani -> 1773 (<a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=62s">01:02</a>); Touchet Committee -> 1781 (<a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=1249s">20:49</a>); 1784 Dual-Government blame-shifting -> 1793 (<a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=1837s">30:37</a>); 1857 Revolt -> 1858 (<a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=3892s">01:04:52</a>); INC petitions to Lansdowne -> 1892 (<a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=5154s">01:25:54</a>); Lucknow Pact -> 1919 (<a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=6344s">01:45:44</a>); Simon Commission + Nehru Report + Jinnah's 14 Points + 3 RTCs -> 1935 (<a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=7150s">01:59:10</a>).</li>
+    <li><strong>Fixed 6-Slot Institutional Scan:</strong> Across every Act from 1773 to 1935, he marches through the exact same six headings: (1) <em>Monopoly of Trade</em> (1773-1833) switching to <em>Background</em> (1858-1935), (2) <em>Control of Company/GOI</em>, (3) <em>Administration</em>, (4) <em>Central Legislation</em>, (5) <em>Provincial Legislation</em>, and (6) <em>Revenue / Other Points</em>.</li>
+    <li><strong>"Previous-State First, Green-Tick Continuity" Diffing:</strong> Before stating a new provision, he recaps what the previous Act had in that exact slot. When a slot did <em>not</em> change (for example, Trade Monopoly in 1784/1793, or Control &amp; Executive Council in 1892 at <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=5078s">01:24:38</a>), he explicitly marks it with a "green tick" so learners know nothing changed there.</li>
+    <li><strong>Demand-to-Clause Accounting (1892-1935):</strong> Starting with the 1892 Act, he lists Indian political demands first and then audits which exact clause fulfilled them (for example, proving 1/3rd Muslim central seats in 1919 via 137 - 12 = 125 Indian seats and 41 Muslim seats at <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=6717s">01:51:57</a>).</li>
+    <li><strong>Defect Seed for the Next Act:</strong> He ends Acts by planting the flaw that explains the next Act (Pitt's India Act's blurred accountability -> 1793; 1853's missing 20-year end date -> 1858 takeover; 1919's 10-year review clause -> 1927 Simon Commission).</li>
+  </ol>
+
+  <h3>8.2 The Exact Pattern Inside the Other Polity Videos (Concept-to-Stress-Test Engine)</h3>
+  <ol>
+    <li><strong>Russian-Doll Output-to-Input Chaining:</strong> Nearly every standalone video begins by taking the prior video's output as its premise: Territory (<a href="https://www.youtube.com/watch?v=Yc1KCekOok4">Art 1-4</a>) -> People living in that territory (<a href="https://www.youtube.com/watch?v=ztgiOxxdkMg&amp;t=4s">Citizenship 00:04</a>) -> Basic rights for those citizens (<a href="https://www.youtube.com/watch?v=a7vFIJzbkaI&amp;t=31s">Art 12-13 00:31</a>) -> Enforcement machine for those rights (<a href="https://www.youtube.com/watch?v=buSFQ1Gf7XA&amp;t=20s">Art 32 00:20</a>) -> Federal crisis override (<a href="https://www.youtube.com/watch?v=NvTdUsSkDJA&amp;t=5s">Emergency 00:05</a>).</li>
+    <li><strong>Everyday Metaphor Before Legal Vocabulary:</strong> He translates the constitutional concept into a non-legal frame first: Cooking ingredients (<a href="https://www.youtube.com/watch?v=RpYA9bMY6So&amp;t=65s">Preamble 01:05</a>), Job Application (<a href="https://www.youtube.com/watch?v=GaDq819b61k&amp;t=0s">President Election 00:00</a>), Aladdin's Lamp (<a href="https://www.youtube.com/watch?v=Kk0aAiO_cxs&amp;t=148s">Sessions 02:28</a>), Medicine/Treatment (<a href="https://www.youtube.com/watch?v=buSFQ1Gf7XA&amp;t=6s">Art 32 00:06</a>).</li>
+    <li><strong>Two-Step Legal Parsing (Scope -> Conditions/Exceptions):</strong> For multi-clause Articles, he separates <em>Who does this apply to?</em> from <em>What conditions must they meet?</em> (<a href="https://www.youtube.com/watch?v=ztgiOxxdkMg&amp;t=195s">Art 5-8 at 03:15</a>; <a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k&amp;t=73s">Citizenship Act 1955 at 01:13</a>; <a href="https://www.youtube.com/watch?v=FAVAYx3TspY&amp;t=214s">Art 15 at 03:34</a>).</li>
+    <li><strong>"Break the Naive Rule" Counterexample:</strong> He states the surface rule, then immediately breaks it with an edge case: Rs. 4,000 vs. Rs. 4,00,000 earner fined Rs. 1,00,000 (<a href="https://www.youtube.com/watch?v=g7rNnT_QuLI&amp;t=163s">Art 14 02:43</a>); Britishers with domicile failing Art 5 (<a href="https://www.youtube.com/watch?v=ztgiOxxdkMg&amp;t=345s">Art 5 05:45</a>); rape victim under Criminal Law Amendment Act 2013 proving SC is not the <em>only</em> FR court (<a href="https://www.youtube.com/watch?v=buSFQ1Gf7XA&amp;t=165s">Art 32 02:45</a>).</li>
+    <li><strong>Worked Toy Simulation:</strong> When rules involve math or multi-branch paths, he runs a miniature worked case: 5-voter quota + 8-voter 4-candidate STV elimination (<a href="https://www.youtube.com/watch?v=GaDq819b61k&amp;t=658s">President Election 10:58-15:40</a>) and Couples A-B / X-Y in the USA (<a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k&amp;t=421s">Citizenship Act 07:01</a>).</li>
+  </ol>
+</section>
+
+<section id="sec-book-guide">
+  <h2>9. Book Implementation Recommendations and Visual Options</h2>
+  <p>To translate Bookstawa's strengths into a source-grounded Polity textbook without copying phrasing or unverified simplifications, organize each chapter around a <strong>5-part pedagogical sequence</strong>:</p>
+  <ol>
+    <li><strong>Anchor Link:</strong> One-sentence bridge from the prior chapter ("Now that Chapter 3 defined India's territory, Chapter 4 defines who belongs to it").</li>
+    <li><strong>The Felt Problem:</strong> A 1-paragraph historical dilemma or clearly labeled fictional scenario showing why the rule exists.</li>
+    <li><strong>Two-Stage Rule Breakdown:</strong> Applicability/Scope first, then Conditions and Exceptions, grounded in exact constitutional Articles and Amendment numbers.</li>
+    <li><strong>Comparison &amp; Continuity Table:</strong> Explicitly mark "What Changed" vs. "What Remained Unchanged" (especially for Pre-1947 Acts, Art 32 vs. Art 226, and Art 2 vs. Art 3).</li>
+    <li><strong>Exam-Trap Check:</strong> One worked edge-case question (e.g., Britishers with domicile in 1950; SC vs. statutory remedies under Art 32) with an original answer key.</li>
+  </ol>
+  <h3>Recommended Visual Representations by Topic</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Topic</th><th>3 Representation Options</th><th>Best Option &amp; Why</th><th>SVG Content vs. Outside Text</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pre-1947 Acts (1773-1947)</strong></td>
+          <td>(1) 6-Pillar Matrix Table, (2) Centralization vs. Decentralization Line Chart, (3) Institutional Org-Chart Evolution</td>
+          <td><strong>6-Pillar Matrix Table + Institutional Org-Chart</strong>: Lets readers scan a single row for one Act or a single column (e.g., Central Legislature) across 160 years.</td>
+          <td>SVG: Clean 6-box institutional flow (London -> Governor-General/Viceroy -> Councils). Outside text: Exact statutory citations and verification caveats.</td>
+        </tr>
+        <tr>
+          <td><strong>Union &amp; Territory (1947-2019)</strong></td>
+          <td>(1) Chronological Timeline, (2) Sourced Historical Maps (1950 vs. 1956 vs. 2019), (3) Art 2 vs. Art 3 Decision Tree</td>
+          <td><strong>Art 2 vs. Art 3 Decision Tree + Chronological Timeline</strong>: Prevents mixing up external admission (Art 2) with internal reorganization (Art 3).</td>
+          <td>SVG: Flowchart ("Is territory already part of Union of India? Yes -> Art 3; No -> Art 2"). Outside text: Commission findings (Dhar, JVP, Fazl Ali).</td>
+        </tr>
+        <tr>
+          <td><strong>Citizenship (Art 5-11 &amp; Act 1955)</strong></td>
+          <td>(1) Cutoff-Date Timeline, (2) Two-Step Applicability/Condition Matrix, (3) Fictional Family Decision Card</td>
+          <td><strong>Cutoff-Date Timeline (Pre-1950 vs. 1950-1987-2004)</strong>: Date cutoffs are the #1 source of learner confusion.</td>
+          <td>SVG: Horizontal timeline with 26 Jan 1950, 1 Jul 1987, 10 Dec 1992, 3 Dec 2004 nodes. Outside text: Worked examples and statutory sections.</td>
+        </tr>
+        <tr>
+          <td><strong>President Election &amp; STV</strong></td>
+          <td>(1) 5-Stage Job Workflow, (2) Electoral College Inclusion/Exclusion Table, (3) Round-by-Round Vote Transfer Diagram</td>
+          <td><strong>Round-by-Round Vote Transfer Diagram</strong>: Makes Single Transferable Vote elimination visual and concrete.</td>
+          <td>SVG: 4-candidate ballot bars showing Round 1 elimination and 2nd-preference transfer. Outside text: Art 54-55 formulas and 84th Amendment note.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="sec-fact-check">
+  <h2>10. Fact-Check and Source-Verification Queue</h2>
+  <p>Because Bookstawa optimizes for intuitive clarity and speed, several statements in the transcripts require verification or correction before publication in a source-grounded textbook:</p>
+  <ol>
+    <li><strong>GOI Act 1919 Electorate Figure:</strong> Transcript (<a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=7060s">01:57:40</a>) states "~17,000 eligible voters." Historical records show ~17,000 was the narrow electorate for the upper house (Council of State), whereas provincial assemblies had ~5 million and the Central Legislative Assembly had ~900,000-1 million. Verify against official 1919 Act franchise schedules.</li>
+    <li><strong>JVP Committee Report Date:</strong> Transcript (<a href="https://www.youtube.com/watch?v=de9YBJaZwqU&amp;t=155s">02:35</a>) says "April 1948" (likely spoken slip or caption error for April 1949, as the committee was formed in Dec 1948).</li>
+    <li><strong>Commonwealth Declaration Date:</strong> Transcript (<a href="https://www.youtube.com/watch?v=TnfTjvAZZIk&amp;t=165s">02:45</a>) mentions "1948" for India's decision to remain in the Commonwealth; the London Declaration was April 1949.</li>
+    <li><strong>Citizenship Act 1955 Cutoff &amp; State Creation Dates:</strong> Auto-captions show "1997" for "1987" (<a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k&amp;t=177s">02:57</a>) and "2002" for "2000" (<a href="https://www.youtube.com/watch?v=3Z_qEN00OeI&amp;t=420s">07:00</a>). Verify all dates against Gazette texts.</li>
+    <li><strong>OBC Creamy Layer &amp; EWS Quota:</strong> Art 15 (<a href="https://www.youtube.com/watch?v=FAVAYx3TspY&amp;t=420s">07:00</a>) cites Rs. 6 lakh (updated to Rs. 8 lakh in 2017), and Art 16 omits the 103rd Constitutional Amendment (2019, 10% EWS reservation). Update both in the book.</li>
+    <li><strong>President Eligibility &amp; Office of Profit:</strong> Transcript (<a href="https://www.youtube.com/watch?v=GaDq819b61k&amp;t=225s">03:45</a>) describes President/VP/Governor/Ministers as holding an office of profit yet being allowed to contest; Art 58(2) Explanation legally deems them <em>not</em> to hold an office of profit.</li>
+    <li><strong>Charter Act 1813 &amp; Indian Councils Act 1909:</strong> Middle sections of the 2h19m Marathon were truncated in the transcript tool response and require direct verification of exact timestamps and claims.</li>
+  </ol>
+</section>
+
+<section id="sec-gaps">
+  <h2>11. Unavailable Videos, Gaps, and Next Actions</h2>
+  <ul>
+    <li><strong>Blocked / No-Transcript Early Videos:</strong> Historical Background Parts 1-2 (<a href="https://www.youtube.com/watch?v=AjdOT_wNo0k">AjdOT_wNo0k</a>, <a href="https://www.youtube.com/watch?v=j-QUNy3sPz8">j-QUNy3sPz8</a>), Making of the Constitution Parts 1-2 (<a href="https://www.youtube.com/watch?v=7BhltHb6sFQ">7BhltHb6sFQ</a>, <a href="https://www.youtube.com/watch?v=hlKfj03Dw8o">hlKfj03Dw8o</a>), and Preamble Part 3 (<a href="https://www.youtube.com/watch?v=2ejlRrF8S2s">2ejlRrF8S2s</a>) had no transcripts available through the metadata tool.</li>
+    <li><strong>Remaining Playlist Topics Not Yet Sampled:</strong> Articles 17-31, DPSP, Fundamental Duties, Parliament Bills/Motions, Judiciary (SC/HC), Governor/State Legislature, Center-State Relations, Panchayati Raj, and Constitutional Bodies.</li>
+    <li><strong>Next Actions:</strong> Provide transcripts or request a Batch 2 pass for DPSP, Fundamental Duties, Parliament legislative procedures, Judiciary, and Center-State Relations, or inspect audio/visual tokens on 1-2 representative videos if animation/mind-map layout analysis is needed.</li>
+  </ul>
+</section>
+
+<section id="sec-index">
+  <h2>12. Source and Timestamp Index</h2>
+  <ul>
+    <li><a href="https://www.youtube.com/playlist?list=PLZfz5K8XpMW3GJh8_UBwcIg9Xiv2B2bUa">Bookstawa Indian Polity Playlist (YouTube)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=17QO-keFiAY">All Acts in 1 Video Marathon: 1773 to 1935 + 1947</a> (Regulating Act <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=0s">00:00</a>, Settlement <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=1249s">20:49</a>, Pitt's <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=1320s">22:00</a>, Charter 1793 <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=1837s">30:37</a>, Charter 1833 <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=2954s">49:14</a>, Charter 1853 <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=3619s">01:00:19</a>, GOI 1858 <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=3892s">01:04:52</a>, Councils 1861 <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=4263s">01:11:03</a>, GOI 1919 <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=6317s">01:45:17</a>, GOI 1935 <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=7099s">01:58:19</a>, Mountbatten Plan <a href="https://www.youtube.com/watch?v=17QO-keFiAY&amp;t=7898s">02:11:38</a>)</li>
+    <li>Preamble: <a href="https://www.youtube.com/watch?v=RpYA9bMY6So">Part 1</a>, <a href="https://www.youtube.com/watch?v=TnfTjvAZZIk">Part 2</a>, <a href="https://www.youtube.com/watch?v=mzH4ZGpbMq4">Part 4</a></li>
+    <li>Union &amp; Its Territory: <a href="https://www.youtube.com/watch?v=Yc1KCekOok4">Part 1 (Art 1-4)</a>, <a href="https://www.youtube.com/watch?v=de9YBJaZwqU">Part 2</a>, <a href="https://www.youtube.com/watch?v=3Z_qEN00OeI">Part 3</a></li>
+    <li>Citizenship: <a href="https://www.youtube.com/watch?v=ztgiOxxdkMg">Part 1 (Art 5)</a>, <a href="https://www.youtube.com/watch?v=eZ_zmkYZ55k">Citizenship Act 1955</a></li>
+    <li>Fundamental Rights: <a href="https://www.youtube.com/watch?v=a7vFIJzbkaI">Art 12-13</a>, <a href="https://www.youtube.com/watch?v=g7rNnT_QuLI">Art 14</a>, <a href="https://www.youtube.com/watch?v=FAVAYx3TspY">Art 15</a>, <a href="https://www.youtube.com/watch?v=iZn8LO--ZXY">Art 16</a>, <a href="https://www.youtube.com/watch?v=buSFQ1Gf7XA">Art 32</a></li>
+    <li>Executive, Parliament, Emergency: <a href="https://www.youtube.com/watch?v=GaDq819b61k">President Election Process</a>, <a href="https://www.youtube.com/watch?v=Kk0aAiO_cxs">Sessions of Parliament</a>, <a href="https://www.youtube.com/watch?v=NvTdUsSkDJA">Emergency Provisions</a></li>
+  </ul>
+</section>
+
+
+<section id="sec-ch1-blueprint">
+  <h2>13. Pre-1857 Epistemological Framework &amp; Current Constitutional Links (Chapter 1 Blueprint)</h2>
+  <p>To prevent textbook chapters from collapsing into repetitive "Trigger / Mechanism / Exam Trap" trivia, every Pre-1857 topic (1400 to 1857) should be built through a <strong>4-Layer Epistemological Sequence</strong> that moves from raw statutory/historical data to institutional mechanics, topic synthesis, and verified modern constitutional or statutory descendants.</p>
+
+  <figure class="svg-box">
+    <svg viewBox="0 0 920 155" width="100%" height="auto" role="img" aria-labelledby="svg-epist-title svg-epist-desc">
+      <title id="svg-epist-title">4-Layer Epistemological Knowledge Framework</title>
+      <desc id="svg-epist-desc">Four connected boxes showing Layer 1 Raw Data, Layer 2 Institutional Mechanics, Layer 3 Topic Synthesis, and Layer 4 Contemporary Constitutional Horizon.</desc>
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a"/>
+        </marker>
+      </defs>
+      <rect x="10" y="20" width="205" height="110" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="112" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Layer 1: Raw Data</text>
+      <text x="112" y="68" text-anchor="middle" font-size="11" fill="#334155">Clauses, council sizes,</text>
+      <text x="112" y="85" text-anchor="middle" font-size="11" fill="#334155">revenue formulas (Dahsala),</text>
+      <text x="112" y="102" text-anchor="middle" font-size="11" fill="#334155">jurisdictions &amp; dates</text>
+
+      <line x1="215" y1="75" x2="243" y2="75" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow2)"/>
+
+      <rect x="246" y="20" width="205" height="110" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.5"/>
+      <text x="348" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Layer 2: Mechanics</text>
+      <text x="348" y="68" text-anchor="middle" font-size="11" fill="#334155">Power shifts, checks &amp;</text>
+      <text x="348" y="85" text-anchor="middle" font-size="11" fill="#334155">balances, executive vs.</text>
+      <text x="348" y="102" text-anchor="middle" font-size="11" fill="#334155">judicial friction</text>
+
+      <line x1="451" y1="75" x2="479" y2="75" stroke="#1e3a8a" stroke-width="1.8" marker-end="url(#arrow2)"/>
+
+      <rect x="482" y="20" width="205" height="110" rx="6" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+      <text x="584" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Layer 3: Topic Synthesis</text>
+      <text x="584" y="68" text-anchor="middle" font-size="11" fill="#334155">Operational reality on</text>
+      <text x="584" y="85" text-anchor="middle" font-size="11" fill="#334155">the ground &amp; why next</text>
+      <text x="584" y="102" text-anchor="middle" font-size="11" fill="#334155">crisis became inevitable</text>
+
+      <line x1="687" y1="75" x2="715" y2="75" stroke="#b45309" stroke-width="1.8" marker-end="url(#arrow2)"/>
+
+      <rect x="718" y="20" width="192" height="110" rx="6" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+      <text x="814" y="46" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">Layer 4: Modern Link</text>
+      <text x="814" y="68" text-anchor="middle" font-size="11" fill="#334155">1950 Constitution Articles</text>
+      <text x="814" y="85" text-anchor="middle" font-size="11" fill="#334155">&amp; current laws (BNS 2023,</text>
+      <text x="814" y="102" text-anchor="middle" font-size="11" fill="#334155">BNSS 218, 74th Amend.)</text>
+    </svg>
+    <figcaption><strong>Text Equivalent:</strong> Layer 1 captures exact statutory/historical data; Layer 2 derives how that data shifted real power; Layer 3 synthesizes the phase's operational reality; Layer 4 connects the colonial skeleton to India's 1950 Constitution and current statutes.</figcaption>
+  </figure>
+
+  <h3>Pre-1857 Institutional Lineage to Contemporary Indian Law</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Pre-1857 Topic &amp; Core Historical Mechanism</th>
+          <th>Key Verified Facts</th>
+          <th>Contemporary Constitutional &amp; Statutory Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Mughal Baseline (Mansabdari &amp; Dahsala, 1580)</strong></td>
+          <td><em>Zat/Sawar</em> ranks; non-hereditary <em>Jagirs</em>; 10-year rolling crop/price average (1570-1580) with 1/3rd cash demand (<em>Dastur-ul-Amal</em>) (<a href="https://en.wikipedia.org/wiki/Dahsala_system">Dahsala System</a>).</td>
+          <td>District land-record machinery (Patwari/Qanungo) and <strong>Seventh Schedule, State List Entry 45</strong> (land revenue &amp; records).</td>
+        </tr>
+        <tr>
+          <td><strong>2. Dual Government &amp; 1770 Famine (1765-1772)</strong></td>
+          <td>Treaty of Allahabad (12 Aug 1765); 10M famine deaths; EIC sought £1.4M bailout loan at 4% interest (<a href="https://lotusarise.com/the-regulating-act-of-1773-upsc/">Regulating Act Context</a>).</td>
+          <td>Demonstrated why fiscal power cannot be divorced from public accountability; triggered Parliamentary supremacy over Indian governance.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Act of Settlement 1781 &amp; Official Immunity</strong></td>
+          <td>Born from Nandakumar (1775) and Cossijurah (1779-80) clashes; exempted GG-in-Council for official acts and recognized Hindu/Muslim personal laws (<a href="https://lotusarise.com/legacy-of-british-rule-indian-administration-public-administration-optional/">LotusArise</a>).</td>
+          <td><strong>Article 361</strong> (President/Governor immunity) and <strong>Section 218 BNSS, 2023</strong> (effective 1 July 2024, replacing Section 197 CrPC with a 120-day sanction decision limit; <a href="https://nyayguru.com/convert/crpc-197-to-bnss">NyayGuru</a>).</td>
+        </tr>
+        <tr>
+          <td><strong>4. Act of 1786 &amp; Charter Act 1793</strong></td>
+          <td>Cornwallis united GG + C-in-C with override veto (<a href="https://prepp.in/news/e-492-amending-act-of-1786-indian-polity-notes">Prepp</a>); 1793 created Justices of the Peace for Presidency municipal sanitation taxes (<a href="https://referenceworks.brill.com/display/entries/EIEO/COM-0095.xml">Brill</a>).</td>
+          <td><strong>Article 53(2)</strong> (President as Supreme Commander), <strong>Article 163</strong> (Governor discretion), and <strong>74th Constitutional Amendment, 1992</strong> (Urban Local Bodies).</td>
+        </tr>
+        <tr>
+          <td><strong>5. Tribal Revolts &amp; Non-Regulation Tracts</strong></td>
+          <td>Santhal, Kol, and Bundela (1842) uprisings led to Non-Regulation provinces (Deputy Commissioner combining powers; <a href="https://lotusarise.com/legacy-of-british-rule-indian-administration-public-administration-optional/">LotusArise</a>).</td>
+          <td><strong>Fifth &amp; Sixth Schedules (Articles 244, 244A)</strong> and <strong>PESA Act, 1996</strong> exempting Scheduled Areas from uniform general laws.</td>
+        </tr>
+        <tr>
+          <td><strong>6. Charter Act 1833 (Law Commission &amp; Sec. 87)</strong></td>
+          <td>Macaulay Law Member &amp; First Law Commission (1834) drafted IPC (1837/1860); Section 87 barred office discrimination by religion, birth, descent, or colour (<a href="https://examrobot.com/nda-ii/2013/history-culture/indian-shall-renson-only-his-roligion-place-birth-descent-colour-any-disabled-holding-any-office">ExamRobot</a>).</td>
+          <td>IPC 1860 replaced on 1 July 2024 by <strong>Bharatiya Nyaya Sanhita (BNS), 2023</strong> (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2115169">PIB</a>); Section 87 evolved into <strong>Article 16(2)</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>7. Charter Act 1853 &amp; Macaulay Committee 1854</strong></td>
+          <td>12-member Mini-Parliament (public debate, 3 readings); open competitive ICS exam replacing Director patronage (<a href="https://lotusarise.com/legacy-of-british-rule-indian-administration-public-administration-optional/">LotusArise</a>).</td>
+          <td><strong>Parliament of India (Articles 79-122)</strong>, <strong>UPSC (Articles 315-323)</strong>, and <strong>Article 312 / All-India Services Act, 1951</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<section id="sec-ch1-full">
+  <h2>14. Complete Pre-1857 Research Compendium (7 Topics, 20 Subtopics, 1400 to 1857)</h2>
+  <p>This section integrates the full Pre-1857 Master Research Compendium across Indian Polity, Medieval &amp; Modern History, Optional/Master's scholarship, and contemporary constitutional and statutory developments.</p>
+
+  <div class="card">
+    <h3>Topic 1: The Pre-Colonial Baseline &amp; Early Mercantile Ingress (1400 to 1765)</h3>
+    <p><strong>Why This Topic Matters:</strong> The British did not build Indian administration on a blank slate; they inherited, commercialized, and militarized the Mughal revenue, measurement, and district record-keeping apparatus (<em>Patwari</em>, <em>Qanungo</em>, <em>Pargana</em>, <em>Subah</em>).</p>
+    <h4>Subtopic 1.1: Pre-Colonial Administrative Prototype (Mansabdari, Zabt &amp; Dahsala)</h4>
+    <ul>
+      <li><strong>Raw Data:</strong> Mansabdari dual rank <em>Zat</em> (personal rank/salary index) and <em>Sawar</em> (cavalry quota, <em>Sawar &lt;= Zat</em>) in three tiers (1st Class: <em>Sawar = Zat</em>; 2nd Class: <em>Sawar &gt;= 1/2 Zat</em>; 3rd Class: <em>Sawar &lt; 1/2 Zat</em>). Remuneration via <em>Naqdi</em> (cash) or rotating non-hereditary <em>Jagir Tankhwah</em> (transferred every 3-4 years, subject to <em>Zabti</em> escheat on death). Measurement via <em>Tanab</em> (bamboo <em>jarib</em> with iron rings) and <em>Gaz-i-Ilahi</em> (~33 inches / 41 digits) across <em>Polaj</em>, <em>Parauti</em>, <em>Chachar</em>, and <em>Banjar</em> land. Todar Mal's <strong>Dahsala (1580)</strong> averaged 10 years (1570-71 to 1579-80) of yields and market prices from raw <em>qanungo</em> returns, fixing state demand at <strong>one-third (33.3%)</strong> in cash schedules (<em>Dastur-ul-Amal</em>) (<a href="https://en.wikipedia.org/wiki/Dahsala_system">Wikipedia: Dahsala System</a>).</li>
+      <li><strong>Institutional Meaning:</strong> Non-hereditary <em>jagirs</em> proved a centralized bureaucratic autocracy rather than European feudalism, while cash schedules forced agrarian monetization and built the village ledger apparatus the EIC later co-opted.</li>
+      <li><strong>Contemporary Link:</strong> District land-record officials (Tehsildar, Patwari/Lekhpal) and <strong>Entry 45, State List (Seventh Schedule)</strong>.</li>
+    </ul>
+    <h4>Subtopic 1.2: Royal Charters, Factory Enclaves &amp; Early Judicial Evolution (1600 to 1726)</h4>
+    <ul>
+      <li><strong>Raw Data:</strong> Charter of 31 Dec 1600 (Elizabeth I, 15-year monopoly); 1661 Charter (Charles II: war/peace with non-Christian princes, forts, justice over Company servants); Factories at Surat (1612), Fort St. George Madras (1639), Bombay (1668 Crown lease at £10/year), Fort William Calcutta (1690); <strong>Charter of 24 Sept 1726</strong> (George I) creating <strong>Mayor's Courts</strong> (Courts of Record) in Madras, Bombay, and Calcutta with English Common Law and Privy Council appeals (<a href="https://www.ramauniversity.ac.in/online-study-material/law/ballb/iisemester/history-ii/lecture-8.pdf">Rama University Lecture 8</a>).</li>
+      <li><strong>Institutional Meaning:</strong> 1661 fused private trade with sovereign violence; 1726 planted Crown-derived courts inside Company settlements, sparking early judicial-executive friction.</li>
+    </ul>
+    <h4>Subtopic 1.3: Imperial Fragmentation &amp; Trade-to-Territory Transition (1707 to 1764)</h4>
+    <ul>
+      <li><strong>Raw Data:</strong> <strong>Farrukhsiyar's Farman (1717)</strong> ("Magna Carta of the Company"): Bengal duty-free trade for Rs. 3,000/year with <em>dastaks</em>, Surat exemption for Rs. 10,000/year, Bombay coin currency across the Empire (<a href="https://testbook.com/question-answer/which-of-the-following-is-considered-as-mag--60158e362d623d4d4f4cca05">Testbook: 1717 Farman</a>). Military turning points: Battle of Plassey (23 June 1757, Clive vs. Siraj-ud-Daulah) and Battle of Buxar (22 Oct 1764, Hector Munro defeating Mir Qasim, Shuja-ud-Daula, and Shah Alam II).</li>
+      <li><strong>Institutional Meaning:</strong> Plassey was a palace coup; Buxar was a pitched victory over the sovereign Mughal coalition.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Topic 2: Clive's Dual Government &amp; Agrarian Collapse (1765 to 1772)</h3>
+    <ul>
+      <li><strong>Subtopic 2.1 (Treaty of Allahabad, Aug 1765):</strong> Separate treaties with Shuja-ud-Daula (Awadh kept as buffer state, Rs. 50 lakh indemnity, Allahabad/Kara ceded) and Shah Alam II (EIC granted <strong>Diwani</strong> of Bengal, Bihar, Orissa for Rs. 26 lakh/year imperial tribute; Rs. 53 lakh for <em>Nizamat</em>, later cut to 32 lakh and 16 lakh) (<a href="https://maargxupsc.com/study-material/modern-history/battle-of-buxar-1764-and-the-treaty-of-allahabad-1765/">MaargX: Allahabad 1765</a>).</li>
+      <li><strong>Subtopic 2.2 (Power Without Responsibility &amp; 1770 Famine):</strong> EIC ran <em>Diwani</em> via Deputy Diwans (Mohammad Reza Khan, Raja Shitab Rai) while Nawab Najm-ud-Daulah held <em>Nizamat</em>. The 1770 Bengal Famine killed ~10 million (~1/3rd population), yet 1771 collections exceeded 1768. EIC defaulted on its £400,000 tribute and sought a bailout in 1772 (<a href="https://lotusarise.com/the-regulating-act-of-1773-upsc/">LotusArise</a>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Topic 3: Parliamentary Intervention &amp; The Judicial Crisis (1773 to 1781)</h3>
+    <ul>
+      <li><strong>Subtopic 3.1 (Regulating Act 1773):</strong> £1.4M loan at 4% interest, 6% dividend cap, 4-year Director terms, correspondence submitted to Cabinet/Treasury; GG of Bengal (Warren Hastings, £25,000) + 4-member Council (Francis, Clavering, Monson, Barwell, £10,000 each) with GG holding only a casting vote; Madras/Bombay subordinated in war/treaties (<a href="https://lotusarise.com/the-regulating-act-of-1773-upsc/">LotusArise</a>).</li>
+      <li><strong>Subtopic 3.2 (Supreme Court 1774 &amp; Judicial Civil War):</strong> Chief Justice Sir Elijah Impey (£8,000) + 3 puisne judges (£6,000). Undefined "Company employee" jurisdiction triggered the <strong>Nandakumar Trial (1775)</strong> and <strong>Cossijurah Case (1779-80)</strong> armed standoff.</li>
+      <li><strong>Subtopic 3.3 (Act of Settlement 1781):</strong> Following the Touchet Committee, exempted GG-in-Council for official acts, excluded revenue from SC jurisdiction, and mandated Hindu/Muslim personal laws for natives. <strong>Contemporary Link:</strong> Direct ancestor of <strong>Article 361</strong> and <strong>Section 218 BNSS, 2023</strong> (effective 1 July 2024, replacing Section 197 CrPC with a 120-day sanction decision limit; <a href="https://nyayguru.com/convert/crpc-197-to-bnss">NyayGuru</a>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Topic 4: Double Government &amp; The Agrarian Constitution (1784 to 1793)</h3>
+    <ul>
+      <li><strong>Subtopic 4.1 (Pitt's India Act 1784):</strong> Split Court of Directors (commercial) vs. 6-member Board of Control (political/civil/military); first statutory term "British Possessions in India"; Council cut 4 to 3.</li>
+      <li><strong>Subtopic 4.2 (Act of 1786):</strong> United GG + Commander-in-Chief for Cornwallis and granted extraordinary override power with written dissent and personal liability (<a href="https://prepp.in/news/e-492-amending-act-of-1786-indian-polity-notes">Prepp</a>). <strong>Contemporary Link:</strong> <strong>Article 53(2)</strong> and <strong>Article 163</strong>.</li>
+      <li><strong>Subtopic 4.3 (Permanent Settlement 1793 &amp; Cornwallis Code):</strong> Fixed Bengal demand (~Rs. 2.68 crore; 10/11th State, 1/11th Zamindar); Sunset Law (Regulation XIV of 1793) auctioned defaulting estates; Cornwallis Code separated Collector from civil judge (<em>Diwani Adalats</em>) and created salaried <em>daroga</em> <em>thanas</em>.</li>
+      <li><strong>Subtopic 4.4 (Charter Act 1793):</strong> Renewed charter 20 years; made override permanent; charged Board of Control salaries to Indian revenues (Home Charges); empowered <strong>Justices of the Peace</strong> in Presidency towns to levy municipal sanitary taxes (<a href="https://referenceworks.brill.com/display/entries/EIEO/COM-0095.xml">Brill</a>). <strong>Contemporary Link:</strong> Seed of the <strong>74th Constitutional Amendment, 1992 (Part IXA)</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Topic 5: Imperial Expansion, Free Trade &amp; Frontier Governance (1798 to 1833)</h3>
+    <ul>
+      <li><strong>Subtopic 5.1 (Subsidiary Alliance):</strong> Hyderabad (1798), Mysore (1799), Awadh (1801), Peshwa Baji Rao II (Bassein 1802), Scindia/Holkar (1803-1818).</li>
+      <li><strong>Subtopic 5.2 (Charter Act 1813):</strong> Ended EIC India trade monopoly (retaining tea and China); asserted Crown sovereignty; Section 43 allocated Rs. 1,00,000/year for education (<a href="https://testbook.com/question-answer/which-british-act-first-made-it-compulsory-to-set--6ad0b7436218144d2eae6ce3">Testbook</a>); licensed missionaries; extended court jurisdiction over Europeans.</li>
+      <li><strong>Subtopic 5.3 (Tribal Revolts &amp; Non-Regulation Tracts):</strong> Chuar (1799), Kol (1831), <strong>Bundela Revolt (8 April 1842</strong> at Khimlasa by Madhukar Shah &amp; Jawahar Singh Bundela, <a href="https://testbook.com/question-answer/regarding-the-bundela-revolt-of-1842-consider-the--6a4b7c657c21661b1c223008">Testbook</a>), and Santhal Hul (1855) led to <strong>Regulation XIII of 1833</strong> and Non-Regulation Provinces (Deputy Commissioner combining powers) (<a href="https://lotusarise.com/legacy-of-british-rule-indian-administration-public-administration-optional/">LotusArise</a>). <strong>Contemporary Link:</strong> Evolved via 1873 Inner Line Regulation and 1935 Excluded Areas into the <strong>Fifth Schedule</strong> (10 states + <strong>PESA 1996</strong> + <strong>FRA 2006</strong>) and <strong>Sixth Schedule</strong> (Assam, Meghalaya, Tripura, Mizoram) (<a href="https://www.drishtiias.com/summary-of-important-reports/xaxa-committee-on-tribal-communities-of-india">Drishti IAS: Xaxa Committee</a>; <a href="https://www.ohchr.org/sites/default/files/documents/cfi-subm/80th-session-general-assembly/subm-80th-session-un-cso-39-bagaicha-social-centre-ranchi-jhark-india.pdf">OHCHR</a>).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Topic 6: Legislative Unification &amp; Codification (Charter Act of 1833)</h3>
+    <ul>
+      <li><strong>Subtopics 6.1 &amp; 6.2:</strong> GG of Bengal became <strong>Governor-General of India</strong> (Bentinck); Madras/Bombay lost legislative power; "Regulations" became "Acts"; EIC ended all trade (tea/China); 4th <strong>Law Member</strong> (Macaulay) &amp; First Law Commission (1834) drafted IPC (1837/1860). <strong>Contemporary Link:</strong> IPC 1860 was replaced on <strong>1 July 2024</strong> by the <strong>Bharatiya Nyaya Sanhita (BNS), 2023</strong> (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2115169">PIB</a>; <a href="https://en.wikipedia.org/wiki/Bharatiya_Nyaya_Sanhita,_2023">Wikipedia</a>).</li>
+      <li><strong>Subtopic 6.3 (Section 87):</strong> Non-discrimination in office by religion, birth, descent, or colour (<a href="https://examrobot.com/nda-ii/2013/history-culture/indian-shall-renson-only-his-roligion-place-birth-descent-colour-any-disabled-holding-any-office">ExamRobot</a>). <strong>Contemporary Link:</strong> Textual ancestor of <strong>Article 16(2)</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Topic 7: The Parliamentary Embryo &amp; Road to Revolt (1853 to 1857)</h3>
+    <ul>
+      <li><strong>Subtopic 7.1 (Charter Act 1853):</strong> Indefinite Crown trust; 12-member Legislative Council (6 Executive + 6 Legislative Councillors including 4 provincial nominees) acting as a Mini-Parliament. <strong>Contemporary Link:</strong> Embryo of <strong>Parliament of India (Articles 79-122)</strong>.</li>
+      <li><strong>Subtopic 7.2 (Macaulay Committee 1854):</strong> Open competitive civil service exam replacing Director patronage. <strong>Contemporary Link:</strong> <strong>IAS/IPS (Article 312)</strong>, <strong>UPSC (Articles 315-323)</strong>, and <strong>All-India Services Act, 1951</strong> (<a href="https://lotusarise.com/legacy-of-british-rule-indian-administration-public-administration-optional/">LotusArise</a>).</li>
+      <li><strong>Subtopic 7.3 (Dalhousie &amp; 1857 Revolt):</strong> Doctrine of Lapse (Satara 1848, Sambalpur 1849, Jhansi 1853, Nagpur 1854) and Awadh (1856) sparked 1857, including Central Indian resistance by Rani Lakshmibai, Tatya Tope, and Gond Raja <strong>Shankar Shah &amp; Kunwar Raghunath Shah</strong> (executed by cannon at Jabalpur on 18 Sept 1857; <a href="https://m.economictimes.com/news/india/independence-day-2026-an-indian-king-weaponised-his-pen-the-british-answered-with-a-cannon/articleshow/133255861.cms">Economic Times</a>; <a href="https://en.wikipedia.org/wiki/Shankar_Shah">Wikipedia</a>), ending Company rule via GOI Act 1858.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
