@@ -13,3 +13,4 @@ live_links = re.findall(r'<a href="(/polity/book/.*?)"', text)
 print(f"Total live book links in sidebar: {len(live_links)}")
 for l in live_links:
     print("  -", l)
+

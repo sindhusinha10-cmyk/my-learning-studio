@@ -9,3 +9,4 @@ if header_match:
 # check if there are links to book chapters
 book_links = re.findall(r'href=["\'](/polity/book/.*?)["\']', text)
 print("Book links in POLITY-MASTER-BLUEPRINT-STUDIO.html:", len(book_links))
+

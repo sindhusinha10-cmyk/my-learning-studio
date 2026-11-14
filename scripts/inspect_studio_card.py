@@ -6,3 +6,4 @@ import re
 m = re.search(r'<article class="blueprint-card".*?</article>', text, re.DOTALL)
 if m:
     print("Sample card preview (first 1000 chars):\n", m.group(0)[:1000])
+

@@ -49,6 +49,7 @@ SURFACES = [
     'book/23-constitutional-bodies.html', 'book/24-non-constitutional-bodies.html',
     'book/26-elections-reforms.html', 'book/28-exam-laboratories.html',
     'book/read.html',
+    '../subjects/polity/composite-visuals.html',
 ]
 
 

@@ -7,3 +7,4 @@ print(f"Total links in polity/book/index.html: {len(links)}")
 for href, label in links[:20]:
     clean_label = re.sub(r'<.*?>', '', label).strip()
     print(f"  - {href} : {clean_label}")
+

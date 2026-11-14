@@ -100,3 +100,4 @@ work_html = work_html.replace('\u2014', ' - ').replace('\u2013', ' - ').replace(
 with open('polity/work/POLITY-MASTER-BLUEPRINT-STUDIO.html', 'w', encoding='utf-8') as f:
     f.write(work_html)
 print("Updated POLITY-MASTER-BLUEPRINT-STUDIO.html with active links.")
+
