@@ -2017,24 +2017,28 @@ def get_blueprint_client_js() -> str:
 
 @app.get("/blueprint", response_class=HTMLResponse)
 async def blueprint_page(
-    selected: str = Query("STATION-p1-s1"),
+    selected: str = Query("01.1.1"),
     chapter: str = Query("01"),
-    level: str = Query("atom")
+    level: str = Query("atom"),
+    option: str = Query("A")
 ):
     # Normalize level
     if level not in ["chapter", "topic", "subtopic", "atom"]:
         level = "atom"
 
-    # Extract unique chapters
-    chapters_map = {}
-    for k, v in taxonomy_data.items():
-        ch_id = v.get("chapter_id", "01")
-        ch_name = v.get("chapter_name", f"Chapter {ch_id}")
-        if ch_id not in chapters_map:
-            chapters_map[ch_id] = ch_name
+    # Normalize chapter
+    if not chapter or chapter == "all":
+        chapter = "01"
 
-    # Build chapter options
-    chapter_options_html = '<option value="all"' + (' selected' if chapter == 'all' else '') + '>All Chapters (369 Stations)</option>'
+    # Build clean chapters list directly from CHAPTERS_CATALOG
+    chapters_map = {}
+    for ch_id, ch_data in sorted(CHAPTERS_CATALOG.items()):
+        if ch_id in ["01A", "01B", "01C"]:
+            continue
+        if len(ch_id) == 2 and (ch_id.isdigit() or ch_id.startswith("0")):
+            chapters_map[ch_id] = f"Chapter {ch_id}: {ch_data.get('title', '')}"
+
+    chapter_options_html = ""
     for ch_id in sorted(chapters_map.keys()):
         ch_name = chapters_map[ch_id]
         sel_attr = " selected" if ch_id == chapter else ""
@@ -2043,17 +2047,17 @@ async def blueprint_page(
     # LEVEL SWITCHER TABS HTML
     level_tabs_html = f"""
     <div style="display: flex; gap: 0.35rem; background: var(--bg); padding: 0.35rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 1rem;">
-      <a href="/blueprint?chapter={chapter}&level=chapter&selected={selected}" class="btn" style="flex: 1; text-align: center; font-size: 0.76rem; font-weight: 800; padding: 0.45rem 0.5rem; background: {'var(--accent)' if level == 'chapter' else '#ffffff'}; color: {'#ffffff' if level == 'chapter' else 'var(--text)'}; border: 1px solid {'var(--accent)' if level == 'chapter' else 'var(--border)'}; text-decoration: none; border-radius: 6px;">
-        🏢 1. Chapter Plan
+      <a href="/blueprint?chapter={chapter}&level=chapter&selected={selected}&option={option}" class="btn" style="flex: 1; text-align: center; font-size: 0.76rem; font-weight: 800; padding: 0.45rem 0.5rem; background: {'var(--accent)' if level == 'chapter' else '#ffffff'}; color: {'#ffffff' if level == 'chapter' else 'var(--text)'}; border: 1px solid {'var(--accent)' if level == 'chapter' else 'var(--border)'}; text-decoration: none; border-radius: 6px;">
+        1. Chapter Plan
       </a>
-      <a href="/blueprint?chapter={chapter}&level=topic&selected={selected}" class="btn" style="flex: 1; text-align: center; font-size: 0.76rem; font-weight: 800; padding: 0.45rem 0.5rem; background: {'var(--accent)' if level == 'topic' else '#ffffff'}; color: {'#ffffff' if level == 'topic' else 'var(--text)'}; border: 1px solid {'var(--accent)' if level == 'topic' else 'var(--border)'}; text-decoration: none; border-radius: 6px;">
-        📚 2. Topic Plan
+      <a href="/blueprint?chapter={chapter}&level=topic&selected={selected}&option={option}" class="btn" style="flex: 1; text-align: center; font-size: 0.76rem; font-weight: 800; padding: 0.45rem 0.5rem; background: {'var(--accent)' if level == 'topic' else '#ffffff'}; color: {'#ffffff' if level == 'topic' else 'var(--text)'}; border: 1px solid {'var(--accent)' if level == 'topic' else 'var(--border)'}; text-decoration: none; border-radius: 6px;">
+        2. Topic Plan
       </a>
-      <a href="/blueprint?chapter={chapter}&level=subtopic&selected={selected}" class="btn" style="flex: 1; text-align: center; font-size: 0.76rem; font-weight: 800; padding: 0.45rem 0.5rem; background: {'var(--accent)' if level == 'subtopic' else '#ffffff'}; color: {'#ffffff' if level == 'subtopic' else 'var(--text)'}; border: 1px solid {'var(--accent)' if level == 'subtopic' else 'var(--border)'}; text-decoration: none; border-radius: 6px;">
-        📑 3. Subtopic Plan
+      <a href="/blueprint?chapter={chapter}&level=subtopic&selected={selected}&option={option}" class="btn" style="flex: 1; text-align: center; font-size: 0.76rem; font-weight: 800; padding: 0.45rem 0.5rem; background: {'var(--accent)' if level == 'subtopic' else '#ffffff'}; color: {'#ffffff' if level == 'subtopic' else 'var(--text)'}; border: 1px solid {'var(--accent)' if level == 'subtopic' else 'var(--border)'}; text-decoration: none; border-radius: 6px;">
+        3. Subtopic Plan
       </a>
-      <a href="/blueprint?chapter={chapter}&level=atom&selected={selected}" class="btn" style="flex: 1; text-align: center; font-size: 0.76rem; font-weight: 800; padding: 0.45rem 0.5rem; background: {'var(--accent)' if level == 'atom' else '#ffffff'}; color: {'#ffffff' if level == 'atom' else 'var(--text)'}; border: 1px solid {'var(--accent)' if level == 'atom' else 'var(--border)'}; text-decoration: none; border-radius: 6px;">
-        🔬 4. Sub-Atomic Live Page
+      <a href="/blueprint?chapter={chapter}&level=atom&selected={selected}&option={option}" class="btn" style="flex: 1; text-align: center; font-size: 0.76rem; font-weight: 800; padding: 0.45rem 0.5rem; background: {'var(--accent)' if level == 'atom' else '#ffffff'}; color: {'#ffffff' if level == 'atom' else 'var(--text)'}; border: 1px solid {'var(--accent)' if level == 'atom' else 'var(--border)'}; text-decoration: none; border-radius: 6px;">
+        4. Sub-Atomic Live Page
       </a>
     </div>
     """
@@ -2086,16 +2090,50 @@ async def blueprint_page(
         guide_items = "".join([f'<li style="margin-bottom: 0.3rem;">{g}</li>' for g in scene_plan.get("student_guide", [])])
         node_badges = "".join([f'<span class="badge badge-blue" style="font-size: 0.72rem; margin-bottom: 0.3rem;">{n["label"]}</span>' for n in svg_plan.get("nodes", [])])
 
+        # Topics list cards
+        topic_cards_html = ""
+        for t in ch_obj.get("topics", []):
+            t_id = t.get("topic_id", "")
+            sub_count = len(t.get("subtopics", []))
+            topic_cards_html += f"""
+            <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 1.15rem; margin-bottom: 0.85rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.4rem;">
+                <div>
+                  <span class="badge badge-purple" style="font-size: 0.68rem; font-weight: 800;">TOPIC {t_id}</span>
+                  <h4 style="font-size: 1.05rem; font-weight: 800; color: var(--text); margin-top: 0.2rem;">{t.get('title', '')}</h4>
+                </div>
+                <span class="badge badge-blue">{sub_count} Subtopics</span>
+              </div>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0.75rem;">
+                {t.get('scope', '')}
+              </p>
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.65rem;">
+                <span style="font-size: 0.76rem; color: var(--text-muted);"><strong>Statutes:</strong> {t.get('statutes', 'Historical & Constitutional Charters')}</span>
+                <a href="/blueprint?chapter={chapter}&level=topic&selected={t_id}" class="btn btn-primary" style="font-size: 0.75rem; padding: 0.35rem 0.75rem;">
+                  Explore Topic Plan &rarr;
+                </a>
+              </div>
+            </div>
+            """
+
         content_panel_html = f"""
         <!-- CHAPTER HEADER -->
         <div style="background: linear-gradient(135deg, var(--navy) 0%, #1e3a8a 100%); color: #ffffff; padding: 1.5rem 1.75rem; border-radius: 10px; margin-bottom: 1.5rem;">
           <span class="badge badge-purple" style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase;">TIER 1 CHAPTER BLUEPRINT</span>
-          <h2 style="font-size: 1.6rem; font-weight: 900; color: #ffffff; margin-top: 0.35rem;">Chapter {ch_obj['id']}: {ch_obj['title']}</h2>
-          <div style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.4rem; line-height: 1.5;">{ch_obj['thesis']}</div>
-          <div style="display: flex; gap: 1rem; margin-top: 1rem; font-size: 0.78rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.75rem;">
-            <span><strong>Scope:</strong> {ch_obj['exam_scope']}</span>
-            <span><strong>Authorities:</strong> {ch_obj['primary_authorities']}</span>
+          <h2 style="font-size: 1.6rem; font-weight: 900; color: #ffffff; margin-top: 0.35rem;">Chapter {ch_obj.get('id', chapter)}: {ch_obj.get('title', '')}</h2>
+          <div style="font-size: 0.85rem; color: #cbd5e1; margin-top: 0.4rem; line-height: 1.5;">{ch_obj.get('thesis', '')}</div>
+          <div style="display: flex; gap: 1rem; margin-top: 1rem; font-size: 0.78rem; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.75rem; flex-wrap: wrap;">
+            <span><strong>Scope:</strong> {ch_obj.get('exam_scope', '')}</span>
+            <span><strong>Authorities:</strong> {ch_obj.get('primary_authorities', '')}</span>
           </div>
+        </div>
+
+        <!-- TOPICS IN THIS CHAPTER -->
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.4rem;">
+            <span>📚 Canonical Topics in Chapter {ch_obj.get('id', chapter)}</span>
+          </h3>
+          {topic_cards_html}
         </div>
 
         <!-- CHAPTER VISUAL PLANNING 1: MINDMAP SVG -->
@@ -2107,7 +2145,7 @@ async def blueprint_page(
             <span class="badge badge-emerald">Layout: {svg_plan.get('layout', 'Radial Mindmap')}</span>
           </div>
           <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem;">
-            <strong>SVG Canvas:</strong> ViewBox <code>{svg_plan.get('viewbox', '0 0 1200 600')}</code> &bull; Calm Matte Theme (#0f172a, #2563eb, #059669, #d97706)
+            <strong>SVG Canvas:</strong> ViewBox <code>{svg_plan.get('viewbox', '0 0 1200 600')}</code> | Calm Matte Theme (#0f172a, #2563eb, #059669, #d97706)
           </p>
           <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem; margin-bottom: 0.75rem;">
             <strong style="font-size: 0.8rem; color: var(--text); display: block; margin-bottom: 0.4rem;">Constitutional Milestone Node Matrix:</strong>
@@ -2154,21 +2192,31 @@ async def blueprint_page(
     # TIER 2: TOPIC LEVEL
     # =========================================================================
     elif level == "topic":
-        # Filter topics for chapter
         ch_topics = [t for t_id, t in TOPICS_CATALOG.items() if t.get("chapter_id") == chapter]
         if not ch_topics:
-            ch_topics = list(TOPICS_CATALOG.values())
+            ch_topics = [t for t_id, t in TOPICS_CATALOG.items() if t.get("chapter_id") == "01"]
         
-        sel_topic_id = selected if selected.startswith("TOPIC-") else ch_topics[0]["id"]
-        topic_obj = TOPICS_CATALOG.get(sel_topic_id, ch_topics[0])
+        # Find active topic
+        topic_obj = None
+        if selected in TOPICS_CATALOG:
+            topic_obj = TOPICS_CATALOG[selected]
+        elif selected in SUBTOPICS_CATALOG:
+            t_id = SUBTOPICS_CATALOG[selected].get("topic_id", "")
+            topic_obj = TOPICS_CATALOG.get(t_id)
+        if not topic_obj and ch_topics:
+            topic_obj = ch_topics[0]
 
+        sel_topic_id = topic_obj.get("topic_id", topic_obj.get("id", ""))
+
+        # Sidebar lists topics
         for t in ch_topics:
-            is_sel = (t["id"] == topic_obj["id"])
+            t_id = t.get("topic_id", t.get("id", ""))
+            is_sel = (t_id == sel_topic_id)
             active_class = "active" if is_sel else ""
             sidebar_items_html += f"""
-            <div class="subtopic-nav-item {active_class}" onclick="location.href='/blueprint?chapter={chapter}&level=topic&selected={t['id']}'" style="padding: 0.65rem 0.75rem; border-radius: 6px; margin-bottom: 0.35rem; cursor: pointer; background: {'var(--accent-light)' if is_sel else '#ffffff'}; color: {'var(--accent)' if is_sel else 'var(--text)'}; border: 1px solid {'var(--accent-border)' if is_sel else 'var(--border)'}; font-weight: {'700' if is_sel else '500'};">
-              <div style="font-size: 0.7rem; font-family: var(--font-mono); color: {'var(--accent)' if is_sel else 'var(--text-muted)'}; font-weight: 800;">{t['id']}</div>
-              <div style="font-weight: 700; font-size: 0.82rem; line-height: 1.35; margin-top: 0.15rem;">{t['title']}</div>
+            <div class="subtopic-nav-item {active_class}" onclick="location.href='/blueprint?chapter={chapter}&level=topic&selected={t_id}'" style="padding: 0.65rem 0.75rem; border-radius: 6px; margin-bottom: 0.35rem; cursor: pointer; background: {'var(--accent-light)' if is_sel else '#ffffff'}; color: {'var(--accent)' if is_sel else 'var(--text)'}; border: 1px solid {'var(--accent-border)' if is_sel else 'var(--border)'}; font-weight: {'700' if is_sel else '500'};">
+              <div style="font-size: 0.7rem; font-family: var(--font-mono); color: {'var(--accent)' if is_sel else 'var(--text-muted)'}; font-weight: 800;">TOPIC {t_id}</div>
+              <div style="font-weight: 700; font-size: 0.82rem; line-height: 1.35; margin-top: 0.15rem;">{t.get('title', '')}</div>
             </div>
             """
 
@@ -2177,21 +2225,53 @@ async def blueprint_page(
         scene_plate = vis.get("scene_plate", {})
         guide_items = "".join([f'<li style="margin-bottom: 0.3rem;">{g}</li>' for g in scene_plate.get("student_guide", [])])
 
+        # Subtopics in this topic
+        subs_html = ""
+        for sub in topic_obj.get("subtopics", []):
+            s_id = sub.get("subtopic_id", "")
+            subs_html += f"""
+            <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 1rem; margin-bottom: 0.75rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <span class="badge badge-emerald" style="font-size: 0.68rem; font-weight: 800;">SUBTOPIC {s_id}</span>
+                <div style="display: flex; gap: 0.3rem;">
+                  <a href="/blueprint?chapter={chapter}&level=subtopic&selected={s_id}" class="btn btn-outline" style="font-size: 0.72rem; padding: 0.25rem 0.6rem;">
+                    3-Way Options &rarr;
+                  </a>
+                  <a href="/blueprint?chapter={chapter}&level=atom&selected={s_id}" class="btn btn-primary" style="font-size: 0.72rem; padding: 0.25rem 0.6rem;">
+                    Live Page &rarr;
+                  </a>
+                </div>
+              </div>
+              <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text); margin-bottom: 0.4rem;">{sub.get('title', '')}</h4>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.45; margin: 0;">
+                <strong>Trigger:</strong> {sub.get('trigger', '')[:140]}...
+              </p>
+            </div>
+            """
+
         content_panel_html = f"""
         <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
             <div>
               <span class="badge badge-purple" style="font-size: 0.72rem; font-weight: 800;">TIER 2 TOPIC BLUEPRINT</span>
-              <h2 style="font-size: 1.35rem; font-weight: 900; color: var(--text); margin-top: 0.25rem;">{topic_obj['title']}</h2>
+              <h2 style="font-size: 1.35rem; font-weight: 900; color: var(--text); margin-top: 0.25rem;">{topic_obj.get('title', '')}</h2>
             </div>
-            <span class="badge badge-blue">Chapter {topic_obj['chapter_id']}</span>
+            <span class="badge badge-blue">Chapter {chapter}</span>
           </div>
           <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55; margin-bottom: 1rem;">
-            {topic_obj['scope']}
+            {topic_obj.get('scope', '')}
           </p>
           <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.65rem 0.85rem; font-size: 0.8rem; color: var(--text);">
-            <strong>Statutory Authorities:</strong> {topic_obj['statutes']}
+            <strong>Statutory Authorities:</strong> {topic_obj.get('statutes', '')}
           </div>
+        </div>
+
+        <!-- SUBTOPICS GRID -->
+        <div style="margin-bottom: 1.5rem;">
+          <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--text); margin-bottom: 0.75rem;">
+            📑 Subtopics in this Topic ({len(topic_obj.get('subtopics', []))} Units)
+          </h3>
+          {subs_html}
         </div>
 
         <!-- TOPIC VISUAL 1: COMPARATIVE STEPPER SVG -->
@@ -2202,7 +2282,7 @@ async def blueprint_page(
           </div>
           <div style="background: var(--emerald-light); border: 1px solid var(--emerald-border); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.82rem; color: #065f46; margin-bottom: 0.75rem;">
             <strong>Accessible Semantic Text Twin:</strong><br>
-            {svg_topic.get('accessible_twin', '')}
+            {svg_topic.get('accessible_twin', 'Statutory progression tracking legal powers and devolution.')}
           </div>
         </div>
 
@@ -2225,59 +2305,136 @@ async def blueprint_page(
 
         <div style="display: flex; justify-content: space-between;">
           <a href="/blueprint?chapter={chapter}&level=chapter" class="btn btn-outline">&larr; Back to Chapter Plan</a>
-          <a href="/blueprint?chapter={chapter}&level=subtopic" class="btn btn-primary">Next: Explore Subtopics &rarr;</a>
+          <a href="/blueprint?chapter={chapter}&level=subtopic&selected={sel_topic_id}.1" class="btn btn-primary">Next: Explore Subtopics &rarr;</a>
         </div>
         """
 
     # =========================================================================
-    # TIER 3: SUBTOPIC LEVEL
+    # TIER 3: SUBTOPIC LEVEL (3-WAY PEDAGOGICAL REPRESENTATION OPTIONS)
     # =========================================================================
     elif level == "subtopic":
-        sub_list = list(SUBTOPICS_CATALOG.values())
-        sel_sub_id = selected if selected.startswith("SUB-") else sub_list[0]["id"]
-        sub_obj = SUBTOPICS_CATALOG.get(sel_sub_id, sub_list[0])
+        sub_list = [s for s in SUBTOPICS_CATALOG.values() if s.get("chapter_id") == chapter]
+        if not sub_list:
+            sub_list = [s for s in SUBTOPICS_CATALOG.values() if s.get("chapter_id") == "01"]
 
+        # Resolve selected subtopic
+        sub_obj = SUBTOPICS_CATALOG.get(selected)
+        if not sub_obj and selected in SUBATOMIC_ATOMS_ENRICHED:
+            s_id = SUBATOMIC_ATOMS_ENRICHED[selected].get("subtopic_id")
+            sub_obj = SUBTOPICS_CATALOG.get(s_id)
+        if not sub_obj and sub_list:
+            sub_obj = sub_list[0]
+
+        sel_sub_id = sub_obj.get("subtopic_id", sub_obj.get("id", "01.1.1"))
+
+        # Sidebar lists all subtopics
         for s in sub_list:
-            is_sel = (s["id"] == sub_obj["id"])
+            s_id = s.get("subtopic_id", s.get("id", ""))
+            is_sel = (s_id == sel_sub_id)
             active_class = "active" if is_sel else ""
             sidebar_items_html += f"""
-            <div class="subtopic-nav-item {active_class}" onclick="location.href='/blueprint?chapter={chapter}&level=subtopic&selected={s['id']}'" style="padding: 0.65rem 0.75rem; border-radius: 6px; margin-bottom: 0.35rem; cursor: pointer; background: {'var(--accent-light)' if is_sel else '#ffffff'}; color: {'var(--accent)' if is_sel else 'var(--text)'}; border: 1px solid {'var(--accent-border)' if is_sel else 'var(--border)'}; font-weight: {'700' if is_sel else '500'};">
-              <div style="font-size: 0.7rem; font-family: var(--font-mono); color: {'var(--accent)' if is_sel else 'var(--text-muted)'}; font-weight: 800;">{s['id']}</div>
-              <div style="font-weight: 700; font-size: 0.82rem; line-height: 1.35; margin-top: 0.15rem;">{s['title']}</div>
+            <div class="subtopic-nav-item {active_class}" onclick="location.href='/blueprint?chapter={chapter}&level=subtopic&selected={s_id}&option={option}'" style="padding: 0.65rem 0.75rem; border-radius: 6px; margin-bottom: 0.35rem; cursor: pointer; background: {'var(--accent-light)' if is_sel else '#ffffff'}; color: {'var(--accent)' if is_sel else 'var(--text)'}; border: 1px solid {'var(--accent-border)' if is_sel else 'var(--border)'}; font-weight: {'700' if is_sel else '500'};">
+              <div style="font-size: 0.7rem; font-family: var(--font-mono); color: {'var(--accent)' if is_sel else 'var(--text-muted)'}; font-weight: 800;">SUBTOPIC {s_id}</div>
+              <div style="font-weight: 700; font-size: 0.82rem; line-height: 1.35; margin-top: 0.15rem;">{s.get('title', '')}</div>
             </div>
             """
 
-        vis = sub_obj.get("visual_spec", {})
+        # 3-Way Representation Options rendering
+        options = sub_obj.get("options", [])
+        if not options:
+            options = [
+                {"id": "A", "name": "Option A (Interactive Chronological Stepper)", "desc": "Step-by-step milestone progression mapping triggers, legal machinery, and outcomes."},
+                {"id": "B", "name": "Option B (Statutory Comparative Matrix)", "desc": "Dimension-by-dimension comparative analysis highlighting powers, limits, and judicial checks."},
+                {"id": "C", "name": "Option C (Institutional Mechanism Radial Flowchart)", "desc": "Authority and power hierarchy diagram illustrating executive-legislative-judicial balance."}
+            ]
+
+        options_cards_html = ""
+        for opt in options:
+            opt_id = opt.get("id", "A")
+            is_active_opt = (opt_id == option)
+            border_style = "2px solid var(--accent)" if is_active_opt else "1px solid var(--border)"
+            badge_bg = "var(--accent)" if is_active_opt else "var(--text-muted)"
+            
+            # Recommendation rationale
+            rec_tag = ""
+            if opt_id == "A":
+                rec_tag = '<span class="badge badge-blue" style="font-size: 0.68rem;">Recommended for Prelims Quick Recall</span>'
+            elif opt_id == "B":
+                rec_tag = '<span class="badge badge-emerald" style="font-size: 0.68rem;">Recommended for 5-Marker Comparison</span>'
+            else:
+                rec_tag = '<span class="badge badge-purple" style="font-size: 0.68rem;">Recommended for 11-Marker Structural Synthesis</span>'
+
+            options_cards_html += f"""
+            <div style="background: #ffffff; border: {border_style}; border-radius: 8px; padding: 1.15rem; margin-bottom: 0.85rem; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.4rem;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span class="badge" style="background: {badge_bg}; color: #ffffff; font-weight: 800; font-size: 0.72rem;">OPTION {opt_id}</span>
+                  <strong style="font-size: 0.95rem; color: var(--text);">{opt.get('name', '')}</strong>
+                </div>
+                {rec_tag}
+              </div>
+              <p style="font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0.85rem;">
+                {opt.get('desc', '')}
+              </p>
+              <div style="display: flex; justify-content: flex-end; gap: 0.4rem;">
+                <a href="/blueprint?chapter={chapter}&level=atom&selected={sel_sub_id}&option={opt_id}" class="btn btn-primary" style="font-size: 0.76rem; padding: 0.35rem 0.85rem;">
+                  Adopt Option {opt_id} in Live Page &rarr;
+                </a>
+              </div>
+            </div>
+            """
 
         content_panel_html = f"""
         <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
             <div>
               <span class="badge badge-purple" style="font-size: 0.72rem; font-weight: 800;">TIER 3 SUBTOPIC BLUEPRINT</span>
-              <h2 style="font-size: 1.35rem; font-weight: 900; color: var(--text); margin-top: 0.25rem;">{sub_obj['title']}</h2>
+              <h2 style="font-size: 1.35rem; font-weight: 900; color: var(--text); margin-top: 0.25rem;">{sub_obj.get('title', '')}</h2>
             </div>
-            <span class="badge badge-emerald">{len(sub_obj.get('atoms', []))} Sub-Atomic Atoms</span>
+            <span class="badge badge-emerald">Subtopic {sel_sub_id}</span>
           </div>
-          <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.55;">
-            {sub_obj['scope']}
-          </p>
+
+          <!-- 4 PILLARS SUMMARY -->
+          <div style="margin-top: 1rem;">
+            <div class="pillar-box pillar-why">
+              <strong style="display: block; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.2rem;">1. Historical / Constitutional Catalyst (Trigger):</strong>
+              {sub_obj.get('trigger', '')}
+            </div>
+            <div class="pillar-box pillar-how">
+              <strong style="display: block; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.2rem;">2. Statutory Machinery &amp; Rules (Mechanism):</strong>
+              {sub_obj.get('mechanism', '')}
+            </div>
+            <div class="pillar-box pillar-outcome">
+              <strong style="display: block; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.2rem;">3. Constitutional Outcome &amp; 1950 Continuity (Result):</strong>
+              {sub_obj.get('outcome', '')}
+            </div>
+            <div class="pillar-box pillar-trap">
+              <strong style="display: block; font-size: 0.75rem; text-transform: uppercase; margin-bottom: 0.2rem;">4. Forensic Distinction (Exam Trap):</strong>
+              {sub_obj.get('exam_trap', '')}
+            </div>
+          </div>
         </div>
 
-        <!-- SUBTOPIC VISUAL SPEC -->
-        <div class="card" style="margin-bottom: 1.5rem; padding: 1.25rem;">
+        <!-- 3-WAY PEDAGOGICAL REPRESENTATION OPTIONS -->
+        <div style="margin-bottom: 1.5rem;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--text);">📐 Subtopic Visual Plan: {vis.get('svg_title', 'Mechanism SVG')}</h3>
-            <span class="badge badge-blue">Layout: {vis.get('layout', '')}</span>
+            <div>
+              <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text);">
+                🎨 3-Way Pedagogical Representation Options &amp; Recommendations
+              </h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem;">
+                Select between 3 distinct presentation strategies calibrated for different MPPSC / UPSC evaluation formats.
+              </p>
+            </div>
           </div>
-          <div style="background: var(--emerald-light); border: 1px solid var(--emerald-border); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.82rem; color: #065f46;">
-            <strong>Accessible Semantic Text Twin:</strong><br>
-            {vis.get('accessible_twin', '')}
-          </div>
+          {options_cards_html}
         </div>
 
-        <div style="display: flex; justify-content: space-between;">
+        <div style="display: flex; justify-content: space-between; margin-top: 1.5rem;">
           <a href="/blueprint?chapter={chapter}&level=topic" class="btn btn-outline">&larr; Back to Topic Plan</a>
-          <a href="/blueprint?chapter={chapter}&level=atom" class="btn btn-primary">Next: View Sub-Atomic Live Page Preview &rarr;</a>
+          <a href="/blueprint?chapter={chapter}&level=atom&selected={sel_sub_id}&option={option}" class="btn btn-primary" style="background: var(--accent); padding: 0.5rem 1.25rem;">
+            🚀 Open Sub-Atomic Live Page Preview &rarr;
+          </a>
         </div>
         """
 
@@ -2285,71 +2442,82 @@ async def blueprint_page(
     # TIER 4: SUB-ATOMIC ATOM LEVEL (SIMULATED BOOK PAGE LAYOUT)
     # =========================================================================
     else:
-        filtered_items = []
-        for k, v in taxonomy_data.items():
-            ch_id = v.get("chapter_id", "01")
-            if not chapter or chapter == "all" or ch_id == chapter:
-                filtered_items.append((k, v))
+        sub_list = [s for s in SUBTOPICS_CATALOG.values() if s.get("chapter_id") == chapter]
+        if not sub_list:
+            sub_list = [s for s in SUBTOPICS_CATALOG.values() if s.get("chapter_id") == "01"]
 
-        if filtered_items and not any(k == selected for k, _ in filtered_items):
-            selected = filtered_items[0][0]
+        # Resolve atom
+        enriched = SUBATOMIC_ATOMS_ENRICHED.get(selected)
+        if not enriched and selected in SUBTOPICS_CATALOG:
+            sub_o = SUBTOPICS_CATALOG[selected]
+            atoms = sub_o.get("subatomic_atoms", [])
+            if atoms:
+                enriched = atoms[0]
+        if not enriched and sub_list:
+            first_s = sub_list[0]
+            selected = first_s.get("subtopic_id", "01.1.1")
+            enriched = SUBATOMIC_ATOMS_ENRICHED.get(selected)
 
-        for k, v in filtered_items:
-            is_sel = (k == selected)
+        # Sidebar lists all atoms
+        for s in sub_list:
+            s_id = s.get("subtopic_id", s.get("id", ""))
+            is_sel = (s_id == selected) or (enriched and enriched.get("subtopic_id") == s_id)
             active_class = "active" if is_sel else ""
-            title = v.get("title", k)
-            num = v.get("num", "")
-            badge_text = f"Station {num}" if num else k
             sidebar_items_html += f"""
-            <div class="subtopic-nav-item {active_class}" onclick="location.href='/blueprint?chapter={chapter}&level=atom&selected={k}'" style="padding: 0.6rem 0.75rem; border-radius: 6px; margin-bottom: 0.35rem; cursor: pointer; background: {'var(--accent-light)' if is_sel else '#ffffff'}; color: {'var(--accent)' if is_sel else 'var(--text)'}; border: 1px solid {'var(--accent-border)' if is_sel else 'var(--border)'}; font-weight: {'700' if is_sel else '500'};">
+            <div class="subtopic-nav-item {active_class}" onclick="location.href='/blueprint?chapter={chapter}&level=atom&selected={s_id}&option={option}'" style="padding: 0.6rem 0.75rem; border-radius: 6px; margin-bottom: 0.35rem; cursor: pointer; background: {'var(--accent-light)' if is_sel else '#ffffff'}; color: {'var(--accent)' if is_sel else 'var(--text)'}; border: 1px solid {'var(--accent-border)' if is_sel else 'var(--border)'}; font-weight: {'700' if is_sel else '500'};">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-                <span style="font-size: 0.7rem; font-family: var(--font-mono); color: {'var(--accent)' if is_sel else 'var(--text-muted)'}; font-weight: 700;">{badge_text}</span>
-                <span style="font-size: 0.65rem; color: var(--text-muted);">{v.get('chapter', '')}</span>
+                <span style="font-size: 0.7rem; font-family: var(--font-mono); color: {'var(--accent)' if is_sel else 'var(--text-muted)'}; font-weight: 700;">Atom {s_id}</span>
+                <span style="font-size: 0.65rem; color: var(--text-muted);">Chapter {chapter}</span>
               </div>
-              <div style="font-weight: 700; font-size: 0.82rem; line-height: 1.35;">{title}</div>
+              <div style="font-weight: 700; font-size: 0.82rem; line-height: 1.35;">{s.get('title', '')}</div>
             </div>
             """
 
-        # Check if enriched atom exists
-        enriched = SUBATOMIC_ATOMS_ENRICHED.get(selected)
-        active_atom = taxonomy_data.get(selected, {})
-
         if enriched:
-            title = enriched["headings"]["h4"]
-            why = enriched["why"]
-            how = enriched["how"]
-            outcome = enriched["outcome"]
-            trap = enriched["trap"]
-            mp_link = enriched["mp_link"]
-            models = enriched["model_answers"]
+            title = enriched.get("title", selected)
+            why = enriched.get("why", "")
+            how = enriched.get("how", "")
+            outcome = enriched.get("outcome", "")
+            trap = enriched.get("trap", "")
+            mp_link = enriched.get("mp_link", "Madhya Pradesh statutory footprint and relevant judicial precedents.")
+            models = enriched.get("model_answers", {})
             vis_render = enriched.get("visual_render", {})
             svg_rendered = vis_render.get("svg_code", "")
             svg_twin = vis_render.get("accessible_twin", "")
             scene_card = vis_render.get("scene_plate_card", {})
             sketch_45s = vis_render.get("sketch_45s", {})
-            headings = enriched["headings"]
-        else:
-            title = active_atom.get("title", selected)
-            why = active_atom.get("why", "")
-            how = active_atom.get("how", "")
-            outcome = active_atom.get("outcome", "")
-            trap = active_atom.get("trap", "")
-            mp_link = active_atom.get("mp_link", "")
-            models = active_atom.get("models", {})
-            svg_rendered = ""
-            svg_twin = "Structural flowchart mapping statutory provisions into institutional mechanisms."
-            scene_card = {"title": f"Historical Setting: {title}", "description": "Authentic period setting showing the administrative milestone, vintage engraving, zero text.", "guide": ["Observe the administrative seating and protocol.", "Examine the parchment legal instruments."]}
-            sketch_45s = {"title": "45-Second Ballpoint Exam Sketch", "steps": ["1. Draw top box: Catalyst.", "2. Draw middle arrow: Legal Machinery.", "3. Draw bottom box: Institutional Output."]}
-            headings = {
-                "h1": f"Chapter {active_atom.get('chapter_id', '01')} : Historical Background",
+            headings = enriched.get("headings", {
+                "h1": f"Chapter {chapter} : Historical Background (1600 to 1947)",
                 "h2": "Module : Administrative & Constitutional Evolution",
                 "h3": "Section : Statutory Framework",
-                "h4": f"Sub-Atomic Atom {active_atom.get('num', '01.1')} : {title}"
+                "h4": f"{title}"
+            })
+            options = enriched.get("options", [])
+        else:
+            title = selected
+            why = "Historical trigger and catalyst for constitutional legislation."
+            how = "Institutional mechanism and statutory procedure enacted by Parliament."
+            outcome = "Constitutional continuity into the 1950 Republic of India."
+            trap = "Distinction between colonial executive discretion and democratic rule of law."
+            mp_link = "Central Provinces and Berar institutional linkages and state precedents."
+            models = {
+                "m3": "Concise 3-marker definition grounded in canonical statutory terms.",
+                "m5": "Structured 5-marker response analyzing catalyst, legal machinery, and outcome.",
+                "m11": "Comprehensive 11-marker essay evaluating constitutional evolution and 1950 continuity."
             }
+            svg_rendered = ""
+            svg_twin = "Structural flowchart mapping statutory provisions into institutional mechanisms."
+            scene_card = {"title": f"Historical Setting: {title}", "prompt": "Historical political cartoon engraving in vintage editorial style, strictly zero text.", "guide": ["Observe legal instruments and protocol."]}
+            sketch_45s = {"title": "45-Second Exam Sketch", "steps": ["1. Draw catalyst box.", "2. Draw statutory machinery block.", "3. Draw outcome box."]}
+            headings = {
+                "h1": f"Chapter {chapter} : Historical Background",
+                "h2": "Module : Administrative & Constitutional Evolution",
+                "h3": "Section : Statutory Framework",
+                "h4": f"{title}"
+            }
+            options = []
 
-        ch_file = active_atom.get("chapter", "01b-company-rule.html")
-        anchor = active_atom.get("anchor", "")
-        content_url = f"/actual-content?chapter={ch_file}" + (f"&anchor={anchor}#{anchor}" if anchor else "")
+        content_url = f"/actual-content?chapter=01a-trading-company.html"
 
         # Build Model Answers HTML
         models_html = f"""
@@ -2373,7 +2541,21 @@ async def blueprint_page(
         </div>
         """
 
-        svg_display = svg_rendered if svg_rendered else ('<div style="height: 180px; background: var(--bg); border: 1.5px dashed var(--border); border-radius: 8px; display: flex; justify-content: center; align-items: center; color: var(--text-muted); font-size: 0.85rem;">Static SVG Vector: ' + title + ' (ViewBox: 800x400)</div>')
+        # Representation Option Switcher Tabs in Live View
+        opt_switcher_html = ""
+        if options:
+            opt_switcher_html = '<div style="display: flex; gap: 0.4rem; margin-bottom: 0.75rem;">'
+            for o in options:
+                o_id = o.get("id", "A")
+                is_act = (o_id == option)
+                opt_switcher_html += f"""
+                <a href="/blueprint?chapter={chapter}&level=atom&selected={selected}&option={o_id}" class="btn" style="font-size: 0.75rem; padding: 0.35rem 0.75rem; background: {'var(--accent)' if is_act else '#ffffff'}; color: {'#ffffff' if is_act else 'var(--text)'}; border: 1px solid {'var(--accent)' if is_act else 'var(--border)'}; text-decoration: none; border-radius: 6px;">
+                  {o.get('name', 'Option ' + o_id)}
+                </a>
+                """
+            opt_switcher_html += '</div>'
+
+        svg_display = svg_rendered if svg_rendered else ('<div style="height: 180px; background: var(--bg); border: 1.5px dashed var(--border); border-radius: 8px; display: flex; justify-content: center; align-items: center; color: var(--text-muted); font-size: 0.85rem;">Static SVG Vector: ' + title + ' (ViewBox: 1000x600)</div>')
 
         content_panel_html = f"""
         <!-- 16-PHASE STATUS STEPPER & DISPATCHER -->
@@ -2459,12 +2641,13 @@ async def blueprint_page(
             </div>
           </div>
 
-          <!-- RENDERED STATIC SVG DIAGRAM -->
-          <div style="background: #ffffff; border: 1.5px solid var(--border); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-              <h3 style="font-size: 0.95rem; font-weight: 800; color: var(--text);">📐 Rendered Static Vector Diagram (SVG)</h3>
-              <span class="badge badge-emerald">Zero-JS Static SVG</span>
+          <!-- PEDAGOGICAL REPRESENTATION SWITCHER -->
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+              <h3 style="font-size: 0.95rem; font-weight: 800; color: var(--text);">📐 Pedagogical Visual Presentation (Option {option})</h3>
+              <span class="badge badge-emerald">Interactive Visual View</span>
             </div>
+            {opt_switcher_html}
             <div style="border: 1px solid var(--border); border-radius: 6px; padding: 1rem; background: #fafafa; margin-bottom: 0.75rem;">
               {svg_display}
             </div>
@@ -2481,7 +2664,7 @@ async def blueprint_page(
               <span class="badge badge-purple">Omni Flow Cinematic Card</span>
             </div>
             <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.85rem; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.75rem; font-style: italic;">
-              {scene_card.get('description', '')}
+              {scene_card.get('prompt', scene_card.get('description', ''))}
             </div>
             <div style="background: var(--purple-light); border: 1px solid var(--purple-border); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.8rem; color: #4c1d95;">
               <strong style="display: block; margin-bottom: 0.25rem;">Student Observation &amp; Synthesis Guide:</strong>
@@ -2549,7 +2732,7 @@ async def blueprint_page(
             <label style="font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 0.35rem;">
               Filter By Chapter:
             </label>
-            <select class="search-input" style="margin-bottom: 0.75rem; font-weight: 700; color: var(--text);" onchange="location.href='/blueprint?chapter=' + encodeURIComponent(this.value) + '&level={level}'">
+            <select class="search-input" style="margin-bottom: 0.75rem; font-weight: 700; color: var(--text);" onchange="location.href='/blueprint?chapter=' + encodeURIComponent(this.value) + '&level={level}&option={option}'">
               {chapter_options_html}
             </select>
 
