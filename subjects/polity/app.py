@@ -495,33 +495,41 @@ def get_nav_header():
 def get_base_css():
     return """
     :root {
-      --bg: #090d16;
-      --panel: #111827;
-      --card: #1f2937;
-      --card-hover: #283548;
-      --border: #374151;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --accent-light: rgba(59, 130, 246, 0.15);
-      --emerald: #10b981;
-      --emerald-light: rgba(16, 185, 129, 0.15);
-      --amber: #f59e0b;
-      --amber-light: rgba(245, 158, 11, 0.15);
-      --rose: #ef4444;
-      --rose-light: rgba(239, 68, 68, 0.15);
-      --purple: #8b5cf6;
-      --text: #f9fafb;
-      --text-muted: #9ca3af;
+      --bg: #f8fafc;
+      --panel: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-light: #eff6ff;
+      --accent-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #dc2626;
+      --rose-light: #fef2f2;
+      --rose-border: #fecaca;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
-      color: var(--text);
+      color: var(--text-secondary);
       font-family: var(--font-sans);
       line-height: 1.6;
-      font-size: 14.5px;
+      font-size: 15px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -529,9 +537,9 @@ def get_base_css():
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
     
-    /* HEADER */
+    /* LIGHT MATTE HEADER */
     .app-header {
-      background: rgba(17, 24, 39, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 0.75rem 2rem;
@@ -541,10 +549,11 @@ def get_base_css():
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
     .brand-logo {
       background: linear-gradient(135deg, var(--accent), var(--purple));
-      color: #fff;
+      color: #ffffff;
       font-weight: 900;
       font-size: 1.1rem;
       width: 36px;
@@ -554,25 +563,28 @@ def get_base_css():
       align-items: center;
       justify-content: center;
     }
-    .brand-title { font-weight: 800; font-size: 1.05rem; color: #fff; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--text); }
     .brand-sub { font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); }
     .nav-links { display: flex; gap: 0.5rem; }
     .nav-link {
       padding: 0.45rem 0.85rem;
       border-radius: 6px;
-      color: #cbd5e1;
+      color: var(--text-secondary);
       font-weight: 600;
       font-size: 0.85rem;
       transition: all 0.15s ease;
+      border: 1px solid transparent;
     }
     .nav-link:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
+      background: #f1f5f9;
+      color: var(--text);
       text-decoration: none;
     }
     .nav-link.active {
-      background: var(--accent);
-      color: #fff;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 700;
     }
     .btn {
       display: inline-flex;
@@ -588,12 +600,12 @@ def get_base_css():
       text-decoration: none;
     }
     .btn-studio {
-      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-      color: #fff;
-      border: 1px solid #60a5fa;
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
     }
     .btn-studio:hover {
-      background: #2563eb;
+      background: var(--accent-light);
       text-decoration: none;
     }
     
@@ -606,17 +618,18 @@ def get_base_css():
       width: 100%;
     }
     .hero-banner {
-      background: linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(139, 92, 246, 0.2));
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      background: #ffffff;
+      border: 1px solid var(--border);
       border-radius: 12px;
       padding: 2rem;
       margin-bottom: 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
-    .hero-title { font-size: 1.85rem; font-weight: 900; color: #fff; margin-bottom: 0.4rem; }
-    .hero-desc { color: #cbd5e1; font-size: 0.95rem; max-width: 750px; }
+    .hero-title { font-size: 1.85rem; font-weight: 900; color: var(--text); margin-bottom: 0.4rem; }
+    .hero-desc { color: var(--text-secondary); font-size: 0.95rem; max-width: 750px; }
     
     /* STATS GRID */
     .stats-grid {
@@ -626,24 +639,26 @@ def get_base_css():
       margin-bottom: 2rem;
     }
     .stat-card {
-      background: var(--panel);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.25rem;
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
-    .stat-num { font-size: 1.85rem; font-weight: 900; color: #fff; }
+    .stat-num { font-size: 1.85rem; font-weight: 900; color: var(--text); }
     .stat-label { font-size: 0.78rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
     
     /* CARDS & PANELS */
     .card {
-      background: var(--panel);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 1.5rem;
       margin-bottom: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
     .card-header {
       display: flex;
@@ -653,7 +668,7 @@ def get_base_css():
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.75rem;
     }
-    .card-title { font-size: 1.2rem; font-weight: 800; color: #fff; }
+    .card-title { font-size: 1.15rem; font-weight: 800; color: var(--text); }
     
     /* TABLES */
     .data-table {
@@ -667,15 +682,19 @@ def get_base_css():
       text-align: left;
     }
     .data-table th {
-      background: rgba(255, 255, 255, 0.04);
-      color: #93c5fd;
+      background: #f8fafc;
+      color: #1e293b;
       font-weight: 800;
       text-transform: uppercase;
       font-size: 0.75rem;
       letter-spacing: 0.05em;
     }
-    .data-table tr:hover {
-      background: rgba(255, 255, 255, 0.02);
+    .data-table td {
+      background: #ffffff;
+      color: var(--text-secondary);
+    }
+    .data-table tr:hover td {
+      background: #f8fafc;
     }
     
     /* BADGES */
@@ -687,10 +706,10 @@ def get_base_css():
       font-size: 0.72rem;
       font-weight: 700;
     }
-    .badge-blue { background: var(--accent-light); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.3); }
-    .badge-green { background: var(--emerald-light); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
-    .badge-amber { background: var(--amber-light); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.3); }
-    .badge-purple { background: rgba(139, 92, 246, 0.15); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.3); }
+    .badge-blue { background: var(--accent-light); color: #1e40af; border: 1px solid var(--accent-border); }
+    .badge-green { background: var(--emerald-light); color: #065f46; border: 1px solid var(--emerald-border); }
+    .badge-amber { background: var(--amber-light); color: #92400e; border: 1px solid var(--amber-border); }
+    .badge-purple { background: var(--purple-light); color: #5b21b6; border: 1px solid var(--purple-border); }
     
     /* SPLIT VIEW */
     .split-layout {
@@ -700,36 +719,64 @@ def get_base_css():
       height: calc(100vh - 140px);
     }
     .sidebar-panel {
-      background: var(--panel);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow-y: auto;
       padding: 1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
     .content-panel {
-      background: var(--panel);
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow-y: auto;
       padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
     }
     
     /* SEARCH INPUT */
     .search-input {
       width: 100%;
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
       border-radius: 6px;
       padding: 0.6rem 0.85rem;
-      color: #fff;
+      color: var(--text);
       font-size: 0.88rem;
       margin-bottom: 1rem;
+      outline: none;
+      transition: border-color 0.15s;
     }
     .search-input:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
     }
     
+    
+    #rendered-markdown h1, #rendered-markdown h2, #rendered-markdown h3, #rendered-markdown h4 {
+      color: var(--text);
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+      font-weight: 800;
+    }
+    #rendered-markdown h1 { font-size: 1.45rem; border-bottom: 2px solid var(--border); padding-bottom: 0.4rem; }
+    #rendered-markdown h2 { font-size: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
+    #rendered-markdown h3 { font-size: 1.05rem; }
+    #rendered-markdown p { margin-bottom: 0.85rem; color: var(--text-secondary); line-height: 1.65; }
+    #rendered-markdown ul, #rendered-markdown ol { padding-left: 1.5rem; margin-bottom: 1rem; color: var(--text-secondary); }
+    #rendered-markdown li { margin-bottom: 0.35rem; }
+    #rendered-markdown table { width: 100%; border-collapse: collapse; margin-bottom: 1.25rem; font-size: 0.88rem; }
+    #rendered-markdown th, #rendered-markdown td { border: 1px solid var(--border); padding: 0.6rem 0.85rem; text-align: left; }
+    #rendered-markdown th { background: #f8fafc; color: var(--text); font-weight: 800; }
+    #rendered-markdown td { background: #ffffff; color: var(--text-secondary); }
+    #rendered-markdown tr:hover td { background: #f8fafc; }
+    #rendered-markdown code { background: #f1f5f9; border: 1px solid var(--border); color: #0f172a; padding: 0.15rem 0.35rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.85em; }
+    #rendered-markdown pre { background: #f8fafc; border: 1px solid var(--border); padding: 1rem; border-radius: 6px; overflow-x: auto; margin-bottom: 1rem; }
+    #rendered-markdown pre code { background: transparent; border: none; padding: 0; }
+    #rendered-markdown blockquote { border-left: 4px solid var(--accent); padding-left: 1rem; color: var(--text-muted); margin-bottom: 1rem; font-style: italic; background: var(--accent-light); padding: 0.75rem 1rem; border-radius: 0 6px 6px 0; }
+    #rendered-markdown hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
     /* 4-PILLAR BOXES */
     .pillar-box {
       border-radius: 6px;
@@ -737,11 +784,61 @@ def get_base_css():
       margin-bottom: 0.75rem;
       font-size: 0.86rem;
     }
-    .pillar-why { background: rgba(59, 130, 246, 0.1); border-left: 4px solid var(--accent); color: #bfdbfe; }
-    .pillar-how { background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--emerald); color: #a7f3d0; }
-    .pillar-outcome { background: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--amber); color: #fde68a; }
-    .pillar-trap { background: rgba(239, 68, 68, 0.1); border-left: 4px solid var(--rose); color: #fecaca; }
+    .pillar-why { background: var(--accent-light); border-left: 4px solid var(--accent); color: #1e40af; }
+    .pillar-how { background: var(--emerald-light); border-left: 4px solid var(--emerald); color: #065f46; }
+    .pillar-outcome { background: var(--amber-light); border-left: 4px solid var(--amber); color: #92400e; }
+    .pillar-trap { background: var(--rose-light); border-left: 4px solid var(--rose); color: #991b1b; }
     
+    
+    .subtopic-item {
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.15s;
+    }
+    .subtopic-item:hover {
+      background: var(--card-hover);
+      border-color: var(--border-subtle);
+    }
+    .subtopic-item.active-subtopic {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .subtopic-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .active-subtopic .subtopic-title {
+      color: var(--accent);
+    }
+    .pdf-file-item {
+      padding: 0.6rem 0.85rem;
+      border-radius: 6px;
+      margin-bottom: 0.4rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      transition: all 0.15s;
+    }
+    .pdf-file-item:hover {
+      background: var(--card-hover);
+      color: var(--text);
+    }
+    .pdf-file-item.active {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
     @media (max-width: 900px) {
       .split-layout { grid-template-columns: 1fr; height: auto; }
       .app-header { flex-direction: column; gap: 0.75rem; }
@@ -798,13 +895,13 @@ async def dashboard_page():
           </div>
         </div>
 
-        <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; color: #fff;">
+        <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; color: var(--text);">
           Subject Workspaces &amp; Investigation Suites:
         </h3>
         
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.25rem; margin-bottom: 2rem;">
           <div class="card" style="border-left: 4px solid var(--accent);">
-            <h4 style="color: #60a5fa; font-size: 1.1rem; margin-bottom: 0.4rem;">
+            <h4 style="color: var(--accent); font-size: 1.1rem; margin-bottom: 0.4rem;">
               <a href="/blueprint" style="color: inherit;">📖 Full Blueprint &amp; Subtopic Explorer</a>
             </h4>
             <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">
@@ -814,7 +911,7 @@ async def dashboard_page():
           </div>
 
           <div class="card" style="border-left: 4px solid var(--emerald);">
-            <h4 style="color: #34d399; font-size: 1.1rem; margin-bottom: 0.4rem;">
+            <h4 style="color: var(--emerald); font-size: 1.1rem; margin-bottom: 0.4rem;">
               <a href="/topic-breakdown" style="color: inherit;">🔍 Topic Breakdown: What Was Taken / Left</a>
             </h4>
             <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">
@@ -834,7 +931,7 @@ async def dashboard_page():
           </div>
 
           <div class="card" style="border-left: 4px solid var(--amber);">
-            <h4 style="color: #fbbf24; font-size: 1.1rem; margin-bottom: 0.4rem;">
+            <h4 style="color: var(--amber); font-size: 1.1rem; margin-bottom: 0.4rem;">
               <a href="/pdf-viewer" style="color: inherit;">📄 PDF Source Vault &amp; Inspector</a>
             </h4>
             <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">
@@ -852,22 +949,22 @@ async def dashboard_page():
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem;">
             <div style="padding: 0.75rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 6px;">
               <span class="badge badge-blue">01-kilo-verified-fact-dossier-pre1857.md</span>
-              <div style="font-weight: 700; color: #fff; margin: 0.35rem 0;">Kilo 21-Subtopic Verified Ledger</div>
+              <div style="font-weight: 700; color: var(--text); margin: 0.35rem 0;">Kilo 21-Subtopic Verified Ledger</div>
               <div style="font-size: 0.78rem; color: var(--text-muted);">Statutory citations, regnal years, discrepancy audits, and MP links.</div>
             </div>
             <div style="padding: 0.75rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 6px;">
               <span class="badge badge-green">02-cross-book-gap-analysis.md</span>
-              <div style="font-weight: 700; color: #fff; margin: 0.35rem 0;">Cross-Book Gap Analysis</div>
+              <div style="font-weight: 700; color: var(--text); margin: 0.35rem 0;">Cross-Book Gap Analysis</div>
               <div style="font-size: 0.78rem; color: var(--text-muted);">Comparing Laxmikanth, Basu, Pandey, and Ghatna Chakra.</div>
             </div>
             <div style="padding: 0.75rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 6px;">
               <span class="badge badge-purple">04-cad-debates-and-constitutional-survival.md</span>
-              <div style="font-weight: 700; color: #fff; margin: 0.35rem 0;">1950 Constitutional Survival Register</div>
+              <div style="font-weight: 700; color: var(--text); margin: 0.35rem 0;">1950 Constitutional Survival Register</div>
               <div style="font-size: 0.78rem; color: var(--text-muted);">Article 372 lineage mapping 250 colonial clauses into 1950 text.</div>
             </div>
             <div style="padding: 0.75rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 6px;">
               <span class="badge badge-amber">05-comprehensive-event-inventory.md</span>
-              <div style="font-weight: 700; color: #fff; margin: 0.35rem 0;">1757-1947 Causal Event Inventory</div>
+              <div style="font-weight: 700; color: var(--text); margin: 0.35rem 0;">1757-1947 Causal Event Inventory</div>
               <div style="font-size: 0.78rem; color: var(--text-muted);">Dialectical timeline of rebellions, famines, and statutory concessions.</div>
             </div>
           </div>
@@ -887,8 +984,8 @@ async def blueprint_page(selected: str = Query("SUB-1.1")):
         active_class = "active" if is_sel else ""
         title = v.get("title", k)
         subtopic_list_html += f"""
-        <div class="subtopic-nav-item {active_class}" onclick="location.href='/blueprint?selected={k}'" style="padding: 0.5rem 0.65rem; border-radius: 6px; margin-bottom: 0.25rem; cursor: pointer; background: {'#2563eb' if is_sel else 'transparent'}; color: {'#fff' if is_sel else '#cbd5e1'};">
-          <div style="font-size: 0.7rem; font-family: var(--font-mono); color: {'#bfdbfe' if is_sel else '#94a3b8'};">{k}</div>
+        <div class="subtopic-nav-item {active_class}" onclick="location.href='/blueprint?selected={k}'" style="padding: 0.5rem 0.65rem; border-radius: 6px; margin-bottom: 0.25rem; cursor: pointer; background: {'var(--accent-light)' if is_sel else 'transparent'}; color: {'var(--accent)' if is_sel else 'var(--text-secondary)'}; border: 1px solid {'var(--accent-border)' if is_sel else 'transparent'}; font-weight: {'700' if is_sel else '500'};">
+          <div style="font-size: 0.7rem; font-family: var(--font-mono); color: {'var(--accent)' if is_sel else 'var(--text-muted)'};">{k}</div>
           <div style="font-weight: 700; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{title}</div>
         </div>
         """
@@ -910,47 +1007,47 @@ async def blueprint_page(selected: str = Query("SUB-1.1")):
     mp_block = ""
     if mp_link:
         mp_block = f"""
-        <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 6px; padding: 0.85rem 1rem; margin-bottom: 1.25rem;">
-          <strong style="color: #c4b5fd; font-size: 0.8rem; display: block; margin-bottom: 0.2rem;">📍 Madhya Pradesh Regional &amp; Judicial Connection:</strong>
-          <span style="font-size: 0.88rem; color: #e9d5ff;">{mp_link}</span>
+        <div style="background: var(--purple-light); border: 1px solid var(--purple-border); border-radius: 6px; padding: 0.85rem 1rem; margin-bottom: 1.25rem;">
+          <strong style="color: #6b21a8; font-size: 0.8rem; display: block; margin-bottom: 0.2rem;">📍 Madhya Pradesh Regional &amp; Judicial Connection:</strong>
+          <span style="font-size: 0.88rem; color: #3b0764;">{mp_link}</span>
         </div>
         """
 
     sketch_block = ""
     if sketch:
         sketch_block = f"""
-        <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 6px; padding: 0.85rem 1rem; margin-bottom: 1.25rem;">
-          <strong style="color: #fde68a; font-size: 0.8rem; display: block; margin-bottom: 0.2rem;">✍️ 45-Second Ballpoint Exam Sketch:</strong>
-          <span style="font-size: 0.86rem; color: #fef3c7;">{sketch}</span>
+        <div style="background: var(--amber-light); border: 1px solid var(--amber-border); border-radius: 6px; padding: 0.85rem 1rem; margin-bottom: 1.25rem;">
+          <strong style="color: #92400e; font-size: 0.8rem; display: block; margin-bottom: 0.2rem;">✍️ 45-Second Ballpoint Exam Sketch:</strong>
+          <span style="font-size: 0.86rem; color: #78350f;">{sketch}</span>
         </div>
         """
 
     models_block = ""
     if models.get("m3"):
         models_block += f"""
-        <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.6rem; overflow: hidden;">
-          <div style="background: rgba(255,255,255,0.03); padding: 0.4rem 0.75rem; font-size: 0.75rem; font-weight: 800; color: #93c5fd;">
+        <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.6rem; overflow: hidden;">
+          <div style="background: var(--bg); padding: 0.4rem 0.75rem; font-size: 0.75rem; font-weight: 800; color: var(--accent);">
             3-Marker Model Answer (15 to 20 words)
           </div>
-          <div style="padding: 0.75rem; font-size: 0.86rem; color: #e2e8f0;">{models.get('m3', '')}</div>
+          <div style="padding: 0.75rem; font-size: 0.86rem; color: var(--text-secondary);">{models.get('m3', '')}</div>
         </div>
         """
     if models.get("m5"):
         models_block += f"""
-        <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.6rem; overflow: hidden;">
-          <div style="background: rgba(255,255,255,0.03); padding: 0.4rem 0.75rem; font-size: 0.75rem; font-weight: 800; color: #34d399;">
+        <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.6rem; overflow: hidden;">
+          <div style="background: var(--bg); padding: 0.4rem 0.75rem; font-size: 0.75rem; font-weight: 800; color: var(--emerald);">
             5-Marker Model Answer (50 to 60 words)
           </div>
-          <div style="padding: 0.75rem; font-size: 0.86rem; color: #e2e8f0; white-space: pre-wrap;">{models.get('m5', '')}</div>
+          <div style="padding: 0.75rem; font-size: 0.86rem; color: var(--text-secondary); white-space: pre-wrap;">{models.get('m5', '')}</div>
         </div>
         """
     if models.get("m11"):
         models_block += f"""
-        <div style="background: var(--card); border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.6rem; overflow: hidden;">
-          <div style="background: rgba(255,255,255,0.03); padding: 0.4rem 0.75rem; font-size: 0.75rem; font-weight: 800; color: #fbbf24;">
+        <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.6rem; overflow: hidden;">
+          <div style="background: var(--bg); padding: 0.4rem 0.75rem; font-size: 0.75rem; font-weight: 800; color: var(--amber);">
             11-Marker Model Answer (200 words)
           </div>
-          <div style="padding: 0.75rem; font-size: 0.86rem; color: #e2e8f0; white-space: pre-wrap;">{models.get('m11', '')}</div>
+          <div style="padding: 0.75rem; font-size: 0.86rem; color: var(--text-secondary); white-space: pre-wrap;">{models.get('m11', '')}</div>
         </div>
         """
 
@@ -970,7 +1067,7 @@ async def blueprint_page(selected: str = Query("SUB-1.1")):
       <div class="container">
         <div class="split-layout">
           <div class="sidebar-panel">
-            <h4 style="font-size: 0.9rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; text-transform: uppercase;">
+            <h4 style="font-size: 0.9rem; font-weight: 800; color: var(--text); margin-bottom: 0.5rem; text-transform: uppercase;">
               Subtopic Taxonomy ({len(taxonomy_data)} Units)
             </h4>
             <input type="text" class="search-input" placeholder="Filter subtopics..." oninput="filterSubtopics(this.value)">
@@ -984,7 +1081,7 @@ async def blueprint_page(selected: str = Query("SUB-1.1")):
               <div>
                 <span class="badge badge-blue">{selected}</span>
                 <span class="badge badge-purple" style="margin-left: 0.4rem;">{topic}</span>
-                <h2 style="font-size: 1.35rem; font-weight: 900; color: #fff; margin-top: 0.4rem;">{title}</h2>
+                <h2 style="font-size: 1.35rem; font-weight: 900; color: var(--text); margin-top: 0.4rem;">{title}</h2>
               </div>
               <span class="badge badge-green">Audited 100/100</span>
             </div>
@@ -993,7 +1090,7 @@ async def blueprint_page(selected: str = Query("SUB-1.1")):
               {fact_badges}
             </div>
 
-            <h4 style="font-size: 0.95rem; font-weight: 800; color: #fff; margin-bottom: 0.6rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text); margin-bottom: 0.6rem;">
               4-Pillar Pedagogical Scaffolding:
             </h4>
             <div class="pillar-box pillar-why">
@@ -1016,7 +1113,7 @@ async def blueprint_page(selected: str = Query("SUB-1.1")):
             {mp_block}
             {sketch_block}
 
-            <h4 style="font-size: 0.95rem; font-weight: 800; color: #fff; margin: 1.25rem 0 0.6rem 0;">
+            <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--text); margin: 1.25rem 0 0.6rem 0;">
               MPPSC Model Answers:
             </h4>
             {models_block}
@@ -1044,13 +1141,13 @@ async def book_coverage_page():
     for b in book_coverage_matrix:
         rows_html += f"""
         <tr>
-          <td style="font-weight: 800; color: #fff;">
+          <td style="font-weight: 800; color: var(--text);">
             {b['title']}
             <div style="font-size: 0.75rem; color: var(--accent); font-weight: 600;">{b['role']}</div>
           </td>
           <td>{b['chapters_covered']}</td>
-          <td style="color: #a7f3d0;">{b['strengths']}</td>
-          <td style="color: #fca5a5;">{b['gaps']}</td>
+          <td style="color: #065f46; font-size: 0.86rem; line-height: 1.5;">{b['strengths']}</td>
+          <td style="color: #991b1b; font-size: 0.86rem; line-height: 1.5;">{b['gaps']}</td>
           <td><span class="badge badge-green">{b['coverage_score']}</span></td>
         </tr>
         """
@@ -1094,10 +1191,10 @@ async def book_coverage_page():
         </div>
 
         <div class="card" style="border-left: 4px solid var(--purple);">
-          <h4 style="font-size: 1.05rem; font-weight: 800; color: #c4b5fd; margin-bottom: 0.5rem;">
+          <h4 style="font-size: 1.05rem; font-weight: 800; color: #6b21a8; margin-bottom: 0.5rem;">
             Key Curriculum Synthesis Directives:
           </h4>
-          <ul style="padding-left: 1.5rem; color: #e2e8f0; font-size: 0.88rem; line-height: 1.6;">
+          <ul style="padding-left: 1.5rem; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6;">
             <li><strong>Laxmikanth + Basu Synthesis:</strong> We marry Laxmikanth's bulleted speed with Basu's legal precision, ensuring students memorize both the date and the exact statutory clause.</li>
             <li><strong>Historical Shocks Integration:</strong> By fusing Spectrum's and Bipan Chandra's narratives, every statute is framed as an emergency imperial response to popular Indian revolt (Causal Catalyst Model).</li>
             <li><strong>1950 Constitutional Survival:</strong> We answer the central exam question that single books omit: which colonial clauses survived into the 1950 Constitution and through which article?</li>
@@ -1123,7 +1220,7 @@ async def topic_breakdown_page(search: str = Query("")):
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">
             <div>
               <span class="badge badge-blue">{item['id']}</span>
-              <h3 style="font-size: 1.15rem; font-weight: 800; color: #fff; margin-top: 0.35rem;">{item['title']}</h3>
+              <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text); margin-top: 0.35rem;">{item['title']}</h3>
               <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.2rem;">
                 <strong>Primary Book Sources:</strong> {item['books_found']}
               </div>
@@ -1132,30 +1229,30 @@ async def topic_breakdown_page(search: str = Query("")):
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
-            <div style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 1rem;">
-              <h4 style="color: #6ee7b7; font-size: 0.88rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
+            <div style="background: var(--emerald-light); border: 1px solid var(--emerald-border); border-radius: 8px; padding: 1rem;">
+              <h4 style="color: #065f46; font-size: 0.88rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
                 <span>✅ What We Extracted &amp; Included (Core Facts):</span>
               </h4>
-              <ul style="padding-left: 1.25rem; font-size: 0.84rem; color: #d1fae5; line-height: 1.55;">
+              <ul style="padding-left: 1.25rem; font-size: 0.84rem; color: #044e39; line-height: 1.55;">
                 {took_items}
               </ul>
             </div>
 
-            <div style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 1rem;">
-              <h4 style="color: #fca5a5; font-size: 0.88rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
+            <div style="background: var(--rose-light); border: 1px solid var(--rose-border); border-radius: 8px; padding: 1rem;">
+              <h4 style="color: #991b1b; font-size: 0.86rem; line-height: 1.5; font-size: 0.88rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
                 <span>❌ What We Excluded / Omitted (Fluff &amp; Traps):</span>
               </h4>
-              <ul style="padding-left: 1.25rem; font-size: 0.84rem; color: #fee2e2; line-height: 1.55;">
+              <ul style="padding-left: 1.25rem; font-size: 0.84rem; color: #7f1d1d; line-height: 1.55;">
                 {left_items}
               </ul>
             </div>
           </div>
 
-          <div style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 8px; padding: 0.85rem 1rem;">
-            <h4 style="color: #93c5fd; font-size: 0.85rem; font-weight: 800; margin-bottom: 0.25rem;">
+          <div style="background: var(--accent-light); border: 1px solid var(--accent-border); border-radius: 8px; padding: 0.85rem 1rem;">
+            <h4 style="color: var(--accent); font-size: 0.85rem; font-weight: 800; margin-bottom: 0.25rem;">
               🚀 How We Cover &amp; Represent This Concept:
             </h4>
-            <div style="font-size: 0.85rem; color: #e0e7ff; line-height: 1.5;">
+            <div style="font-size: 0.85rem; color: #1e3a8a; line-height: 1.5;">
               {item['how_we_cover']}
             </div>
           </div>
@@ -1251,7 +1348,7 @@ async def pdf_viewer_page(file: str = Query("")):
       <div class="container" style="max-width: 1600px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
           <div>
-            <h2 style="font-size: 1.35rem; font-weight: 800; color: #fff;">PDF Vault &amp; Canonical Document Inspector</h2>
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text);">PDF Vault &amp; Canonical Document Inspector</h2>
             <div style="color: var(--text-muted); font-size: 0.85rem;">
               Direct access to 32 verified reference PDFs in polity/resource/ with embedded streaming and text extraction search.
             </div>
@@ -1265,18 +1362,18 @@ async def pdf_viewer_page(file: str = Query("")):
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 420px; gap: 1.5rem; height: calc(100vh - 160px);">
-          <div style="background: #111; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;">
+          <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;">
             {iframe_block}
           </div>
 
           <div style="background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; overflow-y: auto;">
-            <h4 style="font-size: 0.95rem; font-weight: 800; color: #60a5fa; margin-bottom: 0.5rem;">
+            <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem;">
               🔍 Extracted Textbook Companion &amp; Citations:
             </h4>
             <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.75rem;">
               Extracted raw text from Laxmikanth 8th Edition Chapter 1 for rapid keyword search and citation verification.
             </p>
-            <div id="extracted-text-box" style="font-family: var(--font-mono); font-size: 0.78rem; color: #cbd5e1; background: rgba(0,0,0,0.3); padding: 0.75rem; border-radius: 6px; white-space: pre-wrap; line-height: 1.45; max-height: calc(100vh - 280px); overflow-y: auto;">
+            <div id="extracted-text-box" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); background: #f8fafc; border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; white-space: pre-wrap; line-height: 1.45; max-height: calc(100vh - 280px); overflow-y: auto;">
               {extracted_snippet}
             </div>
           </div>
@@ -1315,7 +1412,7 @@ async def research_vault_page(doc: str = Query("")):
     for f in files:
         is_sel = (f == selected_doc)
         files_list_html += f"""
-        <div style="padding: 0.5rem 0.75rem; border-radius: 6px; margin-bottom: 0.35rem; cursor: pointer; background: {'#2563eb' if is_sel else 'rgba(255,255,255,0.03)'}; color: {'#fff' if is_sel else '#cbd5e1'}; font-size: 0.82rem; font-weight: 600;" onclick="location.href='/research-vault?doc=' + encodeURIComponent('{f}')">
+        <div style="padding: 0.5rem 0.75rem; border-radius: 6px; margin-bottom: 0.35rem; cursor: pointer; background: {'var(--accent-light)' if is_sel else '#ffffff'}; color: {'var(--accent)' if is_sel else 'var(--text-secondary)'}; border: 1px solid {'var(--accent-border)' if is_sel else 'var(--border)'}; font-size: 0.82rem; font-weight: {'700' if is_sel else '500'};" onclick="location.href='/research-vault?doc=' + encodeURIComponent('{f}')">
           📄 {f}
         </div>
         """
@@ -1344,7 +1441,7 @@ async def research_vault_page(doc: str = Query("")):
 
         <div class="split-layout">
           <div class="sidebar-panel">
-            <h4 style="font-size: 0.85rem; font-weight: 800; color: #fff; margin-bottom: 0.5rem; text-transform: uppercase;">
+            <h4 style="font-size: 0.85rem; font-weight: 800; color: var(--text); margin-bottom: 0.5rem; text-transform: uppercase;">
               Research Files ({len(files)})
             </h4>
             {files_list_html}
@@ -1352,10 +1449,10 @@ async def research_vault_page(doc: str = Query("")):
 
           <div class="content-panel">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem;">
-              <h3 style="color: #60a5fa; font-size: 1.15rem; font-weight: 800;">📄 {selected_doc}</h3>
+              <h3 style="color: var(--accent); font-size: 1.15rem; font-weight: 800;">📄 {selected_doc}</h3>
               <button class="btn btn-studio" onclick="copyContent()">Copy Markdown</button>
             </div>
-            <div id="rendered-markdown" style="font-size: 0.9rem; line-height: 1.65; color: #e2e8f0;"></div>
+            <div id="rendered-markdown" style="font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary);"></div>
             <textarea id="raw-markdown-content" style="display: none;">{doc_content}</textarea>
           </div>
         </div>

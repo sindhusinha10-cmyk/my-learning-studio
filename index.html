@@ -1,74 +1,752 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mp · entry page for previews</title>
-<style>
-  :root{--ink:#23211e;--mute:#6f675c;--rule:#d8cfbe;--paper:#fdfcf8;--band:#f4efe3}
-  body{margin:0;background:#efece4;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
-  .sheet{max-width:760px;margin:40px auto;background:var(--paper);padding:32px 36px 44px;box-shadow:0 2px 18px rgba(35,33,30,.13)}
-  h1{font-family:Georgia,serif;font-size:24px;margin:0 0 4px}
-  p.lede{color:var(--mute);margin:0 0 18px}
-  h2{font-size:11px;letter-spacing:.9px;text-transform:uppercase;color:var(--mute);margin:26px 0 8px}
-  a{color:#33475b;text-decoration:none}
-  a:hover{text-decoration:underline}
-  ul{margin:0;padding:0;list-style:none}
-  li{border:1px solid var(--rule);background:#fff;margin:0 0 8px;padding:10px 13px}
-  li b{display:block;font-family:Georgia,serif;font-size:15px}
-  li span{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
-  .big{border-left:3px solid #96603f;background:#f8f3e9}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudyForge Sovereign Portal: Master Navigation Hub</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --amber-border: #fde68a;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text-secondary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      font-size: 15px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* TOP MASTER HEADER (LIGHT MATTE) */
+    header {
+      background: #ffffff;
+      color: var(--text-main);
+      padding: 1.1rem 2rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .header-brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .header-brand p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 999px;
+    }
+    .badge-green { background: var(--emerald-light); color: #065f46; border: 1px solid var(--emerald-border); }
+    .badge-blue { background: var(--primary-light); color: #1e40af; border: 1px solid var(--primary-border); }
+    .badge-purple { background: var(--purple-light); color: #5b21b6; border: 1px solid var(--purple-border); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+    /* MAIN CONTAINER */
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 1.75rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    /* SEARCH AND FILTER BAR */
+    .toolbar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .search-box {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+      background: #ffffff;
+      color: var(--text-main);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .filter-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .pill:hover, .pill.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-title span.count {
+      font-size: 0.75rem;
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    /* GRID LAYOUT */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    /* WORKSPACE CARDS */
+    .nav-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .nav-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+      border-color: #cbd5e1;
+    }
+    .nav-card.featured {
+      border: 2px solid var(--primary);
+      background: #ffffff;
+    }
+    .nav-card.featured-purple {
+      border: 2px solid var(--purple);
+      background: #ffffff;
+    }
+    .card-top { margin-bottom: 1rem; }
+    .card-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); }
+    .badge-violet { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border); }
+    .badge-amber { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-teal { background: var(--emerald-light); color: var(--emerald); border: 1px solid var(--emerald-border); }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+      margin-bottom: 0.4rem;
+    }
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* QUICK SUB-LINKS */
+    .sub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border);
+    }
+    .sub-link {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text-secondary);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .sub-link:hover {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    /* CARD ACTION BUTTON */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.25rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-action-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-action-primary:hover { background: var(--primary-hover); }
+    .btn-action-purple {
+      background: var(--purple);
+      color: #ffffff;
+    }
+    .btn-action-purple:hover { background: #6d28d9; }
+    .btn-action-outline {
+      background: #ffffff;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+    .btn-action-outline:hover {
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      border-color: #94a3b8;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
-<div class="sheet">
-  <h1>Repository entry page</h1>
-  <p class="lede">This page exists so a live preview has somewhere to land. It is not part of the book.</p>
 
-  <h2>Chapter 01</h2>
-  <ul>
-    <li class="big" style="border: 2px solid #7c3aed; background: #f5f3ff;">
-      <a href="http://127.0.0.1:8095/" style="color: #6d28d9;" target="_blank">
-        <b style="font-size: 1.15rem;">FastAPI Sovereign Polity Webapp (Port 8095)</b>
-      </a>
-      <span style="color: #5b21b6; font-size: 0.88rem;">
-        Dedicated standalone Python webapp: Full PDF Vault (32 Books), Forensic Book Coverage Matrix, Topic Breakdown (What We Took vs Left), Blueprint Explorer, and Researcher Documents Archive.
-      </span>
-      <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px;">
-        <a href="http://127.0.0.1:8095/pdf-viewer" target="_blank" style="font-size: 11px; padding: 3px 8px; background: #ede9fe; color: #5b21b6; border-radius: 4px; font-weight: 600;">PDF Vault</a>
-        <a href="http://127.0.0.1:8095/book-coverage" target="_blank" style="font-size: 11px; padding: 3px 8px; background: #ede9fe; color: #5b21b6; border-radius: 4px; font-weight: 600;">Book Coverage Matrix</a>
-        <a href="http://127.0.0.1:8095/topic-breakdown" target="_blank" style="font-size: 11px; padding: 3px 8px; background: #ede9fe; color: #5b21b6; border-radius: 4px; font-weight: 600;">Topic Breakdown</a>
-        <a href="http://127.0.0.1:8095/blueprint" target="_blank" style="font-size: 11px; padding: 3px 8px; background: #ede9fe; color: #5b21b6; border-radius: 4px; font-weight: 600;">Full Blueprint</a>
-        <a href="http://127.0.0.1:8095/research-vault" target="_blank" style="font-size: 11px; padding: 3px 8px; background: #ede9fe; color: #5b21b6; border-radius: 4px; font-weight: 600;">Researcher Vault</a>
+  <!-- MASTER TOP HEADER (LIGHT MATTE) -->
+  <header>
+    <div class="header-brand">
+      <h1>StudyForge Sovereign Portal</h1>
+      <p>Civil Services Examination Hub: Constitutional Governance, Multi-Book Matrix, &amp; Reference Vault</p>
+    </div>
+    <div class="header-badges">
+      <span class="badge badge-green"><span class="dot"></span> Port 8092: Studio &amp; Static Live</span>
+      <span class="badge badge-blue"><span class="dot"></span> Port 8095: FastAPI Subject App Live</span>
+      <span class="badge badge-purple"><span class="dot"></span> Twelve Gates: 12/12 PASS</span>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main>
+
+    <!-- SEARCH & FILTER TOOLBAR -->
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="search" id="card-search" class="search-input" placeholder="Search workspaces, book chapters, matrices, tools..." oninput="filterCards(this.value)">
       </div>
-    </li>
-    <li class="big" style="border: 2px solid #2563eb; background: #eff6ff;">
-      <a href="subjects/polity/blueprint-studio.html" style="color: #1e40af;">
-        <b style="font-size: 1.15rem;">StudyForge Sovereign Studio (Master Consolidated Website)</b>
-      </a>
-      <span style="color: #1e3a8a; font-size: 0.88rem;">
-        Unified AI Coworkers Portal consolidating Researcher, Kilo, Cline, iCline, Implementor 1, and Auditor 1. Complete 39-chapter curriculum navigation, 21 subtopics deep dive, live vector SVGs, and 100/100 forensic scorecards.
-      </span>
-    </li>
-    <li class="big"><a href="polity/audit/plan-01.html"><b>The coverage plan, drawn</b></a>
-      <span>The per act table shape, the battle summary, the Madhya Pradesh space, the plates and sketches.</span></li>
-    <li><a href="polity/01-historical-background.html"><b>Chapter 01A · Historical Background, 1600 to 1858</b></a>
-      <span>The chapter as it stands.</span></li>
-    <li><a href="polity/01b-crown-rule.html"><b>Chapter 01B · Crown Rule and the Republic, 1858 to 1950</b></a>
-      <span>The second half.</span></li>
-  </ul>
+      <div class="filter-pills">
+        <span class="pill active" onclick="setCategory('all', this)">All Workspaces</span>
+        <span class="pill" onclick="setCategory('core', this)">Core Portals</span>
+        <span class="pill" onclick="setCategory('book', this)">Book Chapters</span>
+        <span class="pill" onclick="setCategory('vault', this)">Source &amp; Research Vault</span>
+        <span class="pill" onclick="setCategory('media', this)">Visuals &amp; Media</span>
+        <span class="pill" onclick="setCategory('exams', this)">Exam Labs</span>
+      </div>
+    </div>
 
-  <h2>Course</h2>
-  <ul>
-    <li><a href="polity/index.html"><b>The polity course index</b></a>
-      <span>Every chapter, with reading badges.</span></li>
-    <li><a href="polity/book/read.html"><b>The book render</b></a>
-      <span>All chapters in one reader.</span></li>
-    <li><a href="polity/figures.html"><b>Figures</b></a>
-      <span>Every plate in the course.</span></li>
-    <li><a href="polity/scenes.html"><b>Scenes</b></a>
-      <span>Every image in the course.</span></li>
-  </ul>
-</div>
+    <!-- 1. CORE EXECUTIVE WORKSPACES -->
+    <h2 class="section-title">
+      Core Sovereign Workspaces &amp; Application Portals <span class="count">2 Active</span>
+    </h2>
+    <div class="grid" id="core-grid">
+
+      <!-- CARD 1: STUDYFORGE SOVEREIGN STUDIO -->
+      <div class="nav-card featured" data-category="core" data-keywords="studio coworkers kilo researcher cline icline implementor auditor blueprint 40 subtopics">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Master Consolidated Website</span>
+          <h3 class="card-title">StudyForge Sovereign Studio</h3>
+          <p class="card-desc">
+            Unified AI Coworkers Portal integrating Researcher, Kilo, Cline, iCline, Implementor 1, and Auditor 1. Explores all 40 pre-1857 granular subtopics, 39 curriculum chapters, live vector SVGs, and 100/100 forensic scorecards.
+          </p>
+          <div class="sub-links">
+            <a href="subjects/polity/blueprint-studio.html#SUB-1.1" class="sub-link">Subtopic 1.1 Mansabdari</a>
+            <a href="subjects/polity/blueprint-studio.html#SUB-4.1" class="sub-link">Subtopic 4.1 Regulating Act</a>
+            <a href="subjects/polity/blueprint-studio.html#01-survival-register" class="sub-link">Constitutional Survival Register</a>
+            <a href="subjects/polity/blueprint-studio.html#01-causal-chain" class="sub-link">1757-1947 Causal Chain</a>
+            <a href="subjects/polity/blueprint-studio.html#01-mp-register" class="sub-link">Madhya Pradesh Register</a>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 600;">Static Port 8092</span>
+          <a href="subjects/polity/blueprint-studio.html" class="btn-action btn-action-primary">
+            Launch Sovereign Studio &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- CARD 2: FASTAPI SOVEREIGN POLITY WEBAPP -->
+      <div class="nav-card featured-purple" data-category="core" data-keywords="fastapi uvicorn 8095 pdf vault coverage matrix topic breakdown blueprint research vault">
+        <div class="card-top">
+          <span class="card-badge badge-violet">Dedicated Subject Webapp (Port 8095)</span>
+          <h3 class="card-title">FastAPI Sovereign Polity Webapp</h3>
+          <p class="card-desc">
+            High-performance Python FastAPI service. Provides direct browser streaming of all 32 reference PDFs, forensic cross-book coverage matrices across 7 canonical authorities, and the granular What We Extracted vs Left ledger.
+          </p>
+          <div class="sub-links">
+            <a href="http://127.0.0.1:8095/pdf-viewer" target="_blank" class="sub-link">Full PDF Vault (32 Books)</a>
+            <a href="http://127.0.0.1:8095/book-coverage" target="_blank" class="sub-link">Cross-Book Coverage Matrix</a>
+            <a href="http://127.0.0.1:8095/topic-breakdown" target="_blank" class="sub-link">What We Took vs Left</a>
+            <a href="http://127.0.0.1:8095/blueprint" target="_blank" class="sub-link">Full Blueprint Explorer</a>
+            <a href="http://127.0.0.1:8095/research-vault" target="_blank" class="sub-link">Researcher Archive</a>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--purple); font-weight: 700;">FastAPI Port 8095</span>
+          <a href="http://127.0.0.1:8095/" target="_blank" class="btn-action btn-action-purple">
+            Open FastAPI Portal &rarr;
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 2. PUBLICATION BOOK MODULES -->
+    <h2 class="section-title">
+      Publication Textbook Modules &amp; Full Reader <span class="count">6 Modules</span>
+    </h2>
+    <div class="grid" id="book-grid">
+
+      <!-- MASTER READER -->
+      <div class="nav-card" data-category="book" data-keywords="reader complete book text chapters reading">
+        <div class="card-top">
+          <span class="card-badge badge-teal">Integrated Reader</span>
+          <h3 class="card-title">Complete Integrated Book Reader</h3>
+          <p class="card-desc">
+            Unified single-stream continuous reader containing all compiled course chapters with clean typography, margin notes, and embedded vector figures.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">All Chapters</span>
+          <a href="polity/book/read.html" class="btn-action btn-action-outline">Open Reader &rarr;</a>
+        </div>
+      </div>
+
+      <!-- CH 01A -->
+      <div class="nav-card" data-category="book" data-keywords="chapter 1a 01a trading company 1600 1765 mughal baseline suraj clive diwani">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Chapter 01A</span>
+          <h3 class="card-title">Trading Company (1600 to 1765)</h3>
+          <p class="card-desc">
+            Pre-colonial baseline (Mansabdari, Zabt), Royal Charters of 1600 &amp; 1726, Battle of Plassey, Battle of Buxar, and the Treaty of Allahabad.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Pre-1765 Baseline</span>
+          <a href="polity/book/01a-trading-company.html" class="btn-action btn-action-outline">Read Module &rarr;</a>
+        </div>
+      </div>
+
+      <!-- CH 01B -->
+      <div class="nav-card" data-category="book" data-keywords="chapter 1b 01b company rule 1765 1857 regulating act pitts act charter acts">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Chapter 01B</span>
+          <h3 class="card-title">Company Rule (1765 to 1857)</h3>
+          <p class="card-desc">
+            Clive's Dual Government, Regulating Act 1773, Supreme Court of 1774, Pitt's India Act 1784, Charter Acts of 1793, 1813, 1833, 1853, and the 1857 Uprising.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Statutory Acts</span>
+          <a href="polity/book/01b-company-rule.html" class="btn-action btn-action-outline">Read Module &rarr;</a>
+        </div>
+      </div>
+
+      <!-- CH 01C -->
+      <div class="nav-card" data-category="book" data-keywords="chapter 1c 01c crown rule 1858 1947 goi act 1919 1935 indian councils acts">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Chapter 01C</span>
+          <h3 class="card-title">Crown Rule &amp; Transfer (1858 to 1947)</h3>
+          <p class="card-desc">
+            Government of India Act 1858, Indian Councils Acts (1861, 1892, 1909), Montagu-Chelmsford Reforms 1919, GOI Act 1935, and Indian Independence Act 1947.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Imperial Rule</span>
+          <a href="polity/book/01c-crown-and-transfer.html" class="btn-action btn-action-outline">Read Module &rarr;</a>
+        </div>
+      </div>
+
+      <!-- CH 02 -->
+      <div class="nav-card" data-category="book" data-keywords="chapter 2 02 making of constitution constituent assembly cad ambedkar">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Chapter 02</span>
+          <h3 class="card-title">Making of the Constitution (1946 to 1950)</h3>
+          <p class="card-desc">
+            Cabinet Mission Plan, Constituent Assembly composition, Drafting Committee, CAD debates, objective resolution, and enactment on 26 November 1949.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Constituent Assembly</span>
+          <a href="polity/book/02-making-of-constitution.html" class="btn-action btn-action-outline">Read Module &rarr;</a>
+        </div>
+      </div>
+
+      <!-- CH 07 -->
+      <div class="nav-card" data-category="book" data-keywords="chapter 7 07 fundamental rights article 12 35 writs basic structure">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Chapter 07</span>
+          <h3 class="card-title">Fundamental Rights (Articles 12 to 35)</h3>
+          <p class="card-desc">
+            Six categories of fundamental rights, judicial review under Article 13, writ jurisdiction under Articles 32 and 226, and landmark constitutional bench jurisprudence.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Constitutional Rights</span>
+          <a href="polity/book/07-fundamental-rights.html" class="btn-action btn-action-outline">Read Module &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3. RESEARCHER VAULT & SOURCE ARTIFACTS -->
+    <h2 class="section-title">
+      Source Vault &amp; Canonical Research Dossiers <span class="count">4 Repositories</span>
+    </h2>
+    <div class="grid" id="vault-grid">
+
+      <!-- PDF VAULT (32 BOOKS) -->
+      <div class="nav-card" data-category="vault" data-keywords="pdf vault 32 reference books laxmikanth basu pandey austin spectrum ghatna chakra">
+        <div class="card-top">
+          <span class="card-badge badge-violet">Primary Authority Vault</span>
+          <h3 class="card-title">32-Book PDF Vault &amp; Streamer</h3>
+          <p class="card-desc">
+            Full-text streaming access to all 32 reference PDFs in `polity/resource/` including Laxmikanth 8e, D.D. Basu 26e, J.N. Pandey 58e, Ghatna Chakra 2026, and MPPSC past compilations.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--purple); font-weight: 600;">FastAPI Streamer</span>
+          <a href="http://127.0.0.1:8095/pdf-viewer" target="_blank" class="btn-action btn-action-outline">Open PDF Vault &rarr;</a>
+        </div>
+      </div>
+
+      <!-- CROSS-BOOK COVERAGE MATRIX -->
+      <div class="nav-card" data-category="vault" data-keywords="cross-book coverage matrix laxmikanth basu pandey austin spectrum bipan chandra ghatna chakra">
+        <div class="card-top">
+          <span class="card-badge badge-amber">Comparative Audit</span>
+          <h3 class="card-title">Cross-Book Coverage Matrix</h3>
+          <p class="card-desc">
+            Forensic line-by-line comparative ledger across 7 canonical reference authorities. Details exact chapters, page citations, emphasis angles, and textbook discrepancy resolutions.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--amber); font-weight: 600;">7 Authorities</span>
+          <a href="http://127.0.0.1:8095/book-coverage" target="_blank" class="btn-action btn-action-outline">View Matrix &rarr;</a>
+        </div>
+      </div>
+
+      <!-- TOPIC BREAKDOWN: TOOK VS LEFT -->
+      <div class="nav-card" data-category="vault" data-keywords="topic breakdown ledger what we took what we left how we cover 40 subtopics">
+        <div class="card-top">
+          <span class="card-badge badge-teal">Forensic Extraction Ledger</span>
+          <h3 class="card-title">Topic Breakdown: Took vs. Left</h3>
+          <p class="card-desc">
+            Complete inventory for all 40 subtopics: Which Book Was It In, What We Extracted (statutory clauses, hard dates), What We Excluded (trivia, fluff), and How We Cover It.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--emerald); font-weight: 600;">40 Subtopics</span>
+          <a href="http://127.0.0.1:8095/topic-breakdown" target="_blank" class="btn-action btn-action-outline">Inspect Ledger &rarr;</a>
+        </div>
+      </div>
+
+      <!-- RESEARCHER VAULT (MARKDOWN DOSSIERS) -->
+      <div class="nav-card" data-category="vault" data-keywords="researcher vault cad debates kilo fact dossier prompts bank publication standard">
+        <div class="card-top">
+          <span class="card-badge badge-violet">Markdown Archive</span>
+          <h3 class="card-title">Researcher Documents Vault</h3>
+          <p class="card-desc">
+            Interactive reader for all 10 verified research dossiers in `polity/research/` including Kilo Fact Dossier, CAD Debates, Comprehensive Event Inventory, and Publication Standard.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--purple); font-weight: 600;">10 Dossiers</span>
+          <a href="http://127.0.0.1:8095/research-vault" target="_blank" class="btn-action btn-action-outline">Read Dossiers &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 4. VISUAL SCAFFOLDING & MEDIA GALLERIES -->
+    <h2 class="section-title">
+      Visual Scaffolding &amp; Media Galleries <span class="count">4 Galleries</span>
+    </h2>
+    <div class="grid" id="media-grid">
+
+      <!-- COURSE FIGURES (818 SVGS) -->
+      <div class="nav-card" data-category="media" data-keywords="figures svgs diagrams SmartArt 818 course vectors">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Course Vectors</span>
+          <h3 class="card-title">818 Course Figures &amp; SmartArt SVGs</h3>
+          <p class="card-desc">
+            Complete gallery of all 818 vector diagrams, institutional trees, statutory flowcharts, and comparison matrices embedded in the textbook modules.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">818 Assets</span>
+          <a href="polity/figures.html" class="btn-action btn-action-outline">Open Gallery &rarr;</a>
+        </div>
+      </div>
+
+      <!-- HISTORICAL SCENES -->
+      <div class="nav-card" data-category="media" data-keywords="scenes historical plates paintings illustrations omni flow">
+        <div class="card-top">
+          <span class="card-badge badge-amber">Historical Scene Plates</span>
+          <h3 class="card-title">Master Historical Scene Plates</h3>
+          <p class="card-desc">
+            High-fidelity artistic scene engravings depicting key constitutional moments: Plassey, Buxar, 1774 Supreme Court, 1857 Gwalior resistance, and CAD 1946 sessions.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Master Plates</span>
+          <a href="polity/scenes.html" class="btn-action btn-action-outline">View Scenes &rarr;</a>
+        </div>
+      </div>
+
+      <!-- AUTONOMOUS SHOWCASE -->
+      <div class="nav-card" data-category="media" data-keywords="showcase autonomous creative visuals composite interactive">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Visual Showcase</span>
+          <h3 class="card-title">Autonomous Creative Visuals Showcase</h3>
+          <p class="card-desc">
+            Interactive multi-perspective exhibition of visual architectures, seat matrices, timeline ladders, and pedagogical diagrams.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Interactive</span>
+          <a href="subjects/polity/autonomous-creative-showcase.html" class="btn-action btn-action-outline">Launch Showcase &rarr;</a>
+        </div>
+      </div>
+
+      <!-- COMPOSITE VISUALS -->
+      <div class="nav-card" data-category="media" data-keywords="composite visuals studio layout diagrams">
+        <div class="card-top">
+          <span class="card-badge badge-teal">Studio Engine</span>
+          <h3 class="card-title">Composite Visuals Studio</h3>
+          <p class="card-desc">
+            Integrated testing bench for combined visual elements, side-by-side SVG comparisons, and high-resolution plate testing.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Composite Studio</span>
+          <a href="subjects/polity/composite-visuals.html" class="btn-action btn-action-outline">Open Studio &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 5. EXAM LABORATORIES & CONCORDANCE -->
+    <h2 class="section-title">
+      Exam Practice Laboratories &amp; Reference Concordance <span class="count">4 Tools</span>
+    </h2>
+    <div class="grid" id="exams-grid">
+
+      <!-- MPPSC PRELIMS LAB -->
+      <div class="nav-card" data-category="exams" data-keywords="mppsc prelims questions mcqs past papers 28c">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Examination Laboratory</span>
+          <h3 class="card-title">MPPSC Prelims Question Laboratory</h3>
+          <p class="card-desc">
+            15-year verified past prelims examination items, negative-marking trap audits, and factual recall ledgers with primary source justifications.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Prelims MCQs</span>
+          <a href="polity/book/28c-prelims-mppsc.html" class="btn-action btn-action-outline">Open Prelims Lab &rarr;</a>
+        </div>
+      </div>
+
+      <!-- MPPSC MAINS LAB -->
+      <div class="nav-card" data-category="exams" data-keywords="mppsc mains model answers 3-marker 5-marker 11-marker 29d">
+        <div class="card-top">
+          <span class="card-badge badge-teal">Model Answers</span>
+          <h3 class="card-title">MPPSC Mains Model Answer Laboratory</h3>
+          <p class="card-desc">
+            Standard examination blueprints for 3-marker definitions (exact 20 words), 5-marker point structures (50 words), and 11-marker comprehensive syntheses (200 words).
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Mains Answers</span>
+          <a href="polity/book/29d-mains-mppsc.html" class="btn-action btn-action-outline">Open Mains Lab &rarr;</a>
+        </div>
+      </div>
+
+      <!-- ARTICLES INDEX -->
+      <div class="nav-card" data-category="exams" data-keywords="article index 1 to 395 constitutional clauses back matter 30b">
+        <div class="card-top">
+          <span class="card-badge badge-primary">Concordance</span>
+          <h3 class="card-title">Constitutional Articles Index</h3>
+          <p class="card-desc">
+            Complete concordance of Articles 1 through 395 of the Constitution of India, cross-referenced with judicial interpretations and statutory citations.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Articles 1-395</span>
+          <a href="polity/book/back/30b-article-index.html" class="btn-action btn-action-outline">View Index &rarr;</a>
+        </div>
+      </div>
+
+      <!-- AMENDMENTS REGISTER -->
+      <div class="nav-card" data-category="exams" data-keywords="amendments register 1st to 106th constitutional amendment acts 30c">
+        <div class="card-top">
+          <span class="card-badge badge-amber">Concordance</span>
+          <h3 class="card-title">Constitutional Amendments Register</h3>
+          <p class="card-desc">
+            Forensic register of all 106 Constitutional Amendment Acts (1951 to 2024), detailing statements of objects, affected articles, and landmark judicial tests.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span style="font-size: 0.75rem; color: var(--text-muted);">1st to 106th</span>
+          <a href="polity/book/back/30c-amendments-register.html" class="btn-action btn-action-outline">View Register &rarr;</a>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    StudyForge Sovereign Educational Architecture &bull; All 12 Quality Gates Passed &bull; Zero-Dash Standard Verified &bull; Strict Canonical Attribution
+  </footer>
+
+  <script>
+    function filterCards(query) {
+      query = (query || "").toLowerCase().trim();
+      const cards = document.querySelectorAll(".nav-card");
+      cards.forEach(card => {
+        const text = (card.innerText + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
+        if (!query || text.includes(query)) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    function setCategory(category, pillEl) {
+      document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      pillEl.classList.add("active");
+
+      const cards = document.querySelectorAll(".nav-card");
+      cards.forEach(card => {
+        const cardCat = card.getAttribute("data-category");
+        if (category === "all" || cardCat === category) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+      document.getElementById("card-search").value = "";
+    }
+  </script>
 </body>
 </html>

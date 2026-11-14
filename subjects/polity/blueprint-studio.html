@@ -40,19 +40,19 @@ body {
   font-size: 15px;
 }
 
-/* TOP APP BAR */
+/* TOP APP BAR (MODERN LIGHT MATTE) */
 header {
-  background: var(--navy);
-  color: #ffffff;
+  background: #ffffff;
+  color: var(--navy);
   padding: 0.65rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 3px solid var(--accent);
+  border-bottom: 2px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 .header-brand {
   display: flex;
@@ -106,8 +106,8 @@ header {
 }
 .btn-primary { background: var(--accent); color: #ffffff; }
 .btn-primary:hover { background: #1d4ed8; }
-.btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
-.btn-secondary:hover { background: #334155; }
+.btn-secondary { background: var(--slate-50); color: var(--slate-700); border: 1px solid var(--slate-300); }
+.btn-secondary:hover { background: var(--slate-200); color: var(--navy); }
 .btn-emerald { background: var(--emerald); color: #ffffff; }
 .btn-emerald:hover { background: #047857; }
 
