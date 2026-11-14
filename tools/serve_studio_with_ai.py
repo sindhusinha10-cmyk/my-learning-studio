@@ -69,8 +69,8 @@ class StudioAIHandler(http.server.SimpleHTTPRequestHandler):
 
 def run_server():
     os.chdir(ai_rag_service.BASE_DIR)
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer((HOST, PORT), StudioAIHandler) as httpd:
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+    with socketserver.ThreadingTCPServer((HOST, PORT), StudioAIHandler) as httpd:
         print(f"StudyForge Studio + AI RAG server running at http://{HOST}:{PORT}/")
         httpd.serve_forever()
 
