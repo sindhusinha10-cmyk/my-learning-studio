@@ -1,0 +1,3092 @@
+
+
+# THE FORGE WEBAPP  -  Complete Pipeline Architecture
+
+---
+
+## FIRST: What's Wrong With The Current Thinking
+
+Before refining, let me fix critical gaps in the pipeline:
+
+```
+PROBLEM 1: "One AI reads each book" → Too slow, too expensive
+FIX: Chunk books into vector DB ONCE, then every AI queries it
+
+PROBLEM 2: Pipeline is linear → Each phase waits for previous
+FIX: Some phases can overlap (research + blueprint can happen together)
+
+PROBLEM 3: No feedback loop → If validation finds gaps, where does it go back?
+FIX: Every phase has a "rework" path that feeds back to the right stage
+
+PROBLEM 4: "Images under SVG" is vague
+FIX: Define exactly what "image inside SVG" means technically
+
+PROBLEM 5: No user involvement until the end
+FIX: User reviews at 3 checkpoints, not just final
+```
+
+---
+
+## THE COMPLETE PIPELINE (12 Phases)
+
+```
+Phase 0: SETUP (one-time per subject)
+    │
+Phase 1: SOURCE INGESTION (books → vector DB)
+    │
+Phase 2: SYLLABUS CONSTRUCTION (topic tree from syllabus + books + web)
+    │
+Phase 3: COVERAGE ANALYSIS (what's where across all books)
+    │
+Phase 4: VISUAL PLANNING (what SVGs/images/comics needed per topic)
+    │
+    ├── USER CHECKPOINT 1: Review syllabus + coverage + visual plan
+    │
+Phase 5: BLUEPRINT CREATION (detailed spec for each subtopic)
+    │
+Phase 6: CONTENT AUTHORING (write the actual content from all sources)
+    │
+Phase 7: VISUAL PRODUCTION (build all SVGs, comic panels, diagrams)
+    │
+    ├── USER CHECKPOINT 2: Review blueprints + drafts + visuals
+    │
+Phase 8: ENHANCEMENT (improve depth, add examples, basic → advanced)
+    │
+Phase 9: ARTISTIC REFINEMENT (make it engaging, readable, beautiful)
+    │
+Phase 10: VALIDATION (fact-check, gap analysis, error detection)
+    │
+    ├── USER CHECKPOINT 3: Review final product
+    │
+Phase 11: PRODUCTION BUILD (final HTML/PDF assembly)
+    │
+Phase 12: LIVE DEPLOYMENT (user-facing, review-ready)
+```
+
+---
+
+## DETAILED PHASE BREAKDOWN
+
+### Phase 0: SETUP (One-Time Per Subject)
+
+**What happens:** User provides initial inputs. System creates the workspace.
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  WEBAPP SCREEN: New Book Setup                          │
+│                                                         │
+│  Subject Name: [Polity                    ]             │
+│  Target Exam:  [MPPSC State Service  ▼]                │
+│                                                         │
+│  Source Books (Upload PDFs):                            │
+│  ┌─────────────────────────────────────────────┐        │
+│  │ 📄 Laxmikanth  -  Indian Polity (7th Ed)     │ [×]    │
+│  │ 📄 D.D. Basu  -  Constitution of India       │ [×]    │
+│  │ 📄 Spectrum  -  Modern India                  │ [×]    │
+│  │ 📄 NCERT Class XI  -  Political Science       │ [×]    │
+│  │ 📄 Coaching Notes  -  Module 1-5              │ [×]    │
+│  │                          [+ Add More PDFs]   │        │
+│  └─────────────────────────────────────────────┘        │
+│                                                         │
+│  Syllabus Document (if available):                      │
+│  ┌─────────────────────────────────────────────┐        │
+│  │ 📄 MPPSC_Polity_Syllabus_2024.pdf          │ [×]    │
+│  └─────────────────────────────────────────────┘        │
+│                                                         │
+│  AI Configuration:                                      │
+│  ┌─────────────────────────────────────────────┐        │
+│  │ Provider: [OpenAI ▼] [Anthropic ▼] [Custom] │        │
+│  │ API Key:  [sk-***************] [Test ✅]     │        │
+│  │ Model:    [gpt-4o ▼] (auto-detected)        │        │
+│  │                                              │        │
+│  │ OR                                           │        │
+│  │                                              │        │
+│  │ ☑ Use Arena AI (generate prompts for me)     │        │
+│  │   Agent: [implementor1 ▼]                    │        │
+│  │   Branch: arena/fee670f7-mp (auto)           │        │
+│  │                                              │        │
+│  │ OR                                           │        │
+│  │                                              │        │
+│  │ ☑ Use IDE AI (Kilo/Cline/iCline)            │        │
+│  │   Will generate MCP skill files              │        │
+│  └─────────────────────────────────────────────┘        │
+│                                                         │
+│                              [Create Book Project →]    │
+└─────────────────────────────────────────────────────────┘
+```
+
+**Backend actions:**
+- Creates folder structure under `subjects/{name}/`
+- Creates `_subject.yaml` with config
+- Queues Phase 1 (source ingestion)
+
+---
+
+### Phase 1: SOURCE INGESTION (Books → Searchable Knowledge)
+
+**What happens:** Every PDF is converted into a searchable, queryable knowledge base.
+
+```
+┌─────────────────────────────────────────────────────────┐
+│  WEBAPP SCREEN: Phase 1  -  Source Ingestion              │
+│                                                         │
+│  PROGRESS: ██████████░░░░ 68%                           │
+│                                                         │
+│  ┌─────────────────────────────────────────────┐        │
+│  │ Book Processing Status                      │        │
+│  │                                              │        │
+│  │ ✅ Laxmikanth (480 pages → 1,247 chunks)    │        │
+│  │    Topics found: 156 | Facts extracted: 2,340│        │
+│  │    [View Chunks] [View Topic Tree]           │        │
+│  │                                              │        │
+│  │ 🔄 D.D. Basu (620 pages → processing...)    │        │
+│  │    Progress: 412/620 pages                   │        │
+│  │                                              │        │
+│  │ ⏳ Spectrum (350 pages → queued)             │        │
+│  │ ⏳ NCERT (200 pages → queued)                │        │
+│  │ ⏳ Coaching Notes (150 pages → queued)        │        │
+│  └─────────────────────────────────────────────┘        │
+│                                                         │
+│  ┌─────────────────────────────────────────────┐        │
+│  │ Sample Output (Laxmikanth Ch.1, Chunk 7):   │        │
+│  │                                              │        │
+│  │ Topic: Regulating Act 1773                   │        │
+│  │ Pages: 7-8                                   │        │
+│  │ Facts Extracted:                             │        │
+│  │ • Governor of Bengal → Governor-General       │        │
+│  │ • Warren Hastings = first GG                 │        │
+│  │ • Supreme Court at Calcutta (1774)           │        │
+│  │ • Sir Elijah Impey = first CJ               │        │
+│  │ • 4-member council                           │        │
+│  │ • Subordination of Bombay + Madras           │        │
+│  │                                              │        │
+│  │ Related Topics Found:                        │        │
+│  │ → Pitt's India Act 1784 (next section)       │        │
+│  │ → Bengal Famine 1770 (context)               │        │
+│  │ → Warren Hastings impeachment (later chapter)│        │
+│  └─────────────────────────────────────────────┘        │
+└─────────────────────────────────────────────────────────┘
+```
+
+**Technical Pipeline:**
+
+```python
+# Phase 1: Source Ingestion Pipeline
+
+class SourceIngestionPipeline:
+    """
+    Converts PDFs into searchable chunks with metadata.
+    
+    Input: PDF files
+    Output: Vector DB + structured fact database + topic tree per book
+    """
+    
+    def __init__(self, subject_path, ai_config):
+        self.subject_path = subject_path
+        self.ai_config = ai_config  # API key + provider OR arena prompt mode
+        
+    def run(self, pdf_paths):
+        for pdf_path in pdf_paths:
+            # Step 1: Extract text from PDF
+            raw_text = self.extract_text(pdf_path)  # PyMuPDF/pdfplumber
+            
+            # Step 2: Chunk into sections (by chapter/heading)
+            chunks = self.smart_chunk(raw_text)
+            # Each chunk: {text, book, chapter, pages, headings}
+            
+            # Step 3: For each chunk, extract structured facts
+            # This is where AI is used (API key or prompt generation)
+            for chunk in chunks:
+                facts = self.extract_facts(chunk)
+                # facts = {
+                #   "topic": "Regulating Act 1773",
+                #   "subtopics": ["provisions", "defects", "significance"],
+                #   "facts": [
+                #     {"fact": "Governor of Bengal became GG", 
+                #      "type": "institutional_change",
+                #      "date": "1773", "page": 7},
+                #     {"fact": "Supreme Court at Calcutta", 
+                #      "type": "judicial",
+                #      "date": "1774", "page": 8}
+                #   ],
+                #   "connections": [
+                #     {"to": "Pitt's India Act 1784", "type": "caused_by"},
+                #     {"to": "Bengal Famine 1770", "type": "context"}
+                #   ]
+                # }
+            
+            # Step 4: Build book-level topic tree
+            topic_tree = self.build_topic_tree(chunks)
+            # topic_tree = {
+            #   "book": "Laxmikanth",
+            #   "chapters": [
+            #     {"ch": 1, "title": "Historical Background",
+            #      "topics": ["Company Rule", "Crown Rule", "Acts"],
+            #      "pages": "3-12", "fact_count": 89}
+            #   ]
+            # }
+            
+            # Step 5: Embed chunks into vector DB
+            self.embed_chunks(chunks)  # ChromaDB / Qdrant / FAISS
+            
+            # Step 6: Save structured outputs
+            self.save_book_profile(pdf_path, topic_tree, facts)
+    
+    def extract_facts(self, chunk):
+        """Uses AI to extract structured facts from text chunk."""
+        if self.ai_config.mode == "api":
+            # Direct API call
+            return self.call_ai_api(chunk, prompt=FACT_EXTRACTION_PROMPT)
+        elif self.ai_config.mode == "arena":
+            # Generate prompt for arena AI
+            prompt = self.generate_arena_prompt(chunk, FACT_EXTRACTION_PROMPT)
+            self.save_prompt(prompt, "05-tasks/inbox/")
+            return None  # Will be filled when arena responds
+        elif self.ai_config.mode == "ide":
+            # Generate MCP task for Kilo/Cline
+            task = self.generate_mcp_task(chunk, FACT_EXTRACTION_PROMPT)
+            self.save_task(task, "05-tasks/inbox/")
+            return None
+```
+
+**Output Files:**
+
+```
+subjects/polity/00-source-maps/
+├── rag-index.yaml                    # Master index
+├── chunks/
+│   ├── laxmikanth/
+│   │   ├── ch-01-historical-background.md
+│   │   ├── ch-01-facts.json          # Structured facts
+│   │   ├── ch-01-topic-tree.yaml     # Topic hierarchy
+│   │   └── ch-01-connections.yaml    # Cross-references
+│   ├── dd-basu/
+│   └── spectrum/
+├── book-profiles/
+│   ├── laxmikanth-profile.yaml       # What this book covers best
+│   ├── dd-basu-profile.yaml
+│   └── spectrum-profile.yaml
+└── vector-db/                        # ChromaDB persistent storage
+    └── polity-sources/
+```
+
+---
+
+### Phase 2: SYLLABUS CONSTRUCTION
+
+**What happens:** Using syllabus document + book topic trees + web search + AI knowledge, build a comprehensive topic hierarchy.
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│  WEBAPP SCREEN: Phase 2  -  Syllabus Construction             │
+│                                                             │
+│  Method: ☑ From Syllabus PDF  ☑ From Books  ☑ Web Search   │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ GENERATED SYLLABUS TREE (Interactive, Expandable)   │    │
+│  │                                                     │    │
+│  │ 📚 Indian Polity                                    │    │
+│  │ ├── Part 1: Constitutional History                  │    │
+│  │ │   ├── Ch 01: British Constitutional Development   │    │
+│  │ │   │   ├── 01.1: Company Rule (1600-1765)          │    │
+│  │ │   │   │   ├── 01.1.1: EIC Charter 1600            │    │
+│  │ │   │   │   │   ├── Context: Elizabethan trade      │    │
+│  │ │   │   │   │   ├── Provisions: 218 merchants,      │    │
+│  │ │   │   │   │   │   68,373 pounds, monopoly          │    │
+│  │ │   │   │   │   ├── Significance: First corporate    │    │
+│  │ │   │   │   │   │   governance in India               │    │
+│  │ │   │   │   │   └── Connections:                     │    │
+│  │ │   │   │   │       → History: Mughal Empire context  │    │
+│  │ │   │   │   │       → Economics: Mercantilism         │    │
+│  │ │   │   │   ├── 01.1.2: Surat Factory (1608-1613)   │    │
+│  │ │   │   │   │   ├── Sub-atomic: Hawkins' mission     │    │
+│  │ │   │   │   │   ├── Sub-atomic: Battle of Swally     │    │
+│  │ │   │   │   │   ├── Sub-atomic: MP Connection -      │    │
+│  │ │   │   │   │   │   Sir Thomas Roe via Burhanpur     │    │
+│  │ │   │   │   │   └── Before/During/After structure:   │    │
+│  │ │   │   │   │       Before: Portuguese monopoly      │    │
+│  │ │   │   │   │       During: Naval victory at Swally  │    │
+│  │ │   │   │   │       After: Permanent factory rights  │    │
+│  │ │   │   │   │       Impact: Foundation of British    │    │
+│  │ │   │   │   │              presence in Western India │    │
+│  │ │   │   │   └── ... (more sub-atomic topics)        │    │
+│  │ │   │   ├── 01.2: Parliamentary Control (1765-1858) │    │
+│  │ │   │   └── 01.3: Crown Rule (1858-1947)            │    │
+│  │ │   ├── Ch 02: Constituent Assembly                  │    │
+│  │ │   └── Ch 03: Salient Features                      │    │
+│  │ ├── Part 2: Fundamental Rights & DPSP               │    │
+│  │ └── ...                                              │    │
+│  │                                                     │    │
+│  │ Total: 12 Parts, 32 Chapters, 187 Topics,           │    │
+│  │        612 Subtopics, 2,340 Sub-Atomic Topics       │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │ TOPIC CONTEXT STRUCTURE (for battles, events, etc.) │    │
+│  │                                                     │    │
+│  │ Every event-type topic auto-generates:              │    │
+│  │ ├── BEFORE: What led to this event                  │    │
+│  │ ├── DURING: What happened (facts, players, actions) │    │
+│  │ ├── AFTER: Immediate consequences                   │    │
+│  │ ├── IMPACT: Long-term significance                  │    │
+│  │ ├── CONNECTIONS: Related topics in other chapters   │    │
+│  │ └── CURRENT: Modern parallels or relevance          │    │
+│  └─────────────────────────────────────────────────────┘    │
+│                                                             │
+│  [Edit Syllabus] [Add Topic] [Merge Topics] [Approve →]    │
+└─────────────────────────────────────────────────────────────┘
+```
+
+**How the AI does this:**
+
+```
+INPUT:
+  - Syllabus PDF (official MPPSC syllabus)
+  - Book topic trees from Phase 1
+  - AI knowledge + web search
+
+PROCESS:
+  1. Parse syllabus PDF → extract official topics
+  2. For each official topic, match with book topic trees
+  3. Identify sub-topics from books that syllabus doesn't explicitly list
+  4. Use AI + web search to identify missing sub-atomic topics
+  5. For event-type topics (battles, acts, judgments):
+     Auto-create Before/During/After/Impact/Connections structure
+  6. For concept-type topics (FR, DPSP, Federalism):
+     Auto-create Definition/Features/Comparison/Cases/Exceptions structure
+  7. For process-type topics (Amendment, Bill Passage):
+     Auto-create Steps/Conditions/Exceptions/Examples structure
+  8. Create cross-subject connections:
+     "Regulating Act 1773" → History (British Parliament context)
+     "Regulating Act 1773" → Economics (East India Company trade)
+  9. Present to user for review and approval
+
+OUTPUT:
+  subjects/polity/01-parts-and-blueprints/_index.yaml
+  (Complete topic tree with 4 levels: Part → Chapter → Topic → Subtopic → Sub-Atomic)
+```
+
+---
+
+### Phase 3: COVERAGE ANALYSIS
+
+**What happens:** For every sub-atomic topic, map which book covers it, how deeply, and what's missing.
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│  WEBAPP SCREEN: Phase 3  -  Coverage Analysis                      │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐    │
+│  │ COVERAGE HEATMAP                                        │    │
+│  │                                                         │    │
+│  │ Topic              │ Lax │ Basu│ Spec│ NCERT│ Coach│ Web │    │
+│  │ ───────────────────┼─────┼─────┼─────┼──────┼──────┼─────│    │
+│  │ 01.1.1 EIC Charter │ ██░ │ ███ │ ███ │ ██░  │ █░░  │ ███ │    │
+│  │ 01.1.2 Surat       │ ██░ │ █░░ │ ████│ ██░  │ █░░  │ ██░ │    │
+│  │ 01.1.3 Farrukhsiyar│ ███ │ ██░ │ ████│ ██░  │ ░░░  │ ██░ │    │
+│  │ 01.1.4 Plassey     │ ██░ │ ██░ │ ████│ ███  │ ██░  │ ████│    │
+│  │ 01.2.1 Reg. Act    │ ████│ ████│ ███ │ ██░  │ ███  │ ████│    │
+│  │ 01.2.2 Pitt's Act  │ ████│ ███ │ ███ │ ██░  │ ███  │ ███ │    │
+│  │ ...                                                     │    │
+│  │                                                         │    │
+│  │ Legend: ████ = Deep (>10 facts)  ███ = Good (5-10)     │    │
+│  │         ██░ = Basic (2-5)  █░░ = Mentioned  ░░░ = None │    │
+│  └──────────────────────────────────────────────────────────┘    │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐    │
+│  │ FACT COVERAGE DETAIL (Click any cell)                    │    │
+│  │                                                         │    │
+│  │ Topic: 01.2.1 Regulating Act 1773                       │    │
+│  │                                                         │    │
+│  │ Fact                        │ Lax │ Basu │ Spec │ NCERT │    │
+│  │ ───────────────────────────┼─────┼──────┼──────┼───────│    │
+│  │ GG of Bengal created       │ p.7 │ p.20 │ p.48 │ p.92  │    │
+│  │ Warren Hastings = first GG │ p.7 │ p.21 │ p.49 │   -     │    │
+│  │ Supreme Court at Calcutta  │ p.8 │ p.21 │ p.49 │ p.93  │    │
+│  │ Sir Elijah Impey = CJ     │   -   │ p.22 │   -    │   -     │    │
+│  │ 4-member council names     │   -   │ p.22 │   -    │   -     │    │
+│  │ Council: Philip Francis    │   -   │ p.22 │   -    │   -     │    │
+│  │ Nand Kumar trial           │   -   │ p.23 │ p.50 │   -     │    │
+│  │ Section 7 (SC jurisdiction)│   -   │ p.22 │   -    │   -     │    │
+│  │ MP: Sagar territories      │   -   │   -    │   -    │   -     │    │
+│  │                                                         │    │
+│  │ PRIMARY SOURCE: D.D. Basu (most complete, 9/9 facts)    │    │
+│  │ SECONDARY: Spectrum (5/9 facts, best for narrative)     │    │
+│  │ GAPS: MP-specific angle not in any book                 │    │
+│  │       → [Create Research Task for Arena AI]              │    │
+│  └──────────────────────────────────────────────────────────┘    │
+│                                                                  │
+│  COVERAGE SUMMARY:                                               │
+│  ✅ Fully covered (all books): 412/612 subtopics (67%)           │
+│  ⚠️ Partially covered: 156/612 subtopics (26%)                  │
+│  ❌ Not in any book: 44/612 subtopics (7%) → Need web research   │
+│                                                                  │
+│  [Export Coverage Report] [Create Research Tasks] [Approve →]    │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### Phase 4: VISUAL PLANNING
+
+**What happens:** For every topic, plan what visual explanations are needed.
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│  WEBAPP SCREEN: Phase 4  -  Visual Planning                        │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐    │
+│  │ VISUAL PLAN: 01.2.1 Regulating Act 1773                 │    │
+│  │                                                         │    │
+│  │ VISUAL 1: Power Shift Swimlane                          │    │
+│  │ Type: SVG (informational)                               │    │
+│  │ Purpose: Show how power shifted from Company → Parliament│    │
+│  │ Elements:                                               │    │
+│  │   3 swim lanes: Mughal, Company, Parliament             │    │
+│  │   7 events connected with arrows                        │    │
+│  │   Each arrow has a fact label (not a question mark)      │    │
+│  │ [Preview Sketch]                                        │    │
+│  │                                                         │    │
+│  │ VISUAL 2: Nand Kumar Trial (Comic Panel)                │    │
+│  │ Type: SVG with embedded scene plates                     │    │
+│  │ Purpose: Tell the story of judicial power abuse          │    │
+│  │ Panels: 5                                               │    │
+│  │   Panel 1: Nand Kumar accuses Hastings of corruption    │    │
+│  │     [SVG frame + speech bubble: "I accuse the GG       │    │
+│  │      of accepting 3.5 lakh rupees from Munni Begum"]    │    │
+│  │     [Below: Context: "In 1775, Maharaja Nand Kumar      │    │
+│  │      filed formal charges against Warren Hastings in     │    │
+│  │      the newly created Supreme Court..."]               │    │
+│  │   Panel 2: Hastings retaliates with forgery charge      │    │
+│  │     [SVG frame + speech bubble: "I charge Nand Kumar    │    │
+│  │      with forging a bond 6 years ago"]                  │    │
+│  │     [Below: Context: "Hastings could not defend the     │    │
+│  │      corruption charge, so he used the Supreme Court    │    │
+│  │       -  which he controlled through CJ Impey..."]       │    │
+│  │   Panel 3: Impey sentences death for forgery            │    │
+│  │   Panel 4: Execution shocks Bengal                      │    │
+│  │   Panel 5: Parliament questions Impey                   │    │
+│  │ Scene Plate Prompts: [For each panel, image generation  │    │
+│  │   prompt for Omni Flow / Arena AI]                      │    │
+│  │                                                         │    │
+│  │ VISUAL 3: Comparison Table (Reg Act vs Pitt's Act)      │    │
+│  │ Type: SVG (structured comparison)                       │    │
+│  │ Columns: Feature | Regulating Act 1773 | Pitt's Act 1784│    │
+│  │ Rows: [12 comparison points]                            │    │
+│  │                                                         │    │
+│  │ VISUAL 4: 45-Second Exam Sketch                         │    │
+│  │ Type: SVG (simple, reproducible in exam)                │    │
+│  │ Description: "Triangle with Parliament at top,           │    │
+│  │   Company at left, Mughals at right. Arrows show        │    │
+│  │   regulation flowing downward."                         │    │
+│  └──────────────────────────────────────────────────────────┘    │
+│                                                                  │
+│  Visual Type Distribution:                                       │
+│  📊 Timeline SVGs: 23                                           │
+│  🏊 Swimlane SVGs: 12                                           │
+│  🎭 Comic Panels: 18 (87 individual panels)                    │
+│  📋 Comparison Tables: 31                                       │
+│  🏛️ Architecture Diagrams: 8                                    │
+│  ✏️ 45-Second Exam Sketches: 45                                 │
+│  🖼️ Scene Plates (AI images): 87                                │
+│  📈 Data Charts: 15                                             │
+│  🗺️ Maps: 6                                                     │
+│                                                                  │
+│  [Edit Visual Plan] [Generate Preview SVGs] [Approve →]         │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+**The Image-Inside-SVG Architecture:**
+
+```xml
+<!-- How images work inside SVGs -->
+<svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Panel 1: Scene Plate (AI-generated image) embedded in SVG frame -->
+  <g id="panel-1" transform="translate(20, 20)">
+    <!-- Frame border -->
+    <rect width="350" height="250" rx="10" fill="#FFF8DC" stroke="#333" stroke-width="2"/>
+    
+    <!-- AI-generated image embedded (base64 or external link) -->
+    <image href="assets/images/nand-kumar-accuses-hastings.png" 
+           x="10" y="10" width="330" height="180"/>
+    
+    <!-- Speech bubble INSIDE the image area (cloud/comic style) -->
+    <g id="speech-bubble-1" transform="translate(180, 30)">
+      <path d="M0,0 Q-10,-5 -20,0 Q-30,5 -25,15 Q-20,25 -10,20 
+               L-5,30 L0,20 Q10,25 15,15 Q20,5 10,0 Z" 
+            fill="white" stroke="#333" stroke-width="1"/>
+      <text x="-12" y="12" font-size="8" fill="#333" font-weight="bold">
+        "I accuse the Governor-
+        General of corruption!"
+      </text>
+    </g>
+    
+    <!-- Fact label INSIDE image area -->
+    <rect x="10" y="195" width="330" height="50" fill="rgba(0,0,0,0.7)" rx="5"/>
+    <text x="25" y="215" font-size="10" fill="white">
+      Maharaja Nand Kumar, 1775
+    </text>
+    <text x="25" y="235" font-size="9" fill="#CCC">
+      Filed corruption charges in Supreme Court, Calcutta
+    </text>
+  </g>
+  
+  <!-- OUTSIDE the image: Context paragraph (rendered as SVG text or HTML below) -->
+  <g id="panel-1-context" transform="translate(20, 290)">
+    <text font-size="11" fill="#333" font-family="Georgia">
+      <tspan x="0" dy="0" font-weight="bold">Context:</tspan>
+      <tspan x="0" dy="16">In 1775, Maharaja Nand Kumar, a wealthy Bengali noble,</tspan>
+      <tspan x="0" dy="16">filed formal corruption charges against Warren Hastings.</tspan>
+      <tspan x="0" dy="16">He alleged that Hastings accepted Rs 3.5 lakh from Munni</tspan>
+      <tspan x="0" dy="16">Begum for appointing her son as Nawab. This was the first</tspan>
+      <tspan x="0" dy="16">time an Indian used the British judicial system against a</tspan>
+      <tspan x="0" dy="16">British official  -  and the system punished HIM for it.</tspan>
+    </text>
+  </g>
+</svg>
+```
+
+---
+
+### ✅ USER CHECKPOINT 1
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│  WEBAPP SCREEN: Checkpoint 1  -  Review & Approve Foundation       │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐    │
+│  │ REVIEW SUMMARY                                          │    │
+│  │                                                         │    │
+│  │ 📚 Source Books Ingested: 5 (2,847 chunks, 4,200 facts) │    │
+│  │ 📋 Syllabus: 12 Parts, 32 Chapters, 612 Subtopics      │    │
+│  │ 📊 Coverage: 67% fully covered, 26% partial, 7% gaps   │    │
+│  │ 🎨 Visuals Planned: 245 (SVGs, comics, sketches, etc.) │    │
+│  │                                                         │    │
+│  │ ACTIONS:                                                │    │
+│  │ [View Syllabus Tree] [View Coverage Heatmap]            │    │
+│  │ [View Visual Plan] [View Research Gaps]                  │    │
+│  │                                                         │    │
+│  │ DECISION:                                               │    │
+│  │ ○ Approve All → Proceed to Phase 5 (Blueprint)          │    │
+│  │ ○ Approve with Comments → Add notes, then proceed       │    │
+│  │ ○ Revise → Send back to Phase 2/3/4 with feedback       │    │
+│  │                                                         │    │
+│  │                          [Approve and Continue →]        │    │
+│  └──────────────────────────────────────────────────────────┘    │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### Phase 5: BLUEPRINT CREATION
+
+**What happens:** For every subtopic, create a detailed SpecKit blueprint with all 6 stations specified.
+
+```
+PROCESS:
+  For each subtopic (612 total):
+    1. Query RAG: Pull all relevant chunks from all books
+    2. Use coverage map: Know which book covers which facts
+    3. Fill SpecKit template:
+       - Station 1: Human Catalyst (real incident from books)
+       - Station 2: All facts from ALL books combined
+       - Station 3: SVG specs from visual plan
+       - Station 4: Exam traps (from coaching notes + PYQs)
+       - Station 5: CA with context (web search + manual research)
+       - Station 6: Model answers (3/5/11 markers)
+    4. Tag uncertainties: [VERIFY], [ENHANCE], [RESEARCH]
+    5. DO NOT STOP. Complete all 612 blueprints.
+
+EXECUTION:
+  - API mode: AI processes in batches (50 subtopics per run)
+  - Arena mode: Generate prompt for each chapter (implementor1)
+  - IDE mode: Kilo/Cline process chapter by chapter
+
+WEBAPP shows:
+  Progress bar: 0/612 subtopics blueprinted
+  Current: "Processing Part 1, Ch 01, Subtopic 01.1.3..."
+  Preview of each blueprint as it's created
+```
+
+---
+
+### Phase 6: CONTENT AUTHORING
+
+**What happens:** Write the actual prose content for every station of every subtopic.
+
+```
+PROCESS:
+  For each subtopic blueprint:
+    1. Read the SpecKit blueprint
+    2. Query RAG for exact source text
+    3. Write Station 1: Human Catalyst (400-600 words)
+       - Real incident, not fictional
+       - For polity/history: real cases, real people
+       - For economics: real companies (Tata, Reliance, UPI)
+       - For CS: real systems (Bitcoin, Linux, Google)
+    4. Write Station 2: Fact Engine (800-1200 words)
+       - Every fact from every book
+       - Cross-referenced and synthesized
+       - MP-specific angles
+    5. Write Station 5: Contemporary (400-600 words)
+       - Current affairs with full context
+       - NOT "Electoral Bonds 2024" but 4-sentence paragraph
+    6. Write Station 6: Model Answers
+       - 3-marker: 15-20 words, full prose
+       - 5-marker: 50-60 words, full prose
+       - 11-marker: 200 words, full prose
+
+NOTE: Stations 3 (visuals) and 4 (exam traps) are done in Phase 7
+```
+
+---
+
+### Phase 7: VISUAL PRODUCTION
+
+**What happens:** Build all SVGs, comic panels, diagrams, and scene plates.
+
+```
+PROCESS:
+  For each visual in the plan:
+    1. Read the visual spec from Phase 4
+    2. For SVG (informational): Build with exact viewBox, shapes, labels
+    3. For comic panels: 
+       a. Create SVG frame with speech bubbles + fact labels
+       b. Generate scene plate prompts for AI image generation
+       c. Embed generated images into SVG frames
+       d. Add context text below each panel
+    4. For comparison tables: Build structured SVG with all data
+    5. For 45-sec sketches: Create simple, reproducible diagram
+    6. For data charts: Build from actual numbers in source books
+
+IMAGE GENERATION:
+  - Arena AI: Generate scene plate prompts → send to Omni Flow
+  - API mode: DALL-E / Flux / Stable Diffusion via API
+  - Manual: Generate prompts, user creates images externally
+
+SVG RULES (ALWAYS):
+  - Every element has educational purpose
+  - Speech bubbles contain key facts (inside image)
+  - Context text explains what's happening (outside image)
+  - No question marks, no placeholders
+  - Accessible text twin for every SVG
+```
+
+---
+
+### Phase 8-9: ENHANCEMENT + ARTISTIC REFINEMENT
+
+```
+Phase 8: ENHANCEMENT
+  For each completed subtopic:
+    1. Read the authored content
+    2. Check: Is coverage basic → intermediate → advanced?
+       If not: Add advanced layer
+       - For polity: Constitutional bench analysis, dissenting opinions
+       - For economics: Mathematical models, international comparisons
+       - For CS: Implementation code, complexity analysis
+    3. Check: Are there enough real-life examples?
+       If not: Add examples from different contexts
+    4. Check: Does the cognitive ladder work?
+       If not: Restructure for progressive understanding
+    5. Add: Cross-references to related topics in other chapters
+
+Phase 9: ARTISTIC REFINEMENT
+  For each completed subtopic:
+    1. Check: Is the opening engaging? Would a student keep reading?
+    2. Check: Is the language coaching-teacher-friendly, not bureaucratic?
+    3. Check: Are transitions smooth between stations?
+    4. Check: Do comic panels tell a compelling story?
+    5. Check: Is the visual style consistent across chapters?
+    6. Polish: Typography, spacing, color consistency in SVGs
+    7. Add: Memory aids, mnemonics, revision hooks
+```
+
+---
+
+### Phase 10: VALIDATION (BDD-Driven)
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│  WEBAPP SCREEN: Phase 10  -  Validation                            │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐    │
+│  │ BDD VALIDATION RESULTS: Chapter 01B                     │    │
+│  │                                                         │    │
+│  │ FACT CHECK                                              │    │
+│  │ ✅ 87/89 facts verified against source books            │    │
+│  │ ❌ 2 facts need correction:                             │    │
+│  │    - "Supreme Court had 4 judges" → Should be           │    │
+│  │      "1 CJ + 3 judges" (D.D. Basu p.22)               │    │
+│  │    - "Warren Hastings served until 1785" → Should be    │    │
+│  │      "1784" (Laxmikanth p.8)                           │    │
+│  │                                                         │    │
+│  │ COVERAGE CHECK                                          │    │
+│  │ ✅ All facts from Laxmikanth included                   │    │
+│  │ ✅ All facts from D.D. Basu included                    │    │
+│  │ ⚠️ Spectrum has 3 additional facts not included:        │    │
+│  │    - Dual government revenue figures (p.59)             │    │
+│  │    - Clive's personal wealth calculation (p.55)         │    │
+│  │    - Comparative: French EIC failure at Chandernagore   │    │
+│  │                                                         │    │
+│  │ SVG VALIDATION                                          │    │
+│  │ ✅ All SVGs have viewBox                                │    │
+│  │ ✅ All SVGs have accessible text twins                  │    │
+│  │ ✅ No question marks in any SVG                         │    │
+│  │ ⚠️ SVG 2 (comparison table) missing 2 comparison points│    │
+│  │                                                         │    │
+│  │ MODEL ANSWER VALIDATION                                 │    │
+│  │ ✅ 3-marker: 18 words (within 15-20 range)             │    │
+│  │ ✅ 5-marker: 54 words (within 50-60 range)             │    │
+│  │ ⚠️ 11-marker: 235 words (over 200-word limit by 35)    │    │
+│  │                                                         │    │
+│  │ EXAM SCENARIO TESTS                                     │    │
+│  │ ✅ 12/14 BDD scenarios PASS                            │    │
+│  │ ❌ 2 scenarios FAIL:                                    │    │
+│  │    - "Student recalls council member names"             │    │
+│  │      → Names mentioned in text but not highlighted      │    │
+│  │    - "Student draws 45-second sketch"                   │    │
+│  │      → Sketch instructions unclear (says "draw          │    │
+│  │        triangle" but doesn't specify labels)            │    │
+│  │                                                         │    │
+│  │ OVERALL: 87% PASS → Needs minor fixes                  │    │
+│  │                                                         │    │
+│  │ [Auto-Fix Minor Issues] [Create Fix Tasks] [Override]   │    │
+│  └──────────────────────────────────────────────────────────┘    │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐    │
+│  │ RESEARCHER CROSS-CHECK                                  │    │
+│  │                                                         │    │
+│  │ Researcher (Arena AI) verified:                         │    │
+│  │ ✅ Regulating Act 1773 provisions: CORRECT              │    │
+│  │ ✅ Pitt's India Act 1784 provisions: CORRECT            │    │
+│  │ ⚠️ Found additional fact: "The Act originally had       │    │
+│  │    40 clauses but Parliament reduced it to 38"         │    │
+│  │    Source: British Library archives                     │    │
+│  │ ✅ MP-specific content: VERIFIED (Sagar territories)    │    │
+│  │                                                         │    │
+│  │ [Accept Research Findings] [Add to Chapter]             │    │
+│  └──────────────────────────────────────────────────────────┘    │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+### Phase 11-12: PRODUCTION BUILD + DEPLOYMENT
+
+```
+Phase 11: PRODUCTION BUILD
+  - Assemble all approved content into final HTML chapters
+  - Embed all SVGs, images, comic panels
+  - Generate table of contents, index, cross-references
+  - Create PDF version (print-ready)
+  - Create revision materials (flashcards, quick notes, mind maps)
+  - Run final nodash check
+  - Run final BDD validation suite
+
+Phase 12: LIVE DEPLOYMENT
+  - Deploy to user-facing server
+  - User reviews final product
+  - User can provide feedback per chapter
+  - Feedback loops back to Phase 8 (Enhancement) for specific fixes
+```
+
+---
+
+## PART 3: WEBAPP ARCHITECTURE
+
+### Complete Screen Map
+
+```
+THE FORGE WEBAPP
+│
+├── 🏠 Dashboard
+│   ├── All subjects with progress
+│   ├── Active pipeline phases
+│   └── Agent status
+│
+├── 📚 Subject View (/subject/:name)
+│   ├── Pipeline Progress (12 phases, visual)
+│   ├── Chapter Board (kanban: Blueprint → Build → Validate → Done)
+│   ├── Phase-specific screens (see below)
+│   └── Settings (AI config, API keys, source books)
+│
+├── 🔬 Phase Screens
+│   ├── Phase 1: Source Ingestion (progress, chunks, facts)
+│   ├── Phase 2: Syllabus Tree (interactive, expandable, editable)
+│   ├── Phase 3: Coverage Heatmap (topic × book matrix)
+│   ├── Phase 4: Visual Plan (SVG types, comic panels, sketches)
+│   ├── Phase 5: Blueprint Editor (SpecKit viewer + editor)
+│   ├── Phase 6: Content Preview (rendered HTML preview)
+│   ├── Phase 7: Visual Gallery (all SVGs, comics, images)
+│   ├── Phase 8-9: Enhancement (diff view: before/after)
+│   ├── Phase 10: Validation Dashboard (BDD results, fact-check)
+│   ├── Phase 11: Production Preview (full chapter view)
+│   └── Phase 12: Published View (user-facing)
+│
+├── 🤖 Agent Console
+│   ├── Agent Registry (all agents, branches, capabilities)
+│   ├── Task Board (inbox, active, done)
+│   ├── Prompt Generator (generates copy-paste prompts)
+│   ├── Communication Log (chronological, filterable)
+│   └── Activity Log (who did what when)
+│
+├── 🔗 Cross-Domain Map
+│   ├── Visual graph of topic connections across subjects
+│   └── Click topic → see all related content
+│
+└── ⚙️ Settings
+    ├── AI Providers (API keys, models, rate limits)
+    ├── Arena Agents (branches, repos)
+    ├── IDE Agents (Kilo, Cline, iCline settings)
+    └── Export/Import (backup/restore project)
+```
+
+### Tech Stack
+
+```
+Frontend:
+  - Next.js 14 (App Router)
+  - React 18
+  - TailwindCSS
+  - shadcn/ui (component library)
+  - D3.js (for heatmaps, topic tree visualization)
+  - Monaco Editor (for editing blueprints/specs)
+  - React Flow (for cross-domain graph visualization)
+
+Backend:
+  - Next.js API Routes (simple, no separate server)
+  - File system as database (reads/writes to subjects/ folder)
+  - SQLite (for task tracking, activity log  -  lightweight)
+  - ChromaDB (for vector DB  -  local, no cloud)
+
+AI Integration:
+  - LangChain.js (unified API for OpenAI, Anthropic, Google)
+  - PDF processing: pdf-parse + unstructured.io
+  - Embedding: sentence-transformers (local) or OpenAI ada-002
+
+Infrastructure:
+  - Local development (no cloud deployment needed initially)
+  - Docker Compose (optional, for consistent environment)
+  - Git integration (for arena agent branch management)
+```
+
+### API Structure
+
+```typescript
+// src/app/api/ structure
+
+// Subject management
+GET    /api/subjects                    // List all subjects
+POST   /api/subjects                    // Create new subject
+GET    /api/subjects/:name              // Get subject details + progress
+
+// Pipeline management
+GET    /api/subjects/:name/pipeline     // Get pipeline status (all 12 phases)
+POST   /api/subjects/:name/pipeline/:phase/run    // Run a phase
+GET    /api/subjects/:name/pipeline/:phase/status  // Phase progress
+
+// Source ingestion (Phase 1)
+POST   /api/subjects/:name/sources      // Upload PDF
+GET    /api/subjects/:name/sources      // List ingested sources
+GET    /api/subjects/:name/chunks       // Browse chunks
+
+// RAG queries
+POST   /api/rag/query                   // Query vector DB
+// Body: { subject, query, sources: ["laxmikanth", "dd-basu"], top_k: 5 }
+
+// Syllabus (Phase 2)
+GET    /api/subjects/:name/syllabus     // Get topic tree
+PUT    /api/subjects/:name/syllabus     // Update topic tree
+POST   /api/subjects/:name/syllabus/generate  // AI-generate syllabus
+
+// Coverage (Phase 3)
+GET    /api/subjects/:name/coverage     // Get coverage heatmap data
+GET    /api/subjects/:name/coverage/:topic  // Get topic-level coverage
+
+// Visual plan (Phase 4)
+GET    /api/subjects/:name/visuals      // Get visual plan
+PUT    /api/subjects/:name/visuals/:id  // Update visual spec
+
+// Blueprints (Phase 5)
+GET    /api/subjects/:name/blueprints           // List all blueprints
+GET    /api/subjects/:name/blueprints/:topic    // Get specific blueprint
+PUT    /api/subjects/:name/blueprints/:topic    // Update blueprint
+
+// Content (Phase 6)
+GET    /api/subjects/:name/content/:chapter     // Get chapter content
+PUT    /api/subjects/:name/content/:chapter     // Update content
+
+// Validation (Phase 10)
+POST   /api/subjects/:name/validate/:chapter    // Run BDD validation
+GET    /api/subjects/:name/validate/:chapter    // Get validation results
+
+// Task management
+GET    /api/tasks                       // All tasks across subjects
+GET    /api/tasks/inbox/:agent          // Tasks for specific agent
+POST   /api/tasks                       // Create task
+PUT    /api/tasks/:id                   // Update task status
+
+// Prompt generation
+POST   /api/prompts/generate            // Generate agent prompt
+// Body: { agent, task_type, subject, chapter }
+// Returns: Copy-paste ready prompt
+
+// AI integration
+POST   /api/ai/process                  // Process with API key
+// Body: { provider, model, prompt, context }
+// Returns: AI response
+
+// Activity log
+GET    /api/activity                    // Get activity log
+POST   /api/activity                    // Append to activity log
+
+// Communication
+GET    /api/comms/:subject              // Get comm threads
+POST   /api/comms                       // Create comm entry
+```
+
+---
+
+## PART 4: ADDITIONAL PIPELINES
+
+### Pipeline 2: "Import Existing Book" (for books already written)
+
+```
+For economy/ and history/ which already have HTML chapters:
+  
+  Phase I-1: Import existing HTML chapters
+  Phase I-2: Extract facts into structured format
+  Phase I-3: Run coverage analysis against source books
+  Phase I-4: Identify gaps (missing facts, missing visuals)
+  Phase I-5: Enhancement (fill gaps, improve SVGs)
+  Phase I-6: Validation (BDD + fact-check)
+```
+
+### Pipeline 3: "Current Affairs Updater" (periodic)
+
+```
+Monthly/Quarterly:
+  Phase CA-1: Scan for new SC judgments, government notifications
+  Phase CA-2: Map new events to existing topics
+  Phase CA-3: Generate context paragraphs for each event
+  Phase CA-4: Insert into relevant chapters (Station 5)
+  Phase CA-5: Validate insertions don't break existing content
+```
+
+### Pipeline 4: "Cross-Domain Connector" (when adding new subject)
+
+```
+When a new subject is added:
+  Phase CD-1: Identify cross-domain topics (blockchain ↔ economics ↔ CS)
+  Phase CD-2: Create cross-reference entries
+  Phase CD-3: Update existing chapters with "See Also" links
+  Phase CD-4: Generate cross-domain comparison content
+```
+
+### Pipeline 5: "Revision Material Generator"
+
+```
+After a chapter is complete:
+  Phase R-1: Generate flashcards from Station 2 facts
+  Phase R-2: Generate quick-notes (1-page summary)
+  Phase R-3: Generate mind map (SVG, printable)
+  Phase R-4: Generate PYQ practice set with answers
+  Phase R-5: Generate 45-second sketch collection
+```
+
+### Pipeline 6: "Quality Improvement Loop"
+
+```
+Continuous (runs after every N chapters):
+  Phase Q-1: Compare our coverage vs. top coaching notes
+  Phase Q-2: Identify topics where coaching notes are better
+  Phase Q-3: Generate improvement plan
+  Phase Q-4: Execute improvements
+  Phase Q-5: Re-validate
+```
+
+---
+
+## PART 5: COMPLETE PIPELINE SUMMARY
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                    THE FORGE  -  PIPELINE MAP                          │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  PIPELINE 1: CREATE NEW BOOK (Primary)                              │
+│  ═══════════════════════════════════════                             │
+│  P0 Setup → P1 Ingest → P2 Syllabus → P3 Coverage                  │
+│                                          │                          │
+│                               ┌── USER CHECKPOINT 1 ──┐            │
+│                               │                        │            │
+│  P4 Visual Plan ────────────→ P5 Blueprint → P6 Content             │
+│                                                   │                 │
+│  P7 Visual Production ──────────────────────────→ │                 │
+│                                                   │                 │
+│                               ┌── USER CHECKPOINT 2 ──┐            │
+│                               │                        │            │
+│  P8 Enhancement → P9 Artistic → P10 Validation                     │
+│       ↑                              │                              │
+│       └──────── REWORK ──────────────┘ (if validation fails)        │
+│                                      │                              │
+│                               ┌── USER CHECKPOINT 3 ──┐            │
+│                               │                        │            │
+│  P11 Production Build → P12 Live Deployment                        │
+│                                                                     │
+│  PIPELINE 2: IMPORT EXISTING BOOK                                   │
+│  ════════════════════════════════                                    │
+│  I1 Import → I2 Extract → I3 Coverage → I4 Gaps → I5 Fix → I6 QA  │
+│                                                                     │
+│  PIPELINE 3: CURRENT AFFAIRS UPDATER (Monthly)                      │
+│  ═════════════════════════════════════════════                       │
+│  CA1 Scan → CA2 Map → CA3 Write → CA4 Insert → CA5 Validate       │
+│                                                                     │
+│  PIPELINE 4: CROSS-DOMAIN CONNECTOR (On new subject)               │
+│  ═══════════════════════════════════════════════════                 │
+│  CD1 Identify → CD2 Cross-ref → CD3 Update → CD4 Compare          │
+│                                                                     │
+│  PIPELINE 5: REVISION MATERIAL GENERATOR (Per chapter)             │
+│  ════════════════════════════════════════════════════                │
+│  R1 Flashcards → R2 QuickNotes → R3 MindMap → R4 PYQ → R5 Sketch  │
+│                                                                     │
+│  PIPELINE 6: QUALITY IMPROVEMENT LOOP (Continuous)                  │
+│  ═════════════════════════════════════════════════                   │
+│  Q1 Compare → Q2 Identify → Q3 Plan → Q4 Execute → Q5 Validate    │
+│       ↑                                                  │          │
+│       └──────────────────────────────────────────────────┘          │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## PART 6: EXECUTION APPROACH (3 Modes)
+
+### Mode 1: Fully Automated (API Keys)
+
+```
+User provides API keys → system runs pipeline automatically
+  - Best for: Phase 1 (ingestion), Phase 3 (coverage), Phase 10 (validation)
+  - AI processes chunks in batches
+  - Progress shown in real-time on webapp
+  - User reviews at checkpoints
+```
+
+### Mode 2: Arena AI (Prompt Generation)
+
+```
+System generates prompts → user copies to Arena AI → pastes response back
+  - Best for: Phase 5 (blueprints), Phase 6 (content authoring)
+  - Webapp shows: "Copy this prompt for Implementor1" [📋]
+  - User pastes response: "Paste Implementor1's output here" [📥]
+  - Or: Arena AI commits directly to branch → webapp detects new files
+```
+
+### Mode 3: IDE AI (MCP/Skill Files)
+
+```
+System generates MCP tasks → Kilo/Cline/iCline execute in VS Code
+  - Best for: Phase 7 (SVG production), Phase 9 (artistic refinement)
+  - Webapp creates task files in 05-tasks/inbox/
+  - IDE AI reads task files, executes, commits
+  - Webapp detects commits, updates progress
+```
+
+### How User Interacts
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│  WEBAPP SCREEN: Pipeline Execution                               │
+│                                                                  │
+│  Current Phase: Phase 5  -  Blueprint Creation                     │
+│  Chapter: 01B  -  Parliamentary Control                            │
+│  Progress: ██████░░░░ 60% (4/6 subtopics)                       │
+│                                                                  │
+│  EXECUTION MODE:                                                 │
+│  ○ Auto (API)  -  Using Anthropic Claude-3.5-Sonnet                │
+│  ● Arena AI  -  Generating prompts for Implementor1                │
+│  ○ IDE AI  -  Creating tasks for Kilo                              │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐    │
+│  │ CURRENT TASK: Blueprint for 01B.3 (Charter Acts)        │    │
+│  │                                                         │    │
+│  │ Generated Prompt for Implementor1:                      │    │
+│  │ ┌──────────────────────────────────────────────────┐    │    │
+│  │ │ You are Implementor1 on branch arena/fee670f7-mp │    │    │
+│  │ │ Read: subjects/polity/00-source-maps/chunks/     │    │    │
+│  │ │   laxmikanth/ch-01-historical-background.md      │    │    │
+│  │ │   (lines 120-180, covering Charter Acts)         │    │    │
+│  │ │ Read: .forge/skills/content-author.yaml          │    │    │
+│  │ │ Read: .forge/templates/speckit-chapter.md         │    │    │
+│  │ │                                                  │    │    │
+│  │ │ Create the SpecKit blueprint for subtopic 01B.3  │    │    │
+│  │ │ (Charter Acts 1793, 1813, 1833, 1853)           │    │    │
+│  │ │                                                  │    │    │
+│  │ │ Fill ALL 6 stations. Include:                    │    │    │
+│  │ │ - All facts from Laxmikanth pp.9-12              │    │    │
+│  │ │ - All facts from D.D. Basu pp.25-28              │    │    │
+│  │ │ - SVG spec: Timeline showing evolution of        │    │    │
+│  │ │   Charter Acts (use speckit timeline format)     │    │    │
+│  │ │ - Model answers for MPPSC (3/5/11 markers)      │    │    │
+│  │ │                                                  │    │    │
+│  │ │ DO NOT STOP. Use [VERIFY] tags for uncertainties │    │    │
+│  │ │ Write to: subjects/polity/01-parts-and-          │    │    │
+│  │ │   blueprints/part-01/ch-01b/subtopics/           │    │    │
+│  │ │   01b.3-charter-acts.md                          │    │    │
+│  │ │                                                  │    │    │
+│  │ │ Commit with message:                             │    │    │
+│  │ │ "feat(polity): blueprint 01B.3 charter acts"     │    │    │
+│  │ └──────────────────────────────────────────────────┘    │    │
+│  │                                          [📋 COPY]      │    │
+│  │                                                         │    │
+│  │ Paste Response (or auto-detect from git):               │    │
+│  │ ┌──────────────────────────────────────────────────┐    │    │
+│  │ │ [Paste arena AI response here]                   │    │    │
+│  │ │                                                  │    │    │
+│  │ │              OR                                  │    │    │
+│  │ │                                                  │    │    │
+│  │ │ ☑ Auto-detect from branch arena/fee670f7-mp      │    │    │
+│  │ │   Last commit: 2 min ago                         │    │    │
+│  │ │   "feat(polity): blueprint 01B.3 charter acts"   │    │    │
+│  │ │   [Pull & Process]                               │    │    │
+│  │ └──────────────────────────────────────────────────┘    │    │
+│  │                                          [📥 SUBMIT]    │    │
+│  └──────────────────────────────────────────────────────────┘    │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## THE FINAL PROMISE
+
+```
+INPUT:  PDFs + Syllabus + API Keys (or Arena/IDE agents)
+OUTPUT: Complete, self-explanatory book where:
+        - Every topic is covered basic → advanced
+        - Every fact is sourced and verified
+        - Every concept has visual explanation (SVG + comic)
+        - Every exam angle is covered (traps, model answers, sketches)
+        - Every current affair has full context
+        - Every cross-domain connection is linked
+        - A student can read it and need NOTHING ELSE
+
+The webapp runs the pipeline.
+The pipeline produces the book.
+The book teaches the student.
+No bureaucracy. No stopping. No excuses.
+```
+
+**Ready to start building this webapp? I can begin with the project scaffold and Phase 0 + Phase 1 implementation right now.**
+
+
+
+second response
+
+# THE FORGE v3.0  -  Complete Cyclic Pipeline with Multi-AI Orchestration
+
+---
+
+## CRITICAL GAPS IN THE PREVIOUS DESIGN
+
+After reviewing, here's what was missing or wrong:
+
+```
+GAP 1: Pipeline was LINEAR → Reality is CYCLIC
+  Fix: Every phase has feedback loops back to earlier phases
+
+GAP 2: No micro-pipeline per sub-atomic topic
+  Fix: Each sub-atomic topic runs its own GSD→SpecKit→Build→BDD cycle
+
+GAP 3: No parallel AI work distribution
+  Fix: Chief orchestrates multiple AIs on different chapters simultaneously
+
+GAP 4: No conflict resolution when 2 AIs edit same content
+  Fix: Explicit merge/conflict phase with Chief as arbiter
+
+GAP 5: No regression testing
+  Fix: When fixing Chapter 5, re-validate Chapter 4 (cross-references)
+
+GAP 6: No source quality check
+  Fix: Phase 1.5  -  OCR validation, readability scoring
+
+GAP 7: No version management
+  Fix: Draft → Review → Revised → Final versioning per chapter
+
+GAP 8: No cross-chapter consistency
+  Fix: After all chapters done, run consistency sweep
+
+GAP 9: No user feedback loop
+  Fix: Post-deployment feedback cycles back into enhancement
+
+GAP 10: No print/accessibility check
+  Fix: Pre-production accessibility and print-readiness validation
+```
+
+---
+
+## PART 1: THE BRANCH MODEL (Clarified)
+
+### Who Can Work Where
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    BRANCH ACCESS MAP                         │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  ARENA AGENTS (Locked to ONE branch each):                  │
+│  ┌─────────────────┬───────────────────────────┐            │
+│  │ Agent           │ Branch (CANNOT change)    │            │
+│  ├─────────────────┼───────────────────────────┤            │
+│  │ implementor1    │ arena/fee670f7-mp         │            │
+│  │ auditor1        │ arena/edcf8c4f-mp         │            │
+│  │ auditor2        │ arena/861081c9-mp         │            │
+│  │ implementor3    │ arena/74dbb66f-mp         │            │
+│  │ researcher      │ arena/457a4487-mp         │            │
+│  └─────────────────┴───────────────────────────┘            │
+│                                                             │
+│  FLEXIBLE AGENTS (Can work on ANY branch):                  │
+│  ┌─────────────────┬───────────────────────────┐            │
+│  │ Agent           │ Can Access                │            │
+│  ├─────────────────┼───────────────────────────┤            │
+│  │ antigravity     │ ALL branches (Chief)      │            │
+│  │ kilo            │ ALL branches              │            │
+│  │ cline           │ ALL branches              │            │
+│  │ icline          │ ALL branches              │            │
+│  └─────────────────┴───────────────────────────┘            │
+│                                                             │
+│  HOW COLLABORATION WORKS:                                   │
+│                                                             │
+│  Scenario 1: Kilo helps Implementor1                        │
+│    → Kilo checks out arena/fee670f7-mp                      │
+│    → Kilo works on subjects/polity/06-production/html/      │
+│    → Kilo commits to arena/fee670f7-mp                      │
+│    → Implementor1 sees Kilo's changes on same branch        │
+│                                                             │
+│  Scenario 2: Cline helps Auditor1                           │
+│    → Cline checks out arena/edcf8c4f-mp                     │
+│    → Cline runs BDD tests, writes review reports            │
+│    → Cline commits to arena/edcf8c4f-mp                     │
+│                                                             │
+│  Scenario 3: Antigravity consolidates                       │
+│    → Antigravity checks out arena/fee670f7-mp               │
+│    → Reads implementor1's content                           │
+│    → Checks out arena/457a4487-mp                           │
+│    → Reads researcher's findings                            │
+│    → Merges best of both into production branch             │
+│                                                             │
+│  Scenario 4: Parallel chapters                              │
+│    → Kilo on arena/fee670f7-mp: Chapter 01B                 │
+│    → Cline on arena/fee670f7-mp: Chapter 01C                │
+│    → iCline on arena/74dbb66f-mp: Chapter 02                │
+│    → All working simultaneously, different files            │
+│    → No conflicts because different chapters = different    │
+│      files                                                  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## PART 2: THE TWO-LEVEL PIPELINE
+
+### Macro Pipeline (Subject Level  -  16 Phases)
+
+```
+LEVEL 1: MACRO PIPELINE (runs once per subject)
+═══════════════════════════════════════════════
+
+Phase 0:  PROJECT SETUP
+Phase 1:  SOURCE INGESTION (PDFs → chunks)
+Phase 1.5: SOURCE VALIDATION (OCR quality, readability) ← NEW
+Phase 2:  SYLLABUS CONSTRUCTION (topic tree)
+Phase 2.5: SYLLABUS RECONCILIATION (resolve conflicts) ← NEW
+Phase 3:  COVERAGE ANALYSIS (what's where)
+Phase 4:  VISUAL PLANNING (SVGs, comics, images)
+          ── USER CHECKPOINT 1 ──
+Phase 5:  BLUEPRINT CREATION (SpecKit per subtopic)
+Phase 6:  CONTENT AUTHORING (prose for all stations)
+Phase 7:  VISUAL PRODUCTION (build SVGs, comics)
+Phase 7.5: CONTENT CONSOLIDATION (merge multi-AI output) ← NEW
+          ── USER CHECKPOINT 2 ──
+Phase 8:  DEPTH ENHANCEMENT (basic → advanced)
+Phase 9:  ARTISTIC REFINEMENT (engaging, readable)
+Phase 10: VALIDATION (BDD + fact-check)
+Phase 10.5: REGRESSION TESTING (cross-chapter check) ← NEW
+          ── USER CHECKPOINT 3 ──
+Phase 11: CROSS-CHAPTER CONSISTENCY SWEEP ← NEW
+Phase 12: ACCESSIBILITY + PRINT CHECK ← NEW
+Phase 13: FINAL ASSEMBLY (HTML + PDF + revision)
+Phase 14: DEPLOYMENT
+Phase 15: USER FEEDBACK LOOP (continuous) ← NEW
+```
+
+### Micro Pipeline (Sub-Atomic Topic Level  -  GSD Cycle)
+
+```
+LEVEL 2: MICRO PIPELINE (runs for EACH sub-atomic topic)
+════════════════════════════════════════════════════════
+
+This is the GSD → SpecKit → Build → BDD cycle that repeats
+for every single sub-atomic topic (2,340+ times for polity).
+
+┌─────────────────────────────────────────────────────┐
+│  GSD TASK CREATED                                   │
+│  "Complete subtopic 01B.1.1: EIC Charter 1600"      │
+│  Assigned to: implementor1                          │
+│  Deadline: 2 hours                                  │
+│  Definition of Done: 8 criteria                     │
+└──────────────────────┬──────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│  SPECKIT SPEC LOADED                                │
+│  Read: .forge/templates/speckit-subtopic.md         │
+│  Acceptance Criteria:                               │
+│    AC1: All facts from Laxmikanth p.3 included      │
+│    AC2: All facts from Spectrum p.42 included       │
+│    AC3: SVG timeline with 5 events, no ? marks      │
+│    AC4: Comic panel: "218 merchants pool money"     │
+│    AC5: Model answers: 3/5/11 markers               │
+│    AC6: CA link: 2024 SC on corporate governance    │
+│    AC7: MP angle: Burhanpur trade route              │
+│    AC8: nodash.py passes                            │
+└──────────────────────┬──────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│  BUILD (No-Stop Execution)                          │
+│  Agent writes content + creates SVGs                │
+│  Uses RAG to pull exact facts from chunks           │
+│  Tags uncertainties with [VERIFY]                   │
+│  DOES NOT STOP until all 8 ACs are attempted        │
+└──────────────────────┬──────────────────────────────┘
+                       │
+                       ▼
+┌─────────────────────────────────────────────────────┐
+│  BDD TEST                                           │
+│  Run scenarios against the output:                  │
+│    Scenario: "Student recalls EIC Charter details"  │
+│      Given student read Station 2                   │
+│      When asked "How many merchants founded EIC?"   │
+│      Then answer should be "218"                    │
+│      Result: ✅ PASS                                │
+│                                                     │
+│    Scenario: "Student explains significance"         │
+│      Given student read Station 1                   │
+│      When asked "Why was EIC Charter important?"    │
+│      Then answer should mention monopoly +          │
+│        corporate governance + Mughal context        │
+│      Result: ❌ FAIL (missing Mughal context)       │
+└──────────────────────┬──────────────────────────────┘
+                       │
+                  ┌────┴────┐
+                  │         │
+              ALL PASS   ANY FAIL
+                  │         │
+                  ▼         ▼
+            ┌─────────┐  ┌──────────────────────┐
+            │ GSD =   │  │ REWORK CYCLE          │
+            │ DONE ✅ │  │ Fix failed scenarios  │
+            └─────────┘  │ Re-run BDD            │
+                         │ Max 3 rework cycles   │
+                         │ If still failing:      │
+                         │   escalate to Chief    │
+                         └──────────────────────┘
+```
+
+---
+
+## PART 3: COMPLETE 16-PHASE MACRO PIPELINE (Detailed)
+
+### Phase 0: PROJECT SETUP
+
+```
+INPUT: User fills webapp form
+  - Subject name, target exam
+  - Upload PDFs
+  - Configure AI (API keys OR arena prompts OR IDE agents)
+
+OUTPUT:
+  - Folder structure created
+  - _subject.yaml configured
+  - Agent assignments defined
+  - GSD board initialized
+
+GSD TASK: "GSD-SETUP-001"
+  Assigned to: antigravity (Chief)
+  DoD: Folder structure exists, config valid, agents assigned
+  SpecKit: .forge/templates/project-setup.yaml
+  BDD: "Given new subject, when I list chapters, then structure exists"
+```
+
+### Phase 1: SOURCE INGESTION
+
+```
+INPUT: PDF files
+OUTPUT: Chunks + facts + embeddings in vector DB
+
+GSD TASK: "GSD-INGEST-{book}"  (one per book)
+  Assigned to: icline (best at parsing) OR API auto-process
+  DoD: 
+    - All pages extracted as text
+    - Chunks created (by chapter/section)
+    - Facts extracted per chunk (structured JSON)
+    - Topic tree per book generated
+    - Embeddings stored in vector DB
+    - Book profile created
+
+PARALLEL EXECUTION:
+  - 5 books = 5 GSD tasks running simultaneously
+  - icline: Laxmikanth + D.D. Basu
+  - cline: Spectrum + NCERT
+  - API auto: Coaching Notes
+  - Antigravity monitors all, resolves issues
+```
+
+### Phase 1.5: SOURCE VALIDATION ← NEW
+
+```
+INPUT: Chunks from Phase 1
+OUTPUT: Quality report per book
+
+GSD TASK: "GSD-VALIDATE-SOURCE-{book}"
+  Assigned to: auditor1 (polity) or auditor2 (economics)
+  DoD:
+    - OCR errors identified and flagged
+    - Unreadable pages listed
+    - Missing pages detected
+    - Table/figure extraction quality scored
+    - Chunk boundaries verified (no mid-sentence splits)
+    
+BDD:
+  Scenario: "OCR quality check"
+    Given Laxmikanth Ch.1 chunks
+    When I search for "Regulating Act"
+    Then I should find it in chunk 7
+    And the text should not contain garbled characters
+    
+  Scenario: "Table extraction"
+    Given D.D. Basu Ch.5 chunks
+    When I look for the FR comparison table
+    Then all 6 columns should be preserved
+    And no cell should be empty due to OCR error
+
+IF QUALITY < 80%:
+  → Flag for manual re-scan
+  → Try alternative OCR (Tesseract → pdfplumber → unstructured)
+  → Re-run Phase 1 for affected pages
+```
+
+### Phase 2: SYLLABUS CONSTRUCTION
+
+```
+INPUT: Syllabus PDF + book topic trees + AI knowledge + web search
+OUTPUT: Complete 4-level topic tree
+
+GSD TASK: "GSD-SYLLABUS-001"
+  Assigned to: implementor1 (has deep subject knowledge)
+  Supported by: researcher (web search for missing topics)
+  DoD:
+    - All official syllabus topics mapped
+    - Sub-topics from books added
+    - Sub-atomic topics from AI knowledge added
+    - Before/During/After structure for events
+    - Definition/Features/Cases for concepts
+    - Cross-subject connections identified
+    - Total count: Parts, Chapters, Topics, Subtopics, Sub-Atomic
+
+SPECKIT:
+  AC1: Every MPPSC syllabus line item has at least one subtopic
+  AC2: Every subtopic has at least 2 sub-atomic topics
+  AC3: Event topics have Before/During/After/Impact structure
+  AC4: Concept topics have Definition/Features/Comparison structure
+  AC5: Cross-subject links created where applicable
+  AC6: MP-specific subtopics included for every chapter
+```
+
+### Phase 2.5: SYLLABUS RECONCILIATION ← NEW
+
+```
+INPUT: Draft syllabus from Phase 2
+OUTPUT: Approved, conflict-free syllabus
+
+GSD TASK: "GSD-RECONCILE-001"
+  Assigned to: antigravity (Chief) + auditor1
+  DoD:
+    - Conflicts between syllabus and books resolved
+      (e.g., syllabus says "FR: Art 12-35" but book splits 
+       into "FR: Art 12-18" and "FR: Art 19-22")
+    - Duplicate topics merged
+    - Orphan topics (in books but not syllabus) decided:
+      keep or discard
+    - Depth level agreed per topic (Prelims-only vs Mains-deep)
+    - User approval obtained
+
+CYCLE: If user rejects → back to Phase 2 with feedback
+```
+
+### Phase 3: COVERAGE ANALYSIS
+
+```
+INPUT: Approved syllabus + book chunks + fact database
+OUTPUT: Coverage heatmap + gap report + research task list
+
+GSD TASK: "GSD-COVERAGE-001"
+  Assigned to: icline (cross-referencing strength)
+  DoD:
+    - Every sub-atomic topic mapped to source books
+    - Fact-level coverage matrix (which book has which fact)
+    - Primary/secondary/supplementary source per topic
+    - Gap list: topics not covered by any book
+    - Research task list for gaps (auto-created in 05-tasks/inbox/)
+
+PARALLEL:
+  - icline: Coverage for Part 1-4
+  - cline: Coverage for Part 5-8
+  - implementor1: Coverage for Part 9-12
+  - Antigravity: Consolidates all into master matrix
+```
+
+### Phase 4: VISUAL PLANNING
+
+```
+INPUT: Coverage map + topic types + syllabus depth
+OUTPUT: Visual plan per subtopic
+
+GSD TASK: "GSD-VISUAL-{chapter}"  (one per chapter)
+  Assigned to: kilo (visual thinking) + antigravity (pedagogy)
+  DoD:
+    - SVG type selected per subtopic (timeline/swimlane/comic/etc.)
+    - Comic panel count and story per complex topic
+    - Scene plate prompts drafted for AI image generation
+    - 45-second sketch designed per exam-relevant topic
+    - Image-inside-SVG layout specified
+    - Accessibility text twin planned
+
+SPECKIT:
+  AC1: Every subtopic has at least 1 visual
+  AC2: Complex topics (battles, judgments) have comic panels
+  AC3: Comparison topics have matrix SVGs
+  AC4: Process topics have flowchart SVGs
+  AC5: All SVGs have educational purpose (not decoration)
+  AC6: Scene plate prompts follow Omni Flow format
+```
+
+### ✅ USER CHECKPOINT 1
+
+```
+User reviews:
+  - Syllabus tree (editable)
+  - Coverage heatmap (identifies weak areas)
+  - Visual plan (preview sketches)
+  - Research gap list (what needs external research)
+
+User decides:
+  - Approve → Proceed to Phase 5
+  - Modify → Edit syllabus/coverage/visuals → re-approve
+  - Reject → Back to Phase 2 with feedback
+```
+
+### Phase 5: BLUEPRINT CREATION (Micro Pipeline Activates)
+
+```
+THIS IS WHERE THE MICRO PIPELINE STARTS RUNNING IN PARALLEL.
+
+For EACH sub-atomic topic (2,340 total for polity):
+  1. GSD task created
+  2. SpecKit spec loaded with ACs
+  3. Agent fills blueprint
+  4. BDD validates blueprint completeness
+  5. If pass → next subtopic. If fail → rework.
+
+PARALLEL DISTRIBUTION (High Load):
+  ┌─────────────────────────────────────────────────┐
+  │  Antigravity (Chief)  -  ORCHESTRATOR             │
+  │  Assigns chapters to agents based on load        │
+  │                                                  │
+  │  Batch 1 (Chapters 01A-01C):                    │
+  │    implementor1 → 01A (arena/fee670f7-mp)       │
+  │    kilo → 01B (checked out arena/fee670f7-mp)   │
+  │    cline → 01C (checked out arena/fee670f7-mp)  │
+  │                                                  │
+  │  Batch 2 (Chapters 02-03C):                     │
+  │    implementor3 → 02 (arena/74dbb66f-mp)        │
+  │    icline → 03A (checked out arena/74dbb66f-mp) │
+  │    kilo → 03B (checked out arena/74dbb66f-mp)   │
+  │    cline → 03C (checked out arena/74dbb66f-mp)  │
+  │                                                  │
+  │  Researcher (arena/457a4487-mp):                │
+  │    Processes [RESEARCH] tags from ALL batches    │
+  │    Runs deep research on gaps                    │
+  │    Pushes findings to 03-research/               │
+  │                                                  │
+  │  Auditor1 (arena/edcf8c4f-mp):                  │
+  │    Reviews blueprints as they complete            │
+  │    Runs BDD on each blueprint                    │
+  │    Creates fix tasks for failures                │
+  └─────────────────────────────────────────────────┘
+
+GSD TASK: "GSD-BP-{subtopic-id}"
+  Assigned to: [varies by batch]
+  DoD:
+    - SpecKit template fully filled
+    - All 6 stations specified with content plan
+    - Source citations for every fact
+    - SVG specs with viewBox, elements, labels
+    - Comic panel scripts written
+    - Model answer outlines drafted
+    - [VERIFY] tags for uncertainties
+    - [RESEARCH] tags for gaps (task auto-created)
+    - No [BLOCKED] or [TODO] tags
+
+SPECKIT ACs (per subtopic):
+    AC1: Station 1 has real incident (not fictional)
+    AC2: Station 2 has all facts from primary + secondary sources
+    AC3: Station 3 SVG spec has zero question marks
+    AC4: Station 4 has 3+ exam traps with corrections
+    AC5: Station 5 CA has full context paragraph
+    AC6: Station 6 model answers within word count ±10%
+    AC7: Cross-references to related subtopics included
+    AC8: MP-specific angle included
+
+BDD (per subtopic blueprint):
+    Scenario: "Blueprint completeness"
+      Given the SpecKit template
+      When I check all 6 stations
+      Then none should be empty
+      And all ACs should be addressed
+      
+    Scenario: "Source coverage"
+      Given the coverage map from Phase 3
+      When I compare blueprint facts to coverage map
+      Then all facts from primary source should be present
+      And all facts from secondary source should be present
+```
+
+### Phase 6: CONTENT AUTHORING
+
+```
+Same parallel distribution as Phase 5.
+Each agent authors the actual prose for their assigned subtopics.
+
+GSD TASK: "GSD-CONTENT-{subtopic-id}"
+  DoD:
+    - Station 1: 400-600 words, real incident, engaging opening
+    - Station 2: 800-1200 words, all facts, direct statements
+    - Station 5: 400-600 words, CA with context
+    - Station 6: Full prose model answers (3/5/11 markers)
+    - No meta-commentary ("Laxmikanth says...")
+    - No hedging ("it appears that...")
+    - No em-dashes or en-dashes
+    - [VERIFY] tags resolved where researcher provided data
+
+MICRO CYCLE:
+    Author → BDD test → Fail? → Rework → BDD test → Pass? → Done
+    Max 3 rework cycles per subtopic
+    After 3 failures → escalate to Chief for guidance
+```
+
+### Phase 7: VISUAL PRODUCTION
+
+```
+PARALLEL DISTRIBUTION:
+  - kilo: Complex SVGs (swimlanes, courtroom, architecture)
+  - cline: Comic panels (storytelling sequences)
+  - icline: Comparison tables, data charts
+  - antigravity: Scene plate prompts → Omni Flow / Arena image gen
+  - implementor1: 45-second exam sketches (simple SVGs)
+
+GSD TASK: "GSD-VISUAL-{subtopic-id}-{visual-num}"
+  DoD:
+    - SVG renders correctly in browser
+    - viewBox attribute present
+    - All labels have real content (no ?)
+    - Comic panels have speech bubbles + outside context
+    - Scene plates embedded or linked
+    - Accessible text twin present
+    - Educational purpose clear
+    - Consistent style with chapter theme
+
+BDD:
+    Scenario: "SVG educational value"
+      Given the SVG for Regulating Act power shift
+      When a student looks at it for 30 seconds
+      Then they should be able to identify:
+        - Who had power before 1773
+        - Who gained power after 1773
+        - Why Parliament intervened
+      And the SVG should make this clearer than text alone
+```
+
+### Phase 7.5: CONTENT CONSOLIDATION ← NEW
+
+```
+WHY NEEDED: When multiple AIs work on the same chapter,
+their outputs need to be merged into a single coherent chapter.
+
+GSD TASK: "GSD-CONSOLIDATE-{chapter}"
+  Assigned to: antigravity (Chief)  -  ONLY Chief can consolidate
+  DoD:
+    - All subtopic content merged into chapter HTML
+    - Transitions between subtopics are smooth
+    - No duplicate facts across subtopics
+    - Consistent tone and style throughout
+    - Cross-references between subtopics work
+    - SVGs embedded in correct positions
+    - Table of contents generated
+    - No merge conflicts remaining
+
+CONFLICT RESOLUTION:
+  When 2 AIs wrote overlapping content:
+    1. Chief reads both versions
+    2. Picks the better version per section
+    3. Merges unique facts from the weaker version
+    4. Documents decision in merge-log.md
+    5. Creates comm log: "Chose Kilo's version for Station 2 
+       because it had more precise section numbers. Incorporated 
+       Cline's household analogy from Station 1."
+
+SPECKIT ACs:
+    AC1: Single coherent chapter HTML exists
+    AC2: No duplicate paragraphs
+    AC3: All subtopics present in correct order
+    AC4: Transitions read naturally
+    AC5: All SVGs render in context
+    AC6: Merge log documents all decisions
+```
+
+### ✅ USER CHECKPOINT 2
+
+```
+User reviews:
+  - Draft chapters (rendered HTML)
+  - SVG gallery per chapter
+  - Comic panel sequences
+  - Model answers
+  - Coverage report (what's in vs what's missing)
+
+User decides:
+  - Approve → Proceed to Phase 8
+  - Specific feedback → "Chapter 3 needs more case law" → 
+    Creates GSD fix tasks → back to Phase 6 for those subtopics
+  - Major issues → Back to Phase 5 with revised specs
+```
+
+### Phase 8: DEPTH ENHANCEMENT
+
+```
+GSD TASK: "GSD-ENHANCE-{chapter}"
+  Assigned to: implementor1 + researcher (collaborative)
+  DoD:
+    - Every subtopic has basic → intermediate → advanced layers
+    - Advanced layer includes:
+      * Polity: SC Constitution Bench analysis, dissenting opinions
+      * Economics: Mathematical models, international comparisons
+      * History: Historiographical debates, primary source quotes
+      * CS: Implementation code, complexity analysis
+    - Real-life examples added (minimum 2 per subtopic)
+    - Cross-chapter connections embedded
+    - "Deep Dive" boxes for advanced students
+
+CYCLE: Enhancement → BDD re-test → More enhancement if needed
+```
+
+### Phase 9: ARTISTIC REFINEMENT
+
+```
+GSD TASK: "GSD-ARTISTIC-{chapter}"
+  Assigned to: kilo (visual) + cline (prose)
+  DoD:
+    - Opening hooks are genuinely engaging
+    - Language is coaching-teacher-friendly
+    - Transitions are smooth
+    - Comic panels tell compelling stories
+    - Visual style consistent across chapters
+    - Typography, spacing, colors polished
+    - Memory aids and mnemonics added
+    - Revision hooks at end of each subtopic
+
+SPECKIT ACs:
+    AC1: Flesch reading ease score > 60 (conversational)
+    AC2: No sentence longer than 25 words (in Station 1, 4, 5)
+    AC3: Every subtopic has at least 1 mnemonic or memory hook
+    AC4: Comic panels pass the "Amar Chitra Katha test" 
+         (would a 15-year-old find this engaging?)
+```
+
+### Phase 10: VALIDATION (Triple Check)
+
+```
+THREE PARALLEL VALIDATION STREAMS:
+
+Stream A: Fact-Check (Auditor1 + Researcher)
+  GSD: "GSD-FACTCHECK-{chapter}"
+  - Every fact cross-checked against source books
+  - Dates, names, section numbers verified
+  - [VERIFY] tags resolved
+  - Output: fact-check report with corrections
+
+Stream B: BDD Testing (Auditor2 + Cline)
+  GSD: "GSD-BDD-{chapter}"
+  - All BDD scenarios run against production HTML
+  - Student comprehension scenarios tested
+  - Exam scenario scenarios tested
+  - Output: BDD report with PASS/FAIL per scenario
+
+Stream C: Coverage Audit (Antigravity + iCline)
+  GSD: "GSD-COVERAGE-AUDIT-{chapter}"
+  - Compare final HTML against Phase 3 coverage map
+  - Verify no facts were lost during consolidation
+  - Check all source books are represented
+  - Output: coverage audit report
+
+CONSOLIDATION:
+  Antigravity reads all 3 reports
+  Creates unified fix list
+  Assigns fix tasks to appropriate agents
+  Re-runs validation after fixes
+```
+
+### Phase 10.5: REGRESSION TESTING ← NEW
+
+```
+WHY: When you fix Chapter 5, you might break a cross-reference 
+in Chapter 3 that pointed to Chapter 5.
+
+GSD TASK: "GSD-REGRESSION-{chapter}"
+  Assigned to: auditor1
+  DoD:
+    - All cross-references FROM this chapter still work
+    - All cross-references TO this chapter still work
+    - SVG links not broken
+    - Table of contents page numbers correct
+    - Index entries still point to right sections
+    
+BDD:
+    Scenario: "Cross-reference integrity"
+      Given Chapter 3 references Chapter 5 for "FR exceptions"
+      When Chapter 5 content is updated
+      Then the reference in Chapter 3 should still be valid
+      And the linked section should still exist
+```
+
+### ✅ USER CHECKPOINT 3
+
+```
+User reviews:
+  - Final chapters (all validation passed)
+  - Validation reports (fact-check, BDD, coverage)
+  - Regression test results
+  - Overall quality score
+
+User decides:
+  - Approve → Proceed to Phase 11
+  - Minor fixes → Quick fix cycle → re-approve
+  - Major issues → Back to Phase 8 with specific feedback
+```
+
+### Phase 11: CROSS-CHAPTER CONSISTENCY SWEEP ← NEW
+
+```
+GSD TASK: "GSD-CONSISTENCY-001"
+  Assigned to: antigravity + auditor1
+  DoD:
+    - Terminology consistent across all chapters
+      (e.g., don't use "GG" in Ch.1 and "Governor-General" in Ch.3)
+    - Date formats consistent (all "1773" not mix of "1773" and "1773 AD")
+    - SVG style consistent (same color palette, font sizes)
+    - Model answer style consistent (same structure across chapters)
+    - Cross-chapter facts don't contradict
+      (e.g., Ch.1 says "10 million died" and Ch.3 says "1 crore died"  -  
+       pick one format)
+    - Index and glossary complete and accurate
+```
+
+### Phase 12: ACCESSIBILITY + PRINT CHECK ← NEW
+
+```
+GSD TASK: "GSD-ACCESS-001"
+  Assigned to: kilo (technical) + auditor2 (content)
+  DoD:
+    - All SVGs have aria-labels and text twins
+    - All images have alt text
+    - Color contrast meets WCAG AA standards
+    - Font sizes readable at 100% zoom
+    - Print CSS works (no broken page breaks)
+    - PDF generation produces clean output
+    - Table of contents has correct page numbers in PDF
+    - Hyperlinks work in digital version
+    - Mobile responsive (if web version)
+```
+
+### Phase 13: FINAL ASSEMBLY
+
+```
+GSD TASK: "GSD-ASSEMBLE-001"
+  Assigned to: kilo + icline
+  DoD:
+    - All chapters assembled into single HTML book
+    - PDF generated (print-ready, A4, margins correct)
+    - Revision materials generated:
+      * Flashcards (from Station 2 facts)
+      * Quick notes (1-page per chapter)
+      * Mind maps (SVG, printable)
+      * 45-second sketch collection
+      * PYQ practice set with model answers
+    - Index generated
+    - Glossary generated
+    - Bibliography generated
+    - Version tagged: v1.0
+```
+
+### Phase 14: DEPLOYMENT
+
+```
+GSD TASK: "GSD-DEPLOY-001"
+  Assigned to: kilo
+  DoD:
+    - Book deployed to user-facing URL
+    - All assets loading correctly
+    - Search functionality working
+    - Cross-references clickable
+    - PDF downloadable
+    - Revision materials accessible
+    - User feedback form embedded per chapter
+```
+
+### Phase 15: USER FEEDBACK LOOP ← NEW (Continuous)
+
+```
+THIS PHASE NEVER ENDS. It runs continuously after deployment.
+
+CYCLE:
+  1. User reads chapter
+  2. User submits feedback: "Section 3.2 is confusing" 
+     or "Missing: 2024 SC judgment on X"
+  3. Feedback creates GSD task: "GSD-FEEDBACK-{chapter}-{id}"
+  4. Chief assigns to appropriate agent
+  5. Agent fixes → BDD re-test → Deploy update
+  6. User notified: "Chapter 3 updated based on your feedback"
+  7. Version bumped: v1.0 → v1.1
+
+FEEDBACK TYPES:
+  - Factual error → Priority: CRITICAL → Fix within 24 hrs
+  - Missing content → Priority: HIGH → Fix within 1 week
+  - Confusing explanation → Priority: MEDIUM → Fix in next sprint
+  - Visual improvement → Priority: LOW → Fix in next revision cycle
+  - New current affair → Priority: MEDIUM → Add in next CA update
+```
+
+---
+
+## PART 4: MULTI-AI COLLABORATION MATRIX
+
+### High-Load Distribution (All Agents Active)
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│  COLLABORATION MATRIX: Polity Book (32 Chapters, 2340 Subtopics)   │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  WEEK 1-2: BLUEPRINTS (Phase 5)                                    │
+│  ┌──────────────┬──────────────┬──────────────┬──────────────┐     │
+│  │ implementor1 │ kilo         │ cline        │ icline       │     │
+│  │ arena/fee670 │ on fee670    │ on fee670    │ on 74dbb66f  │     │
+│  │              │              │              │              │     │
+│  │ Part 1       │ Part 2       │ Part 3       │ Part 4       │     │
+│  │ Ch 01A-01C   │ Ch 02-03C   │ Ch 04-06     │ Ch 07-08     │     │
+│  │ 180 subtopics│ 210 subtopics│ 195 subtopics│ 165 subtopics│     │
+│  └──────────────┴──────────────┴──────────────┴──────────────┘     │
+│  researcher (arena/457a4487): Processes [RESEARCH] from all 4      │
+│  auditor1 (arena/edcf8c4f): Reviews blueprints as they complete    │
+│  antigravity: Orchestrates, resolves conflicts, fills gaps         │
+│                                                                     │
+│  WEEK 3-4: CONTENT (Phase 6)                                       │
+│  Same distribution, but now authoring prose                        │
+│  implementor3 (arena/74dbb66f): Joins for Part 5-6                │
+│  antigravity: Starts consolidating Part 1 (earliest to finish)     │
+│                                                                     │
+│  WEEK 5-6: VISUALS (Phase 7)                                       │
+│  kilo: Complex SVGs (swimlanes, courtroom, architecture)           │
+│  cline: Comic panels (all storytelling sequences)                  │
+│  icline: Tables, charts, comparison matrices                       │
+│  implementor1: 45-second sketches + simple diagrams                │
+│  antigravity: Scene plate generation via Omni Flow                 │
+│                                                                     │
+│  WEEK 7-8: ENHANCE + REFINE (Phase 8-9)                            │
+│  All agents: Each takes 2-3 chapters for deep enhancement          │
+│  Researcher: Fills all remaining [VERIFY] and [RESEARCH] tags      │
+│                                                                     │
+│  WEEK 9-10: VALIDATION (Phase 10-10.5)                             │
+│  auditor1 + auditor2: Fact-check all 32 chapters                   │
+│  cline + icline: Run BDD suites                                    │
+│  antigravity: Coverage audit                                       │
+│  researcher: Internet cross-check                                  │
+│                                                                     │
+│  WEEK 11-12: FINALIZE (Phase 11-14)                                │
+│  kilo: Assembly + PDF + deployment                                 │
+│  icline: Revision materials                                        │
+│  antigravity: Final review + consistency sweep                     │
+│  auditor1: Accessibility check                                     │
+│                                                                     │
+│  RESULT: Complete 32-chapter Polity book in 12 weeks               │
+│  (vs. 30+ months with the old debate-based approach)               │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+### Conflict Prevention Rules
+
+```
+RULE 1: FILE OWNERSHIP
+  - Each agent owns specific files (by chapter assignment)
+  - No two agents edit the same file simultaneously
+  - If overlap needed → Chief merges
+
+RULE 2: BRANCH HYGIENE
+  - Arena agents: Commit only to their own branch
+  - Flexible agents: Commit to the branch they checked out
+  - Never force-push. Always pull before push.
+
+RULE 3: NAMING CONVENTION
+  - Files named by chapter: ch-01a.html, ch-01b.html
+  - No two agents work on the same chapter number
+  - If chapter needs 2 agents → split by subtopic files:
+    ch-01a-station1-2.md (Agent A)
+    ch-01a-station3-6.md (Agent B)
+    → Chief consolidates into ch-01a.html
+
+RULE 4: COMMUNICATION BEFORE OVERLAP
+  - If Agent A needs to modify Agent B's file:
+    1. Create comm log: "Need to add CA link to ch-03 Station 5"
+    2. Wait for Chief approval OR
+    3. Create separate file: ch-03-ca-update.md
+    4. Chief merges during consolidation phase
+```
+
+---
+
+## PART 5: THE CYCLIC ARCHITECTURE (Visual)
+
+```
+                    ┌─────────────────────────────────────┐
+                    │         PHASE 0: SETUP              │
+                    └──────────────┬──────────────────────┘
+                                   │
+                    ┌──────────────▼──────────────────────┐
+                    │     PHASE 1-1.5: INGEST + VALIDATE  │◄──┐
+                    └──────────────┬──────────────────────┘   │
+                                   │                          │
+                    ┌──────────────▼──────────────────────┐   │
+                    │   PHASE 2-2.5: SYLLABUS + RECONCILE │   │
+                    └──────────────┬──────────────────────┘   │
+                                   │                          │
+                    ┌──────────────▼──────────────────────┐   │
+                    │      PHASE 3-4: COVERAGE + VISUAL   │   │
+                    └──────────────┬──────────────────────┘   │
+                                   │                          │
+                          ┌────────▼────────┐                 │
+                          │  CHECKPOINT 1   │── Reject ───────┘
+                          └────────┬────────┘
+                                   │ Approve
+                    ┌──────────────▼──────────────────────┐
+                    │  PHASE 5-7: BLUEPRINT → CONTENT →   │◄──┐
+                    │  VISUALS (MICRO CYCLES PER TOPIC)   │   │
+                    │                                     │   │
+                    │  ┌─────┐  ┌─────┐  ┌─────┐         │   │
+                    │  │GSD  │→ │SPEC │→ │BUILD│→ BDD    │   │
+                    │  └─────┘  └─────┘  └─────┘  │      │   │
+                    │       ↑                 ┌────▼───┐  │   │
+                    │       └── REWORK ───────┤  FAIL? │  │   │
+                    │                         └────┬───┘  │   │
+                    │                              │ PASS │   │
+                    │                         ┌────▼───┐  │   │
+                    │                         │  DONE  │  │   │
+                    │                         └────────┘  │   │
+                    └──────────────┬──────────────────────┘   │
+                                   │                          │
+                          ┌────────▼────────┐                 │
+                          │  CHECKPOINT 2   │── Reject ───────┘
+                          └────────┬────────┘
+                                   │ Approve
+                    ┌──────────────▼──────────────────────┐
+                    │  PHASE 7.5-9: CONSOLIDATE → ENHANCE │◄──┐
+                    │  → ARTISTIC REFINEMENT              │   │
+                    └──────────────┬──────────────────────┘   │
+                                   │                          │
+                    ┌──────────────▼──────────────────────┐   │
+                    │  PHASE 10-10.5: VALIDATE + REGRESS  │   │
+                    └──────────────┬──────────────────────┘   │
+                                   │                          │
+                                   │ Fail? ───────────────────┘
+                                   │
+                          ┌────────▼────────┐
+                          │  CHECKPOINT 3   │── Reject → Phase 8
+                          └────────┬────────┘
+                                   │ Approve
+                    ┌──────────────▼──────────────────────┐
+                    │  PHASE 11-14: CONSISTENCY → ACCESS  │
+                    │  → ASSEMBLE → DEPLOY                │
+                    └──────────────┬──────────────────────┘
+                                   │
+                    ┌──────────────▼──────────────────────┐
+                    │  PHASE 15: USER FEEDBACK LOOP       │
+                    │  (Continuous, cycles back to 8-10)  │
+                    │                                     │
+                    │  Feedback → GSD Fix → BDD → Deploy  │
+                    │       ↑                      │      │
+                    │       └──────────────────────┘      │
+                    └─────────────────────────────────────┘
+```
+
+---
+
+## PART 6: GSD + SPECKIT + BDD INTEGRATION SUMMARY
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│  HOW THE 3 FRAMEWORKS WORK TOGETHER                         │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  GSD (Get Stuff Done) = THE TASK MANAGER                   │
+│  ├── Creates task: "Complete subtopic 01B.1.1"             │
+│  ├── Assigns agent: implementor1                           │
+│  ├── Sets deadline: 2 hours                                │
+│  ├── Defines DoD: 8 criteria                               │
+│  ├── Tracks progress: 0% → 40% → 80% → 100%              │
+│  └── Marks DONE only when ALL DoD criteria met             │
+│                                                             │
+│  SpecKit = THE QUALITY SPECIFICATION                        │
+│  ├── Defines ACs: "Must include 218 merchants fact"        │
+│  ├── Provides template: Fill-in-the-blank structure        │
+│  ├── Sets constraints: "No meta-commentary, no hedging"    │
+│  ├── Specifies format: "3-marker = 15-20 words"           │
+│  └── Acts as the CONTRACT between Chief and Agent          │
+│                                                             │
+│  BDD = THE VALIDATION ENGINE                                │
+│  ├── Tests output: "Can student answer this question?"     │
+│  ├── Runs scenarios: 14 per chapter average                │
+│  ├── Reports: PASS / FAIL / PARTIAL                        │
+│  ├── Drives rework: FAIL → fix → re-test                  │
+│  └── Final gate: ALL PASS = chapter approved               │
+│                                                             │
+│  THE CYCLE:                                                 │
+│  Chief creates GSD task WITH SpecKit ACs                    │
+│       ↓                                                     │
+│  Agent builds output following SpecKit                      │
+│       ↓                                                     │
+│  Auditor runs BDD against output                            │
+│       ↓                                                     │
+│  BDD PASS → GSD = DONE ✅                                  │
+│  BDD FAIL → GSD stays IN-PROGRESS → Rework → Re-BDD       │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## PART 7: WEBAPP SCREENS (Updated for Cyclic Pipeline)
+
+### Pipeline Dashboard
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│  🔨 THE FORGE  -  Polity Pipeline                                  │
+├──────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  MACRO PIPELINE STATUS:                                          │
+│  P0 ✅ → P1 ✅ → P1.5 ✅ → P2 ✅ → P2.5 ✅ → P3 ✅ → P4 ✅   │
+│  → P5 🔨 (68%) → P6 ⏳ → P7 ⏳ → ...                          │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │  PHASE 5: BLUEPRINT CREATION (Active)                    │   │
+│  │                                                          │   │
+│  │  MICRO CYCLES RUNNING:                                   │   │
+│  │  ┌────────────┬────────┬──────┬──────┬───────┬────────┐ │   │
+│  │  │ Subtopic   │ Agent  │ GSD  │ Spec │ Build │ BDD    │ │   │
+│  │  ├────────────┼────────┼──────┼──────┼───────┼────────┤ │   │
+│  │  │ 01B.1.1   │ impl1  │ ✅   │ ✅   │ ✅    │ ✅ DONE│ │   │
+│  │  │ 01B.1.2   │ impl1  │ ✅   │ ✅   │ 🔨    │ ⏳     │ │   │
+│  │  │ 01B.1.3   │ kilo   │ ✅   │ ✅   │ ✅    │ ❌ FAIL│ │   │
+│  │  │            │        │      │      │ REWORK│ → Fix  │ │   │
+│  │  │ 01B.2.1   │ cline  │ ✅   │ ✅   │ ✅    │ ✅ DONE│ │   │
+│  │  │ 02.1.1    │ impl3  │ ✅   │ 🔨   │ ⏳    │ ⏳     │ │   │
+│  │  │ 02.1.2    │ icline │ ✅   │ ✅   │ 🔨    │ ⏳     │ │   │
+│  │  └────────────┴────────┴──────┴──────┴───────┴────────┘ │   │
+│  │                                                          │   │
+│  │  Total: 1,591/2,340 subtopics blueprinted (68%)         │   │
+│  │  Active agents: 5 (impl1, kilo, cline, impl3, icline)   │   │
+│  │  Rework queue: 12 subtopics (BDD failures)              │   │
+│  │  Research pending: 23 [RESEARCH] tags                   │   │
+│  └──────────────────────────────────────────────────────────┘   │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │  AGENT LOAD DISTRIBUTION                                 │   │
+│  │                                                          │   │
+│  │  implementor1  ████████░░ 80% (Part 1, 180 subtopics)   │   │
+│  │  kilo          ██████░░░░ 60% (Part 2, 210 subtopics)   │   │
+│  │  cline         ███████░░░ 70% (Part 3, 195 subtopics)   │   │
+│  │  icline        ████░░░░░░ 40% (Part 4, 165 subtopics)   │   │
+│  │  implementor3  ██░░░░░░░░ 20% (Part 5, just started)    │   │
+│  │  researcher    █████░░░░░ 50% (23 research tasks)       │   │
+│  │  auditor1      ███░░░░░░░ 30% (reviewing as completed)  │   │
+│  │  antigravity   ██░░░░░░░░ 20% (orchestrating)           │   │
+│  │                                                          │   │
+│  │  [Rebalance Load] [Add Agent] [Pause Agent]              │   │
+│  └──────────────────────────────────────────────────────────┘   │
+│                                                                  │
+│  ┌──────────────────────────────────────────────────────────┐   │
+│  │  CYCLE LOG (Recent Rework)                               │   │
+│  │                                                          │   │
+│  │  10:30 01B.1.3 BDD FAIL: "Student recalls council       │   │
+│  │        member names" → Missing Philip Francis            │   │
+│  │  10:35 GSD rework task created → assigned to kilo        │   │
+│  │  10:50 Kilo added council names → committed              │   │
+│  │  10:55 BDD re-run → ✅ PASS → GSD = DONE                │   │
+│  │                                                          │   │
+│  │  09:15 02.1.1 BDD FAIL: "Cross-reference to Ch.1"       │   │
+│  │        → Link broken after Ch.1 restructuring            │   │
+│  │  09:20 Regression fix task → assigned to icline          │   │
+│  └──────────────────────────────────────────────────────────┘   │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## FINAL SUMMARY
+
+```
+WHAT WE BUILT:
+  16-phase macro pipeline (subject level)
+  GSD→SpecKit→Build→BDD micro pipeline (sub-atomic topic level)
+  Cyclic architecture with feedback loops at every stage
+  Multi-AI parallel distribution with conflict prevention
+  Branch model: Arena=locked, Kilo/Cline/iCline/Chief=flexible
+  3 user checkpoints (not just end-of-project)
+  Continuous user feedback loop (Phase 15, never ends)
+  Regression testing (fixes don't break other chapters)
+  Cross-chapter consistency sweep
+  Accessibility + print validation
+
+THE RESULT:
+  Input: PDFs + Syllabus + AI agents
+  Output: Complete, self-explanatory book in 12 weeks
+  Quality: Every fact verified, every concept visualized,
+           every exam angle covered, every CA contextualized
+  Maintenance: Continuous improvement via user feedback
+```
+
+**Ready to start building the webapp with this complete architecture? I can scaffold the Next.js project with all 16 phases wired up.**
+
+
+
+third designed
+
+# THE FORGE v4.0  -  Final Integrated Architecture
+
+---
+
+## PART 1: INTEGRATED ARCHITECT'S REVIEW + ENHANCEMENTS
+
+The architect identified 5 critical gaps. Here's how each is now resolved:
+
+| Architect's Gap | Previous Design | v4.0 Fix |
+|---|---|---|
+| Linear pipeline stalls at 612 subtopics | 16 sequential phases | **2-tier cyclic**: Macro (once) + Micro (per subtopic, parallel) |
+| No multi-AI concurrency model | Vague "parallel OK" | **Work-stealing task queue** with file locks per station |
+| Single rework path (Phase 10 → 8) | One arrow back | **4-tier feedback routing** (syntax → visual, facts → RAG, pedagogy → authoring, scope → syllabus) |
+| Image-inside-SVG was vague | Conceptual description | **Static SVG spec** with `<foreignObject>`, `<desc>`, no JS |
+| No station-level BDD | Chapter-level BDD only | **Gherkin per sub-atomic topic** before implementation |
+
+---
+
+## PART 2: THE COMPLETE TESTING TAXONOMY
+
+You asked for explicit testing types. Here are **ALL testing categories**, when they run, and who runs them:
+
+### Testing Matrix
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│                    COMPLETE TESTING TAXONOMY                         │
+├──────────────┬───────────────┬──────────────┬───────────────────────┤
+│ TEST TYPE    │ WHEN          │ WHO          │ WHAT IT CHECKS        │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│              │               │              │                       │
+│ BLUEPRINT    │ After Phase 5 │ Auditor1 +   │ • All 6 stations      │
+│ QUALITY TEST │ (per subtopic)│ Chief        │   specified?          │
+│              │               │              │ • ACs measurable?     │
+│              │               │              │ • Source citations    │
+│              │               │              │   present?            │
+│              │               │              │ • SVG specs have      │
+│              │               │              │   viewBox + labels?   │
+│              │               │              │ • No ? marks?         │
+│              │               │              │ • Model answer word   │
+│              │               │              │   budgets defined?    │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ COVERAGE     │ After Phase 3 │ iCline +     │ • Every syllabus      │
+│ TEST         │ + Phase 10    │ Researcher   │   topic mapped?       │
+│              │               │              │ • Every book's facts  │
+│              │               │              │   extracted?          │
+│              │               │              │ • Primary + secondary │
+│              │               │              │   sources per topic?  │
+│              │               │              │ • Gap list complete?  │
+│              │               │              │ • No orphan topics?   │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ GAP TEST     │ After Phase 3 │ Antigravity  │ • What's in syllabus  │
+│              │ + Phase 10    │ + Auditor1   │   but not in books?   │
+│              │               │              │ • What's in books but │
+│              │               │              │   not in syllabus?    │
+│              │               │              │ • What's in neither   │
+│              │               │              │   but exam-relevant?  │
+│              │               │              │ • MP-specific gaps?   │
+│              │               │              │ • Cross-subject gaps? │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ FACTUAL      │ After Phase 6 │ Auditor1 +   │ • Every date correct? │
+│ ACCURACY     │ + Phase 10    │ Researcher   │ • Every name spelled  │
+│ TEST         │               │              │   right?              │
+│              │               │              │ • Section numbers     │
+│              │               │              │   match Bare Act?     │
+│              │               │              │ • Case law citations  │
+│              │               │              │   accurate?           │
+│              │               │              │ • Data/figures match  │
+│              │               │              │   source?             │
+│              │               │              │ • No contradictions   │
+│              │               │              │   across chapters?    │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ CURRENT      │ After Phase 6 │ Researcher + │ • All 2020-2025 SC    │
+│ AFFAIRS      │ + Phase 10    │ Auditor2     │   judgments listed?   │
+│ TEST         │ + Phase 15    │              │ • All govt policies   │
+│              │ (continuous)  │              │   mapped?             │
+│              │               │              │ • Each CA has full    │
+│              │               │              │   context paragraph?  │
+│              │               │              │ • CA linked to correct│
+│              │               │              │   subtopic?           │
+│              │               │              │ • No outdated CA?     │
+│              │               │              │ • MP-specific CA?     │
+│              │               │              │ • CA date accuracy?   │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ PEDAGOGICAL  │ After Phase 9 │ Chief +      │ • Opening hook        │
+│ TEST         │               │ Auditor2     │   engaging?           │
+│              │               │              │ • Cognitive ladder    │
+│              │               │              │   progressive?        │
+│              │               │              │ • Household analogy   │
+│              │               │              │   relatable?          │
+│              │               │              │ • Language coaching-  │
+│              │               │              │   friendly?           │
+│              │               │              │ • No bureaucratic     │
+│              │               │              │   jargon?             │
+│              │               │              │ • Real examples >     │
+│              │               │              │   fictional?          │
+│              │               │              │ • Basic → Advanced    │
+│              │               │              │   progression?        │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ BDD          │ After Phase 6 │ Cline +      │ • Student can answer  │
+│ SCENARIO     │ + Phase 10    │ Auditor1     │   Prelims questions?  │
+│ TEST         │               │              │ • Student can write   │
+│              │               │              │   Mains answers?      │
+│              │               │              │ • Student understands │
+│              │               │              │   SVGs?               │
+│              │               │              │ • Student avoids      │
+│              │               │              │   exam traps?         │
+│              │               │              │ • Student connects    │
+│              │               │              │   CA to theory?       │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ VISUAL       │ After Phase 7 │ Kilo +       │ • SVG renders in      │
+│ QUALITY      │               │ Chief        │   browser?            │
+│ TEST         │               │              │ • viewBox correct?    │
+│              │               │              │ • Labels readable?    │
+│              │               │              │ • Comic panels tell   │
+│              │               │              │   coherent story?     │
+│              │               │              │ • Speech bubbles have │
+│              │               │              │   facts not filler?   │
+│              │               │              │ • Outside context     │
+│              │               │              │   explains the scene? │
+│              │               │              │ • Color contrast OK?  │
+│              │               │              │ • No ? marks?         │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ REGRESSION   │ After Phase 10│ Auditor1     │ • Cross-references    │
+│ TEST         │               │              │   still valid?        │
+│              │               │              │ • TOC links work?     │
+│              │               │              │ • Index entries       │
+│              │               │              │   correct?            │
+│              │               │              │ • Fix in Ch.5 didn't  │
+│              │               │              │   break Ch.3?         │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ CONSISTENCY  │ After Phase 11│ Antigravity  │ • Terminology uniform │
+│ TEST         │               │              │   across chapters?    │
+│              │               │              │ • Date format uniform?│
+│              │               │              │ • SVG style uniform?  │
+│              │               │              │ • No contradictory    │
+│              │               │              │   facts?              │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ ACCESSIBILITY│ After Phase 12│ Kilo +       │ • aria-labels on      │
+│ TEST         │               │ Auditor2     │   all SVGs?           │
+│              │               │              │ • <desc> tags?        │
+│              │               │              │ • Alt text on images? │
+│              │               │              │ • Print CSS clean?    │
+│              │               │              │ • WCAG AA contrast?   │
+├──────────────┼───────────────┼──────────────┼───────────────────────┤
+│ NODASH       │ Every commit  │ Automated    │ • 0 em-dashes ( - )    │
+│ TEST         │               │ script       │ • 0 en-dashes (-)    │
+│              │               │              │ • Only hyphens (-)   │
+└──────────────┴───────────────┴──────────────┴───────────────────────┘
+```
+
+### When Each Test Runs in the Pipeline
+
+```
+Phase 1-1.5: SOURCE INGESTION
+  └── Coverage Test (initial): Does the book parse correctly?
+
+Phase 2-2.5: SYLLABUS
+  └── Gap Test: Syllabus vs Books vs Exam requirements
+
+Phase 3: COVERAGE ANALYSIS
+  ├── Coverage Test (full): Topic × Book matrix
+  └── Gap Test (full): What's missing?
+
+Phase 5: BLUEPRINT
+  ├── Blueprint Quality Test (per subtopic) ← NEW EXPLICIT PHASE
+  ├── Coverage Test (blueprint vs source map)
+  └── Gap Test (blueprint vs syllabus)
+
+Phase 6: CONTENT AUTHORING
+  ├── Factual Accuracy Test (per subtopic)
+  ├── Current Affairs Test (per subtopic) ← NEW EXPLICIT PHASE
+  └── BDD Scenario Test (per subtopic)
+
+Phase 7: VISUAL PRODUCTION
+  └── Visual Quality Test (per SVG/comic)
+
+Phase 8-9: ENHANCE + REFINE
+  └── Pedagogical Test (per chapter)
+
+Phase 10: VALIDATION
+  ├── ALL TESTS re-run at chapter level
+  ├── Current Affairs Test (comprehensive) ← CA LISTING PHASE
+  └── Regression Test
+
+Phase 11: CONSISTENCY
+  └── Consistency Test (cross-chapter)
+
+Phase 12: ACCESSIBILITY
+  └── Accessibility Test + Nodash Test
+
+Phase 15: FEEDBACK LOOP (continuous)
+  ├── Current Affairs Test (monthly update)
+  └── BDD Scenario Test (user-reported issues)
+```
+
+---
+
+## PART 3: INDEPENDENT PHASES (Can Run in Parallel)
+
+Not all phases depend on each other. Here's the dependency graph:
+
+```
+INDEPENDENT PHASE GROUPS (can run simultaneously):
+
+GROUP A (Foundation  -  Sequential within group):
+  Phase 0 → Phase 1 → Phase 1.5 → Phase 2 → Phase 2.5 → Phase 3
+
+GROUP B (Planning  -  Can start after Phase 3):
+  Phase 4 (Visual Planning) ← independent of Phase 5
+  Phase 5 (Blueprint) ← independent of Phase 4
+  ** Phase 4 and Phase 5 can run IN PARALLEL **
+
+GROUP C (Building  -  Can start per-subtopic as blueprints complete):
+  Phase 6 (Content) ← needs Phase 5 for that subtopic only
+  Phase 7 (Visuals) ← needs Phase 4 for that subtopic only
+  ** Phase 6 and Phase 7 can run IN PARALLEL per subtopic **
+
+GROUP D (Quality  -  Sequential within group, per chapter):
+  Phase 7.5 (Consolidation) ← needs Phase 6+7 for that chapter
+  Phase 8 (Enhancement) ← needs Phase 7.5
+  Phase 9 (Artistic) ← needs Phase 8
+
+GROUP E (Validation  -  Can run in parallel within group):
+  Phase 10a (Factual + CA Test) ← independent
+  Phase 10b (BDD + Pedagogical Test) ← independent
+  Phase 10c (Visual + Accessibility Test) ← independent
+  ** All three can run IN PARALLEL **
+  Phase 10.5 (Regression) ← needs all of 10a, 10b, 10c
+
+GROUP F (Finalization  -  Sequential):
+  Phase 11 → Phase 12 → Phase 13 → Phase 14
+
+GROUP G (Continuous  -  Always running):
+  Phase 15 (Feedback + CA Updates) ← runs forever after Phase 14
+
+PARALLEL EXECUTION TIMELINE:
+  Week 1-2:  [Group A: Foundation]
+  Week 3:    [Group B: Phase 4 + Phase 5 IN PARALLEL]
+  Week 4-8:  [Group C: Phase 6 + Phase 7 IN PARALLEL per subtopic]
+             [Group D: Phase 7.5-9 per completed chapter]
+             [Group E: Phase 10 per completed chapter]
+             ** Groups C, D, E overlap  -  assembly line **
+  Week 9-10: [Group F: Finalization]
+  Week 11+:  [Group G: Continuous]
+```
+
+---
+
+## PART 4: THE NO-STOP ESCALATION CHAIN
+
+### How an AI Resolves Doubt Without Stopping
+
+```
+AI encounters uncertainty during execution
+         │
+         ▼
+    LEVEL 1: SELF-RESOLVE (mandatory first step)
+    ├── Use own reasoning and training knowledge
+    ├── Query RAG (vector DB) for source book facts
+    ├── Read related chapters already completed
+    ├── Check coverage map for cross-references
+    ├── Time limit: 5 minutes of self-research
+    │
+    │ If resolved → Continue, no tag needed
+    │ If still uncertain → Level 2
+    │
+    ▼
+    LEVEL 2: ASK PEER AI (via task file)
+    ├── Create task in 05-tasks/inbox/ for specific AI:
+    │   "Hey Researcher, is the date of Battle of Swally 
+    │    1612 or 1615? Laxmikanth says 1612, Spectrum says 1612, 
+    │    but I recall a source saying 1615. Verify."
+    ├── Continue working on OTHER parts of the subtopic
+    ├── Tag the uncertain fact: [VERIFY-PEER: "Battle of Swally date"]
+    ├── DO NOT STOP the current task
+    │
+    │ When peer responds → Update content, remove tag
+    │ If peer also uncertain → Level 3
+    │
+    ▼
+    LEVEL 3: USE API KEYS (automated)
+    ├── Read .forge/api-keys.yaml for available models
+    ├── Pick the best model for the query type:
+    │   - Factual lookup → GPT-4o or Claude-3.5-Sonnet
+    │   - Deep research → Claude-3-Opus or o1-preview
+    │   - Current affairs → Gemini-1.5-Pro (web-grounded)
+    │   - Legal text → Claude-3.5-Sonnet (best at legal)
+    │   - Code/technical → Claude-3.5-Sonnet or GPT-4o
+    ├── Make API call through webapp or MCP tool
+    ├── Integrate response into content
+    ├── Tag: [VERIFY-API: "Used GPT-4o to confirm Section 7"]
+    ├── DO NOT STOP
+    │
+    │ If API confirms → Remove tag, continue
+    │ If API contradicts source book → Level 4
+    │
+    ▼
+    LEVEL 4: ESCALATE TO CHIEF (Antigravity)
+    ├── Create escalation task:
+    │   "Chief: Source conflict. Laxmikanth p.7 says X. 
+    │    D.D. Basu p.22 says Y. GPT-4o says Z. 
+    │    Which is authoritative for MPPSC?"
+    ├── Continue with OTHER subtopics
+    ├── Tag: [ESCALATE-CHIEF: "Source conflict on Section 7"]
+    ├── DO NOT STOP the overall chapter
+    │
+    │ Chief resolves → Update, remove tag
+    │ If Chief also uncertain → Level 5
+    │
+    ▼
+    LEVEL 5: FLAG FOR HUMAN (last resort, extremely rare)
+    ├── Create human-review task in webapp
+    ├── State both versions in the content:
+    │   "Note: Sources differ on this point. Laxmikanth (p.7) 
+    │    states X, while D.D. Basu (p.22) states Y. For MPPSC 
+    │    purposes, X is the safer answer as it aligns with 
+    │    the Bare Act text."
+    ├── Tag: [HUMAN-REVIEW: "Conflicting sources, both stated"]
+    ├── DO NOT STOP. The content is still usable.
+```
+
+### The Iron Rule
+
+```
+AT NO LEVEL DOES THE AI STOP WORKING ON THE CHAPTER.
+It may skip the specific uncertain fact temporarily,
+but it continues with everything else and comes back
+when the answer arrives.
+```
+
+---
+
+## PART 5: API KEY INVENTORY SYSTEM
+
+### Chief's Task: List All Available APIs
+
+```yaml
+# .forge/api-keys.yaml
+# MAINTAINED BY: Antigravity (Chief)
+# LAST UPDATED: [Chief fills this]
+
+providers:
+  openrouter:
+    api_key: "${OPENROUTER_API_KEY}"  # Never hardcode, use env vars
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "anthropic/claude-3.5-sonnet"
+        best_for: ["content-writing", "legal-analysis", "code"]
+        rate_limit: "50 req/min"
+        cost: "$3/M input, $15/M output"
+      - id: "openai/gpt-4o"
+        best_for: ["factual-lookup", "general-reasoning"]
+        rate_limit: "60 req/min"
+        cost: "$2.5/M input, $10/M output"
+      - id: "google/gemini-1.5-pro"
+        best_for: ["current-affairs", "web-grounded-research", "long-context"]
+        rate_limit: "30 req/min"
+        cost: "$1.25/M input, $5/M output"
+      - id: "anthropic/claude-3-opus"
+        best_for: ["deep-research", "complex-analysis"]
+        rate_limit: "20 req/min"
+        cost: "$15/M input, $75/M output"
+      - id: "meta-llama/llama-3.1-405b"
+        best_for: ["free-tier", "bulk-processing"]
+        rate_limit: "100 req/min"
+        cost: "free on some tiers"
+
+  openai_direct:
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1"
+    models:
+      - id: "gpt-4o"
+        best_for: ["factual-lookup", "structured-output"]
+      - id: "o1-preview"
+        best_for: ["complex-reasoning", "math", "logic"]
+
+  anthropic_direct:
+    api_key: "${ANTHROPIC_API_KEY}"
+    base_url: "https://api.anthropic.com/v1"
+    models:
+      - id: "claude-3.5-sonnet-20241022"
+        best_for: ["content-writing", "code", "analysis"]
+      - id: "claude-3-opus-20240229"
+        best_for: ["deep-research"]
+
+  google_direct:
+    api_key: "${GOOGLE_API_KEY}"
+    base_url: "https://generativelanguage.googleapis.com/v1beta"
+    models:
+      - id: "gemini-1.5-pro"
+        best_for: ["web-grounded", "current-affairs", "long-documents"]
+      - id: "gemini-1.5-flash"
+        best_for: ["quick-lookups", "bulk-fact-check", "cheap"]
+
+  # IDE AI (no API key needed, uses local VS Code extension)
+  kilo:
+    type: "ide-extension"
+    model: "configured-in-vscode"
+    best_for: ["svg-building", "html-production", "code"]
+    
+  cline:
+    type: "ide-extension"
+    model: "configured-in-vscode"
+    best_for: ["content-authoring", "bdd-tests", "creative-pedagogy"]
+    
+  icline:
+    type: "ide-extension"
+    model: "configured-in-vscode"
+    best_for: ["source-extraction", "cross-referencing", "integration"]
+
+# MODEL SELECTION GUIDE (for AI agents)
+query_routing:
+  "factual-lookup":
+    primary: "gemini-1.5-flash"  # Fast, cheap, web-grounded
+    fallback: "gpt-4o"
+    
+  "deep-research":
+    primary: "claude-3-opus"
+    fallback: "openrouter/anthropic/claude-3-opus"
+    
+  "content-writing":
+    primary: "claude-3.5-sonnet"
+    fallback: "kilo"  # IDE AI, no API cost
+    
+  "current-affairs":
+    primary: "gemini-1.5-pro"  # Web-grounded
+    fallback: "manual-research"  # Human copies to ChatGPT
+    
+  "legal-analysis":
+    primary: "claude-3.5-sonnet"
+    fallback: "claude-3-opus"
+    
+  "svg-generation":
+    primary: "kilo"  # IDE AI, best at visual code
+    fallback: "claude-3.5-sonnet"
+    
+  "bdd-test-writing":
+    primary: "cline"  # IDE AI
+    fallback: "gpt-4o"
+    
+  "bulk-fact-check":
+    primary: "gemini-1.5-flash"  # Cheapest for volume
+    fallback: "llama-3.1-405b"  # Free
+    
+  "source-conflict-resolution":
+    primary: "claude-3-opus"  # Best reasoning
+    fallback: "o1-preview"
+```
+
+### How AIs Use This
+
+```
+When an AI needs external help:
+  1. Reads .forge/api-keys.yaml
+  2. Identifies query type (factual, research, writing, etc.)
+  3. Looks up query_routing for best model
+  4. Makes API call via:
+     - Webapp API: POST /api/ai/query { model, prompt }
+     - MCP tool: call_api(model, prompt)
+     - Direct: curl to OpenRouter/Anthropic/etc.
+  5. Integrates response
+  6. Logs usage to .forge/logs/api-usage.md
+  7. Continues working
+```
+
+---
+
+## PART 6: UPDATED 18-PHASE PIPELINE (Final)
+
+```
+PHASE 0:  PROJECT SETUP
+          └── Tests: Config validation
+          
+PHASE 1:  SOURCE INGESTION (PDFs → chunks → vector DB)
+          └── Tests: OCR quality, chunk integrity
+          
+PHASE 1.5: SOURCE VALIDATION
+          └── Tests: Readability score, table extraction quality
+          
+PHASE 2:  SYLLABUS CONSTRUCTION
+          └── Tests: Gap Test (syllabus vs books vs exam)
+          
+PHASE 2.5: SYLLABUS RECONCILIATION
+          └── Tests: Conflict resolution, depth calibration
+          
+PHASE 3:  COVERAGE ANALYSIS
+          └── Tests: Coverage Test (full matrix), Gap Test (full)
+          
+          ══ USER CHECKPOINT 1 ══
+          
+PHASE 4:  VISUAL PLANNING (independent, parallel with 5)
+          └── Tests: Visual feasibility, SVG type appropriateness
+          
+PHASE 5:  BLUEPRINT CREATION (independent, parallel with 4)
+          └── Tests: Blueprint Quality Test, Coverage Test, Gap Test
+          └── MICRO CYCLE: GSD → SpecKit → BDD per subtopic
+          
+          ══ USER CHECKPOINT 1.5 (Blueprint Review) ══ ← NEW
+          
+PHASE 6:  CONTENT AUTHORING (parallel with 7 per subtopic)
+          └── Tests: Factual Accuracy, Current Affairs Test, BDD
+          └── MICRO CYCLE: GSD → SpecKit → BDD per subtopic
+          
+PHASE 7:  VISUAL PRODUCTION (parallel with 6 per subtopic)
+          └── Tests: Visual Quality Test
+          └── MICRO CYCLE: GSD → SpecKit → BDD per SVG
+          
+PHASE 7.5: CONTENT CONSOLIDATION (per chapter)
+          └── Tests: Merge integrity, no duplicates
+          
+          ══ USER CHECKPOINT 2 ══
+          
+PHASE 8:  DEPTH ENHANCEMENT
+          └── Tests: Pedagogical Test (basic → advanced)
+          
+PHASE 9:  ARTISTIC REFINEMENT
+          └── Tests: Pedagogical Test (engagement, readability)
+          
+PHASE 10a: FACTUAL + CA VALIDATION (parallel with 10b, 10c) ← SPLIT
+          └── Tests: Factual Accuracy, Current Affairs Test (full)
+          └── CA LISTING: Complete inventory of all CA events
+             with dates, sources, context paragraphs, and
+             subtopic mappings ← NEW EXPLICIT OUTPUT
+          
+PHASE 10b: BDD + PEDAGOGICAL VALIDATION (parallel with 10a, 10c) ← SPLIT
+          └── Tests: BDD Scenario Test, Pedagogical Test
+          
+PHASE 10c: VISUAL + ACCESSIBILITY VALIDATION (parallel with 10a, 10b) ← SPLIT
+          └── Tests: Visual Quality, Accessibility Test, Nodash
+          
+PHASE 10.5: REGRESSION TESTING
+          └── Tests: Regression Test (cross-chapter)
+          
+          ══ USER CHECKPOINT 3 ══
+          
+PHASE 11: CROSS-CHAPTER CONSISTENCY SWEEP
+          └── Tests: Consistency Test
+          
+PHASE 12: ACCESSIBILITY + PRINT CHECK
+          └── Tests: Accessibility Test, Print CSS Test
+          
+PHASE 13: FINAL ASSEMBLY
+          └── Tests: Full book BDD, Nodash, Link check
+          
+PHASE 14: DEPLOYMENT
+          └── Tests: Live URL check, asset loading, search
+          
+PHASE 15: USER FEEDBACK LOOP (continuous)
+          └── Tests: All tests re-run on modified chapters
+          └── Current Affairs Test (monthly)
+          
+PHASE 16: QUALITY BENCHMARKING (quarterly) ← NEW
+          └── Compare our book vs top coaching notes
+          └── Identify topics where coaching is better
+          └── Create improvement GSD tasks
+```
+
+---
+
+## PART 7: MULTI-TIER FEEDBACK ROUTING (From Architect)
+
+```
+When a test FAILS, the fix goes to the RIGHT phase, not always Phase 8:
+
+┌─────────────────────────────────────────────────────────────┐
+│  FAILURE TYPE → ROUTING                                     │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  Level 1: SYNTAX & ASSET FAILURES                          │
+│  Examples: Broken SVG, unclosed HTML tag, missing image    │
+│  → Route to: Phase 7 (Visual Production)                   │
+│  → Agent: Kilo (SVG) or implementor1 (HTML)                │
+│  → Rework time: 30 min                                     │
+│                                                             │
+│  Level 2: FACTUAL & STATUTORY GAPS                         │
+│  Examples: Wrong date, missing section number, bad case    │
+│  → Route to: Phase 1/3 (RAG + Source Ingestion)            │
+│  → Agent: Researcher (deep search) + Auditor1 (verify)     │
+│  → Rework time: 2-4 hours                                  │
+│                                                             │
+│  Level 3: PEDAGOGICAL & REGISTER FLAWS                     │
+│  Examples: Bureaucratic language, boring opening, no       │
+│            real-life example, fictional story instead       │
+│  → Route to: Phase 6/9 (Content + Artistic)                │
+│  → Agent: Cline (prose) + Chief (pedagogy review)          │
+│  → Rework time: 1-2 hours                                  │
+│                                                             │
+│  Level 4: SCOPE & CURRICULUM DISCREPANCIES                 │
+│  Examples: Entire topic missing, amendment not covered,    │
+│            syllabus line item not addressed                 │
+│  → Route to: Phase 2/5 (Syllabus + Blueprint)              │
+│  → Agent: Chief (scope) + Implementor1 (blueprint)         │
+│  → Rework time: 4-8 hours                                  │
+│                                                             │
+│  Level 5: CURRENT AFFAIRS GAPS                             │
+│  Examples: Missing 2024 SC judgment, outdated policy,      │
+│            no MP-specific CA                                │
+│  → Route to: Phase 6 Station 5 + Researcher                │
+│  → Agent: Researcher (find CA) + Implementor1 (write)      │
+│  → Rework time: 1-3 hours                                  │
+│                                                             │
+│  Level 6: CROSS-CHAPTER INCONSISTENCY                      │
+│  Examples: Ch.1 says "10M died", Ch.3 says "1 crore",     │
+│            different date formats, contradictory facts      │
+│  → Route to: Phase 11 (Consistency Sweep)                  │
+│  → Agent: Chief + Auditor1                                 │
+│  → Rework time: 2-4 hours                                  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## PART 8: WORK-STEALING TASK QUEUE (From Architect)
+
+### File-Based Lock System
+
+```
+subjects/polity/05-tasks/
+├── queue/
+│   ├── pending/                    # Unassigned tasks (any agent can grab)
+│   │   ├── task-001-ch01b-station2.md
+│   │   ├── task-002-ch01b-svg1.md
+│   │   └── task-003-ch01c-station1.md
+│   │
+│   ├── in-progress/               # Locked by agent (DO NOT TOUCH)
+│   │   ├── kilo/
+│   │   │   └── task-002-ch01b-svg1.md.lock
+│   │   │       # Contains: agent=kilo, started=2025-01-15T10:00, 
+│   │   │       # file=07-assets/svgs/ch-01b/power-shift.svg
+│   │   ├── cline/
+│   │   │   └── task-003-ch01c-station1.md.lock
+│   │   └── implementor1/
+│   │       └── task-001-ch01b-station2.md.lock
+│   │
+│   ├── review/                    # Done, waiting for BDD
+│   │   └── task-004-ch01a-station3.md
+│   │
+│   └── done/                      # BDD passed, committed
+│       └── task-005-ch01a-station1.md
+│
+└── _comms/                        # Communication logs
+    └── ...
+```
+
+### Task File Format
+
+```markdown
+---
+task_id: "task-002"
+status: "in-progress"
+locked_by: "kilo"
+locked_at: "2025-01-15T10:00:00Z"
+branch: "arena/fee670f7-mp"
+subject: "polity"
+chapter: "ch-01b"
+station: "station-3"
+file_scope: "07-assets/svgs/ch-01b/power-shift.svg"  # ONLY this file
+---
+
+# Task: Build Power Shift Swimlane SVG for Ch-01B
+
+## SpecKit ACs:
+- AC1: viewBox="0 0 1200 800"
+- AC2: 3 swim lanes (Mughal, Company, Parliament)
+- AC3: 7 events with fact labels (no ? marks)
+- AC4: Arrows with causal explanations
+- AC5: Accessible <desc> tag
+- AC6: Parchment style (#F5F0E8 background)
+
+## Input Files:
+- subjects/polity/01-parts-and-blueprints/part-01/ch-01b/subtopics/01b.1-regulating-act.md (Station 3 spec)
+- .forge/skills/svg-builder.yaml
+
+## Output File:
+- subjects/polity/07-assets/svgs/ch-01b/power-shift.svg
+
+## No-Stop Rules:
+- If unsure about layout → pick best option + [ENHANCE] tag
+- If need historical detail → query RAG + [VERIFY] tag
+- DO NOT stop. Complete the SVG and commit.
+
+## Definition of Done:
+- [ ] SVG renders in browser
+- [ ] All 7 events present with labels
+- [ ] No ? marks
+- [ ] <desc> tag present
+- [ ] Nodash passes
+- [ ] Committed to arena/fee670f7-mp
+```
+
+---
+
+## PART 9: IMMEDIATE ACTION PLAN
+
+### Task for Antigravity (Chief)  -  Do First
+
+```markdown
+# GSD Task: GSD-CHIEF-001  -  API & Agent Inventory
+
+## Objective:
+List all available API keys, models, IDE agents, and Arena agents 
+with their capabilities, rate limits, and best use cases.
+
+## Output:
+- .forge/api-keys.yaml (complete, with all providers)
+- .forge/agents.yaml (updated with current branches)
+- .forge/model-routing.yaml (which model for which task type)
+
+## Instructions:
+1. Check all environment variables for API keys
+2. Check OpenRouter dashboard for available models
+3. Check VS Code extensions for Kilo/Cline/iCline versions
+4. List all Arena AI branches and their current status
+5. Test each API key with a simple query to verify it works
+6. Document rate limits and costs
+7. Create routing rules: "For factual lookup, use X. For deep 
+   research, use Y."
+
+## DoD:
+- [ ] All API keys verified working
+- [ ] Model routing table complete
+- [ ] Agent capability matrix updated
+- [ ] Committed to main branch
+```
+
+### Task for Kilo  -  Build Webapp Scaffold
+
+```markdown
+# GSD Task: GSD-KILO-001  -  Webapp Project Scaffold
+
+## Objective:
+Create the Next.js webapp with dashboard, pipeline view, 
+and task board.
+
+## Branch: arena/fee670f7-mp (or local worktree)
+
+## Output:
+- webapp/ directory with Next.js 14 project
+- Dashboard page (subject list + progress)
+- Pipeline page (18 phases with status)
+- Task board page (queue view)
+- API routes for reading folder structure
+
+## DoD:
+- [ ] `npm run dev` starts on localhost:3000
+- [ ] Dashboard shows polity subject with progress
+- [ ] Pipeline page shows 18 phases
+- [ ] Task board reads from 05-tasks/queue/
+- [ ] Copy-paste prompt generator works
+```
+
+---
+
+## THE FINAL ARCHITECTURE IN ONE DIAGRAM
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                        THE FORGE v4.0                               │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│  MACRO TIER (Once per subject)                                      │
+│  ┌─────────────────────────────────────────────────────────┐        │
+│  │ P0→P1→P1.5→P2→P2.5→P3 → [CHECKPOINT 1]               │        │
+│  │ P4 ∥ P5 → [CHECKPOINT 1.5]                            │        │
+│  │ P11→P12→P13→P14 → [DEPLOY] → P15 (forever) → P16     │        │
+│  └─────────────────────────────────────────────────────────┘        │
+│                                                                     │
+│  MICRO TIER (Per sub-atomic topic, cyclic, parallel)                │
+│  ┌─────────────────────────────────────────────────────────┐        │
+│  │                                                         │        │
+│  │  [Task Queue] → [Agent Grabs Task] → [GSD Execute]     │        │
+│  │       ↑                                    │            │        │
+│  │       │                              [SpecKit AC]       │        │
+│  │       │                                    │            │        │
+│  │       │                              [Build Content]    │        │
+│  │       │                                    │            │        │
+│  │       │                              [BDD Test]         │        │
+│  │       │                               │     │           │        │
+│  │       │                           PASS    FAIL          │        │
+│  │       │                             │       │           │        │
+│  │       │                          [DONE]  [REWORK]       │        │
+│  │       │                             │       │           │        │
+│  │       │                         [Commit]  [Route Fix]   │        │
+│  │       │                             │       │           │        │
+│  │       └─────────────────────────────┘       │           │        │
+│  │                                             │           │        │
+│  │  4-TIER FEEDBACK ROUTING:                   │           │        │
+│  │  L1 Syntax → Phase 7    L2 Facts → Phase 1  │           │        │
+│  │  L3 Pedagogy → Phase 6  L4 Scope → Phase 2  │           │        │
+│  │  L5 CA → Phase 6+Research  L6 Cross → P11   │           │        │
+│  └─────────────────────────────────────────────────────────┘        │
+│                                                                     │
+│  NO-STOP ESCALATION:                                                │
+│  Self → Peer AI → API Keys → Chief → Human (never stops)           │
+│                                                                     │
+│  TESTING (12 types):                                                │
+│  Blueprint │ Coverage │ Gap │ Factual │ CA │ Pedagogical │          │
+│  BDD │ Visual │ Regression │ Consistency │ Accessibility │ Nodash   │
+│                                                                     │
+│  AGENTS:                                                            │
+│  Arena (locked): impl1, aud1, aud2, impl3, researcher              │
+│  Flexible: antigravity, kilo, cline, icline                        │
+│  Manual: claude, gpt, gemini (minimized)                           │
+│                                                                     │
+│  API KEYS: OpenRouter, OpenAI, Anthropic, Google (Chief manages)   │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+**This is the final, complete architecture. Shall I now create the actual `.forge/` directory with all config files, templates, and the first GSD tasks?**
