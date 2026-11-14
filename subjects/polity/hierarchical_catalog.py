@@ -2487,3 +2487,30 @@ def get_subtopic(chapter_id: str, subtopic_id: str):
             if s.get("subtopic_id") == subtopic_id:
                 return s
     return None
+
+
+# Indexed dictionaries derived from CHAPTERS_CATALOG
+TOPICS_CATALOG = {}
+SUBTOPICS_CATALOG = {}
+SUBATOMIC_ATOMS_ENRICHED = {}
+
+for ch_id, ch_data in CHAPTERS_CATALOG.items():
+    for topic in ch_data.get('topics', []):
+        t_id = topic.get('topic_id', '')
+        topic_copy = dict(topic)
+        topic_copy['chapter_id'] = ch_id
+        topic_copy['chapter_title'] = ch_data.get('title', '')
+        TOPICS_CATALOG[t_id] = topic_copy
+        for sub in topic.get('subtopics', []):
+            s_id = sub.get('subtopic_id', '')
+            sub_copy = dict(sub)
+            sub_copy['chapter_id'] = ch_id
+            sub_copy['topic_id'] = t_id
+            SUBTOPICS_CATALOG[s_id] = sub_copy
+            for atom in sub.get('subatomic_atoms', []):
+                a_id = atom.get('atom_id', '')
+                if a_id:
+                    atom_copy = dict(atom)
+                    atom_copy['chapter_id'] = ch_id
+                    atom_copy['subtopic_id'] = s_id
+                    SUBATOMIC_ATOMS_ENRICHED[a_id] = atom_copy

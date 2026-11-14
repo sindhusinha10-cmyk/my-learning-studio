@@ -8,6 +8,13 @@ polity/work/preview/
 scratch/
 .kilo/
 Oct 26 - 01_03/
+_temp/
+
+# Node / Next.js builds
+node_modules/
+webapp/node_modules/
+webapp/.next/
+*.tsbuildinfo
 
 # Large reference PDF archives preserved locally on disk
 *.pdf
