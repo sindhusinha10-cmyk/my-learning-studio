@@ -374,5 +374,16 @@ the rows and not this table: 7 served, 10 held, 59 retired or deleted, 0 unaccou
 | `Statesmen_attend_the_inaugural_a…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
 | `Statesmen_debating_in_Constituti…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
 | `Storyboard_of_historical_politic…_20261026014432.jpg` | retired, deletion scheduled: end of R8 | ingested at 96cbde1 for chapter 2, which prints no raster; no register, no caption and no source names it |
+| `p01-1773-regulating-act.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p02-1784-pitts-india-act.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p03-1813-charter-act.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p04-1833-charter-act.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p05-1853-charter-act.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p06-1858-proclamation.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p07-1861-councils-act.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p08-1892-councils-act.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p09-1909-morley-minto.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p10-1919-montford.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
+| `p11-1927-simon-commission.jpg` | held: R4, station 01a-01c | historical period scene plate for constitutional development station 01a-01c |
 
-**Counts, checkable by counting the rows above:** 7 served, 10 held, 59 retired and scheduled.
+**Counts, checkable by counting the rows above:** 7 served, 21 held, 59 retired and scheduled.
