@@ -304,3 +304,4 @@ body {
 with open('polity/book/12-union-executive.html', 'w', encoding='utf-8') as f:
     f.write(sanitize_nodash(ch12_content))
 print("Upgraded polity/book/12-union-executive.html with storytelling, SVGs, and MPPSC models.")
+

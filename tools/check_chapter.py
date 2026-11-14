@@ -22,7 +22,7 @@ POL = os.path.join(HERE, '..', 'polity')
 BOOK_SRC = os.path.join(POL, 'book', 'src')
 
 # pages that are not chapters, and the band each is held to
-EXEMPT = {'index', 'figures', 'scenes'}
+EXEMPT = {'index', 'figures', 'scenes', 'ARCHITECTURE-BLUEPRINT'}
 # No upper bound: the word caps were withdrawn on 24 October 2026.
 # A chapter runs as long as its subject needs, and the floor is only a sanity check.
 BAND = {'04-mains-answer': (1800, None), '03c-the-legacy': (2500, None)}
@@ -125,7 +125,7 @@ def main(argv):
     # while this tool printed 29 of 29, because it only ever looked at the pages
     # it had been told about. The four surfaces that are not chapters are named
     # here, and every other page has to be in the manifest or be reported.
-    surfaces = {'index', 'figures', 'scenes', 'read'}
+    surfaces = {'index', 'figures', 'scenes', 'read', 'ARCHITECTURE-BLUEPRINT'}
     outside = [f for f in sorted(os.listdir(POL))
                if f.endswith('.html') and f[:-5] not in man
                and f[:-5] not in surfaces]

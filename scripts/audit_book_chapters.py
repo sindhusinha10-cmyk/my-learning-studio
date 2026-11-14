@@ -62,3 +62,4 @@ for r in results:
     else:
         status = "RICH" if r['svgs'] >= 8 else ("ADEQUATE" if r['svgs'] >= 3 else "NEEDS EXPANSION")
         print(f"{r['file']:<32} | {r['words']:<6} | {r['svgs']:<4} | {r['imgs']:<4} | {r['mp']:<4} | {r['traps']:<5} | {status}")
+

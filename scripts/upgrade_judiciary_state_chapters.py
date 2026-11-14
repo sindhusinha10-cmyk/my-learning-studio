@@ -270,3 +270,4 @@ body {
 with open('polity/book/16-supreme-court.html', 'w', encoding='utf-8') as f:
     f.write(sanitize_nodash(ch16_content))
 print("Upgraded polity/book/16-supreme-court.html with storytelling, SVGs, and MPPSC models.")
+

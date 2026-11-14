@@ -596,3 +596,4 @@ print("Upgraded polity/book/06-citizenship.html with storytelling, SVGs, and MPP
 with open('polity/book/07-fundamental-rights.html', 'w', encoding='utf-8') as f:
     f.write(sanitize_nodash(ch07_content))
 print("Upgraded polity/book/07-fundamental-rights.html with storytelling, SVGs, and MPPSC models.")
+

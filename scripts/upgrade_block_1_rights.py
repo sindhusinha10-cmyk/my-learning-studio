@@ -363,3 +363,4 @@ body {
 with open('polity/book/05-union-and-territory.html', 'w', encoding='utf-8') as f:
     f.write(sanitize_nodash(ch05_content))
 print("Upgraded polity/book/05-union-and-territory.html with storytelling, SVGs, and MPPSC models.")
+
