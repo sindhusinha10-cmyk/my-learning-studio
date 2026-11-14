@@ -39,7 +39,7 @@ All facts, seat numbers, dates, committee chairs, and constitutional doctrines m
 
 ### 2. UNCOMPROMISING REPOSITORY INVARIANTS:
 1. ZERO-DASH INVARIANT:
-   - The em-dash character (—) and en-dash character (–) are strictly forbidden across all text, code, tables, and captions.
+   - The em-dash character ( - ) and en-dash character ( - ) are strictly forbidden across all text, code, tables, and captions.
    - Any instance of an em-dash or en-dash constitutes an immediate invariant failure. Use hyphens (-), colons (:), or parentheses only.
 2. ZERO THIRD-PARTY ATTRIBUTION INVARIANT:
    - Zero citations, mentions, or borrowing from informal coaching handles, unverified YouTube channels (such as "Bookstawa"), or commercial coaching notes.

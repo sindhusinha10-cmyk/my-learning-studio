@@ -52,6 +52,6 @@ Please evaluate the chapter across these 4 areas:
      * If you identify a major conceptual conflict or ambiguity, formulate it as a complete, ready-to-answer prompt with all relevant background context so that I can make a definitive decision.
 
 IMPORTANT INVARIANTS:
-- Do NOT use em-dashes (—) or en-dashes (–). Use standard hyphens (-), colons (:), or parentheses only.
+- Do NOT use em-dashes ( - ) or en-dashes ( - ). Use standard hyphens (-), colons (:), or parentheses only.
 - Do NOT cite or mention informal coaching handles or YouTube channels. Cite only canonical academic and statutory sources (Laxmikanth, D.D. Basu, J.N. Pandey, Constituent Assembly Debates).
 ```

@@ -146,7 +146,7 @@ For every major phase, include a dedicated figure callout matching the image com
 - Figure 1.15: Constituent Assembly First Session in Central Hall (Scene 30)
 
 ### V. STRICT STYLISTIC & TYPOGRAPHICAL INVARIANTS
-1. ZERO EM-DASHES AND EN-DASHES: Under no circumstances may an em-dash (—) or en-dash (–) be used. 
+1. ZERO EM-DASHES AND EN-DASHES: Under no circumstances may an em-dash ( - ) or en-dash ( - ) be used. 
    Use standard hyphens (-), colons (:), commas, or parentheses.
 2. STRICT ZERO-TOLERANCE ATTRIBUTION: Do not cite, mention, or borrow phrasing from informal coaching 
    handles or YouTube channels. Cite only canonical academic and statutory authorities.

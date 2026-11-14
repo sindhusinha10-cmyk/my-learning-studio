@@ -1,14 +1,14 @@
-# Research Prompt — Indian Polity & Governance, Chapter 02: Making of the Constitution (1946–1950)
+# Research Prompt  -  Indian Polity & Governance, Chapter 02: Making of the Constitution (1946 - 1950)
 
 You are an expert constitutional scholar and senior civil services mentor preparing an exhaustive, high-density study compendium for the **UPSC Civil Services Examination (Prelims & Mains GS-II)** and the **Madhya Pradesh Public Service Commission (MPPSC State Services)**.
 
-Your job is to provide complete, verified, authoritative material derived from primary constitutional texts, Constituent Assembly Debates (CAD), leading commentaries (M. Laxmikanth 8th Edition, Dr. D.D. Basu, J.N. Pandey, Granville Austin), and examination question banks (Ghatna Chakra Purvavlokan 2026, Vision IAS, CivilsDaily Mains X-Factor, Physics Wallah Udaan 2026, and MPPSC Prelims/Mains 1990–2025).
+Your job is to provide complete, verified, authoritative material derived from primary constitutional texts, Constituent Assembly Debates (CAD), leading commentaries (M. Laxmikanth 8th Edition, Dr. D.D. Basu, J.N. Pandey, Granville Austin), and examination question banks (Ghatna Chakra Purvavlokan 2026, Vision IAS, CivilsDaily Mains X-Factor, Physics Wallah Udaan 2026, and MPPSC Prelims/Mains 1990 - 2025).
 
 ---
 
 ## Strict Editorial and Style Constraints
 
-1. **No Punctuation Dashes**: Under no circumstances should hyphens (`-`), en-dashes (`–`), or em-dashes (`—`) be used as punctuation marks in running narrative prose or bullet points. Use subordinating conjunctions, relative clauses, commas, colons, or semi-colons instead.
+1. **No Punctuation Dashes**: Under no circumstances should hyphens (`-`), en-dashes (` - `), or em-dashes (` - `) be used as punctuation marks in running narrative prose or bullet points. Use subordinating conjunctions, relative clauses, commas, colons, or semi-colons instead.
 2. **Professional Administrative Voice**: Write in the formal, analytical tone of a senior civil servant or senior constitutional jurist. Avoid colloquialisms, superficial bullet dumping, and AI rhetorical clichés.
 3. **Reason Before Provision**: Never state an institution or article in isolation. Always articulate the preceding governance crisis or imperial failure, the specific legal mechanism designed in response, its operational effect, and the resulting constitutional doctrine.
 4. **No External Internet Search Required**: All foundational data, numbers, dates, committee rosters, borrowed provisions, and state-specific figures are already present in the workspace resource library and primary constitutional records.
@@ -20,7 +20,7 @@ Your job is to provide complete, verified, authoritative material derived from p
 
 | Field | Detail |
 |---|---|
-| **Chapter** | 02: Making of the Constitution (1946–1950) |
+| **Chapter** | 02: Making of the Constitution (1946 - 1950) |
 | **Syllabus Mapping** | UPSC GS-II: Historical underpinnings, evolution, features, amendments, significant provisions and basic structure. MPPSC Paper II Part A Unit 1: Framing of the Indian Constitution, Constituent Assembly, Role of Dr. B.R. Ambedkar, Preamble, and Salient Features. |
 | **The Core Analytical Question** | **How did the Constituent Assembly resolve the existential tension between national unity and provincial diversity, and why did the trauma of Partition transform an initially decentralized federation into an indissoluble Union with a pronounced unitary tilt?** |
 
@@ -30,7 +30,7 @@ Your job is to provide complete, verified, authoritative material derived from p
 
 Every section below must be elaborated in comprehensive narrative prose:
 
-### 2.1 The Demand Evolution (1895–1946)
+### 2.1 The Demand Evolution (1895 - 1946)
 * The Swaraj Bill of 1895 (attributed to Bal Gangadhar Tilak) containing early fundamental rights and freedom of expression.
 * Mahatma Gandhi's declaration in *Young India* (1922) that India's political destiny must be fashioned by Indians themselves, reiterated in his 19 November 1939 article *The Only Way* in *Harijan* (stating that the Constituent Assembly alone can produce an indigenous constitution fully representing the will of the people).
 * The Commonwealth of India Bill 1925 and the Nehru Report 1928 (the first indigenous attempt at formulating a complete constitutional framework with fundamental rights and responsible government).
@@ -43,7 +43,7 @@ Every section below must be elaborated in comprehensive narrative prose:
 * Detailed formula of composition: Total 389 members (292 from 11 British Governor Provinces, 4 from Chief Commissioners Provinces of Delhi, Ajmer-Merwara, Coorg, and British Baluchistan, and 93 from Princely States).
 * Allocation of seats roughly in proportion of one seat per million population; division of provincial seats among three communities: General, Muslims, and Sikhs (the latter only in Punjab).
 * Nature of the franchise: Members elected through indirect election by Provincial Legislative Assemblies (constituted under the Government of India Act 1935) via proportional representation by means of a single transferable vote, while Princely State representatives were determined through consultation.
-* Elections held in July–August 1946: Congress securing 208 seats, Muslim League 73 seats, Independents 8 seats, and minor parties 7 seats.
+* Elections held in July - August 1946: Congress securing 208 seats, Muslim League 73 seats, Independents 8 seats, and minor parties 7 seats.
 * The 2 September 1946 Interim Government formed under Jawaharlal Nehru (Vice-President of the Executive Council), followed by the Muslim League joining on 26 October 1946. Portfolio distribution: Nehru (External Affairs and Commonwealth Relations), Sardar Patel (Home, Information and Broadcasting), Dr. John Mathai (Finance, later Transport), Liaquat Ali Khan (Finance from October), Baldev Singh (Defence), Dr. Rajendra Prasad (Food and Agriculture), C. Rajagopalachari (Education and Arts), Jagjivan Ram (Labour).
 
 ### 2.3 Sessions, Mechanics, and Transformation by Partition
@@ -165,6 +165,6 @@ The returned dossier must contain all standard analytical engines:
 4. **Provisions Table**: Exact analysis of Articles 393, 394, 395, and original Article 368.
 5. **Judgments Dossier**: Nine-point case briefs for *In re Berubari Union (1960)*, *Kesavananda Bharati v. State of Kerala (1973)*, and *State of Punjab v. Sat Pal Dang (1969)* on constitutional continuity.
 6. **PSC Drill**: Complete six-part examination drill (40 True/False statements, 4 Matching sets, 3 Chronology sets, 5 Assertion-Reason sets, 10 MP-specific MCQs, and 3 Mains question skeletons).
-7. **PYQ Register**: Verbatim UPSC Prelims/Mains (2013–2025) and MPPSC Prelims/Mains (1990–2025).
+7. **PYQ Register**: Verbatim UPSC Prelims/Mains (2013 - 2025) and MPPSC Prelims/Mains (1990 - 2025).
 8. **Vector SVG Specifications**: Technical diagrams illustrating the Assembly evolution, the 5-pillar borrowed features matrix, and the constitutional timeline.
 9. **Claim Blocks**: Machine-checkable extracts coded `V-`, `J-`, `F-`, `M-`, and `P-`.

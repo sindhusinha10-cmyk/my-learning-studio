@@ -1,15 +1,15 @@
-# Blueprint — Indian Polity & Governance, Chapter 02: Making of the Constitution (1946–1950)
+# Blueprint  -  Indian Polity & Governance, Chapter 02: Making of the Constitution (1946 - 1950)
 
-This master blueprint establishes the architectural foundation, visual layouts, and content specifications for Chapter 02 (*Making of the Constitution, 1946–1950*), synthesizing all materials from our 40 ingested resources (M. Laxmikanth 8th Edition, Dr. D.D. Basu 26th Edition, Ghatna Chakra Purvavlokan 2026, Vision IAS, CivilsDaily Mains X-Factor, Physics Wallah Udaan 2026, and MPPSC PYQs 1990–2025).
+This master blueprint establishes the architectural foundation, visual layouts, and content specifications for Chapter 02 (*Making of the Constitution, 1946 - 1950*), synthesizing all materials from our 40 ingested resources (M. Laxmikanth 8th Edition, Dr. D.D. Basu 26th Edition, Ghatna Chakra Purvavlokan 2026, Vision IAS, CivilsDaily Mains X-Factor, Physics Wallah Udaan 2026, and MPPSC PYQs 1990 - 2025).
 
 ---
 
 ## 1. Chapter Identity & Core Thesis
 
 * **Chapter Code**: `02-making-of-constitution`
-* **Title**: Making of the Constitution (1946–1950)
+* **Title**: Making of the Constitution (1946 - 1950)
 * **Core Analytical Problem**: How did the Constituent Assembly resolve the existential tension between national unity and provincial diversity, and why did the trauma of Partition transform an initially decentralized federation into an indissoluble Union with a pronounced unitary tilt?
-* **Editorial Constraint**: Strict adherence to professional senior civil servant prose. **Zero punctuation dashes (`-` or `—`) in running narrative prose**. All compound ideas must be connected using formal subordinating clauses, semi-colons, and legal transitions.
+* **Editorial Constraint**: Strict adherence to professional senior civil servant prose. **Zero punctuation dashes (`-` or ` - `) in running narrative prose**. All compound ideas must be connected using formal subordinating clauses, semi-colons, and legal transitions.
 
 ---
 

@@ -127,7 +127,7 @@ Author the four standardized operational prompt files in `polity/prompts/` using
 4. INVARIANTS AND AUDIT RULES (HARD CONSTRAINTS)
 ========================================================================================
 1. ZERO-DASH INVARIANT:
-   - Zero em-dashes (—) and zero en-dashes (–) anywhere in prose, code, tables, or markdown.
+   - Zero em-dashes ( - ) and zero en-dashes ( - ) anywhere in prose, code, tables, or markdown.
    - Hyphens (-), colons (:), and parentheses only. Every single violation loses 1 full mark.
 2. ZERO THIRD-PARTY COACHING ATTRIBUTIONS:
    - Derive facts solely from: CAD, Constitution of India, Ambedkar's writings, Austin, Basu, Pandey, Laxmikanth, and official PSC archives.

@@ -49,7 +49,7 @@ PART 1 · THE EDITOR'S DECISIONS & NON-NEGOTIABLE INVARIANTS
 1. **NO FACT MAY BE LOST**: 
    - No fact is ever deleted to make a page fit. The repair for an inventory sentence or long list of names is a structured table, never a deleted sentence.
 2. **ZERO-DASH RULE (ABSOLUTE)**:
-   - Zero em-dashes (—) and zero en-dashes (–) anywhere in prose, code, captions, tables, or markdown.
+   - Zero em-dashes ( - ) and zero en-dashes ( - ) anywhere in prose, code, captions, tables, or markdown.
    - Use standard hyphens (-), colons (:), or parentheses only. Every single dash violation loses 1 full mark.
 3. **CANONICAL JURISPRUDENCE ONLY**:
    - Zero citation, mention, or borrowing from third-party tutoring channels, commercial coaching imprints, or YouTube handles (such as "Bookstawa").
