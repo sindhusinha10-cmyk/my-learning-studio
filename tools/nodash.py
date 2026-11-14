@@ -50,6 +50,7 @@ SURFACES = [
     'book/26-elections-reforms.html', 'book/28-exam-laboratories.html',
     'book/read.html',
     '../subjects/polity/composite-visuals.html',
+    '../subjects/polity/autonomous-creative-showcase.html',
 ]
 
 
