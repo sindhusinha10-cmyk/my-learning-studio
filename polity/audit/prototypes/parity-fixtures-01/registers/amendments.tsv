@@ -1,0 +1,4 @@
+source_row_id	generation_status	exclusion_reason	amendment_number	amendment_year	assent_locator	commencement_date	provisions_touched	present_effect	teaching_station_ids
+AMD-FIX-001	included		Fixture 1	2001	Fixture Gazette F1	2001-02-03	F1	Fixture effect one remains current	fix-amendment-1
+AMD-FIX-002	included		Fixture 2	2002	Fixture Gazette F2	2002-03-04	F2	Fixture effect two remains current	fix-amendment-2
+AMD-FIX-003	excluded	Fixture exclusion for completeness testing	Fixture 3	2003	Fixture Gazette F3	2003-04-05	F3	Fixture effect three is spent	fix-amendment-3

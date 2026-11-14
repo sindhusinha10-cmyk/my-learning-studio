@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" role="img" aria-labelledby="title desc">
+<title id="title">Drafting Committee workshop and draft evolution</title>
+<desc id="desc">A labelled committee room with seven original Drafting Committee seats, two replacements, input reports, B. N. Rau draft, public comment, readings and the size change from 243 articles to 315 and then 395.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs>
+<rect x="0" y="0" width="1200" height="830" fill="#fdfcf8"/>
+<text x="38.0" y="42.0" font-family="Georgia, 'DejaVu Serif', Palatino, serif" font-size="27" font-weight="700" fill="#23211e" text-anchor="start">Inside the drafting workshop: how reports became a Constitution</text>
+<text x="38.0" y="68.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="14.5" font-weight="400" fill="#6f675c" text-anchor="start">A room and workflow plate. The table shows who handled the text. The side panels show where decisions entered and where the draft went next.</text>
+
+<rect x="35" y="92" width="238" height="476" rx="10" fill="#faf7f0" stroke="#33475b" stroke-width="1.5"/>
+<text x="58.0" y="124.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="700" fill="#33475b" text-anchor="start" letter-spacing="0.09em">WHAT ENTERED THE ROOM</text>
+<rect x="55" y="150" width="198" height="76" rx="6" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.2"/>
+<text x="67.0" y="172.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#33475b" text-anchor="start" letter-spacing="0.08em">OBJECTIVES</text>
+<text x="67.0" y="190.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">The purpose set by the</text>
+<text x="67.0" y="205.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">Objectives Resolution</text>
+<line x1="253" y1="186" x2="304" y2="186" stroke="#33475b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="55" y="236" width="198" height="76" rx="6" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.2"/>
+<text x="67.0" y="258.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#33475b" text-anchor="start" letter-spacing="0.08em">COMMITTEE REPORTS</text>
+<text x="67.0" y="276.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">Union, provincial, rights</text>
+<text x="67.0" y="291.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">and minorities decisions</text>
+<line x1="253" y1="272" x2="304" y2="272" stroke="#33475b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="55" y="322" width="198" height="76" rx="6" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.2"/>
+<text x="67.0" y="344.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#33475b" text-anchor="start" letter-spacing="0.08em">RAU WORKING DRAFT</text>
+<text x="67.0" y="362.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">October 1947</text>
+<text x="67.0" y="377.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">243 Articles · 13 Schedules</text>
+<line x1="253" y1="358" x2="304" y2="358" stroke="#33475b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="55" y="408" width="198" height="76" rx="6" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.2"/>
+<text x="67.0" y="430.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#33475b" text-anchor="start" letter-spacing="0.08em">1935 MACHINERY FILE</text>
+<text x="67.0" y="448.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">Lists, services, courts and</text>
+<text x="67.0" y="463.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">emergency machinery to test</text>
+<line x1="253" y1="444" x2="304" y2="444" stroke="#33475b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="55" y="496" width="198" height="56" rx="7" fill="#f1e5e3" stroke="#74383c" stroke-width="1.2"/>
+<text x="68.0" y="516.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="400" fill="#23211e" text-anchor="start">INPUT RULE</text>
+<text x="68.0" y="530.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="400" fill="#23211e" text-anchor="start">Committees settle policy.</text>
+<text x="68.0" y="544.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="400" fill="#23211e" text-anchor="start">Draftsmen give legal form.</text>
+<rect x="300" y="92" width="570" height="476" rx="12" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.6"/>
+<text x="326.0" y="124.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="700" fill="#74383c" text-anchor="start" letter-spacing="0.07em">DRAFTING COMMITTEE ROOM · APPOINTED 29 AUGUST 1947</text>
+<rect x="326" y="142" width="162" height="66" rx="6" fill="#e8eef2" stroke="#33475b" stroke-width="1.2"/>
+<text x="407.0" y="164.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#33475b" text-anchor="middle" letter-spacing="0.08em">ADVISER DESK</text>
+<text x="407.0" y="182.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="middle">B. N. Rau</text>
+<text x="407.0" y="197.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="middle">Constitutional Adviser</text>
+<rect x="682" y="142" width="162" height="66" rx="6" fill="#e8eef2" stroke="#33475b" stroke-width="1.2"/>
+<text x="763.0" y="164.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#33475b" text-anchor="middle" letter-spacing="0.08em">SECRETARIAT DESK</text>
+<text x="763.0" y="182.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="middle">S. N. Mukherjee</text>
+<text x="763.0" y="197.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="middle">Chief Draftsman</text>
+<ellipse cx="585" cy="318" rx="205" ry="102" fill="#f5ead2" stroke="#8b7434" stroke-width="2"/>
+<text x="585.0" y="286.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="700" fill="#8b7434" text-anchor="middle" letter-spacing="0.1em">THE WORK ON THE TABLE</text>
+<rect x="452" y="304" width="76" height="48" rx="4" fill="#fdfcf8" stroke="#d8d0c0" stroke-width="1.1"/>
+<text x="490.0" y="325.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#23211e" text-anchor="middle">REPORT</text>
+<rect x="527" y="304" width="76" height="48" rx="4" fill="#fdfcf8" stroke="#d8d0c0" stroke-width="1.1"/>
+<text x="565.0" y="325.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#23211e" text-anchor="middle">DRAFT</text>
+<rect x="602" y="304" width="76" height="48" rx="4" fill="#fdfcf8" stroke="#d8d0c0" stroke-width="1.1"/>
+<text x="640.0" y="325.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#23211e" text-anchor="middle">ARTICLE</text>
+<text x="640.0" y="337.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#23211e" text-anchor="middle">FILE</text>
+<text x="585.0" y="375.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="400" fill="#6f675c" text-anchor="middle">Compare · harmonise · draft</text>
+<text x="585.0" y="390.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="400" fill="#6f675c" text-anchor="middle">Number · cross refer · clean text</text>
+<circle cx="585.0" cy="205.0" r="17" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="585.0" y="212.0" font-family="Georgia, 'DejaVu Serif', Palatino, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">•</text>
+<text x="585.0" y="177.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#74383c" text-anchor="middle" letter-spacing="0.05em">CHAIR</text>
+<text x="585.0" y="191.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#23211e" text-anchor="middle">B. R. Ambedkar</text>
+<circle cx="420.0" cy="250.0" r="17" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="420.0" y="257.0" font-family="Georgia, 'DejaVu Serif', Palatino, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">•</text>
+<text x="420.0" y="222.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#33475b" text-anchor="middle" letter-spacing="0.05em">MEMBER</text>
+<text x="420.0" y="236.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#23211e" text-anchor="middle">Alladi Krishnaswami Ayyar</text>
+<circle cx="750.0" cy="250.0" r="17" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="750.0" y="257.0" font-family="Georgia, 'DejaVu Serif', Palatino, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">•</text>
+<text x="750.0" y="222.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#33475b" text-anchor="middle" letter-spacing="0.05em">MEMBER</text>
+<text x="750.0" y="236.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#23211e" text-anchor="middle">N. Gopalaswami Ayyangar</text>
+<circle cx="405.0" cy="345.0" r="17" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="405.0" y="352.0" font-family="Georgia, 'DejaVu Serif', Palatino, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">•</text>
+<text x="405.0" y="379.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#3e5a4c" text-anchor="middle" letter-spacing="0.05em">MEMBER</text>
+<text x="405.0" y="393.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#23211e" text-anchor="middle">K. M. Munshi</text>
+<circle cx="765.0" cy="345.0" r="17" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="765.0" y="352.0" font-family="Georgia, 'DejaVu Serif', Palatino, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">•</text>
+<text x="765.0" y="379.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#3e5a4c" text-anchor="middle" letter-spacing="0.05em">MEMBER</text>
+<text x="765.0" y="393.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#23211e" text-anchor="middle">Syed Mohammad Saadulla</text>
+<circle cx="475.0" cy="430.0" r="17" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="475.0" y="437.0" font-family="Georgia, 'DejaVu Serif', Palatino, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">•</text>
+<text x="475.0" y="464.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#96603f" text-anchor="middle" letter-spacing="0.05em">ORIGINAL</text>
+<text x="475.0" y="478.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#23211e" text-anchor="middle">B. L. Mitter</text>
+<circle cx="695.0" cy="430.0" r="17" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="695.0" y="437.0" font-family="Georgia, 'DejaVu Serif', Palatino, serif" font-size="20" font-weight="700" fill="white" text-anchor="middle">•</text>
+<text x="695.0" y="464.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#96603f" text-anchor="middle" letter-spacing="0.05em">ORIGINAL</text>
+<text x="695.0" y="478.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#23211e" text-anchor="middle">D. P. Khaitan</text>
+<rect x="326" y="482" width="518" height="68" rx="7" fill="#f4ecd9" stroke="#8b7434" stroke-width="1.2"/>
+<text x="344.0" y="504.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="700" fill="#8b7434" text-anchor="start" letter-spacing="0.07em">SEVEN SEATS · NINE PERSONS SERVED</text>
+<text x="344.0" y="524.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="400" fill="#23211e" text-anchor="start">Mitter resigned: N. Madhava Rau replaced him.</text>
+<text x="344.0" y="539.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="400" fill="#23211e" text-anchor="start">Khaitan died: T. T. Krishnamachari replaced him.</text>
+<rect x="895" y="92" width="270" height="476" rx="10" fill="#faf7f0" stroke="#3e5a4c" stroke-width="1.5"/>
+<text x="918.0" y="124.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="700" fill="#3e5a4c" text-anchor="start" letter-spacing="0.09em">WHAT LEFT THE ROOM</text>
+<rect x="915" y="148" width="230" height="68" rx="6" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.2"/>
+<text x="927.0" y="170.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#3e5a4c" text-anchor="start" letter-spacing="0.08em">PUBLISHED DRAFT</text>
+<text x="927.0" y="188.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">February 1948</text>
+<text x="927.0" y="203.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">315 Articles · 8 Schedules</text>
+<line x1="1030" y1="216" x2="1030" y2="230" stroke="#3e5a4c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="915" y="230" width="230" height="68" rx="6" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.2"/>
+<text x="927.0" y="252.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#3e5a4c" text-anchor="start" letter-spacing="0.08em">PUBLIC COMMENT</text>
+<text x="927.0" y="270.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">Provincial governments, courts,</text>
+<text x="927.0" y="285.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">bar, universities and citizens</text>
+<line x1="1030" y1="298" x2="1030" y2="312" stroke="#3e5a4c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="915" y="312" width="230" height="68" rx="6" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.2"/>
+<text x="927.0" y="334.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#3e5a4c" text-anchor="start" letter-spacing="0.08em">REVISED DRAFT</text>
+<text x="927.0" y="352.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">October 1948</text>
+<text x="927.0" y="367.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">Comments return to the House</text>
+<line x1="1030" y1="380" x2="1030" y2="394" stroke="#3e5a4c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="915" y="394" width="230" height="68" rx="6" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.2"/>
+<text x="927.0" y="416.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#3e5a4c" text-anchor="start" letter-spacing="0.08em">ASSEMBLY READINGS</text>
+<text x="927.0" y="434.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">General debate, then clause</text>
+<text x="927.0" y="449.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">by clause, then final vote</text>
+<line x1="1030" y1="462" x2="1030" y2="476" stroke="#3e5a4c" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="915" y="476" width="230" height="68" rx="6" fill="#fffefa" stroke="#d8d0c0" stroke-width="1.2"/>
+<text x="927.0" y="498.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="700" fill="#3e5a4c" text-anchor="start" letter-spacing="0.08em">ADOPTED TEXT</text>
+<text x="927.0" y="516.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">26 November 1949</text>
+<text x="927.0" y="531.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12.5" font-weight="400" fill="#23211e" text-anchor="start">395 Articles · 8 Schedules</text>
+<path d="M 915 330 C 850 330, 855 392, 800 392" stroke="#74383c" stroke-width="1.8" fill="none" marker-end="url(#arrow)" stroke-dasharray="5 4"/>
+<text x="852.0" y="420.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#74383c" text-anchor="middle">comments re-enter</text>
+<rect x="35" y="590" width="176" height="86" rx="8" fill="#e8eef2" stroke="#d8d0c0" stroke-width="1.2"/>
+<circle cx="59.0" cy="616.0" r="13" fill="#33475b" stroke="#fdfcf8" stroke-width="1.2"/>
+<text x="59.0" y="621.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">1</text>
+<text x="81.0" y="612.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">Committees</text>
+<text x="81.0" y="628.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">decide</text>
+<line x1="213" y1="633" x2="225" y2="633" stroke="#6f675c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="227" y="590" width="176" height="86" rx="8" fill="#e7efe7" stroke="#d8d0c0" stroke-width="1.2"/>
+<circle cx="251.0" cy="616.0" r="13" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="1.2"/>
+<text x="251.0" y="621.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">2</text>
+<text x="273.0" y="612.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">Rau</text>
+<text x="273.0" y="628.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">drafts</text>
+<line x1="405" y1="633" x2="417" y2="633" stroke="#6f675c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="419" y="590" width="218" height="86" rx="8" fill="#e8eef2" stroke="#d8d0c0" stroke-width="1.2"/>
+<circle cx="443.0" cy="616.0" r="13" fill="#33475b" stroke="#fdfcf8" stroke-width="1.2"/>
+<text x="443.0" y="621.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">3</text>
+<text x="465.0" y="612.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">Committee gives</text>
+<text x="465.0" y="628.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">legal form</text>
+<line x1="639" y1="633" x2="651" y2="633" stroke="#6f675c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="653" y="590" width="176" height="86" rx="8" fill="#e7efe7" stroke="#d8d0c0" stroke-width="1.2"/>
+<circle cx="677.0" cy="616.0" r="13" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="1.2"/>
+<text x="677.0" y="621.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">4</text>
+<text x="699.0" y="612.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">Country</text>
+<text x="699.0" y="628.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">comments</text>
+<line x1="831" y1="633" x2="843" y2="633" stroke="#6f675c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="845" y="590" width="176" height="86" rx="8" fill="#e8eef2" stroke="#d8d0c0" stroke-width="1.2"/>
+<circle cx="869.0" cy="616.0" r="13" fill="#33475b" stroke="#fdfcf8" stroke-width="1.2"/>
+<text x="869.0" y="621.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">5</text>
+<text x="891.0" y="612.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">Assembly</text>
+<text x="891.0" y="628.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">amends</text>
+<line x1="1023" y1="633" x2="1035" y2="633" stroke="#6f675c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="1037" y="590" width="176" height="86" rx="8" fill="#e7efe7" stroke="#d8d0c0" stroke-width="1.2"/>
+<circle cx="1061.0" cy="616.0" r="13" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="1.2"/>
+<text x="1061.0" y="621.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="12" font-weight="700" fill="white" text-anchor="middle">6</text>
+<text x="1083.0" y="612.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">Text is</text>
+<text x="1083.0" y="628.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13" font-weight="700" fill="#23211e" text-anchor="start">adopted</text>
+<rect x="35" y="694" width="1130" height="54" rx="7" fill="#f2eddd" stroke="#d8d0c0" stroke-width="1.2"/>
+<rect x="35" y="694" width="5" height="54" rx="2" fill="#8b7434" stroke="#8b7434" stroke-width="0"/>
+<text x="54.0" y="716.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#8b7434" text-anchor="start" letter-spacing="0.12em">EXAM LINE</text>
+<text x="54.0" y="736.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13.5" font-weight="600" fill="#23211e" text-anchor="start">Committees supplied conclusions; the Drafting Committee gave legal form.</text>
+<text x="1146.0" y="716.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="700" fill="#74383c" text-anchor="end" letter-spacing="0.12em">TRAP</text>
+<text x="1146.0" y="736.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="13.5" font-weight="400" fill="#23211e" text-anchor="end">243/13 is the Rau stage, not the February 1948 draft.</text>
+<text x="38.0" y="772.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11.5" font-weight="400" fill="#6f675c" text-anchor="start">SOURCE: Draft Constitution 1948, committee reports, CAD 4 Nov 1948 and 25 to 26 Nov 1949.</text>
+<text x="1162.0" y="772.0" font-family="'DejaVu Sans', Verdana, sans-serif" font-size="11" font-weight="400" fill="#6f675c" text-anchor="end">PROTOTYPE: locators attach before production</text>
+</svg>
