@@ -23,3 +23,9 @@ Oct 26 - 01_03/
 # Local Python tooling environment
 .venv/
 _temp/
+
+# Next.js webapp build artifacts and dependencies
+webapp/.next/
+webapp/node_modules/
+webapp/*.log
+
