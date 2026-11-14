@@ -2,1277 +2,684 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polity Master Blueprint Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyForge: Sovereign Polity Blueprint &amp; Curriculum Studio</title>
 <style>
 :root {
-  --navy: #1e293b;
-  --navy-light: #334155;
-  --slate: #475569;
-  --bg: #f8fafc;
-  --card: #ffffff;
+  --navy: #0f172a;
+  --navy-light: #1e293b;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent-border: #bfdbfe;
+  --emerald: #059669;
+  --emerald-light: #f0fdf4;
+  --amber: #d97706;
+  --amber-light: #fffbeb;
+  --rose: #e11d48;
+  --rose-light: #fff1f2;
+  --purple: #7c3aed;
+  --purple-light: #faf5ff;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-600: #475569;
+  --slate-700: #334155;
   --border: #e2e8f0;
-  --border-strong: #cbd5e1;
   --radius: 8px;
-  
-  /* Calm, Matte, Editorial Accent Palette (No Neon, No Harsh Black) */
-  --matte-slate-bg: #f1f5f9;
-  --matte-slate-border: #94a3b8;
-  --matte-slate-text: #1e293b;
-  
-  --matte-amber-bg: #fffbeb;
-  --matte-amber-border: #fcd34d;
-  --matte-amber-text: #92400e;
-  
-  --matte-rose-bg: #fff1f2;
-  --matte-rose-border: #fda4af;
-  --matte-rose-text: #9f1239;
-  
-  --matte-emerald-bg: #f0fdf4;
-  --matte-emerald-border: #86efac;
-  --matte-emerald-text: #166534;
-  
-  --matte-blue-bg: #eff6ff;
-  --matte-blue-border: #93c5fd;
-  --matte-blue-text: #1e40af;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background-color: var(--parchment);
-  color: var(--text-dark);
+  font-family: var(--font-sans);
+  color: var(--navy);
+  background: var(--slate-100);
   line-height: 1.6;
+  font-size: 15px;
 }
+
+/* TOP APP BAR */
 header {
   background: var(--navy);
-  color: white;
-  padding: 1.25rem 2rem;
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 3px solid var(--primary-light);
+  border-bottom: 3px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
 }
-.header-title h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
-.header-title p { font-size: 0.85rem; color: #94a3b8; }
-.header-actions { display: flex; gap: 0.75rem; align-items: center; }
-.badge {
-  display: inline-block;
-  padding: 0.25rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 9999px;
-  text-transform: uppercase;
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
-.badge-emerald { background: #d1fae5; color: #065f46; }
-.badge-navy { background: #e0e7ff; color: #1e3a8a; }
-.badge-amber { background: #fef3c7; color: #92400e; }
-.btn {
-  background: var(--primary);
-  color: white;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius);
-  font-size: 0.85rem;
+.header-brand h1 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.header-brand .badge-tag {
+  background: rgba(37, 99, 235, 0.3);
+  border: 1px solid var(--accent);
+  color: #93c5fd;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.quick-jump-select {
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
 }
-.btn:hover { background: var(--primary-light); }
-.btn-secondary { background: var(--navy-light); color: #cbd5e1; }
+.quick-jump-select:focus {
+  outline: 2px solid var(--accent);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.btn-primary { background: var(--accent); color: #ffffff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-secondary { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
 .btn-secondary:hover { background: #334155; }
-.layout {
-  display: flex;
-  height: calc(100vh - 72px);
+.btn-emerald { background: var(--emerald); color: #ffffff; }
+.btn-emerald:hover { background: #047857; }
+
+/* MAIN STUDIO LAYOUT */
+.studio-shell {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: calc(100vh - 56px);
   overflow: hidden;
 }
 
-/* SIDEBAR */
-aside {
-  width: 330px;
+/* SIDEBAR NAVIGATION */
+aside.studio-sidebar {
   background: #ffffff;
   border-right: 1px solid var(--border);
-  padding: 1.25rem 0.9rem;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  flex-shrink: 0;
-  overflow-y: auto;
-  height: 100%;
 }
-
-main {
-  flex: 1;
-  padding: 1.5rem 2rem;
-  overflow-y: auto;
-  height: 100%;
-  background: #f8fafc;
-}
-.nav-group-title {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-muted);
+.sidebar-header {
+  padding: 0.85rem 1rem;
+  background: var(--slate-50);
+  border-bottom: 1px solid var(--border);
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--slate-700);
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sidebar-content {
+  padding: 0.5rem;
+  flex: 1;
+}
+
+/* ACCORDION PARTS */
+.part-accordion {
   margin-bottom: 0.5rem;
-  padding-left: 0.5rem;
+  border: 1px solid var(--slate-200);
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+}
+.part-summary {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1e3a8a;
+  background: var(--slate-50);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid transparent;
+}
+.part-accordion[open] .part-summary {
+  border-bottom: 1px solid var(--slate-200);
+}
+.part-items {
+  padding: 0.35rem 0.4rem;
 }
 .nav-item {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--radius);
-  color: var(--navy-light);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
+  align-items: center;
+  padding: 0.45rem 0.6rem;
+  margin-bottom: 0.2rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.12s ease;
+  border: 1px solid transparent;
 }
-.nav-item:hover { background: #f1f5f9; color: var(--primary); }
-.nav-item.active { background: #eff6ff; color: var(--primary); font-weight: 600; }
-.nav-count { font-size: 0.75rem; background: #f1f5f9; padding: 0.15rem 0.4rem; border-radius: 4px; }
+.nav-item:hover {
+  background: var(--slate-100);
+  color: var(--accent);
+}
+.nav-item.active {
+  background: var(--accent-light);
+  color: #1e40af;
+  font-weight: 700;
+  border-color: var(--accent-border);
+}
+.nav-tag {
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  background: var(--slate-200);
+  color: #475569;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+.nav-item.active .nav-tag {
+  background: #bfdbfe;
+  color: #1e3a8a;
+  font-weight: 700;
+}
 
-/* MAIN CONTENT */
-main {
-  flex: 1;
-  padding: 2rem;
-  overflow-y: auto;
-  max-width: 1200px;
+/* BADGES */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
 }
+.badge-navy { background: #e0e7ff; color: #1e3a8a; }
+.badge-emerald { background: var(--emerald-light); color: #166534; }
+.badge-amber { background: var(--amber-light); color: #92400e; }
+.badge-rose { background: var(--rose-light); color: #9f1239; }
+
+/* WORKSPACE MAIN PANE */
+main.studio-workspace {
+  overflow-y: auto;
+  padding: 1.5rem 2rem;
+  background: var(--slate-100);
+}
+
+/* BREADCRUMB */
+.breadcrumb-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 0.82rem;
+  color: var(--slate-600);
+}
+.breadcrumb-links {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.breadcrumb-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.breadcrumb-links span {
+  color: var(--slate-400);
+}
+
+/* VIEW CARDS */
 .card {
-  background: var(--card-bg);
+  background: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: var(--shadow);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
 }
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1.5px solid var(--slate-100);
+  padding-bottom: 1rem;
 }
-.card-title { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
-.card-meta { font-size: 0.8rem; color: var(--text-muted); }
+.card-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem;
+}
+.card-subtitle {
+  font-size: 0.88rem;
+  color: var(--slate-600);
+  font-weight: 500;
+}
 
-/* VISUAL OPTIONS SELECTOR */
-.options-grid {
+/* FACT PILLS */
+.fact-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+.fact-pill {
+  font-size: 0.76rem;
+  padding: 0.3rem 0.65rem;
+  background: var(--slate-100);
+  border: 1px solid var(--slate-200);
+  border-radius: 5px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.35;
+}
+.fact-pill.a {
+  background: var(--emerald-light);
+  border-color: #bbf7d0;
+  color: #166534;
+}
+
+/* FOUR-PILLAR KNOWLEDGE BOX */
+.knowledge-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1rem;
+  margin: 1.25rem 0;
+}
+.knowledge-pillar {
+  padding: 1rem 1.15rem;
+  border-radius: 6px;
+  border-left: 4px solid;
+}
+.pillar-why {
+  background: var(--slate-50);
+  border-color: #3b82f6;
+}
+.pillar-why h5 { color: #1e40af; font-size: 0.85rem; font-weight: 800; margin-bottom: 0.35rem; }
+.pillar-how {
+  background: var(--amber-light);
+  border-color: #f59e0b;
+}
+.pillar-how h5 { color: #92400e; font-size: 0.85rem; font-weight: 800; margin-bottom: 0.35rem; }
+.pillar-outcome {
+  background: var(--emerald-light);
+  border-color: #10b981;
+}
+.pillar-outcome h5 { color: #166534; font-size: 0.85rem; font-weight: 800; margin-bottom: 0.35rem; }
+.pillar-trap {
+  background: var(--rose-light);
+  border-color: #f43f5e;
+}
+.pillar-trap h5 { color: #9f1239; font-size: 0.85rem; font-weight: 800; margin-bottom: 0.35rem; }
+.pillar-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+/* PREVIEW TABLES */
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin: 1rem 0;
+}
+.preview-table th {
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  font-weight: 700;
+  border: 1px solid #334155;
+}
+.preview-table td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+  color: #1e293b;
+}
+.preview-table tr:nth-child(even) { background: var(--slate-50); }
+
+/* VISUAL OPTIONS GRID */
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.85rem;
   margin: 1rem 0;
 }
 .option-card {
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  padding: 0.9rem;
+  background: #ffffff;
   cursor: pointer;
-  transition: all 0.2s;
-  background: #fafafa;
+  transition: all 0.15s ease;
 }
-.option-card:hover { border-color: var(--primary-light); }
+.option-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
 .option-card.selected {
-  border-color: var(--primary);
-  background: #eff6ff;
-  box-shadow: 0 0 0 1px var(--primary);
+  border-color: var(--accent);
+  background: var(--accent-light);
+  box-shadow: 0 0 0 1px var(--accent);
 }
-.option-badge { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--primary); }
-.option-title { font-size: 0.95rem; font-weight: 700; margin: 0.25rem 0; color: var(--navy); }
-.option-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+.option-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  display: block;
+}
+.option-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+.option-desc {
+  font-size: 0.8rem;
+  color: var(--slate-600);
+  line-height: 1.4;
+}
 
-/* SVG CONTAINER */
-.svg-preview {
-  background: white;
+/* LIVE SVG CANVAS CONTAINER */
+.svg-canvas-box {
+  background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  margin: 1.5rem 0;
-  overflow-x: auto;
-}
-.text-twin {
-  background: #f8fafc;
-  border-left: 4px solid var(--primary);
-  padding: 0.75rem 1rem;
-  font-size: 0.85rem;
-  color: var(--navy-light);
-  margin-top: 1rem;
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-.sketch-box {
-  background: #fefce8;
-  border: 1px dashed #ca8a04;
-  padding: 0.75rem 1rem;
-  font-size: 0.85rem;
-  color: #713f12;
-  margin-top: 0.75rem;
-  border-radius: var(--radius);
-}
-
-/* COMMENTS & REVIEW SECTION */
-.review-panel {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
   border-radius: var(--radius);
   padding: 1.25rem;
-  margin-top: 1.5rem;
+  margin: 1.25rem 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
 }
-.review-panel h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--navy); }
-.review-textarea {
-  width: 100%;
-  height: 90px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 0.75rem;
-  font-size: 0.875rem;
-  font-family: inherit;
-  margin: 0.5rem 0;
-  resize: vertical;
-}
-.review-controls {
+
+/* STEPPER FOOTER */
+.stepper-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-.saved-notes {
-  margin-top: 1rem;
-  font-size: 0.8rem;
-  background: white;
-  padding: 0.75rem;
-  border-radius: 4px;
-  border: 1px solid var(--border);
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--border);
 }
 
-/* MODEL ANSWERS TABLE */
+/* MODEL ANSWERS BOXES */
 .model-box {
-  margin-top: 1rem;
+  margin-top: 0.85rem;
   border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border-radius: 6px;
   overflow: hidden;
 }
 .model-header {
-  background: #f1f5f9;
-  padding: 0.5rem 1rem;
-  font-size: 0.8rem;
+  background: var(--slate-100);
+  padding: 0.5rem 0.85rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--navy);
   border-bottom: 1px solid var(--border);
 }
 .model-content {
-  padding: 0.75rem 1rem;
-  font-size: 0.85rem;
-  color: var(--navy-light);
-}
-
-/* FACT PILLS */
-.fact-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.75rem 0; }
-.fact-pill {
-  font-size: 0.7rem;
-  padding: 0.2rem 0.5rem;
-  background: #e2e8f0;
-  border-radius: 4px;
-  font-weight: 600;
+  padding: 0.85rem;
+  font-size: 0.88rem;
   color: #334155;
+  line-height: 1.55;
+  background: #ffffff;
 }
-.fact-pill.a { background: #dcfce7; color: #166534; }
-.fact-pill.b { background: #fef9c3; color: #854d0e; }
 
-/* PREVIEW TABLE STYLES */
-.preview-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.85rem;
-  margin: 0.5rem 0;
+/* TEXT TWIN & SKETCH */
+.text-twin-box {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  font-size: 0.9rem;
+  color: #14532d;
+  line-height: 1.55;
 }
-.preview-table th {
-  background: #334155;
-  color: #f8fafc;
-  padding: 0.6rem 0.75rem;
-  text-align: left;
-  font-weight: 700;
-  border: 1px solid #475569;
+.sketch-instruction-box {
+  background: #fefce8;
+  border: 1px solid #fde047;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  font-size: 0.88rem;
+  color: #713f12;
+  line-height: 1.55;
 }
-.preview-table td {
-  padding: 0.6rem 0.75rem;
-  border: 1px solid #e2e8f0;
-  vertical-align: top;
-  color: #1e293b;
-}
-.preview-table tr:nth-child(even) {
-  background: #f8fafc;
-}
-.preview-tag {
-  display: inline-block;
-  padding: 0.15rem 0.4rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  border-radius: 4px;
-}
-.tag-navy { background: #e0e7ff; color: #1e3a8a; }
-.tag-crimson { background: #fee2e2; color: #991b1b; }
-.tag-amber { background: #fef3c7; color: #92400e; }
-.tag-emerald { background: #dcfce7; color: #166534; }
-
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-title">
-    <h1>StudyForge: Sovereign Blueprint & Pedagogy Review Studio</h1>
-    <p>Constitutional History Module | Chapter 01B: Company Rule 1765 to 1853</p>
+  <div class="header-brand">
+    <h1>StudyForge Sovereign Studio</h1>
+    <span class="badge-tag">Polity Curriculum Master Blueprint</span>
   </div>
-  <div class="header-actions" style="display: flex; gap: 0.75rem; align-items: center;">
-    <button class="btn btn-primary" id="lock-toggle-btn" onclick="toggleBlueprintLock()" style="font-weight: 700; background: #2563eb; color: #ffffff; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer;">
-      🔓 Mode: Unlocked (Editable)
-    </button>
-    <button class="btn btn-secondary" onclick="exportUpdatedBlueprint()" style="background: #0f172a; color: #ffffff; border: 1px solid #334155; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer;">
-      📥 Export Modified Blueprint
-    </button>
-    <button class="btn btn-secondary" onclick="exportFeedback()" style="padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer;">
-      Export Auditor Dossier
-    </button>
+  <div class="header-controls">
+    <select class="quick-jump-select" id="quick-jump-select" onchange="jumpToChapter(this.value)">
+      <option value="">Jump to Chapter (39 Chapters)...</option>
+      <optgroup label="Part I: Constitutional Framework">
+        <option value="01A">Ch 01A: East India Trading Co (1600-1765)</option>
+        <option value="SUB-1.1">Ch 01B: Mansabdari, Zabt &amp; Company Rule</option>
+        <option value="01C">Ch 01C: Crown Rule (1858-1947)</option>
+        <option value="02-master">Ch 02: Making of the Constitution (1946-1950)</option>
+        <option value="03-master">Ch 03: Salient Features &amp; Sources</option>
+        <option value="04-master">Ch 04: Preamble to the Constitution</option>
+        <option value="05-master">Ch 05: Union &amp; its Territory (Arts 1-4)</option>
+        <option value="06-master">Ch 06: Citizenship (Arts 5-11)</option>
+        <option value="07-master">Ch 07: Fundamental Rights (Arts 12-35)</option>
+        <option value="08-master">Ch 08: Directive Principles of State Policy</option>
+        <option value="09-master">Ch 09: Fundamental Duties (Art 51A)</option>
+        <option value="10-master">Ch 10: Amendment of Constitution (Art 368)</option>
+        <option value="11-master">Ch 11: Basic Structure Doctrine</option>
+      </optgroup>
+      <optgroup label="Part II: System of Government">
+        <option value="14-master">Ch 14: Centre-State Relations (Arts 245-293)</option>
+      </optgroup>
+      <optgroup label="Part III: Central Government">
+        <option value="17-master">Ch 17: President of India (Arts 52-62)</option>
+      </optgroup>
+      <optgroup label="Part IV: State Government">
+        <option value="30-master">Ch 30: Governor of India (Arts 153-162)</option>
+      </optgroup>
+      <optgroup label="Part V: The Judiciary">
+        <option value="26-master">Ch 26: Supreme Court of India (Arts 124-147)</option>
+      </optgroup>
+      <optgroup label="Part VI: Local Government">
+        <option value="38-master">Ch 38: Panchayati Raj &amp; MP Panchayats</option>
+      </optgroup>
+    </select>
+    <a href="/polity/book/read.html" target="_blank" class="btn btn-secondary">📖 Book Reader</a>
+    <a href="/subjects/polity/composite-visuals.html" target="_blank" class="btn btn-secondary">🎨 Visual Studio</a>
   </div>
 </header>
 
-<div class="layout">
+<div class="studio-shell">
   <!-- SIDEBAR NAVIGATION -->
-  <aside>
-    <!-- 1. EXECUTIVE DASHBOARD -->
-    <div>
-      <div class="nav-group-title">Executive Dashboard</div>
-      <div class="nav-item active" data-key="war-room" onclick="switchAtom('war-room', this)">
-        <span>Multi-AI War Room &amp; Stats</span>
-        <span class="badge badge-emerald">Live</span>
-      </div>
-      <div class="nav-item" data-key="master-inventory" onclick="switchAtom('master-inventory', this)">
-        <span>Pre-1857 Master Inventory</span>
-        <span class="badge badge-emerald">40 Subtopics</span>
-      </div>
+  <aside class="studio-sidebar">
+    <div class="sidebar-header">
+      <span>Curriculum Master Index</span>
+      <span class="badge badge-emerald">39 Chapters</span>
     </div>
-
-    <!-- 2. PART I: CONSTITUTIONAL FRAMEWORK (40 SUBTOPICS) -->
-    <!-- PART I: CONSTITUTIONAL FRAMEWORK ACCORDION -->
-    <div style="margin-top: 1.25rem; border-top: 1px solid #e2e8f0; padding-top: 1rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-        <div class="nav-group-title" style="margin: 0; color: #1e3a8a; font-weight: 800;">
-          PART I: CONSTITUTIONAL FRAMEWORK
-        </div>
-        <span class="badge badge-emerald">40 Subtopics</span>
-      </div>
-      <div style="font-size: 0.75rem; color: #64748b; margin-bottom: 0.75rem; padding-left: 0.25rem;">
-        Chapter 1: The Pre-1857 Era (1400 to 1857)
-      </div>
-
-      <details style="margin-bottom: 0.4rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;" open>
-        <summary style="padding: 0.45rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span>Topic 1: Mughal Administrative Backdrop</span>
-          <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">5 subs</span>
+    
+    <div class="sidebar-content">
+      <!-- PART I -->
+      <details class="part-accordion" open>
+        <summary class="part-summary">
+          <span>Part I: Constitutional Framework</span>
+          <span class="nav-tag">11 Ch</span>
         </summary>
-        <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom(\'SUB-1.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.1: Mansabdari System (Rank, Salary & Zabt Land Revenue)">1.1: Mansabdari System (Rank, Salary & Zabt Land Revenue)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-1.1</span>
+        <div class="part-items">
+          <div class="nav-item" data-key="01A" onclick="switchAtom('01A', this)">
+            <span>Ch 01A: Trading Company</span>
+            <span class="nav-tag">1600-1765</span>
           </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-1.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.2: Zamindari vs Ryotwari Revenue Systems">1.2: Zamindari vs Ryotwari Revenue Systems</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-1.2</span>
+          <div class="nav-item active" data-key="SUB-1.1" onclick="switchAtom('SUB-1.1', this)">
+            <span>Ch 01B: Mansabdari &amp; Zabt (1.1)</span>
+            <span class="nav-tag">Core Atom</span>
           </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-1.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.3: Diwani vs Nizamat: The Bifurcated Sovereign Power">1.3: Diwani vs Nizamat: The Bifurcated Sovereign Power</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-1.3</span>
+          <div class="nav-item" data-key="01B-master" onclick="switchAtom('01B-master', this)">
+            <span>Ch 01B: Company Rule</span>
+            <span class="nav-tag">1765-1853</span>
           </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-1.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.4: The Imperial Farman Framework & European Enclaves">1.4: The Imperial Farman Framework & European Enclaves</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-1.4</span>
+          <div class="nav-item" data-key="01C" onclick="switchAtom('01C', this)">
+            <span>Ch 01C: Crown Rule</span>
+            <span class="nav-tag">1858-1947</span>
           </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-1.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="1.5: Fragmentation of the Mughal Centre & Rise of Regional States">1.5: Fragmentation of the Mughal Centre & Rise of Regional States</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-1.5</span>
+          <div class="nav-item" data-key="02-master" onclick="switchAtom('02-master', this)">
+            <span>Ch 02: Making of Constitution</span>
+            <span class="nav-tag">1946-1950</span>
+          </div>
+          <div class="nav-item" data-key="03-master" onclick="switchAtom('03-master', this)">
+            <span>Ch 03: Salient Features</span>
+            <span class="nav-tag">Sources</span>
+          </div>
+          <div class="nav-item" data-key="04-master" onclick="switchAtom('04-master', this)">
+            <span>Ch 04: Preamble</span>
+            <span class="nav-tag">Philosophy</span>
+          </div>
+          <div class="nav-item" data-key="05-master" onclick="switchAtom('05-master', this)">
+            <span>Ch 05: Union &amp; Territory</span>
+            <span class="nav-tag">Arts 1-4</span>
+          </div>
+          <div class="nav-item" data-key="06-master" onclick="switchAtom('06-master', this)">
+            <span>Ch 06: Citizenship</span>
+            <span class="nav-tag">Arts 5-11</span>
+          </div>
+          <div class="nav-item" data-key="07-master" onclick="switchAtom('07-master', this)">
+            <span>Ch 07: Fundamental Rights</span>
+            <span class="nav-tag">Arts 12-35</span>
+          </div>
+          <div class="nav-item" data-key="08-master" onclick="switchAtom('08-master', this)">
+            <span>Ch 08: Directive Principles</span>
+            <span class="nav-tag">Arts 36-51</span>
+          </div>
+          <div class="nav-item" data-key="09-master" onclick="switchAtom('09-master', this)">
+            <span>Ch 09: Fundamental Duties</span>
+            <span class="nav-tag">Art 51A</span>
+          </div>
+          <div class="nav-item" data-key="10-master" onclick="switchAtom('10-master', this)">
+            <span>Ch 10: Amendment</span>
+            <span class="nav-tag">Art 368</span>
+          </div>
+          <div class="nav-item" data-key="11-master" onclick="switchAtom('11-master', this)">
+            <span>Ch 11: Basic Structure</span>
+            <span class="nav-tag">Doctrine</span>
           </div>
         </div>
       </details>
 
-      <details style="margin-bottom: 0.4rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;" open>
-        <summary style="padding: 0.45rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span>Topic 2: Advent of Europeans & Charters</span>
-          <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">5 subs</span>
+      <!-- PART II -->
+      <details class="part-accordion">
+        <summary class="part-summary">
+          <span>Part II: System of Government</span>
+          <span class="nav-tag">5 Ch</span>
         </summary>
-        <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom(\'SUB-2.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.1: The 1600 Royal Charter of Queen Elizabeth I (15-Year Monopoly)">2.1: The 1600 Royal Charter of Queen Elizabeth I (15-Year Monopoly)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-2.1</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-2.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.2: Expansion of English Settlements & Early Factories (Surat to Calcutta)">2.2: Expansion of English Settlements & Early Factories (Surat to Calcutta)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-2.2</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-2.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.3: Charter of 1726 & Mayor Courts (First Crown Judicial Courts)">2.3: Charter of 1726 & Mayor Courts (First Crown Judicial Courts)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-2.3</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-2.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.4: Battle of Plassey (1757) & The 24 Parganas Grant">2.4: Battle of Plassey (1757) & The 24 Parganas Grant</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-2.4</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-2.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="2.5: Battle of Buxar (1764) & Military Supremacy in Northern India">2.5: Battle of Buxar (1764) & Military Supremacy in Northern India</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-2.5</span>
+        <div class="part-items">
+          <div class="nav-item" data-key="14-master" onclick="switchAtom('14-master', this)">
+            <span>Ch 14: Centre-State Relations</span>
+            <span class="nav-tag">Arts 245-293</span>
           </div>
         </div>
       </details>
 
-      <details style="margin-bottom: 0.4rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;" open>
-        <summary style="padding: 0.45rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span>Topic 3: Clive Dual Govt & Famine</span>
-          <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">5 subs</span>
+      <!-- PART III -->
+      <details class="part-accordion">
+        <summary class="part-summary">
+          <span>Part III: Central Government</span>
+          <span class="nav-tag">6 Ch</span>
         </summary>
-        <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom(\'SUB-3.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.1: Treaty of Allahabad (August 1765) & The Diwani Grant for 26 Lakh">3.1: Treaty of Allahabad (August 1765) & The Diwani Grant for 26 Lakh</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-3.1</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-3.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.2: Architecture of Dual Government: Separation of Power & Duty">3.2: Architecture of Dual Government: Separation of Power & Duty</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-3.2</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-3.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.3: Impoverishment of Nizamat & Devastation of Law and Order">3.3: Impoverishment of Nizamat & Devastation of Law and Order</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-3.3</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-3.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.4: The Great Bengal Famine of 1770 (10 Million Peasant Deaths)">3.4: The Great Bengal Famine of 1770 (10 Million Peasant Deaths)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-3.4</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-3.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="3.5: Company Insolvency, Crown Bailout & Call for Regulation">3.5: Company Insolvency, Crown Bailout & Call for Regulation</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-3.5</span>
+        <div class="part-items">
+          <div class="nav-item" data-key="17-master" onclick="switchAtom('17-master', this)">
+            <span>Ch 17: President of India</span>
+            <span class="nav-tag">Arts 52-62</span>
           </div>
         </div>
       </details>
 
-      <details style="margin-bottom: 0.4rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;" open>
-        <summary style="padding: 0.45rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span>Topic 4: Regulating Act & Supreme Court</span>
-          <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">5 subs</span>
+      <!-- PART IV -->
+      <details class="part-accordion">
+        <summary class="part-summary">
+          <span>Part IV: State Government</span>
+          <span class="nav-tag">4 Ch</span>
         </summary>
-        <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom(\'SUB-4.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.1: The Regulating Act of 1773: Statutory Genesis & Parliamentary Oversight">4.1: The Regulating Act of 1773: Statutory Genesis & Parliamentary Oversight</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-4.1</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-4.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.2: Governor-General of Bengal & 4-Member Executive Council">4.2: Governor-General of Bengal & 4-Member Executive Council</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-4.2</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-4.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.3: Subordination of Madras & Bombay Presidencies">4.3: Subordination of Madras & Bombay Presidencies</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-4.3</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-4.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.4: Supreme Court of Judicature at Fort William (1774) & Elijah Impey">4.4: Supreme Court of Judicature at Fort William (1774) & Elijah Impey</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-4.4</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-4.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="4.5: Jurisdictional Deadlocks & The Act of Settlement 1781">4.5: Jurisdictional Deadlocks & The Act of Settlement 1781</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-4.5</span>
+        <div class="part-items">
+          <div class="nav-item" data-key="30-master" onclick="switchAtom('30-master', this)">
+            <span>Ch 30: Governor of India</span>
+            <span class="nav-tag">Arts 153-162</span>
           </div>
         </div>
       </details>
 
-      <details style="margin-bottom: 0.4rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;" open>
-        <summary style="padding: 0.45rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span>Topic 5: Double Govt & Settlement</span>
-          <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">6 subs</span>
+      <!-- PART V -->
+      <details class="part-accordion">
+        <summary class="part-summary">
+          <span>Part V: The Judiciary</span>
+          <span class="nav-tag">3 Ch</span>
         </summary>
-        <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom(\'SUB-5.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.1: Pitt's India Act 1784: System of Double Government">5.1: Pitt's India Act 1784: System of Double Government</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-5.1</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-5.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.2: Executive Council Reduction to 3 & Presidency Subordination">5.2: Executive Council Reduction to 3 & Presidency Subordination</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-5.2</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-5.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.3: Act of 1786: Cornwallis Veto & Commander-in-Chief Unification">5.3: Act of 1786: Cornwallis Veto & Commander-in-Chief Unification</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-5.3</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-5.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.4: The Cornwallis Code (1793): Separation of Revenue from Judiciary">5.4: The Cornwallis Code (1793): Separation of Revenue from Judiciary</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-5.4</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-5.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.5: Permanent Settlement of Bengal (1793): 10/11th State Formula & Sunset Law">5.5: Permanent Settlement of Bengal (1793): 10/11th State Formula & Sunset Law</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-5.5</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-5.6\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="5.6: Charter Act of 1793: 20-Year Renewal & Indian Revenues Paying Board">5.6: Charter Act of 1793: 20-Year Renewal & Indian Revenues Paying Board</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-5.6</span>
+        <div class="part-items">
+          <div class="nav-item" data-key="26-master" onclick="switchAtom('26-master', this)">
+            <span>Ch 26: Supreme Court of India</span>
+            <span class="nav-tag">Arts 124-147</span>
           </div>
         </div>
       </details>
 
-      <details style="margin-bottom: 0.4rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;" open>
-        <summary style="padding: 0.45rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span>Topic 6: Free Trade & Centralization</span>
-          <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">7 subs</span>
+      <!-- PART VI -->
+      <details class="part-accordion">
+        <summary class="part-summary">
+          <span>Part VI: Local Government</span>
+          <span class="nav-tag">3 Ch</span>
         </summary>
-        <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom(\'SUB-6.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.1: Wellesley's Subsidiary Alliance System & Absorption of Princely States">6.1: Wellesley's Subsidiary Alliance System & Absorption of Princely States</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-6.1</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-6.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.2: Charter Act of 1813: Abolition of Indian Trade Monopoly">6.2: Charter Act of 1813: Abolition of Indian Trade Monopoly</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-6.2</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-6.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.3: Assertion of Crown Sovereignty & Rs 1 Lakh Education Mandate">6.3: Assertion of Crown Sovereignty & Rs 1 Lakh Education Mandate</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-6.3</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-6.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.4: Christian Missionaries & Western Pedagogical Shift">6.4: Christian Missionaries & Western Pedagogical Shift</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-6.4</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-6.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.5: Tribal Resistance & Non-Regulation Tracts (Reg VII 1822 / XIII 1833)">6.5: Tribal Resistance & Non-Regulation Tracts (Reg VII 1822 / XIII 1833)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-6.5</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-6.6\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.6: Charter Act of 1833: Centralization Zenith (Gov-Gen of India)">6.6: Charter Act of 1833: Centralization Zenith (Gov-Gen of India)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-6.6</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-6.7\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="6.7: Commercial Liquidation, Macaulay Law Member & Section 87">6.7: Commercial Liquidation, Macaulay Law Member & Section 87</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-6.7</span>
+        <div class="part-items">
+          <div class="nav-item" data-key="38-master" onclick="switchAtom('38-master', this)">
+            <span>Ch 38: Panchayati Raj</span>
+            <span class="nav-tag">73rd Amend</span>
           </div>
         </div>
       </details>
-
-      <details style="margin-bottom: 0.4rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;" open>
-        <summary style="padding: 0.45rem 0.6rem; font-size: 0.8rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span>Topic 7: Mini-Parliament & 1857 Revolt</span>
-          <span style="font-size: 0.7rem; color: #64748b; font-weight: 500;">7 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.4rem;">
-          <div class="nav-item" onclick="switchAtom(\'SUB-7.1\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.1: Charter Act of 1853: Separation of Legislative & Executive Functions">7.1: Charter Act of 1853: Separation of Legislative & Executive Functions</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-7.1</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-7.2\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.2: The 12-Member Indian Central Legislative Council (Mini-Parliament)">7.2: The 12-Member Indian Central Legislative Council (Mini-Parliament)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-7.2</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-7.3\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.3: Local Provincial Representation (Madras, Bombay, Bengal, Agra)">7.3: Local Provincial Representation (Madras, Bombay, Bengal, Agra)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-7.3</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-7.4\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.4: Macaulay Committee (1854) & Open Merit Civil Service (1855)">7.4: Macaulay Committee (1854) & Open Merit Civil Service (1855)</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-7.4</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-7.5\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.5: Dalhousie's Doctrine of Lapse & Territorial Aggression">7.5: Dalhousie's Doctrine of Lapse & Territorial Aggression</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-7.5</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-7.6\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.6: Annexation of Awadh (1856) on Grounds of Misgovernance">7.6: Annexation of Awadh (1856) on Grounds of Misgovernance</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-7.6</span>
-          </div>
-          <div class="nav-item" onclick="switchAtom(\'SUB-7.7\', this)" style="padding: 0.35rem 0.5rem; font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px;" title="7.7: The Great Revolt of 1857 & The Liquidation of Company Rule">7.7: The Great Revolt of 1857 & The Liquidation of Company Rule</span>
-            <span class="nav-count" style="font-size: 0.68rem;">SUB-7.7</span>
-          </div>
-        </div>
-      </details>
-
-    <!-- CHAPTER 2: MAKING OF THE CONSTITUTION (1946 TO 1950) ACCORDION -->
-    <div style="margin-top: 1rem; border-top: 1px dashed #cbd5e1; padding-top: 0.75rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-        <div style="font-size: 0.78rem; font-weight: 800; color: #1e3a8a; text-transform: uppercase;">
-          Chapter 2: Making of Constitution
-        </div>
-        <span class="badge badge-emerald">40 Subtopics</span>
-      </div>
-      <div style="font-size: 0.72rem; color: #64748b; margin-bottom: 0.6rem; padding-left: 0.2rem;">
-        Constituent Assembly, Drafting, Enactment &amp; MP Links (1946 to 1950)
-      </div>
-
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 1: Demand & Imperial Concession (1934-1946)">Topic 1: Demand & Imperial Concession (1934-1946)</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.1.1" onclick="switchAtom('SUB-2.1.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.1: Genesis of the Idea: M.N. Roy (1934) and Official INC Demand (1935)">Genesis of the Idea: M.N. Roy (1934) and Official INC Demand (1935)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.1.2" onclick="switchAtom('SUB-2.1.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.2: Nehru's 1938 Declaration: Adult Franchise without Outside Interference">Nehru's 1938 Declaration: Adult Franchise without Outside Interference</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.1.3" onclick="switchAtom('SUB-2.1.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.3: The August Offer (1940): First Imperial Recognition of Indian-Framed Constitution">The August Offer (1940): First Imperial Recognition of Indian-Framed Constitution</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.1.4" onclick="switchAtom('SUB-2.1.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.4: The Cripps Mission (1942): Post-War Dominion Plan & Rejection">The Cripps Mission (1942): Post-War Dominion Plan & Rejection</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.1.5" onclick="switchAtom('SUB-2.1.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.5: The Shimla Conference and Wavell Plan (1945): Parity Breakdown">The Shimla Conference and Wavell Plan (1945): Parity Breakdown</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.5</span>
-          </div>
-        </div>
-      </details>
-
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 2: Cabinet Mission Scheme & Allocation">Topic 2: Cabinet Mission Scheme & Allocation</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.2.1" onclick="switchAtom('SUB-2.2.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.1: Cabinet Mission Delegations & Rejection of Two Assemblies">Cabinet Mission Delegations & Rejection of Two Assemblies</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.2.2" onclick="switchAtom('SUB-2.2.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.2: Total Seat Formula: 389 Seats (1 Seat per Million Ratio)">Total Seat Formula: 389 Seats (1 Seat per Million Ratio)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.2.3" onclick="switchAtom('SUB-2.2.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.3: British India Allocation: 292 Provincial + 4 Chief Commissioners">British India Allocation: 292 Provincial + 4 Chief Commissioners</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.2.4" onclick="switchAtom('SUB-2.2.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.4: Three Communal Quotas: General, Muslim, and Sikh">Three Communal Quotas: General, Muslim, and Sikh</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.2.5" onclick="switchAtom('SUB-2.2.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.5: Princely States Formula: 93 Seats & Ruler Nomination">Princely States Formula: 93 Seats & Ruler Nomination</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.5</span>
-          </div>
-        </div>
-      </details>
-
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 3: July-August 1946 Elections & Boycott">Topic 3: July-August 1946 Elections & Boycott</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.3.1" onclick="switchAtom('SUB-2.3.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.1: Indirect STV Voting Mechanism via Provincial Assemblies">Indirect STV Voting Mechanism via Provincial Assemblies</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.3.2" onclick="switchAtom('SUB-2.3.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.2: Election Results: INC Landslide (208) & Muslim League (73)">Election Results: INC Landslide (208) & Muslim League (73)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.3.3" onclick="switchAtom('SUB-2.3.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.3: Direct Action Day & Muslim League Boycott">Direct Action Day & Muslim League Boycott</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.3.4" onclick="switchAtom('SUB-2.3.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.4: Cross-Community & Non-Party Eminent Representation">Cross-Community & Non-Party Eminent Representation</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.3.5" onclick="switchAtom('SUB-2.3.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.5: Notable Absences: Gandhi and Jinnah">Notable Absences: Gandhi and Jinnah</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.5</span>
-          </div>
-        </div>
-      </details>
-
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 4: Inauguration, Officers & Objectives Resolution">Topic 4: Inauguration, Officers & Objectives Resolution</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.4.1" onclick="switchAtom('SUB-2.4.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.1: First Sitting (9 Dec 1946): 211 Members in Constitution Hall">First Sitting (9 Dec 1946): 211 Members in Constitution Hall</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.4.2" onclick="switchAtom('SUB-2.4.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.2: Temporary Chairman: Dr. Sachchidananda Sinha (French Rule)">Temporary Chairman: Dr. Sachchidananda Sinha (French Rule)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.4.3" onclick="switchAtom('SUB-2.4.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.3: Permanent Officers: Dr. Rajendra Prasad, H.C. Mukherjee, V.T. Krishnamachari">Permanent Officers: Dr. Rajendra Prasad, H.C. Mukherjee, V.T. Krishnamachari</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.4.4" onclick="switchAtom('SUB-2.4.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.4: Constitutional Advisor: Sir B.N. Rau & Comparative Research">Constitutional Advisor: Sir B.N. Rau & Comparative Research</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.4.5" onclick="switchAtom('SUB-2.4.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.5: Objectives Resolution (13 Dec 1946): Nehru's Draft & Preamble Root">Objectives Resolution (13 Dec 1946): Nehru's Draft & Preamble Root</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.5</span>
-          </div>
-        </div>
-      </details>
-
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 5: Mountbatten Plan & Reconstitution">Topic 5: Mountbatten Plan & Reconstitution</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.5.1" onclick="switchAtom('SUB-2.5.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.1: Partition Shockwave & Secession of Pakistan Areas">Partition Shockwave & Secession of Pakistan Areas</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.5.2" onclick="switchAtom('SUB-2.5.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.2: Reconstitution to 299 Seats (229 Provincial, 70 Princely)">Reconstitution to 299 Seats (229 Provincial, 70 Princely)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.5.3" onclick="switchAtom('SUB-2.5.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.3: Dual Role: Constitution-Maker (Prasad) vs Legislature (Mavalankar)">Dual Role: Constitution-Maker (Prasad) vs Legislature (Mavalankar)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.5.4" onclick="switchAtom('SUB-2.5.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.4: Liquidating British Paramountcy (Section 6 Sovereignty)">Liquidating British Paramountcy (Section 6 Sovereignty)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.5.5" onclick="switchAtom('SUB-2.5.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.5: Non-Constitutional Milestones: Flag, Anthem, Song, Commonwealth">Non-Constitutional Milestones: Flag, Anthem, Song, Commonwealth</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.5</span>
-          </div>
-        </div>
-      </details>
-
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 6: Committee Network & Drafting Committee">Topic 6: Committee Network & Drafting Committee</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">6 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.6.1" onclick="switchAtom('SUB-2.6.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.1: The 8 Major Committees & Institutional Jurisdiction">The 8 Major Committees & Institutional Jurisdiction</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.2" onclick="switchAtom('SUB-2.6.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.2: Sardar Patel's Advisory Committee & 5 Specialized Sub-Committees">Sardar Patel's Advisory Committee & 5 Specialized Sub-Committees</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.3" onclick="switchAtom('SUB-2.6.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.3: Minor Committees & Procedural Machinery">Minor Committees & Procedural Machinery</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.4" onclick="switchAtom('SUB-2.6.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.4: Drafting Committee Appointed (29 August 1947) under Dr. B.R. Ambedkar">Drafting Committee Appointed (29 August 1947) under Dr. B.R. Ambedkar</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.5" onclick="switchAtom('SUB-2.6.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.5: The Seven Drafting Members: Ambedkar, Ayyangar, Iyer, Munshi, Saadulla, Madhava Rau, Krishnamachari">The Seven Drafting Members: Ambedkar, Ayyangar, Iyer, Munshi, Saadulla, Madhava Rau, Krishnamachari</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.5</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.6" onclick="switchAtom('SUB-2.6.6', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.6: Rau's Initial Draft (243 Arts) vs Ambedkar's Published Draft (315 Arts)">Rau's Initial Draft (243 Arts) vs Ambedkar's Published Draft (315 Arts)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.6</span>
-          </div>
-        </div>
-      </details>
-
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 7: Three Readings, Debates & Enactment">Topic 7: Three Readings, Debates & Enactment</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.7.1" onclick="switchAtom('SUB-2.7.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.1: The Three Readings: Scrutiny of 7,635 Amendments (2,473 Debated)">The Three Readings: Scrutiny of 7,635 Amendments (2,473 Debated)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.7.2" onclick="switchAtom('SUB-2.7.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.2: Ambedkar's Final Speech (25 Nov 1949): Social Democracy & Anarchy Warning">Ambedkar's Final Speech (25 Nov 1949): Social Democracy & Anarchy Warning</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.7.3" onclick="switchAtom('SUB-2.7.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.3: Adoption Date (26 Nov 1949): 284 Signatures on Master Parchment">Adoption Date (26 Nov 1949): 284 Signatures on Master Parchment</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.7.4" onclick="switchAtom('SUB-2.7.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.4: Immediate Enforcement: 16 Priority Articles under Article 394">Immediate Enforcement: 16 Priority Articles under Article 394</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.7.5" onclick="switchAtom('SUB-2.7.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.5: Full Republic Commencement (26 Jan 1950) & Article 395 Repeals">Full Republic Commencement (26 Jan 1950) & Article 395 Repeals</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.5</span>
-          </div>
-        </div>
-      </details>
-
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 8: Symbols, Calligraphy, Criticisms & MP Links">Topic 8: Symbols, Calligraphy, Criticisms & MP Links</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">4 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.8.1" onclick="switchAtom('SUB-2.8.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.8.1: Assembly Seal (Elephant) & Executive Staff (Iengar, Mukerjee)">Assembly Seal (Elephant) & Executive Staff (Iengar, Mukerjee)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.8.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.8.2" onclick="switchAtom('SUB-2.8.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.8.2: Calligraphy & Art: Raizada (Italics), Nandalal Bose, Vaidya (Hindi)">Calligraphy & Art: Raizada (Italics), Nandalal Bose, Vaidya (Hindi)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.8.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.8.3" onclick="switchAtom('SUB-2.8.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.8.3: Forensic Examination of 5 Criticisms (Non-Representative, Time, Congress, Lawyers, Hindu Dominance)">Forensic Examination of 5 Criticisms (Non-Representative, Time, Congress, Lawyers, Hindu Dominance)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.8.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.8.4" onclick="switchAtom('SUB-2.8.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.8.4: Madhya Pradesh Representation: Pt. Ravishankar Shukla, Hari Singh Gour, Frank Anthony & Beohar Rammanohar Sinha (Jabalpur)">Madhya Pradesh Representation: Pt. Ravishankar Shukla, Hari Singh Gour, Frank Anthony & Beohar Rammanohar Sinha (Jabalpur)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.8.4</span>
-          </div>
-        </div>
-      </details>
-    </div>
-    </div>
-
-    <!-- 3. CHAPTER 01C: CROWN RULE ATOMS -->
-    <div>
-      <div class="nav-group-title">Chapter 01C Atoms (Crown Rule)</div>
-      <div class="nav-item" onclick="switchAtom(\'01C-master\', this)">
-        <span>01C Master Blueprint</span>
-        <span class="badge badge-navy">Map</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom(\'01C.1\', this)">
-        <span>01C.1: Act of 1858 &amp; 1861</span>
-        <span class="nav-count">F-001..012</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom(\'01C.2\', this)">
-        <span>01C.2: Councils 1892 &amp; 1909</span>
-        <span class="nav-count">F-013..022</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom(\'01C.3\', this)">
-        <span>01C.3: GOI 1919 Dyarchy</span>
-        <span class="nav-count">F-023..041</span>
-      </div>
-      <div class="nav-item" onclick="switchAtom(\'01C.4\', this)">
-        <span>01C.4: GOI 1935 &amp; 1947</span>
-        <span class="nav-count">F-042..060</span>
-      </div>
-    </div>
-
-        <!-- CHAPTER 02: MAKING OF THE CONSTITUTION (1946 TO 1950) -->
-    <div style="margin-top: 1rem; border-top: 1px dashed #cbd5e1; padding-top: 0.75rem;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
-        <div class="nav-group-title" style="margin: 0; color: #1e3a8a; font-weight: 800;">
-          Chapter 02: Making of Constitution
-        </div>
-        <span class="badge badge-emerald">40 Subtopics</span>
-      </div>
-      <div style="font-size: 0.72rem; color: #64748b; margin-bottom: 0.6rem; padding-left: 0.2rem;">
-        Constituent Assembly, Drafting, Enactment &amp; MP Links (1946 to 1950)
-      </div>
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 1: Demand & Imperial Concession (1934-1946)">Topic 1: Demand & Imperial Concession (1934-1946)</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.1.1" onclick="switchAtom('SUB-2.1.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.1: Genesis of the Idea: M.N. Roy (1934) and Official INC Demand (1935)">Genesis of the Idea: M.N. Roy (1934) and Official INC Demand (1935)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.1.2" onclick="switchAtom('SUB-2.1.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.2: Nehru's 1938 Declaration: Adult Franchise without Outside Interference">Nehru's 1938 Declaration: Adult Franchise without Outside Interference</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.1.3" onclick="switchAtom('SUB-2.1.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.3: The August Offer (1940): First Imperial Recognition of Indian-Framed Constitution">The August Offer (1940): First Imperial Recognition of Indian-Framed Constitution</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.1.4" onclick="switchAtom('SUB-2.1.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.4: The Cripps Mission (1942): Post-War Dominion Plan & Rejection">The Cripps Mission (1942): Post-War Dominion Plan & Rejection</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.1.5" onclick="switchAtom('SUB-2.1.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.1.5: The Shimla Conference and Wavell Plan (1945): Parity Breakdown">The Shimla Conference and Wavell Plan (1945): Parity Breakdown</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.1.5</span>
-          </div>
-        </div>
-      </details>
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 2: Cabinet Mission Scheme & Allocation">Topic 2: Cabinet Mission Scheme & Allocation</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.2.1" onclick="switchAtom('SUB-2.2.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.1: Cabinet Mission Delegations & Rejection of Two Assemblies">Cabinet Mission Delegations & Rejection of Two Assemblies</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.2.2" onclick="switchAtom('SUB-2.2.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.2: Total Seat Formula: 389 Seats (1 Seat per Million Ratio)">Total Seat Formula: 389 Seats (1 Seat per Million Ratio)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.2.3" onclick="switchAtom('SUB-2.2.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.3: British India Allocation: 292 Provincial + 4 Chief Commissioners">British India Allocation: 292 Provincial + 4 Chief Commissioners</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.2.4" onclick="switchAtom('SUB-2.2.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.4: Three Communal Quotas: General, Muslim, and Sikh">Three Communal Quotas: General, Muslim, and Sikh</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.2.5" onclick="switchAtom('SUB-2.2.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.2.5: Princely States Formula: 93 Seats & Ruler Nomination">Princely States Formula: 93 Seats & Ruler Nomination</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.2.5</span>
-          </div>
-        </div>
-      </details>
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 3: July-August 1946 Elections & Boycott">Topic 3: July-August 1946 Elections & Boycott</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.3.1" onclick="switchAtom('SUB-2.3.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.1: Indirect STV Voting Mechanism via Provincial Assemblies">Indirect STV Voting Mechanism via Provincial Assemblies</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.3.2" onclick="switchAtom('SUB-2.3.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.2: Election Results: INC Landslide (208) & Muslim League (73)">Election Results: INC Landslide (208) & Muslim League (73)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.3.3" onclick="switchAtom('SUB-2.3.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.3: Direct Action Day & Muslim League Boycott">Direct Action Day & Muslim League Boycott</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.3.4" onclick="switchAtom('SUB-2.3.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.4: Cross-Community & Non-Party Eminent Representation">Cross-Community & Non-Party Eminent Representation</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.3.5" onclick="switchAtom('SUB-2.3.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.3.5: Notable Absences: Gandhi and Jinnah">Notable Absences: Gandhi and Jinnah</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.3.5</span>
-          </div>
-        </div>
-      </details>
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 4: Inauguration, Officers & Objectives Resolution">Topic 4: Inauguration, Officers & Objectives Resolution</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.4.1" onclick="switchAtom('SUB-2.4.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.1: First Sitting (9 Dec 1946): 211 Members in Constitution Hall">First Sitting (9 Dec 1946): 211 Members in Constitution Hall</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.4.2" onclick="switchAtom('SUB-2.4.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.2: Temporary Chairman: Dr. Sachchidananda Sinha (French Rule)">Temporary Chairman: Dr. Sachchidananda Sinha (French Rule)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.4.3" onclick="switchAtom('SUB-2.4.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.3: Permanent Officers: Dr. Rajendra Prasad, H.C. Mukherjee, V.T. Krishnamachari">Permanent Officers: Dr. Rajendra Prasad, H.C. Mukherjee, V.T. Krishnamachari</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.4.4" onclick="switchAtom('SUB-2.4.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.4: Constitutional Advisor: Sir B.N. Rau & Comparative Research">Constitutional Advisor: Sir B.N. Rau & Comparative Research</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.4.5" onclick="switchAtom('SUB-2.4.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.4.5: Objectives Resolution (13 Dec 1946): Nehru's Draft & Preamble Root">Objectives Resolution (13 Dec 1946): Nehru's Draft & Preamble Root</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.4.5</span>
-          </div>
-        </div>
-      </details>
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 5: Mountbatten Plan & Reconstitution">Topic 5: Mountbatten Plan & Reconstitution</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.5.1" onclick="switchAtom('SUB-2.5.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.1: Partition Shockwave & Secession of Pakistan Areas">Partition Shockwave & Secession of Pakistan Areas</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.5.2" onclick="switchAtom('SUB-2.5.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.2: Reconstitution to 299 Seats (229 Provincial, 70 Princely)">Reconstitution to 299 Seats (229 Provincial, 70 Princely)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.5.3" onclick="switchAtom('SUB-2.5.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.3: Dual Role: Constitution-Maker (Prasad) vs Legislature (Mavalankar)">Dual Role: Constitution-Maker (Prasad) vs Legislature (Mavalankar)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.5.4" onclick="switchAtom('SUB-2.5.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.4: Liquidating British Paramountcy (Section 6 Sovereignty)">Liquidating British Paramountcy (Section 6 Sovereignty)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.5.5" onclick="switchAtom('SUB-2.5.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.5.5: Non-Constitutional Milestones: Flag, Anthem, Song, Commonwealth">Non-Constitutional Milestones: Flag, Anthem, Song, Commonwealth</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.5.5</span>
-          </div>
-        </div>
-      </details>
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 6: Committee Network & Drafting Committee">Topic 6: Committee Network & Drafting Committee</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">6 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.6.1" onclick="switchAtom('SUB-2.6.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.1: The 8 Major Committees & Institutional Jurisdiction">The 8 Major Committees & Institutional Jurisdiction</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.2" onclick="switchAtom('SUB-2.6.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.2: Sardar Patel's Advisory Committee & 5 Specialized Sub-Committees">Sardar Patel's Advisory Committee & 5 Specialized Sub-Committees</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.3" onclick="switchAtom('SUB-2.6.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.3: Minor Committees & Procedural Machinery">Minor Committees & Procedural Machinery</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.4" onclick="switchAtom('SUB-2.6.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.4: Drafting Committee Appointed (29 August 1947) under Dr. B.R. Ambedkar">Drafting Committee Appointed (29 August 1947) under Dr. B.R. Ambedkar</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.5" onclick="switchAtom('SUB-2.6.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.5: The Seven Drafting Members: Ambedkar, Ayyangar, Iyer, Munshi, Saadulla, Madhava Rau, Krishnamachari">The Seven Drafting Members: Ambedkar, Ayyangar, Iyer, Munshi, Saadulla, Madhava Rau, Krishnamachari</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.5</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.6.6" onclick="switchAtom('SUB-2.6.6', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.6.6: Rau's Initial Draft (243 Arts) vs Ambedkar's Published Draft (315 Arts)">Rau's Initial Draft (243 Arts) vs Ambedkar's Published Draft (315 Arts)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.6.6</span>
-          </div>
-        </div>
-      </details>
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 7: Three Readings, Debates & Enactment">Topic 7: Three Readings, Debates & Enactment</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">5 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.7.1" onclick="switchAtom('SUB-2.7.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.1: The Three Readings: Scrutiny of 7,635 Amendments (2,473 Debated)">The Three Readings: Scrutiny of 7,635 Amendments (2,473 Debated)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.7.2" onclick="switchAtom('SUB-2.7.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.2: Ambedkar's Final Speech (25 Nov 1949): Social Democracy & Anarchy Warning">Ambedkar's Final Speech (25 Nov 1949): Social Democracy & Anarchy Warning</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.7.3" onclick="switchAtom('SUB-2.7.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.3: Adoption Date (26 Nov 1949): 284 Signatures on Master Parchment">Adoption Date (26 Nov 1949): 284 Signatures on Master Parchment</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.7.4" onclick="switchAtom('SUB-2.7.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.4: Immediate Enforcement: 16 Priority Articles under Article 394">Immediate Enforcement: 16 Priority Articles under Article 394</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.4</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.7.5" onclick="switchAtom('SUB-2.7.5', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.7.5: Full Republic Commencement (26 Jan 1950) & Article 395 Repeals">Full Republic Commencement (26 Jan 1950) & Article 395 Repeals</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.7.5</span>
-          </div>
-        </div>
-      </details>
-      <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-        <summary style="padding: 0.4rem 0.55rem; font-size: 0.78rem; font-weight: 700; color: #1e293b; cursor: pointer; user-select: none; display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border-radius: 5px;">
-          <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px;" title="Topic 8: Symbols, Calligraphy, Criticisms & MP Links">Topic 8: Symbols, Calligraphy, Criticisms & MP Links</span>
-          <span style="font-size: 0.68rem; color: #64748b; font-weight: 500;">4 subs</span>
-        </summary>
-        <div style="padding: 0.25rem 0.35rem;">
-          <div class="nav-item" data-key="SUB-2.8.1" onclick="switchAtom('SUB-2.8.1', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.8.1: Assembly Seal (Elephant) & Executive Staff (Iengar, Mukerjee)">Assembly Seal (Elephant) & Executive Staff (Iengar, Mukerjee)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.8.1</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.8.2" onclick="switchAtom('SUB-2.8.2', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.8.2: Calligraphy & Art: Raizada (Italics), Nandalal Bose, Vaidya (Hindi)">Calligraphy & Art: Raizada (Italics), Nandalal Bose, Vaidya (Hindi)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.8.2</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.8.3" onclick="switchAtom('SUB-2.8.3', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.8.3: Forensic Examination of 5 Criticisms (Non-Representative, Time, Congress, Lawyers, Hindu Dominance)">Forensic Examination of 5 Criticisms (Non-Representative, Time, Congress, Lawyers, Hindu Dominance)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.8.3</span>
-          </div>
-          <div class="nav-item" data-key="SUB-2.8.4" onclick="switchAtom('SUB-2.8.4', this)" style="padding: 0.35rem 0.5rem; font-size: 0.76rem; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.15rem;">
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;" title="2.8.4: Madhya Pradesh Representation: Pt. Ravishankar Shukla, Hari Singh Gour, Frank Anthony & Beohar Rammanohar Sinha (Jabalpur)">Madhya Pradesh Representation: Pt. Ravishankar Shukla, Hari Singh Gour, Frank Anthony & Beohar Rammanohar Sinha (Jabalpur)</span>
-            <span class="nav-count" style="font-size: 0.65rem;">SUB-2.8.4</span>
-          </div>
-        </div>
-      </details>
-    </div>
-
-<!-- 4. PRODUCTION CHAPTER MODULES (ALL CHAPTERS MASTER ROADMAP) -->
-      <div>
-        <div class="nav-group-title" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-          <span style="font-weight: 800; color: #1e3a8a;">All Chapters Master Roadmap</span>
-          <span class="badge badge-emerald" style="font-size: 0.7rem;">39 Chapters</span>
-        </div>
-
-        <!-- PART I: CONSTITUTIONAL FRAMEWORK -->
-        <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;" open>
-          <summary style="padding: 0.4rem 0.5rem; font-size: 0.78rem; font-weight: 700; color: #1e3a8a; cursor: pointer; background: #f8fafc; border-radius: 5px;">
-            Part I: Constitutional Framework (11 Ch)
-          </summary>
-          <div style="padding: 0.2rem 0.3rem;">
-            <div class="nav-item" data-key="01A" onclick="switchAtom('01A', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 01A: East India Trading Co</span>
-              <span class="badge badge-emerald" style="font-size: 0.65rem;">1600-1765</span>
-            </div>
-            <div class="nav-item" data-key="01B-master" onclick="switchAtom('01B-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 01B: Company Rule</span>
-              <span class="badge badge-navy" style="font-size: 0.65rem;">1765-1853</span>
-            </div>
-            <div class="nav-item" data-key="01C" onclick="switchAtom('01C', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 01C: Crown Rule</span>
-              <span class="badge badge-amber" style="font-size: 0.65rem;">1858-1947</span>
-            </div>
-            <div class="nav-item" data-key="02-master" onclick="switchAtom('02-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 02: Making of Const.</span>
-              <span class="badge badge-emerald" style="font-size: 0.65rem;">1946-1950</span>
-            </div>
-            <div class="nav-item" data-key="03-master" onclick="switchAtom('03-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 03: Salient Features</span>
-              <span class="badge badge-navy" style="font-size: 0.65rem;">Sources</span>
-            </div>
-            <div class="nav-item" data-key="04-master" onclick="switchAtom('04-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 04: Preamble</span>
-              <span class="badge badge-amber" style="font-size: 0.65rem;">Objectives</span>
-            </div>
-            <div class="nav-item" data-key="05-master" onclick="switchAtom('05-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 05: Union &amp; Territory</span>
-              <span class="badge badge-navy" style="font-size: 0.65rem;">Arts 1-4</span>
-            </div>
-            <div class="nav-item" data-key="06-master" onclick="switchAtom('06-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 06: Citizenship</span>
-              <span class="badge badge-amber" style="font-size: 0.65rem;">Arts 5-11</span>
-            </div>
-            <div class="nav-item" data-key="07-master" onclick="switchAtom('07-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 07: Fundamental Rights</span>
-              <span class="badge badge-emerald" style="font-size: 0.65rem;">Arts 12-35</span>
-            </div>
-            <div class="nav-item" data-key="08-master" onclick="switchAtom('08-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 08: DPSP</span>
-              <span class="badge badge-navy" style="font-size: 0.65rem;">Arts 36-51</span>
-            </div>
-            <div class="nav-item" data-key="09-master" onclick="switchAtom('09-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 09: Fundamental Duties</span>
-              <span class="badge badge-amber" style="font-size: 0.65rem;">Art 51A</span>
-            </div>
-            <div class="nav-item" data-key="10-master" onclick="switchAtom('10-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 10: Amendment</span>
-              <span class="badge badge-emerald" style="font-size: 0.65rem;">Art 368</span>
-            </div>
-            <div class="nav-item" data-key="11-master" onclick="switchAtom('11-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 11: Basic Structure</span>
-              <span class="badge badge-navy" style="font-size: 0.65rem;">Caselaw</span>
-            </div>
-          </div>
-        </details>
-
-        <!-- PART II: SYSTEM OF GOVERNMENT & FEDERAL / EMERGENCY -->
-        <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-          <summary style="padding: 0.4rem 0.5rem; font-size: 0.78rem; font-weight: 700; color: #1e3a8a; cursor: pointer; background: #f8fafc; border-radius: 5px;">
-            Part II: System of Govt &amp; Federal (5 Ch)
-          </summary>
-          <div style="padding: 0.2rem 0.3rem;">
-            <div class="nav-item" data-key="14-master" onclick="switchAtom('14-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 14: Centre-State Relations</span>
-              <span class="badge badge-navy" style="font-size: 0.65rem;">Arts 245-293</span>
-            </div>
-          </div>
-        </details>
-
-        <!-- PART III: CENTRAL GOVERNMENT -->
-        <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-          <summary style="padding: 0.4rem 0.5rem; font-size: 0.78rem; font-weight: 700; color: #1e3a8a; cursor: pointer; background: #f8fafc; border-radius: 5px;">
-            Part III: Central Government (6 Ch)
-          </summary>
-          <div style="padding: 0.2rem 0.3rem;">
-            <div class="nav-item" data-key="17-master" onclick="switchAtom('17-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 17: President of India</span>
-              <span class="badge badge-emerald" style="font-size: 0.65rem;">Arts 52-62</span>
-            </div>
-          </div>
-        </details>
-
-        <!-- PART IV: STATE GOVERNMENT -->
-        <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-          <summary style="padding: 0.4rem 0.5rem; font-size: 0.78rem; font-weight: 700; color: #1e3a8a; cursor: pointer; background: #f8fafc; border-radius: 5px;">
-            Part IV: State Government (4 Ch)
-          </summary>
-          <div style="padding: 0.2rem 0.3rem;">
-            <div class="nav-item" data-key="30-master" onclick="switchAtom('30-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 30: Governor</span>
-              <span class="badge badge-amber" style="font-size: 0.65rem;">Arts 153-162</span>
-            </div>
-          </div>
-        </details>
-
-        <!-- PART V: THE JUDICIARY -->
-        <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-          <summary style="padding: 0.4rem 0.5rem; font-size: 0.78rem; font-weight: 700; color: #1e3a8a; cursor: pointer; background: #f8fafc; border-radius: 5px;">
-            Part V: The Judiciary (3 Ch)
-          </summary>
-          <div style="padding: 0.2rem 0.3rem;">
-            <div class="nav-item" data-key="26-master" onclick="switchAtom('26-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 26: Supreme Court</span>
-              <span class="badge badge-emerald" style="font-size: 0.65rem;">Arts 124-147</span>
-            </div>
-          </div>
-        </details>
-
-        <!-- PART VI: LOCAL GOVERNMENT -->
-        <details style="margin-bottom: 0.35rem; border: 1px solid #e2e8f0; border-radius: 6px; background: #ffffff;">
-          <summary style="padding: 0.4rem 0.5rem; font-size: 0.78rem; font-weight: 700; color: #1e3a8a; cursor: pointer; background: #f8fafc; border-radius: 5px;">
-            Part VI: Local Government (3 Ch)
-          </summary>
-          <div style="padding: 0.2rem 0.3rem;">
-            <div class="nav-item" data-key="38-master" onclick="switchAtom('38-master', this)" style="padding: 0.3rem 0.45rem; font-size: 0.76rem;">
-              <span>Ch 38: Panchayati Raj</span>
-              <span class="badge badge-emerald" style="font-size: 0.65rem;">73rd Amend</span>
-            </div>
-          </div>
-        </details>
-
-        <div style="margin-top: 0.5rem; padding: 0.5rem; background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0; font-size: 0.78rem;">
-          <div style="font-weight: 700; color: #1e293b; margin-bottom: 0.4rem; font-size: 0.85rem; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.25rem;">
-            Master Navigation &amp; Live Chapters:
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.8rem;">
-            <a href="/subjects/polity/composite-visuals.html" target="_blank" style="color: #6d28d9; font-weight: 700; text-decoration: none;">
-              &bull; Master Annotated Visual Studio (10 Plates) &rarr;
-            </a>
-            <a href="/polity/work/POLITY-MASTER-BLUEPRINT-STUDIO.html" target="_blank" style="color: #1d4ed8; font-weight: 700; text-decoration: none;">
-              &bull; 64-Subtopic Master Review Deck &rarr;
-            </a>
-            <a href="/polity/book/read.html" target="_blank" style="color: #047857; font-weight: 700; text-decoration: none;">
-              &bull; Whole Book Reader (Continuous) &rarr;
-            </a>
-            <a href="/polity/book/index.html" target="_blank" style="color: #b45309; font-weight: 700; text-decoration: none;">
-              &bull; Full Book Table of Contents &rarr;
-            </a>
-          </div>
-        </div>
-      </div>
-      <!-- 5. SYSTEM & AUDIT -->
-    <div>
-      <div class="nav-group-title">System &amp; Verification</div>
-      <div class="nav-item" onclick="alert('Zero-Dash Invariant: PASS (0 em/en dashes across all files)')">
-        <span>Zero-Dash Rule</span>
-        <span class="badge badge-emerald">nodash.py 100%</span>
-      </div>
-      <div class="nav-item" onclick="alert('OpenRouter Bridge: Active on port 8092 with 6 Free Models Enabled')">
-        <span>OpenRouter RAG Bridge</span>
-        <span class="badge badge-emerald">Online</span>
-      </div>
     </div>
   </aside>
 
-  <!-- MAIN ATOM REVIEW WORKSPACE -->
-  <main id="content-pane">
-    <!-- Populated dynamically by JavaScript -->
+  <!-- MAIN WORKSPACE -->
+  <main class="studio-workspace" id="content-pane">
+    <!-- Rendered dynamically by JavaScript -->
   </main>
 </div>
 
 <script>
+// MASTER ATOM & CHAPTER DATABASE
 const atomData = {
+
   "03-master": {
     title: "Chapter 03: Salient Features of the Constitution & Sources",
     topic: "Part I: Constitutional Framework - Master Production Chapter",
@@ -6901,130 +6308,25 @@ const visualPreviews = {
   }
 };
 
+// BESPOKE VISUAL PREVIEWS DATABASE
 function getVisualPreview(atomKey, optionId) {
-
-  // Priority 1: Check visualPreviews directly for handcrafted, rich bespoke previews
   if (visualPreviews[atomKey] && visualPreviews[atomKey][optionId]) {
     return visualPreviews[atomKey][optionId];
   }
-
-  // Dynamic Matte SVG Generator for any SUB- atom fallback
-  if (atomKey.startsWith('SUB-') && atomData[atomKey]) {
-    const d = atomData[atomKey];
-    if (optionId === 'B') {
-      const titleEsc = d.title.replace(/"/g, '&quot;');
-      return `
-        <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-          <h4 style="color: #1e3a8a; margin-bottom: 0.5rem; font-size: 1.05rem;">Option B (Selected): ${titleEsc} (Matte Pedagogical SVG)</h4>
-          <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Calm matte editorial rendering detailing the structural mechanism, institutional rules, and constitutional fallout.</p>
-          <svg viewBox="0 0 950 360" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
-            <rect x="5" y="5" width="940" height="350" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
-            
-            <!-- STAGE 1: TRIGGER & CATALYST (SOFT SLATE) -->
-            <rect x="25" y="25" width="270" height="230" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
-            <rect x="40" y="40" width="160" height="22" rx="4" fill="#e2e8f0"/>
-            <text x="48" y="55" fill="#334155" font-size="11" font-weight="700">1. HISTORICAL TRIGGER</text>
-            <text x="40" y="82" fill="#0f172a" font-size="13" font-weight="700">Why It Happened</text>
-            <foreignObject x="40" y="95" width="240" height="145">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="font-size: 11px; color: #475569; line-height: 1.45;">${d.why || ''}</div>
-            </foreignObject>
-
-            <!-- ARROW 1 -> 2 -->
-            <line x1="300" y1="140" x2="335" y2="140" stroke="#94a3b8" stroke-width="2"/>
-            <polygon points="340,140 332,135 332,145" fill="#94a3b8"/>
-
-            <!-- STAGE 2: MECHANISM & CODE (SOFT WARM AMBER) -->
-            <rect x="345" y="25" width="280" height="230" rx="6" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
-            <rect x="360" y="40" width="180" height="22" rx="4" fill="#fef3c7"/>
-            <text x="368" y="55" fill="#92400e" font-size="11" font-weight="700">2. ADMINISTRATIVE RULE</text>
-            <text x="360" y="82" fill="#78350f" font-size="13" font-weight="700">How It Worked</text>
-            <foreignObject x="360" y="95" width="250" height="145">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="font-size: 11px; color: #78350f; line-height: 1.45;">${d.how || ''}</div>
-            </foreignObject>
-
-            <!-- ARROW 2 -> 3 -->
-            <line x1="630" y1="140" x2="665" y2="140" stroke="#94a3b8" stroke-width="2"/>
-            <polygon points="670,140 662,135 662,145" fill="#94a3b8"/>
-
-            <!-- STAGE 3: OUTCOME & IMPACT (SOFT SAGE) -->
-            <rect x="675" y="25" width="250" height="230" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
-            <rect x="690" y="40" width="160" height="22" rx="4" fill="#dcfce7"/>
-            <text x="698" y="55" fill="#166534" font-size="11" font-weight="700">3. IMPERIAL OUTCOME</text>
-            <text x="690" y="82" fill="#14532d" font-size="13" font-weight="700">Constitutional Output</text>
-            <foreignObject x="690" y="95" width="220" height="145">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="font-size: 11px; color: #14532d; line-height: 1.45;">${d.outcome || ''}</div>
-            </foreignObject>
-
-            <!-- BOTTOM FOOTER: EXAM TRAP (SOFT ROSE) & MP CONNECTION (SOFT PURPLE) -->
-            <rect x="25" y="270" width="480" height="70" rx="6" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
-            <text x="40" y="292" fill="#9f1239" font-size="11" font-weight="700">WARNING: MPPSC / UPSC EXAM TRAP:</text>
-            <foreignObject x="40" y="298" width="450" height="38">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="font-size: 10.5px; color: #881337; line-height: 1.35;">${d.trap || ''}</div>
-            </foreignObject>
-
-            <rect x="520" y="270" width="405" height="70" rx="6" fill="#faf5ff" stroke="#e9d5ff" stroke-width="1.5"/>
-            <text x="535" y="292" fill="#6b21a8" font-size="11" font-weight="700">LOCATION: MADHYA PRADESH CONNECTION:</text>
-            <foreignObject x="535" y="298" width="375" height="38">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="font-size: 10.5px; color: #581c87; line-height: 1.35;">${d.mp_link || ''}</div>
-            </foreignObject>
-          </svg>
-        </div>
-      `;
-    } else if (optionId === 'A') {
-      return `
-        <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-          <h4 style="color: #1e3a8a; margin-bottom: 0.5rem; font-size: 1.05rem;">Option A: Structured Analytical Matrix</h4>
-          <table class="preview-table">
-            <thead><tr><th>Dimension</th><th>Historical Detail &amp; Mechanics</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Historical Catalyst (Why)</strong></td><td>${d.why}</td></tr>
-              <tr><td><strong>Statutory Machinery (How)</strong></td><td>${d.how}</td></tr>
-              <tr><td><strong>Constitutional Impact (Outcome)</strong></td><td>${d.outcome}</td></tr>
-              <tr><td><strong>Exam Trap</strong></td><td><span class="preview-tag tag-crimson">Trap</span> ${d.trap}</td></tr>
-              <tr><td><strong>Madhya Pradesh Link</strong></td><td><span class="preview-tag tag-emerald">M.P.</span> ${d.mp_link}</td></tr>
-            </tbody>
-          </table>
-        </div>
-      `;
-    } else {
-      return `
-        <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
-          <h4 style="color: #1e3a8a; margin-bottom: 0.5rem; font-size: 1.05rem;">Option C: Territorial Ingress Network</h4>
-          <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 1rem;">Geographic spatial mapping across Presidency settlements and regional Indian principalities.</p>
-          <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 6px; padding: 1.5rem; text-align: center; color: #475569;">
-            <div style="font-weight: 700; margin-bottom: 0.5rem; color: #1e293b;">Presidency Territorial Ingress Nodes</div>
-            <div style="font-size: 0.85rem;">London (Court of Directors / Board of Control) to Fort William (Calcutta) to Fort St. George (Madras) to Bombay to Central India Frontiers (Malwa &amp; Bundelkhand)</div>
-          </div>
-        </div>
-      `;
-    }
+  
+  if (atomData[atomKey] && atomData[atomKey].svg) {
+    return `
+      <div style="padding: 1rem; background: #ffffff; border-radius: 6px;">
+        <h4 style="color: #1e3a8a; margin-bottom: 0.5rem; font-size: 1.05rem;">Visual Representation (Option ${optionId})</h4>
+        ${atomData[atomKey].svg}
+      </div>
+    `;
   }
 
-
-  // Map 10 Stations to existing rich previews
-  if (atomKey === 'ST-01') return getVisualPreview('MOD-01', optionId);
-  if (atomKey === 'ST-02') return getVisualPreview('MOD-01', optionId);
-  if (atomKey === 'ST-03') return getVisualPreview('MOD-01', optionId);
-  if (atomKey === 'ST-04') return getVisualPreview('01B.1', optionId);
-  if (atomKey === 'ST-05') return getVisualPreview('01B.2', optionId);
-  if (atomKey === 'ST-06') return getVisualPreview('01B.2', optionId);
-  if (atomKey === 'ST-07') return getVisualPreview('01B.3', optionId);
-  if (atomKey === 'ST-08') return getVisualPreview('01B.4', optionId);
-  if (atomKey === 'ST-09') return getVisualPreview('MOD-07', optionId);
-  if (atomKey === 'ST-10') return getVisualPreview('MOD-07', optionId);
-
-  // Map Pre-1857 Modules to previews
-  if (atomKey === 'MOD-02') return getVisualPreview('01B.1', optionId);
-  if (atomKey === 'MOD-03') return getVisualPreview('01B.2', optionId);
-  if (atomKey === 'MOD-04') return getVisualPreview('01B.3', optionId);
-  if (atomKey === 'MOD-06') return getVisualPreview('01B.4', optionId);
-  if (visualPreviews[atomKey] && visualPreviews[atomKey][optionId]) {
-    return visualPreviews[atomKey][optionId];
-  }
   return `
-    <div style="padding: 2rem; text-align: center; color: #64748b; background: #f8fafc; border-radius: 6px;">
-      <h4 style="color: #1e3a8a; margin-bottom: 0.5rem;">Visual Representation: Option \${optionId}</h4>
-      <p style="font-size: 0.9rem;">Interactive visual rendering prepared for this atom configuration.</p>
+    <div style="padding: 2.5rem; text-align: center; color: #64748b; background: #f8fafc; border-radius: 6px; border: 1.5px dashed #cbd5e1;">
+      <h4 style="color: #1e3a8a; margin-bottom: 0.5rem; font-size: 1.1rem;">Visual Representation: Option ${optionId}</h4>
+      <p style="font-size: 0.88rem; max-width: 600px; margin: 0 auto;">High-fidelity vector SVG preview prepared for this architectural configuration. Select another option or inspect the subtopic specification table above.</p>
     </div>
   `;
 }
@@ -7036,302 +6338,139 @@ function switchAtom(key, el) {
   document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
   if (el) {
     el.classList.add('active');
-  } else if (typeof event !== 'undefined' && event && event.currentTarget) {
-    event.currentTarget.classList.add('active');
   } else {
-    const match = document.querySelector(`.nav-item[data-key="${key}"]`) || document.querySelector(`.nav-item[onclick*="'${key}'"]`);
+    const match = document.querySelector(`.nav-item[data-key="${key}"]`);
     if (match) match.classList.add('active');
   }
+  
+  // Sync Quick Jump Select
+  const select = document.getElementById('quick-jump-select');
+  if (select) select.value = key;
+
   renderAtom();
 }
 
-let isBlueprintLocked = false;
-let isEditingCurrentAtom = false;
+function jumpToChapter(val) {
+  if (val) switchAtom(val, null);
+}
 
-// Load user overrides from localStorage on init
-const savedOverrides = JSON.parse(localStorage.getItem('mppsc_blueprint_user_overrides') || '{}');
-for (const k in savedOverrides) {
-  if (atomData[k]) {
-    Object.assign(atomData[k], savedOverrides[k]);
+function selectVisualOption(optId) {
+  if (atomData[currentAtomKey]) {
+    atomData[currentAtomKey].selectedOption = optId;
+    renderAtom();
   }
-}
-
-function toggleBlueprintLock() {
-  isBlueprintLocked = !isBlueprintLocked;
-  const btn = document.getElementById('lock-toggle-btn');
-  if (btn) {
-    btn.innerHTML = isBlueprintLocked ? '🔒 Mode: Locked' : '🔓 Mode: Unlocked (Editable)';
-    btn.style.background = isBlueprintLocked ? '#475569' : '#2563eb';
-  }
-  renderAtom();
-}
-
-function startEditingAtom() {
-  isEditingCurrentAtom = true;
-  renderAtom();
-}
-
-function cancelEditingAtom() {
-  isEditingCurrentAtom = false;
-  renderAtom();
-}
-
-function saveAtomEdits() {
-  const data = atomData[currentAtomKey];
-  if (!data) return;
-
-  const titleEl = document.getElementById('edit-title');
-  const narrativeEl = document.getElementById('edit-narrative');
-  const textTwinEl = document.getElementById('edit-textTwin');
-  const sketchEl = document.getElementById('edit-sketch');
-  const m3El = document.getElementById('edit-m3');
-  const m5El = document.getElementById('edit-m5');
-  const m11El = document.getElementById('edit-m11');
-  const factsEl = document.getElementById('edit-facts');
-
-  if (titleEl) data.title = titleEl.value;
-  if (narrativeEl) data.narrative = narrativeEl.value;
-  if (textTwinEl) data.textTwin = textTwinEl.value;
-  if (sketchEl) data.sketch = sketchEl.value;
-  if (m3El) data.models.m3 = m3El.value;
-  if (m5El) data.models.m5 = m5El.value;
-  if (m11El) data.models.m11 = m11El.value;
-  if (factsEl) {
-    data.facts = factsEl.value.split('\n').map(s => s.trim()).filter(Boolean);
-  }
-
-  // Save to localStorage
-  const allOverrides = JSON.parse(localStorage.getItem('mppsc_blueprint_user_overrides') || '{}');
-  allOverrides[currentAtomKey] = {
-    title: data.title,
-    narrative: data.narrative,
-    textTwin: data.textTwin,
-    sketch: data.sketch,
-    facts: data.facts,
-    models: data.models,
-    selectedOption: data.selectedOption
-  };
-  localStorage.setItem('mppsc_blueprint_user_overrides', JSON.stringify(allOverrides));
-
-  isEditingCurrentAtom = false;
-  alert('Blueprint updates saved successfully for ' + currentAtomKey + '!');
-  renderAtom();
-}
-
-function resetAtomToDefault() {
-  if (confirm('Revert all custom edits for this atom back to original blueprint?')) {
-    const allOverrides = JSON.parse(localStorage.getItem('mppsc_blueprint_user_overrides') || '{}');
-    delete allOverrides[currentAtomKey];
-    localStorage.setItem('mppsc_blueprint_user_overrides', JSON.stringify(allOverrides));
-    location.reload();
-  }
-}
-
-function exportUpdatedBlueprint() {
-  const allOverrides = localStorage.getItem('mppsc_blueprint_user_overrides') || '{}';
-  const blob = new Blob([allOverrides], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'mppsc-blueprint-customizations.json';
-  a.click();
-  URL.revokeObjectURL(url);
 }
 
 function renderAtom() {
-  if (currentAtomKey === 'war-room') {
-    renderWarRoom();
-    return;
-  }
-  if (currentAtomKey === 'master-inventory') {
-    renderMasterInventory();
-    return;
-  }
-
-  // Support ST-02 through ST-10 by aliasing
-  if (currentAtomKey.startsWith('ST-') && !atomData[currentAtomKey]) {
-    const stNum = parseInt(currentAtomKey.replace('ST-', ''));
-    if (stNum === 2) currentAtomKey = 'MOD-01';
-    else if (stNum === 3) currentAtomKey = 'MOD-01';
-    else if (stNum === 4) currentAtomKey = 'MOD-02';
-    else if (stNum === 5) currentAtomKey = 'MOD-03';
-    else if (stNum === 6) currentAtomKey = 'MOD-03';
-    else if (stNum === 7) currentAtomKey = 'MOD-04';
-    else if (stNum === 8) currentAtomKey = 'MOD-05';
-    else if (stNum === 9) currentAtomKey = 'MOD-07';
-    else if (stNum === 10) currentAtomKey = 'MOD-07';
-  }
-
   const data = atomData[currentAtomKey];
-  if (!data) return;
+  const pane = document.getElementById('content-pane');
+  if (!data || !pane) return;
 
-  const savedComment = localStorage.getItem('review_' + currentAtomKey) || '';
-
-  // Render Edit Form if in edit mode
-  if (isEditingCurrentAtom && !isBlueprintLocked) {
-    const editHtml = `
-      <div class="card" style="border: 2px solid #2563eb; background: #f8fafc;">
-        <div class="card-header" style="background: #eff6ff; padding: 1rem; border-radius: var(--radius); margin-bottom: 1rem;">
-          <div>
-            <div style="font-weight: 800; font-size: 1.15rem; color: #1e3a8a;">Editing Atom: ${currentAtomKey}</div>
-            <div style="font-size: 0.85rem; color: #64748b;">Modify narrative, facts, accessible text twin, exam sketch, or model answers directly.</div>
-          </div>
-          <div style="display: flex; gap: 0.5rem;">
-            <button class="btn btn-primary" onclick="saveAtomEdits()" style="background: #16a34a; border: none; font-weight: 700;">💾 Save Changes</button>
-            <button class="btn btn-secondary" onclick="cancelEditingAtom()">Cancel</button>
-          </div>
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">Atom Title:</label>
-          <input type="text" id="edit-title" value="${data.title.replace(/"/g, '&quot;')}" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; font-weight: 700; font-size: 0.95rem;">
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">Verified Facts (One per line):</label>
-          <textarea id="edit-facts" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; font-family: monospace; font-size: 0.85rem;">${data.facts.join('\n')}</textarea>
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">Atom Overview &amp; Narrative:</label>
-          <textarea id="edit-narrative" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; line-height: 1.5;">${data.narrative}</textarea>
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem; color: #1e3a8a;">Accessible Text Twin (80 to 100 words):</label>
-          <textarea id="edit-textTwin" rows="3" style="width: 100%; padding: 0.5rem; border: 1px solid #93c5fd; border-radius: 4px; background: #f0fdf4; line-height: 1.5;">${data.textTwin}</textarea>
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem; color: #b45309;">45-Second Exam Sketch Instructions:</label>
-          <textarea id="edit-sketch" rows="2" style="width: 100%; padding: 0.5rem; border: 1px solid #fde047; border-radius: 4px; background: #fefce8; line-height: 1.5;">${data.sketch}</textarea>
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">3-Marker Model Answer (15-20 words):</label>
-          <input type="text" id="edit-m3" value="${data.models.m3.replace(/"/g, '&quot;')}" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px;">
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">5-Marker Model Answer (50-60 words):</label>
-          <textarea id="edit-m5" rows="3" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px;">${data.models.m5}</textarea>
-        </div>
-
-        <div style="margin-bottom: 1rem;">
-          <label style="display: block; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.9rem;">11-Marker Model Answer (200 words):</label>
-          <textarea id="edit-m11" rows="5" style="width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px;">${data.models.m11}</textarea>
-        </div>
-
-        <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #cbd5e1;">
-          <button class="btn btn-secondary" onclick="resetAtomToDefault()" style="color: #b91c1c; border-color: #fca5a5;">Revert to Blueprint Default</button>
-          <div style="display: flex; gap: 0.5rem;">
-            <button class="btn btn-secondary" onclick="cancelEditingAtom()">Cancel</button>
-            <button class="btn btn-primary" onclick="saveAtomEdits()" style="background: #16a34a; border: none; font-weight: 700;">💾 Save Changes</button>
-          </div>
-        </div>
-      </div>
-    `;
-    const appEl = document.getElementById('atom-container') || document.querySelector('main');
-    if (appEl) appEl.innerHTML = editHtml;
-    return;
-  }
+  const currentOpt = data.selectedOption || (data.options && data.options[0] ? data.options[0].id : 'A');
 
   const html = `
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-bar">
+      <div class="breadcrumb-links">
+        <a href="javascript:void(0)" onclick="switchAtom('01A', null)">Polity</a>
+        <span>/</span>
+        <a href="javascript:void(0)">${data.topic || 'Master Module'}</a>
+        <span>/</span>
+        <strong style="color: #0f172a;">${data.title}</strong>
+      </div>
+      <div>
+        <span class="badge badge-emerald">Verified Canonical Blueprint</span>
+      </div>
+    </div>
+
+    <!-- MAIN ATOM REVIEW CARD -->
     <div class="card">
       <div class="card-header">
         <div>
-          <div class="card-title">${data.title}</div>
-          <div class="card-meta">Authority: Laxmikanth 8e &bull; D.D. Basu &bull; Ghatna Chakra 2026</div>
+          <h2 class="card-title">${data.title}</h2>
+          <div class="card-subtitle">Authority: M. Laxmikanth (8th/7th Ed) &bull; Dr. D.D. Basu &bull; Granville Austin &bull; MPPSC Archives</div>
         </div>
         <div style="display: flex; gap: 0.5rem; align-items: center;">
-          ${!isBlueprintLocked ? `
-            <button class="btn btn-primary" onclick="startEditingAtom()" style="font-size: 0.8rem; padding: 0.3rem 0.7rem; background: #2563eb; border: none; border-radius: 4px; cursor: pointer;">
-              ✏️ Edit Atom
-            </button>
-          ` : ''}
-          <span class="badge ${isBlueprintLocked ? 'badge-emerald' : 'badge-amber'}">
-            ${isBlueprintLocked ? '🔒 Blueprint Locked' : '🔓 Unlocked (Live Edit)'}
-          </span>
+          <span class="badge badge-navy">${currentAtomKey}</span>
         </div>
       </div>
 
+      <!-- FACT PILLS -->
+      ${data.facts && data.facts.length > 0 ? `
       <div class="fact-pills">
         ${data.facts.map(f => `<span class="fact-pill a">${f}</span>`).join('')}
       </div>
+      ` : ''}
 
-      <!-- REAL TEXTBOOK MATTER & WHY/HOW SCAFFOLDING -->
-      <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: var(--radius); padding: 1.25rem; margin: 1rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          <h4 style="font-size: 1rem; font-weight: 700; color: #1e293b; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
-            <span>📖 Real Textbook Matter &amp; Historical Context</span>
-          </h4>
-          <span class="badge badge-navy" style="font-size: 0.72rem;">Primary Data Grounded</span>
-        </div>
-
+      <!-- 4-PILLAR KNOWLEDGE DERIVATION (WHY / HOW / OUTCOME / TRAP) -->
+      <div class="knowledge-grid">
         ${data.why ? `
-        <div style="margin-bottom: 0.75rem; background: #f8fafc; padding: 0.75rem 1rem; border-left: 3px solid #3b82f6; border-radius: 0 4px 4px 0;">
-          <div style="font-weight: 700; font-size: 0.85rem; color: #1e40af; margin-bottom: 0.25rem;">📜 Why It Happened (Root Catalyst &amp; Crisis Trigger):</div>
-          <div style="font-size: 0.88rem; color: #334155; line-height: 1.5;">${data.why}</div>
+        <div class="knowledge-pillar pillar-why">
+          <h5>1. HISTORICAL / CONSTITUTIONAL CATALYST (WHY):</h5>
+          <div class="pillar-desc">${data.why}</div>
         </div>
         ` : ''}
 
         ${data.how ? `
-        <div style="margin-bottom: 0.75rem; background: #fffbeb; padding: 0.75rem 1rem; border-left: 3px solid #f59e0b; border-radius: 0 4px 4px 0;">
-          <div style="font-weight: 700; font-size: 0.85rem; color: #92400e; margin-bottom: 0.25rem;">⚙️ How It Worked (Administrative Machinery &amp; Legal Clauses):</div>
-          <div style="font-size: 0.88rem; color: #451a03; line-height: 1.5;">${data.how}</div>
+        <div class="knowledge-pillar pillar-how">
+          <h5>2. STATUTORY MACHINERY &amp; RULES (HOW):</h5>
+          <div class="pillar-desc">${data.how}</div>
         </div>
         ` : ''}
 
         ${data.outcome ? `
-        <div style="margin-bottom: 0.75rem; background: #f0fdf4; padding: 0.75rem 1rem; border-left: 3px solid #10b981; border-radius: 0 4px 4px 0;">
-          <div style="font-weight: 700; font-size: 0.85rem; color: #166534; margin-bottom: 0.25rem;">🏛️ Constitutional Outcome &amp; Imperial Impact:</div>
-          <div style="font-size: 0.88rem; color: #14532d; line-height: 1.5;">${data.outcome}</div>
+        <div class="knowledge-pillar pillar-outcome">
+          <h5>3. CONSTITUTIONAL OUTCOME &amp; IMPACT:</h5>
+          <div class="pillar-desc">${data.outcome}</div>
         </div>
         ` : ''}
 
         ${data.trap ? `
-        <div style="margin-bottom: 0.75rem; background: #fff1f2; padding: 0.75rem 1rem; border-left: 3px solid #f43f5e; border-radius: 0 4px 4px 0;">
-          <div style="font-weight: 700; font-size: 0.85rem; color: #9f1239; margin-bottom: 0.25rem;">⚠️ MPPSC / UPSC Exam Trap (Forensic Nuance):</div>
-          <div style="font-size: 0.88rem; color: #881337; line-height: 1.5;">${data.trap}</div>
-        </div>
-        ` : ''}
-
-        ${data.mp_link ? `
-        <div style="background: #faf5ff; padding: 0.75rem 1rem; border-left: 3px solid #a855f7; border-radius: 0 4px 4px 0;">
-          <div style="font-weight: 700; font-size: 0.85rem; color: #6b21a8; margin-bottom: 0.25rem;">📍 Madhya Pradesh Connection:</div>
-          <div style="font-size: 0.88rem; color: #581c87; line-height: 1.5;">${data.mp_link}</div>
+        <div class="knowledge-pillar pillar-trap">
+          <h5>4. FORENSIC DISTINCTION (TRAP):</h5>
+          <div class="pillar-desc">${data.trap}</div>
         </div>
         ` : ''}
       </div>
 
+      <!-- MADHYA PRADESH LINK -->
+      ${data.mp_link ? `
+      <div style="background: var(--purple-light); border: 1.5px solid #e9d5ff; border-radius: 6px; padding: 0.9rem 1.15rem; margin-bottom: 1.25rem;">
+        <div style="font-weight: 800; font-size: 0.85rem; color: #6b21a8; margin-bottom: 0.25rem;">
+          📍 Madhya Pradesh Regional &amp; Judicial Connection:
+        </div>
+        <div style="font-size: 0.88rem; color: #581c87; line-height: 1.5;">${data.mp_link}</div>
+      </div>
+      ` : ''}
+
+      <!-- GRANULAR SUBTOPIC TREE (COVERAGE FIRST ARCHITECTURE) -->
       ${data.subtopics && data.subtopics.length > 0 ? `
-      <!-- GRANULAR SUBTOPIC TREE & FACT COVERAGE BLUEPRINT -->
-      <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: var(--radius); padding: 1.25rem; margin: 1rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.04);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem;">
-          <h4 style="font-size: 1rem; font-weight: 700; color: #1e293b; margin: 0; display: flex; align-items: center; gap: 0.5rem;">
-            <span>📑 Granular Subtopic Tree &amp; Fact-Coverage Architecture (Coverage-First)</span>
+      <div style="background: #ffffff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin: 1.25rem 0; box-shadow: 0 1px 3px rgba(0,0,0,0.03);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; border-bottom: 1px solid var(--slate-100); padding-bottom: 0.5rem;">
+          <h4 style="font-size: 0.98rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 0.5rem;">
+            <span>📑 Granular Subtopic Tree &amp; Data-Coverage Architecture</span>
           </h4>
-          <span class="badge badge-emerald" style="font-size: 0.72rem;">${data.subtopics.length} Granular Subtopics Audited</span>
+          <span class="badge badge-emerald">${data.subtopics.length} Granular Subtopics Audited</span>
         </div>
         <div style="overflow-x: auto;">
-          <table class="preview-table" style="width: 100%; font-size: 0.85rem;">
+          <table class="preview-table">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1.5px solid #cbd5e1;">
-                <th style="padding: 0.6rem; text-align: left; width: 75px;">ID</th>
-                <th style="padding: 0.6rem; text-align: left; width: 200px;">Subtopic</th>
-                <th style="padding: 0.6rem; text-align: left;">Core Facts, Mechanism &amp; Statutory Detail</th>
-                <th style="padding: 0.6rem; text-align: left; width: 170px;">Visual Representation</th>
-                <th style="padding: 0.6rem; text-align: left; width: 100px;">Status</th>
+              <tr>
+                <th style="width: 75px;">ID</th>
+                <th style="width: 220px;">Subtopic</th>
+                <th>Core Facts, Statutory Clauses &amp; Mechanism</th>
+                <th style="width: 180px;">Visual Representation</th>
+                <th style="width: 90px;">Status</th>
               </tr>
             </thead>
             <tbody>
               ${data.subtopics.map(st => `
-                <tr style="border-bottom: 1px solid #f1f5f9;">
-                  <td style="padding: 0.55rem; font-weight: 700; color: #1e40af;">${st.id}</td>
-                  <td style="padding: 0.55rem; font-weight: 600; color: #0f172a;">${st.title}</td>
-                  <td style="padding: 0.55rem; color: #334155; line-height: 1.45;">${st.mechanism}</td>
-                  <td style="padding: 0.55rem;"><span class="badge badge-navy" style="font-size: 0.73rem;">${st.representation}</span></td>
-                  <td style="padding: 0.55rem;"><span class="badge badge-emerald" style="font-size: 0.72rem;">${st.status}</span></td>
+                <tr>
+                  <td style="font-weight: 800; color: #1e40af; font-family: var(--font-mono);">${st.id}</td>
+                  <td style="font-weight: 700; color: #0f172a;">${st.title}</td>
+                  <td style="color: #334155; line-height: 1.5;">${st.mechanism}</td>
+                  <td><span class="badge badge-navy">${st.representation}</span></td>
+                  <td><span class="badge badge-emerald">${st.status}</span></td>
                 </tr>
               `).join('')}
             </tbody>
@@ -7340,459 +6479,117 @@ function renderAtom() {
       </div>
       ` : ''}
 
-      <h4 style="margin-top: 1.5rem; font-size: 0.95rem; color: var(--navy);">Visual Representation Options (Select to inspect):</h4>
-      <div class="options-grid">
-        ${data.options.map(opt => `
-          <div class="option-card ${opt.id === data.selectedOption ? 'selected' : ''}" onclick="selectVisualOption('${opt.id}')">
-            <span class="option-badge">Option ${opt.id} ${opt.id === data.selectedOption ? '(Selected)' : ''}</span>
-            <div class="option-title">${opt.title}</div>
-            <div class="option-desc">${opt.desc}</div>
-          </div>
-        `).join('')}
-      </div>
-
-      <!-- DYNAMIC RENDERED VISUAL PREVIEW OF SELECTED OPTION -->
-      <div style="margin: 1.5rem 0;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-          <h4 style="font-size: 0.95rem; color: var(--navy); font-weight: 700;">
-            Interactive Visual Representation (Option ${data.selectedOption} Live Render):
-          </h4>
-          <span class="badge badge-emerald">Live Interactive Preview</span>
+      <!-- VISUAL OPTIONS SELECTOR -->
+      ${data.options && data.options.length > 0 ? `
+      <div style="margin-top: 1.5rem;">
+        <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem;">
+          Select Visual Representation Option to Inspect:
+        </h4>
+        <div class="options-grid">
+          ${data.options.map(opt => `
+            <div class="option-card ${opt.id === currentOpt ? 'selected' : ''}" onclick="selectVisualOption('${opt.id}')">
+              <span class="option-badge">Option ${opt.id} ${opt.id === currentOpt ? '(Active Render)' : ''}</span>
+              <div class="option-title">${opt.title || opt.name}</div>
+              <div class="option-desc">${opt.desc || opt.pros || ''}</div>
+            </div>
+          `).join('')}
         </div>
-        <div class="svg-preview" id="active-visual-canvas" style="background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem;">
-          ${getVisualPreview(currentAtomKey, data.selectedOption)}
-        </div>
-      </div>
-
-      <div class="text-twin">
-        <strong>Accessible Text Twin (80 to 100 words):</strong><br>
-        ${data.textTwin}
-      </div>
-
-      ${data.aiReview ? `
-      <div style="background: #f0fdf4; border: 1px solid #86efac; border-radius: var(--radius); padding: 1.25rem; margin-top: 1.5rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-          <h4 style="font-size: 0.95rem; font-weight: 700; color: #166534;">Multi-AI Cross-Book Review &amp; Infotainment Recommendations</h4>
-          <span class="badge badge-emerald">Audited by 8 AI Units</span>
-        </div>
-        <p style="font-size: 0.85rem; color: #166534; line-height: 1.5;">${data.aiReview}</p>
       </div>
       ` : ''}
 
-      <div class="sketch-box">
-        <strong>45-Second Ballpoint Exam Sketch Instructions:</strong><br>
+      <!-- LIVE SVG PREVIEW CONTAINER -->
+      <div style="margin: 1.5rem 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--navy);">
+            Live Vector Visual Scaffolding (Option ${currentOpt}):
+          </h4>
+          <span class="badge badge-emerald">Interactive Vector Render</span>
+        </div>
+        <div class="svg-canvas-box" id="active-visual-canvas">
+          ${getVisualPreview(currentAtomKey, currentOpt)}
+        </div>
+      </div>
+
+      <!-- ACCESSIBLE TEXT TWIN -->
+      ${data.textTwin ? `
+      <div class="text-twin-box">
+        <strong style="color: #166534; display: block; margin-bottom: 0.25rem;">Accessible Text Twin (Screen-Reader Equivalent):</strong>
+        ${data.textTwin}
+      </div>
+      ` : ''}
+
+      <!-- 45-SECOND EXAM SKETCH -->
+      ${data.sketch ? `
+      <div class="sketch-instruction-box">
+        <strong style="color: #854d0e; display: block; margin-bottom: 0.25rem;">45-Second Ballpoint Exam Sketch Instructions:</strong>
         ${data.sketch}
       </div>
+      ` : ''}
 
-      <h4 style="margin-top: 1.5rem; font-size: 0.95rem; color: var(--navy);">MPPSC Model Answers (Full Prose):</h4>
-      <div class="model-box">
-        <div class="model-header">3-Marker Model Answer (15 to 20 words)</div>
-        <div class="model-content">${data.models.m3}</div>
+      <!-- FULL MPPSC MODEL ANSWERS -->
+      ${data.models ? `
+      <div style="margin-top: 1.5rem;">
+        <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--navy); margin-bottom: 0.5rem;">
+          MPPSC Civil Services Examination Model Answers:
+        </h4>
+        ${data.models.m3 ? `
+        <div class="model-box">
+          <div class="model-header">3-Marker Model Answer (15 to 20 words)</div>
+          <div class="model-content">${data.models.m3}</div>
+        </div>
+        ` : ''}
+        ${data.models.m5 ? `
+        <div class="model-box">
+          <div class="model-header">5-Marker Model Answer (50 to 60 words)</div>
+          <div class="model-content">${data.models.m5}</div>
+        </div>
+        ` : ''}
+        ${data.models.m11 ? `
+        <div class="model-box">
+          <div class="model-header">11-Marker Model Answer (200 words)</div>
+          <div class="model-content">${data.models.m11}</div>
+        </div>
+        ` : ''}
       </div>
-      <div class="model-box">
-        <div class="model-header">5-Marker Model Answer (50 to 60 words)</div>
-        <div class="model-content">${data.models.m5}</div>
-      </div>
-      <div class="model-box">
-        <div class="model-header">11-Marker Model Answer (200 words)</div>
-        <div class="model-content">${data.models.m11}</div>
-      </div>
+      ` : ''}
 
-      <!-- INTERACTIVE AI PROMPT & QUICK FEEDBACK DESK (OPENROUTER & KILO) -->
-      <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: var(--radius); padding: 1.25rem; margin-top: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
-          <div>
-            <h4 style="font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 0.2rem;">
-              ⚡ AI Co-Worker &amp; RAG Desk (OpenRouter &amp; Kilo Free Models)
-            </h4>
-            <p style="font-size: 0.8rem; color: #64748b; margin: 0;">
-              Queries extracted textbook PDFs (Laxmikanth 8e, D.D. Basu) and updates blueprint data in real time.
-            </p>
-          </div>
-          <div style="display: flex; gap: 0.5rem; align-items: center;">
-            <select id="ai-model-select" style="font-size: 0.8rem; padding: 0.35rem 0.5rem; border: 1px solid #cbd5e1; border-radius: 4px; background: #f8fafc; color: #334155;">
-              <option value="deepseek-v4.1-flash-free">DeepSeek V4.1 Flash (Free - User Enabled)</option>
-              <option value="glm-5.3-flash-free">GLM-5.3-Flash (Free - User Enabled)</option>
-              <option value="flint-40b-free">Flint 40B (Free - User Enabled)</option>
-              <option value="beam-free">Beam (Free - User Enabled)</option>
-              <option value="big-pickle">Big Pickle (Free - User Enabled)</option>
-              <option value="iceman-free">Iceman (Free - User Enabled)</option>
-              <option value="particle-ai/particle-1:free">Particle AI (Free - Fast RAG)</option>
-              <option value="google/gemma-4-31b-it:free">Google Gemma 4 31B (Free)</option>
-              <option value="openrouter/free">OpenRouter Auto-Fallback</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="margin-bottom: 0.75rem;">
-          <textarea id="ai-user-prompt" rows="3" placeholder="Enter instructions or comment (e.g. 'Add 5-marker nuance on the Sunset Law' or 'Refine the Accessible Text Twin with matte tone')..." style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.9rem; line-height: 1.4; color: #1e293b;"></textarea>
-        </div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <button class="btn btn-primary" id="ai-submit-btn" onclick="submitToAIEngine()" style="background: #2563eb; color: #ffffff; font-weight: 700; border: none; padding: 0.5rem 1.1rem; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 0.4rem;">
-            <span>🚀 Submit to Kilo / OpenRouter</span>
-          </button>
-          <span id="ai-status-indicator" style="font-size: 0.82rem; color: #64748b;">Ready</span>
-        </div>
-
-        <!-- AI Response & Changes Output Box -->
-        <div id="ai-response-container" style="display: none; margin-top: 1rem; padding: 1rem; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <div style="font-size: 0.85rem; font-weight: 700; color: #1e293b;">
-              AI Execution Output <span id="ai-response-model" style="font-weight: 400; color: #64748b; font-size: 0.75rem;"></span>
-            </div>
-            <button class="btn btn-secondary" onclick="copyAIPromptAndOutput()" style="font-size: 0.78rem; padding: 0.3rem 0.7rem; background: #0f172a; color: #ffffff; border: none; border-radius: 4px; cursor: pointer;">
-              📋 Copy Prompt &amp; Changes
-            </button>
-          </div>
-          <div id="ai-response-text" style="font-size: 0.85rem; color: #334155; line-height: 1.5; max-height: 240px; overflow-y: auto; white-space: pre-wrap; background: #ffffff; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 4px;"></div>
-        </div>
-      </div>
-
-      <!-- AUDITOR REVIEW & COMMENT BOX -->
-      <div class="review-panel">
-        <h3>Auditor & User Review Feedback</h3>
-        <p style="font-size: 0.8rem; color: var(--text-muted);">Leave specific suggestions, visual corrections, or factual additions for this atom.</p>
-        <textarea id="comment-input" class="review-textarea" placeholder="Type your review comments, visual improvements, or approvals here...">${savedComment}</textarea>
-        <div class="review-controls">
-          <div>
-            <button class="btn" onclick="saveComment()">Save Feedback</button>
-            <span id="save-status" style="font-size: 0.75rem; color: var(--emerald); margin-left: 0.5rem; display: none;">Saved to Local State!</span>
-          </div>
-          <div>
-            <button class="btn btn-secondary" onclick="markApproved()">Approve Atom</button>
-          </div>
-        </div>
-        ${savedComment ? `<div class="saved-notes"><strong>Current Recorded Note:</strong><br>${savedComment}</div>` : ''}
-      </div>
-    </div>
-  `;
-  document.getElementById('content-pane').innerHTML = html;
-}
-
-function renderWarRoom() {
-  const html = `
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Multi-AI Sovereign War Room &amp; Executive Statistics</div>
-          <div class="card-meta">Cross-Volume Status &bull; Economy, Polity, English &bull; Multi-Agent Factory Operations</div>
-        </div>
-        <span class="badge badge-emerald">All Units Active</span>
-      </div>
-
-      <!-- KPI METRIC CARDS -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
-        <div style="background: #EFF6FF; border: 1px solid #BFDBFE; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
-          <div style="font-size: 2rem; font-weight: 800; color: #1E3A8A;">23 / 23</div>
-          <div style="font-size: 0.8rem; font-weight: 700; color: #1E40AF; text-transform: uppercase;">Economy Displays</div>
-          <span class="badge badge-emerald" style="margin-top: 0.5rem;">Kilo Complete</span>
-        </div>
-        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
-          <div style="font-size: 2rem; font-weight: 800; color: #15803D;">2 / 30+</div>
-          <div style="font-size: 0.8rem; font-weight: 700; color: #166534; text-transform: uppercase;">Polity Published</div>
-          <span class="badge badge-emerald" style="margin-top: 0.5rem;">01A &amp; 01B Live</span>
-        </div>
-        <div style="background: #FEF3C7; border: 1px solid #FDE68A; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
-          <div style="font-size: 2rem; font-weight: 800; color: #B45309;">10 / 10</div>
-          <div style="font-size: 0.8rem; font-weight: 700; color: #92400E; text-transform: uppercase;">GSD Phases Planned</div>
-          <span class="badge badge-amber" style="margin-top: 0.5rem;">All Phases Ready</span>
-        </div>
-        <div style="background: #FAF5FF; border: 1px solid #E9D5FF; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
-          <div style="font-size: 2rem; font-weight: 800; color: #7E22CE;">37 / 37</div>
-          <div style="font-size: 0.8rem; font-weight: 700; color: #6B21A8; text-transform: uppercase;">Unit Tests Passing</div>
-          <span class="badge badge-emerald" style="margin-top: 0.5rem;">check_english Exit 0</span>
-        </div>
-      </div>
-
-      <!-- AI UNIT DEBRIEF & ANALYSIS -->
-      <h3 style="font-size: 1.15rem; color: var(--navy); margin: 1.5rem 0 1rem; border-left: 4px solid var(--primary); padding-left: 0.5rem;">Active AI Unit Analysis &amp; Status Reports</h3>
-
-      <div style="display: flex; flex-direction: column; gap: 1rem;">
-        <!-- KILO -->
-        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">KILO (Economy Volume &amp; Macro Auditor)</div>
-            <span class="badge badge-emerald">Repairs Completed</span>
-          </div>
-          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Delivered Fixes:</strong> Successfully resolved all 5 critical auditor repair defects (E01 to E08): corrected GNP formula from NDP to GDP, standardized Finance Commission "recommends" wording in E06, formalized M0 definition in E07 with dark-slate SVG labels, and fixed E08 SVG header to 'LIABILITIES &amp; EQUITY' with RBI crop-season rules. Fixed 35 h2 tags across Displays 01-12, 25, 26.</p>
-          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
-            <strong>Kilo's Recommendation:</strong> Resolve the 7 pre-existing structural gates (Schemes ledger, Question ledger, Mains Tier A 104 stems, Current evidence, Visual density, Research ingestion, User stories) via batch script automation to unlock whole-book acceptance.
-          </div>
-        </div>
-
-        <!-- CLINE -->
-        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">CLINE (Stations 3 &amp; 4 Precision Builder)</div>
-            <span class="badge badge-emerald">Production Verified</span>
-          </div>
-          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Delivered Build:</strong> Assembled Station 3 (Pitt's India Act 1784) with the Dual-Channel Power Architecture Swimlane SVG (viewBox 0 0 1200 700), verb-labeled arrows, and 95-word text twin. Built Station 4 covering Charter Acts 1793, 1813, and 1833 with Cornwallis 1786 conditions and constitutional bridges to Article 53(2) and Article 16(2). Verified 100% clean under nodash.py.</p>
-          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
-            <strong>Cline's Recommendation:</strong> Continue using the fragment-compilation pattern in _temp/ for next chapters (01C, 02) to prevent Git merge collisions across concurrent editors.
-          </div>
-        </div>
-
-        <!-- iCLINE -->
-        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">iCLINE (Stations 5 &amp; 6 Macro Synthesizer)</div>
-            <span class="badge badge-emerald">Production Verified</span>
-          </div>
-          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Delivered Build:</strong> Built Station 5 (Charter Act 1853 Mini-Parliament) featuring the 4-Stage Centralization Ladder &amp; Parliamentary Embryo Stepper SVG (viewBox 0 0 1400 650). Built Station 6 containing the 3-Marker, 5-Marker, and 11-Marker Model Answer Bank and the Master Mega Comparison Matrix across all 5 Company Acts.</p>
-          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
-            <strong>iCline's Recommendation:</strong> Maintain strict word-count discipline in model answers (15-20 words for 3-marker, 50-60 words for 5-marker, 200 words for 11-marker) across all upcoming volume chapters.
-          </div>
-        </div>
-
-        <!-- IMPLEMENTOR1 -->
-        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">IMPLEMENTOR1 (Sovereign Chapter Owner)</div>
-            <span class="badge badge-navy">Working on 01C</span>
-          </div>
-          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Architecture:</strong> Implemented the dependency-aware continuation work queue where a blocked source does not stall ready chapters. Refreshed Atom Blueprint 01B.2 incorporating primary court records from the 1775 Nand Kumar forgery trial report. Completed 4-book gap analysis across Laxmikanth 8e, D.D. Basu, J.N. Pandey, and Ghatna Chakra 2026.</p>
-          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
-            <strong>Implementor1's Recommendation:</strong> Proceed immediately with Chapter 01C (Crown Rule 1858-1947) source keymapping and atom blueprints following the Single-Turn Book Factory principle.
-          </div>
-        </div>
-
-        <!-- ANTIGRAVITY -->
-        <div style="border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; background: #FAFAFA;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-            <div style="font-weight: 700; font-size: 1rem; color: #1E3A8A;">ANTIGRAVITY (System Orchestrator &amp; Central Hub)</div>
-            <span class="badge badge-emerald">Milestone Active</span>
-          </div>
-          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 0.5rem;"><strong>Analysis &amp; Pipeline Execution:</strong> Built Stations 1 &amp; 2 (Diwani 1765 Dual-Authority Swimlane SVG + 1773 Courtroom Storyboard SVG), merged all 6 stations into 01b-company-rule.html (64,356 bytes), served live on port 8092, decomposed all 10 phases into GSD executable plans, and verified zero-dash compliance.</p>
-          <div style="background: #F1F5F9; padding: 0.6rem 0.8rem; border-radius: 4px; font-size: 0.8rem; color: #475569;">
-            <strong>Antigravity's Recommendation:</strong> Keep parallel builders (Cline &amp; Kilo in VS Code) aligned with the /goal protocol, using Omni Flow / CFA API keys for background historical plate generation and SVGs for pedagogical structural diagrams.
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-  document.getElementById('content-pane').innerHTML = html;
-}
-
-function selectVisualOption(optId) {
-  atomData[currentAtomKey].selectedOption = optId;
-  renderAtom();
-}
-
-function saveComment() {
-  const text = document.getElementById('comment-input').value;
-  localStorage.setItem('review_' + currentAtomKey, text);
-  const status = document.getElementById('save-status');
-  status.style.display = 'inline';
-  setTimeout(() => { status.style.display = 'none'; }, 2000);
-  renderAtom();
-}
-
-function markApproved() {
-  const existing = document.getElementById('comment-input').value;
-  const newText = (existing ? existing + "\n" : "") + "[AUDITOR VERDICT: APPROVED]";
-  document.getElementById('comment-input').value = newText;
-  saveComment();
-}
-
-let lastAIPrompt = "";
-let lastAIResponse = "";
-let lastAIModel = "";
-
-async function submitToAIEngine() {
-  const promptInput = document.getElementById('ai-user-prompt');
-  const statusEl = document.getElementById('ai-status-indicator');
-  const btn = document.getElementById('ai-submit-btn');
-  const modelSelect = document.getElementById('ai-model-select');
-  const respContainer = document.getElementById('ai-response-container');
-  const respText = document.getElementById('ai-response-text');
-  const respModel = document.getElementById('ai-response-model');
-
-  const prompt = promptInput.value.trim();
-  if (!prompt) {
-    alert('Please enter a comment or instruction first.');
-    return;
-  }
-
-  const activeData = atomData[currentAtomKey] || {};
-  const atomContext = `Atom: ${currentAtomKey} | Title: ${activeData.title || ''} | Facts: ${(activeData.facts || []).join(', ')}`;
-
-  statusEl.innerHTML = '⏳ Querying textbook vault &amp; OpenRouter...';
-  btn.disabled = true;
-  btn.style.opacity = '0.6';
-
-  try {
-    const res = await fetch('/api/query-rag', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        prompt: prompt,
-        atomContext: atomContext,
-        preferredModel: modelSelect.value
-      })
-    });
-
-    const data = await res.json();
-    if (data.success && data.response) {
-      lastAIPrompt = prompt;
-      lastAIResponse = data.response;
-      lastAIModel = data.model_used;
-
-      respContainer.style.display = 'block';
-      respText.textContent = data.response;
-      respModel.textContent = `[Via: ${data.model_used}]`;
-      statusEl.innerHTML = '✅ Completed and logged in workspace!';
-    } else {
-      statusEl.innerHTML = '❌ ' + (data.error || 'Failed to get AI response');
-    }
-  } catch (err) {
-    statusEl.innerHTML = '❌ Network error: ' + err.message;
-  } finally {
-    btn.disabled = false;
-    btn.style.opacity = '1';
-  }
-}
-
-function copyAIPromptAndOutput() {
-  if (!lastAIPrompt && !lastAIResponse) {
-    alert('No AI output to copy yet.');
-    return;
-  }
-  const formatted = `=== USER PROMPT ===\n${lastAIPrompt}\n\n=== MODEL USED ===\n${lastAIModel}\n\n=== AI OUTPUT & CHANGES ===\n${lastAIResponse}\n\n=== ACTIVE ATOM ===\n${currentAtomKey}`;
-  navigator.clipboard.writeText(formatted).then(() => {
-    alert('Copied prompt and changes to clipboard! You can now paste directly into chat.');
-  }).catch(() => {
-    alert('Clipboard write failed, please copy manually from the box.');
-  });
-}
-
-function exportFeedback() {
-  let report = "# StudyForge Chapter 01B Auditor Review Notes\n\n";
-  for (const key in atomData) {
-    const note = localStorage.getItem('review_' + key);
-    if (note) {
-      report += `## ${atomData[key].title}\nSelected Visual: Option ${atomData[key].selectedOption}\nNotes:\n${note}\n\n`;
-    }
-  }
-  const blob = new Blob([report], { type: 'text/markdown' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = "AUDITOR-FEEDBACK-01B.md";
-  a.click();
-}
-
-
-function renderMasterInventory() {
-  const inventoryData = [
-    { mod: "MOD-01", id: "1.1", title: "Geopolitical Triggers & European Arrival (1453-1600)", sources: "Spectrum Ch.2, Bipin Chandra Ch.1", facts: "F-01-001..005: Fall of Constantinople 1453, Vasco da Gama 1498 Calicut, Almeida Blue Water, Albuquerque Goa 1510", status: "Covered", visual: "European Trading Route Ingress Map SVG" },
-    { mod: "MOD-01", id: "1.2", title: "Charter of 1600 & Joint-Stock Corporate Machinery", sources: "Laxmikanth p.25, D.D. Basu Ch.2, Bare Acts", facts: "F-01-006..010: Queen Elizabeth I Charter, 15-yr monopoly, 30,133 Pounds capital, 24 Court of Committees", status: "Covered", visual: "1600 Corporate Charter Organogram SVG" },
-    { mod: "MOD-01", id: "1.3", title: "Settlement Enclaves & Mayor's Courts (1661-1726)", sources: "D.D. Basu Ch.2, J.N. Pandey", facts: "F-01-011..017: Surat 1612, Fort St George 1639, Bombay 1668 dowry, Fort William 1690, Charter of 1661 & 1726 Mayor's Courts", status: "Covered", visual: "Presidency Settlement Enclaves & Mayor Courts SVG" },
-    { mod: "MOD-01", id: "1.4", title: "Farrukhsiyar Farman (1717) to Buxar (1764)", sources: "Spectrum Ch.3, Bipin Chandra Ch.2", facts: "F-01-018..021: 1717 Dastaks abuse, Plassey 1757 (24 Parganas), Buxar 1764 Hector Munro victory", status: "Covered", visual: "Transition from Trade Monopoly to Military Power Stepper SVG" },
-    { mod: "MOD-02", id: "2.1", title: "Treaty of Allahabad (1765) & Diwani Grant", sources: "Laxmikanth p.25, D.D. Basu Ch.2, Spectrum", facts: "F-01-022..025: Robert Clive, Shah Alam II 26 Lakh tribute, Awadh 50 Lakh indemnity, Diwani of Bengal, Bihar, Orissa", status: "Covered", visual: "Treaty of Allahabad Diplomatic Scene Card" },
-    { mod: "MOD-02", id: "2.2", title: "Clive's Dual Government Architecture (1765-72)", sources: "Laxmikanth p.25, Spectrum Ch.3", facts: "F-01-026..030: Company Diwani (Revenue/Army) vs Nawab Nizamat (Administration), Nawab stipend cut to 32L/16L", status: "Covered", visual: "Dual-Authority Friction Swimlane SVG (Recommended)" },
-    { mod: "MOD-02", id: "2.3", title: "1770 Bengal Famine & Company Bankruptcy", sources: "Spectrum Ch.3, R.C. Dutt", facts: "F-01-031..036: 10 Million deaths (1/3rd population), 12.5% London dividend, 1M Pound bailout request, Hastings 1772 takeover", status: "Covered", visual: "1770 Agrarian Collapse & Fiscal Shockwave Graphic" },
-    { mod: "MOD-03", id: "3.1", title: "Regulating Act of 1773 & Council Majority Rule", sources: "Laxmikanth pp.25-26, D.D. Basu, Bare Acts", facts: "F-01-037..045: 13 Geo. III c.63, Gov-Gen Warren Hastings, Council of 4 (majority vote), private trade banned, Treasury reporting", status: "Covered", visual: "Organogram of Central Administration SVG" },
-    { mod: "MOD-03", id: "3.2", title: "Supreme Court Calcutta (1774) & Nand Kumar Trial", sources: "Laxmikanth p.26, D.D. Basu, J.N. Pandey", facts: "F-01-046..051: CJ Elijah Impey + 3 judges, English law clash, Raja Nand Kumar executed for forgery 1775, Patna/Kasijora cases", status: "Covered", visual: "Courtroom Clash Storyboard SVG (Recommended)" },
-    { mod: "MOD-03", id: "3.3", title: "Act of Settlement 1781 (Declaratory Act)", sources: "Laxmikanth p.26, D.D. Basu, Bare Acts", facts: "F-01-052..057: 21 Geo. III c.70, Official immunity for GG & Council, revenue excluded from SC, personal laws preserved", status: "Covered", visual: "1781 Official Immunity Shield Diagram" },
-    { mod: "MOD-04", id: "4.1", title: "Pitt's India Act of 1784 (Double Government)", sources: "Laxmikanth pp.26-27, D.D. Basu, Bare Acts", facts: "F-01-058..065: 24 Geo. III c.25, Board of Control (6 Privy Councilors) vs Court of Directors, British possessions in India, Council cut to 3", status: "Covered", visual: "Dual-Channel Power Architecture Swimlane SVG (Recommended)" },
-    { mod: "MOD-04", id: "4.2", title: "Act of 1786 (Cornwallis Veto Power)", sources: "Laxmikanth p.27, Bare Acts", facts: "F-01-066..068: 26 Geo. III c.16, Cornwallis override veto in extraordinary cases, union with Commander-in-Chief post", status: "Covered", visual: "Civil-Military Executive Fusion Diagram" },
-    { mod: "MOD-04", id: "4.3", title: "Bengal Regulation I of 1793 (Permanent Settlement)", sources: "Spectrum Ch.3, Bipin Chandra Ch.3, Bare Acts", facts: "F-01-069..075: Zamindars as absolute proprietors, 2.68 Cr revenue fixed, 10/11th EIC vs 1/11th Zamindar, Sunset Law auction, Cornwallis Code", status: "Gap Closed", visual: "1793 Agrarian Revenue Constitution Matrix & Stepper SVG" },
-    { mod: "MOD-04", id: "4.4", title: "Charter Act of 1793 & Fiscal Drain Origin", sources: "Laxmikanth p.27, Bare Acts", facts: "F-01-076..079: 33 Geo. III c.52, 20-yr renewal, GG override over Bombay/Madras when present, Board salaries on Indian revenues", status: "Gap Closed", visual: "Statutory Drain of Wealth Flowchart" },
-    { mod: "MOD-05", id: "5.1", title: "Subsidiary Alliance & Paramountcy (1798-1805)", sources: "Spectrum Ch.4, Bipin Chandra Ch.2", facts: "F-01-080..084: Lord Wellesley, surrender of foreign relations, British resident, Hyderabad 1798, Mysore 1799, Bassein 1802", status: "Gap Closed", visual: "Subsidiary Alliance Absorption Network SVG" },
-    { mod: "MOD-05", id: "5.2", title: "Charter Act of 1813 (Free Trade & Education Duty)", sources: "Laxmikanth pp.27-28, D.D. Basu, Bare Acts", facts: "F-01-085..091: 53 Geo. III c.155, Trade monopoly broken (tea/China kept), Crown sovereignty asserted, Rs 1 Lakh education, Christian missionaries", status: "Covered", visual: "3-Pillar Breach & Education Duty Stepper SVG (Recommended)" },
-    { mod: "MOD-05", id: "5.3", title: "Tribal Revolts & Non-Regulation Tracts Genesis", sources: "Spectrum Ch.6, MPPSC Archives, Bare Acts", facts: "F-01-092..096: Chuar 1768, Kol 1831, Santhal 1855, Reg VII 1822 & Reg XIII 1833, non-regulation tract autonomy, precursor to Sched 5 & 6", status: "Gap Closed", visual: "Tribal Excluded Governance Ancestry Stepper SVG" },
-    { mod: "MOD-06", id: "6.1", title: "Charter Act of 1833 (Governor-General of India)", sources: "Laxmikanth p.28, D.D. Basu, Bare Acts", facts: "F-01-097..102: 3 & 4 Will. IV c.85, William Bentinck GGI, Bombay/Madras stripped of laws, all-India legislation, Acts vs Regulations", status: "Covered", visual: "All-India Centralization Zenith Stepper SVG (Recommended)" },
-    { mod: "MOD-06", id: "6.2", title: "Commercial Death of EIC & 4th Law Member", sources: "Laxmikanth p.28, D.D. Basu, Bare Acts", facts: "F-01-103..107: Commercial operations completely terminated, Company purely political trustee, Macaulay Law Member, First Law Commission 1834", status: "Covered", visual: "Law Commission & Legal Codification Tree SVG" },
-    { mod: "MOD-06", id: "6.3", title: "Section 87 Non-Discrimination Principle", sources: "Laxmikanth p.28, D.D. Basu, Bare Acts", facts: "F-01-108..110: Section 87 non-discrimination declaration (religion, descent, colour, caste), negated by Directors, ancestor of Art 15 & 16", status: "Disambiguated", visual: "Section 87 vs 1853 Open Competition Contrast Matrix" },
-    { mod: "MOD-07", id: "7.1", title: "Charter Act of 1853 (Parliamentary Embryo)", sources: "Laxmikanth pp.28-29, D.D. Basu, Bare Acts", facts: "F-01-111..115: 16 & 17 Vict. c.95, Separation of executive & legislative, 12-member Legislative Council, 4 local reps (Madras, Bombay, Bengal, Agra)", status: "Covered", visual: "The Parliamentary Embryo & Council Architecture SVG (Recommended)" },
-    { mod: "MOD-07", id: "7.2", title: "Open Civil Service Competition (1854)", sources: "Laxmikanth p.29, Bare Acts, UPSC Archives", facts: "F-01-116..121: Section 36 patronage ended, Macaulay Committee Report 1854, first London exam 1855, Satyendranath Tagore 1863, ancestor of Art 315", status: "Covered", visual: "Macaulay Meritocracy Civil Service Stepper SVG" },
-    { mod: "MOD-07", id: "7.3", title: "Doctrine of Lapse to 1857 Great Revolt", sources: "Spectrum Ch.5, Bipin Chandra Ch.1, Bare Acts", facts: "F-01-122..127: Lord Dalhousie, Satara 1848, Jhansi 1853, Awadh annexed 1856 on maladministration, May 1857 Revolt at Meerut, GOI Act 1858 Crown takeover", status: "Gap Closed", visual: "Doctrine of Lapse Annexation Map & Revolt Trigger Flowchart SVG" }
-  ];
-
-  let rowsHtml = inventoryData.map(item => `
-    <tr>
-      <td><span class="preview-tag tag-navy">${item.id}</span></td>
-      <td><strong>${item.mod}</strong></td>
-      <td><strong>${item.title}</strong></td>
-      <td style="font-size: 0.78rem; color: #475569;">${item.sources}</td>
-      <td style="font-size: 0.8rem; color: #1e293b;">${item.facts}</td>
-      <td>
-        <span class="preview-tag ${item.status === 'Gap Closed' ? 'tag-emerald' : (item.status === 'Disambiguated' ? 'tag-amber' : 'tag-navy')}">
-          ${item.status}
+      <!-- STEPPER NAVIGATION FOOTER -->
+      <div class="stepper-nav">
+        <button class="btn btn-secondary" onclick="navigateStep(-1)">
+          &larr; Previous Unit
+        </button>
+        <span style="font-size: 0.82rem; color: #64748b; font-weight: 600;">
+          Unit: <strong style="color: #0f172a;">${currentAtomKey}</strong>
         </span>
-      </td>
-      <td style="font-size: 0.8rem; color: #1e3a8a; font-weight: 600;">${item.visual}</td>
-    </tr>
-  `).join('');
-
-  const html = `
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Master Pre-1857 Topic, Subtopic & Fact Inventory (1400 to 1857)</div>
-          <div class="card-meta">Exhaustive Cross-Book Alignment &bull; Laxmikanth 8e &bull; D.D. Basu &bull; Spectrum &bull; Ghatna Chakra 2026 &bull; British Bare Acts</div>
-        </div>
-        <span class="badge badge-emerald">100% Data Mapped</span>
-      </div>
-
-      <!-- KPI METRIC CARDS -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0;">
-        <div style="background: #EFF6FF; border: 1px solid #BFDBFE; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
-          <div style="font-size: 2rem; font-weight: 800; color: #1E3A8A;">7 / 7</div>
-          <div style="font-size: 0.8rem; font-weight: 700; color: #1E40AF; text-transform: uppercase;">Core Modules</div>
-          <span class="badge badge-emerald" style="margin-top: 0.5rem;">1400 to 1857 Era</span>
-        </div>
-        <div style="background: #F0FDF4; border: 1px solid #BBF7D0; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
-          <div style="font-size: 2rem; font-weight: 800; color: #15803D;">24 / 24</div>
-          <div style="font-size: 0.8rem; font-weight: 700; color: #166534; text-transform: uppercase;">Atomic Subtopics</div>
-          <span class="badge badge-emerald" style="margin-top: 0.5rem;">100% Accounted</span>
-        </div>
-        <div style="background: #FEF3C7; border: 1px solid #FDE68A; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
-          <div style="font-size: 2rem; font-weight: 800; color: #B45309;">127</div>
-          <div style="font-size: 0.8rem; font-weight: 700; color: #92400E; text-transform: uppercase;">Verified Fact IDs</div>
-          <span class="badge badge-amber" style="margin-top: 0.5rem;">F-01-001 to F-01-127</span>
-        </div>
-        <div style="background: #FAF5FF; border: 1px solid #E9D5FF; padding: 1.25rem; border-radius: var(--radius); text-align: center;">
-          <div style="font-size: 2rem; font-weight: 800; color: #7E22CE;">5 Gaps</div>
-          <div style="font-size: 0.8rem; font-weight: 700; color: #6B21A8; text-transform: uppercase;">Closed &amp; Integrated</div>
-          <span class="badge badge-emerald" style="margin-top: 0.5rem;">Zero Omissions</span>
-        </div>
-      </div>
-
-      <div style="background: #f1f5f9; padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem;">
-        <h4 style="font-size: 0.95rem; color: #1e3a8a; margin-bottom: 0.5rem;">Single Source of Truth Invariant for Implementor1 and All Auditors</h4>
-        <p style="font-size: 0.85rem; color: #475569; line-height: 1.5;">
-          Every atom blueprint and production HTML station must be strictly audited against this inventory table. No subtopic may be summarized into a monolithic paragraph, and no statutory fact may be omitted. All 5 previously identified gaps (Permanent Settlement 1793, 1793 Override, Section 87 disambiguation, Tribal Non-Regulation tracts, and Dalhousie Doctrine of Lapse) are now fully integrated with dedicated facts and visual plans.
-        </p>
-      </div>
-
-      <div style="overflow-x: auto;">
-        <table class="preview-table">
-          <thead>
-            <tr>
-              <th style="width: 5%;">ID</th>
-              <th style="width: 8%;">Module</th>
-              <th style="width: 22%;">Topic &amp; Subtopic Name</th>
-              <th style="width: 18%;">Canonical Sources Mined</th>
-              <th style="width: 27%;">Facts &amp; Data Points (F-01-001..127)</th>
-              <th style="width: 8%;">Gap Status</th>
-              <th style="width: 12%;">Recommended Visual Plan</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
-        </table>
+        <button class="btn btn-primary" onclick="navigateStep(1)">
+          Next Unit &rarr;
+        </button>
       </div>
     </div>
   `;
-  document.getElementById('content-pane').innerHTML = html;
+
+  pane.innerHTML = html;
+}
+
+// Ordered list of main curriculum units for sequential stepper navigation
+const orderedUnits = [
+  "01A", "SUB-1.1", "01B-master", "01C", "02-master", "03-master", "04-master",
+  "05-master", "06-master", "07-master", "08-master", "09-master", "10-master", "11-master",
+  "14-master", "17-master", "30-master", "26-master", "38-master"
+];
+
+function navigateStep(direction) {
+  let idx = orderedUnits.indexOf(currentAtomKey);
+  if (idx === -1) idx = 1;
+  const nextIdx = Math.max(0, Math.min(orderedUnits.length - 1, idx + direction));
+  switchAtom(orderedUnits[nextIdx], null);
 }
 
 // Initial render
+document.addEventListener('DOMContentLoaded', () => {
+  renderAtom();
+});
 renderAtom();
 </script>
-
 </body>
 </html>
-
