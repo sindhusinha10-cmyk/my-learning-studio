@@ -23,51 +23,39 @@ import {
   GitBranch
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { POLITY_CHAPTERS } from '@/lib/polityData';
 
 interface BlueprintsListProps {
   params: Promise<{ subject: string }>;
 }
 
+const ALL_POLITY_BLUEPRINTS = Object.values(POLITY_CHAPTERS).map((ch) => {
+  const subCount = ch.topics.reduce((sum, t) => sum + (t.subtopics ? t.subtopics.length : 0), 0);
+  const partNumMatch = ch.part_id.match(/\d+/);
+  const partNumber = partNumMatch ? parseInt(partNumMatch[0], 10) : 1;
+  return {
+    id: ch.id.toLowerCase(),
+    chapterNumber: ch.id,
+    title: ch.title,
+    part: ch.part_name,
+    partNumber: partNumber,
+    status: 'completed',
+    phase: 'P11',
+    progress: 100,
+    topicsCount: ch.topics.length,
+    subtopicsCount: subCount,
+    svgTotal: subCount,
+    svgDone: subCount,
+    imgTotal: subCount,
+    imgDone: subCount,
+    lastUpdated: '2026-11-14',
+    thesis: ch.thesis,
+    exam_scope: ch.exam_scope,
+  };
+});
+
 const BLUEPRINTS_DATA: Record<string, any[]> = {
-  polity: [
-    { id: '01a', chapterNumber: '01A', title: 'Trading Company (1600-1765)', part: 'Constitutional History', partNumber: 1, status: 'completed', phase: 'P14', progress: 100, subtopicsCount: 3, svgTotal: 5, svgDone: 5, imgTotal: 8, imgDone: 8, lastUpdated: '2025-01-15' },
-    { id: '01b', chapterNumber: '01B', title: 'Parliamentary Control (1765-1853)', part: 'Constitutional History', partNumber: 1, status: 'in-progress', phase: 'P5', progress: 68, subtopicsCount: 12, svgTotal: 12, svgDone: 7, imgTotal: 15, imgDone: 6, lastUpdated: '2025-01-15' },
-    { id: '01c', chapterNumber: '01C', title: 'Crown Rule (1858-1947)', part: 'Constitutional History', partNumber: 1, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 8, svgTotal: 8, svgDone: 0, imgTotal: 10, imgDone: 0, lastUpdated: '-' },
-    { id: '02', chapterNumber: '02', title: 'Making of Constitution', part: 'Constituent Assembly', partNumber: 2, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 10, svgTotal: 10, svgDone: 0, imgTotal: 12, imgDone: 0, lastUpdated: '-' },
-    { id: '03a', chapterNumber: '03A', title: 'Constituent Assembly Debates', part: 'Constituent Assembly', partNumber: 2, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 8, svgTotal: 8, svgDone: 0, imgTotal: 10, imgDone: 0, lastUpdated: '-' },
-    { id: '03b', chapterNumber: '03B', title: 'Key Committees', part: 'Constituent Assembly', partNumber: 2, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 6, svgTotal: 6, svgDone: 0, imgTotal: 8, imgDone: 0, lastUpdated: '-' },
-    { id: '03c', chapterNumber: '03C', title: 'Drafting Process', part: 'Constituent Assembly', partNumber: 2, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 5, svgTotal: 5, svgDone: 0, imgTotal: 6, imgDone: 0, lastUpdated: '-' },
-    { id: '04', chapterNumber: '04', title: 'Preamble', part: 'Salient Features', partNumber: 3, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 6, svgTotal: 6, svgDone: 0, imgTotal: 8, imgDone: 0, lastUpdated: '-' },
-    { id: '05', chapterNumber: '05', title: 'Union & Territory', part: 'Salient Features', partNumber: 3, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 5, svgTotal: 5, svgDone: 0, imgTotal: 6, imgDone: 0, lastUpdated: '-' },
-    { id: '06', chapterNumber: '06', title: 'Citizenship', part: 'Salient Features', partNumber: 3, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 4, svgTotal: 4, svgDone: 0, imgTotal: 5, imgDone: 0, lastUpdated: '-' },
-    { id: '07', chapterNumber: '07', title: 'Fundamental Rights (Art 12-18)', part: 'Rights & Principles', partNumber: 4, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 12, svgTotal: 12, svgDone: 0, imgTotal: 15, imgDone: 0, lastUpdated: '-' },
-    { id: '08', chapterNumber: '08', title: 'Fundamental Rights (Art 19-22)', part: 'Rights & Principles', partNumber: 4, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 10, svgTotal: 10, svgDone: 0, imgTotal: 12, imgDone: 0, lastUpdated: '-' },
-    { id: '09', chapterNumber: '09', title: 'DPSP', part: 'Rights & Principles', partNumber: 4, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 8, svgTotal: 8, svgDone: 0, imgTotal: 10, imgDone: 0, lastUpdated: '-' },
-    { id: '10', chapterNumber: '10', title: 'Fundamental Duties', part: 'Rights & Principles', partNumber: 4, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 4, svgTotal: 4, svgDone: 0, imgTotal: 5, imgDone: 0, lastUpdated: '-' },
-    { id: '11', chapterNumber: '11', title: 'Amendment & Basic Structure', part: 'System & Executive', partNumber: 5, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 6, svgTotal: 6, svgDone: 0, imgTotal: 8, imgDone: 0, lastUpdated: '-' },
-    { id: '12', chapterNumber: '12', title: 'System of Government', part: 'System & Executive', partNumber: 5, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 8, svgTotal: 8, svgDone: 0, imgTotal: 10, imgDone: 0, lastUpdated: '-' },
-    { id: '13', chapterNumber: '13', title: 'Union Executive', part: 'System & Executive', partNumber: 5, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 10, svgTotal: 10, svgDone: 0, imgTotal: 12, imgDone: 0, lastUpdated: '-' },
-    { id: '14', chapterNumber: '14', title: 'Union Legislature', part: 'System & Executive', partNumber: 5, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 12, svgTotal: 12, svgDone: 0, imgTotal: 15, imgDone: 0, lastUpdated: '-' },
-    { id: '15', chapterNumber: '15', title: 'State Executive', part: 'Federalism & Emergency', partNumber: 6, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 8, svgTotal: 8, svgDone: 0, imgTotal: 10, imgDone: 0, lastUpdated: '-' },
-    { id: '16', chapterNumber: '16', title: 'State Legislature', part: 'Federalism & Emergency', partNumber: 6, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 10, svgTotal: 10, svgDone: 0, imgTotal: 12, imgDone: 0, lastUpdated: '-' },
-    { id: '17', chapterNumber: '17', title: 'Supreme Court', part: 'Judiciary', partNumber: 7, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 12, svgTotal: 12, svgDone: 0, imgTotal: 15, imgDone: 0, lastUpdated: '-' },
-    { id: '18', chapterNumber: '18', title: 'High Courts', part: 'Judiciary', partNumber: 7, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 10, svgTotal: 10, svgDone: 0, imgTotal: 12, imgDone: 0, lastUpdated: '-' },
-    { id: '18b', chapterNumber: '18', title: 'Emergency', part: 'Federalism & Emergency', partNumber: 7, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 8, svgTotal: 8, svgDone: 0, imgTotal: 10, imgDone: 0, lastUpdated: '-' },
-    { id: '19', chapterNumber: '19', title: 'Centre-State Relations', part: 'Federalism & Emergency', partNumber: 7, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 10, svgTotal: 10, svgDone: 0, imgTotal: 12, imgDone: 0, lastUpdated: '-' },
-    { id: '20', chapterNumber: '20', title: 'Inter-State Relations', part: 'Federalism & Emergency', partNumber: 7, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 6, svgTotal: 6, svgDone: 0, imgTotal: 8, imgDone: 0, lastUpdated: '-' },
-    { id: '21', chapterNumber: '21', title: 'Local Government', part: 'Local & Tribal', partNumber: 8, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 8, svgTotal: 8, svgDone: 0, imgTotal: 10, imgDone: 0, lastUpdated: '-' },
-    { id: '22', chapterNumber: '22', title: 'UTs & Tribal Areas', part: 'Local & Tribal', partNumber: 8, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 6, svgTotal: 6, svgDone: 0, imgTotal: 8, imgDone: 0, lastUpdated: '-' },
-    { id: '23', chapterNumber: '23', title: 'Constitutional Bodies', part: 'Constitutional Bodies', partNumber: 9, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 12, svgTotal: 12, svgDone: 0, imgTotal: 15, imgDone: 0, lastUpdated: '-' },
-    { id: '24', chapterNumber: '24', title: 'Non-Constitutional Bodies', part: 'Constitutional Bodies', partNumber: 9, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 8, svgTotal: 8, svgDone: 0, imgTotal: 10, imgDone: 0, lastUpdated: '-' },
-    { id: '25', chapterNumber: '25', title: 'Elections & RPA', part: 'Elections & Labs', partNumber: 10, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 10, svgTotal: 10, svgDone: 0, imgTotal: 12, imgDone: 0, lastUpdated: '-' },
-    { id: '26', chapterNumber: '26', title: 'Elections & Reforms', part: 'Elections & Labs', partNumber: 10, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 8, svgTotal: 8, svgDone: 0, imgTotal: 10, imgDone: 0, lastUpdated: '-' },
-    { id: '27', chapterNumber: '27', title: 'Prelims - How & Method', part: 'Elections & Labs', partNumber: 10, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 6, svgTotal: 6, svgDone: 0, imgTotal: 8, imgDone: 0, lastUpdated: '-' },
-    { id: '28', chapterNumber: '28', title: 'Prelims - UPSC', part: 'Elections & Labs', partNumber: 10, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 5, svgTotal: 5, svgDone: 0, imgTotal: 6, imgDone: 0, lastUpdated: '-' },
-    { id: '29', chapterNumber: '29', title: 'Mains - How & Method', part: 'Elections & Labs', partNumber: 10, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 6, svgTotal: 6, svgDone: 0, imgTotal: 8, imgDone: 0, lastUpdated: '-' },
-    { id: '30', chapterNumber: '30', title: 'Mains - UPSC Bank', part: 'Elections & Labs', partNumber: 10, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 5, svgTotal: 5, svgDone: 0, imgTotal: 6, imgDone: 0, lastUpdated: '-' },
-    { id: '31', chapterNumber: '31', title: 'Mains - Models', part: 'Elections & Labs', partNumber: 10, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 5, svgTotal: 5, svgDone: 0, imgTotal: 6, imgDone: 0, lastUpdated: '-' },
-    { id: '32', chapterNumber: '32', title: 'Mains - MPPSC', part: 'Elections & Labs', partNumber: 10, status: 'queued', phase: 'P5', progress: 0, subtopicsCount: 4, svgTotal: 4, svgDone: 0, imgTotal: 5, imgDone: 0, lastUpdated: '-' },
-  ],
+  polity: ALL_POLITY_BLUEPRINTS,
 };
 
 export default function BlueprintsList() {

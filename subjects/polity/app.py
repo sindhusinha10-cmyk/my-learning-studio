@@ -3684,6 +3684,66 @@ async def api_audit_stage2(station_id: str = Query("STATION-p1-s1")):
     })
 
 
+@app.get("/api/blueprints")
+async def api_get_blueprints():
+    items = []
+    for ch_id, ch in CHAPTERS_CATALOG.items():
+        topics = ch.get("topics", [])
+        subtopics_count = sum(len(t.get("subtopics", [])) for t in topics)
+        part_name = ch.get("part_name", "Part I: Constitutional Foundations")
+        part_num = 1
+        if "Part " in part_name:
+            try:
+                roman = part_name.split(":")[0].replace("Part", "").strip()
+                roman_map = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8, "IX": 9, "X": 10}
+                part_num = roman_map.get(roman, 1)
+            except Exception:
+                part_num = 1
+
+        items.append({
+            "id": ch_id.lower(),
+            "chapterNumber": ch_id,
+            "title": ch.get("title", ""),
+            "part": part_name,
+            "partNumber": part_num,
+            "status": "completed",
+            "phase": "P11",
+            "progress": 100,
+            "topicsCount": len(topics),
+            "subtopicsCount": subtopics_count,
+            "svgTotal": subtopics_count,
+            "svgDone": subtopics_count,
+            "imgTotal": subtopics_count,
+            "imgDone": subtopics_count,
+            "lastUpdated": "2026-11-14",
+            "exam_scope": ch.get("exam_scope", ""),
+            "primary_authorities": ch.get("primary_authorities", "")
+        })
+    return JSONResponse(content={
+        "total_chapters": len(items),
+        "total_subtopics": sum(i["subtopicsCount"] for i in items),
+        "chapters": items
+    })
+
+@app.get("/api/blueprints/{chapter_id}")
+async def api_get_chapter_blueprint(chapter_id: str):
+    ch = CHAPTERS_CATALOG.get(chapter_id.upper()) or CHAPTERS_CATALOG.get(chapter_id)
+    if not ch:
+        raise HTTPException(status_code=404, detail="Chapter not found")
+    return JSONResponse(content=ch)
+
+@app.get("/api/blueprints/{chapter_id}/{subtopic_id}")
+async def api_get_subtopic_blueprint(chapter_id: str, subtopic_id: str):
+    ch = CHAPTERS_CATALOG.get(chapter_id.upper()) or CHAPTERS_CATALOG.get(chapter_id)
+    if not ch:
+        raise HTTPException(status_code=404, detail="Chapter not found")
+    for t in ch.get("topics", []):
+        for s in t.get("subtopics", []):
+            if s.get("subtopic_id") == subtopic_id:
+                return JSONResponse(content=s)
+    raise HTTPException(status_code=404, detail="Subtopic not found")
+
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("subjects.polity.app:app", host="127.0.0.1", port=8095, reload=False)

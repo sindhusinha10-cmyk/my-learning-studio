@@ -2,430 +2,1082 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 14: The State Executive (Governor, CM & Council) - StudyForge Polity</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The State Executive</title>
 <style>
-:root {
-  --primary: #1e293b;
-  --primary-accent: #2563eb;
-  --primary-light: #eff6ff;
-  --primary-border: #bfdbfe;
-  --accent: #b45309;
-  --text-main: #1f2937;
-  --text-muted: #4b5563;
-  --bg-page: #f8fafc;
-  --bg-card: #ffffff;
-  --radius: 8px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+:root{
+  --ink:#14161b; --soft:#3f4551; --mute:#6d7480; --rule:#e0dbd0;
+  --ink-soft:#3f4551; --ink-mute:#6d7480; --rule-strong:#c9c2b2;
+  --font-sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:ui-monospace,Consolas,Menlo,monospace;
+  --paper:#fffdf9; --panel:#fbf8f1; --saffron:#b3491a; --indigo:#33397f;
+  --green:#14604a; --crimson:#9c1c2b; --gold:#7d6218;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  line-height: 1.65;
-  color: var(--text-main);
-  background: var(--bg-page);
-  padding: 0;
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:#efece4;color:var(--ink);font-family:var(--serif);
+     line-height:1.62;-webkit-font-smoothing:antialiased}
+.page{max-width:47rem;margin:0 auto;background:var(--paper);
+      padding:4.5rem 3.4rem 6rem;box-shadow:0 1px 24px rgba(0,0,0,.08)}
+a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(51,57,127,.3)}
+a:hover{border-bottom-color:var(--indigo)}
+
+/* ---------- running head and plates ---------- */
+.runhead{font-family:var(--sans);font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between;
+  border-bottom:1px solid var(--rule);padding-bottom:.5rem;margin-bottom:3rem}
+.chapopen{margin:0 0 3rem;border-bottom:3px double var(--rule);padding-bottom:2rem}
+.chapno{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--saffron)}
+.chapopen h1{font-size:2.5rem;line-height:1.13;margin:.7rem 0 1rem;font-weight:600;
+  letter-spacing:-.01em}
+.dek{font-size:1.12rem;color:var(--soft);font-style:italic;margin:0 0 1.4rem;max-width:38rem}
+.settles{font-family:var(--sans);font-size:.86rem;line-height:1.55;color:var(--soft);
+  background:var(--panel);border-left:3px solid var(--gold);padding:.9rem 1.1rem}
+.settles b{color:var(--ink)}
+
+/* ---------- text ---------- */
+h2{font-size:1.36rem;margin:3.2rem 0 .9rem;font-weight:600;line-height:1.28;
+   letter-spacing:-.005em}
+h2 .n{font-family:var(--sans);font-size:.78rem;color:var(--saffron);
+  letter-spacing:.1em;display:block;margin-bottom:.35rem}
+h3{font-size:1.04rem;margin:2rem 0 .5rem;font-weight:600;font-family:var(--sans)}
+p{margin:0 0 1.05rem}
+p.lead{font-size:1.06rem;color:var(--soft)}
+p.lead::first-letter{float:left;font-size:3.1rem;line-height:.86;padding:.18rem .5rem 0 0;
+  color:var(--saffron);font-weight:600}
+em{font-style:italic}
+/* Hindi gloss line on a card: a sentence of terms, not a sentence of prose */
+p.hi{font-family:var(--sans);font-size:.82rem;color:var(--soft);
+  border-left:3px solid rgba(125,98,24,.45);padding:.1rem 0 .1rem .7rem;margin:.7rem 0 0}
+p.hi b{color:var(--ink);font-weight:600}
+.hi{font-family:var(--sans);font-size:.92em;color:var(--soft);
+    background:rgba(125,98,24,.10);padding:0 .18em;border-radius:2px}
+strong{font-weight:600}
+blockquote{margin:1.6rem 0;padding:.2rem 0 .2rem 1.3rem;border-left:3px solid var(--rule);
+  font-style:italic;color:var(--soft)}
+ul,ol{margin:0 0 1.1rem;padding-left:1.4rem}
+li{margin:.3rem 0}
+
+/* ---------- figures: one idea, one figure, one place ---------- */
+figure.fig{margin:2.3rem 0;padding:0;break-inside:avoid;page-break-inside:avoid}
+figure.fig svg{width:100%;height:auto;display:block;background:#fff;
+  border:1px solid var(--rule);border-radius:3px;padding:.6rem}
+figure.fig.scene img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.scene .source{display:block;margin-top:.3rem;color:var(--mute)}
+figcaption{font-family:var(--sans);font-size:.78rem;line-height:1.5;color:var(--soft);
+  margin-top:.7rem;padding-left:.2rem;border-left:2px solid var(--saffron);
+  padding-left:.8rem}
+figcaption b{color:var(--ink);font-weight:600}
+figcaption .fignum{display:block;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute);margin-bottom:.2rem}
+figcaption .what{display:block;margin-top:.35rem;color:var(--mute);font-size:.96em}
+/* a scene plate: the picture, its numbered pins, and the three facts under it */
+figure.fig.sceneplate .plate-img{position:relative;line-height:0}
+figure.fig.sceneplate img{width:100%;height:auto;display:block;border-radius:3px;
+  border:1px solid var(--rule)}
+figure.fig.sceneplate .pin{position:absolute;transform:translate(-50%,-50%);
+  width:1.6rem;height:1.6rem;border-radius:50%;background:var(--paper);
+  border:1px solid var(--ink);color:var(--ink);text-align:center;
+  font-family:var(--sans);font-size:.66rem;line-height:1.5rem;font-weight:600}
+figure.fig.sceneplate .kind{display:block;margin-top:.3rem;color:var(--mute);
+  font-size:.92em}
+figure.fig.sceneplate .pinlegend{font-family:var(--sans);font-size:.74rem;
+  color:var(--soft);margin:.45rem 0 0;padding-left:1.2rem}
+figure.fig.sceneplate .factstrip{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:.6rem;margin-top:.75rem}
+figure.fig.sceneplate .factstrip .fc{font-family:var(--sans);font-size:.74rem;
+  line-height:1.45;color:var(--soft);border-top:2px solid var(--rule);padding-top:.4rem}
+figure.fig.sceneplate .factstrip .fh{display:block;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--mute)}
+figure.fig.sceneplate .factstrip p{margin:.15rem 0 0}
+
+/* ---------- boxes ---------- */
+.box{font-family:var(--sans);font-size:.87rem;line-height:1.55;margin:1.9rem 0;
+  padding:1.1rem 1.2rem;background:var(--panel);border:1px solid var(--rule);
+  border-top:3px solid var(--indigo);break-inside:avoid}
+.box .tag{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--indigo);margin-bottom:.45rem}
+.box.trap{border-top-color:var(--crimson)}.box.trap .tag{color:var(--crimson)}
+.box.mp{border-top-color:var(--green)}.box.mp .tag{color:var(--green)}
+.box.arg{border-top-color:var(--gold)}.box.arg .tag{color:var(--gold)}
+.box.def{border-top-color:var(--saffron)}.box.def .tag{color:var(--saffron)}
+.box.card{border-top-color:var(--indigo);background:var(--panel)}
+.box.card .tag{color:var(--indigo)}
+.box.card p{margin:.45rem 0}
+.box.card b{font-family:var(--sans);font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--mute)}
+
+
+/* imported: the BY HAND block from assets/notes.css */
+/* ---- BY HAND: the margin sketch, the note card, and the order of the answer ----
+   One block closes every station. It is the part a candidate carries into the
+   hall, so it is set apart from the prose and reads the same in print: a panel
+   with an indigo edge, the sketch at full measure, the card on a dashed box, and
+   the marks in their own column. */
+.byhand{margin:2.4rem 0 2rem;padding:1.1rem 1.25rem 1.25rem;
+  border:1px solid var(--rule-strong);border-left:3px solid var(--indigo);
+  border-radius:6px;background:var(--panel)}
+.byhand h3{margin:0 0 .55rem;font-size:1.02rem;font-weight:600;line-height:1.35;
+  color:var(--ink)}
+.byhand .bh-tag{display:inline-block;margin-right:.5rem;padding:.1rem .42rem;
+  font-family:var(--font-mono);font-size:.66rem;font-weight:700;letter-spacing:.14em;
+  color:var(--panel);background:var(--indigo);border-radius:3px;vertical-align:.08em}
+.byhand .bh-q{margin:0 0 .45rem;font-size:.96rem;line-height:1.5;color:var(--ink)}
+.byhand .bh-q b{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.06em;
+  color:var(--indigo)}
+.byhand .bh-say{margin:0 0 1rem;font-size:.85rem;line-height:1.5;color:var(--ink-mute)}
+.byhand figure.fig{margin:.4rem 0 1.3rem}
+.byhand figure.fig svg{max-width:38rem}
+.byhand .bh-card{margin:0 0 1.1rem;padding:.85rem 1rem .9rem;
+  border:1px dashed var(--rule-strong);border-radius:5px;background:var(--paper)}
+.byhand .bh-cap{margin:0 0 .55rem;font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+.byhand .bh-list{margin:0;padding:0;list-style:none;counter-reset:bh;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem 1.6rem;
+  font-size:.9rem;line-height:1.45;color:var(--ink-soft)}
+.byhand .bh-list li{counter-increment:bh;position:relative;padding-left:1.45rem;margin:0}
+.byhand .bh-list li::before{content:counter(bh);position:absolute;left:0;top:.02rem;
+  font-family:var(--font-mono);font-size:.74rem;font-weight:700;color:var(--indigo)}
+.byhand table.bh-order{margin:0;font-size:.88rem}
+.byhand table.bh-order th{font-family:var(--font-mono);font-size:.66rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);font-weight:700}
+.byhand table.bh-order td{vertical-align:top;line-height:1.45}
+.byhand table.bh-order td:first-child{white-space:nowrap;font-weight:600;
+  color:var(--ink)}
+.byhand table.bh-order td.n{text-align:right;font-family:var(--font-mono);
+  font-size:.8rem;white-space:nowrap;color:var(--ink-soft)}
+.byhand table.bh-order tr.bh-tot td{border-top:1.5px solid var(--rule-strong);
+  font-weight:700;color:var(--ink)}
+.byhand table.bh-order tr.bh-tot td.n{color:var(--indigo)}
+@media (max-width:720px){.byhand .bh-list{grid-template-columns:1fr}}
+@media print{
+  .byhand{break-inside:auto}
+  .byhand .bh-card,.byhand table.bh-order{break-inside:avoid}
+  .byhand h3,.byhand .bh-q,.byhand .bh-say{break-after:avoid}
 }
-.header-bar {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-  padding: 0.75rem 2rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 50;
+/* imported: the rail block from assets/notes.css */
+ul.rail { list-style: none; margin: 0.1rem 0 0; padding: 0; display: grid; gap: 0.22rem; }
+ul.rail > li { position: relative; margin: 0; padding-left: 0.8rem; line-height: 1.45; }
+ul.rail > li::before { content: ""; position: absolute; left: 0; top: 0.55em;
+  width: 0.3rem; height: 0.3rem; border-radius: 50%; background: var(--saffron); }
+/* imported: the facsimile block from assets/notes.css */
+.facsimile{position:relative;margin:2.3rem 0;padding:34px 150px 40px 96px;
+  background-color:#fbf8f1;color:#1c2b4a;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,
+    #d9e2ea 25px,#d9e2ea 26px);
+  background-position:0 34px;
+  border:1px solid #d9e2ea;border-radius:2px;
+  font-family:"Kalam","Segoe Print","Bradley Hand",cursive;
+  font-size:18px;line-height:26px;letter-spacing:.005em}
+.facsimile .marginline{position:absolute;left:64px;top:0;bottom:0;width:1px;background:#e0a0a0}
+.facsimile .spine{position:relative;z-index:1;border-bottom:1px dashed #d9e2ea;
+  padding-bottom:6px;margin-bottom:14px;font-size:16px;color:#4a5b7a}
+.facsimile .spine b{color:#1c2b4a;font-weight:400;text-decoration:underline}
+.facsimile .body{position:relative;z-index:1}
+.facsimile .body p{margin:0 0 26px}
+.facsimile .strike{text-decoration:line-through;text-decoration-thickness:1px}
+.facsimile .ins{color:#7a2b2b}
+.facsimile .marginnote{position:absolute;right:14px;top:120px;width:118px;z-index:1;
+  font-size:16px;line-height:26px;color:#4a5b7a}
+.facsimile .corner{position:absolute;right:14px;bottom:10px;font-size:13px;color:#6d7480;
+  z-index:1;text-align:right}
+.facsimile .pagenum{position:absolute;left:14px;bottom:10px;font-size:13px;color:#6d7480;z-index:1}
+.facsimile svg{display:block;margin:6px 0 24px;position:relative;z-index:1}
+.facsimile svg text{font-family:"Kalam","Segoe Print","Bradley Hand",cursive;fill:#1c2b4a}
+.facsimile figcaption{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.78rem;
+  line-height:1.5;color:#3f4551;margin-top:.7rem;padding-left:.8rem;border-left:2px solid #b3491a}
+
+.markmap{font-family:var(--sans,"Segoe UI",Roboto,sans-serif);font-size:.8rem;
+  line-height:1.45;border:1px solid #e0dbd0;background:#fffdf9;padding:.8rem 1rem;
+  margin:2.3rem 0;border-radius:2px}
+.markmap h3{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#b3491a;
+  margin:0 0 .5rem}
+.markmap ol{margin:0;padding-left:1.2rem}
+.markmap li{margin:.15rem 0}
+.markmap code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.72rem;color:#33397f}
+@media (max-width:420px){
+  .facsimile{padding:26px 20px 34px 76px;font-size:16px;line-height:26px}
+  .facsimile .marginnote{position:static;width:auto;margin:0 0 26px;font-size:16px}
+  .facsimile .marginline{left:58px}
 }
-.header-bar .brand { font-size: 1rem; font-weight: 800; color: #1e3a8a; }
-.header-bar .nav-links a {
-  color: #475569;
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-left: 1.25rem;
+/* imported: the two faces from assets/fonts.css */
+/* The handwriting face, per polity/research/FONT-DECISION-01.md section 5.1, pasted
+   and not rewritten except for one thing: the URL prefix is the token {{A}}, because
+   this file is read by two builds that stand in different directories. build_book.py
+   substitutes ../assets/ for the pages in polity/book/; build_polity.py substitutes
+   assets/ for the site pages beside assets/. tools/check_fonts.py resolves every
+   substituted URL against the page that carries it and fails the build on a miss.
+
+   Why this is a separate file and not a block of notes.css: the site build LINKS
+   notes.css rather than inlining it, and a url() inside a linked sheet resolves
+   against the sheet's own directory, so a token written there could not be
+   substituted by any build. A file that is only ever inlined has no such problem. */
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-latin-400-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,
+    U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-.header-bar .nav-links a:hover { color: #1e3a8a; }
-.container { max-width: 1040px; margin: 2rem auto; padding: 0 1.5rem; }
-.hero-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 2.5rem;
-  margin-bottom: 2rem;
-  box-shadow: var(--shadow);
+@font-face{
+  font-family:"Kalam";font-style:normal;font-weight:400;font-display:swap;
+  src:url(../assets/fonts/kalam-devanagari-400-normal.woff2) format("woff2");
+  unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,
+    U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
 }
-.hero-badge {
-  display: inline-block;
-  padding: 0.25rem 0.75rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  border-radius: 9999px;
-  background: var(--primary-light);
-  color: var(--primary-accent);
-  margin-bottom: 1rem;
-}
-.hero-title { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; }
-.hero-desc { font-size: 1.05rem; color: #475569; max-width: 800px; margin-bottom: 1.5rem; }
-.station-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 2rem;
-  margin-bottom: 2.5rem;
-  box-shadow: var(--shadow);
-}
-.station-header {
-  border-bottom: 1px solid #f1f5f9;
-  padding-bottom: 1rem;
-  margin-bottom: 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-}
-.station-title { font-size: 1.4rem; font-weight: 700; color: #1e293b; }
-.station-tag { font-size: 0.8rem; font-weight: 600; color: #64748b; background: #f1f5f9; padding: 0.2rem 0.6rem; border-radius: 4px; }
-.scaffold-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin-bottom: 1.75rem;
-}
-.scaffold-box {
-  background: #f8fafc;
-  border-left: 4px solid #cbd5e1;
-  padding: 1rem 1.25rem;
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-.scaffold-box.trigger { border-left-color: #3b82f6; background: #eff6ff; }
-.scaffold-box.mechanism { border-left-color: #10b981; background: #f0fdf4; }
-.scaffold-box.outcome { border-left-color: #8b5cf6; background: #f5f3ff; }
-.scaffold-box.trap { border-left-color: #f59e0b; background: #fffbeb; }
-.scaffold-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem; color: #475569; }
-.scaffold-text { font-size: 0.92rem; color: #334155; }
-.visual-section {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  margin: 1.75rem 0;
-}
-.visual-title { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; }
-.svg-wrap { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; margin-top: 1rem; overflow-x: auto; }
-.svg-wrap svg { width: 100%; height: auto; display: block; }
-.text-twin {
-  background: #f1f5f9;
-  border-left: 3px solid #64748b;
-  padding: 0.85rem 1.2rem;
-  font-size: 0.88rem;
-  color: #334155;
-  margin-top: 1rem;
-  border-radius: 0 4px 4px 0;
-}
-.sketch-box {
-  background: #fffdf5;
-  border: 1px dashed #d97706;
-  border-radius: 6px;
-  padding: 1rem 1.25rem;
-  margin-top: 1rem;
-  font-size: 0.88rem;
-  color: #78350f;
-}
-.qa-box {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-top: 1.5rem;
-}
-.qa-header { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem; }
-.qa-item { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; }
-.qa-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-.qa-q { font-weight: 600; font-size: 0.88rem; color: #1e3a8a; margin-bottom: 0.25rem; }
-.qa-a { font-size: 0.88rem; color: #334155; }
 </style>
 </head>
 <body>
+<div class="page"><div class="bookpage"><nav class="booktoc"><h2>On this page</h2><div class="grp">Part 1 · The office</div><a href="#s13-0"><b>13.0</b>Four offices</a><div class="grp">Part 1 · The office</div><a href="#s13-1"><b>13.1</b>Appointment</a><div class="grp">Part 1 · The office</div><a href="#s13-2"><b>13.2</b>Tenure</a><div class="grp">Part 2 · The powers</div><a href="#s13-3"><b>13.3</b>Article 200</a><div class="grp">Part 2 · The powers</div><a href="#s13-4"><b>13.4</b>The judgments</a><div class="grp">Part 2 · The powers</div><a href="#s13-5"><b>13.5</b>Discretion</a><div class="grp">Part 2 · The powers</div><a href="#s13-6"><b>13.6</b>Pardon and ordinance</a><div class="grp">Part 3 · The record</div><a href="#s13-7"><b>13.7</b>The exam lens</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s13-8"><b>13.8</b>Madhya Pradesh</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s13-9"><b>13.9</b>Current affairs</a><div class="grp">Part 4 · Madhya Pradesh and the present</div><a href="#s13-10"><b>13.10</b>The card</a><a href="#panel-14-state-executive">panel-14-state-executive</a></nav><div class="bookbody"><div class="runhead"><span>The Constitution and How It Was Made</span><span>Chapter 13</span></div><div class="chapopen" data-chapter="13">
+<span class="chapno">Chapter 13</span>
+<h1>The State Executive,<br>and the Office with Two Masters</h1>
+<p class="dek">Articles 153 to 167 build the state executive on the Union plan: a Governor, a Chief
+Minister, a Council of Ministers and an Advocate General.</p>
 
-<header class="header-bar">
-  <div class="brand">StudyForge Polity . Part VI: The States</div>
-  <nav class="nav-links">
-    <a href="13-union-legislature.html">Prev: Parliament</a>
-    <a href="../blueprint-studio.html">Blueprint Studio</a>
-    <a href="15-state-legislature.html">Next: State Legislature</a>
-  </nav>
-</header>
+<p class="dek">The difference is the Governor, who is
+appointed by the President, holds office at the President's pleasure, and is also the constitutional
+head of a state whose ministers advise him.</p>
 
-<main class="container">
+<p class="dek">This chapter is about that double position and about the
+five years in which the courts finally said what it means.</p>
+<div class="settles"><b>What this chapter settles.</b> The four offices of a state and the articles
+that create them; why the Assembly rejected an elected Governor; the qualifications, the oath and the
+absence of tenure; the four courses open under Article 200 and what the provisos do to them; the
+constitutional and the situational discretions; the pardoning power against the President's; the
+special responsibilities of eight states; the judgments from Punjab in 2023 to Tamil Nadu in 2025 and
+the reference that followed; and Madhya Pradesh's own Raj Bhavan.</div>
 
-  <!-- IMPLEMENTOR 1 DIRECTIVE P9: THE SIX-FIELD CONSTITUTIONAL CHAIN -->
-  <section class="card" style="border-left: 4px solid #1d4ed8; background: #ffffff; margin-bottom: 2rem;">
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #e2e8f0; padding-bottom:0.5rem; margin-bottom:1rem;">
-      <span class="badge badge-blue">IMPLEMENTOR 1 ARCHITECTURE : THE SIX-FIELD CHAIN</span>
-      <span style="font-size:0.75rem; color:#64748b; font-weight:600;">Constitutional Argument in 6 Dimensions</span>
-    </div>
-    
-    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.85rem; font-size: 0.88rem;">
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:0.75rem;">
-        <strong style="color:#1e293b; display:block; font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">1. DEMAND (WHAT WAS ASKED):</strong>
-        <span style="color:#334155; line-height:1.45;">State executive combining popular democratic accountability with an umpire ensuring constitutional integrity.</span>
-      </div>
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:0.75rem;">
-        <strong style="color:#1d4ed8; display:block; font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">2. ACTOR (WHO ASKED &amp; REFUSED):</strong>
-        <span style="color:#1e3a8a; line-height:1.45;">Provincial Premiers and Constituent Assembly members; opposed by centralists favoring direct unitary governors.</span>
-      </div>
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:0.75rem;">
-        <strong style="color:#b45309; display:block; font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">3. FORUM (WHERE CONTESTED):</strong>
-        <span style="color:#78350f; line-height:1.45;">Constituent Assembly Provincial Constitution Committee (Sardar Patel, Dr. B.R. Ambedkar).</span>
-      </div>
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:0.75rem;">
-        <strong style="color:#047857; display:block; font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">4. INSTRUMENT (EXACT CLAUSE):</strong>
-        <span style="color:#14532d; line-height:1.45;">Articles 152 to 167; reinforced by S.R. Bommai (1994), Nabam Rebia (2016), and State of Punjab (2023).</span>
-      </div>
-      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px; padding:0.75rem;">
-        <strong style="color:#1e293b; display:block; font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">5. OUTCOME (MEASURED CHANGE):</strong>
-        <span style="color:#334155; line-height:1.45;">Appointed Governor acts on binding aid and advice of State Cabinet (Shamsher Singh 1974); 91st Amendment caps Council of Ministers at 15%.</span>
-      </div>
-      <div style="background:#fff1f2; border:1px solid #fecaca; border-radius:6px; padding:0.75rem;">
-        <strong style="color:#b91c1c; display:block; font-size:0.8rem; text-transform:uppercase; margin-bottom:0.25rem;">6. GAP (UNGRANTED REFUSAL &amp; RETURN):</strong>
-        <span style="color:#991b1b; line-height:1.45; font-weight:600;">Failed to prescribe a binding statutory timeline for Article 200 gubernatorial assent, leading to contemporary constitutional deadlocks over withheld state bills (State of Punjab 2023).</span>
-      </div>
-    </div>
-  </section>
+<section class="chain" data-causal="6">
+<h3>How this chapter's rule came to exist, in six lines</h3>
+<div class="tablewrap"><table class="tbl chain">
+<caption>The causal spine of this chapter</caption>
+<thead><tr><th>The field</th><th>What it records here</th></tr></thead>
+<tbody>
+<tr><td><b>Demand</b></td><td>A governor who would be a constitutional head in the state as the president is in the Union, in a federation whose states had once been governed by a Crown appointee with reserve powers.</td></tr>
+<tr><td><b>Actor</b></td><td>The Assembly, and after 1950 the state ministries, the governors themselves and the courts.</td></tr>
+<tr><td><b>Forum</b></td><td>The Constituent Assembly, then the courts in the cases on discretion, reservation of bills and delay.</td></tr>
+<tr><td><b>Instrument</b></td><td>Articles 153 to 167: Article 163 on discretion, Article 200 on assent and reservation, Article 201 on the president's decision, Article 161 on pardon and Article 213 on ordinances.</td></tr>
+<tr><td><b>Outcome</b></td><td>A governor appointed by the president, acting on the advice of the state ministry except where the Constitution requires the exercise of discretion, with a power to reserve a bill for the president's consideration.</td></tr>
+<tr><td><b>Gap</b></td><td>Article 163 provides for a council of ministers to aid and advise except in so far as the governor is required to act in his discretion, and it never lists the functions in which he is so required, while Article 200 lists four courses and no clock. The gap is filled by judgments and, since 20 November 2025, by the opinion on the Presidential Reference, which holds that a court may review delay but may not decide in the Governor's place.</td></tr>
+</tbody></table></div>
+</section>
 
-  <section class="hero-card">
-    <span class="hero-badge">Part VI . Chapter II: The State Executive (Articles 152 to 167)</span>
-    <h1 class="hero-title">Chapter 14: The State Executive</h1>
-    <p class="hero-desc">
-      A forensic examination of the Governor, Chief Minister, State Council of Ministers, and Advocate General. Integrates landmark Supreme Court rulings (Shamsher Singh, SR Bommai, Rameshwar Prasad, Nabam Rebia, State of Punjab 2023), the 91st Amendment limits, and historical Madhya Pradesh executive milestones.
-    </p>
-  </section>
 
-  <!-- STATION 14.1: THE GOVERNOR -->
-  <article class="station-card" id="station-14-1">
-    <div class="station-header">
-      <h2 class="station-title">Station 14.1: The Governor: Dualism, Discretion &amp; Bill Reservation (Articles 153 to 163, 200, 213)</h2>
-      <span class="station-tag">Fact Range: F-14-001 to F-14-014</span>
-    </div>
+</div>
 
-    <div class="scaffold-grid">
-      <div class="scaffold-box trigger">
-        <div class="scaffold-label">1. Catalyst / Trigger</div>
-        <div class="scaffold-text">
-          The Constituent Assembly rejected an elected Governor to avoid creating an executive rival to the elected Chief Minister, adopting the Canadian appointed model to maintain national integrity and federal cohesion.
-        </div>
-      </div>
-      <div class="scaffold-box mechanism">
-        <div class="scaffold-label">2. Statutory Mechanism</div>
-        <div class="scaffold-text">
-          Governor appointed under Article 155; holds office during presidential pleasure (Art 156). Under Article 163, acts on CM advice except where personal discretion is mandated. Article 200 grants 4 options on bills (Assent, Withhold, Return, Reserve for President). Mandatory reservation if endangering High Court position.
-        </div>
-      </div>
-      <div class="scaffold-box outcome">
-        <div class="scaffold-label">3. Institutional Outcome</div>
-        <div class="scaffold-text">
-          Functions as the de jure constitutional head of state and key federal bridge to the Union. Supreme Court rulings (Nabam Rebia 2016, State of Punjab 2023) established that gubernatorial discretion is strictly bounded by constitutional law.
-        </div>
-      </div>
-      <div class="scaffold-box trap">
-        <div class="scaffold-label">4. Exam Trap & PSC Pitfall</div>
-        <div class="scaffold-text">
-          Governor cannot pardon death sentences under Article 161 (only President can pardon death sentences). If President returns a reserved state bill under Article 201 and Assembly repasses it, President is STILL NOT BOUND to give assent (unlike ordinary presidential veto).
-        </div>
-      </div>
-    </div>
+<h2 id="s13-0" data-num="13.0" data-nav="Four offices" data-group="Part 1 · The office"><span class="n">13.0</span>The four offices, and the one that has no counterpart</h2>
 
-    <!-- CALM MATTE SVG -->
-    <div class="visual-section">
-      <div class="visual-title">
-        <span>Recommended Visual: Governor Constitutional Dualism &amp; Article 200 Bill Pathways</span>
-        <span style="font-size:0.75rem; color:#2563eb; font-weight:600;">SVG Architecture</span>
-      </div>
-      <div class="svg-wrap">
-        <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
-          <rect width="1000" height="320" fill="#f8fafc" rx="8"/>
-          <!-- Block 1: Dual Identity -->
-          <rect x="30" y="30" width="300" height="260" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" rx="6"/>
-          <text x="180" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">Constitutional Dualism</text>
-          <line x1="45" y1="80" x2="315" y2="80" stroke="#bfdbfe" stroke-width="1"/>
-          <rect x="45" y="95" width="270" height="75" fill="#ffffff" stroke="#93c5fd" rx="4"/>
-          <text x="55" y="118" font-size="11" font-weight="700" fill="#1e40af">1. De Jure Constitutional Head</text>
-          <text x="55" y="136" font-size="10" fill="#475569">- Bound by Art 163 Aid and Advice</text>
-          <text x="55" y="152" font-size="10" fill="#475569">- Routine state administration</text>
-          <rect x="45" y="185" width="270" height="90" fill="#ffffff" stroke="#93c5fd" rx="4"/>
-          <text x="55" y="208" font-size="11" font-weight="700" fill="#1e40af">2. Agent of the Union</text>
-          <text x="55" y="226" font-size="10" fill="#475569">- Appointed by President (Art 155)</text>
-          <text x="55" y="242" font-size="10" fill="#475569">- Presidential Pleasure (Art 156)</text>
-          <text x="55" y="258" font-size="10" fill="#b91c1c">- Art 356 report on breakdown</text>
+<p>A state has four executive offices, and they are the Union offices with the serial numbers moved.</p>
 
-          <!-- Block 2: Article 200 Choices -->
-          <rect x="350" y="30" width="360" height="260" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5" rx="6"/>
-          <text x="530" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">Article 200: Four Bill Pathways</text>
-          <line x1="365" y1="80" x2="695" y2="80" stroke="#bbf7d0" stroke-width="1"/>
-          <rect x="365" y="95" width="330" height="38" fill="#ffffff" stroke="#86efac" rx="4"/>
-          <text x="375" y="118" font-size="11" font-weight="700" fill="#15803d">Option 1: Give Assent -> Becomes Law</text>
-          <rect x="365" y="140" width="330" height="42" fill="#ffffff" stroke="#86efac" rx="4"/>
-          <text x="375" y="158" font-size="11" font-weight="700" fill="#15803d">Option 2: Withhold Assent</text>
-          <text x="375" y="174" font-size="9" fill="#475569">Cannot pocket veto; must return (SC 2023)</text>
-          <rect x="365" y="190" width="330" height="45" fill="#ffffff" stroke="#86efac" rx="4"/>
-          <text x="375" y="208" font-size="11" font-weight="700" fill="#15803d">Option 3: Return for Reconsideration</text>
-          <text x="375" y="224" font-size="9" fill="#475569">Non-money bills; repassed -> assent mandatory</text>
-          <rect x="365" y="242" width="330" height="42" fill="#dcfce7" stroke="#22c55e" rx="4"/>
-          <text x="375" y="260" font-size="11" font-weight="700" fill="#166534">Option 4: Reserve for President (Art 201)</text>
-          <text x="375" y="275" font-size="9" fill="#14532d">Mandatory if High Court status endangered</text>
+<p>There is a <b>Governor</b>, a <b>Chief Minister</b>, a <b>Council of Ministers</b> and an <b>Advocate
+General</b>, and there is no office of Vice-Governor, because a state has no second chamber to preside
+over as an ex officio duty.</p>
 
-          <!-- Block 3: MP Specific Milestone -->
-          <rect x="730" y="30" width="240" height="260" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5" rx="6"/>
-          <text x="850" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#92400e" text-anchor="middle">MP State Executive</text>
-          <line x1="745" y1="80" x2="955" y2="80" stroke="#fde68a" stroke-width="1"/>
-          <rect x="745" y="95" width="210" height="50" fill="#ffffff" stroke="#fcd34d" rx="4"/>
-          <text x="755" y="115" font-size="10" font-weight="700" fill="#b45309">First Governor of MP</text>
-          <text x="755" y="132" font-size="9" fill="#475569">Dr. B. Pattabhi Sitaramayya (1956)</text>
-          <rect x="745" y="155" width="210" height="50" fill="#ffffff" stroke="#fcd34d" rx="4"/>
-          <text x="755" y="175" font-size="10" font-weight="700" fill="#b45309">First Female Governor</text>
-          <text x="755" y="192" font-size="9" fill="#475569">Sarla Grewal (1989-1990)</text>
-          <rect x="745" y="215" width="210" height="65" fill="#fef3c7" stroke="#f59e0b" rx="4"/>
-          <text x="755" y="235" font-size="10" font-weight="700" fill="#92400e">Longest Serving Governor</text>
-          <text x="755" y="252" font-size="9" fill="#b45309">H.V. Pataskar (Over 7 years)</text>
-          <text x="755" y="267" font-size="8" fill="#475569">Awarded Padma Vibhushan</text>
-        </svg>
-      </div>
+<p>The Hindi term for a Governor is <span class="hi">राज्यपाल</span>, and the
+term for the discretion he exercises is <span class="hi">विवेकाधीन शक्ति</span>.</p>
 
-      <div class="text-twin">
-        <strong>Accessible Text Twin:</strong> The Governor has a dual constitutional role: constitutional head of the state government and representative agent of the Union. Appointed under Article 155, the Governor exercises executive authority on ministerial advice under Article 163, with express discretionary authority in specific areas. Under Article 200, the Governor has four choices on state bills: assent, withhold, return for reconsideration, or reserve for the President. In State of Punjab (2023), the Supreme Court ruled that a Governor cannot sit on bills indefinitely.
-      </div>
+<p>The powers and functions are in Article 153, which provides that there shall be a Governor for each
+state, and the <b>7th Amendment</b> of 1956 added that the same person may be appointed Governor of two
+or more states.</p>
 
-      <div class="sketch-box">
-        <strong>45-Second Exam Sketch:</strong> Draw a dual pillar diagram: Left Pillar: "Constitutional Head (bound by CM advice Art 163)". Right Pillar: "Union Agent (Presidential Pleasure Art 156)". Below, draw a 4-pathway split for Article 200: Assent, Withhold, Return (Repassed = Mandatory Assent), and Reserve for President (Art 201).
-      </div>
-    </div>
+<p>The Governor is the chief executive head of the state, and like the President he is a
+nominal executive, the real executive being the Council of Ministers.</p>
 
-    <!-- MODEL ANSWERS -->
-    <div class="qa-box">
-      <div class="qa-header">Model Exam Practice &amp; Evaluator Criteria</div>
-      <div class="qa-item">
-        <div class="qa-q">3-Marker: When is the reservation of a state bill for the President mandatory under Article 200?</div>
-        <div class="qa-a">Reservation is constitutionally mandatory if the bill, in the Governor opinion, derogates from the powers of the High Court so as to endanger its constitutional position under the Constitution.</div>
-      </div>
-      <div class="qa-item">
-        <div class="qa-q">5-Marker: What are the constitutional limitations on the Governor ordinance-making power under Article 213?</div>
-        <div class="qa-a">1. Recess Requirement: Can only be promulgated when either or both Houses of the State Legislature are not in session. 2. Immediate Action: The Governor must be satisfied that circumstances exist requiring immediate action. 3. Presidential Instructions: Cannot promulgate without instructions from the President if the bill required presidential sanction or reservation. 4. Lifespan: Must be laid before the legislature upon reassembly; ceases to operate 6 weeks after reassembly.</div>
-      </div>
-    </div>
-  </article>
+<p>What makes the office different
+is the second half of its character: he is also the representative of the Union in the state, and the
+Constitution gives him functions that he performs in that capacity and not as the state's head.</p>
 
-  <!-- STATION 14.2: CHIEF MINISTER & STATE COUNCIL -->
-  <article class="station-card" id="station-14-2">
-    <div class="station-header">
-      <h2 class="station-title">Station 14.2: Chief Minister &amp; State Council of Ministers (Articles 163, 164, 167)</h2>
-      <span class="station-tag">Fact Range: F-14-020 to F-14-027</span>
-    </div>
+<figure class="fig" data-slug="ch14-duality"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 435" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="actors" role="img" aria-label="Two columns, the Governor and the two sides he answers, joined by four arrows: advice under Article 163, reservation under Article 200, the report under Article 356 and the warrant of appointment under Article 155."><defs><marker id="ar-1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="435" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">One office, two sets of ties</text><text x="40.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">THE GOVERNOR</text>
+<rect x="40.0" y="96.0" width="330.0" height="46.0" rx="7" fill="#eceef1" stroke="#33475b" stroke-width="1.1"/>
+<text x="54.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">As head of the state<tspan x="54.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">advises him under Article 163</tspan></text>
+<rect x="40.0" y="158.0" width="330.0" height="46.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="54.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">As the Union man<tspan x="54.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">warrant, pleasure, and reports</tspan></text>
+<text x="610.0" y="74.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">THE TWO SIDES</text>
+<rect x="610.0" y="96.0" width="330.0" height="46.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="624.0" y="116.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">State Council of Ministers<tspan x="624.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the real executive of the state</tspan></text>
+<rect x="610.0" y="158.0" width="330.0" height="46.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="624.0" y="178.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">President and Union Council<tspan x="624.0" dy="16.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">appoints, may remove, receives the report</tspan></text>
+<line x1="610.0" y1="119.0" x2="370.0" y2="119.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<text x="490.0" y="113.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" text-anchor="middle">Article 163: the advice</text>
+<line x1="370.0" y1="181.0" x2="610.0" y2="181.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<text x="490.0" y="175.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" text-anchor="middle">Article 200: the reservation</text>
+<line x1="370.0" y1="243.0" x2="610.0" y2="243.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<text x="490.0" y="237.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" text-anchor="middle">Article 356: the report</text>
+<line x1="610.0" y1="305.0" x2="370.0" y2="305.0" stroke="#33475b" stroke-width="1.4" marker-end="url(#ar-1)"/>
+<text x="490.0" y="299.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" text-anchor="middle">Article 155: the warrant</text>
+<rect x="28" y="293" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="293" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="313.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="333.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">This is the whole difficulty of the office in one picture. The Governor is the constitutional head</text>
+<text x="46.0" y="351.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">of a state, bound by the advice of its ministers in ordinary matters, and he is also the President</text>
+<text x="46.0" y="369.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">representative, appointed by warrant and removable at pleasure. No other office in the Constitution</text>
+<text x="46.0" y="387.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">has two masters.</text></svg><figcaption><span class="fignum">Fig 1</span><b>Two sets of ties, one office</b>. The Governor between the state government and the Union, which is the source of every controversy about the office.</figcaption></figure>
 
-    <div class="scaffold-grid">
-      <div class="scaffold-box trigger">
-        <div class="scaffold-label">1. Catalyst / Trigger</div>
-        <div class="scaffold-text">
-          Establishing effective democratic self-government in the states required investing real executive power in a chief executive directly accountable to the popular assembly.
-        </div>
-      </div>
-      <div class="scaffold-box mechanism">
-        <div class="scaffold-label">2. Statutory Mechanism</div>
-        <div class="scaffold-text">
-          Article 164: CM appointed by Governor; ministers appointed on CM advice. 91st Amendment Act (2003) limits Council size to maximum 15 percent of Assembly strength and minimum 12 ministers. In MP (230 seats), max is 34 ministers, min is 12 ministers. Article 164(2) mandates collective responsibility to Vidhan Sabha.
-        </div>
-      </div>
-      <div class="scaffold-box outcome">
-        <div class="scaffold-label">3. Institutional Outcome</div>
-        <div class="scaffold-text">
-          Concentrates policy formulation and administrative leadership in the Chief Minister as the principal democratic leader of the state, directing the civil services and acting as chief communicator with the Governor under Article 167.
-        </div>
-      </div>
-      <div class="scaffold-box trap">
-        <div class="scaffold-label">4. Exam Trap & PSC Pitfall</div>
-        <div class="scaffold-text">
-          The 12-minister minimum floor under Article 164(1A) applies to States, but DOES NOT apply to the Union Council of Ministers under Article 75(1A). In Madhya Pradesh, the Council of Ministers must have at least 12 ministers and no more than 34 ministers.
-        </div>
-      </div>
-    </div>
+<h2 id="s13-1" data-num="13.1" data-nav="Appointment" data-group="Part 1 · The office"><span class="n">13.1</span>Appointment, and why the Assembly refused to elect him</h2>
 
-    <!-- MODEL ANSWERS -->
-    <div class="qa-box">
-      <div class="qa-header">Model Exam Practice &amp; Evaluator Criteria</div>
-      <div class="qa-item">
-        <div class="qa-q">3-Marker: Who was the first Chief Minister of Madhya Pradesh and what was his tenure?</div>
-        <div class="qa-a">Pandit Ravishankar Shukla, sworn in on 1 November 1956 upon the formation of reorganized Madhya Pradesh, serving until his demise on 31 December 1956.</div>
-      </div>
-      <div class="qa-item">
-        <div class="qa-q">5-Marker: Describe the provisions of the 91st Constitutional Amendment Act regarding State Councils of Ministers.</div>
-        <div class="qa-a">1. Maximum Cap: The total number of ministers, including the Chief Minister, in a State Council of Ministers shall not exceed 15 percent of the total strength of the Legislative Assembly (Article 164(1A)). 2. Minimum Floor: The number of ministers including the CM shall not be less than 12. 3. Anti-Defection Disqualification: A member disqualified under the Tenth Schedule is also disqualified from being appointed as a minister.</div>
-      </div>
-    </div>
-  </article>
+<p>The Governor is appointed by the President by warrant under his hand and seal.</p>
 
-  <!-- IMPLEMENTOR 1 DIRECTIVE P10: ACTIVE RECALL RETRIEVAL DECK -->
-  <section class="card" style="border-left: 4px solid #059669; background: #f0fdf4; margin-top: 2rem;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
-      <div>
-        <span class="badge badge-emerald">ACTIVE RECALL RETRIEVAL PRACTICE (P10)</span>
-        <h3 style="margin:0.25rem 0 0 0; color:#166534; font-size:1.1rem;">Six High-Yield Examination Questions</h3>
-      </div>
-      <span style="font-size:0.75rem; color:#15803d; font-weight:600;">Click question to reveal verified answer</span>
-    </div>
-    
-    <div style="margin-top: 0.75rem;">
-      
-        <details style="margin-bottom:0.6rem; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:0.6rem 0.85rem; font-size:0.88rem;">
-          <summary style="font-weight:700; color:#1e293b; cursor:pointer;">
-            Q1: Why did the Constituent Assembly reject an elected Governor in favor of the Canadian appointed model?
-          </summary>
-          <div style="margin-top:0.5rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; color:#047857; font-weight:600; line-height:1.5;">
-            &bull; Verified Answer: To prevent creating a rival political power center to the elected Chief Minister, ensuring parliamentary unity and federal cohesion.
-          </div>
-        </details>
-        <details style="margin-bottom:0.6rem; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:0.6rem 0.85rem; font-size:0.88rem;">
-          <summary style="font-weight:700; color:#1e293b; cursor:pointer;">
-            Q2: What are the four courses of action available to the Governor when a bill is presented under Article 200?
-          </summary>
-          <div style="margin-top:0.5rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; color:#047857; font-weight:600; line-height:1.5;">
-            &bull; Verified Answer: Assent to the bill, withhold assent, return the bill (if not a Money Bill) for reconsideration, or reserve the bill for consideration of the President.
-          </div>
-        </details>
-        <details style="margin-bottom:0.6rem; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:0.6rem 0.85rem; font-size:0.88rem;">
-          <summary style="font-weight:700; color:#1e293b; cursor:pointer;">
-            Q3: In which scenario is reservation of a state bill for the President mandatory under the Article 200 second proviso?
-          </summary>
-          <div style="margin-top:0.5rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; color:#047857; font-weight:600; line-height:1.5;">
-            &bull; Verified Answer: When a bill derogates from the powers of the High Court so as to endanger its constitutional position.
-          </div>
-        </details>
-        <details style="margin-bottom:0.6rem; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:0.6rem 0.85rem; font-size:0.88rem;">
-          <summary style="font-weight:700; color:#1e293b; cursor:pointer;">
-            Q4: What is the crucial difference between the President's (Art 72) and Governor's (Art 161) pardoning powers regarding death sentence?
-          </summary>
-          <div style="margin-top:0.5rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; color:#047857; font-weight:600; line-height:1.5;">
-            &bull; Verified Answer: Only the President has plenary power to pardon a death sentence; the Governor cannot pardon death penalty, but can suspend, remit, or commute it.
-          </div>
-        </details>
-        <details style="margin-bottom:0.6rem; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:0.6rem 0.85rem; font-size:0.88rem;">
-          <summary style="font-weight:700; color:#1e293b; cursor:pointer;">
-            Q5: What ceiling did the 91st Constitutional Amendment Act 2003 impose on the size of the State Council of Ministers?
-          </summary>
-          <div style="margin-top:0.5rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; color:#047857; font-weight:600; line-height:1.5;">
-            &bull; Verified Answer: Total ministers including CM cannot exceed 15% of the total strength of the Legislative Assembly, and cannot be fewer than 12 ministers.
-          </div>
-        </details>
-        <details style="margin-bottom:0.6rem; background:#ffffff; border:1px solid #cbd5e1; border-radius:6px; padding:0.6rem 0.85rem; font-size:0.88rem;">
-          <summary style="font-weight:700; color:#1e293b; cursor:pointer;">
-            Q6: Who was the first Governor of Madhya Pradesh, and who was the first Chief Minister?
-          </summary>
-          <div style="margin-top:0.5rem; padding-top:0.5rem; border-top:1px dashed #cbd5e1; color:#047857; font-weight:600; line-height:1.5;">
-            &bull; Verified Answer: First Governor was Dr. B. Pattabhi Sitaramayya (1956-1957); first Chief Minister was Pandit Ravi Shankar Shukla.
-          </div>
-        </details>
-    </div>
-  </section>
+<p>He is not elected
+directly by the people, and not elected indirectly by an electoral college as the President is. In
+practice the appointment is made on the advice of the Union Council of Ministers,</p>
 
-</main>
+<p>So that the office is described as a nomination of the Centre.</p>
+
+<p>The description is political; the law is different.</p>
+
+<p>In <i>Hargovind Pant</i> (1979) the Supreme Court held that the office of Governor is <b>not an
+employment under the Central government</b>, that it is an independent constitutional office, and that
+it is not under the control of or subordinate to the Union.<sup>‡</sup></p>
+
+<div class="tablewrap"><table class="grid">
+<caption>Appointment, and the two models the Assembly weighed</caption>
+<thead><tr><th>The question</th><th>The answer the Constitution carries</th><th>The authority</th></tr></thead>
+<tbody>
+<tr><td>who appoints the Governor</td><td>the President, by warrant under his hand and seal, in practice on the advice of the Union Council of Ministers</td><td>Article 155</td></tr>
+<tr><td>is the office an employment under the Centre</td><td>no: it is an independent constitutional office, not under the control of or subordinate to the Union</td><td>Hargovind Pant, 1979</td></tr>
+<tr><td>which model was chosen</td><td>the Canadian, in which a province has a Governor appointed by the centre</td><td>the Assembly rejected an elected Governor on universal adult suffrage</td></tr>
+<tr><td>which model was refused</td><td>the American, in which a state elects its Governor</td><td>the reasons are the six in the table above</td></tr>
+</tbody></table></div>
+
+
+<p>The Draft Constitution provided for an elected Governor, on the basis of universal adult suffrage,
+and the Assembly rejected it.</p>
+
+<p>The reasons it gave are worth knowing because the same arguments return
+whenever the office is criticised.</p>
+
+<p>An elected Governor would be <b>incompatible with the
+parliamentary system</b> in the state, because a directly elected head with a mandate of his own would
+compete with the Chief Minister.</p>
+
+<p>It would create <b>conflicts</b> between the two.</p>
+
+<p>It would cost money
+for an office that is only ceremonial.</p>
+
+<p>The election would turn on <b>personal issues</b> and the
+candidate would belong to a party and could not be neutral.</p>
+
+<p>It could <b>encourage separatist
+tendencies</b>.</p>
+
+<p>And, in the frankest of the reasons, appointment by the President lets the Centre keep
+a measure of control over the states.</p>
+
+<p>The Assembly chose the Canadian model, in which a province has a
+Governor appointed by the centre, over the American one, in which a state elects its Governor.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>Why the Assembly refused an elected Governor, reason by reason</caption>
+<thead><tr><th>The reason given</th><th>What it protects against</th></tr></thead>
+<tbody>
+<tr><td>incompatible with the parliamentary system in the state</td><td>a directly elected head with a mandate of his own would compete with the Chief Minister</td></tr>
+<tr><td>it would create conflicts</td><td>between the Governor and the Chief Minister</td></tr>
+<tr><td>it would cost money</td><td>for an office that is only ceremonial</td></tr>
+<tr><td>the election would turn on personal issues</td><td>and the candidate would belong to a party and could not be neutral</td></tr>
+<tr><td>it could encourage separatist tendencies</td><td>in the states</td></tr>
+<tr><td>appointment by the President lets the Centre keep a measure of control over the states</td><td>the frankest of the reasons, and the one the critics quote</td></tr>
+</tbody></table></div>
+
+
+<h2 id="s13-2" data-num="13.2" data-nav="Tenure" data-group="Part 1 · The office"><span class="n">13.2</span>Qualifications, oath, and a term that is not a term</h2>
+
+<p>The qualifications are two and no more: the person must be a <b>citizen of India</b> and must have
+completed <b>thirty five years</b> of age.</p>
+
+<p>The oath is administered by the Chief Justice of the state
+High Court, or the seniormost judge available, and it follows the President's oath with one change:
+the Governor swears to serve the people of the <b>state</b>.</p>
+
+<p>He must not be a member of either House
+of Parliament or of a state legislature, and if he is, he is deemed to have vacated the seat.</p>
+
+<p>He must
+not hold any other office of profit, is entitled to the use of Raj Bhavan without rent, and his
+emoluments cannot be reduced during his term.</p>
+
+<p><b>Article 156 decomposes into four rules, and the fourth is the one that decides most questions.</b>
+Clause <b>(1)</b> says the Governor holds office during the <b>pleasure of the President</b>. Clause
+<b>(2)</b> says he may resign by writing to the President. Clause <b>(3)</b> says that, subject to clause
+(1), he holds office for a <b>term of five years</b> from the date he enters upon it. And the
+<b>proviso to clause (3)</b> says that, notwithstanding the expiration of that term, he continues in
+office <b>until his successor enters upon office</b>.</p>
+
+<p>Keep the two ideas apart, because they are in two different places. The <b>five years</b> is clause
+(3). The <b>continuance after the five years</b> is the proviso to clause (3). Clause (1) gives the
+President the pleasure, and it is the reason the five years carry no security: the term is real, the
+office is still held during pleasure, and the proviso exists so that no interregnum can arise.</p>
+
+<p>The five years therefore mean less than they appear to.</p>
+
+<p>In <i>Surya Narain</i> (1981) the
+Supreme Court held that the pleasure is not justiciable and that the Governor has no security of tenure
+and no fixed term.</p>
+
+<p><sup>‡</sup> The Constitution prescribes no ground for removal, and the record shows
+what that has meant: in 1989 the National Front government asked all Governors to resign because they
+had been appointed by the previous government, and in 1991 fourteen Governors were replaced.</p>
+
+<p>A Governor
+may be transferred to another state for the rest of the term, and a Governor whose term has expired may
+be reappointed. He continues in office beyond five years until a successor takes charge, because the
+Constitution will not allow an interregnum.</p>
+
+<p>Madhya Pradesh is the live illustration.</p>
+
+<p>Mangubhai C. Patel took office on <b>8 July 2021</b>, and
+his five year term ended on 8 July 2026. He then continued in office under the <b>proviso to Article
+156(3)</b>, which is the provision that keeps a Governor in place until a successor enters upon office,
+and the continuation was challenged in a public interest petition in the Madhya Pradesh High Court,
+which was dismissed on 18 September 2026 on the strength of that same proviso.</p>
+
+<p><sup>‡</sup> The provision that is supposed to prevent an interregnum is being used to extend a
+tenure, and both statements are true at once, which is the office in miniature.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>The office in its terms, and what the record has made of them</caption>
+<thead><tr><th>The term of the office</th><th>What the text says</th><th>What the record shows</th></tr></thead>
+<tbody>
+<tr><td>the qualifications</td><td>a citizen of India who has completed thirty five years of age, and no more</td><td>the state commission asks for exactly these two</td></tr>
+<tr><td>the oath</td><td>administered by the Chief Justice of the state High Court, or the seniormost judge available, and sworn to serve the people of the state</td><td>which is the President oath with that one change</td></tr>
+<tr><td>what the holder may not be</td><td>a member of either House of Parliament or of a state legislature, or the holder of any other office of profit</td><td>a seat so held is deemed vacated</td></tr>
+<tr><td>the term</td><td>five years under the first part of Article 156(3), subject to the pleasure in clause (1)</td><td>Surya Narain, 1981: the pleasure is not justiciable, and there is no security of tenure and no fixed term</td></tr>
+<tr><td>removal</td><td>no ground is prescribed</td><td>in 1989 the National Front government asked all Governors to resign, and in 1991 fourteen were replaced</td></tr>
+<tr><td>the interregnum</td><td>the proviso to Article 156(3): he continues in office beyond five years until his successor enters upon office</td><td>Mangubhai C. Patel took office on 8 July 2021, his term ended on 8 July 2026, and he continues under the proviso to Article 156(3) while the petition in the Madhya Pradesh High Court was decided against the challenge on 18 September 2026</td></tr>
+</tbody></table></div>
+
+
+<h2 id="s13-3" data-num="13.3" data-nav="Article 200" data-group="Part 2 · The powers"><span class="n">13.3</span>Article 200: the four courses and the proviso that closes one</h2>
+
+<p>The Governor is an integral part of the state legislature.</p>
+
+<p>He summons and prorogues it, dissolves
+the Assembly, addresses it at the first session after an election</p>
+
+<p>And at the first session of the year,
+sends messages to it, nominates one sixth of the members of a Legislative Council from persons with
+special knowledge in literature, science, art, the cooperative movement</p>
+
+<p>And social service, decides
+questions of disqualification in consultation with the Election Commission, and lays the reports of the
+State Finance Commission, the State Public Service Commission and the Comptroller and Auditor General
+before it.</p>
+
+<p>The power that matters is the assent to bills, and Article 200 has to be read in three layers,
+because the courses it gives are not all in the same sentence.</p>
+
+<p><b>The main body declares three.</b> The Governor <b>shall declare</b> either that he assents to the
+bill, or that he withholds assent therefrom, or that he <b>reserves</b> the bill for the consideration of
+the President. Those are three formal declarations, and they are the ones the article itself puts in the
+Governor's mouth.</p>
+
+<p><b>The first proviso adds the fourth course and then closes it.</b> It says the Governor may, as soon
+as possible after the bill is presented, <b>return</b> the bill with a message if it is not a money bill,
+and that the House shall reconsider it. It then says that if the bill is passed again and presented to
+the Governor for assent, he <b>shall not withhold assent</b>. The return is therefore a course, and it is
+the only one that is temporary: the article gives it and then takes it away on re-passage.</p>
+
+<p>This is why the practical count is <b>four courses and three declarations</b>, and an answer that gives
+whichever number the question wants, with the proviso named, is the answer that scores. What the article
+does not give is a fourth resting place: the Supreme Court held on 20 November 2025 that there is no
+option of indefinite inaction, in the reference discussed at 13.9.</p>
+
+<p><b>The second proviso makes reservation obligatory in one case</b>, where the bill would, if it became
+law, so derogate from the powers of the High Court as to endanger the position the Court is designed to
+fill. That proviso is not a discretion and it is the one ground on which the Governor must reserve. The
+ordinary grounds</p>
+
+<p>For reservation are that the bill is
+ultra vires, against the Directive Principles, against the larger interest of the country, of grave
+national importance, or one dealing with compulsory acquisition of property under Article 31A.</p>
+
+<figure class="fig" data-slug="ch14-fouroptions"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 310" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="flow" role="img" aria-label="A state bill reaches the Governor, who may assent, withhold assent, return it with a message, or reserve it for the President; a bill passed again after a return cannot have assent withheld."><defs><marker id="ar-2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="310" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Article 200, and the proviso that closes it</text><rect x="60.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="72.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">A bill passes the<tspan x="72.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">House</tspan></text>
+<line x1="255.5" y1="119.0" x2="277.5" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<polygon points="379.25,85.0 423.25,119.0 379.25,153.0 335.25,119.0" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<text x="379.2" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle">Article<tspan x="379.2" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" text-anchor="middle">200</tspan></text>
+<line x1="477.0" y1="119.0" x2="499.0" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="503.0" y="88.0" width="195.5" height="62.0" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="515.0" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Return with a<tspan x="515.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">message</tspan></text>
+<line x1="698.5" y1="119.0" x2="720.5" y2="119.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-2)"/>
+<rect x="724.5" y="88.0" width="195.5" height="62.0" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="736.5" y="114.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Assent cannot be<tspan x="736.5" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">withheld</tspan></text>
+<rect x="28" y="168" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="168" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="188.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The first proviso says the Governor shall return the bill as soon as possible with a message, and</text>
+<text x="46.0" y="226.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">shall not withhold assent if the House passes it again. The second proviso allows reservation where</text>
+<text x="46.0" y="244.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the bill derogates from the powers of the High Court. The words as soon as possible are what the</text>
+<text x="46.0" y="262.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Supreme Court used in 2023 and 2025 to close the pocket veto.</text></svg><figcaption><span class="fignum">Fig 2</span><b>Four options, one that closes</b>. The four courses open under Article 200, and the proviso that removes one of them on a second passage.</figcaption></figure>
+
+<p>Reservation ends the Governor's role in the bill.</p>
+
+<p>Under Article 201 the President may assent, may
+withhold assent, or may direct the Governor to return the bill for reconsideration, and if the House
+passes it again the President is <b>not bound</b> to assent.</p>
+
+<p>The state legislature therefore cannot
+override a presidential refusal, and there is no time limit for the decision of the President, so that the pocket veto exists on the state side as well.</p>
+
+<h2 id="s13-4" data-num="13.4" data-nav="The judgments" data-group="Part 2 · The powers"><span class="n">13.4</span>From Punjab in 2023 to Tamil Nadu in 2025</h2>
+
+<p>For seventy years the words <b>as soon as possible</b> in the first proviso were treated as advice
+rather than as a duty, and Governors sat on bills for months and years. Two judgments ended that.</p>
+
+<p>In <i>State of Punjab v. Principal Secretary to the Governor of Punjab</i>, decided on <b>10
+November 2023</b>, a bench of the Chief Justice</p>
+
+<p>And two judges held that the Governor is a symbolic
+head who cannot withhold action on bills, that if he withholds assent he <b>must</b> return the bill
+with a message for reconsideration as soon as possible,</p>
+
+<p>And that he cannot keep a bill pending
+indefinitely without any action.</p>
+
+<p>The Court said in terms that any other reading would let the Governor
+virtually veto the functioning of the legislature, which would be contrary to the principles of a
+constitutional democracy on the parliamentary pattern.</p>
+
+<p><sup>‡</sup> The judgment also held that the
+Speaker may reconvene a session that has been adjourned sine die if it has not been prorogued.</p>
+
+<figure class="fig" data-slug="ch14-punjab"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 693" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="bench" role="img" aria-label="The State of Punjab against the Governor, the question whether a bill may be held indefinitely, and the holding that it may not."><defs><marker id="ar-3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="693" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">The pocket veto closed, in one paragraph</text><rect x="160.0" y="78.0" width="660.0" height="58.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<text x="178.0" y="100.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">THE BENCH<tspan x="178.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Three judges, 10 November 2023</tspan></text>
+<line x1="490.0" y1="170.0" x2="490.0" y2="140.0" stroke="#6f675c" stroke-width="1.5" marker-end="url(#ar-3)"/>
+<rect x="230.0" y="180.0" width="520.0" height="53.7" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="246.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">THE QUESTION AT THE BAR<tspan x="246.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">May a Governor keep a bill on his desk for ever?</tspan></text>
+<rect x="46.0" y="279.7" width="410.0" height="106.4" rx="8" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="62.0" y="301.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">State of Punjab<tspan x="62.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the bill was passed twice and no decision has</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">been taken for months</tspan></text>
+<path d="M 251.0 275.6965 C 251.0 253.69650000000001, 300.0 259.6965, 300.0 237.69650000000001" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="524.0" y="279.7" width="410.0" height="106.4" rx="8" fill="#f1e5e5" stroke="#74383c" stroke-width="1.2"/>
+<text x="540.0" y="301.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">Principal Secretary to the Governor<tspan x="540.0" dy="25.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 200 prescribes no time limit, and the</tspan><tspan x="540.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Governor is the judge of his own duty</tspan></text>
+<path d="M 729.0 275.6965 C 729.0 253.69650000000001, 680.0 259.6965, 680.0 237.69650000000001" fill="none" stroke="#6f675c" stroke-width="1.4" marker-end="url(#ar-3)"/>
+<rect x="46.0" y="426.1" width="888.0" height="108.8" rx="8" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<text x="62.0" y="446.1" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">WHAT THE COURT HELD<tspan x="62.0" dy="20.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The Governor must act as soon as possible. On withholding assent he must return the bill with a</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">message, and he cannot keep it pending indefinitely, because that would be a veto on the</tspan><tspan x="62.0" dy="19.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">legislature. A Speaker may reconvene a House adjourned sine die where the session has not been</tspan><tspan x="62.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">prorogued.</tspan></text>
+<rect x="28" y="569" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="569" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="588.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="608.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The judgment was delivered on 10 November 2023 and made available on 23 November. Two years later</text>
+<text x="46.0" y="626.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Tamil Nadu case pushed the same reasoning further and deemed ten bills assented to, which is the</text>
+<text x="46.0" y="644.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">figure in chapter 14.</text></svg><figcaption><span class="fignum">Fig 3</span><b>The desk is not a veto</b>. State of Punjab, 2023: a Governor must decide, and a bill may not be held indefinitely.</figcaption></figure>
+
+<p>In <i>State of Tamil Nadu v. Governor of Tamil Nadu</i>, decided on <b>8 April 2025</b>, a bench of
+Justices Pardiwala and Mahadevan went further on the facts.</p>
+
+<p>The Governor had withheld assent to ten
+bills, and after they were passed again he had reserved them for the President on 28 November 2023.</p>
+
+<p>The Court held that the reservation was contrary to Article 200, that the Governor's action was
+non est and erroneous in law, and that the President's action on the ten bills was consequently also
+non est.</p>
+
+<p>It held that there is no absolute veto and no pocket veto for a Governor under Article 200,
+that there is no scope for a Governor to decide not to decide,</p>
+
+<p>And, exercising its power under Article
+142, that the ten bills were <b>deemed to have been assented to</b> on the date they were presented
+after reconsideration.<sup>‡</sup></p>
+
+<figure class="fig" data-slug="ch14-story"><svg data-story="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 576" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="story" role="img" aria-label="Five numbered beats trace Article 200 from its text through the practice of indefinite delay, the Punjab judgment of 2023, the Tamil Nadu judgment of 2025 and the deemed assent granted under Article 142."><defs><marker id="ar-4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="576" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">How the pocket veto was closed</text><g style="--step:0">
+<text x="28.0" y="62.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c" font-weight="600">STEP BY STEP</text>
+</g>
+<g style="--step:1">
+<rect x="60.0" y="88.0" width="274.7" height="131.8" rx="9" fill="#f3e9e1" stroke="#96603f" stroke-width="1.3"/>
+<circle cx="82.0" cy="110.0" r="11" fill="#96603f"/>
+<text x="82.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">1</text>
+<text x="106.0" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The text</text>
+<text x="78.0" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Article 200 offers four<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">courses, and the proviso says</tspan><tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">as soon as possible</tspan></text>
+</g>
+<line x1="336.7" y1="153.9" x2="348.7" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
+<g style="--step:2">
+<rect x="352.7" y="88.0" width="274.7" height="131.8" rx="9" fill="#f1e5e5" stroke="#74383c" stroke-width="1.3"/>
+<circle cx="374.7" cy="110.0" r="11" fill="#74383c"/>
+<text x="374.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">2</text>
+<text x="398.7" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The practice</text>
+<text x="370.7" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Governors sit on bills for<tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">months and years, and the</tspan><tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">proviso is ignored</tspan></text>
+</g>
+<line x1="629.3" y1="153.9" x2="641.3" y2="153.9" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
+<g style="--step:3">
+<rect x="645.3" y="88.0" width="274.7" height="131.8" rx="9" fill="#eceef1" stroke="#33475b" stroke-width="1.3"/>
+<circle cx="667.3" cy="110.0" r="11" fill="#33475b"/>
+<text x="667.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">3</text>
+<text x="691.3" y="115.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The first check</text>
+<text x="663.3" y="137.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Punjab, 2023: a bill cannot<tspan x="663.3" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">be kept pending indefinitely</tspan></text>
+</g>
+<g style="--step:4">
+<rect x="60.0" y="259.8" width="274.7" height="131.8" rx="9" fill="#f2eddd" stroke="#8b7434" stroke-width="1.3"/>
+<circle cx="82.0" cy="281.8" r="11" fill="#8b7434"/>
+<text x="82.0" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">4</text>
+<text x="106.0" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The second check</text>
+<text x="78.0" y="308.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Tamil Nadu, 2025: reservation<tspan x="78.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">after re-passage is illegal</tspan></text>
+</g>
+<line x1="336.7" y1="325.7" x2="348.7" y2="325.7" stroke="#6f675c" stroke-width="1.3" marker-end="url(#ar-4)"/>
+<g style="--step:5">
+<rect x="352.7" y="259.8" width="274.7" height="131.8" rx="9" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.3"/>
+<circle cx="374.7" cy="281.8" r="11" fill="#3e5a4c"/>
+<text x="374.7" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="white" text-anchor="middle" font-weight="600">5</text>
+<text x="398.7" y="286.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">The remedy</text>
+<text x="370.7" y="308.8" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Court uses Article 142 to<tspan x="370.7" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">deem the bills assented</tspan></text>
+</g>
+<rect x="28" y="434" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="434" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="453.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="473.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Why it happened: the text gave the Governor a proviso with a time limit in words and no remedy for</text>
+<text x="46.0" y="491.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">breach. What followed: two judgments that read the words as a duty and supplied the remedy</text>
+<text x="46.0" y="509.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">themselves. What remains open is the reference of May 2025, in which the President asked the Supreme</text>
+<text x="46.0" y="527.6" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Court whether timelines can be imposed on Governors and on the President.</text></svg><figcaption><span class="fignum">Fig 4</span><b>Five beats, one proviso</b>. The closing of the pocket veto in five beats, from the text of Article 200 to a deemed assent ordered by the Court.</figcaption></figure>
+
+<h2 id="s13-5" data-num="13.5" data-nav="Discretion" data-group="Part 2 · The powers"><span class="n">13.5</span>The two kinds of discretion, and the eight special responsibilities</h2>
+
+<p>Article 163 provides a Council of Ministers to aid and advise the Governor <b>except in so far as
+he is required to exercise his functions in his discretion</b>,</p>
+
+<p>And Article 163(2) provides that if a
+question arises whether a matter falls within the discretion, the decision of the Governor is final.</p>
+
+<p>This is the clearest textual difference between the Governor and the President, because no such
+exception exists for the President, and the 42nd Amendment made advice binding on the President but
+made no equivalent change for the Governor.</p>
+
+<figure class="fig" data-slug="ch14-discretion"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 588" style="display:block;width:100%;height:auto" data-layout="stack" role="img" aria-label="Four bands list the constitutional discretions: reservation of a bill, a recommendation for President rule, the administration of an adjoining union territory, and the royalty payable to tribal district councils in four north eastern states."><defs><marker id="ar-5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="588" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four discretions the text itself gives</text><rect x="44.0" y="88.0" width="300.0" height="80.5" rx="6" fill="#eceef1" stroke="#33475b" stroke-width="1.2"/>
+<text x="58.0" y="108.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">Reserve a bill<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">for the consideration of the</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">President, a discretion the</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Constitution names</tspan></text>
+<rect x="44.0" y="192.5" width="362.0" height="65.0" rx="6" fill="#f3e9e1" stroke="#96603f" stroke-width="1.2"/>
+<text x="58.0" y="212.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">Recommend President rule<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a report under Article 356, which the</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Supreme Court has held to be reviewable</tspan></text>
+<line x1="194.0" y1="172.5" x2="194.0" y2="192.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-5)"/>
+<rect x="44.0" y="281.5" width="424.0" height="49.5" rx="6" fill="#f2eddd" stroke="#8b7434" stroke-width="1.2"/>
+<text x="58.0" y="301.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">Administer a union territory<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">where the Governor holds additional charge</tspan></text>
+<line x1="225.0" y1="261.5" x2="225.0" y2="281.5" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-5)"/>
+<rect x="44.0" y="355.0" width="486.0" height="65.0" rx="6" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.2"/>
+<text x="58.0" y="375.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">Royalty for tribal councils<tspan x="58.0" dy="17.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the amount payable in Assam, Meghalaya, Tripura and</tspan><tspan x="58.0" dy="15.5" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">Mizoram</tspan></text>
+<line x1="256.0" y1="335.0" x2="256.0" y2="355.0" stroke="#ddd5c6" stroke-width="1.2" marker-end="url(#ar-5)"/>
+<rect x="28" y="446" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="446" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="466.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="486.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Article 163(2) says that if a question arises whether a matter falls within the discretion, the</text>
+<text x="46.0" y="504.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">decision of the Governor is final, and the validity of what he does cannot be questioned on the</text>
+<text x="46.0" y="522.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">ground that he ought or ought not to have acted in his discretion. That finality is textual, and the</text>
+<text x="46.0" y="540.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">courts have still reviewed the decisions that follow from it.</text></svg><figcaption><span class="fignum">Fig 5</span><b>The named discretions</b>. The four matters in which the Constitution itself lets the Governor act without advice.</figcaption></figure>
+
+<p><b>Constitutional discretion</b> is the discretion the text names:</p>
+
+<p>Reservation of a bill for the
+President, a recommendation for President's rule, functions as administrator of an adjoining union
+territory where the Governor holds additional charge, and the determination of the amount payable by
+Assam, Meghalaya, Tripura</p>
+
+<p>And Mizoram to an autonomous tribal district council as royalty from mineral
+licences.</p>
+
+<p><b>Situational discretion</b> is the discretion that arises from the political situation and
+is nowhere written:</p>
+
+<p>The choice of Chief Minister when no party has a majority or when a Chief Minister
+dies in office, the dismissal of a Council that cannot prove its confidence, and the dissolution of an
+Assembly whose government has lost its majority.</p>
+
+<p>Eight states give the Governor <b>special responsibilities</b> in which he must consult the Council
+but acts finally in his discretion: Maharashtra, for development boards for Vidarbha and Marathwada;</p>
+
+<p>Gujarat, for Saurashtra and Kutch;</p>
+
+<p>Nagaland, for law and order while internal disturbance continues in
+the Naga Hills and Tuensang area;</p>
+
+<p>Assam, for the administration of tribal areas; Manipur, for the hill
+areas; Sikkim, for peace and social and economic advancement; Arunachal Pradesh, for law and order; and
+Karnataka, for a development board for the Hyderabad Karnataka region.</p>
+
+<figure class="fig" data-slug="ch14-tribal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 494" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree of the four states in which the Governor must appoint a minister in charge of tribal welfare under the first proviso to Article 164(1): Madhya Pradesh, Chhattisgarh, Jharkhand and Odisha."><defs><marker id="ar-6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="494" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Four states with a minister for tribal welfare</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 164(1),<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">first proviso</tspan></text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="88.0" width="288.0" height="78.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Madhya Pradesh</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="132" r="3" fill="#74383c"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">a minister in charge of tribal<tspan x="648.0" dy="26.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">welfare</tspan></text>
+<line x1="284.0" y1="196.0" x2="310.0" y2="196.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="174.0" width="288.0" height="52.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Chhattisgarh</text>
+<line x1="600.0" y1="198.0" x2="632.0" y2="218.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="218.0" r="3" fill="#96603f"/>
+<text x="648.0" y="222.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the same provision, from 2000</text>
+<line x1="284.0" y1="256.0" x2="310.0" y2="256.0" stroke="#8b7434" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="234.0" width="288.0" height="52.0" rx="7" fill="#f2eddd" stroke="#8b7434" stroke-width="1.1"/>
+<text x="324.0" y="258.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Jharkhand</text>
+<line x1="600.0" y1="258.0" x2="632.0" y2="278.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="278.0" r="3" fill="#8b7434"/>
+<text x="648.0" y="282.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the same provision, from 2000</text>
+<line x1="284.0" y1="316.0" x2="310.0" y2="316.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-6)"/>
+<rect x="310.0" y="294.0" width="288.0" height="52.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="318.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Odisha</text>
+<line x1="600.0" y1="318.0" x2="632.0" y2="338.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-6)"/>
+<circle cx="636" cy="338.0" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="342.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the same provision</text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="348.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="352" width="924" height="106" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="352" width="4" height="106" fill="#8b7434"/>
+<text x="46.0" y="372.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="392.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Bihar was in the list until the 94th Amendment of 2006 removed it, which is exactly the sort of</text>
+<text x="46.0" y="410.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">detail a prelims question turns on. The provision exists because these states have large Scheduled</text>
+<text x="46.0" y="428.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Tribe populations and the Constitution wanted the portfolio to be a cabinet obligation rather than a</text>
+<text x="46.0" y="446.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">choice.</text></svg><figcaption><span class="fignum">Fig 6</span><b>A portfolio the Constitution requires</b>. The four states where a tribal welfare minister is a constitutional requirement.</figcaption></figure>
+
+<h2 id="s13-6" data-num="13.6" data-nav="Pardon and ordinance" data-group="Part 2 · The powers"><span class="n">13.6</span>Pardon, ordinance and the limits that mirror the Union</h2>
+
+<p>Article 161 gives the Governor the pardoning power for offences against a law relating to a matter
+to which the executive power of the state extends.</p>
+
+<p>He may pardon, reprieve, respite, remit, suspend or
+commute, with two absences: he cannot pardon a <b>court martial</b> sentence and he cannot pardon a
+<b>death sentence</b>, though he may suspend, remit or commute one.</p>
+
+<p>On a death sentence the two offices
+have concurrent power over everything except the pardon itself, and the chapter on the Union executive
+sets out the five forms of mercy.</p>
+
+<figure class="fig" data-slug="ch14-pardon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 468" data-kind="plate" style="display:block;width:100%;height:auto" data-layout="tree" role="img" aria-label="A tree comparing the pardoning powers of the Governor and the President in three classes of case: offences against state law, death sentences and court martial convictions."><defs><marker id="ar-7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="468" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Three classes of case, two offices</text><rect x="44.0" y="82.0" width="206.0" height="62.0" rx="8" fill="#eceef1" stroke="#33475b" stroke-width="1.4"/>
+<text x="58.0" y="107.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 161, against<tspan x="58.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Article 72</tspan></text>
+<line x1="250.0" y1="109.0" x2="284.0" y2="109.0" stroke="#33475b" stroke-width="1.5"/>
+<line x1="284.0" y1="110.0" x2="310.0" y2="110.0" stroke="#3e5a4c" stroke-width="1.4" marker-end="url(#ar-7)"/>
+<rect x="310.0" y="88.0" width="288.0" height="78.0" rx="7" fill="#e9eee9" stroke="#3e5a4c" stroke-width="1.1"/>
+<text x="324.0" y="112.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">State law</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="132.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-7)"/>
+<circle cx="636" cy="132" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="136.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Governor may pardon</text>
+<line x1="600.0" y1="112.0" x2="632.0" y2="158.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-7)"/>
+<circle cx="636" cy="158" r="3" fill="#3e5a4c"/>
+<text x="648.0" y="162.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the President acts for a Union law</text>
+<line x1="284.0" y1="196.0" x2="310.0" y2="196.0" stroke="#74383c" stroke-width="1.4" marker-end="url(#ar-7)"/>
+<rect x="310.0" y="174.0" width="288.0" height="78.0" rx="7" fill="#f1e5e5" stroke="#74383c" stroke-width="1.1"/>
+<text x="324.0" y="198.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Death sentence</text>
+<line x1="600.0" y1="198.0" x2="632.0" y2="218.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-7)"/>
+<circle cx="636" cy="218.0" r="3" fill="#74383c"/>
+<text x="648.0" y="222.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Governor may commute</text>
+<line x1="600.0" y1="198.0" x2="632.0" y2="244.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-7)"/>
+<circle cx="636" cy="244.0" r="3" fill="#74383c"/>
+<text x="648.0" y="248.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">only the President may pardon</text>
+<line x1="284.0" y1="282.0" x2="310.0" y2="282.0" stroke="#96603f" stroke-width="1.4" marker-end="url(#ar-7)"/>
+<rect x="310.0" y="260.0" width="288.0" height="78.0" rx="7" fill="#f3e9e1" stroke="#96603f" stroke-width="1.1"/>
+<text x="324.0" y="284.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e" font-weight="600">Court martial</text>
+<line x1="600.0" y1="284.0" x2="632.0" y2="304.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-7)"/>
+<circle cx="636" cy="304.0" r="3" fill="#96603f"/>
+<text x="648.0" y="308.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the Governor has no power</text>
+<line x1="600.0" y1="284.0" x2="632.0" y2="330.0" stroke="#ddd5c6" stroke-width="1.1" marker-end="url(#ar-7)"/>
+<circle cx="636" cy="330.0" r="3" fill="#96603f"/>
+<text x="648.0" y="334.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#6f675c">the President may pardon</text>
+<line x1="284.0" y1="109.0" x2="284.0" y2="340.0" stroke="#33475b" stroke-width="1.5"/>
+<rect x="28" y="344" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="344" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="364.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="384.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The comparison is examined as a table and is easy to remember as a subtraction: the Governor has</text>
+<text x="46.0" y="402.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">everything the President has, minus the death pardon and minus the court martial. On a death</text>
+<text x="46.0" y="420.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">sentence the two have concurrent power over suspension, remission and commutation.</text></svg><figcaption><span class="fignum">Fig 7</span><b>What the Governor cannot pardon</b>. Three classes of case, and the two in which the Governor has no power to pardon.</figcaption></figure>
+
+<p>The ordinance power under Article 213 mirrors Article 123 with one addition that is often missed.</p>
+
+<p>The Governor cannot promulgate an ordinance without <b>instructions from the President</b> in three
+cases:</p>
+
+<p>Where a bill with the same provisions would have needed the previous sanction of the President
+for introduction, where he would have thought it necessary to reserve such a bill,</p>
+
+<p>And where an act of
+the legislature with the same provisions would have been invalid without the assent of the President.</p>
+
+<p>The ordinance must be laid before the House or Houses and ceases to operate six weeks after
+reassembly, and <i>D. C. Wadhwa</i> (1986), which arose from 256 ordinances promulgated by the Governor
+of Bihar between 1967 and 1981 and re-promulgated</p>
+
+<p>For up to fourteen years, is the case that closed
+the practice.</p>
+
+<h2 id="s13-7" data-num="13.7" data-nav="The exam lens" data-group="Part 3 · The record"><span class="n">13.7</span>Examination relevance: five errors and a table</h2>
+
+<div class="gridwrap"><table class="grid">
+<caption>The Governor against the President</caption>
+<thead><tr><th>Point</th><th>President</th><th>Governor</th></tr></thead>
+<tbody>
+<tr><td>Election</td><td>Indirect, by an electoral college of elected MPs and MLAs</td>
+<td>Appointment by the President by warrant</td></tr>
+<tr><td>Advice</td><td>Binding since 1976, with one return permitted since 1978</td>
+<td>Binding except where he acts in his discretion</td></tr>
+<tr><td>Bills</td><td>Assent, withhold, return; no return of a money bill</td>
+<td>Assent, withhold, return, or reserve for the President</td></tr>
+<tr><td>Pardon</td><td>Union law, court martial and every death sentence</td>
+<td>State law only; no death pardon and no court martial</td></tr>
+<tr><td>Emergency</td><td>Proclaims all three emergencies</td><td>Reports under Article 356; no emergency power</td></tr>
+<tr><td>Removal</td><td>Impeachment for violation of the Constitution</td>
+<td>Pleasure of the President, no ground and no hearing</td></tr>
+</tbody></table></div>
+<p class="panhint">Drag the table sideways to see every column.</p>
+
+<p>Five errors.</p>
+
+<p>The Governor does <b>not</b> hold an employment under the Union, whatever the politics of his
+appointment.</p>
+
+<p>He has <b>no</b> diplomatic or military power.</p>
+
+<p>He <b>can</b> reserve a money bill, though
+he cannot return one.</p>
+
+<p>He is <b>consulted</b> by the President on the appointment of High Court judges
+and appoints district judges in consultation with the High Court.</p>
+
+<p>And a Governor whose term has expired
+<b>continues</b> until a successor takes charge, which is a rule about continuity and not about
+tenure.</p>
+
+<figure class="fig" data-slug="ch14-timeline"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 483" style="display:block;width:100%;height:auto" data-layout="timeline" role="img" aria-label="A vertical timeline from the 7th Amendment of 1956 to the Tamil Nadu judgment of 2025, with the two cases of 1979 and 1981 that fixed tenure and status."><defs><marker id="ar-8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6f675c"/></marker></defs><rect x="0" y="0" width="980" height="483" fill="#fdfcf8"/><text x="28.0" y="40.0" font-family="Georgia,'DejaVu Serif',Palatino,serif" font-size="17.0" fill="#23211e" font-weight="600">Five dates that built the office</text><line x1="172.0" y1="68.0" x2="172.0" y2="307.0" stroke="#ddd5c6" stroke-width="1.6" marker-end="url(#ar-8)"/>
+<text x="58.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#96603f" font-weight="600">1956</text>
+<circle cx="172" cy="86" r="7" fill="#96603f" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="92.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The 7th Amendment allows one person to be Governor of two or<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">more states</tspan></text>
+<text x="58.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#33475b" font-weight="600">1979</text>
+<circle cx="172" cy="144" r="7" fill="#33475b" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="150.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Hargovind Pant holds the office is not an employment under<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">the Union</tspan></text>
+<text x="58.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#74383c" font-weight="600">1981</text>
+<circle cx="172" cy="202" r="7" fill="#74383c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="208.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Surya Narain holds that the pleasure of the President is not<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">justiciable</tspan></text>
+<text x="58.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">2023</text>
+<circle cx="172" cy="260" r="7" fill="#8b7434" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="266.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Punjab: the Governor cannot keep a bill pending indefinitely</text>
+<text x="58.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#3e5a4c" font-weight="600">2025</text>
+<circle cx="172" cy="318" r="7" fill="#3e5a4c" stroke="#fdfcf8" stroke-width="2"/>
+<text x="198.0" y="324.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">Tamil Nadu: no absolute or pocket veto, and bills deemed<tspan x="198.0" dy="19.7" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">assented</tspan></text>
+<rect x="28" y="359" width="924" height="88" rx="7" fill="#f2eddd" stroke="#ddd5c6" stroke-width="1"/>
+<rect x="28" y="359" width="4" height="88" fill="#8b7434"/>
+<text x="46.0" y="379.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#8b7434" font-weight="600">WHAT THIS SHOWS</text>
+<text x="46.0" y="399.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">The first three dates settle who the Governor is: a shared office, an independent constitutional</text>
+<text x="46.0" y="417.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">post, and a tenure with no security. The last two settle what the office can do to legislation, and</text>
+<text x="46.0" y="435.0" font-family="'DejaVu Sans',Verdana,sans-serif" font-size="14.59" fill="#23211e">they are the reason this chapter is examined in the present tense.</text></svg><figcaption><span class="fignum">Fig 8</span><b>Five dates, one office</b>. The making of the office, from the amendment of 1956 to the judgments of 2023 and 2025.</figcaption></figure>
+
+<h2 id="s13-8" data-num="13.8" data-nav="Madhya Pradesh" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">13.8</span>Madhya Pradesh: Raj Bhavan, Bhopal</h2>
+
+<div class="box mp"><span class="tag">Madhya Pradesh</span>
+<p><b>MP 1 · The office.</b></p>
+
+<p>The Governor of Madhya Pradesh is appointed by the President under Article
+155 and holds office during pleasure under Article 156.</p>
+
+<p><b>Mangubhai C. Patel</b> took the oath at Raj
+Bhavan, Bhopal on <b>8 July 2021</b> as the nineteenth Governor of the state and continues in office
+after the end of the five year term, pending the appointment of a successor.<sup>‡</sup></p>
+<p><b>MP 2 · The tribal welfare portfolio.</b></p>
+
+<p>The first proviso to Article 164(1) requires a minister
+in charge of tribal welfare in Madhya Pradesh, and the requirement is not decorative:</p>
+
+<p>The state has one
+of the largest Scheduled Tribe populations in the country, 47 of its 230 Assembly seats are reserved
+for Scheduled Tribes, and the portfolio is a constitutional obligation of the Council rather than a
+choice of the Chief Minister.<sup>‡</sup></p>
+<p><b>MP 3 · The floor test of March 2020.</b></p>
+
+<p>The resignation of the Chief Minister, the acceptance of
+it by the Governor, the order for a floor test and the swearing in of the successor all ran through Raj
+Bhavan.</p>
+
+<p>The Governor's part in that sequence is the situational discretion described in 13.5, exercised
+in public and under a court's timetable.<sup>‡</sup></p>
+<p><b>MP 4 · The Assembly and the Governor.</b></p>
+
+<p>The state has a unicameral legislature, so the
+Governor's legislative work is with one House: he addresses the Assembly, nominates no council members
+because there is no council, and assents to or reserves bills passed by the Assembly alone.</p>
+<p><b>MP 5 · The High Court.</b> The Governor's oath is administered by the Chief Justice of the Madhya
+Pradesh High Court at Jabalpur, and the second proviso to Article 200 requires reservation of any bill
+that would derogate from the powers of that Court.</p>
+<p><b>MP 6 · The Chancellor's role.</b></p>
+
+<p>The Governor is the Chancellor of the state universities and
+appoints vice chancellors, a function the Sarkaria Commission criticised because it is exercised under
+state statutes and yet treated as a discretion, which is the point at which the office touches
+education policy.</p>
+<p><b>MP 7 · The MPPSC question.</b> The state commission asks the qualifications, the tenure, the four
+courses under Article 200 and the difference between Article 161 and Article 72. All four are answered
+in this chapter with the state's own names and dates.</p>
+
+<div class="tablewrap"><table class="grid">
+<caption>Raj Bhavan in the state, provision by provision</caption>
+<thead><tr><th>The provision or the fact</th><th>What it means in Madhya Pradesh</th></tr></thead>
+<tbody>
+<tr><td>Articles 155 and 156</td><td>the Governor is appointed by the President and holds office during pleasure; Mangubhai C. Patel took the oath at Raj Bhavan on 8 July 2021 as the nineteenth Governor and continues after the term</td></tr>
+<tr><td>the first proviso to Article 164(1)</td><td>a minister in charge of tribal welfare is required, with 47 of the 230 Assembly seats reserved for Scheduled Tribes, so the portfolio is an obligation and not a choice</td></tr>
+<tr><td>the floor test of March 2020</td><td>the resignation of the Chief Minister, its acceptance, the order for a floor test and the swearing in of the successor all ran through Raj Bhavan</td></tr>
+<tr><td>a unicameral legislature</td><td>the Governor addresses one House, nominates no council members because there is no council, and assents to or reserves bills passed by the Assembly alone</td></tr>
+<tr><td>the second proviso to Article 200</td><td>a bill that would derogate from the powers of the High Court must be reserved</td></tr>
+<tr><td>the Chancellor role</td><td>the Governor appoints vice chancellors of the state universities, a function the Sarkaria Commission criticised</td></tr>
+</tbody></table></div>
+
+<p><b>MP 8 · The PIL of 2026.</b></p>
+
+<p>A public interest petition in the Madhya Pradesh High Court,
+<i>M A Khan v. Secretary to the President of India</i>, asked that the office be handed to the Chief
+Justice of the High Court until a successor was appointed, on the argument that the state cannot
+indefinitely be without a Governor appointed for a term.</p>
+
+<p>The division bench of Justices Anand Pathak and B P Sharma <b>dismissed</b> the petition on
+<b>18 September 2026</b>. The order holds that Article 156(3), and not Article 156(1), answers the
+question: a Governor continues in office after the expiry of the term until a successor assumes
+charge, so no constitutional vacancy arises, and a delay in making the appointment is not by itself
+a failure of the constitutional machinery.<sup>‡</sup></p>
+
+<p>The holding is the text applied, and it is the reason the provision matters: the term of five
+years in Article 156(1) is not a ceiling, because the same article supplies the continuance in
+156(3).</p>
+</div>
+
+<h2 id="s13-9" data-num="13.9" data-nav="Current affairs" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">13.9</span>Current affairs: two windows</h2>
+<article class="ca" data-id="CA-0015" data-date="2020-03" data-kind="election"
+ data-instrument="the fall of the Madhya Pradesh government in March 2020 and the floor test that followed" data-subject-home="s13-9"
+ data-secondary-homes="s13-0" data-digest-home="sA-0"
+ data-older-context-link="none" data-cross-subject="GS-II polity"
+ data-status="in force" data-commenced="the fall of the Madhya Pradesh government in March 2020 and "
+ data-as-of="2026-11-01" data-review-by="2027-01-15"
+ data-source="The record of March 2020 in Madhya Pradesh carried in the paragraph above this block"
+ data-why-it-changes="It is the chapter own subject happening in this State, and it is the lesson the chapter draws from the office of the Governor."
+ data-later-status="unchanged">
+<p><b>Window one, 2020 to 2024.</b></p>
+
+<p>Three items.</p>
+
+<p>In <b>March 2020</b> the Madhya Pradesh government fell
+after twenty two members resigned, and the Governor's acceptance of the resignation and the floor test
+that followed were the state's own lesson in the office.</p>
+
+<p>On <b>10 November 2023</b> the Supreme Court
+decided the Punjab case and held that a Governor cannot keep a bill pending indefinitely and must return
+it as soon as possible.</p>
+
+<p>In the same year the Court's order in the Punjab matter also settled that a
+Speaker may reconvene a House adjourned sine die where the session has not been prorogued, a point that
+matters to every state government facing an uncooperative Governor.<sup>‡</sup></p>
+
+<p><b>Window two, 2024 to today.</b></p>
+
+<p>On <b>8 April 2025</b> the Supreme Court decided the Tamil Nadu
+case, held that a Governor has no absolute or pocket veto under Article 200, declared the reservation of
+ten re-passed bills illegal and deemed them assented under Article 142.</p>
+
+<p><sup>‡</sup> In <b>May 2025</b>
+the President made a reference to the Supreme Court under Article 143 asking whether timelines can be
+imposed on the President and the Governors in the matter of assent,</p>
+
+<p>And whether a state law can be
+considered in force without the assent of the Governor.</p>
+
+<p><sup>&#8225;</sup> The reference was answered on <b>20 November 2025</b>, as <b>Special Reference No. 1 of
+2025</b> (2025 INSC 1333), by a Constitution Bench. The opinion holds that a Governor has three
+options under Article 200 and no fourth option of indefinite inaction, that the courts cannot impose
+timelines on the Governor or the President for acting on a bill, and that a deemed assent cannot be
+read into Article 200 or Article 201. The consequence is exact and it cuts against the April order in
+the Tamil Nadu case: the opinion holds that Article 142 cannot be used to substitute the decision of
+the Governor or the President, so a court may review delay and direct a decision but cannot decide
+in the Governor's place.</p>
+
+<p><sup>‡</sup> In Madhya Pradesh
+the Governor's continuance beyond the five year term became the subject of a writ petition in the High
+Court in 2026.<sup>‡</sup></p>
+</article>
+
+<h2 id="s13-10" data-num="13.10" data-nav="The card" data-group="Part 4 · Madhya Pradesh and the present"><span class="n">13.10</span>The card, and what this chapter admits</h2>
+
+<div class="box card" data-card="s13-10"><span class="tag">The card · The state executive</span>
+<p><b>The four offices.</b> Governor, Chief Minister, Council of Ministers, Advocate General. Articles
+153 to 167. No Vice-Governor.</p>
+<p><b>The appointment.</b> By the President by warrant; not an employment under the Union
+(<i>Hargovind Pant</i>, 1979); one person may hold two or more states since 1956.</p>
+<p><b>The tenure.</b> Five years, subject to pleasure, no ground and no hearing; the pleasure is not
+justiciable (<i>Surya Narain</i>, 1981); continues until a successor takes charge.</p>
+<p><b>The four courses.</b> Assent, withhold, return, reserve. Assent cannot be withheld after a
+re-passage; reservation is obligatory where the High Court's powers are affected.</p>
+<p><b>The discretion.</b> Four named in the text, three arising from the situation, and eight states
+with special responsibilities.</p>
+<p><b>The pardon.</b> Article 161 against Article 72: no death pardon, no court martial.</p>
+<p><b>The judgments.</b> Punjab, 10 November 2023; Tamil Nadu, 8 April 2025; the reference under Article
+143 of May 2025, answered on 20 November 2025 as Special Reference No. 1 of 2025.</p>
+<p class="hi">संक्षेप में: राज्यपाल राज्य के संवैधानिक प्रमुख हैं, पर नियुक्ति और कार्यकाल संघ के हाथ में है।</p>
+</div>
+
+<p><b>What this chapter admits.</b></p>
+
+<p>The description of the office follows the text of Articles 153 to
+167 and the shelf, and the two older cases are given as the shelf reports them.</p>
+
+<p>The two recent
+judgments, the reference and the Madhya Pradesh writ petition are stated from reports and are marked,
+and their status is as at the date of writing;</p>
+
+<p>The answer to the reference was given on 20 November 2025 and is incorporated at 13.9 rather than left as a question.</p>
+
+<p>The eight special responsibilities
+are listed from the Constitution's own provisions and the Sarkaria Commission's discussion, and the
+chapter does not attempt a count of how often each has been used, because no reliable return exists.</p>
+
+<p><b>The trap.</b> The Governor cannot pardon a death sentence. Article 161 reaches offences against a law relating to a matter to which the executive power of the State extends, and Article 72 keeps the death sentence for the President.</p>
+
+
+
+
+
+<section class="recall" data-recall="6">
+<h3>Retrieval check, six questions</h3>
+<p>Answer first, then scroll. Questions 1 to 3 are factual, 4 to 6 are relational, and every answer is stated in the sections above.</p>
+<ol class="recall">
+<li>Which article requires the governor to act on the advice of the council of ministers, and what is its exception?</li>
+<li>What are the courses open to a governor under Article 200?</li>
+<li>What is the difference between Article 200 and Article 201?</li>
+<li>Why is the governor's discretion so contested?</li>
+<li>Why is the governor described as the Union's agent in the state?</li>
+<li>What did the reference of May 2025 decide?</li>
+</ol>
+<h4>Answers</h4>
+<div class="tablewrap"><table class="tbl recall">
+<caption>Answers to the six questions, in order</caption>
+<thead><tr><th>No.</th><th>The answer, with the section it comes from</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Article 163, whose exception is any function the governor is required to exercise in his discretion (section on discretion).</td></tr>
+<tr><td>2</td><td>To assent, to withhold assent, to return a non money bill with a message, or to reserve the bill for the consideration of the president. Assent cannot be withheld after a re-passage, and reservation is obligatory where the powers of the High Court are affected (section 13.9).</td></tr>
+<tr><td>3</td><td>Article 200 governs the governor's own decision on a state bill; Article 201 governs the president's decision when a bill has been reserved, and the president may assent or withhold or direct the governor to return it (section on Article 200).</td></tr>
+<tr><td>4</td><td>Because it is the only power in the Constitution defined by reference to itself: Article 163 says discretion exists where a function requires it and does not say which functions do. Every dispute about reservation is therefore a dispute about the meaning of the office.</td></tr>
+<tr><td>5</td><td>Because the appointment is by the president, the term is at the president's pleasure, and the report of the governor is the material on which Article 356 may rest. The text makes him a constitutional head of the state and the practice makes him a channel of the Union.</td></tr>
+<tr><td>6</td><td>That a Governor has three options under Article 200 and no fourth option of indefinite inaction, that the courts cannot impose timelines on the Governor or the President, and that a deemed assent cannot be read into Article 200 or Article 201. The reference was answered on 20 November 2025 as Special Reference No. 1 of 2025 (section 13.9).</td></tr>
+</tbody></table></div>
+</section>
+
+<h2 id="panel-14-state-executive">The revision panel</h2>
+<p>Four parts, and each one is a reading of the chapter and not a new fact: the articles it names most, the cases it names at all, the years it prints, and the provisions the State station names.</p>
+<h3>The key articles, and where each is argued</h3>
+<div class="tablewrap"><table><thead><tr><th>article</th><th>named how often</th><th>the station that argues it</th></tr></thead><tbody>
+<tr><td><b>Article 200</b></td><td>18</td><td>13.3 Article 200: the four courses and the proviso that closes one</td></tr>
+<tr><td><b>Article 156</b></td><td>9</td><td>13.2 Qualifications, oath, and a term that is not a term</td></tr>
+<tr><td><b>Article 201</b></td><td>5</td><td>13.3 Article 200: the four courses and the proviso that closes one</td></tr>
+<tr><td><b>Article 161</b></td><td>4</td><td>13.6 Pardon, ordinance and the limits that mirror the Union</td></tr>
+<tr><td><b>Article 163</b></td><td>4</td><td>13.5 The two kinds of discretion, and the eight special responsibilities</td></tr>
+<tr><td><b>Article 142</b></td><td>3</td><td>13.4 From Punjab in 2023 to Tamil Nadu in 2025</td></tr>
+</tbody></table></div>
+<h3>The cases, and what each one settled</h3>
+<div class="tablewrap"><table><thead><tr><th>the case</th><th>year</th><th>the doctrine</th></tr></thead><tbody>
+<tr><td><b>R. C. Cooper v. Union of India</b></td><td>1970</td><td>The validity of a law is judged by its effect on a right and not by the form of the statute, so a bank nationalisation law is tested against Article 31 and not only against Article 19(1)(f).</td></tr>
+</tbody></table></div>
+<h3>The years it prints, in order</h3>
+<div class="tablewrap"><table><thead><tr><th>year</th><th>where the chapter prints it</th></tr></thead><tbody>
+<tr><td><b>1956</b></td><td>13.0</td></tr>
+<tr><td><b>1967</b></td><td>13.6</td></tr>
+<tr><td><b>1976</b></td><td>13.7</td></tr>
+<tr><td><b>1978</b></td><td>13.7</td></tr>
+<tr><td><b>1979</b></td><td>13.1</td></tr>
+<tr><td><b>1981</b></td><td>13.2</td></tr>
+<tr><td><b>1986</b></td><td>13.6</td></tr>
+<tr><td><b>1989</b></td><td>13.2</td></tr>
+</tbody></table></div>
+<h3>The State paper: what the Madhya Pradesh station names</h3>
+<div class="box mp"><span class="tag">MP 1 · Madhya Pradesh</span><p>The station <b>13.8 Madhya Pradesh: Raj Bhavan, Bhopal</b> names Article 155, Article 156, Article 164, Article 200, Article 161, and those are the provisions a State commission asks by name.</p></div>
+<p>Sources. The chapter above, read back: the articles are its own citations, the cases are the doctrines index matched against its own text, and the years are its own dates.</p></div></div></div>
+<nav class="booknav"><a href="13-union-legislature.html">← Ch. 12</a><span class="sep">·</span><a href="index.html">Contents</a><span class="sep">·</span><a href="15-state-legislature.html">Ch. 14 →</a></nav>
 </body>
 </html>
