@@ -1,0 +1,52 @@
+{
+  "chunk_id": "ECON-D10-04",
+  "display_id": "D10",
+  "display_title": "Agricultural Marketing, Prices and Food Security",
+  "subtopic": "Agricultural Marketing, Prices and Food Security : Policy Dilemma and Empirical Economic Tradeoffs",
+  "keywords": [
+    "apmc",
+    "msp",
+    "minimum support price",
+    "cpc",
+    "procurement",
+    "pds",
+    "food subsidy",
+    "national food security act",
+    "nfsa"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "PDS & Food Subsidy",
+      "page": 234
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "9.5.3 National Food Security Act (NFSA) 2013",
+      "page": 307
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Engineering, Procurement, Construction (EPC) Contract and Turnkey",
+      "page": 379
+    }
+  ],
+  "text": "Display D10: Agricultural Marketing, Prices and Food Security : Policy Dilemma and Empirical Economic Tradeoffs. Topics: apmc, msp, minimum support price, cpc, procurement, pds, food subsidy, national food security act, nfsa. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of apmc",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

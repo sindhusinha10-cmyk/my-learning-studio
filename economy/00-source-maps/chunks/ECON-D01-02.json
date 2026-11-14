@@ -1,0 +1,53 @@
+{
+  "chunk_id": "ECON-D01-02",
+  "display_id": "D01",
+  "display_title": "National Income Aggregates and Circular Flow",
+  "subtopic": "National Income Aggregates and Circular Flow : Institutional Machinery and Statutory Provisions",
+  "keywords": [
+    "national income",
+    "gdp",
+    "gva",
+    "gnp",
+    "nnp",
+    "circular flow",
+    "factor cost",
+    "market price",
+    "deflator",
+    "double counting"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Comparing GVA & GDP",
+      "page": 55
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "1.8 Circular Flow",
+      "page": 21
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Gross Domestic Product (GDP) and GrossNational Product (GNP)",
+      "page": 35
+    }
+  ],
+  "text": "Display D01: National Income Aggregates and Circular Flow : Institutional Machinery and Statutory Provisions. Topics: national income, gdp, gva, gnp, nnp, circular flow, factor cost, market price, deflator, double counting. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of national income",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

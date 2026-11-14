@@ -1,0 +1,38 @@
+{
+  "chunk_id": "ECON-D23-04",
+  "display_id": "D23",
+  "display_title": "MP Social Welfare, Ladli Bahna and DBT",
+  "subtopic": "MP Social Welfare, Ladli Bahna and DBT : Policy Dilemma and Empirical Economic Tradeoffs",
+  "keywords": [
+    "ladli bahna yojana",
+    "samagra portal",
+    "mp dbt",
+    "sambal yojana",
+    "ladli laxmi",
+    "women empowerment",
+    "cash transfer"
+  ],
+  "sources": [
+    {
+      "book": "Ramesh Singh Indian Economy",
+      "author": "Ramesh Singh",
+      "section": "MP Social Welfare, Ladli Bahna and DBT",
+      "page": 675
+    }
+  ],
+  "text": "Display D23: MP Social Welfare, Ladli Bahna and DBT : Policy Dilemma and Empirical Economic Tradeoffs. Topics: ladli bahna yojana, samagra portal, mp dbt, sambal yojana, ladli laxmi, women empowerment, cash transfer. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of ladli bahna yojana",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

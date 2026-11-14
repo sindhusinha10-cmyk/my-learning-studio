@@ -1,0 +1,50 @@
+{
+  "chunk_id": "ECON-D13-02",
+  "display_id": "D13",
+  "display_title": "Infrastructure, Logistics and Energy Transition",
+  "subtopic": "Infrastructure, Logistics and Energy Transition : Institutional Machinery and Statutory Provisions",
+  "keywords": [
+    "infrastructure",
+    "pm gati shakti",
+    "national logistics policy",
+    "renewable energy",
+    "solar power",
+    "power sector",
+    "discoms"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Chapter 9 Industry and Infrastructure",
+      "page": 273
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "10.12 Agriculture Infrastructure Fund",
+      "page": 332
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Infrastructure Debt Funds (IDFs)",
+      "page": 156
+    }
+  ],
+  "text": "Display D13: Infrastructure, Logistics and Energy Transition : Institutional Machinery and Statutory Provisions. Topics: infrastructure, pm gati shakti, national logistics policy, renewable energy, solar power, power sector, discoms. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of infrastructure",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

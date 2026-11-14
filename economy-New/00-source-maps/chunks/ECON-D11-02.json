@@ -1,0 +1,50 @@
+{
+  "chunk_id": "ECON-D11-02",
+  "display_id": "D11",
+  "display_title": "Industrial Policy and Manufacturing Growth",
+  "subtopic": "Industrial Policy and Manufacturing Growth : Institutional Machinery and Statutory Provisions",
+  "keywords": [
+    "industrial policy",
+    "manufacturing",
+    "make in india",
+    "pli scheme",
+    "index of industrial production",
+    "iip",
+    "core industries"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Industrial Policy Resolution, 1948",
+      "page": 274
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "7.6 Index of Industrial Production and Core Industries",
+      "page": 249
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "India and the Manufacturing Sector",
+      "page": 75
+    }
+  ],
+  "text": "Display D11: Industrial Policy and Manufacturing Growth : Institutional Machinery and Statutory Provisions. Topics: industrial policy, manufacturing, make in india, pli scheme, index of industrial production, iip, core industries. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of industrial policy",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

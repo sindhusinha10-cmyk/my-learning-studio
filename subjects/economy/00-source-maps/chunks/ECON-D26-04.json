@@ -1,0 +1,43 @@
+{
+  "chunk_id": "ECON-D26-04",
+  "display_id": "D26",
+  "display_title": "MPPSC Economics Mains Answer Lab and Model Frameworks",
+  "subtopic": "MPPSC Economics Mains Answer Lab and Model Frameworks : Policy Dilemma and Empirical Economic Tradeoffs",
+  "keywords": [
+    "mppsc paper 2",
+    "3-marker economics",
+    "5-marker economics",
+    "11-marker economics",
+    "pyq analysis",
+    "model answers"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Selected Model Answers",
+      "page": 692
+    },
+    {
+      "book": "Mrunal Economy Masterfile PCB5",
+      "author": "Mrunal Patel",
+      "section": "C01] Give model answers for the mains exam in a separate handout",
+      "page": 111
+    }
+  ],
+  "text": "Display D26: MPPSC Economics Mains Answer Lab and Model Frameworks : Policy Dilemma and Empirical Economic Tradeoffs. Topics: mppsc paper 2, 3-marker economics, 5-marker economics, 11-marker economics, pyq analysis, model answers. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of mppsc paper 2",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

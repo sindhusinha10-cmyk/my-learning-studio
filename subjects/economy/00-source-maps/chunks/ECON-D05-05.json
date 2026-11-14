@@ -1,0 +1,50 @@
+{
+  "chunk_id": "ECON-D05-05",
+  "display_id": "D05",
+  "display_title": "Budget, Public Finance and Fiscal Policy",
+  "subtopic": "Budget, Public Finance and Fiscal Policy : MPPSC Mains Answer Model and State Nuance",
+  "keywords": [
+    "union budget",
+    "revenue receipts",
+    "capital receipts",
+    "revenue expenditure",
+    "capital expenditure",
+    "fiscal policy",
+    "frbm"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Revenue Receipts",
+      "page": 517
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "4.6 Fiscal Policy",
+      "page": 166
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Chapter 6 Fiscal Policy",
+      "page": 91
+    }
+  ],
+  "text": "Display D05: Budget, Public Finance and Fiscal Policy : MPPSC Mains Answer Model and State Nuance. Topics: union budget, revenue receipts, capital receipts, revenue expenditure, capital expenditure, fiscal policy, frbm. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of union budget",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

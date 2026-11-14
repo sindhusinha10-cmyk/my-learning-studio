@@ -1,0 +1,50 @@
+{
+  "chunk_id": "ECON-D12-03",
+  "display_id": "D12",
+  "display_title": "Micro, Small and Medium Enterprises",
+  "subtopic": "Micro, Small and Medium Enterprises : Real-World Crisis Autopsy and Diagnostic Case Study",
+  "keywords": [
+    "msme",
+    "micro enterprises",
+    "small enterprises",
+    "medium enterprises",
+    "turnover criteria",
+    "mudra",
+    "cluster development"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "MSME Sector",
+      "page": 287
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "7.5 Micro Small and Medium Enterprises (MSME)",
+      "page": 246
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "MUDRA Bank",
+      "page": 253
+    }
+  ],
+  "text": "Display D12: Micro, Small and Medium Enterprises : Real-World Crisis Autopsy and Diagnostic Case Study. Topics: msme, micro enterprises, small enterprises, medium enterprises, turnover criteria, mudra, cluster development. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of msme",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

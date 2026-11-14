@@ -1,0 +1,50 @@
+{
+  "chunk_id": "ECON-D14-01",
+  "display_id": "D14",
+  "display_title": "Service Sector, Digital Economy and Startups",
+  "subtopic": "Service Sector, Digital Economy and Startups : Conceptual Framework and Definitions",
+  "keywords": [
+    "services sector",
+    "it and ites",
+    "tourism",
+    "digital public infrastructure",
+    "upi",
+    "startup india",
+    "e-commerce"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Chapter 10 Services Sector",
+      "page": 320
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "7.11 E-Commerce",
+      "page": 254
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "World Trade Organization (WTO) and E-commerce",
+      "page": 497
+    }
+  ],
+  "text": "Display D14: Service Sector, Digital Economy and Startups : Conceptual Framework and Definitions. Topics: services sector, it and ites, tourism, digital public infrastructure, upi, startup india, e-commerce. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of services sector",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

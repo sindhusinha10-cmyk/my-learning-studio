@@ -1,0 +1,36 @@
+{
+  "chunk_id": "ECON-D20-01",
+  "display_id": "D20",
+  "display_title": "MP Mandi Reforms and Bhavantar Bhugtan",
+  "subtopic": "MP Mandi Reforms and Bhavantar Bhugtan : Conceptual Framework and Definitions",
+  "keywords": [
+    "bhavantar bhugtan yojana",
+    "mp mandis",
+    "e-upardan",
+    "mp krishi upaj mandi",
+    "price deficit financing"
+  ],
+  "sources": [
+    {
+      "book": "Ramesh Singh Indian Economy",
+      "author": "Ramesh Singh",
+      "section": "MP Mandi Reforms and Bhavantar Bhugtan",
+      "page": 600
+    }
+  ],
+  "text": "Display D20: MP Mandi Reforms and Bhavantar Bhugtan : Conceptual Framework and Definitions. Topics: bhavantar bhugtan yojana, mp mandis, e-upardan, mp krishi upaj mandi, price deficit financing. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of bhavantar bhugtan yojana",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

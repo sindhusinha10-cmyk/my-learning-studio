@@ -1,0 +1,52 @@
+{
+  "chunk_id": "ECON-D02-02",
+  "display_id": "D02",
+  "display_title": "Inflation, Price Indices and Macro Stability",
+  "subtopic": "Inflation, Price Indices and Macro Stability : Institutional Machinery and Statutory Provisions",
+  "keywords": [
+    "inflation",
+    "cpi",
+    "wpi",
+    "ppi",
+    "headline inflation",
+    "core inflation",
+    "base effect",
+    "cost push",
+    "demand pull"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "2. Core Inflation",
+      "page": 184
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "1.18 Inflation Indices",
+      "page": 42
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Gross National Happiness (GNH)",
+      "page": 55
+    }
+  ],
+  "text": "Display D02: Inflation, Price Indices and Macro Stability : Institutional Machinery and Statutory Provisions. Topics: inflation, cpi, wpi, ppi, headline inflation, core inflation, base effect, cost push, demand pull. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of inflation",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

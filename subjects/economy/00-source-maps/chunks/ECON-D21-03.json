@@ -1,0 +1,39 @@
+{
+  "chunk_id": "ECON-D21-03",
+  "display_id": "D21",
+  "display_title": "MP Industrial Hubs: Pithampur, Mandideep, Malanpur",
+  "subtopic": "MP Industrial Hubs: Pithampur, Mandideep, Malanpur : Real-World Crisis Autopsy and Diagnostic Case Study",
+  "keywords": [
+    "pithampur",
+    "mandideep",
+    "malanpur",
+    "dewas",
+    "mp industrial policy",
+    "auto cluster",
+    "pharma corridor",
+    "mpidc"
+  ],
+  "sources": [
+    {
+      "book": "Ramesh Singh Indian Economy",
+      "author": "Ramesh Singh",
+      "section": "MP Industrial Hubs: Pithampur, Mandideep, Malanpur",
+      "page": 625
+    }
+  ],
+  "text": "Display D21: MP Industrial Hubs: Pithampur, Mandideep, Malanpur : Real-World Crisis Autopsy and Diagnostic Case Study. Topics: pithampur, mandideep, malanpur, dewas, mp industrial policy, auto cluster, pharma corridor, mpidc. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of pithampur",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}
