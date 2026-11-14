@@ -1,6 +1,6 @@
-# Spectrum (Modern India) — Page-to-Topic Key Map
+# Spectrum (Modern India)  -  Page-to-Topic Key Map
 
-**Book:** Modern India — Rajiv Ahir (Spectrum, 16th Edition)  
+**Book:** Modern India  -  Rajiv Ahir (Spectrum, 16th Edition)  
 **Total Pages:** 600+  
 **Primary Use:** Historical detail, dates, battles, treaties, chronological narrative  
 **Best For:** Company Rule era, Crown Rule era, constitutional evolution timeline  

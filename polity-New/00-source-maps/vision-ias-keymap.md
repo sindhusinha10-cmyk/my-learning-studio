@@ -1,4 +1,4 @@
-# Vision IAS — Polity Notes — Page-to-Topic Key Map
+# Vision IAS  -  Polity Notes  -  Page-to-Topic Key Map
 
 **Book:** Polity & Governance (Vision IAS)  
 **Total Pages:** 400+  

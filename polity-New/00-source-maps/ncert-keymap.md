@@ -1,6 +1,6 @@
-# NCERT Class XI — Political Science — Page-to-Topic Key Map
+# NCERT Class XI  -  Political Science  -  Page-to-Topic Key Map
 
-**Book:** NCERT Class XI — Political Science (Indian Constitution at Work)  
+**Book:** NCERT Class XI  -  Political Science (Indian Constitution at Work)  
 **Total Pages:** 300+  
 **Primary Use:** Conceptual clarity, basic-to-advanced, economic impact angle  
 **Best For:** Foundation concepts, constitutional design, federalism, local government  

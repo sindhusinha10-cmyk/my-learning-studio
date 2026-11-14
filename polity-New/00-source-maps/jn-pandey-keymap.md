@@ -1,6 +1,6 @@
-# J.N. Pandey — Constitutional Law of India — Page-to-Topic Key Map
+# J.N. Pandey  -  Constitutional Law of India  -  Page-to-Topic Key Map
 
-**Book:** Constitutional Law of India — Dr. J.N. Pandey (58th Edition)  
+**Book:** Constitutional Law of India  -  Dr. J.N. Pandey (58th Edition)  
 **Total Pages:** 900+  
 **Primary Use:** Deep constitutional analysis, Supreme Court judgments, MP-specific  
 **Best For:** Constitutional interpretation, MP High Court rulings, state-specific provisions  

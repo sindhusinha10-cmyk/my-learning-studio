@@ -1,6 +1,6 @@
-# Laxmikanth 8th Edition — Page-to-Topic Key Map
+# Laxmikanth 8th Edition  -  Page-to-Topic Key Map
 
-**Book:** Indian Polity — M. Laxmikanth (8th Edition)  
+**Book:** Indian Polity  -  M. Laxmikanth (8th Edition)  
 **Total Pages:** 1,186  
 **Primary Use:** Factual overview, timeline, provisions, amendments, MPPSC exam focus  
 **Best For:** Quick reference, exam-focused facts, constitutional provisions  

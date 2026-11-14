@@ -1,6 +1,6 @@
-# D.D. Basu — Introduction to the Constitution of India — Page-to-Topic Key Map
+# D.D. Basu  -  Introduction to the Constitution of India  -  Page-to-Topic Key Map
 
-**Book:** Introduction to the Constitution of India — Dr. Durga Das Basu (26th Edition)  
+**Book:** Introduction to the Constitution of India  -  Dr. Durga Das Basu (26th Edition)  
 **Total Pages:** 1,200+  
 **Primary Use:** Legal analysis, case law, constitutional interpretation, judicial review  
 **Best For:** Deep legal understanding, SC judgment analysis, constitutional doctrine  

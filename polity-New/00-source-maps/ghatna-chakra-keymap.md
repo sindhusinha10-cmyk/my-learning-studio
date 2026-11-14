@@ -1,6 +1,6 @@
-# Ghatna Chakra 2026 — Polity — Page-to-Topic Key Map
+# Ghatna Chakra 2026  -  Polity  -  Page-to-Topic Key Map
 
-**Book:** Ghatna Chakra Preview Purvavlokan Polity 2026 — Indian Polity and Governance  
+**Book:** Ghatna Chakra Preview Purvavlokan Polity 2026  -  Indian Polity and Governance  
 **Total Pages:** 600+  
 **Primary Use:** PYQ mapping, MPPSC 15-year papers, exam pattern  
 **Best For:** Previous year questions, MPPSC exam pattern, difficulty level  

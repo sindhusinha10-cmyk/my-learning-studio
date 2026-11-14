@@ -95,29 +95,31 @@ if coaching_violations == 0:
 else:
     print(f"  FAIL: Found {coaching_violations} prohibited attribution violations.")
 
-# Test 3: Economics Knowledge Vector SQLite Database & Semantic Retrieval
-print("\n[TEST 3] Testing Economics SQLite Vector Database and Semantic Retrieval...")
-db_path = BASE_DIR / "economy-New" / "00-source-maps" / "knowledge_vectors.sqlite"
+# Test 3: Polity / Subject Knowledge Vector SQLite Database & Semantic Retrieval
+print("\n[TEST 3] Testing Polity Knowledge Vector SQLite Database and Semantic Retrieval...")
+polity_db = BASE_DIR / "polity-New" / "00-source-maps" / "knowledge_vectors.sqlite"
+economy_db = BASE_DIR / "economy-New" / "00-source-maps" / "knowledge_vectors.sqlite"
+db_path = polity_db if polity_db.exists() else economy_db
 
 if not db_path.exists():
-    errors.append("knowledge_vectors.sqlite does not exist!")
+    errors.append("knowledge_vectors.sqlite does not exist in polity-New or economy-New!")
     print("  FAIL: knowledge_vectors.sqlite not found.")
 else:
     conn = sqlite3.connect(db_path)
     cur = conn.cursor()
     cur.execute("SELECT count(*) FROM chunks")
     chunk_count = cur.fetchone()[0]
-    print(f"  Database connected: {chunk_count} atomic chunks found.")
+    print(f"  Database connected ({db_path.parent.name}): {chunk_count} atomic chunks found.")
     
     # Test semantic vector query
     test_queries = [
-        "National income GDP GVA circular flow double counting",
-        "Inflation CPI WPI price stability base effect",
-        "Madhya Pradesh agriculture Krishi Karman irrigation",
-        "Maturity mismatch NBFC liquidity crisis banking"
+        "Regulating Act 1773 Governor General supreme court calcutta",
+        "Preamble sovereign socialist secular democratic republic",
+        "Fundamental Rights Article 21 personal liberty procedure established by law",
+        "Directive Principles state policy uniform civil code Article 44"
     ]
     
-    cur.execute("SELECT chunk_id, display_id, display_title, subtopic, text, vector_json FROM chunks")
+    cur.execute("SELECT chunk_id, chapter_id, chapter_title, module_name, text, vector_json FROM chunks")
     rows = cur.fetchall()
     
     chunk_ids = [r[0] for r in rows]

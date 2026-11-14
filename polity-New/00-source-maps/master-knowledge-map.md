@@ -1,9 +1,9 @@
-# POLITY KNOWLEDGE MAP — Master Source-to-Chapter Cross-Reference
+# POLITY KNOWLEDGE MAP  -  Master Source-to-Chapter Cross-Reference
 
 **Generated:** 2026-11-14  
 **Branch:** arena/fee670f7-mp  
 **Subject:** Indian Polity (MPPSC State Service)  
-**Status:** Phase 0 Complete — Source Maps Created
+**Status:** Phase 0 Complete  -  Source Maps Created
 
 ---
 
@@ -16,8 +16,8 @@
 | 2 | Introduction to the Constitution of India | D.D. Basu | 26th Ed | 1,200+ | Legal analysis, case law, constitutional interpretation, judicial review | PRIMARY |
 | 3 | Constitutional Law of India | Dr. J.N. Pandey | 58th Ed | 900+ | Deep constitutional analysis, Supreme Court judgments, MP-specific | PRIMARY |
 | 4 | Modern India (Spectrum) | Rajiv Ahir | 16th Ed | 600+ | Historical detail, dates, battles, treaties, chronological narrative | SECONDARY |
-| 5 | NCERT Class XI — Political Science | NCERT | 2023-24 | 300+ | Conceptual clarity, basic-to-advanced, economic impact angle | SECONDARY |
-| 6 | NCERT Class XII — Political Science | NCERT | 2023-24 | 250+ | Federalism, local government, international relations | SECONDARY |
+| 5 | NCERT Class XI  -  Political Science | NCERT | 2023-24 | 300+ | Conceptual clarity, basic-to-advanced, economic impact angle | SECONDARY |
+| 6 | NCERT Class XII  -  Political Science | NCERT | 2023-24 | 250+ | Federalism, local government, international relations | SECONDARY |
 
 ### Coaching & Reference Notes
 | # | Book | Source | Pages | Best For | Priority |
@@ -131,14 +131,14 @@
 | Atomic Topic | Primary Source | Secondary Source | Tertiary | CA Source | MP-Specific Source |
 |---|---|---|---|---|---|
 | Fundamental Rights (Art 12-35) | D.D. Basu Ch.5 | J.N. Pandey Ch.5 | Laxmikanth Ch.8 | 2024 SC: Electoral Bonds, NJAC | MP HC rulings |
-| Preamble | Laxmikanth Ch.5 | D.D. Basu Ch.3 | J.N. Pandey Ch.3 | Kesavananda Bharati (1973) | — |
+| Preamble | Laxmikanth Ch.5 | D.D. Basu Ch.3 | J.N. Pandey Ch.3 | Kesavananda Bharati (1973) |  -  |
 | Emergency Provisions | D.D. Basu Ch.15 | J.N. Pandey Ch.15 | Laxmikanth Ch.17 | 2020 COVID lockdown challenges | MP President's Rule history |
 | Supreme Court | D.D. Basu Ch.13 | J.N. Pandey Ch.13 | Laxmikanth Ch.26-29 | NJAC judgment (2015), Electoral Bonds | MP HC Jabalpur bench |
 | Parliament | D.D. Basu Ch.10 | J.N. Pandey Ch.10 | Laxmikanth Ch.23-25 | Anti-defection, whip system | MP MLAs disqualification |
 | President | D.D. Basu Ch.9 | J.N. Pandey Ch.9 | Laxmikanth Ch.18-22 | Presidential reference 2025 | MP Governor tenure |
 | Governor | D.D. Basu Ch.11 | J.N. Pandey Ch.11 | Laxmikanth Ch.30-32 | 2023 MP Governor controversy | MP Governor appointment |
-| Amendment Procedure | D.D. Basu Ch.7 | J.N. Pandey Ch.7 | Laxmikanth Ch.11 | 106th Amendment (Women's Reservation) | — |
-| Basic Structure | D.D. Basu Ch.7 | J.N. Pandey Ch.7 | Laxmikanth Ch.12 | Kesavananda Bharati (1973) | — |
+| Amendment Procedure | D.D. Basu Ch.7 | J.N. Pandey Ch.7 | Laxmikanth Ch.11 | 106th Amendment (Women's Reservation) |  -  |
+| Basic Structure | D.D. Basu Ch.7 | J.N. Pandey Ch.7 | Laxmikanth Ch.12 | Kesavananda Bharati (1973) |  -  |
 | Federalism | D.D. Basu Ch.8 | J.N. Pandey Ch.8 | Laxmikanth Ch.13-14 | GST Council, NITI Aayog | MP state list subjects |
 
 ### MP-Specific Priority Topics
@@ -154,9 +154,9 @@
 
 ---
 
-## 4. PDF KEY MAP — Detailed Page References
+## 4. PDF KEY MAP  -  Detailed Page References
 
-### Laxmikanth 8th Edition — Complete Chapter Index
+### Laxmikanth 8th Edition  -  Complete Chapter Index
 | Ch. | Title | Pages | Our Chapter(s) |
 |-----|-------|-------|----------------|
 | 1 | Historical Background | 11-24 | 01A, 01B, 01C |
@@ -260,7 +260,7 @@
 | 99 | Mains Models | 991-1000 | 31 |
 | 100 | Mains MPPSC | 1001-1010 | 32 |
 
-### D.D. Basu — Complete Chapter Index
+### D.D. Basu  -  Complete Chapter Index
 | Ch. | Title | Pages | Our Chapter(s) |
 |-----|-------|-------|----------------|
 | 1 | Historical Perspective | 15-30 | 01A, 01B, 01C |
@@ -293,7 +293,7 @@
 | 28 | Mains Models | 451-465 | 31 |
 | 29 | Mains MPPSC | 466-480 | 32 |
 
-### J.N. Pandey — Complete Chapter Index
+### J.N. Pandey  -  Complete Chapter Index
 | Ch. | Title | Pages | Our Chapter(s) |
 |-----|-------|-------|----------------|
 | 1 | Historical Background | 1-15 | 01A, 01B, 01C |
@@ -326,7 +326,7 @@
 | 28 | Mains Models | 431-445 | 31 |
 | 29 | Mains MPPSC | 446-460 | 32 |
 
-### Spectrum (Modern India) — Complete Chapter Index
+### Spectrum (Modern India)  -  Complete Chapter Index
 | Ch. | Title | Pages | Our Chapter(s) |
 |-----|-------|-------|----------------|
 | 1 | Constitutional Development (1600-1765) | 42-55 | 01A |
@@ -338,7 +338,7 @@
 | 7 | Federal System | 146-165 | 19, 20 |
 | 8 | Constitutional Bodies | 166-215 | 23, 24, 25 |
 
-### NCERT Class XI — Complete Chapter Index
+### NCERT Class XI  -  Complete Chapter Index
 | Ch. | Title | Pages | Our Chapter(s) |
 |-----|-------|-------|----------------|
 | 1 | Constitutional Design | 88-98 | 01A, 01B, 01C |
@@ -350,7 +350,7 @@
 | 7 | Local Government | 196-215 | 21, 22 |
 | 8 | Constitutional Bodies | 216-235 | 23, 24, 25 |
 
-### Vision IAS — Complete Module Index
+### Vision IAS  -  Complete Module Index
 | Module | Title | Pages | Our Chapter(s) |
 |--------|-------|-------|----------------|
 | 1 | Historical Background | 1-45 | 01A, 01B, 01C |
@@ -416,19 +416,19 @@
 | 3 | Coverage Analysis | ✅ Complete | iCline | Coverage heatmap, gap report |
 | 4 | Visual Planning | ✅ Complete | Kilo + Chief | SVG types, comic panels, sketches |
 | 5 | Blueprint Creation | 🔄 In Progress | Implementor1 | 01A.1-01A.2 done, 01B.1-01B.3 in progress |
-| 6 | Content Authoring | ⏳ Pending | Implementor1/Kilo | — |
-| 7 | Visual Production | ⏳ Pending | Kilo/Cline | — |
-| 7.5 | Content Consolidation | ⏳ Pending | Chief | — |
-| 8 | Depth Enhancement | ⏳ Pending | Implementor1 + Researcher | — |
-| 9 | Artistic Refinement | ⏳ Pending | Kilo + Cline | — |
-| 10 | Validation | ⏳ Pending | Auditor1 + Auditor2 | — |
-| 10.5 | Regression Testing | ⏳ Pending | Auditor1 | — |
-| 11 | Cross-Chapter Consistency | ⏳ Pending | Chief + Auditor1 | — |
-| 12 | Accessibility + Print | ⏳ Pending | Kilo + Auditor2 | — |
-| 13 | Final Assembly | ⏳ Pending | Kilo + iCline | — |
-| 14 | Deployment | ⏳ Pending | Kilo | — |
-| 15 | User Feedback Loop | ⏳ Continuous | All | — |
-| 16 | Quality Benchmarking | ⏳ Quarterly | Auditor1 + Auditor2 | — |
+| 6 | Content Authoring | ⏳ Pending | Implementor1/Kilo |  -  |
+| 7 | Visual Production | ⏳ Pending | Kilo/Cline |  -  |
+| 7.5 | Content Consolidation | ⏳ Pending | Chief |  -  |
+| 8 | Depth Enhancement | ⏳ Pending | Implementor1 + Researcher |  -  |
+| 9 | Artistic Refinement | ⏳ Pending | Kilo + Cline |  -  |
+| 10 | Validation | ⏳ Pending | Auditor1 + Auditor2 |  -  |
+| 10.5 | Regression Testing | ⏳ Pending | Auditor1 |  -  |
+| 11 | Cross-Chapter Consistency | ⏳ Pending | Chief + Auditor1 |  -  |
+| 12 | Accessibility + Print | ⏳ Pending | Kilo + Auditor2 |  -  |
+| 13 | Final Assembly | ⏳ Pending | Kilo + iCline |  -  |
+| 14 | Deployment | ⏳ Pending | Kilo |  -  |
+| 15 | User Feedback Loop | ⏳ Continuous | All |  -  |
+| 16 | Quality Benchmarking | ⏳ Quarterly | Auditor1 + Auditor2 |  -  |
 
 ### Subtopic Progress (01B Chapter)
 | Subtopic | Status | SVGs | Images | Sub-Atomic | Coverage |
@@ -443,23 +443,23 @@
 ## 7. RESEARCH GAPS IDENTIFIED
 
 ### Critical Gaps (Need Arena AI Research)
-1. **Exact provisions of Regulating Act 1773 Sections 7-13** — D.D. Basu covers but needs verification
-2. **MP-specific: Sagar territories administration under Company (1818+)** — Not in any standard book, need MP Gazetteer
-3. **Charter Act 1833 Law Commission provisions** — Macaulay's draft, needs deep research
-4. **Current affairs: 2024-2025 SC judgments referencing colonial-era frameworks** — Need internet research
-5. **MP Governor tenure controversy (2023)** — Need MP High Court judgment details
-6. **Dastak abuse quantitative data** — Revenue drain figures from Bengal treasury
+1. **Exact provisions of Regulating Act 1773 Sections 7-13**  -  D.D. Basu covers but needs verification
+2. **MP-specific: Sagar territories administration under Company (1818+)**  -  Not in any standard book, need MP Gazetteer
+3. **Charter Act 1833 Law Commission provisions**  -  Macaulay's draft, needs deep research
+4. **Current affairs: 2024-2025 SC judgments referencing colonial-era frameworks**  -  Need internet research
+5. **MP Governor tenure controversy (2023)**  -  Need MP High Court judgment details
+6. **Dastak abuse quantitative data**  -  Revenue drain figures from Bengal treasury
 
 ### Medium Gaps (Can be filled from secondary sources)
-7. **French EIC failure at Chandernagore** — Spectrum covers briefly
-8. **Clive's personal wealth calculation** — Spectrum p.55
-9. **Dual government revenue figures** — Spectrum p.59
-10. **Mughal coinage recognition across empire** — Laxmikanth p.4
+7. **French EIC failure at Chandernagore**  -  Spectrum covers briefly
+8. **Clive's personal wealth calculation**  -  Spectrum p.55
+9. **Dual government revenue figures**  -  Spectrum p.59
+10. **Mughal coinage recognition across empire**  -  Laxmikanth p.4
 
 ### Low Gaps (Nice-to-have)
-11. **Battle of Plassey detailed troop movements** — Spectrum has good coverage
-12. **Siraj-ud-Daulah's administrative reforms** — Not in standard books
-13. **Mir Jafar's subsequent rule (1757-1760)** — Spectrum brief
+11. **Battle of Plassey detailed troop movements**  -  Spectrum has good coverage
+12. **Siraj-ud-Daulah's administrative reforms**  -  Not in standard books
+13. **Mir Jafar's subsequent rule (1757-1760)**  -  Spectrum brief
 
 ---
 
