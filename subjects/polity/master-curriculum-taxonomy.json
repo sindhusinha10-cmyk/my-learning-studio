@@ -1,0 +1,535 @@
+{
+  "STATION-1.1": {
+    "num": "1.1",
+    "title": "How the British Arrived: Mercantile Enclaves to Plassey (1600 to 1757)",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01a-trading-company.html",
+    "anchor": "p1-s1",
+    "facts": [
+      "1600 Royal Charter (31 Dec 1600) under Queen Elizabeth I granting 15-year monopoly",
+      "1612 Battle of Swally breaking Portuguese naval monopoly at Surat",
+      "1615 Sir Thomas Roe embassy to Jahangir securing imperial farman for factories",
+      "1717 Farrukhsiyar Farman (The Magna Carta of Company Trade) granting duty-free Dastaks",
+      "23 June 1757 Battle of Plassey (Robert Clive vs Siraj-ud-Daulah, Mir Jafar treachery)"
+    ],
+    "books_found": "M. Laxmikanth 8e pp. 1.1-1.2, D.D. Basu 26e pp. 1-4, Spectrum Ch 2-3, Bipan Chandra Ch 1",
+    "what_we_took": [
+      "Exact calendar dates: 31 Dec 1600 charter, 1717 Farrukhsiyar farman, 23 June 1757 Plassey.",
+      "Legal mechanism of Dastaks (trade permits) and their illegal misuse by private servants.",
+      "Subordination of Bengal treasury after Plassey: Clive's personal extraction of 234,000 pounds."
+    ],
+    "what_we_left": [
+      "Anecdotal folklore of Black Hole tragedy without constitutional evidentiary value.",
+      "Obsolete tactical battlefield troop placements."
+    ],
+    "why": "The East India Company sought commercial profit through maritime trade monopoly; private trade abuses and evasion of internal transit customs provoked military conflict with the Nawab of Bengal, culminating in the political subjugation of Bengal.",
+    "how": "Operating under royal charters (1600, 1661, 1698), the Company fortified trade enclaves (Fort William, Fort St. George, Bombay Castle). The 1717 imperial farman exempted Company imports/exports from inland customs duties. Nawab Siraj-ud-Daulah's siege of Calcutta (1756) led to Clive's military retaliation at Plassey (23 June 1757), transforming a trading corporate entity into the de facto ruler of Bengal with Mir Jafar installed as puppet Nawab.",
+    "outcome": "Marked the transition from purely commercial enterprise to political military dominance. Plundered Bengal treasury financed Company military expansion; established the template for political puppetry that led directly to Buxar (1764) and the Diwani grant (1765).",
+    "trap": "Plassey was not a legal transfer of sovereignty; it was a military coup. Formal constitutional sovereignty was transferred only after Buxar through the Treaty of Allahabad (1765).",
+    "mp_link": "Burhanpur and Malwa transit routes experienced sudden shifts in trade tariffs; Maratha confederacy under Peshwa Balaji Baji Rao mobilized frontier outposts watching Company advances in the east.",
+    "sketch": "Draw timeline axis 1600 to 1757. Branch 1: '1600 Royal Charter'. Branch 2: '1717 Farrukhsiyar Dastak'. Branch 3: '1757 Plassey Coup'. Bottom Box: 'Commercial Monopoly becomes Military Control'.",
+    "models": {
+      "m3": "23 June 1757 battle where Robert Clive defeated Nawab Siraj-ud-Daulah through Mir Jafar treachery, initiating Company political dominance over Bengal.",
+      "m5": "Significance of the Battle of Plassey (1757): (1) Military: Shattered French influence and established British arms supremacy; (2) Financial: Opened Bengal treasury, enabling Clive to extract 234,000 pounds; (3) Administrative: Created puppet Nawab system with power without duty; (4) Strategic: Provided fiscal base for conquests of Madras and Bombay.",
+      "m11": "Critically analyze how the commercial privileges granted by the Farrukhsiyar Farman of 1717 inevitably led to the Battle of Plassey in 1757. Structure answer in four dimensions: (1) Statutory scope of the 1717 farman; (2) Systemic abuse of Dastaks by Company servants in private trade; (3) Agrarian and fiscal confrontation with the Nawabs of Bengal; (4) The militarization of trade factories into territorial bases."
+    }
+  },
+  "STATION-1.2": {
+    "num": "1.2",
+    "title": "The Corporate Machine of 1757: Charter, Factory and Military Sepoys",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01a-trading-company.html",
+    "anchor": "p1-s2",
+    "facts": [
+      "Court of Directors (24 directors elected annually by Court of Proprietors)",
+      "Court of Proprietors: Shareholder body holding at least 500 pounds stock",
+      "Factory System: Fortified warehouse compounds headed by President/Governor in Council",
+      "Charter of 1661 granting authority to erect fortifications, coin money, and raise private armies"
+    ],
+    "books_found": "D.D. Basu 26e pp. 2-5, M. Laxmikanth 8e p. 1.1, P.E. Roberts British India",
+    "what_we_took": [
+      "Bicameral corporate governance: Court of Directors vs Court of Proprietors.",
+      "Statutory powers granted by Stuart Charters (1661-1683) to wage war and make treaties.",
+      "Evolution of factory councils into three independent Presidencies: Bengal, Madras, Bombay."
+    ],
+    "what_we_left": [
+      "Details of ship tonnages and commercial cargo logs.",
+      "Internal shareholder factional bickerings in Leadenhall Street."
+    ],
+    "why": "The Company required a decentralized corporate apparatus capable of governing sovereign trading enclaves thousands of miles from London while maintaining commercial dividends for private investors.",
+    "how": "Power rested in the Court of Directors in London, which sent directives via merchant sail. In India, each Presidency was governed by a President and Council with equal and independent status, answering only to London. Fortified factories exercised extraterritorial jurisdiction over European servants and native employees.",
+    "outcome": "Created an autonomous commercial-military apparatus with its own mercenary army (Sepoys), completely outside British parliamentary oversight, creating conditions for rampant corruption, extortion, and private trading cartels.",
+    "trap": "Prior to 1773, the Governor of Bengal possessed zero authority over the Governors of Madras and Bombay; each was an independent sovereign factory presidency.",
+    "mp_link": "Company merchants operated saltpetre and opium procurement agencies in Malwa; established financial dealings with native Maratha shroffs and banking houses in Indore and Ujjain.",
+    "sketch": "Draw triangle: Top: 'Court of Directors (London)'. Middle: 'Three Independent Presidencies (Bengal, Madras, Bombay)'. Bottom: 'Factory Councils & Fortified Enclaves (Fort William, Fort St. George)'.",
+    "models": {
+      "m3": "Twenty-four directors elected annually by the Court of Proprietors in London to manage all civil, military, and commercial affairs of the East India Company.",
+      "m5": "Institutional flaws of Company governance prior to 1773: (1) Absence of central authority: Three Presidencies acted independently; (2) Commercial-political conflict: Profit motive prioritized over governance; (3) Rampant corruption: Servants enriched themselves through private trade; (4) Zero parliamentary accountability: London government had no statutory inspection mechanism.",
+      "m11": "Examine the institutional mechanics of East India Company governance between 1600 and 1773. Detail how the Court of Directors exercised authority, the legal powers conferred by royal charters, and why this corporate machinery proved incapable of administering imperial territories after Plassey."
+    }
+  },
+  "STATION-1.3": {
+    "num": "1.3",
+    "title": "The Diwani of 1765: Victory Becomes a Revenue (Treaty of Allahabad)",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01b-company-rule.html",
+    "anchor": "p2-s1",
+    "facts": [
+      "22 October 1764 Battle of Buxar (Major Hector Munro vs Mir Qasim, Shuja-ud-Daulah, Shah Alam II)",
+      "12 August 1765 Treaty of Allahabad between Clive and Mughal Emperor Shah Alam II",
+      "Imperial Farman granting Diwani (civil revenue collection) of Bengal, Bihar, and Orissa to EIC",
+      "Annual imperial tribute fixed at 26 lakh rupees to Shah Alam II; 53 lakh rupees for Nizamat expenses",
+      "Establishment of Clive Dual Government (1765 to 1772): Diwani to Company, Nizamat to Nawab"
+    ],
+    "books_found": "M. Laxmikanth 8e p. 1.1, D.D. Basu 26e pp. 3-4, Spectrum Ch 4, Bipan Chandra Ch 2",
+    "what_we_took": [
+      "Exact dates: 22 October 1764 Buxar, 12 August 1765 Allahabad Treaty.",
+      "Financial formula: 26 lakh imperial tribute, 53 lakh nizamat allowance, net surplus drained to London.",
+      "Bifurcation of state authority into Diwani (revenue/civil justice) and Nizamat (police/criminal justice)."
+    ],
+    "what_we_left": [
+      "Anecdotal details of Shah Alam II living in Allahabad fort under British protection.",
+      "Non-statutory military troop maneuvering."
+    ],
+    "why": "Following decisive victory at Buxar over the combined armies of Awadh, Bengal, and the Mughal Emperor, Clive sought legal fiscal legitimacy to extract Indian revenues without assuming territorial administrative burdens.",
+    "how": "Through the Treaty of Allahabad (1765), Mughal Emperor Shah Alam II granted the Diwani (revenue administration and civil justice) of Bengal, Bihar, and Orissa to the EIC. Clive instituted Dual Government: the Company held all fiscal revenue (Diwani) and military power without administrative duty; the puppet Nawab retained administrative and criminal justice (Nizamat) with zero financial resources.",
+    "outcome": "Devastating agrarian collapse: Company collected maximum revenue while providing zero welfare. Led directly to the Great Bengal Famine of 1770, where one-third of the population perished, while Company dividends rose from 6% to 12.5%.",
+    "trap": "The Diwani did not grant sovereign ownership of land; it was a delegative revenue-collecting office under nominal Mughal sovereignty that the Company exploited as de facto sovereign power.",
+    "mp_link": "Treaty of Allahabad detached Kora and Allahabad from Awadh; affected Bundelkhand and Baghelkhand borderlands whose chieftains faced shifting military alliances between Awadh, Marathas, and Company forces.",
+    "sketch": "Draw two parallel boxes: Left: 'Company (Diwani: Power & Revenue, Zero Responsibility)'. Right: 'Nawab (Nizamat: Responsibility & Police, Zero Revenue)'. Central Arrow pointing down: 'Agrarian Drain & Famine of 1770'.",
+    "models": {
+      "m3": "System instituted by Clive in Bengal (1765-1772) separating Diwani (revenue collection to Company) from Nizamat (police and administration to Nawab), creating power without responsibility.",
+      "m5": "Constitutional and economic consequences of the Diwani Grant of 1765: (1) Legal: Company gained recognized fiscal status under Mughal legal framework; (2) Fiscal: Indian revenues financed Company investments, ending bullion inflow from Britain; (3) Administrative: Destructive Dual System where no authority took responsibility for governance; (4) Human: Catastrophic 1770 Bengal famine.",
+      "m11": "Evaluate the Treaty of Allahabad (1765) and Clive's Dual Government in Bengal. Analyze how the artificial divorce of financial resources from administrative responsibility created institutional breakdown and made British parliamentary intervention in 1773 inevitable."
+    }
+  },
+  "STATION-1.4": {
+    "num": "1.4",
+    "title": "The Crisis of 1772: Famine, Corruption and Company Bankruptcy",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01b-company-rule.html",
+    "anchor": "p2-s2",
+    "facts": [
+      "1770 Great Bengal Famine: Mortality of ~10 million people (one-third of Bengal population)",
+      "Warren Hastings appointed Governor of Bengal in 1772 with orders to destroy Dual Government",
+      "EIC applications for a 1,000,000 pound loan from Bank of England and British Treasury in 1772",
+      "House of Commons Select Committee and Secret Committee of 1772 probing Company corruption",
+      "Abolition of Naib Diwans (Reza Khan in Bengal, Shitab Rai in Bihar) bringing revenue under direct EIC control"
+    ],
+    "books_found": "M. Laxmikanth 8e p. 1.2, D.D. Basu 26e pp. 4-5, Cambridge Economic History of India",
+    "what_we_took": [
+      "1772 bankruptcy petition: Private Company servants returned as multimillionaire 'Nabobs' while the corporate entity went bankrupt.",
+      "Warren Hastings' centralization: Relocated treasury from Murshidabad to Calcutta, making Calcutta the capital.",
+      "Burgoyne Parliamentary Committee findings that compelled Lord North's government to legislate."
+    ],
+    "what_we_left": [
+      "Detailed lists of personal property of Warren Hastings and Clive.",
+      "Non-constitutional folklore of parliamentary impeachment oratory."
+    ],
+    "why": "While individual Company servants made massive personal fortunes through extortion and illegal private trade, the Company itself faced bankruptcy and requested a loan from Parliament, exposing the complete failure of unregulated corporate rule.",
+    "how": "Lord North's ministry appointed two Parliamentary investigation committees. Recognizing that British imperial prestige and public finances were entangled with Company survival, Parliament made financial rescue conditional upon comprehensive legislative control over Company governance.",
+    "outcome": "Ended the era of unfettered merchant sovereignty. Marked the beginning of British Parliamentary oversight and the statutory constitutional regime in India.",
+    "trap": "The British Parliament did not nationalize or abolish the Company in 1773; it regulated and supervised it while preserving its commercial trade monopoly and administrative tenure.",
+    "mp_link": "Hastings' fiscal adjustments in 1772 impacted Malwa opium procurement routes and sparked border diplomatic missions with the Scindias of Gwalior and Holkars of Indore.",
+    "sketch": "Draw scales of justice: Left pan: 'Company Servants Wealth (Private Trade, Extortion)'. Right pan: 'Company Corporate Treasury (Bankruptcy, Loan Request 1M Pounds)'. Fulcrum: 'Lord North Parliamentary Inquiry'.",
+    "models": {
+      "m3": "Committees established by the House of Commons in 1772 under General John Burgoyne to investigate Company corruption, whose reports formed the basis of the Regulating Act 1773.",
+      "m5": "Catalysts that forced the British Parliament to intervene in Company affairs in 1773: (1) Financial: EIC defaulted on annual 400,000 pound tribute and asked for 1,000,000 pound bailout; (2) Human: 1770 Bengal famine exposed ruthless revenue extortion; (3) Social: Resentment in England against corrupt retired 'Nabobs'; (4) Geopolitical: Fear that loss of Indian territories would weaken British global power.",
+      "m11": "Explain the socio-economic and political circumstances that led to the passage of the Regulating Act of 1773. How did the financial insolvency of the East India Company force the British State to assume legislative supervision over corporate administration?"
+    }
+  },
+  "STATION-1.5": {
+    "num": "1.5",
+    "title": "The Regulating Act of 1773: The First Statutory Framework",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01b-company-rule.html",
+    "anchor": "p2-s3",
+    "facts": [
+      "Statute 13 Geo. III, c. 63 (Regulating Act 1773)",
+      "Elevation of Governor of Bengal to Governor-General of Bengal (Warren Hastings, 1773)",
+      "Creation of 4-member Executive Council of Bengal; decisions by majority vote; GG had only casting vote",
+      "Subordination of Bombay and Madras Presidencies in matters of war and peace",
+      "Establishment of Supreme Court of Judicature at Fort William, Calcutta (1774) via Charter of 26 March 1774",
+      "First Chief Justice: Sir Elijah Impey, with 3 puisne judges (Chambers, Lemaistre, Hyde)",
+      "Strict prohibition of Company servants from engaging in private trade or accepting presents/bribes"
+    ],
+    "books_found": "M. Laxmikanth 8e pp. 1.2-1.3, D.D. Basu 26e pp. 4-6, Dr. J.N. Pandey Constitutional Law pp. 2-5",
+    "what_we_took": [
+      "First step of British Government to control and regulate EIC affairs.",
+      "Recognized for the first time the political and administrative functions of the Company.",
+      "Laid the foundations of central administration in India.",
+      "Exact structural details: GG in Council (4 members: Clavering, Monson, Barwell, Francis) and Supreme Court."
+    ],
+    "what_we_left": [
+      "Anecdotal gossip regarding Philip Francis's personal duels with Warren Hastings.",
+      "Unverified courtroom transcripts of minor local debt litigation."
+    ],
+    "why": "Unchecked corruption of Company servants, the 1770 Bengal famine catastrophe, and the Company's bankruptcy petition for a 1,000,000 pound loan forced Lord North's government to assert Parliamentary supervision over Indian affairs.",
+    "how": "Statute 13 Geo. III, c. 63 elevated the Governor of Bengal to Governor-General of Bengal with a 4-member Executive Council deciding by majority. It subordinated Madras and Bombay to Bengal in foreign affairs and established a Supreme Court of Judicature at Calcutta (1774) with common law jurisdiction.",
+    "outcome": "Established the foundational precedent that Parliament had supreme legislative competence over Indian territories. However, constitutional ambiguities between the Governor-General in Council and the Supreme Court provoked paralyzing administrative crises.",
+    "trap": "The Regulating Act did NOT give the Governor-General veto power over his Council; Hastings was routinely outvoted 3 to 1 by Francis, Clavering, and Monson until 1776.",
+    "mp_link": "The judicial overreach of the Calcutta Supreme Court directly impacted the Central Provinces and Malwa through the arrest warrants issued against native revenue collectors (Cossijurah and Nand Kumar affairs).",
+    "sketch": "Draw apex box: 'Governor-General of Bengal (Warren Hastings) + 4 Councillors'. Branch left: 'Subordinate Presidencies (Madras & Bombay)'. Branch right: 'Supreme Court of Judicature (1774, Elijah Impey)'. Bottom Box: 'Prohibition on Private Trade & Gifts'.",
+    "models": {
+      "m3": "1773 statute (13 Geo. III, c. 63) that initiated Parliamentary control over Company administration, created Governor-General of Bengal and Calcutta Supreme Court.",
+      "m5": "Key provisions and structural innovations of the Regulating Act 1773: (1) Executive: Elevated Governor of Bengal to Governor-General of Bengal assisted by 4-member Council; (2) Subordination: Subordinated Madras and Bombay to Bengal in diplomacy and war; (3) Judicial: Created Supreme Court at Fort William (1774) with Elijah Impey as CJ; (4) Integrity: Strictly banned private trade and acceptance of gifts by servants.",
+      "m11": "Critically examine the constitutional significance and structural defects of the Regulating Act of 1773. Detail the statutory conflict between the Executive Council and the Supreme Court, and show how this necessitated the Amending Act of 1781."
+    }
+  },
+  "STATION-1.6": {
+    "num": "1.6",
+    "title": "The Amending Act of 1781: The Act of Settlement",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01b-company-rule.html",
+    "anchor": "p2-s4",
+    "facts": [
+      "Statute 21 Geo. III, c. 70 (Act of Settlement 1781 / Declaratory Act 1781)",
+      "Exempted Governor-General and Council from Supreme Court jurisdiction for official acts",
+      "Exempted Company revenue collectors and provincial courts from Supreme Court interference",
+      "Excluded revenue matters and land collection from the jurisdiction of the Supreme Court",
+      "Mandated application of Personal Laws: Hindu law for Hindus, Mohammedan law for Muslims",
+      "Recognized Provincial Courts and Councils (Sadar Diwani Adalat, Sadar Nizamat Adalat) as appellate bodies"
+    ],
+    "books_found": "M. Laxmikanth 8e p. 1.3, D.D. Basu 26e pp. 5-7, Dr. J.N. Pandey pp. 5-7",
+    "what_we_took": [
+      "Immunity of executive actions executed in official capacity from judicial harassment.",
+      "Separation of revenue administration from British common-law judicial review.",
+      "Statutory entrenchment of personal religious laws in civil litigation."
+    ],
+    "what_we_left": [
+      "Lengthy biographical details of Raja Nand Kumar's forgery trial.",
+      "Procedural writs of habeas corpus served on Cossijurah zamindars."
+    ],
+    "why": "Paralyzing confrontation between the Supreme Court at Calcutta and the Governor-General in Council over overlapping jurisdictions, especially the judicial execution of Raja Nand Kumar and the Cossijurah Case.",
+    "how": "Statute 21 Geo. III, c. 70 decisively curtailed the jurisdiction of the Supreme Court. It exempted the Governor-General and Council for acts done in their public capacity, removed revenue collection from judicial purview, preserved personal customary laws of Hindus and Muslims, and declared that appeals from Provincial Courts lay to the Governor-General in Council, not to the Supreme Court.",
+    "outcome": "Protected colonial revenue machinery from judicial injunctions; created the institutional separation between revenue-executive authorities and common-law courts that characterized colonial rule for two centuries.",
+    "trap": "The 1781 Act did not abolish the Supreme Court; it circumscribed its territorial jurisdiction strictly to the inhabitants of Calcutta and exempted revenue officers acting under Company regulations.",
+    "mp_link": "Set the legal principle that indigenous personal laws and customs in Central India and Malwa would not be arbitrarily overridden by English common law in civil disputes.",
+    "sketch": "Draw split shield: Left: 'Governor-General in Council (Full Immunity in Official Acts & Revenue Collection)'. Right: 'Supreme Court Calcutta (Restricted to Calcutta City & Personal Laws Respected)'.",
+    "models": {
+      "m3": "Statute of 1781 (21 Geo. III, c. 70) enacted to remedy defects of 1773 Act by exempting the Governor-General and revenue administration from Supreme Court jurisdiction.",
+      "m5": "Main provisions of the Act of Settlement 1781: (1) Executive Immunity: Excluded Governor-General and Councillors from Supreme Court jurisdiction for official acts; (2) Revenue Shield: Barred Supreme Court from entertaining disputes arising from revenue collection; (3) Personal Laws: Directed Court to administer personal laws of Hindus and Muslims; (4) Appellate Confirmation: Recognized Governor-General in Council as appellate authority over Provincial Courts.",
+      "m11": "Discuss the causes and consequences of the Act of Settlement (Amending Act of 1781). How did it resolve the jurisdictional conflict between Warren Hastings' Executive Council and Sir Elijah Impey's Supreme Court?"
+    }
+  },
+  "STATION-1.7": {
+    "num": "1.7",
+    "title": "Pitt's India Act of 1784: The Era of Double Government",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01b-company-rule.html",
+    "anchor": "p2-s5",
+    "facts": [
+      "Statute 24 Geo. III, c. 25 (Pitt's India Act, enacted August 1784)",
+      "Creation of 6-member Board of Control representing the British Crown and Cabinet",
+      "Board of Control comprised: Chancellor of the Exchequer, Secretary of State, and 4 Privy Councillors",
+      "Institutional Bifurcation: Court of Directors (Commercial Affairs) vs Board of Control (Political/Military/Revenue)",
+      "First statutory designation of Company territories as 'British possessions in India'",
+      "Reduction of Governor-General's Executive Council members from 4 to 3 (ensuring GG casting vote effective)",
+      "Subordination of Presidencies strengthened: Governors could not declare war without Bengal permission"
+    ],
+    "books_found": "M. Laxmikanth 8e pp. 1.3-1.4, D.D. Basu 26e pp. 6-8, Spectrum Ch 4",
+    "what_we_took": [
+      "Introduction of Double Government (Court of Directors + Board of Control) lasting until 1858.",
+      "Statutory recognition of 'British Possessions in India'.",
+      "Executive Council reduced to 3 members, giving Governor-General casting control with one ally."
+    ],
+    "what_we_left": [
+      "Detailed parliamentary speeches of William Pitt the Younger and Charles James Fox.",
+      "Fall of the Fox-North Coalition government in Britain."
+    ],
+    "why": "The 1773 Act failed to establish effective home government control over Company policies, as evidenced by unauthorized wars waged by Presidencies (First Anglo-Maratha War, First Anglo-Mysore War).",
+    "how": "Enacted by William Pitt the Younger, the Act bifurcated Company governance: Court of Directors retained commercial management, while a 6-member Crown-appointed Board of Control took supreme authority over civil, military, and revenue governance. The Governor-General's Council was reduced to 3 members, and Presidencies were strictly prohibited from declaring war without prior sanction from Bengal.",
+    "outcome": "Established direct British Crown supervision over Indian political administration without abolishing the Company. The system of 'Double Government' governed India for 74 years until the 1858 Act.",
+    "trap": "Dual Government of Clive (1765-1772) in Bengal is fundamentally different from the Double Government of Pitt's India Act (1784-1858) in London: the former divided revenue and police in Bengal; the latter divided commercial and political oversight in London.",
+    "mp_link": "Prohibition on unauthorized wars directly constrained Company aggression against the Maratha confederacy dominating the Malwa-Narmada zone, forcing diplomatic missions to Mahadji Scindia's court.",
+    "sketch": "Draw two executive branches under British Crown: Left: 'Board of Control (Crown: Civil, Military, Revenue)'. Right: 'Court of Directors (Company: Commerce & Patronage)'. Convergence Box: 'Governor-General in Council (3 Members)'.",
+    "models": {
+      "m3": "1784 statute (24 Geo. III, c. 25) that established the Board of Control and introduced the Double Government system separating commercial and political functions.",
+      "m5": "Constitutional significance of Pitt's India Act 1784: (1) System of Double Government: Bifurcated functions between Court of Directors (commercial) and Board of Control (political/revenue); (2) Imperial Sovereignty: First official statutory declaration of 'British possessions in India'; (3) Executive Efficiency: Reduced Governor-General's Council from 4 to 3 members; (4) Centralization: Strict prohibition on Presidencies declaring war without Bengal's approval.",
+      "m11": "Analyze the structural framework established by Pitt's India Act of 1784. How did the creation of the Board of Control institutionalize British Crown supremacy over the East India Company while preserving its commercial apparatus?"
+    }
+  },
+  "STATION-1.8": {
+    "num": "1.8",
+    "title": "The Act of 1786 & Charter Act of 1793: The Overriding Veto",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01b-company-rule.html",
+    "anchor": "p2-s6",
+    "facts": [
+      "Act of 1786 (26 Geo. III, c. 16) granting Lord Cornwallis overriding veto power over his Council",
+      "Combining of offices: Governor-General also appointed Commander-in-Chief of British armed forces",
+      "Statute 33 Geo. III, c. 52 (Charter Act of 1793)",
+      "Extended overriding power to all future Governors-General and Governors of Presidencies",
+      "Extended Company commercial trade monopoly for another 20 years (until 1813)",
+      "Statutory charge: Salaries of Board of Control and staff paid out of Indian revenues ('Home Charges' drain)"
+    ],
+    "books_found": "M. Laxmikanth 8e p. 1.4, D.D. Basu 26e pp. 7-9, Dr. J.N. Pandey p. 8",
+    "what_we_took": [
+      "Cornwallis condition for accepting office: Discretionary veto to override majority of Executive Council.",
+      "Charter Act of 1793 20-year monopoly renewal.",
+      "Inauguration of economic drain by charging London administrative expenses directly onto Indian revenues."
+    ],
+    "what_we_left": [
+      "Cornwallis's personal correspondences with Prime Minister Pitt.",
+      "Administrative minutiae of Bengal Permanent Settlement of 1793 (covered in Land Revenue module)."
+    ],
+    "why": "Lord Cornwallis demanded extraordinary executive powers as a prerequisite for accepting the Governor-Generalship, refusing to be constrained by council majorities as Warren Hastings had been.",
+    "how": "The Act of 1786 granted the Governor-General the power to override his council in extraordinary circumstances affecting safety, peace, or imperial interests, and united the supreme civil and military offices. The Charter Act of 1793 regularized these powers, renewed the Company monopoly for 20 years, and legislated that Board of Control salaries be drawn directly from Indian revenues.",
+    "outcome": "Transformed the Governor-General into a virtual autocrat on Indian soil, while formally inaugurating the structural fiscal drain from Indian revenues to sustain British ministerial offices in London.",
+    "trap": "The veto power was discretionary and extraordinary; it could only be exercised on matters of peace, safety, or good government, and the dissenting councillors retained the legal right to record written dissents.",
+    "mp_link": "Cornwallis's centralized judicial regulations and revenue formulas influenced the administration of border territories along the northern borders of Madhya Pradesh adjacent to Mirzapur and Bundelkhand.",
+    "sketch": "Draw centralized executive emblem: Apex: 'Governor-General (Veto Over Council + Commander-in-Chief)'. Downward arrow to Indian Revenues: 'Salaries of London Board of Control Charged to India'.",
+    "models": {
+      "m3": "1793 statute (33 Geo. III, c. 52) that renewed Company monopoly for 20 years, extended veto power to future Governors-General, and charged Board of Control salaries to Indian revenues.",
+      "m5": "Key provisions of the Charter Act of 1793: (1) Overriding Power: Formally extended Cornwallis's veto power to all future Governors-General and Governors; (2) Commercial Renewal: Extended Company exclusive trade monopoly for 20 years; (3) Economic Drain: Mandated that salaries of Board of Control members be paid out of Indian revenues; (4) Presidency Control: Strengthened Bengal Governor-General's supremacy over Madras and Bombay.",
+      "m11": "Evaluate the constitutional importance of the Act of 1786 and the Charter Act of 1793. How did they reshape the office of the Governor-General into a powerful centralized executive and embed the economic drain into statute?"
+    }
+  },
+  "STATION-1.10": {
+    "num": "1.10",
+    "title": "The Charter Act of 1813: The Commercial Monopoly Broken",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01b-company-rule.html",
+    "anchor": "p2-s8",
+    "facts": [
+      "Statute 53 Geo. III, c. 155 (Charter Act 1813)",
+      "Abolition of Company trade monopoly in India; trade thrown open to all British private merchants",
+      "Two strategic monopoly exceptions retained by EIC: Tea trade and trade with China",
+      "Section 43: Annual allocation of 1,00,000 rupees (1 lakh) for revival of literature and promotion of science",
+      "Section 33: Licenced permission for Christian missionaries to enter India and preach religion",
+      "Asserted unequivocal constitutional sovereignty of the British Crown over Indian territories",
+      "Separation of Company commercial accounts from territorial revenue accounts"
+    ],
+    "books_found": "M. Laxmikanth 8e pp. 1.4-1.5, D.D. Basu 26e pp. 9-11, Spectrum Ch 4, Bipan Chandra Modern India",
+    "what_we_took": [
+      "End of commercial trade monopoly (except Tea and China trade) due to Napoleon's Continental System.",
+      "Statutory birth of state-sponsored education funding (1 lakh rupees under Section 43).",
+      "Entry of Christian missionaries under Section 33 licence system.",
+      "First explicit statutory declaration of Crown sovereignty over Indian possessions."
+    ],
+    "what_we_left": [
+      "Debates in the House of Commons between Evangelicals (Wilberforce) and Orientalists.",
+      "Logistics of tea shipping routes around Cape of Good Hope."
+    ],
+    "why": "Napoleon's Continental System (Berlin Decrees 1806, Milan Decrees 1807) closed European ports to British trade; British industrial capitalists and free traders lobbied Parliament intensely to break the EIC monopoly and open Indian markets to British manufactured goods.",
+    "how": "Statute 53 Geo. III, c. 155 abolished the Company commercial trade monopoly in India, throwing open markets to all British subjects, while retaining the monopoly only for trade in tea and trade with China. It asserted the constitutional sovereignty of the Crown over Company territories, mandated an annual educational grant of 1,00,000 rupees (Section 43), and permitted Christian missionaries to settle under licence (Section 33).",
+    "outcome": "Inundated India with cheap British industrial textiles, precipitating the deindustrialization of Indian handicrafts. Initiated Western ideological and educational penetration leading to the Anglicist-Classicist controversy.",
+    "trap": "The 1813 Act did NOT end all Company trade; it explicitly preserved the lucrative monopolies of TEA and CHINA trade until 1833.",
+    "mp_link": "Opening of trade triggered British commercial penetration into Central India; cotton grown in the black soil of Malwa and Narmada valley was diverted directly to feed Manchester textile mills via Bombay port.",
+    "sketch": "Draw split commercial gate: Main Gateway (Open): 'Trade in India open to all British Merchants'. Side Vault (Locked): 'EIC Monopoly Kept: (1) Tea Trade, (2) China Trade'. Bottom Pillars: '1 Lakh for Education (Sec 43)' and 'Missionaries Entry (Sec 33)'.",
+    "models": {
+      "m3": "1813 statute (53 Geo. III, c. 155) that abolished Company trade monopoly in India (except tea and China trade), asserted Crown sovereignty, allocated 1 lakh for education, and allowed missionaries.",
+      "m5": "Major provisions and economic impact of the Charter Act of 1813: (1) Commercial De-monopolization: Ended EIC trade monopoly in India, opening trade to all British private merchants; (2) Preserved Monopolies: Retained EIC exclusive monopoly over tea trade and trade with China; (3) Crown Sovereignty: Explicitly declared British Crown sovereignty over Indian possessions; (4) Education & Religion: Allocated 1 lakh rupees annually for education (Sec 43) and permitted Christian missionaries under licence (Sec 33).",
+      "m11": "Critically analyze the Charter Act of 1813 as the legal instrument of British industrial capitalism in India. Discuss how Napoleon's Continental System forced the abolition of the Company monopoly and examine the long-term impact of Sections 33 and 43."
+    }
+  },
+  "STATION-1.11": {
+    "num": "1.11",
+    "title": "The Charter Act of 1833: Final Centralization & Legislative Monopoly",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01b-company-rule.html",
+    "anchor": "p2-s9",
+    "facts": [
+      "Statute 3 & 4 Will. IV, c. 85 (Charter Act 1833 / Saint Helena Act 1833)",
+      "Elevation of Governor-General of Bengal to Governor-General of India (Lord William Bentinck, 1833)",
+      "Complete legislative centralization: Bombay and Madras deprived of all law-making powers",
+      "Laws made by GG in Council renamed from 'Regulations' to 'Acts'",
+      "Complete termination of EIC commercial operations: Company became purely an administrative body",
+      "Addition of a Fourth Member to GG Council: Law Member (Lord Macaulay), non-voting in executive matters",
+      "Creation of First Law Commission (1834) under Macaulay leading to Indian Penal Code (IPC 1860)",
+      "Section 87: Non-discrimination clause banning exclusion of Indians from office based on religion, race, or caste",
+      "Attempt to introduce open competition for Civil Services (negatived by Court of Directors)"
+    ],
+    "books_found": "M. Laxmikanth 8e pp. 1.5-1.6, D.D. Basu 26e pp. 11-13, Dr. J.N. Pandey pp. 9-12",
+    "what_we_took": [
+      "Final step towards administrative and legislative centralization in British India.",
+      "Governor-General of India endowed with exclusive legislative powers for the whole of British India.",
+      "EIC commercial activity completely extinguished; became trustee for the Crown.",
+      "Appointment of Macaulay as first Law Member; codification of Indian laws.",
+      "Section 87 equality principle: Precursor to Articles 15 and 16 of the Constitution of India."
+    ],
+    "what_we_left": [
+      "Macaulay's famous literary essays and personal correspondence.",
+      "Minor administrative reorganizations of Saint Helena island."
+    ],
+    "why": "Influence of Whig liberal philosophy (Lord Macaulay, James Mill), triumph of Benthamite utilitarianism, and the need for uniform civil and criminal codification across an expanding subcontinental empire.",
+    "how": "Statute 3 & 4 Will. IV, c. 85 created the Governor-General of India with supreme legislative, civil, and military authority. It stripped Bombay and Madras of legislative powers, ended the Company commercial monopoly entirely (including tea and China), created a Law Member on the Council, established the First Law Commission for codification, and enacted Section 87 prohibiting racial and religious discrimination in public employment.",
+    "outcome": "Achieved total legislative and administrative unification of India. Initiated legal codification resulting in the IPC and CrPC, and planted the statutory seed of non-discrimination in public employment.",
+    "trap": "Section 87 was largely a paper promise in 1833; the Court of Directors vetoed open civil service competitions, ensuring executive positions remained a British monopoly until 1853.",
+    "mp_link": "Directly affected the governance of the Sagar and Narmada Territories (formed in 1818), which were brought under centralized legal administration directed from Fort William, Calcutta.",
+    "sketch": "Draw centralized pyramid: Apex: 'Governor-General of India (Lord William Bentinck)'. Middle tier: 'Unified Legislative Council (+ Law Member Macaulay)'. Bottom box: 'Deprived of Lawmaking: Bombay & Madras'. Base: 'EIC Purely Administrative; Section 87 Equality Clause'.",
+    "models": {
+      "m3": "1833 statute (3 & 4 Will. IV, c. 85) creating Governor-General of India, ending EIC commercial role, centralizing all legislation, and introducing Law Member (Macaulay) and Section 87.",
+      "m5": "Key structural transformations of the Charter Act of 1833: (1) Executive Centralization: Created Governor-General of India (Lord William Bentinck) with unified civil/military authority; (2) Legislative Monopoly: Withdrew law-making powers from Bombay and Madras; laws renamed from Regulations to Acts; (3) Commercial Sunset: Ended tea and China trade, making Company purely administrative; (4) Legal Reform: Added Law Member (Macaulay), created First Law Commission, and enacted Section 87 equality clause.",
+      "m11": "Critically evaluate the Charter Act of 1833 as the watershed moment of legislative and administrative centralization in colonial India. Analyze: (1) Deprivation of provincial legislative autonomy and its consequences; (2) The statutory transition from commercial corporation to sovereign trustee; (3) Macaulay's contribution to codification through the First Law Commission; (4) The constitutional legacy of Section 87 as the precursor to Fundamental Rights under Articles 15 and 16."
+    }
+  },
+  "STATION-1.12": {
+    "num": "1.12",
+    "title": "The Charter Act of 1853: Separation of Legislative and Executive Functions",
+    "chapter_id": "01",
+    "chapter_name": "Chapter 01: Historical Background (1600 to 1947)",
+    "chapter": "01b-company-rule.html",
+    "anchor": "p2-s10",
+    "facts": [
+      "Statute 16 & 17 Vict., c. 95 (Charter Act 1853)",
+      "First statutory separation of legislative and executive functions of the Governor-General's Council",
+      "Creation of 6-member Indian (Central) Legislative Council ('mini-Parliament')",
+      "First introduction of local representation: 4 of 6 members appointed by local governments of Madras, Bombay, Bengal, Agra",
+      "Introduction of an open competitive examination system for recruitment of Civil Servants",
+      "Macaulay Committee on the Indian Civil Service appointed in 1854 (report submitted 1855)",
+      "Indefinite renewal: Company allowed to retain Indian territories in trust for the Crown without specifying a term"
+    ],
+    "books_found": "M. Laxmikanth 8e pp. 1.6-1.7, D.D. Basu 26e pp. 13-14, Dr. J.N. Pandey p. 12",
+    "what_we_took": [
+      "First time legislative machinery was differentiated from executive administration.",
+      "Legislative wing functioned as a mini-Parliament adopting British parliamentary procedure.",
+      "Birth of the modern Indian Civil Service recruitment based on merit via open competition.",
+      "Indefinite tenure signalled that Company rule could be terminated at any moment by Parliament."
+    ],
+    "what_we_left": [
+      "Detailed syllabi of the 1855 civil service entrance examinations in London.",
+      "Debates in the House of Lords regarding Indian religious sensibilities."
+    ],
+    "why": "Growing governance complexity of British India following the annexations of Punjab, Sindh, and Awadh (Dalhousie doctrine of lapse), combined with public agitation in India and Britain for representative governance and merit-based civil service recruitment.",
+    "how": "Statute 16 & 17 Vict., c. 95 enlarged the Governor-General's Council for legislative purposes by adding six new 'Legislative Councillors' (including Chief Justice and judges of Supreme Court, plus representatives from Madras, Bombay, Bengal, and Agra). It threw open the Covenanted Civil Service to open competition via the Macaulay Committee (1854) and refrained from renewing Company tenure for a fixed 20-year term, holding it strictly at the pleasure of the Crown.",
+    "outcome": "Laid the institutional embryo of the Indian Parliament by creating a distinct legislative body that held open debates and questioned the executive. Paved the way for Crown takeover following the 1857 Revolt.",
+    "trap": "The 'local representation' in the 1853 Legislative Council did NOT mean native Indian representation; the 4 local representatives were British civil servants appointed by provincial governors.",
+    "mp_link": "In 1853, following the death of Raghuji Bhonsle III without heir, the Nagpur Province (comprising eastern MP and Vidarbha) was annexed under Dalhousie's Doctrine of Lapse and integrated into Company administration.",
+    "sketch": "Draw bifurcated council: Center: 'Governor-General in Council'. Left arm: 'Executive Council (4 Members)'. Right arm: 'Central Legislative Council (+6 Legislative Councillors: CJ, Judge, 4 Provincial Appointees)'. Sub-banner: 'Open Civil Service Competition (Macaulay Committee 1854)'.",
+    "models": {
+      "m3": "1853 statute (16 & 17 Vict., c. 95) that separated executive and legislative functions, created a 6-member Legislative Council with local representation, and opened civil services to competitive examination.",
+      "m5": "Constitutional significance of the Charter Act of 1853: (1) Separation of Powers: First time legislative functions were separated from executive governance; (2) Mini-Parliament: Created Central Legislative Council that followed British parliamentary procedures; (3) Merit Recruitment: Threw open Indian Civil Service to open competition (Macaulay Committee 1854); (4) Local Representation: Included 4 civil servant members from Bengal, Madras, Bombay, and Agra.",
+      "m11": "Evaluate the Charter Act of 1853 as the constitutional foundation of the modern Indian parliamentary system. How did the creation of the Central Legislative Council and the introduction of open civil service competition transform the colonial state?"
+    }
+  },
+  "STATION-2.1": {
+    "num": "2.1",
+    "title": "The Demand for the Constituent Assembly (1895 to 1946)",
+    "chapter_id": "02",
+    "chapter_name": "Chapter 02: Making of the Constitution (1946 to 1950)",
+    "chapter": "02-making-of-constitution.html",
+    "anchor": "station-1",
+    "facts": [
+      "1895 Constitution of India Bill (Swaraj Bill) initiated under Bal Gangadhar Tilak",
+      "1922 Mahatma Gandhi statement: 'Swaraj will not be a free gift of the British Parliament; it will be a declaration of India's full self-expression'",
+      "1934 M.N. Roy formal proposal: First formal demand for a Constituent Assembly for India",
+      "1935 Indian National Congress officially adopted the demand for a Constituent Assembly",
+      "1938 Jawaharlal Nehru declaration: Constitution must be framed without outside interference by an Assembly elected on adult franchise",
+      "August Offer 1940: British Government first conceded in principle that framing constitution was primarily the responsibility of Indians",
+      "Cripps Mission 1942: Proposed an elected Constituent Assembly after World War II",
+      "Cabinet Mission Plan 1946: Formal scheme under which the Constituent Assembly was constituted"
+    ],
+    "books_found": "M. Laxmikanth 8e pp. 2.1-2.2, Granville Austin pp. 1-8, D.D. Basu 26e pp. 14-17",
+    "what_we_took": [
+      "Chronological chain of demand: 1895 Swaraj Bill -> 1922 Gandhi -> 1934 M.N. Roy -> 1935 INC -> 1938 Nehru.",
+      "Imperial concession milestones: 1940 August Offer -> 1942 Cripps Mission -> 1946 Cabinet Mission Plan.",
+      "Key distinction: M.N. Roy put forward the idea; INC officially demanded it; Cabinet Mission established it."
+    ],
+    "what_we_left": [
+      "Detailed text of individual congress resolutions on wartime recruitment.",
+      "Personal diaries of Sir Stafford Cripps."
+    ],
+    "why": "Nationalist assertion that legitimate political sovereignty must derive from the democratic will of the Indian people rather than parliamentary grants from Westminster.",
+    "how": "Formulated through decades of nationalist struggle, progressing from informal bills (1895) to formal political party resolutions (1935) and wartime bargaining, culminating in British acceptance under the Cabinet Mission Plan (May 1946) due to post-war exhaustion and naval mutinies.",
+    "outcome": "Led to the creation of the Constituent Assembly of India in November 1946, transforming a subject population into a constitution-making sovereign body.",
+    "trap": "The demand for the Assembly was NOT accepted by the Cripps Mission during the war; Cripps proposed an Assembly only AFTER the cessation of hostilities, which the Congress rejected.",
+    "mp_link": "Pandit Ravishankar Shukla and Seth Govind Das vigorously articulated the Central Provinces and Berar demand for a sovereign Hindi-language constitutional assembly during provincial congress sessions in Jabalpur and Raipur.",
+    "sketch": "Draw milestone ruler: '1895 Swaraj Bill' -> '1934 M.N. Roy Idea' -> '1935 INC Official Demand' -> '1940 August Offer (Principle Accepted)' -> '1946 Cabinet Mission (Assembly Formed)'.",
+    "models": {
+      "m3": "Radical democratic thinker who in 1934 first mooted the idea of a Constituent Assembly to frame an independent constitution for India.",
+      "m5": "Evolution of the demand for the Constituent Assembly: (1) 1934: M.N. Roy first put forward the formal concept; (2) 1935: INC made it an official party demand; (3) 1938: Nehru asserted election by adult franchise without outside interference; (4) 1940: August Offer accepted principle of Indian constitution-making; (5) 1946: Cabinet Mission Plan formulated the actual structural mechanism.",
+      "m11": "Trace the historical evolution of the demand for a Constituent Assembly in India from 1895 to 1946. Discuss how British imperial concessions evolved from the August Offer of 1940 to the Cabinet Mission Plan of 1946."
+    }
+  },
+  "STATION-2.2": {
+    "num": "2.2",
+    "title": "Cabinet Mission Scheme & Structural Composition (389 Seats)",
+    "chapter_id": "02",
+    "chapter_name": "Chapter 02: Making of the Constitution (1946 to 1950)",
+    "chapter": "02-making-of-constitution.html",
+    "anchor": "station-2",
+    "facts": [
+      "Cabinet Mission delegation: Lord Pethick-Lawrence, Sir Stafford Cripps, A.V. Alexander (arrived March 1946)",
+      "Cabinet Mission Plan published 16 May 1946 rejecting two separate sovereign Constituent Assemblies",
+      "Total Assembly strength fixed at 389 members: 296 British India + 93 Princely States",
+      "British India seats allocation: 292 from 11 Governors' Provinces + 4 from Chief Commissioners' Provinces",
+      "Chief Commissioners' Provinces (4): Delhi, Ajmer-Merwara, Coorg, British Baluchistan",
+      "Demographic quota: Approximately 1 seat allocated per 1 million (10 lakh) population",
+      "Communal seat distribution in British India: Muslims, Sikhs, and General (proportional to population)",
+      "Election method: Indirect election by members of Provincial Legislative Assemblies via proportional representation by single transferable vote (PR-STV)",
+      "Princely state seats (93): To be filled by nomination by heads of princely states, not election"
+    ],
+    "books_found": "M. Laxmikanth 8e pp. 2.2-2.3, Granville Austin pp. 9-14, D.D. Basu pp. 17-19",
+    "what_we_took": [
+      "Exact seat arithmetic: 389 total = 292 provincial + 4 commissioners + 93 princely states.",
+      "Electoral mechanism: Indirect election via Single Transferable Vote by provincial assemblies elected under 1935 Act.",
+      "Communal quotas: Muslims, Sikhs, and General.",
+      "Dual nature: Partly elected (British India) and partly nominated (Princely States)."
+    ],
+    "what_we_left": [
+      "Internal diplomatic drafts exchanged between Cabinet Mission members and Viceroy Wavell.",
+      "Non-statutory princely court ceremonies."
+    ],
+    "why": "The British Government sought a compromise formula to preserve Indian constitutional unity while placating the Muslim League's demand for Pakistan without conducting direct adult franchise elections during severe communal unrest.",
+    "how": "Cabinet Mission Plan (16 May 1946) established a 389-seat Assembly allocated on a 1:1,000,000 population ratio. British India seats (296) were elected indirectly by provincial legislators divided into General, Muslim, and Sikh electorates; Princely States (93) were nominated by rulers via a Negotiating Committee.",
+    "outcome": "Created an Assembly that was legally semi-representative (indirect franchise based on limited property/tax qualifications under 1935 Act) but functionally representative of virtually every shade of Indian public opinion.",
+    "trap": "The Constituent Assembly was NOT elected on universal adult franchise; provincial legislators who elected it were chosen in 1946 under the 1935 Act, where only ~28.5% of the adult population possessed voting rights.",
+    "mp_link": "Central Provinces and Berar was allocated 17 seats in the Constituent Assembly; princely states in MP region (Gwalior, Indore, Rewa, Bhopal) were allocated separate negotiating quotas.",
+    "sketch": "Draw seat distribution tree: Apex: 'Total Seats: 389'. Left branch: 'British India: 296 (292 Governors Provinces + 4 Chief Commissioners)'. Right branch: 'Princely States: 93 (Nominated)'. Communal Breakdown Box: 'General + Muslim + Sikh (Ratio: 1 seat / 1 Million)'.",
+    "models": {
+      "m3": "Scheme announced on 16 May 1946 by British Cabinet Ministers establishing a 389-member Constituent Assembly through indirect provincial elections and princely nominations.",
+      "m5": "Composition and election mechanism of the Constituent Assembly under Cabinet Mission Plan: (1) Total Strength: 389 seats (296 British India, 93 Princely States); (2) Population Basis: One seat allocated per roughly one million population; (3) Communal Bifurcation: Seats divided between Muslims, Sikhs, and General; (4) Electoral Method: Indirect proportional representation by single transferable vote by provincial assemblies; (5) Princely Nomination: Nominated by state rulers.",
+      "m11": "Critically evaluate the structural composition of the Constituent Assembly established under the Cabinet Mission Plan of 1946. Discuss its demographic formula, electoral limitations, and the rationale behind combining indirect election with princely nomination."
+    }
+  },
+  "STATION-4.1": {
+    "num": "4.1",
+    "title": "The Preamble: Sovereign Text, Enactment & Ingredients",
+    "chapter_id": "04",
+    "chapter_name": "Chapter 04: The Preamble",
+    "chapter": "05-preamble.html",
+    "anchor": "s4-0",
+    "facts": [
+      "Adopted on 22 January 1947 based on Jawaharlal Nehru's Objectives Resolution (moved 13 Dec 1946)",
+      "Enacted by Constituent Assembly on 26 November 1949 after the rest of the Constitution was enacted",
+      "Source of authority: 'WE, THE PEOPLE OF INDIA' - Popular sovereignty doctrine",
+      "Nature of Indian State: 'SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC'",
+      "Objectives of Constitution: JUSTICE (Social, Economic, Political), LIBERTY (Thought, Expression, Belief, Faith, Worship), EQUALITY (Status and Opportunity), FRATERNITY (Dignity of Individual, Unity and Integrity of Nation)",
+      "Date of Adoption: 'TWENTY-SIXTH DAY OF NOVEMBER, 1949' (Margashirsha Shukla Saptami, Samvat 2006)",
+      "42nd Constitutional Amendment Act 1976 added three words: 'SOCIALIST', 'SECULAR', and 'INTEGRITY'"
+    ],
+    "books_found": "M. Laxmikanth 8e pp. 4.1-4.7, D.D. Basu 26e pp. 20-35, Dr. J.N. Pandey pp. 30-45",
+    "what_we_took": [
+      "Exact verbatim text of the Preamble.",
+      "Four core ingredients: Source of authority, Nature of State, Statement of Objectives, Date of Adoption.",
+      "42nd Amendment Act 1976: Added Socialist, Secular, and Integrity.",
+      "Enactment sequence: Preamble was voted on LAST to ensure conformity with the rest of the Constitution."
+    ],
+    "what_we_left": [
+      "Poetic stylistic flourishes without legal import.",
+      "Unverified anecdotes regarding the font choice in the calligraphy."
+    ],
+    "why": "The framers required an authoritative preamble that would declare the philosophical foundations, moral objectives, and political identity of the sovereign democratic republic.",
+    "how": "Adapted from Nehru's Objectives Resolution, the Preamble declares popular sovereignty ('We the People'), defines the constitutional character of India as a Sovereign Socialist Secular Democratic Republic, guarantees Justice, Liberty, Equality, and Fraternity, and specifies 26 November 1949 as the formal date of adoption.",
+    "outcome": "Serves as the key to unlock the minds of the constitutional framers. Recognized in the Kesavananda Bharati case (1973) as an integral part of the Constitution and subject to the Basic Structure doctrine.",
+    "trap": "The Preamble is neither a source of power to legislature nor a prohibition upon the powers of legislature; it is non-justiciable (its provisions are not enforceable in courts of law).",
+    "mp_link": "Preamble calligrapher Prem Behari Narain Raizada executed the original calligraphy, while the artwork on the Preamble page was illuminated by Beohar Rammanohar Sinha of Jabalpur, Madhya Pradesh.",
+    "sketch": "Draw Preamble Temple: Pediment: 'WE, THE PEOPLE (Source of Authority)'. Four Pillars: 'JUSTICE', 'LIBERTY', 'EQUALITY', 'FRATERNITY'. Foundation: 'SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC'. Cornerstone: '26 Nov 1949'.",
+    "models": {
+      "m3": "Calligraphic artist from Jabalpur, Madhya Pradesh who illustrated and illuminated the original Preamble page of the Indian Constitution under Nandalal Bose at Santiniketan.",
+      "m5": "Four core ingredients of the Preamble: (1) Source of Authority: Derives authority directly from 'We, the People of India'; (2) Nature of Indian State: Declares India to be a Sovereign, Socialist, Secular, Democratic, Republic; (3) Statement of Objectives: Mandates Justice, Liberty, Equality, and Fraternity; (4) Date of Adoption: Enacted on 26 November 1949.",
+      "m11": "Analyze the constitutional philosophy embodied in the Preamble to the Constitution of India. Discuss its four primary ingredients, the significance of the 42nd Amendment Act of 1976, and the artistic contribution of Madhya Pradesh's Beohar Rammanohar Sinha."
+    }
+  }
+}
