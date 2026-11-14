@@ -1,0 +1,50 @@
+{
+  "chunk_id": "ECON-D16-01",
+  "display_id": "D16",
+  "display_title": "1991 Economic Reforms and Globalization",
+  "subtopic": "1991 Economic Reforms and Globalization : Conceptual Framework and Definitions",
+  "keywords": [
+    "1991 reforms",
+    "liberalization",
+    "privatization",
+    "globalization",
+    "bop crisis",
+    "imf conditionality",
+    "structural adjustment"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "9. Privatization and Wealth Creation",
+      "page": 723
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Disinvestment and Privatization",
+      "page": 263
+    },
+    {
+      "book": "Mrunal Economy Masterfile PCB5",
+      "author": "Mrunal Patel",
+      "section": "Disinvestment vs privatization",
+      "page": 250
+    }
+  ],
+  "text": "Display D16: 1991 Economic Reforms and Globalization : Conceptual Framework and Definitions. Topics: 1991 reforms, liberalization, privatization, globalization, bop crisis, imf conditionality, structural adjustment. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of 1991 reforms",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', system-ui, sans-serif;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-parchment-50 text-ink-800 font-sans;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-parchment-100;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-parchment-300 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-parchment-400;
+  }
+  
+  /* Focus styles */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent-blue ring-offset-2 ring-offset-parchment-50;
+  }
+  
+  /* Selection */
+  ::selection {
+    @apply bg-accent-blue/20 text-ink-900;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-accent-blue text-white hover:bg-accent-blue/90 focus:ring-accent-blue;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-parchment-200 text-ink-800 hover:bg-parchment-300 focus:ring-parchment-400;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-600 hover:bg-parchment-100 focus:ring-parchment-300;
+  }
+  
+  .btn-danger {
+    @apply btn bg-accent-crimson text-white hover:bg-accent-crimson/90 focus:ring-accent-crimson;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl border border-parchment-200 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .card-hover {
+    @apply card hover:border-accent-blue/50;
+  }
+  
+  .input {
+    @apply w-full px-4 py-2 rounded-lg border border-parchment-300 bg-white text-ink-800 placeholder:text-ink-400 focus:border-accent-blue focus:ring-2 focus:ring-accent-blue/20 transition-all duration-200;
+  }
+  
+  .label {
+    @apply block text-sm font-medium text-ink-700 mb-1;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-success {
+    @apply badge bg-sage/10 text-sage;
+  }
+  
+  .badge-warning {
+    @apply badge bg-gold/10 text-gold;
+  }
+  
+  .badge-error {
+    @apply badge bg-crimson/10 text-crimson;
+  }
+  
+  .badge-info {
+    @apply badge bg-blue/10 text-blue;
+  }
+  
+  .phase-indicator {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium;
+  }
+  
+  .phase-complete {
+    @apply phase-indicator bg-sage/10 text-sage;
+  }
+  
+  .phase-active {
+    @apply phase-indicator bg-blue/10 text-blue animate-pulse;
+  }
+  
+  .phase-pending {
+    @apply phase-indicator bg-parchment-200 text-ink-500;
+  }
+  
+  .copy-btn {
+    @apply btn-ghost p-1.5 rounded text-ink-500 hover:text-blue hover:bg-blue/5 transition-colors;
+  }
+  
+  .copy-btn:hover {
+    @apply bg-blue/10;
+  }
+  
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-ink-600 hover:bg-parchment-100 hover:text-ink-900 transition-colors;
+  }
+  
+  .sidebar-link-active {
+    @apply sidebar-link bg-blue/10 text-blue font-medium;
+  }
+  
+  .table-container {
+    @apply overflow-x-auto rounded-lg border border-parchment-200;
+  }
+  
+  .data-table {
+    @apply w-full text-sm;
+  }
+  
+  .data-table th {
+    @apply px-4 py-3 text-left font-semibold text-ink-700 bg-parchment-50 border-b border-parchment-200;
+  }
+  
+  .data-table td {
+    @apply px-4 py-3 text-ink-800 border-b border-parchment-100;
+  }
+  
+  .data-table tr:hover td {
+    @apply bg-parchment-50;
+  }
+  
+  .progress-bar {
+    @apply h-2 bg-parchment-200 rounded-full overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+  
+  .progress-complete {
+    @apply progress-fill bg-sage;
+  }
+  
+  .progress-active {
+    @apply progress-fill bg-blue;
+  }
+  
+  .progress-pending {
+    @apply progress-fill bg-parchment-300;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+  
+  .animate-pulse-subtle {
+    animation: pulseSubtle 2s ease-in-out infinite;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes pulseSubtle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "chunk_id": "ECON-D15-01",
+  "display_id": "D15",
+  "display_title": "Foreign Trade, Balance of Payments and Exchange Rate",
+  "subtopic": "Foreign Trade, Balance of Payments and Exchange Rate : Conceptual Framework and Definitions",
+  "keywords": [
+    "balance of payments",
+    "current account deficit",
+    "capital account",
+    "trade balance",
+    "forex reserves",
+    "exchange rate",
+    "fdi",
+    "fpi"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "FDI in Upstream, Downstream and Supply Chain Management",
+      "page": 242
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "1.15 Nominal, PPP and Real Exchange Rates",
+      "page": 35
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Foreign Portfolio Investor (FPI)",
+      "page": 167
+    }
+  ],
+  "text": "Display D15: Foreign Trade, Balance of Payments and Exchange Rate : Conceptual Framework and Definitions. Topics: balance of payments, current account deficit, capital account, trade balance, forex reserves, exchange rate, fdi, fpi. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of balance of payments",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

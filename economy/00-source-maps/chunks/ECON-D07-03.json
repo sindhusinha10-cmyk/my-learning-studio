@@ -1,0 +1,53 @@
+{
+  "chunk_id": "ECON-D07-03",
+  "display_id": "D07",
+  "display_title": "Monetary Policy, Money Supply and RBI",
+  "subtopic": "Monetary Policy, Money Supply and RBI : Real-World Crisis Autopsy and Diagnostic Case Study",
+  "keywords": [
+    "rbi",
+    "monetary policy",
+    "repo rate",
+    "reverse repo",
+    "crr",
+    "slr",
+    "open market operations",
+    "money multiplier",
+    "m1",
+    "m3"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Reverse Repo Rate",
+      "page": 356
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "2.13 Monetary Policy",
+      "page": 71
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Monetary Policy: Definitions",
+      "page": 117
+    }
+  ],
+  "text": "Display D07: Monetary Policy, Money Supply and RBI : Real-World Crisis Autopsy and Diagnostic Case Study. Topics: rbi, monetary policy, repo rate, reverse repo, crr, slr, open market operations, money multiplier, m1, m3. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of rbi",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

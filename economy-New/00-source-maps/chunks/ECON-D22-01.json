@@ -1,0 +1,38 @@
+{
+  "chunk_id": "ECON-D22-01",
+  "display_id": "D22",
+  "display_title": "MP Mineral Wealth and Natural Endowments",
+  "subtopic": "MP Mineral Wealth and Natural Endowments : Conceptual Framework and Definitions",
+  "keywords": [
+    "mp minerals",
+    "diamond panna",
+    "copper malanjkhand",
+    "manganese balaghat",
+    "coal singrauli",
+    "limestone",
+    "mineral policy"
+  ],
+  "sources": [
+    {
+      "book": "Ramesh Singh Indian Economy",
+      "author": "Ramesh Singh",
+      "section": "MP Mineral Wealth and Natural Endowments",
+      "page": 650
+    }
+  ],
+  "text": "Display D22: MP Mineral Wealth and Natural Endowments : Conceptual Framework and Definitions. Topics: mp minerals, diamond panna, copper malanjkhand, manganese balaghat, coal singrauli, limestone, mineral policy. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of mp minerals",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

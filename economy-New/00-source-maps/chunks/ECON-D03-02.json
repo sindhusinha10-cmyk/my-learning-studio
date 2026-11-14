@@ -1,0 +1,50 @@
+{
+  "chunk_id": "ECON-D03-02",
+  "display_id": "D03",
+  "display_title": "Economic Growth, Structural Change and Sectors",
+  "subtopic": "Economic Growth, Structural Change and Sectors : Institutional Machinery and Statutory Provisions",
+  "keywords": [
+    "economic growth",
+    "structural transformation",
+    "primary sector",
+    "secondary sector",
+    "tertiary sector",
+    "employment elasticity",
+    "jobless growth"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Economic Growth",
+      "page": 60
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "14.5.1 Engine of future Economic growth",
+      "page": 422
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Chapter 2 Economic Growthand its Measures",
+      "page": 33
+    }
+  ],
+  "text": "Display D03: Economic Growth, Structural Change and Sectors : Institutional Machinery and Statutory Provisions. Topics: economic growth, structural transformation, primary sector, secondary sector, tertiary sector, employment elasticity, jobless growth. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of economic growth",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

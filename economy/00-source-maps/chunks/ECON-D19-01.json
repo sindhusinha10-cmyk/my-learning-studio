@@ -1,0 +1,38 @@
+{
+  "chunk_id": "ECON-D19-01",
+  "display_id": "D19",
+  "display_title": "MP Agriculture: Krishi Karman and Irrigation",
+  "subtopic": "MP Agriculture: Krishi Karman and Irrigation : Conceptual Framework and Definitions",
+  "keywords": [
+    "mp agriculture",
+    "krishi karman award",
+    "narmada valley",
+    "chambal",
+    "irrigation potential",
+    "soybean",
+    "wheat procurement"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Irrigation Potential & Use",
+      "page": 243
+    }
+  ],
+  "text": "Display D19: MP Agriculture: Krishi Karman and Irrigation : Conceptual Framework and Definitions. Topics: mp agriculture, krishi karman award, narmada valley, chambal, irrigation potential, soybean, wheat procurement. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of mp agriculture",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

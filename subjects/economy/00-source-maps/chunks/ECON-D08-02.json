@@ -1,0 +1,51 @@
+{
+  "chunk_id": "ECON-D08-02",
+  "display_id": "D08",
+  "display_title": "Banking Sector, Financial Markets and NPAs",
+  "subtopic": "Banking Sector, Financial Markets and NPAs : Institutional Machinery and Statutory Provisions",
+  "keywords": [
+    "scheduled commercial banks",
+    "non performing assets",
+    "npa",
+    "ibc",
+    "insolvency",
+    "financial inclusion",
+    "priority sector lending",
+    "psl"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Priority Sector Lending",
+      "page": 368
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "2.18 National Strategy for Financial Inclusion (2019-24)",
+      "page": 99
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Insolvency and Bankruptcy Code 2016",
+      "page": 243
+    }
+  ],
+  "text": "Display D08: Banking Sector, Financial Markets and NPAs : Institutional Machinery and Statutory Provisions. Topics: scheduled commercial banks, non performing assets, npa, ibc, insolvency, financial inclusion, priority sector lending, psl. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of scheduled commercial banks",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

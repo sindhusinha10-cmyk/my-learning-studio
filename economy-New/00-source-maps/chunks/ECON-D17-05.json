@@ -1,0 +1,53 @@
+{
+  "chunk_id": "ECON-D17-05",
+  "display_id": "D17",
+  "display_title": "International Institutions: WTO, IMF and World Bank",
+  "subtopic": "International Institutions: WTO, IMF and World Bank : MPPSC Mains Answer Model and State Nuance",
+  "keywords": [
+    "wto",
+    "imf",
+    "world bank",
+    "special drawing rights",
+    "trips",
+    "trims",
+    "amber box",
+    "green box",
+    "blue box",
+    "subsidies"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "WTO and Agricultural Subsidies AMS",
+      "page": 255
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "1.17 World Bank & IMF Classification of Countries",
+      "page": 41
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "World Bank Classification",
+      "page": 60
+    }
+  ],
+  "text": "Display D17: International Institutions: WTO, IMF and World Bank : MPPSC Mains Answer Model and State Nuance. Topics: wto, imf, world bank, special drawing rights, trips, trims, amber box, green box, blue box, subsidies. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of wto",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "chunk_id": "ECON-D18-02",
+  "display_id": "D18",
+  "display_title": "MP Economy: Growth, GSDP and Structural Shifts",
+  "subtopic": "MP Economy: Growth, GSDP and Structural Shifts : Institutional Machinery and Statutory Provisions",
+  "keywords": [
+    "madhya pradesh",
+    "mp gsdp",
+    "mp per capita income",
+    "mp sectoral share",
+    "mp economic survey",
+    "mp planning board"
+  ],
+  "sources": [
+    {
+      "book": "Ramesh Singh Indian Economy",
+      "author": "Ramesh Singh",
+      "section": "MP Economy: Growth, GSDP and Structural Shifts",
+      "page": 550
+    }
+  ],
+  "text": "Display D18: MP Economy: Growth, GSDP and Structural Shifts : Institutional Machinery and Statutory Provisions. Topics: madhya pradesh, mp gsdp, mp per capita income, mp sectoral share, mp economic survey, mp planning board. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of madhya pradesh",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

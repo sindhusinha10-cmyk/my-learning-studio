@@ -1,0 +1,44 @@
+{
+  "chunk_id": "ECON-D06-04",
+  "display_id": "D06",
+  "display_title": "Deficits, Debt Sustainability and Federalism",
+  "subtopic": "Deficits, Debt Sustainability and Federalism : Policy Dilemma and Empirical Economic Tradeoffs",
+  "keywords": [
+    "fiscal deficit",
+    "revenue deficit",
+    "primary deficit",
+    "effective revenue deficit",
+    "debt to gdp",
+    "finance commission",
+    "devolution"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Effective Revenue Deficit",
+      "page": 518
+    },
+    {
+      "book": "Mrunal Economy Masterfile PCB5",
+      "author": "Mrunal Patel",
+      "section": "D02]Fiscal deficit vs Debt to GDP",
+      "page": 252
+    }
+  ],
+  "text": "Display D06: Deficits, Debt Sustainability and Federalism : Policy Dilemma and Empirical Economic Tradeoffs. Topics: fiscal deficit, revenue deficit, primary deficit, effective revenue deficit, debt to gdp, finance commission, devolution. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of fiscal deficit",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

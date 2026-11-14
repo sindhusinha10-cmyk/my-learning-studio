@@ -1,0 +1,51 @@
+{
+  "chunk_id": "ECON-D04-02",
+  "display_id": "D04",
+  "display_title": "Poverty, Inequality and Capability Approach",
+  "subtopic": "Poverty, Inequality and Capability Approach : Institutional Machinery and Statutory Provisions",
+  "keywords": [
+    "poverty",
+    "tendulkar",
+    "rangarajan",
+    "lorenz curve",
+    "gini coefficient",
+    "multidimensional poverty",
+    "mpi",
+    "headcount ratio"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Poverty Estimates",
+      "page": 576
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "8.2 Poverty Estimation in India",
+      "page": 267
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Multidimensional Poverty Index (MPI)",
+      "page": 409
+    }
+  ],
+  "text": "Display D04: Poverty, Inequality and Capability Approach : Institutional Machinery and Statutory Provisions. Topics: poverty, tendulkar, rangarajan, lorenz curve, gini coefficient, multidimensional poverty, mpi, headcount ratio. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of poverty",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}

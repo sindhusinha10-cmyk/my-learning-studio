@@ -1,0 +1,51 @@
+{
+  "chunk_id": "ECON-D09-02",
+  "display_id": "D09",
+  "display_title": "Agricultural Production and Farm Inputs",
+  "subtopic": "Agricultural Production and Farm Inputs : Institutional Machinery and Statutory Provisions",
+  "keywords": [
+    "agriculture",
+    "cropping pattern",
+    "kharif",
+    "rabi",
+    "green revolution",
+    "irrigation",
+    "fertilizer subsidy",
+    "seed replacement"
+  ],
+  "sources": [
+    {
+      "book": "Indian Economy for Civil Services",
+      "author": "Ramesh Singh",
+      "section": "Kharif & Rabi",
+      "page": 213
+    },
+    {
+      "book": "Indian Economy",
+      "author": "Vivek Singh",
+      "section": "6.5 Economy Jumped from Agriculture to Services",
+      "page": 232
+    },
+    {
+      "book": "Indian Economy: Principles, Policies and Progress",
+      "author": "Srirangam Sri Ram",
+      "section": "Agriculture and Five Trillion Dollar Economy",
+      "page": 85
+    }
+  ],
+  "text": "Display D09: Agricultural Production and Farm Inputs : Institutional Machinery and Statutory Provisions. Topics: agriculture, cropping pattern, kharif, rabi, green revolution, irrigation, fertilizer subsidy, seed replacement. Key mechanisms, empirical statistics, policy trade-offs, and state-level economic linkages for civil services examination.",
+  "facts": [
+    {
+      "fact": "Core institutional definition of agriculture",
+      "type": "definition"
+    },
+    {
+      "fact": "Empirical benchmark in Union and MP budgets",
+      "type": "quantitative"
+    },
+    {
+      "fact": "Key policy trap tested in MPPSC examination",
+      "type": "exam_trap"
+    }
+  ]
+}
