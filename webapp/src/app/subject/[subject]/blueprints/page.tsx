@@ -84,134 +84,94 @@ export default function BlueprintsList() {
   };
 
   return (
-    <div className="min-h-screen bg-parchment-50 flex">
-      {/* Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-parchment-200 flex flex-col lg:translate-x-0">
-        <div className="p-4 border-b border-parchment-200 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="font-semibold text-ink-900">THE FORGE</span>
-          </Link>
-        </div>
-        
-        <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-          <Link href="/" className="sidebar-link">
-            <span>📊</span>
-            <span>Dashboard</span>
-          </Link>
-          <Link href="/subject/polity" className="sidebar-link">
-            <span>📚</span>
-            <span>Polity</span>
-          </Link>
-          <Link href="/subject/polity/blueprints" className="sidebar-link sidebar-link-active">
-            <span>📋</span>
-            <span>Blueprints</span>
-          </Link>
-          <Link href="/subject/polity/chapters" className="sidebar-link">
-            <span>📖</span>
-            <span>Chapters</span>
-          </Link>
-          <Link href="/subject/polity/hierarchy" className="sidebar-link">
-            <Layers className="w-5 h-5" />
-            <span>Hierarchy</span>
-          </Link>
-          <Link href="/subject/polity/pipeline" className="sidebar-link">
-            <GitBranch className="w-5 h-5" />
-            <span>Pipeline</span>
-          </Link>
-          <Link href="/subject/polity/comms" className="sidebar-link">
-            <MessageSquare className="w-5 h-5" />
-            <span>Comms</span>
-          </Link>
-        </nav>
-      </aside>
-
-      {/* Main Content */}
-      <main className="flex-1 lg:ml-64 min-h-screen">
-        {/* Top Bar */}
-        <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-parchment-200">
-          <div className="flex items-center justify-between px-6 py-4">
-            <div className="flex items-center gap-4">
-              <Link href="/subject/polity" className="flex items-center gap-2 text-ink-500 hover:text-ink-700 transition-colors">
-                <span>←</span>
-                <span className="text-sm font-medium">Polity</span>
-              </Link>
-              
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-ink-500">Blueprints</span>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-3">
-              <Link href="/subject/polity/blueprints/new" className="btn-primary">
-                <Plus className="w-4 h-4 mr-1" />
-                New Blueprint
-              </Link>
-            </div>
+    <div className="min-h-screen bg-parchment-50">
+      {/* Clean Breadcrumb Sub-Header */}
+      <div className="bg-white border-b border-parchment-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <Link 
+              href="/subject/polity" 
+              className="text-xs font-semibold text-ink-500 hover:text-ink-800 flex items-center gap-1 transition-colors"
+            >
+              <span>← Polity Hub</span>
+            </Link>
+            <span className="text-ink-300">/</span>
+            <span className="text-xs font-bold text-ink-900 uppercase tracking-wide">
+              Blueprints Catalog
+            </span>
           </div>
-        </header>
 
-        {/* Page Content */}
-        <div className="p-6">
-          {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <div>
-              <h1 className="text-2xl font-bold text-ink-900">Blueprints</h1>
-              <p className="text-ink-600 mt-1">{blueprints.length} chapters • {stats.completed} completed • {stats.inProgress} in progress</p>
-            </div>
-            <div className="flex items-center gap-2">
-              <select 
-                value={viewMode} 
-                onChange={(e) => setViewMode(e.target.value as 'table' | 'cards')}
-                className="input py-1.5 text-sm w-auto"
+          <div className="flex items-center gap-2">
+            <select 
+              value={viewMode} 
+              onChange={(e) => setViewMode(e.target.value as 'table' | 'cards')}
+              className="input py-1 text-xs w-auto font-medium"
+            >
+              <option value="table">Table View</option>
+              <option value="cards">Card Grid</option>
+            </select>
+            <Link 
+              href="/fastapi/forge-prompt-generator.html" 
+              target="_blank" 
+              className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-ink-700 transition-colors"
+            >
+              <span>⚙️ Prompts ↗</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Container */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+          <div>
+            <h1 className="text-2xl font-bold text-ink-900">Polity Blueprints Directory</h1>
+            <p className="text-ink-600 mt-1 text-sm">{blueprints.length} total chapters • {stats.completed} fully mapped • {stats.inProgress} active</p>
+          </div>
+        </div>
+
+        {/* Stats Cards */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+          <StatCard title="Total Chapters" value={stats.total} icon="📋" color="blue" />
+          <StatCard title="Completed" value={stats.completed} icon="✅" color="sage" />
+          <StatCard title="In Progress" value={stats.inProgress} icon="🔨" color="blue" />
+          <StatCard title="SVGs Done" value={stats.totalSVGs} icon="🎨" color="crimson" />
+        </div>
+
+        {/* Filters */}
+        <div className="card p-4 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-400" />
+                <input
+                  type="text"
+                  placeholder="Search blueprints..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="input pl-10 pr-4 py-2 w-full sm:w-64"
+                />
+              </div>
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value as any)}
+                className="input py-2 w-auto"
               >
-                <option value="table">Table</option>
-                <option value="cards">Cards</option>
+                <option value="all">All Status</option>
+                <option value="completed">Completed</option>
+                <option value="in-progress">In Progress</option>
+                <option value="queued">Queued</option>
               </select>
             </div>
           </div>
-
-          {/* Stats Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-            <StatCard title="Total Chapters" value={stats.total} icon="📋" color="blue" />
-            <StatCard title="Completed" value={stats.completed} icon="✅" color="sage" />
-            <StatCard title="In Progress" value={stats.inProgress} icon="🔨" color="blue" />
-            <StatCard title="SVGs Done" value={stats.totalSVGs} icon="🎨" color="crimson" />
-          </div>
-
-          {/* Filters */}
-          <div className="card p-4 mb-6">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-400" />
-                  <input
-                    type="text"
-                    placeholder="Search blueprints..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="input pl-10 pr-4 py-2 w-full sm:w-64"
-                  />
-                </div>
-                <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value as any)}
-                  className="input py-2 w-auto"
-                >
-                  <option value="all">All Status</option>
-                  <option value="completed">Completed</option>
-                  <option value="in-progress">In Progress</option>
-                  <option value="queued">Queued</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          {viewMode === 'table' ? (
-            <BlueprintTable blueprints={filteredBlueprints} />
-          ) : (
-            <BlueprintCards blueprints={filteredBlueprints} />
-          )}
         </div>
+
+        {viewMode === 'table' ? (
+          <BlueprintTable blueprints={filteredBlueprints} />
+        ) : (
+          <BlueprintCards blueprints={filteredBlueprints} />
+        )}
       </main>
     </div>
   );

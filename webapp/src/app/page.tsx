@@ -243,49 +243,39 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-parchment-50 flex flex-col font-sans">
-      {/* TOP NAVIGATION BAR */}
-      <header className="bg-white border-b border-parchment-200 sticky top-0 z-50 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-navy text-white flex items-center justify-center font-bold text-sm tracking-wide">
-              FG
-            </div>
-            <div>
-              <span className="font-bold text-ink-900 text-lg tracking-tight">THE FORGE v4.0</span>
-              <span className="text-xs text-ink-500 block">Sovereign Multi-Tier Curriculum Engine</span>
-            </div>
-          </div>
-
+      {/* SECONDARY VIEW CONTROL STRIP */}
+      <div className="bg-white border-b border-parchment-200 shadow-sm">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
           {/* VIEW SELECTOR */}
-          <nav className="flex items-center gap-1 bg-parchment-100 p-1 rounded-lg border border-parchment-200 text-sm">
+          <nav className="flex items-center gap-1 bg-parchment-100 p-1 rounded-lg border border-parchment-200 text-xs">
             <button
               onClick={() => setViewMode('dashboard')}
-              className={cn('px-3 py-1.5 rounded-md font-medium transition-colors', viewMode === 'dashboard' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
+              className={cn('px-3 py-1.5 rounded-md font-semibold transition-colors', viewMode === 'dashboard' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
             >
               Dashboard
             </button>
             <button
               onClick={() => setViewMode('pipeline')}
-              className={cn('px-3 py-1.5 rounded-md font-medium transition-colors', viewMode === 'pipeline' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
+              className={cn('px-3 py-1.5 rounded-md font-semibold transition-colors', viewMode === 'pipeline' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
             >
               16-Phase Pipeline
             </button>
             <button
               onClick={() => setViewMode('search')}
-              className={cn('px-3 py-1.5 rounded-md font-medium transition-colors flex items-center gap-1.5', viewMode === 'search' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
+              className={cn('px-3 py-1.5 rounded-md font-semibold transition-colors flex items-center gap-1.5', viewMode === 'search' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
             >
               <Search className="w-3.5 h-3.5" />
               <span>RAG Search</span>
             </button>
             <button
               onClick={() => setViewMode('hierarchy')}
-              className={cn('px-3 py-1.5 rounded-md font-medium transition-colors', viewMode === 'hierarchy' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
+              className={cn('px-3 py-1.5 rounded-md font-semibold transition-colors', viewMode === 'hierarchy' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
             >
               Hierarchical Blueprint
             </button>
             <button
               onClick={() => setViewMode('agents')}
-              className={cn('px-3 py-1.5 rounded-md font-medium transition-colors', viewMode === 'agents' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
+              className={cn('px-3 py-1.5 rounded-md font-semibold transition-colors', viewMode === 'agents' ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-600 hover:text-ink-900')}
             >
               Multi-AI Teams
             </button>
@@ -305,18 +295,9 @@ export default function Home() {
               <RefreshCw className={cn("w-3 h-3 text-ink-500", isRefreshing && "animate-spin")} />
             </button>
             <span className="badge badge-success text-xs font-mono">{freeModelsCount} Free Models</span>
-            <a 
-              href="http://127.0.0.1:8095/blueprint" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="btn-primary text-xs px-3 py-1.5 flex items-center gap-1.5"
-            >
-              <span>Live Subject Studio</span>
-              <span>&rarr;</span>
-            </a>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* MAIN WORKSPACE CONTENT */}
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
