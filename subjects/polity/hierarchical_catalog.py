@@ -22,12 +22,12 @@ CHAPTERS_CATALOG = {
                 "svg_mindmap": {
     "01": {
         "id": "01",
-        "title": "Historical Background (1600 to 1947)",
+        "Trading Company Rule (1600-1765)",
         "part_id": "PART-01",
         "part_name": "Part I: Constitutional Foundations",
-        "thesis": "The Constitution of India is an act of deliberate constitutional grafting where the administrative, federal, and regulatory architecture of the Government of India Act 1935 was retained under Article 372(1) to prevent post-colonial state collapse, while its colonial soul (executive autocracy, communal electorates, and irresponsible government) was cleanly severed under Article 395 and replaced by popular sovereignty, fundamental rights, and judicial review.",
-        "exam_scope": "MPPSC General Studies Paper 2, Part A (Unit 1). Weightage: ~30 marks across 3-marker, 5-marker, and 11-marker questions.",
-        "primary_authorities": "Constitution of India, CAD Debates (Vol. VII), M. Laxmikanth (8th Ed), Dr. D.D. Basu (26th Ed), Granville Austin, Dr. J.N. Pandey",
+        "From Queen Elizabeth Charter 1600 to Treaty of Allahabad 1765",
+        "MPPSC General Studies Paper 2, Part A (Unit 1). Weightage: ~25 marks.",
+        "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
         "visual_planning": {
                 "svg_mindmap": {
                         "title": "Master Historical & Constitutional Evolution Mindmap (1600-1947)",

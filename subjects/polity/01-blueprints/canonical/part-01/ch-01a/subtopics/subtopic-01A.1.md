@@ -11,65 +11,75 @@
 ---
 
 ## 2. Pedagogical Cognitive Flow (4-Pillar Scaffolding)
-1. Dutch pepper price hike (3s to 8s per lb) forcing London merchants to organize direct Asian trade -> 2. Elizabeth I Charter (31 Dec 1600: 15-year monopoly, 218 merchants, 68,373 pounds capital) -> 3. Battle of Swally (1612: Thomas Best shatters Portuguese naval myth) -> 4. Jahangir 1613 Imperial Farman establishing Surat permanent factory -> 5. Sir Thomas Roe embassy (1615-1619) securing empire-wide commercial access.
+1. Dutch pepper cartel price hike (3s to 8s per lb) forcing London merchants to organize direct Asian trade -> 2. Elizabeth I Charter (31 Dec 1600: 15-year monopoly, 218 merchants, 68,373 pounds capital) -> 3. Battle of Swally (1612: Thomas Best shatters Portuguese naval myth) -> 4. Jahangir 1613 Imperial Farman establishing Surat permanent factory -> 5. Sir Thomas Roe embassy (1615-1619) securing empire-wide commercial access.
 
 ### Detailed Pedagogical Breakdown:
-- **1. Trigger (Historical / Institutional Catalyst):** The structural crisis, societal friction, or constitutional imperative that necessitated the emergence of this mechanism.
-- **2. Mechanism (Codified Statutory & Constitutional Machinery):** The exact articles, clauses, voting majorities, institutional formulas, and procedural rules.
-- **3. Outcome (Constitutional Resolution & Institutional Reality):** The resultant legal doctrine, distribution of powers, and administrative consequences.
-- **4. Exam Trap (High-Frequency Pitfall):** Subtle statutory traps, exceptions to general rules, and common errors made in competitive examinations.
+- **1. Trigger (Historical / Institutional Catalyst):** Dutch commercial monopoly and pepper price gouging forced London merchants to petition Queen Elizabeth I for an independent royal trade charter.
+- **2. Mechanism (Codified Statutory & Constitutional Machinery):** Royal Charter granted on 31 December 1600 to the "Governor and Company of Merchants of London trading into the East Indies". Vested with 15-year exclusive trade monopoly east of Cape of Good Hope, managed by 1 Governor and 24 Court of Committees directors.
+- **3. Outcome (Constitutional Resolution & Institutional Reality):** Inception of British joint-stock corporate machinery in Asia. Shift from individual merchant voyages to a permanent institutional company.
+- **4. Exam Trap (High-Frequency Pitfall):** The 1600 charter was granted to private merchants, not the British Crown or Parliament; the Crown held zero equity, and initial voyages operated as separate terminable voyages until permanent joint stock in 1657.
 
 ---
 
 ## 3. Data Implementation & Primary Source Citations
 - **Primary Statutory & Academic Evidence:**
-Primary sources: Royal Charter 1600; Mughal Imperial Farman 1613; Roe's Journal (1615-1619). Key statutory facts: 24 Court of Committees directors, 68,373 pounds initial capital, Masulipatnam 1611, Surat 1612, Burhanpur subah transit trade. Target location: polity-New/01a-trading-company.html Section 1.1.
-- **Constitutional Articles & Precedents:** Canonical references from the Constitution of India, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, and Dr. B.R. Ambedkar.
-- **Madhya Pradesh Constitutional Footprint:** Specific state administrative, legislative, or judicial connections relevant to this atom.
+Primary sources: Royal Charter of 1600 (24 Geo. III recitals); Sir Thomas Roe Journal (1615-1619); Foster's *Embassy of Sir Thomas Roe*. Canonical figures: 218 subscribers, 68,373 pounds sterling capital, 1 Governor, 24 Court of Committees members. Laxmikanth 8e (Chapter 1, p. 25); D.D. Basu (26e, p. 20).
+- **Constitutional Articles & Precedents:** Corporate extraterritoriality principles later mirrored in modern corporate charters and foreign investment protection under Article 300A.
+- **Madhya Pradesh Constitutional Footprint:** Burhanpur transit route: Sir Thomas Roe travelled through Burhanpur (Mughal Deccan headquarters in MP) in 1615 to present credentials to Prince Parvez before reaching Jahangir at Ajmer.
 
 ---
 
 ## 4. Visual & SVG Design Architecture
 - **SVG Specification:**
-SVG Title: 1600 Charter Authority Split and Factory Network Map. Structure: Dual swimlane diagram (London Court of Directors to 6-month oceanic transit to Surat, Madras, Bombay independent presidencies). Coordinates: viewBox='0 0 800 450'. Includes full text description in sr-only visual-twin div.
+SVG Title: 1600 Charter Authority Split and Factory Network Map. Structure: Dual swimlane diagram mapping London Court of Directors to ocean transit to Surat, Madras, and Bombay factory enclaves. Coordinates: viewBox='0 0 1000 563' (16:9 aspect ratio). Includes accessible semantic twin div.
 
 ### Triple Representation Options:
-- **Option A (Sequential Process Stepper):** Linear step-by-step horizontal cards mapping the procedural progression.
-- **Option B (Radial / Hierarchy Tree Architecture):** Central core node radiating outward into institutional branches.
-- **Option C (Comparative Dual-Track Matrix):** Side-by-side comparative column architecture with clear contrast indicators.
-- **Designated Recommendation:** Option A / Option B based on structural complexity with calm matte styling (#f8fafc, #f1f5f9, #eff6ff, #f0fdf4, #fffbeb, #fff1f2).
-- **Accessible Semantic Text Twin:** Full screen-reader text representation providing complete factual parity with the graphic visual.
+- **Option A (Sequential Process Stepper):** Linear step-by-step horizontal cards mapping the procedural progression from London petition to Surat establishment.
+- **Option B (Radial / Hierarchy Tree Architecture):** Central corporate node radiating outward into overseas factory commands.
+- **Option C (Comparative Dual-Track Matrix):** Side-by-side comparative column contrasting Portuguese crown-patronage trade vs English private joint-stock capitalism.
+- **Designated Recommendation:** Option A (Process Stepper) with calm matte styling (#f8fafc, #f1f5f9, #eff6ff).
+- **Accessible Semantic Text Twin:** Complete screen-reader text twin rendering identical factual nodes.
 
 ---
 
 ## 5. Omni Flow 16:9 Historical Scene Plate Specification
 - **Visual Prompt Formulation:**
-Omni Flow 16:9 Plate: Sir Thomas Roe presenting credentials to Emperor Jahangir at Ajmer court (1616). Prompt: Historical steel engraving of Sir Thomas Roe presenting credentials to Jahangir on elevated marble jharokha, Jacobean velvet ruff attire, Mughal courtiers in embroidered jamas, zero text, vintage fine art engraving style. Includes 4-point student observation guide.
+Omni Flow 16:9 Plate: Queen Elizabeth I signing the Royal Charter of 1600 at Whitehall Palace. Historical steel engraving style of Queen Elizabeth I seated at an oak council table signing the parchment charter for the Merchant Adventurers, Jacobean ruff collars, wax royal seal, candle-lit chamber, zero words, zero typography, vintage fine art engraving aesthetic.
 - **Mandatory Invariants:**
   - STRICT ZERO TYPOGRAPHY: Exactly zero words, numbers, or letters rendered inside the illustration.
-  - Period-Accurate Attire & Artifacts: Historical garments, architectural accuracy, and vintage engraving aesthetic.
+  - Period-Accurate Attire: Jacobean doublets, lace ruffs, Tudor roses, accurate wax seals.
 - **4-Point Student Observation Guide:**
-  1. Primary institutional setting and structural context.
-  2. Spatial arrangement and power dynamics between key historical or institutional figures.
-  3. Period-specific legal instruments, regalia, or documents depicted.
-  4. Symbolic visual metaphors representing the constitutional transition.
+  1. The royal signing scene represents royal monopoly privilege without Crown liability.
+  2. The 24 merchant delegates stand as the commercial precursors to imperial administration.
+  3. Parchment charter document with wax seal signifies private law creating extraterritorial reach.
+  4. Transition from domestic guild to oceanic sovereign venture.
 
 ---
 
 ## 6. Rapid 45-Second Mains Ballpoint Sketch
-- **Layout Architecture:** Rectangular bounding box with 3 internal tiered blocks.
+- **Layout Architecture:** 3 tiered rectangular boxes connected by vertical double arrows.
 - **Diagram Components:**
-  - Box 1 (Left/Top): Catalyst / Constitutional Source.
-  - Vector Arrow (Middle): Procedural Transformation / Legal Machinery.
-  - Box 2 (Right/Bottom): Institutional Resolution / Constitutional Output.
-- **Time-to-Execute:** 45 seconds using standard blue/black ballpoint pen under examination constraints.
+  - Box 1 (Top): Dutch Spice Monopoly Crisis (1599).
+  - Arrow 1: Royal Charter 31 Dec 1600 (15-Year Monopoly).
+  - Box 2 (Middle): London Court of Committees (24 Directors + 1 Governor).
+  - Arrow 2: Masulipatnam (1611) & Surat (1612).
+  - Box 3 (Bottom): Extraterritorial Commercial Factories in Mughal Subahs.
+- **Time-to-Execute:** 45 seconds using standard ballpoint pen under examination constraints.
 
 ---
 
 ## 7. Complete Examination Model Answers
-3-Marker: Battle of Swally 1612 (Date, Captain Thomas Best, broke Portuguese naval monopoly). 5-Marker: Significance of Sir Thomas Roe embassy in establishing EIC commercial foothold. 11-Marker: Trace the evolution of the East India Company from a chartered merchant voyage into a territorial corporation with 45-second chronological diagram sketch.
+- **3-Marker (15-20 words):**  
+  *Q: Royal Charter of 1600.*  
+  *A:* Granted by Queen Elizabeth I on 31 December 1600, giving the London East India Company an exclusive 15-year trade monopoly east of the Cape of Good Hope.
+- **5-Marker (45-55 words):**  
+  *Q: Explain the corporate structure established by the Royal Charter of 1600.*  
+  *A:* The 1600 Charter incorporated 218 London merchants under a joint-stock system with 68,373 pounds initial capital. Governance was vested in a Governor and 24 Court of Committees directors elected annually by the Court of Proprietors, creating a centralized corporate machinery capable of overseas trade delegation.
+- **11-Marker (200 words):**  
+  *Q: Analyze how a private commercial monopoly granted by Queen Elizabeth I laid the institutional foundation for the British territorial empire in India.*  
+  *A:* The Royal Charter of 31 December 1600 was ostensibly a private commercial instrument designed to break the Dutch spice monopoly. However, its institutional design contained the seeds of extraterritorial sovereign power. First, the charter granted the company legislative power to make reasonable laws, constitutions, and ordinances for the good government of its servants, provided they were not contrary to English law. This gave commercial factories legal autonomy within Indian soil. Second, the corporate governance structure (Court of Proprietors and Court of Directors) created an executive hierarchy that managed overseas factories across Madras, Bombay, and Calcutta as independent administrative Presidencies. Third, the military victory at Swally (1612) and Sir Thomas Roe's embassy (1615-1619) secured Imperial Farmans from Mughal Emperor Jahangir, granting permanent factory status and judicial protection for English trade. This commercial enclave status evolved over the next century: armed factory garrisons became standing armies, commercial agents became tax collectors, and corporate factory councils became provincial governments. Thus, an English commercial monopoly transformed into an imperial administrative state.
 
 ---
 
 ## 8. Contemporary Legal Developments & Current Affairs
-Deep standalone topic: Corporate Extraterritorial Sovereignty vs Modern Competition Act 2023 and DPDP Act 2023. Banning private currencies (1717 Farman vs RBI Central Bank Digital Currency e-Rupee 2022-2024).
+- **Corporate Extraterritorial Sovereignty vs Modern Regulatory Law:** Comparison between 17th-century corporate charters and the contemporary legal regulation of multinational technology corporations under the Competition Act 2023 and the Digital Personal Data Protection (DPDP) Act 2023.
