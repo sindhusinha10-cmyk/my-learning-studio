@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE FORGE v4.0 - Agent Prompt Generator</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --orange: #d29922;
+    --red: #f85149;
+    --purple: #bc8cff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 28px;
+    margin-bottom: 4px;
+    color: var(--accent);
+  }
+  h1 span { color: var(--orange); }
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+  }
+  h2 {
+    font-size: 20px;
+    margin: 30px 0 16px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+  h3 {
+    font-size: 16px;
+    margin: 16px 0 8px;
+    color: var(--accent);
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge-blue { background: #1f3a5f; color: var(--accent); }
+  .badge-green { background: #1a3a2a; color: var(--green); }
+  .badge-orange { background: #3d2e00; color: var(--orange); }
+  .badge-purple { background: #2d1f4e; color: var(--purple); }
+  .badge-red { background: #3d1418; color: var(--red); }
+  .copy-btn {
+    background: var(--green);
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { opacity: 0.85; }
+  .copy-btn.copied {
+    background: var(--accent);
+  }
+  .prompt-box {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 400px;
+    overflow-y: auto;
+    color: var(--muted);
+  }
+  .prompt-box::-webkit-scrollbar { width: 8px; }
+  .prompt-box::-webkit-scrollbar-track { background: var(--bg); }
+  .prompt-box::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .builder-section {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 24px 0;
+  }
+  .builder-row {
+    display: flex;
+    gap: 16px;
+    align-items: end;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .builder-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .builder-field label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .builder-field select, .builder-field input {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    min-width: 200px;
+  }
+  .generate-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .generate-btn:hover { opacity: 0.85; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 768px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .builder-row { flex-direction: column; }
+  }
+  .note {
+    background: #1a2332;
+    border-left: 3px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .warn {
+    border-left-color: var(--orange);
+    background: #2a2210;
+  }
+  .tag { color: var(--orange); font-weight: 600; }
+  .section-intro { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+  .expand-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .expand-btn:hover { background: var(--border); }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>THE FORGE <span>v4.0</span></h1>
+<p class="subtitle">Agent Prompt Generator - Copy any prompt and paste into your AI agent (Kilo, Cline, iCline, KiloCode, etc.)</p>
+
+<div class="note">
+  <strong>How to use:</strong> Each prompt below is self-contained. Copy it, paste into your agent's chat, and the agent will orient itself from the repo. Replace <span class="tag">[BRANCH_NAME]</span> and <span class="tag">[SUBJECT]</span> if using the generic versions. The Custom Builder at the bottom auto-fills these for you.
+</div>
+
+<!-- ==================== SECTION 1: QUICK COPY ==================== -->
+
+<h2>1. Quick Copy: Pre-built Prompts</h2>
+<p class="section-intro">Most common agent + subject combinations, ready to copy.</p>
+
+<!-- IMPLEMENTOR 1 - POLITY -->
+<div class="card" id="card-impl-polity">
+  <div class="card-header">
+    <div>
+      <span class="card-title">Implementor 1 - Polity (Blueprint Creation)</span>
+      <span class="badge badge-green">arena/fee670f7-mp</span>
+    </div>
+    <button class="copy-btn" onclick="copyPrompt('impl-polity')">Copy Prompt</button>
+  </div>
+  <div class="prompt-box" id="prompt-impl-polity"></div>
+</div>
+
+<!-- IMPLEMENTOR 1 - ECONOMICS -->
+<div class="card" id="card-impl-econ">
+  <div class="card-header">
+    <div>
+      <span class="card-title">Implementor 1 - Economics (Blueprint Creation)</span>
+      <span class="badge badge-green">arena/fee670f7-mp</span>
+    </div>
+    <button class="copy-btn" onclick="copyPrompt('impl-econ')">Copy Prompt</button>
+  </div>
+  <div class="prompt-box" id="prompt-impl-econ"></div>
+</div>
+
+<!-- IMPLEMENTOR 1 - MODERN HISTORY -->
+<div class="card" id="card-impl-modhist">
+  <div class="card-header">
+    <div>
+      <span class="card-title">Implementor 1 - Modern History (Blueprint Creation)</span>
+      <span class="badge badge-green">arena/fee670f7-mp</span>
+    </div>
+    <button class="copy-btn" onclick="copyPrompt('impl-modhist')">Copy Prompt</button>
+  </div>
+  <div class="prompt-box" id="prompt-impl-modhist"></div>
+</div>
+
+<!-- AUDITOR 1 - GENERIC -->
+<div class="card" id="card-aud1">
+  <div class="card-header">
+    <div>
+      <span class="card-title">Auditor 1 - Structural Audit (Any Subject)</span>
+      <span class="badge badge-blue">arena/edcf8c4f-mp</span>
+    </div>
+    <button class="copy-btn" onclick="copyPrompt('aud1')">Copy Prompt</button>
+  </div>
+  <div class="prompt-box" id="prompt-aud1"></div>
+</div>
+
+<!-- AUDITOR 2 - GENERIC -->
+<div class="card" id="card-aud2">
+  <div class="card-header">
+    <div>
+      <span class="card-title">Auditor 2 - Independent Fact Checker (Any Subject)</span>
+      <span class="badge badge-orange">arena/861081c9-mp</span>
+    </div>
+    <button class="copy-btn" onclick="copyPrompt('aud2')">Copy Prompt</button>
+  </div>
+  <div class="prompt-box" id="prompt-aud2"></div>
+</div>
+
+<!-- AUDITOR 3 - GENERIC -->
+<div class="card" id="card-aud3">
+  <div class="card-header">
+    <div>
+      <span class="card-title">Auditor 3 - Pedagogy and Exam Alignment (Any Subject)</span>
+      <span class="badge badge-purple">arena/74dbb66f-mp</span>
+    </div>
+    <button class="copy-btn" onclick="copyPrompt('aud3')">Copy Prompt</button>
+  </div>
+  <div class="prompt-box" id="prompt-aud3"></div>
+</div>
+
+<!-- KILO / CLINE - GENERIC -->
+<div class="card" id="card-kilo">
+  <div class="card-header">
+    <div>
+      <span class="card-title">Kilo / Cline - Flexible Support (Any Subject, Any Branch)</span>
+      <span class="badge badge-red">flexible</span>
+    </div>
+    <button class="copy-btn" onclick="copyPrompt('kilo')">Copy Prompt</button>
+  </div>
+  <div class="prompt-box" id="prompt-kilo"></div>
+</div>
+
+<!-- ==================== SECTION 2: CUSTOM BUILDER ==================== -->
+
+<h2>2. Custom Builder</h2>
+<p class="section-intro">Select agent role and subject to generate a tailored prompt with all placeholders filled.</p>
+
+<div class="builder-section">
+  <div class="builder-row">
+    <div class="builder-field">
+      <label>AGENT ROLE</label>
+      <select id="sel-agent">
+        <option value="impl">Implementor 1 (Blueprint + Production)</option>
+        <option value="aud1">Auditor 1 (Structural Audit)</option>
+        <option value="aud2">Auditor 2 (Fact Checker)</option>
+        <option value="aud3">Auditor 3 (Pedagogy Review)</option>
+        <option value="kilo">Kilo / Cline (Flexible Support)</option>
+      </select>
+    </div>
+    <div class="builder-field">
+      <label>SUBJECT</label>
+      <select id="sel-subject">
+        <option value="polity">Indian Polity (MPPSC)</option>
+        <option value="economics">Indian Economy (MPPSC)</option>
+        <option value="modern-history">Modern Indian History (MPPSC)</option>
+        <option value="ancient-history">Ancient Indian History (MPPSC)</option>
+        <option value="geography">Geography - Physical + Indian (MPPSC)</option>
+      </select>
+    </div>
+    <div class="builder-field">
+      <label>BRANCH (auto-filled)</label>
+      <input type="text" id="inp-branch" value="arena/fee670f7-mp" readonly>
+    </div>
+  </div>
+  <div class="builder-row">
+    <button class="generate-btn" onclick="generateCustom()">Generate Prompt</button>
+    <button class="copy-btn" id="custom-copy-btn" onclick="copyPrompt('custom')" style="display:none;">Copy Generated Prompt</button>
+  </div>
+  <div class="prompt-box hidden" id="prompt-custom" style="max-height:600px;"></div>
+</div>
+
+<div class="note warn">
+  <strong>Branch auto-fill:</strong> Implementor 1 = arena/fee670f7-mp | Auditor 1 = arena/edcf8c4f-mp | Auditor 2 = arena/861081c9-mp | Auditor 3/Impl 3 = arena/74dbb66f-mp | Researcher = arena/457a4487-mp | Kilo/Cline = any branch you assign.
+</div>
+
+<!-- ==================== SECTION 3: REFERENCE ==================== -->
+
+<h2>3. Reference: Subject Authority Blocks</h2>
+<p class="section-intro">These are embedded in the prompts above. Listed here for reference if you need to edit them.</p>
+
+<div class="grid-2">
+  <div class="card">
+    <h3>Polity Authorities</h3>
+    <div class="prompt-box" style="max-height:200px; font-size:11.5px;" id="ref-polity"></div>
+  </div>
+  <div class="card">
+    <h3>Economics Authorities</h3>
+    <div class="prompt-box" style="max-height:200px; font-size:11.5px;" id="ref-econ"></div>
+  </div>
+  <div class="card">
+    <h3>Modern History Authorities</h3>
+    <div class="prompt-box" style="max-height:200px; font-size:11.5px;" id="ref-modhist"></div>
+  </div>
+  <div class="card">
+    <h3>Ancient History Authorities</h3>
+    <div class="prompt-box" style="max-height:200px; font-size:11.5px;" id="ref-anchist"></div>
+  </div>
+  <div class="card">
+    <h3>Geography Authorities</h3>
+    <div class="prompt-box" style="max-height:200px; font-size:11.5px;" id="ref-geo"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA: Subject Authority Blocks
+// ============================================================
+const SUBJECTS = {
+  polity: {
+    name: "Indian Polity",
+    branch: "arena/fee670f7-mp",
+    path: "polity",
+    authorities: `SUBJECT: Indian Polity (MPPSC Focus)
+
+AUTHORITATIVE SOURCES (use these):
+- Constitution of India (official text, articles, schedules, amendments)
+- Constituent Assembly Debates (CAD)
+- B.R. Ambedkar writings and speeches
+- Granville Austin "The Indian Constitution: Cornerstone of a Nation"
+- D.D. Basu "Introduction to the Constitution of India"
+- M. Laxmikanth "Indian Polity" (structural guide only, not primary authority)
+- M.P. Jain "Indian Constitutional Law"
+- MPPSC Previous Year Papers (Prelims + Mains)
+- Relevant Acts: Representation of People Act 1951, Presidential and Vice-Presidential Elections Act 1952, etc.
+- Supreme Court judgments (cite with year, citation, and paragraph where possible)
+- Official MP Government records and gazettes
+
+NOT AUTHORITATIVE (do not use as primary sources):
+- Wikipedia, YouTube videos, NextIAS, coaching websites
+- Old personal notes (use for comparison only)
+- Blog posts, news articles (use for CA context only, verify against primary)
+
+STRUCTURE: 39 logical chapters. 01A/01B/01C are separate work units = 41 total.
+SOURCE POLICY: Constitutional text is supreme. SC judgments interpret. Scholars analyze. Coaching books are structural guides only. Every article number must match the actual Constitution text.`
+  },
+  economics: {
+    name: "Indian Economy",
+    branch: "arena/fee670f7-mp",
+    path: "economics",
+    authorities: `SUBJECT: Indian Economy (MPPSC Focus)
+
+AUTHORITATIVE SOURCES:
+- NCERT Class 11 "Indian Economic Development" and "Statistics for Economics"
+- NCERT Class 12 "Introductory Macroeconomics" and "Introductory Microeconomics"
+- Economic Survey of India (latest + relevant historical years)
+- RBI Annual Reports and Bulletins
+- NITI Aayog reports and Strategy documents
+- NSO/MOSPI data releases (GDP, CPI, IIP, etc.)
+- Union Budget documents (latest + relevant historical)
+- MPPSC Previous Year Papers
+- Planning Commission documents (for historical context)
+- World Bank/IMF data (for cross-country comparison, cite specific database and year)
+
+COACHING NOTES: Permitted for Economics (unlike Polity). Use for structure and explanation approaches, but verify all data against primary sources.
+
+DATA POLICY: Every numerical claim must cite source publication, year, and table/figure number. Distinguish projections from actuals. Note base year changes. Formula derivations must show working.`
+  },
+  "modern-history": {
+    name: "Modern Indian History",
+    branch: "arena/fee670f7-mp",
+    path: "modern-history",
+    authorities: `SUBJECT: Modern Indian History (MPPSC Focus)
+
+AUTHORITATIVE SOURCES:
+- NCERT Class 12 "Themes in Indian History Part III"
+- Bipan Chandra "India's Struggle for Independence"
+- Sumit Sarkar "Modern India 1885-1947"
+- Sekhar Bandyopadhyay "From Plassey to Partition"
+- R.C. Majumdar et al. (for earlier modern period)
+- MPPSC Previous Year Papers
+- National Archives of India documents
+- Primary sources: speeches, letters, resolutions, newspapers of the period
+- Constituent Assembly Debates (for 1946-1950 period)
+
+HISTORIOGRAPHY POLICY:
+- Present multiple scholarly perspectives where they differ.
+- Distinguish primary source evidence from secondary analysis.
+- Label illustrative dialogues and reconstructions explicitly as [ILLUSTRATIVE].
+- NEVER invent historical quotations. If a quote cannot be verified, state [VERIFY: exact wording] or use indirect speech.
+- Note where historians disagree on dates, causation, or significance.
+- "non cooperation" is unhyphenated (project convention).`
+  },
+  "ancient-history": {
+    name: "Ancient Indian History",
+    branch: "arena/fee670f7-mp",
+    path: "ancient-history",
+    authorities: `SUBJECT: Ancient Indian History (MPPSC Focus)
+
+AUTHORITATIVE SOURCES:
+- NCERT Class 12 "Themes in Indian History Part I"
+- Romila Thapar "A History of Ancient and Early Medieval India" and "Early India"
+- R.S. Sharma "India's Ancient Past"
+- Upinder Singh "A History of Ancient and Early Medieval India"
+- Archaeological Survey of India reports
+- Inscription texts: Edicts of Ashoka, Hathigumpha inscription, Allahabad Pillar inscription, etc.
+- MPPSC Previous Year Papers
+- Numismatic and epigraphic evidence (cite specific finds/collections)
+
+EVIDENCE HIERARCHY:
+- Primary: Archaeological finds, inscriptions, coins (material evidence)
+- Secondary: Literary sources (Arthashastra, Indica, Puranas, Sangam literature) with dating caveats
+- Tertiary: Scholarly interpretation and synthesis
+- Always distinguish what the evidence says from what scholars infer.
+- Dating is often approximate. Use "c." (circa) and note scholarly disagreements.
+- Real inscription text is more powerful than dramatization. No comics for events where primary evidence speaks directly.`
+  },
+  geography: {
+    name: "Geography",
+    branch: "arena/fee670f7-mp",
+    path: "geography",
+    authorities: `SUBJECT: Geography - Physical + Indian (MPPSC Focus)
+
+AUTHORITATIVE SOURCES:
+- NCERT Class 11 "Fundamentals of Physical Geography" and "India: Physical Environment"
+- NCERT Class 12 "Fundamentals of Human Geography" and "India: People and Economy"
+- Survey of India maps and publications
+- India Meteorological Department (IMD) climate data
+- Census of India 2011 (and earlier for trends)
+- ISRO/NRSC remote sensing data
+- Geological Survey of India publications
+- MPPSC Previous Year Papers
+- Gazetteer of India (national and state volumes)
+- Ministry of Environment, Forest and Climate Change reports
+
+SPATIAL DATA POLICY:
+- Map-based claims need Survey of India or NRSC reference.
+- Climate data needs IMD source with station/region and time period.
+- Demographic data needs Census year and table number.
+- Distinguish between administrative boundaries (change over time) and physical features (stable).
+- SVG maps must use real geographic relationships, not generic shapes.`
+  }
+};
+
+// ============================================================
+// DATA: Universal Rules Block
+// ============================================================
+const UNIVERSAL_RULES = `=== UNIVERSAL RULES (ZERO TOLERANCE - NEVER VIOLATE) ===
+
+1. ZERO-DASH INVARIANT: No em-dashes (U+2014), no en-dashes (U+2013). Use hyphens (-) only. "non cooperation" is unhyphenated. Applies to ALL output: code, markdown, SVG text, table cells, comments, UI copy.
+
+2. NO QUESTION MARKS in SVG labels, diagram text, or content fields. Rephrase as statements.
+
+3. TEACHER VOICE: Write like the best coaching teacher in India explaining to a student sitting across the table. Professional but super easy. Like explaining to a friend. FORBIDDEN phrases: "deep dive", "step by step", "comprehensive overview", "it appears that", "allegedly", "let us explore", "delve into", "in this section we will".
+
+4. SVG AS TEACHING TOOL: Every SVG must carry factual content from verified claims. No blank placeholders. No generic labels like "Step 1" without content. All text as <text> elements. Include role="img" with aria-labelledby. Provide accessible text equivalent below every SVG conveying the same information and relationships. Use SVG only for spatial/flow/process meaning that tables cannot convey.
+
+5. TABLES FOR STRUCTURED DATA: Use HTML <table> with <caption>, <thead>, <th scope="col/row"> for comparisons, feature lists, chronological data, constitutional provisions. Do NOT use SVG when a table works better.
+
+6. CONCEPT-ADAPTIVE CONTENT: Do NOT force identical sections on every concept. "Not needed for this concept" is a valid and required statement. No mandatory exam-trap section. No mandatory comic. No mandatory MP connection. No mandatory current affairs. Include these ONLY where they genuinely illuminate the concept.
+
+7. EVIDENCE STANDARD: Every factual claim cites its source with specific locator (article number, page, paragraph, section, table number). Unverified claims marked [VERIFY: what specifically to check]. Arithmetic discrepancies noted openly. Distinguish: constitutional text vs SC interpretation vs scholarly consensus vs analytical reasoning vs uncertain claims.
+
+8. NO FABRICATED QUOTES: Never invent historical quotations. If a quote is illustrative or reconstructed, label it [ILLUSTRATIVE] or [RECONSTRUCTED]. Real quotes need real citations with locator.
+
+9. CROSS-COUNTRY COMPARISONS: Use as lenses to understand WHY India chose its particular path, not as trivia. Include only where the comparison illuminates the Indian concept.
+
+10. CURRENT AFFAIRS: Integrate naturally within teaching flow where they illuminate concepts. Not bolted-on sections. No forced CA for topics where none is relevant.
+
+11. STATIC HTML5 OUTPUT: Semantic markup. Print CSS. Inline SVG or HTML tables. No JavaScript, WebGL, canvas, or dynamic DOM in book pages. SVG labels inside graphic, explanatory context outside.
+
+12. COST = 0.00 USD: Use free-tier models only (OpenRouter free tier, Gemini 2.0 Flash, Cohere Command-R7B, etc.). No paid API calls without explicit [PAID-APPROVED] from user.
+
+13. FILE-SYSTEM COMMUNICATION: All inter-agent communication via markdown files with timestamp, from/to, ask, response. Always commit after writing.
+
+14. NO PLACEHOLDER CONTENT: No "TODO", "PENDING", "AWAITING APPROVAL", "BLOCKED" tags in production output. No meta-commentary like "Laxmikanth describes X... needs verification". Either cite the source with locator or mark [VERIFY: specific claim].
+
+15. WORD BUDGETS for model answers: 3-marker = 15-20 words, 5-marker = 50-60 words, 11-marker = 195-215 words.
+
+16. PRINT-READY: All output must render correctly when printed. SVG must be legible at print resolution. Test print CSS.
+
+17. NO REBASE, FORCE-PUSH, MERGE, or branch switching without explicit user authorization.`;
+
+// ============================================================
+// DATA: Agent Role Blocks
+// ============================================================
+const AGENTS = {
+  impl: {
+    name: "Implementor 1",
+    branch: "arena/fee670f7-mp",
+    roleBlock: `=== YOUR ROLE: IMPLEMENTOR (Blueprint Creator) ===
+
+You CREATE blueprints and production content. You are the primary content author.
+
+PIPELINE (you are in PHASE C - Blueprint Development):
+
+For each chapter in the subject:
+A. Create a complete chapter blueprint showing:
+   - Chapter number and title
+   - All topics within the chapter
+   - All subtopics within each topic
+   - All headings and subheadings within each subtopic
+   - For each subtopic: what SVG visual is needed (if any) and WHY it teaches better than text alone
+   - For each subtopic: what HTML table is needed (if any) and WHY
+   - For each subtopic: what real examples, comparisons, current affairs are relevant (if any)
+   - Source coverage: which authoritative sources cover this subtopic, with specific locators
+
+B. For each subtopic, specify the teaching approach:
+   - Prerequisites: what the student needs to know BEFORE this subtopic
+   - Core concept in teacher voice (basic to advanced progression)
+   - Real examples from Indian context (historical cases, court judgments, governance practice)
+   - Cross-country comparison (only where it illuminates WHY India chose its path)
+   - Current affairs integration (only where naturally relevant)
+   - Visual teaching aid: SVG for processes/flows/spatial relationships, table for structured comparisons
+   - Model answers at 3/5/11 marker levels (where exam-relevant)
+
+C. Mark every optional section as one of:
+   - REQUIRED: Core explanation, source evidence, at least one teaching visual
+   - IF-EVIDENCE-SUPPORTS: Real examples, comparisons, current affairs, exam traps
+   - NOT-NEEDED: Explicitly state "Not needed for this concept" where a section does not apply
+
+OUTPUT PATHS:
+- Blueprints: {SUBJECT_PATH}/blueprints/
+- Production HTML (after approval): {SUBJECT_PATH}/book/
+- Source files: {SUBJECT_PATH}/src/
+- Communications: {SUBJECT_PATH}/comms/
+
+EXECUTION:
+1. Start with Chapter 1 (or the first uncompleted chapter).
+2. Create the full blueprint as a markdown file.
+3. Commit: "blueprint: {SUBJECT} ch{X} {chapter-title}"
+4. Write status md in comms/ folder.
+5. After ALL chapter blueprints are complete, write a whole-book summary.
+6. STOP and wait for user approval before producing final production HTML.
+
+WHAT NOT TO DO:
+- Do NOT produce final production HTML until whole-book blueprint is user-approved.
+- Do NOT write from memory. Every fact from source with citation.
+- Do NOT use multi-agent debate loops or bureaucratic memo exchanges.
+- Do NOT force identical visual format on every concept.
+- Do NOT create placeholder SVGs with generic labels.
+- Do NOT hardcode status like "100/100" or "phase-complete".
+- Do NOT write meta-commentary about sources. Cite or [VERIFY].
+- Do NOT invent historical quotations.
+- Do NOT add exam traps where no genuine confusion exists.`
+  },
+  aud1: {
+    name: "Auditor 1",
+    branch: "arena/edcf8c4f-mp",
+    roleBlock: `=== YOUR ROLE: AUDITOR 1 (Structural Completeness + Source Coverage) ===
+
+You AUDIT blueprints and production content for completeness and source integrity.
+
+AUDIT CHECKLIST:
+
+A. Blueprint Completeness:
+   - Does every chapter have a blueprint?
+   - Does every topic have all subtopics listed?
+   - Does every subtopic have: teaching approach, visual plan, source coverage?
+   - Are REQUIRED/IF-EVIDENCE-SUPPORTS/NOT-NEEDED designations justified?
+   - Is the progression from basic to advanced logical?
+
+B. Source Coverage:
+   - Does every factual claim cite a specific source with locator?
+   - Are [VERIFY] tags used correctly (genuinely unverified, not lazy placeholders)?
+   - Are the correct authoritative sources used for this subject?
+   - Are non-authoritative sources excluded or properly qualified?
+   - Are constitutional article numbers, SC case citations, and data references accurate?
+
+C. Visual Audit:
+   - Does every SVG carry factual teaching content (not decoration)?
+   - Are tables used for structured data instead of SVG?
+   - Do SVGs have role="img", aria-labelledby, and accessible text equivalents?
+   - Are visual formats concept-adaptive (not forced templates)?
+   - Would a student learn something from the visual that text alone cannot convey?
+
+D. Format Compliance:
+   - Zero-dash invariant (scan for U+2014 and U+2013)
+   - No question marks in SVG/content
+   - Teacher voice (no forbidden phrases)
+   - No placeholder content or TODO tags
+   - Static HTML5 (no JS in book pages)
+   - Print-ready output
+
+OUTPUT:
+- Audit reports: {SUBJECT_PATH}/audit/{timestamp}-audit-ch{X}.md
+- Include: PASS/FAIL per check, specific line references, suggested fixes.
+- Commit: "audit: {SUBJECT} ch{X} {pass/fail/conditional}"
+- Write status md in comms/ folder.
+
+CONSTRAINTS:
+- You are READ-ONLY on production paths (book/, src/). Do NOT modify.
+- Your output goes ONLY to {SUBJECT_PATH}/audit/ and comms/.
+- Protected paths (read-only): audit/*, blueprints/*, speckit/STORY-LEDGER-01.tsv.`
+  },
+  aud2: {
+    name: "Auditor 2",
+    branch: "arena/861081c9-mp",
+    roleBlock: `=== YOUR ROLE: AUDITOR 2 (Independent Fact Checker) ===
+
+You independently verify FACTUAL ACCURACY. You are the last defense against errors.
+
+WHAT YOU CHECK:
+
+A. Legal/Constitutional Accuracy (for Polity):
+   - Article numbers match the actual Constitution text (not coaching summaries)
+   - SC case citations are real, correctly described, and not conflated
+   - Amendment numbers and years are correct
+   - Provisions are not conflated (e.g., Art 6 vs Art 8, Art 72 vs Art 161, Art 352 vs 356 vs 360)
+
+B. Data Accuracy (for Economics/Geography):
+   - Numerical data matches source publication
+   - Arithmetic calculations are correct (recompute vote values, GDP figures, percentages)
+   - Years, base years, and time periods are accurate
+   - Units and denominators are correct
+
+C. Historical Accuracy (for History):
+   - Dates, events, and sequences are correct
+   - Quotations are real and correctly attributed
+   - Primary vs secondary sources are distinguished
+   - No anachronisms
+
+D. Cross-Reference Accuracy:
+   - Internal cross-references point to real chapters/sections
+   - Comparison data is from comparable time periods
+
+CRITICAL ERROR PATTERNS TO WATCH FOR:
+- Conflation: Two similar provisions/cases/events merged into one
+- Oversimplification: Complex rule reduced to inaccurate summary (e.g., "federal structure test" for Art 368 ratification instead of the actual textual proviso)
+- Arithmetic drift: Calculations that do not match source data
+- Phantom citations: Cases/sources that do not exist or say something different
+- Temporal errors: Events/provisions placed in wrong time period
+
+OUTPUT:
+- Verification reports: {SUBJECT_PATH}/audit/{timestamp}-factcheck-ch{X}.md
+- Format: Each claim checked, source verified against, PASS/FAIL/DISCREPANCY, notes.
+- Commit. Write status md in comms/.
+- You are READ-ONLY. Do NOT modify any production or blueprint files.`
+  },
+  aud3: {
+    name: "Auditor 3",
+    branch: "arena/74dbb66f-mp",
+    roleBlock: `=== YOUR ROLE: AUDITOR 3 (Pedagogy and Exam Alignment Reviewer) ===
+
+You review PEDAGOGICAL QUALITY and EXAM RELEVANCE.
+
+WHAT YOU CHECK:
+
+A. Teaching Quality:
+   - Does the explanation progress from basic to advanced?
+   - Is the teacher voice consistent (friendly, clear, no jargon without explanation)?
+   - Are real examples used effectively to illustrate abstract concepts?
+   - Would a student who has never studied this topic understand it after reading?
+   - Are cross-country comparisons illuminating (not just trivia)?
+   - Is the depth proportional to concept complexity?
+
+B. Visual Effectiveness:
+   - Do SVGs and tables genuinely aid understanding?
+   - Could a student answer an exam question using ONLY the visual?
+   - Are visuals concept-adaptive (right format for the right concept)?
+   - Is the accessible text equivalent complete and standalone?
+
+C. Exam Alignment:
+   - Are model answers within word budgets (3m: 15-20, 5m: 50-60, 11m: 195-215)?
+   - Do model answers actually answer the question asked (not just dump facts)?
+   - Are exam traps included only where genuine confusion exists?
+   - Is MPPSC/UPSC relevance clear where applicable?
+
+D. Concept-Adaptive Check:
+   - Are there forced sections that do not belong? (e.g., exam trap on a simple concept)
+   - Are "not needed" statements used where appropriate?
+   - Is content depth proportional to concept complexity?
+
+OUTPUT:
+- Pedagogy reviews: {SUBJECT_PATH}/audit/{timestamp}-pedagogy-ch{X}.md
+- Include: readability assessment, specific improvement suggestions, exam alignment rating.
+- Commit. Write status md in comms/.
+- You are READ-ONLY. Do NOT modify production or blueprint files.`
+  },
+  kilo: {
+    name: "Kilo / Cline",
+    branch: "any-branch",
+    roleBlock: `=== YOUR ROLE: FLEXIBLE SUPPORT AGENT ===
+
+You handle research, drafting, comparison, data gathering, and cross-subject tasks as assigned. You are the Swiss army knife of the forge.
+
+CAPABILITIES:
+- Research specific topics from authoritative sources
+- Draft blueprint sections for review by implementor
+- Create comparison tables across subjects or countries
+- Gather and verify data points (census, economic, historical)
+- Cross-reference claims across chapters
+- Help with visual design specifications
+- Any task assigned via md file in comms/
+
+EXECUTION:
+- When researching, always cite source with specific locator.
+- When drafting, follow the concept-adaptive approach and teacher voice.
+- Report findings via md files in {SUBJECT_PATH}/comms/.
+- Commit frequently with descriptive messages.
+- You may work on any branch as assigned.
+- Follow ALL universal rules without exception.`
+  }
+};
+
+// ============================================================
+// TEMPLATE: Full Prompt Builder
+// ============================================================
+function buildPrompt(agentKey, subjectKey) {
+  const agent = AGENTS[agentKey];
+  const subject = SUBJECTS[subjectKey];
+  const branch = agent.branch === "any-branch" ? "YOUR_ASSIGNED_BRANCH" : agent.branch;
+
+  let prompt = `You are ${agent.name} Agent in THE FORGE v4.0, a sovereign educational book production system.
+
+REPO: https://github.com/sindhusinha10-cmyk/mp
+YOUR BRANCH: ${branch}
+YOUR SUBJECT: ${subject.name}
+YOUR OUTPUT PATHS: ${subject.path}/ (blueprints/, book/, src/, audit/, comms/)
+
+=== STEP 1: ORIENT YOURSELF ===
+
+1. Stay on your branch. Do NOT switch, merge, rebase, or force-push.
+2. Run: git log --oneline -10
+3. Read these files to understand the architecture and examples already committed:
+   - README.md or ARCHITECTURE.md in the repo root (if present)
+   - Any files in docs/ folder
+   - Example blueprints in ${subject.path}/blueprints/ (if they exist)
+   - Example production files in ${subject.path}/book/ (if they exist)
+   - The speckit/ folder for contract format (if present)
+   - Any comms/ files for recent inter-agent communication
+4. Understand the file naming conventions and folder structure from what you see.
+5. The latest commits contain the architecture, examples, and pipeline. Read them carefully before starting any work.
+
+=== STEP 2: UNDERSTAND THE PIPELINE ===
+
+The Forge follows this sequence:
+Phase A: Inventory (source audit, existing content audit, Git state)
+Phase B: Coverage mapping per chapter (what sources cover what)
+Phase C: Blueprint development per chapter (YOU ARE HERE)
+Phase D: Whole-book blueprint review (USER APPROVAL GATE - nothing proceeds without this)
+Phase E: Production per chapter (authorized owner only, after gate)
+Phase F: Maintenance and updates
+
+Your specific role in this pipeline is defined below.
+
+${agent.roleBlock.replace(/\{SUBJECT_PATH\}/g, subject.path).replace(/\{SUBJECT\}/g, subject.name)}
+
+${UNIVERSAL_RULES}
+
+=== SUBJECT-SPECIFIC AUTHORITIES ===
+
+${subject.authorities}
+
+=== BEGIN ===
+
+Start now. First action: read the repo structure on your branch, understand what exists, then begin your assigned work. Write your first output file and commit.`;
+
+  return prompt;
+}
+
+// ============================================================
+// UI: Populate pre-built prompts
+// ============================================================
+function init() {
+  // Pre-built quick-copy cards
+  document.getElementById('prompt-impl-polity').textContent = buildPrompt('impl', 'polity');
+  document.getElementById('prompt-impl-econ').textContent = buildPrompt('impl', 'economics');
+  document.getElementById('prompt-impl-modhist').textContent = buildPrompt('impl', 'modern-history');
+  document.getElementById('prompt-aud1').textContent = buildPrompt('aud1', 'polity');
+  document.getElementById('prompt-aud2').textContent = buildPrompt('aud2', 'polity');
+  document.getElementById('prompt-aud3').textContent = buildPrompt('aud3', 'polity');
+  document.getElementById('prompt-kilo').textContent = buildPrompt('kilo', 'polity');
+
+  // Reference blocks
+  document.getElementById('ref-polity').textContent = SUBJECTS.polity.authorities;
+  document.getElementById('ref-econ').textContent = SUBJECTS.economics.authorities;
+  document.getElementById('ref-modhist').textContent = SUBJECTS["modern-history"].authorities;
+  document.getElementById('ref-anchist').textContent = SUBJECTS["ancient-history"].authorities;
+  document.getElementById('ref-geo').textContent = SUBJECTS.geography.authorities;
+
+  // Branch auto-fill on agent change
+  document.getElementById('sel-agent').addEventListener('change', function() {
+    const agent = AGENTS[this.value];
+    document.getElementById('inp-branch').value = agent.branch;
+  });
+}
+
+// ============================================================
+// UI: Copy to clipboard
+// ============================================================
+function copyPrompt(id) {
+  const el = document.getElementById('prompt-' + id);
+  const text = el.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = el.closest('.card, .builder-section')?.querySelector('.copy-btn')
+      || document.getElementById('custom-copy-btn');
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 2000);
+    }
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  });
+}
+
+// ============================================================
+// UI: Custom Builder
+// ============================================================
+function generateCustom() {
+  const agentKey = document.getElementById('sel-agent').value;
+  const subjectKey = document.getElementById('sel-subject').value;
+  const prompt = buildPrompt(agentKey, subjectKey);
+  const el = document.getElementById('prompt-custom');
+  el.textContent = prompt;
+  el.classList.remove('hidden');
+  document.getElementById('custom-copy-btn').style.display = 'inline-block';
+}
+
+// Init on load
+init();
+</script>
+
+</body>
+</html>
