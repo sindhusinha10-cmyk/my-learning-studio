@@ -51,6 +51,13 @@ if os.path.isdir(ASSETS_DIR):
 if os.path.isdir(IMG_DIR):
     app.mount("/images", StaticFiles(directory=IMG_DIR), name="images")
 
+@app.get("/forge-prompt-generator.html", response_class=FileResponse)
+async def forge_prompt_generator_page():
+    path = os.path.join(BASE_DIR, "forge-prompt-generator.html")
+    if os.path.exists(path):
+        return FileResponse(path, media_type="text/html")
+    raise HTTPException(status_code=404, detail="Prompt generator not found")
+
 def sanitize(text: str) -> str:
     if not isinstance(text, str):
         return text
