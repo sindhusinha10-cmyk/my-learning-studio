@@ -79,3 +79,56 @@ Unlike the commercial monopoly and parliamentary regulation of the Company perio
 2. **Canonical Attribution:** 100 percent derived from official statutes, Laxmikanth 8th edition, Dr. D.D. Basu, Granville Austin, and Constituent Assembly Debates.
 3. **Madhya Pradesh Linkage:** Every atom explicitly integrates MP historical linkages (Sir Dinkar Rao of Gwalior, Central Provinces creation in 1861, local self-government in Jabalpur, Dr. Hari Singh Gour in Sagar, Dr. B.R. Ambedkar at Mhow, Ravi Shankar Shukla 1937 ministry, and princely state accessions).
 4. **Exam Fidelity:** Complete model answers formatted to exact word counts: 3-Markers (15-20 words), 5-Markers (45-55 words), and 11-Markers (200 words).
+5. **Pre-1858 Constitutional Foundations (5 Omitted Gaps Integrated):** The following five topics were previously omitted from the blueprint but are now integrated as contextual foundations for understanding Crown Rule (1858-1950):
+
+### 5.1 Bengal Regulation I of 1793 (Permanent Settlement)
+- **Trigger:** Company need for stable revenue financing military expansion
+- **Mechanism:** Lord Cornwallis recognized existing zamindars as absolute private proprietors; fixed revenue demand of ~2.68 Crore rupees annually (10/11th Company, 1/11th zamindar); Sunset Law enforced immediate public auction of estates on non-payment
+- **Outcome:** Secured stable revenue baseline for Company; created hereditary landed proprietor class loyal to British rule; caused peasant alienation, elite dislocation (half Bengal zamindaris auctioned within two decades), and fiscal inflexibility
+- **Exam Trap:** Fixation of revenue prevented state sharing in future agricultural increments; textbook focus on revenue stability often omits human and institutional costs
+- **Source:** Laxmikanth 8e, Chapter on Land Revenue Systems; D.D. Basu, Constitutional History; Regulation I of 1793
+- **MP Linkage:** Ravi Shankar Shukla's 1937 ministry addressed land revenue reforms; Central Provinces had similar but distinct settlement patterns
+
+### 5.2 Charter Act 1793 Override
+- **Trigger:** Company resistance to parliamentary oversight; Board of Control authority limitations
+- **Mechanism:** 33 Geo. III, c. 52 empowered Board of Control to override Company court decisions on political matters; established parliamentary supremacy over Company territories
+- **Outcome:** Resolved Section 87 vs 1853 Civil Service disambiguation by clarifying that Company servants enjoyed imperial immunity for acts done in official capacity, excluded revenue matters from court jurisdiction, and required court to administer personal religious laws
+- **Exam Trap:** Distinguish between Court jurisdiction over personal law vs. Company administrative actions; the 1793 Act's "override" power is frequently confused with general parliamentary legislation
+- **Source:** 33 Geo. III, c. 52; Laxmikanth 8e, Chapter on Parliament; D.D. Basu, Introduction to Constitution
+- **MP Linkage:** Board of Control oversight influenced Central Provinces administrative structures created in 1861
+
+### 5.3 Section 87 vs 1853 Civil Service Disambiguation
+- **Trigger:** Conflict between East India Company civil service recruitment and imperial parliamentary authority
+- **Mechanism:** Section 87 (Charter Act 1853) opened civil service to competitive examination (Macaulay Committee); 1853 Act ended Company's patronage-based appointment system; disambiguation clarified that pre-1853 appointees retained different rights than post-1853 appointees; 1854 Committee Report established competitive examination framework
+- **Outcome:** Established open civil service based on merit; transition from Company patronage to imperial meritocracy; created the framework for future UPSC; competitive examinations began 1854 per 1854 Committee Report
+- **Exam Trap:** Students conflate the 1853 Charter Act opening with immediate implementation; actual competitive exams began 1854; disambiguation requires tracking 1854 Committee Report vs. 1853 Act text
+- **Source:** Charter Act 1853 (16 & 17 Vict., c. 95); 1854 Committee Report; Laxmikanth 8e, Chapter on Civil Service
+- **MP Linkage:** MPPSC Civil Service Examination history traces lineage to 1854 Macaulay framework
+
+### 5.4 Tribal Non-Regulation Tracts
+- **Trigger:** Imperial administration of tribal areas outside regular legal framework
+- **Mechanism:** Reg VII 1822 and Reg XIII 1833 created distinct legal category for tracts not subject to standard regulation; different legal procedures and administrative oversight; tribal areas had separate legal procedures not subject to standard Company regulation
+- **Outcome:** Established exception to general regulatory framework; protected certain tribal customary rights while enabling imperial control over resources; created dual legal system that persisted post-independence under Fifth/Sixth Schedules
+- **Exam Trap:** Distinguish from "Scheduled Areas" under Fifth/Sixth Schedules; non-regulation tracts were Company-period creation, while Fifth/Sixth Schedules are Constitution-based (1950+); students often confuse the two frameworks
+- **Source:** Reg VII 1822; Reg XIII 1833; Laxmikanth 8e, Chapter on Tribal Areas
+- **MP Linkage:** MP has significant tribal areas; PESA 1996 and MP PESA Rules 2022 address governance gaps created by historical non-regulation tract classification
+
+### 5.5 Dalhousie Doctrine of Lapse to 1857 Revolt
+- **Trigger:** Expansionist policy of Governor-General Lord Dalhousie (1848-1856)
+- **Mechanism:** Doctrine declared princely states lapse to British crown if ruler died without natural heir; applied to Satara (1848), Jaipur (1852), Sambalpur (1850), Udaipur (1852), Nagpur (1854), and Jhansi (1854) and Awadh (1856, via annexation not doctrine); distinction between doctrine-based lapse and annexation for "misgovernance"
+- **Outcome:** Accelerated territorial expansion; fueled sepoy and civilian resentment; 1857 Revolt triggered partly by doctrine-induced dispossession; formal termination of Company Rule via Government of India Act 1858 (21 & 22 Vict., c. 106) transferred sovereignty directly to Queen Victoria
+- **Exam Trap:** Distinguish doctrine of lapse from outright annexation; Awadh was annexed via "misgovernance" not lapse; not all 1857 participants were affected by lapse, but doctrine created broader anti-British sentiment; key distinction: lapse = no heir, annexation = misgovernance charge
+- **Source:** Dalhousie gazettes; Government of India Act 1858 (21 & 22 Vict., c. 106); Laxmikanth 8e, Chapter on Governors-General
+- **MP Linkage:** Princely state accessons in MP (Gwalior, Indore, Bhopal) avoided lapse through treaty arrangements; Dr. Hari Singh Gour's work on legal education influenced post-accession state policies; Central Provinces principalities had similar fate patterns
+
+---
+## 4. Pre-1858 to 1859 Transition Summary
+
+The five integrated gaps above represent the critical transition from Company rule (1765-1858) to Crown rule (1858-1950). Understanding these foundations is essential for comprehending the constitutional dynamics of Chapter 01C:
+
+- **Revenue systems** (5.1, 5.2) established the fiscal chassis that the 1858 Act preserved
+- **Civil service disambiguation** (5.3) created the merit-based framework that replaced Company patronage
+- **Tribal legal exceptions** (5.4) persisted into the republican period under different constitutional forms
+- **Doctrinal expansion** (5.5) directly triggered the 1857 events that made the 1858 Act necessary
+
+The 1857 Revolt and subsequent Government of India Act 1858 serve as the fulcrum: the pre-1858 patterns (gaps 1-5) set the conditions, and the post-1858 chapter (atoms 01C.1-01C.8) describes the Crown Rule response.

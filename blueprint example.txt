@@ -1346,3 +1346,6 @@ Purpose: The amendment is best understood as a before/after comparison showing w
 3. **Verify the selected concept** against primary sources, resolve the discrepancy, and measure the time and effort required.
 4. **Use the measurement** to estimate the full project scope and adjust accordingly.
 
+
+
+part 2 solid examples
