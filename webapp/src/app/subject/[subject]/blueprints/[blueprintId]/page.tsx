@@ -453,7 +453,7 @@ export default function BlueprintDetail() {
   
   if (!blueprint) return null;
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'hierarchy' | 'pipelines' | 'subtopics' | 'research'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'hierarchy' | 'pipelines' | 'subtopics' | 'research' | 'studio'>('overview');
   const [expandedTopics, setExpandedTopics] = useState<string[]>(['01b.t1']);
   const [expandedSubtopics, setExpandedSubtopics] = useState<string[]>(['01b.1.1']);
   const [searchQuery, setSearchQuery] = useState('');
@@ -481,22 +481,22 @@ export default function BlueprintDetail() {
             <span>📋</span>
             <span>Blueprints</span>
           </Link>
-          <div className="pt-4 px-2 py-1 text-xs font-semibold text-ink-500 uppercase tracking-wider">Chapter 01B</div>
-          <Link href={`/subject/polity/chapters/01b`} className="sidebar-link">
+          <div className="pt-4 px-2 py-1 text-xs font-semibold text-ink-500 uppercase tracking-wider">Chapter {blueprint.chapterNumber || '01'}</div>
+          <Link href={`/subject/polity/chapters/${bpId}`} className="sidebar-link">
             <span>📖</span>
             <span>Chapter Overview</span>
           </Link>
-          <Link href={`/subject/polity/blueprints/01b`} className="sidebar-link sidebar-link-active">
+          <Link href={`/subject/polity/blueprints/${bpId}`} className="sidebar-link sidebar-link-active">
             <span>📋</span>
             <span>Blueprint Detail</span>
           </Link>
-          <Link href={`/subject/polity/chapters/01b/content`} className="sidebar-link">
-            <span>📝</span>
-            <span>Content</span>
+          <Link href={`/fastapi/blueprint?chapter=${blueprint.chapterNumber || '01'}&level=subtopic`} target="_blank" className="sidebar-link">
+            <span>⚡</span>
+            <span>Studio Window ↗</span>
           </Link>
-          <Link href={`/subject/polity/chapters/01b/validation`} className="sidebar-link">
-            <span>✅</span>
-            <span>Validation</span>
+          <Link href={`/fastapi/forge-prompt-generator.html`} target="_blank" className="sidebar-link">
+            <span>⚙️</span>
+            <span>Prompt Generator ↗</span>
           </Link>
         </nav>
       </aside>
@@ -513,18 +513,27 @@ export default function BlueprintDetail() {
               </Link>
               
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-ink-500">Part 1</span>
+                <span className="text-xs font-mono text-ink-500">Part {blueprint.partNumber || 1}</span>
                 <span className="text-xs text-ink-400">/</span>
-                <span className="font-semibold text-ink-900">01B</span>
+                <span className="font-semibold text-ink-900">{blueprint.chapterNumber || bpId}</span>
               </div>
             </div>
             
             <div className="flex items-center gap-3">
-              <Link href={`/subject/polity/chapters/01b`} className="btn-secondary">
-                <span>← Chapter</span>
-              </Link>
-              <Link href={`/subject/polity/blueprints/01b/edit`} className="btn-primary">
-                <span>✏️ Edit Blueprint</span>
+              <button 
+                onClick={() => setActiveTab('studio')}
+                className={cn(
+                  "px-3 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-1.5 transition-all shadow-sm",
+                  activeTab === 'studio' 
+                    ? "bg-amber-500 text-white shadow-amber-200" 
+                    : "bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100"
+                )}
+              >
+                <span>⚡</span>
+                <span>Interactive Studio</span>
+              </button>
+              <Link href={`/fastapi/forge-prompt-generator.html`} target="_blank" className="btn-secondary text-xs">
+                <span>⚙️ Prompts</span>
               </Link>
             </div>
           </div>
@@ -539,7 +548,8 @@ export default function BlueprintDetail() {
               { id: 'hierarchy', label: '🌳 Hierarchy', desc: 'Topic → Subtopic → Sub-Atomic tree' },
               { id: 'subtopics', label: '📝 Subtopics', desc: 'Detailed subtopic coverage' },
               { id: 'pipelines', label: '⚙️ Pipelines', desc: 'Blueprint → Implement → Validate' },
-              { id: 'research', label: '🔬 Research', desc: 'Gaps, CA links, MP angles' }
+              { id: 'research', label: '🔬 Research', desc: 'Gaps, CA links, MP angles' },
+              { id: 'studio', label: '⚡ Live Studio', desc: 'Embedded FastAPI Interactive Studio' }
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -547,7 +557,9 @@ export default function BlueprintDetail() {
                 className={cn(
                   'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
                   activeTab === tab.id 
-                    ? 'bg-blue text-white' 
+                    ? 'bg-blue text-white font-semibold' 
+                    : tab.id === 'studio'
+                    ? 'bg-amber-100 text-amber-900 hover:bg-amber-200 font-semibold'
                     : 'bg-parchment-100 text-ink-600 hover:bg-parchment-200'
                 )}
                 title={tab.desc}
@@ -562,6 +574,35 @@ export default function BlueprintDetail() {
           {activeTab === 'subtopics' && <SubtopicsTab blueprint={blueprint} />}
           {activeTab === 'pipelines' && <PipelinesTab blueprint={blueprint} />}
           {activeTab === 'research' && <ResearchTab blueprint={blueprint} />}
+          {activeTab === 'studio' && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between p-3 bg-white border border-parchment-200 rounded-xl shadow-sm">
+                <div className="flex items-center gap-2 text-sm text-ink-700">
+                  <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span className="font-semibold">FastAPI Live Studio:</span>
+                  <span className="font-mono text-xs text-ink-500">/fastapi/blueprint?chapter={blueprint.chapterNumber || '01'}&level=subtopic</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={`/fastapi/blueprint?chapter=${blueprint.chapterNumber || '01'}&level=subtopic`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs text-blue-600 hover:underline font-medium flex items-center gap-1"
+                  >
+                    <span>Open in new tab</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              </div>
+              <div className="w-full h-[calc(100vh-250px)] min-h-[650px] bg-white rounded-xl border border-parchment-300 shadow-inner overflow-hidden">
+                <iframe
+                  src={`/fastapi/blueprint?chapter=${blueprint.chapterNumber || '01'}&level=subtopic`}
+                  title="FastAPI Interactive Studio"
+                  className="w-full h-full border-0"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </main>
     </div>
