@@ -10,6 +10,16 @@ Strict Zero-Dash Invariant enforced (0 em-dashes, 0 en-dashes).
 """
 
 CHAPTERS_CATALOG = {
+"01A": {
+        "id": "01A",
+        "title": "Trading Company Rule (1600-1765)",
+        "part_id": "PART-01",
+        "part_name": "Part I: Constitutional Foundations",
+        "thesis": "From Queen Elizabeth Charter 1600 to Treaty of Allahabad 1765",
+        "exam_scope": "MPPSC General Studies Paper 2, Part A (Unit 1). Weightage: ~25 marks.",
+        "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
+        "visual_planning": {
+                "svg_mindmap": {
     "01": {
         "id": "01",
         "title": "Historical Background (1600 to 1947)",
