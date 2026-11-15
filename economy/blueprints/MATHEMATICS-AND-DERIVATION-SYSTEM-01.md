@@ -12,7 +12,7 @@ Every station receives one of four mathematics treatments:
 
 | Treatment | Meaning |
 |---|---|
-| Derivation required | The result is derived step by step from definitions or an identity |
+| Derivation required | The result is derived phase by phase from definitions or an identity |
 | Formula and worked example | The formula is stated, calculated and interpreted |
 | Arithmetic only | Dates, thresholds or counts are worked without inventing a derivation |
 | No formula with reason | The topic is legal, historical or institutional and a formula would mislead |

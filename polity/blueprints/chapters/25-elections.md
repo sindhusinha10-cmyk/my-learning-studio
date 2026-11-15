@@ -87,7 +87,7 @@ Probe run against the served text of this chapter on the tree named at the top. 
 | Article 324 and the Commission | `s25-0` | `324` | covered |
 | Who may stand and who is disqualified | `s25-2` | `disqualif` | covered |
 | Corrupt practice and the Lily Thomas line | `s25-2` | `Lily Thomas\|conviction` | covered |
-| The election machinery step by step | `s25-4` | `notification\|returning officer` | covered |
+| The election machinery phase by phase | `s25-4` | `notification\|returning officer` | covered |
 | The reforms and the bond judgment | `s25-3` | `electoral bond\|reform` | covered |
 | Madhya Pradesh elections in fact | `s25-5` | `Madhya Pradesh` | ABSENT |
 

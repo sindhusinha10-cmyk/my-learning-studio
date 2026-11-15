@@ -45,6 +45,6 @@ When embedding a real-life incident inside an economic station, structure it wit
 
 ## 4. Invariant Rules for Narrative Inclusion
 
-- **Zero Em/En-Dashes:** Never write `—` or `–` in prose, case studies, or captions. Use hyphens (`-`), colons, or parentheses.
+- **Zero Em/En-Dashes:** Never write `-` or `-` in prose, case studies, or captions. Use hyphens (`-`), colons, or parentheses.
 - **Fact Checked Dates and Numbers:** Every real-life figure (tonnes of gold, GDP percentages, inflation numbers) must be authentic. Never fabricate a date or quantity to fit a narrative.
 - **Static Diagrams Only:** Accompany the case study with a static SVG timeline, flow diagram, or comparison balance sheet (no JavaScript, no animations).

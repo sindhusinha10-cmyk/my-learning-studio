@@ -2,7 +2,7 @@
 
 **Station ID:** ST03  
 **Station Title:** Active and Passive Voice  
-**Volume:** MPPSC General English (Paper 5) — Volume 5  
+**Volume:** MPPSC General English (Paper 5) - Volume 5  
 **Branch:** arena/861081c9-mp  
 **Author:** Implementor 3 (Clime)  
 **Supervising Auditor:** Auditor 2  
@@ -24,7 +24,7 @@ This station teaches Active and Passive Voice as a transformation system with we
 
 ---
 
-## 2. Layer 1 — The Logical & Mathematical Axiom
+## 2. Layer 1 - The Logical & Mathematical Axiom
 
 **Axiom:** Voice is a surface realization option, not a change of meaning. The grammatical subject of the active sentence becomes the oblique agent (introduced by "by") in the passive, or is omitted when irrelevant. The object of the active becomes the subject of the passive. Transformation preserves: tense, aspect, modality, and pragmatic force.
 
@@ -34,7 +34,7 @@ This station teaches Active and Passive Voice as a transformation system with we
 | Tense (Past / Present / Future) | Unaffected by voice | E ≶ S preserved across transformation |
 | Transitivity (Transitive / Intransitive) | Passive only with transitive | [uV: +tr] ↔ [uV: -tr] |
 
-**Core formula — Active → Passive:**
+**Core formula - Active → Passive:**
 - S + V + O → O + be + V3/ed + by S (when agent is retained)
 - S + V + O → O + be + V3/ed (when agent is omitted)
 - Inverse: Passive → Active: O + V + by S → S + V (if by-phrase present)
@@ -43,7 +43,7 @@ This station teaches Active and Passive Voice as a transformation system with we
 
 ---
 
-## 3. Layer 2 — Embedded SVG Logic Tree Specification
+## 3. Layer 2 - Embedded SVG Logic Tree Specification
 
 **SVG container:** `<svg viewBox="0 0 1100 600" xmlns="http://www.w3.org/2000/svg">`
 
@@ -89,7 +89,7 @@ START: Input Sentence
 
 ---
 
-## 4. Layer 3 — Cross-Book Synthesis & Authority Consensus Table
+## 4. Layer 3 - Cross-Book Synthesis & Authority Consensus Table
 
 | Rule / Usage | Wren & Martin | Swan (PEU) | Murphy (EGU) | Bakshi (OGE) | MPPSC PYQ Stance (2015-2023) |
 |--------------|---------------|------------|--------------|--------------|------------------------------|
@@ -106,7 +106,7 @@ START: Input Sentence
 
 ---
 
-## 5. Layer 4 — Mathematical Inversion & Trap Formulation
+## 5. Layer 4 - Mathematical Inversion & Trap Formulation
 
 **Trap 1: Intransitive verbs passivized**
 
@@ -141,7 +141,7 @@ START: Input Sentence
 
 ---
 
-## 6. Layer 5 — MPPSC Mains Transformation & Translation Lab
+## 6. Layer 5 - MPPSC Mains Transformation & Translation Lab
 
 **Transformation A: Active → Passive (Present Tense)**
 
@@ -180,14 +180,14 @@ START: Input Sentence
 
 ## 7. Exam Traps (MPPSC Specific)
 
-1. **Trap:** *The sun rises* — Cannot be passivized. — Incorrect: *The sun is risen.* Correct: Active voice only.
-2. **Trap:** *He has finished the work.* — Incorrect passive: *The work has finished by him.* Correct: *The work has been finished by him.*
-3. **Trap:** *Iron melts at 1535°C.* — Cannot be passivized (intransitive sense). — Incorrect: *Iron is melted at 1535°C.* (Only if agency is contextually established)
-4. **Trap:** *The news is interesting.* — Incorrect passive attempt: *The news are interested.* Correct: News is singular; cannot be passivized for "interest".
-5. **Trap:** *The cake was baked.* — Incomplete: Missing agent if required. Correct: *The cake was baked by my mother.* or *The cake was baked.* (if agent irrelevant)
-6. **Trap:** *The musician was died last year.* — Invalid: Died is intransitive. Correct: *The musician died last year.* (Active only).
-7. **Trap:** *She was married to him in 2010.* — Valid passive of "He married her in 2010." Correct structure.
-8. **Trap:** *The door is closed.* — Ambiguous: Can be state verb (adjective) or passive of "close". Context determines.
+1. **Trap:** *The sun rises* - Cannot be passivized. - Incorrect: *The sun is risen.* Correct: Active voice only.
+2. **Trap:** *He has finished the work.* - Incorrect passive: *The work has finished by him.* Correct: *The work has been finished by him.*
+3. **Trap:** *Iron melts at 1535°C.* - Cannot be passivized (intransitive sense). - Incorrect: *Iron is melted at 1535°C.* (Only if agency is contextually established)
+4. **Trap:** *The news is interesting.* - Incorrect passive attempt: *The news are interested.* Correct: News is singular; cannot be passivized for "interest".
+5. **Trap:** *The cake was baked.* - Incomplete: Missing agent if required. Correct: *The cake was baked by my mother.* or *The cake was baked.* (if agent irrelevant)
+6. **Trap:** *The musician was died last year.* - Invalid: Died is intransitive. Correct: *The musician died last year.* (Active only).
+7. **Trap:** *She was married to him in 2010.* - Valid passive of "He married her in 2010." Correct structure.
+8. **Trap:** *The door is closed.* - Ambiguous: Can be state verb (adjective) or passive of "close". Context determines.
 
 ---
 
@@ -195,18 +195,18 @@ START: Input Sentence
 
 | Deliverable | Target | Actual |
 |-------------|--------|--------|
-| BLUEPRINT-ST03-ACTIVE-PASSIVE.md | ≤ 900 words | — |
-| 03-active-passive.html | ≤ 650 words (prose) | — |
-| Embedded SVG decision tree | 1 figure | — |
-| Cross-book consensus table | 1 table | — |
-| Trap formulation table | 4 tables | — |
-| Transformation lab table | 3 tables | — |
+| BLUEPRINT-ST03-ACTIVE-PASSIVE.md | ≤ 900 words | - |
+| 03-active-passive.html | ≤ 650 words (prose) | - |
+| Embedded SVG decision tree | 1 figure | - |
+| Cross-book consensus table | 1 table | - |
+| Trap formulation table | 4 tables | - |
+| Transformation lab table | 3 tables | - |
 
 ---
 
 ## 9. Compliance Checklist
 
-- [ ] Zero em-dashes (`—`) and zero en-dashes (`–`) — use hyphens (`-`)
+- [ ] Zero em-dashes (`-`) and zero en-dashes (`-`) - use hyphens (`-`)
 - [ ] No `<script>` tags, no external CSS/fonts, no CDN links
 - [ ] Relative forward-slash (`/`) paths only
 - [ ] `@media print` CSS included
@@ -214,5 +214,5 @@ START: Input Sentence
 - [ ] 5-layer anatomy present
 - [ ] Cross-book consensus table includes all 4 authorities + MPPSC
 - [ ] Hindi → English translation heuristic included
-- [ ] No monolithic paragraph walls — subdivide into Trigger/Mechanism/Outcome/Exam Trap
+- [ ] No monolithic paragraph walls - subdivide into Trigger/Mechanism/Outcome/Exam Trap
 - [ ] Hierarchical headings assertive and distinct (H1 chapter, H2 modules, H3 mechanisms, H4 exam clauses)

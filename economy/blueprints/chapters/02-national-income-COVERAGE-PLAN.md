@@ -25,7 +25,7 @@ This plan does not claim that a named textbook contains a matching chapter. Afte
 | Topic | Data form | First evidence | Reader task | Master visual | Narrative |
 |---|---|---|---|---|---|
 | `E02-S1` GDP and GVA by production, income and expenditure | ACCOUNTING IDENTITY | Sector GVA, taxes less subsidies, income components and expenditure components | Reconcile production, income and expenditure totals and locate discrepancy | National accounts Sankey and component stacked bars | PROCESS_STORY |
-| `E02-S2` NDP, NNP and per capita income | ACCOUNTING IDENTITY | GDP, consumption of fixed capital, net factor income from abroad and population | Build GDP to NDP, NNP and income per person step by step | Accounting waterfall | NO_STORY |
+| `E02-S2` NDP, NNP and per capita income | ACCOUNTING IDENTITY | GDP, consumption of fixed capital, net factor income from abroad and population | Build GDP to NDP, NNP and income per person phase by phase | Accounting waterfall | NO_STORY |
 | `E02-S3` Nominal, real, base year and deflator | TIME SERIES + METHOD | GDP at current prices, GDP at constant prices, base year and implicit deflator | Derive real growth and the deflator from nominal values | Indexed nominal and real lines with base change markers | NO_STORY |
 | `E02-S4` Formal, informal and unorganised measurement | SURVEY METHOD | Unincorporated enterprise data, PLFS work status and national accounts benchmark sources | Compare enterprise coverage, job status and production estimation frames | Coverage frame diagram and composition bars | METHOD_CASE |
 | `E02-S5` Advance, provisional and revised estimates | DATA VINTAGE | Advance, provisional and successive revised estimates for the same reference year | Build a revision triangle and calculate each revision | Vintage ladder and revision bars | NO_STORY |
@@ -50,7 +50,7 @@ This plan does not claim that a named textbook contains a matching chapter. Afte
 
 ### E02-S2: NDP, NNP and per capita income
 
-**Explanation sequence after D2:** Open the account structure; define every stock and flow; build GDP to NDP, NNP and income per person step by step; reconcile the total; interpret only after the residual is visible.
+**Explanation sequence after D2:** Open the account structure; define every stock and flow; build GDP to NDP, NNP and income per person phase by phase; reconcile the total; interpret only after the residual is visible.
 
 **Failure mode:** Income per person hides distribution and household size
 

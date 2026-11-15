@@ -147,7 +147,7 @@ The tables below name the first evidence and the treatment for every topic. The 
 | Topic | Data form | First evidence to find | Primary visual | Narrative |
 |---|---|---|---|---|
 | `E04-S1` Poverty lines, poverty gap and multidimensional poverty | DISTRIBUTION | Household consumption distribution, poverty line, poverty gap and MPI deprivation indicators | Consumption distribution and MPI component bars | HOUSEHOLD_CASES |
-| `E04-S2` Lorenz curve and Gini coefficient | DISTRIBUTION MODEL | Cumulative population shares and cumulative income or consumption shares | Step by step Lorenz builder | NO_STORY |
+| `E04-S2` Lorenz curve and Gini coefficient | DISTRIBUTION MODEL | Cumulative population shares and cumulative income or consumption shares | Phase by phase Lorenz builder | NO_STORY |
 | `E04-S3` Labour force, unemployment and underemployment | SURVEY CLASSIFICATION | PLFS labour force, workforce, unemployment, usual status and current weekly status | Status decision tree and denominator bars | MICRO_SCENARIO |
 | `E04-S4` Women work, migration and informal livelihoods | DISTRIBUTION + FLOW | Women LFPR, work status, earnings, time use and migration streams | Group bars and origin destination flow map | CASE_NARRATIVE |
 | `E04-S5` Demography, health, education and nutrition | SOCIAL CROSS SECTION | Fertility, mortality, immunisation, schooling, learning and nutrition indicators | Small multiples with indicator definitions | NO_STORY |
