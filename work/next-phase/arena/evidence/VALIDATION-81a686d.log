@@ -1,0 +1,15 @@
+=== ARENA VALIDATION HARNESS at 81a686d6ac2f ===
+[PASS] V1 git sanity (HEAD==origin, clean tree): 81a686d6ac2f
+[PASS] V2 zero-dash on Arena-owned docs and evidence: 24 files scanned
+[PASS] V3 volume suite 28 of 28: All scanned history modules passed 100% of Acceptance Criteria!
+[PASS] V3 verify_topic_acceptance on all src and book copies: 56 files, failures=[]
+[PASS] V4 structural sweep over 56 history book files: no truncated tails, dup ids, parity or a11y defects
+[PASS] V5 frozen audit targets untouched since 6ed87de1: empty diff
+[FAIL] V6 doc consistency (shas resolve, finding ids match, QA unique, evidence tracked): evidence untracked=['work/next-phase/arena/evidence/VALIDATION-12617e9.log']
+[PASS] V7 app finding anchors still valid at HEAD (no Kilo fix landed): F-01 7 hrefs, F-04 openrouter, F-09 line 3641 all present
+[PASS] V9 Kilo 01A dossier claim (5 subtopics, zero-dash, no VERIFY tags): claim independently confirmed at HEAD
+[FAIL] V9b app fixture exposes 01A.5 (blueprint-complete vs app-complete distinction): fixture still 01A.1 to 01A.4 only (F-11, F-12 remain open)
+[BLOCKED] V8 L1 retest (TD-04/05/13): F-09 unfixed at HEAD per V7; trigger recorded QA-05
+[BLOCKED] V8 L2 build retest: next/font Google fetch unfixed; QA-07
+[NOT RUN] V8 browser cases TD-09/10: delegated per OD-02
+=== RESULT: 13 checks, 2 FAIL ===
