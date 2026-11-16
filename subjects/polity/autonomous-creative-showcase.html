@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autonomous Pedagogical & Visual Inventions: Beyond The Box</title>
+<style>
+:root {
+  --bg: #090d16;
+  --panel: #111827;
+  --card: #1f2937;
+  --border: #374151;
+  --accent-cyan: #06b6d4;
+  --accent-amber: #f59e0b;
+  --accent-emerald: #10b981;
+  --accent-rose: #f43f5e;
+  --accent-purple: #8b5cf6;
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.65;
+  padding: 0;
+}
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 3rem 2rem 2.5rem 2rem;
+  text-align: center;
+}
+.header-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  font-weight: 700;
+  background: rgba(6, 182, 212, 0.12);
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  margin-bottom: 1rem;
+}
+h1 { font-size: 2.4rem; font-weight: 800; color: #ffffff; margin-bottom: 0.75rem; letter-spacing: -0.5px; }
+.subtitle { max-width: 860px; margin: 0 auto; color: #cbd5e1; font-size: 1.1rem; }
+.container { max-width: 1180px; margin: 2.5rem auto; padding: 0 1.5rem; }
+.invention-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin-bottom: 3.5rem;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+.invention-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+}
+.concept-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 6px;
+}
+.concept-tag.purple { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid #8b5cf6; }
+.concept-tag.emerald { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid #10b981; }
+.concept-tag.amber { background: rgba(245, 158, 11, 0.2); color: #fde68a; border: 1px solid #f59e0b; }
+.story-prose {
+  font-size: 1.05rem;
+  color: #e2e8f0;
+  line-height: 1.75;
+  margin-bottom: 2rem;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 1.5rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent-cyan);
+}
+.story-prose p { margin-bottom: 1rem; }
+.story-prose p:last-child { margin-bottom: 0; }
+.visual-canvas {
+  background: #0d131f;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.breakdown-item {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+.breakdown-item h4 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.4rem;
+}
+.breakdown-item p { font-size: 0.92rem; color: #cbd5e1; }
+.exam-takeaway {
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px dashed var(--accent-cyan);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+.exam-takeaway strong { color: var(--accent-cyan); }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="header-tag">Autonomous Pedagogical Lab</span>
+  <h1>Beyond The Box: Unconstrained AI Concept Inventions</h1>
+  <p class="subtitle">
+    When we stop dictating rigid 4-pillar grids, the AI thinks like a master educator: synthesizing dramatic historical tension, structural architectural metaphors, and intuitive visual mechanics that make complex constitutional jurisprudence permanently intuitive.
+  </p>
+</header>
+
+<main class="container">
+
+  <!-- ======================================================== -->
+  <!-- INVENTION 1: THE LOAD-BEARING VAULT (BASIC STRUCTURE)     -->
+  <!-- ======================================================== -->
+  <article class="invention-card" id="invention-arch">
+    <div class="invention-header">
+      <div>
+        <span class="concept-tag purple">Invention 01: Architectural Metaphor</span>
+        <h2 style="font-size:1.6rem; color:#ffffff; margin-top:0.4rem;">The Load-Bearing Vault: The Basic Structure Doctrine</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Kesavananda Bharati v. State of Kerala (1973) 4 SCC 225</p>
+      </div>
+      <span style="font-size:0.8rem; color:#94a3b8; font-weight:600;">Full Pedagogical Freedom</span>
+    </div>
+
+    <div class="story-prose">
+      <p>
+        <strong>The Dilemma Aspirants Face:</strong> Every textbook lists twenty random ingredients of the Basic Structure (Secularism, Federalism, Free Elections, Rule of Law) and asks the student to memorize them. But students inevitably fail the higher-order question: <em>Why can Parliament amend any fundamental right under Article 368, but cannot amend the Basic Structure, even though the words 'Basic Structure' never appear in the Constitution?</em>
+      </p>
+      <p>
+        <strong>The Pedagogical Invention:</strong> Stop teaching it as a list. Teach it as an <em>architectural Roman arch</em>. The Constitution is not a tent that can be folded and reshaped at will by a transient parliamentary majority; it is a monumental stone cathedral. Parliament and the State Legislatures are merely the masonry stones inside the arch. But the <strong>Keystone</strong> that locks the arch against gravity is <strong>Judicial Review &amp; Constitutional Supremacy</strong>. If a 2/3rds majority removes a stone to renovate the hall, the building stands. But if Parliament tries to remove the Keystone, the entire arch collapses into executive tyranny.
+      </p>
+    </div>
+
+    <!-- Visual Canvas: The SVG Arch -->
+    <div class="visual-canvas">
+      <svg viewBox="0 0 1000 480" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="keystoneGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#d97706"/>
+          </linearGradient>
+          <linearGradient id="pillarBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="pillarCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0e7490"/>
+            <stop offset="100%" stop-color="#155e75"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Background Vault Structure -->
+        <path d="M 150 420 A 350 320 0 0 1 850 420" fill="none" stroke="#334155" stroke-width="4" stroke-dasharray="6,6"/>
+        <line x1="50" y1="420" x2="950" y2="420" stroke="#475569" stroke-width="3"/>
+
+        <!-- Ground Pedestals -->
+        <rect x="80" y="380" width="160" height="40" fill="#1e293b" stroke="#64748b" rx="4"/>
+        <text x="160" y="405" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">SOVEREIGNTY OF THE PEOPLE</text>
+
+        <rect x="760" y="380" width="160" height="40" fill="#1e293b" stroke="#64748b" rx="4"/>
+        <text x="840" y="405" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">REPUBLICAN GOVERNANCE</text>
+
+        <!-- Left Vault Stones -->
+        <!-- Stone 1: Federalism -->
+        <g transform="translate(130, 290) rotate(-45)">
+          <rect width="130" height="70" rx="6" fill="url(#pillarBlue)" stroke="#3b82f6" stroke-width="2"/>
+          <text x="65" y="32" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">FEDERALISM</text>
+          <text x="65" y="48" fill="#93c5fd" font-size="9" text-anchor="middle">Centre-State Equilibrium</text>
+        </g>
+
+        <!-- Stone 2: Secularism -->
+        <g transform="translate(260, 180) rotate(-25)">
+          <rect width="130" height="70" rx="6" fill="url(#pillarBlue)" stroke="#3b82f6" stroke-width="2"/>
+          <text x="65" y="32" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">SECULARISM</text>
+          <text x="65" y="48" fill="#93c5fd" font-size="9" text-anchor="middle">S.R. Bommai (1994)</text>
+        </g>
+
+        <!-- Stone 3: Fundamental Freedoms -->
+        <g transform="translate(390, 110) rotate(-10)">
+          <rect width="125" height="70" rx="6" fill="url(#pillarCyan)" stroke="#06b6d4" stroke-width="2"/>
+          <text x="62" y="32" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">FUNDAMENTAL RIGHTS</text>
+          <text x="62" y="48" fill="#a5f3fc" font-size="9" text-anchor="middle">Part III Golden Triangle</text>
+        </g>
+
+        <!-- THE KEYSTONE: Judicial Review & Constitutional Supremacy -->
+        <g transform="translate(440, 50)" filter="url(#glow)">
+          <polygon points="10,0 110,0 95,95 25,95" fill="url(#keystoneGlow)" stroke="#fef08a" stroke-width="2.5"/>
+          <text x="60" y="35" fill="#0f172a" font-size="12" font-weight="900" text-anchor="middle">KEYSTONE</text>
+          <text x="60" y="52" fill="#451a03" font-size="10" font-weight="800" text-anchor="middle">JUDICIAL REVIEW</text>
+          <text x="60" y="68" fill="#78350f" font-size="8.5" font-weight="700" text-anchor="middle">Art 13, 32, 136, 142</text>
+        </g>
+
+        <!-- Right Vault Stones -->
+        <!-- Stone 5: Separation of Powers -->
+        <g transform="translate(560, 95) rotate(10)">
+          <rect width="125" height="70" rx="6" fill="url(#pillarCyan)" stroke="#06b6d4" stroke-width="2"/>
+          <text x="62" y="32" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">SEPARATION OF POWERS</text>
+          <text x="62" y="48" fill="#a5f3fc" font-size="9" text-anchor="middle">Executive/Leg/Judiciary</text>
+        </g>
+
+        <!-- Stone 6: Democracy & Free Polls -->
+        <g transform="translate(675, 140) rotate(25)">
+          <rect width="130" height="70" rx="6" fill="url(#pillarBlue)" stroke="#3b82f6" stroke-width="2"/>
+          <text x="65" y="32" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">DEMOCRACY &amp; VOTING</text>
+          <text x="65" y="48" fill="#93c5fd" font-size="9" text-anchor="middle">Indira Gandhi (1975)</text>
+        </g>
+
+        <!-- Stone 7: Rule of Law -->
+        <g transform="translate(770, 220) rotate(45)">
+          <rect width="130" height="70" rx="6" fill="url(#pillarBlue)" stroke="#3b82f6" stroke-width="2"/>
+          <text x="65" y="32" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">RULE OF LAW</text>
+          <text x="65" y="48" fill="#93c5fd" font-size="9" text-anchor="middle">Minerva Mills (1980)</text>
+        </g>
+
+        <!-- Dynamic Stress Line: Parliament Amending Power -->
+        <g transform="translate(500, 310)">
+          <circle cx="0" cy="0" r="45" fill="rgba(244, 63, 94, 0.15)" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,4"/>
+          <text x="0" y="-8" fill="#fda4af" font-size="10" font-weight="700" text-anchor="middle">PARLIAMENT</text>
+          <text x="0" y="8" fill="#ffffff" font-size="11" font-weight="800" text-anchor="middle">ARTICLE 368</text>
+          <text x="0" y="22" fill="#f43f5e" font-size="8.5" font-weight="700" text-anchor="middle">Constituent Power</text>
+          <line x1="0" y1="-45" x2="0" y2="-150" stroke="#f43f5e" stroke-width="2" marker-end="url(#arrow)"/>
+          <text x="15" y="-95" fill="#f43f5e" font-size="10" font-weight="700">CANNOT DESTROY ARCH</text>
+        </g>
+
+        <!-- Explanatory Caption -->
+        <text x="500" y="460" fill="#94a3b8" font-size="12" text-anchor="middle">
+          The 7:6 majority in Kesavananda ruled: Under Article 368, Parliament may amend any brick, but cannot demolish the structural architecture that holds the Republic upright.
+        </text>
+      </svg>
+    </div>
+
+    <div class="breakdown-grid">
+      <div class="breakdown-item">
+        <h4 style="color:#c4b5fd;">The Crisis (1967-1973)</h4>
+        <p>Golaknath (1967) barred Parliament from touching fundamental rights. Indira Gandhi passed the 24th &amp; 25th Amendments to assert unlimited amending supremacy.</p>
+      </div>
+      <div class="breakdown-item">
+        <h4 style="color:#6ee7b7;">Nani Palkhivala Master Argument</h4>
+        <p>"The power to amend is not the power to destroy. An artisan hired to repair a house cannot pull down the foundations and build a prison."</p>
+      </div>
+      <div class="breakdown-item">
+        <h4 style="color:#fde68a;">The Historic 7:6 Formula</h4>
+        <p>Chief Justice S.M. Sikri delivered the narrowest 7:6 verdict on 24 April 1973. Upheld 24th Amendment, but subjected all future amendments to the Basic Structure test.</p>
+      </div>
+    </div>
+
+    <div class="exam-takeaway">
+      <strong>Mains 11-Marker Architectural Synthesis:</strong> Whenever a question asks *"Is the Basic Structure an undemocratic judicial usurpation?"*, begin your essay with this architectural load-bearing metaphor. Explain that without the keystone, legislative majorities could turn a 5-year tenure into a perpetual dictatorship by simple 2/3rds statutory amendment (as Indira Gandhi attempted with the 39th Amendment, which the Supreme Court struck down using this exact arch in 1975).
+    </div>
+  </article>
+
+  <!-- ======================================================== -->
+  <!-- INVENTION 2: THE QUANTUM PRISM OF PERSONAL LIBERTY (ART 21)-->
+  <!-- ======================================================== -->
+  <article class="invention-card" id="invention-prism">
+    <div class="invention-header">
+      <div>
+        <span class="concept-tag emerald">Invention 02: Optical Refraction Model</span>
+        <h2 style="font-size:1.6rem; color:#ffffff; margin-top:0.4rem;">The Quantum Prism: Evolution of Article 21</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;">From A.K. Gopalan (1950) Silo to Maneka Gandhi (1978) Spectrum &amp; Beyond</p>
+      </div>
+      <span style="font-size:0.8rem; color:#94a3b8; font-weight:600;">Autonomous Pedagogy</span>
+    </div>
+
+    <div class="story-prose">
+      <p>
+        <strong>The Dilemma Aspirants Face:</strong> How did 21 words written in 1949: <em>"No person shall be deprived of his life or personal liberty except according to procedure established by law"</em> expand into a universe of over thirty fundamental rights, including privacy, speedy trial, clean water, pollution-free air, and the 2024 right against climate change?
+      </p>
+      <p>
+        <strong>The Pedagogical Invention:</strong> Model Article 21 as a <strong>Beam of White Light entering an Optical Prism</strong>. In 1950 (*Gopalan*), the Supreme Court treated Part III as separate, opaque silos: Article 14 was a closed room, Article 19 was a separate room, and Article 21 was an airtight box. As long as Parliament passed a formal statutory procedure, courts could not ask if the law was cruel or unreasonable. But in 1978 (*Maneka Gandhi*), Justice P.N. Bhagwati forged the <strong>Golden Triangle</strong> (Articles 14, 19, and 21), transforming the closed box into an optical prism: every procedure must now be <em>Just, Fair, and Reasonable</em>. The white ray of raw existence entered the prism and refracted into a vibrant spectrum of human dignity.
+      </p>
+    </div>
+
+    <!-- Visual Canvas: The Optical Prism SVG -->
+    <div class="visual-canvas">
+      <svg viewBox="0 0 1000 480" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="prismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(59, 130, 246, 0.4)"/>
+            <stop offset="100%" stop-color="rgba(16, 185, 129, 0.2)"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Incident Ray: Gopalan 1950 (Single Monochromatic Ray) -->
+        <g transform="translate(60, 240)">
+          <line x1="0" y1="0" x2="260" y2="0" stroke="#94a3b8" stroke-width="4"/>
+          <circle cx="0" cy="0" r="5" fill="#94a3b8"/>
+          <text x="10" y="-15" fill="#f1f5f9" font-size="12" font-weight="700">1950: GOPALAN SILO</text>
+          <text x="10" y="20" fill="#94a3b8" font-size="10">Procedure Established by Law (Bare Statute)</text>
+          <text x="10" y="36" fill="#f43f5e" font-size="9.5">Mere animal existence; courts cannot test fairness</text>
+        </g>
+
+        <!-- The Golden Triangle Prism (Articles 14, 19, 21) -->
+        <g transform="translate(360, 70)">
+          <!-- Equilateral Triangle -->
+          <polygon points="120,30 240,320 0,320" fill="url(#prismGrad)" stroke="#38bdf8" stroke-width="3"/>
+          
+          <!-- Vertex Labels -->
+          <circle cx="120" cy="30" r="7" fill="#f59e0b"/>
+          <text x="120" y="15" fill="#f59e0b" font-size="13" font-weight="800" text-anchor="middle">ART 14: EQUALITY</text>
+          <text x="120" y="-2" fill="#cbd5e1" font-size="9" text-anchor="middle">Non-Arbitrariness</text>
+
+          <circle cx="0" cy="320" r="7" fill="#3b82f6"/>
+          <text x="-10" y="345" fill="#93c5fd" font-size="12" font-weight="800" text-anchor="end">ART 19: 6 FREEDOMS</text>
+          <text x="-10" y="360" fill="#cbd5e1" font-size="9" text-anchor="end">Reasonable Restrictions</text>
+
+          <circle cx="240" cy="320" r="7" fill="#10b981"/>
+          <text x="250" y="345" fill="#6ee7b7" font-size="12" font-weight="800">ART 21: LIFE &amp; LIBERTY</text>
+          <text x="250" y="360" fill="#cbd5e1" font-size="9">Dignity &amp; Fair Procedure</text>
+
+          <text x="120" y="190" fill="#ffffff" font-size="14" font-weight="900" text-anchor="middle">THE GOLDEN</text>
+          <text x="120" y="210" fill="#38bdf8" font-size="14" font-weight="900" text-anchor="middle">TRIANGLE</text>
+          <text x="120" y="230" fill="#cbd5e1" font-size="9.5" text-anchor="middle">Maneka Gandhi (1978)</text>
+          <text x="120" y="246" fill="#fef08a" font-size="9" font-weight="700" text-anchor="middle">"Just, Fair &amp; Reasonable"</text>
+        </g>
+
+        <!-- Refracted Rainbow Rays of Enriched Rights -->
+        <!-- Ray 1: Right to Privacy -->
+        <g transform="translate(560, 200)">
+          <line x1="0" y1="0" x2="260" y2="-120" stroke="#a855f7" stroke-width="3"/>
+          <circle cx="260" cy="-120" r="4" fill="#a855f7"/>
+          <rect x="270" y="-135" width="160" height="32" rx="4" fill="#1e1b4b" stroke="#a855f7"/>
+          <text x="280" y="-115" fill="#e9d5ff" font-size="10.5" font-weight="700">RIGHT TO PRIVACY</text>
+          <text x="280" y="-103" fill="#c084fc" font-size="8.5">K.S. Puttaswamy (2017)</text>
+        </g>
+
+        <!-- Ray 2: Right to Clean Environment & Climate -->
+        <g transform="translate(565, 215)">
+          <line x1="0" y1="0" x2="255" y2="-50" stroke="#10b981" stroke-width="3"/>
+          <circle cx="255" cy="-50" r="4" fill="#10b981"/>
+          <rect x="265" y="-65" width="170" height="32" rx="4" fill="#064e3b" stroke="#10b981"/>
+          <text x="275" y="-45" fill="#a7f3d0" font-size="10.5" font-weight="700">RIGHT AGAINST CLIMATE RISK</text>
+          <text x="275" y="-33" fill="#6ee7b7" font-size="8.5">M.K. Ranjitsinhji (2024)</text>
+        </g>
+
+        <!-- Ray 3: Right to Dignity & Decriminalization -->
+        <g transform="translate(570, 230)">
+          <line x1="0" y1="0" x2="250" y2="15" stroke="#f59e0b" stroke-width="3"/>
+          <circle cx="250" cy="15" r="4" fill="#f59e0b"/>
+          <rect x="260" y="0" width="165" height="32" rx="4" fill="#451a03" stroke="#f59e0b"/>
+          <text x="270" y="20" fill="#fef08a" font-size="10.5" font-weight="700">DIGNITY &amp; AUTONOMY</text>
+          <text x="270" y="32" fill="#fcd34d" font-size="8.5">Navtej Johar &amp; Joseph Shine</text>
+        </g>
+
+        <!-- Ray 4: Right to Livelihood & Shelter -->
+        <g transform="translate(565, 245)">
+          <line x1="0" y1="0" x2="255" y2="80" stroke="#06b6d4" stroke-width="3"/>
+          <circle cx="255" cy="80" r="4" fill="#06b6d4"/>
+          <rect x="265" y="65" width="160" height="32" rx="4" fill="#164e63" stroke="#06b6d4"/>
+          <text x="275" y="85" fill="#cffafe" font-size="10.5" font-weight="700">LIVELIHOOD &amp; SHELTER</text>
+          <text x="275" y="97" fill="#67e8f9" font-size="8.5">Olga Tellis (1985)</text>
+        </g>
+
+        <!-- Ray 5: Speedy Trial & Legal Aid -->
+        <g transform="translate(560, 260)">
+          <line x1="0" y1="0" x2="260" y2="140" stroke="#ec4899" stroke-width="3"/>
+          <circle cx="260" cy="140" r="4" fill="#ec4899"/>
+          <rect x="270" y="125" width="160" height="32" rx="4" fill="#500724" stroke="#ec4899"/>
+          <text x="280" y="145" fill="#fbcfe8" font-size="10.5" font-weight="700">SPEEDY TRIAL &amp; BAIL</text>
+          <text x="280" y="157" fill="#f472b6" font-size="8.5">Hussainara Khatoon (1979)</text>
+        </g>
+
+        <!-- Bottom Timeline Marker -->
+        <line x1="100" y1="440" x2="900" y2="440" stroke="#334155" stroke-width="2"/>
+        <circle cx="200" cy="440" r="5" fill="#94a3b8"/>
+        <text x="200" y="465" fill="#94a3b8" font-size="11" text-anchor="middle">1950 (A.K. Gopalan)</text>
+        
+        <circle cx="480" cy="440" r="5" fill="#38bdf8"/>
+        <text x="480" y="465" fill="#38bdf8" font-size="11" font-weight="700" text-anchor="middle">1978 (Maneka Gandhi)</text>
+
+        <circle cx="820" cy="440" r="5" fill="#10b981"/>
+        <text x="820" y="465" fill="#10b981" font-size="11" font-weight="700" text-anchor="middle">2024 (Ranjitsinhji)</text>
+      </svg>
+    </div>
+
+    <div class="breakdown-grid">
+      <div class="breakdown-item">
+        <h4 style="color:#6ee7b7;">Gopalan's Tragedy (1950)</h4>
+        <p>A.K. Gopalan challenged preventive detention under Art 19. CJI Kania ruled Part III rights are mutually exclusive silos. If Art 21 is satisfied, Art 19 is dead.</p>
+      </div>
+      <div class="breakdown-item">
+        <h4 style="color:#38bdf8;">The Passport Seizure (1978)</h4>
+        <p>Maneka Gandhi's passport was impounded without giving reasons "in public interest". Justice Bhagwati held that an unjust procedure violates Art 14 equality.</p>
+      </div>
+      <div class="breakdown-item">
+        <h4 style="color:#c084fc;">Substantive Due Process</h4>
+        <p>India rejected American "due process" in 1949; but in 1978, the Court smuggled Due Process through the backdoor of the Golden Triangle.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- ======================================================== -->
+  <!-- INVENTION 3: THE WRIT ARSENAL TACTICAL RADAR              -->
+  <!-- ======================================================== -->
+  <article class="invention-card" id="invention-writs">
+    <div class="invention-header">
+      <div>
+        <span class="concept-tag amber">Invention 03: Constitutional Defense Radar</span>
+        <h2 style="font-size:1.6rem; color:#ffffff; margin-top:0.4rem;">The Tactical Defense Grid: The Five Extraordinary Writs</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Article 32 (Supreme Court) &amp; Article 226 (High Courts)</p>
+      </div>
+      <span style="font-size:0.8rem; color:#94a3b8; font-weight:600;">Intuitive Functional Mapping</span>
+    </div>
+
+    <div class="story-prose">
+      <p>
+        <strong>The Dilemma Aspirants Face:</strong> Candidates constantly confuse <em>Prohibition</em> and <em>Certiorari</em>, or fail to state whether <em>Mandamus</em> lies against a private entity or a Governor. Memorizing Latin terms produces rapid forgetting under examination pressure.
+      </p>
+      <p>
+        <strong>The Pedagogical Invention:</strong> Treat the five writs as a <strong>Tactical Interception Grid</strong>. Don't teach them alphabetically; teach them by the <em>State Pathology</em> they intercept:
+        <br/>1. <strong>Physical Abduction:</strong> The state kidnaps a body &rarr; <em>Habeas Corpus</em> (Emergency Extraction).
+        <br/>2. <strong>Administrative Paralysis:</strong> An officer sleeps on a legal duty &rarr; <em>Mandamus</em> (Operational Command).
+        <br/>3. <strong>Judicial Overreach in Flight:</strong> A lower court exceeds its power right now &rarr; <em>Prohibition</em> (In-flight Interception).
+        <br/>4. <strong>Toxic Verdict Already Passed:</strong> An illegal ruling is on the books &rarr; <em>Certiorari</em> (Quashing &amp; Extraction).
+        <br/>5. <strong>Usurpation of Public Throne:</strong> An unqualified crony sits in a public office &rarr; <em>Quo Warranto</em> (Title Verification).
+      </p>
+    </div>
+
+    <!-- Visual Canvas: Tactical Interception Radar SVG -->
+    <div class="visual-canvas">
+      <svg viewBox="0 0 1000 480" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="radarScan" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(6, 182, 212, 0.25)"/>
+            <stop offset="70%" stop-color="rgba(15, 23, 42, 0.6)"/>
+            <stop offset="100%" stop-color="#090d16"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Radar Background Circles -->
+        <circle cx="500" cy="240" r="210" fill="url(#radarScan)" stroke="#1e293b" stroke-width="1.5"/>
+        <circle cx="500" cy="240" r="150" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="4,4"/>
+        <circle cx="500" cy="240" r="85" fill="none" stroke="#475569" stroke-width="1"/>
+
+        <!-- Center Hub: The Citizen & Courts -->
+        <circle cx="500" cy="240" r="38" fill="#0f172a" stroke="#06b6d4" stroke-width="2.5"/>
+        <text x="500" y="235" fill="#f8fafc" font-size="10" font-weight="900" text-anchor="middle">ART 32 / 226</text>
+        <text x="500" y="250" fill="#38bdf8" font-size="8.5" font-weight="700" text-anchor="middle">CITIZEN SHIELD</text>
+
+        <!-- Node 1: North (Habeas Corpus) -->
+        <g transform="translate(500, 45)">
+          <line x1="0" y1="0" x2="0" y2="157" stroke="#f43f5e" stroke-width="2"/>
+          <rect x="-95" y="-30" width="190" height="58" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+          <text x="0" y="-10" fill="#fda4af" font-size="12" font-weight="800" text-anchor="middle">1. HABEAS CORPUS</text>
+          <text x="0" y="6" fill="#f1f5f9" font-size="9.5" text-anchor="middle">"Produce the Body"</text>
+          <text x="0" y="20" fill="#94a3b8" font-size="8.5" text-anchor="middle">Against Public &amp; Private Arbitrary Custody</text>
+        </g>
+
+        <!-- Node 2: East (Mandamus) -->
+        <g transform="translate(810, 240)">
+          <line x1="-120" y1="0" x2="-272" y2="0" stroke="#06b6d4" stroke-width="2"/>
+          <rect x="-10" y="-30" width="190" height="58" rx="8" fill="#1e293b" stroke="#06b6d4" stroke-width="2"/>
+          <text x="85" y="-10" fill="#67e8f9" font-size="12" font-weight="800" text-anchor="middle">2. MANDAMUS</text>
+          <text x="85" y="6" fill="#f1f5f9" font-size="9.5" text-anchor="middle">"We Command Action"</text>
+          <text x="85" y="20" fill="#94a3b8" font-size="8.5" text-anchor="middle">Enforces Statutory Duty (Not against Prez/Gov)</text>
+        </g>
+
+        <!-- Node 3: South-East (Prohibition) -->
+        <g transform="translate(710, 400)">
+          <line x1="-60" y1="-30" x2="-182" y2="-135" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="-85" y="-20" width="180" height="54" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+          <text x="5" y="-2" fill="#fde68a" font-size="11.5" font-weight="800" text-anchor="middle">3. PROHIBITION</text>
+          <text x="5" y="14" fill="#f1f5f9" font-size="9" text-anchor="middle">"To Forbid During Trial"</text>
+          <text x="5" y="26" fill="#94a3b8" font-size="8" text-anchor="middle">Preventive: Halts lower court overreach</text>
+        </g>
+
+        <!-- Node 4: South-West (Certiorari) -->
+        <g transform="translate(290, 400)">
+          <line x1="60" y1="-30" x2="182" y2="-135" stroke="#a855f7" stroke-width="2"/>
+          <rect x="-95" y="-20" width="180" height="54" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+          <text x="-5" y="-2" fill="#e9d5ff" font-size="11.5" font-weight="800" text-anchor="middle">4. CERTIORARI</text>
+          <text x="-5" y="14" fill="#f1f5f9" font-size="9" text-anchor="middle">"To Be Certified &amp; Quashed"</text>
+          <text x="-5" y="26" fill="#94a3b8" font-size="8" text-anchor="middle">Curative: Annuls verdict after completion</text>
+        </g>
+
+        <!-- Node 5: West (Quo Warranto) -->
+        <g transform="translate(190, 240)">
+          <line x1="120" y1="0" x2="272" y2="0" stroke="#10b981" stroke-width="2"/>
+          <rect x="-180" y="-30" width="190" height="58" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+          <text x="-85" y="-10" fill="#6ee7b7" font-size="12" font-weight="800" text-anchor="middle">5. QUO WARRANTO</text>
+          <text x="-85" y="6" fill="#f1f5f9" font-size="9.5" text-anchor="middle">"By What Warrant?"</text>
+          <text x="-85" y="20" fill="#94a3b8" font-size="8.5" text-anchor="middle">Evicts Usurper from Substantive Public Post</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="breakdown-grid">
+      <div class="breakdown-item">
+        <h4 style="color:#fde68a;">Prohibition vs. Certiorari</h4>
+        <p><strong>Prohibition</strong> is preventive: it shoots down an illegal hearing mid-flight before the verdict is pronounced. <strong>Certiorari</strong> is curative: it quashes an unconstitutional verdict already passed.</p>
+      </div>
+      <div class="breakdown-item">
+        <h4 style="color:#67e8f9;">Article 32 vs. 226 Scope</h4>
+        <p>Article 32 is narrower in scope (Fundamental Rights only), but stronger in nature (itself a Fundamental Right that cannot be denied). Article 226 is wider (Fundamental Rights + any legal right), but discretionary.</p>
+      </div>
+      <div class="breakdown-item">
+        <h4 style="color:#6ee7b7;">The Locus Standi Exception</h4>
+        <p>In <em>Habeas Corpus</em> (a friend or relative can file for the detainee) and <em>Quo Warranto</em> (any public-spirited citizen can file), strict locus standi is relaxed.</p>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer style="text-align:center; padding:3rem 1rem; color:#64748b; font-size:0.85rem; border-top:1px solid #1f2937;">
+  StudyForge Sovereign Pedagogical Lab . Autonomous Visual Architecture . Zero-Dash Verified
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+import os
+f = 'subjects/polity/02-production/_temp/01b-station-5-6.html'
+raw = open(f, 'rb').read()
+t = raw.decode('utf-8')
+print('size bytes:', len(raw))
+print('ends with </html>:', t.rstrip().endswith('</html>'))
+print('sections:', t.count('id="s5"'), t.count('id="s6"'), t.count('id="r1"'))
+print('svg:', t.count('<svg'), t.count('</svg>'))
+print('rect:', t.count('<rect'), 'line:', t.count('<line'), 'table:', t.count('<table>'))
+print('question marks:', t.count('?'))
+print('em dash:', t.count(chr(0x2014)), 'en dash:', t.count(chr(0x2013)))
+print('middle dots:', t.count(chr(0x00B7)))
+print('text twin:', 'Text Twin of Figure 01B-S5' in t)
+print('45-sec sketch:', 'Station 5: 45-Second Ballpoint' in t)
+print('model cards:', '3-Marker: Charter Act of 1833' in t, '5-Marker' in t, '11-Marker: Trace the evolution' in t)
+print('matrix:', 'Mega Comparison Matrix' in t)
+print('sketch bank:', 'Station 6: 45-Second Ballpoint Exam Sketch Bank' in t)

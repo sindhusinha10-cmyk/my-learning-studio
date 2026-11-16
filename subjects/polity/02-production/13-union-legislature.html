@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13: The Union Legislature (Parliament, Lawmaking & Committees) - StudyForge Polity</title>
+<style>
+:root {
+  --primary: #1e293b;
+  --primary-accent: #2563eb;
+  --primary-light: #eff6ff;
+  --primary-border: #bfdbfe;
+  --accent: #b45309;
+  --text-main: #1f2937;
+  --text-muted: #4b5563;
+  --bg-page: #f8fafc;
+  --bg-card: #ffffff;
+  --radius: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.65;
+  color: var(--text-main);
+  background: var(--bg-page);
+  padding: 0;
+}
+.header-bar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-bar .brand { font-size: 1rem; font-weight: 800; color: #1e3a8a; }
+.header-bar .nav-links a {
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-left: 1.25rem;
+}
+.header-bar .nav-links a:hover { color: #1e3a8a; }
+.container { max-width: 1040px; margin: 2rem auto; padding: 0 1.5rem; }
+.hero-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow);
+}
+.hero-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  background: var(--primary-light);
+  color: var(--primary-accent);
+  margin-bottom: 1rem;
+}
+.hero-title { font-size: 2.2rem; font-weight: 800; color: #0f172a; margin-bottom: 0.75rem; }
+.hero-desc { font-size: 1.05rem; color: #475569; max-width: 800px; margin-bottom: 1.5rem; }
+.station-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow);
+}
+.station-header {
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.station-title { font-size: 1.4rem; font-weight: 700; color: #1e293b; }
+.station-tag { font-size: 0.8rem; font-weight: 600; color: #64748b; background: #f1f5f9; padding: 0.2rem 0.6rem; border-radius: 4px; }
+.scaffold-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+.scaffold-box {
+  background: #f8fafc;
+  border-left: 4px solid #cbd5e1;
+  padding: 1rem 1.25rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+.scaffold-box.trigger { border-left-color: #3b82f6; background: #eff6ff; }
+.scaffold-box.mechanism { border-left-color: #10b981; background: #f0fdf4; }
+.scaffold-box.outcome { border-left-color: #8b5cf6; background: #f5f3ff; }
+.scaffold-box.trap { border-left-color: #f59e0b; background: #fffbeb; }
+.scaffold-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem; color: #475569; }
+.scaffold-text { font-size: 0.92rem; color: #334155; }
+.visual-section {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin: 1.75rem 0;
+}
+.visual-title { font-size: 1rem; font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: space-between; }
+.svg-wrap { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; margin-top: 1rem; overflow-x: auto; }
+.svg-wrap svg { width: 100%; height: auto; display: block; }
+.text-twin {
+  background: #f1f5f9;
+  border-left: 3px solid #64748b;
+  padding: 0.85rem 1.2rem;
+  font-size: 0.88rem;
+  color: #334155;
+  margin-top: 1rem;
+  border-radius: 0 4px 4px 0;
+}
+.sketch-box {
+  background: #fffdf5;
+  border: 1px dashed #d97706;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: #78350f;
+}
+.qa-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+.qa-header { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 0.75rem; }
+.qa-item { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; }
+.qa-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.qa-q { font-weight: 600; font-size: 0.88rem; color: #1e3a8a; margin-bottom: 0.25rem; }
+.qa-a { font-size: 0.88rem; color: #334155; }
+</style>
+</head>
+<body>
+
+<header class="header-bar">
+  <div class="brand">StudyForge Polity . Part V: The Union</div>
+  <nav class="nav-links">
+    <a href="12-union-executive.html">Prev: Executive</a>
+    <a href="../blueprint-studio.html">Blueprint Studio</a>
+    <a href="14-state-executive.html">Next: State Govt</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero-card">
+    <span class="hero-badge">Part V . Chapter II: Parliament (Articles 79 to 122)</span>
+    <h1 class="hero-title">Chapter 13: The Union Legislature</h1>
+    <p class="hero-desc">
+      A forensic, comprehensive structural analysis of the Parliament of India, comprising the President, Council of States (Rajya Sabha), and House of the People (Lok Sabha). Covers parliamentary devices, legislative procedure, money bills, financial bills, the budgetary cycle, and parliamentary committees.
+    </p>
+  </section>
+
+  <!-- STATION 13.1: LAWMAKING & MONEY BILLS -->
+  <article class="station-card" id="station-13-1">
+    <div class="station-header">
+      <h2 class="station-title">Station 13.1: Lawmaking Machinery &amp; The Money Bill Asymmetry (Articles 107 to 111)</h2>
+      <span class="station-tag">Fact Range: F-21-001 to F-21-040</span>
+    </div>
+
+    <div class="scaffold-grid">
+      <div class="scaffold-box trigger">
+        <div class="scaffold-label">1. Catalyst / Trigger</div>
+        <div class="scaffold-text">
+          Democratic legitimacy demands that the taxation and expenditure of public funds rest solely with the directly elected representatives of the people, necessitating an asymmetric bicameral system where the popular house has legislative pre-eminence over public finances.
+        </div>
+      </div>
+      <div class="scaffold-box mechanism">
+        <div class="scaffold-label">2. Statutory Mechanism</div>
+        <div class="scaffold-text">
+          Article 109 governs Money Bills (defined in Art 110). A Money Bill can only be introduced in Lok Sabha on President recommendation. Rajya Sabha cannot reject or amend; must return within 14 days with recommendations. Speaker certificate is final (Art 110(3)). No joint sitting is permitted for Money Bills (Art 108).
+        </div>
+      </div>
+      <div class="scaffold-box outcome">
+        <div class="scaffold-label">3. Institutional Outcome</div>
+        <div class="scaffold-text">
+          Guarantees executive stability by ensuring the cabinet can finance public administration without facing chronic legislative gridlock from an unelected or indirectly elected upper chamber.
+        </div>
+      </div>
+      <div class="scaffold-box trap">
+        <div class="scaffold-label">4. Exam Trap & PSC Pitfall</div>
+        <div class="scaffold-text">
+          Financial Bill (I) under Art 117(1) requires President recommendation and introduction only in Lok Sabha, but once introduced, follows the ordinary bill procedure (Rajya Sabha can reject or amend, joint sitting applies). Financial Bill (II) under Art 117(3) can originate in either house.
+        </div>
+      </div>
+    </div>
+
+    <!-- CALM MATTE SVG -->
+    <div class="visual-section">
+      <div class="visual-title">
+        <span>Recommended Visual: Comparative Bill Pathway &amp; Joint Sitting Decision Tree</span>
+        <span style="font-size:0.75rem; color:#2563eb; font-weight:600;">SVG Architecture</span>
+      </div>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1000 320" xmlns="http://www.w3.org/2000/svg">
+          <rect width="1000" height="320" fill="#f8fafc" rx="8"/>
+          <!-- Column 1: Ordinary Bill -->
+          <rect x="30" y="30" width="300" height="260" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5" rx="6"/>
+          <text x="180" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">Ordinary Bill (Art 107)</text>
+          <line x1="45" y1="80" x2="315" y2="80" stroke="#bfdbfe" stroke-width="1"/>
+          <text x="50" y="105" font-size="11" fill="#1e40af">- Origin: Either House (LS or RS)</text>
+          <text x="50" y="130" font-size="11" fill="#1e40af">- Recommendation: Not required</text>
+          <text x="50" y="155" font-size="11" fill="#1e40af">- RS Powers: Can reject or amend</text>
+          <text x="50" y="180" font-size="11" fill="#1e40af">- RS Delay Max: 6 Months</text>
+          <rect x="45" y="200" width="270" height="70" fill="#dbeafe" stroke="#3b82f6" rx="4"/>
+          <text x="55" y="222" font-size="11" font-weight="700" fill="#1e3a8a">Joint Sitting (Art 108): YES</text>
+          <text x="55" y="240" font-size="10" fill="#1e40af">Summoned by President;</text>
+          <text x="55" y="256" font-size="10" fill="#475569">Presided by Lok Sabha Speaker.</text>
+
+          <!-- Column 2: Money Bill -->
+          <rect x="350" y="30" width="300" height="260" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5" rx="6"/>
+          <text x="500" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">Money Bill (Art 110)</text>
+          <line x1="365" y1="80" x2="635" y2="80" stroke="#fecaca" stroke-width="1"/>
+          <text x="370" y="105" font-size="11" fill="#b91c1c">- Origin: Lok Sabha ONLY</text>
+          <text x="370" y="130" font-size="11" fill="#b91c1c">- Recommendation: President MANDATORY</text>
+          <text x="370" y="155" font-size="11" fill="#b91c1c">- RS Powers: Cannot reject or amend</text>
+          <text x="370" y="180" font-size="11" fill="#b91c1c">- RS Delay Max: Exactly 14 Days</text>
+          <rect x="365" y="200" width="270" height="70" fill="#fee2e2" stroke="#ef4444" rx="4"/>
+          <text x="375" y="222" font-size="11" font-weight="700" fill="#991b1b">Joint Sitting (Art 108): STRICTLY NO</text>
+          <text x="375" y="240" font-size="10" fill="#b91c1c">Deemed passed after 14 days;</text>
+          <text x="375" y="256" font-size="10" fill="#7f1d1d">President cannot return for review.</text>
+
+          <!-- Column 3: Financial Bill I & II -->
+          <rect x="670" y="30" width="300" height="260" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5" rx="6"/>
+          <text x="820" y="65" font-family="-apple-system, sans-serif" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">Financial Bills (Art 117)</text>
+          <line x1="685" y1="80" x2="955" y2="80" stroke="#bbf7d0" stroke-width="1"/>
+          <text x="690" y="105" font-size="11" fill="#15803d">- Fin Bill I (117(1)): LS only + Pres Rec</text>
+          <text x="690" y="130" font-size="11" fill="#15803d">- Fin Bill II (117(3)): Either House</text>
+          <text x="690" y="155" font-size="11" fill="#15803d">- RS Powers: Full powers to amend/reject</text>
+          <text x="690" y="180" font-size="11" fill="#15803d">- Treated as Ordinary Bill after introduction</text>
+          <rect x="685" y="200" width="270" height="70" fill="#dcfce7" stroke="#22c55e" rx="4"/>
+          <text x="695" y="222" font-size="11" font-weight="700" fill="#166534">Joint Sitting (Art 108): YES</text>
+          <text x="695" y="240" font-size="10" fill="#15803d">Applies if deadlock exceeds 6 months;</text>
+          <text x="695" y="256" font-size="10" fill="#14532d">Subject to Speaker precedence.</text>
+        </svg>
+      </div>
+
+      <div class="text-twin">
+        <strong>Accessible Text Twin:</strong> The legislative procedure establishes an asymmetry between Ordinary Bills and Money Bills. Ordinary bills can originate in either House, require no presidential recommendation, allow Rajya Sabha a six-month delay with full amending and rejection powers, and can be resolved through an Article 108 joint sitting presided over by the Speaker. Money bills under Article 110 can only originate in Lok Sabha on presidential recommendation, give Rajya Sabha only fourteen days to recommend changes, forbid joint sittings, and cannot be returned by the President.
+      </div>
+
+      <div class="sketch-box">
+        <strong>45-Second Exam Sketch:</strong> Draw a 3-way vertical comparison table: Headers: "Ordinary (107)", "Money (110)", "Constitution Am (368)". Rows: Origin (Either / LS Only / Either), RS Delay (6 Mo / 14 Days / None), Joint Sitting (Yes / No / No).
+      </div>
+    </div>
+
+    <!-- MODEL ANSWERS -->
+    <div class="qa-box">
+      <div class="qa-header">Model Exam Practice &amp; Evaluator Criteria</div>
+      <div class="qa-item">
+        <div class="qa-q">3-Marker: What is the significance of the Speaker's certificate under Article 110(3)?</div>
+        <div class="qa-a">The decision of the Lok Sabha Speaker on whether a bill is a Money Bill is final and cannot be questioned in either House or by the President, though subject to limited judicial review for constitutional compliance (Aadhaar Case 2018).</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">5-Marker: Describe the composition and functions of the Public Accounts Committee (PAC).</div>
+        <div class="qa-a">1. Composition: 22 members (15 Lok Sabha, 7 Rajya Sabha) elected annually by proportional representation with single transferable vote; no minister can be a member. 2. Leadership: Since 1967, by convention, the Chairman is selected from the Opposition. 3. Function: Forensically examines the audit reports of the CAG on appropriation accounts, finance accounts, and public expenditure to ensure money was spent lawfully for the approved purpose.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-q">11-Marker: Analyze the six stages of the Budget enactment in the Indian Parliament and evaluate the mechanisms of legislative control over public expenditure.</div>
+        <div class="qa-a">Under Article 112, the President causes to be laid before both Houses of Parliament the Annual Financial Statement. The enactment of the Budget follows six distinct sequential stages:<br><br>1. Presentation of Budget: Finance Minister presents the budget speech in Lok Sabha without discussion.<br>2. General Discussion: Both Houses discuss general economic policies without voting on demands.<br>3. Scrutiny by Departmental Standing Committees: 24 Departmental Standing Committees examine demands for grants of concerned ministries over a 3 to 4-week recess.<br>4. Voting on Demands for Grants: Exclusive privilege of Lok Sabha; voting occurs demand by demand. MPs can move Cut Motions (Policy Cut to Re 1, Economy Cut, or Token Cut by Rs 100). On the last day, undiscussed demands are put to vote under the Guillotine.<br>5. Passing of Appropriation Bill (Article 114): Authorizes withdrawal from the Consolidated Fund of India; no money can be drawn without this law.<br>6. Passing of Finance Bill (Article 117): Enacts tax proposals and legalizes revenue collection.<br><br>Legislative control is reinforced post-expenditure through financial watchdog committees (Public Accounts Committee, Estimates Committee, and Committee on Public Undertakings) assisted by the CAG. However, executive control remains dominant because of the anti-defection law (Tenth Schedule) and the frequent use of the Guillotine due to tight parliamentary time limits.</div>
+      </div>
+    </div>
+  </article>
+</main>
+</body>
+</html>
