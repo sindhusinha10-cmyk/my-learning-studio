@@ -1,0 +1,172 @@
+{
+  "timestamp_utc": "2026-11-16T20:15:04.964613+00:00",
+  "branch": "arena/0bc8aeb1-mp",
+  "starting_head": "32ffcf2f0e7a25d9c4e816b6c0c26ff801c72140",
+  "shared_pin": "7070540b17cf368594501359e6391b4b0bbd79d2",
+  "reported_assignment_commit": "dc587953",
+  "reported_assignment_resolved": false,
+  "assignment_path": "subjects/webapp-planning/RESEARCHER-2-EXECUTION-PLAN-AND-PROMPT.md",
+  "refs": [
+    {
+      "ref": "origin/HEAD",
+      "commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "target_present": false
+    },
+    {
+      "ref": "origin/arena/0bc8aeb1-mp",
+      "commit": "32ffcf2f0e7a25d9c4e816b6c0c26ff801c72140",
+      "target_present": false
+    },
+    {
+      "ref": "origin/arena/457a4487-mp",
+      "commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "target_present": false
+    },
+    {
+      "ref": "origin/arena/74dbb66f-mp",
+      "commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "target_present": false
+    },
+    {
+      "ref": "origin/arena/861081c9-mp",
+      "commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "target_present": false
+    },
+    {
+      "ref": "origin/arena/edcf8c4f-mp",
+      "commit": "56bfaaeaf78901a2f4c29aedbfd1bfe01fca99cf",
+      "target_present": false
+    },
+    {
+      "ref": "origin/arena/f3417d95-mp",
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "target_present": false
+    },
+    {
+      "ref": "origin/arena/fee-master",
+      "commit": "93522482985705be3e6e671d0149f57164454be1",
+      "target_present": false
+    },
+    {
+      "ref": "origin/arena/fee670f7-mp",
+      "commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "target_present": false
+    },
+    {
+      "ref": "origin/feature/01-historical-background-research",
+      "commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "target_present": false
+    },
+    {
+      "ref": "origin/feature/ch02-making-audit",
+      "commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "target_present": false
+    },
+    {
+      "ref": "origin/feature/ch03-preamble",
+      "commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "target_present": false
+    },
+    {
+      "ref": "origin/feature/history-modern",
+      "commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "target_present": false
+    },
+    {
+      "ref": "origin/feature/history-mp",
+      "commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "target_present": false
+    },
+    {
+      "ref": "origin/implementor1",
+      "commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "target_present": false
+    },
+    {
+      "ref": "origin/main",
+      "commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "target_present": false
+    }
+  ],
+  "target_available_history": [],
+  "files": [
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "webapp/package.json",
+      "sha256": "e4e280247f47472f1b5af5226868dcb0115f80c1dd82f8baa69fc1d8c2696de9",
+      "lines": 34
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "webapp/next.config.js",
+      "sha256": "cd8584b314170394a09854db91b8076a09df6dedbeaa2ac9eb62cf1596b43062",
+      "lines": 30
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "webapp/src/lib/polityApi.ts",
+      "sha256": "0535b91aafa3e7d544900d8d0b99317f643c7af385383bbf159ecf8f7fae03fc",
+      "lines": 96
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "webapp/src/lib/polityData.ts",
+      "sha256": "f1ebe1d3f58a32d7c888fa40c8ba66a73a0ef7c128795d58452f1a31b4e9c396",
+      "lines": 2520
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "webapp/src/app/subject/[subject]/blueprints/[blueprintId]/[subtopicId]/page.tsx",
+      "sha256": "01bf18a78e94bd02038bbb556b4ac8450dea57029777b76337d6fe178d6148e5",
+      "lines": 623
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "webapp/src/app/subject/[subject]/blueprints/[blueprintId]/page.tsx",
+      "sha256": "1e5aca20556555ee01c0c2e7e0da348297038c5639e3d063c70ac9b8d2d9887d",
+      "lines": 1247
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "subjects/polity/app.py",
+      "sha256": "908a0139c78cf702272202e1b7dfa21ae2e3b5dd1b65b53a6411577890c0d068",
+      "lines": 4024
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "work/next-phase/arena/VALIDATION-REPORT.md",
+      "sha256": "fe08d10643122510841cd6283ee5e34a06f6fce2f9de41895d4db2a62bdf941c",
+      "lines": 253
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "work/next-phase/arena/test-design.md",
+      "sha256": "96645da9752e7436886d20227b272bf591dee43ec73a884255c5694f3b6ee2d5",
+      "lines": 55
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "work/next-phase/kilo/design.md",
+      "sha256": "884adb2c2ab3facdc9576075f26003f28d5485174d8aa0deff64e9db548c7ef1",
+      "lines": 350
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "work/next-phase/kilo/tasks.md",
+      "sha256": "82f06edbd203c79f7dee957d542ef8b64640ceb931af9a2710df3a93849d2fa1",
+      "lines": 116
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "subjects/webapp-planning/COORDINATION.md",
+      "sha256": "bf943028194998a1d731b99ef4f2d523a1b6918f1f531cce2f3aec4c40faa39c",
+      "lines": 94
+    },
+    {
+      "commit": "7070540b17cf368594501359e6391b4b0bbd79d2",
+      "path": "subjects/webapp-planning/CHIEF-POC-SELECTION-AND-PIPELINE.md",
+      "sha256": "992bda90095e40cc6842998189ebc8c4fda8889a44da41722042a9b87bb61204",
+      "lines": 48
+    }
+  ]
+}

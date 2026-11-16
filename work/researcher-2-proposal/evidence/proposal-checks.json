@@ -1,0 +1,49 @@
+{
+  "timestamp_utc": "2026-11-16T20:20:55.272985+00:00",
+  "command": "python work/researcher-2-proposal/validate_proposal.py",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "mutations": [
+    {
+      "mutation": "unknown ID replaced with first item",
+      "expected": [
+        "NOT_FOUND",
+        null
+      ],
+      "mutant_actual": [
+        "READY",
+        "a136"
+      ],
+      "detected": true
+    },
+    {
+      "mutation": "ignore dependency versions",
+      "expected": false,
+      "mutant_actual": true,
+      "detected": true
+    },
+    {
+      "mutation": "invalidate only direct dependents",
+      "expected": [
+        "C2",
+        "H3",
+        "S1",
+        "review"
+      ],
+      "mutant_actual": [
+        "C2",
+        "S1"
+      ],
+      "detected": true
+    },
+    {
+      "mutation": "ignore caller base revision on stale save",
+      "expected": "PRECONDITION_FAILED",
+      "mutant_actual": 3,
+      "detected": true
+    }
+  ],
+  "result": "PASS",
+  "scope": "Abstract proposal policy experiments, selected source hashes, document trace presence and path preservation only. NOT app runtime, persistence, security, content, learner or browser acceptance."
+}
