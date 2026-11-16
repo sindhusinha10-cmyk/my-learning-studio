@@ -1,0 +1,36 @@
+TD-05 live retest; base 7070540 plus cycle 7 working changes.
+GET /api/free-models, provider-free default. HTTP 200
+{
+  "total_free_models": 3,
+  "models": [
+    {
+      "id": "gemini-1.5-flash",
+      "name": "Google Gemini 1.5 Flash (Free Tier)",
+      "provider": "Google AI Studio",
+      "context_length": 1048576,
+      "cost": "Free (15 RPM / 1M TPM)",
+      "role": "High-Throughput Chunking & Sub-Atomic Extraction"
+    },
+    {
+      "id": "gemini-1.5-flash-8b",
+      "name": "Google Gemini 1.5 Flash 8B (Free Tier)",
+      "provider": "Google AI Studio",
+      "context_length": 1048576,
+      "cost": "Free (15 RPM / 1M TPM)",
+      "role": "Ultra-Fast BDD Scenario Checking & YAML Parsing"
+    },
+    {
+      "id": "gemini-2.0-flash-exp",
+      "name": "Google Gemini 2.0 Flash Experimental (Free Tier)",
+      "provider": "Google AI Studio",
+      "context_length": 1048576,
+      "cost": "Free (10 RPM / 4M TPM)",
+      "role": "Advanced Constitutional Reasoning & Pedagogy"
+    }
+  ],
+  "source": "static_fallback",
+  "fetched_at": "2026-11-16T20:18:26.616695+00:00",
+  "note": "Live discovery disabled; showing static seed entries, not verified current availability or pricing."
+}
+Mocked failure, success and cache paths separately tested in test_backend_cycle7.py; no external calls.
+=== VERDICT: PASS (live offline default plus mocked failure and recovery) ===

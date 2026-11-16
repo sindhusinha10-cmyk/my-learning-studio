@@ -3272,9 +3272,10 @@ async def books_and_coverage_alias(search: str = Query("")):
 # 9. FREE MODELS DISCOVERY ENGINE
 _cached_free_models = []
 _last_free_models_fetch = 0
+_free_models_metadata = {}
 
 def fetch_live_free_models():
-    global _cached_free_models, _last_free_models_fetch
+    global _cached_free_models, _last_free_models_fetch, _free_models_metadata
     import time
     import urllib.request
     import json
@@ -3314,39 +3315,54 @@ def fetch_live_free_models():
         }
     ])
     
-    # 2. Query OpenRouter Models API for 100% Free models
-    try:
-        url = "https://openrouter.ai/api/v1/models"
-        req = urllib.request.Request(url, headers={"User-Agent": "StudyForge-Sovereign-Portal/1.0"})
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            models = data.get("data", [])
-            for m in models:
-                pricing = m.get("pricing", {})
-                p_cost = float(pricing.get("prompt", 1))
-                c_cost = float(pricing.get("completion", 1))
-                mid = m.get("id", "")
-                if (p_cost == 0 and c_cost == 0) or mid.endswith(":free"):
-                    ctx = m.get("context_length", 0)
-                    role = "General Text Generation"
-                    if ctx >= 500000:
-                        role = "Large-Scale Source RAG & Whole-Book Analysis"
-                    elif "code" in mid.lower():
-                        role = "BDD Testing & Structural SVG Building"
-                    else:
-                        role = "Sub-Atomic Lesson Authoring & Model Answers"
+    # Network access is opt-in. The provider-free default serves the static seed only.
+    seed_count = len(free_list)
+    source = "static_fallback"
+    note = "Live discovery disabled; showing static seed entries, not verified current availability or pricing."
+    if os.environ.get("POLITY_ENABLE_MODEL_DISCOVERY") == "1":
+        try:
+            url = "https://openrouter.ai/api/v1/models"
+            req = urllib.request.Request(url, headers={"User-Agent": "StudyForge-Sovereign-Portal/1.0"})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+                models = data.get("data", [])
+                for m in models:
+                    pricing = m.get("pricing", {})
+                    p_cost = float(pricing.get("prompt", 1))
+                    c_cost = float(pricing.get("completion", 1))
+                    mid = m.get("id", "")
+                    if (p_cost == 0 and c_cost == 0) or mid.endswith(":free"):
+                        ctx = m.get("context_length", 0)
+                        role = "General Text Generation"
+                        if ctx >= 500000:
+                            role = "Large-Scale Source RAG & Whole-Book Analysis"
+                        elif "code" in mid.lower():
+                            role = "BDD Testing & Structural SVG Building"
+                        else:
+                            role = "Sub-Atomic Lesson Authoring & Model Answers"
                         
-                    free_list.append({
-                        "id": mid,
-                        "name": m.get("name", mid),
-                        "provider": "OpenRouter Free",
-                        "context_length": ctx,
-                        "cost": "Free (0.00 USD)",
-                        "role": role
-                    })
-    except Exception as e:
-        print("Warning: Could not refresh OpenRouter free models:", e)
+                        free_list.append({
+                            "id": mid,
+                            "name": m.get("name", mid),
+                            "provider": "OpenRouter Free",
+                            "context_length": ctx,
+                            "cost": "Free (0.00 USD)",
+                            "role": role
+                        })
+        except Exception:
+            del free_list[seed_count:]
+            source = "static_fallback"
+            note = "Live discovery failed; showing static seed entries, not verified current availability or pricing."
+        else:
+            source = "mixed_live_and_static"
+            note = "Static seed entries plus discovered OpenRouter entries; seed availability and pricing are not verified."
         
+    from datetime import datetime, timezone
+    _free_models_metadata = {
+        "source": source,
+        "fetched_at": datetime.fromtimestamp(now, timezone.utc).isoformat(),
+        "note": note,
+    }
     _cached_free_models = free_list
     _last_free_models_fetch = now
     return free_list
@@ -3357,7 +3373,7 @@ async def api_free_models():
     return JSONResponse(content={
         "total_free_models": len(models),
         "models": models,
-        "note": "All listed models have zero prompt and zero completion cost. Auto-discovered in real time."
+        **_free_models_metadata
     })
 
 # 10. INTELLIGENT TASK-TO-MODEL FREE AI ROUTER
@@ -3888,7 +3904,26 @@ async def api_audit_stage1(station_id: str = Query("STATION-p1-s1")):
     has_mp = bool(atom.get("mp_link"))
     has_facts = len(atom.get("facts", [])) > 0
     has_sketch = bool(atom.get("sketch"))
-    
+
+    def text_values(value):
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, dict):
+            for item in value.values():
+                yield from text_values(item)
+        elif isinstance(value, (list, tuple)):
+            for item in value:
+                yield from text_values(item)
+
+    text = list(text_values(atom))
+    em_count = sum(value.count("\u2014") for value in text)
+    en_count = sum(value.count("\u2013") for value in text)
+    if not text:
+        dash_result = "NOT_APPLICABLE (no station text)"
+    else:
+        dash_status = "FAILED" if em_count or en_count else "PASSED"
+        dash_result = f"{dash_status} ({em_count} em-dashes, {en_count} en-dashes)"
+
     score = 0
     if has_why: score += 15
     if has_how: score += 20
@@ -3904,17 +3939,17 @@ async def api_audit_stage1(station_id: str = Query("STATION-p1-s1")):
         "stage": "Stage I: Blueprint Quality, Gap & Coverage Audit",
         "score": score,
         "max_score": 100,
-        "status": "PASSED" if score >= 80 else "NEEDS_REVISION",
+        "status": "PASSED" if score >= 80 and text and not (em_count or en_count) else "NEEDS_REVISION",
         "breakdown": {
             "causal_trigger_why": "PASSED (15/15)" if has_why else "MISSING (0/15)",
             "statutory_mechanism_how": "PASSED (20/20)" if has_how else "MISSING (0/20)",
             "constitutional_outcome": "PASSED (15/15)" if has_outcome else "MISSING (0/15)",
             "exam_trap": "PASSED (15/15)" if has_trap else "MISSING (0/15)",
             "mp_regional_link": "PASSED (15/15)" if has_mp else "MISSING (0/15)",
-            "atomic_facts_count": f"PASSED ({len(atom.get('facts', []))} facts)",
+            "atomic_facts_count": f"PASSED ({len(atom.get('facts', []))} facts)" if has_facts else "MISSING (0 facts)",
             "exam_sketch_layout": "PASSED (10/10)" if has_sketch else "MISSING (0/10)"
         },
-        "zero_dash_invariant": "PASSED (0 em-dashes, 0 en-dashes)"
+        "zero_dash_invariant": dash_result
     })
 
 @app.post("/api/audit/stage2")

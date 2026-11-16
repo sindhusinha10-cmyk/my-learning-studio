@@ -251,3 +251,18 @@ and could not run; cycle 5 ended at 19 checks with 3 FAIL once they ran and told
 at 21 checks with 2 FAIL after a ruling closed one. The rise in FAIL count across those cycles is the
 measurement system working, not the workspace degrading: a BLOCKED row hides a defect, a FAIL row
 exposes it, and only a ruling plus an implementation can turn it green.
+
+## 7. Cycle 7 backend and POC review
+
+Base `7070540b17cf368594501359e6391b4b0bbd79d2`. TD-04 and TD-05 keep their
+frozen criteria. Before the repair the executable test suite produced 2 FAIL and 3 ERROR.
+After the repair, live known and missing station HTTP checks and offline model-list HTTP
+checks passed. Six automated tests cover nested dash injection, empty facts, default no
+provider calls, mocked refresh failure and cache, mocked success, and legacy catalog labels.
+Commands and results are retained in the cycle 7 evidence logs. This is a stage1 and model
+list result, not certification of stage2 or browser behavior. Browser cases remain NOT RUN.
+
+POC review at exact SHAs is in `cycle7-sha-review.md`. All ten POC files at `5fd0e81` are
+single-line 550-word files, multiple truncated, without source page references or revision
+hashes detected. F-23 stays OPEN for Cline. QA-16 records conflicting catalog write
+assignments; canonical 01B/01C remain absent. TR-04 stays paused pending Kilo's audit.

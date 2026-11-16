@@ -205,18 +205,17 @@ def v7_fix_state():
 
 
 def v7b_scope_discipline():
-    """Defects outside the released TR-08 scope must be untouched. If an anchor is gone,
-    either Kilo fixed it (update the ledger) or scope was exceeded (revert and disclose)."""
-    probs = []
+    """Check the still-unreleased CORS anchor; F-03 and F-04 were released in cycle 7."""
     app = open(os.path.join(ROOT, "subjects/polity/app.py"), encoding="utf-8").read()
-    if 'allow_origins=["*"]' not in app:
-        probs.append("F-02 anchor gone (CORS changed outside authorization)")
-    if "openrouter.ai" not in app:
-        probs.append("F-04 anchor gone (provider call changed outside authorization)")
-    if '"zero_dash_invariant": "PASSED (0 em-dashes, 0 en-dashes)"' not in app:
-        probs.append("F-03 anchor gone (canned invariant claim changed outside authorization)")
-    add("V7b scope discipline: unauthorized Kilo defects untouched", "PASS" if not probs else "FAIL",
-        "F-02, F-03 and F-04 anchors intact; TR-08 touched only its released paths" if not probs else "; ".join(probs))
+    ok = 'allow_origins=["*"]' in app
+    add("V7b scope discipline: unreleased F-02 CORS unchanged", "PASS" if ok else "FAIL",
+        "F-02 anchor intact; owner released F-03/F-04 in cycle 7" if ok else "F-02 anchor changed; reconcile scope")
+
+
+def v12_backend_regression():
+    r = run([sys.executable, "-m", "unittest", "discover", "-s", "work/next-phase/arena/tests", "-p", "test_backend_cycle7.py", "-v"])
+    add("V12 F-03/F-04 adversarial backend regression", "PASS" if r.returncode == 0 else "FAIL",
+        "6 mocked and in-process cases pass; no provider calls" if r.returncode == 0 else (r.stderr[-350:] or r.stdout[-350:]))
 
 
 def v9_claim_verification():
@@ -361,7 +360,7 @@ def v11b_gitignore():
 
 def v8_retest_triggers():
     """Report the live retest verdicts from durable evidence, never a hardcoded status."""
-    live = [("TD-04", "TD-04-LIVE.log"), ("TD-05", "TD-05-LIVE.log"), ("TD-13", "TD-13-LIVE.log")]
+    live = [("TD-04", "TD-04-CYCLE7.log"), ("TD-05", "TD-05-CYCLE7.log"), ("TD-13", "TD-13-LIVE.log")]
     for td, name in live:
         f = os.path.join(ROOT, "work/next-phase/arena/evidence", name)
         if not os.path.isfile(f):
@@ -404,6 +403,7 @@ def main():
     v10b_id_contract()
     v11_canonical_layer()
     v11b_gitignore()
+    v12_backend_regression()
     v8_retest_triggers()
     print(f"=== ARENA VALIDATION HARNESS at {head[:12]} ===")
     fails = 0

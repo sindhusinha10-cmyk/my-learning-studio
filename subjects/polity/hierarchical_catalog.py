@@ -98,6 +98,8 @@ CHAPTERS_CATALOG = {
         "topics": [
                 {
                         "topic_id": "01.1",
+                        "namespace": "legacy_whole_syllabus_overview",
+                        "namespace_note": "Legacy lineage overview across chapter boundaries; not a canonical chapter decomposition.",
                         "title": "Topic 1: The Mercantile Prelude & Territorial Transition (1600 to 1772)",
                         "scope": "From Queen Elizabeth's 1600 trade monopoly to Clive's Dual Government and the 1770 Bengal Famine.",
                         "statutes": "Royal Charter of 1600, Farrukhsiyar Farman of 1717, Treaty of Allahabad 1765",
@@ -401,6 +403,8 @@ CHAPTERS_CATALOG = {
                 },
                 {
                         "topic_id": "01.2",
+                        "namespace": "legacy_whole_syllabus_overview",
+                        "namespace_note": "Legacy lineage overview across chapter boundaries; not a canonical chapter decomposition.",
                         "title": "Topic 2: The Company Rule & Statutory Centralization (1773 to 1858)",
                         "scope": "The statutory evolution of British parliamentary control from Regulating Act 1773 to Charter Act 1853.",
                         "statutes": "Regulating Act 1773, Act of Settlement 1781, Pitt's India Act 1784, Charter Acts 1793, 1813, 1833, 1853",
@@ -1076,6 +1080,8 @@ CHAPTERS_CATALOG = {
                 },
                 {
                         "topic_id": "01.3",
+                        "namespace": "legacy_whole_syllabus_overview",
+                        "namespace_note": "Legacy lineage overview across chapter boundaries; not a canonical chapter decomposition.",
                         "title": "Topic 3: The Crown Rule & Representative Evolution (1858 to 1947)",
                         "scope": "From post-1857 imperial restructuring to the Indian Independence Act 1947.",
                         "statutes": "GOI Act 1858, Indian Councils Acts 1861, 1892, 1909, GOI Act 1919, GOI Act 1935, Indian Independence Act 1947",
@@ -1844,6 +1850,8 @@ CHAPTERS_CATALOG = {
                 },
                 {
                         "topic_id": "01.4",
+                        "namespace": "legacy_whole_syllabus_overview",
+                        "namespace_note": "Legacy lineage overview across chapter boundaries; not a canonical chapter decomposition.",
                         "title": "Topic 4: The 1950 Constitutional Survival & Lineage Register",
                         "scope": "The comprehensive mapping of colonial statutory clauses into 1950 Articles.",
                         "statutes": "Constitution of India (Articles 13, 77, 123, 124, 148, 245-248, 315, 352, 356, 372, 395)",

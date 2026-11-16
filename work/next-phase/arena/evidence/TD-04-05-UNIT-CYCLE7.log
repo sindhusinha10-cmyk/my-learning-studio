@@ -1,0 +1,11 @@
+test_legacy_overview_and_canonical_do_not_clobber_stations (test_backend_cycle7.CatalogNamespaceTests.test_legacy_overview_and_canonical_do_not_clobber_stations) ... ok
+test_default_is_offline_and_honest (test_backend_cycle7.ModelTests.test_default_is_offline_and_honest) ... ok
+test_failed_refresh_and_cache_preserve_provenance (test_backend_cycle7.ModelTests.test_failed_refresh_and_cache_preserve_provenance) ... ok
+test_success_distinguishes_seed_from_discovery (test_backend_cycle7.ModelTests.test_success_distinguishes_seed_from_discovery) ... ok
+test_known_and_missing (test_backend_cycle7.StageOneTests.test_known_and_missing) ... ok
+test_nested_dash_and_no_facts (test_backend_cycle7.StageOneTests.test_nested_dash_and_no_facts) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.021s
+
+OK

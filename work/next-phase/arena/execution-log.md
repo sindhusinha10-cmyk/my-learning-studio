@@ -274,3 +274,25 @@ browser cases per OD-02. F-21 and V10b, which were standing FAIL rows in cycle 5
 
 - No background processes left running; the failed uvicorn attempt exited on its own and was not restarted.
 - Next safe actions: Kilo dispositions F-01 to F-09 at a new SHA; Arena re-runs TD-04, TD-05, TD-06, TD-13, TD-14 and then L2 build smoke; TR-04 remains blocked on Kilo TR-01 findings; browser cases stay NOT RUN until a browser-equipped session executes them.
+
+### Entry 10: cycle 7, provider-free backend retest and Chief kickoff
+
+- Refreshed the actual shared ref to `7070540b17cf368594501359e6391b4b0bbd79d2`
+  via fetch and fast-forward, after inspecting paths and confirming a clean tree. Read
+  the newly landed kickoff at `2fc76961181d8d64588bda4289faf1e79c012525`; it designates
+  Arena sole register writer. User explicitly authorized F-03/F-04 backend repairs.
+- Froze unchanged TD-04 and TD-05 contracts as executable tests before editing: five
+  tests ran against the old code and produced 2 FAIL and 3 ERROR, then passed after repair.
+  One namespace regression case was added for OD-07. Live endpoint probes and six
+  provider-free tests passed; see `evidence/TD-04-CYCLE7.log`, `TD-05-CYCLE7.log` and
+  `TD-04-05-UNIT-CYCLE7.log`. Existing failing evidence was retained.
+- Added explicit legacy whole-syllabus overview labels without moving or renaming IDs.
+  The 01B/01C mapping remains assigned to Kilo by section 2, but the kickoff also gives
+  Arena the exclusive catalog lock. QA-16 requests a single-writer clarification.
+- QA-15 resolved by Chief's existing runtime manifest, with ranges rather than exact pins.
+  `history/audit/KILO-HISTORY-AUDIT-01.md` absent at the refreshed ref; TR-04 remains paused.
+  Cline and real browser tools unavailable in this session; delegated browser cases remain
+  NOT RUN. Exact-SHA POC review and concerns: `cycle7-sha-review.md`.
+- The harness V7b formerly required F-03 and F-04 defect anchors to remain: amended only
+  that superseded scope assertion after explicit release; the unapproved F-02 anchor is
+  still guarded. The unchanged TD-04 and TD-05 criteria are tested, not weakened.

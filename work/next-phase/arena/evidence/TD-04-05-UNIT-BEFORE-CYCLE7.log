@@ -1,0 +1,55 @@
+test_default_is_offline_and_honest (test_backend_cycle7.ModelTests.test_default_is_offline_and_honest) ... ERROR
+test_failed_refresh_and_cache_preserve_provenance (test_backend_cycle7.ModelTests.test_failed_refresh_and_cache_preserve_provenance) ... ERROR
+test_success_distinguishes_seed_from_discovery (test_backend_cycle7.ModelTests.test_success_distinguishes_seed_from_discovery) ... ERROR
+test_known_and_missing (test_backend_cycle7.StageOneTests.test_known_and_missing) ... FAIL
+test_nested_dash_and_no_facts (test_backend_cycle7.StageOneTests.test_nested_dash_and_no_facts) ... FAIL
+
+======================================================================
+ERROR: test_default_is_offline_and_honest (test_backend_cycle7.ModelTests.test_default_is_offline_and_honest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/mp/work/next-phase/arena/tests/test_backend_cycle7.py", line 53, in test_default_is_offline_and_honest
+    self.assertEqual(result['source'], 'static_fallback')
+                     ~~~~~~^^^^^^^^^^
+KeyError: 'source'
+
+======================================================================
+ERROR: test_failed_refresh_and_cache_preserve_provenance (test_backend_cycle7.ModelTests.test_failed_refresh_and_cache_preserve_provenance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/mp/work/next-phase/arena/tests/test_backend_cycle7.py", line 64, in test_failed_refresh_and_cache_preserve_provenance
+    self.assertEqual(first['source'], 'static_fallback')
+                     ~~~~~^^^^^^^^^^
+KeyError: 'source'
+
+======================================================================
+ERROR: test_success_distinguishes_seed_from_discovery (test_backend_cycle7.ModelTests.test_success_distinguishes_seed_from_discovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/mp/work/next-phase/arena/tests/test_backend_cycle7.py", line 79, in test_success_distinguishes_seed_from_discovery
+    self.assertEqual(result['source'], 'mixed_live_and_static')
+                     ~~~~~~^^^^^^^^^^
+KeyError: 'source'
+
+======================================================================
+FAIL: test_known_and_missing (test_backend_cycle7.StageOneTests.test_known_and_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/mp/work/next-phase/arena/tests/test_backend_cycle7.py", line 25, in test_known_and_missing
+    self.assertTrue(missing['breakdown']['atomic_facts_count'].startswith('MISSING'))
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_nested_dash_and_no_facts (test_backend_cycle7.StageOneTests.test_nested_dash_and_no_facts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/mp/work/next-phase/arena/tests/test_backend_cycle7.py", line 35, in test_nested_dash_and_no_facts
+    self.assertTrue(result['breakdown']['atomic_facts_count'].startswith('MISSING'))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.022s
+
+FAILED (failures=2, errors=3)
+Warning: Could not refresh OpenRouter free models: network called
+Warning: Could not refresh OpenRouter free models: offline

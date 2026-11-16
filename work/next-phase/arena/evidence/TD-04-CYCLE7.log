@@ -1,0 +1,42 @@
+TD-04 live retest; base 7070540 plus cycle 7 working changes.
+POST known station and absent station; HTTP 200 and 200
+{
+  "known": {
+    "station_id": "STATION-p1-s1",
+    "title": "How the British arrived",
+    "stage": "Stage I: Blueprint Quality, Gap & Coverage Audit",
+    "score": 100,
+    "max_score": 100,
+    "status": "PASSED",
+    "breakdown": {
+      "causal_trigger_why": "PASSED (15/15)",
+      "statutory_mechanism_how": "PASSED (20/20)",
+      "constitutional_outcome": "PASSED (15/15)",
+      "exam_trap": "PASSED (15/15)",
+      "mp_regional_link": "PASSED (15/15)",
+      "atomic_facts_count": "PASSED (3 facts)",
+      "exam_sketch_layout": "PASSED (10/10)"
+    },
+    "zero_dash_invariant": "PASSED (0 em-dashes, 0 en-dashes)"
+  },
+  "missing": {
+    "station_id": "NOT-A-REAL-STATION",
+    "title": "NOT-A-REAL-STATION",
+    "stage": "Stage I: Blueprint Quality, Gap & Coverage Audit",
+    "score": 0,
+    "max_score": 100,
+    "status": "NEEDS_REVISION",
+    "breakdown": {
+      "causal_trigger_why": "MISSING (0/15)",
+      "statutory_mechanism_how": "MISSING (0/20)",
+      "constitutional_outcome": "MISSING (0/15)",
+      "exam_trap": "MISSING (0/15)",
+      "mp_regional_link": "MISSING (0/15)",
+      "atomic_facts_count": "MISSING (0 facts)",
+      "exam_sketch_layout": "MISSING (0/10)"
+    },
+    "zero_dash_invariant": "NOT_APPLICABLE (no station text)"
+  }
+}
+Nested dash injection separately tested in test_backend_cycle7.py.
+=== VERDICT: PASS (live contract plus automated adversarial fixture) ===

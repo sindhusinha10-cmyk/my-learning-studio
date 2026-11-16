@@ -73,6 +73,10 @@ We do **not** force one framework everywhere; each is used only where its struct
 - **OD-05 Identifier Standardization (recorded 2026-11-16):** The owner ruled on the F-21 identifier break: "Standardize on the hierarchical dot notation (e.g., `01A.1` or unified mapping in `polityData.ts`) so frontend routes resolve without 404s." Canonical dot notation `01A.n` is therefore the published scheme for the frontend and the API. Implemented in cycle 6 by deriving a canonical atom layer from the authoritative dossier files rather than aliasing legacy ids onto canonical ones; legacy `01.n.m` ids continue to resolve so nothing regresses. Resolves QA-10. The structural question this exposed (legacy chapter 01A spanning the whole syllabus) is NOT resolved by OD-05 and is re-raised as QA-14 with finding F-22.
 - **OD-06 Ignore Rules for Generated Artifacts (recorded 2026-11-16):** The owner ruled: "Add `.next/`, `node_modules/`, and `.venv*/` to `.gitignore`." Applied to root `.gitignore` with a comment naming the ruling, verified effective with `git check-ignore -v`, and codified as harness check V11b so a checkout that loses these entries fails loudly. Resolves the gitignore half of QA-13; the backend runtime manifest half was not ruled on and is re-raised as QA-15.
 
+
+- **OD-07, legacy chapter boundaries (QA-14):** Chief kickoff `2fc76961181d8d64588bda4289faf1e79c012525` selects option (b): preserve legacy `01.1` to `01.4` as a labelled whole-syllabus lineage overview and do not remap station IDs. Four legacy topics now have explicit namespace metadata. Canonical 01B/01C are not yet mapped; QA-16 records the conflicting write assignments.
+- **OD-08, backend manifest (QA-15):** Chief committed `subjects/polity/requirements.txt` at `2fc76961181d8d64588bda4289faf1e79c012525`, stating Python 3.11 compatibility and bounded version ranges. These are not exact pins and a clean-environment install has not been tested in this cycle.
+
 ## 5. Cross-Agent Findings & Dispositions Log
 
 ### 5.1 TR-02 Completion Evidence & Review Request (Arena AI, commit `5aef46d138b9f00c34778b59628ef934816a8766`)
@@ -132,8 +136,8 @@ Full report: `book/audit/ARENA-APP-REVIEW-01.md`; criteria trace: `work/next-pha
 | --- | --- | --- | --- | --- |
 | F-01 | `webapp/src/app/page.tsx:408,453,504,589,597`; `webapp/src/components/SubjectDetail.tsx:382,390` | P1 | Seven browser-rendered hrefs hardcode 127.0.0.1:8095; dead in hosted preview; use same-origin rewrites | OPEN |
 | F-02 | `subjects/polity/app.py:26-33` | P1 | CORS wildcard origins with allow_credentials True | OPEN |
-| F-03 | `subjects/polity/app.py:3875-3915` | P1 | `/api/audit/stage1` returns canned zero-dash PASSED without scanning | OPEN |
-| F-04 | `subjects/polity/app.py:3276-3352` (urlopen 3319) | P1 | Outbound openrouter discovery with silent static fallback while note claims realtime | OPEN |
+| F-03 | `subjects/polity/app.py:3875-3915` | P1 | `/api/audit/stage1` returns canned zero-dash PASSED without scanning | FIXED for scoped cycle 7 contract; see Section 5.10 |
+| F-04 | `subjects/polity/app.py:3276-3352` (urlopen 3319) | P1 | Outbound openrouter discovery with silent static fallback while note claims realtime | FIXED for scoped cycle 7 contract; see Section 5.10 |
 | F-05 | `webapp/src/app/page.tsx:329` | P2 | Offline state displays unrelated compliance text | OPEN |
 | F-06 | `webapp/src/lib/polityData.ts` | P2 | Static fixture without displayed source revision | OPEN |
 | F-07 | `webapp/src/app/page.tsx:223-226` | P2 | Fixed 15 s polling, no backoff or last-known timestamp | OPEN |
@@ -359,3 +363,12 @@ implemented this cycle, verified live, and codified as harness checks so they ca
    documents and 6 touched code files. Browser cases remain NOT RUN per OD-02. Full table:
    `work/next-phase/arena/evidence/VALIDATION-2f3dc5d.log` and
    `work/next-phase/arena/VALIDATION-REPORT.md` section 6.5.
+
+### 5.10 Cycle 7: Chief kickoff and authorized backend retests
+
+1. Refreshed shared base `7070540b17cf368594501359e6391b4b0bbd79d2`. The kickoff names Arena the single register writer. The user explicitly released F-03 and F-04 for backend repair. The original frozen TD-04/TD-05 criteria remain unchanged.
+2. Stage1 now counts dash characters in nested station text, reports no text as NOT_APPLICABLE, reports zero facts as MISSING, and does not mark a dash violation as PASSED. Live known and unknown station tests pass; the nested dash fixture also fails the invariant correctly. This result does not certify stage2 (F-25).
+3. `/api/free-models` now defaults to zero outbound provider calls. Its response discloses static fallback, UTC timestamp and unverified seed status; opt-in discovery success and failure have distinct truthful provenance and cache behavior. Network-dependent success and failure were mocked, not presented as live provider checks.
+4. `evidence/TD-04-CYCLE7.log`, `TD-05-CYCLE7.log` and `TD-04-05-UNIT-CYCLE7.log` document PASS for the scoped cases. The initial five tests failed against the base before repair: `TD-04-05-UNIT-BEFORE-CYCLE7.log`. Old failure logs remain preserved. V7b was revised only because the user explicitly released F-03/F-04; the F-02 guard remains. V12 runs the six adversarial tests.
+5. OD-07 labels four legacy topics without changing IDs; 18 of 18 station mappings remain valid. 01B/01C remain absent; Chief's mapping assignment and catalog exclusive lock conflict (QA-16). The manifest ruling OD-08 is recorded with its actual version ranges.
+6. Commit-pinned review: `work/next-phase/arena/cycle7-sha-review.md`. F-23: POC files at `5fd0e81` are flattened, several truncated, and have no page citations or source hashes detected. Return to Cline. F-24: control characters in two Chief documents. F-25: stage2 still contains canned verification claims. Browser cases remain NOT RUN, and TR-04 remains paused because Kilo's History audit is absent at base `7070540`.
