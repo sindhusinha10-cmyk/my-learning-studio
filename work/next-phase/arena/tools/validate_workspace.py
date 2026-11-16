@@ -161,6 +161,27 @@ def v7_app_anchors():
         "F-01 7 hrefs, F-04 openrouter, F-09 line 3641 all present" if not probs else "; ".join(probs))
 
 
+def v9_claim_verification():
+    d = "subjects/polity/01-blueprints/canonical/part-01/ch-01a/subtopics"
+    probs = []
+    for i in range(1, 6):
+        f = os.path.join(ROOT, d, f"subtopic-01A.{i}.md")
+        if not os.path.isfile(f):
+            probs.append(f"01A.{i} missing")
+            continue
+        s = open(f, encoding="utf-8").read()
+        if any(x in s for x in DASHES):
+            probs.append(f"01A.{i} dash")
+        if "[VERIFY]" in s:
+            probs.append(f"01A.{i} VERIFY tag")
+    add("V9 Kilo 01A dossier claim (5 subtopics, zero-dash, no VERIFY tags)",
+        "PASS" if not probs else "FAIL", "; ".join(probs) if probs else "claim independently confirmed at HEAD")
+    fix = open(os.path.join(ROOT, "webapp/src/lib/polityData.ts"), encoding="utf-8").read()
+    has5 = '"subtopic_id": "01A.5"' in fix
+    add("V9b app fixture exposes 01A.5 (blueprint-complete vs app-complete distinction)",
+        "PASS" if has5 else "FAIL", "fixture carries 01A.5" if has5 else "fixture still 01A.1 to 01A.4 only (F-11, F-12 remain open)")
+
+
 def v8_retest_triggers():
     add("V8 L1 retest (TD-04/05/13)", "BLOCKED", "F-09 unfixed at HEAD per V7; trigger recorded QA-05")
     add("V8 L2 build retest", "BLOCKED", "next/font Google fetch unfixed; QA-07")
@@ -180,6 +201,7 @@ def main():
     v5_frozen_paths()
     v6_doc_consistency()
     v7_app_anchors()
+    v9_claim_verification()
     v8_retest_triggers()
     print(f"=== ARENA VALIDATION HARNESS at {head[:12]} ===")
     fails = 0

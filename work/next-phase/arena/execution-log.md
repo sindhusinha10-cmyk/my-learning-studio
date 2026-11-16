@@ -49,6 +49,14 @@
 - Owner decisions received and recorded in register: OD-01 backend must target Python 3.11 with Kilo fixing F-09 syntax; OD-02 real browser testing required for responsive and a11y signoff, TD-09 and TD-10 stay NOT RUN with repro steps and are delegated to a browser-equipped session or orchestrator.
 - Retest trigger check: app.py and webapp sources unchanged at d445227, so TD-04, TD-05, TD-13 remain BLOCKED (QA-05); TR-04 remains BLOCKED on missing History audit deliverable (QA-06).
 
+## Entry 7: cycle 4 at `12617e9` (dependency reconciliation)
+
+- Fetch showed zero new commits since 12617e9; Kilo's pasted 01A completion status corresponds to already-merged work (cec381b lineage), not new pushes.
+- Probes at origin HEAD: `subjects/polity/app.py:3641` still PEP 701 f-string (F-09 live); `history/audit/KILO-HISTORY-AUDIT-01.md` absent; webapp fixture still 01A.1 to 01A.4.
+- Independent claim verification: all five canonical 01A subtopic files exist at HEAD with zero dashes and zero VERIFY tags; harness V9 codifies this check and PASSES; V9b codifies the blueprint-versus-app fixture gap and FAILS until Kilo updates the fixture.
+- Register Section 5.7 records the artifact-level dependency answer; TR-08 proposed row opened with exact paths, scope, verification plan and release condition; QA-09 carries the owner go-ahead request.
+- No Kilo-owned path was edited; no new dependency created; all Arena-owned outputs re-verified via harness before commit.
+
 ## Takeover and continuity state
 
 - No background processes left running; the failed uvicorn attempt exited on its own and was not restarted.
