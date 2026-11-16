@@ -1,4 +1,4 @@
-# Execution Log — Kilo TR-01 Implementation
+# Execution Log -  Kilo TR-01 Implementation
 
 **Branch**: `arena/f3417d95-mp`  
 **Base Commit**: `e99031ddcf6a12c0992a5053f70c2e1a50512b2f`  
@@ -83,7 +83,7 @@
 
 | Commit | SHA | Message | Files |
 |--------|-----|---------|-------|
-| 1 | `e99031ddcf6a` | Base commit | — |
+| 1 | `e99031ddcf6a` | Base commit | -  |
 | 2 | `0cc63b3` | feat(polity): complete Chapter 01A subtopics 01A.1-01A.5 | 6 files |
 | 3 | `cf9cceb` | feat(kilo): add owner questions for blocking issues | 1 file |
 | 4 | `cf9cceb` (continued) | feat(kilo): update inter-agent registry with History volume completion (DBT-06) and MP History SVG integration (DBT-07) | 1 file |
@@ -93,7 +93,7 @@
 
 | Task | Priority | Owner | Blocked By |
 |--------|----------|-------|------------|
-| Create SVG Asset Directory Structure | P0 | Kilo | — |
+| Create SVG Asset Directory Structure | P0 | Kilo | -  |
 | Create SVG Assets for Chapter 01A | P0 | Kilo | Asset Pipeline |
 | Create SVG Asset Pipeline (Omni Flow → file → webapp) | P0 | Kilo | Asset Pipeline |
 | Create SVG Assets for Chapter 01A | P0 | Kilo | Asset Pipeline |
@@ -101,22 +101,22 @@
 | Create SVG Assets for Chapter 01A | P0 | Kilo | Asset Pipeline |
 | Implement Station Components (1-6) | P0 | Kilo | SVG Renderer, Image Placeholder |
 | Wire Subtopic Detail Page | P0 | Kilo | SVG Renderer, Image Placeholder, Stations |
-| Add Chapter 01A.4 to polityData.ts | P0 | Kilo | — |
-| Create SVG Asset Directory Structure | P1 | Kilo | — |
+| Add Chapter 01A.4 to polityData.ts | P0 | Kilo | -  |
+| Create SVG Asset Directory Structure | P1 | Kilo | -  |
 | Create SVG Assets for Chapter 01A | P1 | Kilo | Asset Pipeline |
 | Create SVG Asset Pipeline (Omni Flow → file → webapp) | P1 | Kilo | Asset Pipeline |
 | Create SVG Assets for Chapter 01A | P1 | Kilo | Asset Pipeline |
 | Implement Station Components (1-6) | P0 | Kilo | SVG Renderer, Image Placeholder |
 | Wire Subtopic Detail Page | P0 | Kilo | SVG Renderer, Image Placeholder, Stations |
-| Add Chapter 01A.4 to polityData.ts | P0 | Kilo | — |
-| Create SVG Asset Directory Structure | P1 | Kilo | — |
+| Add Chapter 01A.4 to polityData.ts | P0 | Kilo | -  |
+| Create SVG Asset Directory Structure | P1 | Kilo | -  |
 | Create SVG Assets for Chapter 01A | P1 | Kilo | Asset Pipeline |
 | Create SVG Asset Pipeline (Omni Flow → file → webapp) | P1 | Kilo | Asset Pipeline |
 | Create SVG Assets for Chapter 01A | P1 | Kilo | Asset Pipeline |
 | Implement Station Components (1-6) | P0 | Kilo | SVG Renderer, Image Placeholder |
 | Wire Subtopic Detail Page | P0 | Kilo | SVG Renderer, Image Placeholder, Stations |
-| Add Chapter 01A.4 to polityData.ts | P0 | Kilo | — |
-| Create SVG Asset Directory Structure | P1 | Kilo | — |
+| Add Chapter 01A.4 to polityData.ts | P0 | Kilo | -  |
+| Create SVG Asset Directory Structure | P1 | Kilo | -  |
 | Create SVG Assets for Chapter 01A | P1 | Kilo | Asset Pipeline |
 | Create SVG Asset Pipeline (Omni Flow → file → webapp) | P1 | Kilo | Asset Pipeline |
 | Create SVG Assets for Chapter 01A | P1 | Kilo | Asset Pipeline |

@@ -1,4 +1,4 @@
-# Feature Specification — Kilo TR-01 Webapp Implementation
+# Feature Specification -  Kilo TR-01 Webapp Implementation
 
 **Branch**: `arena/f3417d95-mp`  
 **Commit**: `e99031ddcf6a12c0992a5053f70c2e1a50512b2f`  
@@ -7,10 +7,10 @@
 
 ---
 
-## 1. Feature Specification — Subtopic Detail Page (`/subject/[subject]/blueprints/[blueprintId]/[subtopicId]`)
+## 1. Feature Specification -  Subtopic Detail Page (`/subject/[subject]/blueprints/[blueprintId]/[subtopicId]`)
 
 ### User Story
-> As an MPPSC aspirant, I want to view a complete subtopic with all 6 pedagogical stations so I can understand the historical trigger, statutory mechanism, constitutional outcome, exam traps, current affairs linkages, and model answers — with visual SVG scaffolding and scene plates.
+> As an MPPSC aspirant, I want to view a complete subtopic with all 6 pedagogical stations so I can understand the historical trigger, statutory mechanism, constitutional outcome, exam traps, current affairs linkages, and model answers -  with visual SVG scaffolding and scene plates.
 
 ### Acceptance Criteria (BDD Format)
 
@@ -90,7 +90,7 @@ interface SubtopicData {
 
 ---
 
-## 2. Feature Specification — SVG Renderer Component
+## 2. Feature Specification -  SVG Renderer Component
 
 ### User Story
 > As a student, I want SVG diagrams to render inline with accessible text twins so I can understand constitutional processes visually and accessibly.
@@ -164,10 +164,10 @@ Feature: Image Placeholder Component
     Given a subtopic with image_prompt and optional scene_image
     When the ImagePlaceholder component mounts
     Then a styled frame renders with:
-      - Aspect ratio 16:9 (or from image_prompt metadata)
-      - Prompt text as descriptive caption
-      - "Image pending" or "Scene plate pending" badge
-      - Period-accurate visual style (sepia/engraving overlay)
+     - Aspect ratio 16:9 (or from image_prompt metadata)
+     - Prompt text as descriptive caption
+     - "Image pending" or "Scene plate pending" badge
+     - Period-accurate visual style (sepia/engraving overlay)
 
   Scenario: Scene Image Asset Exists
     Given scene_image path exists in polity/assets/img/
@@ -263,7 +263,7 @@ webapp/public/assets/
 | Subtopic Page | ✅ Data shape test | ✅ Page renders | ✅ Full flow | ✅ Print/PDF |
 | Station 1-6 | ✅ Content shape | ✅ Content renders | ✅ Full flow | ✅ Print/PDF |
 | SVG Accessibility | ✅ a11y test | ✅ aXe core | ✅ Screen reader | ✅ Print |
-| Mobile Responsive | ✅ Unit test | ✅ Viewport test | ✅ Device test | — |
+| Mobile Responsive | ✅ Unit test | ✅ Viewport test | ✅ Device test | -  |
 | Print/PDF | ✅ CSS test | ✅ @media print | ✅ Browser print | ✅ Visual check |
 
 ---

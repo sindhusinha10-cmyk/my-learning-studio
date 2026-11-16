@@ -1,4 +1,4 @@
-# Design Document — Kilo TR-01 Webapp Implementation
+# Design Document -  Kilo TR-01 Webapp Implementation
 
 **Branch**: `arena/f3417d95-mp`  
 **Commit**: `e99031ddcf6a12c0992a5053f70c2e1a50512b2f`  
@@ -189,7 +189,7 @@ interface StationAnswersProps {
   };
 }
 ```
-Renders three cards: 3-marker (15-20w), 5-marker (50-60w), 11-marker (200w) — all full prose
+Renders three cards: 3-marker (15-20w), 5-marker (50-60w), 11-marker (200w) -  all full prose
 
 ---
 

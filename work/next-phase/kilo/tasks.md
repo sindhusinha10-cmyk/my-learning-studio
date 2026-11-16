@@ -1,4 +1,4 @@
-# Tasks — Kilo TR-01 Implementation
+# Tasks -  Kilo TR-01 Implementation
 
 **Branch**: `arena/f3417d95-mp`  
 **Commit**: `e99031ddcf6a12c0992a5053f70c2e1a50512b2f`  
@@ -44,12 +44,12 @@ graph TD
 
 | Task ID | Task | Status | Owner | Dependencies | Est. Effort | Acceptance Criteria |
 |---------|------|--------|-------|--------------|-------------|---------------------|
-| **TR-01-01** | Create SVG Renderer Component | ✅ DONE | Kilo | — | 2 days | Renders svg_spec, accessible twin, zero-dash |
-| **TR-01-02** | Create Image Placeholder Component | ✅ DONE | Kilo | — | 1 day | Renders scene_image + prompt, 16:9 |
+| **TR-01-01** | Create SVG Renderer Component | ✅ DONE | Kilo | -  | 2 days | Renders svg_spec, accessible twin, zero-dash |
+| **TR-01-02** | Create Image Placeholder Component | ✅ DONE | Kilo | -  | 1 day | Renders scene_image + prompt, 16:9 |
 | **TR-01-03** | Create Station Components (1-6) | ✅ DONE | Kilo | SVG Renderer, Image Placeholder | 2 days | All 6 stations render with correct data |
 | **TR-01-04** | Wire Subtopic Detail Page | ✅ DONE | Kilo | SVG Renderer, Image Placeholder, Stations | 2 days | `/subject/polity/blueprints/01A/01A.1` renders all 6 stations |
-| **TR-01-05** | Add Chapter 01A.4 to polityData.ts | ✅ DONE | Kilo | — | 0.5 day | 01A.4 appears in blueprint index |
-| TR-01-06 | Create SVG Asset Directory Structure | PENDING | Kilo | — | 1 day | `public/assets/svg/` exists with proper structure |
+| **TR-01-05** | Add Chapter 01A.4 to polityData.ts | ✅ DONE | Kilo | -  | 0.5 day | 01A.4 appears in blueprint index |
+| TR-01-06 | Create SVG Asset Directory Structure | PENDING | Kilo | -  | 1 day | `public/assets/svg/` exists with proper structure |
 | TR-01-07 | Create SVG Assets for Chapter 01A | PENDING | Kilo | Asset Pipeline | 2 days | 4 SVG files for Chapter 01A |
 | TR-01-08 | Create SVG Asset Pipeline (Omni Flow → file → webapp) | PENDING | Kilo | Asset Pipeline | 3 days | Omni Flow → file → webapp/public/assets/ |
 | TR-01-09 | Create SVG Assets for Chapter 01A | PENDING | Kilo | Asset Pipeline | 2 days | 4 SVG files for Chapter 01A |
@@ -57,14 +57,14 @@ graph TD
 | TR-01-10 | Create SVG Assets for Chapter 01A | PENDING | Kilo | Asset Pipeline | 2 days | 4 SVG files for Chapter 01A |
 | TR-01-11 | Implement Station 1-6 Components | PENDING | Kilo | SVG Renderer, Image Placeholder | 2 days | All 6 stations render with correct data |
 | TR-01-12 | Wire Subtopic Detail Page | PENDING | Kilo | SVG Renderer, Image Placeholder, Stations | 2 days | `/subject/polity/blueprints/01A/01A.1` renders all 6 stations |
-| TR-01-13 | Add Chapter 01A.4 to polityData.ts | PENDING | Kilo | — | 0.5 day | 01A.4 appears in blueprint index |
-| TR-01-14 | Create SVG Asset Directory Structure | PENDING | Kilo | — | 1 day | `public/assets/svg/` exists with proper structure |
+| TR-01-13 | Add Chapter 01A.4 to polityData.ts | PENDING | Kilo | -  | 0.5 day | 01A.4 appears in blueprint index |
+| TR-01-14 | Create SVG Asset Directory Structure | PENDING | Kilo | -  | 1 day | `public/assets/svg/` exists with proper structure |
 | TR-01-15 | Create SVG Assets for Chapter 01A | PENDING | Kilo | Asset Pipeline | 2 days | 4 SVG files for Chapter 01A |
 | TR-01-16 | Create SVG Asset Pipeline (Omni Flow → file → webapp) | PENDING | Kilo | Asset Pipeline | 3 days | Omni Flow → file → webapp/public/assets/ |
 | TR-01-17 | Create SVG Assets for Chapter 01A | PENDING | Kilo | Asset Pipeline | 2 days | 4 SVG files for Chapter 01A |
 | TR-01-18 | Create Station Components (1-6) | PENDING | Kilo | SVG Renderer, Image Placeholder | 2 days | All 6 stations render with correct data |
 | TR-01-19 | Wire Subtopic Detail Page | PENDING | Kilo | SVG Renderer, Image Placeholder, Stations | 2 days | `/subject/polity/blueprints/01A/01A.1` renders all 6 stations |
-| TR-01-20 | Add Chapter 01A.4 to polityData.ts | PENDING | Kilo | — | 0.5 day | 01A.4 appears in blueprint index |
+| TR-01-20 | Add Chapter 01A.4 to polityData.ts | PENDING | Kilo | -  | 0.5 day | 01A.4 appears in blueprint index |
 
 ---
 
