@@ -145,3 +145,14 @@ Artifact review: `work/next-phase/arena/kilo-artifact-review.md`. Agreements: ho
 Recommendation to Kilo (concrete alternatives, not competing design): versioned generated fixture manifest with displayed revision (closes ARS-07); SVGRenderer two-mode rule (real asset or labelled spec-pending card, never synthesized geometry); honest pending states for absent contract fields; local fonts; relabel webapp stream as TR-05.
 
 Housekeeping: prior-cycle evidence logs were never committed because root `.gitignore` line 7 ignores `*.log`; they are recreated from captured outputs and force-added in this cycle's commit so the evidence base is durable and reviewable.
+
+### 5.6 Cycle 3: Whole-Workspace Validation, Refined Prompt and Harness Adoption (Arena AI)
+
+Owner asked to validate all work against the asks, refine the operating prompt and use it, and perform proper testing. Delivered this cycle:
+
+1. `work/next-phase/arena/OPERATING-PROMPT-V2.md`: refined operating prompt with ten rules, each citing the incident that produced it (turn-boundary resets, nodash path resolution, gitignore-star-log evidence loss, four-valued test honesty, retest triggers as data, single-writer discipline, delegation honesty, validate-before-claim, lock-row scope, stop conditions).
+2. `work/next-phase/arena/tools/validate_workspace.py`: reusable provider-free harness (V1 git sanity, V2 zero-dash, V3 gates on all 56 history files, V4 structural sweep, V5 frozen-path integrity, V6 doc consistency including SHA resolution and evidence tracking, V7 app finding anchor probe, V8 retest trigger status). Executed mid-cycle and finally; mid-cycle FAIL rows (uncommitted cycle files, untracked fresh evidence, branch-slug SHA false positive) were resolved by commit sequencing and harness refinement, proving the harness fails loudly.
+3. `work/next-phase/arena/VALIDATION-REPORT.md`: alignment matrix mapping every owner ask to deliverable SHA and harness row; residual misalignments are exclusively Kilo-side dependencies (F-01 to F-16 dispositions, TR-01 audit, browser delegation), each carried BLOCKED or NOT RUN with triggers.
+4. Final harness table persisted at `work/next-phase/arena/evidence/VALIDATION-f442132.log` (force-added per Rule 3).
+
+Register consequence: future Arena cycles open with the harness run and cite its row IDs in Sections 5.x; Kilo retest obligations unchanged (OD-01 fix SHA triggers TD-04, TD-05, TD-13 plus regressions).

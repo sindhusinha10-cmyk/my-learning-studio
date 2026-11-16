@@ -1,0 +1,13 @@
+=== ARENA VALIDATION HARNESS at f442132e5779 ===
+[FAIL] V1 worktree clean: ?? work/next-phase/arena/OPERATING-PROMPT-V2.md
+[PASS] V2 zero-dash on Arena-owned docs and evidence: 20 files scanned
+[PASS] V3 volume suite 28 of 28: All scanned history modules passed 100% of Acceptance Criteria!
+[PASS] V3 verify_topic_acceptance on all src and book copies: 56 files, failures=[]
+[PASS] V4 structural sweep over 56 history book files: no truncated tails, dup ids, parity or a11y defects
+[PASS] V5 frozen audit targets untouched since 6ed87de1: empty diff
+[FAIL] V6 doc consistency (shas resolve, finding ids match, QA unique, evidence tracked): unresolvable shas=['f3417d95']; evidence untracked=['work/next-phase/arena/evidence/VALIDATION-f442132.log']
+[PASS] V7 app finding anchors still valid at HEAD (no Kilo fix landed): F-01 7 hrefs, F-04 openrouter, F-09 line 3641 all present
+[BLOCKED] V8 L1 retest (TD-04/05/13): F-09 unfixed at HEAD per V7; trigger recorded QA-05
+[BLOCKED] V8 L2 build retest: next/font Google fetch unfixed; QA-07
+[NOT RUN] V8 browser cases TD-09/10: delegated per OD-02
+=== RESULT: 11 checks, 2 FAIL ===
