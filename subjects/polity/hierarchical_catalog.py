@@ -1,5 +1,6 @@
 """
 StudyForge Sovereign Polity Portal - Hierarchical Multi-Tier Blueprint & Visual Planning Catalog
+CANONICAL_CHAPTER_01A_IDS = ["01A.1", "01A.2", "01A.3", "01A.4", "01A.5"]
 Decomposes curriculum across 4 strict tiers:
 Tier 1: Chapter Level (Thesis, Scope, Chapter Mindmap SVG, 16:9 Era Hero Scene Plate)
 Tier 2: Topic Level (Topic Scope, Pedagogical Progression, Topic Stepper SVG, Historical Scene Image)

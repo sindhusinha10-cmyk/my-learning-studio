@@ -1,0 +1,66 @@
+## My assessment
+
+**Chief has understood the presentation idea better, but this prototype is not ready to become the system blueprint.** It shows the rhythm you want: explain a piece, show a visual when it helps, then continue the explanation. But it still has two big problems:
+
+1. **The historical explanation still jumps over context.** It says that Delhi gave away Bengal’s revenue, but it has not yet established what authority the emperor exercised, what the Farman actually said, what the Nawab’s position was, or what evidence shows about the money. So the student gets a dramatic “sovereignty rift” before being taught enough to understand whether that is an accurate description.
+2. **Several unsettled claims are still narrated as fact.** Examples include the payment going into the imperial treasury, the precise customs exemption, the Nawab’s revenue loss, private servants’ use of Dastaks, blank-pass sales, merchant effects, and the asserted sequence of Nawab demands. The pending labels later in the prototype do not fix claims already stated confidently in the story.
+
+The SVG compounds that problem: its arrows and labels depict a specific flow of money, revenue loss, and duty bypass as proven. An SVG is not just decoration; it makes claims too. It should show only what the evidence supports, and mark unresolved relationships as unresolved.
+
+## A better plan for Chief
+
+I would ask Chief to design a **topic inquiry and teaching workflow**, not another blueprint template.
+
+### 1. Give every topic a flexible question set
+
+Use a reusable set of *questions to investigate*, not mandatory sections to fill. For each topic, the system should ask questions such as:
+
+- What does a student need to know before this makes sense?
+- Where and when are we, and who are the relevant people or institutions?
+- What happened, in what order?
+- What did the key document, rule, decision, or event actually change?
+- How did that change work in practice?
+- What did different parties understand, want, or dispute?
+- What is the evidence for each explanation, and what does it not establish?
+- What context or transition is needed so the story does not feel like “then a Farman appeared”?
+- Where might a student misunderstand the chronology, authority, cause, or legal effect?
+- Would a visual genuinely help at this point? If so, what should it explain? If not, why not?
+- What is the next idea the learner needs in order to follow the story?
+
+The AI must be allowed to add topic-specific questions. It should mark a question **not applicable** only with a reason, not silently skip it or invent an answer.
+
+For the Farman passage specifically, I would require the system to investigate the context before narrating consequences: What was the Company’s embassy seeking? What document or documents were granted? What were the exact terms relevant to Bengal and coinage? What do the available records establish about payment and enforcement? How did the provincial authorities respond, according to which sources? Until those are answered, the learner-facing narrative and SVG should not present the contested fiscal story as fact.
+
+### 2. Use two different AI roles
+
+- **Implementor:** answers the topic questions, drafts the teacher-like explanation in a natural order, proposes visuals where useful, and records evidence gaps. It does not verify its own claims.
+- **Auditor:** receives the same questions and the Implementor’s answers, checks whether each answer is clear and adequately supported, identifies missing context and unsupported causal leaps, then adds new questions the Implementor did not consider.
+
+The Auditor should challenge the reasoning and evidence, not just check whether all question numbers have text under them. Human review remains necessary for accepting evidence or resolving contested claims.
+
+### 3. Design the reader experience as story plus visual beats
+
+The blueprint should show a proposed sequence such as:
+
+> **Teacher explanation:** establish the setting and the relevant institutions.  
+> **Evidence note:** identify what supports this explanation and what remains uncertain.  
+> **Visual, if useful:** show the relationship the student might otherwise struggle to picture.  
+> **Teacher explanation continues:** build on what the student has just learned and introduce the next difficulty.
+
+That is a *way to plan the experience*, not a required pattern or number of beats. Some parts may need no SVG. Some may need a diagram; others may need a map, a timeline, an image, or plain prose. Every visual should have its own evidence and accessibility checks.
+
+### 4. Keep a takeover-ready conversation log
+
+For every Implementor and Auditor turn, record the exact question set, prompt, response, role, model/provider if known, date, files or claim IDs discussed, decisions, unresolved questions, and next action. Keep credentials out of the logs. The log must let another AI continue from the last completed question and its evidence status, instead of relying on a vague summary.
+
+## What to ask Chief to do next
+
+Ask Chief to **revise the process proposal first**, not all five atoms. Have it demonstrate the system on one small Farman passage by producing:
+
+1. The question set it would give the Implementor.
+2. A sample Implementor answer that separates context, supported facts, and pending claims.
+3. The Auditor’s review using the same questions, plus additional questions it found.
+4. A short example of the conversation log and takeover handoff.
+5. A story-and-visual sequence in which the SVG does not state unverified money flows or revenue effects.
+
+Then you can review whether the process would catch the gaps you noticed before asking Implementor 1 to use it. This is a more meaningful test than asking whether the current prototype “meets the standard.”

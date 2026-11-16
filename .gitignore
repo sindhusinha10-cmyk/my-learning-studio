@@ -36,3 +36,12 @@ webapp/.next/
 webapp/node_modules/
 webapp/*.log
 
+
+# Local Secrets and API Credentials (Strictly Never Committed)
+.env
+.env.*
+*.env
+keys/
+secrets/
+*.key
+*.b64
