@@ -5,6 +5,32 @@ from pathlib import Path
 import subprocess
 import unittest
 import datetime
+import re
+
+def check_trace_definitions(text, traces):
+    """Structural checks only: never infer that a typed edge is legally correct."""
+    definitions = {
+        "questions": re.findall(r"^\| (Q\d+) \|", text, re.M),
+        "claims": re.findall(r"^- \*\*(C\d+):\*\*", text, re.M),
+        "passages": re.findall(r"^#{3,4} (H\d+(?:\.\d+)?)\.?(?: |:)", text, re.M),
+        "media": re.findall(r"^### (V\d+):|^(I\d+) \|", text, re.M),
+        "test": re.findall(r"^\| (T\d+):", text, re.M),
+        "criterion": re.findall(r"\| (AC-[A-Z]+):", text),
+    }
+    definitions["media"] = [a or b for a,b in definitions["media"]]
+    for field, ids in definitions.items():
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"Duplicate {field} definition")
+    for trace in traces:
+        for field in definitions:
+            ids = trace[field] if isinstance(trace[field], list) else [trace[field]]
+            for identifier in ids:
+                if identifier not in definitions[field]:
+                    raise ValueError(f"{trace['id']}: undefined {field} {identifier}")
+        row = next(line for line in text.splitlines() if line.startswith("| " + trace["test"] + ":"))
+        if "| " + trace["criterion"] + ":" not in row:
+            raise ValueError(f"{trace['id']}: test/criterion mismatch")
+
 
 ROOT = Path(__file__).resolve().parent
 E = ROOT / 'evidence'
@@ -34,11 +60,22 @@ class ConsultationChecks(unittest.TestCase):
         self.assertIn('cannot assert compliance',(ROOT/'00-UNIFIED-RESPONSE.md').read_text())
     def test_trace_references_present(self):
         b=(ROOT/'01-WORKED-BLUEPRINT-ARTICLE-136.md').read_text()
-        for t in json.loads((E/'worked-trace.json').read_text()):
-            for field in ['questions','claims','passages','media']:
-                for identifier in t[field]:self.assertIn(identifier,b,(t['id'],identifier))
-            self.assertIn(t['criterion'],b)
-            self.assertIn(t['test'],b)
+        check_trace_definitions(b,json.loads((E/'worked-trace.json').read_text()))
+    def test_trace_checker_rejects_missing_definition_despite_mentions(self):
+        b=(ROOT/'01-WORKED-BLUEPRINT-ARTICLE-136.md').read_text()
+        traces=json.loads((E/'worked-trace.json').read_text())
+        for original in ['#### H2.1 Who acts, and what may they grant?', '- **C1:**', '| Q03 |', '### V2:', '| T1:']:
+            with self.subTest(deleted=original):
+                self.assertIn(original,b)
+                with self.assertRaises(ValueError):
+                    check_trace_definitions(b.replace(original,'REMOVED',1),traces)
+    def test_trace_checker_rejects_wrong_criterion_and_duplicate(self):
+        b=(ROOT/'01-WORKED-BLUEPRINT-ARTICLE-136.md').read_text()
+        traces=json.loads((E/'worked-trace.json').read_text())
+        wrong=json.loads(json.dumps(traces))
+        wrong[0]['criterion']='AC-SCOPE'
+        with self.assertRaises(ValueError):check_trace_definitions(b,wrong)
+        with self.assertRaises(ValueError):check_trace_definitions(b+'\n### V2: duplicate\n',traces)
     def test_evidence_status_boundaries(self):
         b=(ROOT/'01-WORKED-BLUEPRINT-ARTICLE-136.md').read_text()
         for limit in ['SOURCE_OPENED_MIRROR','NOT RUN','S3','No independent academic reviewer']:

@@ -1,0 +1,88 @@
+{
+  "retrieved_utc": "2026-11-16T19:53:21.364813+00:00",
+  "missing_target": "subjects/webapp-planning/UNIFIED-RESEARCHER-ARCHITECT-VALIDATOR-CONSULTATION.md",
+  "refs": [
+    {
+      "ref": "origin/HEAD",
+      "commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/arena/0bc8aeb1-mp",
+      "commit": "69e298bbad380afb3dd4b1665836fb4c36d8af7e",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/arena/457a4487-mp",
+      "commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/arena/74dbb66f-mp",
+      "commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/arena/861081c9-mp",
+      "commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/arena/edcf8c4f-mp",
+      "commit": "56bfaaeaf78901a2f4c29aedbfd1bfe01fca99cf",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/arena/f3417d95-mp",
+      "commit": "cb557a84c75990a51046911a4036fa23101a4d17",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/arena/fee-master",
+      "commit": "93522482985705be3e6e671d0149f57164454be1",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/arena/fee670f7-mp",
+      "commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/feature/01-historical-background-research",
+      "commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/feature/ch02-making-audit",
+      "commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/feature/ch03-preamble",
+      "commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/feature/history-modern",
+      "commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/feature/history-mp",
+      "commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/implementor1",
+      "commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "consultation_file_present": false
+    },
+    {
+      "ref": "origin/main",
+      "commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "consultation_file_present": false
+    }
+  ],
+  "available_history_matches": [],
+  "scope": "Fetched local origin tips and available all-ref path history only; not proof about inaccessible or unfetched history."
+}

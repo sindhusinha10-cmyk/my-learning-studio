@@ -148,9 +148,15 @@ An appeal involves asking a court to examine a decision through a legally availa
 
 Now the important question becomes narrower and clearer: not "Is the Supreme Court powerful?" but "What does Article 136 allow it to grant, and on what terms?"
 
+Before reading the clause, keep four working meanings clear. A **forum** is the body before which a matter is placed. **Jurisdiction** concerns its legally assigned authority to deal with the matter. **Leave** here means permission, not the final result the litigant wants. A **tribunal** is a kind of adjudicatory body mentioned separately from a court in this provision; identifying whether a particular body falls within that word requires legal authority. These are plain-language reading aids, not exhaustive legal definitions. Calling a body a tribunal in a chart does not establish its status. [C4, E0]
+
 ### H2. Read the power, not only its title
 
+#### H2.1 Who acts, and what may they grant?
+
 Start with the actor: the Supreme Court. Then read the words attached to its action. The constitutional text says the Court "may, in its discretion" grant special leave to appeal. Those words do important work. If we replace "may" with "must", we turn the provision into a different rule. A person asking for leave is asking the Court to exercise a power; asking does not itself establish entitlement to that grant. [C1-C2]
+
+#### H2.2 Which decisions and forums?
 
 Next read the reach of the provision. Clause (1) names several forms of decision: judgment, decree, determination, sentence or order. It speaks of any cause or matter, and of a court or tribunal within India. A summary that says "only final High Court judgments" loses part of that wording. At the same time, breadth is not the same as absence of limits. The clause must be read with clause (2), and the legal character of a particular body cannot be settled by calling it a tribunal in a diagram. [C3-C5]
 
@@ -194,6 +200,10 @@ Do not infer from this comparison that all appeals require certificates, or that
 We can now answer Meera more carefully. Article 136 concerns a broad discretionary special-leave power of the Supreme Court, with an express exception. Permission, success in an appeal, and review are different questions. The text and the relevant authorities must guide the route, not dissatisfaction, a hierarchy picture or a remembered slogan. [C1-C8]
 
 **Insert V6, an explain-back decision card.** Ask the reader what they know, what source supports it, and what information remains missing. The goal is a justified explanation, not guessing a box labelled "Supreme Court".
+
+**Worked model, not a learner result:** Suppose Meera says, "A court in India made an order, so Article 136 guarantees an appeal and reversal." Her conclusion merges separate questions. Clause (1) describes decisions and forums, but must be read with clause (2). The Court may, in its discretion, grant special leave; a request is not a guarantee of permission. Permission to appeal is not success in the appeal. We need the forum and its legal basis to assess the exception, and cannot predict the result of a real case from this short description. [C1-C5, E0]
+
+This is the printed model for V6, not evidence that a learner can reason independently. For assessment, hide the model and use a different scenario; retain the actual response and reviewer reasoning.
 
 This topic contributes a specific result to the chapter: institutional hierarchy and jurisdictional entitlement must be distinguished. It cannot by itself prove everything about High Court powers, judicial independence, tribunals or current procedure. Those children need their own work before the parent chapter can be called complete.
 
