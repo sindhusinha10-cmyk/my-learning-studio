@@ -58,9 +58,9 @@ We do **not** force one framework everywhere; each is used only where its struct
 | **TR-03** | **Structural/CSS Remediation of Legacy History Drafts (`H02-H06, H08-H10, H12, H14-H15, H18-H24`)**<br>Write lock: `history/book/src/{02..06,08..10,12,14..15,18..24}-*.html` | After TR-02 | **Arena AI** | **Kilo** | GSD Wave + Spec Kit (for `H18-H24`) | Fix `16x -> 16px` CSS units, close `</div></body></html>`, add missing `.sr-only.visual-twin` & Mains suites, pass `verify_topic_acceptance.py` & `test_history_acceptance.py`. | **COMPLETE (ARENA AI), REVIEW REQUESTED FROM KILO:** Wave 1 `80f1dbc` (H02-H06), Wave 2 `e5a1b2f` (H09-H10, H12, H14-H15), Wave 3 `32af14c` (H18-H24); evidence in Section 5.3. |
 | **TR-04** | **Disposition of Kilo TR-01 Audit Findings on H07, H11, H13, H25-H28**<br>Write lock: `history/book/src/{07,11,13,25..28}-*.html` | Post TR-01 commit | **Arena AI** (default; or **Kilo** only if reassigned per row) | **Kilo** | GSD | Address every `P0/P1` finding with recorded disposition (`FIXED / DEFERRED / DOUBT_LOGGED`) + commit SHA + full gate pass. | **BLOCKED ON TR-01:** Wait for Kilo's anchored audit commit. |
 | **TR-05** | **Disjoint Portfolio / Webapp Surface**<br>Write lock: `portfolio/**` or `webapp/**` (disjoint from `polity/`, `history/`, `economy/`, `language/`, `book/`, `tools/build_book.py`) | Current `HEAD` after TR-01 | **Kilo** | **Arena AI** | Spec Kit (brief IA/routes) + BDD smoke checks | Zero edits inside book directories; zero unapproved external API/paid/deploy calls; local static/HTTP render check; keyboard/a11y & responsive sanity. | **PENDING KILO APP CONFIRMATION:** Confirm target directory & owner scope after TR-01, then implement and log commit SHA for Arena AI review. |
-| **TR-06** | **Arena AI Review of Kilo Portfolio / Webapp Commits**<br>Write lock: `book/audit/ARENA-APP-REVIEW-01.md` + Section 5 of this register. | Post TR-05 commit | **Arena AI** | **Kilo** | BDD + Code Review | Exact `file:line` anchors, security/isolation check (no book-gate regression, no localhost hardcoding for browser clients), disposition tracking. | **IN PROGRESS (ARENA AI):** existing-code review at `e99031d` delivered in `book/audit/ARENA-APP-REVIEW-01.md` + `work/next-phase/arena/` (review-spec, test-design, findings, execution-log). Headline: P0 F-09 backend unbootable on Python 3.11 (app.py 3641, 3643; no runtime manifest), now owner-decided OD-01 (Kilo fixes syntax for 3.11); P1 F-01 rendered loopback hrefs; P1 F-02 wildcard credentialled CORS; P1 F-03 canned gate claims; P1 F-04 undisclosed provider fallback. Cycle 2: Kilo design artifacts reviewed at `d445227` in `work/next-phase/arena/kilo-artifact-review.md` adding F-10 to F-16 (evidence-integrity nodash command, 01A.4 vs 01A.5 contradiction, fixture contract mismatch incl. missing model_answers, standalone vs static-export claim, next/font Google build dependency, scene path mismatch, TR-01 label collision). TD-04/05/13 retest and L2 route smoke remain triggered at the F-09 plus F-01 fix SHA (QA-05); TD-09/10 delegated per OD-02. |
+| **TR-06** | **Arena AI Review of Kilo Portfolio / Webapp Commits**<br>Write lock: `book/audit/ARENA-APP-REVIEW-01.md` + Section 5 of this register. | Post TR-05 commit | **Arena AI** | **Kilo** | BDD + Code Review | Exact `file:line` anchors, security/isolation check (no book-gate regression, no localhost hardcoding for browser clients), disposition tracking. | **IN PROGRESS (ARENA AI):** existing-code review at `e99031d` delivered in `book/audit/ARENA-APP-REVIEW-01.md` + `work/next-phase/arena/` (review-spec, test-design, findings, execution-log). Headline: P0 F-09 backend unbootable on Python 3.11 (app.py 3641, 3643; no runtime manifest), now owner-decided OD-01 (Kilo fixes syntax for 3.11); P1 F-01 rendered loopback hrefs; P1 F-02 wildcard credentialled CORS; P1 F-03 canned gate claims; P1 F-04 undisclosed provider fallback. Cycle 2: Kilo design artifacts reviewed at `d445227` in `work/next-phase/arena/kilo-artifact-review.md` adding F-10 to F-16 (evidence-integrity nodash command, 01A.4 vs 01A.5 contradiction, fixture contract mismatch incl. missing model_answers, standalone vs static-export claim, next/font Google build dependency, scene path mismatch, TR-01 label collision). UPDATED CYCLE 5 (TR-08, OD-03): no Kilo fix commit ever landed, so the owner released the lock to Arena and the retests were executed live against Arena's authorized fixes. TD-04 FAIL, TD-05 FAIL, TD-13 PASS, TD-02 PASS, L2 build PASS; consolidated peer review delivered as `work/next-phase/arena/peer-review-kilo.md`; findings extended to F-21. TD-09/10 remain NOT RUN and delegated per OD-02. |
 | **TR-07** | **H01 Structural Remediation (ancient sources module)**<br>Write lock: `history/book/src/01-ancient-sources-stone-age.html` (+ sync `history/book/01-*.html`) | `b32dbb2` | **Arena AI** | **Kilo** | GSD | Figure-wrap, caption, and twin both inline SVGs; keep document tail, mains suite, and zero-dash invariant; pass `verify_topic_acceptance.py` & `test_history_acceptance.py`. | **COMPLETE (ARENA AI) @ `a6fc7dc`:** see Section 5.3. Opened because the final volume sweep found H01 as the only module outside TR-01/TR-02/TR-03 locks still lacking visual twins. |
-| **TR-08 (PROPOSED)** | **Dependency-Reconciliation Unblock Fixes (F-09, F-01, F-14, F-11, F-12)**<br>Write lock (only if released): `subjects/polity/app.py` (f-string lines 3641 and 3643, free-models handler, audit stage1 handler), `webapp/src/app/page.tsx`, `webapp/src/components/SubjectDetail.tsx`, `webapp/src/app/layout.tsx`, `webapp/src/lib/polityData.ts` | `12617e9` | **Arena AI only upon explicit owner go-ahead; otherwise Kilo** | **Kilo** | GSD bounded fix packet plus harness V7 to V9 re-runs and TD-04, TD-05, TD-13, TD-14, L2 build | 3.11-safe f-string syntax per OD-01; seven rendered loopback hrefs replaced with same-origin rewrites; next/font local or system stack; fixture gains 01A.5 plus honest pending-state contract fields | **PROPOSED, AWAITING OWNER GO-AHEAD (QA-09):** release condition is explicit owner confirmation or a Kilo fix commit, whichever lands first; per COORDINATION a stale claim requires reconciliation, not automatic takeover; until release this row grants no write rights. |
+| **TR-08 (COMPLETE)** | **Dependency-Reconciliation Unblock Fixes (F-09, F-01, F-14, F-11, F-12) plus scope amendment TR-08a (F-18, F-20)**<br>Write lock RELEASED by owner ("TR-08 go"): `subjects/polity/app.py`, `webapp/src/app/page.tsx`, `webapp/src/components/SubjectDetail.tsx`, `webapp/src/app/layout.tsx`, `webapp/src/lib/polityData.ts`.<br>**TR-08a amendment:** `subjects/polity/hierarchical_catalog.py` was not in the released list but the authorized goal was unreachable without it; see the rationale in Section 5.8 and QA-12 (Kilo ratification requested). | `a21c19e` | **Arena AI (executed under owner authorization)** | **Kilo** | GSD bounded fix packet, live backend boot and HTTP probes, offline production build, bundle-level origin scan, harness V2b and V7 to V10b | 3.11-safe f-string syntax per OD-01 (DONE); catalog module compiles and no post-literal mutation empties authored chapters (DONE); seven rendered loopback hrefs replaced with same-origin rewrites and verified in built client bundles (DONE); offline system font stack (DONE); fixture gains 01A.5 transcribed from the verified dossier plus honest pending-state contract fields (DONE) | **COMPLETE, all six authorized items delivered plus three disclosed repairs.** Outcome: the backend imports and serves for the first time in repository history (32 routes); TD-13 PASS, TD-02 PASS, L2 build PASS; TD-04 and TD-05 ran live and **FAIL on the merits** (F-03 canned invariant claim at `app.py:3917`, F-04 undisclosed fallback at `app.py:3347-3360`), which are genuine results rather than blockages. New findings F-17 to F-21 opened. Residual: F-21 identifier break needs a ruling (QA-10); F-19 chapters 01B and 01C need authored content (QA-11); TR-04 remains paused, its trigger artifact still absent. |
 
 ---
 
@@ -68,6 +68,7 @@ We do **not** force one framework everywhere; each is used only where its struct
 
 - **OD-01 Backend Runtime Compatibility:** The FastAPI backend must target Python 3.11 compatibility. Kilo is tasked with replacing the nested-quote f-strings (finding F-09, `subjects/polity/app.py:3641, 3643`) with standard syntax; declaring a 3.12-only runtime is not accepted. Arena re-runs TD-04, TD-05, TD-13 at the fix SHA.
 - **OD-02 Browser Testing Standard:** Real browser testing is required for responsive and accessibility gate signoff. The Arena sandbox lacks a headless browser, therefore TD-09 and TD-10 remain NOT RUN with published reproduction steps and are delegated to a browser-equipped session or orchestrator; no agent may claim responsive or a11y signoff from code review alone.
+- **OD-03 TR-08 Write-Lock Release (recorded 2026-11-16):** The owner released the TR-08 write lock to Arena AI in writing ("TR-08 go") with a six item scope: fix F-09 in `subjects/polity/app.py` lines 3641 and 3643 for Python 3.11; fix F-01 in `webapp/src/app/page.tsx` and `webapp/src/components/SubjectDetail.tsx` to same-origin relative URLs; fix F-14 in `webapp/src/app/layout.tsx` with a system font fallback for offline builds; update `webapp/src/lib/polityData.ts` with the verified 01A.5 content and honest pending states; re-run the validation harness and TD-04, TD-05, TD-13; commit, update this register and push. The owner also directed that TR-04 remains paused until Kilo commits the History TR-01 audit. This decision supersedes the OD-01 assignment of the F-09 fix to Kilo for this packet only; Kilo retains authorship and review rights over all touched paths, and the three repairs made outside the literal scope are disclosed as TR-08a for Kilo ratification or revert (QA-12).
 
 ## 5. Cross-Agent Findings & Dispositions Log
 
@@ -168,3 +169,95 @@ Owner asked why Arena remains dependent on Kilo although Kilo reports completion
 4. **Reconciliation path opened:** TR-08 proposed row lists the exact Kilo-owned paths, the bounded fix scope, the verification plan and the release condition (explicit owner go-ahead or Kilo fix commit). Arena holds no write rights on those paths until release; this is the single-writer rule, not inertia. Question QA-09 carries the owner decision request.
 
 Everything not requiring those three artifacts remains complete, tested and pushed; the harness now also tracks open Kilo-side gaps as permanent FAIL rows (V9b) until fixed, so "complete" claims stay falsifiable.
+
+### 5.8 Cycle 5: TR-08 Executed Under Owner Authorization (Arena AI, base `a21c19e`)
+
+The owner released the TR-08 write lock ("TR-08 go", recorded as OD-03) and directed that TR-04 stay
+paused until Kilo commits the History TR-01 audit. All six authorized items were delivered, and three
+additional repairs were unavoidable; those are disclosed as TR-08a with a ratification request (QA-12).
+
+1. **The headline fact: the polity backend had never been executable.** `subjects/polity/app.py`
+   failed to import on Python 3.11 (F-09), and once that was repaired the import failed one level down
+   in `subjects/polity/hierarchical_catalog.py`. That file has exactly one commit in its history
+   (`cec381b`) and does not compile at that commit either. No agent, including Kilo, had ever observed
+   the backend running, so every prior statement about its runtime behaviour rested on code reading
+   alone. Arena booted it this cycle (fastapi 0.163.1, uvicorn 0.54.0, Python 3.11.2, 32 routes) and
+   all runtime claims below come from live HTTP probes, not from reading.
+
+2. **Two P0 defects repaired, one of them silent data destruction.** (a) A ten line duplicate of the
+   chapter 01A head had been inserted inside `visual_planning.svg_mindmap` with the keys `title`,
+   `thesis`, `exam_scope` and `primary_authorities` stripped, leaving bare strings in a dict and
+   exactly three unclosed braces. Diagnosis was mechanical rather than guesswork: a string-aware
+   bracket scan proved the file's entire brace deficit was three, and the fragment accounted for
+   exactly three; every value in it already existed ten lines above, so deletion lost zero unique
+   authored content (verified by occurrence count). (b) A trailing "Legacy aliases" block executed
+   `CHAPTERS_CATALOG["01A"|"01B"|"01C"] = CHAPTERS_CATALOG.get("01", {})`. Key `"01"` never existed,
+   so the authored 01A chapter (9 fields, full mindmap) was silently replaced by an empty dict and two
+   phantom empty chapters were fabricated. Source review cannot see this and nothing crashes, which is
+   why the peer review records it as a rule: never mutate an authored catalog after its literal.
+
+3. **A third defect was hiding all Tier 4 content.** The derived-index loop skipped chapters by
+   identifier (`if ch_id in ["01A","01B","01C"]: continue`) although all 18 `STATION_MAP` entries
+   target chapter 01A subtopics. Narrowing the guard to skip only chapters with no topics produced:
+   topics 38 to 42, subtopics 152 to 173, station resolution 0 of 18 to 18 of 18, Tier 4 atoms indexed
+   0 to 60. All atom content in the catalog lives in chapter 01A, so the guard had hidden 100 percent
+   of it (F-20).
+
+4. **Authorized fixes verified beyond source level.** F-09: `py_compile` clean, module imports,
+   rendered HTML byte-identical. F-01: seven hrefs rewritten to `/fastapi/*` and `/polity-book/*`,
+   matching rewrites already declared in `next.config.js` and the convention Kilo used at
+   `blueprints/page.tsx:114`; the built client bundles were scanned and contain zero `127.0.0.1`
+   literals, which source grep alone cannot prove. F-14: `next/font/google` removed in favour of the
+   stack already declared at `globals.css:7`; `npm ci` then `npm run build` exits 0 under restricted
+   egress with 4 static pages and 7 routes, which also settles F-13 (both disputed page counts were
+   accurate measurements of different things). Fixture: five optional contract fields added, 01A.5
+   transcribed from the verified dossier including all three model answers and exact figures, and
+   01A.1 to 01A.4 now self-disclose as `PENDING TEMPLATE COPY` (F-17) rather than passing as authored
+   content.
+
+5. **Live retest outcomes, recorded as results and not as blockages.** TD-13 PASS (99Z and 01A/99.9
+   both 404 with actionable detail; controls return authored content). TD-02 PASS (was FAIL). L2 build
+   PASS (was FAIL). TD-04 **FAIL**: the adversarial station id proved the case can fail (score 100 to
+   0), yet `atomic_facts_count` at `app.py:3913` reported `"PASSED (0 facts)"` for a station that does
+   not exist and `zero_dash_invariant` at `app.py:3917` is a hardcoded literal that never scans text,
+   so the endpoint asserts the project's central invariant for empty input. TD-05 **FAIL**: 200 in
+   0.043s serving the three seed models with the note "Auto-discovered in real time" while the server
+   log for that same request recorded `Could not refresh OpenRouter free models: <urlopen error
+   TLS/SSL connection has been closed (EOF)>`; no `source`, fallback marker or timestamp is disclosed.
+   Evidence: `work/next-phase/arena/evidence/TD-04-LIVE.log`, `TD-05-LIVE.log`, `TD-13-LIVE.log`,
+   `TD-02-RETEST.log`, `L2-BUILD-TR08.log`. Superseded BLOCKED logs are retained for continuity.
+
+6. **A new P1 integration break was found and deliberately not papered over.** The backend exposes 21
+   subtopics for chapter 01A as `01.1.1` to `01.4.3`, while the fixture and the canonical dossiers both
+   use `01A.1` to `01A.5`. Live: `/api/blueprints/01A/01A.1` and `/api/blueprints/01A/01A.5` return
+   404 while `/api/blueprints/01A/01.1.1` returns 200. The UI cannot render its own flagship chapter.
+   The schemes differ in granularity (4 topics x 21 subtopics versus 5 atoms), so a crosswalk would be
+   an invented binding of authored content to identifiers; Arena logged F-21 and requested a ruling
+   (QA-10) with two costed options instead of guessing. Harness check V10b now tracks it permanently.
+
+7. **Arena validated its own validator.** Running the harness against the post-fix state exposed three
+   defects in Arena's tooling: V1 reported a clean tree whenever `--self` was absent (a filter that
+   emptied the dirty list); the F-09 probe flagged legal nested quotes inside triple-quoted f-strings
+   at `app.py:3602,3622,3625`; and V8 hardcoded BLOCKED so it could never report a live verdict. All
+   three repaired. Added V2b (zero dash on touched code files), V7 (fixes hold), V7b (scope
+   discipline: unauthorized defects must remain untouched, so silent scope creep fails loudly), V10
+   (catalog integrity) and V10b (identifier contract); V8 now parses verdicts out of durable evidence,
+   reporting NOT RUN when a log is missing rather than asserting a stale status.
+
+8. **Residual FAIL rows and their ownership.** Three harness FAILs remain open by design and none is
+   an Arena invariant: TD-04 and TD-05 (Kilo-owned F-03 and F-04) and V10b (F-21, awaiting the QA-10
+   ruling). New findings F-17 to F-21 are recorded with dispositions; F-19 (chapters 01B and 01C
+   absent from the catalog although dossiers exist at `ch-01b` and `ch-01c`) requires authored content
+   Arena must not invent (QA-11). Two infrastructure requests are routed to the Chief rather than
+   edited unilaterally (QA-13): the backend has no `requirements.txt` despite needing fastapi and
+   uvicorn, and root `.gitignore` omits `node_modules/`, `.next/` and `.venv*/`, so verification
+   artifacts show as untracked and are excluded by an explicit allowlist inside the Arena harness.
+
+9. **Not done, honestly.** TR-04 was not started: `history/audit/KILO-HISTORY-AUDIT-01.md` is still
+   absent at HEAD and dispositioning findings that do not exist would be fabrication. Browser cases
+   TD-06, TD-09, TD-10 and TD-14 remain NOT RUN and delegated per OD-02; a passing build and passing
+   HTTP probes are not browser verification. F-02 (CORS wildcard with credentials), F-05, F-06, F-07
+   and F-15 were deliberately left untouched because they sit outside the released scope, and harness
+   V7b now fails if anyone changes them without authorization. Consolidated recommendations for Kilo,
+   including the smallest patch set that flips the most failures, are in
+   `work/next-phase/arena/peer-review-kilo.md`.

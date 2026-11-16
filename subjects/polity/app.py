@@ -3637,12 +3637,16 @@ async def pipeline_dashboard(selected_phase: str = Query("all")):
         row_cells = ""
         for p in PIPELINE_PHASES:
             p_id = p["id"]
+            # TR-08 / F-09 fix: hoist the nested subscript out of the f-string.
+            # PEP 701 (Python 3.12+) allows reusing the outer quote inside an
+            # f-string expression; Python 3.11 does not, so bind it first.
+            p_name = p["name"]
             if p_id in completed:
-                cell_html = f'<td style="text-align: center; color: var(--emerald); font-weight: 800; font-size: 0.85rem;" title="{p['name']}: Completed">✓</td>'
+                cell_html = f'<td style="text-align: center; color: var(--emerald); font-weight: 800; font-size: 0.85rem;" title="{p_name}: Completed">✓</td>'
             elif p_id == ch_data.get("active_phase"):
-                cell_html = f'<td style="text-align: center; color: var(--amber); font-weight: 800; font-size: 0.85rem; background: var(--amber-light);" title="{p['name']}: Active">⚡</td>'
+                cell_html = f'<td style="text-align: center; color: var(--amber); font-weight: 800; font-size: 0.85rem; background: var(--amber-light);" title="{p_name}: Active">⚡</td>'
             else:
-                cell_html = f'<td style="text-align: center; color: var(--text-muted); font-size: 0.8rem;" title="{p['name']}: Ready">&bull;</td>'
+                cell_html = f'<td style="text-align: center; color: var(--text-muted); font-size: 0.8rem;" title="{p_name}: Ready">&bull;</td>'
             row_cells += cell_html
 
         matrix_rows_html += f"""

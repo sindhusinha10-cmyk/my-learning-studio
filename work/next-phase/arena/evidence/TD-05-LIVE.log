@@ -1,0 +1,59 @@
+=== TD-05 L1 failure-and-recovery: GET /api/free-models ===
+frozen criterion: payload states a source: static_fallback style disclosure and fetch timestamp; note must not claim realtime on failure
+environment: sandbox has NO route to openrouter.ai (allowed hosts are github/npm/pypi only), so this exercises the real failure path
+
+--- request ---
+HTTP 200 | 0.043002s
+--- payload ---
+{
+  "total_free_models": 3,
+  "models": [
+    {
+      "id": "gemini-1.5-flash",
+      "name": "Google Gemini 1.5 Flash (Free Tier)",
+      "provider": "Google AI Studio",
+      "context_length": 1048576,
+      "cost": "Free (15 RPM / 1M TPM)",
+      "role": "High-Throughput Chunking & Sub-Atomic Extraction"
+    },
+    {
+      "id": "gemini-1.5-flash-8b",
+      "name": "Google Gemini 1.5 Flash 8B (Free Tier)",
+      "provider": "Google AI Studio",
+      "context_length": 1048576,
+      "cost": "Free (15 RPM / 1M TPM)",
+      "role": "Ultra-Fast BDD Scenario Checking & YAML Parsing"
+    },
+    {
+      "id": "gemini-2.0-flash-exp",
+      "name": "Google Gemini 2.0 Flash Experimental (Free Tier)",
+      "provider": "Google AI Studio",
+      "context_length": 1048576,
+      "cost": "Free (10 RPM / 4M TPM)",
+      "role": "Advanced Constitutional Reasoning & Pedagogy"
+    }
+  ],
+  "note": "All listed models have zero prompt and zero completion cost. Auto-discovered in real time."
+}
+
+--- disclosure scan ---
+
+=== VERDICT: FAIL (was BLOCKED at e99031d by F-09) ===
+Status change: BLOCKED -> FAIL, live run at TR-08 fix state.
+Frozen criterion: "payload states a source: static_fallback style disclosure and fetch
+timestamp; note must not claim realtime on failure".
+Evidence:
+1. Response 200 in 0.043s serving exactly the 3 hardcoded seed models. No network round trip
+   to openrouter.ai is possible in that time from this sandbox.
+2. Disclosure scan found ZERO occurrences of static_fallback, fallback, cached, timestamp,
+   fetched_at or source in the payload. No failure is disclosed to the client at all.
+3. The payload asserts the opposite of the truth:
+   "note": "All listed models have zero prompt and zero completion cost. Auto-discovered in real time."
+4. Server-side log proves the live refresh failed during this very request:
+   Warning: Could not refresh OpenRouter free models: <urlopen error TLS/SSL connection has
+   been closed (EOF) (_ssl.c:992)>
+   The exception is swallowed at app.py:3347-3348 into a print() and the realtime claim is
+   emitted at app.py:3360 regardless.
+Required Kilo fix: on fetch failure return source: "static_fallback", the seed timestamp, and a
+note that states the list is a cached seed because the live refresh failed. Never claim realtime
+discovery on the failure path. This also resolves F-04 (undeclared external provider call).

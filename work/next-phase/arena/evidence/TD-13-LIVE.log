@@ -1,0 +1,34 @@
+=== TD-13 L1 boundary: GET /api/blueprints/99Z and /api/blueprints/01A/99.9 ===
+frozen criterion: 404 with actionable detail, distinguishable from an empty-but-valid list
+
+--- CASE A: unknown chapter 99Z ---
+HTTP 404 | 0.001874s
+{"detail":"Chapter not found"}
+
+--- CASE B: unknown subtopic 99.9 under real chapter 01A ---
+HTTP 404 | 0.001412s
+{"detail":"Subtopic not found"}
+
+--- CONTROL: valid chapter 01A (proves empty-vs-invalid distinction) ---
+HTTP 200 | 0.003007s
+{"id":"01A","title":"Trading Company Rule (1600-1765)","part_id":"PART-01","part_name":"Part I: Constitutional Foundations","thesis":"From Queen Elizabeth Charter 1600 to Treaty of Allahabad 1765","exam_scope":"MPPSC General Studies Paper 2, Part A (Unit 1). Weightage: ~25 marks.","primary_authorities":"Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey","visual_planning":{"svg_mindmap":{"title":"Master Historical & Constitutional Evolution Mindmap (1600-1947)","lay
+
+--- CONTROL: valid station STATION-p1-s1 subtopic 01.1.1 ---
+HTTP 200 | 0.001232s
+{"subtopic_id":"01.1.1","title":"Subtopic 1.1: The Royal Charter of 1600 & The Mercantile Monopoly","trigger":"English merchant adventurers seeking direct maritime spice trade route to bypass Iberian and Dutch monopolies.","mechanism":"Queen Elizabeth I Royal Charter (31 Dec 1600) granting 15-year exclusive commercial monopoly in East Indies to Governor and Company of Merchants of London. Managed 
+
+=== VERDICT: PASS (was BLOCKED at e99031d by F-09) ===
+Status change: BLOCKED -> PASS, live run at TR-08 fix state.
+Frozen criterion: "404 with actionable detail, distinguishable from empty-but-valid list".
+Evidence:
+1. GET /api/blueprints/99Z -> HTTP 404 {"detail":"Chapter not found"}.
+2. GET /api/blueprints/01A/99.9 -> HTTP 404 {"detail":"Subtopic not found"}.
+3. Controls prove the boundary is real and not a blanket error:
+   GET /api/blueprints/01A -> HTTP 200 with the full authored chapter object (9 fields
+   including visual_planning.svg_mindmap).
+   GET /api/blueprints/01A/01.1.1 -> HTTP 200 with the authored subtopic text (Royal Charter
+   of 1600), which is only resolvable because the catalog index guard was repaired (F-20).
+4. Invalid ids are therefore distinguishable from valid ones by status code, and each 404
+   names the entity class that was not found.
+Improvement suggestion (not a criterion failure): the detail string could enumerate valid
+chapter or subtopic ids to make the 404 self-serviceable for the UI.

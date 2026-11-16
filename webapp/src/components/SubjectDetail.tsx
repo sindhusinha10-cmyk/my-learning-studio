@@ -379,7 +379,7 @@ function OverviewTab({ subject, chapters, backendStats, backendConnected }: { su
           </div>
           <div className="flex items-center gap-2">
             <a 
-              href="http://127.0.0.1:8095/blueprint" 
+              href="/fastapi/blueprint" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn-primary text-xs px-3 py-1.5"
@@ -387,7 +387,7 @@ function OverviewTab({ subject, chapters, backendStats, backendConnected }: { su
               Launch Blueprint Studio &rarr;
             </a>
             <a 
-              href="http://127.0.0.1:8095/book/read.html" 
+              href="/polity-book/read.html" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="btn-secondary text-xs px-3 py-1.5"

@@ -7,6 +7,14 @@ export interface Subtopic {
   exam_trap: string;
   svg_spec: string;
   image_prompt: string;
+  // Optional fields added under TR-08 to close the F-12 data-contract gap.
+  // Absence means "not yet sourced from the canonical dossier". The UI must
+  // render an explicit pending state and must never synthesize this content.
+  dossier_status?: string;
+  model_answers?: string;
+  sketch_45s?: string;
+  contemporary?: string;
+  source_citations?: string;
 }
 
 export interface Topic {
@@ -54,7 +62,8 @@ export const POLITY_CHAPTERS: Record<string, Chapter> = {
             "outcome": "Established constitutional jurisprudence and administrative standard",
             "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
             "svg_spec": "SVG Flowchart for Trading Company Rule (1600-1765) : Module 1 (viewBox 0 0 1000 680)",
-            "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text."
+            "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text.",
+            "dossier_status": "PENDING TEMPLATE COPY: this entry was generated before the canonical dossier sync and is not sourced from subtopic-01A.1.md. Render as an unverified placeholder, never as authored content. Backfill tracked as F-17."
           },
           {
             "subtopic_id": "01A.2",
@@ -64,7 +73,8 @@ export const POLITY_CHAPTERS: Record<string, Chapter> = {
             "outcome": "Established constitutional jurisprudence and administrative standard",
             "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
             "svg_spec": "SVG Flowchart for Trading Company Rule (1600-1765) : Module 2 (viewBox 0 0 1000 680)",
-            "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text."
+            "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text.",
+            "dossier_status": "PENDING TEMPLATE COPY: this entry was generated before the canonical dossier sync and is not sourced from subtopic-01A.2.md. Render as an unverified placeholder, never as authored content. Backfill tracked as F-17."
           },
           {
             "subtopic_id": "01A.3",
@@ -74,7 +84,8 @@ export const POLITY_CHAPTERS: Record<string, Chapter> = {
             "outcome": "Established constitutional jurisprudence and administrative standard",
             "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
             "svg_spec": "SVG Flowchart for Trading Company Rule (1600-1765) : Module 3 (viewBox 0 0 1000 680)",
-            "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text."
+            "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text.",
+            "dossier_status": "PENDING TEMPLATE COPY: this entry was generated before the canonical dossier sync and is not sourced from subtopic-01A.3.md. Render as an unverified placeholder, never as authored content. Backfill tracked as F-17."
           },
           {
             "subtopic_id": "01A.4",
@@ -84,7 +95,23 @@ export const POLITY_CHAPTERS: Record<string, Chapter> = {
             "outcome": "Established constitutional jurisprudence and administrative standard",
             "exam_trap": "Common State PSC chronological or sub-clause distinction trap",
             "svg_spec": "SVG Flowchart for Trading Company Rule (1600-1765) : Module 4 (viewBox 0 0 1000 680)",
-            "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text."
+            "image_prompt": "Period accurate editorial engraving depicting Trading Company Rule (1600-1765), strictly zero raster text.",
+            "dossier_status": "PENDING TEMPLATE COPY: this entry was generated before the canonical dossier sync and is not sourced from subtopic-01A.4.md. Render as an unverified placeholder, never as authored content. Backfill tracked as F-17."
+          },
+{
+            "subtopic_id": "01A.5",
+            "title": "The Plassey Crisis: Power Without Title (1756-1757) and the 1765 Diwani Bridge",
+            "trigger": "Escalation of the fortification dispute at Calcutta, the British sheltering of fugitive tax evader Krishna Das, and Siraj-ud-Daulah's military capture of Fort William in June 1756.",
+            "mechanism": "Clive manipulated internal court rivalries through the secret treaty of 10 June 1757 with Mir Jafar. The Battle of Plassey on 23 June 1757 was decided by the engineered inaction of Mir Jafar and Rai Durlabh, not by an open field conquest.",
+            "outcome": "Power without Title: the Company received the 24 Parganas zamindari and reparations exceeding 2.2 crore rupees and controlled the Nawab's military, while holding zero legal status as sovereign ruler. This forms the bridge to Buxar (1764) and Shah Alam II's 1765 Diwani grant.",
+            "exam_trap": "Holwell's Black Hole figures (146 imprisoned, 123 dead) are a heavily disputed colonial narrative. Plassey in 1757 did not confer the right to collect land revenue; that constitutional title arrived only eight years later through the Treaty of Allahabad on 12 August 1765. The dual arrangement of de facto Company military power and de jure Mughal revenue authority persisted until the Regulating Act of 1773.",
+            "svg_spec": "The Plassey Fulcrum and the 1765 Diwani Constitutional Bridge. Multi-stage timeline and authority flow diagram from Military Skirmish (1757) to Puppet Manipulation (1757-1764) to Battle of Buxar (1764) to Sovereign Diwani Grant (1765). viewBox 0 0 1000 563. Designated representation: Option A process stepper (1756 Siege, 1757 Alinagar, 1757 Plassey, 1760 Mir Qasim, 1764 Buxar, 1765 Allahabad). Includes accessible semantic text twin.",
+            "image_prompt": "Omni Flow 16:9 plate: Robert Clive meeting Mir Jafar under the rain-drenched mango groves of Plassey on the afternoon of 23 June 1757. Historical fine art steel engraving, Clive in British redcoat colonel uniform of the 39th Regiment of Foot, Mir Jafar in ornate Mughal cavalry armor and ceremonial turban, wet battle flags, tarpaulin-covered artillery caissons, redcoats and Nawab troops at ease in the background. Strict zero typography: exactly zero words, numbers or letters rendered inside the illustration.",
+            "dossier_status": "VERIFIED SOURCED: transcribed from subjects/polity/01-blueprints/canonical/part-01/ch-01a/subtopics/subtopic-01A.5.md as merged at commit a21c19e. Model answers below are copied from that dossier, not generated by this fixture.",
+            "model_answers": "3-Marker (15-20 words). Q: Treaty of Alinagar (1757). A: Signed in February 1757 between Siraj-ud-Daulah and Robert Clive, restoring Company trading privileges, permission to fortify Calcutta, and mint coins.\n\n5-Marker (45-55 words). Q: Why is the Battle of Plassey described as a victory of conspiracy rather than military prowess? A: Plassey was decided before fighting began through a secret pact between Robert Clive, Nawab commander Mir Jafar, Rai Durlabh, and financier Jagat Seth. During the battle on 23 June 1757, two-thirds of the Nawab's army stood immobile under Mir Jafar's orders, reducing the battle to a limited skirmish that delivered Bengal to the Company.\n\n11-Marker (200 words). Q: \"The Battle of Plassey gave the English Company power without title, which was only legitimized by the grant of the Diwani in 1765.\" Elucidate this statement in the context of early British constitutional evolution. A: The outcome of the Battle of Plassey on 23 June 1757 was a profound constitutional paradox. By defeating Nawab Siraj-ud-Daulah through political conspiracy, the East India Company acquired decisive military supremacy over Bengal, Bihar, and Orissa. Clive installed Mir Jafar on the throne, establishing the Company as the de facto kingmaker and extracting colossal monetary tributes exceeding two crore rupees alongside the 24 Parganas zamindari. However, the Company possessed zero de jure constitutional authority to govern or collect general land revenue. Bengal remained an official Subah of the Mughal Empire, and the Nawab remained its formal executive ruler (Nazim). The Company was legally still a foreign commercial corporation holding trading privileges under imperial farmans. This acute divergence between de facto military dominance and de jure constitutional illegitimacy produced intense administrative friction, corruption, and financial chaos under Mir Jafar and Mir Qasim. The Company could dictate policy and siphon provincial wealth, but could not legally collect taxes or administer civil justice. This institutional void was finally resolved only after the Battle of Buxar (1764), when Emperor Shah Alam II granted the Diwani (civil and revenue administration) of Bengal, Bihar, and Orissa to the Company via the Treaty of Allahabad on 12 August 1765. The Diwani grant supplied the missing constitutional title, officially transforming the Company from armed merchant adventurers into sovereign fiscal rulers, directly necessitating parliamentary regulation through the Regulating Act of 1773.",
+            "sketch_45s": "Layout: three tiered rectangular boxes connected by a thick vertical transition bridge arrow. Box 1 (top): Battle of Plassey, 23 June 1757, military power without constitutional title. Middle arrow (the friction bridge): Mir Jafar and Mir Qasim puppet rule plus the Battle of Buxar, 1764. Box 2 (bottom): Treaty of Allahabad, 12 August 1765, de jure Diwani rights from Shah Alam II. Side note: transition from merchant adventurers to fiscal rulers, opening Chapter 01B. Time to execute: 45 seconds in ballpoint under examination constraints.",
+            "contemporary": "De facto control versus de jure sovereignty in international law: the constitutional and international law principles distinguishing effective military control from legal sovereign title, as seen in the 1757 to 1765 transition from Plassey to Allahabad and reflected in modern territorial disputes under international law.",
+            "source_citations": "Primary sources: Treaty of Alinagar (9 Feb 1757); Secret Treaty with Mir Jafar (10 June 1757); Orme, Military Transactions of the British Nation in Indostan; J.Z. Holwell, A Genuine Narrative of the Deplorable Deaths of the English Gentlemen at Calcutta. Exact figures: 24 Parganas zamindari ceded (approx 882 square miles); 1 crore rupees reparation to the Company; 50 lakh to English inhabitants. Secondary: Laxmikanth 8e (Ch. 1, p. 25); D.D. Basu 26e (pp. 21-22); Spectrum Modern India (Ch. 3, pp. 41-45). Constitutional angle: the distinction between military conquest (de facto control) and constitutional title (de jure sovereignty under Article 395 and Article 372). Madhya Pradesh footprint: the plunder of the Bengal exchequer after 1757 funded Company armies that expanded into Central India during the Anglo-Maratha Wars, shaping the princely alliances of Gwalior and Indore."
           }
         ]
       }

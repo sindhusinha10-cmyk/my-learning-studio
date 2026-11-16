@@ -1,0 +1,13 @@
+=== TD-02 retest at TR-08 fix state: browser-rendered loopback references ===
+prior state: FAIL at e99031d (7 hardcoded http://127.0.0.1:8095 hrefs in JSX)
+--- client chunks scanned ---
+10
+--- occurrences of 127.0.0.1 / localhost in client JS ---
+      1 .next/static/chunks/polyfills-78c92fac7aa8fdd8.js:localhost
+(empty above means zero loopback literals shipped to the browser)
+--- same-origin replacements present in client JS ---
+      8 /fastapi/blueprint
+      1 /fastapi/pipeline
+      2 /polity-book/read.html
+--- server-side chunks (loopback allowed here, proxied by next.config.js rewrites) ---
+.next/server/app/page.js

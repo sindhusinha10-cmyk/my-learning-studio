@@ -1,0 +1,53 @@
+=== TD-04 L1 adversarial (AF-01): POST /api/audit/stage1 ===
+frozen criterion: payload claims only what the handler computed; canned PASSED strings absent
+backend: uvicorn 0.54.0 / fastapi 0.163.1 / python 3.11.2 / boot at TR-08 fix state
+
+--- CASE A: valid station id STATION-p1-s1 ---
+HTTP 200 | 0.002564s
+{
+  "station_id": "STATION-p1-s1",
+  "title": "How the British arrived",
+  "stage": "Stage I: Blueprint Quality, Gap & Coverage Audit",
+  "score": 100,
+  "max_score": 100,
+  "status": "PASSED",
+  "breakdown": {
+    "causal_trigger_why": "PASSED (15/15)",
+    "statutory_mechanism_how": "PASSED (20/20)",
+    "constitutional_outcome": "PASSED (15/15)",
+    "exam_trap": "PASSED (15/15)",
+    "mp_regional_link": "PASSED (15/15)",
+    "atomic_facts_count": "PASSED (3 facts)",
+    "exam_sketch_layout": "PASSED (10/10)"
+  },
+  "zero_dash_invariant": "PASSED (0 em-dashes, 0 en-dashes)"
+}
+
+--- CASE B (AF-01 adversarial): station id absent from taxonomy ---
+HTTP 200 | 0.001520s
+{"station_id":"STATION-NOPE-999","title":"STATION-NOPE-999","stage":"Stage I: Blueprint Quality, Gap & Coverage Audit","score":0,"max_score":100,"status":"NEEDS_REVISION","breakdown":{"causal_trigger_why":"MISSING (0/15)","statutory_mechanism_how":"MISSING (0/20)","constitutional_outcome":"MISSING (0/15)","exam_trap":"MISSING (0/15)","mp_regional_link":"MISSING (0/15)","atomic_facts_count":"PASSED (0 facts)","exam_sketch_layout":"MISSING (0/10)"},"zero_dash_invariant":"PASSED (0 em-dashes, 0 en-dashes)"}
+
+--- canned-string scan on CASE A payload (F-03 check) ---
+      9 PASSED
+      1 zero_dash_invariant
+
+=== VERDICT: FAIL (was BLOCKED at e99031d by F-09) ===
+Status change: BLOCKED -> FAIL, live run at TR-08 fix state.
+Frozen criterion: "payload claims only what the handler computed; canned PASSED strings absent".
+Evidence:
+1. Handler subjects/polity/app.py:3879-3918 computes most breakdown items conditionally
+   ("PASSED (15/15)" if has_why else "MISSING (0/15)"), so F-03 is narrower than first reported.
+2. Two claims are UNCONDITIONAL and therefore canned:
+   - app.py:3913 atomic_facts_count = f"PASSED ({len(...)} facts)" reports PASSED with zero facts.
+     Proven by CASE B: nonexistent station returned "atomic_facts_count": "PASSED (0 facts)".
+     Inconsistent with scoring, where has_facts is worth 10 points.
+   - app.py:3917 zero_dash_invariant = "PASSED (0 em-dashes, 0 en-dashes)" is a hardcoded literal.
+     No dash scan runs on any content. Proven vacuous by CASE B: a station absent from the
+     taxonomy still reports the project's central invariant as PASSED.
+3. AF-01 adversarial fixture validated the test: CASE B drove score 100 -> 0 and status
+   PASSED -> NEEDS_REVISION, so the assertion can fail and the case is not vacuously green.
+4. Dependency note: CASE A returned real authored content (title "How the British arrived",
+   score 100) only because the catalog index guard was repaired (F-20). Before that repair
+   STATION-p1-s1 resolved to nothing and CASE A would have scored 0 like CASE B.
+Required Kilo fix: derive zero_dash_invariant from an actual scan of the station text and make
+atomic_facts_count report MISSING when the fact count is zero.

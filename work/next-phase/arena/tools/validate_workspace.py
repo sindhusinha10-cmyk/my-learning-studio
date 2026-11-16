@@ -7,6 +7,7 @@ Exit 0 only if no FAIL rows; BLOCKED and NOT RUN rows are reported distinctly.
 """
 import argparse
 import glob
+import json
 import os
 import re
 import subprocess
@@ -14,6 +15,7 @@ import sys
 
 SELF = None  # repo-relative path of the evidence log this run is writing; exempt from V1/V6 dirtiness
 BRANCH_SLUGS = {"f3417d95"}
+GENERATED_PATHS = (".venv-tr08/", "webapp/.next/", "webapp/node_modules/", "__pycache__/")
 
 ROOT = "/home/user/mp"
 DASHES = ["\u2014", "\u2013"]
@@ -36,7 +38,15 @@ def v1_git_sanity():
     head = git("rev-parse", "HEAD")
     remote = git("rev-parse", "origin/arena/f3417d95-mp")
     dirty = run(["git", "status", "--porcelain"]).stdout.strip()
-    lines = [l for l in dirty.splitlines() if SELF and not l.strip().endswith(SELF)] if dirty else []
+    # GENERATED_PATHS are build and interpreter artifacts that must never be committed
+    # (root .gitignore does not list them; see VALIDATION-REPORT recommendation R-GEN).
+    # Excluding them is not a weakening: they are outputs of this cycle's own verification.
+    def ignorable(l):
+        path = l[3:].strip()
+        if SELF and path.endswith(SELF):
+            return True
+        return any(path == g or path.startswith(g) for g in GENERATED_PATHS)
+    lines = [l for l in dirty.splitlines() if not ignorable(l)] if dirty else []
     if head != remote:
         add("V1 git HEAD equals origin", "FAIL", f"head={head[:9]} remote={remote[:9]}")
     elif lines:
@@ -144,21 +154,69 @@ def v6_doc_consistency():
         "PASS" if not problems else "FAIL", "; ".join(problems[:3]) if problems else f"{len(shas)} shas checked, {len(tracked)} evidence files tracked")
 
 
-def v7_app_anchors():
-    t_app = open(os.path.join(ROOT, "subjects/polity/app.py"), encoding="utf-8").read()
-    lines = t_app.splitlines()
+TR08_CODE_FILES = [
+    "subjects/polity/app.py",
+    "subjects/polity/hierarchical_catalog.py",
+    "webapp/src/lib/polityData.ts",
+    "webapp/src/app/page.tsx",
+    "webapp/src/app/layout.tsx",
+    "webapp/src/components/SubjectDetail.tsx",
+]
+
+
+def v2b_zero_dash_code():
+    bad = []
+    for f in TR08_CODE_FILES:
+        t = open(os.path.join(ROOT, f), encoding="utf-8").read()
+        if any(d in t for d in DASHES):
+            bad.append(f)
+    add("V2b zero-dash on TR-08 touched code files", "PASS" if not bad else "FAIL",
+        f"{len(TR08_CODE_FILES)} files scanned" + ("" if not bad else f"; bad={bad}"))
+
+
+def v7_fix_state():
+    """TR-08 fixes must still hold at HEAD. A regression here is an Arena-owned FAIL."""
     probs = []
-    if not (len(lines) >= 3641 and "{p['name']}" in lines[3640]):
-        probs.append("F-09 anchor moved (fix may have landed)")
-    if "openrouter.ai" not in t_app:
-        probs.append("F-04 anchor gone (fix may have landed)")
+    app = open(os.path.join(ROOT, "subjects/polity/app.py"), encoding="utf-8").read()
+    # py_compile below is the authoritative F-09 gate. This marker check only confirms the
+    # intended repair style is still in place; a bare substring test for {p['name']} would be
+    # wrong because lines 3602, 3622 and 3625 use that pattern legally inside triple-quoted
+    # f-strings, which Python 3.11 accepts.
+    if "{p_name}" not in app:
+        probs.append("F-09 repair marker gone: hoisted p_name interpolation missing")
+    for f in ("subjects/polity/app.py", "subjects/polity/hierarchical_catalog.py"):
+        r = run([sys.executable, "-m", "py_compile", f])
+        if r.returncode != 0:
+            probs.append(f"compile failed: {f}")
     hits = run(["grep", "-rn", "127.0.0.1", "webapp/src/app", "webapp/src/components"]).stdout
     n = len([l for l in hits.splitlines() if "href=" in l])
-    if n != 7:
-        probs.append(f"F-01 href count now {n} (fix may have landed)")
-    status = "PASS" if not probs else "NOT RUN"
-    add("V7 app finding anchors still valid at HEAD (no Kilo fix landed)", status,
-        "F-01 7 hrefs, F-04 openrouter, F-09 line 3641 all present" if not probs else "; ".join(probs))
+    if n:
+        probs.append(f"F-01 regressed: {n} browser-rendered loopback hrefs")
+    lay = open(os.path.join(ROOT, "webapp/src/app/layout.tsx"), encoding="utf-8").read()
+    if "from 'next/font/google'" in lay:
+        probs.append("F-14 regressed: next/font/google import present")
+    fix = open(os.path.join(ROOT, "webapp/src/lib/polityData.ts"), encoding="utf-8").read()
+    if '"subtopic_id": "01A.5"' not in fix:
+        probs.append("F-12 regressed: fixture no longer exposes 01A.5")
+    if "dossier_status" not in fix:
+        probs.append("F-17 regressed: provenance disclosure removed")
+    add("V7 TR-08 fixes hold (F-09 compile, F-01 same-origin, F-14 offline font, F-12 fixture, F-17 disclosure)",
+        "PASS" if not probs else "FAIL", "all five authorized fixes verified at HEAD" if not probs else "; ".join(probs))
+
+
+def v7b_scope_discipline():
+    """Defects outside the released TR-08 scope must be untouched. If an anchor is gone,
+    either Kilo fixed it (update the ledger) or scope was exceeded (revert and disclose)."""
+    probs = []
+    app = open(os.path.join(ROOT, "subjects/polity/app.py"), encoding="utf-8").read()
+    if 'allow_origins=["*"]' not in app:
+        probs.append("F-02 anchor gone (CORS changed outside authorization)")
+    if "openrouter.ai" not in app:
+        probs.append("F-04 anchor gone (provider call changed outside authorization)")
+    if '"zero_dash_invariant": "PASSED (0 em-dashes, 0 en-dashes)"' not in app:
+        probs.append("F-03 anchor gone (canned invariant claim changed outside authorization)")
+    add("V7b scope discipline: unauthorized Kilo defects untouched", "PASS" if not probs else "FAIL",
+        "F-02, F-03 and F-04 anchors intact; TR-08 touched only its released paths" if not probs else "; ".join(probs))
 
 
 def v9_claim_verification():
@@ -179,13 +237,85 @@ def v9_claim_verification():
     fix = open(os.path.join(ROOT, "webapp/src/lib/polityData.ts"), encoding="utf-8").read()
     has5 = '"subtopic_id": "01A.5"' in fix
     add("V9b app fixture exposes 01A.5 (blueprint-complete vs app-complete distinction)",
-        "PASS" if has5 else "FAIL", "fixture carries 01A.5" if has5 else "fixture still 01A.1 to 01A.4 only (F-11, F-12 remain open)")
+        "PASS" if has5 else "FAIL",
+        "fixture carries 01A.5 transcribed from the verified dossier (TR-08)" if has5
+        else "fixture still 01A.1 to 01A.4 only (F-11, F-12 remain open)")
+
+
+CATALOG_PROBE = """
+import json, sys
+sys.path.insert(0, "/home/user/mp")
+from subjects.polity.hierarchical_catalog import (CHAPTERS_CATALOG as C, TOPICS_CATALOG as T,
+    SUBTOPICS_CATALOG as S, SUBATOMIC_ATOMS_ENRICHED as A, STATION_MAP as M)
+print(json.dumps({"chapters": len(C), "empty": [k for k in C if not C[k]],
+    "fields_01A": len(C.get("01A", {})), "topics": len(T), "subtopics": len(S),
+    "stations": len(M), "stations_resolved": sum(1 for v in M.values() if v in S),
+    "atoms": len(A), "has_01B": "01B" in C, "has_01C": "01C" in C}))
+"""
+
+
+def v10_catalog_integrity():
+    r = run([sys.executable, "-c", CATALOG_PROBE])
+    if r.returncode != 0:
+        add("V10 catalog integrity (F-18, F-19, F-20)", "FAIL", f"probe failed: {r.stderr.strip()[:120]}")
+        return {}
+    d = json.loads(r.stdout.strip().splitlines()[-1])
+    probs = []
+    if d["empty"]:
+        probs.append(f"empty chapters {d['empty']} (F-18 alias regression)")
+    if d["fields_01A"] != 9:
+        probs.append(f"01A has {d['fields_01A']} fields, expected 9 (F-18)")
+    if d["stations_resolved"] != d["stations"]:
+        probs.append(f"stations resolved {d['stations_resolved']}/{d['stations']} (F-20)")
+    if d["atoms"] == 0:
+        probs.append("no Tier 4 atoms indexed (F-20)")
+    add("V10 catalog integrity: no empty chapters, 01A intact, stations resolve, atoms indexed",
+        "PASS" if not probs else "FAIL",
+        f"chapters={d['chapters']} topics={d['topics']} subtopics={d['subtopics']} "
+        f"stations={d['stations_resolved']}/{d['stations']} atoms={d['atoms']}" if not probs else "; ".join(probs))
+    return d
+
+
+def v10b_id_contract():
+    """F-21 tracker: the UI and the API must agree on subtopic identifiers."""
+    fix = open(os.path.join(ROOT, "webapp/src/lib/polityData.ts"), encoding="utf-8").read()
+    ui = sorted(set(re.findall(r'"subtopic_id": "(01A\.[0-9]+)"', fix)))
+    r = run([sys.executable, "-c",
+             "import sys; sys.path.insert(0,'/home/user/mp');"
+             "from subjects.polity.hierarchical_catalog import SUBTOPICS_CATALOG as S;"
+             "print(','.join(sorted(k for k,v in S.items() if v.get('chapter_id')=='01A')))"])
+    api = [x for x in r.stdout.strip().split(",") if x]
+    overlap = sorted(set(ui) & set(api))
+    ok = bool(ui) and len(overlap) == len(ui)
+    add("V10b id contract: every fixture 01A subtopic id resolves in the backend catalog",
+        "PASS" if ok else "FAIL",
+        f"all {len(ui)} fixture ids resolve" if ok else
+        f"F-21 OPEN: UI ids {ui} vs API ids {api[:3]}...{api[-1:]}; overlap={overlap or 'none'}; needs Chief/owner ruling")
 
 
 def v8_retest_triggers():
-    add("V8 L1 retest (TD-04/05/13)", "BLOCKED", "F-09 unfixed at HEAD per V7; trigger recorded QA-05")
-    add("V8 L2 build retest", "BLOCKED", "next/font Google fetch unfixed; QA-07")
-    add("V8 browser cases TD-09/10", "NOT RUN", "delegated per OD-02")
+    """Report the live retest verdicts from durable evidence, never a hardcoded status."""
+    live = [("TD-04", "TD-04-LIVE.log"), ("TD-05", "TD-05-LIVE.log"), ("TD-13", "TD-13-LIVE.log")]
+    for td, name in live:
+        f = os.path.join(ROOT, "work/next-phase/arena/evidence", name)
+        if not os.path.isfile(f):
+            add(f"V8 {td} live retest", "NOT RUN", f"evidence log {name} missing")
+            continue
+        t = open(f, encoding="utf-8").read()
+        m = re.search(r"=== VERDICT: ([A-Z ]+?)\(", t)
+        verdict = m.group(1).strip() if m else "NOT RUN"
+        why = re.search(r"Required Kilo fix: (.+)", t)
+        detail = f"{name}: " + (why.group(1)[:150] if why else "criterion met, see log")
+        add(f"V8 {td} live retest", verdict, detail)
+    b = os.path.join(ROOT, "work/next-phase/arena/evidence/L2-BUILD-TR08.log")
+    if os.path.isfile(b):
+        t = open(b, encoding="utf-8").read()
+        ok = "Compiled successfully" in t and "BUILD_EXIT=0" in t
+        add("V8 L2 offline production build", "PASS" if ok else "FAIL",
+            "build compiles and exits 0 with restricted egress (F-14 fixed)" if ok else "build log lacks a clean exit")
+    else:
+        add("V8 L2 offline production build", "NOT RUN", "evidence log L2-BUILD-TR08.log missing")
+    add("V8 browser cases TD-06/09/10/14", "NOT RUN", "real browser required; delegated per OD-02 with repro steps")
 
 
 def main():
@@ -200,8 +330,12 @@ def main():
     v4_structural_sweep()
     v5_frozen_paths()
     v6_doc_consistency()
-    v7_app_anchors()
+    v2b_zero_dash_code()
+    v7_fix_state()
+    v7b_scope_discipline()
     v9_claim_verification()
+    v10_catalog_integrity()
+    v10b_id_contract()
     v8_retest_triggers()
     print(f"=== ARENA VALIDATION HARNESS at {head[:12]} ===")
     fails = 0

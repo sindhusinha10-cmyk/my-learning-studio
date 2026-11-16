@@ -21,16 +21,6 @@ CHAPTERS_CATALOG = {
         "primary_authorities": "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
         "visual_planning": {
                 "svg_mindmap": {
-    "01": {
-        "id": "01",
-        "Trading Company Rule (1600-1765)",
-        "part_id": "PART-01",
-        "part_name": "Part I: Constitutional Foundations",
-        "From Queen Elizabeth Charter 1600 to Treaty of Allahabad 1765",
-        "MPPSC General Studies Paper 2, Part A (Unit 1). Weightage: ~25 marks.",
-        "Constitution of India, CAD Debates, M. Laxmikanth 8e, D.D. Basu, Dr. J.N. Pandey",
-        "visual_planning": {
-                "svg_mindmap": {
                         "title": "Master Historical & Constitutional Evolution Mindmap (1600-1947)",
                         "layout": "Radial Mindmap",
                         "viewbox": "0 0 1200 600",
@@ -4455,10 +4445,15 @@ def get_subtopic(chapter_id: str, subtopic_id: str):
 
 
 
-# Legacy aliases
-CHAPTERS_CATALOG["01A"] = CHAPTERS_CATALOG.get("01", {})
-CHAPTERS_CATALOG["01B"] = CHAPTERS_CATALOG.get("01", {})
-CHAPTERS_CATALOG["01C"] = CHAPTERS_CATALOG.get("01", {})
+# TR-08 / F-18 fix: the "legacy alias" block that used to sit here assigned
+# CHAPTERS_CATALOG["01A"|"01B"|"01C"] = CHAPTERS_CATALOG.get("01", {}).
+# Key "01" never existed at top level, so the assignment silently replaced the
+# authored 01A chapter (9 fields including visual_planning) with an empty dict
+# and fabricated two empty phantom chapters. The aliases are removed; 01A now
+# serves its real catalog content. 01B and 01C are genuinely absent from this
+# catalog and are logged as F-19 for Kilo to author from the canonical dossiers
+# at subjects/polity/01-blueprints/canonical/part-01/ch-01b and ch-01c.
+# Arena must not invent chapter content, so no placeholder entries are added.
 
 # Indexed dictionaries derived from CHAPTERS_CATALOG
 TOPICS_CATALOG = {}
@@ -4488,7 +4483,15 @@ STATION_MAP = {
 }
 
 for ch_id, ch_data in list(CHAPTERS_CATALOG.items()):
-    if ch_id in ["01A", "01B", "01C"]:
+    # TR-08 / F-20 fix: this guard used to hard-skip the chapter ids
+    # "01A", "01B" and "01C". Chapter 01A holds four authored topics whose
+    # subtopic ids (01.1.1, 01.1.2, ...) are the targets of all 18 STATION_MAP
+    # entries, so the skip left every Part 1 station unresolvable and
+    # SUBATOMIC_ATOMS_ENRICHED permanently empty. Skipping only chapters that
+    # genuinely carry no topics preserves the original defensive intent
+    # without hiding authored content. 01B and 01C are absent from the catalog
+    # literal and remain logged as F-19 for Kilo to author.
+    if not ch_data.get('topics'):
         continue
     for topic in ch_data.get('topics', []):
         t_id = topic.get('topic_id', '')

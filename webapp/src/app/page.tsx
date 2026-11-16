@@ -405,7 +405,7 @@ export default function Home() {
                           </a>
                         ) : (
                           <a 
-                            href="http://127.0.0.1:8095/book/read.html" 
+                            href="/polity-book/read.html" 
                             target="_blank" 
                             rel="noopener noreferrer" 
                             className="text-blue font-semibold hover:underline flex items-center gap-1"
@@ -450,7 +450,7 @@ export default function Home() {
                           View Details &rarr;
                         </Link>
                         <a 
-                          href="http://127.0.0.1:8095/blueprint" 
+                          href="/fastapi/blueprint" 
                           target="_blank" 
                           rel="noopener noreferrer" 
                           className="text-ink-600 hover:text-ink-900 text-xs"
@@ -501,7 +501,7 @@ export default function Home() {
                 <p className="text-sm text-ink-600 mt-1">Dual-tier cyclic pipeline: Foundation (P0-P3), Micro Synthesis (P4-P10 per sub-atomic topic), Continuous CA (P15)</p>
               </div>
               <a 
-                href="http://127.0.0.1:8095/pipeline" 
+                href="/fastapi/pipeline" 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="btn-primary text-xs px-3 py-1.5"
@@ -586,7 +586,7 @@ export default function Home() {
               </div>
               <div className="flex gap-2">
                 <a 
-                  href="http://127.0.0.1:8095/blueprint?chapter=01&level=chapter" 
+                  href="/fastapi/blueprint?chapter=01&level=chapter" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="btn-secondary text-xs px-3 py-1.5"
@@ -594,7 +594,7 @@ export default function Home() {
                   Chapter Visual Plan
                 </a>
                 <a 
-                  href="http://127.0.0.1:8095/blueprint?chapter=01&level=atom" 
+                  href="/fastapi/blueprint?chapter=01&level=atom" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="btn-primary text-xs px-3 py-1.5"
