@@ -266,3 +266,13 @@ POC review at exact SHAs is in `cycle7-sha-review.md`. All ten POC files at `5fd
 single-line 550-word files, multiple truncated, without source page references or revision
 hashes detected. F-23 stays OPEN for Cline. QA-16 records conflicting catalog write
 assignments; canonical 01B/01C remain absent. TR-04 stays paused pending Kilo's audit.
+
+### 7.1 Certifying harness at `53f35e059e33`
+
+`.venv-tr08/bin/python work/next-phase/arena/tools/validate_workspace.py --self work/next-phase/arena/evidence/VALIDATION-53f35e0.log`
+exited 0 with 22 checks, 0 FAIL and 1 NOT RUN browser row. Evidence:
+`work/next-phase/arena/evidence/VALIDATION-53f35e0.log`. V1 checked clean shared state;
+V3 checked 28 modules and 56 files; V5 verified frozen History files; V12 ran the six
+cycle 7 tests; V8 read the cycle 7 live evidence for TD-04 and TD-05. V8 TD-13 and the
+L2 build are historical cycle 5 evidence, not a fresh cycle 7 execution. The zero FAIL
+count does not certify untested POC rendering, source fidelity, stage2, or browser cases.

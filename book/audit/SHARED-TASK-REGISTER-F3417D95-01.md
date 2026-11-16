@@ -372,3 +372,9 @@ implemented this cycle, verified live, and codified as harness checks so they ca
 4. `evidence/TD-04-CYCLE7.log`, `TD-05-CYCLE7.log` and `TD-04-05-UNIT-CYCLE7.log` document PASS for the scoped cases. The initial five tests failed against the base before repair: `TD-04-05-UNIT-BEFORE-CYCLE7.log`. Old failure logs remain preserved. V7b was revised only because the user explicitly released F-03/F-04; the F-02 guard remains. V12 runs the six adversarial tests.
 5. OD-07 labels four legacy topics without changing IDs; 18 of 18 station mappings remain valid. 01B/01C remain absent; Chief's mapping assignment and catalog exclusive lock conflict (QA-16). The manifest ruling OD-08 is recorded with its actual version ranges.
 6. Commit-pinned review: `work/next-phase/arena/cycle7-sha-review.md`. F-23: POC files at `5fd0e81` are flattened, several truncated, and have no page citations or source hashes detected. Return to Cline. F-24: control characters in two Chief documents. F-25: stage2 still contains canned verification claims. Browser cases remain NOT RUN, and TR-04 remains paused because Kilo's History audit is absent at base `7070540`.
+
+7. Certifying harness at shared code commit `53f35e059e33`: 22 checks, 0 FAIL, one browser
+   row NOT RUN; command and full output are in `work/next-phase/arena/evidence/VALIDATION-53f35e0.log`.
+   V8 TD-13 and L2 use historical evidence, not fresh runs. This result does not certify the
+   10 POC packets, untested stage2 claims or real browser behavior. Next: resolve QA-16,
+   Cline source-packet repair and browser checks, and Kilo's History TR-01 audit.
