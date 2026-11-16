@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>H16: Modern India - Advent of Europeans and British Territorial Expansion</title>
-
+<title>H16: Modern India - Advent of Europeans and British Territorial Expansion (1498-1857)</title>
 <style>
 body { font-family: "DejaVu Sans", Arial, Helvetica, sans-serif; color: #1F2937; line-height: 1.6; margin: 0; padding: 0; background: #FFFFFF; }
 .container { max-width: 739px; margin: 0 auto; padding: 24px 16px; }
 header { border-bottom: 3px solid #854D0E; padding-bottom: 16px; margin-bottom: 24px; }
 h1 { font-size: 1.6rem; color: #854D0E; margin: 0 0 6px; }
 .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; margin: 0 0 10px; }
+.meta-strip { font-size: 0.8rem; color: #4B5563; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 12px; margin-top: 10px; }
 h2 { font-size: 1.25rem; color: #854D0E; margin: 24px 0 10px; border-left: 5px solid #854D0E; padding-left: 12px; }
 h3 { font-size: 1.05rem; color: #374151; margin: 18px 0 8px; }
+h4 { font-size: 0.95rem; color: #4B5563; margin: 14px 0 6px; }
 p { margin: 0 0 12px; text-align: justify; }
+ul, ol { margin: 0 0 12px 20px; padding: 0; }
+li { margin-bottom: 6px; }
 .station { background: #FEFCE8; border: 1px solid #FEF08A; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; page-break-inside: avoid; }
 .station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; color: #854D0E; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
 .phase { margin: 10px 0; padding: 8px 12px; border-radius: 6px; }
@@ -26,239 +29,448 @@ p { margin: 0 0 12px; text-align: justify; }
 .mech-label { color: #B45309; }
 .outcome-label { color: #047857; }
 .trap-label { color: #1D4ED8; }
-.svg-wrap { margin: 18px 0; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; padding: 8px; page-break-inside: avoid; }
-svg { display: block; width: 100%; height: auto; }
-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; page-break-inside: avoid; }
+figure.svg-wrap, figure.plate-wrap { margin: 18px 0; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; padding: 10px; page-break-inside: avoid; }
+figure.svg-wrap figcaption, figure.plate-wrap figcaption { font-size: 0.82rem; color: #475569; margin-top: 8px; padding-top: 6px; border-top: 1px solid #E2E8F0; text-align: left; }
+svg, figure.plate-wrap img { display: block; width: 100%; height: auto; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.84rem; page-break-inside: avoid; }
+caption { font-weight: 700; text-align: left; margin-bottom: 6px; color: #854D0E; font-size: 0.88rem; }
 th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
-th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.82rem; }
+th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; }
 .mains { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 18px 20px; margin: 22px 0; page-break-inside: avoid; }
-.mains h3 { color: #92400E; margin-top: 0; }
+.mains h2 { margin-top: 0; }
+.mains h3 { color: #92400E; margin-top: 14px; }
+.source-strip { font-size: 0.78rem; color: #475569; background: #F8FAFC; border-top: 2px solid #CBD5E1; padding: 10px 12px; margin-top: 20px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media print {
   body { background: #FFFFFF; color: #000000; }
-  .station { border: 1px solid #666666; background: #FFFFFF; }
-  th { background: #000000; color: #FFFFFF; }
+  .station, .mains, figure.svg-wrap, figure.plate-wrap { border: 1px solid #666666; background: #FFFFFF; page-break-inside: avoid; }
+  th { background: #1F2937; color: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
-
 </head>
 <body>
 <div class="container">
 <header>
 <p class="kicker">Volume 2 · Modern India · Module H16</p>
-<h1>Advent of Europeans and British Territorial Expansion</h1>
-<p>Between the landing of Vasco da Gama at Calicut in 1498 and the annexation of Awadh in 1856, the Indian subcontinent underwent a profound transformation from a decentralized multi-state commercial system into a consolidated colonial empire governed by the English East India Company.</p>
+<h1>Advent of Europeans and British Territorial Expansion (1498-1857)</h1>
+<p>Between Vasco da Gama's landfall at Calicut in May 1498 and the annexation of Punjab in March 1849, India transitioned from an oceanic trading powerhouse courted by rival European charter companies into the territorial empire of the English East India Company. This module traces the five-power maritime contest, the three Carnatic Wars, the conquest of Bengal from Plassey to the Dual Government of Allahabad, and the military subjugation of Mysore, the Maratha Confederacy (including Central Indian flashpoints at Gwalior, Mahidpur, Mandsaur, and Asirgarh), and the Sikh Kingdom.</p>
+<div class="meta-strip"><strong>Syllabus Anchor:</strong> MPPSC Mains GS Paper I Part A (Unit 2: Modern Indian History - Establishment &amp; Expansion of British Rule) | UPSC GS Paper I (Mid-18th Century to Present).</div>
 </header>
 
-<section class="station" id="h16-s1">
-<p class="station-id">Station H16-S1 · Early European Mercantile Factories (1498-1740)</p>
-<h2>1. Early European Mercantile Factories (1498-1740)</h2>
+<section class="station" id="H16-S1">
+<span id="h16-s1"></span>
+<p class="station-id">Station H16-S1 · The 1400s Oceanic Catalyst &amp; European Maritime Rivalries (1498-1740)</p>
+<h2>1. Oceanic Catalyst and the Five European Mercantile Entrants (1498-1740)</h2>
+
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>The fall of Constantinople in 1453 to the Ottoman Empire closed ancient overland commercial routes across the Levant. European mercantile powers initiated oceanic voyages to establish direct maritime contact with the pepper and spice markets of the Malabar coast.</p>
+<p>In <strong>1453 CE</strong>, Ottoman capture of Constantinople closed Byzantine-Venetian overland spice arteries across the Levant and Red Sea. Sponsored by the Portuguese Crown (Prince Henry the Navigator and King Manuel I) after the Treaty of Tordesillas (1494) and Bartolomeu Dias's rounding of the Cape of Good Hope (1488), European maritime states launched direct Cape routes to tap Malabar pepper and Indian cotton textiles.</p>
 </div>
+
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>The Portuguese crown instituted the <i>Estado da India</i>, executing the Blue Water Policy under Francisco de Almeida and military chokepoint conquest under Afonso de Albuquerque (conquest of Goa in 1510). They maintained maritime hegemony via the <i>Cartaz</i> naval pass system. The Dutch <i>Vereenigde Oostindische Compagnie</i> (VOC, 1602) established factories at Pulicat and Surat, focusing on Coromandel textiles. The English East India Company (chartered 31 December 1600) sent Captain William Hawkins (1608) and Sir Thomas Roe (1615) to Jahangir's Mughal court, securing imperial farmans for permanent factories at Surat (1613), Madras (Fort St. George, 1644), Bombay (1668), and Calcutta (Fort William, 1700). The French <i>Compagnie des Indes Orientales</i> (1664) established Pondicherry under Francois Martin in 1674.</p>
+<p>(1) <strong>Portuguese (<em>Estado da India</em>, 1498):</strong> Guided by Gujarati pilot Abdul Majid, <strong>Vasco da Gama</strong> landed at Kappad near <strong>Calicut in May 1498</strong>, welcomed by Hindu ruler <strong>Zamorin (Samudiri)</strong>, earning nearly 60 times voyage costs. First Viceroy <strong>Francisco de Almeida (1505-1509)</strong> formulated the <em>Blue Water Policy</em> (naval mastery over Indian Ocean rather than inland forts, Battle of Diu 1509). <strong>Afonso de Albuquerque (1509-1515)</strong>, real founder of Portuguese power in the East, conquered <strong>Goa from the Adil Shahi Sultan of Bijapur (1510)</strong>, seized choke points at Malacca (1511) and Hormuz (1515), abolished Sati in Goa, and enforced the armed naval passport-and-convoy system (<strong>Cartaz</strong> and <em>Cafila</em>). <strong>Nino da Cunha</strong> shifted the Portuguese capital from Cochin to <strong>Goa in 1530</strong> and acquired Bassein (1534) and Diu (1535). Portuguese mariners introduced tobacco, potato, chili, maize, cashew, pineapple, and India's first printing press (Goa, 1556).<br>
+(2) <strong>Dutch (VOC, 1602):</strong> Chartered in 1602, the Dutch <em>Vereenigde Oostindische Compagnie</em> opened factories at <strong>Masulipatnam (1605)</strong>, <strong>Pulicat (1610, Fort Geldria, minting gold <em>Pagodas</em>)</strong>, Surat (1616), Bimlipatam, Chinsurah (Fort Gustavus, 1653), and Nagapattinam (1658). After the <strong>Amboyna Massacre (1623)</strong> pushed the English out of Indonesian spice islands toward India, Dutch power in India was finally broken by the British at the <strong>Battle of Bedara / Chinsurah (November 1759)</strong>.<br>
+(3) <strong>English East India Company (Chartered 31 December 1600):</strong> Queen Elizabeth I granted a 15-year monopoly charter to the Company of Merchants of London. <strong>Captain William Hawkins (1608-1611)</strong> sailed on the <em>Hector</em> to Surat and Jahangir's Agra court (granted a 400-zat mansab, blocked by Portuguese intrigue). After Captain Thomas Best defeated the Portuguese off <strong>Swally/Suvali (1612)</strong>, Jahangir's 1613 <em>Farman</em> authorized the first permanent English factory at <strong>Surat</strong> (followed by a temporary post earlier opened at Masulipatnam in 1611). King James I's ambassador <strong>Sir Thomas Roe (1615-1619)</strong> secured imperial commercial privileges across Mughal provinces. Subsequent milestones: Golconda Sultan's <strong>Golden Farman (1632)</strong>; Francis Day leased Madras from Chandragiri Raja building <strong>Fort St. George (1639)</strong>; King Charles II leased <strong>Bombay (received in Portuguese dowry, 1661) to the Company in 1668</strong> for 10 pounds annual rent; <strong>Job Charnock (1690)</strong> combined Sutanuti, Kalikata, and Govindpur into <strong>Calcutta (Fort William, 1700)</strong>; and Mughal Emperor <strong>Farrukhsiyar's Farman (1717)</strong>, styled the <em>Magna Carta of the Company</em>, granted duty-free trade in Bengal for Rs. 3,000 annually via Company passes (<strong>Dastaks</strong>).<br>
+(4) <strong>Danes (1616) &amp; French (1664):</strong> Danes founded <strong>Tranquebar (1620)</strong> and <strong>Serampore (1676)</strong> before selling Indian settlements to Britain in 1845. Louis XIV's finance minister <strong>Colbert</strong> founded the state-owned French <em>Compagnie des Indes Orientales</em> in <strong>1664</strong>, opening factories at Surat (1668, Francois Caron), Masulipatnam (1669), and <strong>Pondicherry (founded 1674 by Francois Martin</strong> as Fort Louis), plus Chandernagore, Mahe, and Karaikal.</p>
 </div>
+
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Traditional Indian oceanic merchants were subordinated to armed European factory networks. Coastal ports replaced inland administrative capitals as primary commercial hubs, setting up inter-European armed rivalry on Indian soil.</p>
+<p>Portuguese religious intolerance and Brazil distraction, Dutch focus on Indonesia (Batavia), and Danish small scale narrowed the subcontinental contest by 1740 to an Anglo-French hegemonic duel.</p>
 </div>
+
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>Do not confuse the first temporary British trading post (Masulipatnam, 1611) with their first permanent fortified factory (Surat, 1613). Note also that Portuguese headquarters moved from Cochin to Goa in 1530 under Nino da Cunha.</p>
+<p>MPPSC Trap: (1) Distinguish <strong>Captain William Hawkins (1608, envoy carrying James I's letter on ship <em>Hector</em>, conversed in Turkish)</strong> from <strong>Sir Thomas Roe (1615-1619, accredited royal ambassador of James I to Jahangir)</strong>. (2) Arrival order: <strong>Portuguese (1498) -&gt; Dutch (1605 factory / 1602 Co.) -&gt; English (1608 arrival / 1600 Co.) -&gt; Danes (1616/1620) -&gt; French (1664/1668)</strong>; notice the English <em>Company</em> (1600) predates the Dutch VOC (1602), whereas the first Dutch Indian <em>factory</em> (Masulipatnam 1605) predates the English arrival (1608)!</p>
 </div>
 </section>
 
-<section class="station" id="h16-s2">
-<p class="station-id">Station H16-S2 · Anglo-French Carnatic Wars (1746-1763)</p>
-<h2>2. Anglo-French Carnatic Wars (1746-1763)</h2>
+<section class="station" id="H16-S2">
+<span id="h16-s2"></span>
+<p class="station-id">Station H16-S2 · Anglo-French Struggle &amp; The Three Carnatic Wars (1746-1763)</p>
+<h2>2. Anglo-French Duel and the Three Carnatic Wars (1746-1763)</h2>
+
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>The War of the Austrian Succession (1740-1748) and the Seven Years' War (1756-1763) in Europe triggered direct military conflict between French Governor-General Joseph Francois Dupleix and the British Presidency of Madras in the Carnatic region.</p>
+<p>Outbreak of the <strong>War of the Austrian Succession (1740-1748)</strong> and the global <strong>Seven Years' War (1756-1763)</strong> in Europe intersected with succession crises in Mughal successor states (Hyderabad after Nizam-ul-Mulk's death in 1748, and the Carnatic Nawabship at Arcot), igniting twenty years of warfare along the Coromandel Coast.</p>
 </div>
+
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>The First Carnatic War (1746-1748) demonstrated European tactical supremacy at the Battle of St. Thome (Adyar, 1746), where a small disciplined French force routed Nawab Anwaruddin's large cavalry; concluded with the Treaty of Aix-la-Chapelle. The Second Carnatic War (1749-1754) saw Dupleix and Robert Clive engage in proxy succession warfare across Hyderabad (Muzaffar Jung vs Nasir Jung) and Arcot (Chanda Sahib vs Muhammad Ali). Clive's daring Siege of Arcot (1751) turned the tide, leading to Dupleix's recall under the Treaty of Pondicherry (1754). In the Third Carnatic War (1758-1763), Count de Lally's offensive was shattered by Sir Eyre Coote at the decisive Battle of Wandiwash (22 January 1760), leading to the fall of Pondicherry and the Treaty of Paris (1763).</p>
+<p>(1) <strong>First Carnatic War (1746-1748):</strong> Provoked when English Commodore Barnett seized French ships; French Governor <strong>Joseph Francois Dupleix</strong> summoned Mauritius Admiral La Bourdonnais to capture Madras (1746). When Carnatic Nawab <strong>Anwar-ud-din</strong> sent a 10,000-strong army to reclaim Madras, Captain Paradise's tiny French-drilled force routed it at the <strong>Battle of St. Thome / Adyar (1746)</strong>, proving that disciplined European-trained musket infantry and rapid-fire artillery could shatter vast feudal cavalry hosts. Concluded by the <strong>Treaty of Aix-la-Chapelle (1748)</strong> restoring Madras to Britain in exchange for Louisbourg in North America.<br>
+(2) <strong>Second Carnatic War (1749-1754 - Indigenous Succession Proxy War):</strong> Without formal war in Europe, Dupleix pioneered the proto-subsidiary strategy of backing rival claimants: <strong>Muzaffar Jung</strong> (against British-backed <strong>Nasir Jung</strong>) for the Nizamship of Hyderabad, and <strong>Chanda Sahib</strong> (against Anwar-ud-din and his son <strong>Muhammad Ali</strong>) for the Nawabship of Arcot. After allied victory at the <strong>Battle of Ambur (1749)</strong> and posting French officer <strong>Bussy</strong> at Hyderabad, young Company clerk-turned-officer <strong>Robert Clive</strong> executed a bold diversionary seizure and 53-day defense in the <strong>Siege of Arcot (1751)</strong>. Chanda Sahib was defeated and executed; financially alarmed Paris directors recalled Dupleix in 1754, replacing him with Godeheu, who signed the <strong>Treaty of Pondicherry (1754)</strong>.<br>
+(3) <strong>Third Carnatic War (1758-1763):</strong> Echoing the Seven Years' War, impulsive French commander <strong>Count de Lally</strong> captured Fort St. David (1758) but committed the fatal blunder of recalling Bussy from Hyderabad, allowing Colonel Forde to seize the Northern Circars. Backed by Bengal's newly conquered Plassey treasury, British General <strong>Sir Eyre Coote</strong> decisively crushed Lally and captured Bussy at the <strong>Battle of Wandiwash (Vandavasi, 22 January 1760)</strong>, followed by Pondicherry's surrender (January 1761). Concluded by the <strong>Treaty of Paris (1763)</strong>.</p>
 </div>
+
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>French political and military ambition in India was completely eliminated. The French retained only unfortified commercial enclaves (Pondicherry, Karaikal, Mahe, Chandernagore), leaving the British East India Company without European rivals in South Asia.</p>
+<p>Under the Treaty of Paris (1763), Pondicherry, Chandernagore, Karaikal, Mahe, and Yanam were returned to France strictly as <strong>demilitarized, unfortified trading enclaves</strong> barred from maintaining troops. Meanwhile, Britain inherited Dupleix's dual blueprint: training Indian <em>sepoys</em> under European officers and leveraging princely succession disputes for territorial revenue.</p>
 </div>
+
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>Dupleix was not defeated by British military superiority alone, but by the financial negligence and commercial apathy of the French government, which failed to fund his native subsidiary troop innovations.</p>
+<p>MPPSC Trap: Match every Carnatic War cleanly to its exact peace treaty and catalyst: <strong>1st (1746-48) -&gt; Austrian Succession -&gt; Battle of St. Thome -&gt; Treaty of Aix-la-Chapelle (1748)</strong>; <strong>2nd (1749-54) -&gt; Hyderabad/Arcot Succession -&gt; Siege of Arcot (1751) -&gt; Treaty of Pondicherry (1754)</strong>; <strong>3rd (1758-63) -&gt; Seven Years' War -&gt; Battle of Wandiwash (22 Jan 1760, Eyre Coote vs Lally) -&gt; Treaty of Paris (1763)</strong>.</p>
 </div>
 </section>
 
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="1000" height="580" role="img" aria-labelledby="svg-annex-title svg-annex-desc">
-  <title id="svg-annex-title">British Colonial Instruments of Annexation</title>
-  <desc id="svg-annex-desc">Comparative flowchart of Subsidiary Alliance under Wellesley and Doctrine of Lapse under Dalhousie with territorial timelines.</desc>
-  <style>
-    .box-title { font-family: Arial, sans-serif; font-weight: bold; font-size: 16px; fill: #FFFFFF; }
-    .box-sub { font-family: Arial, sans-serif; font-size: 13px; fill: #1E293B; }
-    .node-title { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #0F172A; }
-    .node-text { font-family: Arial, sans-serif; font-size: 12px; fill: #334155; }
-    .arrow { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
-    .header-text { font-family: Arial, sans-serif; font-weight: bold; font-size: 20px; fill: #854D0E; text-anchor: middle; }
-  </style>
-  <defs>
-    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
-      <polygon points="0 0, 8 3, 0 6" fill="#475569" />
-    </marker>
-  </defs>
+<figure class="svg-wrap" id="fig-h16-carnatic-timeline">
+<svg id="svg-h16-carnatic-timeline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" width="100%" height="auto" role="img" aria-labelledby="h16CarnTitle h16CarnDesc">
+  <title id="h16CarnTitle">Chronological Stepper of the Three Anglo-French Carnatic Wars (1746-1763)</title>
+  <desc id="h16CarnDesc">Horizontal three-stage stepper mapping triggers, key battles, commanders, peace treaties, and strategic outcomes of the First, Second, and Third Carnatic Wars.</desc>
+  <rect width="1000" height="390" fill="#FCFAF5" stroke="#CBD5E1" stroke-width="2" rx="10"/>
+  <rect x="20" y="16" width="960" height="46" fill="#1E3A8A" rx="6"/>
+  <text x="500" y="37" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#FFFFFF">ANGLO-FRENCH CARNATIC WARS STEPPER (1746-1763): ANATOMY OF EUROPEAN SUPREMACY</text>
+  <text x="500" y="53" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#DBEAFE">Coromandel Theater: From Maritime Skirmish to Proxy Succession to Total French Demilitarization</text>
 
-  <rect width="1000" height="580" fill="#F8FAFC" rx="12" />
-  <text x="500" y="38" class="header-text">BRITISH HEGEMONIC INSTRUMENTS: DUAL ENCIRCLEMENT MECHANISM</text>
+  <line x1="80" y1="88" x2="920" y2="88" stroke="#2563EB" stroke-width="3"/>
+  <circle cx="175" cy="88" r="8" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="500" cy="88" r="8" fill="#B45309" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="825" cy="88" r="8" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
 
-  <!-- Subsidiary Alliance Pillar -->
-  <g transform="translate(40, 65)">
-    <rect width="430" height="480" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
-    <rect width="430" height="42" rx="8" fill="#1D4ED8" />
-    <text x="215" y="27" class="box-title" text-anchor="middle">SUBSIDIARY ALLIANCE (Lord Wellesley, 1798)</text>
-
-    <!-- Sub-mechanism 1 -->
-    <rect x="20" y="60" width="390" height="75" rx="6" fill="#FFFFFF" stroke="#93C5FD" />
-    <text x="35" y="82" class="node-title">1. Military and Diplomatic Enclosure</text>
-    <text x="35" y="102" class="node-text">- Stationing of British subsidiary contingent at state expense</text>
-    <text x="35" y="120" class="node-text">- Surrender of external foreign policy; expulsion of Europeans</text>
-
-    <!-- Sub-mechanism 2 -->
-    <rect x="20" y="150" width="390" height="75" rx="6" fill="#FFFFFF" stroke="#93C5FD" />
-    <text x="35" y="172" class="node-title">2. Fiscal and Political Subjugation</text>
-    <text x="35" y="192" class="node-text">- Permanent British Resident at court supervising civil governance</text>
-    <text x="35" y="210" class="node-text">- Cession of resource-rich territories for troop maintenance</text>
-
-    <!-- Annexation Timeline -->
-    <rect x="20" y="240" width="390" height="210" rx="6" fill="#DBEAFE" stroke="#60A5FA" />
-    <text x="35" y="265" class="node-title">Key Signatories and Chronology:</text>
-    <text x="35" y="290" class="node-text">1. Hyderabad (1798, 1800) : First to accept alliance</text>
-    <text x="35" y="315" class="node-text">2. Mysore (1799) : Following fall of Seringapatam</text>
-    <text x="35" y="340" class="node-text">3. Tanjore (1799) and Awadh (1801) : Ceded Rohilkhand</text>
-    <text x="35" y="365" class="node-text">4. Peshwa Baji Rao II (1802, Treaty of Bassein)</text>
-    <text x="35" y="390" class="node-text">5. Bhonsle of Berar (1803) and Scindia of Gwalior (1804)</text>
-    <text x="35" y="415" class="node-text">6. Holkar of Indore (1818, Treaty of Mandsaur)</text>
+  <!-- War 1 -->
+  <g transform="translate(24, 108)">
+    <rect width="300" height="258" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8" rx="8"/>
+    <rect width="300" height="34" fill="#DBEAFE" rx="6"/>
+    <text x="150" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#1E3A8A">FIRST CARNATIC WAR (1746-1748)</text>
+    <text x="150" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1D4ED8">Catalyst: War of Austrian Succession</text>
+    <text x="12" y="52" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Commanders:</text>
+    <text x="12" y="66" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Dupleix &amp; La Bourdonnais vs Morse &amp; Anwar-ud-din</text>
+    <text x="12" y="88" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Decisive Turning Point:</text>
+    <text x="12" y="102" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Battle of St. Thome / Adyar (1746): small French-</text>
+    <text x="12" y="116" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">drilled musket force routed 10,000 Nawab cavalry.</text>
+    <text x="12" y="140" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Concluding Peace Treaty:</text>
+    <text x="12" y="154" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E40AF">Treaty of Aix-la-Chapelle (1748)</text>
+    <text x="12" y="168" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Madras returned to English; Louisbourg to France.</text>
+    <text x="12" y="194" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Strategic Lesson:</text>
+    <text x="12" y="208" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Exposed obsolescence of uncoordinated feudal</text>
+    <text x="12" y="222" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Indian armies against European volley drill.</text>
   </g>
 
-  <!-- Doctrine of Lapse Pillar -->
-  <g transform="translate(530, 65)">
-    <rect width="430" height="480" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="2" />
-    <rect width="430" height="42" rx="8" fill="#B91C1C" />
-    <text x="215" y="27" class="box-title" text-anchor="middle">DOCTRINE OF LAPSE (Lord Dalhousie, 1848)</text>
+  <!-- War 2 -->
+  <g transform="translate(350, 108)">
+    <rect width="300" height="258" fill="#FFFFFF" stroke="#D97706" stroke-width="1.8" rx="8"/>
+    <rect width="300" height="34" fill="#FEF3C7" rx="6"/>
+    <text x="150" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#92400E">SECOND CARNATIC WAR (1749-1754)</text>
+    <text x="150" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#B45309">Catalyst: Hyderabad &amp; Arcot Successions</text>
+    <text x="12" y="52" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Rival Coalitions:</text>
+    <text x="12" y="66" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Dupleix (Muzaffar Jung + Chanda Sahib) vs</text>
+    <text x="12" y="80" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Clive/Lawrence (Nasir Jung + Muhammad Ali).</text>
+    <text x="12" y="102" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Decisive Turning Point:</text>
+    <text x="12" y="116" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Battle of Ambur (1749) -&gt; Robert Clive's 53-day</text>
+    <text x="12" y="130" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Siege of Arcot (1751) reversed French momentum.</text>
+    <text x="12" y="152" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Concluding Peace Treaty:</text>
+    <text x="12" y="166" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#92400E">Treaty of Pondicherry (1754, Godeheu)</text>
+    <text x="12" y="180" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Dupleix recalled to France; mutual non-interference.</text>
+    <text x="12" y="204" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Strategic Lesson:</text>
+    <text x="12" y="218" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">English secured Arcot; French temporarily held</text>
+    <text x="12" y="232" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Hyderabad influence via Bussy in Northern Circars.</text>
+  </g>
 
-    <!-- Sub-mechanism 1 -->
-    <rect x="20" y="60" width="390" height="75" rx="6" fill="#FFFFFF" stroke="#FCA5A5" />
-    <text x="35" y="82" class="node-title">1. Abolition of Traditional Adoption Rights</text>
-    <text x="35" y="102" class="node-text">- Dependent states created by British denied right to adopt heir</text>
-    <text x="35" y="120" class="node-text">- Absence of natural male heir leads to direct lapse to Paramountcy</text>
-
-    <!-- Sub-mechanism 2 -->
-    <rect x="20" y="150" width="390" height="75" rx="6" fill="#FFFFFF" stroke="#FCA5A5" />
-    <text x="35" y="172" class="node-title">2. Abolition of Imperial Titles and Pensions</text>
-    <text x="35" y="192" class="node-text">- Nana Saheb denied pension of Peshwa Baji Rao II</text>
-    <text x="35" y="210" class="node-text">- Titular titles of Carnatic and Tanjore rulers terminated</text>
-
-    <!-- Annexation Timeline -->
-    <rect x="20" y="240" width="390" height="210" rx="6" fill="#FEE2E2" stroke="#F87171" />
-    <text x="35" y="265" class="node-title">Chronology of Annexations:</text>
-    <text x="35" y="290" class="node-text">1. Satara (1848) : First state annexed under Lapse</text>
-    <text x="35" y="315" class="node-text">2. Jaitpur (Bundelkhand, MP) and Sambalpur (1849)</text>
-    <text x="35" y="340" class="node-text">3. Baghat (1850) and Udaipur (1852) [Later restored]</text>
-    <text x="35" y="365" class="node-text">4. Jhansi (1853) : Rani Lakshmibai's adopted son denied</text>
-    <text x="35" y="390" class="node-text">5. Nagpur (1854) : Bhonsle territories absorbed into CP</text>
-    <text x="35" y="415" class="node-text">6. Awadh (1856) : Annexed on Maladministration (Outram)</text>
+  <!-- War 3 -->
+  <g transform="translate(676, 108)">
+    <rect width="300" height="258" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.8" rx="8"/>
+    <rect width="300" height="34" fill="#FEE2E2" rx="6"/>
+    <text x="150" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#991B1B">THIRD CARNATIC WAR (1758-1763)</text>
+    <text x="150" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#B91C1C">Catalyst: Global Seven Years' War (1756-63)</text>
+    <text x="12" y="52" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Commanders:</text>
+    <text x="12" y="66" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">General Sir Eyre Coote vs Count de Lally &amp; Bussy</text>
+    <text x="12" y="88" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Decisive Turning Point:</text>
+    <text x="12" y="102" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Battle of Wandiwash (22 January 1760): Coote</text>
+    <text x="12" y="116" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">shattered Lally; Pondicherry fell in Jan 1761.</text>
+    <text x="12" y="140" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Concluding Peace Treaty:</text>
+    <text x="12" y="154" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#991B1B">Peace Treaty of Paris (1763)</text>
+    <text x="12" y="168" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">French enclaves restored strictly unfortified.</text>
+    <text x="12" y="194" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Strategic Outcome:</text>
+    <text x="12" y="208" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Total elimination of French military sovereignty;</text>
+    <text x="12" y="222" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Bengal revenues funded British victory in South.</text>
   </g>
 </svg>
+<figcaption><strong>Figure H16.1:</strong> Horizontal Chronological Stepper of the Three Carnatic Wars (1746-1763), contrasting European diplomatic triggers, Indian battlefield turning points, and concluding treaties.</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible tabular summary of Figure H16.1 (Carnatic Wars Timeline): (1) First Carnatic War (1746-1748), triggered by the War of the Austrian Succession, turning point at Battle of St. Thome/Adyar (1746), ended by Treaty of Aix-la-Chapelle (1748) restoring Madras to the British; (2) Second Carnatic War (1749-1754), triggered by Hyderabad and Arcot succession disputes between Dupleix and Clive, turning point at Clive's Siege of Arcot (1751), ended by Treaty of Pondicherry (1754) and Dupleix's recall; (3) Third Carnatic War (1758-1763), triggered by the Seven Years' War, turning point at Sir Eyre Coote's victory over Count de Lally at the Battle of Wandiwash (22 January 1760), ended by Treaty of Paris (1763) restricting France to unfortified trading posts.</p>
 </div>
 
-<section class="station" id="h16-s3">
-<p class="station-id">Station H16-S3 · Subjugation of Bengal: Plassey to Buxar (1757-1765)</p>
-<h2>3. Subjugation of Bengal: Plassey to Buxar (1757-1765)</h2>
+<section class="station" id="H16-S3">
+<span id="h16-s3"></span>
+<p class="station-id">Station H16-S3 · Conquest of Bengal: Plassey (1757), Buxar (1764) &amp; Treaty of Allahabad (1765)</p>
+<h2>3. Conquest of Bengal: From Plassey Conspiracy to the Dual Government of 1765</h2>
+
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>Nawab Siraj-ud-Daulah's objection to unpermitted British fortifications at Fort William, gross abuse of duty-free trade permits (Dastak) granted by Farrukhsiyar's Farman of 1717, and the controversial Black Hole tragedy of June 1756.</p>
+<p>Bengal was the Mughal Empire's richest export province. Young Nawab <strong>Siraj-ud-daulah (succeeded Alivardi Khan in April 1756)</strong> confronted the English Company over three provocations: unauthorized mounting of guns on Fort William (Calcutta), rampant private illegal sale of tax-free <strong>Dastaks</strong> starving the Nawab's customs treasury, and sheltering fugitive official Krishna Das, culminating in Siraj's capture of Fort William in June 1756 (the disputed 'Black Hole' incident).</p>
 </div>
+
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>At the Battle of Plassey (23 June 1757), Robert Clive orchestrated an internal coup with Bengal commander Mir Jafar, financier Jagat Seth (Mahtab Chand), Rai Durlabh, and Omichand. Siraj was betrayed, captured, and executed. Mir Jafar was installed as a puppet ruler, followed by Mir Qasim (1760). Mir Qasim shifted his capital to Munger, established modern firearms foundries, and abolished internal duties to place Indian merchants on equal footing. When the British resisted, Mir Qasim formed a grand northern alliance with Nawab Shuja-ud-Daulah of Awadh and Mughal Emperor Shah Alam II. At the pitched Battle of Buxar (22 October 1764), British Major Hector Munro decisively defeated the combined imperial alliance. Robert Clive returned to negotiate the landmark Treaty of Allahabad (August 1765).</p>
+<p>(1) <strong>Conspiracy &amp; Battle of Plassey (23 June 1757):</strong> Sailing from Madras with Admiral Watson, <strong>Robert Clive</strong> retook Calcutta (Treaty of Alinagar, Feb 1757), seized French Chandernagore, and engineered a secret coup with Siraj's Mir Bakhshi <strong>Mir Jafar</strong>, banking house head <strong>Jagat Seth (Mahtab Chand)</strong>, commander <strong>Rai Durlabh</strong>, Manikchand, and merchant <strong>Omichand</strong>. At Palashi (Nadia district on Bhagirathi river) on <strong>23 June 1757</strong>, while loyal officers <strong>Mir Madan and Mohan Lal</strong> fought gallantly until Mir Madan fell, Mir Jafar kept the bulk of the Nawab's 50,000 troops immobile; Siraj was captured and murdered by Miran, installing Mir Jafar (who granted the 24 Parganas zamindari and Rs. 1.77 crore compensation).<br>
+(2) <strong>Mir Qasim's Modernization &amp; Battle of Buxar (22 October 1764):</strong> Replacing bankrupt Mir Jafar in 1760 (ceding Burdwan, Midnapore, Chittagong), energetic Nawab <strong>Mir Qasim</strong> cleared arrears, shifted his capital from Murshidabad to <strong>Munger (Bihar)</strong> to escape Calcutta interference, established modern musket-and-cannon foundries, and <strong>abolished all internal transit duties</strong> for two years so Indian merchants could compete equally with Company <em>Dastak</em> holders. Deposed in 1763, Mir Qasim forged an imperial northern confederacy with <strong>Shuja-ud-daulah (Nawab of Awadh)</strong> and exiled Mughal Emperor <strong>Shah Alam II</strong>. On <strong>22 October 1764 at Buxar</strong>, British Major <strong>Hector Munro</strong> won a hard-fought pitched battle against their combined 40,000-strong army.<br>
+(3) <strong>Two Treaties of Allahabad (12 &amp; 16 August 1765):</strong> Returning as Governor of Bengal, Robert Clive signed two distinct settlements:<br>
+- <em>First Treaty with Emperor Shah Alam II (12 August 1765):</em> By imperial <em>Farman</em>, Shah Alam II granted the East India Company perpetual <strong>Diwani</strong> (right to collect land revenue and administer civil justice) over <strong>Bengal, Bihar, and Orissa</strong> in return for an annual imperial tribute of <strong>Rs. 26 lakh</strong> (plus Rs. 53 lakh allocated toward <em>Nizamat</em> expenses) and assignment of <strong>Kora and Allahabad</strong> districts to the Emperor.<br>
+- <em>Second Treaty with Shuja-ud-daulah of Awadh (16 August 1765):</em> Rather than annexing Awadh (which would expose Bengal to Afghan and Maratha raids), Clive turned Awadh into a defensive buffer: Shuja surrendered Kora and Allahabad to Shah Alam II, paid a <strong>Rs. 50 lakh war indemnity</strong>, restored Balwant Singh in Banaras, and accepted Company troops maintained at Awadh's expense.</p>
 </div>
+
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>The Company acquired the imperial Diwani (revenue collecting authority) over Bengal, Bihar, and Orissa in exchange for an annual tribute of 26 lakh rupees to Shah Alam II. Clive instituted the exploitative Dual Government of Bengal (1765-1772), transferring fiscal extraction to the Company while leaving law and order with the puppet Nawab, culminating in the catastrophic Bengal Famine of 1770.</p>
+<p>Clive instituted the notorious <strong>Dual Government (Dyarchy) of Bengal (1765-1772)</strong>: the Company held <em>Diwani</em> (revenue) directly and controlled <em>Nizamat</em> (police/criminal administration) indirectly by nominating Deputy Subahdars (<strong>Muhammad Reza Khan</strong> at Murshidabad and <strong>Raja Shitab Rai</strong> at Patna), leaving puppet Nawab Najm-ud-daulah with responsibility without money and the Company with power without accountability. Bullion imports from Britain ceased as Bengal land taxes financed both Indian goods exports ('Investments') and Company wars, culminating in the catastrophic <strong>Great Bengal Famine of 1770</strong> (killing one-third of Bengal's population) before Warren Hastings abolished Dual Rule in <strong>1772</strong>.</p>
 </div>
+
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>Plassey was a skirmish won through treason and pre-arranged political conspiracy; Buxar was a genuine military battle demonstrating British artillery and infantry superiority against the combined forces of northern India.</p>
+<p>MPPSC Trap: (1) British commander at <strong>Plassey (23 June 1757)</strong> was <strong>Robert Clive</strong>, whereas the field commander who won <strong>Buxar (22 October 1764)</strong> was <strong>Major Hector Munro</strong> (Clive returned in 1765 to sign the Treaty of Allahabad; Bengal Governor during Buxar was <strong>Henry Vansittart</strong>). (2) Mir Qasim abolished internal duties for <em>everyone</em> (not imposed higher taxes on Indians) to neutralize unfair British <em>Dastak</em> privileges.</p>
 </div>
 </section>
 
-<section class="station" id="h16-s4">
-<p class="station-id">Station H16-S4 · Anglo-Mysore and Anglo-Maratha Wars</p>
-<h2>4. Anglo-Mysore and Anglo-Maratha Wars</h2>
+<figure class="svg-wrap" id="fig-h16-dual-system">
+<svg id="svg-h16-dual-system-matrix" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="100%" height="auto" role="img" aria-labelledby="h16DualTitle h16DualDesc">
+  <title id="h16DualTitle">Robert Clive's Dual System of Government in Bengal (1765-1772)</title>
+  <desc id="h16DualDesc">Analytical structural flowchart contrasting Diwani fiscal extraction under the East India Company with Nizamat administrative responsibility left to the Nawab of Bengal, leading to the 1770 Bengal Famine.</desc>
+  <rect width="1000" height="430" fill="#FDFCF7" stroke="#CBD5E1" stroke-width="2" rx="10"/>
+  <rect x="20" y="16" width="960" height="48" fill="#451A03" rx="6"/>
+  <text x="500" y="37" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#FFFFFF">ANATOMY OF DUAL GOVERNMENT IN BENGAL (1765-1772): POWER WITHOUT RESPONSIBILITY</text>
+  <text x="500" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#FDE68A">Legal Origin: Treaty of Allahabad (12 Aug 1765) | Abolished by Warren Hastings (1772)</text>
+
+  <!-- Top Sovereign Box -->
+  <rect x="290" y="78" width="420" height="48" fill="#FEF3C7" stroke="#D97706" stroke-width="1.8" rx="6"/>
+  <text x="500" y="99" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#92400E">IMPERIAL FARMAN OF SHAH ALAM II &amp; SUBAHDARI COMPACT (1765)</text>
+  <text x="500" y="115" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#78350F">Splits Provincial Mughal Governance (Subahdari) into Two Asymmetric Halves</text>
+
+  <line x1="390" y1="126" x2="245" y2="156" stroke="#78350F" stroke-width="2"/>
+  <line x1="610" y1="126" x2="755" y2="156" stroke="#78350F" stroke-width="2"/>
+
+  <!-- Left Wing: Diwani -->
+  <g transform="translate(25, 156)">
+    <rect width="450" height="176" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2" rx="8"/>
+    <rect width="450" height="34" fill="#1D4ED8" rx="6"/>
+    <text x="225" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">1. DIWANI (EAST INDIA COMPANY)</text>
+    <text x="14" y="54" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#1E3A8A">Plenary Power WITHOUT Public Responsibility</text>
+    <text x="14" y="72" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">- Direct control over Land Revenue &amp; Civil Justice across</text>
+    <text x="14" y="86" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">  Bengal, Bihar, and Orissa (for Rs. 26 lakh imperial tribute).</text>
+    <text x="14" y="104" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">- Collected via Company-appointed Naib Diwans: Muhammad</text>
+    <text x="14" y="118" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">  Reza Khan (Bengal) &amp; Raja Shitab Rai (Bihar).</text>
+    <text x="14" y="136" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">- Surplus funded British export 'Investments', China tea</text>
+    <text x="14" y="150" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">  trade, and Company wars in Mysore &amp; Maratha lands.</text>
+    <text x="14" y="167" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1D4ED8">Zero expenditure on famine relief, irrigation, or public order.</text>
+  </g>
+
+  <!-- Right Wing: Nizamat -->
+  <g transform="translate(525, 156)">
+    <rect width="450" height="176" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2" rx="8"/>
+    <rect width="450" height="34" fill="#B91C1C" rx="6"/>
+    <text x="225" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="12.5" font-weight="bold" fill="#FFFFFF">2. NIZAMAT (PUPPET NAWAB OF BENGAL)</text>
+    <text x="14" y="54" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#991B1B">Public Responsibility WITHOUT Fiscal Power</text>
+    <text x="14" y="72" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">- Nominally charged with Police, Criminal Justice (Faujdari),</text>
+    <text x="14" y="86" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">  and internal welfare under Nawab Najm-ud-daulah.</text>
+    <text x="14" y="104" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">- Stripped of independent army and sovereign revenue;</text>
+    <text x="14" y="118" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">  dependent on fixed Company stipend (reduced from Rs. 53L).</text>
+    <text x="14" y="136" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">- Even actual Nizamat executive rested with Company's</text>
+    <text x="14" y="150" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">  own nominee (Naib Subahdar Muhammad Reza Khan).</text>
+    <text x="14" y="167" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#B91C1C">Complete administrative paralysis and unchecked private loot.</text>
+  </g>
+
+  <!-- Bottom Systemic Outcome Box -->
+  <rect x="25" y="348" width="950" height="64" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.8" rx="7"/>
+  <text x="500" y="369" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#7F1D1D">CATASTROPHIC SYSTEMIC OUTCOME (1765-1772)</text>
+  <text x="500" y="387" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#1F2937">Land tax extraction doubled amid private servant monopolies -&gt; Ruin of Bengal weavers &amp; peasantry -&gt; Great Bengal Famine of 1770</text>
+  <text x="500" y="403" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#991B1B">(10 million perished, ~1/3 of population) -&gt; Regulating Act 1773 &amp; direct Company assumption of Diwani by Warren Hastings (1772).</text>
+</svg>
+<figcaption><strong>Figure H16.2:</strong> Structural Matrix of Clive's Dual System in Bengal (1765-1772), illustrating the divorce of Company revenue extraction (<em>Diwani</em>) from Nawab administrative accountability (<em>Nizamat</em>).</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible tabular summary of Figure H16.2 (Dual System of Bengal 1765-1772): Under the 1765 Allahabad settlement, provincial administration split into (1) Diwani held by the East India Company (power without responsibility: land revenue and civil justice over Bengal, Bihar, and Orissa collected via Naib Diwans Muhammad Reza Khan and Raja Shitab Rai to finance Company trade and wars); and (2) Nizamat left nominally with the Nawab of Bengal (responsibility without power: police, criminal justice, and welfare starved of funds and actually run by Company nominee Naib Subahdar). Outcome: unchecked fiscal extraction, collapse of weaving and agriculture, the Great Bengal Famine of 1770 killing one-third of the population, and abolition of Dual Rule by Warren Hastings in 1772.</p>
+</div>
+
+<section class="station" id="H16-S4">
+<span id="h16-s4"></span>
+<p class="station-id">Station H16-S4 · Confrontation with Regional Powers: Anglo-Mysore &amp; Anglo-Maratha Wars</p>
+<h2>4. Subjugation of Southern and Central Powers: Mysore (1767-1799) and Marathas (1775-1818)</h2>
+
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>The emergence of modernized indigenous military states: Hyder Ali and Tipu Sultan in Mysore with French connections, and the post-Panipat resurgence of the Maratha Confederacy across Central and Western India.</p>
+<p>Armed with Bengal's fiscal surplus, British expansion collided with South Asia's two most formidable indigenous military systems: the modernized Mysorean state of <strong>Haidar Ali and Tipu Sultan</strong> (blocking Malabar spice trade and maintaining French alliances) and the <strong>five-house Maratha Confederacy</strong> dominating Western and Central India.</p>
 </div>
+
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>In the Four Anglo-Mysore Wars (1767-1799), Hyder Ali defeated the British in the First War (Treaty of Madras, 1769). The Second War (1780-1784) ended with the Treaty of Mangalore. In the Third War (1790-1792), Lord Cornwallis besieged Seringapatam, forcing Tipu to surrender half his territory under the Treaty of Seringapatam. In the Fourth War (1799), Lord Wellesley stormed Seringapatam; Tipu died fighting at the water gate on 4 May 1799. Mysore was placed under the child maharaja Krishnaraja Wodeyar III under a Subsidiary Alliance. Across the Three Anglo-Maratha Wars (1775-1818), the First ended with Mahadji Scindia negotiating the Treaty of Salbai (1782). The Second War (1803-1805) followed Peshwa Baji Rao II signing the Treaty of Bassein (1802), defeating Scindia and Bhonsle at Assaye and Laswari. In the Third War (1817-1818), Lord Hastings eliminated the Pindaris, crushed the Peshwa, Holkar, and Appa Sahib Bhonsle, and abolished the office of Peshwa.</p>
+<p>(1) <strong>Four Anglo-Mysore Wars (1767-1799):</strong> <strong>Haidar Ali (r. 1761-1782)</strong> founded a French-assisted modern arsenal at Dindigul (1755), while <strong>Tipu Sultan (r. 1782-1799, 'Tiger of Mysore')</strong> pioneered iron-cased Mysorean military rockets, introduced a new calendar and coinage, promoted sericulture, planted a 'Tree of Liberty' as a member of the French <strong>Jacobin Club at Srirangapatna</strong>, and dispatched embassies to France, Turkey, and Iran.<br>
+- <em>First War (1767-1769):</em> Haidar detached Nizam and Marathas, marched to the gates of Madras, and dictated the <strong>Treaty of Madras (1769)</strong> promising mutual defensive aid.<br>
+- <em>Second War (1780-1784):</em> Sparked when British seized French port Mahe inside Haidar's jurisdiction; Haidar crushed Col. Baillie at <strong>Pollilur (1780)</strong> before Eyre Coote checked him at Porto Novo (1781); after Haidar died of cancer (Dec 1782), Tipu fought to a standstill ending in the status-quo <strong>Treaty of Mangalore (1784)</strong>.<br>
+- <em>Third War (1790-1792):</em> Over Tipu's attack on British ally Travancore, <strong>Lord Cornwallis</strong> allied with the Nizam and Marathas to storm Srirangapatna; under the humiliating <strong>Treaty of Srirangapatna (1792)</strong>, Tipu ceded half his kingdom (Baramahal, Dindigul, Malabar), paid Rs. 3.3 crore indemnity, and surrendered two sons as hostages.<br>
+- <em>Fourth War (1799):</strong> Refusing <strong>Lord Wellesley's</strong> Subsidiary Alliance, Tipu died sword in hand defending the Water Gate of Srirangapatna on <strong>4 May 1799</strong>; Mysore was partitioned and its core restored to child prince Krishnaraja Wodeyar III under a strict Subsidiary Alliance.<br>
+(2) <strong>Three Anglo-Maratha Wars (1775-1818):</strong><br>
+- <em>First War (1775-1782):</em> Deposed Peshwa claimant Raghunathrao signed the <strong>Treaty of Surat (1775)</strong> with Bombay Council (partially superseded by Calcutta's Treaty of Purandar, 1776). Nana Phadnavis and Mahadji Scindia trapped British forces into the <strong>Convention of Wadgaon (1779)</strong>; Warren Hastings' counter-expeditions (Goddard, Popham seizing Gwalior 1780) led to the <strong>Treaty of Salbai (17 May 1782)</strong> mediated by Mahadji Scindia, securing 20 years of Anglo-Maratha peace.<br>
+- <em>Second War (1803-1805):</em> Defeated by Yashwant Rao Holkar at Hadapsar (Pune, Oct 1802), fugitive Peshwa <strong>Baji Rao II</strong> signed Wellesley's Subsidiary <strong>Treaty of Bassein (31 December 1802)</strong>. Arthur Wellesley and Lord Lake defeated Bhonsle and Scindia at Assaye, Argaon, Delhi, and Laswari, compelling Raghuji Bhonsle II into the <strong>Treaty of Deogaon (Dec 1803)</strong>, Daulat Rao Scindia into the <strong>Treaty of Surji-Anjangaon (Dec 1803)</strong>, and Yashwant Rao Holkar into the <strong>Treaty of Rajghat (Dec 1805)</strong>.<br>
+- <em>Third War (1817-1818):</em> Triggered by <strong>Lord Hastings'</strong> campaign to eradicate irregular <strong>Pindari</strong> raiders (Chitu, Amir Khan, Karim Khan) operating across Malwa. Peshwa Baji Rao II lost at <strong>Khadki/Kirkee</strong> and Koregaon, Appa Sahib Bhonsle at <strong>Sitabuldi (Nagpur)</strong>, and Holkar forces at <strong>Mahidpur (21 December 1817)</strong>.</p>
 </div>
+
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Complete elimination of the two most formidable indigenous military obstacles. The Peshwa was exiled to Bithoor on a pension, and British paramountcy was established across the Deccan and Central India.</p>
+<p>In 1818, Lord Hastings permanently <strong>abolished the Peshwaship</strong>, annexed Peshwa territories into the Bombay Presidency, exiled Baji Rao II to <strong>Bithoor (near Kanpur)</strong> on an Rs. 8 lakh pension, created a small Satara state for Shivaji's descendant Pratap Singh, and established undisputed British paramountcy up to the Sutlej.</p>
 </div>
+
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>Remember that the Treaty of Mandsaur (6 January 1818) ended the Third Anglo-Maratha War for the Holkars of Indore, ceding all territories south of the Satpura range to the British and accepting a subsidiary force.</p>
+<p>MPPSC Trap: Memorize the exact Governor-General paired with each Mysore/Maratha climax: <strong>2nd Mysore + 1st Maratha = Warren Hastings</strong>; <strong>3rd Mysore = Lord Cornwallis</strong>; <strong>4th Mysore + 2nd Maratha = Lord Wellesley</strong>; <strong>3rd Maratha = Lord Hastings (Marquess of Hastings, 1813-1823)</strong>.</p>
+</div>
+
+<figure class="plate-wrap" id="fig-h16-plate-maratha-logistics">
+  <img src="../../assets/img/h13-maratha-military-logistics.jpg" alt="Indigenous hill fighters armed with matchlocks and bows positioned atop rocky Vindhya-Deccan crags overlooking a British redcoat pack-mule supply column marching through a dusty gorge">
+  <figcaption><strong>Plate H16.3:</strong> Terrain Logistics in the Anglo-Maratha and Central Indian Campaigns (1775-1819) - rugged Vindhya-Satpura and Western Ghat ravines enabled Maratha light troops and allied Bhil-Ramosi hill marksmen to harass British pack-mule supply convoys until Wellesley and Hastings secured the mountain passes.</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible summary of Plate H16.3: Historical reconstruction showing indigenous marksmen with muskets and bows holding high rocky escarpments above a narrow gorge through which a British column of red-coated soldiers and laden pack-mules advances, illustrating the logistical terrain challenges of the Anglo-Maratha campaigns in the Deccan and Central India.</p>
 </div>
 </section>
 
-<section class="station" id="h16-s5">
-<p class="station-id">Station H16-S5 · Instruments of Annexation: Subsidiary Alliance and Doctrine of Lapse</p>
-<h2>5. Instruments of Annexation: Subsidiary Alliance and Doctrine of Lapse</h2>
+<section class="station" id="H16-S5">
+<span id="h16-s5"></span>
+<p class="station-id">Station H16-S5 · Anglo-Sikh Wars &amp; Final Territorial Subjugation (1809-1849)</p>
+<h2>5. Frontier Consolidation: Sindh (1843) and the Two Anglo-Sikh Wars (1845-1849)</h2>
+
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>Lord Wellesley's determination to exclude French influence during the Napoleonic era, combined with Lord Dalhousie's aggressive imperial drive to expand British commercial markets and territorial revenues.</p>
+<p>Under <strong>Maharaja Ranjit Singh (1780-1839, Sukerchakia Misl)</strong>, Punjab became a powerful buffer state with a modernized <em>Fauj-i-Khas</em> trained by Napoleonic veterans <strong>Allard, Ventura, Avitabile, and Court</strong>, bounded along the Sutlej by the <strong>Treaty of Amritsar (25 April 1809, negotiated with Charles Metcalfe)</strong>. Following Ranjit Singh's death in June 1839, rapid palace assassinations (Kharak Singh, Nau Nihal Singh, Sher Singh), British defeat in the First Anglo-Afghan War (1839-1842), and <strong>Charles Napier's annexation of Sindh (1843</strong> under Lord Ellenborough) destabilized the Sutlej frontier.</p>
 </div>
+
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>Under Wellesley's Subsidiary Alliance (1798), native rulers surrendered their foreign diplomacy, dismissed non-British Europeans, accepted a permanent British Resident at their court, and maintained a British subsidiary contingent either through cash subsidies or by ceding territory. Under Dalhousie's Doctrine of Lapse (1848), the East India Company denied the traditional Hindu right of adoption to rulers of dependent states without natural male heirs, claiming the state lapsed automatically to the British Crown. Satara was annexed in 1848, followed by Jaitpur (MP) and Sambalpur (1849), Baghat (1850), Udaipur (1852), Jhansi (1853), and Nagpur (1854). In 1856, Awadh was annexed under the pretext of chronic maladministration based on the Outram Report.</p>
+<p>(1) <strong>First Anglo-Sikh War (1845-1846, Governor-General Lord Hardinge I):</strong> Provoked by British military build-up at Ferozepur and treacherous Lahore court intrigues of Wazir <strong>Lal Singh</strong> and Commander-in-Chief <strong>Tej Singh</strong> (who secretly corresponded with the British while sending the patriotic <em>Khalsa</em> army across the Sutlej on 11 December 1845). Despite fierce Khalsa valor across five engagements (<strong>Mudki, Ferozeshah, Budowal, Aliwal, and Sobraon on 10 Feb 1846</strong>), command sabotage led to defeat.<br>
+- <em>Treaty of Lahore (9 March 1846):</em> Minor <strong>Maharaja Duleep Singh</strong> (with Regent Maharani Jindan) ceded the fertile <strong>Jalandhar Doab</strong> (between Beas and Sutlej), accepted <strong>Sir Henry Lawrence</strong> as British Resident, slashed the Khalsa army, and faced a Rs. 1.5 crore war indemnity; unable to pay in full, Lahore ceded hill territories including <strong>Kashmir, which Britain sold to Raja Gulab Singh Dogra for Rs. 75 lakh under the separate Treaty of Amritsar (16 March 1846)</strong>. Subsequently, the <strong>Treaty of Bhairowal (December 1846)</strong> removed Rani Jindan and vested full power in a Resident-controlled Council of Regency.<br>
+(2) <strong>Second Anglo-Sikh War (1848-1849, Governor-General Lord Dalhousie):</strong> Sparked in April 1848 by the revolt of Multan governor <strong>Diwan Mulraj</strong> (joined by <strong>Chattar Singh Attariwala</strong> and his son <strong>Sher Singh</strong>). General Hugh Gough fought the bloody indecisive <strong>Battle of Chillianwala (13 January 1849)</strong> on the Jhelum before shattering Sikh resistance with heavy artillery at the decisive <strong>Battle of Gujrat ('Battle of Guns', 21 February 1849)</strong>.</p>
 </div>
+
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Dozens of ancient royal houses were dispossessed, native military personnel were demobilized into economic destitution, and widespread resentment was sown among nobility and peasants alike, creating the explosive combustible material for the Great Revolt of 1857.</p>
+<p>On <strong>29 March 1849</strong>, <strong>Lord Dalhousie</strong> formally annexed Punjab by proclamation, placed administration under a three-member Board of Commissioners (Henry Lawrence, John Lawrence, Charles Mansel), pensioned eleven-year-old Duleep Singh to England, and transferred the famed <strong>Koh-i-Noor diamond</strong> to Queen Victoria, completing Britain's natural-frontier conquest from Cape Comorin to the Khyber Pass.</p>
 </div>
+
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>Awadh was NOT annexed under the Doctrine of Lapse because Nawab Wajid Ali Shah had natural male heirs. It was annexed purely on grounds of alleged misgovernance under the Outram Report.</p>
+<p>MPPSC Trap: Do NOT confuse the two Treaties of Amritsar: <strong>Treaty of Amritsar (25 April 1809)</strong> was signed between <strong>Maharaja Ranjit Singh and Charles Metcalfe (Lord Minto I)</strong> fixing the Sutlej boundary; <strong>Treaty of Amritsar (16 March 1846)</strong> transferred <strong>Kashmir to Raja Gulab Singh</strong> after the First Anglo-Sikh War!</p>
 </div>
 </section>
 
-<section class="mains">
-<h3>MPPSC Mains Answer Engineering: Advent of Europeans & British Expansion</h3>
+<section class="station" id="H16-S6">
+<span id="h16-s6"></span>
+<p class="station-id">Station H16-S6 · Madhya Pradesh Flashpoints, Treaty Ledger &amp; MPPSC Model Answers</p>
+<h2>6. Madhya Pradesh Flashpoints (1817-1819), Master Treaty Matrix &amp; Mains Engineering</h2>
 
-<p><b>3-Marker: Treaty of Allahabad (1765)</b></p>
-<p>Signed in August 1765 by Robert Clive with Mughal Emperor Shah Alam II and Shuja-ud-Daulah of Awadh following the Battle of Buxar. It granted the East India Company the Diwani rights (civil revenue administration) over Bengal, Bihar, and Orissa in exchange for an annual imperial tribute of 26 lakh rupees, formally inaugurating Company rule in India.</p>
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>During the Third Anglo-Maratha and Pindari Campaigns (1817-1819), the Malwa plateau, Chambal ravines, and Narmada-Tapti passes of Madhya Pradesh became the decisive military theater determining paramountcy over Central India.</p>
+</div>
 
-<p><b>5-Marker: Examine the working and consequences of the Subsidiary Alliance system.</b></p>
-<ul>
-<li><b>Introduction:</b> Formulated by Lord Wellesley in 1798 to extend British paramountcy without direct military annexation and eliminate French influence.</li>
-<li><b>Core Terms:</b> Allied rulers surrendered foreign relations, disbanded their standing army, accommodated a British subsidiary force paid from state revenues or ceded tracts, and accepted a British Resident.</li>
-<li><b>Sequencing:</b> Accepted by Hyderabad (1798), Mysore (1799), Tanjore (1799), Awadh (1801), and Peshwa Baji Rao II (1802).</li>
-<li><b>Impact:</b> Demobilized native armies, ruined state finances through exorbitant military subsidies, destroyed administrative initiative, and reduced rulers to powerless puppets.</li>
-</ul>
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>(1) <strong>Treaty of Gwalior (5 November 1817):</strong> Isolating Scindia at the outset of war, Lord Hastings compelled <strong>Daulat Rao Scindia</strong> to sign a treaty cooperating against the Pindaris and lifting Maratha suzerainty restrictions over Rajputana states.<br>
+(2) <strong>Battle of Mahidpur (21 December 1817, Ujjain District) &amp; Treaty of Mandsaur (6 January 1818):</strong> On the banks of the Shipra River at <strong>Mahidpur</strong>, British Army of the Deccan under <strong>Sir Thomas Hislop and Sir John Malcolm</strong> defeated the Holkar army of minor ruler Malhar Rao Holkar III (following Regent Tulsi Bai's assassination by mutinous commanders; <strong>Princess Bhima Bai Holkar</strong>, daughter of Yashwant Rao Holkar, led a heroic 2,500-cavalry charge). On <strong>6 January 1818</strong>, Diwan Tatya Jog signed the <strong>Treaty of Mandsaur (Mandasor)</strong>: Holkar ceded all territories south of the Satpura/Narmada hills, renounced claims over Rajputana, recognized Amir Khan as Nawab of Tonk, accepted a permanent <strong>British Resident at Indore</strong>, and shifted the Holkar capital permanently to Indore.<br>
+(3) <strong>Sagar &amp; Nerbudda Territories (1818) and Siege of Asirgarh Fort (April 1819):</strong> Defeat of Appa Sahib Bhonsle transferred the strategic <strong>Sagar and Nerbudda Territories</strong> (Sagar, Damoh, Jabalpur, Hoshangabad, Narsinghpur, Mandla, Seoni) directly to British administration (1818/1820). Finally, in <strong>March-April 1819</strong>, General Doveton and John Malcolm besieged Scindia keeper <strong>Yashwant Rao Lad</strong> (who had sheltered fugitive Appa Sahib) at <strong>Asirgarh Fort (Burhanpur district)</strong>; its surrender on 9 April 1819 closed the last armed bastion of the Anglo-Maratha Wars.</p>
+</div>
 
-<p><b>11-Marker: Discuss the factors that led to the success of the British East India Company over indigenous Indian powers and European rivals.</b></p>
-<p><b>Structure Blueprint:</b></p>
-<ul>
-<li><b>Naval Supremacy and Logistics:</b> The British Royal Navy maintained uninterrupted communication and supply lines between London, Calcutta, and Bombay, whereas the French and Portuguese lacked consistent maritime support from home.</li>
-<li><b>Financial Stability and Credit:</b> The English East India Company was a wealthy private joint-stock enterprise supported by the Bank of England and British capital markets. It paid regular salaries to troops and maintained continuous revenue extraction, unlike indigenous kingdoms dependent on seasonal land tax.</li>
-<li><b>Military Discipline and Superior Technology:</b> Regular drill, flintlock muskets, horse artillery, and strict military hierarchy allowed small British-led sepoy contingents to defeat large feudal cavalry armies.</li>
-<li><b>Diplomatic Stratagems and Indigenous Disunity:</b> The British adroitly exploited internal rivalries between Marathas, Mysore, and the Nizam, using instruments like the Subsidiary Alliance and subsidiary treaties to isolate and eliminate rivals sequentially.</li>
-<li><b>Conclusion:</b> Superior economic organization, maritime power, unified civil-military administration, and astute diplomatic exploitation of fragmented Indian polities enabled a commercial joint-stock firm to subjugate the entire subcontinent.</li>
-</ul>
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>Along with the <strong>Anglo-Bhopal Treaty of Raisen (8 March 1818)</strong> and Bundelkhand/Baghelkhand sanad treaties, Central India was partitioned between directly ruled British Sagar-Nerbudda districts and Indirectly supervised Central India Agency princely states headquartered at Indore Residency.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>MPPSC Trap: Remember exact districts and dates for MP's 1817-1819 flashpoints: <strong>Battle of Mahidpur (21 Dec 1817, Shipra River, Ujjain district)</strong> -&gt; <strong>Treaty of Mandsaur (6 Jan 1818, last major Maratha treaty)</strong> -&gt; <strong>Capture of Asirgarh Fort (9 April 1819, Burhanpur district)</strong>.</p>
+</div>
+
+<table>
+  <caption>Master Comparative Ledger of Landmark Colonial Treaties (1748-1846)</caption>
+  <thead>
+    <tr>
+      <th>Treaty &amp; Year</th>
+      <th>Signatories</th>
+      <th>War / Context</th>
+      <th>Core Territorial &amp; Constitutional Clause</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Allahabad (Aug 1765)</strong></td>
+      <td>Robert Clive, Shah Alam II &amp; Shuja-ud-daulah</td>
+      <td>Post-Battle of Buxar (1764)</td>
+      <td>Company gained perpetual <em>Diwani</em> of Bengal, Bihar &amp; Orissa (Rs. 26L tribute); Awadh paid Rs. 50L &amp; ceded Kora-Allahabad; Dual System began.</td>
+    </tr>
+    <tr>
+      <td><strong>Salbai (17 May 1782)</strong></td>
+      <td>Warren Hastings (David Anderson) &amp; Mahadji Scindia</td>
+      <td>Ended 1st Anglo-Maratha War</td>
+      <td>Salsette retained by British; Madhavrao II recognized as Peshwa; 20-year Anglo-Maratha peace enabling British focus on Mysore.</td>
+    </tr>
+    <tr>
+      <td><strong>Srirangapatna (1792)</strong></td>
+      <td>Lord Cornwallis &amp; Tipu Sultan</td>
+      <td>Ended 3rd Anglo-Mysore War</td>
+      <td>Tipu ceded half of Mysore (Malabar, Baramahal, Dindigul) and paid Rs. 3.3 crore war indemnity.</td>
+    </tr>
+    <tr>
+      <td><strong>Bassein (31 Dec 1802)</strong></td>
+      <td>Lord Wellesley &amp; Peshwa Baji Rao II</td>
+      <td>Catalyst for 2nd Anglo-Maratha War</td>
+      <td>Peshwa accepted Subsidiary force (6,000 troops), ceded Rs. 26L revenue territory, and surrendered Maratha external sovereignty.</td>
+    </tr>
+    <tr>
+      <td><strong>Mandsaur / Mandasor (6 Jan 1818)</strong></td>
+      <td>John Malcolm &amp; Malhar Rao Holkar III (Tatya Jog)</td>
+      <td>Post-Battle of Mahidpur (3rd Maratha War)</td>
+      <td>Holkar accepted Subsidiary Alliance, ceded Satpura-south lands, recognized Tonk, and accepted British Resident at Indore.</td>
+    </tr>
+    <tr>
+      <td><strong>Lahore (9 March 1846)</strong></td>
+      <td>Lord Hardinge I &amp; Maharaja Duleep Singh</td>
+      <td>Ended 1st Anglo-Sikh War</td>
+      <td>Sikh Empire ceded Jalandhar Doab, reduced Khalsa army, accepted Henry Lawrence as Resident; Kashmir sold via Amritsar Treaty.</td>
+    </tr>
+  </tbody>
+</table>
 </section>
+
+<section class="mains" id="h16-mains">
+<h2>MPPSC Mains Answer Writing Practice</h2>
+
+<h3>3-Marker: Treaty of Allahabad, 1765 (15-20 Words)</h3>
+<p><strong>Model Answer:</strong> Signed in August 1765 by Robert Clive with Emperor Shah Alam II and Shuja-ud-daulah; granted the Company <em>Diwani</em> rights over Bengal, Bihar, and Orissa for Rs. 26 lakh annual tribute.</p>
+
+<h3>3-Marker: Battle of Mahidpur, 1817 (15-20 Words)</h3>
+<p><strong>Model Answer:</strong> Fought on 21 December 1817 on the Shipra River (Ujjain) where Sir Thomas Hislop defeated Holkar forces, compelling the Treaty of Mandsaur (January 1818).</p>
+
+<h3>5-Marker: Differentiate between the Battle of Plassey (1757) and the Battle of Buxar (1764) (50 Words)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th>Battle of Plassey (23 June 1757)</th>
+      <th>Battle of Buxar (22 October 1764)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Military Merit</strong></td>
+      <td>Political conspiracy &amp; skirmish; Clive won via Mir Jafar and Jagat Seth's pre-arranged defection.</td>
+      <td>Genuine pitched military triumph; Major Hector Munro defeated the combined armies of Mir Qasim, Awadh, and Shah Alam II.</td>
+    </tr>
+    <tr>
+      <td><strong>Treaty &amp; Imperial Consequence</strong></td>
+      <td>Installed puppet Nawab in Bengal; Company remained legally a commercial zamindar/trader.</td>
+      <td>Produced Treaty of Allahabad (1765), conferring legal imperial <em>Diwani</em> of Bengal-Bihar-Orissa and North Indian hegemony.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>11-Marker: Evaluate the circumstances leading to the Dual Government of Bengal (1765-1772) and explain its catastrophic administrative and economic outcomes (200 Words)</h3>
+<p><strong>Model Answer:</strong> Following Major Hector Munro's victory at the Battle of Buxar (October 1764), Robert Clive returned as Governor of Bengal in 1765 facing a strategic dilemma: open annexation of Bengal and Awadh would unite Indian princes and invite British parliamentary scrutiny, yet leaving the Nawab independent threatened Company privileges.<br>
+<strong>1. Genesis &amp; Institutional Mechanism (1765):</strong> Through the Treaty of Allahabad (12 August 1765) with Mughal Emperor Shah Alam II and a parallel compact with puppet Nawab Najm-ud-daulah, Clive instituted <strong>Dual Government (Dyarchy)</strong>. Provincial authority split into two divorced spheres: the East India Company acquired <strong>Diwani</strong> (land revenue collection and civil justice) in return for Rs. 26 lakh imperial tribute, while <strong>Nizamat</strong> (police, criminal justice, and public welfare) remained nominally with the Nawab. By appointing the same official (<strong>Muhammad Reza Khan</strong> in Bengal and <strong>Raja Shitab Rai</strong> in Bihar) as both Company <em>Naib Diwan</em> and Nawab's <em>Naib Nazim</em>, Clive secured absolute power while masking British sovereignty.<br>
+<strong>2. Catastrophic Outcomes (1765-1772):</strong> (a) <em>Administrative Breakdown:</em> Divorce of power from responsibility left the Nawab bankrupt and powerless to check lawlessness or Company servants' private extortion. (b) <em>Agrarian Ruin &amp; Drain:</em> Land revenue collections nearly doubled through rack-renting tax farmers, while Bengal revenues replaced British bullion imports to buy export goods ('Investments'), initiating systematic Drain of Wealth. (c) <em>Artisanal Destruction:</em> Coercive <em>Dadni</em> pricing ruined Bengal silk and cotton weavers. (d) <em>Great Bengal Famine of 1770:</em> Unchecked revenue extraction amid crop failure killed nearly ten million people (one-third of Bengal's population).<br>
+<strong>Conclusion:</strong> Condemned by K.M. Panikkar as a 'robber state' era (1765-1772), the Dual System collapsed under its own rapacity and was abolished by Warren Hastings in 1772.</p>
+</section>
+
+<footer class="source-strip">
+  <strong>Canonical Attribution:</strong> B.L. Grover &amp; Alka Mehta (<em>A New Look at Modern Indian History</em>), Sekhar Bandyopadhyay (<em>From Plassey to Partition</em>), Bipan Chandra (<em>History of Modern India</em>, NCERT), Rajiv Ahir (<em>Spectrum: A Brief History of Modern India</em>), Sir John Malcolm (<em>A Memoir of Central India</em>), and MP Hindi Granth Academy.
+</footer>
 </div>
 </body>
 </html>

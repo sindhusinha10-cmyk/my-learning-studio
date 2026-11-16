@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>H17: Modern India - The Great Revolt of 1857</title>
-
+<title>H17: Modern India - British Expansionist Policies, Colonial Machinery &amp; the Great Revolt of 1857</title>
 <style>
 body { font-family: "DejaVu Sans", Arial, Helvetica, sans-serif; color: #1F2937; line-height: 1.6; margin: 0; padding: 0; background: #FFFFFF; }
 .container { max-width: 739px; margin: 0 auto; padding: 24px 16px; }
 header { border-bottom: 3px solid #854D0E; padding-bottom: 16px; margin-bottom: 24px; }
 h1 { font-size: 1.6rem; color: #854D0E; margin: 0 0 6px; }
 .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; margin: 0 0 10px; }
+.meta-strip { font-size: 0.8rem; color: #4B5563; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 8px 12px; margin-top: 10px; }
 h2 { font-size: 1.25rem; color: #854D0E; margin: 24px 0 10px; border-left: 5px solid #854D0E; padding-left: 12px; }
 h3 { font-size: 1.05rem; color: #374151; margin: 18px 0 8px; }
+h4 { font-size: 0.95rem; color: #4B5563; margin: 14px 0 6px; }
 p { margin: 0 0 12px; text-align: justify; }
+ul, ol { margin: 0 0 12px 20px; padding: 0; }
+li { margin-bottom: 6px; }
 .station { background: #FEFCE8; border: 1px solid #FEF08A; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; page-break-inside: avoid; }
 .station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; color: #854D0E; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+.part-divider { background: #854D0E; color: #FFFFFF; border-radius: 8px; padding: 10px 16px; margin: 28px 0 18px; font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .phase { margin: 10px 0; padding: 8px 12px; border-radius: 6px; }
 .phase-trigger { background: #FEE2E2; border-left: 4px solid #EF4444; }
 .phase-mech { background: #FEF3C7; border-left: 4px solid #F59E0B; }
@@ -26,32 +30,372 @@ p { margin: 0 0 12px; text-align: justify; }
 .mech-label { color: #B45309; }
 .outcome-label { color: #047857; }
 .trap-label { color: #1D4ED8; }
-.svg-wrap { margin: 18px 0; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; padding: 8px; page-break-inside: avoid; }
-svg { display: block; width: 100%; height: auto; }
-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; page-break-inside: avoid; }
+figure.svg-wrap, figure.plate-wrap { margin: 18px 0; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; padding: 10px; page-break-inside: avoid; }
+figure.svg-wrap figcaption, figure.plate-wrap figcaption { font-size: 0.82rem; color: #475569; margin-top: 8px; padding-top: 6px; border-top: 1px solid #E2E8F0; text-align: left; }
+svg, figure.plate-wrap img { display: block; width: 100%; height: auto; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.84rem; page-break-inside: avoid; }
+caption { font-weight: 700; text-align: left; margin-bottom: 6px; color: #854D0E; font-size: 0.88rem; }
 th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
-th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.82rem; }
+th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; }
 .mains { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 18px 20px; margin: 22px 0; page-break-inside: avoid; }
-.mains h3 { color: #92400E; margin-top: 0; }
+.mains h2 { margin-top: 0; }
+.mains h3 { color: #92400E; margin-top: 14px; }
+.source-strip { font-size: 0.78rem; color: #475569; background: #F8FAFC; border-top: 2px solid #CBD5E1; padding: 10px 12px; margin-top: 20px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media print {
   body { background: #FFFFFF; color: #000000; }
-  .station { border: 1px solid #666666; background: #FFFFFF; }
-  th { background: #000000; color: #FFFFFF; }
+  .station, .mains, figure.svg-wrap, figure.plate-wrap { border: 1px solid #666666; background: #FFFFFF; page-break-inside: avoid; }
+  th { background: #1F2937; color: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
-
 </head>
 <body>
 <div class="container">
 <header>
 <p class="kicker">Volume 2 · Modern India · Module H17</p>
-<h1>The Great Revolt of 1857</h1>
-<p>The uprising of 1857 was the most formidable armed challenge to British colonial hegemony in the nineteenth century, uniting sepoy regiments, dispossessed feudal nobility, and rural peasantries in an explosive confrontation that dismantled Company rule and inaugurated direct British Crown governance.</p>
+<h1>British Expansionist Policies, Colonial Machinery &amp; the Great Revolt of 1857</h1>
+<p>Between 1772 and 1856 the English East India Company converted commercial supremacy into territorial empire through four sequential instruments: Warren Hastings' Policy of Ring Fence, Lord Wellesley's Subsidiary Alliance, Lord Hastings' Doctrine of Paramountcy, and Lord Dalhousie's Doctrine of Lapse. This module dissects each instrument, the steel frame of colonial civil, police, and military administration crowned by the Government of India Act 1858, and the cumulative resentment that detonated as the Great Revolt of 1857, with dedicated stations on the princely states and rebel heroes of Madhya Pradesh.</p>
+<div class="meta-strip"><strong>Syllabus Anchor:</strong> MPPSC Mains GS Paper I Part A (Units 2 and 3: British Expansionist Policies, Colonial Administrative Machinery, and the Revolt of 1857) | UPSC GS Paper I (Mid-18th Century to Present).</div>
 </header>
 
-<section class="station" id="h17-s1">
-<p class="station-id">Station H17-S1 · Multi-Dimensional Causation of 1857</p>
-<h2>1. Multi-Dimensional Causation of 1857</h2>
+<p class="part-divider">Part I: Instruments of Expansion &amp; Colonial Administrative Machinery (Stations H17-S1 to H17-S6)</p>
+
+<section class="station" id="H17-S1">
+<span id="h17-s1-legacy-ringfence"></span>
+<p class="station-id">Station H17-S1 · The Policy of Ring Fence &amp; Warren Hastings (1772 to 1785)</p>
+<h2>1. The Policy of Ring Fence: Buffer State Defence at Ally Expense</h2>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>After acquiring the <em>Diwani</em> of Bengal, Bihar, and Orissa (1765), the Company's revenue heartland stood exposed on its western and northern frontiers to Maratha confederate raids sweeping across the Gangetic plain and to recurring Afghan pressure from the northwest, a threat cycle that continued into the Zaman Shah invasion scares of the 1790s. Open annexation of frontier provinces would have been costly and politically conspicuous.</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p><strong>Warren Hastings (Governor of Bengal 1772 to 1785)</strong> devised the <strong>Policy of Ring Fence</strong> (buffer zone strategy): instead of defending Bengal directly, the Company defended the borders of its neighbours so that their territories absorbed invasion shocks first. <strong>Awadh (Oudh)</strong> was maintained as the principal buffer state shielding Bengal from Maratha and Afghan incursions: Company brigades were stationed inside Awadh and deployed on its frontier, while the <strong>entire cost of these subsidiary troops was charged to the Awadh treasury</strong>. The Nawab of Awadh thus purchased his own subordination: his revenues financed the very army that guaranteed Company paramountcy, while Bengal's settled districts enjoyed security without direct administrative expenditure or annexationist odium.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>The Bengal heartland remained insulated from invasion at negligible Company cost, but Awadh was progressively bled dry: repeated subsidy extractions culminated in the forced cession of <strong>Rohilkhand and the Lower Doab (1801)</strong> and finally in outright annexation (1856). The Ring Fence logic also accustomed Indian courts to hosting Company troops, preparing the ground for Wellesley's more aggressive Subsidiary Alliance.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>MPPSC name trap: <strong>Warren Hastings (Governor/Viceroy of Bengal 1772 to 1785)</strong> authored the <strong>Ring Fence</strong>, whereas <strong>Lord Hastings (Marquess of Hastings, Governor-General 1813 to 1823)</strong> authored the <strong>Policy of Paramountcy</strong>. Sequence the four tools chronologically: Ring Fence (Hastings W.) -&gt; Subsidiary Alliance (Wellesley, 1798) -&gt; Paramountcy (Hastings L., 1813) -&gt; Doctrine of Lapse (Dalhousie, 1848).</p>
+</div>
+</section>
+
+<section class="station" id="H17-S2">
+<p class="station-id">Station H17-S2 · Subsidiary Alliance of Lord Wellesley: Five Terms &amp; Chronology (1798 to 1818)</p>
+<h2>2. Subsidiary Alliance: Disarmament Treaty Architecture of Lord Wellesley</h2>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p><strong>Napoleon's occupation of Egypt (1798)</strong> ignited panic that French officers and agents would rebuild indigenous armies (as Bussy and De Lally had done) against Britain. Governor-General <strong>Lord Wellesley (1798 to 1805)</strong> converted this fear into a systematic treaty machine designed to establish instant, irreversible British imperial supremacy without open conquest.</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p><strong>The Five Mandatory Terms of the Subsidiary Alliance:</strong></p>
+<ol>
+<li>The Indian ruler must <strong>disband his native army</strong> and permanently maintain a British subsidiary force within his territory.</li>
+<li>The native state must <strong>cede territory (or pay an annual subsidy)</strong> sufficient to maintain the subsidiary troops.</li>
+<li>The native state must accept a <strong>British Resident</strong> stationed at its court.</li>
+<li>The native ruler cannot <strong>employ any European (French or otherwise)</strong> without prior British permission.</li>
+<li>The native ruler cannot <strong>wage war or conduct foreign relations</strong> with any other state without British mediation and sanction.</li>
+</ol>
+<p><strong>Chronological Roster of Alliances (1798 to 1818):</strong> <strong>Hyderabad (1798, first acceptor; reinforced 1800</strong> by ceding the Berar and Bellary districts<strong>)</strong>; <strong>Mysore (1799,</strong> imposed on the restored Wodeyar dynasty after Tipu Sultan's death<strong>)</strong>; <strong>Tanjore (October 1799)</strong>; <strong>Awadh (November 1801,</strong> ceding Rohilkhand and the Lower Doab in lieu of cash subsidy<strong>)</strong>; <strong>Peshwa Baji Rao II (31 December 1802, Treaty of Bassein)</strong>; <strong>Bhonsle of Berar (December 1803, Treaty of Deogaon)</strong>; <strong>Scindia of Gwalior (February 1804, Treaty of Surji-Anjangaon)</strong>; and <strong>Holkar of Indore (1818, Treaty of Mandsaur, also recorded as Mandasor)</strong>, closing the roster after the Third Anglo-Maratha War.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>French military influence was surgically excised from Indian courts; allied states, disarmed and fiscally drained by subsidy arrears, sank into protected vassalage; and the Company's army grew at Indian expense. Wellesley's machine transformed paramountcy from influence into contractual sovereignty.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Sequence trap: the <strong>first</strong> state to accept the Subsidiary Alliance was <strong>Hyderabad (1798)</strong>, not Mysore; <strong>Awadh (1801)</strong> paid by territorial cession (Rohilkhand and Lower Doab), not cash; and the <strong>Treaty of Bassein (Dec 1802)</strong> with the Peshwa directly provoked the Second Anglo-Maratha War (1803 to 1805).</p>
+</div>
+</section>
+
+<section class="station" id="H17-S3">
+<p class="station-id">Station H17-S3 · Policy of Paramountcy &amp; Lord Hastings (1813 to 1823)</p>
+<h2>3. Policy of Paramountcy: Subordinating Princely Sovereignty to the Crown Interest</h2>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>After 1805 a cautious 'non-intervention' mood (under Cornwallis and Sir George Barlow) left subsidiary states technically sovereign inside their borders, permitting internal misrule and anti-British intrigue. <strong>Lord Hastings (Governor-General 1813 to 1823)</strong> repudiated this equality of status between the Company and its protected allies.</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>Hastings declared that <strong>Company authority was paramount and supreme in India</strong>: every native state's sovereignty stood subordinate to British Crown interest, and the Company reserved the right to intervene in the internal affairs of any protected state whenever paramount interest demanded. In practice this meant overriding succession disputes, imposing residents' guidance as binding direction, abolishing obsolete sovereignties (the <strong>Peshwaship in 1818</strong>), and drawing the Rajputana and Central Indian states (through treaties such as Mandsaur, 1818) into a single hierarchical network of subordinate alliance beneath Company supremacy.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>Paramountcy supplied the legal and ideological bridge between Wellesley's contractual alliances and Dalhousie's annexations: princes became 'subordinate allies' whose thrones existed at Company pleasure, prefiguring the lapse jurisprudence of 1848 to 1854.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Paramountcy (Lord Hastings, 1813 to 1823) subordinated existing states; the Doctrine of Lapse (Dalhousie, 1848 to 1854) extinguished them. Do not credit Paramountcy to Warren Hastings, and do not date it to Wellesley's tenure.</p>
+</div>
+</section>
+
+<figure class="svg-wrap" id="fig-h17-expansion-tools">
+<svg id="svg-h17-expansion-tools-matrix" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="100%" height="auto" role="img" aria-labelledby="h17ToolsTitle h17ToolsDesc">
+  <title id="h17ToolsTitle">Comparison Matrix of the Three Great Instruments of Company Expansion</title>
+  <desc id="h17ToolsDesc">Three column analytical matrix contrasting the Ring Fence of Warren Hastings, the Subsidiary Alliance of Lord Wellesley, and the Doctrine of Lapse of Lord Dalhousie across architect, mechanism, cost bearer, sovereignty effect, and Madhya Pradesh application.</desc>
+  <rect width="1000" height="470" fill="#FCFAF5" stroke="#CBD5E1" stroke-width="2" rx="10"/>
+  <rect x="20" y="14" width="960" height="46" fill="#451A03" rx="6"/>
+  <text x="500" y="34" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="bold" fill="#FFFFFF">THREE INSTRUMENTS OF COMPANY EXPANSION: RING FENCE vs SUBSIDIARY ALLIANCE vs DOCTRINE OF LAPSE</text>
+  <text x="500" y="51" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#FDE68A">Bridged chronologically by the Policy of Paramountcy (Lord Hastings, 1813 to 1823)</text>
+
+  <g transform="translate(25, 74)">
+    <rect width="300" height="330" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.8" rx="8"/>
+    <rect width="300" height="40" fill="#1D4ED8" rx="6"/>
+    <text x="150" y="17" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#FFFFFF">1. POLICY OF RING FENCE</text>
+    <text x="150" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#DBEAFE">Warren Hastings (1772 to 1785)</text>
+    <text x="12" y="60" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Core Mechanism:</text>
+    <text x="12" y="74" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Defend neighbour borders (Awadh buffer)</text>
+    <text x="12" y="88" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">so invasion shocks land outside Bengal.</text>
+    <text x="12" y="110" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Cost Bearer:</text>
+    <text x="12" y="124" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Buffer state treasury (Awadh subsidies).</text>
+    <text x="12" y="146" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Sovereignty Effect:</text>
+    <text x="12" y="160" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Indirect: fiscal drain and military</text>
+    <text x="12" y="174" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">dependence without formal vassalage.</text>
+    <text x="12" y="196" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">MP Application:</text>
+    <text x="12" y="210" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">None direct; Malwa still under Maratha</text>
+    <text x="12" y="224" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">and Pindari control in this period.</text>
+    <text x="12" y="250" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1D4ED8">End Point: Awadh cession 1801,</text>
+    <text x="12" y="264" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1D4ED8">annexation 1856.</text>
+  </g>
+
+  <g transform="translate(350, 74)">
+    <rect width="300" height="330" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8" rx="8"/>
+    <rect width="300" height="40" fill="#B45309" rx="6"/>
+    <text x="150" y="17" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#FFFFFF">2. SUBSIDIARY ALLIANCE</text>
+    <text x="150" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#FEF3C7">Lord Wellesley (1798 to 1805)</text>
+    <text x="12" y="60" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Core Mechanism:</text>
+    <text x="12" y="74" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Disband native army; host permanent</text>
+    <text x="12" y="88" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">British force; Resident at court.</text>
+    <text x="12" y="110" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Cost Bearer:</text>
+    <text x="12" y="124" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Ceded districts or annual cash subsidy.</text>
+    <text x="12" y="146" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Sovereignty Effect:</text>
+    <text x="12" y="160" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Contractual vassalage: foreign policy</text>
+    <text x="12" y="174" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">and European employment surrendered.</text>
+    <text x="12" y="196" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">MP Application:</text>
+    <text x="12" y="210" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Scindia (Surji-Anjangaon 1804) and</text>
+    <text x="12" y="224" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Holkar (Treaty of Mandsaur 1818).</text>
+    <text x="12" y="250" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#B45309">End Point: roster closed 1818 with</text>
+    <text x="12" y="264" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#B45309">Holkar of Indore.</text>
+  </g>
+
+  <g transform="translate(675, 74)">
+    <rect width="300" height="330" fill="#FFFFFF" stroke="#B91C1C" stroke-width="1.8" rx="8"/>
+    <rect width="300" height="40" fill="#B91C1C" rx="6"/>
+    <text x="150" y="17" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#FFFFFF">3. DOCTRINE OF LAPSE</text>
+    <text x="150" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#FEE2E2">Lord Dalhousie (1848 to 1854)</text>
+    <text x="12" y="60" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Core Mechanism:</text>
+    <text x="12" y="74" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Dependent ruler dying without natural</text>
+    <text x="12" y="88" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">male heir: unsanctioned adoption lapses state.</text>
+    <text x="12" y="110" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Cost Bearer:</text>
+    <text x="12" y="124" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">The annexed dynasty itself (total loss).</text>
+    <text x="12" y="146" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">Sovereignty Effect:</text>
+    <text x="12" y="160" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Extinction: state merged into British</text>
+    <text x="12" y="174" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">territory (Satara, Jhansi, Nagpur).</text>
+    <text x="12" y="196" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#0F172A">MP Application:</text>
+    <text x="12" y="210" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Jaitpur (Bundelkhand) lapsed 1849;</text>
+    <text x="12" y="224" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Jhansi lapsed 1853.</text>
+    <text x="12" y="250" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#B91C1C">End Point: Awadh 1856 annexed on</text>
+    <text x="12" y="264" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#B91C1C">misgovernment charge (not lapse).</text>
+  </g>
+
+  <rect x="25" y="416" width="950" height="40" rx="7" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="500" y="433" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="bold" fill="#1E293B">SYNTHESIS: Paramountcy (Lord Hastings, 1813 to 1823) converted alliance into hierarchy, licensing lapse jurisprudence;</text>
+  <text x="500" y="448" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#334155">cumulative dispossession of dynasties (Satara to Awadh) supplied the political fuel of the Great Revolt of 1857.</text>
+</svg>
+<figcaption><strong>Figure H17.1:</strong> Comparative Matrix of the Ring Fence, Subsidiary Alliance, and Doctrine of Lapse as sequential instruments of Company expansion, bridged by the Policy of Paramountcy.</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible tabular summary of Figure H17.1: (1) Ring Fence (Warren Hastings, 1772 to 1785): defend neighbour borders so Awadh absorbs invasion shocks; cost borne by buffer state treasury; indirect sovereignty effect; ended in Awadh cession 1801 and annexation 1856. (2) Subsidiary Alliance (Lord Wellesley, 1798 to 1805): disband native army, host permanent British force, accept Resident, bar European employees, surrender foreign policy; cost borne by ceded districts or subsidy; contractual vassalage; applied in MP to Scindia (1804) and Holkar (Mandsaur 1818). (3) Doctrine of Lapse (Lord Dalhousie, 1848 to 1854): dependent ruler dying without natural male heir loses state if adoption unsanctioned; cost borne by the dynasty; total extinction; applied in MP to Jaitpur (1849) and Jhansi (1853); capped by Awadh annexation 1856 on misgovernment charge. Synthesis: Paramountcy (Lord Hastings, 1813 to 1823) converted alliance into hierarchy and licensed lapse; cumulative dispossession fuelled the Revolt of 1857.</p>
+</div>
+
+<section class="station" id="H17-S4">
+<p class="station-id">Station H17-S4 · Doctrine of Lapse of Lord Dalhousie &amp; Annexation Policy (1848 to 1856)</p>
+<h2>4. Doctrine of Lapse: Annexation Jurisprudence and the Awadh Exception (1848 to 1856)</h2>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p><strong>Lord Dalhousie (Governor-General 1848 to 1856)</strong>, a convinced utilitarian annexationist, held that direct British governance was morally superior to 'native misrule' and that imperial interest justified territorial consolidation. He required a legal instrument to annex dependent states without open war.</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>Hindu law permitted adoption of an heir for <strong>private property and religious succession</strong>, but Dalhousie drew a sharp distinction between private inheritance and <strong>political sovereignty</strong>: in states created by or dependent upon British sanction (sanad states), adoption to the <em>gaddi</em> required prior Company approval; a dependent ruler dying without a <strong>natural male heir</strong> and lacking sanctioned adoption saw his state <strong>lapse</strong> to the paramount power.<br>
+<strong>Chronological Roster of Lapsed States:</strong> (1) <strong>Satara (1848,</strong> first lapse<strong>)</strong>; (2) <strong>Jaitpur in Bundelkhand and Sambalpur in Odisha (1849)</strong>; (3) <strong>Baghat (1850,</strong> later restored by Lord Canning<strong>)</strong>; (4) <strong>Udaipur in Rajasthan (1852,</strong> later restored<strong>)</strong>; (5) <strong>Jhansi (1853,</strong> Raja Gangadhar Rao died; his adopted son <strong>Anand Rao (renamed Damodar Rao)</strong> was rejected, igniting Rani Lakshmibai's resistance<strong>)</strong>; (6) <strong>Nagpur (1854,</strong> Raghoji III died without natural heir<strong>)</strong>.<br>
+<strong>Special Annexation, Awadh (1856):</strong> Awadh was annexed <strong>NOT under the Doctrine of Lapse</strong> (the Nawab had a living son) but on the charge of <strong>misgovernment</strong>, documented in <strong>Colonel James Outram's report</strong>; Nawab <strong>Wajid Ali Shah</strong> was deposed and pensioned to Calcutta while his son Birjis Qadr was denied succession.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>Dalhousie added roughly one-fifth of the subcontinent's area to British territory, but dispossession of ancient dynasties (and of Awadhi sepoy families whose homeland was insultingly absorbed) converted princely resentment into armed conspiracy, making lapse jurisprudence a principal political catalyst of 1857.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Three precision points: <strong>Satara (1848)</strong> was the first lapse; <strong>Awadh (1856)</strong> was annexed for <strong>misgovernment</strong>, never for lapse; and at <strong>Jhansi (1853)</strong> the rejected heir was the adopted <strong>Damodar Rao (Anand Rao)</strong>, not a natural son.</p>
+</div>
+
+<figure class="plate-wrap" id="fig-h17-plate-reprisal">
+  <img src="../../assets/img/h17-revolt-1857-blowing-from-guns.jpg" alt="Two bound Indian prisoners lashed to the muzzles of field guns before British redcoat cavalry and infantry parade lines, with grieving civilians kneeling in the foreground">
+  <figcaption><strong>Plate H17.2:</strong> The Terminal Cost of Annexationist Overreach: British retributive executions by cannon (blowing from guns) after the suppression of 1857, the violent coda to the dispossession cycle that began with Satara (1848) and closed with Awadh (1856).</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible summary of Plate H17.2: Historical reconstruction of a British reprisal parade after the Revolt of 1857, showing two rope-bound Indian prisoners tied to the muzzles of field artillery pieces, red-coated British cavalry and infantry formed in line, and grieving Indian civilians kneeling in the foreground, illustrating the brutality of post-1857 retribution.</p>
+</div>
+</section>
+
+<figure class="svg-wrap" id="fig-h17-lapse-stepper">
+<svg id="svg-h17-lapse-chronology-stepper" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" width="100%" height="auto" role="img" aria-labelledby="h17LapseTitle h17LapseDesc">
+  <title id="h17LapseTitle">Chronology Stepper of Doctrine of Lapse Annexations (1848 to 1856)</title>
+  <desc id="h17LapseDesc">Horizontal seven node stepper from Satara 1848 to Awadh 1856 marking each lapsed or annexed state, restoration notes, and the special misgovernment annexation of Awadh.</desc>
+  <rect width="1000" height="330" fill="#FDFCF7" stroke="#CBD5E1" stroke-width="2" rx="10"/>
+  <rect x="20" y="14" width="960" height="42" fill="#7F1D1D" rx="6"/>
+  <text x="500" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" font-weight="bold" fill="#FFFFFF">DOCTRINE OF LAPSE CHRONOLOGY STEPPER: SATARA (1848) TO AWADH (1856)</text>
+  <text x="500" y="48" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#FECACA">Seven nodes of dynastic dispossession under Lord Dalhousie (Governor-General 1848 to 1856)</text>
+
+  <line x1="60" y1="120" x2="940" y2="120" stroke="#B91C1C" stroke-width="3"/>
+  <circle cx="80" cy="120" r="9" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="220" cy="120" r="9" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="360" cy="120" r="9" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="500" cy="120" r="9" fill="#D97706" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="640" cy="120" r="9" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="780" cy="120" r="9" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="920" cy="120" r="11" fill="#450A0A" stroke="#FCA5A5" stroke-width="3"/>
+
+  <text x="80" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#7F1D1D">SATARA</text>
+  <text x="80" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">1848: first lapse;</text>
+  <text x="80" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Shivaji dynasty ended.</text>
+
+  <text x="220" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#7F1D1D">JAITPUR &amp; SAMBALPUR</text>
+  <text x="220" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">1849: Jaitpur (Bundelkhand,</text>
+  <text x="220" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">MP) and Sambalpur (Odisha).</text>
+
+  <text x="360" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#92400E">BAGHAT</text>
+  <text x="360" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">1850: lapsed; later</text>
+  <text x="360" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">restored by Canning.</text>
+
+  <text x="500" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#92400E">UDAIPUR</text>
+  <text x="500" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">1852: Rajasthan state</text>
+  <text x="500" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">lapsed; later restored.</text>
+
+  <text x="640" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#7F1D1D">JHANSI</text>
+  <text x="640" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">1853: Gangadhar Rao died;</text>
+  <text x="640" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Damodar Rao adoption rejected.</text>
+
+  <text x="780" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#7F1D1D">NAGPUR</text>
+  <text x="780" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">1854: Raghoji III died</text>
+  <text x="780" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">without natural male heir.</text>
+
+  <text x="920" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#450A0A">AWADH</text>
+  <text x="920" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#7F1D1D">1856: SPECIAL CASE.</text>
+  <text x="920" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Misgovernment charge</text>
+  <text x="920" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">(Outram report); Wajid</text>
+  <text x="920" y="185" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Ali Shah deposed.</text>
+
+  <rect x="60" y="212" width="420" height="96" rx="8" fill="#FEF2F2" stroke="#FCA5A5"/>
+  <text x="75" y="234" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#991B1B">MPPSC HIGH-YIELD ANCHORS</text>
+  <text x="75" y="254" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">1. First lapse: Satara (1848). Last absorption: Awadh (1856, misgovernment).</text>
+  <text x="75" y="270" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">2. MP lapses: Jaitpur (1849) in Bundelkhand; Jhansi (1853) on MP border.</text>
+  <text x="75" y="286" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">3. Restorations by Canning: Baghat and Udaipur (post-1857 conciliation).</text>
+
+  <rect x="520" y="212" width="420" height="96" rx="8" fill="#EFF6FF" stroke="#93C5FD"/>
+  <text x="535" y="234" font-family="Georgia, serif" font-size="11.5" font-weight="bold" fill="#1D4ED8">CONSEQUENCE CHAIN TO 1857</text>
+  <text x="535" y="254" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">Dispossessed heirs (Nana Saheb pension denial, Lakshmibai of Jhansi,</text>
+  <text x="535" y="270" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">Awadhi sepoy families) supplied leadership and manpower to the</text>
+  <text x="535" y="286" font-family="Arial, sans-serif" font-size="9.8" fill="#334155">Great Revolt; lapse thus became revolution's recruiting sergeant.</text>
+</svg>
+<figcaption><strong>Figure H17.3:</strong> Seven Node Chronology Stepper of Dalhousie's Doctrine of Lapse (Satara 1848 to Awadh 1856), with restoration notes and the consequence chain into the Revolt of 1857.</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible tabular summary of Figure H17.3: Node 1 Satara (1848, first lapse, Shivaji dynasty ended); Node 2 Jaitpur in Bundelkhand (MP) and Sambalpur in Odisha (1849); Node 3 Baghat (1850, later restored by Canning); Node 4 Udaipur in Rajasthan (1852, later restored); Node 5 Jhansi (1853, Raja Gangadhar Rao died, adopted Damodar Rao rejected); Node 6 Nagpur (1854, Raghoji III died without natural heir); Node 7 Awadh (1856, special case annexed on misgovernment charge per Outram report, Nawab Wajid Ali Shah deposed). Consequence chain: dispossessed heirs (Nana Saheb, Rani Lakshmibai, Awadhi sepoy families) supplied leadership to the Revolt of 1857.</p>
+</div>
+
+<section class="station" id="H17-S5">
+<span id="h17-s6-legacy-1858"></span>
+<p class="station-id">Station H17-S5 · Colonial Administrative Machinery: Civil Service, Police, Army &amp; the 1858 Crown Transition</p>
+<h2>5. The Steel Frame: Civil Services, Police, Army, and the Government of India Act 1858</h2>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>Governing a subcontinent with a mercantile company's staff required a disciplined bureaucratic, policing, and military apparatus; after 1857 the total breakdown of Company authority further compelled Parliament to rebuild that apparatus under direct Crown sovereignty.</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>(1) <strong>Civil Services:</strong> <strong>Lord Cornwallis</strong> founded the regular covenanted civil service, excluding Indians from senior posts and raising salaries to curb corruption ('Cornwallis Code'). The <strong>Charter Act of 1853</strong> abolished Company patronage and introduced <strong>open competitive examination</strong>, implemented through the <strong>Macaulay Committee (1854)</strong>; examinations remained held in London with a low age limit, practically barring Indian candidates.<br>
+(2) <strong>Police:</strong> Cornwallis replaced the zamindari thana system with an official <strong>Daroga system</strong> under the District Magistrate's control. After 1857, the <strong>Police Act of 1861</strong> established provincial police forces under an <strong>Inspector General</strong>, militarizing internal surveillance.<br>
+(3) <strong>Army:</strong> Strict racial exclusion barred Indians from officer ranks; after the revolt the <strong>Peel Commission (1859)</strong> reorganized the army on a 'divide and rule' counterpoise principle: European ratio raised (roughly 1 European to 2 natives in Bengal, 1 to 3 in Madras and Bombay), artillery and communications reserved exclusively for British hands, and recruitment segregated into 'Martial' and 'Non-Martial' classes.<br>
+(4) <strong>The 1858 Crown Transition:</strong> The <strong>Government of India Act 1858</strong> ('An Act for the Better Government of India') liquidated the East India Company, abolishing the Court of Directors and Board of Control (ending Pitt's dual control of 1784). Executive power vested in a <strong>Secretary of State for India</strong> (British Cabinet member) assisted by a <strong>15-member Council of India</strong>; the Governor-General received the additional title <strong>Viceroy</strong>, <strong>Lord Canning</strong> becoming the first Viceroy. At the Allahabad Durbar of <strong>1 November 1858</strong>, Canning read <strong>Queen Victoria's Proclamation</strong>: (a) disavowal of further territorial annexation; (b) non-interference in Indian religious practices and social customs; (c) equal protection of law and admission to public office by qualification; (d) recognition of princely adoption rights; (e) military reorganization per the Peel Commission.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>Direct Crown Raj replaced corporate rule: an elite, predominantly European civil service ('steel frame'), a surveillance-oriented police, and a communally balanced army guaranteed imperial stability, while the Proclamation froze a conservative alliance with princely states as loyalist bulwarks.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>The Queen's Proclamation was read at <strong>Allahabad (1 November 1858)</strong>, not Calcutta or Delhi; the title <strong>Governor-General remained</strong> while <strong>Viceroy</strong> was added for Crown representation; and open competition entered via the <strong>Charter Act 1853</strong> (Macaulay Committee 1854), not via the 1858 Act.</p>
+</div>
+</section>
+
+<section class="station" id="H17-S6">
+<p class="station-id">Station H17-S6 · Madhya Pradesh Princely States Subjugation, PYQ Bank &amp; Model Answers</p>
+<h2>6. Subjugation of Madhya Pradesh Princely States &amp; MPPSC Model Answers</h2>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>Central India's Maratha successor states (Scindia, Holkar) and Bundelkhand's Rajput and Bundela dynasties stood directly in the path of the Subsidiary Alliance roster (1804, 1818) and the lapse jurisprudence (1849, 1853).</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>(1) <strong>Gwalior (Scindia):</strong> After <strong>Mahadji Scindia's death (1794)</strong>, his successor <strong>Daulat Rao Scindia</strong> was defeated in the Second Anglo-Maratha War and forced into the Subsidiary Alliance via the <strong>Treaty of Surji-Anjangaon (December 1803, finalized February 1804)</strong>; during 1857 Maharaja <strong>Jayaji Rao Scindia</strong> remained officially loyal even as his contingent joined the revolt.<br>
+(2) <strong>Indore (Holkar):</strong> <strong>Yashwant Rao Holkar</strong> resisted Wellesley's system until the <strong>Treaty of Rajghat (1805)</strong>; after Mahidpur (1817) the <strong>Treaty of Mandsaur (Mandasor, 6 January 1818)</strong> forced the Subsidiary Alliance and a British Resident at Indore; in 1857 <strong>Tukoji Rao Holkar II</strong> maintained an ambiguous posture while Saadat Khan stormed the Residency.<br>
+(3) <strong>Bundelkhand:</strong> <strong>Jaitpur lapsed in 1849</strong> under the Doctrine of Lapse; <strong>Orchha</strong> survived as a tributary sanad state under paramountcy.<br>
+(4) <strong>Jhansi:</strong> Bordering Bundelkhand, Jhansi <strong>lapsed in 1853</strong> upon Gangadhar Rao's death; rejection of adopted Damodar Rao directly sparked <strong>Rani Lakshmibai's</strong> leadership of the 1857 revolt in the region.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>By 1856 every major MP dynasty had been disarmed, residenced, lapsed, or tributized; the accumulated humiliation erupted in 1857 across Gwalior, Jhansi, Indore, Neemuch, and Mahakoshal (detailed in Part II stations).</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Distinguish <strong>Jaitpur (lapsed 1849, Bundelkhand, MP)</strong> from <strong>Jhansi (lapsed 1853)</strong>, and remember <strong>Orchha never lapsed</strong> (tributary sanad state); Holkar's alliance dates to <strong>Mandsaur 1818</strong>, not 1804.</p>
+</div>
+
+<h3>MPPSC Model Answers (Expansionist Policies)</h3>
+<p><strong>3-Marker: Doctrine of Lapse (15 to 20 words):</strong> Dalhousie's annexation rule: a dependent state without a natural male heir lapsed to British paramountcy if adoption lacked sanction; Satara (1848) first, Jhansi (1853).</p>
+<p><strong>5-Marker: Outline the five principal conditions of the Subsidiary Alliance system (50 words):</strong> (1) Disband native army and host a permanent British subsidiary force; (2) cede territory or pay annual subsidy for its upkeep; (3) accept a British Resident at court; (4) employ no European without British permission; (5) conduct no war or foreign relations without British mediation.</p>
+<p><strong>11-Marker: Critically examine Lord Dalhousie's annexation policy and assess how it served as a catalyst for the Great Revolt of 1857 (200 words):</strong><br>
+<strong>Introduction:</strong> Dalhousie (1848 to 1856) pursued utilitarian annexationism through the Doctrine of Lapse, treating dependent states without natural male heirs as escheats to paramount power.<br>
+<strong>Body, Annexation Record:</strong> Satara (1848), Jaitpur and Sambalpur (1849), Baghat (1850), Udaipur (1852), Jhansi (1853, rejecting adopted Damodar Rao), Nagpur (1854); Awadh (1856) annexed separately on Outram's misgovernment report, deposing Wajid Ali Shah.<br>
+<strong>Body, Catalytic Mechanisms:</strong> (a) Dynastic dispossession armed the elite: Nana Saheb (pension denial plus Peshwa legacy), Rani Lakshmibai (Jhansi), and Awadh's ruling house joined the revolt; (b) Awadhi high-caste sepoys, whose homeland was insultingly absorbed, formed the Bengal Army's core and mutinied en masse; (c) lapse violated sanctioned adoption customs, convincing princes that no treaty right was safe; (d) annexation revenue funded railways and telegraphs that rebels later severed.<br>
+<strong>Conclusion:</strong> Though lapse added territory cheaply, it converted princely loyalty into conspiracy; as S.N. Sen observed, the revolt fused sepoy mutiny with dispossessed elite resistance, making Dalhousie's jurisprudence a principal political catalyst of 1857.</p>
+</section>
+
+<p class="part-divider">Part II: The Great Revolt of 1857 (Stations H17-S7 to H17-S11)</p>
+
+<section class="station" id="H17-S7">
+<span id="h17-s1"></span>
+<p class="station-id">Station H17-S7 · Multi-Dimensional Causation of 1857</p>
+<h2>7. Multi-Dimensional Causation of 1857</h2>
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
 <p>The immediate spark was the introduction of the Enfield P-53 rifled musket, requiring sepoys to bite grease-coated paper cartridges rumored to contain beef fat (sacrilegious to Hindus) and pig lard (taboo to Muslims), inflaming religious sensitivities.</p>
@@ -74,9 +418,10 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 </div>
 </section>
 
-<section class="station" id="h17-s2">
-<p class="station-id">Station H17-S2 · Outbreak and Geographic Spread: Meerut to Delhi</p>
-<h2>2. Outbreak and Geographic Spread: Meerut to Delhi</h2>
+<section class="station" id="H17-S8">
+<span id="h17-s2"></span>
+<p class="station-id">Station H17-S8 · Outbreak and Geographic Spread: Meerut to Delhi</p>
+<h2>8. Outbreak and Geographic Spread: Meerut to Delhi</h2>
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
 <p>On 29 March 1857 at Barrackpore, Sepoy Mangal Pandey of the 34th Bengal Native Infantry fired at Lieutenant Baugh and Sergeant-Major Hewson, calling his comrades to mutiny. He was executed on 8 April 1857.</p>
@@ -95,8 +440,8 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 </div>
 </section>
 
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="1000" height="580" role="img" aria-labelledby="svg-rev-title svg-rev-desc">
+<figure class="svg-wrap" id="fig-h17-revolt-centers">
+<svg id="svg-h17-revolt-1857-centers" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="100%" height="auto" role="img" aria-labelledby="svg-rev-title svg-rev-desc">
   <title id="svg-rev-title">Great Revolt of 1857 Centers, Leaders and MP Battlegrounds</title>
   <desc id="svg-rev-desc">Structural matrix detailing primary insurrection storm centers, Indian leaders, British suppression generals, and Madhya Pradesh hotspots.</desc>
   <style>
@@ -222,11 +567,16 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
   <text x="55" y="520" class="rev-txt">1. Hugh Rose called Rani Lakshmibai 'the only man among the rebels' for her battlefield gallantry.</text>
   <text x="55" y="538" class="rev-txt">2. Tantia Tope was betrayed by Man Singh of Narwar in the Paron forests and hanged at Shivpuri on 18 April 1859.</text>
 </svg>
+<figcaption><strong>Figure H17.4:</strong> Operational Matrix of the Great Revolt of 1857: storm centers, Indian leadership, British suppressors, and the Madhya Pradesh battlegrounds of Jabalpur, Ramgarh, Malwa, and Nimar.</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible tabular summary of Figure H17.4: Delhi (Bahadur Shah II and General Bakht Khan; suppressed by John Nicholson and Lt. Hodson; fall of Delhi, Emperor exiled to Rangoon). Kanpur (Nana Saheb and Tantia Tope; Colin Campbell and Havelock; Nana escaped to Nepal, Tantia shifted to MP). Lucknow (Begum Hazrat Mahal and Birjis Qadr; Colin Campbell and Outram; Residency siege, leaders escaped to Nepal). Jhansi and Gwalior (Rani Lakshmibai and Jhalkari Bai; Sir Hugh Rose; Gwalior fort captured, Rani martyred at Kotah-ki-Serai). Jagdishpur (Kunwar Singh age 80 and Amar Singh; William Taylor and Vincent Eyre; guerrilla warfare, died undefeated). Madhya Pradesh, Jabalpur and Ramgarh (Raja Shankar Shah, Raghunath Shah, Rani Avantibai Lodhi; Deputy Commissioner Clark and Lt. Waddington; Gond royals blown from cannons 18 September 1857, Avantibai martyred at Devharigarh 1858). Madhya Pradesh, Malwa and Nimar (Saadat Khan, Bakhtawar Singh, Bhima Nayak; Col. Durand and Major Travers; Indore Residency stormed, Bakhtawar hanged, Bhima Nayak waged Narmada guerrilla warfare until 1867). Takeaways: Hugh Rose hailed Lakshmibai as 'the only man among the rebels'; Tantia Tope betrayed by Man Singh of Narwar and hanged at Shivpuri on 18 April 1859.</p>
 </div>
 
-<section class="station" id="h17-s3">
-<p class="station-id">Station H17-S3 · Epicenters of Revolt: Leadership Matrix</p>
-<h2>3. Epicenters of Revolt: Leadership Matrix</h2>
+<section class="station" id="H17-S9">
+<span id="h17-s3"></span>
+<p class="station-id">Station H17-S9 · Epicenters of Revolt: Leadership Matrix</p>
+<h2>9. Epicenters of Revolt: Leadership Matrix</h2>
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
 <p>The fall of Delhi triggered simultaneous rebellions across northern administrative divisions, with local leaders stepping forward to establish revolutionary governments.</p>
@@ -250,9 +600,10 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 </div>
 </section>
 
-<section class="station" id="h17-s4">
-<p class="station-id">Station H17-S4 · 1857 Revolt in Madhya Pradesh: Bundelkhand-Mahakoshal Fire</p>
-<h2>4. 1857 Revolt in Madhya Pradesh: Bundelkhand-Mahakoshal Fire</h2>
+<section class="station" id="H17-S10">
+<span id="h17-s4"></span>
+<p class="station-id">Station H17-S10 · 1857 Revolt in Madhya Pradesh: Bundelkhand-Mahakoshal Fire</p>
+<h2>10. 1857 Revolt in Madhya Pradesh: Bundelkhand-Mahakoshal Fire</h2>
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
 <p>The news of the Meerut and Delhi uprisings swept across the military cantonments and princely territories of central India, setting ablaze Neemuch, Sagar, Jabalpur, Mhow, and Gwalior.</p>
@@ -277,9 +628,10 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 </div>
 </section>
 
-<section class="station" id="h17-s5">
-<p class="station-id">Station H17-S5 · Nature, Causes of Failure, and Historiographical Debates</p>
-<h2>5. Nature, Causes of Failure, and Historiographical Debates</h2>
+<section class="station" id="H17-S11">
+<span id="h17-s5"></span>
+<p class="station-id">Station H17-S11 · Nature, Causes of Failure, and Historiographical Debates</p>
+<h2>11. Nature, Causes of Failure, and Historiographical Debates</h2>
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
 <p>Within eighteen months of fierce combat, British forces systematically reclaimed all insurgent territories, executing tens of thousands of rebels in brutal retributive campaigns.</p>
@@ -295,12 +647,12 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 - British Imperial historians (John Kaye, John Lawrence): Mere 'Sepoy Mutiny' driven by fanaticism and caste superstition.
 - V.D. Savarkar (1909): 'First War of Indian Independence'.
 - Dr. R.C. Majumdar: 'Neither first, nor national, nor a war of independence'.
-- Dr. S.N. Sen (*Eighteen Fifty-Seven*): 'What began as a fight for religion ended as a war for independence'.
+- Dr. S.N. Sen (<i>Eighteen Fifty-Seven</i>): 'What began as a fight for religion ended as a war for independence'.
 - Modern Nationalists and Subaltern historians (Bipan Chandra, Ranajit Guha): A popular anti-colonial uprising fusing military mutiny with rural peasant rebellion.</p>
 </div>
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Though militarily defeated, the 1857 uprising proved that Company rule was politically untenable, compelling the British Parliament to dissolve the English East India Company.</p>
+<p>Though militarily defeated, the 1857 uprising proved that Company rule was politically untenable, compelling the British Parliament to dissolve the English East India Company through the Government of India Act 1858 (analysed at Station H17-S5).</p>
 </div>
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
@@ -308,39 +660,13 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 </div>
 </section>
 
-<section class="station" id="h17-s6">
-<p class="station-id">Station H17-S6 · Imperial Transformation: Government of India Act 1858</p>
-<h2>6. Imperial Transformation: Government of India Act 1858</h2>
-<div class="phase phase-trigger">
-<p class="phase-label trigger-label">Trigger</p>
-<p>The total breakdown of Company authority compelled British Prime Minister Lord Palmerston and Lord Derby to replace corporate mercantile rule with direct parliamentary sovereignty.</p>
-</div>
-<div class="phase phase-mech">
-<p class="phase-label mech-label">Mechanism</p>
-<p>The <b>Government of India Act 1858</b> ('An Act for the Better Government of India') liquidated the East India Company. It abolished the Court of Directors and Board of Control (ending Pitt's Dual Government of 1784). Executive power was vested in the <b>Secretary of State for India</b>, a member of the British Cabinet assisted by a 15-member Council of India. The Governor-General was given the additional title of <b>Viceroy</b> (Crown representative), with Lord Canning becoming the first Viceroy. On 1 November 1858, Lord Canning held a grand Durbar at Allahabad, reading out <b>Queen Victoria's Proclamation</b>:
-(1) Disavowed further territorial annexations.
-(2) Promised non-interference in Indian religious practices and social customs.
-(3) Guaranteed equal protection under the law and admission to civil offices based on qualification.
-(4) Recognized adoption rights of princely rulers.
-(5) Military reorganization under the <b>Peel Commission (1859)</b>: Drastic increase in European soldier ratio (1:2 in Bengal, 1:3 in Madras and Bombay), placement of artillery and communication strictly in British hands, and strict communal-caste segregation into 'Martial' and 'Non-Martial' classes (Policy of Divide and Rule).</p>
-</div>
-<div class="phase phase-outcome">
-<p class="phase-label outcome-label">Outcome</p>
-<p>Establishment of direct British Raj autocracy, characterized by racial estrangement, frozen conservative alliances with princely states, and institutionalized divide-and-rule military policies.</p>
-</div>
-<div class="phase phase-trap">
-<p class="phase-label trap-label">Exam Trap</p>
-<p>The Queen's Proclamation was read at Allahabad on 1 November 1858, not at Calcutta or Delhi. Note that the Governor-General title remained; Viceroy was added for relations with Princely States.</p>
-</div>
-</section>
+<section class="mains" id="h17-mains">
+<h2>MPPSC Mains Answer Writing Practice: The Great Revolt of 1857</h2>
 
-<section class="mains">
-<h3>MPPSC Mains Answer Engineering: The Great Revolt of 1857</h3>
+<h3>3-Marker: Shankar Shah and Raghunath Shah</h3>
+<p><strong>Model Answer:</strong> Gond royal father and son of Garha-Mandla who organized the 1857 rebellion in the Mahakoshal region of Madhya Pradesh. Their patriotic revolutionary poems inspired local sepoys. Arrested by Deputy Commissioner Clarke, they were executed by being tied to cannon mouths on 18 September 1857 at Jabalpur.</p>
 
-<p><b>3-Marker: Shankar Shah and Raghunath Shah</b></p>
-<p>Gond royal father and son of Garha-Mandla who organized the 1857 rebellion in the Mahakoshal region of Madhya Pradesh. Their patriotic revolutionary poems inspired local sepoys. Arrested by Deputy Commissioner Clarke, they were executed by being tied to cannon mouths on 18 September 1857 at Jabalpur.</p>
-
-<p><b>5-Marker: Discuss the role of Madhya Pradesh in the Great Revolt of 1857.</b></p>
+<h3>5-Marker: Discuss the role of Madhya Pradesh in the Great Revolt of 1857.</h3>
 <ul>
 <li><b>Outbreak Centers:</b> Revolts erupted at Neemuch (3 June 1857), Gwalior (14 June), and Mhow under Saadat Khan (1 July 1857), who attacked the Indore Residency.</li>
 <li><b>Royal and Feudal Leadership:</b> Rani Lakshmibai of Jhansi and Tatya Tope captured Gwalior Fort; Rani Avantibai of Ramgarh led forces in Mandla; Shankar Shah and Raghunath Shah mobilized Garha-Mandla.</li>
@@ -348,14 +674,14 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 <li><b>Guerrilla Climax:</b> Tatya Tope conducted an 18-month guerrilla campaign across the Narmada valley and Bundelkhand before his betrayal and execution at Shivpuri on 18 April 1859.</li>
 </ul>
 
-<p><b>11-Marker: Analyze the multi-causal nature of the Revolt of 1857, examine reasons for its failure, and evaluate its impact on British imperial governance in India.</b></p>
+<h3>11-Marker: Analyze the multi-causal nature of the Revolt of 1857, examine reasons for its failure, and evaluate its impact on British imperial governance in India.</h3>
 <p><b>Structure Blueprint:</b></p>
 <ul>
 <li><b>Introduction:</b> The Revolt of 1857 was not an isolated military mutiny, but the culmination of a century of economic dispossession, political subordination, and socio-religious anxiety under English East India Company rule.</li>
 <li><b>Multi-Causal Architecture:</b>
-  - <i>Political & Imperial:</i> Doctrine of Lapse (Jhansi, Satara, Nagpur), humiliation of the Mughal titular emperor, and the unjust annexation of Awadh (1856).
+  - <i>Political and Imperial:</i> Doctrine of Lapse (Jhansi, Satara, Nagpur), humiliation of the Mughal titular emperor, and the unjust annexation of Awadh (1856).
   - <i>Economic Ruin:</i> Destructive land revenue settlements, destruction of handicrafts, and confiscation of Inam estates.
-  - <i>Military & Religious:</i> Greased cartridges, General Service Enlistment Act (1856), racial degradation of sepoys, and fear of conversion via Lex Loci Act (1850).</li>
+  - <i>Military and Religious:</i> Greased cartridges, General Service Enlistment Act (1856), racial degradation of sepoys, and fear of conversion via Lex Loci Act (1850).</li>
 <li><b>Reasons for Failure:</b>
   - Localized geographic spread (limited to North and Central India; South and Punjab neutral).
   - Class estrangement: Western-educated middle class and big princely rulers (Scindia, Holkar, Nizam) sided with the British.
@@ -367,6 +693,10 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 <li><b>Conclusion:</b> While the rebellion failed militarily, it profoundly reshaped colonial administrative structures and served as an enduring emotional wellspring for the subsequent Indian national freedom movement.</li>
 </ul>
 </section>
+
+<footer class="source-strip">
+  <strong>Canonical Attribution:</strong> B.L. Grover &amp; Alka Mehta (<em>A New Look at Modern Indian History</em>), Sekhar Bandyopadhyay (<em>From Plassey to Partition</em>), Bipan Chandra (<em>History of Modern India</em>, NCERT), Rajiv Ahir (<em>Spectrum: A Brief History of Modern India</em>), S.N. Sen (<em>Eighteen Fifty-Seven</em>), and MP Hindi Granth Academy.
+</footer>
 </div>
 </body>
 </html>
