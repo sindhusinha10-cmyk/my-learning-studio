@@ -46,6 +46,10 @@ No app server, framework build, provider call, real browser, external reviewer o
 
 `05-ADAPTIVE-REASONING-ADDENDUM.md` applies the owner's subsequent guidance: generate task-specific questions, justify relevant/irrelevant/uncertain routes, and let evidence change the blueprint and tests. It adds R13/A13 rather than another production prompt. The reported `a78160f9` and three guidance basenames were unavailable across fetched tips; availability evidence is separate from the earlier baseline. No unknown document contents or new app audit are claimed.
 
-## Gate
+## Subsequent execution-scope update
+
+The owner's later request extends the workflow through implementation, repair, regression and quality review. `06-END-TO-END-EXECUTION-PROMPT.md` records the new execution assignment and completion rules. The proposal-only stop below is retained as the historical gate for this report, not a reason to halt later authorized implementation. Creating that assignment is not evidence that implementation or its tests have run.
+
+## Historical proposal gate
 
 Proposal ready for owner review within the disclosed pasted scope. Self-validation does not approve implementation. Recommended next action after owner approval: claim the actual app paths against its then-current HEAD, reconcile newer changes, and execute increment I0 (identity and honest-state repair) with the predeclared tests. Do not dispatch production implementation from this report alone.
