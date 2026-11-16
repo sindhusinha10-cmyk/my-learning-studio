@@ -261,3 +261,22 @@ additional repairs were unavoidable; those are disclosed as TR-08a with a ratifi
    V7b now fails if anyone changes them without authorization. Consolidated recommendations for Kilo,
    including the smallest patch set that flips the most failures, are in
    `work/next-phase/arena/peer-review-kilo.md`.
+
+10. **Certifying harness run at the shared commit `34aa322`:** 19 checks, 3 FAIL, and all three FAILs are
+    external to Arena. TD-04 and TD-05 fail on Kilo-owned F-03 and F-04, which sat outside the released
+    TR-08 scope, and V10b fails on F-21 pending the QA-10 ruling. Every Arena-owned invariant is green:
+    V1 git sanity; V2 and V2b zero-dash across 31 documents and 6 code files; V3 history gates 28 of 28
+    modules and 56 of 56 files; V4 structural sweep; V5 frozen audit targets byte-identical to
+    `6ed87de1`; V6 documentation consistency with 23 shas resolved and 19 evidence files tracked;
+    V7 the five authorized fixes hold; V7b scope discipline, meaning no unauthorized path was touched;
+    V9 and V9b dossier and fixture claims; V10 catalog integrity with 39 chapters none empty, 42 topics,
+    173 subtopics, 18 of 18 stations and 60 Tier 4 atoms. Browser cases remain NOT RUN per OD-02. The
+    three FAILs are retained deliberately so the harness cannot report a clean workspace while the API
+    still publishes an uncomputed invariant claim and a false real-time disclosure. Full table:
+    `work/next-phase/arena/evidence/VALIDATION-34aa322.log` and
+    `work/next-phase/arena/VALIDATION-REPORT.md` section 5.6.
+
+11. **Record correction:** the closeout commit `4ba1358` carried a message referencing this item 10, but
+    a shell quoting fault (backtick expansion inside an unquoted heredoc) aborted the edit, so that
+    commit contains only the report section and the evidence log. The register text is added here
+    instead. Shared history was not rewritten to fix the message; the discrepancy is disclosed.
