@@ -1,0 +1,530 @@
+[
+  {
+    "id": "polity",
+    "subject": "Polity",
+    "color": "#3859d6",
+    "title": "A door to the Supreme Court",
+    "subtitle": "Article 136: permission to appeal is not an automatic appeal",
+    "chapter": "Courts and judicial remedies",
+    "topic": "Supreme Court: jurisdiction and remedies",
+    "leaf": "Article 136: special leave to appeal",
+    "context": "A litigant has lost before a lower forum. Does dissatisfaction itself create a right to take the case to the Supreme Court? Before answering, separate an appeal available under a legal provision from a request for the Court to grant special permission.",
+    "siblings": [
+      "Institution and independence: Articles 124 to 130",
+      "Court of record and seat: Articles 129 and 130",
+      "Jurisdiction: Articles 131 to 139A",
+      "Review, precedent and enforcement: Articles 137, 141 and 142",
+      "Advisory jurisdiction: Article 143",
+      "Practice and institutional support: Articles 145 to 147"
+    ],
+    "branches": [
+      "High Courts: Articles 214 to 231",
+      "Subordinate courts: Articles 233 to 237",
+      "Other courts and tribunals: identify separate legal bases"
+    ],
+    "questions": [
+      [
+        "What must come first?",
+        "Explain court, tribunal, appeal, jurisdiction and discretion. A tribunal is not simply another name for a district court."
+      ],
+      [
+        "IF a learner says every losing party can appeal under Article 136?",
+        "Distinguish asking for special leave from having an appeal as of right. Permission may be refused."
+      ],
+      [
+        "IF the decision is from an armed-forces court or tribunal?",
+        "Read Article 136(2): the power in clause (1) does not apply to a court or tribunal constituted by or under a law relating to the Armed Forces."
+      ],
+      [
+        "IF we discuss admission standards or a recent judgment?",
+        "Open the judgment and record case, court, date, paragraph and subsequent status. No current case is invented in this POC."
+      ]
+    ],
+    "headings": [
+      "Why ordinary appeals are not the same as special leave",
+      "Read clause (1): discretion, decisions and forums",
+      "Read clause (2): the Armed Forces exception",
+      "Permission stage versus appeal stage",
+      "Connect Article 136 with Articles 132 to 134, 134A and 137"
+    ],
+    "evidence": [
+      [
+        "P136-1",
+        "Constitution of India, Article 136(1)",
+        "Exact article locator; official text not opened in this POC",
+        "PENDING SOURCE CHECK"
+      ],
+      [
+        "P136-2",
+        "Constitution of India, Article 136(2)",
+        "Exact article locator; paraphrase needs official-text review",
+        "PENDING SOURCE CHECK"
+      ],
+      [
+        "P136-3",
+        "Articles 132 to 134A and 137",
+        "Cross-reference plan, not a claim that all routes are equivalent",
+        "PENDING SOURCE CHECK"
+      ]
+    ],
+    "beats": [
+      [
+        "Start with the problem",
+        "Imagine a litigant who has lost a case. This is an authored illustration, not a reported judgment. The first question is not whether the litigant is unhappy, but which legal route is available."
+      ],
+      [
+        "Read the power carefully",
+        "Article 136 describes a discretionary power to grant special leave to appeal. Asking for that permission is different from possessing an automatic right of appeal. The diagram separates those two stages."
+      ],
+      [
+        "Keep the boundary visible",
+        "Clause (2) excludes from clause (1) courts and tribunals constituted by or under a law relating to the Armed Forces. Do not enlarge this into a claim that every other constitutional remedy is excluded."
+      ],
+      [
+        "Return to the chapter",
+        "A Courts chapter must compare routes, not collect article numbers. Constitutional appeals, special leave, writ remedies and review answer different questions. Review under Article 137 is not a second name for special leave."
+      ]
+    ],
+    "nodes": [
+      "Decision of a court / tribunal",
+      "Request special leave",
+      "Court exercises discretion",
+      "Leave granted: appeal may proceed"
+    ],
+    "note": "Conceptual route only. Refusal is possible at the permission stage. Article 136(2) needs a separate eligibility check; this is not a filing guide.",
+    "prompt": "Create one conceptual educational illustration of a litigant and counsel reading documents outside a generic Indian courthouse. Show uncertainty and a request for permission, not a guaranteed victory. Contemporary neutral clothing, accessible entrance, no identifiable judges or litigants, no claim to depict an actual hearing. Leave clear space for an adjacent HTML explanation. No text, seals, scales carrying legal labels, case numbers or fake quotations. Interpretive AI illustration, not documentary evidence.",
+    "takeaway": "Article 136 concerns discretionary special leave, not an automatic appeal. Always read the exception and distinguish leave, appeal and review.",
+    "check": "Does refusal of special leave necessarily mean Article 137 review was decided?",
+    "answer": "No. They are distinct powers and procedural questions. No ruling on the merits of a specific case is implied here.",
+    "status": "POC DRAFT: NOT PUBLICATION ACCEPTED",
+    "bridge": "The subtopic supplies one learning result for Supreme Court: jurisdiction and remedies. The topic combines related results, contrasts them and explains exceptions. The chapter then connects topics by their learner prerequisites, not simply by their numbering.",
+    "visual": {
+      "purpose": "Conceptual route only. Refusal is possible at the permission stage. Article 136(2) needs a separate eligibility check; this is not a filing guide.",
+      "alternatives": [
+        "Prose alone: lower visual load, but the relation may remain implicit.",
+        "SVG plus semantic text: recommended for this worked example.",
+        "Optional illustration below SVG: context only, never additional evidence."
+      ],
+      "recommendation": "Use the SVG for the mechanism. Keep the image optional until its dependency and accessibility checks pass.",
+      "placement": "After the relevant explanation; image brief and caption directly below the SVG."
+    },
+    "conclusion": "Article 136 concerns discretionary special leave, not an automatic appeal. Always read the exception and distinguish leave, appeal and review."
+  },
+  {
+    "id": "ancient",
+    "subject": "Ancient History",
+    "color": "#ac6530",
+    "title": "A well is evidence, but evidence of what?",
+    "subtitle": "Harappan urban life: inference without an invented city government",
+    "chapter": "Harappan civilisation",
+    "topic": "Urban organisation and material evidence",
+    "leaf": "Water structures: observation versus inference",
+    "context": "An excavated structure does not come with its original administrative manual. Begin with what an archaeological record describes, then ask which conclusions require additional evidence.",
+    "siblings": [
+      "Settlement and chronology",
+      "Streets, drainage and water",
+      "Crafts and exchange",
+      "Writing and interpretation limits",
+      "Regional variation and change"
+    ],
+    "branches": [
+      "Chronological framework",
+      "Archaeological methods"
+    ],
+    "questions": [
+      [
+        "What counts as an observation?",
+        "A recorded well, drain or reservoir with site and excavation context, not a guess about its builder."
+      ],
+      [
+        "IF one site has an elaborate water feature?",
+        "Do not generalise it to every Harappan settlement. Name the site and phase."
+      ],
+      [
+        "IF the text says a municipal council managed drains?",
+        "Ask for evidence for that institution. Shared infrastructure suggests coordination, not proof of a named council."
+      ],
+      [
+        "IF a reconstruction image is used?",
+        "Label it interpretive; do not let art become evidence for rituals, offices or clothing details."
+      ]
+    ],
+    "headings": [
+      "Locate the site and archaeological phase",
+      "Describe the structure before explaining it",
+      "Compare plausible uses and maintenance needs",
+      "Distinguish coordination from a named political institution"
+    ],
+    "evidence": [
+      [
+        "A1",
+        "ASI excavation reports for the chosen site",
+        "Site, report volume, trench/plate and page not yet selected",
+        "PENDING SOURCE CHECK"
+      ],
+      [
+        "A2",
+        "NCERT, Themes in Indian History Part I, Bricks, Beads and Bones",
+        "Chapter lead only; edition/page not opened",
+        "RESEARCH LEAD"
+      ]
+    ],
+    "beats": [
+      [
+        "Look before interpreting",
+        "Suppose an excavation report records a drain beside buildings. This is a hypothetical teaching example until linked to an actual report. Record its materials and setting before assigning it a purpose."
+      ],
+      [
+        "Ask what maintenance implies",
+        "A working shared drain needs upkeep. That invites a question about coordination. It does not identify who organised the work or prove a modern-style municipality."
+      ],
+      [
+        "Keep more than one explanation open",
+        "Households, neighbourhood arrangements or an authority could have participated. Evaluate alternatives against the site record instead of selecting the most dramatic story."
+      ],
+      [
+        "Build the chapter conclusion carefully",
+        "Material remains can illuminate urban organisation while leaving political titles uncertain. The strength of a historical answer includes its limits."
+      ]
+    ],
+    "nodes": [
+      "Recorded structure",
+      "Site and phase",
+      "Possible function",
+      "Bounded inference"
+    ],
+    "note": "This is an inference ladder, not an excavated site plan. No claim of a specific Harappan municipal office.",
+    "prompt": "Create one clearly interpretive cutaway of a hypothetical ancient brick drain next to a street, with a small well nearby. Focus on construction and the need for maintenance. Do not reproduce a named site or imply an excavated exact layout. No kings, municipal council, ritual or invented inscription. Earthy colours, clean educational composition, no text. Caption outside the art must state that this is a hypothetical reconstruction, not archaeological evidence.",
+    "takeaway": "Observation and inference are different. Infrastructure may support questions about coordination without proving a specific governing institution.",
+    "check": "Does a shared drain prove a modern municipal council existed?",
+    "answer": "No. A named institution needs evidence beyond the structure alone.",
+    "status": "POC DRAFT: NOT PUBLICATION ACCEPTED",
+    "bridge": "The subtopic supplies one learning result for Urban organisation and material evidence. The topic combines related results, contrasts them and explains exceptions. The chapter then connects topics by their learner prerequisites, not simply by their numbering.",
+    "visual": {
+      "purpose": "This is an inference ladder, not an excavated site plan. No claim of a specific Harappan municipal office.",
+      "alternatives": [
+        "Prose alone: lower visual load, but the relation may remain implicit.",
+        "SVG plus semantic text: recommended for this worked example.",
+        "Optional illustration below SVG: context only, never additional evidence."
+      ],
+      "recommendation": "Use the SVG for the mechanism. Keep the image optional until its dependency and accessibility checks pass.",
+      "placement": "After the relevant explanation; image brief and caption directly below the SVG."
+    },
+    "conclusion": "Observation and inference are different. Infrastructure may support questions about coordination without proving a specific governing institution."
+  },
+  {
+    "id": "modern",
+    "subject": "Modern History",
+    "color": "#8f4f9a",
+    "title": "One event, several levels of explanation",
+    "subtitle": "Chauri Chaura and the suspension of Non-Cooperation",
+    "chapter": "Gandhian mass politics",
+    "topic": "Non-Cooperation: mobilisation and withdrawal",
+    "leaf": "Chauri Chaura, February 1922: event and decision",
+    "context": "A national movement contains local action and central strategy. To explain its suspension, the student needs both the immediate event and the leadership framework, not a one-arrow story.",
+    "siblings": [
+      "Post-war political context",
+      "Programme and participants",
+      "Local mobilisation",
+      "Violence, non-violence and withdrawal",
+      "Reactions and longer-term consequences"
+    ],
+    "branches": [
+      "Colonial administration",
+      "Political organisations and ideologies"
+    ],
+    "questions": [
+      [
+        "What happened first?",
+        "Separate the local Chauri Chaura violence on 4 February 1922 from the later leadership decision."
+      ],
+      [
+        "IF one event precedes withdrawal?",
+        "Establish decision evidence; chronology alone does not prove the full causal explanation."
+      ],
+      [
+        "IF writing Gandhi believed something?",
+        "Find the dated statement; distinguish his explanation from another leader's assessment."
+      ],
+      [
+        "IF an image shows a burning police station?",
+        "Mark it interpretive and avoid invented casualties, faces or documentary claims."
+      ]
+    ],
+    "headings": [
+      "The movement before February 1922",
+      "Local confrontation and violence",
+      "The leadership decision at Bardoli",
+      "Disagreement, interpretation and limits"
+    ],
+    "evidence": [
+      [
+        "M1",
+        "Collected Works of Mahatma Gandhi, February 1922 writings",
+        "Volume/page and dated item to retrieve",
+        "PENDING SOURCE CHECK"
+      ],
+      [
+        "M2",
+        "Congress Working Committee, Bardoli resolution, February 1922",
+        "Resolution text and exact locator to retrieve",
+        "PENDING SOURCE CHECK"
+      ],
+      [
+        "M3",
+        "NCERT, Themes in Indian History Part III, Mahatma Gandhi and the Nationalist Movement",
+        "Chapter lead; not page-verified",
+        "RESEARCH LEAD"
+      ]
+    ],
+    "beats": [
+      [
+        "Set the scale",
+        "Non-Cooperation was a mass movement, not one local protest. Students first need to know why non-violent discipline mattered to its programme."
+      ],
+      [
+        "Separate event from decision",
+        "The Chauri Chaura incident took place on 4 February 1922. The later decision to suspend the movement must be studied through its own records, not collapsed into the same moment."
+      ],
+      [
+        "Explain through evidence",
+        "To explain the leadership response, read the resolution and Gandhi's dated statements. Other participants could disagree; disagreement is part of the history, not an error to erase."
+      ],
+      [
+        "Reach a bounded conclusion",
+        "A local event became part of a national strategic decision. That does not mean every region experienced the movement identically or that the event alone explains the entire outcome."
+      ]
+    ],
+    "nodes": [
+      "Movement and discipline",
+      "Local event: 4 Feb 1922",
+      "Leadership deliberation",
+      "Suspension and reactions"
+    ],
+    "note": "Chronological teaching sequence; arrows do not claim that one event exhausts all causes. Source checking is still pending.",
+    "prompt": "Create one interpretive educational scene of early 1920s Indian volunteers reading a notice together in a modest meeting space. Convey discussion and uncertainty after news of violence, without depicting a named meeting or exact historical participants. Period-appropriate simple clothing and paper documents; no modern microphones, flags with unsupported details, readable text or invented quotation. Not an archival photograph. Keep the image subordinate to a dated HTML timeline and source note.",
+    "takeaway": "Explain the local event, the separate decision and the reasoning evidence. Avoid treating sequence as a complete causal explanation.",
+    "check": "Is a timeline by itself enough to prove why the movement was suspended?",
+    "answer": "No. It establishes order. Reasons require decision records, statements and careful interpretation.",
+    "status": "POC DRAFT: NOT PUBLICATION ACCEPTED",
+    "bridge": "The subtopic supplies one learning result for Non-Cooperation: mobilisation and withdrawal. The topic combines related results, contrasts them and explains exceptions. The chapter then connects topics by their learner prerequisites, not simply by their numbering.",
+    "visual": {
+      "purpose": "Chronological teaching sequence; arrows do not claim that one event exhausts all causes. Source checking is still pending.",
+      "alternatives": [
+        "Prose alone: lower visual load, but the relation may remain implicit.",
+        "SVG plus semantic text: recommended for this worked example.",
+        "Optional illustration below SVG: context only, never additional evidence."
+      ],
+      "recommendation": "Use the SVG for the mechanism. Keep the image optional until its dependency and accessibility checks pass.",
+      "placement": "After the relevant explanation; image brief and caption directly below the SVG."
+    },
+    "conclusion": "Explain the local event, the separate decision and the reasoning evidence. Avoid treating sequence as a complete causal explanation."
+  },
+  {
+    "id": "economics",
+    "subject": "Economics",
+    "color": "#187b6c",
+    "title": "Three sellers, one final loaf",
+    "subtitle": "Value added: why adding every sale double-counts production",
+    "chapter": "National income aggregates",
+    "topic": "Production approach to measuring output",
+    "leaf": "Intermediate goods and value added",
+    "context": "Imagine following one batch of grain into flour and then bread. The flour contains the value of grain already produced. Adding all sale prices counts some earlier production again.",
+    "siblings": [
+      "Production boundary",
+      "Intermediate versus final use",
+      "Value added and double counting",
+      "GDP and GVA valuation bridge",
+      "Real versus nominal measures"
+    ],
+    "branches": [
+      "Income approach",
+      "Expenditure approach",
+      "Measurement and revisions"
+    ],
+    "questions": [
+      [
+        "What is the reader asked to calculate?",
+        "Value added at each stage, not company profit."
+      ],
+      [
+        "IF a sale is for further processing?",
+        "Treat it as intermediate use in this simplified chain. Classification depends on use."
+      ],
+      [
+        "IF all turnover is added?",
+        "Show the duplication explicitly: 100 + 160 + 240 = 500 is not this chain's final output."
+      ],
+      [
+        "IF using actual national accounts?",
+        "Add production boundary, valuation, taxes/subsidies, inventories and official methodology. This example is fictional and not current Indian GDP."
+      ]
+    ],
+    "headings": [
+      "Follow one batch through production",
+      "Subtract intermediate consumption",
+      "Reconcile the sum with final output",
+      "Explain assumptions before generalising"
+    ],
+    "evidence": [
+      [
+        "E1",
+        "Authored illustrative dataset: grain 100, flour 160, bread 240",
+        "Currency units; one batch; same accounting period; not official statistics",
+        "AUTHORED EXAMPLE"
+      ],
+      [
+        "E2",
+        "System of National Accounts 2008, Chapter 6: production account",
+        "Conceptual authority; exact paragraph not opened",
+        "PENDING SOURCE CHECK"
+      ]
+    ],
+    "beats": [
+      [
+        "Trace the same batch",
+        "A farmer sells grain for 100 units. A mill sells the resulting flour for 160. A baker sells bread to households for 240. These are fictional values for one batch in one period."
+      ],
+      [
+        "Remove what was already made",
+        "Assume the farmer has no purchased intermediate inputs in this simplified example. Value added is 100 for the farmer, 60 for the mill and 80 for the baker."
+      ],
+      [
+        "Reconcile the account",
+        "100 + 60 + 80 = 240, matching final bread sales. Adding turnover gives 500 because the grain and flour values appear again in later sales."
+      ],
+      [
+        "Do not overclaim",
+        "Value added is not profit: it also supports wages and other income components. This closed example omits inventories, taxes, subsidies and other complications; it does not estimate Indian GDP."
+      ]
+    ],
+    "nodes": [
+      "Grain: output 100",
+      "Flour: 160 minus 100",
+      "Bread: 240 minus 160",
+      "Total value added: 240"
+    ],
+    "note": "Fictional units. Stage value added: 100, 60, 80. Assumes no other intermediate inputs, inventory changes or valuation adjustments.",
+    "prompt": "Create one playful but clear educational illustration of a single batch moving from grain sacks to a flour mill to a bakery. Three connected scenes within one continuous physical setting, not separate factual charts. No numbers or text baked into the image. Avoid suggesting all economic production follows this chain. This is a fictional learning scenario; numerical accounting remains in the accompanying SVG and accessible table.",
+    "takeaway": "Add value added, not every sale. Here 100 + 60 + 80 = 240; turnover of 500 counts intermediate values again.",
+    "check": "If flour is bought by a household for final consumption, is it necessarily intermediate?",
+    "answer": "No. Classification depends on its use, not merely its physical form.",
+    "status": "POC DRAFT: NOT PUBLICATION ACCEPTED",
+    "bridge": "The subtopic supplies one learning result for Production approach to measuring output. The topic combines related results, contrasts them and explains exceptions. The chapter then connects topics by their learner prerequisites, not simply by their numbering.",
+    "visual": {
+      "purpose": "Fictional units. Stage value added: 100, 60, 80. Assumes no other intermediate inputs, inventory changes or valuation adjustments.",
+      "alternatives": [
+        "Prose alone: lower visual load, but the relation may remain implicit.",
+        "SVG plus semantic text: recommended for this worked example.",
+        "Optional illustration below SVG: context only, never additional evidence."
+      ],
+      "recommendation": "Use the SVG for the mechanism. Keep the image optional until its dependency and accessibility checks pass.",
+      "placement": "After the relevant explanation; image brief and caption directly below the SVG."
+    },
+    "conclusion": "Add value added, not every sale. Here 100 + 60 + 80 = 240; turnover of 500 counts intermediate values again."
+  },
+  {
+    "id": "english",
+    "subject": "English",
+    "color": "#bc5949",
+    "title": "Find the head, not the nearest noun",
+    "subtitle": "Subject-verb agreement with an intervening phrase",
+    "chapter": "Grammar foundations",
+    "topic": "Agreement in simple present clauses",
+    "leaf": "Singular subject with a plural noun inside an of-phrase",
+    "context": "A long subject can place a plural noun immediately before the verb. The learner needs to locate the head of the subject phrase rather than match the nearest word.",
+    "siblings": [
+      "Identify the subject phrase",
+      "Head noun and modifiers",
+      "Present-tense verb agreement",
+      "Coordination and special constructions",
+      "Editing practice"
+    ],
+    "branches": [
+      "Sentence structure",
+      "Tense and aspect",
+      "Register and usage"
+    ],
+    "questions": [
+      [
+        "What prerequisite is needed?",
+        "Distinguish the subject head from a noun inside a modifier."
+      ],
+      [
+        "IF the phrase is The key to the cupboards?",
+        "Key is the singular head; cupboards belongs to the prepositional phrase."
+      ],
+      [
+        "IF the subject is coordinated or collective?",
+        "Do not reuse this shortcut blindly. Open the separate construction-specific question route."
+      ],
+      [
+        "IF an exercise is called a PYQ?",
+        "Require official paper/year/question evidence. These exercises are authored, not exam archive claims."
+      ]
+    ],
+    "headings": [
+      "Read for meaning",
+      "Locate the head of the subject",
+      "Bracket the intervening phrase",
+      "Choose the verb and explain the choice",
+      "Test where this rule no longer suffices"
+    ],
+    "evidence": [
+      [
+        "L1",
+        "Authored sentence: The key to the cupboards is missing.",
+        "Teaching example, not an official examination question",
+        "AUTHORED EXAMPLE"
+      ],
+      [
+        "L2",
+        "Standard English grammar: subject-verb agreement",
+        "Specific reference edition/section to be selected before publication",
+        "PENDING SOURCE CHECK"
+      ]
+    ],
+    "beats": [
+      [
+        "Hear the tempting mistake",
+        "The key to the cupboards are missing sounds tempting because cupboards is nearby. But the sentence is about one key, not several cupboards."
+      ],
+      [
+        "Expose the structure",
+        "Bracket the modifier: The key [to the cupboards] is missing. Key is the head of the subject phrase and is singular."
+      ],
+      [
+        "Test the meaning, not a slogan",
+        "Now change the head: The keys to the cupboard are missing. The verb changes because keys is plural, even though cupboard is singular."
+      ],
+      [
+        "Keep the rule local",
+        "This example does not settle coordinated subjects, collective nouns or notional agreement. Those need their own explanation rather than a universal nearest-word rule."
+      ]
+    ],
+    "nodes": [
+      "The key",
+      "[to the cupboards]",
+      "is",
+      "missing"
+    ],
+    "note": "Subject head: key. Modifier: to the cupboards. Singular present-tense verb: is. This is an authored grammar illustration.",
+    "prompt": "Create one friendly educational illustration of a person searching for a single key beside several cupboards. Make the one-key versus multiple-cupboards distinction visually obvious, with no words, numbers or readable labels. Do not imply that a picture proves grammar. Pair it with a separate SVG sentence parse and an authored exercise. Neutral contemporary setting, simple shapes, accessible contrast.",
+    "takeaway": "In this construction, agreement follows the head of the subject phrase: key is; keys are. Do not match the nearest noun.",
+    "check": "Choose: The labels on the box is / are faded.",
+    "answer": "Are. Labels is the plural subject head; on the box modifies it.",
+    "status": "POC DRAFT: NOT PUBLICATION ACCEPTED",
+    "bridge": "The subtopic supplies one learning result for Agreement in simple present clauses. The topic combines related results, contrasts them and explains exceptions. The chapter then connects topics by their learner prerequisites, not simply by their numbering.",
+    "visual": {
+      "purpose": "Subject head: key. Modifier: to the cupboards. Singular present-tense verb: is. This is an authored grammar illustration.",
+      "alternatives": [
+        "Prose alone: lower visual load, but the relation may remain implicit.",
+        "SVG plus semantic text: recommended for this worked example.",
+        "Optional illustration below SVG: context only, never additional evidence."
+      ],
+      "recommendation": "Use the SVG for the mechanism. Keep the image optional until its dependency and accessibility checks pass.",
+      "placement": "After the relevant explanation; image brief and caption directly below the SVG."
+    },
+    "conclusion": "In this construction, agreement follows the head of the subject phrase: key is; keys are. Do not match the nearest noun."
+  }
+]
