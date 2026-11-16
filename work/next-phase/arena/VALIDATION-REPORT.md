@@ -1,7 +1,7 @@
 # Arena AI Validation and Alignment Report (Cycle 3)
 
 **Branch:** `arena/f3417d95-mp`
-**Validated revision:** `f442132` (cycle-3 work committed on top; final harness table in `evidence/VALIDATION-f442132.log`)
+**Validated revision:** `f442132` (cycle-3 work committed on top; mid-cycle table in `evidence/VALIDATION-f442132.log`, final clean table (11 checks, 0 FAIL, exit 0) in `evidence/VALIDATION-c7e7394.log`)
 **Method:** refined operating prompt `OPERATING-PROMPT-V2.md` executed via `tools/validate_workspace.py` (checks V1 to V8); every alignment row below cites a harness check or a commit SHA, never narrative memory.
 **Date:** 2026-11-16 UTC
 
@@ -24,7 +24,7 @@
 
 ## 2. Harness results (final run, self-exempt evidence log)
 
-See `evidence/VALIDATION-f442132.log`. Mid-cycle run exposed two true positives (uncommitted cycle files; untracked fresh evidence) and one harness false positive (branch slug `f3417d95` parsed as SHA); all three resolved by commit sequencing and harness refinement, demonstrating the harness fails loudly rather than silently passing.
+See `evidence/VALIDATION-c7e7394.log` (final, at shared commit c7e7394) and `evidence/VALIDATION-f442132.log` (mid-cycle, showing the harness catching uncommitted cycle files and the branch-slug false positive before both were fixed). Mid-cycle run exposed two true positives (uncommitted cycle files; untracked fresh evidence) and one harness false positive (branch slug `f3417d95` parsed as SHA); all three resolved by commit sequencing and harness refinement, demonstrating the harness fails loudly rather than silently passing.
 
 - V1 git sanity: PASS after cycle commit (HEAD equals origin, tree clean apart from self log exemption).
 - V2 zero-dash: PASS (20 owned files).
