@@ -7,35 +7,42 @@
 <style>
 body { font-family: "DejaVu Sans", Arial, Helvetica, sans-serif; color: #1F2937; line-height: 1.6; margin: 0; padding: 0; background: #FFFFFF; }
 .container { max-width: 739px; margin: 0 auto; padding: 24px 16px; }
-header { border-bottom: 3px solid #854D0E; padding-bottom: 16x; margin-bottom: 24px; }
-h1 { font-size: 1.6rem; color: #854D0E; margin: 0 0 6x; }
+header { border-bottom: 3px solid #854D0E; padding-bottom: 16px; margin-bottom: 24px; }
+h1 { font-size: 1.6rem; color: #854D0E; margin: 0 0 6px; }
 .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; margin: 0 0 10px; }
-h2 { font-size: 1.25rem; color: #854D0E; margin: 24px 0 10x; border-left: 5px solid #854D0E; padding-left: 12x; }
-h3 { font-size: 1.05rem; color: #374151; margin: 18x 0 8x; }
+h2 { font-size: 1.25rem; color: #854D0E; margin: 24px 0 10px; border-left: 5px solid #854D0E; padding-left: 12px; }
+h3 { font-size: 1.05rem; color: #374151; margin: 18px 0 8px; }
+h4 { font-size: 0.95rem; color: #4B5563; margin: 14px 0 6px; }
 p { margin: 0 0 12px; text-align: justify; }
-.station { background: #FEFCE8; border: 1x solid #FEF08A; border-radius: 10px; padding: 18x 20x; margin-bottom: 24x; page-break-inside: avoid; }
-.station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; color: #854D0E; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8x; }
-.phase { margin: 10x 0; padding: 8x 12x; border-radius: 6x; }
-.phase-trigger { background: #FEE2E2; border-left: 4x solid #EF4444; }
-.phase-mech { background: #FEF3C7; border-left: 4x solid #F59E0B; }
-.phase-outcome { background: #DCFCE7; border-left: 4x solid #10B981; }
-.phase-trap { background: #EFF6FF; border-left: 4x solid #3B82F6; }
-.phase-label { font-family: Arial, Helvetica, sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4x; }
+ul, ol { margin: 0 0 12px 20px; padding: 0; }
+li { margin-bottom: 6px; }
+.station { background: #FEFCE8; border: 1px solid #FEF08A; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; page-break-inside: avoid; }
+.station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; color: #854D0E; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+.phase { margin: 10px 0; padding: 8px 12px; border-radius: 6px; }
+.phase-trigger { background: #FEE2E2; border-left: 4px solid #EF4444; }
+.phase-mech { background: #FEF3C7; border-left: 4px solid #F59E0B; }
+.phase-outcome { background: #DCFCE7; border-left: 4px solid #10B981; }
+.phase-trap { background: #EFF6FF; border-left: 4px solid #3B82F6; }
+.phase-label { font-family: Arial, Helvetica, sans-serif; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
 .trigger-label { color: #B91C1C; }
 .mech-label { color: #B45309; }
 .outcome-label { color: #047857; }
 .trap-label { color: #1D4ED8; }
-.svg-wrap { margin: 18x 0; border: 1x solid #E2E8F0; border-radius: 10x; background: #FFFFFF; padding: 8x; page-break-inside: avoid; }
+figure.svg-wrap { margin: 18px 0; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; padding: 10px; page-break-inside: avoid; }
+figure.svg-wrap figcaption { font-size: 0.82rem; color: #475569; margin-top: 8px; padding-top: 6px; border-top: 1px solid #E2E8F0; text-align: left; }
 svg { display: block; width: 100%; height: auto; }
-table { width: 100%; border-collapse: collapse; margin: 14x 0; font-size: 0.88rem; page-break-inside: avoid; }
-th, td { border: 1x solid #CBD5E1; padding: 8x 10x; text-align: left; vertical-align: top; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.85rem; page-break-inside: avoid; }
+caption { font-weight: 700; text-align: left; margin-bottom: 6px; color: #854D0E; font-size: 0.88rem; }
+th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
 th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.82rem; }
-.mains { background: #FFFBEB; border: 1x solid #FDE68A; border-radius: 10x; padding: 18x 20x; margin: 22x 0; page-break-inside: avoid; }
-.mains h3 { color: #92400E; margin-top: 0; }
+.mains { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 18px 20px; margin: 22px 0; page-break-inside: avoid; }
+.mains h2 { margin-top: 0; }
+.mains h3 { color: #92400E; margin-top: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media print {
   body { background: #FFFFFF; color: #000000; }
-  .station { border: 1x solid #666666; background: #FFFFFF; }
-  th { background: #000000; color: #FFFFFF; }
+  .station, .mains, figure.svg-wrap { border: 1px solid #666666; background: #FFFFFF; page-break-inside: avoid; }
+  th { background: #1F2937; color: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
 </head>
@@ -43,10 +50,11 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 <div class="container">
 <header>
 <p class="kicker">Volume 2 · Medieval India · Module H13</p>
-<h1>Maratha Empire: Shivaji and Regional Resurgence</h1>
-<p>The Maratha Empire (1674-1818 CE) emerged from the Deccan's political vacuum during Mughal decline, establishing a Hindu self-rule (Hindavi Swaraj) domain that challenged Mughal supremacy, controlled key Deccan territories, and eventually expanded across western and central India, shaping the political landscape that preceded British paramountcy.</p>
+<h1>Maratha Empire: Chhatrapati Shivaji, Ashtapradhan and Confederacy</h1>
+<p>Emerging in the seventeenth-century Western Ghats amidst Bijapuri and Mughal conflict, Chhatrapati Shivaji Maharaj (1630-1680 CE) founded a sovereign Maratha state (<em>Swarajya</em>) anchored in salaried hill-fort governance, the eight-minister <em>Ashtapradhan</em> cabinet, and mobile cavalry tactics, before expanding under the eighteenth-century Peshwas into a subcontinental confederacy centered across Malwa, Gwalior, Nagpur, and Baroda.</p>
 </header>
-<div class="svg-wrap">
+
+<figure class="svg-wrap" id="fig-h13-ashtapradhan">
 <svg viewBox="0 0 1200 675" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ashtaMarathaTitle ashtaMarathaDesc">
   <title id="ashtaMarathaTitle">The Ashtapradhan Council of Chhatrapati Shivaji Maharaj</title>
   <desc id="ashtaMarathaDesc">Eight-minister executive cabinet of the Maratha Swarajya instituted at the Raigad coronation in 1674 CE.</desc>
@@ -59,7 +67,7 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
   <!-- Central Sovereign Node -->
   <circle cx="600" cy="330" r="75" fill="#FEE2E2" stroke="#DC2626" stroke-width="3"/>
   <text x="600" y="320" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" fill="#991B1B">CHHATRAPATI SHIVAJI</text>
-  <text x="600" y="336" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#7F1D1D">MAHARAJ</text>
+  <text x="600" y="336" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#B91C1C">MAHARAJ</text>
   <text x="600" y="352" text-anchor="middle" font-family="Arial" font-size="9" fill="#7F1D1D">(1674-1680 CE)</text>
   <text x="600" y="366" text-anchor="middle" font-family="Arial" font-size="8" fill="#7F1D1D">Capital: Raigad Fort</text>
 
@@ -118,100 +126,147 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
   <text x="600" y="612" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#334155">MPPSC Exam Traps &amp; Key Governance Invariants:</text>
   <text x="600" y="628" text-anchor="middle" font-family="Arial" font-size="9" fill="#475569">1. Offices were advisory and strictly non-hereditary. 2. All ministers EXCEPT Nyayadhish and Panditrao were required to lead military campaigns in times of war.</text>
 </svg>
+<figcaption><strong>Figure H13.1:</strong> Council Diagram of Chhatrapati Shivaji Maharaj's <em>Ashtapradhan Mandal</em> formalized at Raigad Fort (June 1674), replacing Persianized Bahmani/Deccani titles with Sanskrit administrative nomenclature (<em>Rajyavyavahara Kosha</em>). Source: Satish Chandra and Sabhasad Bakhar.</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible summary of Figure H13.1: Radial cabinet diagram centered on Chhatrapati Shivaji Maharaj (1674-1680 CE, Capital Raigad Fort) with eight non-hereditary salaried ministers: (1) Peshwa / Mukhya Pradhan (Prime Minister, general administration and state seal); (2) Amatya / Majumdar (Finance Minister, accounts and revenue audits); (3) Sachiv / Sur-Nis (Royal Secretary, state correspondence and pargana check); (4) Mantri / Waqia-Nawis (Interior Minister, court intelligence and chronicle); (5) Senapati / Sari-Naubat (Commander-in-Chief); (6) Sumant / Dabir (Foreign Minister, diplomacy and treaties); (7) Nyayadhish (Chief Justice); (8) Panditrao / Danadhyaksha (Ecclesiastical Head and charities). Six ministers held military command duties, whereas Nyayadhish and Panditrao were exempt from battlefield command.</p>
 </div>
 
 <section class="station" id="h13-s1">
-<p class="station-id">Station H13-S1 · Shivaji and Founding of the Maratha Kingdom</p>
-<h2>1. Shivaji and Founding of the Maratha Kingdom</h2>
+<p class="station-id">Station H13-S1 · Rise of Swarajya, Ashtapradhan and Fort-Revenue Machinery</p>
+<h2>1. Chhatrapati Shivaji: Swarajya, Ashtapradhan and Fort-Based Statecraft</h2>
 
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>Mughal crisis under Aurangzeb's Deccan campaigns, heavy taxation, and religious policies creating opportunity for local resistance; Shivaji's emergence as a leader challenging both Mughal and Bijapuri authority.</p>
+<p>Decline of the Nizam Shahi Sultanate of Ahmadnagar, Adil Shahi (Bijapur) instability in the Maval hills, and Aurangzeb's Deccan annexationist drive created space for Shivaji (born 1630 at Shivneri Fort to Shahaji Bhonsle and Jijabai, mentored in local administration by Dadaji Kondadev) to consolidate Mavali peasant-soldiers.</p>
 </div>
 
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>Shivaji's guerrilla warfare tactics, fort construction (Rajgad, Sindhudurg, Pratapgad), naval development along Konkan coast, and coronation as Chhatrapati (1674) establishing Maratha sovereign kingdom.</p>
+<p>Deploying guerrilla mobility (<em>Ganimi Kawa</em>), Shivaji defeated Bijapuri general Afzal Khan at Pratapgad (1659), raided Mughal subahdar Shaista Khan at Pune (1663), sacked Surat (1664, 1670), signed the <strong>Treaty of Purandar (June 1665)</strong> with Mirza Raja Jai Singh (ceding 23 of 35 forts), escaped Mughal house arrest at Agra (1666), and celebrated sovereign Vedic coronation at <strong>Raigad Fort on 6 June 1674</strong> (officiated by Gaga Bhatt of Varanasi, launching the <em>Rajyabhisheka Shaka</em> and striking gold <em>Hon</em> and copper <em>Shivrai</em> coins). Administratively, Shivaji curbed hereditary rural intermediaries (<em>Deshmukhs</em> and <em>Deshpandes</em>), paid soldiers and ministers in cash rather than <em>Jagirs</em>, measured fields using Annaji Datto's <em>Kathi</em> rod (state share 30%, raised to 40% after abolishing minor cesses), built a coastal navy (Sindhudurg, Vijaydurg), and placed every hill fort under three balanced, non-hereditary officers of distinct castes: <em>Havaldar</em> (Maratha, fort gates), <em>Sabnis</em> (Brahmin, accounts/muster), and <em>Karkhanis</em> (Prabhu/Kayastha, commissariat/stores).</p>
 </div>
 
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Maratha kingdom established with Raigarh as capital, controlling strategic forts and territories in the Deccan, initiating Hindavi Swaraj (self-rule) and challenging Mughal Deccan dominance.</p>
+<p>Created a resilient, non-feudal Deccan state capable of surviving Shivaji's death (1680), Sambhaji's execution (1689), and Aurangzeb's 27-year Deccan war under Rajaram and Maharani Tarabai.</p>
 </div>
 
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>MPPSC Trap: Portraying Shivaji solely as a Hindu hero fighting Muslim rulers. Shivaji's military included Muslims, he respected other faiths, and his conflict was primarily against Mughal fiscal/ administrative oppression rather than religious war.</p>
+<p>MPPSC Trap: Shivaji's <em>Ashtapradhan</em> was NOT a parliamentary cabinet bound by collective responsibility; each minister answered individually to the Chhatrapati, offices were non-hereditary, and all except <em>Panditrao</em> and <em>Nyayadhish</em> led armies and countersigned royal charters.</p>
 </div>
 </section>
 
 <section class="station" id="h13-s2">
-<p class="station-id">Station H13-S2 · Maratha Expansion and Peshwa Authority</p>
-<h2>2. Maratha Expansion and Peshwa Authority</h2>
+<p class="station-id">Station H13-S2 · Peshwa Ascendancy, Chauth-Sardeshmukhi and Central Indian Confederacy</p>
+<h2>2. Peshwa Era, Fiscal Levies and the Madhya Pradesh Confederacy</h2>
 
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>The Maratha kingdom's growth under Shivaji's successors, particularly the Peshwa governance system, creating a confederacy of Maratha chieftains controlling expanding territories.</p>
+<p>Release of Shahu (grandson of Shivaji) in 1707 sparked a succession split between Satara (Shahu) and Kolhapur (Tarabai, formalized by Treaty of Warna, 1731), elevating Chitpavan Brahmin Peshwas at Pune from chief ministers to hereditary executive heads of state.</p>
 </div>
 
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>Peshwa Balaji Vishwanath and Baji Rao I expanding Maratha influence northward into Mughal territories; systematic collection of chauth (tax) and sardeshmukhi (extra tax) from Deccan and beyond; naval under Sarkhel Kanhoji Angre controlling coastal trade.</p>
+<p><strong>Peshwa Balaji Vishwanath (1713-1720)</strong> secured the imperial Mughal <em>Sanad</em> of 1719 (via Sayyid brothers) recognizing Shahu's right to collect <strong>Chauth</strong> (25% of revenue assessed on external/Mughal provinces as protection against raids) and <strong>Sardeshmukhi</strong> (an additional 10% levy claimed as hereditary head <em>Sardeshmukh</em> of Maharashtra) across six Deccan subahs. His son <strong>Peshwa Baji Rao I (1720-1740)</strong> championed northward thrust (<em>'Strike at the trunk of the withering tree'</em>): rescuing Maharaja Chhatrasal Bundela in 1729, defeating the Nizam at Palkhed (1728) and the <strong>Battle of Bhopal (December 1737, Duraha Sarai Convention)</strong>, and partitioning Malwa and Central India via <em>Saranjam</em> military fiefs among the great Maratha houses. Baji Rao I died on campaign on 28 April 1740 at <strong>Raverkhedi on the Narmada bank (Khargone district, MP)</strong>.</p>
+
+<table>
+  <caption>Pentarchy of the Eighteenth-Century Maratha Confederacy and Cavalry Ranks</caption>
+  <thead>
+    <tr>
+      <th>House / Institution</th>
+      <th>Seat &amp; Founder</th>
+      <th>Strategic Role &amp; Madhya Pradesh Anchor</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Peshwas</strong></td>
+      <td>Pune (Balaji Vishwanath)</td>
+      <td>Confederal head; Baji Rao I's Samadhi located at <strong>Raverkhedi (Khargone, MP)</strong>.</td>
+    </tr>
+    <tr>
+      <td><strong>Holkars</strong></td>
+      <td>Indore &amp; Maheshwar (Malhar Rao Holkar)</td>
+      <td>Malwa <em>Saranjam</em> (1731-1732); Ahilyabai Holkar's enlightened rule at Maheshwar; Yashwant Rao Holkar's resistance.</td>
+    </tr>
+    <tr>
+      <td><strong>Scindias (Shindes)</strong></td>
+      <td>Ujjain, shifted to Gwalior 1810 (Ranoji Scindia)</td>
+      <td>Mahadji Scindia became Mughal kingmaker (<em>Naib Vakil-i-Mutlaq</em>, 1771-1784) with Europeanized <em>Campoo</em> brigades.</td>
+    </tr>
+    <tr>
+      <td><strong>Bhonsles &amp; Pawars</strong></td>
+      <td>Nagpur (Raghuji Bhonsle); Dhar &amp; Dewas (Pawars)</td>
+      <td>Bhonsles controlled Gondwana/Mahakoshal (annexing Garha-Mandla 1781); Udaji, Anand Rao, Tukoji, and Jiwaji Pawar established Dhar and Dewas Senior/Junior states in MP.</td>
+    </tr>
+    <tr>
+      <td><strong>Gaekwads &amp; Cavalry Tiers</strong></td>
+      <td>Baroda (Pilaji/Damaji Gaekwad); <em>Bargir</em> vs <em>Silahdar</em></td>
+      <td>In Maratha cavalry (<em>Paga</em>), <strong>Bargirs</strong> were regular state troopers supplied horses and weapons by the state, whereas <strong>Silahdars</strong> brought their own mounts and equipment for contract pay.</td>
+    </tr>
+  </tbody>
+</table>
 </div>
 
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Maratha confederacy controlled much of western and central India by 18th century, pressure on Mughal administration, and creation of a political alternative that shaped the power vacuum following Mughal decline.</p>
+<p>Under Balaji Baji Rao (Nana Saheb, 1740-1761), Maratha influence reached Attock in Punjab and Bengal-Odisha, making Madhya Pradesh (Malwa, Nimar, Gwalior, Bundelkhand, Mahakoshal) the geopolitical heartland of the confederacy.</p>
 </div>
 
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>MPPSC Trap: Viewing Maratha expansion solely as Hindu-Muslim conflict. Maratha confederacy included Muslim soldiers and officials, and their expansion targeted Mughal administrative control rather than religious conversion.</p>
+<p>MPPSC Trap: Distinguish <em>Swarajya</em> (core homeland directly administered by Maratha civil officials) from <em>Mughlai</em> (external territories subjected to <em>Chauth</em> of 1/4th and <em>Sardeshmukhi</em> of 1/10th). Also note the Pawar dynasty ruled Dhar and Dewas (Twin States: Dewas Senior and Dewas Junior) in Madhya Pradesh.</p>
 </div>
 </section>
 
 <section class="station" id="h13-s3">
-<p class="station-id">Station H13-S3 · Maratha Decline and Historical Legacy</p>
+<p class="station-id">Station H13-S3 · Panipat (1761), Anglo-Maratha Wars and Historical Assessment</p>
+<h2>3. Third Battle of Panipat (1761) and the Three Anglo-Maratha Wars</h2>
 
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>The Third Battle of Panipat (1761) against Ahmad Shah Durrani, combined with internal conflicts and British East India Company's growing military dominance, creating crisis for the Maratha confederacy.</p>
+<p>Maratha expulsion of Timur Shah from Punjab provoked Afghan ruler Ahmad Shah Abdali (Durrani), allied with Najib-ud-Daulah (Rohilkhand) and Shuja-ud-Daulah (Awadh), while internal succession feuds after Peshwa Madhavrao I's death (1772) invited East India Company intervention.</p>
 </div>
 
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>Third Battle of Panipat defeat impacting Maratha prestige and resources; internal Peshwa succession conflicts; British subsidiary alliances and military victories (Buxar 1762, Wadgaon 1779); subsequent Maratha restoration under Mahadji Scindia and Holkar.</p>
+<p>At the <strong>Third Battle of Panipat (14 January 1761)</strong>, Sadashivrao Bhau and Vishwasrao fell after logistical encirclement, reliance on immobile heavy artillery (Ibrahim Khan Gardi's corps) over light guerrilla raids, and alienation of Jats and Rajputs. Though Peshwa Madhavrao I, Mahadji Scindia, Ahilyabai Holkar, and Nana Phadnavis engineered a remarkable twenty-year resurrection, three Anglo-Maratha Wars dismantled confederal sovereignty:<br>
+(1) <strong>First Anglo-Maratha War (1775-1782):</strong> Sparked by Raghunathrao's Treaty of Surat (1775); Maratha victories leading to the <em>Convention of Wadgaon (1779)</em> and balanced peace via the <strong>Treaty of Salbai (1782)</strong>.<br>
+(2) <strong>Second Anglo-Maratha War (1803-1805):</strong> Peshwa Baji Rao II signed Wellesley's Subsidiary Alliance via the <strong>Treaty of Bassein (31 December 1802)</strong>; Company victories at Assaye and Laswari forced Bhonsle's Treaty of Deogaon (1803), Scindia's <strong>Treaty of Surji-Anjangaon (1803)</strong>, and Holkar's <strong>Treaty of Rajghat (1805)</strong>.<br>
+(3) <strong>Third Anglo-Maratha War (1817-1818):</strong> Lord Hastings crushed Pindari auxiliaries and Maratha forces at Khadki, Sitabuldi, Koregaon, and <strong>Mahidpur (Ujjain district, MP, December 1817)</strong>, imposing the <strong>Treaty of Gwalior (1817)</strong> and <strong>Treaty of Mandsaur (6 January 1818)</strong>, abolishing the Peshwaship (Baji Rao II pensioned to Bithur near Kanpur).</p>
 </div>
 
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Maratha power significantly diminished but not extinguished; legacy of administrative innovations (chauth, sardeshmukhi), fort system, and cultural impact persisted; power transferred to British East India Company as paramount power.</p>
+<p>Panipat decided <em>who would not rule India</em> rather than handing power directly to Afghans, while the 1818 treaties established British paramountcy across India while preserving Gwalior, Indore, Dhar, and Dewas as princely states of Central India until 1948.</p>
 </div>
 
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>MPPSC Trap: Declaring Maratha decline solely due to military defeat. Economic exhaustion, peasant revolts, and the complex transition to British colonial rule involved multiple factors beyond Panipat's outcome.</p>
+<p>MPPSC Trap: Match Anglo-Maratha treaties accurately: Salbai (1782, 1st War, Warren Hastings &amp; Mahadji Scindia); Bassein (1802, Baji Rao II); Surji-Anjangaon (1803, Daulat Rao Scindia); Rajghat (1805, Yashwant Rao Holkar); Mandsaur (1818, Malhar Rao Holkar III after Battle of Mahidpur).</p>
 </div>
 </section>
+
 <section class="mains" id="h13-mains">
-<h3>MPPSC Mains Answer Writing Practice</h3>
+<h2>MPPSC Mains Answer Writing Practice</h2>
 
-<h3>3-Marker: Shivaji's forts and governance</h3>
-<p><b>Model Answer:</b> Shivaji constructed a network of forts (Rajgad, Purandar, Sinhagad) as military and administrative centers, established civil administration (ashtapradhan mandal - eight ministers), and coined Hindavi Swaraj coinage, creating a proto-state structure that balanced military organization with civil governance.</p>
+<h3>3-Marker: Chauth and Sardeshmukhi (15-20 Words)</h3>
+<p><strong>Model Answer:</strong> Maratha external fiscal levies: <em>Chauth</em> took one-fourth (25%) of revenue from non-Swarajya territories against raids; <em>Sardeshmukhi</em> added 10% claimed by the Chhatrapati as hereditary head Sardeshmukh.</p>
 
-<h3>5-Marker: Maratha expansion and Mughal conflict</h3>
-<p><b>Model Answer Core:</b></p>
-<ul>
-<li><b>Geographical expansion:</b> From Deccan heartland to Malwa, Gujarat, Rajasthan, and Punjab; control of key trade routes and revenue-producing regions.</li>
-<li><b>Revenue systems:</b> Chauth (one-fourth of revenue from Mughal territories) and Sardeshmukhi (extra ten percent in Deccan); collection mechanisms and impact on agrarian economy.</li>
-<li><b>Military developments:</b> Use of cavalry, guerrilla tactics, fort defense, and early adoption of firearms; naval control of Konkan coast under Kanhoji Angre.</li>
-</ul>
+<h3>3-Marker: Treaty of Mandsaur, 1818 (15-20 Words)</h3>
+<p><strong>Model Answer:</strong> Signed on 6 January 1818 after Holkar's defeat at Battle of Mahidpur during the Third Anglo-Maratha War; placed Indore State under British Subsidiary Alliance and ended Maratha independence in Malwa.</p>
 
-<h3>11-Marker: Evaluate the Maratha contribution to the end of Mughal supremacy and the rise of British rule</h3>
-<p><b>Structure Blueprint:</b></p>
-<ul>
-<li><b>Maratha challenge to Mughals:</b> Military pressure on Mughal Deccan campaigns, resource diversion, weakening of imperial center; Battle of Panipat (1761) as turning point rather than simple decline narrative.</li>
-<li><b>British colonial emergence:</b> East India Company's military victories (Buxar 1764, Plassey 1757), subsidiary alliance system, and utilization of Maratha internal conflicts; Company presented itself as stabilizer after Maratha weakening.</li>
-<li><b>Historical assessment:</b> Maratha Empire represented significant indigenous power response to Mughal decline, with administrative innovations, territorial reach, and cultural impact; their decline created power vacuum filled by British, but Maratha legacy influenced subsequent Indian nationalist movements and administrative traditions.</li>
-</ul>
+<h3>5-Marker: Examine the structure and governance principles of Shivaji's Ashtapradhan Mandal (50 Words)</h3>
+<p><strong>Model Answer:</strong> Instituted at Raigad coronation (1674), the <em>Ashtapradhan</em> comprised eight ministers: <em>Peshwa</em> (PM), <em>Amatya</em> (Finance), <em>Sachiv</em> (Correspondence), <em>Mantri</em> (Intelligence/Court), <em>Senapati</em> (Army), <em>Sumant</em> (Foreign Affairs), <em>Nyayadhish</em> (Justice), and <em>Panditrao</em> (Charities/Religion). Principles: strictly advisory to the Chhatrapati, non-hereditary, paid cash salaries without jagirs, with six ministers holding active battlefield responsibilities.</p>
+
+<h3>11-Marker: Account for the transformation of the centralized Maratha Swarajya under Shivaji into a decentralized Confederacy under the Peshwas, and assess its impact on Madhya Pradesh (200 Words)</h3>
+<p><strong>Model Answer:</strong> Between 1674 and 1761, the Maratha polity evolved from a compact, salaried Deccan kingdom into a sprawling subcontinental confederacy.<br>
+<strong>1. Shivaji's Centralized Swarajya:</strong> Chhatrapati Shivaji deliberately suppressed feudalization: abolishing revenue <em>Jagirs</em>, curtailing hereditary <em>Deshmukhs</em>, instituting direct <em>Ryotwari</em>-style land measurement under Annaji Datto, and governing through a salaried, non-hereditary <em>Ashtapradhan</em> and tri-caste fort command.<br>
+<strong>2. Transition to Confederal Saranjamdari:</strong> During the post-1689 war of survival against Aurangzeb and Shahu's post-1707 struggle with Kolhapur, rulers lacked central cash treasuries and authorized autonomous commanders to raise troops and retain <em>Saranjam</em> (military fiefs) and <em>Chauth</em> shares. Under Peshwa Baji Rao I (1720-1740), rapid northward expansion institutionalized hereditary confederal houses: Holkars (Indore), Scindias (Ujjain/Gwalior), Bhonsles (Nagpur), Gaekwads (Baroda), and Pawars (Dhar/Dewas).<br>
+<strong>3. Impact on Madhya Pradesh:</strong> Following the Bundelkhand alliance with Chhatrasal (1729) and victory in the Battle of Bhopal (1737), Madhya Pradesh became the core stage of Maratha statecraft: fostering Maheshwar's enlightenment under Ahilyabai Holkar, Gwalior's military modernization under Mahadji Scindia, Mahakaleshwar's revival at Ujjain, and Baji Rao I's lasting memorial at Raverkhedi.<br>
+<strong>Conclusion:</strong> While confederal decentralization enabled lightning expansion across India, inter-house rivalries (Scindia vs Holkar) ultimately allowed the East India Company to subdue each house piecemeal between 1802 and 1818.</p>
 </section>
+</div>
+</body>
+</html>

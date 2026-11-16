@@ -12,7 +12,10 @@ h1 { font-size: 1.6rem; color: #854D0E; margin: 0 0 6px; }
 .kicker { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; margin: 0 0 10px; }
 h2 { font-size: 1.25rem; color: #854D0E; margin: 24px 0 10px; border-left: 5px solid #854D0E; padding-left: 12px; }
 h3 { font-size: 1.05rem; color: #374151; margin: 18px 0 8px; }
+h4 { font-size: 0.95rem; color: #4B5563; margin: 14px 0 6px; }
 p { margin: 0 0 12px; text-align: justify; }
+ul, ol { margin: 0 0 12px 20px; padding: 0; }
+li { margin-bottom: 6px; }
 .station { background: #FEFCE8; border: 1px solid #FEF08A; border-radius: 10px; padding: 18px 20px; margin-bottom: 24px; page-break-inside: avoid; }
 .station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; color: #854D0E; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
 .phase { margin: 10px 0; padding: 8px 12px; border-radius: 6px; }
@@ -25,17 +28,21 @@ p { margin: 0 0 12px; text-align: justify; }
 .mech-label { color: #B45309; }
 .outcome-label { color: #047857; }
 .trap-label { color: #1D4ED8; }
-.svg-wrap { margin: 18px 0; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; padding: 8x; page-break-inside: avoid; }
+figure.svg-wrap { margin: 18px 0; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; padding: 10px; page-break-inside: avoid; }
+figure.svg-wrap figcaption { font-size: 0.82rem; color: #475569; margin-top: 8px; padding-top: 6px; border-top: 1px solid #E2E8F0; text-align: left; }
 svg { display: block; width: 100%; height: auto; }
-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; page-break-inside: avoid; }
-th, td { border: 1px solid #CBD5E1; padding: 8x 10px; text-align: left; vertical-align: top; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.85rem; page-break-inside: avoid; }
+caption { font-weight: 700; text-align: left; margin-bottom: 6px; color: #854D0E; font-size: 0.88rem; }
+th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
 th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.82rem; }
 .mains { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 18px 20px; margin: 22px 0; page-break-inside: avoid; }
-.mains h3 { color: #92400E; margin-top: 0; }
+.mains h2 { margin-top: 0; }
+.mains h3 { color: #92400E; margin-top: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media print {
   body { background: #FFFFFF; color: #000000; }
-  .station { border: 1px solid #666666; background: #FFFFFF; }
-  th { background: #000000; color: #FFFFFF; }
+  .station, .mains, figure.svg-wrap { border: 1px solid #666666; background: #FFFFFF; page-break-inside: avoid; }
+  th { background: #1F2937; color: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 </style>
 </head>
@@ -44,9 +51,10 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 <header>
 <p class="kicker">Volume 2 · Medieval India · Module H11</p>
 <h1>Mughal Empire: From Babur to Aurangzeb</h1>
-<p>The Mughal Empire (1526-1857 CE) represented the most durable and extensive imperial synthesis in pre-modern Indian history, combining Timurid-Persian military power, Turkic-Mongol administration, and Indian political traditions to create a unified polity that at its zenith controlled most of the subcontinent.</p>
+<p>The Mughal Empire (1526-1857 CE, classical imperial zenith 1526-1707 CE) forged a subcontinental fiscal-military state combining Timurid-Persian statecraft, gunpowder tactics, Sher Shah Suri's revenue innovations, and Rajput-indigenous alliances across northern, central, and Deccan India.</p>
 </header>
-<div class="svg-wrap">
+
+<figure class="svg-wrap" id="fig-h11-navratnas">
 <svg viewBox="0 0 1200 675" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="akbarNavTitle akbarNavDesc">
   <title id="akbarNavTitle">The Navratnas of Mughal Emperor Akbar</title>
   <desc id="akbarNavDesc">Nine gems court council at Fatehpur Sikri and Agra featuring prominent Madhya Pradesh personalities including Tansen of Gwalior and Birbal of Sidhi.</desc>
@@ -124,102 +132,141 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
   <text x="600" y="612" text-anchor="middle" font-family="Arial" font-size="10" font-weight="bold" fill="#334155">Madhya Pradesh Cultural Links:</text>
   <text x="600" y="628" text-anchor="middle" font-family="Arial" font-size="9" fill="#475569">Miyan Tansen was patronized by Raja Ramchandra of Rewa (Baghelkhand) before joining Akbar's court. Tansen's Tomb is located in Gwalior (MP), venue of the annual Tansen Samaroh.</text>
 </svg>
+<figcaption><strong>Figure H11.1:</strong> Council Diagram of the Navratnas (Nine Gems) of Emperor Akbar at Fatehpur Sikri and Agra, highlighting Miyan Tansen (Gwalior/Rewa) and Raja Birbal (linked in regional tradition to Ghoghra/Sidhi and Kalpi). Source: Abul Fazl (<em>Ain-i-Akbari</em>) and Satish Chandra.</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible summary of Figure H11.1: Radial council diagram centered on Jalal-ud-din Muhammad Akbar (1556-1605 CE) surrounded by nine court luminaries: (1) Raja Birbal (Mahesh Das), Chief Counselor and Din-i-Ilahi adherent; (2) Abul Fazl, author of Akbarnama and Ain-i-Akbari; (3) Faizi, Poet Laureate and translator of Lilavati; (4) Miyan Tansen (Ramtanu Pandey), Gwalior musical maestro formerly at Raja Ramchandra Baghela's Rewa court; (5) Raja Todar Mal, Diwan-i-Ashraf and architect of Zabt/Dahsala revenue system; (6) Raja Man Singh of Amber, imperial commander; (7) Abdul Rahim Khan-i-Khana, Persian translator of Baburnama and Braj Doha poet (governor at Burhanpur); (8) Fakir Aziao-Din, mystic advisor; (9) Mullah Do-Piyaza, court advisor in popular Mughal tradition.</p>
 </div>
 
 <section class="station" id="h11-s1">
-<p class="station-id">Station H11-S1 · Babur and the Battle of Panipat</p>
-<h2>1. Babur and the Battle of Panipat</h2>
+<p class="station-id">Station H11-S1 · Babur, Gunpowder Tactics and the Foundation of Mughal Rule</p>
+<h2>1. Babur: Panipat, Khanwa, Chanderi and Imperial Foundation (1526-1530)</h2>
 
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>Ibrahim Lodi's weak rule and internal dissent within the Lodi dynasty created an opportunity for foreign invasion, with Babur seeking to establish a empire in India.</p>
+<p>Fragmentation of the Lodi Sultanate under Ibrahim Lodi, invitations from Daulat Khan Lodi (Punjab) and Alam Khan, and Zahir-ud-din Muhammad Babur's strategic turn from Samarqand/Kabul toward North India.</p>
 </div>
 
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>Babur's use of artillery and firearms, Ottoman-style tactics, and the decisive Battle of Panipat (1526) defeating Ibrahim Lodi's larger force; establishment of Mughal dynasty at Delhi.</p>
+<p>At the <strong>First Battle of Panipat (21 April 1526)</strong>, Babur deployed the <em>Rumi</em> (Ottoman) wagon-laager formation: chaining 700 carts with rawhide ropes, leaving breastwork gaps for matchlockmen and field artillery (<em>Ustad Ali Quli</em> and <em>Mustafa</em>), combined with Uzbek flanking cavalry maneuvers (<em>Tulughma</em>) to rout Ibrahim Lodi. Babur subsequently crushed Rana Sanga's Rajput-Afghan confederacy at <strong>Khanwa (1527)</strong>, stormed <strong>Medini Rai's fortress at Chanderi (Ashoknagar, MP, January 1528)</strong>, and defeated Eastern Afghans at <strong>Ghaghra (1529)</strong>. His Chagatai Turkic autobiography <em>Tuzuk-i-Baburi</em> (<em>Baburnama</em>, later translated into Persian by Abdul Rahim Khan-i-Khana) praised Gwalior's Man Mandir Palace.</p>
 </div>
 
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Mughal Empire established with Babur's accession, control over Delhi and Agra, initiation of administrative innovations, and beginning of a dynasty that would rule India for over three centuries.</p>
+<p>Established Timurid sovereignty over the Delhi-Agra-Malwa fringe and introduced field artillery integrated with mobile horse-archery as the decisive military standard of early modern India.</p>
 </div>
 
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>MPPSC Trap: Presenting Babur's invasion solely as foreign aggression. His claim to Delhi through Timurid heritage, his adoption of Indian cultural elements, and the mixed nature of his army (including Afghan and Indian elements) complicate simple narratives.</p>
+<p>MPPSC Trap: Memorize Babur's exact chronological battle sequence: Panipat (1526) -&gt; Khanwa (1527) -&gt; <strong>Chanderi against Medini Rai in MP (1528)</strong> -&gt; Ghaghra (1529). Note that <em>Tuzuk-i-Baburi</em> was originally written in Chagatai Turki, whereas <em>Tuzuk-i-Jahangiri</em> was written in Persian.</p>
 </div>
 </section>
 
 <section class="station" id="h11-s2">
-<p class="station-id">Station H11-S2 · Humayun's Exile and Return</p>
-<h2>2. Humayun's Exile and Return</h2>
+<p class="station-id">Station H11-S2 · Humayun's Crisis and Sher Shah Suri's Administrative Blueprint</p>
+<h2>2. Humayun's Exile and Sher Shah Suri's Fiscal-Administrative Blueprint (1530-1556)</h2>
 
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>Humayun's military setbacks against Sher Shah Suri, his 15-year exile, and the political fragmentation that allowed his eventual return.</p>
+<p>Division of inheritance among Humayun's brothers, dual pressure from Bahadur Shah of Gujarat (who briefly held Malwa/Mandu) and Afghan resurgent leader Farid Khan (Sher Shah Suri) in Bihar.</p>
 </div>
 
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>Sher Shah Suri's effective administration and military organization during his rule (1540-1555); Humayun's refuge at the Safavid court, Persian support, and recapture of Delhi in 1555-56.</p>
+<p>Sher Shah defeated Humayun at <strong>Chausa (1539)</strong> and <strong>Bilgram/Kannauj (1540)</strong>, establishing the Second Afghan (Sur) Empire (1540-1555) and conquering Malwa, Raisen (against Puranmal, 1543), and Marwar before dying in a gunpowder explosion besieging <strong>Kalinjar Fort (1545)</strong>. Administratively, Sher Shah standardized measurement with a 32-digit <em>Sikandari Gaz</em> and hemp rope (<em>Jarib</em>), classified land into good, middling, and bad, issued an annual crop-rate schedule (<em>Rai</em>) fixing state share at one-third, granted peasant title deeds (<em>Patta</em>) and obligations (<em>Qabuliyat</em>), revived Alauddin's horse-branding (<em>Dagh</em>) and trooper rolls (<em>Chehra</em>), rebuilt the <em>Sadak-i-Azam</em> (Grand Trunk Road) with 1,700 <em>Sarais</em>, and struck the pure 178-grain silver <strong>Rupiya</strong> and 380-grain copper <strong>Dam</strong>. Humayun regained Delhi at Sirhind (1555) with Safavid Persian aid.</p>
 </div>
 
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Mughal imperial authority restored, Humayun's son Akbar ascending the throne, and the empire surviving its early crisis period.</p>
+<p>Sher Shah's five-year reign created the direct fiscal, monetary, and pargana-sarkar administrative template perfected under Akbar.</p>
 </div>
 
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>MPPSC Trap: Viewing Sher Shah Suri merely as an interim usurper. Sher Shah's administrative reforms (land revenue, postal system, road network) influenced Akbar's later policies and represented genuine Mughal-era innovation.</p>
+<p>MPPSC Trap: Do not attribute <em>Ain-i-Dahsala</em> directly to Sher Shah. Sher Shah introduced annual <em>Rai</em> (crop yield rates), which caused delays via annual price conversion at court; Raja Todar Mal under Akbar solved this in 1580 via the 10-year average <em>Dahsala</em> schedule.</p>
 </div>
 </section>
 
 <section class="station" id="h11-s3">
-<p class="station-id">Station H11-S3 · Akbar's Synthesis and Expansion</p>
-<h3>3. Akbar's Synthesis and Expansion</h3>
+<p class="station-id">Station H11-S3 · Akbar's Mansabdari, Dahsala Revenue and Imperial Synthesis</p>
+<h2>3. Akbar to Aurangzeb: Mansabdari, Ain-i-Dahsala and Madhya Pradesh Subahs</h2>
 
 <div class="phase phase-trigger">
 <p class="phase-label trigger-label">Trigger</p>
-<p>The need to consolidate and expand the Mughal Empire while integrating India's diverse religious and cultural communities into a unified imperial framework.</p>
+<p>Following the Second Battle of Panipat (5 November 1556, Bairam Khan defeating Hemu), Akbar needed a non-hereditary bureaucracy, predictable agrarian taxation, and ideological legitimacy across a multi-religious empire.</p>
 </div>
 
 <div class="phase phase-mech">
 <p class="phase-label mech-label">Mechanism</p>
-<p>Akbar's policy of sulh-i-kul (universal peace), abolition of jizya, marriage alliances with Rajput houses, establishment of the Din-i-Ilahi atmosphere, and territorial expansion extending the empire to the northwest, west, and south.</p>
+<p>(1) <strong>Mansabdari System (c. 1571):</strong> Unified civil-military hierarchy based on dual numerical ranks: <em>Zat</em> (personal court rank and salary scale) and <em>Sawar</em> (mandatory cavalry contingent maintained, verified via <em>Dagh</em> and <em>Chehra</em> under the <em>Mir Bakhshi</em>), remunerated in cash (<em>Naqdi</em>) or transferable revenue assignments (<em>Tankhwah Jagirs</em>). Later modified by Jahangir's <em>Du-aspa Sih-aspa</em> and Shah Jahan's <em>Mahwar</em> (month-scale) adjustments.<br>
+(2) <strong>Ain-i-Dahsala / Zabt System (1580, Raja Todar Mal):</strong> Replaced hemp ropes with bamboo rods joined by iron rings (<em>Tanab</em>) using the 41-digit <em>Ilahi Gaz</em>; classified land into <em>Polaj</em> (annually cultivated), <em>Parauti</em> (fallow 1-2 years), <em>Chachar</em> (fallow 3-4 years), and <em>Banjar</em> (uncultivated 5+ years); assessed one-third of 10-year (1570-1580) average produce and prices in cash schedules (<em>Dastur-ul-Amal</em>).<br>
+(3) <strong>Religious &amp; Regional Policy:</strong> Abolished pilgrimage tax (1563) and <em>Jizya</em> (1564; later reimposed by Aurangzeb in 1679), established <em>Ibadat Khana</em> (1575), issued <em>Mahzar</em> (1579), and proclaimed <em>Sulh-i-Kul</em> (universal peace) and <em>Tauhid-i-Ilahi</em> (1582). In Madhya Pradesh, Mughal campaigns annexed <strong>Malwa from Baz Bahadur (1561)</strong>, <strong>Garha-Mandla against Rani Durgavati (1564)</strong>, and <strong>Asirgarh Fort in Burhanpur (1601, Akbar's final conquest, "Key to the Deccan")</strong>.</p>
+
+<table>
+  <caption>Mughal Land Classification and Administrative Hierarchy Matrix</caption>
+  <thead>
+    <tr>
+      <th>Administrative / Revenue Element</th>
+      <th>Mughal Designation</th>
+      <th>Institutional Function &amp; Exam Distinction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Central Four Pillars</strong></td>
+      <td><em>Diwan-i-Kul</em>, <em>Mir Bakhshi</em>, <em>Mir Saman</em>, <em>Sadr-us-Sudur</em></td>
+      <td>Finance/Jagirs (<em>Diwan</em>); Military muster &amp; intelligence (<em>Mir Bakhshi</em>, not Commander-in-Chief); Royal Karkhanas/Household (<em>Mir Saman</em>); Judicial/Madad-i-Maash grants (<em>Sadr</em>).</td>
+    </tr>
+    <tr>
+      <td><strong>Territorial Tiers</strong></td>
+      <td><em>Subah</em> -&gt; <em>Sarkar</em> -&gt; <em>Pargana</em> -&gt; <em>Mauza/Deh</em></td>
+      <td><em>Subahdar</em> (executive) balanced by provincial <em>Diwan</em> (fiscal); <em>Faujdar</em> &amp; <em>Amalguzar</em> at Sarkar; <em>Shiqdar</em> &amp; <em>Qanungo</em> at Pargana; <em>Muqaddam</em> &amp; <em>Patwari</em> at Village.</td>
+    </tr>
+    <tr>
+      <td><strong>Dahsala Land Classes</strong></td>
+      <td><em>Polaj</em>, <em>Parauti</em>, <em>Chachar</em>, <em>Banjar</em></td>
+      <td>Ranked strictly by continuity of cultivation, not soil color; state share fixed at 1/3rd of 10-year average yield.</td>
+    </tr>
+    <tr>
+      <td><strong>Burhanpur &amp; Malwa Subah (MP)</strong></td>
+      <td>Khandesh and Malwa Subahs</td>
+      <td>Ujjain served as headquarters of Malwa Subah; Burhanpur served as Deccan headquarters under Abdul Rahim Khan-i-Khana (constructed <em>Kundi Bhandara</em> subterranean water system) and Shah Jahan (initial burial site of Mumtaz Mahal at Zainabad, 1631).</td>
+    </tr>
+  </tbody>
+</table>
 </div>
 
 <div class="phase phase-outcome">
 <p class="phase-label outcome-label">Outcome</p>
-<p>Mughal Empire at its territorial zenith, integrating diverse communities, flourishing of art and architecture (Fatehpur Sikri, Agra Fort), and establishment of a mansabdari administrative system.</p>
+<p>Sustained subcontinental monetary integration (gold <em>Mohur</em>, silver <em>Rupiya</em>, copper <em>Dam</em>) and Indo-Persian architectural peak (Humayun's Tomb, Fatehpur Sikri, Taj Mahal, Red Fort), before Aurangzeb's prolonged Deccan wars, <em>Jagirdari</em> crisis (<em>Be-jagiri</em>), and Maratha-Bundela-Jat-Sikh rebellions fractured central control after 1707.</p>
 </div>
 
 <div class="phase phase-trap">
 <p class="phase-label trap-label">Exam Trap</p>
-<p>MPPSC Trap: Presenting Akbar's religious policy solely as 'syncretism' or 'secularism'. Akbar's policies were pragmatic political strategies alongside genuine spiritual exploration, and he retained Islamic legal framework while innovating new administrative institutions.</p>
+<p>MPPSC Trap: Distinguish <em>Zat</em> (personal status and salary) from <em>Sawar</em> (cavalry quota): <em>Sawar</em> could never exceed <em>Zat</em> under standard rules. Also note Abul Fazl was assassinated in <strong>1602 near Antri (Gwalior district, MP)</strong> by <strong>Vir Singh Deo Bundela</strong> of Orchha at Prince Salim's instigation.</p>
 </div>
 </section>
+
 <section class="mains" id="h11-mains">
-<h3>MPPSC Mains Answer Writing Practice</h3>
+<h2>MPPSC Mains Answer Writing Practice</h2>
 
-<h3>3-Marker: Babur's invasion and Panipat battle</h3>
-<p><b>Model Answer:</b> Babur's invasion of India in 1524-1526 exploited the weakness of the Lodi dynasty and his use of firearms and artillery at the First Battle of Panipat (1526) defeated Ibrahim Lodi's larger force, establishing Mughal rule in India. Babur's memoirs (Baburnama) provide valuable contemporary accounts of 16th-century India.</p>
+<h3>3-Marker: Zat and Sawar in Mansabdari (15-20 Words)</h3>
+<p><strong>Model Answer:</strong> Dual rank introduced by Akbar: <em>Zat</em> fixed a noble's personal court precedence and salary scale, while <em>Sawar</em> specified the exact cavalry contingent and horses maintained for imperial service.</p>
 
-<h3>5-Marker: Humayun's exile and Sher Shah Suri's administration</h3>
-<p><b>Model Answer Core:</b></p>
-<ul>
-<li><b>Sher Shah's reforms:</b> Land revenue system (dahsala), measurement of cultivable land, reorganization of military (mansabdar system precursor), road network (Grand Trunk Road improvement), and postal system (barid).</li>
-<li><b>Administrative innovation:</b> Shershahi administration influenced later Mughal governance, particularly Akbar's adaptation of revenue and military systems.</li>
-<li><b>Military skill:</b> Sher Shah's victories at Chausa (1539) and Kannauj (1540) demonstrated effective use of artillery and infantry combined with strategic fortifications.</li>
-</ul>
+<h3>3-Marker: Capture of Asirgarh Fort, 1601 (15-20 Words)</h3>
+<p><strong>Model Answer:</strong> Situated in Burhanpur district (MP) under Miran Bahadur Faruqi; captured by Emperor Akbar in January 1601 as his final military campaign, unlocking the strategic 'Gateway to the Deccan'.</p>
 
-<h3>11-Marker: Evaluate Akbar's religious policy and imperial synthesis</h3>
-<p><b>Structure Blueprint:</b></p>
-<ul>
-<li><b>Policy elements:</b> Sulh-i-kul (universal peace), abolition of jizya tax on non-Muslims, marriage alliances with Rajput princesses, appointment of Hindus to high mansab positions, and patronage of multiple religious traditions.</li>
-<li><b>Din-i-Ilahi:</b> Akbar's attempted syncretic religion, its limited adoption among court circles, and its interpretation as either genuine spiritual quest or political tool for imperial unity.</li>
-<li><b>Administrative synthesis:</b> Mansabdari system combining Central Asian military-administrative rank with Indian revenue practices; jagir system for land revenue assignment; centralized finance under diwan; balance between imperial control and regional autonomy.</li>
-<li><b>Historical assessment:</b> Akbar's reign represents a high point of Mughal institutional innovation and religious inclusivity, while also reflecting pragmatic state-building strategies; his policies both facilitated imperial stability and provoked opposition from traditionalist Muslim and Hindu elites.</li>
-</ul>
+<h3>5-Marker: Explain the mechanism of Raja Todar Mal's Ain-i-Dahsala system (50 Words)</h3>
+<p><strong>Model Answer:</strong> Promulgated in 1580 (Akbar's 24th regnal year) by Diwan Raja Todar Mal: (1) Measured fields via iron-ringed bamboo rods (<em>Tanab</em>) and <em>Ilahi Gaz</em>; (2) Classified land by cultivation continuity into <em>Polaj</em>, <em>Parauti</em>, <em>Chachar</em>, and <em>Banjar</em>; (3) Averaged 10 years' crop yields and prices (1570-1580), fixing state revenue at one-third in circle-wise cash schedules (<em>Dastur-ul-Amal</em>).</p>
+
+<h3>11-Marker: Analyze Akbar's policy of Sulh-i-Kul and Rajput integration as instruments of imperial state-building (200 Words)</h3>
+<p><strong>Model Answer:</strong> Confronted with a multi-ethnic nobility (Turani, Irani, Afghan) and an overwhelmingly Hindu agrarian populace, Emperor Akbar (1556-1605) engineered an ideological and institutional synthesis anchored in <em>Sulh-i-Kul</em> ('Absolute Peace').<br>
+<strong>1. Fiscal and Legal De-sectarianization:</strong> Akbar abolished the tax on Hindu pilgrims at Mathura/Prayag (1563), prohibited enslavement of prisoners of war, and abolished the discriminatory poll tax <em>Jizya</em> (1564), redefining non-Muslim subjects from conquered tributaries to equal imperial citizens.<br>
+<strong>2. Rajput Watan-Jagir Partnership:</strong> Beginning with the Kachhwahas of Amber (1562), Akbar inducted Rajput rulers into high <em>Mansabs</em> (Raja Bhagwan Das, Raja Man Singh reaching 7,000 Zat), leaving their ancestral homelands untouched as hereditary, non-transferable <em>Watan Jagirs</em> while deploying their martial prowess from Kabul to Bengal; solitary defiance such as Mewar under Maharana Pratap (Haldighati, 1576) was countered militarily rather than communally.<br>
+<strong>3. Intellectual and Sovereign Ideology:</strong> Through interfaith dialogues at the Fatehpur Sikri <em>Ibadat Khana</em> (1575-1582), the <em>Mahzar</em> decree (1579), Persian translations at the <em>Maktab Khana</em> (<em>Razmnama</em>), and Abul Fazl's theory of divine light (<em>Farr-i-Izadi</em>), the Crown positioned itself above sectarian ulama.<br>
+<strong>Conclusion:</strong> As Satish Chandra observes, Akbar's synthesis fused pragmatic realpolitik with humanist inclusivity, securing a century of Mughal stability whose later erosion under Aurangzeb accelerated imperial fragmentation.</p>
 </section>
+</div>
+</body>
+</html>
