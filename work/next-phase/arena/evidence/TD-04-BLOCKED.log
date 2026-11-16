@@ -1,0 +1,6 @@
+== TD-04/05/13 BLOCKED: backend import failure on Python 3.11.2 at e99031d
+Traceback: File "/home/user/mp/subjects/polity/app.py", line 3641
+    cell_html = f'<td ... title="{p['name']}: Completed">...</td>'
+SyntaxError: f-string: unmatched '['
+interpreter: Python 3.11.2; no 3.12+ present; no requirements.txt or pyproject.toml declares backend runtime
+RESULT: BLOCKED (F-09)

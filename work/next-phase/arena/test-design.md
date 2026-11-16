@@ -34,6 +34,10 @@
 | TD-13 | L1 | boundary | backend up | GET `/api/blueprints/99Z` and `/api/blueprints/01A/99.9` | 404 with actionable detail, distinguishable from empty-but-valid list | ARS-06 | BLOCKED by F-09 |
 | TD-14 | L1 | negative malformed AF-03 | proxy stub returning truncated JSON at `/api/polity/stats` | load dashboard | UI shows actionable error and keeps last-known state; no blank white page | ARS-06, ARS-14 | BLOCKED by F-09 |
 
+| TD-15 | L0 | negative | none | reproduce Kilo-cited `python tools/nodash.py webapp/` | command exits 1 with missing path; claim must be re-issued with valid invocation | ARS-04 honesty family | FAIL of claim (F-10); evidence/TD-15-KILO-NODASH.log |
+| TD-16 | L0 | negative | none | inventory fixture keys and 01A ids; compare with feature-spec contract | missing required fields listed; 01A.5 absent; scene paths unmatched | ARS-07, F-11, F-12, F-15 | FAIL (evidence/TD-16-FIXTURE-CONTRACT.log) |
+| TD-17 | L2 | failure | npm ci from lockfile | npm run build in restricted egress | build fails at next/font google fetch; classified environment plus portability defect | ARS-14 honesty of not-run | BLOCKED in sandbox (F-14); evidence/TD-17-L2-BUILD.log |
+
 ## Adversarial fixtures
 
 - **AF-01 missing taxonomy station:** unknown `station_id` to stage1 audit; expect honest MISSING breakdown, no crash, no canned zero-dash pass.

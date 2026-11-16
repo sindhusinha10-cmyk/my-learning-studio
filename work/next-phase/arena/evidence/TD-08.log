@@ -1,0 +1,5 @@
+== TD-08 book gates at e99031d
+test_history_acceptance.py: All scanned history modules passed 100% of Acceptance Criteria! (28 of 28)
+verify_topic_acceptance.py history/book/src/16-advent-europeans-expansion.html: [SUCCESS] ALL ACCEPTANCE CRITERIA PASSED
+nodash.py absolute paths (src and book copies of 16): no dashes on the served surfaces
+RESULT: PASS (ARS-08)

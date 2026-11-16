@@ -39,6 +39,16 @@
 - `book/audit/ARENA-APP-REVIEW-01.md` (formal commit-pinned review report).
 - Register `book/audit/SHARED-TASK-REGISTER-F3417D95-01.md` Section 5.4 plus TR-06 status refresh (Arena AI is nominated register writer per `subjects/webapp-planning/CHIEF-QUESTIONS.md` Q3).
 
+## Entry 6: cycle 2 at `d445227` (Kilo artifacts review and owner decisions)
+
+- Baseline: sandbox turn boundary had reset HEAD to `6cace18` again; verified tracked paths against `origin/arena/f3417d95-mp` (d445227), re-anchored with `git reset --mixed` plus worktree restore; clean tree.
+- Read Kilo artifacts `work/next-phase/kilo/reality-and-gaps.md`, `design.md`, `feature-spec.md`, cross-read `tasks.md` and `execution-log.md`; review written to `kilo-artifact-review.md`; QA-02 RESOLVED.
+- Verification batch (parallel native checks; no subagent tool exists in this session, see QA-08): reproduced Kilo-cited nodash command (exit 1, missing path); inventoried fixture keys and 01A ids (01A.5 absent; model_answers and five design props absent); confirmed `polity/assets/img` holds webp assets but no scene-* files; confirmed `output: 'standalone'` vs claimed static export.
+- Independent L2 attempt: `npm ci` OK from lockfile; `npm run build` FAILED at next/font Google fetch of Inter (layout.tsx) in restricted egress; evidence saved to `evidence/TD-17-L2-BUILD.log`; node_modules and .next removed afterwards.
+- Discovered prior-cycle evidence logs were never committed because root `.gitignore` line 7 ignores `*.log`; recreated all evidence files from captured outputs and force-added them this cycle so the evidence base is durable.
+- Owner decisions received and recorded in register: OD-01 backend must target Python 3.11 with Kilo fixing F-09 syntax; OD-02 real browser testing required for responsive and a11y signoff, TD-09 and TD-10 stay NOT RUN with repro steps and are delegated to a browser-equipped session or orchestrator.
+- Retest trigger check: app.py and webapp sources unchanged at d445227, so TD-04, TD-05, TD-13 remain BLOCKED (QA-05); TR-04 remains BLOCKED on missing History audit deliverable (QA-06).
+
 ## Takeover and continuity state
 
 - No background processes left running; the failed uvicorn attempt exited on its own and was not restarted.

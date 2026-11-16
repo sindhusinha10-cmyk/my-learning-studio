@@ -1,0 +1,9 @@
+== TD-02 rendered loopback hrefs at e99031d
+webapp/src/app/page.tsx:408: href="http://127.0.0.1:8095/book/read.html"
+webapp/src/app/page.tsx:453: href="http://127.0.0.1:8095/blueprint"
+webapp/src/app/page.tsx:504: href="http://127.0.0.1:8095/pipeline"
+webapp/src/app/page.tsx:589: href="http://127.0.0.1:8095/blueprint?chapter=01&level=chapter"
+webapp/src/app/page.tsx:597: href="http://127.0.0.1:8095/blueprint?chapter=01&level=atom"
+webapp/src/components/SubjectDetail.tsx:382: href="http://127.0.0.1:8095/blueprint"
+webapp/src/components/SubjectDetail.tsx:390: href="http://127.0.0.1:8095/book/read.html"
+RESULT: FAIL (ARS-02), 7 rendered loopback hrefs (F-01)

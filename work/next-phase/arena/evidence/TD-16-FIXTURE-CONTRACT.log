@@ -1,0 +1,6 @@
+== fixture contract keys vs feature-spec required fields (at d445227)
+keys present in webapp/src/lib/polityData.ts: exam_scope, exam_trap, id, image_prompt, mechanism, outcome, part_id, part_name, primary_authorities, scene_image, scope, stepper_svg, subtopic_id, subtopics, svg_spec, thesis, title, topic_id, topics, trigger
+missing but required by feature-spec or design: model_answers, cognitiveLadder, householdAnalogy, contemporary, sketchInstructions, sourceCitations
+01A subtopic ids present: 01A.1, 01A.2, 01A.3, 01A.4 (01A.5 absent)
+scene_image refs: polity/assets/img/scene-01a-01.jpg etc; no scene-* files exist in polity/assets/img (dir holds 01-i*.webp)
+RESULT: FAIL contract mismatch (F-12), doc contradiction (F-11), asset path mismatch (F-15)

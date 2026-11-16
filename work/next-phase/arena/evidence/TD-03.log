@@ -1,0 +1,9 @@
+== TD-03 CORS block (subjects/polity/app.py:26-33)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+RESULT: FAIL (ARS-03) wildcard origins with credentials (F-02)

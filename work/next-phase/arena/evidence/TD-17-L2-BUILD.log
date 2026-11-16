@@ -1,0 +1,7 @@
+== L2 build attempt at d445227 in restricted-egress sandbox
+npm ci: OK from webapp/package-lock.json
+npm run build: FAILED; next/font google fetch of Inter (src/app/layout.tsx) retried 3x then FetchError ECONNRESET (fonts.googleapis.com outside egress allowlist)
+webpack: Failed to compile. src/app/layout.tsx next/font error
+classification: environment restriction PLUS build-time external dependency defect; KILO.md directs preferring local assets (F-14)
+Kilo claim cross-check: reality-and-gaps says static export 7 pages; next.config.js says output standalone; Kilo execution-log says 4 pages at 17:00Z and 7 pages at 18:55Z (F-13)
+RESULT: BLOCKED in sandbox; reproducible only with font egress or local fonts

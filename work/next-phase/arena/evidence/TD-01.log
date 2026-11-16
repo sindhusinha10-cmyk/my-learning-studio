@@ -1,0 +1,6 @@
+== TD-01 fetch base
+BACKEND_BASE selection (webapp/src/lib/polityApi.ts:49-51):
+const BACKEND_BASE = typeof window === 'undefined' 
+  ? 'http://127.0.0.1:8095' 
+  : '/api/polity';
+Browser branch is relative: PASS (ARS-01)
