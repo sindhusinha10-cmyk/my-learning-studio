@@ -348,3 +348,14 @@ implemented this cycle, verified live, and codified as harness checks so they ca
    fixture backfill, routed to Kilo), QA-14 (F-22 chapter boundary ruling) and QA-15 (backend runtime
    manifest). Kilo-owned defects F-02, F-03, F-04, F-05, F-06, F-07, F-10, F-15, F-16, F-17 and F-19
    remain open with recommendations in `work/next-phase/arena/peer-review-kilo.md` section 6.
+
+8. **Certifying harness run at the shared commit `2f3dc5d`:** 21 checks, 2 FAIL, and both FAILs are
+   Kilo-owned defects that no ruling has released to Arena: TD-04 (F-03, canned `atomic_facts_count`
+   and hardcoded `zero_dash_invariant`) and TD-05 (F-04, undisclosed static fallback plus a false
+   real-time claim). Every Arena-owned invariant is green, including the three checks that codify this
+   cycle's rulings: V10b identifier contract, V11 canonical atom layer and V11b gitignore. Catalog
+   integrity holds at 39 chapters with none empty, 43 topics, 178 subtopics, 18 of 18 stations and 60
+   Tier 4 atoms; frozen audit targets remain byte-identical to `6ed87de1`; zero dashes across 34 owned
+   documents and 6 touched code files. Browser cases remain NOT RUN per OD-02. Full table:
+   `work/next-phase/arena/evidence/VALIDATION-2f3dc5d.log` and
+   `work/next-phase/arena/VALIDATION-REPORT.md` section 6.5.

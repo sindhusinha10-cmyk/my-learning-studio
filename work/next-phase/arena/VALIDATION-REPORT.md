@@ -212,3 +212,42 @@ TD-06, TD-09, TD-10 and TD-14 remain NOT RUN per OD-02.
 
 Cycle 5 left three standing FAILs; cycle 6 leaves two, and the one that closed (V10b, F-21) closed
 because a ruling arrived and was implemented, not because a test was relaxed.
+
+### 6.5 Certifying harness run at the shared commit `2f3dc5d`
+
+Run after commit and push, so V1 is evaluated against shared state. Full table:
+`work/next-phase/arena/evidence/VALIDATION-2f3dc5d.log`.
+
+| Check | Status | Detail |
+| --- | --- | --- |
+| V1 git sanity | PASS | `2f3dc5d`, HEAD equals origin, tree clean |
+| V2 zero-dash owned docs | PASS | 34 files scanned |
+| V2b zero-dash touched code | PASS | 6 files scanned |
+| V3 history gates | PASS | 28 of 28 modules, 56 of 56 files accepted |
+| V4 structural sweep | PASS | 56 files clean |
+| V5 frozen audit targets | PASS | empty diff since `6ed87de1` |
+| V6 doc consistency | PASS | 26 shas resolve, 22 evidence files tracked |
+| V7 TR-08 fixes hold | PASS | all five authorized fixes verified |
+| V7b scope discipline | PASS | F-02, F-03, F-04 anchors intact; no unauthorized edits |
+| V9 dossier claim | PASS | independently confirmed at HEAD |
+| V9b fixture exposes 01A.5 | PASS | transcribed from the verified dossier |
+| V10 catalog integrity | PASS | 39 chapters none empty, 43 topics, 178 subtopics, 18 of 18 stations, 60 atoms |
+| V10b identifier contract | PASS | all 5 fixture ids resolve (was FAIL in cycle 5) |
+| V11 canonical atom layer | PASS | 5 loaded, crosswalk published for 5, legacy ids intact, zero dashes |
+| V11b gitignore ruling | PASS | `.next/`, `node_modules/`, `.venv*/` present and effective |
+| V8 TD-04 live retest | **FAIL** | Kilo-owned F-03, outside every released scope |
+| V8 TD-05 live retest | **FAIL** | Kilo-owned F-04, outside every released scope |
+| V8 TD-13 live retest | PASS | 404 with actionable detail; controls return authored content |
+| V8 L2 offline build | PASS | compiles and exits 0 with restricted egress |
+| V8 browser cases | NOT RUN | TD-06, TD-09, TD-10, TD-14 delegated per OD-02 |
+
+**RESULT: 21 checks, 2 FAIL.** Both remaining FAILs are Kilo-owned defects that no ruling has released
+to Arena: the canned invariant claims behind TD-04 (F-03) and the undisclosed static fallback behind
+TD-05 (F-04). They are retained deliberately. Harness V7b proves Arena did not touch them, and both
+were re-probed live this cycle to confirm they reproduce exactly rather than having drifted.
+
+Cycle comparison: cycle 3 ended at 11 checks with 0 FAIL because the app-side cases were still BLOCKED
+and could not run; cycle 5 ended at 19 checks with 3 FAIL once they ran and told the truth; cycle 6 ends
+at 21 checks with 2 FAIL after a ruling closed one. The rise in FAIL count across those cycles is the
+measurement system working, not the workspace degrading: a BLOCKED row hides a defect, a FAIL row
+exposes it, and only a ruling plus an implementation can turn it green.
