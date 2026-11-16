@@ -1,0 +1,59 @@
+=== TD-20 retest: canonical identifier contract (owner ruling QA-10, cycle 6) ===
+frozen criterion: every fixture subtopic_id for chapter 01A resolves with HTTP 200 and authored content
+prior state: FAIL at 45b9cfa (01A.1 and 01A.5 returned 404; only legacy 01.n.m resolved)
+backend: restarted on the canonical atom layer; fastapi 0.163.1, uvicorn 0.54.0, python 3.11.2
+
+--- CASE A: canonical ids as used by polityData.ts and the dossiers ---
+01A.1 -> HTTP 200 | fields=16 | title=The Royal Charter of 1600 and The Surat Mercantile Foothold (1600-1615)
+01A.2 -> HTTP 200 | fields=16 | title=The Surat Foothold, Swally, and the Roe Embassy (1612-1619)
+01A.3 -> HTTP 200 | fields=16 | title=Crown Devolution, the Presidency Triad, and Mayor's Courts (1661-1726)
+01A.4 -> HTTP 200 | fields=16 | title=The Farrukhsiyar Farman of 1717 and The Dastak Fracture (1717-1756)
+01A.5 -> HTTP 200 | fields=16 | title=The Plassey Crisis: Power Without Title (1756-1757) and the 1765 Diwani Brid
+
+--- CASE B: zero-dash invariant on every canonical payload ---
+dash violations: none (0 em, 0 en across all 5 canonical payloads)
+
+--- CASE C: provenance and crosswalk carried in the payload ---
+source_path   : polity/01-blueprints/canonical/part-01/ch-01a/subtopics/subtopic-01A.1.md
+dossier_status: VERIFIED SOURCED: parsed from the canonical Subtopic Atom Blueprint at import time
+legacy_ids    : ['01.1.1']
+crosswalk     : both cover the Royal Charter of 31 December 1600 and the mercantile monopoly
+01A.5 legacy  : ['01.1.2'] | partial: legacy 01.1.2 covers the Treaty of Allahabad and the 1765 Diwani, which
+
+--- CASE D: regression, legacy ids and boundary cases must be unchanged ---
+/api/blueprints/01A/01.1.1             -> HTTP 200
+/api/blueprints/01A/01.4.3             -> HTTP 200
+/api/blueprints/99Z                    -> HTTP 404
+/api/blueprints/01A/99.9               -> HTTP 404
+/api/blueprints/01A                    -> HTTP 200
+/api/blueprints/01B                    -> HTTP 404
+
+--- CASE E: station pipeline unaffected (TD-19 assertions) ---
+stage1 STATION-p1-s1 -> HTTP 200
+  score 100 status PASSED title How the British arrived
+
+--- CASE F: TD-04 and TD-05 defects must still reproduce (no accidental fix, no regression) ---
+  atomic_facts_count : PASSED (3 facts)
+  zero_dash_invariant: PASSED (0 em-dashes, 0 en-dashes)
+  free-models -> HTTP 200 in 0.049911s
+  note: All listed models have zero prompt and zero completion cost. Auto-discovered in real tim
+  disclosure keys present: none
+
+--- CASE G: repo-relative source_path confirmed live after restart ---
+  source_path: subjects/polity/01-blueprints/canonical/part-01/ch-01a/subtopics/subtopic-01A.5.md
+  exists on disk: True
+  title: The Plassey Crisis: Power Without Title (1756-1757) and the 1765 Diwan
+  payload fields: 16
+
+=== VERDICT: PASS (was FAIL at 45b9cfa) ===
+Frozen criterion: every fixture subtopic_id for chapter 01A resolves with HTTP 200 and authored content.
+Result: 01A.1 to 01A.5 all return HTTP 200 carrying the canonical dossier text, zero em-dashes and
+zero en-dashes across all five payloads, with provenance (source_path, dossier_status) and the
+published crosswalk (legacy_ids, crosswalk_basis) inside each payload.
+No regressions: legacy 01.1.1 and 01.4.3 still 200; boundary cases 99Z and 01A/99.9 still 404, so
+TD-13 remains PASS; the station pipeline still scores 100 for STATION-p1-s1, so TD-19 holds.
+Not fixed and still honest: /api/blueprints/01B remains 404 because chapters 01B and 01C are absent
+from the catalog (F-19, QA-11); Arena will not invent them.
+Deliberately untouched: TD-04 and TD-05 defects still reproduce exactly (canned atomic_facts_count
+and zero_dash_invariant; free-models note still claims real time with no disclosure keys), so their
+FAIL verdicts stand and harness V7b scope discipline remains satisfied.

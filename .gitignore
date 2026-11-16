@@ -8,3 +8,9 @@ polity/work/preview/
 scratch/
 .kilo/
 Oct 26 - 01_03/
+
+# verification and build artifacts (owner ruling QA-13, cycle 6): these are generated,
+# never authored, and must not be committed by any agent working from a dirty tree
+.next/
+node_modules/
+.venv*/

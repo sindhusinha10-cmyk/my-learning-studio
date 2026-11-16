@@ -152,3 +152,63 @@ are retained as standing FAIL rows on purpose, so the harness cannot report a cl
 the API still publishes an uncomputed invariant claim and a false real-time disclosure. No Arena-owned
 invariant fails: dashes, history gates, frozen targets, documentation consistency, catalog integrity
 and scope discipline are all green.
+
+---
+
+## 6. Cycle 6 addendum: owner rulings implemented (base `45b9cfa`)
+
+Sections 1 to 5 are preserved unchanged. This addendum covers cycle 6, in which the owner ratified the
+TR-08a repairs (OD-04), ruled the identifier scheme (OD-05) and ordered the ignore rules (OD-06).
+
+### 6.1 Alignment matrix for the cycle 6 rulings
+
+| Ruling | Verified state | Evidence |
+| --- | --- | --- |
+| OD-04: TR-08a repairs formally ratified | DONE. Register TR-08 row now reads COMPLETE and RATIFIED; QA-12 resolved with the owner's words quoted; Kilo review rights preserved | register 4B and TR-08 row, `QUESTIONS.md` |
+| OD-05: standardize on hierarchical dot notation so frontend routes resolve without 404s | DONE. `01A.1` to `01A.5` all return HTTP 200 with authoritative dossier content; legacy `01.n.m` ids still resolve, so nothing regressed. TD-20 FAIL to PASS | `TD-20-CANONICAL-IDS.log`, harness V10b and V11 |
+| OD-06: add `.next/`, `node_modules/`, `.venv*/` to `.gitignore` | DONE and verified effective with `git check-ignore -v` on all three live paths; `git status` no longer lists generated output | harness V11b |
+| TR-04 remains paused | HELD. `history/audit/KILO-HISTORY-AUDIT-01.md` re-verified absent at HEAD; no disposition work started | `git` probe, register 5.9 item 6 |
+
+### 6.2 Why the identifier ruling was implemented by derivation, not by aliasing
+
+The ruling allowed either standardizing on `01A.n` or a unified mapping in `polityData.ts`. Arena first
+tested whether a mapping was even sound, by comparing titles on both sides. Result: of the five canonical
+atoms, one has a genuine legacy counterpart (`01A.1` to `01.1.1`, both the Royal Charter of 1600), one has
+a partial counterpart (`01A.5` to `01.1.2`, the Diwani bridge half only), and three have none at all
+(Surat and the Roe embassy, the Presidency triad and Mayor's Courts, the Farrukhsiyar farman and the
+Dastak fracture). The legacy topics span 1600 to 1950, which is canonical 01B, 01C and 02 territory.
+
+A crosswalk would therefore have bound authored content to wrong identifiers while rendering plausibly,
+which is the failure mode Arena declined in cycle 5. The implemented alternative treats the canonical
+dossiers as the single source of truth: they are parsed at import time and attached additively, so the
+canonical ids serve real authored content and the legacy ids keep working. Three assertions enforce that
+the derivation can never clobber an existing entry, which is the rule recorded after F-18 destroyed
+chapter 01A. Every payload carries `source_path`, `dossier_status`, `legacy_ids` and `crosswalk_basis`,
+so a reader can see where the text came from and where no legacy counterpart exists.
+
+### 6.3 New finding and the decision it requires
+
+F-22: the catalog's chapter 01A carries canonical metadata (all 39 shared chapter titles match the
+fixture exactly) but legacy topics spanning the entire syllabus, which is also why chapters 01B and 01C
+appear missing (F-19): their content already sits inside 01A. Re-homing those topics would change
+subtopic ids and break all 18 `STATION_MAP` targets plus the stage1 audit path, so QA-14 puts two
+options to the Chief or owner rather than editing authored structure as a side effect of an identifier
+fix. Arena implemented neither option.
+
+### 6.4 Harness state after cycle 6
+
+21 checks. Green: V1 git sanity, V2 zero-dash on 31 owned documents, V2b zero-dash on 6 touched code
+files, V3 history gates (28 of 28 modules, 56 of 56 files), V4 structural sweep, V5 frozen audit targets
+byte-identical to `6ed87de1`, V6 documentation consistency, V7 TR-08 fixes hold, V7b scope discipline,
+V9 and V9b dossier and fixture claims, V10 catalog integrity (39 chapters none empty, 43 topics, 178
+subtopics, 18 of 18 stations, 60 atoms), V10b identifier contract, V11 canonical atom layer, V11b
+gitignore ruling, V8 TD-13 and V8 L2 offline build.
+
+Still FAIL, both Kilo-owned and outside every released scope: V8 TD-04 (F-03, canned `atomic_facts_count`
+at `app.py:3913` and hardcoded `zero_dash_invariant` at `app.py:3917`) and V8 TD-05 (F-04, undisclosed
+static fallback plus a false real-time claim). Both were re-probed this cycle after the identifier work
+and reproduce exactly, which is the point of V7b: Arena proves it did not touch them. Browser cases
+TD-06, TD-09, TD-10 and TD-14 remain NOT RUN per OD-02.
+
+Cycle 5 left three standing FAILs; cycle 6 leaves two, and the one that closed (V10b, F-21) closed
+because a ruling arrived and was implemented, not because a test was relaxed.

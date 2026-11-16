@@ -38,9 +38,9 @@ def v1_git_sanity():
     head = git("rev-parse", "HEAD")
     remote = git("rev-parse", "origin/arena/f3417d95-mp")
     dirty = run(["git", "status", "--porcelain"]).stdout.strip()
-    # GENERATED_PATHS are build and interpreter artifacts that must never be committed
-    # (root .gitignore does not list them; see VALIDATION-REPORT recommendation R-GEN).
-    # Excluding them is not a weakening: they are outputs of this cycle's own verification.
+    # GENERATED_PATHS are build and interpreter artifacts that must never be committed.
+    # Root .gitignore now lists them (owner ruling QA-13, cycle 6; verified by V11b), so this
+    # allowlist is a belt-and-braces guard for older checkouts rather than a workaround.
     def ignorable(l):
         path = l[3:].strip()
         if SELF and path.endswith(SELF):
@@ -293,6 +293,72 @@ def v10b_id_contract():
         f"F-21 OPEN: UI ids {ui} vs API ids {api[:3]}...{api[-1:]}; overlap={overlap or 'none'}; needs Chief/owner ruling")
 
 
+CANONICAL_PROBE = """
+import json, os, sys
+sys.path.insert(0, "/home/user/mp")
+from subjects.polity.hierarchical_catalog import (SUBTOPICS_CATALOG as S, CANONICAL_LOAD_REPORT as R,
+    CANONICAL_CROSSWALK as X)
+canon = sorted(k for k in S if k.startswith("01A."))
+out = {"report": R, "canonical": canon, "crosswalk_published": sorted(X), "problems": []}
+for k in canon:
+    e = S[k]
+    sp = e.get("source_path", "")
+    if not sp or not os.path.isfile(os.path.join("/home/user/mp", sp)):
+        out["problems"].append(f"{k}: source_path missing or not on disk ({sp!r})")
+    if not e.get("dossier_status"):
+        out["problems"].append(f"{k}: no dossier_status provenance")
+    if "legacy_ids" not in e or not e.get("crosswalk_basis"):
+        out["problems"].append(f"{k}: crosswalk not published in payload")
+    for field in ("trigger", "mechanism", "outcome", "exam_trap"):
+        if not e.get(field):
+            out["problems"].append(f"{k}: pillar field {field} empty")
+for legacy in ("01.1.1", "01.4.3"):
+    if legacy not in S:
+        out["problems"].append(f"regression: legacy id {legacy} no longer resolves")
+print(json.dumps(out))
+"""
+
+
+def v11_canonical_layer():
+    """Owner ruling QA-10: canonical dot-notation ids must resolve, additively, with provenance."""
+    r = run([sys.executable, "-c", CANONICAL_PROBE])
+    if r.returncode != 0:
+        add("V11 canonical atom layer (QA-10 ruling)", "FAIL", f"probe failed: {r.stderr.strip()[:140]}")
+        return
+    d = json.loads(r.stdout.strip().splitlines()[-1])
+    rep = d["report"]
+    probs = list(d["problems"])
+    if rep.get("missing_files"):
+        probs.append(f"missing dossier files: {rep['missing_files'][:2]}")
+    if rep.get("missing_sections"):
+        probs.append(f"dossier sections absent: {list(rep['missing_sections'])[:3]}")
+    if rep.get("dash_violations"):
+        probs.append(f"dash violations in parsed content: {rep['dash_violations'][:3]}")
+    if sorted(rep.get("loaded", [])) != [f"01A.{i}" for i in range(1, 6)]:
+        probs.append(f"loaded set is {rep.get('loaded')}")
+    add("V11 canonical atom layer: 01A.1 to 01A.5 resolve with provenance, no clobber, zero dashes",
+        "PASS" if not probs else "FAIL",
+        f"loaded={len(rep.get('loaded', []))} crosswalk={len(d['crosswalk_published'])} legacy ids intact"
+        if not probs else "; ".join(probs))
+
+
+def v11b_gitignore():
+    """Owner ruling QA-13: generated artifacts must be ignored so no agent commits build output."""
+    gi = open(os.path.join(ROOT, ".gitignore"), encoding="utf-8").read()
+    want = [".next/", "node_modules/", ".venv*/"]
+    missing = [w for w in want if w not in gi]
+    not_ignored = []
+    for path in ("webapp/.next", "webapp/node_modules", ".venv-tr08"):
+        if os.path.exists(os.path.join(ROOT, path)):
+            r = run(["git", "check-ignore", "-q", path])
+            if r.returncode != 0:
+                not_ignored.append(path)
+    ok = not missing and not not_ignored
+    add("V11b gitignore covers generated artifacts (QA-13 ruling)", "PASS" if ok else "FAIL",
+        "`.next/`, `node_modules/` and `.venv*/` present and effective" if ok
+        else f"missing entries={missing}; present but not ignored={not_ignored}")
+
+
 def v8_retest_triggers():
     """Report the live retest verdicts from durable evidence, never a hardcoded status."""
     live = [("TD-04", "TD-04-LIVE.log"), ("TD-05", "TD-05-LIVE.log"), ("TD-13", "TD-13-LIVE.log")]
@@ -336,6 +402,8 @@ def main():
     v9_claim_verification()
     v10_catalog_integrity()
     v10b_id_contract()
+    v11_canonical_layer()
+    v11b_gitignore()
     v8_retest_triggers()
     print(f"=== ARENA VALIDATION HARNESS at {head[:12]} ===")
     fails = 0

@@ -195,6 +195,81 @@ Three harness FAILs remain open by design and are all attributable outside Arena
 fails. The venv, `.next` and `node_modules` directories are generated verification artifacts and are
 deliberately not committed.
 
+## Entry 9: cycle 6, owner rulings implemented at base `45b9cfa`
+
+**Trigger.** Owner message ratifying TR-08a (QA-12), ruling the identifier scheme (QA-10), ordering
+`.gitignore` additions (QA-13), and restating that TR-04 remains paused until Kilo commits
+`history/audit/KILO-HISTORY-AUDIT-01.md`.
+
+**Re-anchor (Rule 1).** `git fetch`: HEAD equals origin equals `45b9cfa`, tree clean apart from
+generated directories, zero new Kilo commits since cycle 5. TR-01 audit re-verified ABSENT, so TR-04
+stays paused and no disposition work was started.
+
+**OD-06 (QA-13) implemented first.** Root `.gitignore` gained `.next/`, `node_modules/` and `.venv*/`
+under a comment naming the ruling. Verified with `git check-ignore -v` on `webapp/.next`,
+`webapp/node_modules` and `.venv-tr08` (all three matched), and `git status --porcelain` dropped from
+four entries to one, so generated output can no longer be blanket-staged. The manifest half of QA-13 was
+not ruled on; re-raised as QA-15 rather than assumed, since a wrong pin governing Kilo's runtime is worse
+than no manifest.
+
+**OD-05 (QA-10): evidence before implementation.** The ruling permits either standardizing on `01A.n` or
+a unified mapping in `polityData.ts`. To choose without guessing, Arena compared the two schemes
+title by title:
+
+| Canonical dossier (authoritative) | Legacy catalog entry |
+| --- | --- |
+| 01A.1 Royal Charter of 1600 and the Surat Mercantile Foothold (1600-1615) | `01.1.1` Royal Charter of 1600 and the Mercantile Monopoly: genuine counterpart |
+| 01A.2 Surat Foothold, Swally and the Roe Embassy (1612-1619) | none |
+| 01A.3 Crown Devolution, Presidency Triad and Mayor's Courts (1661-1726) | none |
+| 01A.4 Farrukhsiyar Farman of 1717 and the Dastak Fracture (1717-1756) | none |
+| 01A.5 Plassey Crisis and the 1765 Diwani Bridge | `01.1.2` Treaty of Allahabad and the Diwani: partial, bridge half only |
+
+The legacy chapter 01A topics span 1600 to 1950 (Regulating Act 1773, Charter Acts, Crown Rule to 1947,
+Article 372 lineage), which is canonical chapters 01B, 01C and 02 territory. So the schemes are
+different decompositions over different spans, and any alias would bind authored content to wrong
+identifiers. Also verified: all 39 chapter titles shared by catalog and fixture match exactly, and only
+01B and 01C are absent, which bounds the divergence precisely.
+
+**Implementation.** `hierarchical_catalog.py` gained a canonical atom layer that runs at import:
+`CANONICAL_SUBTOPIC_DIRS` points at the dossier directory, `_parse_canonical_dossier` extracts the H1
+title, the four pedagogical pillars from the numbered bold bullets, and sections 3 to 8 (citations, SVG
+spec, scene plate, 45 second sketch, model answers, contemporary), omitting any field the dossier does
+not contain instead of filling placeholders. `attach_canonical_atoms` appends topic group
+`01A.canonical` to chapter 01A and registers the atoms in `SUBTOPICS_CATALOG` under canonical ids.
+Content is parsed from the dossiers, never duplicated into the literal, so there is one source of truth.
+Three assertions enforce the F-18 rule: a canonical id may not clobber an existing `SUBTOPICS_CATALOG`
+entry, the topic group may not already exist, and no canonical atom id may collide with a legacy
+subtopic id. `CANONICAL_CROSSWALK` publishes the legacy correspondence as data with a written basis per
+atom, and `CANONICAL_LOAD_REPORT` records loaded ids, missing files, missing sections and dash
+violations so the derivation is auditable rather than trusted.
+
+**Live verification (backend stopped and restarted on the new code, since a running server holds stale
+modules).** All five canonical ids return HTTP 200 with the dossier titles; zero em-dashes and zero
+en-dashes across all five payloads; each payload carries `source_path` (repo-relative, confirmed to
+exist on disk), `dossier_status`, `legacy_ids` and `crosswalk_basis`. Regressions checked and none
+found: `01.1.1` and `01.4.3` still 200, `99Z` and `01A/99.9` still 404 (TD-13 holds), `STATION-p1-s1`
+still scores 100 (TD-19 holds). Catalog measures: 39 chapters none empty, topics 42 to 43, subtopics
+173 to 178, stations 18 of 18, atoms 60. TD-04 and TD-05 were re-probed deliberately and both defects
+reproduce exactly, confirming no accidental fix and no regression, so their FAIL verdicts stand and
+harness V7b scope discipline still passes. Evidence: `evidence/TD-20-CANONICAL-IDS.log`.
+
+**One fix found by re-reading my own output.** The first loader version emitted `source_path` relative
+to `subjects/`, producing `polity/01-blueprints/...`, which does not match how every audit document
+cites paths. Corrected to repo-relative (`subjects/polity/01-blueprints/...`) and re-verified live after
+another restart. Recorded because provenance that cannot be resolved by a reader is not provenance.
+
+**New finding and new question.** F-22: the catalog's chapter 01A carries canonical metadata but legacy
+topics spanning the whole syllabus, which is also why 01B and 01C look missing (F-19). Not fixed:
+re-homing topics would change subtopic ids and break all 18 `STATION_MAP` targets plus the stage1 audit
+path, so QA-14 puts two migration options to the Chief or owner. TD-21 added to the frozen design for
+the no-clobber, provenance and load-report assertions; harness V11 enforces them and V11b enforces the
+gitignore ruling.
+
+**Harness state after cycle 6:** 21 checks. PASS: V1, V2 (31 docs), V2b (6 code files), V3 (28 of 28,
+56 of 56), V4, V5 frozen targets, V6, V7, V7b, V9, V9b, V10, V10b, V11, V11b, V8 TD-13, V8 L2 build.
+FAIL: V8 TD-04 and V8 TD-05, both Kilo-owned (F-03, F-04) and outside every released scope. NOT RUN:
+browser cases per OD-02. F-21 and V10b, which were standing FAIL rows in cycle 5, are now green.
+
 ## Takeover and continuity state
 
 - No background processes left running; the failed uvicorn attempt exited on its own and was not restarted.

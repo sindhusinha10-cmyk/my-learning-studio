@@ -5,9 +5,9 @@ Consolidated independent review of the Kilo workstream, prepared by Arena AI und
 
 | Field | Value |
 | --- | --- |
-| Review base | `a21c19e` (shared HEAD at review time; app code unchanged since `e99031d`) |
+| Review base | `a21c19e` (shared HEAD at review time; app code unchanged since `e99031d`). Cycle 6 addendum reflects the TR-08 fixes at `45b9cfa` and the QA-10 ruling implemented on top |
 | Consolidates | `work/next-phase/arena/kilo-artifact-review.md`, findings F-00 to F-16, `book/audit/ARENA-APP-REVIEW-01.md` |
-| Adds | findings F-17 to F-21 discovered while executing the TR-08 unblock packet |
+| Adds | findings F-17 to F-22 discovered while executing the TR-08 unblock packet and the QA-10 identifier ruling |
 | Method | Live backend boot on Python 3.11.2, HTTP probes against the running service, AST and tokenize level source analysis, production build, and the Arena validation harness. No claim in this file rests on reading code alone when a live probe was possible. |
 | Evidence | `work/next-phase/arena/evidence/TD-04-LIVE.log`, `TD-05-LIVE.log`, `TD-13-LIVE.log`, `TD-02-RETEST.log`, `L2-BUILD-TR08.log` |
 | Reviewer independence | Arena is not the author of any artifact reviewed here. Self-checks by an author are not accepted as review evidence. |
@@ -221,6 +221,40 @@ table from `01A.n` to `01.n.m` and have the API accept both. Whichever is chosen
 test that every `subtopic_id` in `polityData.ts` resolves to HTTP 200 on
 `/api/blueprints/{chapter}/{id}`. That one test would have caught this immediately.
 
+#### Ruling received and implemented (cycle 6, OD-05)
+
+The owner ruled: standardize on the hierarchical dot notation such as `01A.1`, or a unified mapping in
+`polityData.ts`, so frontend routes resolve without 404s. Arena implemented the first option, because
+the evidence gathered while ruling out a guessed crosswalk showed the two schemes are not two
+spellings of the same content:
+
+- The canonical dossiers are the authoritative authored content for `01A.1` to `01A.5`.
+- The legacy catalog entries `01.1.1` to `01.4.3` decompose a much broader 1600 to 1950 arc, and three
+  of the five canonical atoms (Surat and the Roe embassy, the Presidency triad and Mayor's Courts, the
+  Farrukhsiyar farman and the Dastak fracture) have no legacy counterpart at all.
+
+So a crosswalk in either direction would have bound authored content to the wrong identifiers. Instead
+`hierarchical_catalog.py` now derives a canonical atom layer at import time: it parses the five dossier
+files, attaches them additively to chapter 01A as topic group `01A.canonical`, and registers them in
+`SUBTOPICS_CATALOG` under the canonical ids. Legacy ids keep resolving, so nothing regresses. Content is
+parsed from the dossiers rather than duplicated into the literal, which keeps a single source of truth
+and prevents drift. The derivation asserts it never clobbers an existing entry, which is the rule
+recorded after F-18.
+
+Each canonical payload now carries provenance and the published crosswalk: `source_path` (repo-relative,
+verified to exist on disk), `dossier_status`, `legacy_ids` and `crosswalk_basis`. Empty `legacy_ids` is
+the honest answer for three atoms and is the evidence base for the new F-22.
+
+Live verification: `01A.1` to `01A.5` all return HTTP 200 with dossier text and zero dashes; `01.1.1`
+and `01.4.3` still 200; `99Z` and `01A/99.9` still 404 so TD-13 holds; the station pipeline still
+scores 100. TD-20 moved from FAIL to PASS, TD-21 was added for the no-clobber and provenance
+assertions, and harness checks V10b and V11 now enforce both permanently.
+
+Kilo's remaining work on this item is the structural one, not the identifier one: F-22 and QA-14. The
+catalog's chapter 01A holds canonical metadata but legacy topics spanning the entire syllabus, which is
+also why 01B and 01C look missing (F-19). Re-homing those topics would change subtopic ids and break all
+18 `STATION_MAP` targets, so it needs a ruling and a migration plan rather than a side-effect edit.
+
 ### 4.2 Author the missing chapters instead of aliasing them (F-19)
 
 `CHAPTERS_CATALOG` contains 39 chapters: `01A` then `02` to `39`. Chapters `01B` and `01C` are
@@ -325,7 +359,8 @@ exits 0 offline; built client chunks contain zero loopback literals.
 
 | Item | Blocked on |
 | --- | --- |
-| F-21 identifier ruling | Chief or owner decision; both options are costed in section 4.1 |
+| F-22 canonical chapter boundaries | Chief or owner ruling (QA-14): migrate legacy topics `01.2`, `01.3`, `01.4` into canonical 01B, 01C and 02 with a station remap, or keep the legacy arc as an explicitly labelled overview. Arena implemented neither, because both change authored structure |
+| Backend runtime manifest | Owner or Chief routing (QA-15): no `requirements.txt` exists although the backend needs fastapi and uvicorn; the working combination is recorded only in evidence logs |
 | F-19 chapters 01B and 01C | Kilo authoring from existing dossiers; Arena must not invent chapter content |
 | F-02, F-04, F-05, F-06, F-07, F-15 | Kilo ownership; outside the released TR-08 scope |
 | TD-09, TD-10 responsive and accessibility signoff | A real browser, delegated per owner decision OD-02 |

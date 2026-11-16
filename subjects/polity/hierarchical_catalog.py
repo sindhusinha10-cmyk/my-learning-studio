@@ -10,6 +10,10 @@ Tier 4: Sub-Atomic Atom Level (Book Headings H1-H4, Full Substantive Content, Re
 Strict Zero-Dash Invariant enforced (0 em-dashes, 0 en-dashes).
 """
 
+import glob
+import os
+import re
+
 CHAPTERS_CATALOG = {
 "01A": {
         "id": "01A",
@@ -4521,3 +4525,153 @@ for ch_id, ch_data in list(CHAPTERS_CATALOG.items()):
                     for st_k, st_target in STATION_MAP.items():
                         if st_target == s_id:
                             SUBATOMIC_ATOMS_ENRICHED[st_k] = atom_copy
+
+
+# ---------------------------------------------------------------------------
+# Canonical atom layer (owner ruling QA-10, cycle 6; finding F-21)
+#
+# Ruling: standardize on hierarchical dot notation such as "01A.1" so frontend
+# routes resolve without 404s.
+#
+# Evidence that decided the implementation: the canonical dossiers under
+# 01-blueprints/canonical/part-01/ch-01a/subtopics/ are the authoritative
+# authored content for ids 01A.1 to 01A.5, while the legacy entries above
+# (01.1.1 to 01.4.3) decompose a much broader 1600 to 1950 arc. The two schemes
+# are different granularities over different spans, so aliasing one onto the
+# other would bind authored content to the wrong identifiers. Instead the
+# canonical dossiers are loaded as the source of truth for the canonical ids and
+# the legacy ids keep resolving, so neither scheme 404s.
+#
+# This derivation is additive and asserts that it never clobbers an existing
+# entry, which is the rule recorded after the F-18 alias block destroyed
+# chapter 01A. Content is parsed from the dossier files rather than duplicated
+# into this literal, so there is exactly one source of truth and no drift.
+# ---------------------------------------------------------------------------
+
+CANONICAL_SUBTOPIC_DIRS = {
+    "01A": os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "01-blueprints", "canonical", "part-01", "ch-01a", "subtopics"),
+}
+
+# Published crosswalk from canonical atom id to legacy catalog ids. None means
+# the legacy catalog has no counterpart, which is itself a finding: the legacy
+# chapter 01A never covered Surat, Swally, the Roe embassy, the Presidency
+# triad, Mayor's Courts, the Farrukhsiyar farman, the Dastak fracture or
+# Plassey. Recorded as F-22 rather than silently mapped.
+CANONICAL_CROSSWALK = {
+    "01A.1": {"legacy_ids": ["01.1.1"],
+              "basis": "both cover the Royal Charter of 31 December 1600 and the mercantile monopoly"},
+    "01A.2": {"legacy_ids": [],
+              "basis": "no legacy counterpart: Surat factory, Swally and the Roe embassy are absent from the legacy catalog"},
+    "01A.3": {"legacy_ids": [],
+              "basis": "no legacy counterpart: Crown devolution, the Presidency triad and Mayor's Courts are absent"},
+    "01A.4": {"legacy_ids": [],
+              "basis": "no legacy counterpart: the Farrukhsiyar farman of 1717 and the Dastak fracture are absent"},
+    "01A.5": {"legacy_ids": ["01.1.2"],
+              "basis": "partial: legacy 01.1.2 covers the Treaty of Allahabad and the 1765 Diwani, which is the bridge half of this atom; the Plassey crisis half has no legacy counterpart"},
+}
+
+_PILLAR_KEYS = {"1": "trigger", "2": "mechanism", "3": "outcome", "4": "exam_trap"}
+_SECTION_KEYS = {
+    "3": "source_citations",
+    "4": "svg_spec",
+    "5": "image_prompt",
+    "6": "sketch_45s",
+    "7": "model_answers",
+    "8": "contemporary",
+}
+CANONICAL_LOAD_REPORT = {"loaded": [], "missing_files": [], "missing_sections": {}, "dash_violations": []}
+
+
+def _parse_canonical_dossier(path):
+    """Parse one Subtopic Atom Blueprint into the catalog subtopic shape.
+
+    Fields that the dossier does not contain are omitted rather than filled with
+    placeholder text, so an absence stays visible to the caller.
+    """
+    text = open(path, encoding="utf-8").read()
+    out = {}
+    m = re.search(r"^# Subtopic Atom Blueprint: \[(?P<sid>[0-9A-Z.]+)\] (?P<title>.+)$", text, re.M)
+    if not m:
+        return None
+    out["subtopic_id"] = m.group("sid")
+    out["title"] = m.group("title").strip()
+    for num, key in _PILLAR_KEYS.items():
+        pm = re.search(r"^- \*\*" + num + r"\.[^*]*\*\*\s*(?P<body>.+)$", text, re.M)
+        if pm:
+            out[key] = pm.group("body").strip()
+    parts = re.split(r"^## ", text, flags=re.M)
+    for part in parts:
+        hm = re.match(r"(?P<num>[0-9]+)\.\s", part)
+        if not hm:
+            continue
+        key = _SECTION_KEYS.get(hm.group("num"))
+        if not key:
+            continue
+        body = part.split("\n", 1)[1] if "\n" in part else ""
+        body = re.split(r"^---\s*$", body, flags=re.M)[0].strip()
+        if body:
+            out[key] = body
+    cw = CANONICAL_CROSSWALK.get(out["subtopic_id"], {})
+    out["legacy_ids"] = cw.get("legacy_ids", [])
+    out["crosswalk_basis"] = cw.get("basis", "not assessed")
+    # repo-relative, so the value matches how every audit document cites paths
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    out["source_path"] = os.path.relpath(path, repo_root).replace(os.sep, "/")
+    out["dossier_status"] = "VERIFIED SOURCED: parsed from the canonical Subtopic Atom Blueprint at import time"
+    return out
+
+
+def attach_canonical_atoms():
+    """Additively attach canonical atoms to their chapters. Never clobbers."""
+    for ch_id, d in CANONICAL_SUBTOPIC_DIRS.items():
+        ch = CHAPTERS_CATALOG.get(ch_id)
+        if ch is None:
+            CANONICAL_LOAD_REPORT["missing_files"].append(f"chapter {ch_id} absent from catalog")
+            continue
+        atoms = []
+        for f in sorted(glob.glob(os.path.join(d, f"subtopic-{ch_id}.*.md"))):
+            parsed = _parse_canonical_dossier(f)
+            if parsed is None:
+                CANONICAL_LOAD_REPORT["missing_files"].append(os.path.basename(f))
+                continue
+            sid = parsed["subtopic_id"]
+            for key, value in parsed.items():
+                if isinstance(value, str) and ("\u2014" in value or "\u2013" in value):
+                    CANONICAL_LOAD_REPORT["dash_violations"].append(f"{sid}:{key}")
+            expected = {"trigger", "mechanism", "outcome", "exam_trap", "svg_spec",
+                        "image_prompt", "model_answers", "sketch_45s", "contemporary",
+                        "source_citations"}
+            absent = sorted(expected - set(parsed))
+            if absent:
+                CANONICAL_LOAD_REPORT["missing_sections"][sid] = absent
+            assert sid not in SUBTOPICS_CATALOG, f"canonical id {sid} would clobber an existing entry"
+            atoms.append(parsed)
+        if not atoms:
+            CANONICAL_LOAD_REPORT["missing_files"].append(f"no dossiers found for {ch_id} in {d}")
+            continue
+        group_id = f"{ch_id}.canonical"
+        existing = [t.get("topic_id") for t in ch.get("topics", [])]
+        assert group_id not in existing, f"topic group {group_id} already exists"
+        for t in ch.get("topics", []):
+            for sub in t.get("subtopics", []):
+                assert sub.get("subtopic_id") not in {a["subtopic_id"] for a in atoms}, \
+                    "canonical atom id collides with a legacy subtopic id"
+        ch.setdefault("topics", []).append({
+            "topic_id": group_id,
+            "title": f"Canonical Atom Decomposition of Chapter {ch_id} (authoritative, parsed from the blueprint dossiers)",
+            "scope": "Canonical Subtopic Atom Blueprints under 01-blueprints/canonical, served under the standardized hierarchical dot notation per owner ruling QA-10",
+            "chapter_id": ch_id,
+            "subtopics": atoms,
+        })
+        TOPICS_CATALOG[group_id] = ch["topics"][-1]
+        for a in atoms:
+            entry = dict(a)
+            entry["id"] = a["subtopic_id"]
+            entry["chapter_id"] = ch_id
+            entry["topic_id"] = group_id
+            SUBTOPICS_CATALOG[a["subtopic_id"]] = entry
+            CANONICAL_LOAD_REPORT["loaded"].append(a["subtopic_id"])
+
+
+attach_canonical_atoms()

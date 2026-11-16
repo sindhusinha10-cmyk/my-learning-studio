@@ -60,7 +60,7 @@ We do **not** force one framework everywhere; each is used only where its struct
 | **TR-05** | **Disjoint Portfolio / Webapp Surface**<br>Write lock: `portfolio/**` or `webapp/**` (disjoint from `polity/`, `history/`, `economy/`, `language/`, `book/`, `tools/build_book.py`) | Current `HEAD` after TR-01 | **Kilo** | **Arena AI** | Spec Kit (brief IA/routes) + BDD smoke checks | Zero edits inside book directories; zero unapproved external API/paid/deploy calls; local static/HTTP render check; keyboard/a11y & responsive sanity. | **PENDING KILO APP CONFIRMATION:** Confirm target directory & owner scope after TR-01, then implement and log commit SHA for Arena AI review. |
 | **TR-06** | **Arena AI Review of Kilo Portfolio / Webapp Commits**<br>Write lock: `book/audit/ARENA-APP-REVIEW-01.md` + Section 5 of this register. | Post TR-05 commit | **Arena AI** | **Kilo** | BDD + Code Review | Exact `file:line` anchors, security/isolation check (no book-gate regression, no localhost hardcoding for browser clients), disposition tracking. | **IN PROGRESS (ARENA AI):** existing-code review at `e99031d` delivered in `book/audit/ARENA-APP-REVIEW-01.md` + `work/next-phase/arena/` (review-spec, test-design, findings, execution-log). Headline: P0 F-09 backend unbootable on Python 3.11 (app.py 3641, 3643; no runtime manifest), now owner-decided OD-01 (Kilo fixes syntax for 3.11); P1 F-01 rendered loopback hrefs; P1 F-02 wildcard credentialled CORS; P1 F-03 canned gate claims; P1 F-04 undisclosed provider fallback. Cycle 2: Kilo design artifacts reviewed at `d445227` in `work/next-phase/arena/kilo-artifact-review.md` adding F-10 to F-16 (evidence-integrity nodash command, 01A.4 vs 01A.5 contradiction, fixture contract mismatch incl. missing model_answers, standalone vs static-export claim, next/font Google build dependency, scene path mismatch, TR-01 label collision). UPDATED CYCLE 5 (TR-08, OD-03): no Kilo fix commit ever landed, so the owner released the lock to Arena and the retests were executed live against Arena's authorized fixes. TD-04 FAIL, TD-05 FAIL, TD-13 PASS, TD-02 PASS, L2 build PASS; consolidated peer review delivered as `work/next-phase/arena/peer-review-kilo.md`; findings extended to F-21. TD-09/10 remain NOT RUN and delegated per OD-02. |
 | **TR-07** | **H01 Structural Remediation (ancient sources module)**<br>Write lock: `history/book/src/01-ancient-sources-stone-age.html` (+ sync `history/book/01-*.html`) | `b32dbb2` | **Arena AI** | **Kilo** | GSD | Figure-wrap, caption, and twin both inline SVGs; keep document tail, mains suite, and zero-dash invariant; pass `verify_topic_acceptance.py` & `test_history_acceptance.py`. | **COMPLETE (ARENA AI) @ `a6fc7dc`:** see Section 5.3. Opened because the final volume sweep found H01 as the only module outside TR-01/TR-02/TR-03 locks still lacking visual twins. |
-| **TR-08 (COMPLETE)** | **Dependency-Reconciliation Unblock Fixes (F-09, F-01, F-14, F-11, F-12) plus scope amendment TR-08a (F-18, F-20)**<br>Write lock RELEASED by owner ("TR-08 go"): `subjects/polity/app.py`, `webapp/src/app/page.tsx`, `webapp/src/components/SubjectDetail.tsx`, `webapp/src/app/layout.tsx`, `webapp/src/lib/polityData.ts`.<br>**TR-08a amendment:** `subjects/polity/hierarchical_catalog.py` was not in the released list but the authorized goal was unreachable without it; see the rationale in Section 5.8 and QA-12 (Kilo ratification requested). | `a21c19e` | **Arena AI (executed under owner authorization)** | **Kilo** | GSD bounded fix packet, live backend boot and HTTP probes, offline production build, bundle-level origin scan, harness V2b and V7 to V10b | 3.11-safe f-string syntax per OD-01 (DONE); catalog module compiles and no post-literal mutation empties authored chapters (DONE); seven rendered loopback hrefs replaced with same-origin rewrites and verified in built client bundles (DONE); offline system font stack (DONE); fixture gains 01A.5 transcribed from the verified dossier plus honest pending-state contract fields (DONE) | **COMPLETE, all six authorized items delivered plus three disclosed repairs.** Outcome: the backend imports and serves for the first time in repository history (32 routes); TD-13 PASS, TD-02 PASS, L2 build PASS; TD-04 and TD-05 ran live and **FAIL on the merits** (F-03 canned invariant claim at `app.py:3917`, F-04 undisclosed fallback at `app.py:3347-3360`), which are genuine results rather than blockages. New findings F-17 to F-21 opened. Residual: F-21 identifier break needs a ruling (QA-10); F-19 chapters 01B and 01C need authored content (QA-11); TR-04 remains paused, its trigger artifact still absent. |
+| **TR-08 (COMPLETE)** | **Dependency-Reconciliation Unblock Fixes (F-09, F-01, F-14, F-11, F-12) plus scope amendment TR-08a (F-18, F-20)**<br>Write lock RELEASED by owner ("TR-08 go"): `subjects/polity/app.py`, `webapp/src/app/page.tsx`, `webapp/src/components/SubjectDetail.tsx`, `webapp/src/app/layout.tsx`, `webapp/src/lib/polityData.ts`.<br>**TR-08a amendment:** `subjects/polity/hierarchical_catalog.py` was not in the released list but the authorized goal was unreachable without it; see the rationale in Section 5.8 and QA-12 (Kilo ratification requested). | `a21c19e` | **Arena AI (executed under owner authorization)** | **Kilo** | GSD bounded fix packet, live backend boot and HTTP probes, offline production build, bundle-level origin scan, harness V2b and V7 to V10b | 3.11-safe f-string syntax per OD-01 (DONE); catalog module compiles and no post-literal mutation empties authored chapters (DONE); seven rendered loopback hrefs replaced with same-origin rewrites and verified in built client bundles (DONE); offline system font stack (DONE); fixture gains 01A.5 transcribed from the verified dossier plus honest pending-state contract fields (DONE) | **COMPLETE and RATIFIED (OD-04); all six authorized items delivered plus three disclosed repairs, now approved.** Outcome: the backend imports and serves for the first time in repository history (32 routes); TD-13 PASS, TD-02 PASS, L2 build PASS; TD-04 and TD-05 ran live and **FAIL on the merits** (F-03 canned invariant claim at `app.py:3917`, F-04 undisclosed fallback at `app.py:3347-3360`), which are genuine results rather than blockages. New findings F-17 to F-21 opened. Residual: F-21 identifier break needs a ruling (QA-10); F-19 chapters 01B and 01C need authored content (QA-11); TR-04 remains paused, its trigger artifact still absent. |
 
 ---
 
@@ -69,6 +69,9 @@ We do **not** force one framework everywhere; each is used only where its struct
 - **OD-01 Backend Runtime Compatibility:** The FastAPI backend must target Python 3.11 compatibility. Kilo is tasked with replacing the nested-quote f-strings (finding F-09, `subjects/polity/app.py:3641, 3643`) with standard syntax; declaring a 3.12-only runtime is not accepted. Arena re-runs TD-04, TD-05, TD-13 at the fix SHA.
 - **OD-02 Browser Testing Standard:** Real browser testing is required for responsive and accessibility gate signoff. The Arena sandbox lacks a headless browser, therefore TD-09 and TD-10 remain NOT RUN with published reproduction steps and are delegated to a browser-equipped session or orchestrator; no agent may claim responsive or a11y signoff from code review alone.
 - **OD-03 TR-08 Write-Lock Release (recorded 2026-11-16):** The owner released the TR-08 write lock to Arena AI in writing ("TR-08 go") with a six item scope: fix F-09 in `subjects/polity/app.py` lines 3641 and 3643 for Python 3.11; fix F-01 in `webapp/src/app/page.tsx` and `webapp/src/components/SubjectDetail.tsx` to same-origin relative URLs; fix F-14 in `webapp/src/app/layout.tsx` with a system font fallback for offline builds; update `webapp/src/lib/polityData.ts` with the verified 01A.5 content and honest pending states; re-run the validation harness and TD-04, TD-05, TD-13; commit, update this register and push. The owner also directed that TR-04 remains paused until Kilo commits the History TR-01 audit. This decision supersedes the OD-01 assignment of the F-09 fix to Kilo for this packet only; Kilo retains authorship and review rights over all touched paths, and the three repairs made outside the literal scope are disclosed as TR-08a for Kilo ratification or revert (QA-12).
+- **OD-04 Ratification of the TR-08a Scope Amendment (recorded 2026-11-16):** The owner formally RATIFIED the three repairs Arena made in `subjects/polity/hierarchical_catalog.py` beyond the literal TR-08 scope: removal of the corrupt ten line duplicate fragment, removal of the destructive legacy alias block, and narrowing of the derived-index guard. Owner words: "Formally RATIFIED. The catalog deduplication and index guard are approved." Kilo's review right is preserved but the repairs stand as approved shared state. Resolves QA-12.
+- **OD-05 Identifier Standardization (recorded 2026-11-16):** The owner ruled on the F-21 identifier break: "Standardize on the hierarchical dot notation (e.g., `01A.1` or unified mapping in `polityData.ts`) so frontend routes resolve without 404s." Canonical dot notation `01A.n` is therefore the published scheme for the frontend and the API. Implemented in cycle 6 by deriving a canonical atom layer from the authoritative dossier files rather than aliasing legacy ids onto canonical ones; legacy `01.n.m` ids continue to resolve so nothing regresses. Resolves QA-10. The structural question this exposed (legacy chapter 01A spanning the whole syllabus) is NOT resolved by OD-05 and is re-raised as QA-14 with finding F-22.
+- **OD-06 Ignore Rules for Generated Artifacts (recorded 2026-11-16):** The owner ruled: "Add `.next/`, `node_modules/`, and `.venv*/` to `.gitignore`." Applied to root `.gitignore` with a comment naming the ruling, verified effective with `git check-ignore -v`, and codified as harness check V11b so a checkout that loses these entries fails loudly. Resolves the gitignore half of QA-13; the backend runtime manifest half was not ruled on and is re-raised as QA-15.
 
 ## 5. Cross-Agent Findings & Dispositions Log
 
@@ -280,3 +283,68 @@ additional repairs were unavoidable; those are disclosed as TR-08a with a ratifi
     a shell quoting fault (backtick expansion inside an unquoted heredoc) aborted the edit, so that
     commit contains only the report section and the evidence log. The register text is added here
     instead. Shared history was not rewritten to fix the message; the discrepancy is disclosed.
+
+### 5.9 Cycle 6: Owner Rulings Implemented (Arena AI, base `45b9cfa`)
+
+The owner ruled on three open questions and restated that TR-04 remains paused. All three rulings were
+implemented this cycle, verified live, and codified as harness checks so they cannot silently regress.
+
+1. **OD-06, gitignore (QA-13) implemented first because it is the cheapest risk removal.** Root
+   `.gitignore` now lists `.next/`, `node_modules/` and `.venv*/` with a comment naming the ruling.
+   Verified with `git check-ignore -v` on all three live paths, and `git status` no longer lists the
+   generated directories, so no agent can now blanket-stage build output by accident. Codified as
+   harness V11b, which fails if the entries are missing or ineffective. The backend runtime manifest
+   half of QA-13 was not ruled on and is re-raised as QA-15, because a wrong dependency pin governing
+   Kilo's runtime would be worse than no manifest.
+
+2. **OD-04, ratification of TR-08a (QA-12).** The three catalog repairs are approved and stand. The
+   TR-08 row now reads COMPLETE and RATIFIED, and Kilo retains review rights over the touched paths.
+
+3. **OD-05, identifier standardization (QA-10, F-21).** Ruling: standardize on hierarchical dot
+   notation such as `01A.1` so frontend routes resolve without 404s. Before implementing, Arena
+   gathered the evidence that decides *how*: the five canonical dossiers are the authoritative content
+   for `01A.1` to `01A.5`, while the legacy catalog entries `01.1.1` to `01.4.3` decompose a much
+   broader 1600 to 1950 arc, and three of the five canonical atoms (Surat and the Roe embassy, the
+   Presidency triad and Mayor's Courts, the Farrukhsiyar farman and the Dastak fracture) have no legacy
+   counterpart at all. A crosswalk in either direction would therefore have bound authored content to
+   the wrong identifiers, which is exactly what Arena declined to do in cycle 5. Implementation chosen:
+   `hierarchical_catalog.py` derives a canonical atom layer at import time by parsing the five dossier
+   files, attaches them additively to chapter 01A as topic group `01A.canonical`, and registers them in
+   `SUBTOPICS_CATALOG` under the canonical ids. Content is parsed from the dossiers rather than
+   duplicated into the literal, so there is one source of truth and no drift, and the derivation asserts
+   it never clobbers an existing entry, which is the rule recorded after F-18.
+
+4. **Live verification of OD-05 (backend restarted on the new code).** `01A.1` to `01A.5` all return
+   HTTP 200 carrying the dossier text, with zero em-dashes and zero en-dashes across all five payloads,
+   and each payload carries provenance (`source_path` repo-relative and verified to exist on disk,
+   `dossier_status`) plus the published crosswalk (`legacy_ids`, `crosswalk_basis`). No regressions:
+   legacy `01.1.1` and `01.4.3` still 200; `99Z` and `01A/99.9` still 404, so TD-13 holds; the station
+   pipeline still scores 100 for `STATION-p1-s1`, so TD-19 holds. TD-20 moved FAIL to PASS and a new
+   TD-21 covers the no-clobber, provenance and load-report assertions. Catalog measures after the
+   change: 39 chapters none empty, 43 topics, 178 subtopics, 18 of 18 stations, 60 Tier 4 atoms.
+   Evidence: `work/next-phase/arena/evidence/TD-20-CANONICAL-IDS.log`; harness V10b and V11 PASS.
+
+5. **A structural defect was exposed and deliberately not fixed unilaterally (F-22, QA-14).** All 39
+   chapter titles shared by the catalog and the fixture match exactly, but the catalog's chapter 01A
+   holds legacy topics spanning the entire syllabus: topic `01.2` is Company Rule and Statutory
+   Centralization 1773 to 1858 (canonical chapter 01B), topic `01.3` is Crown Rule 1858 to 1947
+   (canonical 01C), topic `01.4` is the 1950 Lineage Register (canonical chapter 02). Meanwhile the
+   content canonical 01A specifies is absent from those topics. This also explains F-19: chapters 01B
+   and 01C appear missing because their content already sits inside 01A. Re-homing those topics would
+   change subtopic ids and break all 18 `STATION_MAP` targets plus the stage1 audit path, so it requires
+   a ruling and a migration plan with its own tests. Two options are put to the Chief or owner in QA-14;
+   Arena implemented neither.
+
+6. **Unchanged and still honest.** TR-04 remains paused: `history/audit/KILO-HISTORY-AUDIT-01.md` was
+   re-verified absent at HEAD this cycle, and no Kilo commits landed after `45b9cfa`. TD-04 and TD-05
+   still FAIL on Kilo-owned F-03 and F-04; Arena re-probed both after the identifier work and confirmed
+   the defects reproduce exactly, so no accidental fix and no regression occurred, and harness V7b scope
+   discipline still passes. Browser cases TD-06, TD-09, TD-10 and TD-14 remain NOT RUN per OD-02.
+   `/api/blueprints/01B` still returns 404 rather than an empty shell, which is the honest state until
+   F-19 is authored.
+
+7. **Open after cycle 6:** QA-01 and QA-06 (TR-04 trigger artifact), QA-04 (browser delegation per
+   OD-02), QA-08 (informational, no subagent tool exists), QA-11 (author chapters 01B and 01C plus
+   fixture backfill, routed to Kilo), QA-14 (F-22 chapter boundary ruling) and QA-15 (backend runtime
+   manifest). Kilo-owned defects F-02, F-03, F-04, F-05, F-06, F-07, F-10, F-15, F-16, F-17 and F-19
+   remain open with recommendations in `work/next-phase/arena/peer-review-kilo.md` section 6.
