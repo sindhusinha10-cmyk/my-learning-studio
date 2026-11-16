@@ -25,7 +25,9 @@ p { margin: 0 0 12px; text-align: justify; }
 .mech-label { color: #B45309; }
 .outcome-label { color: #047857; }
 .trap-label { color: #1D4ED8; }
-.svg-wrap { margin: 18px 0; border: 1px solid #E2E8F0; border-radius: 10x; background: #FFFFFF; padding: 8px; page-break-inside: avoid; }
+.svg-wrap { margin: 18px 0; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; padding: 8px; page-break-inside: avoid; }
+figure.svg-wrap figcaption { font-size: 0.82rem; color: #475569; margin-top: 8px; padding-top: 6px; border-top: 1px solid #E2E8F0; text-align: left; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 svg { display: block; width: 100%; height: auto; }
 table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.88rem; page-break-inside: avoid; }
 th, td { border: 1px solid #CBD5E1; padding: 8px 10px; text-align: left; vertical-align: top; }
@@ -46,7 +48,7 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 <h1>Delhi Sultanate: Early Turkish Invasions and Consolidation</h1>
 <p>The Delhi Sultanate (1206-1526 CE) marked the beginning of Muslim rule in northern India, establishing a series of dynasties that would govern the region for over three centuries and shape its political, cultural, and architectural landscape.</p>
 </header>
-<div class="svg-wrap">
+<figure class="svg-wrap" id="fig-h09-admin">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="100%" height="auto" role="img" aria-labelledby="sulTitle sulDesc">
   <title id="sulTitle">Delhi Sultanate: Central Administrative Architecture and Specialized Ministries</title>
   <desc id="sulDesc">Hierarchical organization of the four core pillars of the Sultanate central government and key departmental innovations from Alauddin Khalji to Firuz Shah Tughlaq.</desc>
@@ -210,6 +212,10 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
   <!-- Footer note -->
   <text x="480" y="618" font-family="sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Canonical Sources: Satish Chandra (Medieval India), D.D. Basu, UPPSC/MPPSC Historical Administration Archives. Zero en-dashes / em-dashes.</text>
 </svg>
+<figcaption><strong>Figure H09.1:</strong> Central administrative architecture of the Delhi Sultanate: the four core pillars of imperial government and the specialized ministries from Alauddin Khalji to Firuz Shah Tughlaq.</figcaption>
+</figure>
+<div class="sr-only visual-twin">
+  <p>Accessible tabular summary of Figure H09.1: the Sultanate central government rested on four pillars (royal household and nobility, revenue and finance, military administration under the Ariz, and judicial and ecclesiastical departments), with specialized ministries for market control, intelligence, and public works introduced between the Khalji and Tughlaq periods.</p>
 </div>
 
 <section class="station" id="h09-s1">
@@ -309,3 +315,6 @@ th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-se
 <li><b>Historical assessment:</b> The Sultanate represents a complex period of political transformation, military innovation, cultural interaction, and economic development, rather than simple narrative of conquest and oppression; its decline in the 15th century paved the way for the Mughal Empire's arrival in 1526.</li>
 </ul>
 </section>
+</div>
+</body>
+</html>
