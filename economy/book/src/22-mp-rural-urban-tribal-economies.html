@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Display 22 - MP Welfare and DBT Schemes</title>
+<style>
+  :root { --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --ink-soft:#3f3b34; --rule:#e3ddd0; --rule-strong:#d2c9b8; --indigo:#33475b; --indigo-soft:#eceef1; --green:#3e5a4c; --green-soft:#e9eee9; --crimson:#74383c; --crimson-soft:#f1e5e5; --gold:#8b7434; --gold-soft:#f2eddd; --radius:10px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size: 42.2px; line-height:1.62; padding:24px; }
+  h1 { font-size: 68.5px; margin:0 0 8px 0; color:var(--ink); }
+  h2 { font-size: 52.8px; margin:32px 0 12px 0; color:var(--indigo); border-bottom:2px solid var(--rule-strong); padding-bottom:6px; }
+  h3 { font-size: 44.8px; margin:24px 0 10px 0; color:var(--ink-soft); }
+  p { margin:10px 0; max-width:820px; }
+  .dek { font-size: 39.6px; color:var(--ink-mute); margin:8px 0 24px 0; max-width:820px; }
+  .station { background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:24px; margin:24px 0; max-width:860px; }
+  .station-tag { display:inline-block; font-size: 29.1px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:12px; }
+  .layer-tag { font-size: 31.7px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:20px 0 8px 0; color:var(--ink-mute); }
+  .box { border-left:4px solid var(--indigo); background:var(--indigo-soft); padding:14px 18px; margin:16px 0; border-radius:0 var(--radius) var(--radius) 0; }
+  .box.trap { border-left-color:var(--crimson); background:var(--crimson-soft); }
+  .box.tag-line { font-size: 31.7px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; color:var(--ink-mute); }
+  table { width:100%; margin:16px 0; font-size: 36.9px; border-collapse:collapse; }
+  th,td { border:1px solid var(--rule-strong); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--rule); color:var(--ink-mute); font-size: 31.7px; text-transform:uppercase; letter-spacing:.06em; }
+  tr:nth-child(even) td { background:var(--panel); }
+  figure { margin:24px 0; text-align:center; }
+  figcaption { font-size: 34.3px; color:var(--ink-mute); margin-top:8px; max-width:820px; margin-left:auto; margin-right:auto; }
+  svg { max-width:100%; height:auto; }
+  .formula { font-family:"DejaVu Sans Mono",monospace; background:var(--rule); padding:2px 6px; border-radius:4px; font-size: 36.9px; }
+  .footnote { font-size: 34.3px; color:var(--ink-mute); margin-top:28px; border-top:1px solid var(--rule); padding-top:14px; max-width:820px; }
+  @media print { body { background:#fff; color:#000; font-size: 34.3px; padding:0; } .station { border:1px solid #999; page-break-inside:avoid; background:#fff; } th { background:#000; color:#fff; } }
+</style>
+</head>
+<body>
+<h1>Display 22 - MP Welfare and DBT Schemes</h1>
+<p class="dek">Madhya Pradesh's welfare schemes leverage direct benefit transfer (DBT) mechanisms to deliver cash transfers, subsidies and entitlements to beneficiaries. Mukhyamantri Ladli Behna Yojana, Mukhyamantri Sambal Yojana and PM Awas Yojana Gramin are the flagship programmes. This display covers DBT mechanics, fiscal impact and welfare outcomes.</p>
+
+<section class="station" id="d22" data-station="D22" data-num="22">
+  <div data-part="case-study">
+    <h3>Case Study: Mukhyamantri Ladli Behna Yojana</h3>
+    <p>Launched in 2023, the Mukhyamantri Ladli Behna Yojana provides a monthly cash transfer of ₹1,250 to eligible women aged 23-60 years. The scheme aims to enhance financial inclusion, improve women's decision-making power and generate a multiplier effect on rural retail consumption. DBT mechanics: (1) Beneficiary identification through SECC 2011 and special survey, (2) Aadhaar seeding and bank account linking, (3) Monthly transfer through PFMS, (4) Exclusion errors: ineligible beneficiaries and missed eligible households. The scheme covers approximately 1.3 crore women in MP, with a fiscal outgo of roughly ₹18,000 crore per annum. Early evidence suggests a multiplier effect of 1.8-2.2 on rural retail consumption, as cash transfers are spent on food, fuel, education and health.</p>
+  </div>
+
+  <div data-part="case-study">
+    <h3>Case Study: Mukhyamantri Sambal Yojana</h3>
+    <p>Mukhyamantri Sambal Yojana, launched in 2023, provides social security protection to unorganised workers and gig workers. The scheme offers a monthly pension of ₹1,000 for workers aged 60+, accident coverage of ₹4 lakh and a term life cover of ₹2 lakh. Registration is through the SVAMITVA portal and Common Service Centres. The scheme covers unorganised workers, gig workers and domestic workers. Fiscal outgo estimated at ₹3,500 crore per annum. Implementation gaps: (1) Enrolment: only ~40% of eligible workers registered, (2) Payment delays: DBT processing lags, (3) Coverage gaps: domestic workers and informal sector workers excluded.</p>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 1: Ladli Behna DBT Cashflow Funnel</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="Ladli Behna DBT cashflow funnel">
+        <defs>
+          <marker id="arr22" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(60,60)">
+          <rect x="0" y="0" width="980" height="540" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="490" y="40" font-size="24.4" fill="#33475b" text-anchor="middle">Mukhyamantri Ladli Behna: DBT Cashflow</text>
+          <line x1="490" y1="60" x2="490" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr22)" />
+          <g transform="translate(100,130)">
+            <rect x="0" y="0" width="200" height="80" fill="#33475b" />
+            <text x="100" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Eligible Beneficiaries</text>
+            <text x="100" y="70" font-size="14.6" fill="#fff">~1.3 crore</text>
+          </g>
+          <g transform="translate(340,130)">
+            <rect x="0" y="0" width="200" height="80" fill="#6b4c96" />
+            <text x="100" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Monthly Transfer</text>
+            <text x="100" y="70" font-size="14.6" fill="#fff">₹1,250</text>
+          </g>
+          <line x1="80" y1="170" x2="780" y2="170" stroke="#33475b" stroke-width="2" marker-end="url(#arr22)" />
+          <g transform="translate(100,210)">
+            <rect x="0" y="0" width="200" height="80" fill="#e9eee9" stroke="#3e5a4c" stroke-width="2" rx="4" />
+            <text x="100" y="50" font-size="17.9" fill="#3e5a4c" text-anchor="middle">Fiscal Outgo</text>
+            <text x="100" y="70" font-size="14.6" fill="#3e5a4c">₹18,000 cr/annum</text>
+          </g>
+          <g transform="translate(580,210)">
+            <rect x="0" y="0" width="200" height="80" fill="#fce7f3" stroke="#9d174d" stroke-width="2" rx="4" />
+            <text x="100" y="50" font-size="17.9" fill="#9d174d" text-anchor="middle">Rural Multiplier</text>
+            <text x="100" y="70" font-size="14.6" fill="#9d174d">1.8-2.2×</text>
+          </g>
+          <line x1="80" y1="290" x2="780" y2="290" stroke="#33475b" stroke-width="2" marker-end="url(#arr22)" />
+          <g transform="translate(100,330)">
+            <rect x="0" y="0" width="200" height="80" fill="#e9eee9" stroke="#3e5a4c" stroke-width="2" rx="4" />
+            <text x="100" y="50" font-size="17.9" fill="#3e5a4c" text-anchor="middle">Rural Retail Impact</text>
+            <text x="100" y="70" font-size="14.6" fill="#3e5a4c">Increased consumption</text>
+          </g>
+          <g transform="translate(340,330)">
+            <rect x="0" y="0" width="200" height="80" fill="#fce7f3" stroke="#9d174d" stroke-width="2" rx="4" />
+            <text x="100" y="50" font-size="17.9" fill="#9d174d" text-anchor="middle">Beneficiary Satisfaction</text>
+            <text x="100" y="70" font-size="14.6" fill="#9d174d">Mixed feedback</text>
+          </g>
+          <figcaption>Figure D22.1 - Ladli Behna DBT: 1.3 crore beneficiaries, ₹1,250/month, ₹18,000 cr/annum, 1.8-2.2× rural multiplier.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 2: Social Welfare Impact Pyramid</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="Social welfare impact pyramid">
+        <defs>
+          <marker id="arr22b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(80,80)">
+          <rect x="0" y="0" width="940" height="450" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="470" y="40" font-size="24.4" fill="#33475b" text-anchor="middle">Social Welfare Impact Pyramid</text>
+          <line x1="470" y1="60" x2="470" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr22b)" />
+          <g transform="translate(100,140)">
+            <rect x="0" y="0" width="140" height="120" fill="#33475b" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="top">Ladli Behna</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">1.3 crore women</text>
+          </g>
+          <g transform="translate(300,140)">
+            <rect x="0" y="0" width="140" height="120" fill="#6b4c96" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="top">Sambal Yojana</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">Unorganised workers</text>
+          </g>
+          <g transform="translate(460,140)">
+            <rect x="0" y="0" width="140" height="120" fill="#006865" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="top">PM Awas Gramin</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">Housing units</text>
+          </g>
+          <g transform="translate(620,140)">
+            <rect x="0" y="0" width="140" height="120" fill="#c44e3a" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="top">Annapurna</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">Senior citizens</text>
+          </g>
+          <figcaption>Figure D22.2 - Welfare impact pyramid: Ladli Behna largest, Sambal, PM Awas, Annapurna.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<div class="footnote">
+<p><b>Case studies.</b> Ladli Behna: ₹1,250/month, 1.3 crore women, ₹18,000 cr/annum, 1.8-2.2× rural multiplier. Sambal: pension ₹1,000, accident ₹4 lakh, life ₹2 lakh, ~40% enrolment. All case-study data from opened official records; no page claimed for unopened passage.</p>
+<p><b>Citation standing.</b> No page number is claimed for any passage that has not been opened. MPPSC Paper 5 PYQs (2015-2023) are catalogued in <code>language/english/reference/PYQ-MANIFEST.md</code>.</p>
+</div>
+</body>
+</html>

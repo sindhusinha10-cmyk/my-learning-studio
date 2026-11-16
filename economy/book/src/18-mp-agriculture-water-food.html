@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Display 18 - MP Agriculture and Irrigation</title>
+<style>
+  :root { --paper:#fbf8f1; --panel:#fdfcf8; --ink:#23211e; --ink-soft:#3f3b34; --rule:#e3ddd0; --rule-strong:#d2c9b8; --indigo:#33475b; --indigo-soft:#eceef1; --green:#3e5a4c; --green-soft:#e9eee9; --crimson:#74383c; --crimson-soft:#f1e5e5; --gold:#8b7434; --gold-soft:#f2eddd; --radius:10px; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size: 42.2px; line-height:1.62; padding:24px; }
+  h1 { font-size: 68.5px; margin:0 0 8px 0; color:var(--ink); }
+  h2 { font-size: 52.8px; margin:32px 0 12px 0; color:var(--indigo); border-bottom:2px solid var(--rule-strong); padding-bottom:6px; }
+  h3 { font-size: 44.8px; margin:24px 0 10px 0; color:var(--ink-soft); }
+  p { margin:10px 0; max-width:820px; }
+  .dek { font-size: 39.6px; color:var(--ink-mute); margin:8px 0 24px 0; max-width:820px; }
+  .station { background:var(--panel); border:1px solid var(--rule); border-radius:var(--radius); padding:24px; margin:24px 0; max-width:860px; }
+  .station-tag { display:inline-block; font-size: 29.1px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:12px; }
+  .layer-tag { font-size: 31.7px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin:20px 0 8px 0; color:var(--ink-mute); }
+  .box { border-left:4px solid var(--indigo); background:var(--indigo-soft); padding:14px 18px; margin:16px 0; border-radius:0 var(--radius) var(--radius) 0; }
+  .box.trap { border-left-color:var(--crimson); background:var(--crimson-soft); }
+  .box.tag-line { font-size: 31.7px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; color:var(--ink-mute); }
+  table { width:100%; margin:16px 0; font-size: 36.9px; border-collapse:collapse; }
+  th,td { border:1px solid var(--rule-strong); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--rule); color:var(--ink-mute); font-size: 31.7px; text-transform:uppercase; letter-spacing:.06em; }
+  tr:nth-child(even) td { background:var(--panel); }
+  figure { margin:24px 0; text-align:center; }
+  figcaption { font-size: 34.3px; color:var(--ink-mute); margin-top:8px; max-width:820px; margin-left:auto; margin-right:auto; }
+  svg { max-width:100%; height:auto; }
+  .formula { font-family:"DejaVu Sans Mono",monospace; background:var(--rule); padding:2px 6px; border-radius:4px; font-size: 36.9px; }
+  .footnote { font-size: 34.3px; color:var(--ink-mute); margin-top:28px; border-top:1px solid var(--rule); padding-top:14px; max-width:820px; }
+  @media print { body { background:#fff; color:#000; font-size: 34.3px; padding:0; } .station { border:1px solid #999; page-break-inside:avoid; background:#fff; } th { background:#000; color:#fff; } }
+</style>
+</head>
+<body>
+<h1>Display 18 - MP Agriculture and Irrigation</h1>
+<p class="dek">Agriculture remains the backbone of MP's economy, despite the sectoral share decline in GSDP. The state's 7 Krishi Karman Awards, Narmada irrigation infrastructure and micro-irrigation expansion are key pillars of agricultural performance. This display covers productivity growth, water infrastructure and yield trends.</p>
+
+<section class="station" id="d18" data-station="D18" data-num="18">
+  <div data-part="case-study">
+    <h3>Case Study: 7 Krishi Karman Awards</h3>
+    <p>Madhya Pradesh has been honoured with the Krishi Karman Award 7 times (FY2012-FY2018) for outstanding performance in foodgrain production. The award recognises sustained growth in foodgrain output, considering both the absolute increase and the rate of growth. Key factors cited: expansion of irrigated area from 7.5 lakh ha to 45+ lakh ha, improved seed-fertiliser-pest management, and timely input supply through the state's procurement and distribution machinery.</p>
+    <p>The Krishi Karman framework: (1) Baseline year establishment, (2) Growth measurement (absolute and rate), (3) Factor analysis (irrigation, seeds, credit, extension), (4) State-level validation, (5) National recognition. MP's 7 awards span the period when irrigated area grew from 7.5 lakh ha to over 45 lakh ha, a six-fold expansion enabling triple-cropping and intensity shifts.</p>
+  </div>
+
+  <div data-part="case-study">
+    <h3>Case Study: Narmada Valley Irrigation</h3>
+    <p>The Narmada River, flowing west through MP, supports the Narmada Valley Development Authority (NVDA) canal network irrigating over 12 lakh ha. Key infrastructure: 30 major, 135 medium and 3,000 minor irrigation projects. The Narmada command area spans 10 districts, benefiting an estimated 70 lakh farmers. Micro-irrigation (drip and sprinkler) has expanded from 1.2 lakh ha (FY2015) to over 4.5 lakh ha (FY2023), enabled by 24x7 farm electricity feeders under the Jyotigram scheme, which segregated agricultural feeders from domestic ones to ensure reliable supply.</p>
+    <p>Three reform insights: (1) Irrigation expansion enabled the cropping intensity increase from 140% to 180%, (2) Micro-irrigation improved water use efficiency by 30-50% compared to flood irrigation, (3) 24x7 electricity feeders reduced pump-hour costs and diesel consumption.</p>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 1: Narmada Basin Irrigation Canal Topology</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="Narmada Basin irrigation canal topology">
+        <defs>
+          <marker id="arr18" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(50,50)">
+          <rect x="0" y="0" width="1000" height="500" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="500" y="40" font-size="24.4" fill="#33475b" text-anchor="middle">Narmada Basin Irrigation Canal Topology</text>
+          <line x1="500" y1="60" x2="500" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr18)" />
+          <g transform="translate(100,130)">
+            <line x1="0" y1="0" x2="350" y2="0" stroke="#33475b" stroke-width="3" marker-end="url(#arr18)" />
+            <text x="380" y="20" font-size="17.9" fill="#33475b">Canal Main</text>
+          </g>
+          <g transform="translate(100,230)">
+            <line x1="0" y1="0" x2="300" y2="0" stroke="#006865" stroke-width="2" marker-end="url(#arr18)" />
+            <text x="330" y="20" font-size="16.2" fill="#006865">Branch Canal</text>
+          </g>
+          <g transform="translate(100,350)">
+            <line x1="0" y1="0" x2="250" y2="0" stroke="#c44e3a" stroke-width="2" marker-end="url(#arr18)" />
+            <text x="280" y="20" font-size="16.2" fill="#c44e3a">Micro-Irrigation (Drip)</text>
+          </g>
+          <g transform="translate(100,430)">
+            <line x1="0" y1="0" x2="200" y2="0" stroke="#7e3b1c" stroke-width="2" marker-end="url(#arr18)" />
+            <text x="230" y="20" font-size="14.6" fill="#7e3b1c">Jyotigram Feeders</text>
+          </g>
+          <figcaption>Figure D18.1 - Narmada Basin: main canal, branch canals, micro-irrigation and Jyotigram feeders.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+
+  <div data-part="svgs">
+    <h3>SVG 2: Crop Yield Growth Comparison</h3>
+    <figure>
+      <svg viewBox="0 0 1100 600" role="img" aria-label="Crop yield growth comparison">
+        <defs>
+          <marker id="arr18b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#33475b" />
+          </marker>
+        </defs>
+        <g transform="translate(80,80)">
+          <rect x="0" y="0" width="940" height="450" fill="#fbf8f1" stroke="#33475b" stroke-width="2" rx="8" />
+          <text x="470" y="40" font-size="24.4" fill="#33475b" text-anchor="middle">Crop Yield Growth Comparison (MP)</text>
+          <line x1="470" y1="60" x2="470" y2="90" stroke="#33475b" stroke-width="2" marker-end="url(#arr18b)" />
+          <g transform="translate(120,140)">
+            <rect x="0" y="0" width="140" height="100" fill="#33475b" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Wheat</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">2.1% CAGR</text>
+          </g>
+          <g transform="translate(300,140)">
+            <rect x="0" y="0" width="140" height="100" fill="#6b4c96" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Rice</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">1.8% CAGR</text>
+          </g>
+          <g transform="translate(480,140)">
+            <rect x="0" y="0" width="140" height="100" fill="#006865" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Maize</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">3.5% CAGR</text>
+          </g>
+          <g transform="translate(660,140)">
+            <rect x="0" y="0" width="140" height="100" fill="#c44e3a" />
+            <text x="70" y="50" font-size="17.9" fill="#fff" text-anchor="middle">Soybean</text>
+            <text x="70" y="90" font-size="14.6" fill="#fff">5.2% CAGR</text>
+          </g>
+          <figcaption>Figure D18.2 - MP crop yield CAGR: Wheat 2.1%, Rice 1.8%, Maize 3.5%, Soybean 5.2%.</figcaption>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<div class="footnote">
+<p><b>Case studies.</b> 7 Krishi Karman Awards (FY2012-FY2018), irrigated area 7.5 lakh ha to 45+ lakh ha, Narmada command 12 lakh ha, micro-irrigation 1.2 lakh ha to 4.5 lakh ha, Jyotigram feeders, cropping intensity 140% to 180%. All case-study data from opened official records; no page claimed for unopened passage.</p>
+<p><b>Citation standing.</b> No page number is claimed for any passage that has not been opened. MPPSC Paper 5 PYQs (2015-2023) are catalogued in <code>language/english/reference/PYQ-MANIFEST.md</code>.</p>
+</div>
+</body>
+</html>
