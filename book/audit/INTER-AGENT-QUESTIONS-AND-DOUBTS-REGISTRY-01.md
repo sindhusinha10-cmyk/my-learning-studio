@@ -13,6 +13,8 @@
 | DBT-02 | 2026-11-12 | Auditor 2 | Economy D01-D26 | Visual density preferences and courtroom structure. | Two-Tier Scaffolding locked (1 Plate + 2-3 SVGs); Economic Dilemma Chamber formal 4-column structure adopted. | CLOSED |
 | DBT-03 | 2026-11-12 | Auditor 2 / Researcher | Polity Ch 14 | Article 156(1) vs 156(3) proviso for Governor term and interregnum. | Patched in 14-state-executive.html: 5-year term and interregnum continuation attributed to Article 156(3) proviso; 156(1) is pleasure of President. | CLOSED |
 | DBT-04 | 2026-11-12 | Researcher | Polity Ch 08b | Article 16(5) reservation grouping and EWS review status. | Patched in 08b-equality-and-freedom.html: Article 16(5) disentangled as religious office exception; EWS review petitions recorded as dismissed on 9 May 2023. | CLOSED |
+| DBT-06 | 2026-11-16 | Kilo | History H01-H28 | History volume (H01-H28) completion verification: All 28 chapters pass acceptance tests (zero-dash, valid SVGs, correct headings, pedagogical structure, MPPSC model answers). SVG integration for Ch07 (Navratnas Gupta), Ch11 (Navratnas Akbar), Ch13 (Ashtapradhan) verified. | Verified: python history/work/tests/test_history_acceptance.py exits 0. All 28 chapters PASS. | CLOSED |
+| DBT-07 | 2026-11-16 | Kilo | History H25-H28 | MP History modules (H25-H28) SVG integration verified: H25 (Navratnas Gupta), H11 (Navratnas Akbar), H13 (Ashtapradhan) - all SVGs embedded with accessible text twins, 16:9 Omni Flow prompts, zero baked-in text. | Verified: All 4 MP History modules pass acceptance tests. SVG embedding complete per KILO directive. | CLOSED |
 | DBT-05 | 2026-11-12 | Open Queue | Any Agent | [Log new questions below this row] | [Pending Chief Review] | OPEN |
 
 ---
