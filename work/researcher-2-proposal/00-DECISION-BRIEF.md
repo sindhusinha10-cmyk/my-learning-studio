@@ -42,6 +42,10 @@ No app server, framework build, provider call, real browser, external reviewer o
 3. Confirm first writable deployment boundary. Recommendation: single trusted author/reviewer service, authenticated roles and SQLite-backed append history on durable storage; otherwise remain read-only/export-only. No public write mode without authentication.
 4. Supply the missing assignment and identify independent content/design reviewers. Exact-file compliance and independent acceptance remain pending.
 
+## Applied adaptive-guidance clarification
+
+`05-ADAPTIVE-REASONING-ADDENDUM.md` applies the owner's subsequent guidance: generate task-specific questions, justify relevant/irrelevant/uncertain routes, and let evidence change the blueprint and tests. It adds R13/A13 rather than another production prompt. The reported `a78160f9` and three guidance basenames were unavailable across fetched tips; availability evidence is separate from the earlier baseline. No unknown document contents or new app audit are claimed.
+
 ## Gate
 
 Proposal ready for owner review within the disclosed pasted scope. Self-validation does not approve implementation. Recommended next action after owner approval: claim the actual app paths against its then-current HEAD, reconcile newer changes, and execute increment I0 (identity and honest-state repair) with the predeclared tests. Do not dispatch production implementation from this report alone.

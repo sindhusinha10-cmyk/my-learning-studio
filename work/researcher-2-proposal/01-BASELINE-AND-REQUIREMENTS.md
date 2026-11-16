@@ -46,6 +46,7 @@ Requirements derive from the owner's messages and prior consultation, not a reco
 | R10 | Browser, responsive, keyboard, print and media accessibility | Not established by this audit | Reader-first layouts, static export; I2/I4 | A10 |
 | R11 | Safe imports, rendering, roles, concurrency and preservation | No reviewed write contract in this scope | Bounded read-only first, authenticated revision writes later; I3 | A11 |
 | R12 | Resumable integration into existing app with real preview/tests | Existing divergent refs; no runtime rerun here | File-level increments and rollback; I0-I4 | A12 |
+| R13 | Generate task-specific questions, pursue relevant branches, explain material irrelevance, investigate uncertainty and revise from answers | Flexible fields alone do not establish adaptive reasoning | `05-ADAPTIVE-REASONING-ADDENDUM.md`; I1 inquiry contract, I3 history, I4 review | A13 |
 
 ## 4. Scope and priority reasoning
 

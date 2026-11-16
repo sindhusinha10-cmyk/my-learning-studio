@@ -136,7 +136,7 @@ class ProposalChecks(unittest.TestCase):
     def test_08_requirement_trace_and_punctuation(self):
         req = (ROOT/'01-BASELINE-AND-REQUIREMENTS.md').read_text()
         tests = (ROOT/'04-VALIDATION-AND-DECISIONS.md').read_text()
-        for n in range(1,13):
+        for n in range(1,14):
             self.assertIn(f'| R{n:02} |',req)
             self.assertIn(f'| A{n:02} |',tests)
         for p in ROOT.glob('*.md'):
