@@ -1,0 +1,100 @@
+{
+  "method": "Isolated execution of pinned validator function, not a run of POC tests or writes to POC.",
+  "poc_commit": "b69456e5c3ab0e722416813fdb0be55f37a33a0d",
+  "junk_packet_accepted": true,
+  "otherwise_original_packet_with_fifth_node_accepted": false,
+  "case_shapes": [
+    {
+      "questions": 4,
+      "headings": 5,
+      "beats": 4,
+      "nodes": 4,
+      "evidence": 3,
+      "id": "polity"
+    },
+    {
+      "questions": 4,
+      "headings": 4,
+      "beats": 4,
+      "nodes": 4,
+      "evidence": 2,
+      "id": "ancient"
+    },
+    {
+      "questions": 4,
+      "headings": 4,
+      "beats": 4,
+      "nodes": 4,
+      "evidence": 3,
+      "id": "modern"
+    },
+    {
+      "questions": 4,
+      "headings": 4,
+      "beats": 4,
+      "nodes": 4,
+      "evidence": 2,
+      "id": "economics"
+    },
+    {
+      "questions": 4,
+      "headings": 5,
+      "beats": 4,
+      "nodes": 4,
+      "evidence": 2,
+      "id": "english"
+    }
+  ],
+  "app_commit": "45b9cfa98a92e5ea42790c8e084391fe6ce874a1",
+  "api_method": "Extracted functions with local dependency stubs; no server, providers or network calls. This tests returned logic, not endpoint deployment.",
+  "unknown_station_stage1": {
+    "station_id": "MISSING",
+    "title": "MISSING",
+    "stage": "Stage I: Blueprint Quality, Gap & Coverage Audit",
+    "score": 0,
+    "max_score": 100,
+    "status": "NEEDS_REVISION",
+    "breakdown": {
+      "causal_trigger_why": "MISSING (0/15)",
+      "statutory_mechanism_how": "MISSING (0/20)",
+      "constitutional_outcome": "MISSING (0/15)",
+      "exam_trap": "MISSING (0/15)",
+      "mp_regional_link": "MISSING (0/15)",
+      "atomic_facts_count": "PASSED (0 facts)",
+      "exam_sketch_layout": "MISSING (0/10)"
+    },
+    "zero_dash_invariant": "PASSED (0 em-dashes, 0 en-dashes)"
+  },
+  "unknown_station_stage2": {
+    "station_id": "MISSING",
+    "title": "MISSING",
+    "stage": "Stage II: Actual Content, Factual Authority & CA Audit",
+    "status": "PASSED",
+    "score": 98,
+    "max_score": 100,
+    "word_budget_audit": {
+      "3_marker": {
+        "words": 0,
+        "budget": "15 to 20 words",
+        "status": "ACCEPTABLE"
+      },
+      "5_marker": {
+        "words": 0,
+        "budget": "50 to 60 words",
+        "status": "ACCEPTABLE"
+      },
+      "11_marker": {
+        "words": 0,
+        "budget": "200 words",
+        "status": "ACCEPTABLE"
+      }
+    },
+    "constitutional_citations": "Verified against CAD Vols 1-12 & Official Constitution of India (Ministry of Law)",
+    "current_affairs_2020_2026": {
+      "station": "Historical",
+      "label": "ISOLATED TEST FIXTURE, NOT CURRENT EVIDENCE"
+    },
+    "svg_geometry_twins": "Verified pure SVG with <desc> tags and semantic accessible text twin",
+    "zero_dash_invariant": "PASSED (0 em-dashes, 0 en-dashes)"
+  }
+}
