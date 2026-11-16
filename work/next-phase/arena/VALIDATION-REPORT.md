@@ -119,3 +119,36 @@ Root `.gitignore` lists `*.log` but not `node_modules/`, `.next/` or `.venv*/`. 
 paths through an explicit allowlist inside its own harness rather than editing shared infrastructure
 unilaterally, and has routed the request to the Chief as QA-13 together with the missing backend
 `requirements.txt`. Until then, any agent committing from a dirty tree risks publishing build output.
+
+### 5.6 Certifying harness run at the shared commit `34aa322`
+
+Run after commit and push, so V1 is evaluated against shared state, with `--self` exempting this
+run's own evidence log. Full table: `work/next-phase/arena/evidence/VALIDATION-34aa322.log`.
+
+| Check | Status | Detail |
+| --- | --- | --- |
+| V1 git sanity | PASS | `34aa322`, HEAD equals origin, tree clean, self log exempt |
+| V2 zero-dash owned docs | PASS | 31 files scanned |
+| V2b zero-dash touched code | PASS | 6 files scanned |
+| V3 history gates | PASS | 28 of 28 modules, 56 of 56 files accepted |
+| V4 structural sweep | PASS | 56 files, no truncated tails, duplicate ids, parity or a11y defects |
+| V5 frozen audit targets | PASS | empty diff since `6ed87de1` |
+| V6 doc consistency | PASS | 23 shas resolve, 19 evidence files tracked |
+| V7 TR-08 fixes hold | PASS | F-09 compile, F-01 same-origin, F-14 offline font, F-12 fixture, F-17 disclosure |
+| V7b scope discipline | PASS | F-02, F-03, F-04 anchors intact; no unauthorized edits |
+| V9 Kilo 01A dossier claim | PASS | independently confirmed at HEAD |
+| V9b fixture exposes 01A.5 | PASS | transcribed from the verified dossier |
+| V10 catalog integrity | PASS | 39 chapters, none empty, 42 topics, 173 subtopics, 18 of 18 stations, 60 atoms |
+| V10b identifier contract | **FAIL** | F-21, awaiting the QA-10 ruling; Arena will not invent a crosswalk |
+| V8 TD-04 live retest | **FAIL** | F-03, Kilo-owned; two canned claims at `app.py:3913` and `app.py:3917` |
+| V8 TD-05 live retest | **FAIL** | F-04, Kilo-owned; undisclosed fallback plus a false real-time claim |
+| V8 TD-13 live retest | PASS | 404 with actionable detail; controls return authored content |
+| V8 L2 offline build | PASS | compiles and exits 0 with restricted egress |
+| V8 browser cases | NOT RUN | TD-06, TD-09, TD-10, TD-14 delegated per OD-02 |
+
+**RESULT: 19 checks, 3 FAIL.** All three FAILs are external to Arena: two are Kilo-owned defects that
+sat outside the released TR-08 scope (F-03, F-04) and one awaits a Chief or owner ruling (F-21). They
+are retained as standing FAIL rows on purpose, so the harness cannot report a clean workspace while
+the API still publishes an uncomputed invariant claim and a false real-time disclosure. No Arena-owned
+invariant fails: dashes, history gates, frozen targets, documentation consistency, catalog integrity
+and scope discipline are all green.
