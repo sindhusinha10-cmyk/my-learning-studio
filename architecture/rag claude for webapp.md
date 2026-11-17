@@ -5125,5 +5125,558 @@ Two points to flag before the draft:
 
 **Next, your choice (default A):**
 - **A:** Auditor 2 pass for Article 136, with L2 transfer items and a falsification list written the same way as 1858, including the leave versus appeal and clause 1 versus clause 2 probes.
-- **B:** the P6 draft for Topic 3 (Economy: RBI monetary policy tools), with every number held to an `as_of` placeholder in the register and none in the page.
+- **B:** the P6 draft for Topic 3 (Economy: RBI monetary policy tools), with every number held to an `as_of` placeholde
+# Part 1. A correction before the pack
+
+When I re-read my own Economy draft to build the pack, I found defects in it. Two are factual or visual errors, so you should know them before anyone reviews the page. Finding them does not make the draft accepted. I wrote the page, so the review is not independent, and Auditor 1 and a non-author Auditor 2 still decide.
+
+| ID | Where | Defect | Proposed patch | Rows | Safe to apply now? |
+|---|---|---|---|---|---|
+| D1 | "Three rates make a corridor", second paragraph | "The Governor chooses the repo rate" contradicts the MPC section. The committee decides, and the Governor is one vote. | Replace "The Governor chooses the repo rate" with "The committee chooses the repo rate". | E-08, E-10, E-18 | Yes, it is an internal contradiction |
+| D2 | "Why the cut takes the long way round", second paragraph | "the cut is blunted at the very first step" is doubtful. If the ceiling moves with the repo rate, a call rate pinned to the ceiling falls too. The real effect is that it sits above the repo rate, so the market is tighter than the stance suggests. | Replace "and the cut is blunted at the very first step" with "above the repo rate, so the market is tighter than the announced stance suggests". | E-07, E-36 | No, it waits for E-36 |
+| D3 | Several paragraphs | Sentences carrying years have no `data-claim`, so the P10.5 number diff would miss them. These are the 2018 and 2022 SDF sentence, the 2011 MSF sentence, the 2016 MPC sentence, the pre-2010 sentence and the binding-decision sentence. | Add `data-claim` E-03, E-04, E-19, E-29 and E-18. No copy changes. | E-03, E-04, E-18, E-19, E-29 | Yes, mechanical |
+| D4 | Comparison table | The `th scope="rowgroup"` cells sit inside one `tbody`, so the grouping is not real. | Split into two `tbody` elements, one per group, each starting with its group header. | none, technical | Auditor 3 decides |
+| D5 | MPC failure paragraph | "inflation stays above the upper tolerance level" may loosen the Act's wording, which I recall as being about average inflation in each quarter. | Hold until the Act is opened. | E-33 | No |
+| D6 | MPC meeting paragraph | "within fourteen days" may not match the Act's exact wording on minutes. | Hold until the Act is opened. | E-34 | No |
+| D7 | CRR paragraph and the transmission opening | "used sparingly" and "the Bank often has to" are frequency claims with no source. | "It is a blunt tool because it acts on every bank at the same moment." And "the Bank has to manage liquidity at the same time as it moves the rate." | E-37 | Yes, the patches are mechanism statements |
+| D8 | Figure, Panel A | The diamond for the weighted average call rate sits exactly on the repo line, which implies the call rate equals the repo rate. The twin also says "sits near this line", which is unsourced. | Draw the call rate as a shaded band between floor and ceiling, labelled "position varies with liquidity". In the twin, replace "sits near this line" with "varies between the floor and the ceiling". | E-06, E-07 | Yes, it contradicts the page's own text |
+| D9 | SLR paragraph | "which is a reason the Government cares about it too" attributes a motive with no source. | Cut that clause. | E-21 | Yes |
+
+I recommend applying D1, D3, D7, D8 and D9 as part of Revision 2 and holding D2, D5 and D6 for Auditor 1. Nothing has been written to the repository.
+
+**New register rows**
+
+| ID | Claim | Needs |
+|---|---|---|
+| E-33 | Exact statutory wording of failure: the measure, the number of consecutive quarters, both directions | T1 Act |
+| E-34 | Exact timing of publication of minutes | T1 Act |
+| E-35 | Who sets the SLR percentage within the statutory ceiling, and whether the ceiling can be exceeded without Parliament | T1 Act |
+| E-36 | The SDF and MSF rates are fixed at announced margins from the repo rate, and they move with it | T1 RBI framework |
+| E-37 | No frequency or strength word remains without a source | Page scan |
+
+# Part 2. Auditor 2 pack for the Economy page
+
+A non-author must administer this pack. Every number in an item is an exercise value and not a current value. The expected reasoning is not source, so anything an examinee asserts beyond the page's own text scores P at best, and its source row goes to Auditor 1.
+
+**Administration**
+1. Run closed-book first, then open-book for the F items.
+2. Scoring is K (keyword), P (rule without application) or T (rule applied to changed facts, with the limit of the page stated).
+3. Only T counts as transfer.
+4. Any item below T goes to Revision 2 with a row mapping, and nothing changes without a row.
+
+## TX1 to TX8: changed-fact transfer
+
+| ID | Changed facts | Expected reasoning (not source) | Rows |
+|---|---|---|---|
+| TX1 | Banks together hold far more cash than they need. The committee cuts the repo rate, and the SDF and MSF margins stay as announced. Where does the call rate sit, and what happens to it? | In surplus the call rate sits near the floor. The floor is tied to the repo rate by a margin, so it falls with the cut. Surplus does not block the first hand-offs. Weak demand blocks the last one. | E-05, E-06, E-07, E-36 |
+| TX2 | Banks are short of cash and the call rate sits at the ceiling. The repo rate is cut. | The corridor shifts down, so the call rate falls. But it still sits above the repo rate, so the gap between stance and market remains. The gap is a liquidity problem and needs a liquidity tool, not another rate cut. **Auditor 1 confirms the margin framework.** | E-07, E-36 |
+| TX3 | A bank's loans are mostly repo-linked and its deposits are mostly long fixed-term. The repo rate is cut. Which side of its margin moves first? | The loan side moves first, at reset. The deposit side moves slowly. A short-run squeeze on the bank's margin follows by inference. **T needs the examinee to mark this as an inference, not a page claim.** | E-24, E-25, E-26 |
+| TX4 | The Bank wants banks to hold SLR above the ceiling in the Act. | The page says the Act sets a ceiling. The examinee should say the Bank cannot exceed it alone, and that this follows from the Act's wording rather than from anything else the page states. **Auditor 1 checks E-35.** | E-21, E-35 |
+| TX5 | Average inflation is above the upper tolerance level for two quarters, then returns inside the band in the third. | There is no failure as the page defines it, so no duty to report. Failure needs three consecutive quarters. The same test applies below the lower level. | E-17, E-33 |
+| TX6 | The committee votes to raise the target for the next five years. | The committee does not fix its own target. The Government does so, in consultation with the Bank, by notification. | E-15 |
+| TX7 | The Governor is absent and four members are present. The vote is 2 to 2. | The page covers only the Governor's casting vote in a six-member tie. **T requires the examinee to say the page does not answer the absent-Governor case, and not to guess.** Auditor 1 reads the Act, and the page must not answer this. | E-10, E-11 |
+| TX8 | A student's old notes say "the reverse repo rate is the floor". | That was once the floor. The floor is now the SDF rate, and the fixed rate reverse repo has its own rate. Every rate fact needs an "as of" date. | E-03, E-05, E-28 |
+
+## DR1 to DR2: direction and kind
+
+- **DR1.** Draw a one-line cash flow for each of repo, reverse repo, SDF and MSF, stating who hands over cash and what comes back. *Expected:* repo and MSF are Reserve Bank to bank against securities. Reverse repo is bank to Reserve Bank against securities. SDF is bank to Reserve Bank as a deposit with no collateral. The viewpoint is the Reserve Bank's counter.
+- **DR2.** Twelve-statement sort, true or false:
+
+| # | Statement | Key | Rows |
+|---|---|---|---|
+| S1 | Under a repo the Reserve Bank gives cash to the bank. | T | E-01 |
+| S2 | Under a reverse repo the Reserve Bank gives cash to the bank. | F | E-02 |
+| S3 | The SDF requires banks to hand over securities. | F | E-03 |
+| S4 | The MSF is borrowing by a bank at a rate above the repo rate, against securities. | T | E-04 |
+| S5 | CRR balances earn interest. | F | E-20 |
+| S6 | SLR assets stay with the bank. | T | E-21 |
+| S7 | CRR and SLR are one tool under two names. | F | E-20, E-21 |
+| S8 | An OMO purchase injects liquidity that lasts. | T | E-22 |
+| S9 | A repo reverses the next day, and an OMO does not. | T | E-23 |
+| S10 | The Governor alone decides the repo rate. | F | E-08, E-10, E-18 |
+| S11 | If CRR is cut, banks have more cash they can lend. | T | E-20, E-27 |
+| S12 | The Bank Rate is the same as the policy repo rate. | F | E-28 |
+
+## TL1 to TL4: transmission
+
+- **TL1.** From memory, write the five hand-offs in order and mark the fastest and the slowest.
+- **TL2.** Two neighbours with the same bank see different results from the same Friday. Give three distinct reasons. *Expected:* repo-linked versus MCLR benchmark, different reset dates, and the bank's own spread. A borrower's risk profile is a fourth acceptable answer.
+- **TL3.** A minister says the Bank should make banks pass on a cut the same day. Which hand-offs does the Bank control directly, and which not? *Expected:* the first directly. The second largely, through the corridor and liquidity. The third to fifth are bank and borrower decisions, and the spread is not set by the Reserve Bank.
+- **TL4.** The rate is cut, but loan demand falls. Explain without calling the cut a failure. *Expected:* the fifth hand-off. A cheaper loan is an invitation, not an order.
+
+## MC1 to MC4: the committee
+
+- **MC1.** List the six members and say who appoints each group.
+- **MC2.** A student says the committee works only with a majority of all six. *Expected:* the page says a majority of members present and voting, with a quorum of four. Rows E-10 and E-11.
+- **MC3.** What is the one consequence of missing the target, and is it a penalty? *Expected:* a report to the Government, and no penalty.
+- **MC4.** A student says the 4 percent target is permanent. *Expected:* it is notified afresh every five years, and the page dates it.
+
+## F1 to F10: falsification (open-book)
+
+| ID | Attack |
+|---|---|
+| F1 | Find any sentence that makes the Governor the decider (expect D1). |
+| F2 | Test "blunted" against corridor logic (expect D2). |
+| F3 | Scan for strength and frequency words: "sparingly", "often", "usually", "tends", "more dependable". List each and its source. |
+| F4 | List every sentence containing a digit or a year. Which lack a `data-claim`? (Expect D3.) |
+| F5 | Is the comparison table a summary box? Does any cell add information the prose does not already carry? Give a judgement and a reason. |
+| F6 | Read the SVG text and the twin together. Do they differ? Is any content read twice? Does the call rate marker imply the call rate equals the repo rate? (Expect D8.) |
+| F7 | Print the figure in greyscale. Are solid, dashed and dotted lines distinguishable at print size? |
+| F8 | Does anything imply the fictional borrower is real or that a specific past announcement is meant? |
+| F9 | Situation three says "likely". Is any sentence in the page stated more firmly than E-25 supports? |
+| F10 | Does the page ever state a rate value, spread or percentage that would age? List them. Expect only the dated target. |
+
+**Pass condition per item:** T. For F items, a PASS means the examinee found the attack or showed it fails.
+
+# Part 3. Article 136 Revision 2
+
+Auditor 1 has not returned, so no register row for Article 136 is closed. I have not applied any patch. Pre-staged, to be applied only when a row decides it:
+
+- **Row 12:** if Auditor 1 finds the T1 judgment does not support the refusal wording, the sentence goes. If it does, add the case reference.
+- **SR3 nuance:** if guidelines in judgments carry precedential weight, soften the page's line that restraint is practice and not text.
+- **MX4:** the Armed Forces Tribunal question stays out unless Auditor 1 opens the Act.
+
+# Part 4. Ledger proposals (none written)
+
+- **DL-0118:** the Economy Auditor 2 set (TX, DR, TL, MC, F) is held until a non-author administers it.
+- **DL-0119:** nine self-review defects D1 to D9 in Economy draft v0.1, with patches mapped to rows. Applying D1, D3, D7, D8 and D9 needs the owner's go-ahead, and D2, D5 and D6 wait on rows.
+- **DL-0120:** register rows E-33 to E-37 added.
+
+# Part 5. Status counts
+
+- P6 drafts written: 3 / 5.
+- In the repository: 2 / 5, the 1858 and Article 136 pages (owner-stated, unverified by me). The Economy draft is not yet in.
+- Verified: 0 / 5.
+- Register rows closed: 0 / 84 (1858: 30, Article 136: 17, Economy: 37).
+- Quick Recaps: 2 skeletons, 0 publishable.
+- Auditor 2 sets written: 3 (1858, Article 136, Economy), administered 0.
+- Self-review defects found in drafts: 9, patches applied 0.
+- Topics released: 0 / 5.
+- Ledger written: 0.
+- Owner items resolved: 0 / 16.
+- `python tools/nodash.py` run: NOT RUN on any draft.
+
+# Doubts, with options and a recommendation
+
+1. **Applying patches.** Should I issue Economy v0.2 with D1, D3, D7, D8 and D9 applied now? *Options:* (a) issue v0.2 now; (b) wait for Auditor 1 so D2, D5 and D6 go in at once. *Recommend (a)*, because those five are not source-dependent. D2, D5 and D6 follow as v0.3.
+2. **Figure change (D8).** *Options:* the shaded band, or a labelled "varies" arrow. *Recommend the band*, because it reads in greyscale.
+3. **Is the table a summary box?** I left it to F5. If Auditor 2 says yes, the fallback is to move it into the twin only.
+
+# Next step
+
+The default is **Language (active and passive voice)**, which needs less external data than Geography. It must run under N4: no claim about official convention until a government source is opened, so the page teaches the grammar and shows letters, and leaves "what offices prefer" to Auditor 1. Geography would stay held on N3, the boundary authority. Alternatives: issue Economy v0.2 with the five patches, or write the Economy Quick Recap skeleton. Say "next" for Language, or name one of the others.r in the register and none in the page.
 - **C:** a revision-2 template for both pages, so Auditor 1's corrections apply mechanically and every changed sentence maps to a register row.
+# Part 1. A correction before the pack
+
+When I re-read my own Economy draft to build the pack, I found defects in it. Two are factual or visual errors, so you should know them before anyone reviews the page. Finding them does not make the draft accepted. I wrote the page, so the review is not independent, and Auditor 1 and a non-author Auditor 2 still decide.
+
+| ID | Where | Defect | Proposed patch | Rows | Safe to apply now? |
+|---|---|---|---|---|---|
+| D1 | "Three rates make a corridor", second paragraph | "The Governor chooses the repo rate" contradicts the MPC section. The committee decides, and the Governor is one vote. | Replace "The Governor chooses the repo rate" with "The committee chooses the repo rate". | E-08, E-10, E-18 | Yes, it is an internal contradiction |
+| D2 | "Why the cut takes the long way round", second paragraph | "the cut is blunted at the very first step" is doubtful. If the ceiling moves with the repo rate, a call rate pinned to the ceiling falls too. The real effect is that it sits above the repo rate, so the market is tighter than the stance suggests. | Replace "and the cut is blunted at the very first step" with "above the repo rate, so the market is tighter than the announced stance suggests". | E-07, E-36 | No, it waits for E-36 |
+| D3 | Several paragraphs | Sentences carrying years have no `data-claim`, so the P10.5 number diff would miss them. These are the 2018 and 2022 SDF sentence, the 2011 MSF sentence, the 2016 MPC sentence, the pre-2010 sentence and the binding-decision sentence. | Add `data-claim` E-03, E-04, E-19, E-29 and E-18. No copy changes. | E-03, E-04, E-18, E-19, E-29 | Yes, mechanical |
+| D4 | Comparison table | The `th scope="rowgroup"` cells sit inside one `tbody`, so the grouping is not real. | Split into two `tbody` elements, one per group, each starting with its group header. | none, technical | Auditor 3 decides |
+| D5 | MPC failure paragraph | "inflation stays above the upper tolerance level" may loosen the Act's wording, which I recall as being about average inflation in each quarter. | Hold until the Act is opened. | E-33 | No |
+| D6 | MPC meeting paragraph | "within fourteen days" may not match the Act's exact wording on minutes. | Hold until the Act is opened. | E-34 | No |
+| D7 | CRR paragraph and the transmission opening | "used sparingly" and "the Bank often has to" are frequency claims with no source. | "It is a blunt tool because it acts on every bank at the same moment." And "the Bank has to manage liquidity at the same time as it moves the rate." | E-37 | Yes, the patches are mechanism statements |
+| D8 | Figure, Panel A | The diamond for the weighted average call rate sits exactly on the repo line, which implies the call rate equals the repo rate. The twin also says "sits near this line", which is unsourced. | Draw the call rate as a shaded band between floor and ceiling, labelled "position varies with liquidity". In the twin, replace "sits near this line" with "varies between the floor and the ceiling". | E-06, E-07 | Yes, it contradicts the page's own text |
+| D9 | SLR paragraph | "which is a reason the Government cares about it too" attributes a motive with no source. | Cut that clause. | E-21 | Yes |
+
+I recommend applying D1, D3, D7, D8 and D9 as part of Revision 2 and holding D2, D5 and D6 for Auditor 1. Nothing has been written to the repository.
+
+**New register rows**
+
+| ID | Claim | Needs |
+|---|---|---|
+| E-33 | Exact statutory wording of failure: the measure, the number of consecutive quarters, both directions | T1 Act |
+| E-34 | Exact timing of publication of minutes | T1 Act |
+| E-35 | Who sets the SLR percentage within the statutory ceiling, and whether the ceiling can be exceeded without Parliament | T1 Act |
+| E-36 | The SDF and MSF rates are fixed at announced margins from the repo rate, and they move with it | T1 RBI framework |
+| E-37 | No frequency or strength word remains without a source | Page scan |
+
+# Part 2. Auditor 2 pack for the Economy page
+
+A non-author must administer this pack. Every number in an item is an exercise value and not a current value. The expected reasoning is not source, so anything an examinee asserts beyond the page's own text scores P at best, and its source row goes to Auditor 1.
+
+**Administration**
+1. Run closed-book first, then open-book for the F items.
+2. Scoring is K (keyword), P (rule without application) or T (rule applied to changed facts, with the limit of the page stated).
+3. Only T counts as transfer.
+4. Any item below T goes to Revision 2 with a row mapping, and nothing changes without a row.
+
+## TX1 to TX8: changed-fact transfer
+
+| ID | Changed facts | Expected reasoning (not source) | Rows |
+|---|---|---|---|
+| TX1 | Banks together hold far more cash than they need. The committee cuts the repo rate, and the SDF and MSF margins stay as announced. Where does the call rate sit, and what happens to it? | In surplus the call rate sits near the floor. The floor is tied to the repo rate by a margin, so it falls with the cut. Surplus does not block the first hand-offs. Weak demand blocks the last one. | E-05, E-06, E-07, E-36 |
+| TX2 | Banks are short of cash and the call rate sits at the ceiling. The repo rate is cut. | The corridor shifts down, so the call rate falls. But it still sits above the repo rate, so the gap between stance and market remains. The gap is a liquidity problem and needs a liquidity tool, not another rate cut. **Auditor 1 confirms the margin framework.** | E-07, E-36 |
+| TX3 | A bank's loans are mostly repo-linked and its deposits are mostly long fixed-term. The repo rate is cut. Which side of its margin moves first? | The loan side moves first, at reset. The deposit side moves slowly. A short-run squeeze on the bank's margin follows by inference. **T needs the examinee to mark this as an inference, not a page claim.** | E-24, E-25, E-26 |
+| TX4 | The Bank wants banks to hold SLR above the ceiling in the Act. | The page says the Act sets a ceiling. The examinee should say the Bank cannot exceed it alone, and that this follows from the Act's wording rather than from anything else the page states. **Auditor 1 checks E-35.** | E-21, E-35 |
+| TX5 | Average inflation is above the upper tolerance level for two quarters, then returns inside the band in the third. | There is no failure as the page defines it, so no duty to report. Failure needs three consecutive quarters. The same test applies below the lower level. | E-17, E-33 |
+| TX6 | The committee votes to raise the target for the next five years. | The committee does not fix its own target. The Government does so, in consultation with the Bank, by notification. | E-15 |
+| TX7 | The Governor is absent and four members are present. The vote is 2 to 2. | The page covers only the Governor's casting vote in a six-member tie. **T requires the examinee to say the page does not answer the absent-Governor case, and not to guess.** Auditor 1 reads the Act, and the page must not answer this. | E-10, E-11 |
+| TX8 | A student's old notes say "the reverse repo rate is the floor". | That was once the floor. The floor is now the SDF rate, and the fixed rate reverse repo has its own rate. Every rate fact needs an "as of" date. | E-03, E-05, E-28 |
+
+## DR1 to DR2: direction and kind
+
+- **DR1.** Draw a one-line cash flow for each of repo, reverse repo, SDF and MSF, stating who hands over cash and what comes back. *Expected:* repo and MSF are Reserve Bank to bank against securities. Reverse repo is bank to Reserve Bank against securities. SDF is bank to Reserve Bank as a deposit with no collateral. The viewpoint is the Reserve Bank's counter.
+- **DR2.** Twelve-statement sort, true or false:
+
+| # | Statement | Key | Rows |
+|---|---|---|---|
+| S1 | Under a repo the Reserve Bank gives cash to the bank. | T | E-01 |
+| S2 | Under a reverse repo the Reserve Bank gives cash to the bank. | F | E-02 |
+| S3 | The SDF requires banks to hand over securities. | F | E-03 |
+| S4 | The MSF is borrowing by a bank at a rate above the repo rate, against securities. | T | E-04 |
+| S5 | CRR balances earn interest. | F | E-20 |
+| S6 | SLR assets stay with the bank. | T | E-21 |
+| S7 | CRR and SLR are one tool under two names. | F | E-20, E-21 |
+| S8 | An OMO purchase injects liquidity that lasts. | T | E-22 |
+| S9 | A repo reverses the next day, and an OMO does not. | T | E-23 |
+| S10 | The Governor alone decides the repo rate. | F | E-08, E-10, E-18 |
+| S11 | If CRR is cut, banks have more cash they can lend. | T | E-20, E-27 |
+| S12 | The Bank Rate is the same as the policy repo rate. | F | E-28 |
+
+## TL1 to TL4: transmission
+
+- **TL1.** From memory, write the five hand-offs in order and mark the fastest and the slowest.
+- **TL2.** Two neighbours with the same bank see different results from the same Friday. Give three distinct reasons. *Expected:* repo-linked versus MCLR benchmark, different reset dates, and the bank's own spread. A borrower's risk profile is a fourth acceptable answer.
+- **TL3.** A minister says the Bank should make banks pass on a cut the same day. Which hand-offs does the Bank control directly, and which not? *Expected:* the first directly. The second largely, through the corridor and liquidity. The third to fifth are bank and borrower decisions, and the spread is not set by the Reserve Bank.
+- **TL4.** The rate is cut, but loan demand falls. Explain without calling the cut a failure. *Expected:* the fifth hand-off. A cheaper loan is an invitation, not an order.
+
+## MC1 to MC4: the committee
+
+- **MC1.** List the six members and say who appoints each group.
+- **MC2.** A student says the committee works only with a majority of all six. *Expected:* the page says a majority of members present and voting, with a quorum of four. Rows E-10 and E-11.
+- **MC3.** What is the one consequence of missing the target, and is it a penalty? *Expected:* a report to the Government, and no penalty.
+- **MC4.** A student says the 4 percent target is permanent. *Expected:* it is notified afresh every five years, and the page dates it.
+
+## F1 to F10: falsification (open-book)
+
+| ID | Attack |
+|---|---|
+| F1 | Find any sentence that makes the Governor the decider (expect D1). |
+| F2 | Test "blunted" against corridor logic (expect D2). |
+| F3 | Scan for strength and frequency words: "sparingly", "often", "usually", "tends", "more dependable". List each and its source. |
+| F4 | List every sentence containing a digit or a year. Which lack a `data-claim`? (Expect D3.) |
+| F5 | Is the comparison table a summary box? Does any cell add information the prose does not already carry? Give a judgement and a reason. |
+| F6 | Read the SVG text and the twin together. Do they differ? Is any content read twice? Does the call rate marker imply the call rate equals the repo rate? (Expect D8.) |
+| F7 | Print the figure in greyscale. Are solid, dashed and dotted lines distinguishable at print size? |
+| F8 | Does anything imply the fictional borrower is real or that a specific past announcement is meant? |
+| F9 | Situation three says "likely". Is any sentence in the page stated more firmly than E-25 supports? |
+| F10 | Does the page ever state a rate value, spread or percentage that would age? List them. Expect only the dated target. |
+
+**Pass condition per item:** T. For F items, a PASS means the examinee found the attack or showed it fails.
+
+# Part 3. Article 136 Revision 2
+
+Auditor 1 has not returned, so no register row for Article 136 is closed. I have not applied any patch. Pre-staged, to be applied only when a row decides it:
+
+- **Row 12:** if Auditor 1 finds the T1 judgment does not support the refusal wording, the sentence goes. If it does, add the case reference.
+- **SR3 nuance:** if guidelines in judgments carry precedential weight, soften the page's line that restraint is practice and not text.
+- **MX4:** the Armed Forces Tribunal question stays out unless Auditor 1 opens the Act.
+
+# Part 4. Ledger proposals (none written)
+
+- **DL-0118:** the Economy Auditor 2 set (TX, DR, TL, MC, F) is held until a non-author administers it.
+- **DL-0119:** nine self-review defects D1 to D9 in Economy draft v0.1, with patches mapped to rows. Applying D1, D3, D7, D8 and D9 needs the owner's go-ahead, and D2, D5 and D6 wait on rows.
+- **DL-0120:** register rows E-33 to E-37 added.
+
+# Part 5. Status counts
+
+- P6 drafts written: 3 / 5.
+- In the repository: 2 / 5, the 1858 and Article 136 pages (owner-stated, unverified by me). The Economy draft is not yet in.
+- Verified: 0 / 5.
+- Register rows closed: 0 / 84 (1858: 30, Article 136: 17, Economy: 37).
+- Quick Recaps: 2 skeletons, 0 publishable.
+- Auditor 2 sets written: 3 (1858, Article 136, Economy), administered 0.
+- Self-review defects found in drafts: 9, patches applied 0.
+- Topics released: 0 / 5.
+- Ledger written: 0.
+- Owner items resolved: 0 / 16.
+- `python tools/nodash.py` run: NOT RUN on any draft.
+
+# Doubts, with options and a recommendation
+
+1. **Applying patches.** Should I issue Economy v0.2 with D1, D3, D7, D8 and D9 applied now? *Options:* (a) issue v0.2 now; (b) wait for Auditor 1 so D2, D5 and D6 go in at once. *Recommend (a)*, because those five are not source-dependent. D2, D5 and D6 follow as v0.3.
+2. **Figure change (D8).** *Options:* the shaded band, or a labelled "varies" arrow. *Recommend the band*, because it reads in greyscale.
+3. **Is the table a summary box?** I left it to F5. If Auditor 2 says yes, the fallback is to move it into the twin only.
+
+# Next step
+
+The default is **Language (active and passive voice)**, which needs less external data than Geography. It must run under N4: no claim about official convention until a government source is opened, so the page teaches the grammar and shows letters, and leaves "what offices prefer" to Auditor 1. Geography would stay held on N3, the boundary authority. Alternatives: issue Economy v0.2 with the five patches, or write the Economy Quick Recap skeleton. Say "next" for Language, or name one of the others.
+
+# Part 1. Language P6 draft v0.1: voice in official correspondence
+
+**Constraint applied (N4).** The page teaches the grammar and shows invented letters. It makes no claim about what any office writes or prefers, and it says so to the learner. All grammar facts are my recall of reference-grammar content. They are unverified, and Auditor 1 opens a reference grammar for each row L-01 to L-11.
+
+```html
+<article class="topic" id="voice-p6-v0-1">
+<h1>Who did it? The question inside every sentence</h1>
+
+<p>Here is a letter written for this page. It goes to a citizen we will call Mr. Rathore, an imagined resident of an imagined town. Three months ago he applied to the municipal office for a water connection. Now an envelope has come, and he reads it standing at his gate.</p>
+
+<blockquote>
+<p>Your application was received and the file was forwarded for inspection. Delay was caused by the non-availability of the inspecting officer. The matter is being looked into.</p>
+</blockquote>
+
+<p>Mr. Rathore reads it twice. Everything in it may be true, and yet he knows nothing he did not know before. Who received the application, and when? Who forwarded the file, and to whom? Who is the inspecting officer, and why was he not available? Not one sentence names a person. Each sentence has a doer, and each doer has quietly left the room.</p>
+
+<p>That is the subject of this page. Active and passive voice are not two vocabularies. They are two ways of arranging the same event, and the difference comes down to one question: who stands at the front of the sentence, the one who acts or the one acted upon? A writer who understands the machinery can choose on purpose. A writer who does not will be chosen by habit.</p>
+
+<p>A word about the letters. Every letter on this page was composed to show grammar at work. They are not samples from any real office, and nothing here says what an office prefers. That belongs to the style guide of the office you write for. The grammar below will let you follow whichever style it is.</p>
+
+<h2>One event, two arrangements</h2>
+
+<p>Take a plain event. A clerk receives an application. There are two participants and one action: the clerk, who acts, the application, which has the action done to it, and the receiving. In the active arrangement the actor takes the front: "The clerk received your application." The actor is the subject. It sits before the verb, and the verb agrees with it.</p>
+
+<p>In the passive arrangement the receiver steps forward: "Your application was received by the clerk." The receiver is now the subject, the verb has changed shape, and the actor has dropped behind a small word, "by". That phrase is allowed to disappear: "Your application was received." This is exactly how Mr. Rathore's letter began, and it is the clue to everything else. Once the phrase with "by" can be dropped, the actor can vanish without a single grammatical error.</p>
+
+<figure class="visual" id="voice-fig-1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 790" role="img" aria-labelledby="voice-viz-title voice-viz-desc" style="width:100%;height:auto;font-family:Arial,Helvetica,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact">
+<title id="voice-viz-title">Active and passive voice: how the parts of a sentence move, and a three-question check for choosing</title>
+<desc id="voice-viz-desc">Two panels. Panel A shows one event in two arrangements. In the active sentence the actor, the clerk, comes first, then the verb, then the receiver, your application. In the passive sentence the receiver comes first, then the verb in the form be plus past participle, then an optional phrase naming the actor. Two crossing arrows show the actor and the receiver swapping places. Panel B is a three-question decision tree. Question one asks whether the verb takes an object. If not, the passive is not possible. If so, question two asks whether the reader would ask who did this. If so, name the actor. If not, question three asks whether the actor is unknown or beside the point, or the receiver is the topic. If so, the passive is a sound choice. If not, the active is the plainer choice.</desc>
+<defs>
+<marker id="voice-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker>
+</defs>
+<rect x="0" y="0" width="1000" height="790" fill="#ffffff"/>
+
+<text x="40" y="36" font-size="17" font-weight="bold" fill="#1a1a1a">A. One event, two arrangements</text>
+<text x="40" y="70" font-size="13" font-weight="bold" fill="#1a1a1a">Active: the actor is in the subject slot</text>
+
+<rect x="40" y="80" width="260" height="54" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="170" y="104" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">The clerk</text>
+<text x="170" y="124" font-size="11" text-anchor="middle" fill="#1a1a1a">actor: does the action</text>
+<rect x="320" y="80" width="240" height="54" rx="6" fill="#e9eef7" stroke="#1a1a1a" stroke-width="1"/>
+<text x="440" y="104" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">received</text>
+<text x="440" y="124" font-size="11" text-anchor="middle" fill="#1a1a1a">the verb</text>
+<rect x="580" y="80" width="380" height="54" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="5"/>
+<text x="770" y="104" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">your application</text>
+<text x="770" y="124" font-size="11" text-anchor="middle" fill="#1a1a1a">receiver: has the action done to it</text>
+
+<line x1="170" y1="136" x2="770" y2="200" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="8 5" marker-end="url(#voice-arrow)"/>
+<line x1="770" y1="136" x2="170" y2="200" stroke="#1a1a1a" stroke-width="4" marker-end="url(#voice-arrow)"/>
+
+<rect x="40" y="204" width="260" height="54" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="5"/>
+<text x="170" y="228" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Your application</text>
+<text x="170" y="248" font-size="11" text-anchor="middle" fill="#1a1a1a">receiver, now the subject</text>
+<rect x="320" y="204" width="240" height="54" rx="6" fill="#e9eef7" stroke="#1a1a1a" stroke-width="1"/>
+<text x="440" y="228" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">was received</text>
+<text x="440" y="248" font-size="11" text-anchor="middle" fill="#1a1a1a">be in the same tense + past participle</text>
+<rect x="580" y="204" width="380" height="54" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="770" y="228" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">by the clerk</text>
+<text x="770" y="248" font-size="11" text-anchor="middle" fill="#1a1a1a">actor: optional, can be dropped</text>
+<text x="40" y="282" font-size="13" font-weight="bold" fill="#1a1a1a">Passive: the receiver has moved into the subject slot</text>
+<text x="40" y="304" font-size="12" fill="#1a1a1a">Dashed border: the actor. Heavy border: the receiver. Thin border: the verb.</text>
+
+<line x1="40" y1="322" x2="960" y2="322" stroke="#999999" stroke-width="1"/>
+<text x="40" y="348" font-size="17" font-weight="bold" fill="#1a1a1a">B. Choosing: three questions in order</text>
+<text x="40" y="368" font-size="12" fill="#1a1a1a">Diamond: a question. Rectangle: a result.</text>
+
+<polygon points="80,425 270,383 460,425 270,467" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="270" y="430" font-size="13" text-anchor="middle" fill="#1a1a1a">Does the verb take an object?</text>
+<line x1="270" y1="467" x2="270" y2="501" stroke="#1a1a1a" stroke-width="2" marker-end="url(#voice-arrow)"/>
+<text x="284" y="489" font-size="12" font-weight="bold" fill="#1a1a1a">Yes</text>
+<line x1="460" y1="425" x2="518" y2="425" stroke="#1a1a1a" stroke-width="2" marker-end="url(#voice-arrow)"/>
+<text x="468" y="417" font-size="12" font-weight="bold" fill="#1a1a1a">No</text>
+<rect x="520" y="395" width="460" height="60" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="536" y="419" font-size="14" font-weight="bold" fill="#1a1a1a">Passive is not possible. Keep the active verb.</text>
+<text x="536" y="439" font-size="12" fill="#1a1a1a">Example: The notice arrived. Nothing can step forward.</text>
+
+<polygon points="80,545 270,503 460,545 270,587" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="270" y="541" font-size="13" text-anchor="middle" fill="#1a1a1a">Would the reader ask</text>
+<text x="270" y="559" font-size="13" text-anchor="middle" fill="#1a1a1a">"who did this?"</text>
+<line x1="270" y1="587" x2="270" y2="621" stroke="#1a1a1a" stroke-width="2" marker-end="url(#voice-arrow)"/>
+<text x="284" y="609" font-size="12" font-weight="bold" fill="#1a1a1a">No</text>
+<line x1="460" y1="545" x2="518" y2="545" stroke="#1a1a1a" stroke-width="2" marker-end="url(#voice-arrow)"/>
+<text x="468" y="537" font-size="12" font-weight="bold" fill="#1a1a1a">Yes</text>
+<rect x="520" y="515" width="460" height="60" rx="6" fill="#e9eef7" stroke="#1a1a1a" stroke-width="4"/>
+<text x="536" y="539" font-size="14" font-weight="bold" fill="#1a1a1a">Name the actor.</text>
+<text x="536" y="559" font-size="12" fill="#1a1a1a">Use the active, or the passive with a by phrase.</text>
+
+<polygon points="80,665 270,623 460,665 270,707" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="270" y="661" font-size="12" text-anchor="middle" fill="#1a1a1a">Is the actor unknown or beside</text>
+<text x="270" y="679" font-size="12" text-anchor="middle" fill="#1a1a1a">the point, or is the receiver the topic?</text>
+<line x1="270" y1="707" x2="270" y2="731" stroke="#1a1a1a" stroke-width="2" marker-end="url(#voice-arrow)"/>
+<text x="284" y="725" font-size="12" font-weight="bold" fill="#1a1a1a">No</text>
+<line x1="460" y1="665" x2="518" y2="665" stroke="#1a1a1a" stroke-width="2" marker-end="url(#voice-arrow)"/>
+<text x="468" y="657" font-size="12" font-weight="bold" fill="#1a1a1a">Yes</text>
+<rect x="520" y="635" width="460" height="60" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="8 5"/>
+<text x="536" y="659" font-size="14" font-weight="bold" fill="#1a1a1a">Passive is a sound choice.</text>
+<text x="536" y="679" font-size="12" fill="#1a1a1a">The receiver is what the reader cares about.</text>
+
+<rect x="120" y="733" width="300" height="40" rx="6" fill="#ffffff" stroke="#1a1a1a" stroke-width="1"/>
+<text x="270" y="758" font-size="14" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Active is the plainer choice</text>
+<text x="520" y="758" font-size="12" fill="#1a1a1a">A thinking aid, not a rule of grammar or of any office.</text>
+</svg>
+<figcaption>Top: one event in the active and the passive arrangement, with the actor and the receiver swapping places. Bottom: three questions for choosing between them. The questions are a teaching aid composed for this page.</figcaption>
+<div class="sr-only visual-twin">
+<p><strong>Text version of the figure.</strong></p>
+<p>Panel A, one event in two arrangements. The active sentence has three parts in order: the actor, "The clerk", who does the action; the verb, "received"; and the receiver, "your application", which has the action done to it. The passive sentence has three parts in order: the receiver, "Your application", now the subject; the verb "was received", which is the verb be in the same tense plus the past participle; and an optional phrase, "by the clerk", naming the actor, which can be dropped. Two crossing arrows show the actor and the receiver swapping places. A dashed border marks the actor, a heavy border marks the receiver, and a thin border marks the verb.</p>
+<p>Panel B, choosing in three questions, in order:</p>
+<ol>
+<li>Does the verb take an object? If no, the passive is not possible, so keep the active verb. Example: "The notice arrived." If yes, go to question 2.</li>
+<li>Would the reader ask "who did this?" If yes, name the actor, using the active or the passive with a by phrase. If no, go to question 3.</li>
+<li>Is the actor unknown or beside the point, or is the receiver the topic? If yes, the passive is a sound choice, because the receiver is what the reader cares about. If no, the active is the plainer choice.</li>
+</ol>
+<p>The three questions are a thinking aid, not a rule of grammar or of any office.</p>
+</div>
+</figure>
+
+<h2>How the passive is built, and what it demands</h2>
+
+<p>The recipe has two steps. Find the tense of the active verb. Then put the verb "be" into that same tense and add the main verb in its past participle form. The "be" carries the tense and agrees with the new subject, so one receipt gives "was issued" and several receipts give "were issued". The same recipe works across tenses.</p>
+
+<table>
+<caption>The same verb in six forms, active and passive</caption>
+<thead><tr><th scope="col">Form</th><th scope="col">Active</th><th scope="col">Passive</th></tr></thead>
+<tbody>
+<tr><th scope="row">Simple present</th><td>The office issues the receipt.</td><td>The receipt is issued.</td></tr>
+<tr><th scope="row">Simple past</th><td>The office issued the receipt.</td><td>The receipt was issued.</td></tr>
+<tr><th scope="row">Present perfect</th><td>The office has issued the receipt.</td><td>The receipt has been issued.</td></tr>
+<tr><th scope="row">Present continuous</th><td>The office is issuing the receipt.</td><td>The receipt is being issued.</td></tr>
+<tr><th scope="row">Future</th><td>The office will issue the receipt.</td><td>The receipt will be issued.</td></tr>
+<tr><th scope="row">With a modal</th><td>The office must issue the receipt.</td><td>The receipt must be issued.</td></tr>
+</tbody>
+</table>
+
+<p>Any of these can take "by the office" at the end. It is optional in every row.</p>
+
+<p>The second step trips people because English verbs keep two different forms for the past. "Wrote" is the simple past. "Written" is the participle. The passive always uses the participle, so the correct sentence is "The letter was written", never "The letter was wrote". The same holds for sent, given, taken, kept and done. A passive built on "was send" or "was gave" is a participle error, whatever the tense.</p>
+
+<p>The passive also demands something of the verb: an object to promote. "The clerk stamped the form" has one, and "The form was stamped" follows. "The notice arrived" has none. There is nothing to step forward, and "was arrived" is not English. The same is true of "The meeting occurred" and "The deadline passed". A few verbs do have an object and still resist the passive. "The file has three pages" does not become "Three pages are had by the file", and "The stamp costs five rupees" and "She resembles her mother" fail in the same way. These are verbs of state, and a working test is to ask whether the verb describes something being done to its object.</p>
+
+<p>One more shape matters. Some verbs take two objects. "The office sent Mr. Rathore a notice" has two possible passives: "Mr. Rathore was sent a notice" and "A notice was sent to Mr. Rathore". Both are grammatical. The choice is the old question again, which participant you want at the front.</p>
+
+<h2>Why a good writer reaches for the passive</h2>
+
+<p>The passive earns its place in three honest ways. The first is when the actor is simply unknown: "The pump was stolen during the night". Nobody can name the thief, and the sentence says what is known. The second is when the actor is beside the point. Suppose Mr. Rathore asks about his water and the office replies, "Your sample was tested at the district laboratory and was found to be within the permitted limit". He asked about water, not about the technician. The sentence puts the sample at the front because the sample is what he cares about.</p>
+
+<p>The third is topic continuity, and it is quieter. Sentences read smoothly when each begins with something the reader has just met. Compare "The committee examined the proposal on Tuesday. The proposal went to the Council the next day." with "The committee examined the proposal on Tuesday. The Council received it the next day." Either is correct. In the first, the second sentence picks up where the first left off, and the passive version, "The proposal was sent to the Council the next day", is the one that keeps the proposal as the topic.</p>
+
+<p>There is a fourth use, and it is a different kind of thing. It leaves out an actor whom the reader needs and the writer knows. Grammar allows it. Whether it is acceptable is not a question of grammar. It depends on what the reader needs and what the writer owes, and that is a judgment. Here it is only this page's view and not a rule. Mr. Rathore's letter shows it. Look at the one phrase with "by" in it: "Delay was caused by the non-availability of the inspecting officer". The phrase names no one. It names an absence, as though a non-availability had acted. That is the passive at its least helpful, and the grammar is perfectly correct.</p>
+
+<p>A simple habit catches it. After any passive with no "by" phrase, ask "by whom?" If the letter does not answer and the reader would care, rewrite the sentence.</p>
+
+<h2>Mr. Rathore's letter, rebuilt</h2>
+
+<p>Here is the same letter with the actors restored, using facts the office would know, invented for this exercise.</p>
+
+<blockquote>
+<p>We received your application on 4 March and forwarded the file to the Inspection Section on 6 March. The inspecting officer was on leave from 10 March until 28 March, so no visit took place. Mr. Sen of the Inspection Section will visit your plot on 3 April.</p>
+</blockquote>
+
+<p>Mr. Rathore now knows who did what, and when, and what comes next. Nothing in the rebuilt letter is a rule against the passive. If the letter went on, "Your water sample will be tested at the district laboratory" would be the right sentence, for the reason you met above: the sample is what matters to him.</p>
+
+<h2>"You are requested to" as a passive that is also a request</h2>
+
+<p>A request shows the same mechanism. The active form is "We request you to attend". The passive is "You are requested to attend". The request is identical. What changes is who stands at the front: the reader, who must act, rather than the office, which asks. Whether a given office writes one or the other is a house convention. This page does not say which, and you should follow your own office's style. As a writer, the grammar lets you ask which participant you want first, the reader's action or the office's request.</p>
+
+<h2>When a participle loses its owner</h2>
+
+<p>The passive is the usual cause of one common slip. Consider: "After reading the application, the file was returned." Who read? Grammar attaches an opening phrase like "After reading" to the subject of the sentence that follows. So the file read the application. The writer meant the clerk, but the clerk is not in the sentence, because the passive moved him out. The repair is to restore the actor: "After reading the application, the clerk returned the file." This is the same question as before, whose action is this, seen from a different side.</p>
+
+<h2>Four sentences to test your hands</h2>
+
+<p><strong>One.</strong> Rewrite in the passive, keeping the actor: "The Section Officer approved the leave."</p>
+<p>Work it through. The verb is simple past, so "be" goes into the simple past: "was". The participle is "approved". The actor moves behind "by". The answer is "The leave was approved by the Section Officer."</p>
+
+<p><strong>Two.</strong> A letter in the voice of an office, written as "we", contains the sentence "Your complaint has been forwarded to the Executive Engineer." Rewrite it in the active.</p>
+<p>Work it through. The passive has no actor, so the active needs one, and the sentence itself cannot supply it. The letter is in the office's voice, so the only actor the context offers is the office itself: "We have forwarded your complaint to the Executive Engineer." The present perfect carries over unchanged. Restoring an actor means supplying information from outside the sentence. You can do it here only because the voice of the letter is stated.</p>
+
+<p><strong>Three.</strong> Which of these cannot be turned into a passive? (a) The clerk stamped the form. (b) The deadline passed. (c) The clerk signed the receipt.</p>
+<p>Work it through. A passive needs an object to promote. Sentences (a) and (c) each have one, the form and the receipt. In (b), "passed" has none. The answer is (b).</p>
+
+<p><strong>Four, a judgment.</strong> Mr. Rathore writes: "Who inspected my plot?" The reply says either "The plot was inspected on 12 March" or "Mr. Sen inspected the plot on 12 March". Which serves him better?</p>
+<p>Work it through. His question was about the actor, and the first reply withholds it. The second answers it. Had he asked "Was my plot inspected?" the first would do. The answer depends on what the reader asked, and this is the one item on the page that is a matter of judgment and not of grammar.</p>
+</article>
+```
+
+# Part 2. Language verification register rows L-01 to L-17 (all NOT RUN)
+
+**Sources to open (Auditor 1):** a standard reference grammar of English and one school or teacher-training grammar, as T2, one chapter each on the passive. Under N4, no government source is needed unless a claim about office convention is added. Lead only: the Central Secretariat Manual of Office Procedure, recall only, existence and any relevant section unverified.
+
+| ID | Claim | Needs | Exit |
+|---|---|---|---|
+| L-01 | The passive is formed with "be" in the tense of the active verb plus the past participle | T2 grammar | Yes |
+| L-02 | The active object becomes the passive subject, and the actor is dropped or placed in a "by" phrase | T2 | Yes |
+| L-03 | All six rows of the tense table are correct | T2 | Yes |
+| L-04 | "Be" agrees with the new subject | T2 | |
+| L-05 | The participle forms written, sent, given, taken, kept, done, and "was wrote" is an error | T2 | Yes |
+| L-06 | A verb with no object has no passive; "arrive", "occur" and "pass" in the sense used here | T2 | Yes |
+| L-07 | "Have", "cost" and "resemble" resist the passive; the "verbs of state" test is stated carefully | T2 | |
+| L-08 | A verb with two objects has two passives, and both examples are grammatical | T2 | |
+| L-09 | The three reasons for a passive: unknown actor, unimportant actor, topic continuity | T2 | |
+| L-10 | The dangling participle explanation is accurate | T2 | |
+| L-11 | "You are requested to" is the passive of "We request you to", as grammar only | T2 | |
+| L-12 | Every sentence in the invented letters is tagged correctly as active or passive, and the page says the letters are composed | Page check | Yes |
+| L-13 | Each of Situations one to three has one defensible answer, and Four is labelled a judgment | Auditor 2 | Yes |
+| L-14 | The figure's labels match the text, the decision tree is stated as a thinking aid, and the twin is in parity | Page check | |
+| L-15 | The page makes no claim about what any office uses or prefers, and has no unsourced frequency or preference word | Page scan (N4) | Yes |
+| L-16 | The fourth use and the "by whom?" habit are framed as this page's view | Page check | |
+| L-17 | The reading of "caused by the non-availability" as a non-person in a "by" phrase is accurate | T2 | |
+
+**Weak points in my own draft, found before sending:**
+- The "have, cost, resemble" claim (L-07) is the one most likely to need softening. Some of these verbs have marginal passives in certain senses.
+- Situation two depends on a stated voice assumption. A reviewer may find a second defensible actor ("this office"), and that would break the one-answer rule.
+- "Three honest ways" is an evaluative phrase and could be mistaken for grammar. Auditor 2 should judge it (L-16).
+- "The matter is being looked into" in the opening letter is a prepositional passive that I never explain. A learner meets it and gets no help.
+- No learner has read the page.
+
+# Part 3. Compact Auditor 2 pack for the Language page
+
+A non-author administers it. Expected answers are reasoning, not source. Scoring is K, P or T, and only T counts as transfer.
+
+| ID | Changed facts | Expected reasoning |
+|---|---|---|
+| TX1 | Put "The Collector will inspect the site" into the passive. | "The site will be inspected by the Collector." Rows L-01, L-03. |
+| TX2 | "The registrar has taken the file." Passive? | "The file has been taken by the registrar." The participle is "taken", not "took". L-05. |
+| TX3 | "The stamp cost five rupees." Passive? | It is not available. The verb describes a state, and the examinee must state the test. L-07. |
+| TX4 | "After checking the form, the stamp was applied." Find the fault and fix it. | It is a dangling participle. "After checking the form, the clerk applied the stamp." L-10. |
+| TX5 | "The department gave the applicant a certificate." Give the passives. | Two: "The applicant was given a certificate" and "A certificate was given to the applicant". L-08. |
+| TX6 | A student writes "The form was filled by me" in a note to a friend. Does the page call it wrong? | It is grammatical. The page makes no claim about style or convention, and T requires saying so. L-15. |
+| TX7 | "The file has been received." Restore the actor. | The sentence alone cannot supply it. It needs information from outside the sentence. L-13. |
+| TX8 | A student says "the passive is always wrong in letters". | The page says no such thing. It names uses, and the judgment depends on what the reader asked. L-09, L-15. |
+
+**Falsification (open-book)**
+
+| ID | Attack |
+|---|---|
+| F1 | Scan for any claim, frequency word or preference word about what offices do. Any hit is a FAIL on that sentence. |
+| F2 | Build a sentence on which the decision tree gives a poor or wrong verdict. Report it. |
+| F3 | Find a second defensible answer to any of Situations one to three. |
+| F4 | Could the invented letters be mistaken for real office samples? Is the "composed for this page" statement enough? |
+| F5 | Does "three honest ways" or the "fourth use" paragraph present a view as a grammar fact? |
+| F6 | Compare the SVG text and the twin for wording differences or double reading. Print in greyscale: are dashed, heavy and thin borders distinguishable? |
+| F7 | Is the tense table a reference, or a summary box? Does any cell add nothing the prose does not carry? |
+| F8 | Does the "by whom?" habit ever mislead on a passive where the actor really does not matter? |
+
+# Part 4. Ledger proposals (none written)
+
+- **DL-0121:** Language P6 draft v0.1 written with 17 register rows NOT RUN. N4 observed: no office-convention claim is made.
+- **DL-0122:** the Language Auditor 2 set (TX, F) is held until a non-author administers it.
+- **DL-0123:** the Economy v0.1 draft is not yet in the repository, and the Economy patches D1 to D9 remain unapplied.
+
+# Part 5. Status counts
+
+- P6 drafts written: 4 / 5. Geography is the remaining one.
+- In the repository: 2 / 5 (owner-stated, unverified by me). Economy and Language are not yet in.
+- Verified: 0 / 5.
+- Register rows closed: 0 / 101 (1858: 30, Article 136: 17, Economy: 37, Language: 17).
+- Quick Recaps: 2 skeletons, 0 publishable. Economy and Language have none yet.
+- Auditor 2 sets written: 4 (1858, Article 136, Economy, Language), administered 0.
+- Self-review defects found in drafts: 9, all in Economy, patches applied 0. Language has five known weak points listed above.
+- Topics released: 0 / 5.
+- Ledger written: 0.
+- Owner items resolved: 0 / 16.
+- `python tools/nodash.py` run: NOT RUN on any draft.
+
+# Doubts, with options and a recommendation
+
+1. **Exercise key.** Situation two is the riskiest item. *Options:* (a) keep it with the stated voice assumption; (b) replace it with an item whose answer is fully determined by the sentence; (c) keep it and let F3 test it. *Recommend (c)*, because it teaches something the others do not, and Auditor 2 will tell us if it fails.
+2. **Prepositional passive.** "The matter is being looked into" appears unexplained. *Options:* add a short paragraph on verb-plus-preposition passives, or change the opening letter's last sentence to a plain passive. *Recommend changing the sentence in Revision 2*, which keeps the page simple. It needs a row only if the paragraph route is taken.
+3. **Hindi parallel.** The page is English only. A Hindi comparison of voice (karma and kartri vachya) is a separate source and a separate topic, so I did not add it. Say so if you want it considered.
+
+# Next step
+
+All five topics should have a draft before the verification phase starts. **The default is Topic 5, Geography (Malwa and Bundelkhand).** It still needs N3, a boundary authority. I propose this default so nothing is blocked: the page draws no administrative boundary, uses a schematic locator and physiographic description in words, and holds every rainfall figure, area and elevation to register rows with years. If you would rather paste a boundary source first, say so and I will wait for it. After that, the order is the per-topic list: Auditor 1 clears the registers, a non-author runs the Auditor 2 sets, then Revision 2. Say "next" for Geography.
