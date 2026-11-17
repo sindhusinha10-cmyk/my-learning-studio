@@ -1,0 +1,285 @@
+## 10. Our current pipeline labels are workflow responsibilities, not lesson headings
+
+The inspected app uses P0 through P16 with intermediate reconciliation and regression labels.
+There are more workflow entries than integer labels because P1.5, P2.5, P7.5 and P10.5 are explicit entries.
+Keep these recognizable identities when suggesting improvements, unless you supply a justified migration mapping.
+A phase can be revisited when new evidence invalidates downstream work.
+A small note can coalesce several responsibilities into one execution, while retaining evidence of what was actually done.
+A full book may require multiple subject specialists and separate independent review.
+Model assignment is capability-based, not permanently tied to a provider or a presumed model brand.
+For every phase below, find the context-specific questions and the consequences of their answers.
+Do not present the phase names as compulsory subsections in every learner lesson.
+The phase-specific research commission follows.
+
+### P0: Setup and identity
+
+Identify the actual artifact: source note, topic, subtopic, chapter, part, volume or course.
+Ask whether its title, stable ID, parent, source period and learner outcome agree.
+If an H-number maps to different titles in different rosters, preserve both identities and isolate the collision.
+If a user asks for one concept, do not quietly declare its whole chapter complete.
+Determine whether the output is a revision, a new artifact or an integration of approved material.
+In webapp mode, preserve the user request, input version and actual assignment event.
+In direct mode, preserve the same task identity without inventing a user-interface event.
+The output should bind scope, prerequisites, target performance and unresolved identity issues.
+Investigate what minimum metadata prevents accidental topic substitution without making small tasks bureaucratic.
+A useful negative test is a valid ID that resolves to the wrong topic.
+
+### P1: Source ingestion
+
+Ask what kinds of evidence the topic actually needs before splitting documents into chunks.
+A debate paragraph, a statutory exception, a map legend and a data-table footnote need different context preservation.
+If a chunk cuts a condition from its exception, enlarge or link the context rather than index a misleading fragment.
+Preserve page images when text extraction corrupts a decisive passage.
+Distinguish readable body text from running headers, indexes and OCR artifacts.
+Record rights and authorized use before proposing external document upload.
+In webapp mode, report partial ingestion and failed pages visibly.
+In direct mode, record opened pages and extraction limitations in the evidence log.
+Return a source manifest and usable evidence units, not a claim of research completion.
+Investigate how retrieval can retain adjacency, tables, footnotes and cross-page clauses.
+
+### P1.5: Source validation
+
+Ask whether the ingested object is authentic, current enough and relevant to the claim.
+A mirrored official publication may support careful reading while leaving byte authentication unresolved.
+If the source is outdated, preserve its historical value but prevent current-policy claims from inheriting its tense.
+If two editions differ, identify the substantive change and its downstream impact.
+If a source is politically situated, state what it can establish and what needs corroboration.
+Legal validity, historical credibility and statistical comparability require different checks.
+In either mode, preserve a source-status decision and its limits.
+Do not equate a file hash with factual reliability.
+Return claim-specific usable, limited, conflicting or unavailable status with reasons.
+Investigate which uncertainties block publication versus only an optional extension.
+
+### P2: Syllabus construction
+
+Ask what the learner must understand or do, not merely which nouns appear in a syllabus line.
+Identify prerequisites and meaningful transitions across topics.
+If a syllabus topic mixes law, arithmetic and history, keep those reasoning requirements visible.
+If an official syllabus is unavailable, distinguish proposed coverage from authenticated official wording.
+Separate subject navigation from the conceptual routes used inside each unit.
+Avoid copying a textbook table of contents as though it were a learning progression.
+In webapp mode, show proposed coverage and user edits without silently changing approved scope.
+In direct mode, preserve the scope decision and source of the syllabus interpretation.
+Return a provisional coverage structure with justified inclusions and exclusions.
+Investigate how the structure supports notes, a lesson and a full book without duplicating the same facts everywhere.
+
+### P2.5: Syllabus reconciliation
+
+Compare the proposed structure with the actual source inventory and existing chapter identities.
+If two subtopics duplicate content, ask whether they provide distinct perspectives or accidental repetition.
+If a chapter title promises a topic absent from its atoms, add the missing work or narrow the claim visibly.
+If a legacy route must survive, propose an explicit version-aware alias or migration, not a guessed ID substitution.
+History periodization and present-day jurisdiction may create legitimate overlapping coverage.
+Keep that overlap teachable rather than resolving it by deleting context.
+In webapp mode, approval should attach to a particular reconciled version.
+In direct mode, retain the difference between assigned scope and completed scope.
+Return the identity and coverage reconciliation with unresolved conflicts isolated.
+Investigate how changed boundaries or legal amendments alter cross-chapter references.
+
+### P3: Coverage and cognitive gap analysis
+
+Ask what a serious learner can recite yet still misunderstand.
+Locate the missing prerequisite, false equivalence, ambiguous actor, wrong denominator or hidden condition.
+If the difficulty is only hypothesized, propose a diagnostic task rather than claiming observed confusion.
+A concept can be mentioned in the source and still be unexplained in the lesson.
+A long passage can still omit the one relationship needed for transfer.
+Do not measure coverage by keyword presence or equal word counts.
+In either mode, record the evidence gap separately from the teaching gap.
+Return a prioritized difficulty map linked to the actual claims and outcomes.
+A critical missing legal exception may matter more than several optional biographical details.
+Investigate when expansion creates useful depth and when it merely adds adjacent trivia.
+
+### P4: Visual planning
+
+Ask what the learner needs to see that prose alone makes difficult.
+If the answer concerns changing legal states, test a branch or state model.
+If it concerns landform versus drainage, test a paired section and plan relationship.
+If it concerns comparable alternatives, test a matrix with explicitly common dimensions.
+If it concerns historical setting but not a measured relationship, consider a labelled reconstruction rather than a quantitative chart.
+Specify the false inference each candidate representation could create.
+In webapp mode, visual options should be reviewable and retain the owner's actual selection.
+In direct mode, record the selection rationale and any unresolved source-dependent labels.
+Return purpose, placement, semantics, labels, twin, source status and failure cases.
+Investigate candidate options only to the extent they represent genuinely different pedagogical choices.
+
+### P5: Teaching blueprint creation
+
+Arrange prerequisites, evidence, explanation, examples and retrieval in the order the difficulty requires.
+Do not write a list of headings and call it a teaching blueprint.
+Explain how the answer to each diagnostic question changes the planned lesson.
+If a paragraph relies on a term not yet explained, introduce it or move the passage.
+If the topic is mathematical, specify the derivation and limiting cases.
+If the topic is interpretive, specify what is established, contested and unknowable from the available record.
+In webapp mode, distinguish a proposed blueprint from the user's approved version.
+In direct mode, preserve the same distinction as an explicit review state.
+Return an authorable sequence with claim-source links and visual placement, not an artificial word budget.
+Investigate how an author can depart from the sequence when new evidence reveals a better explanation.
+
+### P6: Content authoring
+
+Teach the relationship itself in accessible prose.
+Use examples that expose the diagnosed distinction rather than decorate the section.
+If a historical scene is reconstructed, label it and avoid invented words or motives.
+If a legal route is discretionary, do not narrate its outcome as guaranteed.
+If a language transformation changes a modal or eligibility condition, repair meaning before praising fluency.
+Embed important exceptions and exam-relevant distinctions where the reasoning needs them.
+In webapp mode, preserve which sources and blueprint version the author received.
+In direct mode, record the authored revision and remaining unsupported passages.
+Return a complete bounded explanation with a natural conclusion and transition.
+Investigate whether the reader can explain a changed case without copying the phrasing.
+
+### P7: Visual production
+
+Create the selected static representation, not merely a prompt describing it.
+If an image model fails, record the failure and choose a safe static alternative where useful.
+Keep data labels and essential text in inspectable vector or HTML form where feasible.
+Do not make an AI-generated scene the sole evidence for a factual relationship.
+Test whether arrows, scales, geometry and labels mean what the blueprint intended.
+A source-supported caption cannot repair a diagram that depicts the wrong river connection.
+In webapp mode, distinguish queued generation, produced asset, inspected asset and approved asset.
+In direct mode, preserve prompts, outputs and rejection reasons without fabricating alternatives.
+Return the actual file, text twin, caption, provenance and defects.
+Investigate whether generated imagery adds teaching value beyond a simpler SVG or table.
+
+### P7.5: Consolidation
+
+Reunite prose, source references, visuals, examples and retrieval activities.
+If separate AIs produced them, examine whether they use the same definitions and version.
+If the text says Son joins Ganga but the diagram shows Yamuna, treat the conflict as a content defect.
+If an image is missing, preserve essential meaning in text and report the visual state honestly.
+Remove duplicated prose only after identifying whether it contains a unique qualification.
+Preserve stable anchors and source links through assembly.
+In webapp mode, expose which component is stale after a revision.
+In direct mode, maintain a consolidated artifact and a dependency record.
+Return a coherent lesson, not a folder of disconnected deliverables.
+Investigate which automated comparisons help without mistaking string equality for semantic agreement.
+
+### P8: Depth enhancement
+
+Ask what important question remains unanswered after reading the actual lesson.
+If the learner knows the rule but not why it matters, add a worked consequence or counterexample.
+If the narrative contains sequence without mechanism, investigate the causal bridge.
+If the source does not establish a motive, mark the inference rather than elaborate it as fact.
+If deeper context does not serve this unit, link it to an appropriate parent or extension.
+Do not expand every ruler into a genealogy or every clause into a complete legal treatise.
+In either mode, distinguish resolved depth gaps from optional research leads.
+Return the changed passages and explain which learner difficulty the additions resolve.
+Preserve uncertainty rather than equating confidence with depth.
+Investigate how to stop expansion when it no longer improves the promised performance.
+
+### P9: Artistic refinement
+
+Improve hierarchy, pacing, captions, whitespace and visual consistency without changing claims.
+Ask whether emphasis helps distinguish the central relation from supporting detail.
+If a scene plate competes with the diagram that explains the mechanism, reconsider its placement.
+Do not let period atmosphere introduce anachronistic flags, clothing, architecture or weapons.
+Do not replace readable mathematical or legal notation with decorative typography.
+Maintain zero prohibited dashes through edits and generated captions.
+In webapp mode, separate cosmetic revision from content approval.
+In direct mode, rerun affected content checks if wording or diagram labels change.
+Return a readable artifact and any semantic changes introduced during design.
+Investigate whether visual polish masks weak evidence or genuinely reduces cognitive load.
+
+### P10: Validation
+
+Check actual claims, calculations, quotations, relationships and instructional completeness.
+Ask whether the cited passage supports the precise assertion rather than merely mentioning its topic.
+If a critical exception or denominator is wrong, block that dependent release even when the layout is attractive.
+If a lesson is correct but incomprehensible to the intended learner, factual validation alone is insufficient.
+Keep legal, historical, statistical, linguistic and visual checks appropriately distinct.
+Do not collapse all findings into one unexplained quality score.
+In webapp mode, retain reviewer identity, tested revision and exact findings.
+In direct mode, state explicitly when the producer is also the checker.
+Return pass, fail, uncertain or not-run for named checks with evidence and scope.
+Investigate which checks require a specialist or independent reviewer before acceptance.
+
+### P10.5: Regression testing
+
+Translate genuine earlier defects into targeted fixtures and changed-case tests.
+Test the wrong Article 55 scaling as a negative case, not only a normal formula input.
+Test that adding Socialist and Secular does not remove Democratic.
+Test Son-to-Yamuna as a rejected relationship, not only that a river diagram exists.
+Test may-to-will as a meaning change, not merely a grammatical-looking sentence.
+Test a requested topic ID resolving to the wrong otherwise-valid dossier.
+In webapp mode, rerun affected routes after changes to catalog or rendering.
+In direct mode, rerun claim and print checks after prose or asset repairs.
+Return exact test inputs, expectations, observations and affected versions.
+Investigate which prior tests become invalid after an intentional scope change and why.
+
+### P11: Cross-chapter consistency
+
+Check terms, dates, identities, units and conceptual boundaries across neighboring material.
+If a term has different period-specific meanings, explain the distinction rather than enforce a false uniform definition.
+If the same institution appears in History and Polity, keep chronology and current legal status distinct.
+If two chapters use different data periods, do not silently combine their figures.
+A shared glossary should point to contextual distinctions, not erase them.
+Avoid declaring all volumes consistent after checking one topic pair.
+In webapp mode, identify linked artifacts needing review when a shared claim changes.
+In direct mode, preserve cross-reference repairs and unresolved contradictions.
+Return a scoped consistency report with actual compared passages.
+Investigate how to prevent stale aliases, copied answer keys and duplicated outdated rates.
+
+### P12: Accessibility and print
+
+Test complete meaning with JavaScript disabled on the static book surface.
+Check actual narrow-screen legibility, not just absence of horizontal page overflow.
+A locally scrollable wide figure needs a readable text equivalent and an intentional print strategy.
+Check heading order, table headers, reading order, contrast and alternative text.
+An sr-only visual twin needs appropriate print behavior if it carries information absent elsewhere.
+Test whether initially closed retrieval feedback survives the printed output.
+In webapp mode, use actual keyboard and browser evidence for interaction claims.
+In direct mode, inspect the rendered HTML/PDF rather than accepting source markup alone.
+Return browser/version, viewport, screenshots, PDF observations and untested dimensions.
+Investigate bilingual fonts, mathematical notation and screen-reader behavior where the lesson needs them.
+
+### P13: Final assembly
+
+Bind the approved artifact, assets, sources, retrieval and navigation to the correct identity.
+If a source or visual remains provisional, show that state instead of inheriting parent completion.
+Validate relative links, paths, licenses and export completeness.
+Ensure the approved revision is the one actually rendered.
+Do not replace another owner's files without authority.
+A staged patch is useful, but its existence is not canonical integration.
+In webapp mode, preserve a manifest of assembled inputs and generated outputs.
+In direct mode, preserve equivalent filenames, hashes and scope evidence.
+Return the exact assembled artifact and the remaining release blockers.
+Investigate how to make note exports and book assembly share content without sharing false completion states.
+
+### P14: Publication or deployment
+
+Ask which surface was published and where it can actually be reached.
+A local server, sandbox preview, static PDF and production deployment are different outcomes.
+Check the deployed version against the tested version.
+If a browser-facing API is needed, it must not point to the user's localhost by accident.
+If a backend is unavailable, show degraded state rather than fabricated live statistics.
+Keep existing dependency vulnerabilities visible instead of equating build success with security clearance.
+In webapp mode, record the actual publication event and rollback target.
+In direct mode, state whether files were only committed or actually distributed.
+Return full revision identity and observed reachability with limitations.
+Investigate what safe release criteria differ for private drafts, classroom notes and public books.
+
+### P15: User and learner feedback
+
+Separate the owner's preference from evidence of learner comprehension.
+If a learner cannot transfer the concept, ask whether the issue is prerequisite, explanation, representation or assessment design.
+If the user dislikes a diagram, investigate whether it is incorrect, unreadable or merely aesthetically different.
+Preserve the exact feedback and the revision it concerns.
+Do not fabricate comments, approval or satisfaction metrics.
+Treat rejected work as a learning signal, not a score to defend mechanically.
+In webapp mode, persistence and recovery of actual review state need testing.
+In direct mode, preserve the same decisions in durable records.
+Return a response to feedback, changed artifacts and targeted retest.
+Investigate how much review history is useful without exposing private learner information.
+
+### P16: Quality benchmarking and system learning
+
+Compare against meaningful source, teaching and usability criteria rather than a universal percentage.
+Use matched tasks when comparing alternative explanations.
+A polished screenshot is not a benchmark for learner transfer.
+A short accurate note and a full chapter require different completeness judgments.
+Identify recurrent failure modes without claiming one underlying cause until investigated.
+Update the inquiry engine when evidence reveals a missing question or misleading branch.
+In webapp mode, benchmark the handoff and failure recovery as well as the content.
+In direct mode, benchmark whether one actor preserved evidence and honestly identified review limits.
+Return reusable lessons, counterexamples and justified changes to future checks.
+Investigate how the system can improve without turning successful examples into compulsory templates.

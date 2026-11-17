@@ -14,3 +14,9 @@ Oct 26 - 01_03/
 .next/
 node_modules/
 .venv*/
+
+# Large PDFs (>100MB) violating GitHub push limits
+geography/resource/*.pdf
+history/resource/mp_gk/*.pdf
+.env.keys
+_temp/
