@@ -454,3 +454,50 @@ Passing each local phase does not prove the assembled book works. After content 
 Run end-to-end software, navigation, accessibility, image/asset, offline and print checks against the assembled revision. Have the responsible architect review combined findings and repairs; obtain the Main Architect's explicit book-level acceptance after retesting. Keep release authority distinct from that acceptance. Then continue to the next book under the standing mandate.
 
 The desired result is both a carefully designed, peer-improved learning work and a functioning production deliverable. Neither an elaborate planning dossier without books nor fast unreviewed books satisfies this mission.
+
+## 19. Detailed research, missing knowledge and source-grounded neutrality
+
+### 19.1 Research is an active specialist responsibility
+
+Activate a detailed-research agent whenever a goal-critical fact, data item, prerequisite, historical context, explanation, relevant perspective or current development is missing, contradictory or weakly supported. This is distinct from checking the claims already written. A factual draft may still be misleading because it omitted a necessary qualification, cause, exception, consequence, chronology or comparison.
+
+The research agent can request focused source-discovery, archive, legal, statistics, regional-language, context or data-methodology subagents through section18's controller. It must return actual evidence and an integration recommendation, not merely search terms or a list of URLs. If source access is unavailable, give an exact research handoff and status rather than filling the gap from model memory.
+
+### 19.2 Coverage and omission investigation
+
+Compare the candidate content with the approved syllabus/learner questions, relevant official previous papers and final answer keys where available, authoritative source sections, prerequisites and the goal/test map. Ask: "These supported facts are present in this arrangement; what essential context, relationship, qualification, exception, viewpoint or fact is still absent for this learner goal?" Also check whether the selection overemphasizes one cause or perspective.
+
+For each proposed addition record the gap, why it matters, source evidence, proposed placement, effect on goals/blueprint/visuals, independent reviewer and test exposing the omission. Do not pad chapters with every discoverable fact or copy a coaching page's headings. Record why optional findings are deferred. No exhaustive-completeness claim follows merely from a long checklist or agreement among models.
+
+### 19.3 Source selection for Indian PSC learning
+
+Prioritize sources relevant to the Indian jurisdiction, curriculum, time period and claim. Select authority by the question, not a single rigid list:
+
+- Official MPPSC/other relevant State PSC and UPSC sites for syllabi, notifications, examinations, papers, corrigenda and final answer keys. A commission's answer key is authoritative about its examination result, not automatically the final scholarly/legal account of every disputed issue.
+- Official constitutional texts, Gazette notifications, authenticated Acts/rules/amendments, India Code or the responsible legislature/ministry, and actual judgments from the relevant court for legal propositions. Check commencement, amendments, territorial applicability and later binding developments.
+- Relevant Union/state departments, official statistical publications, census/survey reports and state/district archives for governance, schemes and data. Preserve release date, reference period, definitions, units and provisional/revised status.
+- NCERT and appropriate state texts, standard Indian academic/reference books and established Indian competitive-exam books for explanation and curriculum coverage. Examples include Grover, Bipan Chandra, Shekhar Bandyopadhyay, Laxmikanth and D.D. Basu, subject to actual edition/page inspection. Reputation does not verify an unopened passage.
+- Reputable Indian newspapers and specialist reporting for contemporary developments, distinguishing reporting, opinion, allegation and official confirmation. Cross-check consequential claims against available primary documents.
+- Reputable Indian coaching/government-job preparation resources for topic discovery, exam framing, explanations and gap detection. Treat them as secondary/tertiary material, not a replacement for a statute, judgment, official statistic or carefully checked academic source. Multiple copied pages are not independent corroboration.
+
+Use actual verified domains and documents, not invented URLs, search snippets or a government-looking page title. Government-hosted material also needs attribution, date and claim fit; an official account of policy is not automatically an impartial account of every contested historical interpretation. Distinguish source statements, reported positions and scholarly interpretations.
+
+For colonial history, a primary statute or archival document may be held by a non-Indian archive or original legislature. Do not exclude the actual primary1858 statute solely because of host nationality, or replace its wording with a coaching summary. Prefer authenticated accessible copies and relevant Indian academic interpretation together. Likewise, appropriate original international/scientific sources may be necessary for global topics. Record provenance and relevance; seek a focused Chief decision if a restricted disclosure/source policy conflicts with obtaining essential evidence.
+
+### 19.4 Bias controls apply to every model and source
+
+Do not presume a model is biased or unbiased because it was developed in China, India, the US or elsewhere. DeepSeek, Qwen, GLM and all other selected models must satisfy the same evidence, omission, attribution and independent-review requirements. Different model families can reduce correlated errors but cannot guarantee neutrality or zero mutual bias.
+
+Test for unsupported geopolitical framing, asymmetric standards, selective omission, stereotypes, invented statistics, anachronism, present-day political framing imposed on history and false equivalence. Distinguish established evidence from contested interpretations, preserve material disagreement with attribution, and do not give unsupported claims artificial equal weight. For disputed borders, official positions or legal status, identify the applicable jurisdiction/date and attribute positions precisely rather than silently altering maps or presenting a model's framing as settled fact.
+
+A bias reviewer must identify the actual passage, source discrepancy or missing material and recommend an evidence-based correction. Do not demand a predetermined political conclusion or label unwelcome evidence biased merely because it disagrees with a preferred narrative. Indian PSC alignment means accurate jurisdiction/curriculum-aware teaching, not uncritical repetition of any domestic or foreign source.
+
+### 19.5 Research packet, verification and integration
+
+Each investigation returns: question/gap ID; search/access date; actual search scope and opened sources; source identity/edition/date/locator; relevant bounded evidence; claim/data interpretation; corroboration and contradictions; confidence limits stated through evidence status; proposed placement and relationships; refresh needs; unresolved items; and the next independent check.
+
+For numerical claims verify units, denominator, geography, reference period, methodology and whether comparison is valid. For translations retain original wording/locator and material ambiguity. For current facts use actual dated sources and distinguish announcement from implementation, proposal from law, interim from final orders and provisional from final answer keys.
+
+The fact-checker independently checks the proposed claims. The omission/context reviewer checks whether the explanation is now sufficient and balanced for the learner goal. The content/visual workers integrate approved findings, rerun affected tests and invalidate stale approvals. The phase architect reviews the resulting package and the Main Architect decides progression under section18. New research does not bypass this approval chain.
+
+Studio must expose research requests, source-access limits, discovered gaps, findings, rejected additions, integration changes and review/approval lineage. No "researched" badge without evidence of work actually done. This section defines required future work; its presence does not mean a live source investigation has already occurred.
