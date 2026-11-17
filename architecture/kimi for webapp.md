@@ -2235,3 +2235,661 @@ The five parts together are the full system: **engine (1) → phase question mac
 **To begin, you need only answer:** "Wave 0 approved" (optionally with corrections to the 10 defaults). R1 then mints the foundation artifacts, and Article 136 enters P0 as the first gold topic.
 
 If you want, my next output can be the **Wave 0 starter pack written out in full**: the four core schemas finalized, `context-ledger.yaml` seeded with every confirmed decision from this conversation, and the R2 + A1 + A2 role prompts ready to paste. Say the word.
+
+Wave 0 confirmed and logged. Before the artifacts, one honesty note that the architecture itself requires: **I cannot commit files to your repository** (no repo access from this session). I am minting the complete, ready-to-commit contents below; R1 (or Kilo under authorized paths) writes them. Second honesty note: the P6 draft below is delivered at owner's instruction as a **draft-status artifact**. Constitutional text is reproduced with high confidence from training knowledge, but per our own rules it is marked *pending P1.5 official-source verification*, case propositions are stated narrowly and flagged, and the Constituent Assembly quotation from Chief's example is excluded because no locator exists. That is the system working, not a shortcut around it.
+
+---
+
+# PART A  -  WAVE 0 FOUNDATION ARTIFACTS
+
+## A.1 `context-ledger.yaml` (seed, v1.0)
+
+```yaml
+ledger:
+  schema_version: 1.0
+  canonical_writer: R1
+  protocol:
+    - read-before-work is mandatory for every AI session
+    - append-only; supersession via supersedes / superseded_by
+    - no prompt may claim a decision unless a record exists here
+  decisions:
+    - decision_id: D-0001
+      owner: owner
+      scope: project
+      statement: One evidence and teaching engine drives two execution modes: direct Arena book production and webapp orchestration. Same standards in both.
+      status: confirmed
+      evidence_refs: [RAG brief section 1]
+      alternatives: []
+      rationale: App orchestrates and records; it does not certify truth.
+      consequences: [identical gates in both modes]
+      phase_impacts: [all]
+      test_impacts: [release statement must name mode and scope]
+      next_action: none
+      supersedes: []
+      superseded_by: []
+      last_verified_revision: unknown
+    - decision_id: D-0002
+      owner: owner
+      scope: project
+      statement: Pipeline is 21 stops: P0-P16 plus gates 1.5, 2.5, 7.5, 10.5. P16 (system learning) adopted from Researcher 2 document. Phases adaptable or N/A with recorded reason.
+      status: confirmed
+      evidence_refs: [R2 doc section 10, owner message]
+      rationale: R2 doc adds P16; owner confirmed adoption.
+      consequences: [question bank covers P0-P16]
+      phase_impacts: [all]
+      test_impacts: [P16 guard tests added]
+      supersedes: [older 12-phase macro pipeline]
+      last_verified_revision: unknown
+    - decision_id: D-0003
+      owner: owner
+      scope: project
+      statement: No forced templates, word limits, fixed subtopic counts, or universal lesson headings. Non-applicability is documented with reasons.
+      status: confirmed
+      evidence_refs: [RAG brief section 2]
+      rationale: Subject labels do not determine explanation form.
+      consequences: [retire rigid 12-block Polity plan as template; keep useful gates]
+      supersedes: [older Polity master plan rigid production line]
+      last_verified_revision: unknown
+    - decision_id: D-0004
+      owner: owner
+      scope: project-poc
+      statement: POC is exactly five gold topics, one per subject: Polity Article 136 SLP; History bounded 1858 Proclamation topic; Economy RBI monetary policy tools; Geography Malwa and Bundelkhand physiography; Language active and passive voice in official correspondence.
+      status: confirmed
+      evidence_refs: [owner instruction]
+      rationale: one gold topic per subject supersedes older two-per-subject plan.
+      consequences: [old topic pairs become source candidates only]
+      supersedes: [two-topics-per-subject POC plan]
+      last_verified_revision: unknown
+    - decision_id: D-0005
+      owner: owner
+      scope: project
+      statement: Question generation is free and unlimited for authors; the question bank is the auditors minimum net, not a quota; all questions logged in the 14-field record.
+      status: confirmed
+      evidence_refs: [owner Q1 answer]
+      last_verified_revision: unknown
+    - decision_id: D-0006
+      owner: owner
+      scope: project
+      statement: Knowledge base first. Claim-level records per book, topic views as indexes that preserve conflicts, gap lists feed P1. Hybrid build order: POC-feeding chapters first, full books in background.
+      status: confirmed
+      evidence_refs: [owner Q2 answer]
+      phase_impacts: [P1, P3, P8, F3]
+      last_verified_revision: unknown
+    - decision_id: D-0007
+      owner: owner
+      scope: project
+      statement: Betterment sweep runs at every gate and at the final gate. Each improvement names concrete learner benefit, evidence, and test. Stop at no material gain. Cap 3 sweeps per artifact. Owner may override.
+      status: confirmed
+      evidence_refs: [owner Q3 answer]
+      last_verified_revision: unknown
+    - decision_id: D-0008
+      owner: owner
+      scope: project
+      statement: Generated images always sit inside an SVG frame with numbered callouts and teacher prose. Omni Flow batches of at most 22 images, priority ordered. Images are illustrative only and strictly contain zero text or letters.
+      status: confirmed
+      evidence_refs: [owner Q4 answer, owner Wave 0 message]
+      phase_impacts: [P4, P7, P9]
+      test_impacts: [image QA scans: zero text, anachronism, period accuracy]
+      last_verified_revision: unknown
+    - decision_id: D-0009
+      owner: owner
+      scope: project
+      statement: Depth enters core content only if it changes a learner outcome or transfer test; otherwise it goes to an optional extension block. Quick Recap with all facts is standard in every topic.
+      status: confirmed
+      evidence_refs: [owner Q5 answer]
+      phase_impacts: [P8]
+      last_verified_revision: unknown
+    - decision_id: D-0010
+      owner: owner
+      scope: project
+      statement: Zero-dash invariant: zero em-dashes and zero en-dashes in all books, code, and copy. ASCII hyphens for ranges. Enforced by lint at P7 and P13, not only at P13.
+      status: confirmed
+      evidence_refs: [owner Wave 0 message]
+      supersedes: [P13-only scope]
+      test_impacts: [automated lint rule DASH-001]
+      last_verified_revision: unknown
+    - decision_id: D-0011
+      owner: owner
+      scope: project-poc
+      statement: Video is deferred beyond the POC. Static SVGs remain video-ready (layered groups, animation-friendly structure).
+      status: confirmed
+      evidence_refs: [owner Wave 0 message]
+      last_verified_revision: unknown
+    - decision_id: D-0012
+      owner: owner
+      scope: project
+      statement: Web research allowed only at P1, P8, and the F4 currency check; official sources preferred (RBI, PIB, Gazette, India Code); every time-sensitive claim carries an as-of date.
+      status: confirmed
+      evidence_refs: [owner Wave 0 message]
+      last_verified_revision: unknown
+    - decision_id: D-0013
+      owner: owner
+      scope: project
+      statement: External free AIs are advisory only: they opine on options, never count as evidence, never accept work, and receive no repository content without owner approval.
+      status: confirmed
+      evidence_refs: [owner Wave 0 message]
+      last_verified_revision: unknown
+    - decision_id: D-0014
+      owner: owner
+      scope: project
+      statement: Art direction is codified per book in art-direction.yaml. Colonial-era History uses vintage 19th-century engraving aesthetic; other eras and books per topic. Universal rules (zero text in image, illustrative label) apply everywhere.
+      status: confirmed
+      evidence_refs: [owner Wave 0 message]
+      next_action: R1 drafts art-direction.yaml per book
+      last_verified_revision: unknown
+    - decision_id: D-0015
+      owner: owner
+      scope: project
+      statement: Image retry budget: one correction re-prompt after QA failure, then fallback to pure SVG or an honest pending state. No regeneration loops.
+      status: confirmed
+      evidence_refs: [owner Wave 0 message]
+      last_verified_revision: unknown
+    - decision_id: D-0016
+      owner: owner
+      scope: project
+      statement: Ledger home is context-ledger.yaml plus per-topic files at ledger/<topic-id>.yaml. R1 is sole writer.
+      status: confirmed
+      evidence_refs: [owner Wave 0 message]
+      last_verified_revision: unknown
+    - decision_id: D-0017
+      owner: owner
+      scope: topic-polity-art136
+      statement: Chief's Article 136 example is a pedagogical reference only. Its Assembly quotation, tribunal claims, clause (2) discussion, and case summaries are hypotheses; nothing enters learner copy until verified with locators.
+      status: confirmed
+      evidence_refs: [RAG brief section 12]
+      consequences: [no quotation marks without exact CAD locator]
+      last_verified_revision: unknown
+    - decision_id: D-0018
+      owner: owner
+      scope: topic-polity-art136
+      statement: Topic charter. Outcome: learner classifies a given appeal route and states whether it is a right or a discretion, citing operative text. Owner-specified inclusions: fixed routes 132-134 vs discretionary 136; clause 1 vs clause 2 exclusion; leave stage vs appeal stage. Exclusions: deep Article 32/226 comparison; full tribunal law survey.
+      status: confirmed
+      evidence_refs: [owner Wave 0 message]
+      last_verified_revision: unknown
+    - decision_id: D-0019
+      owner: process
+      scope: project
+      statement: The RAG session has no repository or web access. All source-dependent outputs are drafts pending P1.5 verification. No role may claim inspection it did not perform.
+      status: confirmed
+      evidence_refs: [session constraint]
+      last_verified_revision: unknown
+    - decision_id: D-0020
+      owner: owner
+      scope: project
+      statement: Role and independence matrix as defined in architecture Part 1 section 1.6: one writer per artifact; no self-acceptance; blocked work does not halt independent safe work.
+      status: confirmed
+      evidence_refs: [RAG brief section 3]
+      last_verified_revision: unknown
+```
+
+## A.2 Schema registry (v1.0, full field definitions per Part 5)
+
+```yaml
+schemas:
+  - id: claim-record       # KB atom: claim, locator, type, conditions, as-of, confidence
+    path: schemas/claim-record.schema.yaml
+    version: 1.0
+  - id: topic-view         # index over claim IDs; agreements, conflicts, complements
+    path: schemas/topic-view.schema.yaml
+    version: 1.0
+  - id: gap-record         # verified-absent gaps feeding P1
+    path: schemas/gap-record.schema.yaml
+    version: 1.0
+  - id: question-record    # 14-field record for G, S, C, T, B flows
+    path: schemas/question-record.schema.yaml
+    version: 1.0
+  - id: topic-record       # webapp orchestration spine (IDs, SHAs, statuses, refs)
+    path: schemas/topic-record.schema.yaml
+    version: 1.0
+  - id: image-manifest     # batches <= 22, priorities, forbidden elements, callout plan
+    path: schemas/image-manifest.schema.yaml
+    version: 1.0
+  - id: prompt-record      # Omni Flow prompt spec per image
+    path: schemas/prompt-record.schema.yaml
+    version: 1.0
+  - id: art-direction      # per-book style spec; universal rules section
+    path: schemas/art-direction.schema.yaml
+    version: 1.0
+lint_rules:
+  - id: DASH-001           # zero U+2014 and U+2013 in books, code, copy; enforced P7 and P13
+  - id: IMG-001            # zero text or letters inside generated images
+  - id: SVG-001            # viewBox present, page-unique IDs, title and desc required
+```
+
+## A.3 Question bank v1 index
+
+`question-bank/v1/` holds one file per phase: `p0.yaml` through `p16.yaml` plus `gates/` (p1-5, p2-5, p7-5, p10-5, final-gate). Contents are exactly the G, S, T, B nets from architecture Parts 2 and 3. Auditors must cover them; authors are unconstrained above them (D-0005).
+
+## A.4 Role prompts
+
+v1 ready per Part 5 section 5.4 (universal skeleton plus per-role deltas for R1, R2, A1, A2, A3, I1/Kilo, Arena, peer AI, owner). Writer: R1. Path: `prompts/`.
+
+---
+
+# PART B  -  P6 TEACHING DRAFT: TOPIC 1 (POLITY)
+
+**Artifact status banner (audit layer, not learner copy):**
+`artifact: draft` · `claims: pending P1.5` · `topic_id: polity-art136` · `charter: D-0018` · `author: R2-tier draft (this session)` · `reviewers pending: A1, A2, A3` · `mode: book + webapp` · Confidence note: constitutional text reproduced from training knowledge with high confidence, queued for character-exact verification against the official text; case propositions stated narrowly and queued; no Assembly quotation used (D-0017).
+
+---
+
+## Article 136: The Door the Constitution Leaves Open
+
+### 1. Your friend's advice
+
+The High Court has decided your case against you. You are upset, and a friend says: "Do not worry. Go to the Supreme Court. It is your right."
+
+Is your friend right?
+
+Most people, including many law students in their first month, would say yes. The Supreme Court hears appeals, everyone knows that. But the Constitution draws a careful line between appeals the Court **must** hear and a request it **may** hear. Almost everything in this topic follows from that one line. By the end of this note, you will be able to answer your friend precisely, and to defend the answer from the constitutional text itself.
+
+### 2. First, read the words
+
+Here is Article 136(1). Read it once as a whole, then we will take it apart.
+
+> "Notwithstanding anything in this Chapter, the Supreme Court may, in its discretion, grant special leave to appeal from any judgment, decree, determination, sentence or order in any cause or matter passed or made by any court or tribunal in the territory of India."
+
+*(Text queued for character-exact verification against the official Constitution text; see the verification register.)*
+
+Now the dissection. In law, individual words do the work.
+
+| Words | What they do | Why it matters to you |
+|---|---|---|
+| "Notwithstanding anything in this Chapter" | Lifts this power above the limits set by the surrounding articles | Even where Articles 132 to 134 do not give you a route, this door can still open |
+| "may" | Grants a power, not a duty | The Court can refuse without deciding who is right |
+| "in its discretion" | Makes the request discretionary, not claimable | This single phrase defeats your friend's advice |
+| "grant special leave to appeal" | The act at this stage is permission to appeal | Deciding the case is a separate, later stage |
+| "any judgment, decree, determination, sentence or order" | Deliberately wider than "judgment" alone | Interim and non-final orders can also be challenged, not just final decrees |
+| "in any cause or matter" | Covers civil, criminal, and other proceedings | No subject-matter wall |
+| "any court or tribunal" | Not only High Courts; tribunals too | With exactly one family of exceptions, in clause (2) |
+| "in the territory of India" | The territorial limit | The forum must be Indian |
+
+Hold on to two words: **may** and **discretion**. Every misconception in this topic dies against those two words.
+
+### 3. Two kinds of doors
+
+The Constitution's appellate scheme has two different logics, and confusing them is the most common error this topic tests.
+
+**The fixed routes.** Articles 132, 133, and 134 lay down defined routes to the Supreme Court. Each has conditions, and each works through a certificate from the High Court (Article 134A governs that certificate). When the conditions are met and the certificate is granted, the appeal lies and the Court hears it. The litigant does not have to persuade the Court to open the door; the text has already opened it.
+
+**The safety valve.** Article 136 ignores all of that machinery. No certificate. No fixed conditions. Any court or tribunal, any cause or matter. In exchange, everything depends on the Court's discretion.
+
+| Route | What it covers | Key condition | Right or discretion |
+|---|---|---|---|
+| Article 132 | Civil, criminal, or other proceedings | High Court certifies a substantial question of law as to the interpretation of the Constitution | Right, once certified |
+| Article 133 | Civil proceedings | High Court certifies a substantial question of law of general importance that, in its opinion, the Supreme Court needs to decide | Right, once certified |
+| Article 134 | Criminal proceedings | Specified cases, for example the High Court reverses an acquittal and imposes a death sentence, or withdraws a case and imposes death, or certifies the case fit for appeal | Right in the stated cases, or once certified |
+| Article 136 | Any judgment, order, or determination of any court or tribunal | None fixed; the Court's own discretion | Purely discretionary |
+
+*(The conditions above reflect the current text, which has been amended over time; each cell is queued for verification against the text in force today.)*
+
+Why would the Constitution need a safety valve at all? Because fixed conditions cannot foresee every grave injustice. A certificate regime assumes the High Court will certify the cases that deserve to go further. Article 136 exists for the cases the machinery misses: the tribunal order no appeal statute covers, the obvious injustice that fits no defined route. The same breadth explains the Court's own restraint. From its earliest years the Court has said this power is for exceptional cases, exercised sparingly, and not as a third appeal on every dispute. *(The early authority usually cited for this restraint is listed in the verification register; the proposition is deliberately stated no more broadly than the holding supports.)*
+
+### 4. Clause (2): the one door that stays shut
+
+Article 136(2) says:
+
+> "Nothing in clause (1) shall apply to any judgment, determination, sentence or order passed or made by any court or tribunal constituted by or under any law relating to the Armed Forces."
+
+*(Queued for verification against the official text.)*
+
+Military justice runs on a separate statutory code of discipline (the Army Act, the Navy Act, the Air Force Act), and the Constitution keeps that system outside the special leave door. The modern sequel matters: the Armed Forces Tribunal Act, 2007 created a tribunal for service matters and its own statutory appeal channel to the Supreme Court, with its own conditions. So the honest answer to "can a soldier ever reach the Supreme Court?" is: not through Article 136, but possibly through the statute. The exact conditions of that statutory route are being verified and deliberately stay outside this lesson's scope.
+
+Notice the teaching pattern: clause (1) is extraordinarily wide, and clause (2) is the single explicit cut in that width. When a provision is this broad, the exceptions are where the examiners live.
+
+### 5. The gate and the room: leave stage and appeal stage
+
+A special leave petition has two stages, and collapsing them is the second classic error.
+
+**The gate.** The petition first comes up for a decision on leave. The Court is not deciding who should win; it is deciding whether this case deserves a full hearing at all. If leave is refused and the petition is dismissed, three things are true, and each surprises a beginner:
+
+1. The Court has **not** decided the case on merits.
+2. The High Court's order stands **between the parties**, but the dismissal does not mean the Supreme Court approved the High Court's reasoning. A dismissal without a reasoned order creates no precedent.
+3. The lower order does not "merge" into any Supreme Court order, because there is no Supreme Court order on merits.
+
+**The room.** If leave is granted, the petition converts into an appeal. Now the Court hears the case on merits and decides it. When the Supreme Court finally disposes of the appeal, its order governs, and the lower court's order merges into it. Lawyers call this the doctrine of merger, and it explains what "final" means in practice. *(The leading authority on merger and on the effect of dismissing a special leave petition is in the verification register, stated narrowly.)*
+
+Why should you care about a doctrine this technical? Because of a mistake made in real courts every month: citing a dismissed SLP as if the Supreme Court had "approved" the judgment below. It has not. The gate is not the room.
+
+### 6. Figure 1: the whole map
+
+The figure below places everything in one view: the fixed routes, the discretionary door, the clause (2) exclusion, and the two stages. Solid borders mark steps that come from the constitutional text. Dashed borders mark doctrine developed in cases, stated here no more broadly than the holdings support.
+
+<figure id="a136-figure-1" aria-labelledby="a136-figure-1-caption">
+<svg viewBox="0 0 860 668" width="100%" role="img" aria-labelledby="a136svg-t a136svg-d" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <title id="a136svg-t">Appeal routes to the Supreme Court: fixed certificate routes, the discretionary special leave door, the Armed Forces exclusion, and the two stages of leave and appeal</title>
+  <desc id="a136svg-d">A flowchart. Start from an adverse order of an Indian court or tribunal. If the forum is an Armed Forces court or tribunal, Article 136(2) bars special leave and any route is statutory. Otherwise, if a fixed certificate route under Articles 132 to 134 with an Article 134A certificate is available, the appeal lies as of right. If not, a special leave petition under Article 136(1) requests the Court's discretionary leave. If leave is refused, there is no merits decision, no merger, and no precedent. If leave is granted, the petition becomes an appeal heard on merits, and the Supreme Court's final order governs with merger of the lower order.</desc>
+  <defs>
+    <marker id="a136svg-arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="strokeWidth">
+      <polygon points="0 0, 10 4, 0 8" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect x="270" y="16" width="320" height="56" rx="10" fill="#eef2ff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="430" y="38" text-anchor="middle" font-size="14" fill="#111827">Adverse order from a court</text>
+  <text x="430" y="56" text-anchor="middle" font-size="14" fill="#111827">or tribunal in India</text>
+  <line x1="430" y1="72" x2="430" y2="102" stroke="#1f2937" stroke-width="1.5" marker-end="url(#a136svg-arrow)"/>
+  <rect x="290" y="104" width="280" height="64" rx="10" fill="#fff7ed" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="430" y="124" text-anchor="middle" font-size="13" fill="#111827">Made by an Armed Forces court</text>
+  <text x="430" y="142" text-anchor="middle" font-size="13" fill="#111827">or tribunal under military law?</text>
+  <text x="430" y="160" text-anchor="middle" font-size="13" fill="#111827">Article 136(2)</text>
+  <line x1="570" y1="136" x2="634" y2="136" stroke="#1f2937" stroke-width="1.5" marker-end="url(#a136svg-arrow)"/>
+  <text x="602" y="126" text-anchor="middle" font-size="12" fill="#111827">Yes</text>
+  <rect x="636" y="96" width="212" height="96" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="742" y="116" text-anchor="middle" font-size="12" fill="#111827">Special leave barred</text>
+  <text x="742" y="132" text-anchor="middle" font-size="12" fill="#111827">by Article 136(2).</text>
+  <text x="742" y="148" text-anchor="middle" font-size="12" fill="#111827">Any route is statutory:</text>
+  <text x="742" y="164" text-anchor="middle" font-size="12" fill="#111827">Armed Forces Tribunal</text>
+  <text x="742" y="180" text-anchor="middle" font-size="12" fill="#111827">Act, 2007 (see note)</text>
+  <line x1="430" y1="168" x2="430" y2="198" stroke="#1f2937" stroke-width="1.5" marker-end="url(#a136svg-arrow)"/>
+  <text x="446" y="190" text-anchor="start" font-size="12" fill="#111827">No</text>
+  <rect x="290" y="200" width="280" height="64" rx="10" fill="#fff7ed" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="430" y="220" text-anchor="middle" font-size="13" fill="#111827">Fixed certificate route?</text>
+  <text x="430" y="238" text-anchor="middle" font-size="13" fill="#111827">Articles 132, 133, 134 with</text>
+  <text x="430" y="256" text-anchor="middle" font-size="13" fill="#111827">High Court certificate (134A)</text>
+  <line x1="290" y1="232" x2="226" y2="232" stroke="#1f2937" stroke-width="1.5" marker-end="url(#a136svg-arrow)"/>
+  <text x="258" y="222" text-anchor="middle" font-size="12" fill="#111827">Yes</text>
+  <rect x="8" y="196" width="216" height="88" rx="10" fill="#ecfdf5" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="116" y="216" text-anchor="middle" font-size="12" fill="#111827">Appeal lies once the</text>
+  <text x="116" y="232" text-anchor="middle" font-size="12" fill="#111827">certificate and statutory</text>
+  <text x="116" y="248" text-anchor="middle" font-size="12" fill="#111827">conditions are met.</text>
+  <text x="116" y="264" text-anchor="middle" font-size="12" fill="#111827">The Court must hear it:</text>
+  <text x="116" y="280" text-anchor="middle" font-size="12" fill="#111827">a matter of right.</text>
+  <line x1="430" y1="264" x2="430" y2="294" stroke="#1f2937" stroke-width="1.5" marker-end="url(#a136svg-arrow)"/>
+  <text x="446" y="286" text-anchor="start" font-size="12" fill="#111827">No certificate</text>
+  <rect x="290" y="296" width="280" height="76" rx="10" fill="#eef2ff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="430" y="316" text-anchor="middle" font-size="13" fill="#111827">Petition for special leave</text>
+  <text x="430" y="334" text-anchor="middle" font-size="13" fill="#111827">Article 136(1): the Court may,</text>
+  <text x="430" y="352" text-anchor="middle" font-size="13" fill="#111827">in its discretion, grant leave.</text>
+  <text x="430" y="368" text-anchor="middle" font-size="13" fill="#111827">A request, not a right.</text>
+  <line x1="430" y1="372" x2="430" y2="416" stroke="#1f2937" stroke-width="1.5" marker-end="url(#a136svg-arrow)"/>
+  <polygon points="430,418 512,458 430,498 348,458" fill="#fff7ed" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="430" y="452" text-anchor="middle" font-size="13" fill="#111827">Leave</text>
+  <text x="430" y="470" text-anchor="middle" font-size="13" fill="#111827">granted?</text>
+  <line x1="348" y1="458" x2="238" y2="458" stroke="#1f2937" stroke-width="1.5" marker-end="url(#a136svg-arrow)"/>
+  <text x="293" y="448" text-anchor="middle" font-size="12" fill="#111827">No</text>
+  <rect x="8" y="412" width="228" height="108" rx="10" fill="#f5f5f4" stroke="#57534e" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="122" y="430" text-anchor="middle" font-size="12" fill="#111827">SLP dismissed at the gate.</text>
+  <text x="122" y="446" text-anchor="middle" font-size="12" fill="#111827">No decision on merits.</text>
+  <text x="122" y="462" text-anchor="middle" font-size="12" fill="#111827">Lower order stands between</text>
+  <text x="122" y="478" text-anchor="middle" font-size="12" fill="#111827">the parties. No merger.</text>
+  <text x="122" y="494" text-anchor="middle" font-size="12" fill="#111827">A non-speaking dismissal</text>
+  <text x="122" y="510" text-anchor="middle" font-size="12" fill="#111827">is no precedent. (Note)</text>
+  <line x1="512" y1="458" x2="578" y2="458" stroke="#1f2937" stroke-width="1.5" marker-end="url(#a136svg-arrow)"/>
+  <text x="545" y="448" text-anchor="middle" font-size="12" fill="#111827">Yes</text>
+  <rect x="580" y="404" width="268" height="108" rx="10" fill="#ecfdf5" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="714" y="422" text-anchor="middle" font-size="12" fill="#111827">SLP converts into an appeal.</text>
+  <text x="714" y="438" text-anchor="middle" font-size="12" fill="#111827">Heard and decided on merits.</text>
+  <text x="714" y="454" text-anchor="middle" font-size="12" fill="#111827">The Supreme Court order is</text>
+  <text x="714" y="470" text-anchor="middle" font-size="12" fill="#111827">final; the lower order merges</text>
+  <text x="714" y="486" text-anchor="middle" font-size="12" fill="#111827">into it (doctrine of merger,</text>
+  <text x="714" y="502" text-anchor="middle" font-size="12" fill="#111827">see note).</text>
+  <rect x="8" y="562" width="844" height="92" rx="8" fill="#fafafa" stroke="#1f2937" stroke-width="1"/>
+  <text x="16" y="582" text-anchor="start" font-size="12" fill="#111827">Reading guide. Solid borders: steps from the constitutional text (Articles 132 to 136, certificate under 134A).</text>
+  <text x="16" y="600" text-anchor="start" font-size="12" fill="#111827">Dashed borders: doctrine developed in cases, stated narrowly and queued for verification at source validation.</text>
+  <text x="16" y="618" text-anchor="start" font-size="12" fill="#111827">Note: for Armed Forces decisions, the statutory route is the Armed Forces Tribunal Act, 2007; its conditions are being verified.</text>
+  <text x="16" y="636" text-anchor="start" font-size="12" fill="#111827">This figure is a teaching model for a textbook, not legal advice.</text>
+</svg>
+<figcaption id="a136-figure-1-caption">Figure 1. Appeal routes to the Supreme Court, and the two stages of a special leave petition. Source: Constitution of India, Articles 132 to 136 (text queued for official-source verification). Solid borders: text-based steps. Dashed borders: case doctrine pending verification.</figcaption>
+<div class="sr-only visual-twin">
+Text equivalent of Figure 1. The chart begins with one starting point: you hold an adverse order from a court or tribunal in India. The first question is whether the order came from an Armed Forces court or tribunal under military law. If yes, Article 136(2) bars special leave entirely; any further route is statutory, under the Armed Forces Tribunal Act, 2007, whose conditions are being verified. If no, the second question is whether a fixed certificate route is available: Articles 132, 133, and 134, each with its own conditions, each operating through a High Court certificate under Article 134A. If yes, the appeal lies as a matter of right once the certificate and conditions are met, and the Supreme Court must hear it. If no certificate route exists, the remaining door is Article 136(1): a petition for special leave, which the Supreme Court may grant in its discretion; it is a request, not a right. The petition then reaches the leave stage. If leave is not granted, the petition is dismissed at the gate: there is no decision on merits, the lower order stands between the parties, there is no merger, and a dismissal without reasons creates no precedent. If leave is granted, the petition converts into an appeal, is heard on merits, and the Supreme Court's final order governs, with the lower order merging into it under the doctrine of merger. Solid borders in the figure mark steps drawn from the constitutional text; dashed borders mark case doctrine stated narrowly and pending verification. The figure is a teaching model, not legal advice.
+</div>
+</figure>
+
+*(The `.sr-only` class is the standard visually hidden rule: position absolute, 1px by 1px, clipped, no wrap. It ships once in the shared book stylesheet; the twin content itself is the accessibility requirement.)*
+
+### 7. Check your understanding
+
+1. "The Supreme Court dismissed the special leave petition, so it approved the High Court's reasoning." True or false? Defend your answer in two sentences.
+2. Which two words in Article 136(1), on their own, defeat the claim that special leave is a right?
+3. A soldier convicted by a court martial wants special leave. What does Article 136(2) do, and where must counsel look next?
+4. Changed facts: the High Court grants a certificate under Article 134A in a civil case that meets Article 133's conditions. Does the litigant still need the Supreme Court's permission to be heard? Explain the difference this reveals.
+
+*(Model reasoning notes live in the assessment file; each answer must reason from the text or the two-stage structure, not from memorized labels.)*
+
+### 8. Quick recap (all facts)
+
+- Article 136(1) lets the Supreme Court, in its discretion, grant special leave to appeal from any judgment, decree, determination, sentence, or order, in any cause or matter, of any court or tribunal in India.
+- Special leave is a request, not a right. The operative words are "may" and "in its discretion".
+- Articles 132, 133, and 134 are fixed routes with defined conditions, operating through a High Court certificate (Article 134A). Once conditions and certificate are met, the appeal lies as of right.
+- Article 136 needs no certificate and has no fixed conditions, but is purely discretionary.
+- Article 136(2) excludes Armed Forces courts and tribunals under military law; the Armed Forces Tribunal Act, 2007 provides a separate statutory channel with its own conditions.
+- A special leave petition has two stages: leave (the gate) and appeal (the merits).
+- Dismissal at the leave stage is not a decision on merits, creates no merger, and a non-speaking dismissal is not precedent.
+- After leave is granted, the case is heard as an appeal, and the Supreme Court's final order supersedes the lower order by merger.
+- The Court uses this power sparingly, for exceptional cases.
+
+---
+
+## Audit layer (not learner copy)
+
+### Verification register (P1.5 task list for A1)
+
+| # | Claim in draft | Intended source | Status |
+|---|---|---|---|
+| 1 | Article 136(1) and 136(2) exact text | Constitution of India, official text (India Code) | High confidence; pending character-exact check |
+| 2 | Articles 132, 133, 134, 134A current conditions | Official text in force today (amendment history incl. 44th Amendment to be attached) | Pending |
+| 3 | Merger doctrine; effect of SLP dismissal; non-speaking dismissal not precedent | Kunhayammed v. State of Kerala, (2000) 6 SCC 359 | Pending; cite no broader than holding |
+| 4 | Early restraint principle (sparing, exceptional use) | Pritam Singh v. State, AIR 1950 SC 169 | Pending; do not attribute a rigid formula |
+| 5 | AFT Act, 2007 statutory route; Art 136(2) bar applies to AFT | AFT Act ss. 30-31; Union of India v. Maj Gen Shri Kant Sharma (2015) | Pending; charter keeps this to one paragraph |
+| 6 | Chief's example: Assembly quotation, "wealthy litigants", threshold phrasing | CAD official record | Excluded from learner copy; no locator exists (D-0017) |
+
+### Passage-death map (P6 honesty contract)
+
+| Passage | Evidence that kills it |
+|---|---|
+| Section 2 dissection table | Official text differing from the quoted clause |
+| Section 3 matrix rows | Current text of 132-134A differing as verified |
+| Section 3 "safety valve" rationale | P1.5 finding that the restraint proposition is not supportable as stated |
+| Section 4 statutory paragraph | AFT Act or 2015 case not supporting the stated position |
+| Section 5 merger statements | Kunhayammed not supporting the narrow propositions as worded |
+
+### Handoff notes
+
+- P1.5 (A1): verify register rows 1-5; row 6 stays excluded unless a locator is found.
+- P7: this inline SVG is the approved visual spec; production rebuild must pass SVG-001 lint (done in draft), DASH-001, and the P12 print and grayscale checks. No generated image is planned for this topic; recorded non-use per the anti-quota rule (a courtroom composite was a candidate in P4 and can be revived by peer betterment if A2 finds a real viewer question for it).
+- P10: four audits (A1 source, A2 pedagogy, A3 technical, V visual honesty) run on the consolidated package, not on this draft.
+
+---
+
+**Next actions available on your word:** (1) A1's P1.5 verification worksheet for the six register rows, ready for whoever has source access; (2) the R2, A1, A2 role prompts written out in full; (3) Wave 1 kickoff: claim-record extraction template for the KB chapters feeding the five POC topics; (4) Topic 2 (RBI monetary policy tools) P0 charter and P3 misconception hunt. Which one?
+Good question, and the honest answer is: **planning had six real gaps left, all in the visual system and its handoff formats.** Everything else that remains is execution, not planning. This response closes the gaps. Consider this **Part 6 (final planning piece)**.
+
+Zero-dash note: this response follows D-0010 (no em-dashes, no en-dashes; ASCII hyphens only) so it can be committed as-is.
+
+---
+
+# PART 6A  -  MULTI-IMAGE NARRATIVE SYSTEM (sets of 3, 6, 12, 20, no hardcoded count)
+
+## The rule that replaces hardcoding
+
+**The count is derived, never chosen.** An image set size falls out of the teaching steps:
+
+```
+image_count = number of teaching steps where a visual answers a viewer question
+              better than prose, and no existing visual already covers it
+```
+
+If a topic has 6 such steps, the set is 6. If the story genuinely needs 20 scenes, it is 20 (one Omni Flow batch). If it needs 2, it is 2. The audits then attack the count from both directions:
+
+- **Necessity test (per frame):** each image names its teaching step + viewer question + the claims it illustrates. Cannot name = cut.
+- **Prune test (whole set):** mentally remove each image. If the learner's understanding does not break, cut it. This is how we stop "20 because 20 feels rich."
+- **Coverage test (whole set):** walk the blueprint journey. Any step that needs a visual but has none = add one. This is how the count grows honestly.
+
+## Two sequence types
+
+| Type | Purpose | Structure | Example |
+|---|---|---|---|
+| **S1: Concept coverage set** | Each image teaches one component of the topic | One frame per teaching step, order = blueprint order | RBI tools: frame per mechanism link (repo decision, bank funding, lending rate, credit, demand, inflation) |
+| **S2: Narrative storyboard** | Tell one continuous story (storytelling through images, as you described) | Scenes with narrative arc: setup, tension, turn, consequence, echo | 1858: the proclamation being read, what it promised, what the Act changed, what reached the districts, what did not |
+
+Both types obey the same machinery: image-under-SVG frame, numbered callouts, caption, illustrative label, per-frame text twin, teacher prose referencing callout numbers.
+
+## Storyboard schema (P4 output, feeds the image manifest)
+
+```yaml
+storyboard:
+  topic_id: history-1858-proclamation
+  type: S2-narrative
+  derived_count_reason: "6 teaching steps need scene support; steps 3 and 5 share a frame"
+  continuity:
+    character_sheet_ref: art/history/characters-1858.yaml   # faces, dress, recurring figures
+    palette_ref: books/history/art-direction.yaml           # engraving style tokens
+    seed_policy: "record seed per frame for reproducibility"
+  frames:
+    - frame_id: h1858-f01
+      teaching_step: "The old order breaks: 1857 ends, Crown replaces Company"
+      viewer_question: "What did it feel like when rule changed hands?"
+      illustrates_claims: [kb-hist-...-2210]        # claims, not decoration
+      scene_prompt_ref: prompt-h1858-f01
+      callout_plan: ["① the proclamation being read", "② the crowd", "③ the printed text"]
+      forbidden: [text, letters, readable documents, identifiable real persons]
+      text_twin_ref: twins/h1858-f01.md
+      status: pending
+```
+
+## Sequence-level requirements (beyond per-frame rules)
+
+1. **Sequence text twin:** one ordered prose arc covering all frames, so a non-visual learner gets the entire story, not six disconnected alt texts.
+2. **Continuity QA (P7):** same characters look like the same people across frames; style tokens identical; period objects consistent. Style drift inside a set is a defect.
+3. **Batching:** batches = ceil(frames / 22). Frames are priority ordered so a failed batch loses the least important scenes. Continuity notes travel with later batches (character sheet + seeds).
+4. **Retry budget (D-0015):** one correction re-prompt per frame, then fallback native SVG or honest pending. A failed frame never blocks the rest of the set.
+5. **Budget checkpoint:** the P4 manifest states the estimated image count. Counts above the owner-approved threshold (see open question O-3 below) get explicit owner visibility before generation, because images cost money.
+6. **Prune after build (P9):** once frames exist, run the prune test again on the real images. A beautiful frame that teaches nothing still gets cut.
+
+## Worked example: 1858 Proclamation, count derived live
+
+Blueprint journey steps (from P5): (1) 1857 ends, power vacuum; (2) the Proclamation is read at Allahabad, 1 November 1858; (3) what the Government of India Act 1858 legally changed; (4) what the Proclamation promised (princes, religion, service); (5) what actually reached the districts; (6) what never arrived, and how to tell promise from practice.
+
+- Step 1: narrative frame (f01)
+- Step 2: narrative frame (f02)
+- Step 3: pure SVG date-typed timeline, no image needed
+- Step 4: annotated source panel (SVG), no image
+- Step 5: narrative frame (f03), district office scene
+- Step 6: narrative frame (f04) showing absence, plus the SVG promise-vs-practice matrix
+
+**Derived count: 4 images, 3 pure SVGs.** Not 6, not 12. If peer review finds step 3 needs a scene, the count becomes 5. The number is an output of reasoning, not an input.
+
+---
+
+# PART 6B  -  HOW TO DESCRIBE A VISUAL: THE SPEC LAYER
+
+You asked how to "describe SVG or image or both." The answer is three spec records, one per artifact type. These are what P4 writes and P7 builds from.
+
+## 1. SVG spec record (for pure vector visuals)
+
+```yaml
+svg_spec:
+  asset_id: svg-a136-sieve
+  viewer_question: "At which point does a special leave petition live or die?"
+  concept: "leave gate vs appeal merits"
+  misconception_addressed: "dismissal of SLP means the Court approved the order below"
+  form: decision-flow
+  data_sheet_ref: data/svg-a136-sieve.data.yaml    # sourced values and relations
+  layers:
+    - id: fixed-routes      # group naming convention: video-ready
+    - id: discretionary-door
+    - id: exclusion-136-2
+    - id: two-stages
+  encodings:
+    solid_border: "step from constitutional text"
+    dashed_border: "case doctrine, stated narrowly"
+  callouts: [①, ②, ③]
+  interactions: { hover: optional, toggle_layers: optional, animation: none }
+  print_state: "static, all layers visible"
+  text_twin_required: true
+  source_line: "Constitution of India, Articles 132-136 (verification status)"
+  falsification_test: "naive viewer must conclude leave is discretionary; misreading = redesign"
+```
+
+## 2. Visual data sheet (the missing link that makes visuals auditable)
+
+Every SVG that encodes values or relations gets a data sheet: the sourced facts from which the drawing is made.
+
+```yaml
+visual_data_sheet:
+  asset_id: svg-eco-rbi-chain
+  rows:
+    - mark: "arrow: repo rate -> bank funding cost"
+      source: "RBI monetary policy statement, as of <date>"
+      claim_id: kb-eco-...-0912
+      certainty: attested
+    - mark: "lag label: 3-4 quarters"
+      source: "<official or scholarly source with locator>"
+      certainty: disputed     # renders dashed
+```
+
+P10-V audits the drawing against this sheet, and the sheet against sources. Without it, "does the visual encode evidence" is opinion; with it, it is a test.
+
+## 3. Image prompt grammar (the craft of describing a generated image)
+
+Seven-part anatomy, mandatory fields:
+
+| Part | Question it answers | Example |
+|---|---|---|
+| Subject | Who or what is central? | "a district collector reading a printed proclamation" |
+| Setting | Where and when, with period constraints? | "colonial Indian town square, 1858" |
+| Composition | What does the camera see? | "wide shot, reader elevated, crowd in rings" |
+| Style tokens | From art-direction.yaml | "19th-century engraving, crosshatch, sepia" |
+| Period accuracy | Objects, dress, architecture that must be right | "no electric wires, no printed posters" |
+| Forbidden elements | Hard negatives | "no text, no letters, no readable documents, no identifiable real persons" |
+| Mood | Feeling, stated in one line | "uncertain, expectant" |
+
+Rule: the prompt never encodes a fact. Facts live in the SVG layer and the data sheet. The prompt describes a scene; the vector layer teaches.
+
+---
+
+# PART 6C  -  FILE FORMAT STRATEGY (SVG, PNG, EPS, AI, PDF)
+
+| Format | Role in our system | Verdict |
+|---|---|---|
+| **SVG** | Canonical master for all vector visuals. Web-native, scalable, text stays text (accessible, selectable, printable), layered groups are video-ready (D-0011) | **Source of truth** |
+| **PNG / WebP** | Master format for generated images (high resolution, stored with prompt + seed + model version + date for reproducibility). Raster export of an SVG only for contexts that cannot render SVG | Masters + fallback |
+| **PDF** | Print output target. SVG and text flow into PDF at P12/P13; fonts embedded by the build, not by hand-outlining text (outlining kills accessibility) | Print delivery |
+| **EPS** | Legacy print format. Nothing in our pipeline needs it | **Not used.** If a future print vendor demands EPS, export from the canonical SVG at that time |
+| **AI (Adobe Illustrator)** | Proprietary editing format. We do not author in it; SVG is our editable master | **Not used** |
+
+**Provenance rule for generated images:** every master stores `prompt_record`, seed, model, generation date, and QA results. If Omni Flow changes versions, we can reproduce or re-generate deterministically and diff.
+
+**Rights note:** if real historical images (maps, photographs, engravings) are ever used instead of generated scenes, each needs a license or public-domain basis plus a source line. Old engravings are typically public domain, but attribution is still recorded. Rights decisions belong to the owner (P0/P14).
+
+---
+
+# PART 6D  -  THREE SMALL SCHEMAS THAT CLOSE REMAINING HOLES
+
+**1. Terminology register (P11 output, one per project):** term, discipline, definition, source, Hindi equivalent where used, chapters using it, consistency verdicts. Kills the "same word, two meanings" failure across books.
+
+**2. Assessment bank (per topic):** each retrieval question with target outcome, tempting wrong answers, feedback that repairs, keyword-leak status, transfer variant. Assessments are artifacts with IDs, so P16 can track which question types fail learners.
+
+**3. Learner personas (P15 proxy testing before real users):** 3 fixed personas per subject band (the novice with the named misconception, the exam-repeater with stale half-knowledge, the careful reader who checks sources). A2 runs persona walkthroughs at P10; real feedback replaces proxies at P15.
+
+---
+
+# PART 6E  -  FINAL GAP INVENTORY AND OWNER QUESTIONS
+
+## What is genuinely left after this response
+
+Only execution, no more planning:
+
+1. R1 commits Wave 0 artifacts (Part A of my last message) into the repo.
+2. Wave 1: KB claim extraction for POC-feeding chapters.
+3. Wave 2: five gold topics through the pipeline, staggered.
+4. P1.5 verification of the Article 136 draft (needs source access I do not have).
+5. Full-text role prompts written out (skeletons exist, deltas defined).
+6. Per-book art-direction.yaml files drafted.
+
+## New open questions surfaced by Part 6 (defaults applied if silent)
+
+| # | Question | Recommendation (default) |
+|---|---|---|
+| O-1 | Image budget visibility | P4 manifest shows estimated image count; counts above 10 per topic get explicit owner approval before generation |
+| O-2 | Bilingual layer | Books mention Hindi terms. Default: English primary with Hindi equivalents for technical terms in the terminology register; full Hindi translation is a separate owner decision, out of POC scope |
+| O-3 | Storyboard maximum | No hard cap, but any single set above 22 frames (one batch) requires a written derived-count justification plus owner sign-off, because it implies a long topic or a video-scale ambition |
+| O-4 | Real historical images | Default: generated illustrative scenes only in POC; real archival images need owner rights approval per use |
+
+---
+
+## Status
+
+Architecture is now complete end to end: engine, 21 phases with question machinery, final gate, KB track, visual system (single visuals, multi-image sets, storyboards, specs, data sheets, prompt grammar, formats), execution layer, and the first topic draft awaiting verification.
+
+The strongest next moves, in order: **(1)** commit Wave 0 artifacts; **(2)** A1 runs the Article 136 verification register (six rows, small and concrete); **(3)** Wave 1 KB extraction begins. Tell me which you want me to prepare, or correct any default above.

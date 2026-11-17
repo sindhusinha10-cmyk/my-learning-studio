@@ -5680,3 +5680,1081 @@ A non-author administers it. Expected answers are reasoning, not source. Scoring
 # Next step
 
 All five topics should have a draft before the verification phase starts. **The default is Topic 5, Geography (Malwa and Bundelkhand).** It still needs N3, a boundary authority. I propose this default so nothing is blocked: the page draws no administrative boundary, uses a schematic locator and physiographic description in words, and holds every rainfall figure, area and elevation to register rows with years. If you would rather paste a boundary source first, say so and I will wait for it. After that, the order is the per-topic list: Auditor 1 clears the registers, a non-author runs the Auditor 2 sets, then Revision 2. Say "next" for Geography.
+# Part 1. Economy v0.2: the patches
+
+I applied D1, D3, D7, D8 and D9 and made no other change to the copy. I wrote v0.1 and I wrote v0.2, so neither is independently reviewed. Nothing here is accepted or verified.
+
+| Defect | What changed in v0.2 | Rows |
+|---|---|---|
+| D1 | "The Governor chooses the repo rate" is now "The committee chooses the repo rate". | E-08, E-10, E-18 |
+| D3 | Added `data-claim` to the SDF 2018 and 2022 sentences (E-03), the MSF 2011 sentence (E-04), the pre-2010 sentence (E-29), the 2016 MPC sentences (E-19) and the binding-rate sentence (E-18). I also tagged the 2010 and 2016 benchmark sentence E-24, which I had missed. | E-03, E-04, E-18, E-19, E-24, E-29 |
+| D7 | The CRR sentence now says "It is a blunt tool because it acts on every bank at the same moment". The transmission sentence now says "the Bank has to manage liquidity at the same time as it moves the rate". | E-37 |
+| D8 | The call-rate diamond is replaced by a hatched band between floor and ceiling, labelled "position varies with liquidity". The twin no longer says "sits near this line". | E-06, E-07 |
+| D9 | Cut "which is a reason the Government cares about it too". | E-21 |
+
+**Still held in the page:**
+- D2 ("blunted at the very first step") waits for E-36.
+- D5 and D6 wait for the Act (E-33, E-34).
+- D4 (the table `tbody` split) is Auditor 3's call.
+- **New, D10:** Situation one says "a blunt last resort" for a CRR rise. "Last resort" is a strength claim with no source row. I left it unpatched so v0.2 stays inside the patch list you approved. I recommend cutting "last resort" in v0.3, under E-37.
+
+```html
+<article class="topic" id="rbimp-p6-v0-2">
+<h1>A rate cut on Friday, an unchanged EMI on Monday</h1>
+
+<p>Picture a schoolteacher in Indore, call her Meera, an imagined borrower who took a home loan some years ago. On a Friday morning the Governor of the Reserve Bank announces that the policy repo rate is being cut. Channels run the news under a bright banner. Meera does what anyone would do. She checks her loan account that evening, and then she calls the bank on Monday. Her instalment has not moved. The relationship manager is polite and unhelpful: "Madam, your rate will change on your reset date, and by how much depends on your loan."</p>
+
+<p>Meera is not being cheated, and she has not misread the news. She has made one quiet assumption, that the repo rate is her rate. It is not. The repo rate is a price in a market Meera cannot enter, the market where banks borrow money from the central bank for short periods. To see why her instalment waits, we have to follow the cut out of that market and along the pipes until it reaches her. On the way we will meet the other tools the Bank holds, and the six-member committee that Parliament made responsible for the decision.</p>
+
+<h2>The price of money for a night</h2>
+
+<p>Every bank ends each working day with a mismatch. Depositors withdrew more than expected, or a large borrower drew down a limit, or tax payments drained cash. Some banks end the day short and others end it with more than they need. The system needs a place to settle these gaps overnight, and the Reserve Bank provides one through its Liquidity Adjustment Facility.</p>
+
+<p>The central instrument is the repo, short for repurchase. A bank that is short of cash sells government securities to the Reserve Bank and agrees to buy them back the next day at a slightly higher price. The difference is interest, and the annual rate on it is the repo rate. Think of it as a loan with collateral: the securities are the pledge and the cash is the loan. When the committee announces the policy repo rate, this is the rate that moves.</p>
+
+<p>The mirror image is the reverse repo. Here the Reserve Bank takes cash from a bank and hands over securities for a short period. The name is chosen from the Reserve Bank's side of the counter. When the Bank lends, it is a repo. When the Bank borrows, it is a reverse repo. Students often reverse the direction because they picture the bank's side, so fix the viewpoint first and always ask whose counter you are standing at.</p>
+
+<p>For years the reverse repo rate formed the floor of the system, because no bank would lend to another bank below what it could earn from the Reserve Bank. Two later changes reshaped this. <span data-claim="E-03">Through the Finance Act of 2018, Parliament amended the RBI Act so that the Bank could accept deposits from banks without giving securities in return. In 2022 the Bank put that power to work as the Standing Deposit Facility, or SDF, and made the SDF rate the floor.</span> The practical gain is that the Bank no longer needs a stock of securities to hand over each time banks want to park cash.</p>
+
+<p><span data-claim="E-04">The ceiling is the Marginal Standing Facility, or MSF, in place since 2011.</span> A bank that has run out of room at the repo window can borrow overnight against government securities, including by dipping into the securities it is already required to hold as its SLR, at a rate above the repo rate. It is a penalty rate. A bank uses it when nothing cheaper will do.</p>
+
+<p>The fixed rate reverse repo still exists, but its rate is now set separately and no longer marks the floor. Alongside the fixed windows, the Bank also runs variable rate operations in which the rate is found by auction rather than announced, and it uses them to fine-tune the cash in the system on particular days. Keep the two ideas apart. Fixed windows send a price signal. Auctions manage the quantity of cash on the day.</p>
+
+<h2>Three rates make a corridor</h2>
+
+<p>Put the three together and you get a corridor. The SDF rate is the floor, the MSF rate is the ceiling, and the policy repo rate sits between them, with the SDF rate and the MSF rate each fixed at a margin the Bank announces. The logic is that of any market with an outside option. A bank with spare cash will not lend to another bank below the SDF rate, because it can earn the SDF rate from the Reserve Bank without risk. A bank that is short of cash will not pay another bank more than the MSF rate, because it can borrow from the Reserve Bank at that rate. So the overnight rate between banks, the weighted average call rate, which the Bank treats as the operating target of its policy, tends to stay inside the corridor.</p>
+
+<p>Where it sits inside depends on the mood of the system. When banks collectively hold more cash than they need, the call rate drifts toward the floor. When cash is scarce, it presses toward the ceiling. The committee chooses the repo rate, which is the signal, but liquidity decides how closely the market follows it. This is the first place where a policy decision and its effect can part company. Study the figure before reading on.</p>
+
+<figure class="visual" id="rbimp-fig-1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="rbimp-viz-title rbimp-viz-desc" style="width:100%;height:auto;font-family:Arial,Helvetica,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact">
+<title id="rbimp-viz-title">The policy rate corridor and the five hand-offs from a repo decision to a borrower's decision</title>
+<desc id="rbimp-viz-desc">Two panels. Panel A is a schematic of three rates in order from top to bottom: the MSF rate as the ceiling, the policy repo rate in the middle, and the SDF rate as the floor. A hatched band between floor and ceiling shows where the overnight market rate, the weighted average call rate, varies with liquidity. A separate box shows the fixed rate reverse repo outside the corridor. Panel B is a five-step sequence from the committee's repo decision to money market rates, bank funding costs, loan rate resets and the borrower's decision. The first hand-off is fast, the second and third are slower, and the last is slowest and uncertain.</desc>
+<defs>
+<marker id="rbimp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker>
+<pattern id="rbimp-hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 8L8 0" stroke="#1a1a1a" stroke-width="1"/></pattern>
+</defs>
+<rect x="0" y="0" width="1000" height="600" fill="#ffffff"/>
+<line x1="500" y1="20" x2="500" y2="560" stroke="#999999" stroke-width="1"/>
+
+<text x="40" y="40" font-size="17" font-weight="bold" fill="#1a1a1a">A. The rate corridor</text>
+<text x="40" y="62" font-size="13" fill="#1a1a1a">Schematic, not to scale</text>
+<rect x="40" y="130" width="190" height="220" fill="#e9eef7"/>
+<rect x="40" y="150" width="190" height="180" fill="url(#rbimp-hatch)"/>
+<line x1="40" y1="130" x2="230" y2="130" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="14 7"/>
+<line x1="40" y1="240" x2="230" y2="240" stroke="#1a1a1a" stroke-width="5"/>
+<line x1="40" y1="350" x2="230" y2="350" stroke="#1a1a1a" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>
+<rect x="46" y="164" width="178" height="58" fill="#ffffff"/>
+<text x="135" y="180" font-size="11" text-anchor="middle" fill="#1a1a1a">Overnight rate between banks:</text>
+<text x="135" y="196" font-size="11" text-anchor="middle" fill="#1a1a1a">weighted average call rate,</text>
+<text x="135" y="212" font-size="11" text-anchor="middle" fill="#1a1a1a">the operating target</text>
+<rect x="46" y="258" width="178" height="56" fill="#ffffff"/>
+<text x="135" y="274" font-size="11" text-anchor="middle" fill="#1a1a1a">Position varies with liquidity:</text>
+<text x="135" y="290" font-size="11" text-anchor="middle" fill="#1a1a1a">nearer the floor in surplus,</text>
+<text x="135" y="306" font-size="11" text-anchor="middle" fill="#1a1a1a">nearer the ceiling in deficit</text>
+<text x="245" y="126" font-size="15" font-weight="bold" fill="#1a1a1a">MSF rate: the ceiling</text>
+<text x="245" y="145" font-size="12" fill="#1a1a1a">Overnight borrowing against securities</text>
+<text x="245" y="236" font-size="15" font-weight="bold" fill="#1a1a1a">Policy repo rate: set by the MPC</text>
+<text x="245" y="255" font-size="12" fill="#1a1a1a">Borrowing against government securities</text>
+<text x="245" y="346" font-size="15" font-weight="bold" fill="#1a1a1a">SDF rate: the floor</text>
+<text x="245" y="365" font-size="12" fill="#1a1a1a">Surplus cash parked, no collateral</text>
+<text x="40" y="392" font-size="12" fill="#1a1a1a">Hatched band: where the overnight rate varies.</text>
+<rect x="40" y="400" width="440" height="84" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="3 5"/>
+<text x="56" y="424" font-size="14" font-weight="bold" fill="#1a1a1a">Fixed rate reverse repo, outside the corridor</text>
+<text x="56" y="446" font-size="12" fill="#1a1a1a">Its rate is set separately and is no longer the floor.</text>
+<text x="56" y="466" font-size="12" fill="#1a1a1a">Banks lend cash to the Reserve Bank against securities.</text>
+<text x="40" y="520" font-size="13" fill="#1a1a1a">Rate tools change what money costs.</text>
+<text x="40" y="540" font-size="13" fill="#1a1a1a">Quantity tools (CRR, SLR, OMO) change how much there is.</text>
+
+<text x="520" y="40" font-size="17" font-weight="bold" fill="#1a1a1a">B. From a repo decision to a borrower's decision</text>
+<text x="520" y="62" font-size="13" fill="#1a1a1a">Line style shows how fast each hand-off is</text>
+
+<circle cx="545" cy="120" r="17" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="545" y="126" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">1</text>
+<rect x="575" y="90" width="400" height="60" rx="8" fill="#e9eef7" stroke="#1a1a1a" stroke-width="3"/>
+<text x="590" y="114" font-size="14" font-weight="bold" fill="#1a1a1a">The MPC votes on the repo rate</text>
+<text x="590" y="136" font-size="12" fill="#1a1a1a">Announced on the day of the decision</text>
+
+<line x1="545" y1="137" x2="545" y2="196" stroke="#1a1a1a" stroke-width="3" marker-end="url(#rbimp-arrow)"/>
+<text x="565" y="172" font-size="12" font-style="italic" fill="#1a1a1a">fast</text>
+
+<circle cx="545" cy="215" r="17" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="545" y="221" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">2</text>
+<rect x="575" y="185" width="400" height="60" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="590" y="209" font-size="14" font-weight="bold" fill="#1a1a1a">Money market rates adjust</text>
+<text x="590" y="231" font-size="12" fill="#1a1a1a">The overnight call rate moves with the corridor</text>
+
+<line x1="545" y1="232" x2="545" y2="291" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#rbimp-arrow)"/>
+<text x="565" y="267" font-size="12" font-style="italic" fill="#1a1a1a">slower, bank by bank</text>
+
+<circle cx="545" cy="310" r="17" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="545" y="316" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">3</text>
+<rect x="575" y="280" width="400" height="60" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="590" y="304" font-size="14" font-weight="bold" fill="#1a1a1a">Bank funding costs reprice</text>
+<text x="590" y="326" font-size="12" fill="#1a1a1a">Only new and renewing deposits carry the new rate</text>
+
+<line x1="545" y1="327" x2="545" y2="386" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#rbimp-arrow)"/>
+<text x="565" y="362" font-size="12" font-style="italic" fill="#1a1a1a">slower, contract by contract</text>
+
+<circle cx="545" cy="405" r="17" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="545" y="411" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">4</text>
+<rect x="575" y="375" width="400" height="60" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="590" y="399" font-size="14" font-weight="bold" fill="#1a1a1a">Loan rates reset</text>
+<text x="590" y="421" font-size="12" fill="#1a1a1a">Each loan waits for its own reset date and benchmark</text>
+
+<line x1="545" y1="422" x2="545" y2="481" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#rbimp-arrow)"/>
+<text x="565" y="457" font-size="12" font-style="italic" fill="#1a1a1a">slowest, and uncertain</text>
+
+<circle cx="545" cy="500" r="17" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="545" y="506" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">5</text>
+<rect x="575" y="470" width="400" height="60" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="3 5"/>
+<text x="590" y="494" font-size="14" font-weight="bold" fill="#1a1a1a">Borrowers decide whether to borrow</text>
+<text x="590" y="516" font-size="12" fill="#1a1a1a">Demand, risk views and bank margins shape the result</text>
+
+<text x="520" y="560" font-size="12" fill="#1a1a1a">Solid line: fast. Dashed line: slower. Dotted line: slowest, and uncertain.</text>
+<text x="40" y="585" font-size="12" fill="#1a1a1a">Order and mechanism only. No current rate values are shown.</text>
+</svg>
+<figcaption>Left: the corridor drawn as an order of rates, not to scale, with the hatched band showing where the overnight rate varies. Right: the five hand-offs between a repo decision and a borrower's decision, with the speed of each shown by line style. Schematic drawn for this page from the RBI Act, 1934 and the Reserve Bank's published operating framework.</figcaption>
+<div class="sr-only visual-twin">
+<p><strong>Text version of the figure.</strong></p>
+<p>Panel A, the rate corridor, a schematic that is not to scale. From top to bottom:</p>
+<ol>
+<li>The MSF rate, the ceiling: overnight borrowing against securities.</li>
+<li>The policy repo rate, set by the MPC: borrowing against government securities.</li>
+<li>The SDF rate, the floor: surplus cash parked with the Reserve Bank, no collateral.</li>
+</ol>
+<p>Between the floor and the ceiling is a hatched band. In it the overnight rate between banks, the weighted average call rate and the operating target, varies with liquidity. It sits nearer the floor when banks hold surplus cash and nearer the ceiling when cash is scarce. Outside the corridor, the fixed rate reverse repo has its own separately set rate and is no longer the floor. Banks lend cash to the Reserve Bank against securities under it. Rate tools change what money costs. Quantity tools, CRR, SLR and OMO, change how much there is.</p>
+<p>Panel B, from a repo decision to a borrower's decision, in five steps:</p>
+<ol>
+<li>The MPC votes on the repo rate, announced on the day of the decision. The hand-off to step 2 is fast.</li>
+<li>Money market rates adjust: the overnight call rate moves with the corridor. The hand-off to step 3 is slower, bank by bank.</li>
+<li>Bank funding costs reprice: only new and renewing deposits carry the new rate. The hand-off to step 4 is slower, contract by contract.</li>
+<li>Loan rates reset: each loan waits for its own reset date and benchmark. The hand-off to step 5 is the slowest and is uncertain.</li>
+<li>Borrowers decide whether to borrow: demand, risk views and bank margins shape the result.</li>
+</ol>
+<p>Line style: solid is fast, dashed is slower, dotted is slowest and uncertain. Order and mechanism only. No current rate values are shown.</p>
+</div>
+</figure>
+
+<h2>Who decides, and by what rule</h2>
+
+<p><span data-claim="E-19">Until 2016 the Governor took the decision with expert advice, but there was no committee that Parliament had put in charge. The Finance Act of 2016 amended the RBI Act and added a chapter on monetary policy.</span> It makes a six-member Monetary Policy Committee, the MPC, responsible for determining the policy rate. <span data-claim="E-18">The rate it decides is binding on the Bank.</span></p>
+
+<p><span data-claim="E-08">The six are the Governor, who chairs; the Deputy Governor in charge of monetary policy; one officer of the Bank nominated by the Central Board; and three members appointed by the Central Government.</span> <span data-claim="E-09">The three outside members serve for four years and cannot be reappointed.</span> Notice the balance. Three members come from inside the Bank, three come from outside it, and the chair is one of the insiders.</p>
+
+<p><span data-claim="E-10">Each member has one vote, and decisions go by a majority of the members present and voting.</span> Six members can split three against three, so the Act gives the Governor a second, casting vote in that case. <span data-claim="E-11">Four members form a quorum, and the Governor or, in the Governor's absence, the Deputy Governor must be among them.</span> <span data-claim="E-12">The committee must meet at least four times a year.</span> <span data-claim="E-13">After each meeting the Bank publishes the resolution adopted, and within fourteen days it publishes the minutes, which record each member's vote and statement.</span> <span data-claim="E-14">Every six months it also publishes a Monetary Policy Report that explains the inflation outlook.</span></p>
+
+<p>The committee is not free to choose its own goal. <span data-claim="E-15">The Central Government, in consultation with the Reserve Bank, fixes an inflation target once every five years, measured by the consumer price index, and notifies it.</span> <span data-claim="E-16">The notification that covered April 2021 to March 2026 set the target at 4 percent with a tolerance of 2 percentage points on either side, which makes a comfort band of 2 to 6 percent.</span> Because the target is notified afresh at each five-year turn, when you revise, check which notification is in force.</p>
+
+<p>What happens if the target is missed? The Act defines failure precisely. <span data-claim="E-17">If inflation stays above the upper tolerance level, or below the lower one, for three consecutive quarters, the Bank has failed to meet the target, and it must send the Government a report. The report gives the reasons for the failure, the remedial action proposed, and an estimate of how long it will take to bring inflation back to the target.</span> The consequence is an explanation, not a penalty. Accountability here runs through the duty to explain to the Government.</p>
+
+<h2>The second toolbox: how much money, not what it costs</h2>
+
+<p>So far every tool has been about price. A second family of tools announces no price at all. It changes the quantity of cash and safe assets that banks hold, and so changes how much they are able to lend.</p>
+
+<p>The Cash Reserve Ratio, or CRR, is the share of a bank's net demand and time liabilities that it must keep as cash balances with the Reserve Bank. <span data-claim="E-20">Section 42 of the RBI Act gives the Bank the power to set the percentage, and since the amendment of 2006 the Act no longer fixes a floor or a ceiling for it. The balances earn no interest.</span> A rise in CRR takes cash out of the lending pool at once, for every bank at the same time. It is a blunt tool because it acts on every bank at the same moment, and a cut releases lendable cash in the same blunt way.</p>
+
+<p>The Statutory Liquidity Ratio, or SLR, is a cousin that is easily confused with it. <span data-claim="E-21">Under section 24 of the Banking Regulation Act, 1949, a bank must hold a percentage of its net demand and time liabilities in cash, gold or unencumbered approved securities, and the Act sets a ceiling of 40 percent.</span> The difference is the place and the form. CRR sits with the Reserve Bank, as cash that earns nothing. SLR stays with the bank itself, mostly as government securities that earn interest. SLR also creates a steady demand for government bonds.</p>
+
+<p>Open Market Operations, or OMO, are the Bank's outright purchases and sales of government securities in the market. Unlike a repo, nothing comes back the next day. When the Bank buys securities it pays with cash, and that cash stays in the banking system, so a purchase injects liquidity that lasts. A sale pulls cash out for good. Because OMO also moves the price of government bonds, it carries a signal along the yield curve, away from the overnight market.</p>
+
+<table>
+<caption>Seven tools, sorted by what they act on</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">Direction of cash</th><th scope="col">What the Bank decides</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="3">Rate-based: they set a price</th></tr>
+<tr><th scope="row">Repo</th><td>Reserve Bank to bank, for a short period, against government securities</td><td>The rate</td></tr>
+<tr><th scope="row">Fixed rate reverse repo</th><td>Bank to Reserve Bank, against securities handed over by the Bank</td><td>Its own separate rate</td></tr>
+<tr><th scope="row">SDF</th><td>Bank to Reserve Bank, as a deposit with no collateral</td><td>The rate, which is the floor</td></tr>
+<tr><th scope="row">MSF</th><td>Reserve Bank to bank, overnight, against securities</td><td>The rate, which is the ceiling</td></tr>
+<tr><th scope="rowgroup" colspan="3">Quantity-based: they set an amount</th></tr>
+<tr><th scope="row">CRR</th><td>The bank keeps cash with the Reserve Bank</td><td>A percentage of net demand and time liabilities</td></tr>
+<tr><th scope="row">SLR</th><td>The bank keeps liquid assets itself</td><td>A percentage of net demand and time liabilities</td></tr>
+<tr><th scope="row">OMO</th><td>Reserve Bank buys or sells securities outright</td><td>The amount, with the price found in the market</td></tr>
+</tbody>
+</table>
+
+<h2>Why the cut takes the long way round</h2>
+
+<p>Return to Meera's Friday and follow the cut through the five hand-offs in the second panel of the figure.</p>
+
+<p>The first hand-off is instant by nature, because it is a vote on a day. The second is the corridor moving, with the overnight rate between banks following it, provided the system has the right amount of cash. If cash is scarce, the call rate may stay pressed against the ceiling, and the cut is blunted at the very first step. That is why the Bank has to manage liquidity at the same time as it moves the rate. The two are different instruments for different jobs.</p>
+
+<p>The third hand-off is where the cut has to enter the bank's own cost of funds. A bank's funding is mostly deposits, and a large share were taken at older rates for fixed terms. Only new deposits and renewals carry the new rate, so the bank's average cost falls gradually, like a tank of water whose temperature changes only as new water flows in. And not every rupee of a deposit can be lent. Part of it must sit as CRR with the Reserve Bank, earning nothing, and part must be held as SLR securities. That wedge is one reason bank lending rates sit above deposit rates whatever the repo rate does.</p>
+
+<p>The fourth hand-off is where loans reset, and here history matters. <span data-claim="E-29">Before 2010 each bank had its own benchmark prime lending rate.</span> <span data-claim="E-24">From 2010 there was the base rate, and from 2016 the marginal cost of funds based lending rate, MCLR, a formula built from the bank's own cost of funds, so it inherits the slowness of deposits. From 1 October 2019, new floating rate loans to retail borrowers and small businesses have had to be linked to an external benchmark, and the repo rate is one of the benchmarks a bank may choose.</span> A repo-linked loan therefore meets the cut at its next reset date, with the bank's spread added. An older MCLR loan meets the cut only after the bank's own cost has changed, and then on its own reset date. The spread is the bank's own part of the rate, covering its margin and the borrower's risk, and the Reserve Bank does not set it. This is why two neighbours can see different results from the same Friday announcement.</p>
+
+<p>The fifth hand-off is the one nobody controls. A cheaper loan is an invitation, not an order. A firm that cannot sell what it makes does not borrow to make more, whatever the rate. A household worried about its job does not take a car loan because the loan got cheaper. Banks, for their part, price risk, and a bank worried about bad loans may keep its spread wide. Economists describe this as pushing on a string: pulling is easy, pushing is not. It is why policy is often said to be more dependable at restraining demand than at forcing it.</p>
+
+<h2>Try it on three situations</h2>
+
+<p><strong>Situation one.</strong> Retail inflation has stayed above the upper tolerance level for two quarters and is still rising. The committee wants to tighten. Which tool carries the signal, and what could it use to remove cash as well?</p>
+
+<p>Work it through. The signal is the policy repo rate, and the SDF rate and the MSF rate move with it because they are fixed at margins from it. To pull cash out of the system as well, the Bank has quantity tools: OMO sales, variable rate operations that take cash in, or, as a blunt last resort, a rise in CRR. Notice the clock. Two quarters have passed, and the Act defines failure at three.</p>
+
+<p><strong>Situation two.</strong> On an advance tax day, banks collectively run short of cash, and the call rate sits against the ceiling for several days. A columnist says the repo rate is wrong. Is it?</p>
+
+<p>Work it through. The repo rate states the policy stance. The pressure here is a shortage of cash, which is a different problem. Moving the repo rate would shift the whole corridor and send a message the Bank may not intend. The tool that fits a temporary shortage is a variable rate repo operation. If the shortage is lasting, OMO purchases or a cut in CRR address it.</p>
+
+<p><strong>Situation three.</strong> Meera's neighbour has a repo-linked loan, and Meera has an older MCLR loan. After a cut, whose instalment is likely to change first?</p>
+
+<p>Work it through. The repo-linked loan is tied directly to the policy rate, so it is likely to change at its next reset date. Meera's loan has to wait for the bank's own cost of funds to fall and then for her reset date. "Likely" is the honest word. Reset dates differ, and the bank's spread is its own.</p>
+
+<h2>Three traps in the names</h2>
+
+<p>First, reverse repo is named from the Reserve Bank's side. When the Bank takes cash, it is a reverse repo. Second, CRR and SLR are not twins. One is cash at the Reserve Bank earning nothing, and the other is liquid assets the bank keeps itself. Third, the Bank Rate is an older rate that is not the policy repo rate. <span data-claim="E-28">It is now aligned with the MSF rate.</span> Rates change, and so does the framework around them, so in an exam every figure you quote should carry the date on which it was true.</p>
+</article>
+```
+
+# Part 2. Geography P6 draft v0.1: Malwa and Bundelkhand
+
+**Choices I made, so you can overrule them:**
+
+1. **N3 default.** The page draws no administrative boundary. It says that both names are regional and that sources draw their edges differently. The locator is a schematic.
+2. **Dated figures.** You asked for dated figures. I have no source access, so any rainfall, groundwater or crop figure I typed would be recall presented as data. The page carries none. Part 4 holds the figure slots, each with the source to open, the year to record, and an insertion template that must not ship until Auditor 1 fills it.
+3. **A simplification the page corrects.** "Basalt gives black regur, granite gives red and sandy soil" is a good first rule, but I recall that Bundelkhand also has black soil types. The page teaches the rule and then tests it (row G-12).
+4. **No Narmada or Son content**, as agreed earlier.
+
+All geographic facts below are my recall and are unverified.
+
+```html
+<article class="topic" id="geo-p6-v0-1">
+<h1>One monsoon, two plateaus: what the ground does with the rain</h1>
+
+<p>Two imagined farmers stand in their fields on the same July morning. Harpal farms on the Malwa plateau. Kishan farms in Bundelkhand, some distance to the north-east. A monsoon system passes over both, and for two days rain falls on both fields. This page does not claim to know how any real village fared. It does something more useful. It follows a single raindrop onto each field and asks what the ground beneath lets it do.</p>
+
+<p>The answer starts a long way below the soil, in the rock. Rock decides what the soil is made of, what shape the land takes, which way the water runs and how much of it can hide underground. Learn the two rocks and most of what follows becomes an argument you can reconstruct in an exam instead of a list you must remember.</p>
+
+<h2>Where we are standing</h2>
+
+<p>Malwa is a plateau in west-central India. It lies east of the Aravalli and north of the Vindhyan scarp, and its rivers drain mostly northward. Bundelkhand lies to the north-east of Malwa and runs up toward the Yamuna. It is an upland south of the Ganga-Yamuna plain and spreads across parts of Uttar Pradesh and Madhya Pradesh.</p>
+
+<p>A caution before the map. Malwa and Bundelkhand are regions, which people named for how the land and its history hang together. They are not districts or divisions. Atlases and official documents draw their edges in different places, so this page draws no boundary and the figure below is a locator, not a map. Treat any edge you see elsewhere as one source's choice.</p>
+
+<h2>Two rocks, two landscapes</h2>
+
+<p>Much of Malwa rests on the Deccan Traps, a thick pile of basalt that cooled from lava flows. Think of it as many layers of lava laid one over another, each flow cooling into hard rock, and the surface of a flow weathering faster than its core. A landscape built this way tends toward broad, gently rolling plains with shallow valleys, because the flows were laid down nearly level and rivers have cut into them only gently.</p>
+
+<p>The foundation of Bundelkhand is very different, and far older. It is a base of granite and gneiss, ancient crystalline rock, and it has been exposed to weathering for a very long time. Such rock does not weather evenly. Hard patches stand out as ridges, rocky outcrops and low hills, and softer, more fractured patches wear into hollows. The result is undulating, rocky country in which the surface changes within a short walk.</p>
+
+<h2>What the rock turns into</h2>
+
+<p>Soil is rock that has been weathered, mixed with living matter and held in place. So the parent rock sets the first draft of the soil.</p>
+
+<p>Basalt weathers into dark, clay-rich material. This is regur, also called black cotton soil, and clay is what gives it its character. Clay holds water tightly. In the wet season it swells and becomes sticky, and in the dry season it shrinks and cracks deeply. Those cracks matter for the raindrop. After a dry spell the first rain can run down the open cracks, but once the clay swells the cracks close and further rain meets a nearly sealed surface. Because clay holds water, a deep regur field can store moisture from the monsoon and still hold some of it after the rain stops.</p>
+
+<p>Granite and gneiss weather into lighter material, coarser and more sandy, and in many places reddish from iron. Coarse soil lets water through easily, so it stores little. On rocky slopes the soil can be thin, and rain that cannot sink in runs off.</p>
+
+<p>Now notice what the neat rule hides. "Basalt gives black soil and granite gives red soil" is where the lesson begins and not where it ends. Soil depends on the parent rock, but also on slope, on how long weathering has gone on, and on whether fine material has been carried from one place to another. Bundelkhand has both lighter, red or sandy soils and darker types, and the darker ones tend to sit in hollows where fine material collects. So learn the rule as the main pattern and keep the exceptions ready for an examiner who asks.</p>
+
+<h2>Below the soil: hard rock is not a sponge</h2>
+
+<p>On the Ganga plain, groundwater sits in thick layers of sand and gravel laid down by rivers, which hold a great deal of water between their grains. Malwa and Bundelkhand have a different situation. Basalt and granite are hard, dense rock with almost no space between their grains. Water can be stored only where the rock has been broken or opened.</p>
+
+<p>In Malwa that means the weathered top of the basalt, the joints that run through it, and the zones between one lava flow and the next. In Bundelkhand it means a thin weathered layer and the fractures in the granite below it. Either way, storage is limited to cracks and openings, so how much water a well finds depends on whether it happens to meet them. Two wells a short distance apart can give very different yields.</p>
+
+<p>The two regions differ in how the water gets in. On deep clay soil, rain can soak in slowly and the soil acts as a store above the rock. On thin soil over granite and on rocky slopes, more rain runs off before it can enter the fractures, and the fractures that are there hold little. This page describes the mechanism. It makes no claim about which region has more groundwater at any given place or date, because that is a measured quantity. The figure slots below exist for exactly that.</p>
+
+<figure class="visual" id="geo-fig-1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 740" role="img" aria-labelledby="geo-viz-title geo-viz-desc" style="width:100%;height:auto;font-family:Arial,Helvetica,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact">
+<title id="geo-viz-title">Malwa and Bundelkhand: a locator with drainage directions, and two cross-sections showing where rain can go</title>
+<desc id="geo-viz-desc">Two panels. Panel A is a schematic locator, not to scale, with no administrative boundary. Malwa is shown to the left and Bundelkhand to the right, with the Ganga-Yamuna plain to the north and the Vindhyan scarp side to the south. Numbered arrows show drainage: northward from Malwa by the Chambal and its tributaries, westward from Malwa's western edge by the Mahi, and north-eastward from Bundelkhand by the Betwa, Ken and Dhasan. Panel B has two schematic cross-sections. The Malwa section has deep clay soil over jointed, weathered basalt and stacked lava flows, with the water table in the weathered zone and joints. The Bundelkhand section has a thin light soil over thin weathered granite and fractured granite, a rocky outcrop, runoff along the surface, and a deeper water table fed by fractures.</desc>
+<defs>
+<marker id="geo-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker>
+<pattern id="geo-basalt" patternUnits="userSpaceOnUse" width="10" height="10"><rect width="10" height="10" fill="#e6e6e6"/><path d="M0 5H10" stroke="#444444" stroke-width="1"/></pattern>
+<pattern id="geo-black" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#3b3b3b"/><circle cx="3" cy="3" r="1" fill="#9a9a9a"/></pattern>
+<pattern id="geo-granite" patternUnits="userSpaceOnUse" width="12" height="12"><rect width="12" height="12" fill="#ffffff"/><path d="M2 6H6M4 4V8" stroke="#555555" stroke-width="1"/></pattern>
+<pattern id="geo-sand" patternUnits="userSpaceOnUse" width="8" height="8"><rect width="8" height="8" fill="#ffffff"/><circle cx="4" cy="4" r="1" fill="#777777"/></pattern>
+</defs>
+<rect x="0" y="0" width="1000" height="740" fill="#ffffff"/>
+
+<text x="40" y="36" font-size="17" font-weight="bold" fill="#1a1a1a">A. Where the two regions sit</text>
+<text x="40" y="56" font-size="13" fill="#1a1a1a">Schematic locator, not to scale, no administrative boundary drawn</text>
+<rect x="40" y="70" width="420" height="230" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="250" y="90" font-size="12" text-anchor="middle" fill="#1a1a1a">North: Ganga-Yamuna plain</text>
+<text x="250" y="292" font-size="12" text-anchor="middle" fill="#1a1a1a">South: Vindhyan scarp side</text>
+<text x="48" y="190" font-size="12" fill="#1a1a1a">West:</text>
+<text x="48" y="206" font-size="12" fill="#1a1a1a">Aravalli side</text>
+<ellipse cx="210" cy="195" rx="75" ry="55" fill="url(#geo-basalt)" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="10 5"/>
+<ellipse cx="370" cy="195" rx="65" ry="50" fill="url(#geo-granite)" stroke="#1a1a1a" stroke-width="5"/>
+<rect x="170" y="185" width="80" height="24" fill="#ffffff"/>
+<text x="210" y="203" font-size="15" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Malwa</text>
+<rect x="322" y="185" width="96" height="24" fill="#ffffff"/>
+<text x="370" y="203" font-size="13" font-weight="bold" text-anchor="middle" fill="#1a1a1a">Bundelkhand</text>
+<line x1="210" y1="138" x2="210" y2="104" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<circle cx="234" cy="118" r="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="234" y="122" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">1</text>
+<line x1="150" y1="232" x2="95" y2="264" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<circle cx="130" cy="262" r="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="130" y="266" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">2</text>
+<line x1="388" y1="146" x2="428" y2="104" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<circle cx="440" cy="128" r="10" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="440" y="132" font-size="12" font-weight="bold" text-anchor="middle" fill="#1a1a1a">3</text>
+
+<text x="490" y="100" font-size="14" font-weight="bold" fill="#1a1a1a">Rivers (numbered arrows)</text>
+<text x="490" y="124" font-size="13" fill="#1a1a1a">1  Northward: Chambal and its tributaries, then the Yamuna</text>
+<text x="490" y="148" font-size="13" fill="#1a1a1a">2  Western edge: the Mahi, toward the Arabian Sea</text>
+<text x="490" y="172" font-size="13" fill="#1a1a1a">3  North-east: Betwa, Ken and Dhasan, then the Yamuna</text>
+<text x="490" y="204" font-size="14" font-weight="bold" fill="#1a1a1a">Outlines</text>
+<text x="490" y="226" font-size="13" fill="#1a1a1a">Dashed outline, line hatching: Malwa, on basalt</text>
+<text x="490" y="248" font-size="13" fill="#1a1a1a">Heavy solid outline, cross marks: Bundelkhand, on granite and gneiss</text>
+<text x="490" y="280" font-size="13" fill="#1a1a1a">Both names are regional, and sources draw their edges differently.</text>
+
+<line x1="40" y1="322" x2="960" y2="322" stroke="#999999" stroke-width="1"/>
+<text x="40" y="346" font-size="17" font-weight="bold" fill="#1a1a1a">B. Where a raindrop can go</text>
+<text x="40" y="366" font-size="13" fill="#1a1a1a">Schematic cross-sections. Vertical scale exaggerated, not to scale.</text>
+<text x="40" y="392" font-size="13" font-weight="bold" fill="#1a1a1a">Malwa: basalt with deep clay soil</text>
+<text x="520" y="392" font-size="13" font-weight="bold" fill="#1a1a1a">Bundelkhand: granite and gneiss with thin soil</text>
+
+<rect x="40" y="440" width="440" height="44" fill="url(#geo-black)"/>
+<rect x="40" y="484" width="440" height="50" fill="url(#geo-basalt)"/>
+<rect x="40" y="534" width="440" height="106" fill="url(#geo-basalt)"/>
+<line x1="40" y1="534" x2="480" y2="534" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="40" y1="575" x2="480" y2="575" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="40" y1="610" x2="480" y2="610" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="150" y1="484" x2="150" y2="640" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="260" y1="484" x2="260" y2="640" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="380" y1="484" x2="380" y2="640" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="40" y1="520" x2="480" y2="520" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="40" y1="440" x2="480" y2="440" stroke="#1a1a1a" stroke-width="3"/>
+<line x1="100" y1="400" x2="100" y2="436" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<line x1="200" y1="400" x2="200" y2="436" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<line x1="300" y1="400" x2="300" y2="436" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<line x1="400" y1="400" x2="400" y2="436" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<rect x="50" y="451" width="190" height="22" fill="#ffffff"/>
+<text x="58" y="466" font-size="12" fill="#1a1a1a">Deep clay soil (regur)</text>
+<rect x="50" y="490" width="210" height="22" fill="#ffffff"/>
+<text x="58" y="505" font-size="12" fill="#1a1a1a">Weathered basalt, with joints</text>
+<rect x="290" y="497" width="180" height="20" fill="#ffffff"/>
+<text x="298" y="511" font-size="12" fill="#1a1a1a">Water table (dotted)</text>
+<rect x="50" y="548" width="170" height="22" fill="#ffffff"/>
+<text x="58" y="563" font-size="12" fill="#1a1a1a">Stacked lava flows</text>
+<text x="40" y="662" font-size="12" fill="#1a1a1a">Dry clay cracks and admits early rain. Wet clay swells and sheds the rest.</text>
+
+<rect x="520" y="440" width="440" height="26" fill="url(#geo-sand)"/>
+<rect x="520" y="466" width="440" height="34" fill="url(#geo-granite)"/>
+<rect x="520" y="500" width="440" height="140" fill="url(#geo-granite)"/>
+<polygon points="600,440 640,412 700,412 740,440" fill="url(#geo-granite)" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="520" y1="500" x2="960" y2="500" stroke="#1a1a1a" stroke-width="2"/>
+<line x1="580" y1="500" x2="620" y2="640" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="700" y1="500" x2="660" y2="640" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="820" y1="500" x2="860" y2="640" stroke="#1a1a1a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="520" y1="585" x2="960" y2="585" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+<line x1="520" y1="440" x2="600" y2="440" stroke="#1a1a1a" stroke-width="3"/>
+<line x1="740" y1="440" x2="960" y2="440" stroke="#1a1a1a" stroke-width="3"/>
+<line x1="550" y1="400" x2="550" y2="436" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<line x1="670" y1="400" x2="670" y2="408" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<line x1="850" y1="400" x2="850" y2="436" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<line x1="920" y1="400" x2="920" y2="436" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<line x1="745" y1="430" x2="815" y2="430" stroke="#1a1a1a" stroke-width="3" marker-end="url(#geo-arrow)"/>
+<text x="752" y="422" font-size="12" font-style="italic" fill="#1a1a1a">Runoff</text>
+<rect x="770" y="444" width="180" height="18" fill="#ffffff"/>
+<text x="778" y="458" font-size="12" fill="#1a1a1a">Thin, light soil</text>
+<rect x="530" y="472" width="170" height="20" fill="#ffffff"/>
+<text x="538" y="486" font-size="12" fill="#1a1a1a">Thin weathered layer</text>
+<rect x="530" y="515" width="170" height="20" fill="#ffffff"/>
+<text x="538" y="529" font-size="12" fill="#1a1a1a">Fractured granite</text>
+<rect x="740" y="591" width="210" height="20" fill="#ffffff"/>
+<text x="748" y="605" font-size="12" fill="#1a1a1a">Water table, fed by fractures</text>
+<text x="520" y="662" font-size="12" fill="#1a1a1a">Thin soil and slope shed rain. Fractures take water and hold little.</text>
+
+<text x="40" y="692" font-size="12" fill="#1a1a1a">Dotted line: water table. Dashed vertical lines: joints. Dashed slanted lines: fractures. Arrows from above: rain. Raised block: rocky outcrop.</text>
+<text x="40" y="714" font-size="12" fill="#1a1a1a">Schematic only. No rainfall, depth, area or elevation figure is shown on this page.</text>
+</svg>
+<figcaption>Top: a locator showing the two regions and the directions their rivers take, with no boundary drawn. Bottom: two schematic cross-sections showing what each kind of rock and soil does with the same rain. Drawn for this page as an explanatory schematic.</figcaption>
+<div class="sr-only visual-twin">
+<p><strong>Text version of the figure.</strong></p>
+<p>Panel A, a schematic locator, not to scale, with no administrative boundary. The Ganga-Yamuna plain is to the north and the Vindhyan scarp side to the south. The Aravalli side is to the west. Malwa, on basalt, is shown to the left with a dashed outline and line hatching. Bundelkhand, on granite and gneiss, is shown to its right with a heavy solid outline and cross marks. Three numbered arrows show drainage:</p>
+<ol>
+<li>Northward from Malwa: the Chambal and its tributaries, then the Yamuna.</li>
+<li>From Malwa's western edge: the Mahi, toward the Arabian Sea.</li>
+<li>North-eastward from Bundelkhand: the Betwa, Ken and Dhasan, then the Yamuna.</li>
+</ol>
+<p>Both names are regional, and sources draw their edges differently.</p>
+<p>Panel B, two schematic cross-sections with the vertical scale exaggerated. In both, rain falls from above.</p>
+<p>Malwa, basalt with deep clay soil, from the top down:</p>
+<ol>
+<li>Deep clay soil (regur), shown dark.</li>
+<li>Weathered basalt with joints, which are the dashed vertical lines. The water table, a dotted line, lies in this layer.</li>
+<li>Stacked lava flows below, drawn as horizontal layers.</li>
+</ol>
+<p>Dry clay cracks and admits early rain. Wet clay swells and sheds the rest.</p>
+<p>Bundelkhand, granite and gneiss with thin soil, from the top down:</p>
+<ol>
+<li>Thin, light soil. A raised block of bare rock, a rocky outcrop, stands above the surface, and an arrow shows runoff along the ground.</li>
+<li>A thin weathered layer.</li>
+<li>Fractured granite, with fractures drawn as dashed slanted lines. The water table, a dotted line, lies deeper and is fed by the fractures.</li>
+</ol>
+<p>Thin soil and slope shed rain. Fractures take water and hold little.</p>
+<p>Legend: dotted line is the water table, dashed vertical lines are joints, dashed slanted lines are fractures, arrows from above are rain. Schematic only. No rainfall, depth, area or elevation figure is shown on this page.</p>
+</div>
+</figure>
+
+<h2>Rivers: one watershed, two roads to the Yamuna</h2>
+
+<p>Because Malwa is a plateau, the streams that leave it can head different ways. Most flow north. The Chambal and its tributaries carry water off the plateau and into the Yamuna, which joins the Ganga and then reaches the Bay of Bengal. The western edge sends some water the other way. The Mahi turns toward the Arabian Sea. So a raindrop on Malwa has two possible oceans, and which one it reaches depends on which side of a ridge it lands.</p>
+
+<p>Bundelkhand's rivers share a direction. The Betwa, the Ken and the Dhasan run north-eastward and meet the Yamuna. They flow over hard crystalline rock and across the rocky terrain, and their beds and valleys follow its hardness. The Betwa links the two regions, since it rises on the Malwa side and crosses into Bundelkhand, so one river belongs to both stories.</p>
+
+<h2>What grows where the water stays</h2>
+
+<p>Farmers plan around two clocks, the monsoon and the water the ground can keep once the monsoon ends. Deep clay soil keeps moisture, so a crop sown after the rains can draw on what the soil stored. Thin, coarse soil keeps less, so a crop there depends more on how well the rain fell and on whether any irrigation exists.</p>
+
+<p>Standard agricultural references name soybean, wheat and gram among the crops of Malwa, and pulses such as gram, together with oilseeds, among those of Bundelkhand. Read these as pointers to check against a dated source. Notice how the mechanism explains the logic. A rainy-season crop needs the monsoon itself. A winter crop sown afterward needs stored moisture or irrigation. A region that stores less and irrigates less will tend to depend more on the first, and a bad monsoon will land harder there.</p>
+
+<h2>Try it on three situations</h2>
+
+<p><strong>Situation one.</strong> A patch of dark soil is found on a granite upland in Bundelkhand. Does this disprove the basalt-and-black-soil rule?</p>
+<p>Work it through. It does not. The rule describes the main pattern, where the parent rock is basalt. Soil also depends on slope and on how fine material has moved, so dark soil can collect in a hollow on granite country. The right answer is to state the rule and name the exception together.</p>
+
+<p><strong>Situation two.</strong> Two days of heavy rain fall on a deep clay field in Malwa and on a thin sandy field over granite in Bundelkhand. Where is runoff likely to start sooner, and why?</p>
+<p>Work it through. On thin soil over rock, the ground fills and rain that cannot enter runs off, especially on a slope. In the clay field, early rain can enter through dry cracks, but once the clay swells the surface seals. So the answer is not "never" for either. Say what each surface does at each stage, and state what you are not claiming.</p>
+
+<p><strong>Situation three.</strong> A stream starts on the plateau near Malwa's western edge. A student says all Malwa's water must end in the Bay of Bengal. Is that right?</p>
+<p>Work it through. No. Most of Malwa drains north by the Chambal system to the Yamuna, which does reach the Bay of Bengal. But a river on the western edge, the Mahi, turns toward the Arabian Sea. The answer depends on which side of the watershed the stream starts.</p>
+
+<h2>Three traps</h2>
+
+<p>First, a plateau is a raised level of land and need not be flat. Malwa is rolling and Bundelkhand is rocky. Second, regur is the soil of weathered basalt, and not every dark soil is regur. Third, hard rock stores water in cracks and not in pores, so a well's yield says as much about where it was dug as about the region. In an exam, any figure you quote about these regions should carry the year it was measured and the body that measured it.</p>
+</article>
+```
+
+# Part 3. Geography verification register rows G-01 to G-24 (all NOT RUN)
+
+Sources to open (Auditor 1): an NCERT Geography text and the National Atlas as T2 for physiography, drainage and soils. For T1 and measured data, use the Geological Survey of India for geology, the Central Ground Water Board for groundwater, and the India Meteorological Department for rainfall. Add the Directorate of Economics and Statistics for crops. Any boundary comes from the authority chosen under N3.
+
+| ID | Claim | Needs | Exit |
+|---|---|---|---|
+| G-01 | Malwa: east of the Aravalli, north of the Vindhyan scarp, drains mostly northward | T2 | Yes |
+| G-02 | Bundelkhand: north-east of Malwa, south of the Ganga-Yamuna plain, across UP and MP | T2 | Yes |
+| G-03 | Both names are regional, and sources draw the edges differently (N3) | T2 | Yes |
+| G-04 | Much of Malwa rests on the Deccan Traps (basalt). **Check: the north-east of Malwa may include other rock.** | T2, GSI | Yes |
+| G-05 | Bundelkhand's base is granite and gneiss. **Check Vindhyan sedimentary rock at the margins.** | GSI | Yes |
+| G-06 | Malwa relief: gently rolling, shallow valleys. Bundelkhand: undulating, rocky, ridges and outcrops | T2 | |
+| G-07 | Malwa drains north by the Chambal and tributaries to the Yamuna, then to the Bay of Bengal | T2 | Yes |
+| G-08 | The Mahi on Malwa's western edge flows toward the Arabian Sea | T2 | Yes |
+| G-09 | Bundelkhand's Betwa, Ken and Dhasan flow north-east to the Yamuna | T2 | Yes |
+| G-10 | The Betwa rises on the Malwa side and crosses into Bundelkhand. **Weakest drainage claim.** | T2 | |
+| G-11 | Regur forms from weathered basalt, is clay-rich, swells when wet, cracks when dry, and holds moisture | T2 | Yes |
+| G-12 | Bundelkhand has lighter, red or sandy soils and also darker types, in hollows. **Weakest soil claim. Optional insertion: the local soil names.** | T2, ICAR | Yes |
+| G-13 | Hard rock stores water in the weathered zone and fractures, with highly variable yield | T2, CGWB | Yes |
+| G-14 | Malwa's basalt stores water in the weathered top, joints and inter-flow zones | CGWB | |
+| G-15 | Bundelkhand's granite stores water in a thin weathered layer and fractures, with limited storage | CGWB | |
+| G-16 | Dry clay cracks admit early rain, wet clay seals. **Weak, effect on recharge.** | T2 | |
+| G-17 | Soybean, wheat and gram among Malwa's crops | T2, DES | |
+| G-18 | Pulses such as gram, with oilseeds, among Bundelkhand's crops | T2, DES | |
+| G-19 | Winter crops depend on stored moisture or irrigation, and the framing "will tend to depend" is a reasoned inference | T2 | |
+| G-20 | The Ganga plain stores groundwater in alluvium and the contrast is correctly drawn | T2 | |
+| G-21 | The figure: arrow directions, labels, outlines, "not to scale" and "no figure" are true, and the twin is in parity | Page check | Yes |
+| G-22 | Each of Situations one to three has one defensible answer | Auditor 2 | Yes |
+| G-23 | No unsourced frequency or strength word remains ("much of", "tends to", "most", "in many places") | Page scan | |
+| G-24 | Dated figure slots F1 to F4 in Part 4 are filled, or the page stays figure-free | See Part 4 | |
+
+**Weak points in my own draft, found before sending:**
+- G-10, G-12 and G-16 are the three claims I am least sure of.
+- "In many places reddish", "much of Malwa" and "most flow north" are quantity words with no source (G-23).
+- The sentence "The Betwa links the two regions" depends on G-10.
+- The page has no learner-facing Hindi names, so a Hindi-medium reader may miss the local soil vocabulary.
+- No learner has read the page, and the figure's greyscale legibility is untested.
+
+# Part 4. Held figure slots (not in the page)
+
+Each slot is filled only by Auditor 1 from an opened source. The sentence stays out of the page until every field is real. **The bracket placeholders must not ship.**
+
+| Slot | Figure | Source to open | Record |
+|---|---|---|---|
+| F1 | Normal annual rainfall for a named district in each region | IMD district normals | Period, district, value |
+| F2 | Stage of groundwater extraction for the same districts | CGWB assessment | Assessment year, value |
+| F3 | Major crop area for the same districts | DES agricultural statistics | Year, crop, area |
+| F4 | Elevation range of the two plateaus | Survey of India or National Atlas | Source, value |
+
+Insertion template: "In [year], [body] recorded [value] for [district]." Use the same districts in both regions, so the comparison is fair. Pick named districts only after N3 is settled.
+
+# Part 5. Compact Auditor 2 falsification list for Geography
+
+A non-author administers it. Scoring is K, P or T. Expected answers are reasoning, not source.
+
+| ID | Item |
+|---|---|
+| TX1 | "Granite always gives red soil." Answer with one counterexample from the page's logic. |
+| TX2 | A well on basalt yields little while a neighbour's yields well. Explain without saying the aquifer is bad. |
+| TX3 | A river is found rising on the western edge of the plateau. Where does it go, and what must you check first? |
+| TX4 | A good monsoon followed by a winter crop failure on thin soil. Give two mechanism-based reasons and say what the page does not claim. |
+| F1 | Find any sentence that implies one region has more groundwater. |
+| F2 | Find any boundary, area, elevation or rainfall figure. The page should have none. |
+| F3 | Does the drainage figure's arrow 2 imply the whole western plateau drains west? |
+| F4 | Print the figure in greyscale. Can the soil and rock patterns be told apart? |
+| F5 | Does the figure's water table in the right section imply that granite has more water than basalt because it is drawn deeper? |
+| F6 | Do the SVG text and the twin differ or double-read? |
+
+# Part 6. Ledger proposals (none written)
+
+- **DL-0124:** Economy P6 draft v0.2 written, with D1, D3, D7, D8 and D9 applied. D2, D5, D6 are held, D4 is for Auditor 3, and D10 ("last resort") is newly found.
+- **DL-0125:** Geography P6 draft v0.1 written, with 24 register rows NOT RUN.
+- **DL-0126:** N3 default applied: no boundary is drawn and a schematic locator is used. The default stands until the owner names an authority.
+- **DL-0127:** Geography figure slots F1 to F4 are held, and the page carries no measured figure.
+
+# Part 7. Status counts (units stated)
+
+- **P6 drafts written: 5 / 5.** All five topics now have a first draft. Economy has a v0.2.
+- **In the repository: 2 / 5** (owner-stated, unverified by me). Economy v0.1 or v0.2, Language and Geography are not yet in.
+- **Verified: 0 / 5.**
+- **Register rows closed: 0 / 125** (1858: 30, Article 136: 17, Economy: 37, Language: 17, Geography: 24).
+- **Quick Recaps: 2 skeletons, 0 publishable.** Economy, Language and Geography have none.
+- **Auditor 2 sets written: 4 full, 1 compact**, administered 0.
+- **Self-review defects (Economy): 10 found, 5 applied, 3 held for rows, 1 for Auditor 3, 1 new.**
+- **Topics released: 0 / 5.**
+- **Ledger records written: 0.**
+- **Owner items resolved: 0 / 16.**
+- `python tools/nodash.py`: NOT RUN on any draft.
+
+# Doubts, with options and a recommendation
+
+1. **Figures in Geography.** You asked for dated figures and the page has none. *Options:* (a) keep it figure-free until Auditor 1 fills slots F1 to F4; (b) you paste a district-level dataset and I place it; (c) accept recall figures marked unverified in the register only. *Recommend (a), or (b) if you have the data.* Recall is how a wrong number reaches a learner.
+2. **Basalt-and-black versus red-and-sandy.** Your brief framed it as a clean split. I taught it as a main pattern with a stated exception (G-12). *Recommend keeping the exception.* An examiner can ask it, and the clean version would be marked wrong.
+3. **Economy D2 and D10.** Both are in a page that is in the repository or soon will be. *Recommend* patching D10 now, since it needs no source, and holding D2 for E-36.
+4. **Boundary authority (N3).** Without it, any later map must stay schematic. *Options:* name an authority (such as a state government map or the Survey of India), or keep the locator. *Recommend keeping the locator* until a human chooses.
+
+# Next step
+
+All five drafts exist, so the work moves from writing to verifying. The recommended order:
+
+1. **Auditor 1 opens the registers.** Start with the exit rows, because they gate release.
+2. **A non-author administers the Auditor 2 sets.**
+3. **Revision 2** for each topic, with every change mapped to a row.
+4. **Quick Recap skeletons** for Economy, Language and Geography. I can write these now with no source access.
+
+The default is the three missing Quick Recap skeletons plus Economy v0.3 with D10 patched. Say "next" for that, or name something else.
+
+# Short answer: not all done
+
+The five drafts exist, and the five-draft count is the only thing that is complete. Nothing is verified, and the visual layer has never been specified as a system. Below is what is left, then the visual architecture you asked about, built so no count is hardcoded.
+
+## What is still open
+
+| Area | Open item | Blocked by |
+|---|---|---|
+| Verification | 125 register rows NOT RUN, Auditor 1 has opened none | A human with source access |
+| Pedagogy | 5 Auditor 2 sets written, none administered | A non-author |
+| Learner evidence | No human has read any page (L1 not run) | Q9, recruiting 3 to 5 people |
+| Quick Recaps | 2 skeletons, 3 topics have none | Me, no blocker |
+| Economy | D2, D5, D6 held for rows, D10 unpatched, D4 for Auditor 3 | E-33, E-34, E-36 |
+| Geography | Figure slots F1 to F4 empty, N3 unresolved | A boundary authority, district data |
+| Repository | Economy, Language and Geography not yet committed | You |
+| Technical | `nodash.py`, build and `git diff --check` not run on any draft | Implementor 1 |
+| Planning files | K0 inventory template, charter review packets, 12-section coverage map | You paste the section list |
+| Question record | The 13-field question record is missing from my context | You re-paste it |
+| Owner items | Q1 to Q10 and N1 to N6 unresolved, defaults apply | You |
+| Rights | Omni Flow terms (Q4) unconfirmed | You |
+| Visuals | No visual system spec, no visual ledger, no format policy | This answer |
+
+## A defect I found while thinking about this
+
+**V1: text in my four SVGs may be too small on a phone.** Each figure uses a 1000-unit-wide viewBox with 11 to 13 unit text. This is arithmetic, not a test. Scaled to a 360 px screen, 12 units becomes about 4.3 px. On an A4 print with a 170 mm text column it is about 2 mm, roughly 6 pt. Both are poor. The twins save screen-reader users, but sighted learners on phones lose the figure. This affects Economy, Language and Geography (two panels each) and probably the Article 136 flowchart. It is a real defect in every figure I have delivered.
+
+*Options:*
+- **(a)** Set a minimum effective text size, then design each viewBox for the narrowest supported width.
+- **(b)** Split two-panel figures into separate single-purpose SVGs.
+- **(c)** Provide a portrait variant for narrow screens.
+
+*Recommend (a) plus (b).* Splitting also gives each SVG one question, one twin and one set of register rows. I propose the minimum as a measured effective size at the narrowest width, set by Auditor 3 (new item N7).
+
+# How many visuals: derive, never hardcode
+
+Three structurally different ways to decide the count:
+
+| Approach | How it works | Strength | Weakness |
+|---|---|---|---|
+| **A. Question-derived** | List the questions a learner must be able to answer. Each question gets a visual only if text alone fails it. Count falls out. | Counts follow learning need. Non-applicability is explained per question. | Needs a good question list. |
+| **B. Tier menu** | Pick 3, 6, 12 or 20 by topic size. | Easy to plan and budget. | Hardcodes the count. Pads small topics, starves large ones. |
+| **C. Budget-first** | Start from the 22-per-batch limit and allocate. | Controls cost. | Cost drives pedagogy. |
+
+**Recommend A.** Use B's numbers only as labels for what A produced ("this topic landed at 6"), and use C only as a ceiling, never a target.
+
+## The per-question test
+
+For each outcome under the G1 charter, I generate the learner questions. Then I ask, in order:
+
+1. Is the question spatial (where), temporal (order or when), structural (who relates to whom), process (what flows to what), quantitative (how much), comparative (how do these differ) or a decision (which one applies)?
+2. Can a sentence with three or fewer items answer it? If yes, no visual, and the reason is recorded as non-applicability.
+3. Would text force the learner to hold more than about four relations in mind at once? If yes, a visual earns its place.
+4. Would one visual serve several nearby questions? Cluster them, but never beyond one clear question per visual.
+5. Does a source need to be seen against the learner's reading (a clause, a letter, an excerpt)? Then use an annotated source, not a diagram.
+
+The "four" and "three" are my working numbers, not rules. A consultant or Auditor 2 may revise them.
+
+**Retirement rule:** a visual stays only if it beats a text-only control in at least an L0 test, and in L1 once available. Otherwise it is dropped and the drop is logged. Cost counts here too. Every visual carries a source row, a twin, a greyscale check, a print check, a legibility check and a staleness risk.
+
+## One record per visual (replaces any fixed count)
+
+| Field | Meaning |
+|---|---|
+| `visual_id` | Immutable ID |
+| `question` | The learner question it answers |
+| `outcome_id` | The G1 outcome it serves |
+| `role` | Orientation, mechanism, comparison, decision, annotated source, narrative beat, retrieval or recap |
+| `representation` | Matrix, flow, timeline, locator, section, courtroom, storyboard or other |
+| `claim_rows` | Register rows it asserts |
+| `format` | SVG source, raster, or both |
+| `twin_ref` | Its `visual-twin` |
+| `image_role` | None, atmosphere only, or meaning (meaning never in raster) |
+| `legibility` | Effective text size at the narrowest width |
+| `status` | The scene state machine, or `drawn`, `reviewed`, `accepted`, `retired` |
+| `retire_reason` | Filled if dropped |
+
+## Storytelling with many images
+
+A 20-image story is possible, but it is a result and not a plan. The safe order:
+
+1. Write the **beat sheet in text first**, with no images. Each beat has one learning job.
+2. For each beat, apply the test above. Many beats need prose only.
+3. A beat earns an image only if atmosphere or a human moment helps memory. A beat earns an SVG only if it carries meaning.
+4. Every image sits under an SVG with a teacher-style explanation and carries no embedded text.
+5. Check cost before drawing. Twenty scenes means twenty prompts, twenty reviews, twenty twins and possibly twenty fallbacks. That fits one 22-image batch only in the narrowest sense.
+
+For my five topics I would expect story images only where a real scene exists, such as the Allahabad reading in the 1858 page, held at SC-1858-01 until a source is found. Article 136, Economy and Language would use diagrams, not scenes.
+
+# Formats: what to use and what not to
+
+| Format | Use it for | Accessible | Web | Print | Verdict |
+|---|---|---|---|---|---|
+| **SVG** | All meaning: labels, flows, matrices, locators | Yes, with title, desc and twin | Yes | Vector, needs `print-color-adjust` | **Source of truth** |
+| **PNG, WebP, AVIF** | Generated atmosphere images with no text | Needs alt text | Yes | Resolution-bound | Atmosphere only |
+| **PDF (vector)** | Print export, produced by the build | Poor unless tagged | No | Excellent | Output, not source |
+| **EPS** | Legacy print interchange | No | No | Yes | Do not store |
+| **AI (Adobe)** | Designer working file | No | No | Needs Adobe | Do not store as source |
+| **Text diagram languages (Mermaid, Graphviz, D2)** | Diagrams as reviewable text that compile to SVG | Needs a twin | Via SVG | Via SVG | Optional, for flow and graph types |
+| **Data-driven charts (for example Vega-Lite)** | Real numeric charts once verified data exists | Needs a twin | Via SVG | Via SVG | Only when numbers are sourced |
+| **Animated SVG, Lottie, JavaScript widgets** | Nothing | Risky | Needs JS or animation | No | Conflicts with the no-JS invariant, so not for core content |
+
+These tool names are my recall. I have not checked availability, licence or fit, and nothing gets installed without approval. **Recommend:** SVG is the only source format. PDF is generated from SVG at build. Raster is for atmosphere only. EPS and AI never enter the repository, because they carry no text twin, hide diffs and break the "static book carries all content" rule.
+
+# A visual inventory, proposed (not hardcoded)
+
+These are proposals from the questions each page already raises. A consultant must confirm or change them, and the counts are outputs of the test, not targets.
+
+| Topic | Current | Candidate visuals the questions suggest | Likely count |
+|---|---|---|---|
+| Article 136 | One flowchart | Fixed routes against the discretionary door (comparison), two stages (timeline), annotated clause text (source, inline) | about 3 |
+| 1858 | One before and after matrix | Matrix, annotated Act against Proclamation, Allahabad scene (conditional) | 2 to 3 |
+| Economy | One two-panel figure | Corridor (alone), five hand-offs (alone), bank balance sheet wedge, tool taxonomy | about 4 |
+| Geography | One two-panel figure | Locator (alone), drainage, two sections, rain-to-aquifer sequence | about 4 |
+| Language | One two-panel figure | Voice swap (alone), decision tree (alone), dangling participle, letter before and after | about 4 |
+
+The sum is roughly 17 to 18, far below a 22-image batch, and most are SVG. Raster images would be requested only for scenes. These counts are my reading of the pages, not a decision.
+
+# Ledger proposals (none written)
+
+- **DL-0128:** question-derived visual count, with tier labels as outputs only.
+- **DL-0129:** the per-visual record fields above.
+- **DL-0130:** SVG as sole source, PDF as build output, raster for atmosphere only, and EPS and AI excluded from the repository.
+- **DL-0131:** minimum effective text size rule, with defect V1 logged against four figures.
+- **DL-0132:** the storyboard-first rule for multi-image stories.
+
+# Counts (units stated)
+
+- P6 drafts written: 5 / 5. In the repository: 2 / 5, owner-stated and unverified.
+- Verified: 0 / 5.
+- Register rows closed: 0 / 125.
+- Figures drawn: 5 figures with 8 panels, as I recall, none greyscale-tested or legibility-tested.
+- Visuals proposed by derivation: about 17 to 18, none confirmed.
+- Quick Recaps: 2 skeletons, 0 publishable.
+- Owner items resolved: 0 / 16. New: N7 minimum text size, N8 format policy, N9 whether visuals are retired on test evidence.
+- Ledger written: 0. `nodash.py`: NOT RUN.
+
+# Doubts, with options and a recommendation
+
+1. **Split the existing two-panel figures now?** *Options:* split in Revision 2, or split before anyone reviews. *Recommend before review,* so Auditor 1 and Auditor 3 check the final shape once.
+2. **Who confirms the inventory?** *Options:* a different AI as consultant, a human teacher, or both. *Recommend both,* since a different AI shares blind spots with me.
+3. **Text diagram languages.** They give clean diffs but weaker layout control. *Recommend allowing them only for flow and graph types,* and keeping hand-drawn SVG for everything else.
+
+# Next step
+
+The recommended default is **Economy v0.3 (D10 patched, V1 and the split applied to its figure), plus Quick Recap skeletons for Economy, Language and Geography.** The alternative is a **visual question inventory** for one topic, written as per-question records with the test applied. Both need no source access. Say "next" for the default, or name the inventory and a topic.
+# Part 1. Economy v0.3
+
+I applied D10 and rebuilt the figure for narrow screens. I wrote v0.2 and I wrote v0.3, so neither is independently reviewed. Nothing here is accepted or verified.
+
+| Change | What I did | Rows |
+|---|---|---|
+| D10 | Situation one no longer says "as a blunt last resort". It now reads "or a rise in CRR, which acts on every bank at once", which matches the D7 mechanism wording. | E-37 |
+| V1 and the split | The two-panel figure is now two single-purpose figures. `rbimp-fig-1` is the corridor and `rbimp-fig-2` is the five hand-offs. Each has its own twin. | E-30, E-38 |
+| V1 sizing | Each viewBox is 480 units wide, and every label is at least 16 units. Fine print I had in the old figure is gone. The detail moved to the prose and the twins. | E-38 |
+| New D13 | The old caption said the schematic was "drawn from the RBI Act, 1934 and the Reserve Bank's published operating framework". I have not opened either, so that was a provenance claim I could not support. The captions now say only "drawn for this page". | none |
+| Desc shortened | The SVG `desc` is now two sentences that point to the twin. Before, it repeated the twin, and a screen reader would have read the content twice. Auditor 3 should confirm parity. | none |
+| Cross-reference | "In the second panel of the figure" became "in the second figure". | none |
+
+**Found while rebuilding, not applied, and I recommend applying both with your go-ahead:**
+- **D11.** The opening says "the Governor announces". The page now says the committee decides, so the sentence should read "the Reserve Bank announces the committee's decision". It is source-independent, under E-08 and E-13.
+- **D12.** Unsourced frequency and strength words remain: "tends to stay inside", "mostly deposits", "a large share", "mostly as government securities", "Students often reverse" and "often said". Each needs a source or a softer verb. This is the E-37 scan.
+
+**Still held:** D2 (E-36), D5 and D6 (E-33, E-34), and D4 (Auditor 3).
+
+**New row:** E-38 asks Auditor 3 to measure the effective text size of both figures at the narrowest supported width, against N7.
+
+```html
+<article class="topic" id="rbimp-p6-v0-3">
+<h1>A rate cut on Friday, an unchanged EMI on Monday</h1>
+
+<p>Picture a schoolteacher in Indore, call her Meera, an imagined borrower who took a home loan some years ago. On a Friday morning the Governor of the Reserve Bank announces that the policy repo rate is being cut. Channels run the news under a bright banner. Meera does what anyone would do. She checks her loan account that evening, and then she calls the bank on Monday. Her instalment has not moved. The relationship manager is polite and unhelpful: "Madam, your rate will change on your reset date, and by how much depends on your loan."</p>
+
+<p>Meera is not being cheated, and she has not misread the news. She has made one quiet assumption, that the repo rate is her rate. It is not. The repo rate is a price in a market Meera cannot enter, the market where banks borrow money from the central bank for short periods. To see why her instalment waits, we have to follow the cut out of that market and along the pipes until it reaches her. On the way we will meet the other tools the Bank holds, and the six-member committee that Parliament made responsible for the decision.</p>
+
+<h2>The price of money for a night</h2>
+
+<p>Every bank ends each working day with a mismatch. Depositors withdrew more than expected, or a large borrower drew down a limit, or tax payments drained cash. Some banks end the day short and others end it with more than they need. The system needs a place to settle these gaps overnight, and the Reserve Bank provides one through its Liquidity Adjustment Facility.</p>
+
+<p>The central instrument is the repo, short for repurchase. A bank that is short of cash sells government securities to the Reserve Bank and agrees to buy them back the next day at a slightly higher price. The difference is interest, and the annual rate on it is the repo rate. Think of it as a loan with collateral: the securities are the pledge and the cash is the loan. When the committee announces the policy repo rate, this is the rate that moves.</p>
+
+<p>The mirror image is the reverse repo. Here the Reserve Bank takes cash from a bank and hands over securities for a short period. The name is chosen from the Reserve Bank's side of the counter. When the Bank lends, it is a repo. When the Bank borrows, it is a reverse repo. Students often reverse the direction because they picture the bank's side, so fix the viewpoint first and always ask whose counter you are standing at.</p>
+
+<p>For years the reverse repo rate formed the floor of the system, because no bank would lend to another bank below what it could earn from the Reserve Bank. Two later changes reshaped this. <span data-claim="E-03">Through the Finance Act of 2018, Parliament amended the RBI Act so that the Bank could accept deposits from banks without giving securities in return. In 2022 the Bank put that power to work as the Standing Deposit Facility, or SDF, and made the SDF rate the floor.</span> The practical gain is that the Bank no longer needs a stock of securities to hand over each time banks want to park cash.</p>
+
+<p><span data-claim="E-04">The ceiling is the Marginal Standing Facility, or MSF, in place since 2011.</span> A bank that has run out of room at the repo window can borrow overnight against government securities, including by dipping into the securities it is already required to hold as its SLR, at a rate above the repo rate. It is a penalty rate. A bank uses it when nothing cheaper will do.</p>
+
+<p>The fixed rate reverse repo still exists, but its rate is now set separately and no longer marks the floor. Alongside the fixed windows, the Bank also runs variable rate operations in which the rate is found by auction rather than announced, and it uses them to fine-tune the cash in the system on particular days. Keep the two ideas apart. Fixed windows send a price signal. Auctions manage the quantity of cash on the day.</p>
+
+<h2>Three rates make a corridor</h2>
+
+<p>Put the three together and you get a corridor. The SDF rate is the floor, the MSF rate is the ceiling, and the policy repo rate sits between them, with the SDF rate and the MSF rate each fixed at a margin the Bank announces. The logic is that of any market with an outside option. A bank with spare cash will not lend to another bank below the SDF rate, because it can earn the SDF rate from the Reserve Bank without risk. A bank that is short of cash will not pay another bank more than the MSF rate, because it can borrow from the Reserve Bank at that rate. So the overnight rate between banks, the weighted average call rate, which the Bank treats as the operating target of its policy, tends to stay inside the corridor.</p>
+
+<p>Where it sits inside depends on the mood of the system. When banks collectively hold more cash than they need, the call rate drifts toward the floor. When cash is scarce, it presses toward the ceiling. The committee chooses the repo rate, which is the signal, but liquidity decides how closely the market follows it. This is the first place where a policy decision and its effect can part company. Study the figure before reading on.</p>
+
+<figure class="visual" id="rbimp-fig-1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 520" role="img" aria-labelledby="rbimp-c-title rbimp-c-desc" style="width:100%;max-width:560px;height:auto;font-family:Arial,Helvetica,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact">
+<title id="rbimp-c-title">The policy rate corridor</title>
+<desc id="rbimp-c-desc">Three rates in order from top to bottom: the MSF rate as the ceiling, the policy repo rate, and the SDF rate as the floor. The overnight call rate varies between floor and ceiling. The full text version follows the figure.</desc>
+<defs>
+<marker id="rbimp-c-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker>
+<pattern id="rbimp-hatch" patternUnits="userSpaceOnUse" width="8" height="8"><path d="M0 8L8 0" stroke="#1a1a1a" stroke-width="1"/></pattern>
+</defs>
+<rect x="0" y="0" width="480" height="520" fill="#ffffff"/>
+<text x="30" y="28" font-size="18" font-weight="bold" fill="#1a1a1a">The rate corridor</text>
+<text x="30" y="52" font-size="16" fill="#1a1a1a">Schematic, not to scale</text>
+
+<rect x="30" y="90" width="170" height="180" fill="#e9eef7"/>
+<rect x="30" y="90" width="170" height="180" fill="url(#rbimp-hatch)"/>
+<line x1="30" y1="90" x2="200" y2="90" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="14 7"/>
+<line x1="30" y1="180" x2="200" y2="180" stroke="#1a1a1a" stroke-width="5"/>
+<line x1="30" y1="270" x2="200" y2="270" stroke="#1a1a1a" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>
+<line x1="115" y1="134" x2="115" y2="226" stroke="#1a1a1a" stroke-width="3" marker-start="url(#rbimp-c-arrow)" marker-end="url(#rbimp-c-arrow)"/>
+<rect x="36" y="98" width="158" height="26" fill="#ffffff"/>
+<text x="115" y="117" font-size="16" text-anchor="middle" fill="#1a1a1a">Deficit: up</text>
+<rect x="36" y="236" width="158" height="26" fill="#ffffff"/>
+<text x="115" y="255" font-size="16" text-anchor="middle" fill="#1a1a1a">Surplus: down</text>
+
+<text x="215" y="96" font-size="16" font-weight="bold" fill="#1a1a1a">MSF rate: the ceiling</text>
+<text x="215" y="116" font-size="16" fill="#1a1a1a">overnight borrowing</text>
+<text x="215" y="186" font-size="16" font-weight="bold" fill="#1a1a1a">Policy repo rate (MPC)</text>
+<text x="215" y="206" font-size="16" fill="#1a1a1a">borrow against securities</text>
+<text x="215" y="276" font-size="16" font-weight="bold" fill="#1a1a1a">SDF rate: the floor</text>
+<text x="215" y="296" font-size="16" fill="#1a1a1a">park cash, no collateral</text>
+
+<text x="30" y="326" font-size="16" fill="#1a1a1a">Hatched band: the overnight call rate,</text>
+<text x="30" y="346" font-size="16" fill="#1a1a1a">the operating target, varies with liquidity.</text>
+
+<rect x="30" y="366" width="420" height="64" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="3 5"/>
+<text x="46" y="392" font-size="16" font-weight="bold" fill="#1a1a1a">Outside the corridor:</text>
+<text x="46" y="414" font-size="16" fill="#1a1a1a">fixed rate reverse repo, with its own rate</text>
+
+<text x="30" y="462" font-size="16" fill="#1a1a1a">Rate tools set a price.</text>
+<text x="30" y="484" font-size="16" fill="#1a1a1a">Quantity tools (CRR, SLR, OMO) set an amount.</text>
+<text x="30" y="510" font-size="16" fill="#1a1a1a">No current rate values are shown.</text>
+</svg>
+<figcaption>The corridor drawn as an order of rates, not to scale. The hatched band shows where the overnight rate varies. Schematic drawn for this page.</figcaption>
+<div class="sr-only visual-twin">
+<p><strong>Text version of the figure.</strong></p>
+<p>The rate corridor, a schematic that is not to scale. From top to bottom:</p>
+<ol>
+<li>The MSF rate, the ceiling: overnight borrowing against securities.</li>
+<li>The policy repo rate, set by the MPC: borrowing against government securities.</li>
+<li>The SDF rate, the floor: surplus cash parked with the Reserve Bank, no collateral.</li>
+</ol>
+<p>Between the floor and the ceiling is a hatched band with a two-headed arrow. In it the overnight rate between banks, the weighted average call rate and the operating target, varies with liquidity. When banks are short of cash it moves up toward the ceiling. When banks hold surplus cash it moves down toward the floor.</p>
+<p>Outside the corridor, the fixed rate reverse repo has its own separately set rate and is no longer the floor. Banks lend cash to the Reserve Bank against securities under it.</p>
+<p>Rate tools set a price. Quantity tools, CRR, SLR and OMO, set an amount. No current rate values are shown.</p>
+</div>
+</figure>
+
+<h2>Who decides, and by what rule</h2>
+
+<p><span data-claim="E-19">Until 2016 the Governor took the decision with expert advice, but there was no committee that Parliament had put in charge. The Finance Act of 2016 amended the RBI Act and added a chapter on monetary policy.</span> It makes a six-member Monetary Policy Committee, the MPC, responsible for determining the policy rate. <span data-claim="E-18">The rate it decides is binding on the Bank.</span></p>
+
+<p><span data-claim="E-08">The six are the Governor, who chairs; the Deputy Governor in charge of monetary policy; one officer of the Bank nominated by the Central Board; and three members appointed by the Central Government.</span> <span data-claim="E-09">The three outside members serve for four years and cannot be reappointed.</span> Notice the balance. Three members come from inside the Bank, three come from outside it, and the chair is one of the insiders.</p>
+
+<p><span data-claim="E-10">Each member has one vote, and decisions go by a majority of the members present and voting.</span> Six members can split three against three, so the Act gives the Governor a second, casting vote in that case. <span data-claim="E-11">Four members form a quorum, and the Governor or, in the Governor's absence, the Deputy Governor must be among them.</span> <span data-claim="E-12">The committee must meet at least four times a year.</span> <span data-claim="E-13">After each meeting the Bank publishes the resolution adopted, and within fourteen days it publishes the minutes, which record each member's vote and statement.</span> <span data-claim="E-14">Every six months it also publishes a Monetary Policy Report that explains the inflation outlook.</span></p>
+
+<p>The committee is not free to choose its own goal. <span data-claim="E-15">The Central Government, in consultation with the Reserve Bank, fixes an inflation target once every five years, measured by the consumer price index, and notifies it.</span> <span data-claim="E-16">The notification that covered April 2021 to March 2026 set the target at 4 percent with a tolerance of 2 percentage points on either side, which makes a comfort band of 2 to 6 percent.</span> Because the target is notified afresh at each five-year turn, when you revise, check which notification is in force.</p>
+
+<p>What happens if the target is missed? The Act defines failure precisely. <span data-claim="E-17">If inflation stays above the upper tolerance level, or below the lower one, for three consecutive quarters, the Bank has failed to meet the target, and it must send the Government a report. The report gives the reasons for the failure, the remedial action proposed, and an estimate of how long it will take to bring inflation back to the target.</span> The consequence is an explanation, not a penalty. Accountability here runs through the duty to explain to the Government.</p>
+
+<h2>The second toolbox: how much money, not what it costs</h2>
+
+<p>So far every tool has been about price. A second family of tools announces no price at all. It changes the quantity of cash and safe assets that banks hold, and so changes how much they are able to lend.</p>
+
+<p>The Cash Reserve Ratio, or CRR, is the share of a bank's net demand and time liabilities that it must keep as cash balances with the Reserve Bank. <span data-claim="E-20">Section 42 of the RBI Act gives the Bank the power to set the percentage, and since the amendment of 2006 the Act no longer fixes a floor or a ceiling for it. The balances earn no interest.</span> A rise in CRR takes cash out of the lending pool at once, for every bank at the same time. It is a blunt tool because it acts on every bank at the same moment, and a cut releases lendable cash in the same blunt way.</p>
+
+<p>The Statutory Liquidity Ratio, or SLR, is a cousin that is easily confused with it. <span data-claim="E-21">Under section 24 of the Banking Regulation Act, 1949, a bank must hold a percentage of its net demand and time liabilities in cash, gold or unencumbered approved securities, and the Act sets a ceiling of 40 percent.</span> The difference is the place and the form. CRR sits with the Reserve Bank, as cash that earns nothing. SLR stays with the bank itself, mostly as government securities that earn interest. SLR also creates a steady demand for government bonds.</p>
+
+<p>Open Market Operations, or OMO, are the Bank's outright purchases and sales of government securities in the market. Unlike a repo, nothing comes back the next day. When the Bank buys securities it pays with cash, and that cash stays in the banking system, so a purchase injects liquidity that lasts. A sale pulls cash out for good. Because OMO also moves the price of government bonds, it carries a signal along the yield curve, away from the overnight market.</p>
+
+<table>
+<caption>Seven tools, sorted by what they act on</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">Direction of cash</th><th scope="col">What the Bank decides</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" colspan="3">Rate-based: they set a price</th></tr>
+<tr><th scope="row">Repo</th><td>Reserve Bank to bank, for a short period, against government securities</td><td>The rate</td></tr>
+<tr><th scope="row">Fixed rate reverse repo</th><td>Bank to Reserve Bank, against securities handed over by the Bank</td><td>Its own separate rate</td></tr>
+<tr><th scope="row">SDF</th><td>Bank to Reserve Bank, as a deposit with no collateral</td><td>The rate, which is the floor</td></tr>
+<tr><th scope="row">MSF</th><td>Reserve Bank to bank, overnight, against securities</td><td>The rate, which is the ceiling</td></tr>
+<tr><th scope="rowgroup" colspan="3">Quantity-based: they set an amount</th></tr>
+<tr><th scope="row">CRR</th><td>The bank keeps cash with the Reserve Bank</td><td>A percentage of net demand and time liabilities</td></tr>
+<tr><th scope="row">SLR</th><td>The bank keeps liquid assets itself</td><td>A percentage of net demand and time liabilities</td></tr>
+<tr><th scope="row">OMO</th><td>Reserve Bank buys or sells securities outright</td><td>The amount, with the price found in the market</td></tr>
+</tbody>
+</table>
+
+<h2>Why the cut takes the long way round</h2>
+
+<p>Return to Meera's Friday and follow the cut through the five hand-offs in the second figure.</p>
+
+<figure class="visual" id="rbimp-fig-2">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 680" role="img" aria-labelledby="rbimp-h-title rbimp-h-desc" style="width:100%;max-width:560px;height:auto;font-family:Arial,Helvetica,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact">
+<title id="rbimp-h-title">Five hand-offs from a repo decision to a borrower's decision</title>
+<desc id="rbimp-h-desc">Five steps in order, from the committee's vote to the borrower's decision. The first hand-off is fast, the next two are slower, and the last is slowest and uncertain. The full text version follows the figure.</desc>
+<defs>
+<marker id="rbimp-h-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1a1a1a"/></marker>
+</defs>
+<rect x="0" y="0" width="480" height="680" fill="#ffffff"/>
+<text x="30" y="28" font-size="18" font-weight="bold" fill="#1a1a1a">Five hand-offs, in order</text>
+<text x="30" y="52" font-size="16" fill="#1a1a1a">Line style shows the speed of each hand-off</text>
+
+<circle cx="32" cy="112" r="18" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="32" y="118" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">1</text>
+<rect x="60" y="80" width="410" height="64" rx="8" fill="#e9eef7" stroke="#1a1a1a" stroke-width="3"/>
+<text x="74" y="106" font-size="16" font-weight="bold" fill="#1a1a1a">The MPC votes on the repo rate</text>
+<text x="74" y="128" font-size="16" fill="#1a1a1a">announced on the day</text>
+
+<line x1="32" y1="130" x2="32" y2="206" stroke="#1a1a1a" stroke-width="3" marker-end="url(#rbimp-h-arrow)"/>
+<text x="56" y="173" font-size="16" font-style="italic" fill="#1a1a1a">fast</text>
+
+<circle cx="32" cy="224" r="18" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="32" y="230" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">2</text>
+<rect x="60" y="192" width="410" height="64" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="74" y="218" font-size="16" font-weight="bold" fill="#1a1a1a">Money market rates adjust</text>
+<text x="74" y="240" font-size="16" fill="#1a1a1a">the overnight call rate follows the corridor</text>
+
+<line x1="32" y1="242" x2="32" y2="318" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#rbimp-h-arrow)"/>
+<text x="56" y="285" font-size="16" font-style="italic" fill="#1a1a1a">slower, bank by bank</text>
+
+<circle cx="32" cy="336" r="18" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="32" y="342" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">3</text>
+<rect x="60" y="304" width="410" height="64" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="74" y="330" font-size="16" font-weight="bold" fill="#1a1a1a">Bank funding costs reprice</text>
+<text x="74" y="352" font-size="16" fill="#1a1a1a">only new and renewed deposits carry it</text>
+
+<line x1="32" y1="354" x2="32" y2="430" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#rbimp-h-arrow)"/>
+<text x="56" y="397" font-size="16" font-style="italic" fill="#1a1a1a">slower, contract by contract</text>
+
+<circle cx="32" cy="448" r="18" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="32" y="454" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">4</text>
+<rect x="60" y="416" width="410" height="64" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+<text x="74" y="442" font-size="16" font-weight="bold" fill="#1a1a1a">Loan rates reset</text>
+<text x="74" y="464" font-size="16" fill="#1a1a1a">each loan waits for its own reset date</text>
+
+<line x1="32" y1="466" x2="32" y2="542" stroke="#1a1a1a" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" marker-end="url(#rbimp-h-arrow)"/>
+<text x="56" y="509" font-size="16" font-style="italic" fill="#1a1a1a">slowest, and uncertain</text>
+
+<circle cx="32" cy="560" r="18" fill="#ffffff" stroke="#1a1a1a" stroke-width="3"/>
+<text x="32" y="566" font-size="16" font-weight="bold" text-anchor="middle" fill="#1a1a1a">5</text>
+<rect x="60" y="528" width="410" height="64" rx="8" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-dasharray="3 5"/>
+<text x="74" y="554" font-size="16" font-weight="bold" fill="#1a1a1a">Borrowers decide whether to borrow</text>
+<text x="74" y="576" font-size="16" fill="#1a1a1a">demand, risk views and bank margins</text>
+
+<text x="30" y="624" font-size="16" fill="#1a1a1a">Solid line: fast. Dashed line: slower.</text>
+<text x="30" y="646" font-size="16" fill="#1a1a1a">Dotted line: slowest, and uncertain.</text>
+<text x="30" y="670" font-size="16" fill="#1a1a1a">Order and mechanism only.</text>
+</svg>
+<figcaption>The five hand-offs between a repo decision and a borrower's decision. Line style shows the speed of each. Schematic drawn for this page.</figcaption>
+<div class="sr-only visual-twin">
+<p><strong>Text version of the figure.</strong></p>
+<p>From a repo decision to a borrower's decision, in five steps:</p>
+<ol>
+<li>The MPC votes on the repo rate, announced on the day. The hand-off to step 2 is fast.</li>
+<li>Money market rates adjust: the overnight call rate follows the corridor. The hand-off to step 3 is slower, bank by bank.</li>
+<li>Bank funding costs reprice: only new and renewed deposits carry the new rate. The hand-off to step 4 is slower, contract by contract.</li>
+<li>Loan rates reset: each loan waits for its own reset date. The hand-off to step 5 is the slowest and is uncertain.</li>
+<li>Borrowers decide whether to borrow: demand, risk views and bank margins shape the result.</li>
+</ol>
+<p>Line style: solid is fast, dashed is slower, dotted is slowest and uncertain. Order and mechanism only.</p>
+</div>
+</figure>
+
+<p>The first hand-off is instant by nature, because it is a vote on a day. The second is the corridor moving, with the overnight rate between banks following it, provided the system has the right amount of cash. If cash is scarce, the call rate may stay pressed against the ceiling, and the cut is blunted at the very first step. That is why the Bank has to manage liquidity at the same time as it moves the rate. The two are different instruments for different jobs.</p>
+
+<p>The third hand-off is where the cut has to enter the bank's own cost of funds. A bank's funding is mostly deposits, and a large share were taken at older rates for fixed terms. Only new deposits and renewals carry the new rate, so the bank's average cost falls gradually, like a tank of water whose temperature changes only as new water flows in. And not every rupee of a deposit can be lent. Part of it must sit as CRR with the Reserve Bank, earning nothing, and part must be held as SLR securities. That wedge is one reason bank lending rates sit above deposit rates whatever the repo rate does.</p>
+
+<p>The fourth hand-off is where loans reset, and here history matters. <span data-claim="E-29">Before 2010 each bank had its own benchmark prime lending rate.</span> <span data-claim="E-24">From 2010 there was the base rate, and from 2016 the marginal cost of funds based lending rate, MCLR, a formula built from the bank's own cost of funds, so it inherits the slowness of deposits. From 1 October 2019, new floating rate loans to retail borrowers and small businesses have had to be linked to an external benchmark, and the repo rate is one of the benchmarks a bank may choose.</span> A repo-linked loan therefore meets the cut at its next reset date, with the bank's spread added. An older MCLR loan meets the cut only after the bank's own cost has changed, and then on its own reset date. The spread is the bank's own part of the rate, covering its margin and the borrower's risk, and the Reserve Bank does not set it. This is why two neighbours can see different results from the same Friday announcement.</p>
+
+<p>The fifth hand-off is the one nobody controls. A cheaper loan is an invitation, not an order. A firm that cannot sell what it makes does not borrow to make more, whatever the rate. A household worried about its job does not take a car loan because the loan got cheaper. Banks, for their part, price risk, and a bank worried about bad loans may keep its spread wide. Economists describe this as pushing on a string: pulling is easy, pushing is not. It is why policy is often said to be more dependable at restraining demand than at forcing it.</p>
+
+<h2>Try it on three situations</h2>
+
+<p><strong>Situation one.</strong> Retail inflation has stayed above the upper tolerance level for two quarters and is still rising. The committee wants to tighten. Which tool carries the signal, and what could it use to remove cash as well?</p>
+
+<p>Work it through. The signal is the policy repo rate, and the SDF rate and the MSF rate move with it because they are fixed at margins from it. To pull cash out of the system as well, the Bank has quantity tools: OMO sales, variable rate operations that take cash in, or a rise in CRR, which acts on every bank at once. Notice the clock. Two quarters have passed, and the Act defines failure at three.</p>
+
+<p><strong>Situation two.</strong> On an advance tax day, banks collectively run short of cash, and the call rate sits against the ceiling for several days. A columnist says the repo rate is wrong. Is it?</p>
+
+<p>Work it through. The repo rate states the policy stance. The pressure here is a shortage of cash, which is a different problem. Moving the repo rate would shift the whole corridor and send a message the Bank may not intend. The tool that fits a temporary shortage is a variable rate repo operation. If the shortage is lasting, OMO purchases or a cut in CRR address it.</p>
+
+<p><strong>Situation three.</strong> Meera's neighbour has a repo-linked loan, and Meera has an older MCLR loan. After a cut, whose instalment is likely to change first?</p>
+
+<p>Work it through. The repo-linked loan is tied directly to the policy rate, so it is likely to change at its next reset date. Meera's loan has to wait for the bank's own cost of funds to fall and then for her reset date. "Likely" is the honest word. Reset dates differ, and the bank's spread is its own.</p>
+
+<h2>Three traps in the names</h2>
+
+<p>First, reverse repo is named from the Reserve Bank's side. When the Bank takes cash, it is a reverse repo. Second, CRR and SLR are not twins. One is cash at the Reserve Bank earning nothing, and the other is liquid assets the bank keeps itself. Third, the Bank Rate is an older rate that is not the policy repo rate. <span data-claim="E-28">It is now aligned with the MSF rate.</span> Rates change, and so does the framework around them, so in an exam every figure you quote should carry the date on which it was true.</p>
+</article>
+```
+
+# Part 2. Legibility arithmetic and the two visual records
+
+**The numbers are arithmetic, not a test.** Auditor 3 must measure them (E-38, N7).
+
+| Setting | Calculation | Result |
+|---|---|---|
+| Phone, 340 px content column | 340 / 480 = 0.71 px per unit, times 16 units | about 11 px |
+| Print, 170 mm text column | 170 / 480 = 0.354 mm per unit, times 16 units | about 16 pt |
+| Old figure on the same phone | 340 / 1000 = 0.34 px per unit, times 12 units | about 4 px |
+
+My proposed N7 working value is a minimum of 16 units at a 480-unit viewBox width, which is about 11 px on a 340 px column. Auditor 3 may raise it after measuring. One consequence to be honest about: a single-question figure carries fewer words, and some detail moved to the prose and the twin. That is the intended trade.
+
+**Visual records (DL-0129 fields, filled for the two Economy visuals):**
+
+| Field | rbimp-fig-1 | rbimp-fig-2 |
+|---|---|---|
+| question | Where do the three policy rates sit, and where does the market rate go? | In what order does a repo decision reach a borrower, and how fast is each step? |
+| outcome_id | G1-RBIMP, outcome numbers to be confirmed by the reviewer | same |
+| role | Mechanism and comparison | Mechanism |
+| representation | Schematic ordered scale | Vertical sequence with line-style speed |
+| claim_rows | E-04, E-03, E-05, E-06, E-07, E-36 | E-24, E-25, E-26, E-05 |
+| format | SVG only | SVG only |
+| image_role | None | None |
+| legibility | 16 units at 480, about 11 px at 340 px, NOT MEASURED | same |
+| status | drawn | drawn |
+
+**Why no raster here:** neither question is a scene, so an image would add atmosphere and no meaning. This is non-applicability, recorded.
+
+# Part 3. Quick Recap skeletons for Economy, Language and Geography
+
+All lines are stems and all are HELD. A line is released only when every gating row is closed. The recap is a separate revision artifact (Q2 default), and rows marked "context only" never become a line.
+
+## Economy
+
+| Line | Stem | Gating rows |
+|---|---|---|
+| R1 | Repo: the Bank lends cash against government securities, and the rate is the interest | E-01 |
+| R2 | Reverse repo: the Bank takes cash, and the name is from the Bank's side | E-02 |
+| R3 | SDF: collateral-free deposits, legal basis from the 2018 amendment, floor from 2022 | E-03 |
+| R4 | MSF: overnight borrowing against securities, the ceiling, since 2011 | E-04 |
+| R5 | Fixed rate reverse repo has its own rate. Variable rate operations are auctions | E-05 |
+| R6 | The weighted average call rate is the operating target | E-06, E-07 |
+| R7 | Corridor order: SDF below, repo between, MSF above, set at announced margins | E-30, E-36 |
+| R8 | MPC: six members and who appoints them | E-08, E-09 |
+| R9 | Voting: one vote each, majority present and voting, casting vote, quorum of four | E-10, E-11 |
+| R10 | Meetings and publications: four a year, resolution, minutes, six-monthly report | E-12, E-13, E-14, E-34 |
+| R11 | The target is set by the Government, on CPI, every five years. The dated 4 percent with a 2 point band carries `as_of` | E-15, E-16 |
+| R12 | Failure: three consecutive quarters, a report, no penalty | E-17, E-33 |
+| R13 | The MPC's rate decision binds the Bank | E-18 |
+| R14 | CRR: section 42, no statutory floor or ceiling since 2006, no interest | E-20 |
+| R15 | SLR: section 24 of the BR Act, ceiling in the Act, kept with the bank | E-21, E-35 |
+| R16 | CRR against SLR: place and form differ | E-20, E-21 |
+| R17 | OMO: outright, and a purchase injects lasting liquidity | E-22, E-23 |
+| R18 | Loan benchmarks: base rate 2010, MCLR 2016, external benchmark from 1 October 2019 | E-24, E-29 |
+| R19 | Five hand-offs in order, and why repo-linked and MCLR loans differ | E-25, E-26, E-30 |
+| R20 | CRR and SLR as a wedge between deposit and lendable cost | E-27 |
+| R21 | Bank Rate is aligned with the MSF rate | E-28 |
+| R22 | Traps: reverse repo direction, CRR is not SLR, Bank Rate is not repo, the committee decides and not the Governor alone | E-02, E-10, E-20, E-21, E-28 |
+
+**Context only:** E-19, E-31, E-32, E-37, E-38.
+
+**Held out:** every current rate value, the SDF and MSF margins, the CRR and SLR percentages, inflation data, MCLR figures and the LAF start date.
+
+## Language
+
+| Line | Stem | Gating rows |
+|---|---|---|
+| R1 | Active: the actor is the subject | L-02 |
+| R2 | Passive: the receiver is the subject, and the actor is optional in a "by" phrase | L-02 |
+| R3 | Formation: "be" in the tense of the active verb, plus the past participle | L-01 |
+| R4 | The six tense forms and their passives | L-03 |
+| R5 | "Be" agrees with the new subject | L-04 |
+| R6 | Use the participle, not the simple past: written, sent, given, taken, kept, done | L-05 |
+| R7 | A verb with no object has no passive | L-06 |
+| R8 | Some verbs of state resist the passive, stated carefully | L-07 |
+| R9 | Two objects give two passives | L-08 |
+| R10 | Reasons for the passive: unknown actor, unimportant actor, topic continuity | L-09 |
+| R11 | The passive can leave a dangling participle | L-10 |
+| R12 | "You are requested to" is the passive of "We request you to", as grammar only | L-11 |
+| R13 | The "by whom?" check, labelled as this page's view | L-16 |
+
+**Context only:** L-12, L-13, L-14, L-15, L-17.
+
+**Excluded under N4:** any line about what offices write or prefer.
+
+## Geography
+
+| Line | Stem | Gating rows |
+|---|---|---|
+| R1 | Malwa: location and northward drainage | G-01, G-03 |
+| R2 | Bundelkhand: location across UP and MP | G-02, G-03 |
+| R3 | Both names are regional and their edges vary by source | G-03 |
+| R4 | Malwa rests largely on Deccan basalt | G-04 |
+| R5 | Bundelkhand rests on granite and gneiss | G-05 |
+| R6 | Relief: Malwa gently rolling, Bundelkhand rocky and undulating | G-06 |
+| R7 | Malwa drains north by the Chambal system to the Yamuna | G-07 |
+| R8 | The Mahi on the western edge flows to the Arabian Sea | G-08 |
+| R9 | Betwa, Ken and Dhasan flow north-east to the Yamuna | G-09 |
+| R10 | The Betwa links the two regions | G-10 |
+| R11 | Regur: from basalt, clay-rich, swells and cracks, holds moisture | G-11 |
+| R12 | Bundelkhand soils: lighter types and darker types, with the exception stated | G-12 |
+| R13 | Hard rock stores water in cracks, with highly variable well yield | G-13, G-14, G-15 |
+| R14 | Contrast: the Ganga plain stores water in alluvium | G-20 |
+| R15 | Crop pointers for each region, with source and year | G-17, G-18 |
+| R16 | Traps: not every dark soil is regur, a plateau need not be flat, yield depends on where the well is | G-06, G-12, G-13 |
+
+**Context only:** G-16, G-19, G-21, G-22, G-23, G-24.
+
+**Held out:** all four figure slots F1 to F4 and any recall figure.
+
+# Part 4. Ledger proposals (none written)
+
+- **DL-0133:** Economy v0.3 written. D10 and D13 are applied, and D11 and D12 are found and unapplied. Row E-38 added.
+- **DL-0134:** Quick Recap skeletons for Economy (22 lines), Language (13) and Geography (16), all HELD.
+- **DL-0135:** visual records for `rbimp-fig-1` and `rbimp-fig-2`. V1 is addressed for Economy only, and measurement is pending.
+- **DL-0136:** the figure caption rule: a caption states only "drawn for this page" until Auditor 1 confirms a source derivation.
+
+# Part 5. Counts (units stated)
+
+- P6 drafts written: 5 / 5. Economy is at v0.3.
+- In the repository: 2 / 5, owner-stated and unverified by me. Economy, Language and Geography are not in.
+- Verified: 0 / 5.
+- Register rows closed: 0 / 126 (1858: 30, Article 136: 17, Economy: 38, Language: 17, Geography: 24).
+- Quick Recap skeletons: 5 / 5, all lines HELD, 0 publishable.
+- Auditor 2 sets written: 4 full, 1 compact, administered 0.
+- Economy self-review defects: 13 found. Applied 7 (D1, D3, D7, D8, D9, D10, D13). Held for rows 3 (D2, D5, D6). For Auditor 3: 1 (D4). Unapplied and new: 2 (D11, D12).
+- V1 split and resize: 1 / 5 pages done (Economy). Not yet done: Language, Geography, Article 136, 1858.
+- Topics released: 0 / 5. Ledger written: 0.
+- Owner items resolved: 0 / 16, plus new N7, N8 and N9.
+- `python tools/nodash.py`: NOT RUN on any draft.
+
+# Doubts, with options and a recommendation
+
+1. **Apply D11 and D12?** *Options:* (a) apply D11 now and send D12 to Auditor 2's F3 scan; (b) wait for both. *Recommend (a).* D11 removes a contradiction. D12 has too many hits to patch by guess, and each fix should follow a source.
+2. **Commit v0.3 over v0.2?** You have not told me whether v0.2 was committed. *Recommend* that one writer commit v0.3 only, so nobody reviews a version that is already stale.
+3. **Is 16 units the right minimum?** It is a working figure. A reviewer with a real phone should override it.
+
+# Next step
+
+The default is **V1 rebuild for the remaining four pages**: Language, Geography, Article 136 and 1858 figures split into single-question SVGs at 480 units with the same twin parity. They need no source access, and doing it before review means the reviewers check the final shape once. The alternative is a **visual question inventory** for one topic, with the five-question test applied per question. Say "next" for the default, or name a topic for the inventory.
