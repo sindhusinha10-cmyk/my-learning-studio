@@ -40,7 +40,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
-      "ref_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+      "ref_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
       "role": "implementor-1",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -49,7 +49,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
-      "ref_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+      "ref_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
       "role": "auditor-1",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -58,7 +58,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
-      "ref_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+      "ref_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
       "role": "auditor-2",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -67,7 +67,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
-      "ref_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+      "ref_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
       "role": "auditor-3",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -112,7 +112,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/74dbb66f-mp",
-      "ref_commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "ref_commit": "8908613a3b10a5fcb680edbaa2a11b5bad09ea74",
       "role": "implementor-1",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -121,7 +121,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/74dbb66f-mp",
-      "ref_commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "ref_commit": "8908613a3b10a5fcb680edbaa2a11b5bad09ea74",
       "role": "auditor-1",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -130,7 +130,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/74dbb66f-mp",
-      "ref_commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "ref_commit": "8908613a3b10a5fcb680edbaa2a11b5bad09ea74",
       "role": "auditor-2",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -139,12 +139,56 @@
     },
     {
       "ref": "refs/remotes/origin/arena/74dbb66f-mp",
-      "ref_commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "ref_commit": "8908613a3b10a5fcb680edbaa2a11b5bad09ea74",
       "role": "auditor-3",
-      "files": 0,
-      "observation": "NO_PUBLISHED_FILES",
+      "files": 14,
+      "observation": "FILES_PRESENT_NOT_REVIEWED",
       "agent_acknowledgment": "NOT INFERRED",
-      "acceptance": "NOT INFERRED"
+      "acceptance": "NOT INFERRED",
+      "return_record": {
+        "role": "auditor-3",
+        "status": "COMPLETED_WITH_LIMITS",
+        "input_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
+        "scope": "Independent technical integrity, bounded lexical retrieval, omission detection and export-portability review of the rebuilt Researcher 2 pilot-v1 only. No producer or canonical app files modified.",
+        "artifacts": [
+          "work/knowledge-base/auditor-3/review/INTEGRITY-REPORT.md",
+          "work/knowledge-base/auditor-3/review/OMISSION-AND-ALIAS-REVIEW.md",
+          "work/knowledge-base/auditor-3/review/EXPORT-REVIEW.md",
+          "work/knowledge-base/auditor-3/review/FAILURES-AND-RETESTS.md",
+          "work/knowledge-base/auditor-3/review/RETRIEVAL-QUERY-SET.jsonl",
+          "work/knowledge-base/auditor-3/review/tools/audit_integrity.py",
+          "work/knowledge-base/auditor-3/review/tools/strict_contract_checks.py",
+          "work/knowledge-base/auditor-3/review/tools/test_integrity_findings.py",
+          "work/knowledge-base/auditor-3/review/tools/run_independent_retrieval.py",
+          "work/knowledge-base/auditor-3/review/evidence/INTEGRITY-AUDIT.json",
+          "work/knowledge-base/auditor-3/review/evidence/RETRIEVAL-RESULTS.jsonl"
+        ],
+        "checks": [
+          "Reacquired two cache PDFs from supplied pinned mirrors and verified exact expected SHA-256 hashes; official-source authentication and rights remain unverified.",
+          "Rebuilt pilot in isolated run; 15 selected evidence units, 15 partial page rows, and five packets.",
+          "Inherited 12 synthetic validator tests passed; pilot structural validator passed; these are not semantic or completeness results.",
+          "Independent integrity cross-check found 0 hard reference/hash/denominator issues on selected pilot; 15/15 scoped page rows are PARTIAL.",
+          "Six Auditor 3 tests passed, including four structural-validator negative fixtures and manifest-hash drift in a scratch copy.",
+          "Auditor retrieval set: 10 questions; 6 clean passes, 3 noisy extra-hit responses, 0 expected-ID misses, 1 FTS query error.",
+          "Producer retrieval harness could not complete because discovery.sqlite was absent; full-library discovery not evaluated.",
+          "No semantic vectors, external-AI request, browser test, whole-book completeness review, or source-forward independent fact review performed."
+        ],
+        "findings": [
+          "Starter validator accepts missing source hash, out-of-scope pages, mismatched page IDs, and dangling included-coverage destinations in synthetic fixtures; Auditor 3 checks catch these, producer code was not changed.",
+          "Deleting a fact and all its links can still evade structural validation; source-forward review is required to detect content omission.",
+          "All selected pages remain partial; selected-position denominators do not establish page/chapter/book completeness.",
+          "External packets are metadata/paraphrase review aids, not self-contained or rights-cleared source exports; source authenticity/currentness and authority remain unverified.",
+          "FTS punctuation can raise errors and OR fallback returned noisy extras; no semantic relevance or confidence claim is warranted."
+        ],
+        "next_actions": [
+          "Perform independent source-forward review of every selected page, including diagrams, tables, footnotes, qualifiers, visual overlays, and omissions.",
+          "Obtain separate source authority, edition, currentness and rights review; preserve cache mirror caveats and duplicate aliases.",
+          "Normalize and safely quote FTS queries in an authorized implementation namespace; rerun punctuation, relevance, and negative tests.",
+          "Rebuild the candidate discovery index only if authorized and desired; retain the unreviewed lexical/no-OCR limits and record its cache identity.",
+          "Do not treat this return record as producer acceptance, source review, rights clearance, external-AI approval, or release sign-off."
+        ]
+      },
+      "record_errors": []
     },
     {
       "ref": "refs/remotes/origin/arena/861081c9-mp",
@@ -220,7 +264,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/f3417d95-mp",
-      "ref_commit": "b4681906f980986ac78466e51602cc75c0d0ac42",
+      "ref_commit": "3d8db4a367b72e680ba3858ae20c97ed3f2bcf8a",
       "role": "implementor-1",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -229,7 +273,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/f3417d95-mp",
-      "ref_commit": "b4681906f980986ac78466e51602cc75c0d0ac42",
+      "ref_commit": "3d8db4a367b72e680ba3858ae20c97ed3f2bcf8a",
       "role": "auditor-1",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -238,7 +282,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/f3417d95-mp",
-      "ref_commit": "b4681906f980986ac78466e51602cc75c0d0ac42",
+      "ref_commit": "3d8db4a367b72e680ba3858ae20c97ed3f2bcf8a",
       "role": "auditor-2",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -247,7 +291,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/f3417d95-mp",
-      "ref_commit": "b4681906f980986ac78466e51602cc75c0d0ac42",
+      "ref_commit": "3d8db4a367b72e680ba3858ae20c97ed3f2bcf8a",
       "role": "auditor-3",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",

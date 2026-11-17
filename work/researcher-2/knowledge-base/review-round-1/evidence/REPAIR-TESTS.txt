@@ -1,0 +1,14 @@
+test_all_visible_auditor_queries_strictly_match_expected (__main__.ReviewRepairs.test_all_visible_auditor_queries_strictly_match_expected) ... ok
+test_dangling_included_destination_rejected (__main__.ReviewRepairs.test_dangling_included_destination_rejected) ... ok
+test_explicit_section_destination_supported (__main__.ReviewRepairs.test_explicit_section_destination_supported) ... ok
+test_extra_page_outside_scope_rejected (__main__.ReviewRepairs.test_extra_page_outside_scope_rejected) ... ok
+test_id_remap_rejected_even_with_links_updated (__main__.ReviewRepairs.test_id_remap_rejected_even_with_links_updated) ... ok
+test_missing_source_hash_rejected (__main__.ReviewRepairs.test_missing_source_hash_rejected) ... ok
+test_pilot_harness_survives_absent_discovery (__main__.ReviewRepairs.test_pilot_harness_survives_absent_discovery) ... ok
+test_punctuation_is_not_raw_fts_grammar (__main__.ReviewRepairs.test_punctuation_is_not_raw_fts_grammar) ... ok
+test_source_hash_id_disagreement_rejected (__main__.ReviewRepairs.test_source_hash_id_disagreement_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.049s
+
+OK

@@ -15,6 +15,14 @@ def validate(d):
             result[ident]=row
         return result
     sources=indexed('sources','source_id');pages=indexed('pages','page_id');evidence=indexed('evidence','evidence_id');claims=indexed('claims','claim_id')
+    for sid,source in sources.items():
+        sha=source.get('sha256','')
+        if not isinstance(sha,str) or len(sha)!=64 or any(c not in '0123456789abcdef' for c in sha):err('invalid source sha256 '+sid)
+        elif sid!='SRC-'+sha:err('source ID/hash mismatch '+sid)
+        for key in ['path','title','pages','authority_status','rights_status','limitation']:
+            if source.get(key) in (None,''):err('source missing '+key+': '+sid)
+        if type(source.get('pages')) is not int or source.get('pages',0)<1:err('invalid source page count '+sid)
+    declared_destinations={x.get('destination_id') for x in d.get('destinations',[])}
     for sid,scope in d.get('scope',{}).items():
         if sid not in sources:err('scope unknown source '+sid)
         if not isinstance(scope,list) or any(type(n) is not int or n<1 for n in scope):err('invalid scope '+sid);continue
@@ -26,6 +34,8 @@ def validate(d):
     for ident,p in pages.items():
         sid=p.get('source_id');n=p.get('pdf_page');pos=(sid,n)
         if sid not in sources:err('page unknown source '+ident)
+        if n not in d.get('scope',{}).get(sid,[]):err('page outside declared scope '+ident)
+        if ident!=f'{sid}:PDF:{n}':err('page ID/location mismatch '+ident)
         if type(n) is not int or n<1:err('invalid page number '+ident)
         elif sid in sources and type(sources[sid].get('pages')) is int and n>sources[sid]['pages']:err('page exceeds source count '+ident)
         if pos in positions:err('duplicate source page '+ident)
@@ -59,6 +69,7 @@ def validate(d):
         if not c.get('reason'):err('coverage needs reason '+str(eid))
         if status in {'included','merged'} and not c.get('destination'):err('coverage needs destination '+str(eid))
         if status=='merged' and (c.get('destination') not in evidence or c.get('destination')==eid):err('invalid merge target '+str(eid))
+        if status=='included' and c.get('destination') not in claims and c.get('destination') not in declared_destinations:err('included destination not declared '+str(eid))
     for eid in evidence:
         if eid not in covered:err('missing forward coverage '+eid)
     for ident,c in claims.items():

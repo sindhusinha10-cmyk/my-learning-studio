@@ -129,3 +129,13 @@ Minimum batch states: drafted, submitted, under_review, changes_requested, revis
 `tools/validate_slice.py` accepts a single JSON object containing arrays `sources`, `pages`, `evidence`, `coverage` and `claims`, plus `scope` mapping source IDs to selected PDF page indices.
 
 Its structural checks catch missing pages, IDs, broken references, missing dispositions and unsupported empty evidence references. It does not determine source authenticity, factual entailment, OCR fidelity, learner understanding, copyright clearance or real retrieval quality. Use its deliberate negative fixtures as examples, not as the entire acceptance suite.
+
+## Round-1 strengthened structural checks
+
+Following Auditor 3 return `8908613a3b10a5fcb680edbaa2a11b5bad09ea74`, the PDF-slice validator now enforces full source hashes and `SRC-<hash>` identities, required source metadata, exact declared page scope and deterministic `source_id:PDF:n` page IDs. Synthetic test sources use explicit synthetic content hashes and metadata rather than an exemption that could hide a real source defect.
+
+Included coverage must point to an existing claim, or to a declared destination in the top-level `destinations` array with a stable `destination_id`. This accommodates dossier sections/planned destinations without accepting arbitrary broken links. Merged coverage still targets retained evidence. These checks concern explicit identities, not semantic equivalence.
+
+Native EPUB/DOCX anchors need a separate format-aware adapter; do not fabricate PDF page IDs for them to satisfy this PDF-only validator. File hashes still establish byte identity, not authenticity, current law, rights or factual support.
+
+Search now quotes/tokenizes user text before FTS MATCH. A disclosed lexical question-prefix fallback suppresses topic-common words; it is not a semantic model and its corpus-specific relevance must be independently evaluated. A missing optional discovery index is reported as NOT_RUN_INDEX_ABSENT so pilot tests remain usable. Source/omission review is not waived by these repairs.

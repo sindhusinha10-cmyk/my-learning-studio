@@ -1,0 +1,850 @@
+{
+  "scope": {
+    "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed": [
+      32
+    ],
+    "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416": [
+      206,
+      207,
+      213,
+      214
+    ],
+    "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32": [
+      181,
+      189,
+      357
+    ],
+    "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033": [
+      18,
+      28,
+      29,
+      30
+    ],
+    "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4": [
+      25,
+      26,
+      29
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+      "sha256": "819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+      "path": ".cache/coi-en-jul2024.pdf",
+      "aliases": [
+        ".cache/coi-en-jul2024.pdf"
+      ],
+      "title": "Constitution of India reproduction internally dated as on 1 May 2024",
+      "pages": 402,
+      "authority_status": "PRODUCER_IDENTIFIED_NOT_INDEPENDENTLY_AUTHENTICATED",
+      "rights_status": "NO_RAW_TEXT_EXTERNAL_EXPORT",
+      "limitation": "Third-party mirror; official-byte authentication and subsequent changes not checked.",
+      "portability": "Excluded local cache; reacquisition required"
+    },
+    {
+      "source_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "aliases": [
+        "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf"
+      ],
+      "title": "Spectrum: A Brief History of Modern India, 2020 edition as named by local file",
+      "pages": 879,
+      "authority_status": "PRODUCER_IDENTIFIED_NOT_INDEPENDENTLY_AUTHENTICATED",
+      "rights_status": "NO_RAW_TEXT_EXTERNAL_EXPORT",
+      "limitation": "Secondary narrative; primary corroboration and evaluative wording require independent review.",
+      "portability": "Tracked source candidate; verify hash locally"
+    },
+    {
+      "source_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32",
+      "sha256": "b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32",
+      "path": "economy/resource/Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf",
+      "aliases": [
+        "economy/resource/Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf"
+      ],
+      "title": "Ramesh Singh: Indian Economy, local reproduction",
+      "pages": 800,
+      "authority_status": "PRODUCER_IDENTIFIED_NOT_INDEPENDENTLY_AUTHENTICATED",
+      "rights_status": "NO_RAW_TEXT_EXTERNAL_EXPORT",
+      "limitation": "Dated discussion; not certification of current RBI framework, rates, basket or law.",
+      "portability": "Tracked source candidate; verify hash locally"
+    },
+    {
+      "source_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "sha256": "533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "path": ".cache/showcase/ncert-india-environment.pdf",
+      "aliases": [
+        ".cache/showcase/ncert-india-environment.pdf"
+      ],
+      "title": "NCERT: India, Physical Environment, mirrored reproduction",
+      "pages": 102,
+      "authority_status": "PRODUCER_IDENTIFIED_NOT_INDEPENDENTLY_AUTHENTICATED",
+      "rights_status": "NO_RAW_TEXT_EXTERNAL_EXPORT",
+      "limitation": "GitHub mirror; relevant pages visually inspected because extracted text is corrupt. Not an official-host download.",
+      "portability": "Excluded local cache; reacquisition required"
+    },
+    {
+      "source_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4",
+      "sha256": "2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4",
+      "path": "language/english/resource/sp bakshi english.pdf",
+      "aliases": [
+        "language/english/resource/sp bakshi english.pdf"
+      ],
+      "title": "Objective General English, local file labelled S P Bakshi",
+      "pages": 784,
+      "authority_status": "PRODUCER_IDENTIFIED_NOT_INDEPENDENTLY_AUTHENTICATED",
+      "rights_status": "NO_RAW_TEXT_EXTERNAL_EXPORT",
+      "limitation": "Edition/title-page authentication pending; altered scan contains extraneous overlay material excluded from evidence. Textbook simplifications are not universal linguistic laws.",
+      "portability": "Tracked source candidate; verify hash locally"
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed:PDF:32",
+      "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+      "pdf_page": 32,
+      "printed_label": null,
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "footnotes"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E001",
+        "R2-PILOT-E002",
+        "R2-PILOT-E003"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416:PDF:206",
+      "source_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_page": 206,
+      "printed_label": "175",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E004",
+        "R2-PILOT-E005"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416:PDF:207",
+      "source_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_page": 207,
+      "printed_label": "176",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416:PDF:213",
+      "source_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_page": 213,
+      "printed_label": "182",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E006"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416:PDF:214",
+      "source_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_page": 214,
+      "printed_label": "183",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E006"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32:PDF:181",
+      "source_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32",
+      "pdf_page": 181,
+      "printed_label": null,
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E007"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32:PDF:189",
+      "source_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32",
+      "pdf_page": 189,
+      "printed_label": null,
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E008"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32:PDF:357",
+      "source_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32",
+      "pdf_page": 357,
+      "printed_label": null,
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E009"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033:PDF:18",
+      "source_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "pdf_page": 18,
+      "printed_label": "16",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E010"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033:PDF:28",
+      "source_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "pdf_page": 28,
+      "printed_label": "26",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E011"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033:PDF:29",
+      "source_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "pdf_page": 29,
+      "printed_label": "27",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E012"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033:PDF:30",
+      "source_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "pdf_page": 30,
+      "printed_label": "28",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E012"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4:PDF:25",
+      "source_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4",
+      "pdf_page": 25,
+      "printed_label": null,
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E013"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4:PDF:26",
+      "source_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4",
+      "pdf_page": 26,
+      "printed_label": "18",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E014"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    },
+    {
+      "page_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4:PDF:29",
+      "source_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4",
+      "pdf_page": 29,
+      "printed_label": "21",
+      "disposition": "PARTIAL",
+      "modalities": [
+        "prose",
+        "other_elements_not_exhaustively_reviewed"
+      ],
+      "evidence_ids": [
+        "R2-PILOT-E015"
+      ],
+      "issue": "Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here."
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "R2-PILOT-E001",
+      "topic": "polity",
+      "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+      "page_ids": [
+        "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed:PDF:32"
+      ],
+      "kind": "relationship",
+      "statement": "The reproduced amended Preamble retains Democratic Republic alongside Sovereign, Socialist and Secular.",
+      "support_locator": "PDF 32",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "Edition-specific wording; not a complete judicial interpretation."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E002",
+      "topic": "polity",
+      "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+      "page_ids": [
+        "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed:PDF:32"
+      ],
+      "kind": "relationship",
+      "statement": "The footnote attributes substitution of the earlier Sovereign Democratic Republic phrase to section 2 of the Forty-second Amendment Act, 1976, effective 3 January 1977.",
+      "support_locator": "PDF 32",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "Enactment year and commencement date differ; the phrase did not lose Democratic."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E003",
+      "topic": "polity",
+      "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+      "page_ids": [
+        "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed:PDF:32"
+      ],
+      "kind": "relationship",
+      "statement": "The same Preamble page presents justice, liberty, equality and fraternity, with dignity and national unity and integrity.",
+      "support_locator": "PDF 32",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "The Preamble is not by itself an exhaustive list of operative remedies."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E004",
+      "topic": "history",
+      "source_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "page_ids": [
+        "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416:PDF:206"
+      ],
+      "kind": "relationship",
+      "statement": "The account connects Jhansi annexation with refusal to recognize the adopted son as successor after Gangadhar Rao died.",
+      "support_locator": "PDF 206",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "Secondary-source account; do not infer every later participant shared one motive."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E005",
+      "topic": "history",
+      "source_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "page_ids": [
+        "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416:PDF:206",
+        "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416:PDF:207"
+      ],
+      "kind": "relationship",
+      "statement": "The narrative distinguishes soldiers welcoming Laxmibai and Tantia Tope at Gwalior from Sindhia siding with the British; it records British recapture in June 1858.",
+      "support_locator": "PDF 206,207",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "Do not assign one allegiance to all inhabitants or reconstruct an exact march route."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E006",
+      "topic": "history",
+      "source_id": "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "page_ids": [
+        "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416:PDF:213",
+        "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416:PDF:214"
+      ],
+      "kind": "relationship",
+      "statement": "The account distinguishes the 1858 legislative transfer to Crown administration from the later proclamation of commitments, including religious and legal protections.",
+      "support_locator": "PDF 213,214",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "Proclaimed commitments do not establish implementation or Indian independence."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E007",
+      "topic": "economy",
+      "source_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32",
+      "page_ids": [
+        "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32:PDF:181"
+      ],
+      "kind": "relationship",
+      "statement": "Inflation is treated as change in a general price level measured through a price index, not simply the price change of a single item.",
+      "support_locator": "PDF 181",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "The textbook contains broad simplifications; an actual index can rise despite some component prices falling."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E008",
+      "topic": "economy",
+      "source_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32",
+      "page_ids": [
+        "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32:PDF:189"
+      ],
+      "kind": "relationship",
+      "statement": "The discussion distinguishes WPI without services from CPI coverage of household consumption goods and services.",
+      "support_locator": "PDF 189",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "Specific current baskets, weights and base years are not certified by this dated description."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E009",
+      "topic": "economy",
+      "source_id": "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32",
+      "page_ids": [
+        "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32:PDF:357"
+      ],
+      "kind": "relationship",
+      "statement": "This edition describes the Standing Deposit Facility Scheme as proposed, illustrating that its operating-framework discussion is historical rather than proof of the current corridor.",
+      "support_locator": "PDF 357",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "Do not conclude that SDF is still merely proposed today; obtain dated RBI authority."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E010",
+      "topic": "geography",
+      "source_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "page_ids": [
+        "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033:PDF:18"
+      ],
+      "kind": "relationship",
+      "statement": "The Peninsular Plateau discussion includes Malwa among smaller plateaus and describes complex relief rather than a uniformly flat surface.",
+      "support_locator": "PDF 18",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "No site-specific slope, district boundary or soil-depth inference follows."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E011",
+      "topic": "geography",
+      "source_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "page_ids": [
+        "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033:PDF:28"
+      ],
+      "kind": "relationship",
+      "statement": "The Son is described as a south-bank tributary joining the Ganga, originating in the Amarkantak plateau.",
+      "support_locator": "PDF 28",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "This does not make it a Yamuna tributary or connect it hydrologically to Narmada."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E012",
+      "topic": "geography",
+      "source_id": "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "page_ids": [
+        "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033:PDF:29",
+        "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033:PDF:30"
+      ],
+      "kind": "relationship",
+      "statement": "The Narmada is described as west-flowing in a rift-valley setting between Satpura to the south and Vindhyan range to the north.",
+      "support_locator": "PDF 29,30",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "A north-south section shows relative relief, not the along-valley westward course; not a detailed structural map."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E013",
+      "topic": "language",
+      "source_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4",
+      "page_ids": [
+        "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4:PDF:25"
+      ],
+      "kind": "relationship",
+      "statement": "The source contrasts transitive action with intransitive examples and uses that distinction to explain ordinary active-passive transformation.",
+      "support_locator": "PDF 25",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "The source calls the initial passive element an object; distinguish its original active role from its new grammatical subject role."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E014",
+      "topic": "language",
+      "source_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4",
+      "page_ids": [
+        "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4:PDF:26"
+      ],
+      "kind": "relationship",
+      "statement": "The passive construction illustrated combines a form of be with the lexical verb past participle, with different auxiliary forms across tense/modal contexts.",
+      "support_locator": "PDF 26",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "A form change must preserve the actual tense and modal; this is not a complete account of every English passive construction."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    },
+    {
+      "evidence_id": "R2-PILOT-E015",
+      "topic": "language",
+      "source_id": "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4",
+      "page_ids": [
+        "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4:PDF:29"
+      ],
+      "kind": "relationship",
+      "statement": "The source notes that an unspecified or understood actor can be omitted in a by-phrase.",
+      "support_locator": "PDF 29",
+      "status": "source_checked",
+      "check_role": "Producer self-check only; independent review pending",
+      "qualifiers": [
+        "This permits actor omission where appropriate; it never authorizes inventing the identity of an unknown official."
+      ],
+      "export_permission": "metadata_only",
+      "quote_policy": "No raw source passage exported; authored paraphrase is separate from source reproduction"
+    }
+  ],
+  "coverage": [
+    {
+      "evidence_id": "R2-PILOT-E001",
+      "disposition": "included",
+      "destination": "R2-PILOT-C001",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E002",
+      "disposition": "included",
+      "destination": "R2-PILOT-C002",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E003",
+      "disposition": "included",
+      "destination": "R2-PILOT-C003",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E004",
+      "disposition": "included",
+      "destination": "R2-PILOT-C004",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E005",
+      "disposition": "included",
+      "destination": "R2-PILOT-C005",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E006",
+      "disposition": "included",
+      "destination": "R2-PILOT-C006",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E007",
+      "disposition": "included",
+      "destination": "R2-PILOT-C007",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E008",
+      "disposition": "included",
+      "destination": "R2-PILOT-C008",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E009",
+      "disposition": "included",
+      "destination": "R2-PILOT-C009",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E010",
+      "disposition": "included",
+      "destination": "R2-PILOT-C010",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E011",
+      "disposition": "included",
+      "destination": "R2-PILOT-C011",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E012",
+      "disposition": "included",
+      "destination": "R2-PILOT-C012",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E013",
+      "disposition": "included",
+      "destination": "R2-PILOT-C013",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E014",
+      "disposition": "included",
+      "destination": "R2-PILOT-C014",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    },
+    {
+      "evidence_id": "R2-PILOT-E015",
+      "disposition": "included",
+      "destination": "R2-PILOT-C015",
+      "reason": "Selected pilot authored claim; does not account for uncaptured page content"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "R2-PILOT-C001",
+      "topic": "polity",
+      "text": "The reproduced amended Preamble retains Democratic Republic alongside Sovereign, Socialist and Secular.",
+      "evidence_ids": [
+        "R2-PILOT-E001"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C002",
+      "topic": "polity",
+      "text": "The footnote attributes substitution of the earlier Sovereign Democratic Republic phrase to section 2 of the Forty-second Amendment Act, 1976, effective 3 January 1977.",
+      "evidence_ids": [
+        "R2-PILOT-E002"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C003",
+      "topic": "polity",
+      "text": "The same Preamble page presents justice, liberty, equality and fraternity, with dignity and national unity and integrity.",
+      "evidence_ids": [
+        "R2-PILOT-E003"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C004",
+      "topic": "history",
+      "text": "The account connects Jhansi annexation with refusal to recognize the adopted son as successor after Gangadhar Rao died.",
+      "evidence_ids": [
+        "R2-PILOT-E004"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C005",
+      "topic": "history",
+      "text": "The narrative distinguishes soldiers welcoming Laxmibai and Tantia Tope at Gwalior from Sindhia siding with the British; it records British recapture in June 1858.",
+      "evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C006",
+      "topic": "history",
+      "text": "The account distinguishes the 1858 legislative transfer to Crown administration from the later proclamation of commitments, including religious and legal protections.",
+      "evidence_ids": [
+        "R2-PILOT-E006"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C007",
+      "topic": "economy",
+      "text": "Inflation is treated as change in a general price level measured through a price index, not simply the price change of a single item.",
+      "evidence_ids": [
+        "R2-PILOT-E007"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C008",
+      "topic": "economy",
+      "text": "The discussion distinguishes WPI without services from CPI coverage of household consumption goods and services.",
+      "evidence_ids": [
+        "R2-PILOT-E008"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C009",
+      "topic": "economy",
+      "text": "This edition describes the Standing Deposit Facility Scheme as proposed, illustrating that its operating-framework discussion is historical rather than proof of the current corridor.",
+      "evidence_ids": [
+        "R2-PILOT-E009"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C010",
+      "topic": "geography",
+      "text": "The Peninsular Plateau discussion includes Malwa among smaller plateaus and describes complex relief rather than a uniformly flat surface.",
+      "evidence_ids": [
+        "R2-PILOT-E010"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C011",
+      "topic": "geography",
+      "text": "The Son is described as a south-bank tributary joining the Ganga, originating in the Amarkantak plateau.",
+      "evidence_ids": [
+        "R2-PILOT-E011"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C012",
+      "topic": "geography",
+      "text": "The Narmada is described as west-flowing in a rift-valley setting between Satpura to the south and Vindhyan range to the north.",
+      "evidence_ids": [
+        "R2-PILOT-E012"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C013",
+      "topic": "language",
+      "text": "The source contrasts transitive action with intransitive examples and uses that distinction to explain ordinary active-passive transformation.",
+      "evidence_ids": [
+        "R2-PILOT-E013"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C014",
+      "topic": "language",
+      "text": "The passive construction illustrated combines a form of be with the lexical verb past participle, with different auxiliary forms across tense/modal contexts.",
+      "evidence_ids": [
+        "R2-PILOT-E014"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    },
+    {
+      "claim_id": "R2-PILOT-C015",
+      "topic": "language",
+      "text": "The source notes that an unspecified or understood actor can be omitted in a by-phrase.",
+      "evidence_ids": [
+        "R2-PILOT-E015"
+      ],
+      "status": "supported",
+      "review_status": "PRODUCER_ONLY_NOT_ACCEPTED"
+    }
+  ]
+}

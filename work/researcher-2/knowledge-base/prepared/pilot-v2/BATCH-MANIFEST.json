@@ -1,0 +1,76 @@
+{
+  "producer": "Researcher 2 preparation, not Implementor1 or auditor execution",
+  "input_ref": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
+  "batch_version": "pilot-v2",
+  "scope": "Five-source, selected-page pilot only",
+  "evidence_units": 15,
+  "page_rows": 15,
+  "all_pages_partial": true,
+  "vectors": "NOT_BUILT",
+  "files": [
+    {
+      "path": "claims.jsonl",
+      "sha256": "062803a2de3404ed7a73878439ed3658b6e2e6e50c24dbbdaeafee7d3086ff18"
+    },
+    {
+      "path": "coverage.jsonl",
+      "sha256": "6c704e1caf89e8d60b825ebf7ac9351e895b13fb159e8e77d528485465c17020"
+    },
+    {
+      "path": "economy/EXTERNAL-AI-CONTEXT.md",
+      "sha256": "287bef769a41774eee0ca11a1f631d3fa99f0d88d36b201423d3cb8002d4802c"
+    },
+    {
+      "path": "economy-topic-manifest.json",
+      "sha256": "8c3c88640c8953b45ffdf10231e2eef03372a22a7ab9a5d5e4ef978e35b0d136"
+    },
+    {
+      "path": "evidence.jsonl",
+      "sha256": "9179d2f0cf9259d37a11f4431df11b2d6213c5d4eb865769df755a5a85be3b97"
+    },
+    {
+      "path": "geography/EXTERNAL-AI-CONTEXT.md",
+      "sha256": "af4491ca174757f87388b02d1d7deed82e21a1e9b220dfaa81b3b37445ffb546"
+    },
+    {
+      "path": "geography-topic-manifest.json",
+      "sha256": "251555cd01bb5816d7fd2c9850e55065dde1b501f603ee1419622b5cc6b15264"
+    },
+    {
+      "path": "history/EXTERNAL-AI-CONTEXT.md",
+      "sha256": "a7a9a7f0bd759a480d7ec10675580df6460d49becd1172e9c8cd6131602db972"
+    },
+    {
+      "path": "history-topic-manifest.json",
+      "sha256": "b65f3c5cb93956d5b4d1474b569a1918d61689ef894f1911c076848e2bbdddb0"
+    },
+    {
+      "path": "language/EXTERNAL-AI-CONTEXT.md",
+      "sha256": "6adefa3e06d8ca4f6c29d7defc2786d4f842ba37892e1042431e3b8184bf0bf1"
+    },
+    {
+      "path": "language-topic-manifest.json",
+      "sha256": "b91eedb748d19201409427f6d6e5a448ccfe9bcc5b9decefbb244d04b36bf825"
+    },
+    {
+      "path": "pages.jsonl",
+      "sha256": "a02eed9d88218c3cdd7fca16c76c72eefd72a3994d8533e0e1409765f91c17e6"
+    },
+    {
+      "path": "polity/EXTERNAL-AI-CONTEXT.md",
+      "sha256": "b15070c0e882bfcd790c832d2853fe226143e83b319ae41d730aeea28ebffb63"
+    },
+    {
+      "path": "polity-topic-manifest.json",
+      "sha256": "e50894ea18bb408790630e3b07ca6b7f025fa19ae4ca274b5d69d64a231b5bec"
+    },
+    {
+      "path": "slice.json",
+      "sha256": "8fac95b3acb3759c05825591f4b6ecd12c8ed95f3f5e138ad2e0459ab98c31a0"
+    },
+    {
+      "path": "sources.jsonl",
+      "sha256": "5ba4ebe9ed3cdb47d4833ec926848508c73b726d351c8bc19d9c563ab4847e89"
+    }
+  ]
+}

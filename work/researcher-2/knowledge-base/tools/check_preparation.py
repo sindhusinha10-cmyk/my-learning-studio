@@ -4,7 +4,7 @@ Does not supply independent source or conceptual acceptance.
 from pathlib import Path
 import os
 import csv,hashlib,importlib.metadata,json,sqlite3,subprocess,sys
-R=Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'))
+R=Path(os.environ.get('R2_KB_ROOT',str(Path(__file__).resolve().parents[1])))
 def main():
  d=json.loads((R/'prepared/pilot-v1/slice.json').read_text());scan=json.loads((R/'prepared/LIBRARY-PREPARATION-RESULTS.json').read_text())
  pages=list(csv.DictReader((R/'prepared/PAGE-READINESS.csv').open()))

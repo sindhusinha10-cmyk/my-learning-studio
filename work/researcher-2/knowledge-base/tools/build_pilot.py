@@ -3,9 +3,9 @@ Statements are authored paraphrases of the actually opened locators, not raw PDF
 """
 from pathlib import Path
 import os
-import hashlib,json,sqlite3
+import hashlib,json,sqlite3,subprocess
 import pymupdf
-R=Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'));O=R/'prepared/pilot-v1';O.mkdir(parents=True,exist_ok=True)
+R=Path(os.environ.get('R2_KB_ROOT',str(Path(__file__).resolve().parents[1])));O=R/'prepared'/os.environ.get('R2_PILOT_VERSION','pilot-v1');O.mkdir(parents=True,exist_ok=True)
 SPECS={
  'polity':('.cache/coi-en-jul2024.pdf',[32],'Constitution of India reproduction internally dated as on 1 May 2024','Third-party mirror; official-byte authentication and subsequent changes not checked.'),
  'history':('history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf',[206,207,213,214],'Spectrum: A Brief History of Modern India, 2020 edition as named by local file','Secondary narrative; primary corroboration and evaluative wording require independent review.'),
@@ -36,7 +36,7 @@ def main():
  for topic,(path,nums,title,limit) in SPECS.items():
   p=Path(path);sha=hashlib.sha256(p.read_bytes()).hexdigest();sid='SRC-'+sha;lookup[topic]=sid
   with pymupdf.open(p) as doc:total=len(doc)
-  sources.append({'source_id':sid,'sha256':sha,'path':path,'title':title,'pages':total,'authority_status':'PRODUCER_IDENTIFIED_NOT_INDEPENDENTLY_AUTHENTICATED','rights_status':'NO_RAW_TEXT_EXTERNAL_EXPORT','limitation':limit,'portability':'Excluded local cache; reacquisition required' if path.startswith('.cache') else 'Tracked source candidate; verify hash locally'})
+  sources.append({'source_id':sid,'sha256':sha,'path':path,'aliases':[path],'title':title,'pages':total,'authority_status':'PRODUCER_IDENTIFIED_NOT_INDEPENDENTLY_AUTHENTICATED','rights_status':'NO_RAW_TEXT_EXTERNAL_EXPORT','limitation':limit,'portability':'Excluded local cache; reacquisition required' if path.startswith('.cache') else 'Tracked source candidate; verify hash locally'})
   scope[sid]=nums
   for n in nums:pages.append({'page_id':sid+':PDF:'+str(n),'source_id':sid,'pdf_page':n,'printed_label':({('history',206):'175',('history',207):'176',('history',213):'182',('history',214):'183',('geography',18):'16',('geography',28):'26',('geography',29):'27',('geography',30):'28',('language',26):'18',('language',29):'21'}.get((topic,n))),'disposition':'PARTIAL','modalities':['prose','footnotes'] if topic=='polity' else ['prose','other_elements_not_exhaustively_reviewed'],'evidence_ids':[],'issue':'Only selected pilot units captured. No claim to exhaustive page extraction; printed labels not transcribed here.'})
  for i,(topic,nums,text,qualifier) in enumerate(UNITS,1):
@@ -64,6 +64,6 @@ def main():
   text+='## Required downstream action\n\nAuditor 1: open the exact pages and review both fidelity and omitted elements. Auditor 2: refine conceptual boundaries and source-linked consolidation. Auditor 3: independently evaluate references/retrieval/export limits. No agent acknowledgment has been observed.\n'
   (folder/'EXTERNAL-AI-CONTEXT.md').write_text(text)
   dump(topic+'-topic-manifest.json',{'topic':topic,'evidence_ids':[e['evidence_id'] for e in es],'source_ids':[lookup[topic]],'page_scope':SPECS[topic][1],'state':'PRODUCER_DRAFT_PARTIAL_PAGES','independent_review':'PENDING'})
- dump('BATCH-MANIFEST.json',{'producer':'Researcher 2 preparation, not Implementor1 or auditor execution','input_ref':'ae2149198b95fb62150cee400b7465cc40ff8e70','scope':'Five-source, selected-page pilot only','evidence_units':len(evidence),'page_rows':len(pages),'all_pages_partial':True,'vectors':'NOT_BUILT','files':[{'path':str(p.relative_to(O)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(O.rglob('*')) if p.is_file() and p.name!='BATCH-MANIFEST.json']})
+ dump('BATCH-MANIFEST.json',{'producer':'Researcher 2 preparation, not Implementor1 or auditor execution','input_ref':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'batch_version':O.name,'scope':'Five-source, selected-page pilot only','evidence_units':len(evidence),'page_rows':len(pages),'all_pages_partial':True,'vectors':'NOT_BUILT','files':[{'path':str(p.relative_to(O)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(O.rglob('*')) if p.is_file() and p.name!='BATCH-MANIFEST.json']})
  print('Produced',len(evidence),'selected evidence units;',len(pages),'partial page records; five context packets. Independent review pending.')
 if __name__=='__main__':main()

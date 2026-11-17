@@ -1,20 +1,26 @@
 {
   "scope": {
-    "SRC-FIXTURE": [
+    "SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f": [
       1
     ]
   },
   "sources": [
     {
-      "source_id": "SRC-FIXTURE",
+      "source_id": "SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f",
+      "sha256": "fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f",
       "pages": 1,
-      "synthetic": true
+      "synthetic": true,
+      "path": "synthetic://fixture",
+      "title": "Authored fixture",
+      "authority_status": "SYNTHETIC",
+      "rights_status": "SYNTHETIC",
+      "limitation": "No empirical source claim"
     }
   ],
   "pages": [
     {
-      "page_id": "P1",
-      "source_id": "SRC-FIXTURE",
+      "page_id": "SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f:PDF:1",
+      "source_id": "SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f",
       "pdf_page": 1,
       "printed_label": null,
       "disposition": "EXTRACTED_UNREVIEWED",
@@ -30,9 +36,9 @@
   "evidence": [
     {
       "evidence_id": "E1",
-      "source_id": "SRC-FIXTURE",
+      "source_id": "SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f",
       "page_ids": [
-        "P1"
+        "SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f:PDF:1"
       ],
       "kind": "authored_example",
       "statement": "Fixture only: no claim about a real book.",

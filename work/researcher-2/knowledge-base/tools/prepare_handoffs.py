@@ -2,7 +2,7 @@
 from pathlib import Path
 import os
 import csv,collections,hashlib,json
-R=Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'));P=R/'prepared';H=P/'handoffs';H.mkdir(exist_ok=True)
+R=Path(os.environ.get('R2_KB_ROOT',str(Path(__file__).resolve().parents[1])));P=R/'prepared';H=P/'handoffs';H.mkdir(exist_ok=True)
 def main():
  results=[json.loads(l) for l in (P/'SOURCE-SCAN-RESULTS.jsonl').read_text().splitlines()]
  by=collections.defaultdict(list)
