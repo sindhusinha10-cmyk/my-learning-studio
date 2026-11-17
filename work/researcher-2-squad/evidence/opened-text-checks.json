@@ -1,0 +1,32 @@
+{
+  "timestamp_utc": "2026-11-17T05:50:08.855951+00:00",
+  "pdf_sha256": "819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+  "provenance_manifest": "work/consultation-02/evidence/constitution-mirror.json",
+  "limit": "Pinned third-party mirror of internally dated 2024 edition. Not official-host authentication or current-law certification.",
+  "observations": [
+    {
+      "pdf_page_1_based": 32,
+      "searched_text": "SOVEREIGN SOCIALIST SECULAR DEMOCRATIC",
+      "found": true,
+      "observation": "Preamble retained Democratic; footnote compares older wording."
+    },
+    {
+      "pdf_page_1_based": 42,
+      "searched_text": "Eighty-sixth Amendment",
+      "found": true,
+      "observation": "Article 21A insertion footnote identifies amendment and separate effective date."
+    },
+    {
+      "pdf_page_1_based": 57,
+      "searched_text": "multiples of one thousand",
+      "found": true,
+      "observation": "Article 55(2)(a) specifies the scaling operation."
+    },
+    {
+      "pdf_page_1_based": 58,
+      "searched_text": "not less than five hundred",
+      "found": true,
+      "observation": "Article 55(2)(b) MLA remainder; (c) MP rounding is separately specified."
+    }
+  ]
+}
