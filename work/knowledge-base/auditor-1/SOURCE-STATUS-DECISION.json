@@ -1,0 +1,49 @@
+{
+  "role": "auditor-1",
+  "input_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
+  "batch": "work/knowledge-base/auditor-1/runs/baseline-0f1add97bcaa/prepared/pilot-v1",
+  "batch_manifest_sha256": "bb8e484537cb7622571b460ae5b136fccb4aec5bc8a545031ea1c7bc2d0c3c8e",
+  "review_state": "CHANGES_REQUESTED",
+  "scope": {
+    "topics": ["polity", "history", "economy", "geography", "language"],
+    "selected_page_count": 15,
+    "selected_pdf_pages": {
+      "polity": [32],
+      "history": [206, 207, 213, 214],
+      "economy": [181, 189, 357],
+      "geography": [18, 28, 29, 30],
+      "language": [25, 26, 29]
+    },
+    "claim_ids": ["R2-PILOT-C001", "R2-PILOT-C002", "R2-PILOT-C003", "R2-PILOT-C004", "R2-PILOT-C005", "R2-PILOT-C006", "R2-PILOT-C007", "R2-PILOT-C008", "R2-PILOT-C009", "R2-PILOT-C010", "R2-PILOT-C011", "R2-PILOT-C012", "R2-PILOT-C013", "R2-PILOT-C014", "R2-PILOT-C015"]
+  },
+  "decision": "All fifteen selected claims are supported as bounded descriptions of their cited source pages. Request a correction to the History edition assertion and repair or explicitly limit the Geography text evidence. Record the Language overlay contamination and ensure omitted page units have dispositions. Do not treat this decision as global source acceptance.",
+  "source_classes": {
+    "constitution": "reproduced legal text, third-party mirror, official-byte authenticity not established",
+    "history": "secondary narrative, visible title page says revised and enlarged edition 2019, filename assertion says 2020",
+    "economy": "secondary reference, 12th edition and 2020 front matter observed, dated content not current authority",
+    "geography": "Class XI textbook reproduction, third-party mirror, visually reviewable selected pages with corrupt extracted text",
+    "language": "exam-preparation textbook cover observed, edition/provenance not established, overlay contamination present"
+  },
+  "findings": ["A1-F001", "A1-F002", "A1-F003", "A1-F004"],
+  "repair_and_retest": {
+    "producer_repair_observed": false,
+    "revised_batch_observed": false,
+    "retest_performed": false,
+    "owner_release_approval": "not_observed"
+  },
+  "known_exclusions": [
+    "No whole-book or whole-library coverage",
+    "No authentication against official-host bytes for the Constitution or Geography reproductions",
+    "No current-law or current-RBI validation",
+    "No comprehensive independent corroboration of Spectrum historical accounts",
+    "No language authority review beyond bounded source fidelity",
+    "No copyright or external redistribution clearance",
+    "No review of Auditor 2 consolidation or Auditor 3 retrieval/export artifacts",
+    "No downstream pedagogy, vector quality, browser or release review"
+  ],
+  "source_forward_sample": {
+    "path": "work/knowledge-base/auditor-1/SOURCE-FORWARD-SAMPLE.jsonl",
+    "directly_inspected_units": 31,
+    "interpretation": "Auditor-selected meaningful units on the fifteen reviewed pages, grouped as documented. Not a census of the books."
+  }
+}

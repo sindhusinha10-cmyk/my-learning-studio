@@ -1,0 +1,74 @@
+{
+  "role": "auditor-1",
+  "input_commit": "dfa026611fc952ed8eb6daa2b09fd6559ce8e681",
+  "source_producer_batch_ref": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
+  "review_revision_lineage": [
+    "ad9c9f7659a4a8da6b06cee4bf601619516e4168",
+    "9210925aff7d16247a061fbe55ffde6bc735c7ee",
+    "dfa026611fc952ed8eb6daa2b09fd6559ce8e681"
+  ],
+  "branch": "arena/edcf8c4f-mp",
+  "batch_version": "pilot-v2",
+  "batch_path": "work/knowledge-base/auditor-1/runs/baseline-dfa026611fc9/prepared/pilot-v2",
+  "batch_manifest_sha256": "e8cd6c05ef7977bdfe6330ed160dcbf39187075d25b865c9e6748e5a88e11c2b",
+  "batch_files": {
+    "sources.jsonl": "5ba4ebe9ed3cdb47d4833ec926848508c73b726d351c8bc19d9c563ab4847e89",
+    "pages.jsonl": "a02eed9d88218c3cdd7fca16c76c72eefd72a3994d8533e0e1409765f91c17e6",
+    "evidence.jsonl": "9179d2f0cf9259d37a11f4431df11b2d6213c5d4eb865769df755a5a85be3b97",
+    "claims.jsonl": "062803a2de3404ed7a73878439ed3658b6e2e6e50c24dbbdaeafee7d3086ff18",
+    "coverage.jsonl": "6c704e1caf89e8d60b825ebf7ac9351e895b13fb159e8e77d528485465c17020",
+    "slice.json": "8fac95b3acb3759c05825591f4b6ecd12c8ed95f3f5e138ad2e0459ab98c31a0"
+  },
+  "review_status": "COMPLETED_WITH_LIMITS",
+  "batch_recommendation": "CHANGES_REQUESTED",
+  "scope": {
+    "topics": ["polity", "history", "economy", "geography", "language"],
+    "sources": 5,
+    "selected_pdf_pages": 15,
+    "page_map": {
+      "polity": [32],
+      "history": [206, 207, 213, 214],
+      "economy": [181, 189, 357],
+      "geography": [18, 28, 29, 30],
+      "language": [25, 26, 29]
+    },
+    "claim_ids_reviewed": ["R2-PILOT-C001", "R2-PILOT-C002", "R2-PILOT-C003", "R2-PILOT-C004", "R2-PILOT-C005", "R2-PILOT-C006", "R2-PILOT-C007", "R2-PILOT-C008", "R2-PILOT-C009", "R2-PILOT-C010", "R2-PILOT-C011", "R2-PILOT-C012", "R2-PILOT-C013", "R2-PILOT-C014", "R2-PILOT-C015"],
+    "auditor_identified_units": 42,
+    "denominator_limit": "42 directly identified grouped source units from fifteen selected pages, not all facts or visuals on each page and not whole-book coverage"
+  },
+  "decision": "All fifteen claims are supported as bounded source descriptions. The E012 north-south section qualifier is unsupported by the cited pages. History edition identity remains mismatched. Geography text extraction remains corrupt. Source-forward omissions remain undispositioned in unchanged producer coverage. Rights and currentness limits are unresolved as detailed in the report. No producer repair or retest is observed.",
+  "source_limit_status": {
+    "constitution": "Third-party mirror; cover/preface state as of 1 May 2024 and updates through 106th Amendment Act 2023; official-byte authenticity and post-date currentness not verified.",
+    "history": "Title page shows revised and enlarged edition 2019; v2 title still says 2020 from filename. Secondary account, no primary corroboration.",
+    "economy": "12th edition 2020-21 and 2020 copyright observed. Dated textbook, not current RBI authority. Copyright page restricts reproduction/storage and export.",
+    "geography": "Class XI textbook identity visible on cover; third-party mirror; edition/publication year not authenticated; selected extracted text corrupt.",
+    "language": "Cover identifies title, S.P. Bakshi and Arihant; edition/year and scan lineage unresolved; overlay contamination and publisher restrictions observed."
+  },
+  "findings": ["A1-F001", "A1-F002", "A1-F003", "A1-F004", "A1-F005", "A1-F006", "A1-F007"],
+  "repair_status": {
+    "source_identity_repair_observed": false,
+    "page_extraction_repair_observed": false,
+    "source_forward_coverage_repair_observed": false,
+    "rights_decision_observed": false,
+    "current_authority_check_observed": false,
+    "independent_retest_of_repairs": "not applicable; no producer repair observed",
+    "independent_second_reviewer": "not observed",
+    "owner_release_approval": "not observed"
+  },
+  "known_exclusions": [
+    "No whole-book or whole-library review",
+    "No official-host byte authentication for mirror sources",
+    "No contemporary official-law or RBI check after source dates",
+    "No source-rights legal determination",
+    "No external-AI call or raw source upload",
+    "No whole-passage manual transcription of corrupt Geography extraction",
+    "No source-content review of candidate EPUB/DOCX files",
+    "No downstream pedagogic, vector, browser or release approval"
+  ],
+  "artifacts": [
+    "work/knowledge-base/auditor-1/review-round-1/PILOT-V2-SOURCE-REVIEW.md",
+    "work/knowledge-base/auditor-1/review-round-1/PILOT-V2-PAGE-REVIEW.jsonl",
+    "work/knowledge-base/auditor-1/review-round-1/PILOT-V2-SOURCE-FORWARD-SAMPLE.jsonl",
+    "work/knowledge-base/auditor-1/review-round-1/PILOT-V2-FINDINGS.jsonl"
+  ]
+}
