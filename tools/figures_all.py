@@ -97,7 +97,7 @@ def ch01_charter():
 
 def ch01_dyarchy():
     svg, _ = F.tree(
-        ('Province, 1919–1937\n(a Governor at the top)', 'indigo'),
+        ('Province, 1919 to 1937\n(a Governor at the top)', 'indigo'),
         [('TRANSFERRED, ministers answerable to the council',
           ['education, public health', 'local self-government, agriculture', 'no control of the purse'],
           'green'),
@@ -220,7 +220,7 @@ def ch01_services():
           '1854 and the first examination is held in 1855', 'amber'),
          (1926, 'A commission of its own', 'the Lee Commission of 1924 recommends a statutory '
           'body; the Central Public Service Commission opens on 1 October 1926', 'indigo'),
-         (1950, 'Constitutional guarantee', 'Articles 315\u2013323 give the Union and every '
+         (1950, 'Constitutional guarantee', 'Articles 315 to 323 give the Union and every '
           'State a commission whose members can be removed only by the President on a '
           'Supreme Court finding', 'green')],
         'The civil service: from patronage to a constitutional body',
@@ -464,6 +464,151 @@ def ch01_actors1773():
             'with sovereignty. Every card names one of the seven parties to that exchange.')
 
 
+
+def ch01_london():
+    """The London end of the Company, drawn as a building with people in it.
+
+    The figures are silhouettes, not portraits: the point is the office and not
+    the man. A tricorn marks a proprietor, a long wig marks a director, and the
+    twelve directors behind the table and the twelve chair backs in front of it
+    let the number twenty four be counted rather than read in a caption.
+    """
+    T, R = F.TINT, F.C
+    PAPER, INK, MUTE = F.PAPER, F.INK, F.MUTE
+
+    def person(x, base, h, tone, kind='plain', op=1.0):
+        c = R[tone]
+        r = h * 0.105
+        hy = base - h + r
+        out = [f'<path d="M{x - h*0.115:.1f} {base - h*0.74:.1f} '
+               f'Q{x:.1f} {base - h*0.86:.1f} {x + h*0.115:.1f} {base - h*0.74:.1f} '
+               f'L{x + h*0.155:.1f} {base:.1f} L{x - h*0.155:.1f} {base:.1f} Z" '
+               f'fill="{c}" opacity="{op}"/>',
+               f'<circle cx="{x:.1f}" cy="{hy:.1f}" r="{r:.1f}" fill="{PAPER}" '
+               f'stroke="{c}" stroke-width="1.4" opacity="{op}"/>']
+        if kind == 'hat':
+            out.append(f'<path d="M{x - r*1.9:.1f} {hy - r*0.7:.1f} L{x:.1f} {hy - r*2.5:.1f} '
+                       f'L{x + r*1.9:.1f} {hy - r*0.7:.1f} Z" fill="{c}" opacity="{op}"/>')
+            out.append(f'<line x1="{x - r*2.1:.1f}" y1="{hy - r*0.7:.1f}" x2="{x + r*2.1:.1f}" '
+                       f'y2="{hy - r*0.7:.1f}" stroke="{c}" stroke-width="1.5" opacity="{op}"/>')
+        elif kind == 'wig':
+            out.append(f'<path d="M{x - r*1.5:.1f} {hy + r*0.4:.1f} '
+                       f'Q{x - r*1.7:.1f} {hy - r*1.6:.1f} {x:.1f} {hy - r*1.5:.1f} '
+                       f'Q{x + r*1.7:.1f} {hy - r*1.6:.1f} {x + r*1.5:.1f} {hy + r*0.4:.1f}" '
+                       f'fill="none" stroke="{c}" stroke-width="2" opacity="{op}"/>')
+        elif kind == 'band':
+            out.append(f'<line x1="{x - r*0.5:.1f}" y1="{base - h*0.68:.1f}" '
+                       f'x2="{x - r*0.7:.1f}" y2="{base - h*0.46:.1f}" stroke="{PAPER}" stroke-width="2"/>')
+            out.append(f'<line x1="{x + r*0.5:.1f}" y1="{base - h*0.68:.1f}" '
+                       f'x2="{x + r*0.7:.1f}" y2="{base - h*0.46:.1f}" stroke="{PAPER}" stroke-width="2"/>')
+        elif kind == 'back':
+            out = [f'<rect x="{x - h*0.15:.1f}" y="{base - h*0.50:.1f}" width="{h*0.30:.1f}" '
+                   f'height="{h*0.50:.1f}" rx="{h*0.05:.1f}" fill="{c}" opacity="{op*0.5}"/>',
+                   f'<circle cx="{x:.1f}" cy="{base - h*0.64:.1f}" r="{r*0.92:.1f}" '
+                   f'fill="{c}" opacity="{op*0.75}"/>']
+        return out
+
+    b = []
+    # ---------------------------------------------------------------- panels
+    b.append(F.rect(270, 66, 480, 124, T['crimson'], R['crimson'], 8))
+    b.append(F.rect(270, 280, 480, 220, T['indigo'], R['indigo'], 8))
+    b.append(F.rect(270, 594, 480, 172, T['gold'], R['gold'], 8))
+    b.append(F.rect(780, 280, 172, 220, T['green'], R['green'], 8))
+
+    # -------------------------------------------------------- A · Parliament
+    b.append(F.text(288, 90, 'PARLIAMENT, AT WESTMINSTER', 11.5, R['crimson'], True))
+    b.append(f'<rect x="288" y="152" width="230" height="8" rx="2" fill="{R["slate"]}" opacity="0.45"/>')
+    for i, x in enumerate((306, 342, 378, 414, 450)):
+        b += person(x, 152, 40, 'crimson', 'band')
+    b.append(f'<rect x="552" y="112" width="30" height="34" rx="2" fill="{PAPER}" stroke="{R["crimson"]}" stroke-width="1.4"/>')
+    b.append(f'<line x1="558" y1="121" x2="576" y2="121" stroke="{R["crimson"]}" stroke-width="1.2"/>')
+    b.append(f'<line x1="558" y1="129" x2="576" y2="129" stroke="{R["crimson"]}" stroke-width="1.2"/>')
+    b.append(f'<line x1="558" y1="137" x2="570" y2="137" stroke="{R["crimson"]}" stroke-width="1.2"/>')
+    b.append(F.text(590, 120, 'the charter', 11, R['crimson'], True))
+    b.append(F.text(590, 136, 'renewable, and on', 11, MUTE))
+    b.append(F.text(590, 150, 'terms it could set', 11, MUTE))
+    b.append(F.text(288, 178, 'It licensed; it did not direct. That is the whole of its power until 1773.', 11, INK))
+
+    # --------------------------------------------------- B · Court of Directors
+    b.append(F.text(288, 304, 'COURT OF DIRECTORS', 11.5, R['indigo'], True))
+    b.append(F.text(288, 320, 'twenty four men, elected by the proprietors', 11.2, MUTE))
+    b.append(f'<rect x="316" y="382" width="400" height="9" rx="3" fill="{R["slate"]}" opacity="0.5"/>')
+    b.append(f'<line x1="336" y1="391" x2="336" y2="414" stroke="{R["slate"]}" stroke-width="3" opacity="0.45"/>')
+    b.append(f'<line x1="696" y1="391" x2="696" y2="414" stroke="{R["slate"]}" stroke-width="3" opacity="0.45"/>')
+    for i in range(12):
+        b += person(320 + i * 33, 382, 50, 'indigo', 'wig')
+    for i in range(12):
+        b += person(320 + i * 33, 432, 40, 'indigo', 'back', op=0.85)
+    b.append(F.text(316, 470, 'They appoint the governors and decide war, alliance and peace.', 11.2, INK))
+    b.append(F.text(316, 486, 'They hold the patronage of every writership and cadetship.', 11.2, INK))
+    # the bracket that makes the number countable
+    b.append(f'<path d="M300 340 q-10 0 -10 12 l0 50 q0 12 -10 12 q10 0 10 12 l0 50 q0 12 10 12" '
+             f'fill="none" stroke="{R["indigo"]}" stroke-width="1.6"/>')
+    b.append(F.text(276, 414, '24', 15, R['indigo'], True, anchor='end'))
+
+    # -------------------------------------------------- C · Court of Proprietors
+    b.append(F.text(288, 618, 'COURT OF PROPRIETORS', 11.5, R['gold'], True))
+    b.append(F.text(288, 635, 'the general body of stockholders, who elected the directors', 11.2, MUTE))
+    for i in range(16):
+        b += person(300 + i * 27, 700, 50 if i % 2 == 0 else 45,
+                    'gold' if i % 2 == 0 else 'amber', 'hat')
+    b.append(F.text(300, 730, 'One vote to a holder of stock above the property qualification, in proportion', 11.2, INK))
+    b.append(F.text(300, 746, 'to stock. An office worth money bought a vote, and a vote protected the office.', 11.2, INK))
+
+    # ------------------------------------------------------------ D · India
+    b.append(F.text(798, 304, 'INDIA', 11.5, R['green'], True))
+    b.append(F.text(798, 320, 'no office filled', 11, MUTE))
+    b.append(F.text(798, 334, 'from India', 11, MUTE))
+    for i, (nm, sub) in enumerate((('Bengal', 'Governor and council'),
+                                   ('Bombay', 'answers to London'),
+                                   ('Madras', 'answers to London'))):
+        y = 358 + i * 44
+        b.append(F.rect(796, y - 18, 140, 36, PAPER, R['green'], 5, sw=1))
+        b.append(F.text(806, y - 2, nm, 12, INK, True))
+        b.append(F.text(806, y + 12, sub, 11, MUTE))
+    b.append(F.text(798, 486, 'No Indian holds any office.', 11, MUTE))
+
+    # ------------------------------------------------------ the four connectors
+    def drop(x, y1, y2, tone, dash=None):
+        return [F.line(x, y1, x, y2, R[tone], 1.7, dash=dash, arrow=True)]
+
+    def label(y, text, tone, dash=None, x=30, w=200):
+        out = [F.rect(x, y, w, 40, PAPER, R[tone], 5, sw=1, dash=dash)]
+        for i, ln in enumerate(F.wrap(text, 11, w - 16)[:2]):
+            out.append(F.text(x + 8, y + 16 + i * 13, ln, 11, R[tone], True))
+        return out
+
+    b += drop(246, 190, 276, 'crimson', dash='5 4')          # charter
+    b += label(213, 'grants the charter, and may refuse to renew it', 'crimson', dash='5 4')
+    b += drop(742, 594, 506, 'indigo')                        # election, upward
+    b.append(F.rect(632, 522, 108, 56, PAPER, R['indigo'], 5, sw=1))
+    for i, ln in enumerate(('elects, one vote', 'to a holder of', 'stock')):
+        b.append(F.text(640, 540 + i * 14, ln, 11, R['indigo'], True))
+    b += drop(258, 500, 590, 'crimson', dash='5 4')            # override, downward
+    b += label(544, 'may reverse any decision of the directors', 'crimson', dash='5 4')
+    b.append(F.line(752, 390, 776, 390, R['green'], 1.7, arrow=True))
+
+    b.append(F.rect(30, 618, 200, 74, T['crimson'], R['crimson'], 6, sw=1))
+    b.append(F.text(40, 640, 'The clause Pitt removed', 11, R['crimson'], True))
+    b.append(F.text(40, 654, 'in 1784', 11, R['crimson'], True))
+    b.append(F.text(40, 672, 'The proprietors could', 11, MUTE))
+    b.append(F.text(40, 684, 'reverse the directors,', 11, MUTE))
+
+    svg = F.frame(806, '\n'.join(b),
+                  'London, 1772: the Company as a small parliament',
+                  'Three tiers of the East India Company in London. The proprietors elect the twenty '
+                  'four directors and may reverse them; Parliament grants the charter; the directors '
+                  'appoint every office in India.',
+                  note='Read the arrows as directions of authority. The proprietors elect the directors '
+                       'and may reverse them; Parliament grants the charter, and a charter can be '
+                       'refused; the directors appoint and instruct India. Every statute in this chapter '
+                       'is an attempt to cut one of these arrows.')
+    return ('London, 1772: the proprietors, the twenty four directors, Parliament and India',
+            svg,
+            'The proprietors elect the twenty four directors, who appoint every office in India; '
+            'Parliament holds the charter; and the clause that Pitt\u2019s Act of 1784 removed is the '
+            'power of the proprietors to reverse the directors.')
+
 FIGS = {
     'ch01-machine': ch01_machine,
     'ch01-1773': ch01_1773,
@@ -478,6 +623,7 @@ FIGS = {
     'ch01-mp': ch01_mp,
     'ch01-tribal': ch01_tribal,
     'ch01-actors1773': ch01_actors1773,
+    'ch01-london': ch01_london,
 }
 
 
@@ -493,7 +639,7 @@ FACTS = {
     '01-P08-SIMLA-DEPUTATION': 'A delegation of thirty five Muslim notables led by Sir Aga Khan waits on Lord Minto, Viceroy, at Simla on 1 October 1906, and asks for separate electorates. The demand is written into the Indian Councils Act of 1909. Reconstruction.',
     '01-P09-SIMON-COMMISSION': 'Sir John Simon, chairman of the Statutory Commission, arrives at a railway station in 1928 to a crowd carrying black flags. Every member of the commission was British, and no party cooperated with it. Reconstruction.',
     '01-P10-ALLAHABAD-1765': 'Shah Alam II, the Mughal emperor, seated in his camp at Allahabad, grants the diwani of Bengal, Bihar and Orissa to the East India Company by a farman of 12 August 1765. Robert Clive, Governor of Bengal, receives it, and the nizamat is retained by the Nawab for a payment. Reconstruction.',
-    '01-P11-HOARE-COMMITTEE': 'A Joint Select Committee of both Houses sits under the chairmanship of Sir Samuel Hoare, Secretary of State for India, to consider the White Paper of 1933. Its report precedes the Government of India Act of 1935. Reconstruction.',
+    '01-P11-HOARE-COMMITTEE': 'A Joint Select Committee of both Houses sits under the chairmanship of the Marquess of Linlithgow, with Sir Samuel Hoare, Secretary of State for India, to consider the White Paper of 1933. Its report precedes the Government of India Act of 1935. Reconstruction.',
     '01-P12-INDIAN-MEMBERS': 'The Indian Councils Act of 1861 permitted the Governor-General to nominate Indians to his legislative council. The first were nominated in 1862, the beginning of a presence with no power to refuse anything. Reconstruction.',
     '01-P13-NANDAKUMAR': 'Sir Elijah Impey, first Chief Justice of the Supreme Court at Calcutta, presides over the trial of Maharaja Nandakumar for forgery in 1775. The trial is the event that produced the Amending Act of 1781. Reconstruction.',
     '01-P14-KARACHI-1931': 'The Congress session at Karachi in March 1931 ratifies the Gandhi-Irwin Pact and adopts a resolution on fundamental rights, with Sardar Vallabhbhai Patel, the Congress president, and Jawaharlal Nehru on the platform. Reconstruction.',
@@ -511,10 +657,10 @@ FACTS = {
     '01-P26-NORTH-1773': "Lord North, Prime Minister and First Lord of the Treasury, moves the Regulating Bill in the Commons on 18 May 1773. It carried the loan of 1.4 million pounds and the first statutory regulation of the Company's Indian government. Reconstruction.",
     '01-P27-ILBERT-BILL': 'A protest meeting against the Ilbert Bill of 1883, which would have allowed Indian magistrates to try European offenders. The agitation against it is the first organised defence of racial privilege, and it produced the counter-mobilisation of the Congress two years later. Reconstruction.',
     '01-P28-FLAG-SATYAGRAHA': 'Satyagrahis hoist the national flag over the Victoria Town Hall at Jabalpur on 18 March 1923, against the order of the district magistrate. The police pulled it down, the Congress members of the municipality resigned, and the agitation moved to Nagpur under Sardar Vallabhbhai Patel. Reconstruction.',
-    '01-P29-BHAGNADIH': 'Sidhu and Kanhu Murmu, with their brothers Chand and Bhairav, declare the Santhal hul at Bhagnadih in the Rajmahal hills on 30 June 1855. The rising produced Act XXXVII of 1855 and the Santhal Parganas. Reconstruction.',
+    '01-P29-BHAGNADIH': 'Sidhu and Kanhu Murmu, with their brothers Chand and Bhairav, declare the Santhal hul at Bhognadih (also written Bhagnadih) in the Rajmahal hills on 30 June 1855. The rising produced Act XXXVII of 1855 and the Santhal Parganas. Reconstruction.',
     '01-P30-1935-BILL': 'Sir Samuel Hoare, Secretary of State for India, presents the Government of India Bill in the Commons in 1935. It became the Act that gave the provinces autonomy, three lists and a Federal Court, and the Constitution of 1950 took its machinery. Reconstruction.',
     '01-P31-JALLIANWALA': 'A crowd enclosed in the Jallianwala Bagh at Amritsar on 13 April 1919 is fired on by troops under Brigadier General R. E. H. Dyer. The massacre emptied the reforms of 1919 of their credit. Reconstruction.',
-    '01-P32-REVENUE-AND-FAMINE': 'A revenue officer collects in the Bengal countryside while the famine of 1769 and 1770 kills perhaps a third of the province. The Company held the diwani and had no duty to relieve, which is the case for the Regulating Act of 1773. Reconstruction.',
+    '01-P32-REVENUE-AND-FAMINE': 'A revenue officer collects in the Bengal countryside while the famine of 1769 and 1770 kills about a third of the province. The Company held the diwani and had no duty to relieve, which is the case for the Regulating Act of 1773. Reconstruction.',
     '01-P33-BETUL': 'Villagers of the Satpura forests resist the forest law in the jungle satyagraha of 1930, at Ghodadongri in Betul under the Korku leader Ganjan Singh Korku, and at Turia in Seoni. The demand was for fuel, fodder and produce from land the village had always used. Reconstruction.',
 
     '01-I1': 'After Buxar the Company takes the diwani of Bengal, Bihar and Orissa '
@@ -525,7 +671,7 @@ FACTS = {
              'with a country.',
     '01-I3': 'Jallianwala Bagh, 13 April 1919: the same year\u2019s reforms offered '
              'dyarchy, and the massacre emptied the offer of credit.',
-    '01-I4': 'Three Round Table Conferences, 1930\u201332, follow the Simon report; '
+    '01-I4': 'Three Round Table Conferences, 1930 to 32, follow the Simon report; '
              'their conclusions reach the 1935 Act only through a British White '
              'Paper and a Joint Select Committee.',
     '01-I5': 'The partition of Bengal in 1905 produced the Swadeshi and boycott '
@@ -550,7 +696,7 @@ FACTS = {
     '01-I10': 'The Simla deputation of 1906 asks the Viceroy for separate representation; the '
               'Act of 1909 concedes it, and representation by community enters Indian statute '
               'for the first time.',
-    '08b-I1': 'The Constituent Assembly, 1946\u201349: 389 members at the start, '
+    '08b-I1': 'The Constituent Assembly, 1946 to 1949: 389 members at the start, '
               'one vote each, and the text drafted in eleven sessions.',
     '08b-I2': 'Article 15(4) and the queue: preferential treatment needs a '
               'reasonable classification, not a preference for one group as such.',
@@ -559,6 +705,31 @@ FACTS = {
     '08b-I4': 'Amendment and basic structure: Article 368 can change the text, '
               'not the identity of the Constitution.',
 }
+
+
+
+# The three caption clauses, verbatim, from the completion brief. A picture that does not
+# say what kind of picture it is invites the reader to trust it as a photograph. Every
+# image figure carries one of these, and the build refuses a figure that carries none.
+SCENE_KIND = {}    # scene id to 'drawn', 'photograph' or 'generated'
+
+CLAUSE = {
+    'drawn': 'Drawn by this course from public domain geodata.',
+    'photograph': 'Photograph: {archive}, {licence}.',
+    'generated': 'Reconstruction: an illustration, not a photograph; details indicative.',
+}
+
+
+def clause(kind='generated', **kw):
+    return CLAUSE[kind].format(**kw) if kw else CLAUSE[kind]
+
+
+def _img_attrs(path, prefix):
+    """src, alt placeholder, width, height and lazy loading for one image file."""
+    import imgdim
+    dim = imgdim.size(os.path.join(HERE, '..', 'polity', 'assets', 'img', path))
+    dims = f' width="{dim[0]}" height="{dim[1]}"' if dim else ''
+    return f'src="{prefix}img/{path}"{dims} loading="lazy"'
 
 
 def scene_html(sid, number='', prefix='assets/'):
@@ -579,10 +750,14 @@ def scene_html(sid, number='', prefix='assets/'):
     title = scenes.get(sid.upper(), ('', sid, ''))[1]
     fact = FACTS.get(sid.upper(), '')
     num = f'<span class="fignum">{number}</span>' if number else ''
+    # the kind of picture, in the clause the brief fixes word for word; a generated scene is
+    # atmosphere and says so, so that no reader takes it for a photograph of the event
+    kind = SCENE_KIND.get(sid.upper(), 'generated')
     return ('<figure class="fig scene">'
-            f'<img src="{prefix}img/{hits[0]}" alt="{esc(title)}" loading="lazy">'
+            f'<img {_img_attrs(hits[0], prefix)} alt="{esc(title)}">'
             f'<figcaption>{num}<b>{esc(title)}</b>'
-            f'<span class="what">{fact}</span></figcaption></figure>')
+            f'<span class="what">{fact}</span>'
+            f'<span class="kind">{clause(kind)}</span></figcaption></figure>')
 
 
 def _plate(svg):
@@ -5896,7 +6071,8 @@ def ch01_answerdiagram():
                          'diagram first, and it disciplines the answer: machinery kept, purpose '
                          'changed.',
                     plate=True),
-            h)
+            'The Act on the left and the Constitution on the right, with the machinery kept, the '
+            'purpose replaced, and what was struck out and added listed beneath.')
 
 
 FIGS['ch01-answerdiagram'] = ch01_answerdiagram
@@ -6716,7 +6892,7 @@ def ch01_room1935():
     svg, _ = F.room(
         'London, 1933 to 1934. A Joint Select Committee sits on the White Paper, the princes are '
         'uncommitted, and the bill has to be drafted so that it cannot fail.',
-        [('Lord Lothian · chairman of the Joint Select Committee',
+        [('Lord Linlithgow · chairman of the Joint Select Committee',
           'A federation with the princes, even if the princes never join.',
           'He would not make accession conditional.', 'indigo'),
          ('Sir Samuel Hoare · Secretary of State',
@@ -6741,7 +6917,7 @@ def ch01_room1935():
             'inherited and repurposed.'],
          'green'),
         'London, 1934: the room that drafted 321 sections and ten schedules',
-        'Five parties at the Joint Select Committee of 1933 and 1934, Lothian, Hoare, Churchill, '
+        'Five parties at the Joint Select Committee of 1933 and 1934, Linlithgow, Hoare, Churchill, '
         'Willingdon and the princes, and the three results: provincial autonomy, a federation that '
         'never formed, and safeguards.',
         note='The bill is the longest statute in this chapter and the only one whose federal half '
@@ -7053,7 +7229,7 @@ def ch01_famine1770():
     svg, _ = F.story(
         [('The revenue is fixed', 'The Company holds the diwani from 1765 and collects the land '
           'revenue of Bengal as a settled demand, whatever the harvest does.', 'indigo'),
-         ('The harvest fails', 'The famine of 1769 and 1770 kills perhaps a third of the province '
+         ('The harvest fails', 'The famine of 1769 and 1770 kills about a third of the province '
           'and empties the districts that owe the revenue.', 'amber'),
          ('The demand is collected', 'Collection continues through the famine, because the demand '
           'was fixed before it and the Company has borrowed against it.', 'crimson'),
@@ -7230,3 +7406,25 @@ for _key, _fn in (('ch01-patronage', ch01_patronage), ('ch01-seats-chart', ch01_
                   ('ch01-charter1600', ch01_charter1600), ('ch01-money1765', ch01_money1765),
                   ('ch01-montagu', ch01_montagu)):
     FIGS[_key] = _fn
+
+# ------------------------------------------- part 3, the three movement sheets
+# The plates are drawn by tools/sheets_ch01.py with the measured plate grammar, because a
+# register of nine particulars is exactly the kind of drawing that a hand-typed SVG gets
+# wrong: a label that does not fit is not ugly, it runs across its neighbour.
+import sheets_ch01 as _sheets  # noqa: E402
+
+
+def _sheet(fn):
+    def built():
+        svg, (title, caption) = fn()
+        return title, _plate(svg), caption
+    return built
+
+
+for _key, _fn in (('ch01-sheet-champaran', _sheets.champaran),
+                  ('ch01-sheet-kheda', _sheets.kheda),
+                  ('ch01-sheet-bardoli', _sheets.bardoli),
+                  ('ch01-sheet-khilafat', _sheets.khilafat),
+                  ('ch01-sheet-chauri', _sheets.chauri),
+                  ('ch01-sheet-moplah', _sheets.moplah)):
+    FIGS[_key] = _sheet(_fn)

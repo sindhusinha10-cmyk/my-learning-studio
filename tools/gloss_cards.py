@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+"""SPENT, 26 October 2026. the gloss patcher was written against the pre-split section ids
+(s1-2, s1-3 and so on) and has already been applied. The chapter was recut into three parts
+and those ids are now aliases, so this script is kept as a record of what it did and not as
+a tool. The old to new map is polity/work/01/36-section-map.csv.
+"""
 """Put a Hindi gloss line on each of the fourteen cards.
 
 The body of the chapter is English with Hindi for the key term, which is what a
@@ -8,7 +13,12 @@ keyed by its data-card attribute, and is idempotent: a card that already carries
 class="hi" is skipped.
 """
 import os
+import os
 import re
+import sys
+
+if not os.path.exists('polity/book/src/01b-company-rule.html'):
+    sys.exit('run this from the repository root, and note that it is spent: see the header')
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(HERE, '..', 'polity', 'book', 'src')

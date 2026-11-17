@@ -1,0 +1,120 @@
+book	unit	round	checkpoint	target	action	count	gate	needs	status
+polity	P00	R3	CP1	32 pages	the fifteen gates built and proved on broken fixtures	15	check_all	tools/	done
+polity	P01	R4	CP2	facsimile-proof.html	the English handwritten page, Kalam, at 1200, 768 and 360	1	facsimile	none	done
+polity	P02	R4	CP2	facsimile-hindi.html	the Hindi page, the Devanagari face, one conjunct read at all three widths	1	facsimile	Kalam devanagari, a 200 word budget	ready
+polity	P03	R11	CP0	polity/resource/	OCR every volume not yet read: 5 blind volumes, 1131 pages with no text layer	1131	none, a reading log	pymupdf, the OCR corpus	ready
+polity	P04	R11	CP0	MISSING-FACTS-REGISTER-01.tsv	triage 374 rows to zero open, every row printed, covered, artefact or not owed with the reason	374	register_check	the register copied from the planner	ready
+polity	P05	R11	CP0	COVERAGE-MAP.md	the volume to chapter to station coverage map, one row per fact	39	none, a table	P03 and P04	blocked
+polity	P06	R11	CP0	AUTHORITY-DISAGREEMENTS-01.md	the four authority disagreements written with both readings	4	none, a page	P03	ready
+polity	P07	R9	CP4	98 station(s)	split every station over 650 words before any block is placed; chapter 01 holds the nine largest	98	selfcontained, render	the station list by id	ready
+polity	P08	R9	CP4	30 chapter(s)	place the 163 current affairs blocks, 122 of them resolving a to verify row first	163	check_current_affairs	CA-REGISTER-01.tsv copied by path	ready
+polity	P09	R9	CP4	30 station(s)	the MP station paragraph, one per chapter group, 6 2 4 4 14 by group	30	check_current_affairs	CA-MP-SECTION-PLAN.md	ready
+polity	P10	R9	CP4	8 thin page(s)	the eight thin pages brought up to their station band	8	selfcontained	P07	blocked
+polity	P11	R9	CP4	sA-0 to sA-2	the ledger as Appendix A, one dated digest, no new numbered chapter	3	check_numbering	P08	blocked
+polity	P12	R10	CP4	30 chapter(s)	three to five cross links each, twelve fields, no bare see also, no hand made return	65	check_links	P07 and P08	blocked
+polity	P13	R10	CP4	LINK-MATRIX.md	the link matrix printed, one row per link	65	check_links	P12	blocked
+polity	P14	H2	CP3	25-regulatory-quasi-judicial.html	Pilot A: 5 stations to 7, three plates with five fields, one representation map	3	check_plates, render	the plate policy	ready
+polity	P15	H3	CP3	13-union-legislature.html	Pilot B: the room plate, sixteen stations already in band	1	check_plates, render	the plate policy	ready
+polity	P16	R5	CP8	29a method	display 28 method half, four stations, two figures	4	render	P14	blocked
+polity	P17	R6	CP8	29b to 29e	display 28 banks, twelve facsimile models, each labelled practice	12	facsimile	P16	blocked
+polity	P18	R7	CP9	28a to 28e	display 27 the prelims bank, nine stations, stock printed as it is	9	check_keys	P08	blocked
+polity	P19	W7	CP9	04a to 04g	chapter 04, seven pages, 31 stations, 503 article entries, eight plates	503	check_numbering	P20, because eight of its plates are drawn on that layer; ARTICLE-LEDGER-01.tsv exists	blocked
+polity	P20a	W2	R8F	tools/figkit.py fs()	the computed floor 11 x W / 739 in figkit.fs(), check_render exit 0	392	render	none	done
+polity	P20b	W2	CP9	the 172 drawing(s)	the growth: layouts re-wrap and the frame grows to its lowest ink, 0 words lost	172	render, figcheck	P20a	done
+polity	P20c	W2	CP9	the 26 plate(s)	the wide canvases and the facsimile shown at its own size, check_render exit 0	26	render	P20a	done
+polity	P21	W2	R8F	polity/work/PLATE-PROOF-01.tsv	the proof sheet: 392 rows, clean 392, below floor 0, unmeasured 0	179	render	P20	done
+polity	P22a	W3	R8F	tools/figcheck.py	the ceiling moves 22 to 26 at the 980 standard, the grid counts as axes with four labels, the failure line prints the count against the ceiling	62	figcheck	none	done
+polity	P22b	W3	CP3	the 25 no-axis drawing(s)	each settled one of three ways: draw the relation, convert to a table or card stack, or pass the grid test; the count that leaves the population is printed	25	figcheck	P22a	done
+polity	P22c	W3	CP3	the 7 drawing(s) over 26 nodes	32, 43, 69, 91, 102, 116 and 202 nodes: split into their parts or declared a plate and passed by check_plate_context	7	figcheck	P22a	done
+polity	P23	W2	R8F	13 plate(s)	done by supersession: the computed floor cleared all thirteen and none moved to prose	13	render, plates	P22	done
+polity	P24	R8	CP6	183 station(s)	the pattern backfill, every station carrying its context and its gloss	183	plate context strict	P23	blocked
+polity	P25	R8	CP6	7 flag(s)	the seven flags closed	7	annot	P24	blocked
+polity	P26	R8	CP6	plates	the names into plates, every person introduced before acting	234	plate context strict	P24	blocked
+polity	P27	R8	CP6	scenes	the scenes, text inside the image, no picture without a named carrier	0	images	P26	blocked
+polity	P28	R8	CP6	71 figure(s)	the 71 rewrites the sheet named	71	render	P23	blocked
+polity	P29	R8	CP6	47 station(s)	chapter 01 surgery: p3-s6 7374 words and the eight others over 2000	9	selfcontained	P07	blocked
+polity	P30	R8	CP6	59 file(s)	the image deletion commit, last, after every page is final	59	images	P27	blocked
+polity	P31	all	CP6	117 marker(s)	every to verify carries the date tried and the source named	117	annot	P08	ready
+polity	P32	R8F	CP9	226 block(s)	the plate context strict gate taken from 226 undeclared to zero	226	plate context strict	P24	blocked
+polity	P33	R13	CP9	49 page(s)	the press audit, every gate fresh, the definition of done printed	11	check_all	every row above	blocked
+polity	P34	R13	CP9	17 page(s)	the build reconciled: 49 served pages, one index, no orphan	17	check_numbering	P19 and P16 to P18	blocked
+polity	P35	H2	CP7	02-making-of-constitution	the display 02 plate gate the auditor packet carries and this ledger did not: the 389 seat arithmetic plate proved before the founding batch	1	check_plates	PLATE-CONTEXT-STANDARD-01.md	ready
+polity	P36	CP0	CP0	WORK-UNITS-01.tsv	reconcile the auditor requirement sets into this ledger: one row per requirement, duplicates named with the master row chosen, the count reprinted and compared	6	check_all --work	the auditor packet at its locked commit	ready
+polity	P37	CP9	CP9	one event, one record	the cross book topic graph: the two dozen events four books share, each pointing at the register row that owns it	24	check_all --work	CA-REGISTER-01.tsv	blocked
+mp-gk	P40	S0	S0	its own shelf	shelf intake: list the State volumes, hash each, prove each title page, mark born digital or OCR	to count	none	a file list	ready
+mp-gk	P41	S1	S1	syllabus spine	map every MPPSC Paper 1 and Paper 2 phrase to one chapter home, then to one station	to count	none	the MPPSC syllabus as published	blocked
+geo	P42	S0	S0	its own shelf	shelf intake: list the Geography volumes, hash each, prove each title page, mark born digital or OCR	to count	none	a file list	ready
+geo	P43	S1	S1	syllabus spine	map every syllabus phrase to one chapter home	to count	none	the UPSC and MPPSC geography syllabus	blocked
+hist	P44	S0	S0	its own shelf	shelf intake: list the History volumes, hash each, prove each title page, mark born digital or OCR	to count	none	a file list	ready
+hist	P45	S1	S1	syllabus spine	map every syllabus phrase to one chapter home	to count	none	the UPSC and MPPSC history syllabus	blocked
+ancmed	CANCMED01	S0	S0	Ancient and Medieval History charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
+eco	CECO01	S0	S0	Indian Economy charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
+env	CENV01	S0	S0	Environment and Ecology charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
+scitech	CSCITECH01	S0	S0	Science and Technology charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
+ethics	CETHICS01	S0	S0	Ethics Integrity and Aptitude charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
+cayear	CCAYEAR01	S0	S0	Current Affairs Yearbook charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
+csat	CCSAT01	S0	S0	CSAT and Aptitude charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
+essayhi	CESSAYHI01	S0	S0	Essay and General Hindi charter	the book charter of File 06 filled from the subject adapter: exams, languages, source class and visual grammar; no production file	9	none	Polity release at CP9	blocked
+polity	P38	R14	CP6	01d-governors-general.html and 01e-viceroys.html	the forty portrait rows of the office, eight era openers, the closing plate and the question block	40	check_chapter	PORTRAIT-REGISTER-01.tsv	blocked
+polity	P39	R14	CP6	PORTRAIT-REGISTER-01.tsv	every tenure either cleared with a file, a holder, a licence and a credit line, or set to print in type	41	check_copy	RULINGS-IMAGE-AND-GOVERNOR-GENERAL-01.md	ready
+polity	P40	R14	CP6	the 280 lines	every reader facing line that talks about the page replaced with a line that can be false	280	check_copy	tools/check_copy.py	ready
+polity	P41	R15	CP9	tools/build_capstone.py	the one generator for the four generated back matter parts, reading one canonical register each	4	check_parity	P19 and P38	blocked
+polity	P42	R15	CP9	tools/check_parity.py	the parity gate: seven rules, a clean fixture that passes and a drifted fixture that fails	7	check_parity	P41	blocked
+polity	P43	R15	CP9	30a-office-cards.html (B.1)	40 generated office revision cards from 01d and 01e, no new fact and no picture	40	check_parity	P38 and P42	blocked
+polity	P44	R15	CP9	30b-article-index.html (B.2)	503 generated index rows from ARTICLE-LEDGER-01.tsv, article, heading, status, purpose, station	503	check_parity	P19 and P42	blocked
+polity	P45	R15	CP9	30c-amendments-register.html (B.3)	106 amendment rows, each with assent locator, commencement, provisions touched and present effect	106	check_parity	P42	blocked
+polity	P46	R15	CP9	30d-doctrines-index.html (B.4)	doctrine rows with case, year, bench strength, ratio, later status and home station	60	check_parity	P42	blocked
+polity	P47	R14	CP9	the measurement set	station_words.py wired into every packet report, the home and station aware coverage audit, and the book and site build checks	4	check_all	P03	ready
+polity	P48	W1	CP9	polity/03-elite-document.html	retire the orphan page: the source to _retired, the served URL to the four line stub naming 03b-the-charges.html as its carrier	1	build_polity	RULING-ROUND-02-DOUBTS-01.md section 2.1	ready
+polity	P49	W1	CP8	tools/coverage_audit.py --gaps	the gap gate reads the registered home page first, prints the station ids, returns the four states and covers all 36 rows	36	coverage	RULING-ROUND-02-DOUBTS-01.md section 2.3	ready
+polity	P50	W2	CP9	the 739 native figure pass	retired: duplicate of P20 to P23, which carry the same plate work under one lead	326	render	P49 and check_render	done
+polity	P51	W10	CP9	polity/research/AMENDMENTS-REGISTER-01.tsv	the 106 amendments in one register: number, year, assent locator, commencement, provisions touched, present effect, source, home station	106	planner	a source opened for every row; owed before W8	blocked
+polity	P52	W10	CP9	polity/research/DOCTRINES-REGISTER-01.tsv	the doctrine rows in one register: question, case, year, bench, ratio, later status, source, home station	60	planner	a source opened for every ratio; owed before W8	blocked
+polity	P53	W9	CP9	polity/research/QUESTION-LEDGER-01.tsv	one row a printed question: service, year, paper, stage, marks, id, home display, home station, official key, reasoned key, source	1	planner	MPPSC first and UPSC second, never mixed; owed before W7	blocked
+polity	P54	W3	CP3	the 12 own-width drawing(s)	each given a scroll frame like figure.fig.page, or narrowed to the column: 6 on 01c at 980, 3 on 02-making, 3 on 03a-the-assembly	half done: 7 of 13 own-width figures framed, 6 render at 7.40 to 8.67 px at the column	render	the verification at df6f15e	done
+polity	P55	W3	CP3	tools/check_current_affairs.py, check_links.py, check_keys.py, check_all.py	a gate with no block to check exits 1 and not 0, and check_all runs check_chapter and coverage_audit so its verdict covers the gates it names	4	check_all	the verification at df6f15e	done
+polity	P56	W3	CP3	tools/coverage_audit.py --gaps patterns	each row is matched by its own subject phrase, printed in the output; a LOOSE single word pattern may never return TREATED, because G-34 and G-35 are today certified by the words Parliament and Supreme Court	36	coverage	the certificate at df6f15e	done
+polity	P57	W9	CP8	the 14 hand drawn diagram image(s)	8 English diagrams, 2 Hindi, 4 paper stocks, each generated from supply only labels and accepted on a downloaded transcript; the answer body is never an image	14	facsimile	PROMPT-OMNI-HANDWRITTEN-01.md	ready
+polity	P58	W7	CP4	the two office chapter(s) and the four unscored page(s)	01d and 01e carry sourced, credited photographs or the requirement is withdrawn in writing; 04-mains-answer is scored or retired and the three orphans deleted	6	check_chapter	the verification at c537437	ready
+polity	P59	W7	CP4	the image ledger and the 35 reconstruction(s)	every file in polity/assets/img has a ledger row, every served scene is captioned as a reconstruction with a source per stated fact, the 21 legacy jpg converted or retired, 0 unaccounted	35	check_images	FINAL-IMPLEMENTOR-ONE-SHOT-ORDER.md	ready
+polity	P60	W7	CP4	the six own-width drawing(s) still unframed	a drawing over 950 px emits class fig page, so the six on 02 and 03a scroll at 739 instead of printing at 7.40 to 8.67 px	6	render	the verification at c537437	done
+polity	P61	W7	CP4	tools/run_all_gates.sh and the gate run tsv	the twelve gates run unpiped in one command, each exit written to a tsv, and the script prints every exit even when one fails	12	report	FINAL-IMPLEMENTOR-ONE-SHOT-ORDER.md	done
+polity	P62	W8	CP5	the eleven current affairs page(s) and the LINK block(s)	a station per page that carries none, 15 stations written, 21 pages reaching 23, and the LINK blocks placed so check_current_affairs and check_links exit 0 from a real count	11	check_all	CERTIFICATE-VOLUME-1-02.md	done
+polity	P63	W8	CP5	the 14 station(s) without a plate and the 4 plate(s) under budget	the R8 backfill closing check_plates: 14 stations given their plate or a written withdrawal, 4 plates brought to budget	18	check_plates	CERTIFICATE-VOLUME-1-02.md	ready
+polity	P64	W8	CP5	tools/check_plates.py text_measure and ch01-simon-hub	labels counted one per text element with its tspans joined, so a wrapped line is not a second label; the hub drawn to 18 or exempted with a reason in the tool table; a seeded three-line ten-label plate must still fail	2	check_plates	CERTIFICATE-VOLUME-1-03.md	partial
+polity	P65	W8	CP5	tools/check_plates.py EXEMPTIONS scope	an exemption waives the reason it names and not every reason: numerals below the floor and a raster must still fail on an exempt plate, with a seeded case for both	1	check_plates	CERTIFICATE-VOLUME-1-04.md	ready
+polity	P66	W9	CP6	the three gold pilot station(s)	one overloaded, one room or proceeding, one current affairs station, each with a visual carrying three station facts, a text twin, a falsifiable caption and a human read at three widths	3	census_station_visual	AUDIT-POLITY-EXAM-IMAGE-02.md	ready
+polity	P67	W9	CP6	the 144 station(s) with no visual	wave 1 of the station floor: 144 built stations given an explanatory visual that carries station facts, or a written reason it needs none	144	census_station_visual	LEDGER-VISUAL-DENSITY-01.tsv	blocked
+polity	P68	W9	CP6	the ten held image(s) and the served register	ten held scenes wrapped in an SVG overlay under R-EX-14, zero retired, the 59 available files kept as the reserve, and eleven register fields per served raster	10	check_images	AUDIT-POLITY-EXAM-IMAGE-02.md	ready
+polity	P69	W9	CP7	the 163 current affairs row(s)	six fields each, opened date included, resolved to the station and back, MP kept separate	163	check_current_affairs	MATRIX-CURRENT-COVERAGE-01.tsv	ready
+polity	P70	W9	CP7	the 24 prelims item(s) and the paper inventory	MODEL or PRACTICE at card level, six fields per item, and the official inventory before any PYQ claim	24	census_prelims_class	LEDGER-QUESTION-PROVENANCE-01.tsv	ready
+polity	P71	W9	CP7	the 4 gold then 24 production mains answer(s)	one device in 10 marks, two in 15, at the turn, spine provenance, examiner layer, six Hindi with the first page proofed	28	census_mains_floor	LEDGER-MAINS-PRODUCTION-01.tsv	blocked
+polity	P72	W9	CP6	the scene overlay contract and its census	a raster base layer with an SVG overlay carrying three station facts, a dateline and an HTML legend twin; forty eight fonts of the eight item contract enforced by census_scene_overlay.py with a selftest	10	census_scene_overlay	RULING-EX-14-OVERLAY.md	ready
+polity	P73	W9	CP6	the ten check built surface census	one command, ten codes, nine thresholds, eighteen test cases, refused on the live book and passing on a clean fixture	10	census_built_surface	tools/census_built_surface.py	done
+polity	P74	W9	CP6	the eight repair stories and two generator orders	stories I-01 to I-08 with one census code each, three image stories, four decisions to the Chief Architect	22	USER-STORY-ACCEPTANCE-POLITY-REMEDIATION-01.tsv	SPECKIT-POLITY-REMEDIATION-01.md	done
+polity	P75	W9	CP6	the plate exemption patch	one line in check_plates.py and two halves of a selftest, probe reverses to REFUSED, the only mark between 97 and 100	1	plate_exemption_probe	PATCH-PLATES-EXEMPTION-01.md	ready
+polity	P76	W9	CP6	the ruling answer and the Omni role correction	D-01 to D-06 answered, generator given no repository duty, ingestion moved to Antigravity, two unpushed files named	6	RULING-RESPONSE-47-03	PROMPT-OMNI-SCENE-PLATES-01.md rev 02	done
+polity	P77	W9	CP6	the final certificate	100 of 100 at d3d5d79, twelve of twelve green, the two deliverables measured on the built surface, five open defects carried in the document	12	run_all_gates.sh + nodash	CERTIFICATE-VOLUME-1-05.md	done
+polity	P78	W9	CP6	the post certificate work queue	twenty counts with no base first, then 96 silent sections, 24 unlabelled items, 31 chapters without a fact card, the scene overlays, lists, facsimiles and reveals	9	census_built_surface	ORDER-TO-IMPLEMENTOR-50-01.md	ready
+polity	P79	W9	CP6	the chief architect review prompt	three volumes inventoried, eight economy defects with proofs, ten questions with defaults, commands to check every number	10	PROMPT-CHIEF-ARCHITECT-REVIEW-01	none	done
+polity	P80	W9	CP6	polity/speckit/STORY-LEDGER-01.tsv	281 stories derived from the census and the parity run, so the queue cannot be short of work	281	build_polity_stories.py	census + parity	done
+polity	P81	W9	CP6	polity/speckit/00-CONSTITUTION.md	twelve clauses binding every unit	12	read	none	done
+polity	P82	W9	CP6	polity/speckit/01 to 07 and README	the spec, the plan, the contracts, the waves, the tests, the human review, the quickstart, the entry point	9	read	none	done
+polity	P83	W9	CP6	tools/next_work.py	three exits that mean three things, and dependencies that withhold a child	3	test_story_framework	ledger	done
+polity	P84	W9	CP6	tools/tests/test_story_framework.py	eight cases on the framework, 0 failures	8	exit 0	none	done
+polity	P84	W10	CP7	s9-1 10-amendment-basic-structure.html	correct the Article 368(2) figure label and add check RP10	1	representation_audit --check RP10	read	ready
+polity	P85	W10	CP7	24, 19 and 12	split 311 over long paragraphs on three pages, keeping every gloss	311	representation_audit --check RP01 --page	audit	ready
+polity	P86	W10	CP7	MATH-DUTY-01.tsv	98 open arithmetic duties, majority and money share first	98	build_math_duty --check	audit	ready
+polity	P87	W10	CP7	RP04	18 duplicated drawings and 9 drawings with no article and no number	27	representation_audit --check RP04	audit	ready
+polity	P88	W10	CP7	30 exam items and 12 Mains questions	the expandable station row, pattern three of INTERACTIVE-SVG-SPEC-01	42	representation_audit --check RP08	audit	blocked
+polity	P89	W10	CP7	RP06	a trap pair and a ledger row on 17 displays, 02 and 05 first	17	representation_audit --check RP06	audit	ready
+polity	P90	W10	CP7	7 scene plates	raster plus annotation overlay plus legend of three, licence recorded	7	asset_register --check	audit	blocked
+polity	P91	W10	CP7	28b 28c 28d 29c	a provenance label on every item, official rows with year paper and key	30	census_built_surface --check QP01	audit	ready
+polity	P92	W10	CP7	polity/research	numbered requests matched to numbered results, four ledgers, current registers reconciled	1	intake check	pack	ready
+polity	P93	W11	CP8	29c 28b 28c 28d	the print twin: 61 closed disclosures reopened for print, 28d exempted by name as withheld	61	representation_audit --check RP11	attest 52 s3	ready
+polity	P94	W11	CP8	28d-prelims-mocks.html	a MODEL label on the twelve mock rows, six MPPSC and six UPSC, not eight	12	census_built_surface --check QP01	attest 52 s4	ready
+polity	P95	W11	CP8	01c-crown-and-transfer.html	270 paragraphs over the ceiling on the largest page in the book, 28043 words	270	representation_audit --check RP01 --page	attest 52 s8	ready
+polity	P96	W11	CP8	MATH-DUTY-01.tsv	91 open arithmetic duties, majority and money share first	91	build_math_duty --check	audit	ready
+polity	P97	W11	CP8	polity/audit/FACT-LEDGER-IMPLEMENTOR-01.tsv	the implementor's own fact ledger, one row per trap, ten columns	1	read	ruling 90	ready
+polity	P98	W11	CP8	02 08b 16	the remaining 15 displays with no trap, three first	15	representation_audit --check RP06	audit	ready
+polity	P99	W12	CP9	the hand typed order	closed at amendment A-01: orders are now generated by tools/order_for.py from the ledger row, so no P number is typed by hand again	1	order_for.py	speckit 08	done

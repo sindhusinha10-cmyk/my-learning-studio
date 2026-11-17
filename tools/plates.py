@@ -174,6 +174,27 @@ PLATES = {
 }
 
 
+
+CLAUSE = {
+    'drawn': 'Drawn by this course from public domain geodata.',
+    'photograph': 'Photograph: {archive}, {licence}.',
+    'generated': 'Reconstruction: an illustration, not a photograph; details indicative.',
+}
+PLATE_KIND = {}    # key to 'drawn', 'photograph' or 'generated'
+
+
+def _attrs(stem, prefix):
+    """The img attributes every picture carries: real dimensions, so the page does not jump,
+    and lazy loading, so a long chapter does not cost the reader a minute of waiting."""
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import imgdim
+    dim = imgdim.size(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'polity',
+                                   'assets', 'img', stem))
+    dims = f' width="{dim[0]}" height="{dim[1]}"' if dim else ''
+    return f'src="{prefix}img/{stem}"{dims} loading="lazy"'
+
+
 def plate_html(key, number='', prefix='assets/'):
     """One scene plate: picture, pins, caption, and the three-cell fact strip."""
     entry = PLATES.get(key)
@@ -188,9 +209,11 @@ def plate_html(key, number='', prefix='assets/'):
     strip = ''.join(
         f'<div class="fc"><span class="fh">{h}</span><p>{esc(t)}</p></div>'
         for h, t in zip(('What happened', 'Why it happened', 'What followed'), facts))
+    kind = PLATE_KIND.get(key, 'generated')
     return ('<figure class="fig sceneplate">'
-            f'<div class="plate-img"><img src="{prefix}img/{stem}" alt="{esc(alt)}" '
-            f'loading="lazy">{"".join(marks)}</div>'
+            f'<div class="plate-img"><img {_attrs(stem, prefix)} alt="{esc(alt)}">'
+            f'{"".join(marks)}</div>'
             f'<figcaption>{num}<b>{esc(caption)}</b>'
+            f'<span class="kind">{CLAUSE[kind]}</span>'
             f'<ol class="pinlegend">{"".join(legends)}</ol></figcaption>'
             f'<div class="factstrip">{strip}</div></figure>')
