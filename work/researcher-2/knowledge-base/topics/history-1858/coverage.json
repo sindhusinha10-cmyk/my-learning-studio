@@ -1,0 +1,124 @@
+[
+  {
+    "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+    "pdf_page": 230,
+    "printed_page": "200",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E05",
+      "H1858-E06",
+      "H1858-E10",
+      "H1858-E12",
+      "H1858-E13",
+      "H1858-E15"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  },
+  {
+    "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+    "pdf_page": 233,
+    "printed_page": "203",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E01",
+      "H1858-E02",
+      "H1858-E04",
+      "H1858-E08"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  },
+  {
+    "source_id": "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+    "pdf_page": 234,
+    "printed_page": "204",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E07",
+      "H1858-E14"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  },
+  {
+    "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+    "pdf_page": 229,
+    "printed_page": "200",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E01",
+      "H1858-E02",
+      "H1858-E08",
+      "H1858-E09"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  },
+  {
+    "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+    "pdf_page": 230,
+    "printed_page": "201",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E10",
+      "H1858-E11",
+      "H1858-E12"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  },
+  {
+    "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+    "pdf_page": 592,
+    "printed_page": "569",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E06"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  },
+  {
+    "source_id": "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+    "pdf_page": 612,
+    "printed_page": "589",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E01",
+      "H1858-E03",
+      "H1858-E04",
+      "H1858-E06",
+      "H1858-E07"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  },
+  {
+    "source_id": "SRC-e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+    "pdf_page": 152,
+    "printed_page": "136",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E03",
+      "H1858-E04",
+      "H1858-E07",
+      "H1858-E15",
+      "H1858-E18"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  },
+  {
+    "source_id": "SRC-f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+    "pdf_page": 52,
+    "printed_page": "306",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E16"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  },
+  {
+    "source_id": "SRC-f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+    "pdf_page": 53,
+    "printed_page": "307",
+    "status": "PARTIAL_TOPIC_SELECTION",
+    "evidence_ids": [
+      "H1858-E17"
+    ],
+    "omissions": "Other page elements and later developments not exhaustively captured; not a whole-page census."
+  }
+]

@@ -1,0 +1,11 @@
+test_all_expected_sources_used (__main__.PackTests.test_all_expected_sources_used) ... ok
+test_authored_files_zero_dashes (__main__.PackTests.test_authored_files_zero_dashes) ... ok
+test_hashes_and_bidirectional_page_links (__main__.PackTests.test_hashes_and_bidirectional_page_links) ... ok
+test_no_complete_or_primary_approval (__main__.PackTests.test_no_complete_or_primary_approval) ... ok
+test_rebuild_and_lexical_cases (__main__.PackTests.test_rebuild_and_lexical_cases) ... ok
+test_xml_accessibility_and_no_script (__main__.PackTests.test_xml_accessibility_and_no_script) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.102s
+
+OK

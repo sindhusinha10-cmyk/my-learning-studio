@@ -66,9 +66,9 @@ Feature: Chapter Learning & Cognitive Mastery
 
   Scenario: Distinguishing Council of India from the Governor-General
     Given the learner has read the 1858 institutional section
-    When presented with a changed-fact scenario regarding military and civil appointments
-    Then the learner correctly identifies Section 41 financial veto boundaries
-    And does not confuse the advisory council in London with the executive council in Calcutta.
+    When presented with a changed-fact scenario regarding administrative and crown authority
+    Then the learner correctly distinguishes the London Council oversight from the Governor-General executive administration in India
+    And does not treat public proclamations as automatic operational equality in civil service recruitment.
 ```
 
 ### Step 2: SpecKit Creation (Sub-Architect)
