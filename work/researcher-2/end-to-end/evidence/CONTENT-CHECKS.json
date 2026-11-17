@@ -1,0 +1,34 @@
+{
+  "topics": {
+    "polity": {
+      "lesson_words": 1573,
+      "svg_xml": "PASS",
+      "five_artifacts_present": true
+    },
+    "history": {
+      "lesson_words": 1309,
+      "svg_xml": "PASS",
+      "five_artifacts_present": true
+    },
+    "economy": {
+      "lesson_words": 1510,
+      "svg_xml": "PASS",
+      "five_artifacts_present": true
+    },
+    "geography": {
+      "lesson_words": 1424,
+      "svg_xml": "PASS",
+      "five_artifacts_present": true
+    },
+    "language": {
+      "lesson_words": 1443,
+      "svg_xml": "PASS",
+      "five_artifacts_present": true
+    }
+  },
+  "zero_dash": "PASS",
+  "source_hash_manifest": "work/researcher-2/evidence/SHOWCASE-CHECKS.json",
+  "patch_check": "git apply --check against pinned SubjectDetail and absent additive files: PASS",
+  "independent_review": "NOT RUN",
+  "learners": "NOT RUN"
+}
