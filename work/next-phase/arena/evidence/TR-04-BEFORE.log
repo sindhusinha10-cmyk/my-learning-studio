@@ -1,0 +1,42 @@
+test_cards_do_not_overlap (test_tr04_history.HistoryAuditTests.test_cards_do_not_overlap) ... FAIL
+test_h07_tradition_and_chronology_visible_and_twin (test_tr04_history.HistoryAuditTests.test_h07_tradition_and_chronology_visible_and_twin) ... FAIL
+test_h11_fig_and_twin_flag_folklore (test_tr04_history.HistoryAuditTests.test_h11_fig_and_twin_flag_folklore) ... FAIL
+test_h26_discloses_both_pib_dates_everywhere (test_tr04_history.HistoryAuditTests.test_h26_discloses_both_pib_dates_everywhere) ... FAIL
+test_source_and_distribution_parity (test_tr04_history.HistoryAuditTests.test_source_and_distribution_parity) ... ok
+
+======================================================================
+FAIL: test_cards_do_not_overlap (test_tr04_history.HistoryAuditTests.test_cards_do_not_overlap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/mp/work/next-phase/arena/tests/test_tr04_history.py", line 54, in test_cards_do_not_overlap
+    self.assertFalse(x < a+c and a < x+w and y < b+d and b < y+h,
+AssertionError: True is not false : 07: overlapping cards (490, 105, 220, 50) and (330, 70, 210, 50)
+
+======================================================================
+FAIL: test_h07_tradition_and_chronology_visible_and_twin (test_tr04_history.HistoryAuditTests.test_h07_tradition_and_chronology_visible_and_twin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/mp/work/next-phase/arena/tests/test_tr04_history.py", line 25, in test_h07_tradition_and_chronology_visible_and_twin
+    self.assertTrue('TRADITION' in svg, 'tradition label absent')
+AssertionError: False is not true : tradition label absent
+
+======================================================================
+FAIL: test_h11_fig_and_twin_flag_folklore (test_tr04_history.HistoryAuditTests.test_h11_fig_and_twin_flag_folklore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/mp/work/next-phase/arena/tests/test_tr04_history.py", line 34, in test_h11_fig_and_twin_flag_folklore
+    self.assertTrue('folklore' in svg.lower(), 'folklore label missing from SVG')
+AssertionError: False is not true : folklore label missing from SVG
+
+======================================================================
+FAIL: test_h26_discloses_both_pib_dates_everywhere (test_tr04_history.HistoryAuditTests.test_h26_discloses_both_pib_dates_everywhere)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/mp/work/next-phase/arena/tests/test_tr04_history.py", line 40, in test_h26_discloses_both_pib_dates_everywhere
+    self.assertTrue('PRID=1756123' in s, '2021 PIB citation missing')
+AssertionError: False is not true : 2021 PIB citation missing
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+FAILED (failures=4)

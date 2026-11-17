@@ -56,7 +56,7 @@ We do **not** force one framework everywhere; each is used only where its struct
 | **TR-01** | **Read-Only Audit of H07, H11, H13, H25-H28 & Gate Scope**<br>Write lock: `history/audit/KILO-HISTORY-AUDIT-01.md` + Section 5 of this register.<br>(Read-only on `history/book/src/{07,11,13,25,26,27,28}-*.html`) | `6ed87de1` | **Kilo** | **Arena AI** | GSD + Audit Checklist | Exact file:line anchors, priority (`P0/P1/P2`), blueprint crosswalk, source accuracy, SVG box/render check, `nodash.py` exit 0 on audit doc. | **READY FOR KILO (still awaiting):** at `d445227` the deliverable `history/audit/KILO-HISTORY-AUDIT-01.md` does not exist; Kilo's `work/next-phase/kilo/` artifact set is titled TR-01 but covers webapp work only (finding F-16); relabel requested so TR-04 unblocking stays unambiguous. |
 | **TR-02** | **Modern History SpecKit Implementation (`H16` & `H17`)**<br>Write lock: `history/book/src/16-advent-europeans-expansion.html`, `history/book/src/17-great-revolt-1857.html` (+ sync `history/book/16-*.html`, `17-*.html`) | `6ed87de1` | **Arena AI** | **Kilo** | Spec Kit (`SPEC-HIS-H16`, `SPEC-HIS-H17`) + BDD CLI | 6 stations (`S1-S6`), prescribed SVGs + captions + `.sr-only.visual-twin`, 3/5/11-marker answers, `verify_topic_acceptance.py`, `test_history_acceptance.py`, `nodash.py` exit 0. | **COMPLETE @ `5aef46d` (ARENA AI), REVIEW REQUESTED FROM KILO:** see evidence block below; Kilo to record anchored findings in Section 5 at `5aef46d`. |
 | **TR-03** | **Structural/CSS Remediation of Legacy History Drafts (`H02-H06, H08-H10, H12, H14-H15, H18-H24`)**<br>Write lock: `history/book/src/{02..06,08..10,12,14..15,18..24}-*.html` | After TR-02 | **Arena AI** | **Kilo** | GSD Wave + Spec Kit (for `H18-H24`) | Fix `16x -> 16px` CSS units, close `</div></body></html>`, add missing `.sr-only.visual-twin` & Mains suites, pass `verify_topic_acceptance.py` & `test_history_acceptance.py`. | **COMPLETE (ARENA AI), REVIEW REQUESTED FROM KILO:** Wave 1 `80f1dbc` (H02-H06), Wave 2 `e5a1b2f` (H09-H10, H12, H14-H15), Wave 3 `32af14c` (H18-H24); evidence in Section 5.3. |
-| **TR-04** | **Disposition of Kilo TR-01 Audit Findings on H07, H11, H13, H25-H28**<br>Write lock: `history/book/src/{07,11,13,25..28}-*.html` | Post TR-01 commit | **Arena AI** (default; or **Kilo** only if reassigned per row) | **Kilo** | GSD | Address every `P0/P1` finding with recorded disposition (`FIXED / DEFERRED / DOUBT_LOGGED`) + commit SHA + full gate pass. | **BLOCKED ON TR-01:** Owner directs immediate remediation after Kilo pushes the anchored audit. Audit absent at shared ref `9c78b0ab7b941574b578e006d42866f736ce721c`; no target files changed. See Section 5.11. |
+| **TR-04** | **Disposition of Kilo TR-01 Audit Findings on H07, H11, H13, H25-H28**<br>Write lock: `history/book/src/{07,11,13,25..28}-*.html` | Post TR-01 commit | **Arena AI** (default; or **Kilo** only if reassigned per row) | **Kilo** | GSD | Address every `P0/P1` finding with recorded disposition (`FIXED / DEFERRED / DOUBT_LOGGED`) + commit SHA + full gate pass. | **DIRECT TAKEOVER EXECUTED (OD-10):** Arena audited all seven modules at `7464536`, repaired identified H07/H11/H26 issues, and verified 56 topic and nodash gates. H13/H25/H27/H28 needed no identified mechanical remediation. H26 conflicting dates and independent factual and visual review remain OPEN. See Section 5.14 and `work/next-phase/arena/TR-04-DIRECT-AUDIT.md`. |
 | **TR-05** | **Disjoint Portfolio / Webapp Surface**<br>Write lock: `portfolio/**` or `webapp/**` (disjoint from `polity/`, `history/`, `economy/`, `language/`, `book/`, `tools/build_book.py`) | Current `HEAD` after TR-01 | **Kilo** | **Arena AI** | Spec Kit (brief IA/routes) + BDD smoke checks | Zero edits inside book directories; zero unapproved external API/paid/deploy calls; local static/HTTP render check; keyboard/a11y & responsive sanity. | **PENDING KILO APP CONFIRMATION:** Confirm target directory & owner scope after TR-01, then implement and log commit SHA for Arena AI review. |
 | **TR-06** | **Arena AI Review of Kilo Portfolio / Webapp Commits**<br>Write lock: `book/audit/ARENA-APP-REVIEW-01.md` + Section 5 of this register. | Post TR-05 commit | **Arena AI** | **Kilo** | BDD + Code Review | Exact `file:line` anchors, security/isolation check (no book-gate regression, no localhost hardcoding for browser clients), disposition tracking. | **IN PROGRESS (ARENA AI):** existing-code review at `e99031d` delivered in `book/audit/ARENA-APP-REVIEW-01.md` + `work/next-phase/arena/` (review-spec, test-design, findings, execution-log). Headline: P0 F-09 backend unbootable on Python 3.11 (app.py 3641, 3643; no runtime manifest), now owner-decided OD-01 (Kilo fixes syntax for 3.11); P1 F-01 rendered loopback hrefs; P1 F-02 wildcard credentialled CORS; P1 F-03 canned gate claims; P1 F-04 undisclosed provider fallback. Cycle 2: Kilo design artifacts reviewed at `d445227` in `work/next-phase/arena/kilo-artifact-review.md` adding F-10 to F-16 (evidence-integrity nodash command, 01A.4 vs 01A.5 contradiction, fixture contract mismatch incl. missing model_answers, standalone vs static-export claim, next/font Google build dependency, scene path mismatch, TR-01 label collision). UPDATED CYCLE 5 (TR-08, OD-03): no Kilo fix commit ever landed, so the owner released the lock to Arena and the retests were executed live against Arena's authorized fixes. TD-04 FAIL, TD-05 FAIL, TD-13 PASS, TD-02 PASS, L2 build PASS; consolidated peer review delivered as `work/next-phase/arena/peer-review-kilo.md`; findings extended to F-21. TD-09/10 remain NOT RUN and delegated per OD-02. |
 | **TR-07** | **H01 Structural Remediation (ancient sources module)**<br>Write lock: `history/book/src/01-ancient-sources-stone-age.html` (+ sync `history/book/01-*.html`) | `b32dbb2` | **Arena AI** | **Kilo** | GSD | Figure-wrap, caption, and twin both inline SVGs; keep document tail, mains suite, and zero-dash invariant; pass `verify_topic_acceptance.py` & `test_history_acceptance.py`. | **COMPLETE (ARENA AI) @ `a6fc7dc`:** see Section 5.3. Opened because the final volume sweep found H01 as the only module outside TR-01/TR-02/TR-03 locks still lacking visual twins. |
@@ -78,6 +78,8 @@ We do **not** force one framework everywhere; each is used only where its struct
 - **OD-08, backend manifest (QA-15):** Chief committed `subjects/polity/requirements.txt` at `2fc76961181d8d64588bda4289faf1e79c012525`, stating Python 3.11 compatibility and bounded version ranges. These are not exact pins and a clean-environment install has not been tested in this cycle.
 
 - **OD-09, ratification and TR-04 trigger (2026-11-16):** Owner ratified Arena catalog fixes and the test harness, confirmed Arena as shared register writer, and directed immediate TR-04 remediation of H07, H11, H13 and H25 to H28 once Kilo pushes `history/audit/KILO-HISTORY-AUDIT-01.md`. This does not waive the audit dependency or authorize fabrication of findings.
+
+- **OD-10, autonomous TR-04 takeover:** Owner and charter `5b9c4de` supersede OD-09's audit wait and the original preservation lock. Arena may audit H07/H11/H13/H25-H28 directly and remediate them with source and book copies kept in sync. This does not turn Arena self-review into independent Kilo review.
 
 ## 5. Cross-Agent Findings & Dispositions Log
 
@@ -471,3 +473,39 @@ implemented this cycle, verified live, and codified as harness checks so they ca
    `queryWithFallback` export in `src/lib/polityApi.ts`. Evidence:
    `work/next-phase/arena/evidence/BUILD-65d28cf.log`. The router repair and current-build
    harness gate remain open as recorded in Section 5.12. No provider calls were made.
+
+### 5.14 TR-04 direct audit and remediation
+
+1. Base `7464536348bf666dc64123494c5434ab1d727fe7` contained no Kilo History audit.
+   Under OD-10, Arena audited all seven modules directly rather than waiting. The
+   frozen criteria, exact base anchors, findings and source conflicts are in
+   `work/next-phase/arena/TR-04-DIRECT-AUDIT.md`. This is an Arena self-audit, not a
+   substitute for independent historical or browser review.
+2. H07-A01: the Navratna SVG and prose presented a single contemporary court although
+   Varahamihira's sixth-century dates conflict with Chandragupta II's reign. The figure,
+   caption, accessible twin and model answer now identify the list as tradition and make
+   the chronological qualification explicit. The two cited Britannica biographies have
+   conflicting court membership statements, documented in the direct audit.
+3. H11-A01: Do-Piyaza was labelled an internal-affairs advisor without adequate evidence.
+   The visual, caption and twin now describe him as a folklore figure whose historicity
+   is unverified. H07/H11-A02: non-overlapping ninth-card placement and connector repair
+   remove the detected rectangular overlaps. Browser legibility remains NOT RUN.
+4. H26-A01: the previously asserted execution year differed across two official PIB
+   publications. Figure, caption, twin, station, table and answer now disclose the conflict
+   instead of asserting an unverified resolution. QA-19 remains OPEN for source resolution.
+   This is a doubt-logged disposition, not a claim that the historical year is resolved.
+5. H13, H25, H27 and H28 were audited for SVG structure and source/book parity; no
+   targeted mechanical defects were identified. Their factual claims and visual rendering
+   were not exhaustively verified. No speculative rewrites were made to create activity.
+6. Pre-edit adversarial tests: four FAIL, one PASS; after remediation, five PASS.
+   `python3 history/work/tests/test_history_acceptance.py`: 28/28 source modules, exit 0.
+   `python3 tools/verify_topic_acceptance.py --file <absolute path>`: 56/56 source and
+   book files, each exit 0. `python3 tools/nodash.py <56 absolute paths>`: exit 0.
+   Evidence: `work/next-phase/arena/evidence/TR-04-BEFORE.log`, `TR-04-REGRESSION.log`,
+   `TR-04-TOPIC-GATES.log`, `TR-04-NODASH.log` and `TR-04-VOLUME.log`. Mechanical
+   acceptance does not prove source accuracy, visual layout or learner comprehension.
+7. Harness V5 formerly used literal path prefixes that matched zero files. OD-10 released
+   H07/H11/H26 from the prior freeze; the corrected glob check keeps H13/H25/H27/H28
+   source and book files protected since `6ed87de1`, matching eight paths. V13 runs the
+   five new TR-04 regression tests. The re-baseline is due to explicit owner direction,
+   not a weakening of the factual or topic acceptance criteria.

@@ -109,11 +109,23 @@ def v4_structural_sweep():
 
 
 def v5_frozen_paths():
-    d = run(["git", "diff", "--name-only", "6ed87de1", "HEAD", "--",
-             "history/book/src/07-", "history/book/src/11-", "history/book/src/13-",
-             "history/book/src/25-", "history/book/src/26-", "history/book/src/27-", "history/book/src/28-"])
-    add("V5 frozen audit targets untouched since 6ed87de1", "PASS" if not d.stdout else "FAIL",
-        "empty diff" if not d.stdout else d.stdout[:80])
+    # TR-04 takeover expressly released H07, H11 and H26 for remediation. Preserve
+    # H13/H25/H27/H28 as an independent check, with real glob pathspecs for src and book.
+    # The former prefix pathspecs matched nothing; this repairs a vacuous assertion.
+    patterns = [f":(glob)history/book/{directory}{n}-*.html"
+                for directory in ("src/", "") for n in ("13", "25", "27", "28")]
+    listed = run(["git", "ls-files", "--", *patterns])
+    d = run(["git", "diff", "--name-only", "6ed87de1", "HEAD", "--", *patterns])
+    count = len(listed.stdout.splitlines())
+    ok = listed.returncode == 0 and count == 8 and d.returncode == 0 and not d.stdout.strip()
+    detail = "8 src and book paths unchanged; H07/H11/H26 released under TR-04 takeover" if ok else f"matched={count}; diff={(d.stdout or d.stderr)[:120]}"
+    add("V5 untouched TR-04 audit targets H13/H25/H27/H28 since 6ed87de1", "PASS" if ok else "FAIL", detail)
+
+
+def v13_tr04_contract():
+    r = run([sys.executable, "-m", "unittest", "discover", "-s", "work/next-phase/arena/tests", "-p", "test_tr04_history.py", "-v"])
+    add("V13 TR-04 history factual cautions, card geometry and copy parity", "PASS" if r.returncode == 0 else "FAIL",
+        "5 regression tests pass; factual and browser review not implied" if r.returncode == 0 else (r.stderr[-350:] or r.stdout[-350:]))
 
 
 def v6_doc_consistency():
@@ -404,6 +416,7 @@ def main():
     v11_canonical_layer()
     v11b_gitignore()
     v12_backend_regression()
+    v13_tr04_contract()
     v8_retest_triggers()
     print(f"=== ARENA VALIDATION HARNESS at {head[:12]} ===")
     fails = 0

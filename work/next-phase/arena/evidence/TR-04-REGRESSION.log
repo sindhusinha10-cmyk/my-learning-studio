@@ -1,0 +1,10 @@
+test_cards_do_not_overlap (test_tr04_history.HistoryAuditTests.test_cards_do_not_overlap) ... ok
+test_h07_tradition_and_chronology_visible_and_twin (test_tr04_history.HistoryAuditTests.test_h07_tradition_and_chronology_visible_and_twin) ... ok
+test_h11_fig_and_twin_flag_folklore (test_tr04_history.HistoryAuditTests.test_h11_fig_and_twin_flag_folklore) ... ok
+test_h26_discloses_both_pib_dates_everywhere (test_tr04_history.HistoryAuditTests.test_h26_discloses_both_pib_dates_everywhere) ... ok
+test_source_and_distribution_parity (test_tr04_history.HistoryAuditTests.test_source_and_distribution_parity) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
