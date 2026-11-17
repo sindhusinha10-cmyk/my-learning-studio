@@ -1,0 +1,63 @@
+{
+  "producer": "Researcher2",
+  "blueprint_input": "ec2fd7118b0feb5152a5db6dbd7390b5ed2c0a9c",
+  "producer_parent_commit": "dcfa8e8bcfcf107e96e36ac16b82056a4d01d94f",
+  "status": "ARCHITECTURAL_RESPONSE_AND_LOCAL_TOOL_DELIVERED_NOT_FACTORY_EXECUTED",
+  "recommended_flagship": "Modern History proposed28",
+  "roadmap_rows": 28,
+  "phase_contracts_per_row": 16,
+  "automated_tests": {
+    "methods": 6,
+    "result": "PASS",
+    "independent_acceptance": false
+  },
+  "not_run": [
+    "External model/subagent scheduling",
+    "Measured tokenizer integration",
+    "New full-book chapter production",
+    "Webapp build/browser/offline/print proof",
+    "Editorial approval"
+  ],
+  "files": [
+    {
+      "path": "JOB-RECORD-TEMPLATE.json",
+      "sha256": "f3db9ff2b5b95653c0b7df7329ad4ec4a4806c280d21e1f2bdb70e710cd6d02f"
+    },
+    {
+      "path": "MODERN-HISTORY-28-ROADMAP.json",
+      "sha256": "d43013a98cac22e0ede3365d891762c9ece658163e19ea1d9d3ed4ef66f56aba"
+    },
+    {
+      "path": "MODERN-HISTORY-28-ROADMAP.md",
+      "sha256": "268549397aaa91965aaa5568134e9609dfd0fd2ec7ba3342e46e150ec42cf9cf"
+    },
+    {
+      "path": "OPERATING-DESIGN.md",
+      "sha256": "f9160146f5aae9db5801a513c89b5a1f6ea186220b8b190f61b4dd78fc96253f"
+    },
+    {
+      "path": "PEDAGOGY-ASSET-TEMPLATE.json",
+      "sha256": "46f2191e3a35c37ba353f500970b5f35231fddbb3b53cfc9f02bef03a95b3b26"
+    },
+    {
+      "path": "PRODUCER-TESTS.txt",
+      "sha256": "a81fb77c3e8d3f9abb6be4150fc136740a111deedd03bb053923cc880052daca"
+    },
+    {
+      "path": "README.md",
+      "sha256": "9d5f606c925577e3f369772bb5eb0d46ba1b9aca91b95a0ba74ea20e2182135b"
+    },
+    {
+      "path": "REAL-SOURCE-METADATA-SMOKE.json",
+      "sha256": "665499de1c392c0d2e378aa9a152711f3d73cdb8ca1768ad881adcae02285fb0"
+    },
+    {
+      "path": "slice_source.py",
+      "sha256": "8e4f8de43f76a20ed7f0ef0926876868d494cceaac00ee95d75b64a23dc4ff9e"
+    },
+    {
+      "path": "test_factory.py",
+      "sha256": "346cd420d1fe3ce7e272ca726af3d3e7890ecf688be2f2e8e594e0c229b9120d"
+    }
+  ]
+}

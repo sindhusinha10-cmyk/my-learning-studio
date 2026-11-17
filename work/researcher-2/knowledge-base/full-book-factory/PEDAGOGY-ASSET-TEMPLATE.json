@@ -1,0 +1,238 @@
+{
+  "template_state": "BLANK_NOT_A_COMPLETED_CHAPTER",
+  "chapter_id": null,
+  "input_revision": null,
+  "format_authority": {
+    "exam_document": null,
+    "edition_or_date": null,
+    "page_or_section": null,
+    "state": "UNVERIFIED_AUTHORED_PRACTICE_UNTIL_CHECKED"
+  },
+  "narrative": {
+    "conceptual_hurdle": null,
+    "prerequisites": [],
+    "natural_conclusion": null,
+    "approximate_words": 550,
+    "word_count_is_acceptance_gate": false
+  },
+  "exam_traps": [
+    {
+      "id": "T1",
+      "prompt": null,
+      "misconception": null,
+      "correct_reasoning": null,
+      "evidence_ids": [],
+      "state": "UNAUTHORED"
+    },
+    {
+      "id": "T2",
+      "prompt": null,
+      "misconception": null,
+      "correct_reasoning": null,
+      "evidence_ids": [],
+      "state": "UNAUTHORED"
+    },
+    {
+      "id": "T3",
+      "prompt": null,
+      "misconception": null,
+      "correct_reasoning": null,
+      "evidence_ids": [],
+      "state": "UNAUTHORED"
+    },
+    {
+      "id": "T4",
+      "prompt": null,
+      "misconception": null,
+      "correct_reasoning": null,
+      "evidence_ids": [],
+      "state": "UNAUTHORED"
+    },
+    {
+      "id": "T5",
+      "prompt": null,
+      "misconception": null,
+      "correct_reasoning": null,
+      "evidence_ids": [],
+      "state": "UNAUTHORED"
+    }
+  ],
+  "answer_bands": [
+    {
+      "marks": 3,
+      "proposed_word_target": 15,
+      "status": "FORMAT_AUTHORITY_UNVERIFIED",
+      "question": null,
+      "expected_reasoning": [],
+      "evidence_ids": [],
+      "qualification": null,
+      "model_answer": null,
+      "review_state": "NOT_RUN"
+    },
+    {
+      "marks": 5,
+      "proposed_word_target": 50,
+      "status": "FORMAT_AUTHORITY_UNVERIFIED",
+      "question": null,
+      "expected_reasoning": [],
+      "evidence_ids": [],
+      "qualification": null,
+      "model_answer": null,
+      "review_state": "NOT_RUN"
+    },
+    {
+      "marks": 11,
+      "proposed_word_target": 200,
+      "status": "FORMAT_AUTHORITY_UNVERIFIED",
+      "question": null,
+      "expected_reasoning": [],
+      "evidence_ids": [],
+      "qualification": null,
+      "model_answer": null,
+      "review_state": "NOT_RUN"
+    }
+  ],
+  "sketch": {
+    "needed": null,
+    "relation_to_show": null,
+    "evidence_ids": [],
+    "text_equivalent": null,
+    "time_target_seconds": 45,
+    "actual_time_seconds": null,
+    "timed_trial": "NOT_RUN"
+  },
+  "transfer_probes": [
+    {
+      "id": "TX1",
+      "changed_variable": null,
+      "expected_reasoning": null,
+      "source_ids": [],
+      "observed_response": null,
+      "assessment": "NOT_RUN"
+    },
+    {
+      "id": "TX2",
+      "changed_variable": null,
+      "expected_reasoning": null,
+      "source_ids": [],
+      "observed_response": null,
+      "assessment": "NOT_RUN"
+    },
+    {
+      "id": "TX3",
+      "changed_variable": null,
+      "expected_reasoning": null,
+      "source_ids": [],
+      "observed_response": null,
+      "assessment": "NOT_RUN"
+    },
+    {
+      "id": "TX4",
+      "changed_variable": null,
+      "expected_reasoning": null,
+      "source_ids": [],
+      "observed_response": null,
+      "assessment": "NOT_RUN"
+    },
+    {
+      "id": "TX5",
+      "changed_variable": null,
+      "expected_reasoning": null,
+      "source_ids": [],
+      "observed_response": null,
+      "assessment": "NOT_RUN"
+    },
+    {
+      "id": "TX6",
+      "changed_variable": null,
+      "expected_reasoning": null,
+      "source_ids": [],
+      "observed_response": null,
+      "assessment": "NOT_RUN"
+    },
+    {
+      "id": "TX7",
+      "changed_variable": null,
+      "expected_reasoning": null,
+      "source_ids": [],
+      "observed_response": null,
+      "assessment": "NOT_RUN"
+    },
+    {
+      "id": "TX8",
+      "changed_variable": null,
+      "expected_reasoning": null,
+      "source_ids": [],
+      "observed_response": null,
+      "assessment": "NOT_RUN"
+    }
+  ],
+  "falsification_probes": [
+    {
+      "id": "F1",
+      "claim": null,
+      "expected_verdict": null,
+      "evidence_ids": [],
+      "observed_result": "NOT_RUN"
+    },
+    {
+      "id": "F2",
+      "claim": null,
+      "expected_verdict": null,
+      "evidence_ids": [],
+      "observed_result": "NOT_RUN"
+    },
+    {
+      "id": "F3",
+      "claim": null,
+      "expected_verdict": null,
+      "evidence_ids": [],
+      "observed_result": "NOT_RUN"
+    },
+    {
+      "id": "F4",
+      "claim": null,
+      "expected_verdict": null,
+      "evidence_ids": [],
+      "observed_result": "NOT_RUN"
+    },
+    {
+      "id": "F5",
+      "claim": null,
+      "expected_verdict": null,
+      "evidence_ids": [],
+      "observed_result": "NOT_RUN"
+    },
+    {
+      "id": "F6",
+      "claim": null,
+      "expected_verdict": null,
+      "evidence_ids": [],
+      "observed_result": "NOT_RUN"
+    },
+    {
+      "id": "F7",
+      "claim": null,
+      "expected_verdict": null,
+      "evidence_ids": [],
+      "observed_result": "NOT_RUN"
+    },
+    {
+      "id": "F8",
+      "claim": null,
+      "expected_verdict": null,
+      "evidence_ids": [],
+      "observed_result": "NOT_RUN"
+    }
+  ],
+  "rubric_dimensions": [
+    "factual_and_source_correctness",
+    "question_alignment",
+    "causal_or_institutional_reasoning",
+    "comparison_and_qualification",
+    "organization",
+    "accessible_language"
+  ],
+  "rubric_numeric_weights": null,
+  "independent_reviewer": null
+}
