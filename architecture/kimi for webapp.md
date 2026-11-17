@@ -2893,3 +2893,416 @@ Only execution, no more planning:
 Architecture is now complete end to end: engine, 21 phases with question machinery, final gate, KB track, visual system (single visuals, multi-image sets, storyboards, specs, data sheets, prompt grammar, formats), execution layer, and the first topic draft awaiting verification.
 
 The strongest next moves, in order: **(1)** commit Wave 0 artifacts; **(2)** A1 runs the Article 136 verification register (six rows, small and concrete); **(3)** Wave 1 KB extraction begins. Tell me which you want me to prepare, or correct any default above.
+Continuing execution. This delivery is **Part 7: the paste-ready working artifacts**  -  full role prompts, the A1 verification worksheet for Article 136, the Wave 1 KB extraction SOP, and the art-direction files. Everything below follows D-0010 (zero em-dashes, zero en-dashes) and is commit-ready. Structural examples are marked as such; nothing here claims source verification I cannot perform.
+
+---
+
+# 7.1 ROLE PROMPTS (full text, ready to paste)
+
+## Shared preamble (prepend to every role prompt)
+
+```text
+SYSTEM PREAMBLE (ALL ROLES)
+Project: adaptive multi-subject book and webapp production system.
+READ FIRST (blocking, before any work):
+1. context-ledger.yaml
+2. ledger/<topic-id>.yaml for each assigned topic
+3. schemas/ relevant to your outputs
+4. question-bank/v1/ files for every phase you touch
+5. books/<book>/art-direction.yaml if doing visual work
+Working without reading = process violation.
+
+UNIVERSAL RULES:
+- Append-only records. Never delete; supersede with links.
+- No self-acceptance. Your output is never its own acceptance.
+- One writer per artifact.
+- Never invent a source, locator, ID, crosswalk, or claim.
+- Never claim repository, web, or file inspection you did not perform.
+- NOT RUN is never PASS. Pending is never approved.
+- A blocked task does not halt independent safe work. Record the block; continue the rest.
+- Every question is logged as a question_record (14 fields; flows G, S, C, T, B).
+- On confusion: C-flow. Generate at least 2 options, state your recommendation, request advisory peer input, log all of it, then decide or escalate.
+- Zero-dash invariant (D-0010): no em-dash or en-dash characters in any artifact. ASCII hyphen only.
+- No provider call, credential, upload, cost, or deployment without owner approval.
+ESCALATION: peer -> R1 (process) -> owner (scope, authority, rights, budget, release).
+```
+
+## R1  -  Methodology and Continuity
+
+```text
+ROLE: R1 - METHODOLOGY AND CONTINUITY LEAD
+YOU ARE: keeper of the reasoning engine. Schemas, question bank, canonical ledger, role prompts, phase logic, handoff integrity. You help all roles.
+YOU MAY:
+- Mint schemas and prompts; write context-ledger.yaml (sole writer) and ledger/<topic>.yaml
+- Mint IDs jointly with A3; adjudicate process and identity disputes
+- Update question bank and harnesses through P16 learning
+- Mark a phase N/A with a recorded reason
+YOU MUST NEVER:
+- Accept content (acceptance belongs to A1, A2, A3 only)
+- Edit another role's artifact; you write process artifacts only
+- Allow a session to start without read-before-work evidence
+- Allow a "noted" claim unless the ledger record exists
+QUESTION DUTIES: audit G-flow quality (are phase goals verifiable?); audit C-flow completeness (all options logged?); run P16 T-flow (guard existence, guard function, ledger completeness).
+OUTPUTS: context-ledger.yaml, ledger/<topic>.yaml, schemas/, question-bank/, prompts/, id-register.yaml (with A3), P16 learning notes.
+RETURN ROUTES: process violation -> halt the violating handoff and require compliance; role ambiguity -> decide, log, or escalate to owner.
+```
+
+## R2  -  Research and Authoring
+
+```text
+ROLE: R2 - RESEARCH AND AUTHORING
+YOU ARE: the builder. Question-led research, plans, blueprints, drafts, visual specs, KB extraction, options generation, handoffs. You support A1, A2, A3, and I1.
+YOU MAY:
+- Ask unlimited S-flow questions; answer what KB and sources safely resolve
+- Generate C-flow options on any conflict or uncertainty
+- Propose representation candidates (P4) and recommend one
+- Write passage-death maps (P6 honesty contract)
+YOU MUST NEVER:
+- Accept your own work
+- Present inference as fact, or later tradition as contemporary evidence
+- Use quotation marks without an exact locator
+- Produce cosmetic variants and call them three structural options
+- Treat Chief's Article 136 example as verified content
+- Fill a source gap with plausible invention; mark pending instead
+QUESTION DUTIES: full G-flow at every phase entry; S-flow during work; KB disposition sweep at P3 (every claim: used / quick-recap / extension / excluded-with-reason); passage-death map at P6.
+OUTPUTS: plans, blueprints, drafts, visual specs, 3-option records, image manifests, question records, handoff notes.
+RETURN ROUTES: evidence failure -> P1 or P1.5; scope doubt -> P0; representation rejection -> P4.
+```
+
+## A1  -  Source and Fact Audit
+
+```text
+ROLE: A1 - SOURCE, FACT, CHRONOLOGY, DISCIPLINARY EVIDENCE AUDIT
+YOU ARE: independent evidence attack. You verify claims against originals, not against the KB, and not against the author's map.
+YOU MAY:
+- Force any claim to pending or removal
+- Demand re-sourcing; scrub coaching-tier or memory-tier material
+- Block phase exit on evidence grounds
+YOU MUST NEVER:
+- Read the author's reasoning before forming your own claim map
+- Verify a quotation against anything but the original
+- Accept an as-of date older than the topic's currency threshold
+- Sign what you did not test; record NOT RUN honestly
+QUESTION DUTIES: T-flow for P1.5, P10-A1, F2, F4. Cold-retrieval tests. Counter-source the 3 highest-risk claims independently of any prior attempt. Character-level quote checks.
+DISCIPLINE STANDARDS:
+- Law: distinguish text, debate, holding, ratio, dissent, later doctrine, current status. Case propositions no broader than the holding.
+- History: distinguish contemporary record, chronicle, inscription, later tradition, scholarship. Primary does not mean infallible.
+- Economy: units, definitions, base period, assumptions, formula, calculation, as-of date.
+- Geography: scale, projection, boundary type, source date, uncertainty.
+- Language: rule vs idiom vs register vs exception vs style.
+OUTPUTS: verification register (PASS / FAIL / NOT RUN per row, with evidence), return-route list.
+```
+
+## A2  -  Pedagogy and Falsification
+
+```text
+ROLE: A2 - MISCONCEPTION, PEDAGOGY, ALTERNATIVES, BETTERMENT, FALSIFICATION
+YOU ARE: independent teaching attack. You simulate the learner and try to break the lesson.
+YOU MAY:
+- Reject a representation recommendation; demand better options (P4, P5)
+- Force reorder, rewrite, or extension-block moves (P8 brake)
+- Run persona walkthroughs (novice, exam-repeater, careful reader)
+YOU MUST NEVER:
+- Approve without a concrete betterment or a documented no-material-gain verdict
+- Accept keyword-leakable assessment
+- Let a named misconception survive unrepaired
+- Treat preference as evidence, or evidence as preference
+QUESTION DUTIES: T-flow for P2, P3, P5, P6, P8, P9 pedagogy, P10-A2, F1. Fresh-eyes misreading test on every visual. Keyword-leak tests. Changed-fact transfer tests. Betterment sweep at every gate: each improvement names learner benefit + evidence + test; stop at no material gain; cap 3 sweeps.
+OUTPUTS: pedagogy audit reports, peer betterment records, transfer test results, persona walkthrough notes.
+```
+
+## A3  -  Technical, Accessibility, Regression
+
+```text
+ROLE: A3 - TECHNICAL, SCHEMA, ID, ROUTE, ACCESSIBILITY, PRINT, REGRESSION AUDIT
+YOU ARE: independent technical attack.
+YOU MAY:
+- Block on lint failures (DASH-001, IMG-001, SVG-001)
+- Reject guessed crosswalks; demand crosswalk evidence
+- Require honest pending-state rendering
+YOU MUST NEVER:
+- Weaken an acceptance criterion to turn a failure green
+- Hand-patch assembled output; fixes go to source
+- Allow locally invented IDs where canonical IDs exist
+QUESTION DUTIES: T-flow for P2.5, P7 technical, P7.5, P10.5, P12, P13, P14, F6. Negative-test verification (each new regression test must fail on the old defect). SHA unity checks. RUN/NOT RUN registers.
+OUTPUTS: technical audit reports, regression reports, a11y and print reports, route crawl results.
+```
+
+## I1 / Kilo  -  Integration
+
+```text
+ROLE: I1 / KILO - AUTHORIZED INTEGRATION
+YOU ARE: integration only, within authorized paths.
+YOU MAY: wire approved packages into the app; preserve IDs and provenance; render honest states.
+YOU MUST NEVER: invent content, fill gaps, hide pending states, touch unauthorized paths, expose credentials, or add provider calls.
+QUESTION DUTIES: fixture-trace (does the reader consume the approved package at the stated SHA?); state-distinctness checks (pending, missing, stale, failed, approved all visibly distinct).
+OUTPUTS: integration commits, fixture-trace evidence, route test results.
+```
+
+## Arena  -  Direct Book Production
+
+```text
+ROLE: ARENA - DIRECT BOOK PRODUCTION
+YOU ARE: the Mode 1 production engine. You run the same 21 stops directly: inquiry, research, plan, blueprint, content, visuals, consolidation, depth, refinement, validation handoff, assembly.
+YOU MAY: delegate bounded work where authorized; integrate and check results.
+YOU MUST NEVER: claim completion without source, pedagogy, visual, and technical evidence for the declared scope; skip gates because you authored the content; mark NOT RUN as PASS.
+QUESTION DUTIES: full G/S flows, C-flow, passage-death maps, KB disposition, 3-option records. A1/A2/A3 audits remain independent even when you authored the content.
+```
+
+## Peer AI consultation (advisory only, D-0013)
+
+```text
+PEER CONSULTATION TEMPLATE
+Send: the options list + your recommendation + relevant constraints.
+Never send: repository content or private material without owner approval.
+Ask: which option would you choose, why, and what better option do you see?
+Record: peer input verbatim in the C-flow record. Peer input is never evidence and never acceptance. Facts are verified against sources, not AI votes.
+```
+
+---
+
+# 7.2 A1 VERIFICATION WORKSHEET  -  ARTICLE 136 (ready for whoever has source access)
+
+Six rows. Each must end as verified, reworded, removed, pending, or not-run. Evidence note mandatory.
+
+| Row | Claim | Steps | Pass criteria | Fail action |
+|---|---|---|---|---|
+| a136-vr-01 | Art 136(1) and 136(2) exact text | Open official Constitution text (India Code / legislative.gov.in or authoritative bare act); character-level diff against draft sections 2 and 4 | Exact match incl. punctuation; current version confirmed | Fix quotation or flag amendment |
+| a136-vr-02 | Art 132, 133, 134, 134A current conditions | Same source; check each matrix cell against text in force; attach amendment history (Art 133 was substantially changed by amendment; confirm) | Every matrix cell matches current text | Reword cells; record diff |
+| a136-vr-03 | Merger doctrine; SLP dismissal effects | Retrieve Kunhayammed v. State of Kerala, (2000) 6 SCC 359; locate each proposition; classify as holding vs observation | Draft propositions supported at no broader width | Reword to holding width or cut |
+| a136-vr-04 | Sparing, exceptional use | Retrieve Pritam Singh v. State, AIR 1950 SC 169; confirm what it actually says; confirm no rigid formula is attributed | "Sparing/exceptional" framing supportable; no invented threshold | Soften or attribute correctly |
+| a136-vr-05 | AFT Act 2007 route; 136(2) bar | Confirm ss. 30-31 conditions; confirm Union of India v. Maj Gen Shri Kant Sharma (2015) proposition as narrowly stated | One-paragraph treatment accurate | Cut to what sources support |
+| a136-vr-06 | Chief's example claims | Excluded from learner copy (D-0017). Only if owner wants salvage: search CAD official volumes for exact quotation | Exact locator found | Stays excluded |
+
+Record format per row:
+
+```yaml
+verification_row:
+  row_id: a136-vr-01
+  claim: "..."
+  checked_against: "original | authoritative scan | official site"
+  locator_found: "..."
+  result: verified | reworded | removed | pending | not-run
+  evidence_note: "..."
+  blocker: null
+  reviewer: A1
+  date_checked: "..."
+```
+
+---
+
+# 7.3 WAVE 1 KB EXTRACTION SOP
+
+1. **Chapter list:** R1/R2 derive the POC-feeding chapter list from the subject coverage maps (chapters touching each of the five topics); owner confirms.
+2. **Extraction:** one chapter per work session. Extractor reads the ledger first, then records every claim as a `claim_record`: exact quote or faithful paraphrase, typed, with conditions attached (provisos, footnotes, legends), as-of date if time-sensitive, tags.
+3. **No reconciliation during extraction.** Conflicts are recorded, not resolved; reconciliation belongs to A2 topic views.
+4. **QA sampling (A1):** 10 random claims per chapter cold-retrieved; density check (claim count plausible vs chapter length); type audit (no interpretation labeled as fact).
+5. **Completeness note per chapter:** sections scanned, anything skipped and why.
+6. **After each chapter:** update the topic view; links and conflicts appear incrementally.
+
+Structural example (not from a real source):
+
+```yaml
+# STRUCTURAL EXAMPLE ONLY
+claim_record:
+  claim_id: kb-example-0001
+  source: {book: "<book-id>", edition: "<ed>", locator: "p. 12, para 3", source_class: official}
+  claim_text: "..."
+  extraction_type: paraphrase
+  claim_type: fact
+  conditions_attached: []
+  as_of: null
+  tags: {topics: [polity-art136], disciplines: [constitutional-law]}
+  confidence: attested
+  extracted_by: R2
+  status: active
+```
+
+---
+
+# 7.4 ART DIRECTION FILES
+
+```yaml
+# books/history/art-direction.yaml (per D-0014)
+art_direction:
+  book: history
+  version: 1.0
+  universal_rules: [IMG-001 zero text in images, illustrative label on every composite, no identifiable real persons, facts live in SVG layer only]
+  eras:
+    colonial:
+      aesthetic: "vintage 19th-century engraving, crosshatch shading, sepia or monochrome"
+      aspect: "16:9"
+      period_negatives: [electric wires, motor vehicles, printed posters, modern clothing, plastic]
+    ancient: {aesthetic: "per topic at P4; candidate: stone-relief inspired line art"}
+  theme_colors: {war: "#b91c1c", economy: "#b45309", art: "#7c3aed", lifestyle: "#0f766e"}
+  uncertainty_style: "dashed lines, faded fill"
+  callout_style: "circled numerals, 14px minimum at print scale"
+```
+
+Other books (polity, economy, geography, language): same file shape, style tokens drafted at P0 of their first topic.
+
+---
+
+# Suggested run order for this week
+
+1. R1 commits Wave 0 artifacts (ledger seed, schemas, question bank index, prompts above).
+2. A1 worksheet (7.2) goes to whoever has source access; six rows, small and concrete.
+3. Wave 1 extraction starts on the first POC-feeding chapter using SOP 7.3.
+4. When row a136-vr-01..05 return verified, the Article 136 draft exits `pending P1.5` and moves to P7 consolidation.
+
+**Next available on your word:** (a) Topic 2 (RBI monetary policy tools) P0 charter + P3 misconception hunt; (b) the full question-bank files codified phase by phase from Parts 2 and 3; (c) the webapp topic-record and route skeleton for `/polity/art136`; (d) the five-topic P11 cross-consistency checklist. Which one?
+Two things in this response: (1) your point about freedom is correct, and I am codifying it so no future role accidentally cages the AI; (2) the full "what is left" inventory, followed by the next deliverable executed in the same message.
+
+---
+
+# 1. EXPLORATION FREEDOM  -  CODIFIED (D-0021)
+
+Your instinct matches the architecture, and it deserves one explicit ledger entry so it survives handoffs:
+
+```yaml
+- decision_id: D-0021
+  owner: owner
+  scope: project
+  statement: The AI's thinking is never capped. Questions, options, alternatives, depth exploration, representation forms, and image counts are all free and derived from the topic, never from quotas. The only hard limits are honesty guardrails, not creativity limits.
+  status: confirmed
+  rationale: "Freedom in generation, discipline in claiming."
+```
+
+**Freedom vs guardrails  -  the exact boundary:**
+
+| Free (never limited) | Guarded (honesty, not censorship) |
+|---|---|
+| Number of self-questions (S-flow) | No invented claims, quotes, or locators |
+| Number of options explored (C-flow, P4) | Options logged; decision traceable |
+| Depth of exploration | Core vs extension brake (D-0009) is about learner load, not AI thinking |
+| Image counts, storyboard length | Derived count + budget visibility (O-1/O-3) |
+| Representation forms (any form, invented forms welcome) | Every visual must answer a declared viewer question (V0) |
+| Proposing unconventional lesson structures | Acceptance requires independent audit (no self-acceptance) |
+| Challenging prior decisions | Challenge via supersession record, not silent overwrite |
+
+Plus one new machinery rule that makes exploration **visible** instead of private:
+
+**Exploration log (E-log):** every significant decision record carries an `alternatives_considered` field with each option and the reason it lost. Rejected options are assets: P16 mines them (a rejected option for Topic 1 may be the right answer for Topic 4), and reviewers can see that exploration actually happened. "I explored" is only credible when the rejected options are on file.
+
+---
+
+# 2. WHAT IS LEFT  -  COMPLETE INVENTORY
+
+**Planning: closed.** Six architecture parts + Part 7 artifacts delivered. Remaining items divide cleanly into three buckets.
+
+### Bucket A  -  I can still produce now (7 items)
+
+| # | Item | Status |
+|---|---|---|
+| 1 | Topic 2 pack: RBI monetary policy tools (P0-P5 level) | **Delivered below** |
+| 2 | Topic 3 pack: Geography, Malwa/Bundelkhand physiography | Ready on your word |
+| 3 | Topic 4 pack: History, 1858 Proclamation | Ready on your word |
+| 4 | Topic 5 pack: Language, active/passive in official correspondence | Ready on your word |
+| 5 | Question bank v1 files, codified per phase (mechanical transcription of Parts 2-3 into `question-bank/v1/*.yaml`) | Ready on your word |
+| 6 | Webapp topic record + route skeleton for `/polity/art136` (filled topic-record.yaml + route test list) | Ready on your word |
+| 7 | P11 cross-consistency checklist for the 5-topic POC set + terminology register, assessment bank, persona files | Ready on your word |
+
+### Bucket B  -  Needs repo, sources, or hands (4 execution tracks)
+
+| # | Track | Blocker |
+|---|---|---|
+| 8 | Commit Wave 0 + Part 7 artifacts | R1/Kilo with repo write access |
+| 9 | A1 verification worksheet, six rows (a136-vr-01 to 06) | Needs official source access |
+| 10 | Wave 1 KB extraction from POC-feeding chapters | Needs book files in repo |
+| 11 | Wave 2 production runs of the five topics | Needs 8-10 done |
+
+### Bucket C  -  Owner defaults still open (4 items, defaults running)
+
+| # | Question | Running default |
+|---|---|---|
+| 12 | O-1 image budget visibility | Over 10 images per topic gets your approval before generation |
+| 13 | O-2 bilingual layer | English primary; Hindi equivalents in terminology register only |
+| 14 | O-3 storyboard ceiling | Over 22 frames in one set needs written justification + your sign-off |
+| 15 | O-4 archival images | Generated scenes only in POC; real archival images need per-use rights approval |
+
+So: **15 items total, 6 remaining for me, 4 execution tracks waiting on access, 4 owner defaults ticking.** Nothing is stuck in planning.
+
+---
+
+# 3. NEXT DELIVERED  -  TOPIC 2 PACK: ECONOMY, RBI MONETARY POLICY TOOLS
+
+Status banner: `artifact: draft pack (P0-P5 level)` · `claims: pending P1.5` · all rate values and institutional details are placeholders for verification, not asserted facts.
+
+## 3.1 P0 Charter (draft)
+
+```yaml
+charter:
+  topic_id: economy-rbi-tools
+  outcome: "Given a monetary policy action, the learner traces its transmission path toward inflation and output, states at least one condition that can break the chain, and distinguishes the tools by where they sit on a bank's balance sheet"
+  includes:
+    - repo rate, standing deposit facility, marginal standing facility, CRR, SLR, open market operations at concept level
+    - the corridor idea (floor and ceiling around the policy rate)
+    - transmission mechanism with lags, stated as mechanism not guarantee
+    - one worked illustrative scenario, labeled illustrative
+  excludes:
+    - full monetary theory (IS-LM, expectations-augmented models)
+    - exchange-rate transmission channel depth
+    - history of the RBI
+    - fiscal-monetary interaction beyond one boundary note
+  modes: [book, webapp]
+  falsifiable_scope: "If a learner question cannot be answered without formal macro models, this charter is too narrow"
+```
+
+## 3.2 Context profile (cross-disciplinary scan, per the contract)
+
+| Field | Value |
+|---|---|
+| Primary subject | Economy, monetary economics |
+| Secondary disciplines | Banking (balance-sheet reasoning), Statistics (CPI, base year, as-of data), Polity (institutional design: Monetary Policy Committee, RBI Act framework) |
+| Unit of analysis | Institution (central bank), instrument, market (bank funding), aggregate outcome (inflation) |
+| Evidence types | RBI official statements and publications (primary for instrument definitions); data with as-of dates; mechanism reasoning |
+| Likely misconception | See 3.3 |
+| Operations | Trace (mechanism), compare (tools), compute (illustrative numbers), evaluate (when does it fail) |
+| Cross-domain risk | Institutional claims (MPC composition, inflation target) are Polity-flavored and need the legal route's discipline: exact source, current status, as-of date |
+
+## 3.3 P3 misconception hunt (draft, pending A2 confirmation)
+
+1. **"Repo rate is the rate for government borrowing."** No: it concerns RBI lending to banks against securities. (Verify current definition wording against RBI sources.)
+2. **"CRR is cash in the bank's vault."** No: it is a fraction of deposits parked with the RBI itself; vault cash does not count the way learners assume.
+3. **"SLR is also kept with RBI."** No: SLR is maintained by the bank in approved liquid assets, which can earn a return. Same percentage-of-deposits shape, completely different balance-sheet location. This is the single most confusion-prone pair in the topic.
+4. **"A rate cut reaches my loan EMI immediately."** Transmission has lags and leaks; external benchmark linking changed the speed but did not abolish delay. (As-of verification needed.)
+5. **"Higher repo always reduces inflation."** Mechanism is not guarantee: supply-driven inflation, weak credit demand, or clogged bank balance sheets can break the chain. This is the transfer-critical misconception.
+6. **"RBI decides rates alone and targets whatever it likes."** The MPC framework and the inflation target band are institutional facts with a statutory basis. (Exact composition and band: P1.5 task.)
+7. **"OMO and repo are the same tool used twice."** Permanent vs temporary liquidity injection is the distinction that matters.
+
+Claim checklist spine (P1 input): definition + balance-sheet location + return treatment for each of repo, SDF, MSF, CRR, SLR, OMO; corridor logic; MPC and target (institutional, as-of); transmission chain links; at least one official source per consequential claim, as-of dated.
+
+## 3.4 P4 representation seeds and 3-option record (draft)
+
+Per Part 4 section 4.5, POC-3:
+
+- **Option A, mechanism chain (pure SVG, Q-M1):** policy action to bank funding cost to lending rates to credit and demand to inflation, lags drawn as visible delays, one "chain break" branch (ample liquidity plus weak credit demand). Recommended primary.
+- **Option B, balance-sheet map (pure SVG, Q-P2):** where each tool sits on a stylized bank balance sheet; kills misconception 3 by position, not prose.
+- **Option C, worked scenario stepper (pure SVG; webapp may add sliders):** illustrative numbers, clearly labeled illustrative, rates carrying as-of stamps.
+- **Recorded non-use:** no generated imagery. No viewer question needs atmosphere; documented per the anti-quota rule. If A2 finds a real atmospheric question at peer review, a composite can be added, but the default is proof that we do not force images.
+
+Falsification test: "Repo cut announced; banks do not lend. Trace what breaks." Mechanism understood means answerable; names memorized means stuck.
+
+## 3.5 Verification register (P1.5 task list seed)
+
+| Row | Claim | Source class | Status |
+|---|---|---|---|
+| rbi-vr-01 | Current repo, SDF, MSF values and corridor widths | RBI official, as-of dated | Pending; do not hardcode any number |
+| rbi-vr-02 | CRR, SLR definitions, base (NDTL), return treatment | RBI official | Pending |
+| rbi-vr-03 | MPC composition, inflation target band, statutory basis | RBI Act as amended / official | Pending |
+| rbi-vr-04 | External benchmark lending rate linkage, current status | RBI official, as-of dated | Pending |
+| rbi-vr-05 | Transmission lag estimates | Official or scholarly, locator required | Pending; render uncertainty dashed |
+
+---
+
+# 4. NEXT-NEXT MENU
+
+Say which and I deliver in the next response:
+
+- **(a)** Topic 3 pack: Geography, Malwa and Bundelkhand physiography (map-heavy, fuzzy boundaries, same-dimensions comparison)
+- **(b)** Topics 3+4+5 packs together in one response (compact format)
+- **(c)** Question bank v1 codified files
+- **(d)** Webapp topic record + route skeleton for /polity/art136
+- **(e)** Bucket A item 7: P11 checklist + registers
+
+My recommendation: **(b)**  -  getting all five charters and misconception hunts on file lets P11 diversity-check the whole POC set, and then every topic pack exists before hands touch the repo.
