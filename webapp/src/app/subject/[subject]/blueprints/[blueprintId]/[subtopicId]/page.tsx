@@ -38,6 +38,7 @@ import {
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { POLITY_CHAPTERS } from '@/lib/polityData';
+import { getPocTopic } from '@/lib/subjectPocData';
 
 interface SubtopicDetailProps {
   params: Promise<{ subject: string; blueprintId: string; subtopicId: string }>;
@@ -90,6 +91,46 @@ function getSubtopicData(blueprintId: string, subtopicId: string) {
   const normSubId = (subtopicId || '').toLowerCase();
   if (SUBTOPICS[normSubId]) {
     return SUBTOPICS[normSubId];
+  }
+
+  // Multi-subject POC fallback
+  const pocMatch = getPocTopic(blueprintId, subtopicId) || 
+                   getPocTopic('history', subtopicId) || 
+                   getPocTopic('economy', subtopicId) || 
+                   getPocTopic('geography', subtopicId) || 
+                   getPocTopic('english', subtopicId) || 
+                   getPocTopic('polity', subtopicId);
+
+  if (pocMatch) {
+    return {
+      id: pocMatch.id,
+      topicNumber: pocMatch.id.toUpperCase(),
+      title: pocMatch.title,
+      type: 'conceptual-core',
+      status: 'done',
+      progress: 100,
+      stations: 4,
+      tier4Atoms: 6,
+      currentStation: 1,
+      fourPillars: {
+        trigger: 'Curriculum foundation and historical or economic catalyst.',
+        mechanism: 'Statutory framework, mathematical formulation, and institutional mechanics.',
+        outcome: 'Constitutional, macroeconomic, or linguistic resolution.',
+        examTrap: 'Nuances, state-specific provisions, and common examination pitfalls.'
+      },
+      cognitiveLadder: {
+        stage1: 'Core statutory / conceptual baseline definition',
+        stage2: 'Detailed institutional and comparative mechanics',
+        stage3: 'Applied exam problems, case scenarios, and analysis',
+        stage4: 'Advanced synthesis and answer-writing integration'
+      },
+      fullNotes: pocMatch.fullText,
+      svgPlan: [],
+      imagePlan: [],
+      subAtomic: [],
+      svgPlanSummary: { total: 1, done: 1, planned: 0 },
+      imagePlanSummary: { total: 0, done: 0, planned: 0 }
+    };
   }
   
   // Normalize blueprint ID

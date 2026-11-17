@@ -79,18 +79,25 @@ const SUBJECTS: Record<string, any> = {
 const CHAPTERS: Record<string, any[]> = {
   polity: [
     { id: '01a', title: 'Trading Company (1600-1765)', part: 'Constitutional History', partNumber: 1, chapterNumber: '01A', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-    { id: '01b', title: 'Parliamentary Control (1765-1853)', part: 'Constitutional History', partNumber: 1, chapterNumber: '01B', status: 'in-progress', phase: 'P5', progress: 68, tasks: [
-      { id: 't1', title: 'Blueprint: Regulating Act 1773', agent: 'implementor1', status: 'done', branch: 'arena/fee670f7-mp' },
-      { id: 't2', title: 'Blueprint: Pitt\'s India Act 1784', agent: 'implementor1', status: 'done', branch: 'arena/fee670f7-mp' },
-      { id: 't3', title: 'Blueprint: Charter Acts 1793-1853', agent: 'kilo', status: 'active', branch: 'arena/fee670f7-mp' },
-      { id: 't4', title: 'SVG: Power Shift Swimlane', agent: 'kilo', status: 'pending', branch: 'arena/fee670f7-mp' },
-      { id: 't5', title: 'Research: Regulating Act Sections', agent: 'researcher', status: 'active', branch: 'arena/457a4487-mp' },
-    ]},
-    { id: '01c', title: 'Crown Rule (1858-1947)', part: 'Constitutional History', partNumber: 1, chapterNumber: '01C', status: 'queued', phase: 'P5', progress: 0, tasks: [] },
-    { id: '02', title: 'Making of Constitution', part: 'Constituent Assembly', partNumber: 2, chapterNumber: '02', status: 'queued', phase: 'P5', progress: 0, tasks: [] },
-    { id: '03a', title: 'Constituent Assembly Debates', part: 'Constituent Assembly', partNumber: 2, chapterNumber: '03A', status: 'queued', phase: 'P5', progress: 0, tasks: [] },
-    { id: '03b', title: 'Key Committees', part: 'Constituent Assembly', partNumber: 2, chapterNumber: '03B', status: 'queued', phase: 'P5', progress: 0, tasks: [] },
-    { id: '03c', title: 'Drafting Process', part: 'Constituent Assembly', partNumber: 2, chapterNumber: '03C', status: 'queued', phase: 'P5', progress: 0, tasks: [] },
+    { id: '01b', title: 'Parliamentary Control (1765-1853)', part: 'Constitutional History', partNumber: 1, chapterNumber: '01B', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
+    { id: '01c', title: 'Crown Rule (1858-1947)', part: 'Constitutional History', partNumber: 1, chapterNumber: '01C', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
+    { id: '02', title: 'Making of Constitution', part: 'Constituent Assembly', partNumber: 2, chapterNumber: '02', status: 'in-progress', phase: 'P5', progress: 40, tasks: [] },
+  ],
+  history: [
+    { id: '1857-revolt-mp-key-leaders', title: '1857 Revolt in MP: Key Leaders', part: 'Madhya Pradesh Freedom Struggle', partNumber: 1, chapterNumber: 'H26', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
+    { id: '1858-proclamation-impact', title: '1858 Queen Victoria Proclamation Impact', part: 'Crown Rule & Modern History', partNumber: 1, chapterNumber: 'H17', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
+  ],
+  economy: [
+    { id: 'wpi-vs-cpi-inflation-types', title: 'WPI vs CPI: Types of Inflation', part: 'Macroeconomics & Pricing', partNumber: 1, chapterNumber: 'E03', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
+    { id: 'rbi-repo-crr-slr-tools', title: 'RBI Monetary Tools (Repo, CRR, SLR)', part: 'Banking & Financial Sector', partNumber: 1, chapterNumber: 'E04', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
+  ],
+  geography: [
+    { id: 'malwa-bundelkhand-physiography', title: 'Physiography: Malwa & Bundelkhand', part: 'Physical Geography of MP', partNumber: 1, chapterNumber: 'G01', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
+    { id: 'narmada-son-satpura-physiography', title: 'Narmada-Son Valley & Satpura Range', part: 'Physical Geography of MP', partNumber: 1, chapterNumber: 'G02', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
+  ],
+  english: [
+    { id: 'active-passive-voice', title: 'Active and Passive Voice in Governance', part: 'Official Correspondence', partNumber: 1, chapterNumber: 'L01', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
+    { id: 'precise-rules', title: 'Official Voice & Precis Writing Rules', part: 'Administrative English', partNumber: 1, chapterNumber: 'L02', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
   ],
 };
 
