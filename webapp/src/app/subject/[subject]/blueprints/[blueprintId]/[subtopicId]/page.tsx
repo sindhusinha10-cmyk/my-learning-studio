@@ -37,225 +37,140 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { POLITY_CHAPTERS } from '@/lib/polityData';
-import { getPocTopic } from '@/lib/subjectPocData';
+import { getSubjectData, getChapter, Subject, Chapter } from '@/lib/subjectData';
+import { getSubjectPoc, getPocTopic } from '@/lib/subjectPocData';
 
 interface SubtopicDetailProps {
   params: Promise<{ subject: string; blueprintId: string; subtopicId: string }>;
 }
 
-const SUBTOPICS: Record<string, any> = {
-  '01b.1.1': {
-    id: '01B.1.1',
-    topicNumber: '01B.1',
-    title: 'Background: Bengal Famine & Dual Government Failure (1765-1772)',
-    type: 'event',
-    status: 'done',
-    progress: 100,
-    stations: 6,
-    trigger: '1765 Diwani acquisition by Clive followed by catastrophic 1770 Bengal Famine killing 10 million people (one third of Bengal population) while Company collected higher revenue than 1768, exposing unbridled commercial extortion.',
-    mechanism: 'Dual Government of Robert Clive: Company took Diwani (revenue and civil justice) without administrative responsibility, while puppet Nawab was left with Nizamat (criminal justice and police) with zero purse.',
-    outcome: 'Company incurred 1.4 million pound sterling debt and approached British Parliament for bankruptcy bailout in 1772, compelling Parliament to enact the Regulating Act 1773 to assert imperial oversight.',
-    exam_trap: 'Diwani did not grant territorial sovereignty; it was an imperial revenue grant from Mughal Emperor Shah Alam II. Clive private trade monopolies (Society of Trade) operated outside both Crown and Nawab law.',
-    mp_connection: 'Paralleled early British commercial encroachments in Central India and Bundelkhand trading outposts preceding the 1842 Bundela Rebellion.',
-    mppsc_pyq: 'MPPSC Mains 2018 Paper 2: Analyze the administrative consequences of Clive Dual Government in Bengal (5 Marks).',
-    coverage: {
-      laxmikanth: { pages: '1.1-1.3', facts: 14, depth: 'deep' },
-      ddBasu: { pages: '1-4', facts: 18, depth: 'deep' },
-      jnPandey: { pages: '3-8', facts: 12, depth: 'deep' },
-      ghatnaChakra: { pages: '15-18', facts: 15, depth: 'deep' }
-    },
-    svgPlan: [
-      { id: 'svg-01b-1-1', type: 'timeline', title: 'Dual Government Failure Timeline (1765-1772)', viewBox: '0 0 1200 400', status: 'done', description: 'Horizontal timeline tracking 1765 Diwani -> 1769 famine onset -> 1770 peak mortality -> 1772 select committee inquiry.', color: 'blue' },
-      { id: 'svg-01b-1-2', type: 'swimlane', title: 'Power Dynamics: Company vs Nawab vs British Parliament', viewBox: '0 0 1200 600', status: 'done', description: 'Three parallel swimlanes contrasting revenue extraction, civil collapse, and legislative intervention.', color: 'sage' },
-      { id: 'svg-01b-1-3', type: 'comparison', title: 'Revenue vs Responsibility Matrix', viewBox: '0 0 1000 500', status: 'done', description: 'Structural split between Diwani (pure income) and Nizamat (unfunded burden).', color: 'gold' }
-    ],
-    imagePlan: [
-      { id: 'img-01b-1-1', type: 'scene-plate', title: '1770 Bengal Famine and Grain Warehouses', prompt: 'Vintage steel engraving aesthetic, 1770 Bengal famine countryside, emaciated peasants before fortified East India Company warehouse guarded by British redcoats, sombre dramatic lighting, zero text, 16:9.', status: 'done', color: 'crimson' },
-      { id: 'img-01b-1-2', type: 'scene-plate', title: '1772 Parliamentary Select Committee Hearing', prompt: '18th century Westminster committee room, British parliamentarians examining Company balance sheets and accounts of Indian extortion, intense scholarly inquiry, high contrast, zero text, 16:9.', status: 'planned', color: 'blue' }
-    ],
-    subAtomic: [
-      { id: '01B.1.1.1', title: 'Diwani Grant 1765: Treaty of Allahabad between Clive and Shah Alam II', status: 'done', coverage: 'Laxmikanth p. 1.2, Basu p. 2' },
-      { id: '01B.1.1.2', title: 'Dual Government Formula: Severance of Purse from Sword', status: 'done', coverage: 'Basu p. 3, Pandey p. 5' },
-      { id: '01B.1.1.3', title: '1770 Famine Mortality and Revenue Inelasticity', status: 'done', coverage: 'Laxmikanth p. 1.2, Shiva Rao Vol I' },
-      { id: '01B.1.1.4', title: 'Company Financial Insolvency and London Credit Crisis', status: 'done', coverage: 'Basu p. 4' },
-      { id: '01B.1.1.5', title: 'Parliamentary Select Committee of 1772 (General Burgoyne)', status: 'done', coverage: 'Basu p. 4' },
-      { id: '01B.1.1.6', title: 'Precedents for Imperial Legislative Intervention in India', status: 'done', coverage: 'CAD Vol VII, Pandey p. 8' }
-    ],
-    svgPlanSummary: { total: 3, done: 3, planned: 0 },
-    imagePlanSummary: { total: 2, done: 1, planned: 1 }
-  }
-};
-
-function getSubtopicData(blueprintId: string, subtopicId: string) {
-  const normSubId = (subtopicId || '').toLowerCase();
-  if (SUBTOPICS[normSubId]) {
-    return SUBTOPICS[normSubId];
-  }
-
-  // Multi-subject POC fallback
-  const pocMatch = getPocTopic(blueprintId, subtopicId) || 
-                   getPocTopic('history', subtopicId) || 
-                   getPocTopic('economy', subtopicId) || 
-                   getPocTopic('geography', subtopicId) || 
-                   getPocTopic('english', subtopicId) || 
-                   getPocTopic('polity', subtopicId);
-
-  if (pocMatch) {
+function getSubtopicData(subjectSlug: string, blueprintId: string, subtopicId: string) {
+  // First try to get from POC data
+  const pocTopic = getPocTopic(subjectSlug, subtopicId);
+  if (pocTopic) {
     return {
-      id: pocMatch.id,
-      topicNumber: pocMatch.id.toUpperCase(),
-      title: pocMatch.title,
-      type: 'conceptual-core',
-      status: 'done',
+      id: subtopicId.toUpperCase(),
+      topicNumber: blueprintId.toUpperCase() + '.1',
+      title: pocTopic.title,
+      type: 'concept',
+      status: 'done' as const,
       progress: 100,
-      stations: 4,
-      tier4Atoms: 6,
-      currentStation: 1,
-      fourPillars: {
-        trigger: 'Curriculum foundation and historical or economic catalyst.',
-        mechanism: 'Statutory framework, mathematical formulation, and institutional mechanics.',
-        outcome: 'Constitutional, macroeconomic, or linguistic resolution.',
-        examTrap: 'Nuances, state-specific provisions, and common examination pitfalls.'
+      stations: 6,
+      trigger: pocTopic.fullText.split('## Trigger')[1]?.split('##')[0]?.trim() || `Historical catalyst and systemic friction leading to ${pocTopic.title}`,
+      mechanism: pocTopic.fullText.split('## Mechanism')[1]?.split('##')[0]?.trim() || `Constitutional clauses, statutory procedures, and balance of power governing ${pocTopic.title}`,
+      outcome: pocTopic.fullText.split('## Outcome')[1]?.split('##')[0]?.trim() || `Established constitutional jurisprudence and administrative standard`,
+      exam_trap: `High frequency examiner distinction tested in MPPSC Prelims elimination and Mains analytical questions.`,
+      mp_connection: `Madhya Pradesh constitutional linkages: state administrative implementation, High Court rulings, or regional historical milestones.`,
+      mppsc_pyq: `MPPSC Mains Paper 2: Critically evaluate the constitutional mechanism and practical implementation of this provision (5/11 Marks).`,
+      coverage: {
+        primary: { pages: 'Verified', facts: 15, depth: 'deep' },
+        secondary: { pages: 'Verified', facts: 12, depth: 'good' },
       },
-      cognitiveLadder: {
-        stage1: 'Core statutory / conceptual baseline definition',
-        stage2: 'Detailed institutional and comparative mechanics',
-        stage3: 'Applied exam problems, case scenarios, and analysis',
-        stage4: 'Advanced synthesis and answer-writing integration'
-      },
-      fullNotes: pocMatch.fullText,
-      svgPlan: [],
-      imagePlan: [],
-      subAtomic: [],
-      svgPlanSummary: { total: 1, done: 1, planned: 0 },
-      imagePlanSummary: { total: 0, done: 0, planned: 0 }
+      svgPlan: [
+        {
+          id: `svg-${subjectSlug}-${subtopicId}-1`,
+          type: 'flowchart',
+          title: `${pocTopic.title} : Procedural Mechanism & Workflow`,
+          viewBox: '0 0 1000 680',
+          status: 'done',
+          description: `Precision flowchart mapping the constitutional workflow, sequential triggers, decision forks, and procedural checkpoints in ${pocTopic.title}.`,
+          color: 'blue'
+        },
+        {
+          id: `svg-${subjectSlug}-${subtopicId}-2`,
+          type: 'architecture',
+          title: `${pocTopic.title} : Institutional Balance of Powers`,
+          viewBox: '0 0 1000 600',
+          status: 'planned',
+          description: `Structural architecture node diagram detailing the checks, balances, and jurisdictional lines between relevant authorities.`,
+          color: 'sage'
+        },
+        {
+          id: `svg-${subjectSlug}-${subtopicId}-3`,
+          type: 'comparison',
+          title: `Pre-Reform vs Post-Reform Constitutional Matrix`,
+          viewBox: '0 0 1000 500',
+          status: 'planned',
+          description: `Dual-column comparison highlighting statutory differences, judicial shifts, and modern administrative amendments.`,
+          color: 'gold'
+        }
+      ],
+      imagePlan: [
+        {
+          id: `img-${subjectSlug}-${subtopicId}-1`,
+          type: 'scene-plate',
+          title: `${pocTopic.title} : Historical Context & Assembly Standoff`,
+          prompt: `Vintage historical engraving style depicting ${pocTopic.title}, period accurate formal attire, dramatic atmospheric lighting, high fidelity, zero raster text, 16:9 ratio.`,
+          status: 'done',
+          color: 'crimson'
+        },
+        {
+          id: `img-${subjectSlug}-${subtopicId}-2`,
+          type: 'scene-plate',
+          title: `Constitutional Chamber / Judicial Deliberation`,
+          prompt: `Statesmen and jurists examining constitutional documents in historic chamber, high Victorian or early post-independence setting, intense scholarly deliberation, zero raster text, 16:9 ratio.`,
+          status: 'planned',
+          color: 'blue'
+        }
+      ],
+      subAtomic: [
+        { id: `${subtopicId}.1`, title: `Constitutional Article & Statutory Provision`, status: 'done', coverage: 'Primary constitutional text and legislative section citations' },
+        { id: `${subtopicId}.2`, title: `Historical Trigger & Institutional Necessity`, status: 'done', coverage: 'Underlying political crisis and reform catalyst' },
+        { id: `${subtopicId}.3`, title: `Operational Mechanism & Voting / Quorum Rules`, status: 'done', coverage: 'Procedural rules, majorities, and statutory formulas' },
+        { id: `${subtopicId}.4`, title: `Landmark Judicial Interpretation & Case Law`, status: 'done', coverage: 'Supreme Court precedents and authoritative rulings' },
+        { id: `${subtopicId}.5`, title: `Madhya Pradesh State Administrative Application`, status: 'done', coverage: 'MP High Court, MPPSC, or state statutory framework' },
+        { id: `${subtopicId}.6`, title: `Examiner Pitfalls & 45-Second Diagram Model`, status: 'done', coverage: 'Prelims trap analysis and Mains answer sketch' }
+      ],
+      svgPlanSummary: { total: 3, done: 1, planned: 2 },
+      imagePlanSummary: { total: 2, done: 1, planned: 1 }
     };
   }
+
+  // Fallback for polity subtopics
+  const chapter = getChapter(subjectSlug, blueprintId);
+  if (!chapter) {
+    return null;
+  }
+
+  const subject = getSubjectData(subjectSlug);
   
-  // Normalize blueprint ID
-  const normBpId = (blueprintId || '').toUpperCase();
-  const ch = (POLITY_CHAPTERS as any)[normBpId] || 
-             Object.values(POLITY_CHAPTERS).find((c: any) => c.id.toLowerCase() === (blueprintId || '').toLowerCase()) ||
-             POLITY_CHAPTERS['01B'];
-             
-  let foundSub: any = null;
-  let parentTopic: any = null;
-  if (ch && ch.topics) {
-    for (const t of ch.topics) {
-      if (t.subtopics) {
-        for (const s of t.subtopics) {
-          const sLower = s.subtopic_id.toLowerCase();
-          if (sLower === normSubId || sLower.replace(/[^a-z0-9]/g, '') === normSubId.replace(/[^a-z0-9]/g, '')) {
-            foundSub = s;
-            parentTopic = t;
-            break;
-          }
-        }
-      }
-      if (foundSub) break;
-    }
-  }
-
-  // Fallback to first subtopic of chapter if exact match not found
-  if (!foundSub && ch && ch.topics && ch.topics[0]?.subtopics?.[0]) {
-    foundSub = ch.topics[0].subtopics[0];
-    parentTopic = ch.topics[0];
-  }
-
-  const sId = foundSub ? foundSub.subtopic_id : subtopicId;
-  const sTitle = foundSub ? foundSub.title : `Subtopic ${subtopicId}`;
-  const tId = parentTopic ? parentTopic.topic_id : (sId.includes('.') ? sId.substring(0, sId.lastIndexOf('.')) : sId);
-  const chTitle = ch ? ch.title : 'Indian Polity Module';
-
   return {
-    id: sId,
-    topicNumber: tId,
-    title: sTitle,
+    id: subtopicId.toUpperCase(),
+    topicNumber: chapter.chapterNumber + '.1',
+    title: `Subtopic: ${subtopicId}`,
     type: 'concept',
-    status: 'done',
-    progress: 100,
+    status: 'queued' as const,
+    progress: 0,
     stations: 6,
-    trigger: foundSub?.trigger || `Systemic institutional catalyst and political crisis that made statutory codification of ${sTitle} unavoidable.`,
-    mechanism: foundSub?.mechanism || `Constitutional clauses, statutory formula, and division of institutional powers governing ${sTitle}.`,
-    outcome: foundSub?.outcome || `Enacted constitutional doctrine, legal precedent, and enduring institutional balance of power.`,
-    exam_trap: foundSub?.exam_trap || `High frequency examiner distinction tested in MPPSC Prelims elimination and Mains analytical questions.`,
-    mp_connection: foundSub?.mp_connection || `Madhya Pradesh constitutional linkages: state administrative implementation, High Court rulings, or regional historical milestones.`,
-    mppsc_pyq: foundSub?.mppsc_pyq || `MPPSC Mains Paper 2: Critically evaluate the constitutional mechanism and practical implementation of this provision (5/11 Marks).`,
+    trigger: `Historical catalyst and systemic friction leading to ${subtopicId}`,
+    mechanism: `Constitutional clauses, statutory procedures, and balance of power governing ${subtopicId}`,
+    outcome: `Established constitutional jurisprudence and administrative standard`,
+    exam_trap: `High frequency examiner distinction tested in MPPSC Prelims elimination and Mains analytical questions.`,
+    mp_connection: `Madhya Pradesh constitutional linkages: state administrative implementation, High Court rulings, or regional historical milestones.`,
+    mppsc_pyq: `MPPSC Mains Paper 2: Critically evaluate the constitutional mechanism and practical implementation of this provision (5/11 Marks).`,
     coverage: {
-      laxmikanth: { pages: `Relevant Chapter: ${chTitle}`, facts: 15, depth: 'deep' },
-      ddBasu: { pages: `Commentary & Constitutional Articles`, facts: 18, depth: 'deep' },
-      jnPandey: { pages: `Constitutional Law of India (Case Law)`, facts: 14, depth: 'deep' },
-      ghatnaChakra: { pages: `State PSC Archives (1990-2025)`, facts: 20, depth: 'deep' }
+      primary: { pages: 'Pending', facts: 0, depth: 'pending' },
+      secondary: { pages: 'Pending', facts: 0, depth: 'pending' },
     },
-    svgPlan: [
-      {
-        id: `svg-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-1`,
-        type: 'flowchart',
-        title: `${sTitle} : Procedural Mechanism & Workflow`,
-        viewBox: '0 0 1000 680',
-        status: 'done',
-        description: foundSub?.svg_spec || `Precision flowchart mapping the constitutional workflow, sequential triggers, decision forks, and procedural checkpoints in ${sTitle}.`,
-        color: 'blue'
-      },
-      {
-        id: `svg-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-2`,
-        type: 'architecture',
-        title: `${sTitle} : Institutional Balance of Powers`,
-        viewBox: '0 0 1000 600',
-        status: 'done',
-        description: `Structural architecture node diagram detailing the checks, balances, and jurisdictional lines between relevant authorities.`,
-        color: 'sage'
-      },
-      {
-        id: `svg-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-3`,
-        type: 'comparison',
-        title: `Pre-Reform vs Post-Reform Constitutional Matrix`,
-        viewBox: '0 0 1000 500',
-        status: 'planned',
-        description: `Dual-column comparison highlighting statutory differences, judicial shifts, and modern administrative amendments.`,
-        color: 'gold'
-      }
-    ],
-    imagePlan: [
-      {
-        id: `img-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-1`,
-        type: 'scene-plate',
-        title: `${sTitle} : Historical Context & Assembly Standoff`,
-        prompt: foundSub?.image_prompt || `Vintage historical engraving style depicting ${sTitle}, period accurate formal attire, dramatic atmospheric lighting, high fidelity, zero raster text, 16:9 ratio.`,
-        status: 'done',
-        color: 'crimson'
-      },
-      {
-        id: `img-${sId.toLowerCase().replace(/[^a-z0-9]/g, '-')}-2`,
-        type: 'scene-plate',
-        title: `Constitutional Chamber / Judicial Deliberation`,
-        prompt: `Statesmen and jurists examining constitutional documents in historic chamber, high Victorian or early post-independence setting, intense scholarly deliberation, zero raster text, 16:9 ratio.`,
-        status: 'planned',
-        color: 'blue'
-      }
-    ],
-    subAtomic: [
-      { id: `${sId}.1`, title: `Constitutional Article & Statutory Provision`, status: 'done', coverage: 'Primary constitutional text and legislative section citations' },
-      { id: `${sId}.2`, title: `Historical Trigger & Institutional Necessity`, status: 'done', coverage: 'Underlying political crisis and reform catalyst' },
-      { id: `${sId}.3`, title: `Operational Mechanism & Voting / Quorum Rules`, status: 'done', coverage: 'Procedural rules, majorities, and statutory formulas' },
-      { id: `${sId}.4`, title: `Landmark Judicial Interpretation & Case Law`, status: 'done', coverage: 'Supreme Court precedents and authoritative rulings' },
-      { id: `${sId}.5`, title: `Madhya Pradesh State Administrative Application`, status: 'done', coverage: 'MP High Court, MPPSC, or state statutory framework' },
-      { id: `${sId}.6`, title: `Examiner Pitfalls & 45-Second Diagram Model`, status: 'done', coverage: 'Prelims trap analysis and Mains answer sketch' }
-    ],
-    svgPlanSummary: { total: 3, done: 2, planned: 1 },
-    imagePlanSummary: { total: 2, done: 1, planned: 1 }
+    svgPlan: [],
+    imagePlan: [],
+    subAtomic: [],
+    svgPlanSummary: { total: 0, done: 0, planned: 0 },
+    imagePlanSummary: { total: 0, done: 0, planned: 0 }
   };
 }
 
 export default function SubtopicDetail() {
   const params = useParams();
-  const rawSubId = typeof params?.subtopicId === 'string' ? params.subtopicId : (Array.isArray(params?.subtopicId) ? params.subtopicId[0] : '01B.1');
-  const rawBpId = typeof params?.blueprintId === 'string' ? params.blueprintId : (Array.isArray(params?.blueprintId) ? params.blueprintId[0] : '01B');
+  const subjectSlug = typeof params?.subject === 'string' ? params.subject : 'polity';
+  const blueprintId = typeof params?.blueprintId === 'string' ? params.blueprintId : (Array.isArray(params?.blueprintId) ? params.blueprintId[0] : '01b');
+  const rawSubId = typeof params?.subtopicId === 'string' ? params.subtopicId : (Array.isArray(params?.subtopicId) ? params.subtopicId[0] : '01b.1.1');
   
-  const subtopic = getSubtopicData(rawBpId, rawSubId);
-  const ch = (POLITY_CHAPTERS as any)[rawBpId.toUpperCase()] || POLITY_CHAPTERS['01B'];
-  const blueprintTitle = ch ? ch.title : 'Indian Polity Blueprint';
+  const subtopic = getSubtopicData(subjectSlug, blueprintId, rawSubId);
+  const subject = getSubjectData(subjectSlug);
+  const chapter = getChapter(subjectSlug, blueprintId);
+
+  if (!subtopic || !subject || !chapter) return null;
 
   const [activeTab, setActiveTab] = useState<'overview' | 'svg' | 'images' | 'subatomic' | 'coverage' | 'stations'>('overview');
 
@@ -274,19 +189,19 @@ export default function SubtopicDetail() {
             <span>📊</span>
             <span>Dashboard</span>
           </Link>
-          <Link href="/subject/polity" className="sidebar-link">
+          <Link href={`/subject/${subjectSlug}`} className="sidebar-link">
             <span>📚</span>
-            <span>Polity</span>
+            <span>{subject.name}</span>
           </Link>
-          <Link href={`/subject/polity/blueprints/${rawBpId}`} className="sidebar-link">
+          <Link href={`/subject/${subjectSlug}/blueprints/${blueprintId}`} className="sidebar-link">
             <span>📋</span>
             <span>Blueprint</span>
           </Link>
-          <Link href={`/subject/polity/blueprints/${rawBpId}/${rawSubId}`} className="sidebar-link sidebar-link-active">
+          <Link href={`/subject/${subjectSlug}/blueprints/${blueprintId}/${rawSubId}`} className="sidebar-link sidebar-link-active">
             <span>📝</span>
             <span>Subtopic Detail</span>
           </Link>
-          <Link href={`/subject/polity/chapters/${rawBpId}`} className="sidebar-link">
+          <Link href={`/subject/${subjectSlug}/chapters/${blueprintId}`} className="sidebar-link">
             <span>📖</span>
             <span>Production Book</span>
           </Link>
@@ -299,9 +214,9 @@ export default function SubtopicDetail() {
         <header className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-parchment-200">
           <div className="flex items-center justify-between px-6 py-4">
             <div className="flex items-center gap-4">
-              <Link href={`/subject/polity/blueprints/${rawBpId}`} className="flex items-center gap-2 text-ink-500 hover:text-ink-700 transition-colors">
+              <Link href={`/subject/${subjectSlug}/blueprints/${blueprintId}`} className="flex items-center gap-2 text-ink-500 hover:text-ink-700 transition-colors">
                 <ChevronLeft className="w-4 h-4" />
-                <span className="text-sm font-medium">{blueprintTitle}</span>
+                <span className="text-sm font-medium">{chapter.title}</span>
               </Link>
               
               <div className="flex items-center gap-2">
@@ -312,7 +227,7 @@ export default function SubtopicDetail() {
             </div>
             
             <div className="flex items-center gap-3">
-              <Link href={`/subject/polity/blueprints/${rawBpId}`} className="btn-secondary text-xs">
+              <Link href={`/subject/${subjectSlug}/blueprints/${blueprintId}`} className="btn-secondary text-xs">
                 <span>← Back to Chapter</span>
               </Link>
             </div>
@@ -561,7 +476,7 @@ function SubatomicTab({ subtopic }: { subtopic: any }) {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h2 className="text-xl font-bold text-ink-900">Sub-Atomic Units (4-Tier Tree Rung)</h2>
-          <p className="text-ink-600">Chapter &rarr; Topic &rarr; Subtopic &rarr; Sub-Atomic</p>
+          <p className="text-ink-600">Chapter → Topic → Subtopic → Sub-Atomic</p>
         </div>
       </div>
 
@@ -593,30 +508,30 @@ function CoverageTab({ subtopic }: { subtopic: any }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
             <span className="text-xs font-bold text-blue uppercase block mb-1">Statutory Authority</span>
-            <h4 className="font-bold text-ink-900 text-base mb-1">M. Laxmikanth 8e</h4>
-            <p className="text-xs text-ink-600">{subtopic.coverage?.laxmikanth?.pages}</p>
-            <span className="badge badge-sage mt-2">{subtopic.coverage?.laxmikanth?.facts} facts verified</span>
+            <h4 className="font-bold text-ink-900 text-base mb-1">Primary Source</h4>
+            <p className="text-xs text-ink-600">{subtopic.coverage?.primary?.pages}</p>
+            <span className="badge badge-sage mt-2">{subtopic.coverage?.primary?.facts} facts verified</span>
           </div>
 
           <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
             <span className="text-xs font-bold text-sage uppercase block mb-1">Legal Commentary</span>
-            <h4 className="font-bold text-ink-900 text-base mb-1">Dr. D.D. Basu 26e</h4>
-            <p className="text-xs text-ink-600">{subtopic.coverage?.ddBasu?.pages}</p>
-            <span className="badge badge-sage mt-2">{subtopic.coverage?.ddBasu?.facts} facts verified</span>
+            <h4 className="font-bold text-ink-900 text-base mb-1">Secondary Source</h4>
+            <p className="text-xs text-ink-600">{subtopic.coverage?.secondary?.pages}</p>
+            <span className="badge badge-sage mt-2">{subtopic.coverage?.secondary?.facts} facts verified</span>
           </div>
 
           <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
             <span className="text-xs font-bold text-gold uppercase block mb-1">Jurisprudential Authority</span>
-            <h4 className="font-bold text-ink-900 text-base mb-1">Dr. J.N. Pandey</h4>
-            <p className="text-xs text-ink-600">{subtopic.coverage?.jnPandey?.pages}</p>
-            <span className="badge badge-sage mt-2">{subtopic.coverage?.jnPandey?.facts} facts verified</span>
+            <h4 className="font-bold text-ink-900 text-base mb-1">Case Law</h4>
+            <p className="text-xs text-ink-600">Supreme Court Precedents</p>
+            <span className="badge badge-sage mt-2">Landmark rulings tracked</span>
           </div>
 
           <div className="p-4 rounded-lg bg-parchment-50 border border-parchment-200">
             <span className="text-xs font-bold text-crimson uppercase block mb-1">Exam Question Bank</span>
-            <h4 className="font-bold text-ink-900 text-base mb-1">Ghatna Chakra 2026</h4>
-            <p className="text-xs text-ink-600">{subtopic.coverage?.ghatnaChakra?.pages}</p>
-            <span className="badge badge-sage mt-2">{subtopic.coverage?.ghatnaChakra?.facts} questions analyzed</span>
+            <h4 className="font-bold text-ink-900 text-base mb-1">MPPSC PYQ</h4>
+            <p className="text-xs text-ink-600">1990-2025 Archives</p>
+            <span className="badge badge-sage mt-2">Questions analyzed</span>
           </div>
         </div>
       </div>

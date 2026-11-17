@@ -43,63 +43,11 @@ import {
   BackendStats, 
   PipelinePhase 
 } from '@/lib/polityApi';
+import { getSubjectData, getSubjectChapters, Subject, Chapter } from '@/lib/subjectData';
 
 interface SubjectDetailProps {
   subjectSlug: string;
 }
-
-const SUBJECTS: Record<string, any> = {
-  polity: { 
-    name: 'Polity', 
-    progress: 67, 
-    totalChapters: 32, 
-    completedChapters: 21, 
-    status: 'active', 
-    color: 'blue',
-    parts: [
-      { number: 1, name: 'Constitutional History', chapters: 3 },
-      { number: 2, name: 'Constituent Assembly', chapters: 4 },
-      { number: 3, name: 'Citizenship & Territory', chapters: 3 },
-      { number: 4, name: 'Rights & Principles', chapters: 5 },
-      { number: 5, name: 'System & Executive', chapters: 4 },
-      { number: 6, name: 'Judiciary', chapters: 3 },
-      { number: 7, name: 'Federalism & Emergency', chapters: 3 },
-      { number: 8, name: 'Local & Tribal Governance', chapters: 2 },
-      { number: 9, name: 'Constitutional Bodies', chapters: 2 },
-      { number: 10, name: 'Elections & Labs', chapters: 3 },
-    ]
-  },
-  history: { name: 'History', progress: 45, totalChapters: 28, completedChapters: 12, status: 'active', color: 'gold', parts: [] },
-  economy: { name: 'Economy', progress: 23, totalChapters: 26, completedChapters: 6, status: 'active', color: 'sage', parts: [] },
-  geography: { name: 'Geography', progress: 15, totalChapters: 22, completedChapters: 3, status: 'planned', color: 'blue', parts: [] },
-  english: { name: 'English', progress: 5, totalChapters: 18, completedChapters: 1, status: 'planned', color: 'crimson', parts: [] },
-  science: { name: 'Science', progress: 0, totalChapters: 20, completedChapters: 0, status: 'planned', color: 'sage', parts: [] },
-};
-
-const CHAPTERS: Record<string, any[]> = {
-  polity: [
-    { id: '01a', title: 'Trading Company (1600-1765)', part: 'Constitutional History', partNumber: 1, chapterNumber: '01A', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-    { id: '01b', title: 'Parliamentary Control (1765-1853)', part: 'Constitutional History', partNumber: 1, chapterNumber: '01B', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-    { id: '01c', title: 'Crown Rule (1858-1947)', part: 'Constitutional History', partNumber: 1, chapterNumber: '01C', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-    { id: '02', title: 'Making of Constitution', part: 'Constituent Assembly', partNumber: 2, chapterNumber: '02', status: 'in-progress', phase: 'P5', progress: 40, tasks: [] },
-  ],
-  history: [
-    { id: '1857-revolt-mp-key-leaders', title: '1857 Revolt in MP: Key Leaders', part: 'Madhya Pradesh Freedom Struggle', partNumber: 1, chapterNumber: 'H26', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-    { id: '1858-proclamation-impact', title: '1858 Queen Victoria Proclamation Impact', part: 'Crown Rule & Modern History', partNumber: 1, chapterNumber: 'H17', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-  ],
-  economy: [
-    { id: 'wpi-vs-cpi-inflation-types', title: 'WPI vs CPI: Types of Inflation', part: 'Macroeconomics & Pricing', partNumber: 1, chapterNumber: 'E03', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-    { id: 'rbi-repo-crr-slr-tools', title: 'RBI Monetary Tools (Repo, CRR, SLR)', part: 'Banking & Financial Sector', partNumber: 1, chapterNumber: 'E04', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-  ],
-  geography: [
-    { id: 'malwa-bundelkhand-physiography', title: 'Physiography: Malwa & Bundelkhand', part: 'Physical Geography of MP', partNumber: 1, chapterNumber: 'G01', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-    { id: 'narmada-son-satpura-physiography', title: 'Narmada-Son Valley & Satpura Range', part: 'Physical Geography of MP', partNumber: 1, chapterNumber: 'G02', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-  ],
-  english: [
-    { id: 'active-passive-voice', title: 'Active and Passive Voice in Governance', part: 'Official Correspondence', partNumber: 1, chapterNumber: 'L01', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-    { id: 'precise-rules', title: 'Official Voice & Precis Writing Rules', part: 'Administrative English', partNumber: 1, chapterNumber: 'L02', status: 'completed', phase: 'P14', progress: 100, tasks: [] },
-  ],
-};
 
 const PHASES = [
   { id: 0, name: 'Setup', short: 'P0' },
@@ -127,8 +75,8 @@ const PHASES = [
 
 export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
   const params = useParams();
-  const subject = SUBJECTS[subjectSlug];
-  const chapters = CHAPTERS[subjectSlug] || [];
+  const subject = getSubjectData(subjectSlug);
+  const chapters = getSubjectChapters(subjectSlug);
   
   if (!subject) return null;
   
@@ -210,7 +158,7 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
         
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           <div className="px-2 py-1 text-xs font-semibold text-ink-500 uppercase tracking-wider">Subjects</div>
-          {Object.entries(SUBJECTS).map(([slug, subj]) => (
+          {Object.entries(getAllSubjects()).map(([slug, subj]) => (
             <Link
               key={slug}
               href={`/subject/${slug}`}
@@ -349,11 +297,11 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
             </div>
           </div>
 
-          {viewMode === 'overview' && <OverviewTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} backendStats={backendStats} backendConnected={backendConnected} />}
-          {viewMode === 'pipeline' && <PipelineTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} livePhases={pipelinePhases} />}
-          {viewMode === 'blueprints' && <BlueprintsTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} />}
-          {viewMode === 'chapters' && <ChaptersTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} />}
-          {viewMode === 'hierarchy' && <HierarchyTab subject={subject} chapters={CHAPTERS[subjectSlug] || []} />}
+          {viewMode === 'overview' && <OverviewTab subject={subject} chapters={chapters} backendStats={backendStats} backendConnected={backendConnected} />}
+          {viewMode === 'pipeline' && <PipelineTab subject={subject} chapters={chapters} livePhases={pipelinePhases} />}
+          {viewMode === 'blueprints' && <BlueprintsTab subject={subject} chapters={chapters} />}
+          {viewMode === 'chapters' && <ChaptersTab subject={subject} chapters={chapters} />}
+          {viewMode === 'hierarchy' && <HierarchyTab subject={subject} chapters={chapters} />}
           {viewMode === 'assets' && <AssetsTab subject={subject} />}
           {viewMode === 'comms' && <CommsTab subject={subject} />}
         </div>
@@ -362,7 +310,17 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
   );
 }
 
-function OverviewTab({ subject, chapters, backendStats, backendConnected }: { subject: any; chapters: any[]; backendStats?: BackendStats | null; backendConnected?: boolean }) {
+function getAllSubjects(): Record<string, Subject> {
+  const slugs = ['polity', 'history', 'economy', 'geography', 'language'];
+  const result: Record<string, Subject> = {};
+  for (const slug of slugs) {
+    const s = getSubjectData(slug);
+    if (s) result[slug] = s;
+  }
+  return result;
+}
+
+function OverviewTab({ subject, chapters, backendStats, backendConnected }: { subject: Subject; chapters: Chapter[]; backendStats?: BackendStats | null; backendConnected?: boolean }) {
   const completedChapters = chapters.filter(c => c.status === 'completed').length;
   const inProgressChapters = chapters.filter(c => c.status === 'in-progress').length;
   const queuedChapters = chapters.filter(c => c.status === 'queued').length;
@@ -456,7 +414,7 @@ function OverviewTab({ subject, chapters, backendStats, backendConnected }: { su
             </div>
           </div>
           
-          {activeChapter.tasks.length > 0 && (
+          {activeChapter.tasks && activeChapter.tasks.length > 0 && (
             <div className="mt-4 pt-4 border-t border-parchment-200">
               <h4 className="font-medium text-ink-800 mb-3">Active Tasks</h4>
               <div className="space-y-2">
@@ -511,26 +469,26 @@ function OverviewTab({ subject, chapters, backendStats, backendConnected }: { su
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <ActionButton 
             icon="📄" 
-            title="View Chapter 01B Blueprint" 
-            href={`/subject/${subject.slug}/blueprints/01b`}
+            title="View Blueprint" 
+            href={`/subject/${subject.slug}/blueprints/${chapters[0]?.id || '01a'}`}
             description="Review the current blueprint draft"
           />
           <ActionButton 
             icon="👁" 
-            title="Preview Chapter 01A HTML" 
-            href="/polity/01a-trading-company.html"
+            title="Preview HTML" 
+            href={`/${subject.slug}/${chapters[0]?.id.toLowerCase()}-${chapters[0]?.title.toLowerCase().replace(/\s+/g, '-').replace(/[()]/g, '')}.html`}
             description="View the completed production chapter"
             external
           />
           <ActionButton 
             icon="📋" 
-            title="Copy Task Prompt for Kilo" 
-            onClick={() => navigator.clipboard.writeText(getKiloPrompt())}
-            description="Build SVG for Nand Kumar trial"
+            title="Copy Task Prompt" 
+            onClick={() => navigator.clipboard.writeText(getKiloPrompt(subject.slug))}
+            description="Build SVG for current chapter"
           />
           <ActionButton 
             icon="🔄" 
-            title="Run Validation on Chapter 01B" 
+            title="Run Validation" 
             onClick={() => alert('Validation triggered - check Pipeline tab')}
             description="Run BDD validation suite"
           />
@@ -540,8 +498,8 @@ function OverviewTab({ subject, chapters, backendStats, backendConnected }: { su
   );
 }
 
-function HierarchyTab({ subject, chapters }: { subject: any; chapters: any[] }) {
-  const [expandedTopics, setExpandedTopics] = useState<string[]>(['01b']);
+function HierarchyTab({ subject, chapters }: { subject: Subject; chapters: Chapter[] }) {
+  const [expandedTopics, setExpandedTopics] = useState<string[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   
   // Build hierarchy from chapters
@@ -594,7 +552,7 @@ function HierarchyTab({ subject, chapters }: { subject: any; chapters: any[] }) 
   );
 }
 
-function buildHierarchy(chapters: any[]) {
+function buildHierarchy(chapters: Chapter[]) {
   const hierarchy: any = {};
   
   chapters.forEach(chapter => {
@@ -608,29 +566,6 @@ function buildHierarchy(chapters: any[]) {
         phase: chapter.phase,
         subtopics: []
       };
-    }
-    
-    // Add subtopics based on chapter
-    if (chapter.id === '01b') {
-      hierarchy[chapter.id].subtopics = [
-        { id: '01b.1', title: 'Regulating Act 1773', status: 'done', progress: 95, svgPlanSummary: { done: 4, total: 6 }, imagePlanSummary: { done: 2, total: 4 }, subtopics: [
-          { id: '01b.1.1', title: 'Background: Bengal Famine & Dual Govt', status: 'done', progress: 100, svgPlanSummary: { done: 2, total: 4 }, imagePlanSummary: { done: 1, total: 3 }, subAtomicCount: 6 },
-          { id: '01b.1.2', title: 'Provisions: GG, SC, Council', status: 'done', progress: 100, svgPlanSummary: { done: 2, total: 3 }, imagePlanSummary: { done: 1, total: 3 }, subAtomicCount: 6 },
-          { id: '01b.1.3', title: 'Defects: Jurisdiction Conflicts', status: 'done', progress: 90, svgPlanSummary: { done: 1, total: 3 }, imagePlanSummary: { done: 0, total: 2 }, subAtomicCount: 7 },
-          { id: '01b.1.4', title: 'Impact & MP: Sagar Territories', status: 'in-progress', progress: 40, svgPlanSummary: { done: 0, total: 2 }, imagePlanSummary: { done: 0, total: 1 }, subAtomicCount: 3 }
-        ]},
-        { id: '01b.2', title: "Pitt's India Act 1784", status: 'done', progress: 100, svgPlanSummary: { done: 2, total: 3 }, imagePlanSummary: { done: 1, total: 2 }, subtopics: [
-          { id: '01b.2.1', title: 'Background: Regulating Act Failures', status: 'done', progress: 100, subAtomicCount: 3 },
-          { id: '01b.2.2', title: 'Provisions: Board of Control, Court of Directors', status: 'done', progress: 100, subAtomicCount: 4 },
-          { id: '01b.2.3', title: 'Significance: Parliamentary Sovereignty', status: 'done', progress: 100, subAtomicCount: 3 }
-        ]},
-        { id: '01b.3', title: 'Charter Acts 1793-1853', status: 'active', progress: 45, svgPlanSummary: { done: 1, total: 4 }, imagePlanSummary: { done: 0, total: 3 }, subtopics: [
-          { id: '01b.3.1', title: 'Charter Act 1793 - Monopoly & Home Charges', status: 'active', progress: 60, subAtomicCount: 3 },
-          { id: '01b.3.2', title: 'Charter Act 1813 - Free Trade & Education', status: 'active', progress: 50, subAtomicCount: 4 },
-          { id: '01b.3.3', title: 'Charter Act 1833 - GG of India & Law Member', status: 'active', progress: 40, subAtomicCount: 4 },
-          { id: '01b.3.4', title: 'Charter Act 1853 - Mini-Parliament', status: 'planned', progress: 20, subAtomicCount: 3 }
-        ]}
-      ];
     }
   });
   
@@ -672,16 +607,6 @@ function HierarchyTopicNode({ topic, isExpanded, onToggle, level }: any) {
           
           <span className={`text-xs font-medium ${getProgressColor(topic.progress)} px-2 py-0.5 rounded`}>
             {topic.progress}%
-          </span>
-          
-          <span className="text-xs text-ink-500">
-            SVG: {topic.svgPlanSummary?.done || 0}/{topic.svgPlanSummary?.total || 0}
-          </span>
-          <span className="text-xs text-ink-500">
-            IMG: {topic.imagePlanSummary?.done || 0}/{topic.imagePlanSummary?.total || 0}
-          </span>
-          <span className="text-xs text-ink-500">
-            SA: {topic.subtopics?.reduce((sum: number, st: any) => sum + (st.subAtomicCount || 0), 0) || 0}
           </span>
         </div>
       </div>
@@ -737,7 +662,7 @@ function SubtopicTreeNode({ subtopic, level }: any) {
   );
 }
 
-function PipelineTab({ subject, chapters, livePhases }: { subject: any; chapters: any[]; livePhases?: PipelinePhase[] }) {
+function PipelineTab({ subject, chapters, livePhases }: { subject: Subject; chapters: Chapter[]; livePhases?: PipelinePhase[] }) {
   const PHASES = (livePhases && livePhases.length > 0)
     ? livePhases.map((p, idx) => ({ id: idx, name: p.name, short: p.num || p.id, status: p.status, deliverables: p.deliverables, agent: p.responsible }))
     : [
@@ -877,7 +802,7 @@ function PipelineTab({ subject, chapters, livePhases }: { subject: any; chapters
   );
 }
 
-function BlueprintsTab({ subject, chapters }: { subject: any; chapters: any[] }) {
+function BlueprintsTab({ subject, chapters }: { subject: Subject; chapters: Chapter[] }) {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -941,7 +866,7 @@ function BlueprintsTab({ subject, chapters }: { subject: any; chapters: any[] })
   );
 }
 
-function ChaptersTab({ subject, chapters }: { subject: any; chapters: any[] }) {
+function ChaptersTab({ subject, chapters }: { subject: Subject; chapters: Chapter[] }) {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -1016,7 +941,7 @@ function ChaptersTab({ subject, chapters }: { subject: any; chapters: any[] }) {
   );
 }
 
-function AssetsTab({ subject }: { subject: any }) {
+function AssetsTab({ subject }: { subject: Subject }) {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -1039,7 +964,7 @@ function AssetsTab({ subject }: { subject: any }) {
   );
 }
 
-function CommsTab({ subject }: { subject: any }) {
+function CommsTab({ subject }: { subject: Subject }) {
   return (
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -1064,11 +989,11 @@ function CommsTab({ subject }: { subject: any }) {
         
         <div className="divide-y divide-parchment-200">
           {[
-            { id: '001', from: 'Implementor1', to: 'Auditor2', subject: 'Ch-01B Blueprint Review', time: '2 hours ago', type: 'review-request', status: 'pending' },
-            { id: '002', from: 'Auditor2', to: 'Implementor1', subject: 'Re: Ch-01B Blueprint Review', time: '1 hour ago', type: 'review-feedback', status: 'needs-revision' },
-            { id: '003', from: 'Chief', to: 'Kilo', subject: 'Directive: Ch-01B SVG Timeline', time: '30 min ago', type: 'directive', status: 'active' },
-            { id: '004', from: 'Researcher', to: 'Implementor1', subject: 'Regulating Act Sections Deep Research', time: '4 hours ago', type: 'research-delivery', status: 'delivered' },
-            { id: '005', from: 'Kilo', to: 'Auditor1', subject: 'Ch-01A Production Complete', time: '1 day ago', type: 'completion', status: 'done' },
+            { id: '001', from: 'Implementor1', to: 'Auditor2', subject: 'Blueprint Review', time: '2 hours ago', type: 'review-request', status: 'pending' },
+            { id: '002', from: 'Auditor2', to: 'Implementor1', subject: 'Re: Blueprint Review', time: '1 hour ago', type: 'review-feedback', status: 'needs-revision' },
+            { id: '003', from: 'Chief', to: 'Kilo', subject: 'Directive: SVG Timeline', time: '30 min ago', type: 'directive', status: 'active' },
+            { id: '004', from: 'Researcher', to: 'Implementor1', subject: 'Deep Research Delivery', time: '4 hours ago', type: 'research-delivery', status: 'delivered' },
+            { id: '005', from: 'Kilo', to: 'Auditor1', subject: 'Production Complete', time: '1 day ago', type: 'completion', status: 'done' },
           ].map((comm) => (
             <div key={comm.id} className="p-4 hover:bg-parchment-50 border-b border-parchment-100 last:border-0">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -1188,7 +1113,7 @@ function getProgressColor(progress: number) {
   return 'bg-crimson';
 }
 
-function groupChaptersByPart(chapters: any[]) {
+function groupChaptersByPart(chapters: Chapter[]) {
   const parts: any = {};
   chapters.forEach(chapter => {
     if (!parts[chapter.partNumber]) {
@@ -1199,17 +1124,16 @@ function groupChaptersByPart(chapters: any[]) {
   return Object.values(parts).sort((a: any, b: any) => a.partNumber - b.partNumber);
 }
 
-function getKiloPrompt() {
-  return `## Task: Build Courtroom SVG for Nand Kumar Case
-- Assigned to: Kilo
+function getKiloPrompt(slug: string) {
+  return `## Task: Build Chapter Content for ${slug}
+- Assigned to: Implementor1
 - Branch: arena/fee670f7-mp
 - Repo: f:/Code by Akshat/mppsc
-- Input: polity-New/04-review/ch-01b-review.md (Auditor feedback #2)
-- Output: polity-New/07-assets/svgs/ch-01b-nand-kumar-courtroom.svg
-- Specs: 5-panel horizontal, viewBox="0 0 1200 400", steel engraving style, accessible text twin required
-- Reference: economy/book/display-14.svg for style`;
+- Read: polity-New/01-blueprints/parts/part-01-constitutional-history/ch-${slug}/chapter-blueprint.md
+- Write: polity-New/06-production-src/chapters/${slug}.html
+- Follow the 6-station contract exactly
+- Run nodash.py before committing`;
 }
-
 
 function StatCard({ title, value, icon, color }: { title: string; value: string | number; icon: string; color: string }) {
   return (
@@ -1225,7 +1149,7 @@ function StatCard({ title, value, icon, color }: { title: string; value: string 
   );
 }
 
-function ChapterCard({ chapter }: { chapter: any }) {
+function ChapterCard({ chapter }: { chapter: Chapter }) {
   const config = getStatusConfig(chapter.status);
   return (
     <Link href={`/subject/polity/chapters/${chapter.id}`} className="card-hover p-3 block group">
