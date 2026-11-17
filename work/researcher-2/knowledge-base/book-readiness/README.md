@@ -1,5 +1,7 @@
 # Per-resource knowledge readiness
 
+Correction after broader branch inspection: this register describes Researcher 2 preparation only. Legacy Polity TF-IDF databases exist on other refs, but their inspected builder generates template chunks and fallback page references, not verified full-book evidence. Thus NOT_BUILT means not built by this pipeline, not no vector files anywhere. Auditor 1 has since published a bounded CHANGES_REQUESTED return. See `../CHIEF-RECONCILIATION-AND-INPUT-REQUEST.md` for exact refs and findings. No fully reviewed book completion follows.
+
 This register describes inspected producer outputs, not unpushed agent work. Original inventory scope: tracked PDF, EPUB and DOCX, not every possible format or branch. A unique byte object is not necessarily a unique book: notes, parts and editions are mixed. Titles/editions have not been bibliographically reconciled. Source IDs deduplicate identical bytes, not equivalent content.
 
 ## Actual totals
