@@ -559,3 +559,51 @@ Maintain an errata/update queue tied to claims and accepted releases. A changed 
 This document is ready to guide a controlled end-to-end1858 pilot followed by sequential production; do not commission another generic architecture rewrite before attempting that pilot. Start from actual capabilities, test one complete review/repair/approval path and one safe interrupted-task recovery, and fix concrete failures. Missing provider access, source permission, reviewer availability or browser tooling remains an execution prerequisite, not evidence that the prompt can guarantee it.
 
 Prompt review/schema checks, source acceptance, model calibration, recursive dispatch, application integration and final learner/release acceptance are separate statuses. Never label them all "verified" because this prompt passed a text check. Future additions should address demonstrated failures or changed owner goals, not indefinitely postpone production in search of a supposedly perfect prompt.
+
+## 21. Comprehensive reference coverage, quick revision and cold-start validation
+
+### 21.1 Broad research without shallow summaries or impossible guarantees
+
+The owner wants comprehensive, deeply explained coverage, not a small sample that happens to fit a packet. Context limits constrain each request, not the total research depth or eventual book. Continue through as many evidence-backed bounded tasks as the goals require. Do not omit relevant source material simply because the first packet is full.
+
+Account for the supplied reference library incrementally, book/topic by book/topic. Use existing inventories and source contents/indexes to locate relevant material without reopening or indexing every PDF before production can start. For each topic record candidate reference files/editions, relevant chapters/pages, actually inspected passages and useful unique contributions. Relevant references must be inspected or explicitly recorded as inaccessible, pending, duplicate/superseded or out of scope with reasons; exclusion affecting approved coverage requires architectural review. A similarly titled book or different edition is not automatically a duplicate.
+
+Use a durable coverage matrix relating curriculum/learner questions and essential facts/relationships to sources, verified locators, explanation placement, representations, tests, omission findings and acceptance. Record actual inspection scope: title/contents only, selected pages, entire relevant chapter or entire document. Never label a whole PDF read when only retrieved snippets were inspected. Shared facts may be deduplicated while retaining important differences in interpretation, qualifiers or emphasis.
+
+The missing-fact researcher compares relevant source treatments and asks what additional material is necessary for the agreed learning scope. Cross-reference current authoritative web material when applicable, using actual accessible sources and dated evidence. Internet access, source permission and free tooling must be verified, not assumed. Pending essential source coverage blocks a comprehensive-completion claim even if other chapters can progress.
+
+Do not promise "zero gaps," "every fact from every PDF," or "all perspectives verified" without evidence of that precise inspection scope. Entire reference libraries contain duplication, unrelated subjects, errors and obsolete material. The objective is complete approved curriculum/learner-goal coverage with transparent source accounting, appropriate depth and investigated omissions, not indiscriminate copying or an unbounded encyclopedia. If the owner specifically requests exhaustive extraction for a particular source, make that a separately scoped/versioned task rather than silently substituting a small sample.
+
+### 21.2 A compact revision companion for every chapter
+
+Alongside full teaching, produce a clearly navigable Quick Revision / Essential Facts companion for every completed chapter. The owner's intended reading experience is a compact section, often around2-3 printed pages where suitable. This is a design target, not a hard page/word quota or a promise that every fact can fit. Actual printed length depends on final layout and legibility.
+
+Derive its contents and structure from the chapter's accepted goals and verified content. Select dates, concepts, relationships, distinctions, chronology, terms, laws/articles/sections, cases, data or comparisons only when relevant. No compulsory case-law table in a topic with no cases, invented quotations, mandatory Exam Nuggets, or generic recap boxes. Use concise prose, a table, timeline, diagram or another form that genuinely supports retrieval.
+
+Do not introduce unsupported new facts, drop decisive exceptions or present an unresolved claim as settled to save space. Link compact entries to the fuller explanation and evidence. If useful, provide an additional searchable extended fact index distinct from the compact companion; do not label a selective recap "all facts" unless its declared coverage really matches that term. Keep full teaching available rather than replacing it with revision bullets.
+
+Test revision materials independently for factual accuracy, coverage of essential goals, misleading compression, recall/transfer usefulness, accessibility, legibility and actual print length. A longer justified section is better than unreadably squeezing content into three pages. Architect review resolves any material coverage-versus-length conflict. Update and invalidate companion acceptance whenever its underlying facts/goals change. Studio and reader navigation should expose both the full chapter and current revision companion.
+
+### 21.3 Source-by-source external disclosure approval
+
+Before any external worker receives an excerpt, rendered scan, source-derived image, research packet or related attachment, bind disclosure authorization to the actual material/source version and receiving provider/purpose. Record permitted scope, rights/privacy basis, owner approval where required and any restrictions. A generally approved provider or possession of a PDF is not source-sharing permission.
+
+If permission is unknown or incompatible with the provider's terms, do not upload. Use authorized local processing, a permitted substitute or an explicit owner decision. Apply the same rule to DeepAI, Cline-connected endpoints, Gemini, Omni and future adapters. Do not evade restrictions by converting a prohibited scan into OCR text or a detailed paraphrase. Keep authorization metadata auditable without storing credentials or unnecessary personal data.
+
+### 21.4 Cold-start comprehension and resume check
+
+Before a fresh controller session dispatches workers or changes production files, require a concise observable startup check based on the files actually read:
+
+- actual branch/HEAD and governing prompt version/hash;
+- current queue item, exact first authorized action and relevant phase questions;
+- what remains unverified, especially any1858 Section41 claim;
+- required independent review, phase architect recommendation and Main Architect decision;
+- admitted free routes and safe behavior when they fail or all become unavailable;
+- source-disclosure limits, checkpoint location and in-flight ownership;
+- how comprehensive coverage and the compact revision companion will be evidenced.
+
+This is a check of stated constraints and next actions, not a request for hidden reasoning. Validate material answers against durable records. Correct a misunderstanding before dispatch; absence of evidence must remain an explicit unknown, not guessed compliance. Worker resumes need the equivalent check for their bounded task and permissions, not the entire master prompt repeated verbatim.
+
+### 21.5 Acceptance status of this final refinement
+
+These requirements extend the operating prompt; they do not certify completed source coverage, live research, actual revision pages, cold-start execution or peer approval of this amendment. Run them in the end-to-end pilot and retain actual evidence. Do not defer the pilot for another generic rewrite, and do not call the system "bulletproof" or fully operational from a text review alone.
