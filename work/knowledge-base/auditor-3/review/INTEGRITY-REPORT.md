@@ -1,6 +1,6 @@
 # Auditor 3 — integrity and omission review
 
-**Status: technical review in progress; not an acceptance or source-fidelity sign-off.**
+**Round-1 historical report (input `0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3`): bounded technical review completed with limits; not an acceptance or source-fidelity sign-off.** Round-2 repair retest for input `dfa026611fc952ed8eb6daa2b09fd6559ce8e681` is recorded separately in `review-round-2/INTEGRITY-REPORT.md`; neither report closes source-dependent findings.
 
 ## Scope and provenance
 

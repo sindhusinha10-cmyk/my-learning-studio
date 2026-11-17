@@ -1,0 +1,25 @@
+{
+  "role": "auditor-3",
+  "status": "COMPLETED_WITH_LIMITS",
+  "tested_input_commit": "dfa026611fc952ed8eb6daa2b09fd6559ce8e681",
+  "tested_batch": "prepared/pilot-v2",
+  "dispositions": [
+    {"finding": "Missing source SHA accepted by previous validator", "disposition": "RETESTED_REPAIR_EFFECTIVE", "evidence": "Auditor 3 synthetic mutation rejected."},
+    {"finding": "Page outside declared scope accepted", "disposition": "RETESTED_REPAIR_EFFECTIVE", "evidence": "Auditor 3 synthetic mutation rejected."},
+    {"finding": "Page ID remappable with links updated", "disposition": "RETESTED_REPAIR_EFFECTIVE", "evidence": "Auditor 3 synthetic mutation rejected."},
+    {"finding": "Dangling included destination accepted", "disposition": "RETESTED_REPAIR_EFFECTIVE_WITH_DECLARATION_RULE", "evidence": "Arbitrary destination rejected; explicit dossier-section destination accepted."},
+    {"finding": "Source SHA and content ID mismatch", "disposition": "RETESTED_REPAIR_EFFECTIVE", "evidence": "Auditor 3 synthetic mutation rejected."},
+    {"finding": "Raw FTS grammar punctuation error", "disposition": "RETESTED_EFFECTIVE_ON_FINITE_CASES", "evidence": "No FTS errors on punctuation, quotes, hyphens, malformed, empty, control-word and negative entity tests."},
+    {"finding": "Question fallback noisy extras", "disposition": "IMPROVED_ON_VISIBLE_SET_NOT_CLOSED", "evidence": "10/10 strict exact original set; fresh set 14/16 strict exact with two misses."},
+    {"finding": "Pilot test harness requires discovery index", "disposition": "RETESTED_REPAIR_EFFECTIVE", "evidence": "15 pilot probes complete; absent discovery explicitly NOT_RUN_INDEX_ABSENT for all three probes."},
+    {"finding": "Pilot source aliases absent", "disposition": "PARTIALLY_ADDRESSED", "evidence": "Alias arrays present, but cache sources list only local cached paths; no global alias completeness."},
+    {"finding": "Source authenticity, rights, currentness and source-forward omission", "disposition": "OPEN", "evidence": "No such evidence was produced; 15 pages still PARTIAL and export metadata remains NO_RAW_TEXT_EXTERNAL_EXPORT."},
+    {"finding": "Continuation test suite in session checkout", "disposition": "RETESTED_PASS_IN_EXACT_INPUT_WORKTREE", "evidence": "Initial session-branch run had 4/9 errors due producer tree absent at HEAD; created disposable detached worktree at exact input, reacquired both pinned cache PDFs with HASH_MATCH, and reran 9/9 successfully with PyMuPDF available."}
+  ],
+  "limits": [
+    "Fresh retrieval is a technical query-set test over 15 authored pilot evidence rows, not semantic or source-accuracy testing.",
+    "Fresh query results: 14 strict exact passes, two expected paraphrase misses, no noisy extras, no FTS errors.",
+    "Original round-1 query set is now visible and was retested, not held out: 10/10 strict exact results.",
+    "No source-forward fidelity, rights, authenticity, currentness, OCR, vector, whole-library, browser or release acceptance."
+  ]
+}

@@ -1,0 +1,379 @@
+{
+  "input_commit": "dfa026611fc952ed8eb6daa2b09fd6559ce8e681",
+  "batch": "prepared/pilot-v2",
+  "producer_tool_scope": "repaired validate_slice.py and search_local.py; only five-subject 15-unit pilot index; no discovery index",
+  "structural_tests": [
+    {
+      "test": "missing_source_sha_rejected",
+      "passed": true,
+      "errors": [
+        "invalid source sha256 SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f"
+      ]
+    },
+    {
+      "test": "page_outside_declared_scope_rejected",
+      "passed": true,
+      "errors": [
+        "page outside declared scope SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f:PDF:2",
+        "page exceeds source count SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f:PDF:2",
+        "page/evidence backlink mismatch SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f:PDF:2"
+      ]
+    },
+    {
+      "test": "remapped_page_identity_rejected",
+      "passed": true,
+      "errors": [
+        "page ID/location mismatch SILENT-REMAP"
+      ]
+    },
+    {
+      "test": "arbitrary_included_destination_rejected",
+      "passed": true,
+      "errors": [
+        "included destination not declared E1"
+      ]
+    },
+    {
+      "test": "declared_nonclaim_destination_allowed",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "test": "hash_id_disagreement_rejected",
+      "passed": true,
+      "errors": [
+        "source ID/hash mismatch SRC-fdd387e4e178b4485d7b14101f05bcacbb6fe5e9cb774e80f0f40f9d46562a1f"
+      ]
+    }
+  ],
+  "retrieval_results": [
+    {
+      "query_id": "A3-R2-01",
+      "class": "original_Q10_punctuation",
+      "query": "Forty-second Amendment, section 2?",
+      "topic": "polity",
+      "expected_evidence_ids": [
+        "R2-PILOT-E002"
+      ],
+      "reason": "E002 attributes the change to section 2 of the Forty-second Amendment.",
+      "observed_evidence_ids": [
+        "R2-PILOT-E002"
+      ],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"Forty\" AND \"second\" AND \"Amendment\" AND \"section\" AND \"2\"",
+      "fallback": null,
+      "hits": [
+        {
+          "evidence_id": "R2-PILOT-E002",
+          "rank": -10.359889418917872,
+          "statement": "The footnote attributes substitution of the earlier Sovereign Democratic Republic phrase to section 2 of the Forty-second Amendment Act, 1976, effective 3 January 1977.",
+          "qualifier": "Enactment year and commencement date differ; the phrase did not lose Democratic."
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-02",
+      "class": "negative_entity_exact",
+      "query": "\"Tantia Bhil\"",
+      "topic": "history",
+      "expected_evidence_ids": [],
+      "reason": "The pilot discusses Tantia Tope, not Tantia Bhil; exact quoted entity must not conflate them.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"Tantia Bhil\"",
+      "fallback": null,
+      "hits": [],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-03",
+      "class": "negative_entity_hyphen",
+      "query": "Tantia-Bhil",
+      "topic": "history",
+      "expected_evidence_ids": [],
+      "reason": "Hyphen normalization must not turn this distinct name into the pilot's Tantia Tope evidence.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"Tantia\" AND \"Bhil\"",
+      "fallback": null,
+      "hits": [],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-04",
+      "class": "quoted_entity_not_conflated",
+      "query": "\"Tantia Tope\"",
+      "topic": "history",
+      "expected_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "reason": "E005 explicitly mentions Tantia Tope.",
+      "observed_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"Tantia Tope\"",
+      "fallback": null,
+      "hits": [
+        {
+          "evidence_id": "R2-PILOT-E005",
+          "rank": -2.1589366282625235,
+          "statement": "The narrative distinguishes soldiers welcoming Laxmibai and Tantia Tope at Gwalior from Sindhia siding with the British; it records British recapture in June 1858.",
+          "qualifier": "Do not assign one allegiance to all inhabitants or reconstruct an exact march route."
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-05",
+      "class": "topic_filter",
+      "query": "Gwalior",
+      "topic": "language",
+      "expected_evidence_ids": [],
+      "reason": "Gwalior belongs to history evidence only; topic restriction should exclude it from language.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"Gwalior\"",
+      "fallback": null,
+      "hits": [],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-06",
+      "class": "new_qualification_paraphrase",
+      "query": "Can the price basket rise while some goods get cheaper?",
+      "topic": "economy",
+      "expected_evidence_ids": [
+        "R2-PILOT-E007"
+      ],
+      "reason": "E007's qualifier says an index may rise while some component prices fall.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"Can\" AND \"the\" AND \"price\" AND \"basket\" AND \"rise\" AND \"while\" AND \"some\" AND \"goods\" AND \"get\" AND \"cheaper\"",
+      "fallback": null,
+      "hits": [],
+      "result": "MISS"
+    },
+    {
+      "query_id": "A3-R2-07",
+      "class": "new_relevance_paraphrase",
+      "query": "Who sided with the colonial force, unlike the soldiers celebrating the queen and her ally?",
+      "topic": "history",
+      "expected_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "reason": "E005 contrasts Sindhia siding with British forces with soldiers welcoming Laxmibai and Tantia Tope.",
+      "observed_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"soldiers\"*",
+      "fallback": "Filtered question-token/prefix leads only; terms shared by half or more of topic records suppressed. No semantic relevance guarantee.",
+      "hits": [
+        {
+          "evidence_id": "R2-PILOT-E005",
+          "rank": -2.1589366282625235,
+          "statement": "The narrative distinguishes soldiers welcoming Laxmibai and Tantia Tope at Gwalior from Sindhia siding with the British; it records British recapture in June 1858.",
+          "qualifier": "Do not assign one allegiance to all inhabitants or reconstruct an exact march route."
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-08",
+      "class": "new_dated_applicability_abstention",
+      "query": "Does this old textbook prove today's RBI deposit corridor?",
+      "topic": "economy",
+      "expected_evidence_ids": [
+        "R2-PILOT-E009"
+      ],
+      "reason": "E009 specifically says its historical SDF discussion does not establish current status; a useful result must preserve that qualification.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"Does\" AND \"this\" AND \"old\" AND \"textbook\" AND \"prove\" AND \"today\" AND \"s\" AND \"RBI\" AND \"deposit\" AND \"corridor\"",
+      "fallback": null,
+      "hits": [],
+      "result": "MISS"
+    },
+    {
+      "query_id": "A3-R2-09",
+      "class": "new_negative_abstention",
+      "query": "Tell me the launch date of the first Mars colony",
+      "topic": "polity",
+      "expected_evidence_ids": [],
+      "reason": "No evidence in pilot-v2 supports this request.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"Tell\" AND \"me\" AND \"the\" AND \"launch\" AND \"date\" AND \"of\" AND \"first\" AND \"Mars\" AND \"colony\"",
+      "fallback": null,
+      "hits": [],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-10",
+      "class": "new_cross-topic_filter",
+      "query": "Ganga tributary Son",
+      "topic": "history",
+      "expected_evidence_ids": [],
+      "reason": "Son-to-Ganga evidence is geography, not history.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"Ganga\" AND \"tributary\" AND \"Son\"",
+      "fallback": null,
+      "hits": [],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-11",
+      "class": "punctuation_only_malformed",
+      "query": "??? !!! -- []",
+      "topic": "history",
+      "expected_evidence_ids": [],
+      "reason": "Punctuation-only query should safely abstain, not produce an FTS error or hits.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "",
+      "fallback": null,
+      "hits": [],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-12",
+      "class": "unclosed_quote",
+      "query": "\"adopted son",
+      "topic": "history",
+      "expected_evidence_ids": [
+        "R2-PILOT-E004"
+      ],
+      "reason": "E004 covers Gangadhar Rao's death and refusal to recognize the adopted son; unclosed quote should be safely tokenized.",
+      "observed_evidence_ids": [
+        "R2-PILOT-E004"
+      ],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"adopted\" AND \"son\"",
+      "fallback": null,
+      "hits": [
+        {
+          "evidence_id": "R2-PILOT-E004",
+          "rank": -4.1457560518736365,
+          "statement": "The account connects Jhansi annexation with refusal to recognize the adopted son as successor after Gangadhar Rao died.",
+          "qualifier": "Secondary-source account; do not infer every later participant shared one motive."
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-13",
+      "class": "empty",
+      "query": "",
+      "topic": "polity",
+      "expected_evidence_ids": [],
+      "reason": "Empty query should safely return no hits.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "",
+      "fallback": null,
+      "hits": [],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-14",
+      "class": "operator_text",
+      "query": "AND OR NOT NEAR",
+      "topic": "economy",
+      "expected_evidence_ids": [],
+      "reason": "FTS control words alone are not user evidence and should not throw parser errors.",
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "",
+      "fallback": null,
+      "hits": [],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-15",
+      "class": "rare_exact",
+      "query": "WPI without services CPI household consumption",
+      "topic": "economy",
+      "expected_evidence_ids": [
+        "R2-PILOT-E008"
+      ],
+      "reason": "E008 contrasts WPI and CPI coverage, including services and household consumption.",
+      "observed_evidence_ids": [
+        "R2-PILOT-E008"
+      ],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"WPI\" AND \"without\" AND \"services\" AND \"CPI\" AND \"household\" AND \"consumption\"",
+      "fallback": null,
+      "hits": [
+        {
+          "evidence_id": "R2-PILOT-E008",
+          "rank": -15.292285085601373,
+          "statement": "The discussion distinguishes WPI without services from CPI coverage of household consumption goods and services.",
+          "qualifier": "Specific current baskets, weights and base years are not certified by this dated description."
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-R2-16",
+      "class": "disjunction_literal_text",
+      "query": "British OR Jhansi",
+      "topic": "history",
+      "expected_evidence_ids": [
+        "R2-PILOT-E004",
+        "R2-PILOT-E005"
+      ],
+      "reason": "E004 refers to Jhansi annexation and E005 contrasts Sindhia and British forces; test explicit disjunction semantics.",
+      "observed_evidence_ids": [
+        "R2-PILOT-E005",
+        "R2-PILOT-E004"
+      ],
+      "unexpected_evidence_ids": [],
+      "expanded_query": "\"British\" OR \"Jhansi\"",
+      "fallback": null,
+      "hits": [
+        {
+          "evidence_id": "R2-PILOT-E005",
+          "rank": -3.0141023429057276,
+          "statement": "The narrative distinguishes soldiers welcoming Laxmibai and Tantia Tope at Gwalior from Sindhia siding with the British; it records British recapture in June 1858.",
+          "qualifier": "Do not assign one allegiance to all inhabitants or reconstruct an exact march route."
+        },
+        {
+          "evidence_id": "R2-PILOT-E004",
+          "rank": -2.378056218387843,
+          "statement": "The account connects Jhansi annexation with refusal to recognize the adopted son as successor after Gangadhar Rao died.",
+          "qualifier": "Secondary-source account; do not infer every later participant shared one motive."
+        }
+      ],
+      "result": "PASS"
+    }
+  ],
+  "retrieval_counts": {
+    "PASS": 14,
+    "NOISY": 0,
+    "MISS": 2,
+    "ERROR": 0
+  },
+  "pilot_only_harness": {
+    "pilot_index_present": true,
+    "pilot_index_rows": 15,
+    "discovery_index_present": false,
+    "harness_exit_code": 0,
+    "stdout": "Queries 15 passes 15 misses 0\n",
+    "stderr": "",
+    "pilot_queries": 15,
+    "discovery_statuses": [
+      "NOT_RUN_INDEX_ABSENT",
+      "NOT_RUN_INDEX_ABSENT",
+      "NOT_RUN_INDEX_ABSENT"
+    ],
+    "all_discovery_not_run": true
+  },
+  "limits": [
+    "Query expectations are independent technical judgements about producer-authored pilot statements, not source truth review.",
+    "Only a bounded 15-unit pilot corpus was queried.",
+    "No OCR, vectors, semantic relevance validation, source authenticity, rights or currentness clearance."
+  ]
+}

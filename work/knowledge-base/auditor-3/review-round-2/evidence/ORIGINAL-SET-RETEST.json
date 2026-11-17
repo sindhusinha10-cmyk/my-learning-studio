@@ -1,0 +1,145 @@
+{
+  "source_set": "Auditor 3 round-1 query set",
+  "count": 10,
+  "strict_exact_passes": 10,
+  "results": [
+    {
+      "query_id": "A3-Q01",
+      "query": "section 2 amendment 3 January 1977",
+      "expected_evidence_ids": [
+        "R2-PILOT-E002"
+      ],
+      "observed_evidence_ids": [
+        "R2-PILOT-E002"
+      ],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"section\" AND \"2\" AND \"amendment\" AND \"3\" AND \"January\" AND \"1977\"",
+      "fallback": null,
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-Q02",
+      "query": "Tatya",
+      "expected_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "observed_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"Tantia\"",
+      "fallback": null,
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-Q03",
+      "query": "\"Tantia Bhil\"",
+      "expected_evidence_ids": [],
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"Tantia Bhil\"",
+      "fallback": null,
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-Q04",
+      "query": "Who aligned with the empire while two local resistance leaders received a public welcome",
+      "expected_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "observed_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"welcom\"*",
+      "fallback": "Filtered question-token/prefix leads only; terms shared by half or more of topic records suppressed. No semantic relevance guarantee.",
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-Q05",
+      "query": "Who gave every resident the same allegiance at Gwalior",
+      "expected_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "observed_evidence_ids": [
+        "R2-PILOT-E005"
+      ],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"allegianc\"* OR \"Gwalior\"*",
+      "fallback": "Filtered question-token/prefix leads only; terms shared by half or more of topic records suppressed. No semantic relevance guarantee.",
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-Q06",
+      "query": "What happens when individual prices fall but aggregate inflation rises",
+      "expected_evidence_ids": [
+        "R2-PILOT-E007"
+      ],
+      "observed_evidence_ids": [
+        "R2-PILOT-E007"
+      ],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"prices\"* OR \"inflation\"*",
+      "fallback": "Filtered question-token/prefix leads only; terms shared by half or more of topic records suppressed. No semantic relevance guarantee.",
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-Q07",
+      "query": "What does this old SDF discussion establish about current status",
+      "expected_evidence_ids": [
+        "R2-PILOT-E009"
+      ],
+      "observed_evidence_ids": [
+        "R2-PILOT-E009"
+      ],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"SDF\"",
+      "fallback": "Filtered question-token/prefix leads only; terms shared by half or more of topic records suppressed. No semantic relevance guarantee.",
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-Q08",
+      "query": "Gwalior",
+      "expected_evidence_ids": [],
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"Gwalior\"",
+      "fallback": null,
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-Q09",
+      "query": "quasar",
+      "expected_evidence_ids": [],
+      "observed_evidence_ids": [],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"quasar\"",
+      "fallback": null,
+      "result": "PASS"
+    },
+    {
+      "query_id": "A3-Q10",
+      "query": "Forty-second Amendment, section 2?",
+      "expected_evidence_ids": [
+        "R2-PILOT-E002"
+      ],
+      "observed_evidence_ids": [
+        "R2-PILOT-E002"
+      ],
+      "unexpected_evidence_ids": [],
+      "missing_evidence_ids": [],
+      "expanded_query": "\"Forty\" AND \"second\" AND \"Amendment\" AND \"section\" AND \"2\"",
+      "fallback": null,
+      "result": "PASS"
+    }
+  ]
+}

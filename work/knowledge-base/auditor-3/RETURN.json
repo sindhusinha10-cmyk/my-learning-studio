@@ -1,43 +1,38 @@
 {
   "role": "auditor-3",
   "status": "COMPLETED_WITH_LIMITS",
-  "input_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
-  "scope": "Independent technical integrity, bounded lexical retrieval, omission detection and export-portability review of the rebuilt Researcher 2 pilot-v1 only. No producer or canonical app files modified.",
+  "input_commit": "dfa026611fc952ed8eb6daa2b09fd6559ce8e681",
+  "scope": "Round-2 independent retest of producer repairs against prepared/pilot-v2, structural validator, safe lexical retrieval, and optional-discovery behavior. Historical round-1 report and evidence preserved.",
   "artifacts": [
     "work/knowledge-base/auditor-3/review/INTEGRITY-REPORT.md",
-    "work/knowledge-base/auditor-3/review/OMISSION-AND-ALIAS-REVIEW.md",
-    "work/knowledge-base/auditor-3/review/EXPORT-REVIEW.md",
-    "work/knowledge-base/auditor-3/review/FAILURES-AND-RETESTS.md",
-    "work/knowledge-base/auditor-3/review/RETRIEVAL-QUERY-SET.jsonl",
-    "work/knowledge-base/auditor-3/review/tools/audit_integrity.py",
-    "work/knowledge-base/auditor-3/review/tools/strict_contract_checks.py",
-    "work/knowledge-base/auditor-3/review/tools/test_integrity_findings.py",
-    "work/knowledge-base/auditor-3/review/tools/run_independent_retrieval.py",
-    "work/knowledge-base/auditor-3/review/evidence/INTEGRITY-AUDIT.json",
-    "work/knowledge-base/auditor-3/review/evidence/RETRIEVAL-RESULTS.jsonl"
+    "work/knowledge-base/auditor-3/review-round-2/INTEGRITY-REPORT.md",
+    "work/knowledge-base/auditor-3/review-round-2/FINDING-DISPOSITIONS.json",
+    "work/knowledge-base/auditor-3/review-round-2/RETRIEVAL-QUERY-SET.jsonl",
+    "work/knowledge-base/auditor-3/review-round-2/evidence/INDEPENDENT-RETESTS.json",
+    "work/knowledge-base/auditor-3/review-round-2/evidence/ORIGINAL-SET-RETEST.json",
+    "work/knowledge-base/auditor-3/review-round-2/run_retests.py"
   ],
   "checks": [
-    "Reacquired two cache PDFs from supplied pinned mirrors and verified exact expected SHA-256 hashes; official-source authentication and rights remain unverified.",
-    "Rebuilt pilot in isolated run; 15 selected evidence units, 15 partial page rows, and five packets.",
-    "Inherited 12 synthetic validator tests passed; pilot structural validator passed; these are not semantic or completeness results.",
-    "Independent integrity cross-check found 0 hard reference/hash/denominator issues on selected pilot; 15/15 scoped page rows are PARTIAL.",
-    "Six Auditor 3 tests passed, including four structural-validator negative fixtures and manifest-hash drift in a scratch copy.",
-    "Auditor retrieval set: 10 questions; 6 clean passes, 3 noisy extra-hit responses, 0 expected-ID misses, 1 FTS query error.",
-    "Producer retrieval harness could not complete because discovery.sqlite was absent; full-library discovery not evaluated.",
-    "No semantic vectors, external-AI request, browser test, whole-book completeness review, or source-forward independent fact review performed."
+    "Safe intake materialized 114 file hashes for exact input dfa026611fc952ed8eb6daa2b09fd6559ce8e681; immutable snapshot and separate run preserved.",
+    "Revised pilot-v2 structural validator passed; five sources, 15 evidence units, 15 PARTIAL page rows; VECTOR_NOT_BUILT.",
+    "Six independent structural mutation tests passed: missing hash, out-of-scope page, remapped page identity, arbitrary dangling included destination, declared non-claim destination, and source hash/content-ID mismatch.",
+    "Producer-authored nine repair regression methods passed; separately, original 12 structural tests passed.",
+    "Original visible Auditor 3 query set was retested against revised search: 10/10 exact ID sets; it is not an unseen benchmark.",
+    "Fresh 16-query set: 14 exact passes, 2 misses, 0 noisy extras, 0 FTS errors.",
+    "Pilot-only retrieval harness: no discovery.sqlite; 15 pilot probes completed; all three discovery probes explicitly NOT_RUN_INDEX_ABSENT.",
+    "Continuation suite: first session-branch run had 4 errors due producer tree absent at local HEAD; exact-input detached worktree run passed 9/9 after pinned sources were reacquired and PyMuPDF was available."
   ],
   "findings": [
-    "Starter validator accepts missing source hash, out-of-scope pages, mismatched page IDs, and dangling included-coverage destinations in synthetic fixtures; Auditor 3 checks catch these, producer code was not changed.",
-    "Deleting a fact and all its links can still evade structural validation; source-forward review is required to detect content omission.",
-    "All selected pages remain partial; selected-position denominators do not establish page/chapter/book completeness.",
-    "External packets are metadata/paraphrase review aids, not self-contained or rights-cleared source exports; source authenticity/currentness and authority remain unverified.",
-    "FTS punctuation can raise errors and OR fallback returned noisy extras; no semantic relevance or confidence claim is warranted."
+    "The four original validator gaps and source hash/content-ID disagreement are independently retested as repaired for this input.",
+    "FTS sanitization worked on the finite punctuation, quote, hyphen, malformed, empty, operator and entity sample. General inputs/Unicode are not exhaustively tested.",
+    "Fresh lexical misses remain for the component-price qualification paraphrase (E007) and current RBI/SDF applicability question (E009). The fallback is not semantic retrieval.",
+    "Aliases now exist in pilot source records, but two restored cache records list only their local cache path; global duplicate/edition identity is not resolved.",
+    "Source fidelity, source-forward omission, source authority/authenticity, rights, currentness, whole-book completeness and owner release remain open."
   ],
   "next_actions": [
-    "Perform independent source-forward review of every selected page, including diagrams, tables, footnotes, qualifiers, visual overlays, and omissions.",
-    "Obtain separate source authority, edition, currentness and rights review; preserve cache mirror caveats and duplicate aliases.",
-    "Normalize and safely quote FTS queries in an authorized implementation namespace; rerun punctuation, relevance, and negative tests.",
-    "Rebuild the candidate discovery index only if authorized and desired; retain the unreviewed lexical/no-OCR limits and record its cache identity.",
-    "Do not treat this return record as producer acceptance, source review, rights clearance, external-AI approval, or release sign-off."
+    "Preserve the exact-input worktree continuation retest result; no follow-up needed unless producer continuation code changes.",
+    "Have an independent source reviewer inspect selected pages forward, including non-prose elements, and decide source identity, rights and currentness questions.",
+    "Address the two fresh retrieval misses in an authorized producer revision and add further unseen holdout queries before claiming improved broad relevance.",
+    "Retain all 15 pages as PARTIAL; no technical test here establishes full extraction or facts omitted with all their links."
   ]
 }
