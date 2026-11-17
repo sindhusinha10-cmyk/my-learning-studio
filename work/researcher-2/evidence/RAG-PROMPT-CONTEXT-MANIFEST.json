@@ -1,0 +1,46 @@
+{
+  "prompt": "work/researcher-2/RAG-ALL-SUBJECTS-CONTEXT-AND-INQUIRY-PROMPT.md",
+  "shared_inspection_pin": "b4681906f980986ac78466e51602cc75c0d0ac42",
+  "prompt_sha256": "d94c765d74e9d3ad3a2b3bec2346d8da4edf4c1ad17dd71a330904c1dd714bcc",
+  "physical_lines": 1601,
+  "words": 23902,
+  "embedded_local_sources": [
+    {
+      "path": "work/researcher-2/MASTER-FIVE-SUBJECT-POC-SHOWCASE.md",
+      "sha256": "c7c672e31bcc252dd94060b88b4978d0519b6d88dffbd9b9f6ca5635933f61fb"
+    },
+    {
+      "path": "work/researcher-2/SQUAD-COORDINATION-AND-IF-ELSE-FRAMEWORK.md",
+      "sha256": "38d194151ddd04cddaeeae2ba7faf33db8521a14ace1cf865ce4384ec3ae5c2d"
+    },
+    {
+      "path": "work/researcher-2/end-to-end/EXECUTION-REPORT.md",
+      "sha256": "28628293d8d76a3c0b51d90840997492241f9a08f9633fcbf7a034db8a66067d"
+    },
+    {
+      "path": "book/CHAPTER-INVENTORY-01.tsv",
+      "sha256": "581eef20ef1bb2835d4c234eac422f1e42ac59e2a6f9e314150ba8a3270c1461"
+    }
+  ],
+  "shared_read_only_inputs": [
+    "webapp/src/lib/subjectData.ts",
+    "webapp/src/components/SubjectDetail.tsx",
+    "webapp/src/lib/markdownLoader.ts",
+    "subjects/webapp-planning/KILO-AND-WEBAPP-MODERN-HISTORY-ALIGNMENT.md",
+    "prompts/researcher1/DIRECTIVE-RESTORE-SELF-QUESTIONING-ENGINE.md",
+    "prompts/history/JOINT-CONSULTATION-RESEARCHER1-AND-2-MODERN-HISTORY.md",
+    "prompts/history/MASTER-MODERN-HISTORY-DEEP-RESEARCH-PROMPT.md"
+  ],
+  "scope": "Available conversation and selected inspected artifacts, not all history; no new app/browser test",
+  "checks": {
+    "at_least_1001_physical_lines": "PASS",
+    "all_21_actual_phase_entries_addressed": "PASS",
+    "zero_em_en_dashes": "PASS",
+    "three_embedded_markdown_blocks_balanced": "PASS",
+    "both_execution_modes": "PASS",
+    "snapshot_and_test_scope_distinctions": "PASS",
+    "prompt_hash_matches": "PASS",
+    "external_RAG_execution": "NOT RUN",
+    "independent_prompt_review": "NOT RUN"
+  }
+}
