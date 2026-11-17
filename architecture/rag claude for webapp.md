@@ -4446,3 +4446,684 @@ None of them blocks this topic. The review packets are the most useful. For this
 - **A:** Auditor 2's blind pedagogy pass on this draft, as a written checklist, so a non-author can attack it today.
 - **B:** The P6 draft for the next topic (Polity Article 136), under the same rules.
 - **C:** The 1858 Quick Recap skeleton, with every line pointing at a register row so it cannot outrun the evidence.
+
+# 1858 Round 2: Pedagogy Pass, Archival Patch, Scene Plate (v0.2 working set)
+
+I have not inspected the repository, and I have written no file. I cannot confirm commit 2d12604, so I record it as owner-stated and unverified. That commit only means v0.1 is in the repository. It does not mean v0.1 is verified, and register rows 1 to 26 stay NOT RUN.
+
+**Three limits you should know before using this:**
+1. **I cannot supply verified excerpts.** Verification means opening the page of the statute or the archival text, and I have no such access. Section 2 gives candidate transcriptions from recall, with a character-level comparison protocol for Auditor 1. They are not citations, and nothing should be merged until the comparison passes.
+2. **I authored the draft, so I am not an independent Auditor 2.** The questions in section 1 are valid material. The blind pass itself must be run by a non-author, and the Audit Record must show nominal independence if I am the one who runs it.
+3. **The scene is conditional.** Charter and ledger rules hold the scene at `planned` until SC-1858-10 finds a source for the Allahabad setting. The prompt is ready, but it is not cleared to go into a batch.
+
+---
+
+## 1. Auditor 2 pass
+
+All results below are NOT RUN. Nothing has been given to a reader.
+
+### 1.1 Administration rules
+
+- Give the reader the page and the questions in separate sessions. Do not tell them what the page emphasises.
+- The reader answers with the page closed.
+- Score each answer on three levels:
+  - **K (keyword):** the reader uses the right terms but cannot apply them to the scenario.
+  - **P (partial):** the reader applies the idea to the scenario but misses a constraint.
+  - **T (transfer):** the reader applies the idea correctly and says why.
+- A scenario is a valid transfer item only if a reader who memorised the page's sentences, but did not understand them, would fail it. Auditor 2 tests this by having a person skim the page for two minutes and then try the item.
+- Answer keys depend on register rows 1 to 12 and 15 to 22. A key line changes if its row is disproved.
+
+### 1.2 Changed-fact transfer items (T1 to T8)
+
+Each scenario changes a fact from the page, so recall alone cannot answer it.
+
+**T1. The missing statute.**
+Suppose Parliament had passed no Act in 1858, but the Queen's Proclamation had been issued exactly as it was. Who would have governed India on 2 November 1858, and what would the Proclamation have changed in practice?
+- **Transfer answer:** the Company and its London bodies would have continued. The Proclamation declares intent and moves no offices or revenues.
+- **K answer:** "the Crown took over."
+- **Tests:** Act versus Proclamation, and the point that the machinery came first.
+
+**T2. The reversed order.**
+A student writes: "The Proclamation was read at Allahabad, and that is when India passed to the Crown." Mark what is wrong and what is right, and say what evidence would settle the date of transfer.
+- **Transfer answer:** the transfer rests on the statute, passed earlier. The reading announced a settled fact. The date comes from the Act's commencement provision.
+- **Tests:** register row 17 and the order of events.
+
+**T3. The overruled council.**
+In the new system, the Secretary of State wants to approve a large expenditure of Indian revenue and the Council of India objects. A second case: he wants to send a policy instruction the council dislikes. For each case, can he proceed, and what decides it?
+- **Transfer answer:**
+  - Spending of Indian revenue needs a council majority, so the objection can block it.
+  - On most other policy questions he can overrule the council, though the Act required his reasons to be recorded (verify in the statute).
+- **K answer:** "He decides everything" or "the council decides everything."
+- **Tests:** the real shape of the council's power (register row 8).
+
+**T4. The 1860 petition.**
+In 1860 an educated Indian is passed over for a post. He cites the Proclamation's promise of office irrespective of race and creed and asks a court to order his appointment. What are the strongest arguments for and against his case, and which instrument carries the route into the service that he would have to use?
+- **Transfer answer:** the Proclamation is a declaration with no enforcement machinery. The practical route is the competitive examination, which was held in London. The strongest honest answer says the promise was real as a political standard and thin as a legal claim.
+- **Tests:** promise versus mechanism (rows 12, 20).
+- **Caution:** whether a court would refuse is a legal claim. Mark it "verify with T2 legal commentary", and make the key say "weak legal footing", not "certainly refused".
+
+**T5. The 1877 newspaper.**
+A newspaper in 1877 says: "The Queen, who took charge of India in 1858 by a statute, has now been proclaimed Empress." A reader says the paper is describing one event. How many separate instruments and how many separate years are involved, and what did each do?
+- **Transfer answer:** at least three events. The 1858 Act moved the government. The 1858 Proclamation announced intent. The Royal Titles Act of 1876 gave the title, proclaimed in India in 1877.
+- **Tests:** 1858 versus 1876 (rows 23, 24).
+
+**T6. The Company in 1862.**
+A merchant in 1862 says: "The East India Company was abolished in 1858, so its stock is worthless." Evaluate.
+- **Transfer answer:** the Act ended the Company's governing role. The Company's legal existence continued until it was wound up, and shareholders were paid from Indian revenues (verify the 1873 and 1874 enactments).
+- **Tests:** M3, row 22.
+
+**T7. The Governor-General's title.**
+A student reads a document from 1860 that refers to "the Governor-General in Council" and concludes India had no Viceroy. Is the conclusion safe? What is the difference between the statutory title and the everyday style?
+- **Transfer answer:** the statute continued to use Governor-General. Viceroy was the style used when speaking of him as the Crown's representative. The conclusion is unsafe.
+- **Tests:** register row 11.
+- **Note:** this item exposes a place where the page could be misread. If the sources show a different usage, the key changes.
+
+**T8. The continuity audit.**
+Without looking at the page, list three offices or arrangements that you would expect to change after a transfer from a company to a Crown, and three that the Act left alone. Then explain why the Act changed one group and not the other.
+- **Transfer answer:** the change was at the top in London, and the working structure in India continued. A good answer names the reason, which is that it was a change of who was accountable and not a redesign of administration.
+- **Tests:** O4, the pattern in the matrix.
+
+### 1.3 Misconception probe A: Act versus Proclamation
+
+**A1. Sort ten statements** into Act, Proclamation, or neither of them.
+
+| # | Statement | Key |
+|---|---|---|
+| 1 | India is to be governed by and in the name of the Queen | Act |
+| 2 | Treaties made with the princes will be accepted and scrupulously maintained | Proclamation |
+| 3 | A Council of fifteen is set up to assist a minister | Act |
+| 4 | Rebels who lay down arms are offered pardon, except those directly involved in murder | Proclamation |
+| 5 | The Court of Directors ceases to exist | Act |
+| 6 | The Queen becomes Empress of India | Neither (1876 Act, proclaimed 1877) |
+| 7 | The text was read aloud at Allahabad on 1 November 1858 | Proclamation |
+| 8 | Public office is open regardless of race or creed, by education, ability and integrity | Proclamation |
+| 9 | The Company's European troops pass to the Crown | Act |
+| 10 | The Company's legal existence ends | Neither (1874) |
+
+**Scoring:** 9 or 10 correct with a reason for 6 and 10 is T. 7 or 8 correct is P. A reader who puts everything in "Act" or everything in "Proclamation" has shown the misconception. Record which direction the errors lean.
+
+**A2. Discriminating question.** "What is one thing the Proclamation could not do that the Act could, and why?"
+- **Transfer answer:** it could not abolish a body or move revenues, because it was a declaration, not a statute.
+
+**A3. Explain-back.** In two sentences, tell a classmate why you cannot cite the Proclamation to prove who governed India after 1858. A reader who says "because it was after" has missed the point.
+
+**A4. Wrong-label detection.** Show the sentence: "The Queen's Proclamation of 1858 transferred the Company's powers to the Crown." The reader marks it right, wrong or half right, and rewrites it.
+- **Key:** wrong. The Act transferred the powers, and the Proclamation announced the change. "Half right" is acceptable if the reader can say which half.
+
+### 1.4 Misconception probe B: 1858 Crown rule versus the 1876 title
+
+**B1. Timeline placement.** Give four cards in random order: "Act passed", "Proclamation read at Allahabad", "Royal Titles Act", "Title proclaimed in India". The reader orders them and states the gaps in years.
+- **Key:** Act (1858), Proclamation (1858), Royal Titles Act (1876), title proclaimed (1877). The reader should show an 18 or 19 year gap, not a three month one.
+
+**B2. The title trap.** "In which year did Queen Victoria become ruler of India?" and, separately, "In which year did she take the title Empress of India?" A reader who gives 1858 for both has shown the misconception. A strong answer says "rule" and "title" are different things and explains why.
+
+**B3. Rewrite.** Show: "After 1858 the Queen governed India as Empress." Ask the reader to correct it.
+- **Key:** after 1858 the Crown governed India and she held the title Queen. The imperial title came later.
+
+**B4. Why it matters.** "Why would a historian be careful not to say 'Empress' when describing 1858?" A strong answer says it creates an anachronism that hides a change that happened later and for its own reasons.
+
+### 1.5 Falsification attacks on draft v0.1
+
+Each attack states an observable test.
+
+| # | Attack | Test | Status |
+|---|---|---|---|
+| F1 | The opening story ("a dispatch that never existed") might be read as a real incident | Ask three readers whether it is a real event | NOT RUN |
+| F2 | The matrix shows "Carried over" for Governor-General in Council, but the title Viceroy is a change | Ask a reader what changed in that row | NOT RUN |
+| F3 | The page says the council had power over expenditure but also "may overrule it on most matters". A reader might see a contradiction | Ask: "Could he overrule on spending?" | NOT RUN |
+| F4 | The page does not mention the Secretary of State's authority to send secret orders without council. This is an omission, not an error, but it affects the council's real power | Auditor 1 checks the statute for such a power and decides whether the page is incomplete | NOT RUN |
+| F5 | The "what stayed put" section asserts continuity without a source in the page. A skeptic would ask for evidence | Check register row 26 | NOT RUN |
+| F6 | The page asserts the Proclamation was not meant to be enforceable, then says historians differ about sincerity. A reader may find these conflated | Ask a reader to separate "no machinery" from "sincerity" | NOT RUN |
+| F7 | A scholar might say the page leans too far toward a skeptical reading of the Proclamation | Auditor 1 and a second historian review tone against T2 | NOT RUN |
+| F8 | The twin table repeats the matrix text, so a screen reader hears 7 rows twice if the SVG also exposes text | Auditor 3 checks whether the SVG text is read as well, and decides whether the svg needs `aria-hidden` on text or whether role="img" already suppresses it | NOT RUN |
+
+**Sentence-level concerns Auditor 2 should check first:**
+- "Its position was that of a ruler on licence." This is a metaphor. A strict reader may object that the Company held the territory under charter and not a licence in the modern sense.
+- "Hold the whole change in one picture" is good teacher voice, but check that the figure supports it for readers who cannot see colour. The hatch and dash differences are designed for greyscale. That is untested.
+
+### 1.6 Verdict lines for this pass
+
+```yaml
+test_family: TP
+lane: teaching_quality
+artifact_id: T-1858 (identity from registry)
+revision_sha: "<2d12604 or later, as the owner confirms>"
+items: [T1..T8, A1..A4, B1..B4, F1..F8]
+administered: false
+result: NOT RUN
+limits: "No reader has seen any item. Answer keys depend on unverified register rows. L1 and L2 learner levels are NOT RUN."
+independent_of_author: false   # unless a non-author administers it
+```
+
+The item set can be improved by a non-author. Any item that they cannot answer from the page, or any that a keyword reader passes, should be rewritten and the change recorded.
+
+---
+
+## 2. Archival patch
+
+### 2.1 Status
+
+These are **candidate transcriptions from my recall.** They are not verified, and I do not claim they match the source wording, punctuation, capitalisation or section numbering. Where I am unsure of a section number I do not give one.
+
+- **Dash status:** I recall no dashes in these passages. The check is that the opened source shows none inside these extracts. If the source shows any, store the original as Unicode escapes with a normalization record (Q1 default) and use hyphens or brackets in learner copy.
+- **Bracketed ellipsis:** `[...]` marks omitted text and is mine.
+
+### 2.2 Excerpt 1: the Act, vesting the powers (candidate)
+
+> Save as herein otherwise provided, one of Her Majesty's Principal Secretaries of State shall have and perform all such or the like powers and duties in anywise relating to the government or revenues of India, and all such or the like powers over all officers appointed or continued under this Act, as might or could have been exercised or performed by the East India Company, or by the Court of Directors or Court of Proprietors of the said Company, either alone or by the direction or with the sanction or approbation of the Commissioners for the Affairs of India [...]
+
+- **Where to look:** the early operative sections of 21 and 22 Victoria, chapter 106, after the section declaring that India is to be governed by and in the name of Her Majesty. Record the section number from the opened text.
+- **What it does for the page:** it shows the mechanism in the Act's own legal language, and it shows the Board of Control being absorbed by naming the Commissioners.
+- **Where the learner's phrase comes from:** the words "Secretary of State in Council" are not in this extract. They belong to the sections that constitute the Council and describe how business is conducted. If Auditor 1 wants that phrase quoted, a second extract is needed, and I do not have its wording.
+
+### 2.3 Excerpt 2: the Proclamation, princes and religion (candidate)
+
+> We hereby announce to the Native Princes of India that all Treaties and Engagements made with them by or under the authority of the Honourable East India Company are by Us accepted, and will be scrupulously maintained, and We look for the like observance on their part.
+>
+> [...]
+>
+> Firmly relying Ourselves on the truth of Christianity, and acknowledging with gratitude the solace of religion, We disclaim alike the right and the desire to impose Our convictions on any of Our subjects. We declare it to be Our Royal Will and pleasure that none be in any wise favoured, none molested or disquieted, by reason of their religious faith or observances, but that all shall alike enjoy the equal and impartial protection of the law [...]
+
+- **Where to look:** the archival or official reproduction in SC-1858-02. The two paragraphs are not adjacent in the original, and I am fairly but not fully sure of their order, so Auditor 1 records both positions.
+- **Note for the page:** the religion passage opens with a profession of the Crown's own faith. A teacher should mention this, because it shows the neutrality promise came from a Christian ruler declaring restraint. That is a point about the document's voice, not a claim about practice.
+
+### 2.4 Comparison protocol for Auditor 1 (all NOT RUN)
+
+1. Open the source. Record title, edition or archive, location and version in the SC-1858 item.
+2. Compare the extract word by word and mark each difference.
+3. Write the verbatim opened text to a file outside the lint scope, with its hash, under the N6 default.
+4. Produce the normalized learner form with `python tools/nodash.py` exit 0.
+5. If the source differs from the candidate, **the opened source wins.** Replace the candidate and log my transcription as wrong on that point.
+6. Record `source_status`, a `usable` or `limited` result, and `blocks_publication`.
+
+### 2.5 Insertion fragment (HOLD)
+
+**Do not merge until Excerpt 1 and Excerpt 2 pass the comparison.** Place it after "A promise is not a clause", where the page moves from promises to mechanisms. No review flag may appear in learner copy, so keep the hold in the ticket and not in the file.
+
+```html
+<h2>Reading the two documents side by side</h2>
+
+<p>It helps to hear each document in its own words. Here is how the Act vests the old powers in a minister.</p>
+
+<blockquote class="source-excerpt" id="ex-act-1858">
+<p>[Excerpt 1, after verification]</p>
+<footer>Government of India Act 1858, 21 and 22 Victoria, chapter 106, section [number from opened text].</footer>
+</blockquote>
+
+<p>Read what is doing the work. The sentence does not say that the Crown will be kind. It lists powers and duties and says who holds them from now on. The Company, its Directors and its Proprietors, together with the Commissioners of the Board of Control, are named as the places those powers used to sit. This is a statute at its most practical: it moves ownership of decisions.</p>
+
+<p>Now the Proclamation, on two of its assurances.</p>
+
+<blockquote class="source-excerpt" id="ex-proc-1858">
+<p>[Excerpt 2, after verification]</p>
+<footer>Queen's Proclamation, read at Allahabad, 1 November 1858, [archive and edition from opened source].</footer>
+</blockquote>
+
+<p>This is a different kind of language. Treaties are accepted and will be maintained: that is a promise about conduct, and a Governor-General could keep it by acting on it. The passage on religion declares a Royal Will and pleasure, and says that none shall be favoured or molested for their faith. Neither passage names an office, a budget or a procedure. The test from earlier applies again: ask which instrument would carry it out. The Act names its carriers. The Proclamation relies on the good faith of those who govern.</p>
+```
+
+**Wording warnings for the commentary:**
+- "Neither passage names an office, a budget or a procedure" is true only of these extracts. If a verified Proclamation passage names a mechanism, change the sentence.
+- Replace the bracket placeholders with the verified text. They are build-time markers and must not ship.
+
+---
+
+## 3. Scene plate: Allahabad reading (16:9)
+
+### 3.1 Gate status
+
+```yaml
+scene_id: SC-1858-01
+state: planned            # not prompt-ready to batch until the gate below clears
+gate: "SC-1858-10: a source documents the setting of the 1 November 1858 announcement"
+role_of_image: atmosphere
+badge_required: "illustrative reconstruction"
+if_gate_fails: dropped
+fallback: fallback-native-svg   # an engraving-style border with the existing matrix
+ledger_note: "DB-1858 had no scene. This adds the conditional scene from the brief and needs a proposed ledger record."
+```
+
+**What the gate needs:** a source for the kind of setting (open air or covered, platform, who attended), not a source for every detail. If sources describe it only loosely, the prompt must stay generic, which the prompt below already is.
+
+### 3.2 Prompt spec (YAML)
+
+```yaml
+image_id: IMG-1858-01
+scene_id: SC-1858-01
+teaching_purpose: "Give the reader a sense of the occasion where the Proclamation was announced, to separate the public announcement from the statute passed earlier in London."
+claim_ids: [register rows 15, 17]
+evidence_status: atmosphere        # no documented detail beyond the occasion itself
+style_anchor_ref: DL-0013 (19th-century political engraving)
+aspect: "16:9"
+text_policy: "no text, no letters, no numerals, no pseudo-text, no writing on any object"
+composition:
+  negative_space: "upper left sky area and lower right foreground kept quiet for SVG callouts"
+  viewpoint: "wide, slightly raised, middle distance, so no face is a portrait"
+period_details: "generic 1850s formal dress at distance; varied Indian regional dress for the seated assembly; European civil and military officials standing; avoid fine uniform detail"
+anachronism_guard: "no photography equipment, no telegraph poles, no locomotives, no modern clothing, no electric light, no machine gun or breech-loading detail"
+identity_guard: "no recognisable likeness of any real person; the reader is an unspecified official"
+acceptance_rubric_ref: OF5-1858
+fallback: fallback-native-svg
+retry_cap: 3
+```
+
+### 3.3 Prompt text (long form)
+
+```
+A wide 16:9 composition in the style of a 19th-century political engraving, as printed in an illustrated newspaper of the 1850s: fine steel and wood engraving lines, dense cross-hatching for shadow, stippled skies, black ink on a warm cream paper tone, no colour.
+
+Scene: a large open-air public assembly on level ground. A raised platform under a broad canopy stands slightly left of centre. On it an official in plain formal civil dress stands holding an unrolled sheet of paper with a blank face toward the assembly, reading aloud, one arm slightly raised. Behind and beside him stand a few European officials and officers in formal dress. In front of the platform, rows of seated and standing Indian nobles and officials in varied regional robes and turbans, listening attentively. At the edges, lines of soldiers stand at ease with rifles grounded. Plain pennants without any emblem hang from poles. A few trees and a low, hazy horizon in the far distance.
+
+Mood: solemn, public, ceremonial. Figures are small and seen from a raised wide viewpoint, so no face is in close-up. Leave the upper left sky and lower right foreground uncluttered, with simple engraved shading.
+
+Everything is purely pictorial. The paper in the reader's hand is blank. No banner, flag emblem, sign, book, document, scroll or object carries any writing, symbol resembling writing, numbers, or marks that look like letters.
+```
+
+### 3.4 Short form (in case Q4 shows a prompt length limit)
+
+```
+Wide 16:9 19th-century political engraving, black ink on cream, fine cross-hatching, no colour. An official on a canopied platform reads from a blank sheet to a large seated assembly of Indian nobles and officials, with European officers beside him and soldiers at ease at the edges. Seen from a raised wide viewpoint, small figures, no close-up faces, plain emblemless pennants, trees and hazy horizon. Quiet upper left and lower right areas. No text, letters, numbers or writing-like marks anywhere.
+```
+
+### 3.5 Negative prompt
+
+```
+text, letters, words, numerals, pseudo-text, writing, calligraphy, signature, watermark, caption, banner with writing, flag emblem, crest, seal, written scroll, book pages, signs, photograph, photorealism, colour, modern clothing, electric light, wires, locomotive, camera, recognisable real person, portrait close-up, crown or coronet on any person, cartoon, painting brushstrokes, 3D render
+```
+
+### 3.6 Batch and intake
+
+- **Batch:** N is 1, but I have no acceptance rate, so plan a pilot batch with a few variants if Q4 allows variants. Otherwise submit one prompt and use the retry cap of 3 (provisional DL-0032). One scene is far below the 22 limit.
+- **Return naming and rights:** unknown (Q4). Record rights as "unconfirmed" in the scene record and do not release the image until the owner supplies the platform terms.
+- **Acceptance rubric (OF5-1858, Auditor 2 and Auditor 1):**
+  1. Zero text or pseudo-text, including on the paper, pennants and platform. Automatic fail if present.
+  2. The platform, reader and assembly are legible at the final display width.
+  3. No close-up face or likeness of a real person.
+  4. No period error you can name (clothing, weapons, buildings, objects). Check the shapes of rifles and canopies at small size.
+  5. Negative space is usable for callouts.
+  6. Nothing in the image contradicts a verified source or implies a documented detail the sources do not give.
+  7. Engraving look is consistent with the topic style sheet.
+
+### 3.7 SVG layer drafts (to go under the raster, per owner rule)
+
+The image carries no text, so these labels and the walkthrough live in the SVG.
+
+**Callouts (L1), positioned in the quiet areas:**
+1. "The reader on the platform"
+2. "The assembly: princes, chiefs and officials"
+3. "Soldiers at ease at the edges"
+
+**Teacher walkthrough (L3), plain text in the DOM:**
+- **Look:** find the platform in the centre left. One person stands and reads while everyone else listens.
+- **Notice:** the paper in his hand and the size of the crowd. The setting is public and formal, and the audience is Indian as well as European.
+- **Think:** why would a government read a message aloud to a crowd rather than only publish a law? Who was the message for?
+- **Link:** the law that moved the government had already passed in London in August. This occasion announced what the change meant, three months later.
+- **Check:** can you say what the reading could announce but could not do?
+
+**Caption and badge (L4):** "Illustrative reconstruction of the public reading at Allahabad, 1 November 1858. This picture shows the kind of occasion described in the sources. It is not a record of who stood where or what anyone wore." Add the source line from SC-1858-10 once found.
+
+**Text twin (L5):** a paragraph in a `sr-only visual-twin` div that describes the scene in the same words as the callouts, the walkthrough and the badge.
+
+If the opened sources contradict any element of the walkthrough (for example, if the occasion was not a crowd of the kind described), rewrite the walkthrough. If they contradict the prompt, rewrite the prompt before any batch.
+
+---
+
+## 4. Ledger records proposed (none written)
+
+```yaml
+- {decision_id: DL-0100, statement: "1858 P6 draft v0.1 accepted into the repository at commit 2d12604 (owner-stated, unverified by RAG AI); acceptance into the repository is not verification", status: confirmed, last_verified_revision: NOT RUN}
+- {decision_id: DL-0101, statement: "L2 item set T1 to T8, A1 to A4, B1 to B4 and falsification attacks F1 to F8 adopted as the starting 1858 TP set; the author of the draft is not the administrator", status: proposed}
+- {decision_id: DL-0102, statement: "Candidate excerpts are recall only; the opened source wins on any difference; no excerpt is merged before comparison", status: proposed}
+- {decision_id: DL-0103, statement: "Conditional Allahabad scene SC-1858-01 added to DB-1858; held at planned until SC-1858-10 clears; atmosphere with illustrative reconstruction badge; fallback native SVG", status: proposed}
+```
+
+## 5. What is left for 1858, in order
+
+1. **Auditor 1:** compare the excerpts, then clear the 26-row register and SC-1858-10.
+2. **A non-author administers the item set** and records the TP result.
+3. **Revision 2** applies every correction and the verified excerpts.
+4. **P10-A,** then the Betterment Summit, with every claim gate and the scene decision.
+5. **Image run** only if the gate clears, and the owner supplies Q4 terms.
+6. **P10.5, build, Quick Recap, release statement.**
+
+**Counts now:**
+
+| Measure | Done / Total |
+|---|---|
+| P6 drafts in the repository | 1 / 5 |
+| P6 drafts verified | 0 / 5 |
+| Register rows closed | 0 / 26 |
+| L2 questions written, administered | 20 written (8 T, 4 A, 4 B, plus the 4 attack groups counted as F1 to F8 at 8), 0 administered |
+| Excerpts verified | 0 / 2 |
+| Scene images accepted | 0 / 1 |
+
+**My recommendation for the next step:** have Auditor 1 open the two sources today. That one action decides whether the excerpts, the page's mechanism claims and the scene can proceed.
+
+**Next, your choice (default A):**
+- **A:** the 1858 Quick Recap skeleton, with every line pointing at a register row.
+- **B:** the Article 136 P6 draft under the same rules, with its DL-0004 hypotheses held out.
+- **C:** a revision-2 template, so Auditor 1's corrections apply mechanically and every changed sentence is traceable to a register row.
+# 1858 Quick Recap skeleton, then Article 136 P6 draft v0.1
+
+I have not inspected the repository and have written no file. Both items come from recall. Nothing is verified, and nothing here is released.
+
+Two points to flag before the draft:
+1. **Clause 2 is wider than "court-martial".** In my recall, the clause excludes any court or tribunal "constituted by or under any law relating to the Armed Forces". A court-martial is the familiar example, but the words are broader. The draft follows the words. Later statutes that may give military tribunals their own appeal routes are deliberately left out, because I cannot verify them.
+2. **The DL-0004 hypotheses are held out.** The page has no Assembly quote, no "wealthy litigants", no "grave injustice" threshold, no interlocutory claim, no tribunal-route claim and no case names. Where the charter wants the Court's self-imposed limits (O4), the draft teaches the distinction between text and practice without stating any threshold.
+
+---
+
+## Part A. 1858 Quick Recap skeleton (closes the 1858 package)
+
+### A1. Gating rules
+
+- Each line cites a register row. A line is published only when its row is `verified`. A disproved row means the line is rewritten. An omitted row means the line is deleted, with a ledger record.
+- Register rows 1 to 26 are from the v0.1 register. I add four rows from Round 2:
+  - **27:** Excerpt 1 matches the opened Act.
+  - **28:** Excerpt 2 matches the opened Proclamation.
+  - **29:** SC-1858-10, a source for the setting of the Allahabad reading.
+  - **30:** whether the Secretary of State had any power to act without the council, and what the Act required him to record when overruling it.
+- Each line stands alone, with no "see the page". The order is for revision use. There are no summary boxes in the topic page itself, because the recap is a separate revision artifact (Q2 default).
+- A line that would need a fact outside the register is not added. It becomes a proposed claim first.
+
+### A2. Skeleton (draft wording, all lines HELD, all rows NOT RUN)
+
+**What the Act did**
+
+| # | Recap line | Row | Depth |
+|---|---|---|---|
+| R1 | The Government of India Act 1858 (21 and 22 Victoria, chapter 106) received assent on 2 August 1858. | 1 | core |
+| R2 | It provided that India would be governed by and in the name of the Queen, and the Company's territories and revenues passed to the Crown. | 2 | core |
+| R3 | The Court of Directors and the Board of Control were abolished. | 3 | core |
+| R4 | Their powers passed to a Secretary of State for India, a principal Secretary of State and member of the ministry. The first holder was Lord Stanley. | 4 | core |
+| R5 | He was assisted by a Council of India of fifteen members. For the first council the Crown named eight and the Court of Directors chose seven. | 5 | core |
+| R6 | At least nine members had to have Indian service or residence. | 6 | deeper |
+| R7 | Council members held office on good behaviour and could not be dismissed by the Secretary of State. | 7 | deeper |
+| R8 | The Secretary of State could overrule the council on most matters, but spending Indian revenue needed a council majority. The exercising body is called the Secretary of State in Council. | 8, 30 | core |
+| R9 | Accounts of Indian revenue and expenditure were laid before Parliament each year. | 9 | deeper |
+| R10 | The Company's European troops passed into the Crown's service. | 10 | deeper |
+| R11 | The statute continued to say Governor-General. Viceroy was the style used for him as the Crown's representative. | 11 | deeper |
+| R12 | Entry to the covenanted civil service stayed by open competition (from 1853), with the examination held in London. | 12 | deeper |
+| R13 | In the Act's own words, the Secretary of State takes the powers and duties the Company, its Directors and Proprietors, or the Commissioners for the Affairs of India could exercise. | 27 | extension |
+
+**What the Proclamation said**
+
+| # | Recap line | Row | Depth |
+|---|---|---|---|
+| R14 | The Proclamation was read at Allahabad on 1 November 1858 by Lord Canning, addressed to the princes, chiefs and people of India. | 15 | core |
+| R15 | Its assurances: treaties with the princes maintained; no extension of territory; no interference with religion; office open irrespective of race or creed by education, ability and integrity; respect for ancient rights and customs; pardon for rebels except those directly involved in murder. | 16 | core |
+| R16 | It is a declaration, not a statute, and set up no machinery to enforce its assurances. | 20 | core |
+| R17 | The Act came first, in August. The reading announced a transfer already made in law. | 17 | core |
+| R18 | Treaties are accepted and will be maintained, and religious favour or molestation is disclaimed, in the Proclamation's own words. | 28 | extension |
+
+**What happened next and what stayed**
+
+| # | Recap line | Row | Depth |
+|---|---|---|---|
+| R19 | After 1858 states were not annexed by lapse, and Canning gave adoption assurances in 1859. | 18 | deeper |
+| R20 | Satyendranath Tagore entered the covenanted civil service in 1863. | 19 | deeper |
+| R21 | The Governor-General's council, courts, revenue system, civil service and inherited treaties continued. | 26 | deeper |
+| R22 | The Company's legal existence ended in 1874, and shareholders were paid from Indian revenues. | 22 | core |
+
+**Dates and traps**
+
+| # | Recap line | Row | Depth |
+|---|---|---|---|
+| R23 | Sequence: Act (2 August 1858), Proclamation (1 November 1858), Company wound up (1874), Royal Titles Act (1876), title proclaimed in India (1877). | 1, 15, 22, 23 | core |
+| R24 | Queen Victoria did not become Empress of India in 1858. The title came from the Royal Titles Act 1876. | 23 | core |
+| R25 | "Great charter of Indian liberties" is a later label, not the document's own description. | 24 | deeper |
+| R26 | The Act moved the powers. The Proclamation announced intent. Neither statement can be swapped for the other. | 3, 17, 20 | core |
+
+**Held out:** the scene (row 29) has no recap line, because a scene teaches nothing a fact line needs. Row 13 and row 14 (the 1784 Board and charter dates) are context on the page, and I did not make them recap lines. Auditor 2 decides whether they should be.
+
+**Recap exit:** after Auditor 1 closes the rows, an independent non-author checks every published line against the verified claim and runs `python tools/nodash.py`. I have not run it.
+
+---
+
+## Part B. Article 136 P6 teaching draft v0.1 (HTML fragment)
+
+```html
+<article class="topic-page">
+<h1>The door that is not on the list: Article 136</h1>
+
+<p>Picture a retired schoolteacher in a district town. For years she has fought a dispute over a plot of land, and the High Court has just ruled against her. She believes the judges got it wrong. She opens the Constitution, looking for the line that says the Supreme Court will hear her case, and she mostly does not find one. The Constitution does not promise every unhappy litigant a hearing at the top. It does leave one door slightly open, and this chapter is about that door.</p>
+
+<h2>Why the front doors are narrow</h2>
+
+<p>A court at the top of a legal system can do one of two jobs. It can try to correct every mistake made below it, or it can settle the questions that matter to everyone, the meaning of the Constitution and the law that every lower court must follow. A country of India's size cannot ask one court to do both. A Supreme Court that heard every disputed plot and every contested sentence would stop being a court of last resort and become a queue.</p>
+
+<p>The Constitution's framers leaned toward the second job. Chapter IV of Part V, which deals with the Union Judiciary, sets out fixed routes to the Supreme Court in Articles 132, 133 and 134. In broad terms, one route is for cases raising questions about the interpretation of the Constitution, one is for civil cases raising a substantial question of law of general importance, and one is for the gravest criminal outcomes. The important feature is that the Constitution itself fixes the conditions. A case that meets them goes through, and the Supreme Court does not choose. A case that does not meet them stays where it is.</p>
+
+<p>Fixed conditions give predictability, and they also leave gaps. No list of conditions written in advance can foresee every case that a country will produce. So the framers added one provision of a different kind, and it sits at the end of the chapter.</p>
+
+<h2>The text itself</h2>
+
+<p>Article 136 reads as follows.</p>
+
+<blockquote class="source-excerpt" id="ex-art136">
+<p>(1) Notwithstanding anything in this Chapter, the Supreme Court may, in its discretion, grant special leave to appeal from any judgment, decree, determination, sentence or order in any cause or matter passed or made by any court or tribunal in the territory of India.</p>
+<p>(2) Nothing in clause (1) shall apply to any judgment, determination, sentence or order passed or made by any court or tribunal constituted by or under any law relating to the Armed Forces.</p>
+<footer>Constitution of India, Article 136.</footer>
+</blockquote>
+
+<p>It is worth reading slowly, because almost every phrase in clause 1 is doing a separate job.</p>
+
+<h2>Clause 1, one phrase at a time</h2>
+
+<p><strong>"Notwithstanding anything in this Chapter."</strong> This phrase lifts the provision out of the machinery around it. The conditions that govern Articles 132 to 134 do not limit what Article 136 can do. The fixed routes are one thing and this is another.</p>
+
+<p><strong>"May, in its discretion."</strong> The word is "may", not "shall". Nothing in the Article gives a litigant a right to be heard. The Court is empowered to choose. This single feature separates the Article from the fixed routes, where the conditions decide and the Court follows.</p>
+
+<p><strong>"Grant special leave to appeal."</strong> There are two things here and they come in order. Leave is permission. An appeal is the hearing that follows if permission is given. A litigant under this Article is therefore asking first for permission, and only then, if it is granted, for a hearing.</p>
+
+<p><strong>"Any judgment, decree, determination, sentence or order."</strong> The list is long on purpose. A decree is the language of civil disputes, and a sentence is the language of criminal ones, so the Article is not confined to one kind of case. "Determination" and "order" widen it further. The words that follow, "in any cause or matter", widen it again.</p>
+
+<p><strong>"Passed or made by any court or tribunal."</strong> Read the sentence for what it leaves out. It does not mention High Courts at all. It speaks of any court, and of tribunals, which are bodies set up to decide particular kinds of disputes outside the ordinary ladder of courts. On the words alone, the source of the decision can be a court of any rank or a tribunal.</p>
+
+<p><strong>"In the territory of India."</strong> The decision must have been made within the country.</p>
+
+<p>One thing the clause does not contain deserves a pause. It names no grounds. It does not say "only where there is injustice" or "only on a question of law" or "only in an important case". The power is described in the widest possible words, and the Article is silent on when it should be used.</p>
+
+<h2>Clause 2, the exclusion</h2>
+
+<p>Clause 2 takes one group of decisions back out. Where a court or tribunal has been constituted by or under any law relating to the Armed Forces, clause 1 does not apply to what it passed or made. A court-martial is the best-known example, but the wording is wider than that one body. It describes bodies by how they were created, not by a single name.</p>
+
+<p>Notice what the exclusion does and does not say. It removes the special leave power as it operates in clause 1. It says nothing about whether other laws might give people before military bodies some other route of appeal. That is a different question, governed by other texts, and this page leaves it alone.</p>
+
+<h2>Two stages, two questions</h2>
+
+<p>The most useful habit when you meet this Article is to keep two questions apart. The first is whether the Court should take the case up at all. The second, which arises only if the answer to the first is yes, is whether the decision below was right.</p>
+
+<p>The first question belongs to the leave stage, and it works as a gate. A person files a petition asking for special leave, which in practice is called a special leave petition. The Court looks at it and decides, in its discretion, whether to grant leave. If leave is refused, the matter ends there and the decision below stands. If leave is granted, the case enters the second stage. The appeal is registered and heard on its merits, which means the Court now asks whether the judgment, sentence or order was right.</p>
+
+<p>The two stages ask different things. At the gate, the Court is deciding whether this is a case it should hear. In the hearing, it is deciding who should win. Many misunderstandings come from running the two together.</p>
+
+<figure class="visual" id="fig-art136-logic">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 790" width="100%" role="img" aria-labelledby="svg136-title svg136-desc" style="print-color-adjust:exact;-webkit-print-color-adjust:exact" font-family="sans-serif">
+<title id="svg136-title">Leave versus appeal: the decision logic of Article 136</title>
+<desc id="svg136-desc">A flowchart in six steps. A decision of a court or tribunal in India is first checked against clause 2: if the body was constituted under a law relating to the Armed Forces, Article 136 does not apply. Otherwise, if a fixed appeal route such as Articles 132 to 134 fits, that route is used. If not, a petition for special leave is filed. At the leave stage, the Court decides in its discretion whether to grant leave. If leave is refused, the petition ends and the decision below stands. If leave is granted, the appeal is heard on its merits.</desc>
+<defs>
+<marker id="svg136-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+<polygon points="0,0 10,5 0,10" fill="#111"/>
+</marker>
+</defs>
+
+<text x="480" y="14" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">Leave versus appeal: how a case reaches the Supreme Court</text>
+
+<rect x="100" y="30" width="400" height="50" fill="#ffffff" stroke="#111" stroke-width="2"/>
+<text x="300" y="52" text-anchor="middle" font-size="13" fill="#111">Start: a judgment, decree, determination, sentence</text>
+<text x="300" y="69" text-anchor="middle" font-size="13" fill="#111">or order by a court or tribunal in India</text>
+
+<line x1="300" y1="80" x2="300" y2="115" stroke="#111" stroke-width="2" marker-end="url(#svg136-arrow)"/>
+
+<polygon points="140,170 300,115 460,170 300,225" fill="#ffffff" stroke="#111" stroke-width="2"/>
+<text x="300" y="156" text-anchor="middle" font-size="12" fill="#111">Made by a court or tribunal</text>
+<text x="300" y="172" text-anchor="middle" font-size="12" fill="#111">under a law relating to</text>
+<text x="300" y="188" text-anchor="middle" font-size="12" fill="#111">the Armed Forces?</text>
+
+<line x1="460" y1="170" x2="520" y2="170" stroke="#111" stroke-width="2" marker-end="url(#svg136-arrow)"/>
+<text x="478" y="162" font-size="13" font-weight="bold" fill="#111">Yes</text>
+<rect x="520" y="140" width="420" height="60" rx="20" fill="#e6e6e6" stroke="#111" stroke-width="4"/>
+<text x="730" y="167" text-anchor="middle" font-size="13" fill="#111">Stop: clause 2 excludes the case</text>
+<text x="730" y="184" text-anchor="middle" font-size="13" fill="#111">from Article 136</text>
+
+<line x1="300" y1="225" x2="300" y2="255" stroke="#111" stroke-width="2" marker-end="url(#svg136-arrow)"/>
+<text x="312" y="244" font-size="13" font-weight="bold" fill="#111">No</text>
+
+<polygon points="140,310 300,255 460,310 300,365" fill="#ffffff" stroke="#111" stroke-width="2"/>
+<text x="300" y="296" text-anchor="middle" font-size="12" fill="#111">Does a fixed appeal route</text>
+<text x="300" y="312" text-anchor="middle" font-size="12" fill="#111">(for example Articles 132 to 134)</text>
+<text x="300" y="328" text-anchor="middle" font-size="12" fill="#111">fit this case?</text>
+
+<line x1="460" y1="310" x2="520" y2="310" stroke="#111" stroke-width="2" marker-end="url(#svg136-arrow)"/>
+<text x="478" y="302" font-size="13" font-weight="bold" fill="#111">Yes</text>
+<rect x="520" y="280" width="420" height="60" rx="20" fill="#e6e6e6" stroke="#111" stroke-width="4"/>
+<text x="730" y="307" text-anchor="middle" font-size="13" fill="#111">Use the fixed route: its own conditions</text>
+<text x="730" y="324" text-anchor="middle" font-size="13" fill="#111">decide whether the appeal lies</text>
+
+<line x1="300" y1="365" x2="300" y2="400" stroke="#111" stroke-width="2" marker-end="url(#svg136-arrow)"/>
+<text x="312" y="388" font-size="13" font-weight="bold" fill="#111">No</text>
+
+<rect x="100" y="400" width="400" height="60" fill="#ffffff" stroke="#111" stroke-width="2"/>
+<text x="300" y="435" text-anchor="middle" font-size="13" fill="#111">File a petition for special leave to appeal</text>
+
+<line x1="300" y1="460" x2="300" y2="490" stroke="#111" stroke-width="2" marker-end="url(#svg136-arrow)"/>
+
+<text x="10" y="535" font-size="13" font-weight="bold" fill="#111">STAGE 1</text>
+<text x="10" y="552" font-size="13" fill="#111">The gate</text>
+<polygon points="140,545 300,490 460,545 300,600" fill="#ffffff" stroke="#111" stroke-width="4"/>
+<text x="300" y="531" text-anchor="middle" font-size="12" fill="#111">Leave stage: does the Court</text>
+<text x="300" y="547" text-anchor="middle" font-size="12" fill="#111">choose, in its discretion,</text>
+<text x="300" y="563" text-anchor="middle" font-size="12" fill="#111">to grant special leave?</text>
+
+<line x1="460" y1="545" x2="520" y2="545" stroke="#111" stroke-width="2" marker-end="url(#svg136-arrow)"/>
+<text x="478" y="537" font-size="13" font-weight="bold" fill="#111">No</text>
+<rect x="520" y="515" width="420" height="60" rx="20" fill="#e6e6e6" stroke="#111" stroke-width="4"/>
+<text x="730" y="542" text-anchor="middle" font-size="13" fill="#111">Leave refused: the petition ends</text>
+<text x="730" y="559" text-anchor="middle" font-size="13" fill="#111">and the decision below stands</text>
+
+<line x1="300" y1="600" x2="300" y2="635" stroke="#111" stroke-width="2" marker-end="url(#svg136-arrow)"/>
+<text x="312" y="623" font-size="13" font-weight="bold" fill="#111">Yes</text>
+
+<text x="10" y="660" font-size="13" font-weight="bold" fill="#111">STAGE 2</text>
+<text x="10" y="677" font-size="13" fill="#111">The merits</text>
+<rect x="100" y="635" width="400" height="60" fill="#ffffff" stroke="#111" stroke-width="4"/>
+<text x="300" y="662" text-anchor="middle" font-size="13" fill="#111">Appeal stage: the appeal is heard on its</text>
+<text x="300" y="679" text-anchor="middle" font-size="13" fill="#111">merits and the Court decides it</text>
+
+<polygon points="30,745 50,730 70,745 50,760" fill="#ffffff" stroke="#111" stroke-width="2"/>
+<text x="82" y="750" font-size="12" fill="#111">Question with a Yes or No answer</text>
+<rect x="340" y="732" width="40" height="26" fill="#ffffff" stroke="#111" stroke-width="2"/>
+<text x="390" y="750" font-size="12" fill="#111">A step</text>
+<rect x="480" y="732" width="40" height="26" rx="10" fill="#e6e6e6" stroke="#111" stroke-width="4"/>
+<text x="530" y="750" font-size="12" fill="#111">An outcome that ends the path</text>
+<polygon points="780,745 800,730 820,745 800,760" fill="#ffffff" stroke="#111" stroke-width="4"/>
+<text x="832" y="750" font-size="12" fill="#111">Heavy outline: the stage gate</text>
+</svg>
+<div class="sr-only visual-twin">
+<p>Leave versus appeal: how a case reaches the Supreme Court. Read the steps in order.</p>
+<ol>
+<li>Start with a judgment, decree, determination, sentence or order by a court or tribunal in India.</li>
+<li>Question: was it made by a court or tribunal constituted by or under a law relating to the Armed Forces? If yes, stop: clause 2 excludes the case from Article 136. If no, go to step 3.</li>
+<li>Question: does a fixed appeal route, for example under Articles 132 to 134, fit this case? If yes, use the fixed route, and its own conditions decide whether the appeal lies. If no, go to step 4.</li>
+<li>File a petition for special leave to appeal.</li>
+<li>Stage 1, the gate. Leave stage question: does the Court choose, in its discretion, to grant special leave? If no, leave is refused, the petition ends and the decision below stands. If yes, go to step 6.</li>
+<li>Stage 2, the merits. The appeal is heard on its merits and the Court decides it.</li>
+</ol>
+</div>
+<figcaption>The decision logic around Article 136, in the order a litigant meets the questions. Based on Article 136 and, for the fixed routes, Articles 132 to 134 of the Constitution of India.</figcaption>
+</figure>
+
+<p>Follow the chart from the top and watch where it asks questions that the Constitution answers and where it asks one that the Court answers. The first two questions have answers fixed in advance by text: the clause 2 exclusion and the conditions of the fixed routes. The third question, whether to grant leave, is the only one answered by someone's choice. That is the whole design in one picture. The chart shows the usual order in which a litigant asks the questions. It does not say that the existence of a fixed route locks Article 136 away, because the opening words of clause 1 say the Article operates notwithstanding the rest of the Chapter.</p>
+
+<p>Look also at the two outcomes on the right. A refusal ends the petition, and the decision below stands. It is easy to read a refusal as the Court saying the lower court was right. A refusal without reasons tells you only that the Court chose not to take the case up. It does not tell you the Court approved the reasoning below. A granted petition has its own trap. Leave is permission to be heard. It is not a promise of winning.</p>
+
+<h2>Who keeps the power in check</h2>
+
+<p>If the text gives no grounds, what stops the Court from hearing everything? Not the Article. The answer lies in the Court's own conduct. Over the years, in its judgments, the Court has said what kinds of case it considers fit for this power. Those statements are the Court's own working rules, built case by case.</p>
+
+<p>This matters for how you read a claim such as "the Court interferes only when so and so". Before you accept it, ask whether it comes from the words of the Constitution or from the Court's practice. The first cannot change without an amendment. The second can be refined by the Court. A well-prepared student keeps the two in separate columns of the mind.</p>
+
+<h2>Try it on three situations</h2>
+
+<p>A sentence is passed by a court-martial. Start at the first question of the chart. The body was constituted under a law relating to the Armed Forces, so clause 2 applies and clause 1 does not. The chart ends there.</p>
+
+<p>A civil decree is passed by a High Court in a dispute over land, and the case raises no question of wider legal importance. The Constitution's fixed routes have their own conditions, and this case may not meet them. If it does not, a litigant can still ask for special leave, because the Article speaks of any decree in any cause or matter. The next question is the Court's: will it choose to hear the case? The litigant has asked for permission and has not claimed a right.</p>
+
+<p>An order is passed by a tribunal, not a court, in a service dispute. Look at the words of clause 1: it reaches "any court or tribunal". Unless the tribunal was constituted under a law relating to the Armed Forces, the text does not exclude it. Whether a statute provides some other appeal route for that tribunal is a separate question, and the chart does not answer it.</p>
+
+<p>The schoolteacher from the opening is now in a better position to understand her options. She has no right to a hearing, and she has a right to ask. Between those two statements lies an entire Article of the Constitution, and the difference is the discretion in the words "may, in its discretion".</p>
+</article>
+```
+
+### Implementation notes (outside learner copy)
+
+- **Identity tuple:** `artifact_type: topic_page`, `change_type: new`, `stable_id` from the registry. I have not invented one.
+- **Print and twin visibility:** same `.sr-only` and `@media print` rules as the 1858 page, with the visible "text version" disclosure in the template (Q3 default).
+- **No scene, no image:** the charter lists no outcome a scene would serve. No Omni Flow prompt is needed.
+- **Q1 not triggered:** the only quoted text is the Article, which I recall as dash-free. The official heading uses a dash and is deliberately not reproduced.
+- **Hindi glossary:** deferred until the official Hindi text of the Constitution is opened.
+- **Dash check:** I wrote the fragment without em or en dashes, but `python tools/nodash.py` has not been run. NOT RUN.
+- **Holds:** the page makes no claim about statistics, current affairs or MP links, because none apply.
+
+---
+
+## Part C. Verification register for Article 136 (all NOT RUN)
+
+| # | Claim in the draft | Check against |
+|---|---|---|
+| 1 | Article 136 clause 1 and clause 2 wording, character by character, including the word "determination" in both clauses and the exact phrase "constituted by or under any law relating to the Armed Forces" | Official Constitution text (SC-ART136-01) |
+| 2 | Chapter IV of Part V is "The Union Judiciary", and "this Chapter" in clause 1 refers to it | Official text |
+| 3 | Articles 132, 133 and 134 are the fixed routes. The three broad descriptions (constitutional questions; civil cases with a substantial question of law of general importance; gravest criminal outcomes) match the current text after amendments | Official text with amendment history (SC-02) |
+| 4 | The fixed routes' conditions are set by the Constitution and not by the Court. Whether High Court certification or other steps are involved, and how that bears on the phrase "the Court does not choose" | Official text, Article 134A |
+| 5 | The Article names no grounds for granting leave | Official text |
+| 6 | The Article does not mention High Courts | Official text |
+| 7 | "Cause or matter" and "determination" mean what the draft implies. The draft makes no claim about interlocutory orders | Official text and T1 judgment if any claim is added |
+| 8 | Clause 2 is worded by manner of constitution and not by a body's name. Court-martial as an example | Official text and the armed forces statutes (SC-07) |
+| 9 | Whether other statutes give military tribunals separate appeal routes (the draft only says this is a separate question) | Statutes (SC-07). Page must not go beyond what it says |
+| 10 | Two-stage practice: a special leave petition, then an appeal registered and heard if leave is granted | Supreme Court rules and an opened judgment (SC-09) |
+| 11 | A refusal ends the petition and the decision below stands | Supreme Court rules (SC-09) |
+| 12 | A refusal without reasons does not by itself signal approval of the reasoning below | A T1 judgment on the point (SC-10). Page must be rewritten if the holding differs |
+| 13 | Grant of leave is permission to be heard and not a promise of success | Supreme Court rules or judgment |
+| 14 | The Court has stated its own working limits in judgments, and they are practice, not text. No specific threshold is given | A T1 judgment to support the general statement, plus T2 commentary (SC-05) |
+| 15 | The flowchart's "usual order" of questions and its note that fixed routes do not lock out Article 136 | Official text, plus the Court's practice on alternative remedies (verify) |
+| 16 | Interpretive statements: "the Constitution's framers leaned toward the second job", the two-jobs framing, and "queue" | T2 commentary, or reword as the author's explanation (SC-03) |
+| 17 | Scenario 3: a tribunal order outside the armed forces is not excluded by clause 2, and the page makes no claim about other routes | Official text only |
+
+**Exit rule:** rows 1, 2, 3, 5, 8, 10, 11 and 12 must be verified before release. Rows 14 and 16 can end as rewording to the author's own explanation if no source supports them. Row 9 must stay as it is, a statement that a separate question exists. **Held out until verified and given their own register items:** every DL-0004 item (the Assembly quote, "wealthy litigants", the "grave injustice" threshold, the interlocutory claim, the tribunal route and case summaries).
+
+---
+
+## Part D. Ledger records proposed (none written)
+
+```yaml
+- {decision_id: DL-0110, statement: "1858 Quick Recap skeleton R1 to R26 adopted as a gated template; register rows 27 to 30 added to the 1858 register; no line is published before its row is verified", status: proposed}
+- {decision_id: DL-0111, statement: "Article 136 P6 draft v0.1 produced with DL-0004 hypotheses held out; clause 2 is described by its wording (law relating to the Armed Forces), with court-martial only as an example", status: proposed}
+- {decision_id: DL-0112, statement: "Article 136 register rows 1 to 17 adopted as the Auditor 1 work order; exit rows are 1, 2, 3, 5, 8, 10, 11 and 12", status: proposed}
+- {decision_id: DL-0113, statement: "Article 136 page has no scene; flowchart plus text twin is the sole visual; flowchart note states it shows the usual order and not an exclusion rule", status: proposed}
+```
+
+---
+
+## Part E. Status and counts
+
+| Measure | Done / Total |
+|---|---|
+| P6 drafts written | 2 / 5 (1858, Article 136) |
+| P6 drafts accepted into the repository | 1 / 5 (1858 only, owner-stated at commit 2d12604) |
+| P6 drafts verified | 0 / 5 |
+| Register rows closed | 0 / 47 (30 for 1858, 17 for Article 136) |
+| Quick Recaps | 1 skeleton, 0 publishable |
+| Topics released | 0 / 5 |
+
+**Weakest points in the Article 136 draft:**
+- **Row 12** (what a bare refusal means) is a doctrinal claim I recall but cannot source. If the holding is more qualified, the "Two stages" section needs a rewrite.
+- **The framing paragraphs** (two jobs for a court, "queue", "leaned toward the second job") are author interpretation. Auditor 2 should decide whether they need a source or should be marked as the author's reasoning.
+- **Scenario 2** assumes a land decree might not meet the fixed-route conditions. That is plausible but untested against the amended text.
+- **Visual:** the flowchart fits one page at A4 print, but greyscale legibility is untested. The twin is an ordered list that matches the steps.
+- **No learner has read it.** L0 and L1 are both NOT RUN.
+
+**Next, your choice (default A):**
+- **A:** Auditor 2 pass for Article 136, with L2 transfer items and a falsification list written the same way as 1858, including the leave versus appeal and clause 1 versus clause 2 probes.
+- **B:** the P6 draft for Topic 3 (Economy: RBI monetary policy tools), with every number held to an `as_of` placeholder in the register and none in the page.
+- **C:** a revision-2 template for both pages, so Auditor 1's corrections apply mechanically and every changed sentence maps to a register row.
