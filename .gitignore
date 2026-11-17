@@ -14,3 +14,9 @@ Oct 26 - 01_03/
 .next/
 node_modules/
 .venv*/
+
+# DeepAI factory reference payloads: local reading copies, never commit large binaries.
+**/resource/**/*.pdf
+**/resource/**/*.PDF
+**/resource/**/*.epub
+**/resource/**/*.zip
