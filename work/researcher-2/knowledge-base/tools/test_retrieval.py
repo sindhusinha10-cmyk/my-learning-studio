@@ -34,4 +34,5 @@ def main():
  (R/'evidence').mkdir(parents=True,exist_ok=True)
  (R/'evidence'/os.environ.get('R2_RETRIEVAL_RESULT_FILE','RETRIEVAL-RESULTS.json')).write_text(json.dumps({'test_designer':'Researcher2 producer; independent evaluation pending','k':5,'queries':results,'passes':sum(x['result']=='PASS' for x in results),'misses':sum(x['result']=='MISS' for x in results),'discovery_probes':discovery,'vectors':'NOT_BUILT','interpretation':'A passing calibration query demonstrates selected lexical retrieval, not source completeness. Holdout failure remains visible.'},indent=2)+'\n')
  print('Queries',len(results),'passes',sum(x['result']=='PASS' for x in results),'misses',sum(x['result']=='MISS' for x in results))
-if __name__=='__main__':main()
+ return 1 if any(x['result']=='MISS' for x in results) else 0
+if __name__=='__main__':raise SystemExit(main())

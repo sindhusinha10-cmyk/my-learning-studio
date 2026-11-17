@@ -1,5 +1,7 @@
 # Send these four execution prompts now
 
+Current status and completion instructions: `review-round-1/PER-AI-COMPLETION-AND-REMAINING.md`. This supersedes the historical readiness counts below. Auditor 3 must use the repair retest prompt, not repeat only its original assignment.
+
 The preparation work is ready. The next dependency is actual delivery to the four agent sessions, not another architecture plan. This chat has no tool that directly starts or messages those sessions. The prompts below must be sent through their real sessions or an authorized scheduler. Published files alone do not establish delivery or execution.
 
 ## Full prompts
@@ -27,7 +29,7 @@ If the recipient has no repository access, attach its full prompt plus the maste
 - Twelve original structural tests passed again.
 - The earlier producer retrieval probe result remains preserved at 14/15. A narrowly scoped natural-language question fallback now yields 15/15 on that same probe set. Four focused repair/negative probes also passed. This is disclosed lexical query broadening, not semantic-vector retrieval or an independent benchmark.
 - The original Tantia Bhil negative query still returns no false Tatya Tope match. The exact phrase is not broadened into an unrelated entity query.
-- The latest one-shot published-ref observer inspected sixteen fetched origin refs and found zero role/ref pairs with files in the four assigned namespaces. This does not inspect unpushed private sessions.
+- The latest one-shot published-ref observer inspected sixteen fetched origin refs and originally found zero role/ref pairs with files; the latest refresh finds one published Auditor 3 return in the four assigned namespaces. This does not inspect unpushed private sessions.
 
 ## Operational documents and tools
 

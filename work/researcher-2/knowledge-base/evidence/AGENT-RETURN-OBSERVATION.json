@@ -40,7 +40,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
-      "ref_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
+      "ref_commit": "ad9c9f7659a4a8da6b06cee4bf601619516e4168",
       "role": "implementor-1",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -49,7 +49,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
-      "ref_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
+      "ref_commit": "ad9c9f7659a4a8da6b06cee4bf601619516e4168",
       "role": "auditor-1",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -58,7 +58,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
-      "ref_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
+      "ref_commit": "ad9c9f7659a4a8da6b06cee4bf601619516e4168",
       "role": "auditor-2",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
@@ -67,7 +67,7 @@
     },
     {
       "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
-      "ref_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
+      "ref_commit": "ad9c9f7659a4a8da6b06cee4bf601619516e4168",
       "role": "auditor-3",
       "files": 0,
       "observation": "NO_PUBLISHED_FILES",
