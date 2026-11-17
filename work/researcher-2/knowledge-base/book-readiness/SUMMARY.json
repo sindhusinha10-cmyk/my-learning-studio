@@ -1,0 +1,18 @@
+{
+  "tracked_document_paths": 237,
+  "unique_tracked_byte_objects": 215,
+  "candidate_paths": 118,
+  "candidate_objects": 106,
+  "scan_status_counts": {
+    "SCANNED_UNREVIEWED": 99,
+    "UNSUPPORTED_FORMAT": 5,
+    "ENCRYPTED_NO_BYPASS": 2
+  },
+  "register_rows_including_supplemental": 217,
+  "supplemental_objects_outside_inventory": 2,
+  "partial_pilot_sources": 5,
+  "partial_pilot_units": 15,
+  "partial_pilot_pages": 15,
+  "complete_reviewed_resources_confirmed": 0,
+  "semantic_vectorized_resources_confirmed": 0
+}
