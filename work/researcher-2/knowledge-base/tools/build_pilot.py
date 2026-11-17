@@ -2,9 +2,10 @@
 Statements are authored paraphrases of the actually opened locators, not raw PDFs.
 """
 from pathlib import Path
+import os
 import hashlib,json,sqlite3
 import pymupdf
-R=Path('work/researcher-2/knowledge-base');O=R/'prepared/pilot-v1';O.mkdir(parents=True,exist_ok=True)
+R=Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'));O=R/'prepared/pilot-v1';O.mkdir(parents=True,exist_ok=True)
 SPECS={
  'polity':('.cache/coi-en-jul2024.pdf',[32],'Constitution of India reproduction internally dated as on 1 May 2024','Third-party mirror; official-byte authentication and subsequent changes not checked.'),
  'history':('history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf',[206,207,213,214],'Spectrum: A Brief History of Modern India, 2020 edition as named by local file','Secondary narrative; primary corroboration and evaluative wording require independent review.'),
@@ -48,7 +49,7 @@ def main():
  data={'scope':scope,'sources':sources,'pages':pages,'evidence':evidence,'coverage':coverage,'claims':claims};dump('slice.json',data)
  for name in ['sources','pages','evidence','coverage','claims']:(O/(name+'.jsonl')).write_text(''.join(json.dumps(x,ensure_ascii=True)+'\n' for x in data[name]))
  # Index only the authored, bounded evidence; production full-text discovery stays separate.
- dbpath=Path('.cache/r2-knowledge/pilot.sqlite');dbpath.parent.mkdir(parents=True,exist_ok=True);db=sqlite3.connect(dbpath)
+ dbpath=Path(os.environ.get('R2_KB_CACHE','.cache/r2-knowledge'))/'pilot.sqlite';dbpath.parent.mkdir(parents=True,exist_ok=True);db=sqlite3.connect(dbpath)
  db.execute('DROP TABLE IF EXISTS evidence');db.execute('DROP TABLE IF EXISTS evidence_fts')
  db.execute('CREATE TABLE evidence(evidence_id TEXT PRIMARY KEY, topic TEXT, source_id TEXT, statement TEXT, qualifier TEXT)')
  db.execute('CREATE VIRTUAL TABLE evidence_fts USING fts5(evidence_id UNINDEXED, statement, qualifier)')

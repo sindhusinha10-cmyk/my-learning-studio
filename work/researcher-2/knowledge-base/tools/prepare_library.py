@@ -4,9 +4,10 @@ No OCR, semantic extraction, rights clearance or acceptance is implied.
 """
 import csv, hashlib, json, sqlite3, time
 from pathlib import Path
+import os
 import pymupdf
-ROOT=Path('work/researcher-2/knowledge-base')
-CACHE=Path('.cache/r2-knowledge');CACHE.mkdir(parents=True,exist_ok=True)
+ROOT=Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'))
+CACHE=Path(os.environ.get('R2_KB_CACHE','.cache/r2-knowledge'));CACHE.mkdir(parents=True,exist_ok=True)
 OUT=ROOT/'prepared';OUT.mkdir(exist_ok=True)
 def run():
     rows=[json.loads(l) for l in (ROOT/'inventory/SOURCE-CANDIDATES.jsonl').read_text().splitlines()]

@@ -3,6 +3,7 @@ Run from repo root. Optional pymupdf supplies PDF metadata without extracting pr
 """
 import argparse, collections, hashlib, json, subprocess
 from pathlib import Path
+import os
 
 def digest(p):
     h=hashlib.sha256()
@@ -11,7 +12,7 @@ def digest(p):
     return h.hexdigest()
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--output',default='work/researcher-2/knowledge-base/inventory');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--output',default=str(Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'))/'inventory'));args=ap.parse_args()
     out=Path(args.output);out.mkdir(parents=True,exist_ok=True)
     try:import pymupdf
     except ImportError:pymupdf=None

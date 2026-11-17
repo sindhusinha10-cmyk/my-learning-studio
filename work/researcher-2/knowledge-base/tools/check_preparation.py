@@ -2,8 +2,9 @@
 Does not supply independent source or conceptual acceptance.
 """
 from pathlib import Path
+import os
 import csv,hashlib,importlib.metadata,json,sqlite3,subprocess,sys
-R=Path('work/researcher-2/knowledge-base')
+R=Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'))
 def main():
  d=json.loads((R/'prepared/pilot-v1/slice.json').read_text());scan=json.loads((R/'prepared/LIBRARY-PREPARATION-RESULTS.json').read_text())
  pages=list(csv.DictReader((R/'prepared/PAGE-READINESS.csv').open()))
@@ -12,7 +13,7 @@ def main():
  assert len(objects)==scan['unique_candidate_objects']
  indexes=[]
  for name in ['discovery','pilot']:
-  path=Path('.cache/r2-knowledge')/(name+'.sqlite');assert path.is_file(),str(path)+' missing; rebuild required'
+  path=Path(os.environ.get('R2_KB_CACHE','.cache/r2-knowledge'))/(name+'.sqlite');assert path.is_file(),str(path)+' missing; rebuild required'
   db=sqlite3.connect(path)
   if name=='discovery':
    count=db.execute('SELECT count(*) FROM pages').fetchone()[0];fts=db.execute('SELECT count(*) FROM page_text').fetchone()[0];assert count==len(pages)

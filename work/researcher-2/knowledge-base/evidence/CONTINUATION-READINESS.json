@@ -1,0 +1,34 @@
+{
+  "input_ref": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+  "scope": "Continuation prompts, portable intake, one-shot return observation and lexical repair. Not downstream agent execution.",
+  "four_prompts": [
+    {
+      "path": "work/researcher-2/knowledge-base/send-now/SEND-TO-AUDITOR-1.md",
+      "sha256": "ce0e0f754677422dff498e01e5cf4944c7bc8d2068e41f223fe666940036e7ba"
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/send-now/SEND-TO-AUDITOR-2.md",
+      "sha256": "c919ba84eb75703a1c7215d1facccbc851ceee5f62c1f255538055ff16d72bcc"
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/send-now/SEND-TO-AUDITOR-3.md",
+      "sha256": "e1b7dd9847c9e7037ad7535f5fb2cbbcfb3a127f26dc72b4f538b9f80b3b406d"
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/send-now/SEND-TO-IMPLEMENTOR-1.md",
+      "sha256": "4cfce752af60fdc887b15d02301a9c8dd62d177bbd8218ab90ed6e4dc8a691c2"
+    }
+  ],
+  "checks": {
+    "four_role_dry_run": "PASS; no role output paths materialized",
+    "intake_and_tool_portability_unit_tests": "9 PASS",
+    "original_structural_tests": "12 PASS",
+    "retrieval_after_repair": "15/15 producer probes PASS; not independent benchmark",
+    "retrieval_focused_regressions": "4 PASS",
+    "historical_retrieval_miss": "PRESERVED",
+    "python_compile": "PASS",
+    "zero_dash": "PASS"
+  },
+  "execution_state": "No live agent dispatch or acknowledgment observed; actual session delivery needed",
+  "independent_acceptance": "PENDING"
+}

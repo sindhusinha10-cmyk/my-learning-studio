@@ -1,5 +1,9 @@
 # Start here: evidence-base execution package
 
+## Latest: send-now continuation prompts
+
+Use `SEND-NOW-INDEX.md` and the four complete prompts in `send-now/` for current delivery. They add branch-safe intake, role-isolated run paths, explicit repair/closure rules and structured returns. The older short messages below remain commission context. The earlier retrieval miss has since been repaired through disclosed lexical fallback; historical results are retained, not rewritten as if they always passed.
+
 ## New: preparation has been executed
 
 Read `PREPARATION-COMPLETION-REPORT.md` and `prepared/handoffs/` before starting. Researcher 2 has now scanned 99 candidate PDFs (29,109 pages), built excluded local lexical indexes, produced a fifteen-unit/five-topic partial evidence batch and prepared 106 source work packets. These are producer inputs, not independent audit acceptance. The earlier preparation description below remains the original commission baseline.

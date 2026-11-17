@@ -1,8 +1,9 @@
 """Producer-defined calibration and holdout probes, not independent benchmark."""
 import json
 from pathlib import Path
+import os
 from search_local import search
-R=Path('work/researcher-2/knowledge-base')
+R=Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'))
 TESTS=[
  ('Democratic AND Republic','polity',['R2-PILOT-E001','R2-PILOT-E002'],'calibration'),
  ('adopted AND Jhansi','history',['R2-PILOT-E004'],'calibration'),
@@ -29,6 +30,6 @@ def main():
  discovery=[]
  for q,topic in [('Narmada','economy'),('Preamble','polity'),('passive','language')]:
   discovery.append(search(q,topic,True,3))
- (R/'evidence/RETRIEVAL-RESULTS.json').write_text(json.dumps({'test_designer':'Researcher2 producer; independent evaluation pending','k':5,'queries':results,'passes':sum(x['result']=='PASS' for x in results),'misses':sum(x['result']=='MISS' for x in results),'discovery_probes':discovery,'vectors':'NOT_BUILT','interpretation':'A passing calibration query demonstrates selected lexical retrieval, not source completeness. Holdout failure remains visible.'},indent=2)+'\n')
+ (R/'evidence'/os.environ.get('R2_RETRIEVAL_RESULT_FILE','RETRIEVAL-RESULTS.json')).write_text(json.dumps({'test_designer':'Researcher2 producer; independent evaluation pending','k':5,'queries':results,'passes':sum(x['result']=='PASS' for x in results),'misses':sum(x['result']=='MISS' for x in results),'discovery_probes':discovery,'vectors':'NOT_BUILT','interpretation':'A passing calibration query demonstrates selected lexical retrieval, not source completeness. Holdout failure remains visible.'},indent=2)+'\n')
  print('Queries',len(results),'passes',sum(x['result']=='PASS' for x in results),'misses',sum(x['result']=='MISS' for x in results))
 if __name__=='__main__':main()

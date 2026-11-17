@@ -2,8 +2,9 @@
 No uploads, credential access or official-host authentication. Default: verify only.
 """
 from pathlib import Path
+import os
 import argparse,hashlib,json,subprocess
-R=Path('work/researcher-2/knowledge-base')
+R=Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'))
 def run(fetch=False):
  manifest=json.loads((R/'prepared/SUPPLEMENTAL-SOURCE-ORIGINS.json').read_text());results=[]
  for item in manifest:

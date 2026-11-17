@@ -1,6 +1,7 @@
 """Synthetic structural tests, not actual source acceptance."""
 import copy, json, unittest
 from pathlib import Path
+import os
 from validate_slice import validate
 
 def fixture():
@@ -29,6 +30,6 @@ class ContractTests(unittest.TestCase):
         self.fails(change,'evidence missing qualifiers')
 
 if __name__=='__main__':
-    out=Path('work/researcher-2/knowledge-base/fixtures');out.mkdir(exist_ok=True)
+    out=Path(os.environ.get('R2_KB_ROOT','work/researcher-2/knowledge-base'))/'fixtures';out.mkdir(exist_ok=True)
     (out/'synthetic-valid-slice.json').write_text(json.dumps(fixture(),indent=2)+'\n')
     unittest.main()

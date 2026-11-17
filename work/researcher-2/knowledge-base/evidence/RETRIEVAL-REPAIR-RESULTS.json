@@ -1,0 +1,51 @@
+{
+  "change": "Transparent disjunctive token fallback for unquoted natural-language questions only; no embeddings or semantic-understanding claim",
+  "previous_results": "RETRIEVAL-RESULTS.json retained as historical baseline",
+  "cases": [
+    {
+      "query": "who inherited the throne after the king died",
+      "topic": "history",
+      "expected": [
+        "R2-PILOT-E004"
+      ],
+      "observed": [
+        "R2-PILOT-E004"
+      ],
+      "result": "PASS",
+      "method": "LOCAL_LEXICAL_FTS5_WITH_OPTIONAL_ALIAS_AND_QUESTION_FALLBACK",
+      "expanded_query": "\"inherited\" OR \"throne\" OR \"king\" OR \"died\"",
+      "fallback": "No conjunctive hits; natural-language question retried with OR tokens. Relevance requires review."
+    },
+    {
+      "query": "\"Tantia Bhil\"",
+      "topic": "history",
+      "expected": [],
+      "observed": [],
+      "result": "PASS",
+      "method": "LOCAL_LEXICAL_FTS5_WITH_OPTIONAL_ALIAS_AND_QUESTION_FALLBACK",
+      "expanded_query": "\"Tantia Bhil\"",
+      "fallback": null
+    },
+    {
+      "query": "quasar",
+      "topic": "economy",
+      "expected": [],
+      "observed": [],
+      "result": "PASS",
+      "method": "LOCAL_LEXICAL_FTS5_WITH_OPTIONAL_ALIAS_AND_QUESTION_FALLBACK",
+      "expanded_query": "quasar",
+      "fallback": null
+    },
+    {
+      "query": "Gwalior",
+      "topic": "language",
+      "expected": [],
+      "observed": [],
+      "result": "PASS",
+      "method": "LOCAL_LEXICAL_FTS5_WITH_OPTIONAL_ALIAS_AND_QUESTION_FALLBACK",
+      "expanded_query": "Gwalior",
+      "fallback": null
+    }
+  ],
+  "independent_evaluation": "PENDING"
+}

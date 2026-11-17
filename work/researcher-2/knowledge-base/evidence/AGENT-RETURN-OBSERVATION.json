@@ -1,0 +1,583 @@
+{
+  "method": "Local published origin refs after explicit fetch; excludes unpushed checkouts and private sessions",
+  "observed_refs": 16,
+  "observations": [
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/HEAD",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
+      "ref_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
+      "ref_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
+      "ref_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/0bc8aeb1-mp",
+      "ref_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/457a4487-mp",
+      "ref_commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/457a4487-mp",
+      "ref_commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/457a4487-mp",
+      "ref_commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/457a4487-mp",
+      "ref_commit": "728d9608b95b4e350495434f45f03533c216d857",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/74dbb66f-mp",
+      "ref_commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/74dbb66f-mp",
+      "ref_commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/74dbb66f-mp",
+      "ref_commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/74dbb66f-mp",
+      "ref_commit": "66e73b792674d64ed2ce8d12af710b513d44c0fc",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/861081c9-mp",
+      "ref_commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/861081c9-mp",
+      "ref_commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/861081c9-mp",
+      "ref_commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/861081c9-mp",
+      "ref_commit": "5ace5fd60da4e93e793b716329f41d3d573338e4",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/edcf8c4f-mp",
+      "ref_commit": "56bfaaeaf78901a2f4c29aedbfd1bfe01fca99cf",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/edcf8c4f-mp",
+      "ref_commit": "56bfaaeaf78901a2f4c29aedbfd1bfe01fca99cf",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/edcf8c4f-mp",
+      "ref_commit": "56bfaaeaf78901a2f4c29aedbfd1bfe01fca99cf",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/edcf8c4f-mp",
+      "ref_commit": "56bfaaeaf78901a2f4c29aedbfd1bfe01fca99cf",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/f3417d95-mp",
+      "ref_commit": "b4681906f980986ac78466e51602cc75c0d0ac42",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/f3417d95-mp",
+      "ref_commit": "b4681906f980986ac78466e51602cc75c0d0ac42",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/f3417d95-mp",
+      "ref_commit": "b4681906f980986ac78466e51602cc75c0d0ac42",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/f3417d95-mp",
+      "ref_commit": "b4681906f980986ac78466e51602cc75c0d0ac42",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee-master",
+      "ref_commit": "93522482985705be3e6e671d0149f57164454be1",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee-master",
+      "ref_commit": "93522482985705be3e6e671d0149f57164454be1",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee-master",
+      "ref_commit": "93522482985705be3e6e671d0149f57164454be1",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee-master",
+      "ref_commit": "93522482985705be3e6e671d0149f57164454be1",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee670f7-mp",
+      "ref_commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee670f7-mp",
+      "ref_commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee670f7-mp",
+      "ref_commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/arena/fee670f7-mp",
+      "ref_commit": "069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/01-historical-background-research",
+      "ref_commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/01-historical-background-research",
+      "ref_commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/01-historical-background-research",
+      "ref_commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/01-historical-background-research",
+      "ref_commit": "61422e9bb794f21980cac1217668465ee72e9b29",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch02-making-audit",
+      "ref_commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch02-making-audit",
+      "ref_commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch02-making-audit",
+      "ref_commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch02-making-audit",
+      "ref_commit": "dc1eb9f8719d1cbf9572a98963a1aa112640a3f4",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch03-preamble",
+      "ref_commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch03-preamble",
+      "ref_commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch03-preamble",
+      "ref_commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/ch03-preamble",
+      "ref_commit": "655fe2db6cc6746a7e0473406ac053ef14031589",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-modern",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-modern",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-modern",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-modern",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-mp",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-mp",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-mp",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/feature/history-mp",
+      "ref_commit": "8f07009cf29b4eca2cb1e1bb18dccbdcbe025f89",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/implementor1",
+      "ref_commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/implementor1",
+      "ref_commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/implementor1",
+      "ref_commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/implementor1",
+      "ref_commit": "d9a13cde67cdeeb6b10af7fce766e42184f7ea5c",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "implementor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-1",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-2",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    },
+    {
+      "ref": "refs/remotes/origin/main",
+      "ref_commit": "6cace184a6eecc9e99e5396e98a470d61e1df032",
+      "role": "auditor-3",
+      "files": 0,
+      "observation": "NO_PUBLISHED_FILES",
+      "agent_acknowledgment": "NOT INFERRED",
+      "acceptance": "NOT INFERRED"
+    }
+  ],
+  "execution": "No agent process was started or live-dispatched by this observer"
+}
