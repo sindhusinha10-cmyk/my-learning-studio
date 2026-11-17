@@ -1,0 +1,9 @@
+[
+  {
+    "path": "polity/resource/JN Pandey - constitution (JN Pandey) (Z-Library).pdf",
+    "sha256": "25d86f1f3c7f9723771fbe396cab1682506bbadf2281226ec2861cd1995c95d1",
+    "disposition": "EXCLUDED_AS_PANDEY_COMMENTARY",
+    "observed_identity": "PDF3 visually identifies a Hindi Constitution of India as on 9 November2015, Government of India; not J.N.Pandey commentary",
+    "action": "Correct catalog classification after full identity review; preserve file; do not infer the content from filename."
+  }
+]
