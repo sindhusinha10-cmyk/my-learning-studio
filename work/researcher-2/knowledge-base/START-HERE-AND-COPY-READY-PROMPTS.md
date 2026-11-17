@@ -1,5 +1,9 @@
 # Start here: evidence-base execution package
 
+## New: preparation has been executed
+
+Read `PREPARATION-COMPLETION-REPORT.md` and `prepared/handoffs/` before starting. Researcher 2 has now scanned 99 candidate PDFs (29,109 pages), built excluded local lexical indexes, produced a fifteen-unit/five-topic partial evidence batch and prepared 106 source work packets. These are producer inputs, not independent audit acceptance. The earlier preparation description below remains the original commission baseline.
+
 ## What to send
 
 Send each agent its short instruction below with the master plan, shared contract and its role-specific Markdown. They can read files once this commit is available in their own checkout. If an agent lacks repository access, provide those full documents plus the relevant inventory/source packet as attachments; a path alone is not sufficient context.

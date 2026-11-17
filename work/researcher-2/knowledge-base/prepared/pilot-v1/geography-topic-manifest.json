@@ -1,0 +1,19 @@
+{
+  "topic": "geography",
+  "evidence_ids": [
+    "R2-PILOT-E010",
+    "R2-PILOT-E011",
+    "R2-PILOT-E012"
+  ],
+  "source_ids": [
+    "SRC-533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033"
+  ],
+  "page_scope": [
+    18,
+    28,
+    29,
+    30
+  ],
+  "state": "PRODUCER_DRAFT_PARTIAL_PAGES",
+  "independent_review": "PENDING"
+}

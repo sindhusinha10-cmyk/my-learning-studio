@@ -1,0 +1,18 @@
+{
+  "topic": "language",
+  "evidence_ids": [
+    "R2-PILOT-E013",
+    "R2-PILOT-E014",
+    "R2-PILOT-E015"
+  ],
+  "source_ids": [
+    "SRC-2cffc6ec3e9d14c31edfb58c8d0a7488ab86791892ae93686c582ffa450e69c4"
+  ],
+  "page_scope": [
+    25,
+    26,
+    29
+  ],
+  "state": "PRODUCER_DRAFT_PARTIAL_PAGES",
+  "independent_review": "PENDING"
+}
