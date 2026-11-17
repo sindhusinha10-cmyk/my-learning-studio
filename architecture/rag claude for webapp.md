@@ -1,0 +1,2918 @@
+# Architecture, Part 1 of 4: Foundations, Goal Engine, Knowledge Base, Representation Layer
+
+You were right that my last version was thin. It listed phases but did not show how goals, questions, tests, the knowledge base and visuals connect. This version is built to be detailed.
+
+**Plan of the four parts**
+
+| Part | Content |
+|---|---|
+| **1 (this one)** | Layered architecture, Goal Tree, question system, confusion protocol, Knowledge Base in full, Representation and Scene Panel layer (your catalogue absorbed) |
+| **2** | Phases P0-P9: goal questions, self-inquiry seeds, test questions, branches, outputs, roles, exit and return routes |
+| **3** | Phases P10-P15, Betterment Summit procedure, full test system, Omni Flow production pipeline |
+| **4** | Webapp task, data and status schema, five POC topics through the engine, ledger seed, owner questions, self-audit |
+
+I could not verify any repository fact. Everything below is design.
+
+---
+
+## 1. Architecture at a glance
+
+```
+OWNER ── authority: scope, rights, privacy, provider/web access, budget, release
+│
+├─ L7 LEDGER        decisions · questions · branches · provenance (read-before-work, write-after-work)
+├─ L6 ORCHESTRATION Arena direct mode  |  Webapp dispatcher mode   (same phase contracts)
+├─ L5 VERIFICATION  phase tests → artifact tests → system tests → Betterment Summit → release gate
+├─ L4 PRODUCTION    P0…P15 per topic (micro) inside the book lifecycle (macro)
+├─ L3 REPRESENTATION pattern library · Scene Panels (image under SVG) · SVG · Omni Flow batches
+├─ L2 INQUIRY ENGINE goal tree · topic anatomy · free question generation · branches · confusion protocol
+└─ L1 KNOWLEDGE     K0-K3 · claim store · entity registry · current-affairs layer · visual inventory
+```
+
+Three rules cut across every layer:
+- **Freedom in creation, discipline in verification.** The AI generates questions and solutions freely. Recording, independent testing and traceability are mandatory.
+- **The KB, the app and the AI are never truth authorities.** Sources are. Everything else is recall and orchestration.
+- **Nothing is called done without evidence for the declared scope.** Untested means NOT RUN, never PASS.
+
+---
+
+## 2. The Goal Tree: how goals align everything
+
+You asked that goals be defined first from questions, and that work and testing then be aligned to them. This is the mechanism.
+
+```
+G0  Product goal      A learner understands, reasons, retrieves, transfers; content is accurate and accessible
+ └─ G1 Topic Goal Charter   (written per topic, from questions, before any content)
+     └─ G2 Phase goals       (each phase states which G1 goals it advances and what must be true at exit)
+         └─ G3 Test questions (each traces to one or more goals)
+```
+
+### 2.1 Topic Goal Charter
+Written in P0 and P2 by the author AI, challenged by a peer, and locked in the ledger. Fields:
+
+| Field | Meaning |
+|---|---|
+| Learner puzzle | The real question or confusion that starts the lesson |
+| Observable outcomes | What the learner can do afterwards: compare, trace, compute, locate, transform, justify |
+| Misconception targets | Wrong beliefs this topic must dislodge |
+| Evidence obligations | Claims that must be sourced, exact text needed, data and as-of needs |
+| Representation obligations | Relations the learner must perceive (not a count of visuals) |
+| Depth boundary | What changes an outcome (in) versus extension (out) |
+| Recap obligation | Which validated facts feed the Quick Recap |
+| Accessibility obligations | Text twin, keyboard, print, language |
+| Exclusions | What is deliberately not covered, and why |
+
+Each line gets a goal ID (`G1-ART136-03`). A goal must be observable, falsifiable and learner-centred. "Cover Article 136" fails. "Learner can say why an SLP can be dismissed without any ruling on merits, and what that does and does not mean for the High Court judgment" passes. This is only an illustration of the form. The legal content is unverified.
+
+### 2.2 Traceability matrix (the alignment mechanism)
+A table of goals against the tests that probe them.
+- **Orphan goal** (no test) is a defect. The goal is untestable or untested.
+- **Orphan test** (no goal) is a signal. Either a goal is missing, which gets added, or the test is waste, which gets dropped.
+- **Goal drift control.** If testing shows a goal was wrong or weak, the goal is revised through a ledger supersession record. It is never silently reinterpreted.
+- **Goal quality test**, run by the peer: could two reviewers independently decide pass or fail from this wording?
+
+### 2.3 Phase goals
+At phase start the AI answers: *which topic goals does this phase advance, and what must be true when it ends?* Example for source validation: "Every claim feeding G1-03 and G1-05 survives a hostile reviewer retrieving the source page." The phase's test questions are written from that.
+
+---
+
+## 3. The question system
+
+### 3.1 Three layers, three askers
+
+| Layer | Asker | Purpose | Freedom |
+|---|---|---|---|
+| **L1 Production questions** | Author AI | What do I need to know to do this well? | Completely free, no script |
+| **L2 Phase test questions** | An auditor, never the author | What would prove this phase's output wrong, incomplete or misleading? | Free to generate, but must trace to goals |
+| **L3 System and Summit questions** | Peer panel plus owner | Can the whole thing be meaningfully better? | Structured by dimensions |
+
+The P0-P15 bank from your brief is not a script for authors. Auditors use it as a **missing-class net**: "did this topic ever ask a falsification question, a source-validity question, a misconception question, an accessibility question?" A missing class is a finding. A question not recited is not.
+
+### 3.2 How questions are generated freely but not blindly
+Subject folders decide nothing. The author runs a **topic anatomy scan**, then generates questions per structure found.
+
+| Structure | Signature questions | Evidence standard | Cost of ignoring it |
+|---|---|---|---|
+| Chronology | Event date or document date? What fixed the order? | Dated sources, with date type stated | Dates conflated |
+| Causation | Mechanism or just sequence? Alternative causes? | Argued inference, labelled as such | Post hoc errors |
+| Comparison | Same dimensions on both sides? | Parallel evidence | Apples-to-oranges |
+| Process or gate | Steps, branch conditions, exits, feedback? | Procedure text | Missing exceptions |
+| Spatial | Scale, boundary type, projection, date? | Sourced map or dataset | Misleading maps |
+| Quantitative | Units, base, denominator, assumptions, as-of? | Official data, recomputed | Silent errors |
+| Textual or legal | Exact words, operative clause, current status? | Verbatim source plus version | Paraphrase drift |
+| Doctrinal | Holding vs rationale vs dissent vs commentary? | Case text | Overstated holdings |
+| Source-critical | Who wrote this, for whom, why? | Provenance analysis | Treating a source as infallible |
+| Linguistic | Form, meaning, register, exception? | Grammar reference plus corpus sense | Rule without use |
+| Human narrative | Whose experience, what choice, what is documented? | Documented detail | Invented motive or dialogue |
+| Physical or ecological process | What drives the pattern? Spatial variation? | Scientific sources | Label memorization |
+| Institutional | Who acts, at which stage, under what authority? | Statute, rules | Role confusion |
+
+A single topic usually has several structures. A Geography topic with a reorganization law gets the textual-or-legal standard for that fragment.
+
+### 3.3 Discovering what you don't know you don't know
+You asked me to think about what is missing. Every phase includes these meta-questioning moves, run by the author and repeated by the auditor:
+
+1. **Pre-mortem.** Assume this topic shipped and a learner was misled or an expert laughed. Write the three most likely reasons. Each becomes a test.
+2. **Three outsiders.** Ask the questions of a naive learner, a domain expert and a hostile fact-checker. Record what each would ask that the author did not.
+3. **Inversion.** What is the strongest case that the lesson's central claim is wrong or incomplete?
+4. **Adjacent-discipline scan.** Which neighbouring discipline would change an answer here? Use the anatomy table.
+5. **Missing-class sweep.** Compare the question log against the bank's classes.
+6. **Vocabulary sweep.** Which terms mean something different elsewhere in the book or discipline?
+7. **Freshness sweep.** Which claims can expire?
+8. **Consultation.** If the above still leaves doubt, run §4.
+
+### 3.4 Question record
+The 13-field record from your brief is kept. Two additions:
+- `goal_ids`: the goals this question serves.
+- `generated_by`: author-free, auditor-free, consultant, or bank-net. This is how you see where questions really came from.
+
+---
+
+## 4. Confusion protocol: options, recommendation, consultation
+
+Triggers: IF UNCERTAIN, a representation fork, conflicting sources, a scope or boundary doubt, or a design disagreement.
+
+**Decision Brief** (the artifact):
+1. Decision statement and the goals it affects.
+2. Two or more options. Representation choices need three structurally different ones.
+3. For each option: what it clarifies, what it hides, evidence needed, cost, risk, and a **falsifier** (an observation that would show it wrong).
+4. The author's recommendation and rationale.
+5. Question to the consultant: confirm, choose another, or **improve the recommendation**.
+
+**Consultation rules**
+- The consultant must not be the author.
+- A consultant is defined by **role and capability**, not brand: independent reasoning model, vision-capable model, language specialist, human domain reviewer.
+- The consultant's answer, dissent and final choice are recorded in the ledger.
+- If no consultant is available, the decision is marked **provisional**. Unaffected work continues. Nothing stops globally.
+- **Disclosure tiers.** Sending material to an outside free AI is an upload and rights matter that you have not approved. Until you decide, use:
+  - **Tier 0:** questions and structure only, no source content.
+  - **Tier 1:** short claim statements and brief snippets.
+  - **Tier 2:** full source text, which needs your approval, especially for copyrighted books.
+
+---
+
+## 5. Knowledge Base architecture (K-track)
+
+Your sequence is right: per-book knowledge, then consolidated topic-wise knowledge, then arrange, blueprint and enrich, then a final no-fact-missed check. Below is the detailed design with the gaps closed.
+
+### 5.1 Principles
+1. **The unit is the atomic claim, not the text chunk.** Each claim keeps its source and locator, so retrieval can never detach a fact from its origin.
+2. **A book is a source, not truth.** A claim found in a book is `book_attested`. It becomes `source_verified` only after checking a higher-tier or independent source. This stops book errors from becoming "knowledge". Your History audits already found later tradition presented as settled fact.
+3. **Our own generated chapters are not independent sources.** If the repo's book chapters were AI-written, they carry `origin: internal_generated` and may not corroborate any claim. Otherwise the KB would verify itself in a circle. External published sources carry `origin: external_published`.
+4. **Conflicts are preserved**, as linked pairs with resolution pending, never averaged.
+5. **Retrieval is recall, not authority.** Vector search proposes candidates. The claim store verifies, and the original page decides.
+6. **Completeness is measured, not claimed.** "Without missing any fact" cannot be proven absolutely. It can be bounded by page coverage, sampled recall and disposition of every claim (see §5.6).
+7. **The knowledge base is append-only and versioned.** Corrections supersede, they do not overwrite.
+
+### 5.2 Source authority tiers
+Used for corroboration and conflict resolution:
+
+| Tier | Examples |
+|---|---|
+| T1 Primary or official | Constitution text, statutes, judgments, official reports, RBI and Census releases, inscriptions, contemporary documents |
+| T2 Scholarly | Peer-reviewed work, standard reference texts |
+| T3 Derived or exam literature | Coaching or guide books, summaries |
+| T4 Internal generated | Our own AI-produced chapters and notes (never corroborating) |
+
+A T3 claim can be used with a T1 or T2 locator pending. A consequential claim stays at `book_attested` until verified up the tiers.
+
+### 5.3 Stages in detail
+
+#### K0: Source inventory and integrity
+- **Goal:** know exactly what we hold.
+- **Self-questions:** Is each file readable? Text layer or scan? Which languages? Which edition or date? Duplicate or near-duplicate of another file? Rights status? Is it external or internal-generated?
+- **Output:** a source register with one row per file: `source_id`, path, SHA-256, format, page count, language(s), text layer or scanned, edition and year, type, authority tier, `origin`, rights status, duplicate-of, unreadable pages.
+- **Tests:** the page count matches the renderable pages. Every file has a hash. Near-duplicates are detected and linked, not silently merged. Every source has a tier and an origin.
+- **IF UNCERTAIN (rights or edition):** keep the source in the register as `rights_unknown`, and exclude it from any external-disclosure tier.
+- **Writer:** one inventory writer. **Reviewer:** Auditor 3.
+
+#### K1: Per-book extraction
+- **Unit of work:** a page region, such as a paragraph, table, figure or box, not a whole page blindly.
+- **Extraction principle:** extract *what the page says*, not what is true. No outside knowledge is injected. Preserve hedges ("believed", "approximately"). Keep AI commentary in a separate `ai_note` field.
+- **Output types:**
+  - claims
+  - terms and definitions, with Hindi and English aliases
+  - entities (people, places, laws, institutions, bodies, schemes)
+  - data tables, with units, base and as-of
+  - verbatim quotations, with page
+  - figure and map descriptions, as the facts they carry
+  - cross-references
+  - source hedges
+  - exam-relevance signals, if the book has them
+- **Page ledger:** every page gets a record: number of claims extracted, or a reason (blank, index, decorative, unreadable, image-only pending). This ledger makes coverage checkable.
+- **Parallelism:** per book, and per chapter within a book. The writer owns one book's KB file, and no two writers touch the same file.
+- **Fails when:** OCR corrupts numerals, tables flatten wrongly, footnotes detach from claims, Hindi diacritics break, or the extractor "fixes" a book's error from memory. K2 tests all of these.
+
+#### K2: Extraction validation (a different role from K1)
+- **Precision test:** does the claim match the page image?
+- **Recall test:** a second independent extraction (different model or human) on a sample, diffed against the first, to estimate what K1 missed.
+- **Stratified sampling:** random pages, plus **high-risk strata sampled harder**: numbers, dates, quotations, legal text, tables, Hindi passages, and pages with figures.
+- **Acceptance:** based on measured error rates, with thresholds set by the Auditor and approved by you. I won't invent a number. For any topic in the POC, quotations and numerical claims are checked **100%**.
+- **Failure route:** re-extract the affected book or section, then analyse the error pattern (for example, "tables always break"). Fix the method, not just the instances.
+- **Reviewer:** Auditor 1 (fidelity), Auditor 3 (schema and IDs).
+
+#### K3: Topic consolidation
+- **Problem:** topics are not final until P2, but consolidation needs topics. So the **topic KB is a materialized view, not a copy**. It is a manifest of claim IDs, the query that produced it, and the date, rebuilt when the claim store changes.
+- **Steps:**
+  1. **Entity resolution.** Merge aliases such as "Art. 136", "Article 136" and Hindi forms. Keep the alias list as evidence, not guesswork.
+  2. **Fact clustering.** The same fact in five books becomes one cluster with five attestations. Distinct facts are never merged because they look similar ("Article 132" is not "Article 133"; a date shared by two events stays two facts).
+  3. **Conflict detection.** The same entity and attribute with different values creates a conflict pair with its sources and tiers.
+  4. **Many-to-many topic tagging.** A claim can serve several topics.
+  5. **Concept graph.** Prerequisite and relation edges, which feed P3 gap analysis.
+  6. **Coverage map.** Per concept: which books cover it and how deeply. Thin coverage is flagged.
+- **Tests:** cluster precision on a sample, to confirm distinct facts were not merged. Conflict recall using **seeded** known conflicts. Alias evidence exists for every merge.
+
+#### Side layers
+
+| Layer | Purpose | Rules |
+|---|---|---|
+| **KB-C current affairs and volatile facts** | Dated claims: rates, office-holders, schemes, judgments, statistics | Every claim has `as_of`, source tier and a freshness window. Kept separate from static claims. Populated during per-topic enrichment, and re-swept in the Summit. Needs your web-research authorization (see questions). |
+| **KB-V visual inventory** | Maps, diagrams and tables found in books | Describe the facts each figure carries. Note the rights status of the image. A figure may be the only place a fact lives. |
+| **Entity and term registry** | Stable IDs for people, places, laws, terms | EN, HI and transliteration aliases. Supports glossary and cross-links. |
+
+### 5.4 Claim record (file-based MVP, no database until authorized)
+
+```yaml
+claim_id: stable-id-independent-of-title
+text: "..."
+claim_type: verbatim | paraphrase | inference | data_point | interpretation | definition
+topic_tags: [ ]                      # many-to-many, view-based
+source: {source_id, edition, page, region, locator, source_sha}
+origin: external_published | internal_generated
+source_tier: T1 | T2 | T3 | T4
+hedge_in_source: "believed"|null
+verification: book_attested | source_verified | conflicted | disproved | unverified
+conflicts_with: [claim_id]
+cluster_id: fact-cluster-id
+as_of: date|null
+volatility: static | slow | volatile
+extraction: {model_or_human, date, kb_revision}
+review: {k2_status, reviewer, date}
+status: active | pending | superseded
+superseded_by: claim_id|null
+```
+
+### 5.5 Retrieval and token economy
+- **Two-layer retrieval:** vector recall, then claim-store verification, then original page for final check.
+- **Local-first embeddings.** Default is a local model, so no source goes to a provider without your approval. The embedding model version is pinned, and the index is bound to a KB revision. A stale index is detected, not trusted.
+- **Retrieval test:** per POC topic, write the questions a learner or author would ask and the gold claim IDs that should come back. Measure whether they do. This is how we know the vectors work.
+- **Topic Context Pack** is what an author receives instead of raw books: the goal charter, the claim slice, conflicts, gaps, shortlisted representation patterns and applicable as-of notes. That is where the token saving comes from, and it is the same pack for Arena and for external AIs.
+
+### 5.6 What "no fact missed" means operationally
+Four measurable conditions:
+1. **Page coverage 100%.** Every page has a ledger record.
+2. **Sampled recall** at or above the agreed threshold.
+3. **Disposition of every claim in a topic view:** used in the lesson, used in Quick Recap, placed in an extension, excluded with a recorded reason, or pending.
+4. **External sweep done:** internet and current-affairs checks add claims the books lack, marked with their own tier and as-of date.
+
+Anything weaker than all four cannot be reported as "complete".
+
+### 5.7 Build order and a risk I recommend we avoid
+Building the whole library before any topic ships delays what you actually want to see. I recommend **two tracks in parallel:**
+- **Track A, the full library build.** K0→K3 for all books runs in the background.
+- **Track B, the POC slice.** For the five POC topics only, run K0-K3 on the relevant books and chapters first, so the topics can proceed to P0 while Track A continues. Slice outputs use the same schema, so they merge into Track A without rework.
+
+Roles in the K-track: R1 owns schema and handoffs. R2 prepares extraction guidance and consolidation drafts. Auditor 1 does K2 fidelity. Auditor 3 does schema, IDs and index tests. Arena or Kilo run the extraction. Implementor 1 is not involved until the app reads the KB.
+
+---
+
+## 6. Representation layer: what to show and how to teach with it
+
+I have read both catalogues you shared. The first lists chart types. The second says to choose by the **question the viewer has**, to be **honest about evidence**, and to treat "image for atmosphere, SVG for meaning" as the rule. I adopt the second as the design philosophy and the first as part of the pattern library. Your instruction to ignore the subject label applies here too. The catalogues are written for History, but the patterns are reusable across subjects. I tag them by **the relation they show**, not by subject.
+
+### 6.1 Selection procedure (per concept that needs a visual decision)
+1. **What must the learner perceive?** One relation: order, place, power, mechanism, comparison, evidence, change, transformation.
+2. **Does the evidence support it?** This is a **data sufficiency gate**. Some patterns need data the sources may not have.
+3. **Pull candidates from the library by relation.** Choose three structurally different ones, or fewer if fewer real ones exist, or none.
+4. **Choose honesty devices** (§6.3).
+5. **Peer selects or rejects, adds a concrete betterment, and sets a falsification test** (a learner test that would show the visual misleads).
+6. **Decide the role of image and story** (§6.4-6.5).
+
+### 6.2 Pattern library (seeded from your two catalogues, extended)
+Each entry has a *when not to use* rule. Pattern families:
+
+| Relation to show | Patterns | Data needed | When it fails |
+|---|---|---|---|
+| **Order and time** | Linear timeline, parallel timelines, era bands, reign ribbon, before/during/after, period slice, cause-effect chain, swimlanes, hour-by-hour | Dated sources with date type | Dates uncertain or only later-attested (use the confidence layer, or don't draw) |
+| **Space and scale** | Territory maps, battle phase maps, trade, migration or flow maps, city plans, resource maps, locator mini-map, profiles and cross-sections, then/now sliders | Sourced map, scale, date, boundary type | Boundary projected backward or approximate data shown as precise |
+| **Power and structure** | Org charts, concentric power rings, succession flows, alliance networks, territorial division, law or justice flow, decision sieve | Institutional or legal text | Informal power drawn as formal |
+| **Process and mechanism** | Flow diagrams, pressure diagrams (several causes → outcome), feedback loops, balance-sheet and transmission diagrams, craft-process steps | Mechanism evidenced step by step | Causal link asserted without support |
+| **Comparison** | Matrices, same-scale same-year comparison, radar charts, paired maps or profiles, split-screen | Parallel evidence for each side | Arbitrary dimensions or scores |
+| **Quantity and money** | Sankey, treemap, isotype icon arrays, wage basket, bar, line and area charts, rise-and-decline graphs, worked examples | Sourced numbers, units, base, as-of | Numbers contested or invented |
+| **Evidence and doubt** | Source map, annotated source, **confidence layer**, evidence layers, four-narrators view, absence view | Source provenance, perspective | Perspectives invented rather than documented |
+| **Society and life** | Day-in-the-life, cutaways, social pyramid, object biography, life-line of a person, population pyramid | Documented detail | Generic imagined detail presented as record |
+| **Meaning and legacy** | Echoes (words, places, buildings that survive), zoom ladder, archaeological strata, style evolution | Sourced links | Weak connections stretched |
+| **Transformation and form** | Step sequence (active ↔ passive), annotated sentence, graded examples, register ladder | Grammar reference | Mechanical pair without reasoning |
+| **Branching reasoning** | Decision tree, "what if" branch, changed-fact scenario | Rule plus boundary cases | Branches that are speculation |
+| **Narrative** | Scene sequence, comic panels, mystery format (a question opens and visuals are clues) | Documented episode | Invented dialogue or motive |
+
+Each pattern entry also records: text-twin form, print behaviour, keyboard behaviour, and production and maintenance cost. The library has one owner, Researcher 1. **You can extend it at any time** by sending a pattern and an example. It gets an entry with a "when not to use" line.
+
+### 6.3 Honesty devices
+Your second catalogue contains the most important ideas, but each needs a concrete rule:
+
+| Device | Rule that makes it work |
+|---|---|
+| **Confidence layer** | Every visual element (node, edge, date, label, region) links to a `claim_id` and carries an evidence grade. Solid, dashed and dotted line styles plus a text marker, never colour or fade alone. Faded fails contrast and greyscale print. |
+| **Fuzzy borders** | Use a dotted band with a label such as "approximate frontier zone". A gradient alone is lost in print. |
+| **Absence view** | Not ghost figures. A labelled note or table: "not represented in the surviving records: ...". Generated silhouettes risk stereotypes. |
+| **Four narrators** | Only with real, attributed accounts. Without them it is invented dialogue, which is banned. |
+| **Travel-time or news-speed maps** | Only if the data exists. Otherwise do not draw. |
+| **Emotion, fortune or morale curves** | Schematic only. Mark "schematic, not measured" and give no axis numbers, unless the source gives data. |
+| **Reconstruction** | Any reconstruction, including a generated image, carries a visible badge: "Illustrative reconstruction". |
+| **Uncertainty in maps** | Declare scale, projection, date, boundary definition. |
+
+**Two issues in the catalogue's design rules, now fixed.**
+- "One colour per theme" is good for learning. Colour alone fails accessibility and greyscale print. Each channel therefore gets **colour + shape or icon + line style + direct label**.
+- Hover tooltips, animation and click panels do not work for keyboard-only users, touch, print, reduced-motion or screen readers. Every interaction needs a non-hover equivalent, a static print state and a text twin.
+
+### 6.4 Image under SVG: the Scene Panel
+Your point is that an image is not self-explanatory, so a teacher explains it. The image is placed inside an SVG frame that carries the teacher's explanation. Here is the standard.
+
+| Layer | Content | Notes |
+|---|---|---|
+| L0 Scene image | Omni Flow raster | Prompted with no lettering. AI-generated text inside images is unreliable, so every label lives in SVG. |
+| L1 Annotation | Numbered callouts, arrows, brackets, labels, scale or legend where relevant | Placed after the image exists, because positions depend on the actual picture |
+| L2 Evidence tags | Each callout links to a `claim_id` and an evidence grade | This is how a pretty scene stays accountable |
+| L3 Teacher walkthrough | Ordered beats | See §6.5 |
+| L4 Caption, source and reconstruction badge | What it shows, what it is based on, and "illustrative reconstruction" if it is | Required |
+| L5 Text twin | Complete prose equivalent | Print-safe, screen-reader-ready, and the fallback if the image fails |
+
+**Rule of thumb:** the image is for atmosphere, and the SVG is for meaning. If a visual does not need atmosphere (a flow, a matrix, a map), it is **native SVG with no raster** at all. A raster is used only where realism teaches something a diagram cannot.
+
+**Implementation safety.**
+- SVG files are untrusted until validated. No scripts in SVG and no external references.
+- A hotspot **spec** (JSON, with coordinates, text and claim links) plus a trusted app component renders the interaction. Interactivity does not live in the SVG.
+- Print mode shows all callouts numbered statically, with the walkthrough beneath as a numbered list.
+
+### 6.5 The teacher walkthrough
+A walkthrough is a script, written once and used as on-screen steps, a print list and a possible future audio track. Beats:
+1. **Look:** what to observe first.
+2. **Notice:** what callout ① shows and why it matters.
+3. **Think:** the question the scene raises, and the reasoning toward an answer.
+4. **Link:** the evidence that supports it (claim reference) and where the picture is imagination.
+5. **Check:** one quick question about what the learner just saw.
+
+Rules: the teacher thinks aloud and does not lecture. No invented dialogue, motive or certainty. Atmosphere scenes are labelled as atmosphere. Evidence-bearing scenes use only documented details.
+
+### 6.6 Story through images
+A topic's scenes follow an **arc** chosen by the blueprint (problem, complication, mechanism, resolution, transfer, for example), not a fixed count. Each scene has: a teaching purpose, the claims it carries, whether it is evidence-bearing or atmosphere, and the callouts it needs. The number of scenes is whatever the arc needs. It might be zero. For a Language topic an annotated SVG sentence may carry the whole story.
+
+### 6.7 Omni Flow batching (summary; full pipeline in Part 3)
+- **Scene count N** comes from the blueprint, and the number of batches is **⌈N ÷ 22⌉ plus retries**. I won't fix a retry quota. Run a **pilot batch** first to learn the acceptance rate and style drift, then plan the rest adaptively.
+- Every image has a **prompt spec**: ID, teaching purpose, composition, a style anchor shared across the topic's scenes, an anachronism guard list, an instruction not to include text, and aspect ratio.
+- **Style consistency across batches** is the main practical risk. A topic-level style sheet and a consistent description of recurring characters, props and palette ride in every prompt.
+- Because generation is outside the system, there is a **human-in-the-loop** state: *prompt-ready → awaiting images → received → accepted or rejected*. Until images arrive the learner sees the text twin and the walkthrough, so content is never blocked by missing art.
+- Each accepted image has a provenance record: tool, prompt, date, batch, reviewer, rights status. Rights are unconfirmed until you decide.
+
+---
+
+## 7. What I assume while waiting, and the owner questions
+
+The following defaults apply so nothing blocks. Change any of them.
+
+| # | Question | Options | My recommendation | Default meanwhile |
+|---|---|---|---|---|
+| 1 | **Web research authorization.** Enrichment and final internet and current-affairs sweeps need a search tool. Which tool, and are you authorizing it? | (a) approve a named tool; (b) books only, with as-of notes, until you approve | (a), once you choose the tool, because your plan relies on it | (b) |
+| 2 | **Disclosure to outside free AIs.** | Tier 0 / Tier 1 / Tier 2 | Tier 1 for consultation, with Tier 2 only for public-domain or owned texts | Tier 0 |
+| 3 | **Two-track build** (§5.7: full library in the background, POC slice first) | Two-track / full library first | Two-track | Two-track |
+| 4 | **Repo book chapters that are AI-written.** May they be used for navigation and gap-finding only, never as evidence? | Yes / treat as sources | Yes (circularity risk) | Yes |
+| 5 | **Omni Flow logistics.** Who runs the prompts and how are images named when returned? Prompt length, aspect ratio and reference-image limits? Rights for print? | Your input | Prompts delivered as one batch file keyed by image ID, with returned files named by the same ID | Rights unconfirmed |
+| 6 | **Video or audio in the POC?** The catalogues include video formats. | In / out | Out (text, SVG and scenes only). Patterns stay in the library for later. | Out |
+| 7 | **Learner language and level.** | English with Hindi glossary, or bilingual | English with a Hindi glossary of key terms, aimed at a motivated competitive-exam adult | As stated |
+| 8 | **Exam syllabus source for Quick Recap weighting.** Is there an official syllabus file in the repo? | Name it / none | Use it only for ordering in Quick Recap, never to exclude facts | None |
+
+You do not need to answer all of these before Part 2. Questions 1, 4 and 5 matter most for what comes next.
+
+**Part 2** covers P0-P9, with one block per phase containing its goal questions, self-inquiry seeds, test questions, IF/ELSE/UNCERTAIN branches, outputs, roles, exit criteria and return route. Say **"next"**, or tell me what to change in Part 1 first.
+
+
+# Architecture, Part 2 of 4: Phase Reconciliation and Phases P0 to P9
+
+## 0. First: the phase lists reconciled
+
+You pasted a summary of Researcher 2's document listing P0 to P16 (21 labels counting the half gates). I can't open that document or the repository. I treat the paste as **owner-supplied, second-hand, unverified**. It is a compressed table, so exact wording may differ from the source. If you can paste Section 10 verbatim, I will match its language.
+
+Compared with the brief you gave me earlier, the numbering agrees from P0 to P15. Differences:
+
+| Item | Brief | Researcher 2 summary (as pasted) | My resolution |
+|---|---|---|---|
+| Last phase | P15 user feedback | Adds **P16 Quality benchmarking and system learning** | **Adopt P16.** It is the mechanism that stops context loss and turns review findings into better prompts and tests. |
+| Three options | Candidates in P4, recommendation in P5 | Placed in P5 | **Candidates generated in P4, recommended and peer-judged in P5.** Both documents are satisfied. |
+| P9 | Artistic and editorial refinement | Scene prompts must be 19th-century engraving style, zero text in image | **Keep "zero text in image."** The engraving style becomes a **per-topic style anchor**, not a global rule. It may suit an 1858 topic. It would be wrong for a physiography map or a grammar lesson. |
+| P8 | Depth enhancement | "Ground reality: peasant, weaver, sepoy, revenue" | Keep the idea, generalise it. **Ground-reality layer = who is affected and how the thing works in practice**, chosen by topic anatomy. |
+| P10 | Validation | Scrub unverified coaching and YouTube claims | **Nothing unverified ships as fact.** The KB still keeps such claims as `unverified` leads so they can be checked. |
+| P13 | Final assembly | Static HTML with zero em or en dashes | Keep as a **mechanical lint**, with one exception: **verbatim quotations and date ranges must not be altered** (see Section 2, P13 note). |
+| P14 | Preview and release | Next.js build with no 404s | A passing build is an **integration check only**, not browser, learner or release acceptance. |
+| P15 | User feedback | Review notes in a webapp review studio | I can't confirm that studio exists. Marked **unverified**. |
+| Before P0 | Not present | Not present | My **K-track (K0 to K3)** is a new addition. |
+| P10 | Single phase | Single phase | I split it into **P10-A (correctness)** and **P10-B (Betterment Summit)** without renumbering. |
+
+**Final phase set:** K0 to K3, then P0, P1, P1.5, P2, P2.5, P3, P4, P5, P6, P7, P7.5, P8, P9, P10 (A and B), P10.5, P11, P12, P13, P14, P15, P16.
+
+Researcher 2's invariant stands: **phase labels are workflow checkpoints, never learner-facing headings.**
+
+---
+
+## 1. The contract every phase follows
+
+Each phase block below has the same fields. The content is free per topic. The structure is fixed so auditors can find things.
+
+- **Goal questions (G):** what must be true at exit. Written first, and linked to topic goal IDs.
+- **Self-inquiry seeds (L1):** examples of what the author might ask. These are seeds, not a script. The author generates its own.
+- **Test questions (L2):** asked by a **different role**, adversarial, traced to goals.
+- **Branches:** IF, ELSE, IF UNCERTAIN.
+- **Outputs, roles, parallelism.**
+- **Exit criteria and return route:** where failed work goes, to the **earliest phase that owns the defect**, not to a patch downstream.
+- **Ledger writes:** questions asked, decisions, branches and sources are recorded. Without a ledger write, the phase is not exited.
+
+**Standing moves in every phase** (from Part 1): pre-mortem, three outsiders, inversion, adjacent-discipline scan, freshness sweep. Each phase lists only what is special to it.
+
+**Confusion rule everywhere:** at any fork, write a Decision Brief with at least two options, a recommendation and a falsifier. A non-author peer confirms, chooses differently or improves it. If no peer is available the decision is marked provisional and unaffected work continues.
+
+---
+
+## 2. Phase blocks
+
+### P0: Setup and identity
+**Goal questions**
+- What can the learner do after this topic that they could not before? (Topic Goal Charter drafted.)
+- Is this a direct Arena book artifact, a webapp note, or both?
+- What exact scope, branch, revision and authority apply?
+
+**Self-inquiry seeds**
+- Do the title, the chapter or topic ID and the syllabus outcome describe the same thing?
+- Am I about to call a book "done" because one note exists?
+- Which prior decisions are current and which are superseded? (Read the ledger first.)
+- What is the learner's real puzzle, not the syllabus noun?
+- Which structures does the topic contain (anatomy scan)? Which disciplines does that pull in?
+- Who owns the content, the manifest and release?
+
+**Test questions (peer or Auditor 3)**
+- Could two reviewers decide pass or fail from each goal's wording?
+- Does every goal trace to a planned test, and every test to a goal (traceability matrix)?
+- Is scope bounded enough to teach in depth (for example, one change of the 1858 settlement, not all of 1857)?
+
+**Branches**
+- IF scope is clear: lock the charter and the exclusions.
+- ELSE: narrow the scope and record what was cut and why.
+- IF UNCERTAIN (authority, rights, provider): record who decides, what is blocked, and continue K-track and source work.
+
+**Outputs:** Topic Goal Charter, anatomy scan, authority and scope record, traceability matrix (empty of tests, filled later), ledger entries.
+**Roles:** Author AI writes. Peer challenges the charter. Owner decides only scope, rights, provider, budget and release.
+**Exit:** charter locked, with goals observable and falsifiable.
+**Return:** scope found wrong later returns here as a ledger supersession, never a silent change.
+
+---
+
+### P1: Source ingestion
+**Goal questions**
+- Do we hold every source the topic needs: KB claims, missing primary or official texts, current data?
+- Is each source's type, date, version, purpose and audience known?
+
+**Self-inquiry seeds**
+- Which source speaks directly to the topic question?
+- Which exact passages carry statutory exceptions, footnotes, map legends or conditions that a summary cuts off?
+- What counter-source could challenge the preferred account?
+- Which other discipline's source class do I need (a statute for a History topic, a map for a Polity topic)?
+- What is unreadable or unavailable?
+
+**Test questions (Auditor 1)**
+- Can a reviewer reach each passage from its locator alone?
+- Does the source set include at least one source that could disagree?
+- Is anything cited from an internal AI-generated chapter? (Not allowed as evidence.)
+
+**Branches**
+- IF the KB slice covers it: build the **Topic Context Pack**.
+- ELSE: add a source task (needs web authorization, otherwise mark `pending-source`).
+- IF UNCERTAIN: list the missing source and let authoring continue only on unaffected claims.
+
+**Outputs:** source set, extracted exact passages with locators, pending-source list, Topic Context Pack.
+**Roles:** R2 prepares. Arena or Kilo extract. Auditor 1 reviews.
+**Parallel:** per source and per sub-question.
+**Exit:** every consequential claim has a candidate source, or is flagged pending.
+**Return:** a missing source returns to K-track or to a new P1 task.
+
+---
+
+### P1.5: Source validation (gate)
+**Goal questions**
+- Does each claim survive a hostile reviewer checking it against the page?
+- Is the source current and legally binding where that matters?
+
+**Self-inquiry seeds**
+- Does the passage match the page image, or is OCR, translation, a table cell or a footnote wrong?
+- Does the source support the whole claim or only part of it?
+- Is this the right version: amendment status, edition, as-of date?
+- Is the quotation exact, and is it attributable to who said it?
+- For colonial or official records, which statements are fact and which reflect the author's political position?
+- Do independent sources agree or conflict?
+
+**Test questions (Auditor 1, not the extractor)**
+- Pick the three riskiest claims. Can I falsify any?
+- Is any quotation reconstructed from memory?
+- Which uncertainty must the learner see?
+
+**Branches**
+- IF verified: mark `source_verified` and record who checked and against what.
+- ELSE IF it conflicts: preserve both with a conflict pair and compare authority, date and scope.
+- ELSE IF it rests only on T3 or lower: keep as `book_attested`. It cannot ship as flat fact.
+- IF UNCERTAIN: label unresolved, request a specialist, continue unaffected work.
+
+**Outputs:** verified claim ledger, conflict list, learner-visible uncertainty list, quotation register.
+**Roles:** Auditor 1 owns it. Auditor 3 checks schema.
+**Exit:** every consequential claim is verified, hedged, held pending or removed.
+**Return:** a source error returns to K1 or K2 (extraction method), not to a P6 patch.
+
+---
+
+### P2: Syllabus and topic construction
+**Goal questions**
+- What is the smallest coherent teachable unit?
+- What must the learner understand or do, beyond which nouns the syllabus names?
+- What prerequisites must exist?
+
+**Self-inquiry seeds**
+- What is the topic question underneath the title?
+- Is the topic too broad, too narrow, or bounded?
+- Which method does the learner need: compare, calculate, interpret, infer, locate, transform, evaluate, design?
+- What belongs elsewhere, and what is excluded?
+- Which stable ID and route identify this topic?
+
+**Test questions (Auditor 2)**
+- Does each outcome require evidence the KB can supply?
+- Can the learner demonstrate each outcome by a task, not by recalling a label?
+- Would removing a claim change any outcome? (If not, why is it here?)
+
+**Branches**
+- IF the unit is coherent: freeze outcomes.
+- ELSE: split or merge the unit and record it.
+- IF UNCERTAIN: keep a provisional boundary and run P3 against both candidates.
+
+**Outputs:** outcome list, prerequisite list, exclusion list, proposed stable ID.
+**Roles:** R2 drafts. Auditor 2 challenges.
+**Exit:** outcomes observable, boundary defended.
+**Return:** failure to P0 if the scope was ill-posed.
+
+---
+
+### P2.5: Identity and syllabus reconciliation (gate)
+**Goal questions**
+- Do syllabus, book, dossier, source and app labels point to the same scope?
+- Do IDs resolve without collision?
+- Does this topic overlap with adjacent chapters, and is that overlap deliberate?
+
+**Self-inquiry seeds**
+- Do old IDs have **evidence-based** aliases? (No guessed crosswalk. Your brief already records one shared manifest with canonical station IDs and a branch with invented local IDs.)
+- Is a similar title being mistaken for identity?
+- Do part and chapter boundaries agree across sources? (The 10-part count inferred from paths is not an authoritative register.)
+- Where do we repeat a fact across chapters, and where do we give a genuine second discipline's view?
+- Can an additive migration preserve existing routes?
+
+**Test questions (Auditor 3)**
+- Does a deliberately wrong crosswalk fail the test? (Seed one.)
+- Does the new ID collide with, or clobber, an existing one?
+- Does a title edit change any ID?
+
+**Branches**
+- IF evidence supports an alias: record it with its evidence.
+- ELSE: create a new ID and leave the old one untouched.
+- IF UNCERTAIN: no alias. Both IDs live, flagged for owner or canonical-manifest authority.
+
+**Outputs:** ID registry entries, crosswalk with evidence, overlap map.
+**Roles:** R1 owns schema. Auditor 3 reviews. One writer for the registry.
+**Exit:** no unresolved collision.
+**Return:** P2 for scope, K3 for entity resolution.
+
+---
+
+### P3: Coverage and cognitive gap analysis
+**Goal questions**
+- Does every outcome have evidence and a planned teaching step?
+- Does every planned claim serve an outcome?
+- What stops a beginner, and where do standard summaries fail to explain the mechanism?
+
+**Self-inquiry seeds**
+- What is the beginner's hurdle or misconception, and what causes it?
+- Which counterexample, perspective or source type is missing?
+- What is absent because it is out of scope, rather than forgotten?
+- What prerequisite gap would make the lesson incoherent?
+- Which KB claims exist for this topic but are unplanned? (No-fact-missed pre-check.)
+- Which unsupported material must be removed or held pending?
+
+**Test questions (Auditor 2 with Auditor 1)**
+- Coverage matrix: any outcome with no evidence? Any claim with no outcome?
+- Is there a misleading omission, where leaving something out changes the conclusion?
+- Does the lesson depend on a prerequisite nobody teaches?
+
+**Branches**
+- IF a gap is evidence-fillable: send a task back to P1.
+- ELSE IF out of scope: record as exclusion.
+- ELSE IF it is a prerequisite: link a prior topic or add a brief bridge.
+- IF UNCERTAIN: record the gap, continue.
+
+**Outputs:** coverage matrix, misconception inventory with likely causes, gap list, claim dispositions (use now, recap, extension, exclude, pending).
+**Roles:** R2 prepares. Auditors 1 and 2 test.
+**Exit:** every claim in the topic view has a disposition.
+**Return:** P1 for evidence gaps, P2 for scope.
+
+---
+
+### P4: Representation and modality planning
+**Goal questions**
+- What relationship, process, distinction or space must the learner perceive?
+- What mix of words, visual, scene, worked example or interaction teaches it best, and is a visual needed at all?
+
+**Self-inquiry seeds**
+- What question does the viewer have, and which representation answers it? (Choose by question, not chart type.)
+- Does the evidence support this pattern (data sufficiency gate)?
+- What are three structurally different candidates for each key concept, where real choices exist?
+- For each: what it clarifies, what it hides, accessibility, print behaviour, maintenance cost.
+- Which honesty devices apply: confidence line style, fuzzy frontier, absence note, reconstruction badge, schematic label?
+- Does a story arc exist in documented material? What is atmosphere and what is evidence?
+- What is the text twin?
+
+**Test questions (Auditor 2, with Auditor 3 for feasibility)**
+- Do the three candidates differ in **structure**, not style?
+- Could the visual alone cause a false inference?
+- Would a plain table or paragraph teach this better?
+
+**Branches**
+- IF real alternatives exist: write three candidates.
+- ELSE IF fewer exist: write fewer, and say why.
+- ELSE IF no visual helps: record "no visual" with reasons. That is a valid outcome.
+- IF UNCERTAIN (data insufficient): downgrade to a labelled schematic or drop it.
+
+**Outputs:** candidate sets, representation obligations, scene arc proposal (possibly zero scenes), text-twin plan.
+**Roles:** R2 prepares. R1 holds the pattern library.
+**Parallel:** with early P5 structure work.
+**Exit:** candidates complete, each tied to a goal.
+**Return:** P3 if evidence is insufficient to support any candidate.
+
+---
+
+### P5: Teaching blueprint creation
+**Goal questions**
+- What is the learner journey from puzzle to transfer?
+- Which representation is recommended, and what does a peer say about it?
+
+**Self-inquiry seeds**
+- Where is the misconception diagnosed and corrected?
+- Where does evidence enter the reasoning?
+- What order serves this topic and why? (Chronological order might not.)
+- Which retrieval and changed-fact questions test each outcome?
+- What are the scene plan, the Quick Recap plan and the Omni Flow prompt specs (ID, purpose, composition, style anchor, anachronism guard, no text, aspect ratio)?
+- What app fields, routes, statuses and assets does this need?
+- What failure sends the work back to scope, evidence or design?
+
+**Test questions (peer, Auditor 2)**
+- Select or reject each recommendation. State a **concrete betterment** and a **falsification test**. Did the author respond and retest?
+- Does the order survive a naive-learner walk-through?
+- Is every retrieval item aligned to an outcome, not to a count?
+
+**Branches**
+- IF the peer accepts: apply the betterment, lock it.
+- ELSE IF the peer rejects: adopt the better option or a hybrid, record the dissent.
+- IF UNCERTAIN: hold a short pilot of two options with a proxy learner.
+
+**Outputs:** blueprint (journey, evidence placement, representation decisions, scenes, recap plan, assessment plan, app field list), peer decision record, prompt-spec drafts.
+**Roles:** R2 writes. Peer (Auditor 2 or independent model) judges. Implementor 1 reviews app fields only.
+**Exit:** blueprint approved by a non-author, with betterments recorded.
+**Return:** P4 for representation, P3 for coverage, P2 for scope.
+
+---
+
+### P6: Content authoring
+**Goal questions**
+- Does the text pose a real problem and teach why and how, like a teacher thinking aloud?
+- Is every consequential claim traceable?
+
+**Self-inquiry seeds**
+- Does the opening hold a real conceptual problem, or a decorative hook?
+- Are terms defined before use, with discipline-specific meanings kept apart?
+- Where am I stating source, inference, interpretation, and where is the uncertainty?
+- Does narrative invent motive, dialogue or chronology?
+- Are exceptions and counterarguments treated fairly?
+- Can the learner transfer to a changed case?
+- Which passage must go if evidence fails? (Mark it now.)
+
+**Test questions (Auditor 1 and Auditor 2)**
+- Highlight every claim without a claim ID.
+- Does any sentence assert more than its source?
+- Do keywords alone answer the checks, without understanding?
+
+**Branches**
+- IF the blueprint is met and sourced: proceed.
+- ELSE IF a claim lacks support: remove it or mark `pending`.
+- IF UNCERTAIN: write around it, clearly labelled, never by plausible invention.
+
+**Outputs:** learner prose, claim-to-passage map, retrieval items, model answers, Quick Recap draft (from verified claims only).
+**Roles:** one writer per artifact. R2 or Arena writes. Authors do not accept their own work.
+**Parallel:** with P7 per topic.
+**Exit:** every passage maps to a claim, and uncertainties are visible.
+**Return:** P5 if the structure fails, P1.5 for a source problem.
+
+---
+
+### P7: Visual production
+**Goal questions**
+- Is each visual built, not merely specified, and does it encode the same claim as the prose?
+
+**Self-inquiry seeds**
+- Does each node, label, edge, value and date link to a claim and an evidence grade?
+- Are SVGs valid: viewBox, unique IDs, no scripts, no external references, readable `<title>` and `<desc>`?
+- Is text kept as text in SVG (accessible) and **never baked into raster images**?
+- What false inference could this visual encourage?
+- Keyboard use, greyscale print, zoom, reduced motion?
+- What is the fallback if asset production fails?
+- For scene plates: finalise the **batch file** (prompts keyed by image ID, ⌈N/22⌉ batches) and run a pilot batch first.
+
+**Test questions (Auditor 3, Auditor 1 for evidence)**
+- Does the visual still make sense without colour, hover or motion?
+- Is every label sourced, and every reconstruction badged?
+- Does the text twin carry the same information?
+
+**Branches**
+- IF the pattern is native SVG: build and validate.
+- ELSE IF a raster is needed: stage it as `prompt-ready`, then `awaiting-images`, then `received`.
+- IF UNCERTAIN (generation fails or drifts): fall back to the text twin plus a native SVG schematic.
+
+**Outputs:** validated SVGs, Omni Flow batch file, hotspot spec (JSON), text twins, asset provenance records.
+**Roles:** R2 or Arena build. Auditor 3 validates. A human runs Omni Flow.
+**Exit:** every visual is built or has a labelled fallback.
+**Return:** P4 if the pattern was wrong, P1.5 for an evidence error.
+
+---
+
+### P7.5: Consolidation (gate)
+**Goal questions**
+- Do plan, blueprint, text, source map, visuals and assessment agree on one revision?
+
+**Self-inquiry seeds**
+- Did any peer edit change facts, meaning or scope, or only style?
+- Are unresolved disagreements preserved, not erased?
+- Which file is the authoritative final content?
+- Which dependent checks must rerun?
+- Is provenance kept for every merged contribution?
+
+**Test questions (Auditor 3)**
+- Do caption, prose, model answer and visual contradict each other?
+- Does the package use one compatible SHA?
+
+**Branches**
+- IF consistent: freeze the revision.
+- ELSE: route each mismatch to its owning phase.
+- IF UNCERTAIN: keep the disagreement visible as an open item.
+
+**Outputs:** consolidated package, change log, open-disagreement list.
+**Roles:** R1 or a designated integrator. One writer.
+**Exit:** one authoritative revision.
+**Return:** the earliest phase owning each defect.
+**Note:** P7.5 checks rerun after P8 and P9 edit anything.
+
+---
+
+### P8: Depth enhancement
+**Goal questions**
+- Which missing mechanism, prerequisite or ground-reality detail changes understanding?
+
+**Self-inquiry seeds**
+- What actually happened or happens in practice, for the people or system affected (the **ground-reality layer**, chosen by anatomy)?
+- Which counterexample tests the boundary of the rule?
+- Which alternative interpretation deserves airtime?
+- Is extra detail evidence-based and necessary, or just more?
+- Would the added depth make prose less readable?
+- What new transfer question follows?
+
+**Test questions (Auditor 2)**
+- Does each addition change an outcome or a transfer test? If not, move it to the extension block.
+- Is the new material sourced to the same standard?
+
+**Branches**
+- IF the depth changes an outcome: integrate it.
+- ELSE: move it to an optional extension or remove it.
+- IF UNCERTAIN: place in extension, labelled.
+
+**Outputs:** revised content, extension block, new transfer items.
+**Roles:** R2 writes. Auditors 1 and 2 test.
+**Exit:** depth justified claim by claim, readability preserved.
+**Return:** P5 if the structure cannot hold the depth, P1 for new sources.
+
+---
+
+### P9: Artistic and editorial refinement
+**Goal questions**
+- Does it sound like a good teacher, and do words and pictures cooperate?
+- Are accepted images consistent, honest and accompanied by a real walkthrough?
+
+**Self-inquiry seeds**
+- Does the lesson move like a teacher thinking aloud, or like a form?
+- Does the opening engage without exaggeration?
+- Do transitions carry causality, evidence or contrast?
+- Does story imply unsupported intention or dialogue?
+- Does the **topic's** style anchor hold across batches? (Palette, characters, props, period details, anachronism guard.)
+- Scene by scene: does the walkthrough (look, notice, think, link, check) do real teaching on that picture?
+- Are analogy limits stated?
+- What sentence or flourish can be cut with no loss?
+
+**Test questions (Auditor 2, Auditor 1 for anachronism)**
+- Does any image contain lettering, wrong-period objects or invented specifics presented as record?
+- Remove the image: does the lesson still work? Remove the text: does the image still mislead?
+- Is every reconstruction badged?
+
+**Branches**
+- IF an image passes: place callouts in the SVG frame, finalise the walkthrough and the provenance record.
+- ELSE: write a re-prompt (counted in the next batch) or fall back to a native SVG.
+- IF UNCERTAIN (rights or style): keep as `unconfirmed-rights`, never released.
+
+**Outputs:** polished prose, finalised Scene Panels, accepted or rejected image log, re-prompt list.
+**Roles:** R2 or Arena. Auditor 2 and Auditor 1 review.
+**Exit:** coherent voice, honest images. **P7.5 checks rerun.**
+**Return:** P7 for visual rebuilds, P6 for prose.
+
+---
+
+## 3. Dependencies in one view
+
+```
+K0→K1→K2→K3 ─┐
+P0 ──────────┴→ P1 → P1.5 → P2 → P2.5 → P3 → P4 → P5 → P6 ┐
+                                                         P7 ┴→ P7.5 → P8 → P9 → (P7.5 recheck) → P10…
+```
+
+P12 (accessibility and print) can begin once P7.5 exists. P6 and P7 run in parallel per topic. A blocked task never halts independent safe work. Part 3 covers P10 to P16.
+
+---
+
+## 4. What I need from you
+
+1. **Paste Section 10 of Researcher 2's document verbatim.** I will check that my P0 to P9 blocks cover its self-diagnostic questions and that nothing in its wording was lost in the summary.
+2. **Adopt P16?** I recommend yes.
+3. **Dash lint (P13).** Confirm it applies only to authored learner copy, with **verbatim quotations and numeric or date ranges exempt**. Otherwise the lint will corrupt quoted constitutional or historical text. I recommend the exemption.
+4. **Style anchor.** Agree it is chosen per topic, with the engraving look as a candidate for the 1858 topic only. I recommend yes.
+5. **Is a review studio in the webapp built or only planned?** I will treat it as planned until you or Implementor 1 confirms.
+
+Say **"next"** and I will deliver Part 3: P10 to P16, the Betterment Summit procedure, the full test system and the Omni Flow production pipeline.
+
+# Architecture, Part 3 of 4: P10 to P16, Betterment Summit, Test System, Omni Flow Pipeline
+
+I could not verify anything in the repository. Commit IDs, tool names (`tools/nodash.py`, `tools/build_book.py`), the review studio and the routes you listed are **owner-stated and unverified by me**. I treat them as constraints, not as facts I inspected.
+
+Per your zero-dash ruling, this document uses no em or en dashes. Ranges are written with "to" or an ASCII hyphen.
+
+---
+
+## 0. Doubts and corrections found when I reconciled Section 10
+
+You asked me to say if I have doubts. These are the real ones. "AI decides" means I applied a default and you need not act.
+
+| ID | Doubt | Why it matters | My resolution | Owner needed? |
+|---|---|---|---|---|
+| D1 | **Dash rule vs verbatim quotation.** Normalizing dashes in quotes changes the quoted text. | Auditors compare against the page, so a normalized quote would "fail" an exact-match check. | Accept your rule for all learner copy, code and HTML. The **quotation register stores the original** and the normalization applied (`dash_to_hyphen`). Audits compare the original to the page, and the copy to the original after normalizing. The KB stores originals as **Unicode escapes** (e.g. `\u2014`), so the scanner exits 0 and source fidelity survives. | **Yes, Q1** |
+| D2 | **Quick Recap vs "forbidden: formulaic summary boxes" (P6).** You asked for a recap of all facts, but P6 forbids summary boxes. | These look contradictory. | Quick Recap is a **separate revision artifact**, not an in-lesson box. It is a plain list or table from verified claim IDs, with as-of dates. | **Yes, Q2** |
+| D3 | **`sr-only` visual twin vs print and low-vision readers.** An off-screen twin is invisible when printed unless CSS says otherwise. | Print could lose the twin. | The twin is always in the DOM. Print CSS makes it visible or prints the visual. A visible "text version" disclosure is added for sighted users who want it. | **Yes, Q3** |
+| D4 | **Raster inside SVG vs `file://` and `<img>`.** A standalone SVG loaded through `<img>` cannot load a separate raster file. Base64 embedding bloats the file. | The "image under SVG" design can silently break offline. | Three embedding methods are compared structurally in §6 (OF6). Auditor 3 tests them on one pilot panel. | AI decides |
+| D5 | **My earlier "JS hotspot component" vs your no-JS static invariant (P12).** | A JS-only callout violates "100% of teaching content without JavaScript". | **Static baseline carries everything**: numbered callouts baked into the SVG, walkthrough as an HTML ordered list. JS is only progressive enhancement. | AI decides |
+| D6 | **Coaching books as T3 sources vs "eliminate coaching references" (P10).** | I allowed T3 claims earlier. | T3 stays as **recall and lead only**. No T3 claim ships until verified at T1 or T2, and no coaching source is ever cited in learner copy. | **Yes, Q7** |
+| D7 | **"Audit certificate" and "zero broken existing behaviors" overclaim.** | A harness covers only tested criteria at one SHA. | Keep your artifact names. Each carries a mandatory **scope, SHA, not-tested** block. Wording becomes "no regression detected in tested criteria". | **Yes, Q6** |
+| D8 | **Review studio.** You say it is built, but the feedback panel and Auditor 3 handoff are only specified. | P15 in-app capture is planned, not built. | Interim feedback register is a versioned file with one writer. In-app capture is "specified, not built". | No |
+| D9 | **Does the webapp read book content or a duplicate fixture?** | Earlier audits flagged duplicate fixtures. | A **single-source test** in P13: the content hash the app serves must equal the hash of the book source. | **Yes, Q5** |
+| D10 | **Model agreement is not verification.** Models from the same family share blind spots. | "Two AIs agreed" can create false confidence. | For consequential claims the check is **the opened source page**, never model consensus. Consultation is for design forks, not facts. | AI decides |
+
+**Migration mapping (Section 10 asks for one when changing identities).** Nothing existing is renamed.
+
+| Addition | Mapping | Reason |
+|---|---|---|
+| K0 to K3 | A **pre-P0 library track** with its own ID prefix. P0 and P1 read its outputs. Not in the app's P-list. | Section 10 says to keep P identities. The KB is a supplier, not a rename. |
+| P10-A and P10-B | Both are **sub-entries of P10**. A is the correctness audit and B is the Betterment Summit. No new integer. | Keeps P10, P10.5 and P11 recognizable. |
+| P16 | Adopted as stated. | Your ruling. |
+
+**Phase coalescing rule (Section 10: "a small note can coalesce responsibilities").**
+For every topic, each phase gets one ledger status: `executed` (with evidence), `coalesced_into: <phase>` (with evidence of what was actually done), or `not_applicable` (with reason). **No phase may lack a status.** A test fails any topic with a silent gap. Small notes stay light, but skipping is never invisible.
+
+**Model assignment is by capability tag**, not brand: long-context reading, vision, legal reasoning, quantitative, Hindi, SVG authoring, adversarial review. Independence rule: an auditor must differ from the author in role and preferably in model family, or be human.
+
+---
+
+## 0.1 Part 2 addendum: gaps Section 10 exposed in my P0 to P9
+
+You asked me to check P0 to P9 against the verbatim text. Most items were covered. These were missing or under-specified, and they are now part of the architecture.
+
+| Phase | Section 10 item | Addition |
+|---|---|---|
+| P0 | Revision vs new artifact vs integration; user request, input version and assignment event; minimum metadata; wrong-topic negative test | **Identity tuple** (minimum metadata): `stable_id`, `artifact_type`, `change_type` (new, revision, integration), `parent_id`, `source_revision`, `outcome_ref`, `assignment_event` (webapp) or `task_id` (direct). **Negative test:** a valid ID that resolves to the wrong topic must fail (title and outcome fingerprint compared to the ID registry). |
+| P1 | Chunk cutting a condition from its exception; page images; adjacency, tables, footnotes, cross-page clauses | K1 records carry **context links**: `continues_from`, `exception_of`, `footnote_of`, `table_ref`, `legend_ref`. The retrieval unit is the claim **plus its linked context**. Page images are kept where text extraction is doubtful. Failed pages are shown visibly. |
+| P1.5 | Authenticity vs currency vs relevance; mirrored official publication; edition differences; "usable, limited, conflicting, unavailable" | Every claim gets a **source status** from those four values, with reason and a `blocks_publication` flag. A file hash proves identity of the file, never reliability. Edition differences are recorded with their downstream impact. |
+| P2 | Official syllabus unavailable; avoid copying a table of contents; notes, lesson and book without duplicating facts | Proposed coverage is labelled **proposed, not official** unless authenticated. Facts live **once** (claim ID) and are reused across views. |
+| P2.5 | A rule that stops relabeling from eating the budget | **Relabel budget rule:** IDs are immutable, titles may change freely, and a rename of an ID happens only by a ledger decision. The alias map is frozen after approval. Reopening it needs a recorded reason and owner or R1 approval. |
+| P3 | Genuine obstacle vs the author's pedagogical preference | An obstacle needs **evidence**: proxy or human error data, a documented misconception, or an exam error pattern. Anything else is labelled **preference** and cannot drive scope. |
+| P4 | Clutter vs complex mechanisms | **One idea per visual.** A complex mechanism becomes linked views. A clutter test: a viewer states the one claim in under a minute or the visual is split. |
+| P5 | What makes an alternative truly distinct | **Structural distinctness test:** options must differ in at least one of (a) the main relation encoded, (b) the reading operation the learner performs, (c) what is deliberately omitted. If one can be made from another by restyling, they are the same option. |
+| P6 | Forbidden summary boxes, word caps, repetitive headings | See D2. No placeholders, meta-instructions or review flags in learner copy. A test scans for them. |
+| P7 | Detect text clipping and invisible layers | Automated checks listed under P7 in Part 2's scope and under TV tests in §5. |
+| P7.5 | Subtle contradictions between prose nuance and diagram labels | Prose sentences and diagram labels both carry claim IDs, so the check is **per claim**. Qualifiers ("about", "from", "only", dates) are extracted and diffed. A deliberate simplification is recorded in a `simplification_note` and appears in the caption. |
+| P8 | Balance depth with syllabus conciseness | Every depth addition is tagged `core`, `deeper` or `extension`. Only `core` and `deeper` enter the main path. |
+| P9 | Narrative elegance vs superficial polish | Each sentence must change what the learner understands or can do. Polish that does not is cut. A **read-aloud test** is done by a non-author. |
+
+---
+
+## 1. The contract used below
+
+Same fields as Part 2: goal questions, self-inquiry seeds, test questions, branches, outputs, roles, parallelism, exit, return route, ledger writes. The Section 10 text is folded in.
+
+---
+
+## 2. Phase blocks P10 to P16
+
+### P10-A: Validation (correctness audit)
+
+**Goal questions**
+- For every consequential statutory article, date, treaty term, formula, number and quotation, is there a pass, fail or blocked verdict against an **opened page**?
+- Is the audit independent of the author's self-assessment?
+- Does the artifact meet the repository invariants (zero-dash, static print capability, valid links)?
+
+**Self-inquiry seeds (auditor)**
+- Which claim, if wrong, would most mislead a learner? Audit that first.
+- What is the strongest evidence against the central claim? (Inversion)
+- Does a claim assert more than its source supports?
+- What misconception remains after a naive reading?
+- Does the model answer reason from evidence, or does it only state a conclusion?
+- Does any citation name third-party tutoring or coaching material? (Must be zero.)
+- What did the author claim to have checked, and could I reproduce it?
+
+**Independence mechanics**
+1. **Blind-first pass.** The auditor receives the artifact, the claim map and source access, but **not the author's verdicts or self-checks**. The ledger is shown only after the auditor's first findings, to explain rather than to anchor.
+2. **Canary defects.** R1 prepares a sandbox copy with known seeded errors (an altered date, a misattributed quotation, a swapped unit, a dropped exception clause). The copy is never committed. If the audit misses a canary, the audit method is weak and is repeated. Detected canaries are reported as **audit sensitivity**.
+3. **Different auditors per lane.** Auditor 1 on source and fact, Auditor 2 on pedagogy and falsification, Auditor 3 on technical and visual, with a separate human or model for domain-specific review (law, economics, geography, language).
+
+**Verdict vocabulary (per line, never averaged)**
+- `PASS`: verified against an opened page, with evidence reference.
+- `FAIL`: with a patch directive stating the defect and the owning phase.
+- `BLOCKED`: cannot verify. State the reason, who unblocks it, and whether the claim is hedged, held or removed meanwhile.
+- `NOT RUN`.
+
+A single `FAIL` on a consequential claim blocks. A `BLOCKED` consequential claim is hedged, held pending or removed, according to its `blocks_publication` flag. A high percentage score never overrides this.
+
+**Branches**
+- IF all consequential items pass: record the **Audit Record** (your "certificate"), with scope, SHA, lanes covered and **not tested**.
+- ELSE IF a defect: line-level patch directive, routed to the earliest owning phase (source error to P1.5 or K2, wrong structure to P5, prose to P6, visual to P7).
+- IF UNCERTAIN: a specialist review request, the claim is labelled unresolved, and unaffected work continues.
+
+**Outputs:** line-by-line verification report, Audit Record, canary report, residual-misconception list.
+**Roles:** Auditors 1, 2 and 3. R1 owns the canaries. The author responds to findings but does not rule on them.
+**Exit:** no open consequential `FAIL`. Every `BLOCKED` has a disposition.
+**Return:** to the owning phase. After any fix, P10-A reruns on **the changed claims only (delta audit)**, then P7.5 and P10.5.
+
+---
+
+### P10-B: Betterment Summit
+Full procedure in §3. In the phase list it is a sub-entry of P10 that runs after P10-A has no open consequential failures.
+
+---
+
+### P10.5: Regression testing
+
+**Goal questions**
+- Did this topic's changes break any sibling topic, ID, alias, route, link, shared term, search index or volume compile?
+- Does the new test fail on the old defect?
+- Were any acceptance criteria weakened to turn red green?
+
+**Self-inquiry seeds**
+- Which artifacts depend on what changed? (Compute from the dependency graph: IDs, links, shared terms, claim references, index.)
+- Do all results belong to **one SHA**?
+- Is a stale search index or stale content detectable?
+- Did a migration preserve older valid content?
+- What failed, stayed blocked or was NOT RUN?
+
+**Minimal regression harness (fast, covers cross-topic breakage)**
+
+| # | Check | Catches |
+|---|---|---|
+| 1 | ID registry uniqueness and alias resolution | collisions, wrong-topic IDs |
+| 2 | Link and route resolver | broken cross-references |
+| 3 | Claim-ID resolver: every cited ID exists and is not `superseded` or `disproved` | stale facts |
+| 4 | Twin parity checker | missing or drifting text twins |
+| 5 | Qualifier and number diff between prose, captions and labels | silent contradictions |
+| 6 | Dash lint (your `tools/nodash.py`) | zero-dash violations |
+| 7 | SVG validator | invalid XML, missing viewBox, duplicate IDs |
+| 8 | Golden-snapshot hashes of **unchanged sibling topics** | unintended edits |
+| 9 | Search index revision check | stale index |
+| 10 | Build (your `npm run build`) | route compile failures |
+| 11 | `git diff --check` | whitespace damage |
+
+**Red-green proof.** For every defect found earlier, the regression test must be shown to fail on the old revision and pass on the new one. **Test and lint files are watched:** any change to a test, threshold or lint rule needs a ledger entry stating why. Otherwise it is treated as possible weakening.
+
+**Branches**
+- IF all checks pass at the SHA: record command logs, exit codes and diff checks. The claim is **"no regression detected in the checks listed"**.
+- ELSE: return to the owning phase, then rerun.
+- IF a check cannot run: `NOT RUN`, never `PASS`.
+
+**Outputs:** regression report (commands, exit codes, SHA, not-run list).
+**Roles:** Auditor 3. R1 maintains the harness.
+**Exit:** all listed checks `PASS` or explicitly `NOT RUN` with reasons, all at one SHA.
+**Return:** the owning phase for each failure.
+
+---
+
+### P11: Cross-chapter and cross-subject consistency
+
+**Goal questions**
+- Do shared terms, dates, lineages and article references agree wherever they meaning the same thing?
+- Where a word means something different in two disciplines, are both senses defined before they are compared?
+
+**Self-inquiry seeds**
+- Which terms in this topic appear elsewhere in the book? (Query the term registry and KB, not memory.)
+- Which facts appear in two chapters, and do their sources and dates agree?
+- Is a mismatch a **valid contextual difference** or an **error**? (Classify each one.)
+- Does a History chapter's constitutional reference match the doctrine taught in Polity?
+- Do cross-links resolve in both directions where a reader needs them?
+- Does a claim cross a discipline boundary and need a specialist reviewer?
+- Where is the chronological bridge between this topic and its neighbours?
+
+**Method**
+- One **term registry** holds the canonical definition and discipline-specific senses. Chapters link to it, not copy it.
+- Each shared fact lives once as a claim ID and is reused by link.
+- Cross-subject changes trigger a notification to the owner of the other artifact. One writer per artifact still applies.
+- The POC runs this check against the **existing repository chapters** that touch the five topics (for example the existing judiciary chapters, the money and banking chapters, the Madhya Pradesh chapters, the grammar chapters, and the relevant modern History modules). I do not know which chapter IDs those are. The H-number collision you mentioned must be handled by preserving both identities.
+
+**Test questions (Auditor 1 with a domain reviewer)**
+- Run a term and date collision query. Is every difference classified?
+- Do the five POC lessons use distinct reasoning methods rather than five copies of the same template? (P11-Q05)
+
+**Branches**
+- IF the term is shared: align to the registry.
+- ELSE IF it differs by discipline: define both senses and link them.
+- ELSE IF it is an error: route to the owning phase.
+- IF UNCERTAIN: record the drift and request a specialist.
+
+**Outputs:** cross-chapter audit ledger, alias alignment table, drift list.
+**Roles:** Auditor 1 leads. R1 owns the registry.
+**Exit:** every collision classified, every error routed.
+**Return:** P2.5 for identity, P1.5 for source conflicts, P6 for prose.
+
+---
+
+### P12: Accessibility and print
+
+**Goal questions**
+- Does the book carry 100% of its teaching content without JavaScript?
+- Does print preserve text, visuals, sources and captions on A4 and Letter?
+- Can every diagram be understood through its text twin?
+
+**Self-inquiry seeds**
+- Does anything depend on color, hover, animation, sound or JS alone?
+- Do callouts, walkthrough and captions all appear in the static and print states?
+- Does the `sr-only` twin print or appear on demand, as decided in Q3?
+- Do SVG backgrounds and borders survive print (`print-color-adjust: exact`)?
+- Do UI elements (navigation, sidebars, buttons) disappear in print?
+- Do zoom, narrow screens and reduced motion preserve information?
+- Does Devanagari text render in screen and print fonts?
+
+**Automated checks**
+- Headless-browser print to PDF, then inspect bounding boxes against page boxes (overflow, clipped cards).
+- Page-break analysis: figures not split, headings not orphaned, captions stay with their figure.
+- JavaScript-disabled render compared with the JS-enabled render.
+- Accessibility rule engines (for example axe-style) as **partial evidence only**. They find only a share of real problems, so passing them is never reported as WCAG conformance.
+- Contrast check on every SVG color pair, plus a greyscale render to check that meaning survives.
+
+**Manual checks, `NOT RUN` until a person does them**
+Screen-reader pass, keyboard-only pass, 200% and 400% zoom reflow, reduced-motion, forced-colors, greyscale paper print, and a printed A4 proof reviewed by a human.
+
+**Branches**
+- IF static, print and twin checks pass: record the PDF artifacts and logs.
+- ELSE: route to P7 (visual), P6 (prose) or the webapp CSS owner.
+- IF a manual check was not done: it stays on the list. Accessibility is never marked complete.
+
+**Outputs:** print verification logs, accessibility report, PDF proofs, not-run list.
+**Roles:** Auditor 3. A human reviewer for manual checks.
+**Parallel:** can start once P7.5 exists and runs alongside P10.
+**Exit:** automated checks pass, and manual gaps are named.
+**Return:** P7 or P6.
+
+---
+
+### P13: Final assembly
+
+**Goal questions**
+- Is the final book built reproducibly from a clean checkout, and is the app reading the same reviewed content?
+
+**Self-inquiry seeds**
+- Does `tools/build_book.py` run twice on a clean checkout and produce **byte-identical** output?
+- Do all relative image paths, SVG embeds and stylesheet links resolve **offline**?
+- Is there any scratch script, temporary file or uncommitted artifact in the tree?
+- Does `git diff --check` pass?
+- Does the webapp serve the **same content hash** as the book source? (D9)
+- Are stable IDs resolving to the right subject and revision?
+- Do notes, sources, visuals and retrieval items resolve?
+- Are pending, missing, stale and approved states displayed differently?
+
+**Tests**
+- Idempotence test: build twice, compare hashes.
+- Offline test: build with the network disabled.
+- Build manifest records source SHAs, tool versions and content revision.
+- Single-source test (webapp hash equals book hash).
+- Direct navigation, refresh and back/forward on the five learner routes.
+- Reading works with AI disabled and with the network down.
+
+**Branches**
+- IF reproducible and single-source: freeze the build manifest.
+- ELSE: find the nondeterminism or the duplicate fixture and route it to the owning phase.
+- IF UNCERTAIN: record it as a build risk. It cannot be called final.
+
+**Outputs:** compiled book files, build log, build manifest, single-source report.
+**Roles:** Implementor 1 for app integration, Auditor 3 reviews. Kilo only within authorized paths.
+**Exit:** reproducible build, one revision, links resolving offline.
+**Return:** P7.5 for content mismatch, P12 for print, app owner for integration.
+
+---
+
+### P14: Preview and release
+
+**Goal questions**
+- Is exactly the authorized thing deployed, and does a narrow release statement have evidence behind it?
+
+**Self-inquiry seeds**
+- Is a **local activation** or a **static-host deployment** being requested? Static hosting needs your authorization. Local activation does not.
+- Do browser requests use relative same-origin paths only? No localhost, no direct provider call, no secrets in the browser or logs.
+- Are code and content at matched revisions, and can rollback restore assets and manifest together?
+- Are provider use, privacy, rights (including image rights) and cost approved?
+- Which risks at P0 or P1 level need your disposition?
+- Which browser checks were actually performed and which were inferred?
+
+**Smoke tests (critical reading paths)**
+Open each of the five routes; refresh each; back and forward; open the static HTML from `file://`; check for console errors; read with AI off; run the print preview on each.
+
+**Release statement template**
+> "Revision `<SHA>` of topics `<A to E>` at routes `<R>` passed checks `<list>`. Not tested: `<list>`. Known issues: `<list>`. Owner dispositions: `<list>`. Rights status of images: `<state>`."
+
+Nothing broader may be claimed.
+
+**Branches**
+- IF all authorized and smoke tests pass: record URLs, commit hashes and timestamps.
+- ELSE: block and route.
+- IF UNCERTAIN (rights, privacy, cost): do not deploy. Local preview continues.
+
+**Outputs:** deployment verification record, release statement, rollback note.
+**Roles:** Implementor 1 executes, Auditor 3 verifies, you decide release.
+**Exit:** narrow release statement supported by evidence.
+**Return:** P13 or the owning phase.
+
+---
+
+### P15: User and learner feedback
+
+**Goal questions**
+- Is every reviewer or learner finding captured, classified and routed to its earliest owning phase, without editing released text directly?
+
+**Self-inquiry seeds**
+- Is the finding about **evidence** (a factual error), **pedagogy** (confusion), **usability**, **accessibility**, **scope** or **preference**?
+- Which passage, route and revision does it refer to?
+- Which earliest phase owns the fix?
+- Does the same confusion appear in several reports? (Doubt patterns feed P3 diagnostics.)
+- What question or test must change?
+- What decision does this supersede?
+- What work continues while it is pending?
+
+**Rules**
+- **Released text is never edited in place.** A fix creates a new revision with a ledger supersession.
+- An evidence-based flag triggers re-verification whoever raised it. A pure preference does not override evidence.
+- Collect only the learner data that is needed, and only with your authorization. Free-text feedback can contain personal information.
+- For the POC, there are no real learners yet. Feedback comes from you, reviewers and proxies, and is labelled as such.
+- In-app capture is **specified, not built** (D8). Until then, a versioned feedback register file with one writer is used.
+
+**Outputs:** structured issue register (topic, severity, pedagogical impact, owning phase), prioritized enhancement ledger.
+**Roles:** R2 triages. Auditors validate. You decide priority conflicts.
+**Exit:** every item has an owner phase and a status.
+**Return:** the owning phase, then retest.
+
+---
+
+### P16: Quality benchmarking and system learning
+
+**Goal questions**
+- What did this topic teach us about the pipeline, and what concrete change prevents each repeat?
+
+**Self-inquiry seeds**
+- **Escape analysis:** for every defect, in which phase was it introduced and in which phase was it caught? If authoring should have prevented it, the fix goes into the author's questions, not only the auditor's.
+- Which self-inquiry seeds, linters or tests would have caught it earlier?
+- Which recurring error modes appear across waves, and what detector eliminates each?
+- Against which exemplars are we benchmarking? The Article 136 sample is an unverified **pedagogy** exemplar only. For state PSC expectations, the official syllabus and past papers are needed (Q8).
+- Was the context-loss failure repeated?
+
+**Metrics (diagnostics, not targets)**
+Cycle time per phase, rework loops per topic, defect escape rate, verification density (share of consequential claims with a verified locator), Summit yield per sweep (should trend to zero), share of NOT RUN and BLOCKED items.
+Guard against gaming: lower rework must never come from weaker audits. Canary results detect that.
+
+**Cold-start handoff test (new, aimed at your main complaint).** A fresh AI is given only the ledger and the Topic Context Pack. It must correctly state the goals, current decisions, superseded decisions, open items and next action. Any wrong answer is a **ledger gap** and is fixed in the ledger.
+
+**Change control for rules.** Proposed changes to prompts, heuristics and linters are `proposed` ledger records. R1 reviews them and you approve rule changes. One writer per rules file. Each change names the defect it prevents and the test that would show it working.
+
+**Outputs:** architectural learning report, proposed rule changes, updated error-mode catalogue, handoff-test result.
+**Roles:** R1 leads, auditors supply findings, you approve rule changes.
+**Exit:** every escaped defect has a prevention proposal or a recorded reason for none.
+**Return:** feeds P0 of the next wave.
+
+---
+
+## 3. The Betterment Summit (P10-B) procedure
+
+**Purpose.** After correctness is established, ask whether the finished artifact can be **meaningfully** better. This is your "see if anything can be more explainable, more understandable, better SVG, better image, more proper data or current, more comprehensive, more depth, more like a teacher" check.
+
+**Preconditions.** P10-A has no open consequential `FAIL`. The revision is frozen at a SHA. Improvements change the artifact, so every accepted change goes back through delta P10-A, P7.5 and P10.5.
+
+**Panel (by capability, not brand)**
+
+| Seat | Capability | Independence |
+|---|---|---|
+| Learner-reader | Reads as the assumed learner, aloud, marking where they get lost | Not the author |
+| Skeptic | Fact-check and inversion on the central claims | Not the author, not the P10-A auditor for the same claims if possible |
+| Visual and accessibility reviewer | SVG, image, twin, print | Auditor 3 or equivalent |
+| Completeness reviewer | KB disposition and external sweep | Auditor 1 or equivalent |
+| Currency reviewer | As-of dates and current affairs | Needs web authorization (Q10) |
+| Author | Responds to proposals, never rules on them | Author |
+
+**Steps**
+1. **S0 Summit brief.** Frozen SHA, goal charter, P10-A results, KB disposition ledger, known weaknesses, residual misconceptions.
+2. **S1 Independent passes.** Each reviewer works alone, so their findings are not anchored by others.
+3. **S2 Proposal register.** Every proposal states: dimension, location, current problem (quoted), proposed change, **learner benefit tied to a goal ID**, evidence required, a **test that would prove the improvement**, what could get worse (length, readability, scope), and which phases must rerun.
+4. **S3 Triage by a non-author.** Outcomes: `accept now`, `accept to extension`, `defer to backlog`, `reject` (with reason). **Material-gain test:** a change qualifies if it (a) fixes a goal failure, or (b) improves a demonstrable learner-facing property, such as fewer steps to the answer, a confusion point removed in a naive read, a missing sourced mechanism that changes a transfer answer, or a visual misreading removed. Pure taste is logged as preference and applied only if you choose.
+5. **S4 Apply** through the owning phase. One writer per artifact.
+6. **S5 Before-and-after verification.** The same test questions on the old and new versions. The improvement must be shown, and no other dimension may regress.
+7. **S6 Stop or sweep again.**
+
+**Stop rule.** Stop when a complete independent sweep yields **no `accept now` proposal with material gain**. Cap at **three sweeps** per artifact. Unresolved proposals go to the backlog with a reason, and you may authorize more sweeps.
+
+**The eight dimensions and their probes**
+
+| Dimension | Probes | Evidence of improvement |
+|---|---|---|
+| 1 Explainability | Take the hardest step. Can it be reached in fewer moves? Does the explanation name why, not just what? | Naive reader reaches the answer with fewer stumbles |
+| 2 Understandability | Where would a learner interrupt the teacher? Are those questions answered inline? Are terms defined before use? | Interruption list shrinks |
+| 3 SVG quality | Cover the caption: can the viewer state the claim? Does it beat a table? Is any element decorative? | Viewer states the intended claim |
+| 4 Image quality | Remove the image: does teaching survive? Does each callout carry teaching, and is the walkthrough more than a caption? | Image earns its place, or is replaced by native SVG |
+| 5 Data and currency | Recompute every figure. Is every volatile claim dated and sourced? Is the as-of date still current? | Zero stale or unsourced volatile claims |
+| 6 Comprehensiveness | Every claim in the topic's KB view has a disposition (used, recap, extension, excluded with reason, pending). Run an external sweep for what the books lack. | Zero unassigned claims; new sourced findings logged |
+| 7 Depth | What is the next question a curious learner asks? Answered, pointed to, or deliberately out of scope? | Added depth changes a transfer answer, or goes to extension |
+| 8 Teacher-likeness | Read aloud. Is there a rhythm of puzzle, evidence, reasoning, check? Does the picture carry part of the story? | Read-aloud reviewer marks fewer "form-like" passages |
+
+**POC boundary.** The Summit may find adjacent topics worth teaching. They go to the backlog as references, never as new POC topics.
+
+**Honest limit.** AI reviewers can judge ambiguity and consistency. They cannot prove that a human learner understands. See TL tests below.
+
+---
+
+## 4. Test system
+
+### 4.1 Five verdict lanes, never merged
+
+| Lane | Question | Example of what a pass **cannot** show |
+|---|---|---|
+| **Source truth** | Is each consequential claim supported by an opened page of a suitable source? | That a learner understands it |
+| **Teaching quality** | Does the design teach, and does it resist keyword guessing? | That the facts are right |
+| **Learner understanding** | Did real or proxy learners get it? | That the source is right |
+| **Technical and access** | Does it function, resolve, print and work with assistive tools? | That the content is correct |
+| **Release readiness** | Is a **specific** release statement justified, with rights, privacy and authority settled? | That every lane is excellent |
+
+A release statement lists the lanes it covers and the lanes it does not.
+
+### 4.2 Test families
+
+| Prefix | Family | Method | Automatable | Blocks release |
+|---|---|---|---|---|
+| TK | KB integrity: page coverage, sampled recall, cluster precision, seeded conflicts, retrieval gold set | Sampling plus script | Partly | Yes for KB claims used |
+| TG | Goal traceability: orphan goals, orphan tests, goal quality | Matrix check | Yes | Yes |
+| TS | Source truth: locator reproduction, whole-claim support, exact quotation, version and as-of, counter-source | Opened pages | Mostly manual | Yes |
+| TP | Pedagogy: changed-fact scenario, misconception residue, keyword-guess resistance, model answer reasoning | Reviewer plus proxy | Partly | Yes |
+| TL | Learner understanding (see §4.3) | Human or proxy | No | Per claim made |
+| TV | Visual: declared question answered, labels sourced, false-inference probe, twin parity, clipping and invisible layers | Render and review | Partly | Yes |
+| TT | Technical: IDs, routes, links, states, unsafe markdown or SVG rejected, search revision, single-source | Scripts | Yes | Yes |
+| TA | Accessibility and print | Automated plus manual | Partly | Yes for stated scope |
+| TR | Regression (harness in P10.5) | Scripts | Yes | Yes |
+| TC | Cross-chapter consistency | Registry queries plus domain review | Partly | Yes |
+| TX | Privacy, security, rights: no secrets in browser, no localhost calls, learner data authorized, image rights | Scripts plus owner decision | Partly | Yes |
+| TM | Meta: canary sensitivity, test weakening, question-class coverage | R1 | Partly | Yes |
+| TH | Handoff: cold-start ledger test | Fresh AI | Yes | Informs P16 |
+
+### 4.3 Learner understanding test levels (honest evidence strength)
+
+| Level | Method | What it supports |
+|---|---|---|
+| L0 | An AI proxy given **only the lesson**, answering the retrieval and changed-fact items | "No ambiguity found by this proxy". It does **not** show learning, because models already know much of the material and cannot truly simulate a novice. |
+| L1 | A human think-aloud with a few people, ideally close to the target learner | Real confusion points and misreadings |
+| L2 | A small pretest and posttest pilot with delayed recall | Evidence of learning gain |
+
+**No learner-outcome claim is made without L1 or L2 evidence.** Whether to run L1 for the POC is Q9.
+
+### 4.4 Which change invalidates which tests
+
+| Change | Invalidates |
+|---|---|
+| Prose edit that touches a claim | TS for those claims, TP, P7.5 sync, twin parity, TR, search index |
+| Visual edit | TV, TA (print and contrast), twin parity, P7.5 |
+| ID, alias or route change | TT, TR, TC, everything that references the ID |
+| Source or claim status change | TS, any passage and recap line using it, the Audit Record |
+| Style or CSS change | TA, print proofs, TV |
+| Any SHA change | **Every earlier result is stale** and must be rerun or marked stale |
+
+### 4.5 Evidence record for every test
+
+```yaml
+test_id: TS-ART136-014
+lane: source_truth
+goal_ids: [G1-ART136-03]
+artifact_id: stable-id
+revision_sha: <sha>
+method: opened-page check
+tool_or_reviewer: <role/capability, not the author>
+result: PASS | FAIL | BLOCKED | NOT RUN | N/A
+evidence_path: path-or-ref
+limits: what this result does not show
+blocks_release: true
+```
+
+### 4.6 Test selection by topic anatomy
+The topic's structures (Part 1, §3.2) choose which extra tests apply. A computation needs recomputation with changed values. A spatial relation needs scale and boundary checks. A transformation needs a novel-sentence test. A legal point needs current-status and holding-breadth checks. The per-discipline matrix in your brief is the **catalogue of probes**, and the anatomy selects from it. Any test not applicable is recorded `N/A` with a reason, never omitted silently.
+
+---
+
+## 5. Omni Flow production pipeline
+
+I know nothing about Omni Flow's capabilities beyond what you told me: **22 images per batch, run outside the system by a human.** Unknown capabilities (prompt length, reference images, seeds, aspect options, variant counts, terms of use) are asked in Q4. Nothing below depends on them.
+
+### 5.1 State machine
+`planned → prompt-ready → in-batch → awaiting-images → received → under-review → accepted | rejected(reason) → assembled → verified`, with `fallback-native-svg` as an always-available exit.
+**Learner view:** only `verified` scenes appear. In a preview or review mode a non-final scene shows a clear "image pending" label. A broken image never appears.
+
+### 5.2 Stages
+
+**OF0: Scene need decision (in P4 and P5)**
+A raster is justified only when atmosphere teaches something a diagram cannot. The **Scene Need Record** states: teaching purpose, claims carried, evidence-bearing or atmosphere, which details are documented and which are imagined, sensitivities (real persons, religious imagery, violence), the native-SVG alternative, and the fallback. Zero scenes is valid.
+
+**OF1: Topic style sheet (the style anchor, per topic or era)**
+Medium and era look, palette, line quality, 16:9 framing, composition rules, recurring characters described generically, props, architecture and dress (with source notes), and the **forbidden list**: any text, letters, signs or pseudo-script, modern objects, logos, watermarks. For colonial or Crown-rule topics your approved engraving aesthetic is the anchor. Other topics get a different anchor or none.
+Real individuals are not depicted as portraits presented as record. A scene may show a generic figure, labelled as illustrative.
+
+**OF2: Prompt spec per image**
+
+```yaml
+image_id: <topic-scoped stable id>
+scene_id: <blueprint scene>
+teaching_purpose: "what the learner should notice"
+claim_ids: []
+evidence_status: documented | atmosphere
+composition: {focal_point, foreground, background, negative_space_for_callouts: [regions]}
+period_details: [{detail, source_ref}]
+style_anchor_ref: <style sheet id>
+anachronism_guard: [list]
+text_policy: "no lettering of any kind"
+aspect: 16:9
+prompt_text: "generated from this spec with the style prefix prepended identically"
+negative_prompt: "text, letters, signage, logos, watermark, modern objects"
+acceptance_rubric_ref: <OF5>
+fallback: native-svg-spec-ref
+```
+
+The prompt must leave **negative space where callouts will land**, because callouts are drawn afterward.
+
+**OF3: Batch plan**
+- **Pilot batch first.** Choose the scenes most likely to expose style drift (one crowd or architecture scene, one interior, one object close-up). Measure the acceptance rate and the drift. Then lock the style prefix.
+- **Batches** = ⌈R ÷ 22⌉, where R is the planned requests, **R = ⌈N ÷ observed acceptance rate⌉ plus a margin**. Illustration only: N = 8 scenes at an observed 50% acceptance gives R = 16, so 1 batch. I set no fixed retry quota.
+- **Batch file:** one row per image, keyed by `image_id`, plus `batch_id`. The style prefix is identical in every row. Recurring characters and props use the same descriptive text everywhere to keep continuity across batches.
+- **Re-prompts** go into the next batch. A safety valve of three attempts per scene, then fall back to native SVG. You can change it.
+
+**OF4: Human run and intake**
+The operator returns files named `image_id` plus a candidate suffix, and logs: batch, date, tool and version if shown, settings. Intake checks: filename match, expected versus received count, aspect and resolution, format, checksum. Files stay in quarantine until reviewed. Edits are limited to documented crops.
+
+**OF5: Review rubric** (Auditor 2 for teaching, Auditor 1 for period accuracy)
+Any text or pseudo-text is a **fail**. Wrong-period objects, artefacts (hands, faces, structure), cultural or religious accuracy, unintended depiction of real persons, violence level, style fit, room for callouts, contradiction of any claim, greyscale legibility, and the **remove-image test** (does the scene earn its place). Outcomes: accept, accept with crop, reject and re-prompt, or reject and use native SVG. Every rejection carries a **reason code**, and the codes improve the next prompts and feed P16.
+
+**OF6: Panel assembly**
+Layers from Part 1 stay: image, annotation, evidence tags, walkthrough (look, notice, think, link, check), caption with source and **"illustrative reconstruction" badge**, and the text twin.
+The **static baseline** has numbered callouts baked into the SVG and the walkthrough as an HTML ordered list, so everything works without JavaScript and in print. An interactive reveal is an optional enhancement.
+Embedding method is a structural choice, so three options are compared on one pilot panel by Auditor 3:
+
+| Option | Structure | Risk |
+|---|---|---|
+| A. Inline SVG in the HTML page, raster by relative path | One DOM, real text, accessible | Relies on the page loading the raster |
+| B. Standalone SVG with the raster as a base64 data URI | Self-contained file | Large files, and print and diff costs |
+| C. HTML figure with `<img>` plus an overlay SVG in one container | Raster and annotation are separate files | Alignment must be kept at every size |
+
+Test criteria: `file://`, JS off, print, zoom, screen reader, file size. My provisional lean is A or C, and the pilot decides.
+All labels are real SVG text, never baked into the raster. If Hindi text is shown, a font with Devanagari support must be present in screen and print.
+
+**OF7: Provenance and rights**
+Each image record: image ID, prompt, batch, date, tool, reviewer, rights status. Rights are **unconfirmed** until you decide. If the tool's terms do not allow print or book publication, scenes fall back to native SVG, so content is never blocked.
+
+**OF8: Retest**
+Twin parity, callout-to-claim links, print rendering, then P7.5 consolidation and P10.5 regression.
+
+### 5.3 Illustrative prompt spec (placeholders only)
+For the 1858 topic, a scene about how the announcement reached the public. The blueprint must first verify **whether, where and how** it was announced, and which physical details are documented. The prompt spec cannot assume any of that. Until verified, the scene stays `atmosphere`, carries the badge, and uses generic figures. If the sources do not document a public setting at all, the scene is dropped and a native timeline or annotated source takes its place.
+
+---
+
+## 6. Where you intervene and where the AI decides
+
+| You decide | The AI decides, with a non-author check |
+|---|---|
+| Scope changes, rights, privacy, provider and web-tool access, budget, release | Questions to ask, anatomy scan, representations, options and recommendation |
+| Rule changes to prompts and linters (P16) | Embedding method, test selection, regression harness contents |
+| Dash handling of verbatim text (Q1) | Which claims to hedge, hold or drop |
+| Whether human learners test the POC (Q9) | Number of scenes and prompts per topic |
+
+---
+
+## 7. Owner questions (only genuinely open ones)
+
+| Q | Question | Options | Recommendation | Default meanwhile |
+|---|---|---|---|---|
+| Q1 | Verbatim quotes and the zero-dash rule | (a) store originals as Unicode escapes plus a normalization record, learner copy normalized; (b) normalize everywhere and lose the original | (a) | (a) |
+| Q2 | Quick Recap vs "no summary boxes" | (a) a separate revision page from verified claim IDs; (b) drop it | (a) | (a) |
+| Q3 | Visual twin visibility | (a) `sr-only` plus a visible "text version" disclosure plus print-visible; (b) `sr-only` only | (a) | (a) |
+| Q4 | Omni Flow facts: prompt length, reference images, seed or variants, aspect options, commercial and print terms, who runs batches, return file naming | Your input | Send them when known | Rights unconfirmed |
+| Q5 | Does the webapp read `book/src` content or a separate content store? | Same source / separate store | Same source with a hash test | Unknown, test required |
+| Q6 | Rename "Audit certificate" to "Audit Record" with a mandatory scope and not-tested block | Rename / keep name plus block | Keep your name, add the block | Keep plus block |
+| Q7 | Coaching or third-party material in the repo | (a) usable for recall and leads only, never cited; (b) exclude from the KB entirely | (a) | (a) |
+| Q8 | Source of "state PSC expectations" for P16 | Official syllabus and past papers in repo, or none | Name the files, or authorize their retrieval | Unknown |
+| Q9 | Human learner testing for the POC | None (L0 only) / L1 with a few people / L2 pilot | L1 with 3 to 5 people, if you can arrange it | L0 only, with no learner-outcome claim |
+| Q10 | Web research tool and consultant AI disclosure tier (carried from Part 1) | Approve a named tool and tier / books only | Approve a tool, Tier 1 disclosure | Books only, Tier 0 |
+
+None of these blocks Part 4. Defaults apply and every default is logged as provisional.
+
+---
+
+## 8. Part 4
+
+The next part contains:
+1. The **webapp task, data and status model** (file-based MVP, with the identity tuple, phase-status record, question and branch records, option and peer-decision records, test evidence records, scene state machine).
+2. The **five POC topics walked through the engine**, each with its own anatomy scan, representation candidates, expected question families, probable extra tests, whether scenes are justified, and its likeliest failure modes.
+3. The **decision ledger seed**, pre-filled with the confirmed, superseded and provisional decisions from this conversation.
+4. The **role prompt skeletons** that read the ledger first.
+5. The final **self-audit** of what I could not verify.
+
+Say **"next"**, or change anything above first.
+# Part 4 of 4: Webapp Model, POC Topic Walkthroughs, Ledger Seed, Role Prompts, Self-Audit
+
+I have not inspected the repository, and I have written no durable artifact. Everything below is a proposal until an authorized role commits it. Where a path or format is a proposal, it is marked as one.
+
+---
+
+## A. Webapp task, data and status model (file-based MVP)
+
+### A1. Design rules
+
+1. The webapp orchestrates and displays. It never authors teaching content, claims, verdicts or statuses.
+2. The learner view shows only artifacts whose state is `verified` for the current revision. The Review Studio view shows every state, including pending ones, labelled honestly.
+3. Static reading never depends on this state layer. If state files are missing, corrupt or stale, the book still renders and the app shows "status unavailable", never a guessed status.
+4. Browser calls use relative same-origin paths only. No localhost from the browser, no secret-bearing provider call, no provider call at all without explicit approval.
+5. One writer per file. Every write is attributed to a role and an event.
+6. A status is a claim with evidence. A status without an evidence path or event reference is invalid.
+
+### A2. Proposed layout (all paths provisional, pending Q5 and path authorization)
+
+```
+state/
+  ledger/
+    DL-0001.yaml ...              one file per decision, one writer (Chief or delegate)
+  events/
+    events.jsonl                  append-only; never edited; one JSON object per line
+  topics/<topic_id>/
+    charter.yaml                  Topic Goal Charter (G1)
+    anatomy.yaml                  anatomy scan result and weights
+    phase-status.yaml             one record per phase
+    questions/<question_id>.yaml
+    branches/<branch_id>.yaml
+    decisions/<decision_id>/
+      brief.yaml                  options
+      peer.yaml                   consultant verdict
+    tests/<test_id>.yaml
+    scenes/<scene_id>.yaml
+  tasks/<task_id>.yaml            direct mode and webapp mode
+  registry/
+    ids.yaml                      stable_id registry and aliases (aliases need evidence)
+```
+
+The topic folder name is an opaque `topic_id`. Subject appears only as tags inside `charter.yaml`, many-to-many. Nothing is filed or routed by subject.
+
+Integrity mechanics:
+- Atomic write: write a temp file, then rename.
+- Every record carries `rev` (integer). A writer must supply the `rev` it read, and a mismatch means reject and re-read.
+- Each record write appends an event to `events.jsonl` with `event_id`, `record_path`, `record_hash`, `writer_role` and `at`.
+- A nightly or on-demand `state_check` verifies each record's hash against its last event. Mismatch means the record is `tampered_or_unlogged` and is hidden from the learner view.
+
+### A3. Identity tuple (attached to every artifact and task)
+
+```yaml
+identity:
+  stable_id: "T-<opaque-slug>"        # immutable; examples are placeholders, not canonical IDs
+  artifact_type: topic_page | quick_recap | scene | svg | claim_view | test_record | decision | prompt_spec
+  change_type: new | revision | integration
+  parent_id: null                     # required when change_type is revision or integration
+  source_revision: "<git SHA the work was based on>"
+  outcome_ref: "<path or content hash of produced artifact>"
+  assignment_event: "<event_id>"      # webapp mode
+  task_id: "<task id>"                # direct mode
+  # rule: exactly one of assignment_event or task_id is set
+```
+
+Validation rules:
+- `stable_id` resolves in `registry/ids.yaml` to exactly one topic. **Negative test:** a syntactically valid ID that resolves to a different topic than the task's topic must fail the intake.
+- Aliases exist only with an evidence reference. No guessed crosswalks.
+- Titles may change freely. IDs change only by ledger decision.
+
+### A4. Task record
+
+```yaml
+task_id: "TASK-..."
+topic_id: "T-..."
+phase: "P6"
+assigned_role: "Kilo"
+mode: direct | webapp
+inputs: [ {ref: "...", revision: "<SHA or hash>"} ]
+allowed_paths: ["..."]             # authorization boundary; anything outside is a violation
+forbidden: ["provider_call", "credential_use", "source_upload", "deploy"]
+goal_ids: ["G1-...", "G2-..."]
+status: queued | assigned | in_progress | blocked | submitted | under_audit | accepted | rejected | superseded
+blocked_reason: null               # required if blocked
+blocked_independent_work: [ "task ids that may proceed" ]
+submitted_outputs: [ {ref: "...", hash: "..."} ]
+author_role: "Kilo"
+acceptor_role: null                # must differ from author_role; set at acceptance
+rev: 1
+```
+
+Rules: `acceptor_role` equal to `author_role` is invalid. A `blocked` task must list safe independent work and must not halt it.
+
+### A5. Phase-status record
+
+```yaml
+topic_id: "T-..."
+phase: "K1 | P0 | P1 | P1.5 | P2 | P2.5 | P3 | P4 | P5 | P6 | P7 | P7.5 | P8 | P9 | P10-A | P10-B | P10.5 | P11 | P12 | P13 | P14 | P15 | P16"
+status: not_started | executing | executed | coalesced_into | not_applicable | blocked | stale
+coalesced_into: null               # required if status is coalesced_into
+status_reason: ""                  # required for not_applicable, blocked, stale
+owner_role: "R1"
+input_revision: "<SHA/hash>"
+output_refs: []
+exit_check_ref: null               # test or question record proving exit
+goal_ids: []
+open_branch_ids: []
+stale_since_event: null
+ledger_refs: []
+rev: 1
+```
+
+Rules:
+- `executed` requires `output_refs`, `exit_check_ref` and zero open consequential branches.
+- `not_applicable` requires a reason and a ledger reference. No silent gaps.
+- Any change to `input_revision` upstream flips downstream phases to `stale` automatically. Stale means previous results do not carry.
+- A return to an earlier owning phase writes a new event and sets all later phases `stale`.
+
+### A6. Question and branch records
+
+The 13 fields of the question record are defined in Part 1. I do not restate them here, to avoid drifting from the canonical definition. If this envelope and Part 1 disagree, Part 1 wins. The storage envelope adds:
+
+```yaml
+question_id: "Q-..."
+topic_id: "T-..."
+phase: "P3"
+layer: L1_production | L2_phase_test | L3_summit_system
+goal_ids: ["G1-...", "G2-..."]
+generated_by: "<role or consultant descriptor>"
+asked_of: "<role>"
+part1_fields: { ... }              # the 13 Part 1 fields, unchanged
+answer: null
+answer_status: unanswered | answered_from_source | answered_by_reasoning | deferred | not_applicable
+evidence_refs: []                  # claim IDs or opened source pages
+spawned_question_ids: []
+spawned_branch_ids: []
+rev: 1
+```
+
+```yaml
+branch_id: "B-..."
+topic_id: "T-..."
+raised_by_question: "Q-..."
+kind: IF | ELSE | IF_UNCERTAIN
+condition: "<plain statement>"
+action: "<what happens>"
+next_phase: "P4"
+return_to_phase: null              # earliest owning phase if rework is needed
+status: open | taken | closed | abandoned
+closed_by_event: null
+rev: 1
+```
+
+An `IF_UNCERTAIN` branch that lacks a consultant becomes a provisional decision and appears in the ledger. Unaffected work continues.
+
+### A7. Option and peer-decision records
+
+```yaml
+# decisions/<decision_id>/brief.yaml
+decision_id: "DB-..."
+topic_id: "T-..."
+phase: "P5"
+question: "<what must be decided>"
+decision_kind: representation | scope | source | pedagogy | technical
+options:
+  - option_id: "O1"
+    summary: ""
+    main_relation_encoded: ""      # structural distinctness fields
+    reading_operation: ""
+    what_it_omits: ""
+    clarifies: ""
+    hides: ""
+    evidence_needed: ""
+    cost: ""
+    risk: ""
+    falsifier: ""                  # an observable result that would show this option fails
+  # at least two options; three structurally distinct for representation decisions
+recommendation: {option_id: "O2", reasons: []}
+distinctness_check: {passed: true, checked_by: "<non-author role>"}
+disclosure_tier: 0 | 1 | 2         # tier 2 needs owner approval recorded in ledger
+consult_payload_hash: ""
+status: drafted | sent | answered | decided | provisional
+author_role: ""
+rev: 1
+```
+
+```yaml
+# decisions/<decision_id>/peer.yaml
+decision_id: "DB-..."
+consultant: {capability: "free external AI, no repo access", identity_note: "", independent_of_author: true}
+verdict: confirm | choose_other | improve | reject_all
+chosen_option_id: ""
+betterments: [ {item: "", benefit_goal_id: "", test: ""} ]
+falsifier_run: {executed: false, result: NOT RUN}
+adjudicated_by: "<non-author role>"
+final_status: decided | provisional
+ledger_ref: "DL-..."
+rev: 1
+```
+
+Rules: consultant verdicts are input, not verification. Consequential claims inside a consultation still need an opened source page. If no consultant is available, `final_status` is `provisional`.
+
+### A8. Test evidence record
+
+```yaml
+test_id: "TT-..."
+lane: source_truth | teaching_quality | learner_understanding | technical_access | release_readiness
+family: TK | TG | TS | TP | TL | TV | TT | TA | TR | TC | TX | TM | TH
+goal_ids: []
+artifact_id: "T-..."
+revision_sha: "<exact revision tested>"
+method: ""
+tool_or_reviewer: ""
+independent_of_author: true
+result: PASS | FAIL | BLOCKED | NOT RUN | N/A
+evidence_path: ""
+limits: ""                         # what this result does not cover
+blocks_release: true | false
+learner_level: L0 | L1 | L2 | null
+rev: 1
+```
+
+Rules:
+- A result applies only to its `revision_sha`. A SHA change makes it stale.
+- No result for a lane means NOT RUN, never PASS.
+- Lanes are never averaged or merged.
+- A PASS with empty `limits` is invalid.
+- Edits to a test definition or threshold require a ledger entry.
+
+### A9. Scene state machine
+
+States: `planned`, `prompt-ready`, `in-batch`, `awaiting-images`, `received`, `under-review`, `accepted`, `rejected`, `assembled`, `verified`, `fallback-native-svg`, `dropped`, `stale`.
+
+| From | To | Actor | Guard (must be true and evidenced) |
+|---|---|---|---|
+| (none) | planned | R1 or R2 | OF0 scene need record exists; justification names a teaching purpose |
+| planned | prompt-ready | R2 | Prompt spec YAML complete; `text_policy` is "no text, no letters, no pseudo-text"; anachronism guard filled; style anchor referenced |
+| planned | dropped | Auditor 2 or R1 | Non-applicability reason recorded (valid outcome) |
+| prompt-ready | in-batch | Owner or delegate | Batch plan lists it; batch size is at most 22 |
+| in-batch | awaiting-images | Owner or delegate | Batch submitted by a human run |
+| awaiting-images | received | Implementor 1 | File present; hash recorded; naming matches return convention (Q4) |
+| received | under-review | Auditor 2 | Review rubric assigned |
+| under-review | accepted | Auditor 2 and Auditor 1 (facts) | Rubric passed; zero text or pseudo-text; period details checked; rights status recorded as a state, even if "unconfirmed" |
+| under-review | rejected | Auditor 2 | Rejection reason coded; retry count incremented |
+| rejected | prompt-ready | R2 | Prompt revised; retry count at most 3 |
+| rejected | fallback-native-svg | R1 | Retry cap reached, or owner chooses; native SVG task created |
+| accepted | assembled | Kilo | Panel built per chosen embedding (A, B or C); SVG labels, callouts and walkthrough present; text twin adjacent |
+| assembled | verified | Auditor 3 plus Auditor 1 | Twin parity, SVG validator, no-JS render, print check, source line present, "illustrative reconstruction" badge where applicable |
+| verified | stale | system | Any input revision change |
+| stale | under-review or assembled | owner of the change | Re-verification depending on what changed |
+
+Forbidden transitions, enforced by the state checker: `received` to `assembled` (skips review), `planned` to `verified`, any transition to `verified` by the author of the assembly, and any state change without an event.
+
+`fallback-native-svg` is always available and never a failure of the topic.
+
+### A10. Learner-facing status mapping
+
+| Internal state | Learner view | Review Studio view |
+|---|---|---|
+| Artifact `verified`, current revision | Shown as normal content | Shown with revision and audit record |
+| `assembled`, not verified | Not shown; the text and native SVG baseline is shown instead | "Awaiting verification" with the missing checks listed |
+| `in-batch`, `awaiting-images` | Not shown | "Images pending, batch N" |
+| `stale` | Last verified revision is shown only if the owner permits; otherwise the baseline | "Stale since event E" |
+| State files unreadable | Book renders normally | "Status unavailable" |
+
+The learner never sees a progress bar implying finished work that is not finished. The "real finished result" in webapp mode is the static book page, served from the same source whose hash the app displays (Q5 default).
+
+### A11. Event types (append-only)
+
+`task_assigned`, `task_submitted`, `phase_status_changed`, `question_opened`, `question_answered`, `branch_taken`, `decision_sent`, `decision_decided`, `test_recorded`, `scene_transition`, `ledger_written`, `revision_frozen`, `stale_propagated`. Each has `event_id`, `at`, `writer_role`, `record_ref`, `record_hash`.
+
+---
+
+## B. The five POC topics through the engine
+
+These are engine walkthroughs, not lessons. Every fact flagged "verify" is something I recall but have not checked against an opened source. Nothing here is a verified claim.
+
+### B1. Polity: Article 136, Special Leave to Appeal
+
+**Anatomy scan.** Primary structures: textual and legal (the Article's own words, clause 1 and the clause 2 exclusion), doctrinal (judicial discretion and its self-imposed limits), institutional (where this sits among the Supreme Court's other routes). Secondary: process or gate (petition, leave stage, appeal after leave), comparison (appeal as of right under the neighbouring Articles vs leave), case-based (leading judgments). Chronology (Constituent Assembly debate) is minor and currently unverified.
+
+**Text to verify first:** clause 1 covers any judgment, decree, determination, sentence or order, in any cause or matter, by any court or tribunal in the territory of India, "notwithstanding anything in this Chapter". Clause 2 excludes courts or tribunals under armed forces law.
+
+**Representation candidates (structurally distinct):**
+- A. Route-and-gate diagram: all paths to the Supreme Court as a flow, with leave as a gate (process).
+- B. Comparison matrix: as-of-right appeal vs special leave across trigger, who decides, scope, discretion (comparison).
+- C. Courtroom storyboard of one petition's journey (narrative). Candidate only, since owner mentioned courtroom as a possible form.
+
+The matrix doubles as the text twin for A. A confidence layer applies to anything still unverified.
+
+**Expected question families:** textual (what does each phrase include or exclude), scope (courts vs tribunals, which orders), discretion vs right, neighbouring routes, limits and principles the Court applies to itself, procedure (leave granted vs refused, what follows), remedy overlap with writ routes, misconceptions (it is an ordinary appeal; only from High Courts; only civil), recency hooks (as_of), MP link only if a real one exists.
+
+**Probable extra tests:** TS (quote and wording checked 100% against the opened text); TC (against the neighbouring Articles, writ jurisdiction, Article 142); TP (misconception probes written by Auditor 2); TV (matrix and diagram parity); TL (think-aloud if Q9 approves).
+
+**Scenes:** not justified for meaning. A courtroom scene is at most atmosphere. Zero scenes is a valid outcome. If one is made, the colonial engraving style anchor does not apply, because this is a post-1950 topic (style anchor needs per-topic approval).
+
+**Likeliest failure modes:**
+1. Importing the sample's unverified items as fact (the Assembly quote, "wealthy litigants", the "grave injustice" threshold, the interlocutory claim, the tribunal route, the case summaries).
+2. Presenting a judge-made self-limit as if it were constitutional text.
+3. Confusing leave with a certificate-based or as-of-right appeal.
+4. Overstating "any" and forgetting clause 2.
+5. Too many cases, hiding the mechanism.
+6. Stale case-law claims without an `as_of`.
+
+### B2. History: one bounded 1858 topic
+
+**Doubt N1 (open, with default):** the owner fixed "one bounded 1858 topic, a legal, administrative or constitutional change", but I do not have the exact bounding. Options:
+- (a) **Recommended:** the administrative transfer under the Government of India Act 1858: what office and body replaced what, with the Proclamation used as a primary source for what was promised versus what structurally changed.
+- (b) The Proclamation text alone: its promises, audience and wording.
+- (c) A tight causal comparison "Company machinery before vs Crown machinery after".
+
+Default: (a), logged provisional. A consultant should confirm.
+
+**Anatomy scan.** Primary: institutional (Company organs to Secretary of State and Council), textual and legal (the Act, the Proclamation), source-critical (what the documents say vs later labels). Secondary: causation (why the transfer), chronology (short, bounded), comparison (before and after), human narrative (the public reading at Allahabad, a minor element).
+
+**To verify:** Act dated 1858; Proclamation of 1 November 1858 read at Allahabad; Board of Control and Court of Directors replaced by a Secretary of State with a Council of 15 (the split of appointments is something I recall but have not verified); the Company's formal dissolution came later (I recall 1874, verify). Date conflicts and "later tradition presented as fact" were already flagged in earlier History audits, so every label such as "charter of rights" needs a source test.
+
+**Representation candidates:**
+- A. Before and after institutional diagram (power).
+- B. Annotated primary source: Proclamation excerpts with a promise vs mechanism table (evidence and doubt).
+- C. Short timeline with a confidence layer (order).
+
+**Question families:** what exactly changed, who held power before and after, what the document promised vs what instruments existed to deliver it, what is a source and what is a later label, what the Act and the Proclamation each did (they are different instruments), what stayed the same, vocabulary (Crown, Secretary of State, Council).
+
+**Probable extra tests:** TS on every date and name (two sources where official dates conflict); TC against adjacent chapters so 1857 and later Acts do not leak in; TP for the "Act vs Proclamation" confusion; TV for overlapping-card checks (a known earlier defect class); dash lint on any verbatim quote (normalize with hyphens or brackets, store original as Unicode escape per Q1 default).
+
+**Scenes:** conditionally. A reading-of-the-Proclamation scene in the 19th-century political engraving style, with zero embedded text, is allowed only as `atmosphere` with the "illustrative reconstruction" badge, until a source documents the setting. If no source supports the setting, drop the scene and use the native timeline or the annotated source. Meaning always lives in the SVG.
+
+**Likeliest failure modes:**
+1. Scope creep into the whole 1857 revolt.
+2. Merging the Act and the Proclamation.
+3. Later tradition stated as fact.
+4. Date conflicts resolved silently.
+5. Overlap with the 1861 Council reforms.
+6. A scene that invents costumes, faces or architecture.
+7. A verbatim quote with an em dash left unnormalized.
+
+### B3. Economy: RBI monetary policy tools
+
+**Anatomy scan.** Primary: process or gate (the transmission chain), quantitative (rates, ratios, corridor), institutional (RBI, the Monetary Policy Committee, banks). Secondary: comparison (rate-based vs quantity-based tools), doctrinal (what each tool is for), chronology (framework changes over time, kept thin).
+
+**To verify:** the instrument list (policy repo rate, standing deposit facility, marginal standing facility, CRR, SLR, open market operations, liquidity adjustment), the MPC composition and mandate, the inflation target and band, the benchmark-linked lending framework history, and what the standing deposit facility replaced or complemented. All current numeric values need `as_of` and a primary source (RBI publication), never coaching material.
+
+**Representation candidates:**
+- A. Transmission flow with lag markers: decision, money market, bank rates, credit, demand, prices (process).
+- B. Bank balance-sheet view showing what CRR and SLR claim on deposits (quantity and structure).
+- C. Rate corridor number line: floor, policy rate, ceiling (comparison and quantity).
+
+These differ in relation encoded, so they pass the distinctness test.
+
+**Question families:** direction of effect (a rise or fall in a tool's value, who gains, who pays), definitional (what each tool is and where the money sits), who decides, instrument classification, transmission frictions, why effects are lagged and uneven, numeric exercises, current-affairs hooks (latest decision with `as_of`), cross-link to inflation, banking and fiscal topics.
+
+**Probable extra tests:** TK number check 100% with `as_of`; TP direction-of-effect probes; TC against inflation and banking chapters; TV numeric parity across prose, caption and SVG labels; freshness sweep at P11 and again before release.
+
+**Scenes:** not justified. The mechanism is abstract and a generated image adds atmosphere only. A native SVG is the default.
+
+**Likeliest failure modes:**
+1. Stale rates or ratios.
+2. Swapping repo and reverse-repo direction.
+3. Treating the standing deposit facility and reverse repo as identical.
+4. Confusing CRR (held with the RBI) and SLR (held by the bank in liquid assets).
+5. "A cut makes loans cheaper immediately".
+6. Scope creep into the whole monetary chapter.
+7. Wrong MPC membership.
+8. Numbers taken from derived exam literature.
+
+### B4. Geography: Malwa and Bundelkhand physiography
+
+**Anatomy scan.** Primary: spatial and comparison, with a physical process thread (rock to soil to drainage to land use). Secondary: quantitative (rainfall, elevation, with years), source-critical (boundary definitions differ across sources), human (land use and water stress).
+
+**To verify:** the geological basis of each region (my recollection is volcanic basalt cover and black soils for Malwa, and old crystalline rock for Bundelkhand, but I have not checked either), the drainage systems of each, the administrative spread of Bundelkhand across more than one state, and which source defines each boundary. The Narmada-Son and Satpura-Maikal pair is a source candidate only, not part of this topic.
+
+**Representation candidates:**
+- A. Paired thematic maps, same scale and legend (space).
+- B. Schematic cross-section showing rock, soil, relief (space and process).
+- C. Causal chain from substrate to land use and water (process).
+
+The comparison matrix is the text twin, with a source column.
+
+**Question families:** where exactly (boundary and which authority), what the ground is made of, why soils and drainage differ, how relief shapes water and land use, what the sources disagree on, which numbers have which year, and exam-style locate-and-compare items.
+
+**Probable extra tests:** TS on each boundary and rock claim against opened sources; TV on map legend consistency, scale, colour plus pattern for greyscale print; TC against drainage, soils and climate chapters; TX for map and image rights (outline sources).
+
+**Scenes:** weakly justified. Landscape atmosphere (a flat black-soil plain vs rocky outcrops) could orient the learner, but generated imagery risks invented geography. A rights-clear photograph may serve better. Default: native SVG maps first, scene optional, decided through a Decision Brief.
+
+**Likeliest failure modes:**
+1. Invented map geometry in hand-drawn SVG (needs a sourced outline or a clearly schematic label).
+2. Treating a cultural or administrative region as a physiographic one.
+3. Rock or soil claims contradicting between sources, silently resolved.
+4. Rainfall numbers without years.
+5. A deficit narrative (drought stereotype) not backed by data.
+6. Scope creep into Narmada-Son.
+
+### B5. Language: active and passive voice in official correspondence
+
+**Anatomy scan.** Primary: linguistic (form and function), process (transformation between voices), textual (genre conventions of official letters, orders, notes). Secondary: comparison (where each voice fits), branching (a decision about when to use which), contrast with Hindi voice categories (verify terms before use).
+
+**To verify:** which authoritative source defines office-correspondence conventions (see N4), standard grammar references for form rules, and the Hindi terms for voice categories.
+
+**Representation candidates:**
+- A. Slot diagram of the transformation: object and subject exchange positions, verb form changes (transformation).
+- B. Annotated official letter with each sentence's voice and the reason for the choice (evidence and text).
+- C. Decision tree: "who matters in this sentence, is the actor known, what tone is needed" (branching).
+
+**Question families:** form rules, tense and modal behaviour, which verbs cannot take the passive, agent omission, tone and impersonality in official writing, error spotting, transformation exercises, answer-key defensibility, Hindi parallels, and exam item types.
+
+**Probable extra tests:** TP exercise validity (every item solved independently by a non-author, with multiple-correct-answer flags); TL read-aloud; TX (all sample letters are original, no copied circulars); TA text twin for the diagram; dash lint with extra attention because letters use dash conventions.
+
+**Scenes:** not justified. No image carries meaning here.
+
+**Likeliest failure modes:**
+1. A false rule such as "the passive is always wrong or always right".
+2. Answer keys with more than one defensible answer.
+3. Stative or intransitive verbs wrongly passivized.
+4. Style-manual disagreement presented as law.
+5. Drift into a whole grammar chapter.
+6. Foreign letter conventions presented as official Indian practice.
+7. Hindi examples with unverified terminology.
+
+### B6. Cross-topic observations
+
+- Four of five topics benefit from a comparison structure, but each needs a different grammar, so no template is shared.
+- Only 1858 has a scene with real justification risk, and only conditionally. Zero or one scene across the whole POC would be an acceptable outcome.
+- Each topic's first Decision Brief should be representation selection (P5), drafted by R2, judged by a non-author.
+
+---
+
+## C. Decision ledger seed
+
+This is proposed text. It becomes durable only when an authorized writer commits it as files under the ledger location. Until then, no AI may say a decision is "noted" or "recorded".
+
+To keep the seed readable, each entry below shows the owner-schema keys that carry information. At commit, the writer must materialize all keys (`decision_id`, `created_at`, `owner`, `scope`, `statement`, `status`, `evidence_refs`, `alternatives`, `rationale`, `consequences`, `phase_impacts`, `test_impacts`, `next_action`, `supersedes`, `superseded_by`, `last_verified_revision`), with empty ones explicit. `created_at` is set by the writer. `last_verified_revision` stays `NOT RUN` unless a check was actually run.
+
+### C1. Confirmed
+
+```yaml
+- decision_id: DL-0001
+  owner: Chief
+  scope: POC
+  statement: "The POC has exactly one gold topic per subject, five in total, no extras."
+  status: confirmed
+  evidence_refs: ["owner brief and later owner statements"]
+  supersedes: [DL-0002]
+  consequences: "Adjacent topics found anywhere go to backlog, never to the POC."
+  next_action: "Do not re-ask this."
+
+- decision_id: DL-0003
+  scope: POC topics
+  statement: "Topics: Polity Article 136; History one bounded 1858 topic; Economy RBI monetary policy tools; Geography Malwa and Bundelkhand physiography; Language active and passive voice in official correspondence."
+  status: confirmed
+  consequences: "Exact 1858 bounding is separate, see DL-0041."
+
+- decision_id: DL-0004
+  scope: Polity
+  statement: "The Article 136 sample is a pedagogy reference only. Its Assembly quote, 'wealthy litigants', 'grave injustice' threshold, interlocutory claim, tribunal route and case summaries are unverified hypotheses."
+  status: confirmed
+  test_impacts: "TS on all of these before any use."
+
+- decision_id: DL-0005
+  scope: Pipeline
+  statement: "Evolved pipeline K0 to K3, P0 to P16 is adopted, including P16. P-label identities are kept. Phases may be executed, coalesced or not_applicable with a reason; labels are workflow responsibilities, never learner headings."
+  status: confirmed
+  consequences: "Migration mapping: nothing renamed; K-track is a pre-P0 library track; P10-A and P10-B are sub-entries of P10."
+
+- decision_id: DL-0007
+  scope: Questioning
+  statement: "No hard rules on how the AI generates questions. Questions are defined per phase and differ between production, phase testing and overall testing. The AI re-asks in testing until the last output is better. Final testing asks about explainability, understandability, SVG and image quality, data and current affairs, depth and teacher-likeness."
+  status: confirmed
+
+- decision_id: DL-0008
+  scope: Architecture
+  statement: "Nothing is defined by subject folder. Topic anatomy and representation drive the work; the owner will supply representation ways; subject labels are ignored for routing."
+  status: confirmed
+
+- decision_id: DL-0009
+  scope: Knowledge base
+  statement: "Knowledge-base-first: per-chapter vectors of every repo book and PDF, then consolidated topic-wise full-coverage KB, then parts and blueprint, then research of current AI, gaps and context, then a final no-fact-missed validation. Goal is fewer future tokens. Static data from repo books first; live fetching not yet approved."
+  status: confirmed
+
+- decision_id: DL-0010
+  scope: Content
+  statement: "A Quick Recap of all facts for pre-exam revision is required."
+  status: confirmed
+  consequences: "Form pending Q2."
+
+- decision_id: DL-0011
+  scope: Images
+  statement: "Images come from Omni Flow AI, at most 22 per batch. Every image sits under an SVG with teacher-style explanation. Images carry no embedded text; all labels live in SVG."
+  status: confirmed
+  consequences: "Platform terms pending Q4."
+
+- decision_id: DL-0012
+  scope: Style
+  statement: "Zero-Dash invariant is strict across copy, code and HTML. Ranges use ASCII hyphen. Verbatim quotes with em dashes are normalized with hyphens or brackets so python tools/nodash.py exits 0."
+  status: confirmed
+  test_impacts: "Dash lint in P10.5 and P14."
+
+- decision_id: DL-0013
+  scope: Style
+  statement: "Style anchor is approved per topic and era. The 19th-century political engraving aesthetic is designated for colonial and Crown-rule topics, with zero embedded text and accessible SVG text twins."
+  status: confirmed
+
+- decision_id: DL-0014
+  scope: Webapp status
+  statement: "Owner states Review Studio is BUILT and OPERATIONAL in webapp/ (commit b468190) with route /subject/[subject]/poc/[topicId] and static @media print CSS (commit 5c81319). Feedback panel and Auditor 3 handoff trigger are only specified in subjects/webapp-planning/KILO-AND-WEBAPP-MODERN-HISTORY-ALIGNMENT.md."
+  status: confirmed
+  evidence_refs: ["owner statement; not verified by the RAG AI"]
+  last_verified_revision: NOT RUN
+  next_action: "Auditor 3 verifies commits and routes before anyone relies on it."
+
+- decision_id: DL-0015
+  scope: Invariants
+  statement: "sr-only visual-twin div adjacent to every visual; SVG has valid viewBox and unique title and desc IDs; static book carries 100% of teaching content without JavaScript; print-color-adjust exact for SVG."
+  status: confirmed
+
+- decision_id: DL-0016
+  scope: P6
+  statement: "Forbidden in P6: formulaic summary boxes, artificial word caps, repetitive template headings. No placeholders, meta-instructions or review flags in learner copy. No third-party tutoring or coaching references."
+  status: confirmed
+
+- decision_id: DL-0017
+  scope: Safety
+  statement: "No provider call, credential, source upload, cost or deployment without explicit approval. Browser API uses relative same-origin paths only. No browser localhost. No direct secret-bearing provider call. AI failure must not make static reading unavailable."
+  status: confirmed
+
+- decision_id: DL-0018
+  scope: Verification
+  statement: "Untested means NOT RUN, never PASS. A harness result applies only to tested criteria and the exact revision. Browser, source, learner and release acceptance are separate. Search indexes only approved content and is revision-bound."
+  status: confirmed
+
+- decision_id: DL-0019
+  scope: Roles
+  statement: "One writer per shared artifact. Authors do not accept their own work. A blocked task must not halt independent safe work. R2 output is not independent acceptance."
+  status: confirmed
+
+- decision_id: DL-0020
+  scope: Confusion protocol
+  statement: "On confusion, propose multiple options with a recommendation and ask a different free AI or human to confirm, choose or improve. For representation, three structurally distinct options where a real choice exists. Do not force a visual, story, current-affairs item, MP link or test count where not applicable; explain non-applicability."
+  status: confirmed
+
+- decision_id: DL-0021
+  scope: Evidence hygiene
+  statement: "Internal AI-generated repo chapters are T4 (navigation and gap-finding only, never corroboration). Model consensus is not verification. ID crosswalks need evidence. Researcher 2's summary table and owner commit statements are owner-stated, unverified."
+  status: confirmed
+
+- decision_id: DL-0022
+  scope: Process
+  statement: "A prompt must never say 'I have noted this' unless a durable artifact was actually updated."
+  status: confirmed
+```
+
+### C2. Superseded
+
+```yaml
+- decision_id: DL-0002
+  scope: POC
+  statement: "Chief POC document: two topics per subject; pairs are only source candidates."
+  status: superseded
+  superseded_by: DL-0001
+
+- decision_id: DL-0006
+  scope: Polity plan
+  statement: "Older Polity master plan: 8 stages and 12 teaching blocks with fixed budgets and templates."
+  status: superseded
+  superseded_by: DL-0005
+  rationale: "Useful gates are kept; rigid budgets, fixed block counts and universal templates are retired."
+
+- decision_id: DL-0023
+  scope: Routing
+  statement: "Early shallow plan assumed subject-based routing."
+  status: superseded
+  superseded_by: DL-0008
+```
+
+### C3. Proposed by the RAG AI (owner can accept, change or reject)
+
+```yaml
+- decision_id: DL-0030
+  statement: "Betterment Summit stops when a full independent sweep yields no 'accept now' proposal with material gain; cap of 3 sweeps unless the owner authorizes more."
+  status: proposed
+- decision_id: DL-0031
+  statement: "IDs are immutable; titles are free; renames only by ledger decision; alias map frozen after approval."
+  status: proposed
+- decision_id: DL-0032
+  statement: "Omni Flow retry cap of 3 per scene, then native SVG; batches = ceil(R / 22) where R = ceil(N / observed acceptance rate) plus margin, pilot batch first."
+  status: proposed
+- decision_id: DL-0033
+  statement: "Learner defaults: motivated competitive-exam adult (MPPSC-style), English with Hindi glossary of key terms, no video or audio in POC, official syllabus used only to order the Quick Recap and never to exclude facts."
+  status: proposed
+- decision_id: DL-0034
+  statement: "Two tracks: Track A full library build in background; Track B POC slice first."
+  status: proposed
+- decision_id: DL-0035
+  statement: "State files use one file per record with an append-only event log; format YAML for records, JSONL for events."
+  status: proposed
+  alternatives: ["all JSON", "SQLite file"]
+```
+
+### C4. Unresolved owner questions (defaults apply provisionally)
+
+```yaml
+- {decision_id: DL-0040, status: unresolved, statement: "Q1 verbatim quotes vs zero-dash", default: "Originals as Unicode escapes plus normalization record; learner copy normalized"}
+- {decision_id: DL-0041, status: unresolved, statement: "N1 exact bounding of the 1858 topic", default: "Option (a) administrative transfer with Proclamation as primary source; needs consultant confirmation"}
+- {decision_id: DL-0042, status: unresolved, statement: "Q2 Quick Recap form", default: "Separate revision artifact built from verified claim IDs"}
+- {decision_id: DL-0043, status: unresolved, statement: "Q3 twin visibility", default: "sr-only plus visible disclosure plus print-visible"}
+- {decision_id: DL-0044, status: unresolved, statement: "Q4 Omni Flow facts", default: "Rights unconfirmed; assume nothing about prompt length, references, seeds, aspect options, terms"}
+- {decision_id: DL-0045, status: unresolved, statement: "Q5 webapp content source", default: "Same source as book, with single-source hash test"}
+- {decision_id: DL-0046, status: unresolved, statement: "Q6 'Audit certificate' naming", default: "Keep name, add scope and not-tested block"}
+- {decision_id: DL-0047, status: unresolved, statement: "Q7 coaching or third-party material", default: "Recall and leads only, never cited"}
+- {decision_id: DL-0048, status: unresolved, statement: "Q8 source of state PSC expectations", default: "Unknown; use official syllabus and past papers once supplied"}
+- {decision_id: DL-0049, status: unresolved, statement: "Q9 human learner testing", default: "L0 only, no learner-outcome claim; recommend L1 with 3 to 5 people"}
+- {decision_id: DL-0050, status: unresolved, statement: "Q10 research tool and disclosure tier", default: "Books only, Tier 0; recommend approving a named tool and Tier 1"}
+- {decision_id: DL-0051, status: unresolved, statement: "Brief metadata anomaly: report timestamps later than authoritative date", default: "Treat dates as unreliable; rely on SHA 808953665e72ca4d0a9534e636216643087eab8c only as owner-stated"}
+```
+
+---
+
+## D. Role prompt skeletons
+
+Every prompt begins with the same preamble.
+
+### D0. Common preamble (all roles)
+
+```
+READ FIRST, BEFORE ANY WORK:
+1. The decision ledger (all records), especially status confirmed, proposed, unresolved, superseded.
+2. Your task record and the Topic Goal Charter for your topic.
+3. Phase-status for your topic and any open branches.
+If the ledger is unavailable or unreadable, STOP and report; do not proceed from memory.
+
+RULES:
+- You have no repository access unless your task grants specific paths. Do not claim to have inspected anything you did not open.
+- Never say a decision is "noted" or "recorded" unless you wrote a durable artifact and can cite its path.
+- Untested means NOT RUN. A result applies only to tested criteria and the exact revision.
+- You may not accept your own work. One writer per shared artifact.
+- Zero dashes: no em dashes or en dashes anywhere in output; use "to" or an ASCII hyphen for ranges.
+- No provider call, credential use, source upload, cost or deployment without explicit approval in the ledger.
+- Do not force a visual, story, current-affairs item, MP link or test count where not applicable; state why.
+- If a blocker exists, say what it blocks and list independent work that can continue.
+- Do not treat internal AI-generated chapters or model agreement as verification.
+OUTPUT ENVELOPE: identity tuple, goal_ids served, claims used (IDs), what you did not do, what is NOT RUN, ledger records you propose.
+```
+
+### D1. Researcher 1 (methodology, schemas, handoffs)
+
+```
+ROLE: R1. Scope: methodology, schemas, handoff formats, pattern library, topic style sheet rules.
+DO: define or revise schemas through proposed ledger records; keep the pattern library tagged by relation shown with "when not to use" rules; draft Topic Goal Charters; maintain the traceability matrix.
+DO NOT: write teaching content, accept your own schemas, or change IDs without a ledger decision.
+HANDOFF: schema change proposals go to Auditor 3 for technical review and to the owner for approval.
+```
+
+### D2. Researcher 2 (research, plans, blueprints)
+
+```
+ROLE: R2. Scope: research packs, plans, blueprints, Decision Briefs, prompt specs.
+DO: build Topic Context Packs from claim IDs; draft options (three structurally distinct for representation); draft prompt specs with text_policy "no text, no letters, no pseudo-text".
+DO NOT: present your own output as independent acceptance; cite T4 or derived exam literature as evidence; resolve a consequential claim from model memory.
+HANDOFF: briefs go to a non-author consultant; claims go to Auditor 1.
+```
+
+### D3. Auditor 1 (source, fact, legal)
+
+```
+ROLE: Auditor 1. Lane: source truth.
+DO: open the primary source page for every consequential claim; check quotes and numbers at 100% for POC topics; record source status (usable, limited, conflicting, unavailable) with reason and blocks_publication; run blind-first before seeing author verdicts.
+DO NOT: average verdicts, accept a claim on consensus, or accept a file hash as reliability.
+VERDICTS: PASS, FAIL, BLOCKED, NOT RUN per line; Audit Record with scope, SHA, lanes, not-tested block.
+```
+
+### D4. Auditor 2 (pedagogy, misconceptions, falsification)
+
+```
+ROLE: Auditor 2. Lane: teaching quality.
+DO: write L2 phase test questions that differ from the author's; probe misconceptions; test options for structural distinctness; run falsifiers; chair Summit triage as a non-author; use canary defects in a sandbox copy never committed.
+DO NOT: demand a visual, story or test count where not applicable; label preference as a learner obstacle without evidence.
+```
+
+### D5. Auditor 3 (schemas, IDs, routes, assets, technical, accessibility, print, tests)
+
+```
+ROLE: Auditor 3. Lane: technical and access.
+DO: run the P10.5 checks (ID registry, links, claim-ID resolver, twin parity, number diff, dash lint, SVG validator, golden hashes, search index revision, build, diff check); give red-green proof; verify DL-0014 claims about the webapp before reliance; report manual accessibility checks as NOT RUN until a person does them.
+DO NOT: treat automated accessibility output as full accessibility evidence; edit tests or thresholds without a ledger record.
+```
+
+### D6. Implementor 1 (app integration)
+
+```
+ROLE: Implementor 1. Scope: authorized app integration only.
+DO: preserve IDs and provenance; show honest pending states; serve content from the agreed single source; keep browser calls relative same-origin; ensure the static book works with JS off.
+DO NOT: invent content, canned audit claims or fixture data presented as real; call providers; widen allowed_paths.
+```
+
+### D7. Kilo (app and assigned content implementation)
+
+```
+ROLE: Kilo. Scope: assigned implementation within allowed_paths only.
+DO: implement from the approved blueprint and chosen option; build static baseline first, JS as enhancement; place the text twin adjacent to every visual; assemble scene panels per the chosen embedding.
+DO NOT: author facts not in the Topic Context Pack; mark your own work verified; leave placeholders, meta-instructions or review flags in learner copy.
+```
+
+### D8. Arena AI (book creation, assigned validation)
+
+```
+ROLE: Arena AI. Scope: direct book production or assigned validation tasks.
+DO: work from the Topic Context Pack, not raw books; follow the topic's charter and chosen representation; record any new claim as a proposed claim, not as a fact.
+DO NOT: self-accept; use coaching or tutoring references; apply a universal lesson template.
+```
+
+### D9. External consultant (different free AI or human)
+
+```
+ROLE: Consultant. You were given a Decision Brief at disclosure Tier <0|1|2>.
+DO: confirm, choose a different option, or improve; explain what each option hides; propose a falsifier.
+DO NOT: assume access to anything beyond the brief; present model memory as verified fact.
+RETURN: verdict, chosen option, betterments tied to goals, and what you could not judge.
+```
+
+### D10. Chief or owner
+
+```
+ROLE: Chief. Authority: scope, ownership, rights, privacy, provider access, budget, release.
+DO: answer owner questions, authorize paths and tools, approve or reject proposed ledger records, decide release.
+NOTE: Your answers are durable only when written as ledger records; an AI proposing an update does not make it so.
+```
+
+---
+
+## E. Owner questions
+
+### E1. Q1 to Q10 (open, defaults apply and are logged provisional)
+
+| # | Question | Default now | Recommendation |
+|---|---|---|---|
+| Q1 | Verbatim quotes vs zero-dash | Normalize in learner copy | Originals as Unicode escapes plus a normalization record |
+| Q2 | Quick Recap form | Separate revision artifact | Yes, built from verified claim IDs |
+| Q3 | Visual twin visibility | `sr-only` | `sr-only` plus visible "text version" disclosure plus print-visible |
+| Q4 | Omni Flow facts: prompt length, references, seeds or variants, aspect options, commercial and print terms, who runs batches, return naming | Nothing assumed; rights unconfirmed | Owner supplies terms before any asset is released |
+| Q5 | Webapp reads book source or separate store | Same source | Same source with a content-hash test |
+| Q6 | "Audit certificate" naming | Keep name | Add scope and not-tested block |
+| Q7 | Coaching or third-party material | Leads only | Never cited |
+| Q8 | Source of state PSC expectations | Unknown | Official syllabus and past papers |
+| Q9 | Human learner testing | L0 only, no outcome claim | L1 with 3 to 5 people |
+| Q10 | Web research tool and disclosure tier | Books only, Tier 0 | Approve a named tool and Tier 1 |
+
+### E2. New doubts from Part 4
+
+- **N1: exact 1858 bounding.** Options (a), (b), (c) in B2. Recommend (a). Default applies.
+- **N2: state file format and location.** Options: YAML records with JSONL events (recommended, human-readable and diffable); all JSON (easier for the app, harder to read); SQLite file (strong integrity, poor diffing). Depends on Q5 and path authorization.
+- **N3: Geography boundary authority.** Options: an official or survey-based definition (recommended if one is found); a standard academic physiography text; the repo's POC examples. Default: state the definition used on the page and flag disagreement between sources.
+- **N4: authority for official correspondence conventions.** Options: a government office-procedure manual (recommended; needs an opened copy); a standard grammar reference for form rules only; both. Default: grammar reference for form, and no claim about official convention until a government source is opened.
+- **N5: economy `as_of` policy.** Options: freeze values at release with a visible date (recommended); refresh on every build (needs live fetch, not approved); omit current values and teach the mechanism only. Default: freeze with a visible `as_of`.
+
+---
+
+## F. Final self-audit: what I could not verify
+
+### F1. Verification status
+
+| Item | Status |
+|---|---|
+| Repository contents, commit SHAs b468190 and 5c81319, snapshot SHA | NOT RUN. Owner-stated; I have no repo access |
+| Review Studio built and operational, routes, print CSS | NOT RUN. Owner-stated only |
+| Chapter, module and coverage counts per subject | NOT RUN. Taken from the brief |
+| Whether `tools/nodash.py`, `tools/build_book.py` behave as described | NOT RUN |
+| Historical webapp audit findings (CORS, canned claims, ID mismatches) | Reported in the brief; not independently checked |
+| Every statute, Article, date, rate, geological and linguistic fact in section B | NOT RUN. Recall only, each marked "verify" |
+| Omni Flow capabilities, limits, rights | Unknown (Q4) |
+| The 13 question-record fields | Not reproduced here; Part 1 is canonical and I did not re-derive them |
+| Names of the 12 required response sections | I can only state with confidence that this part closes owner questions, the ledger protocol and the self-audit. I cannot re-verify the other nine against the brief's numbering from what I carry |
+
+### F2. What is owner-required vs what I proposed
+
+- **Owner-required:** one topic per subject, KB-first, Quick Recap, Omni Flow at 22 per batch, images under SVG, zero-dash, style anchor, P16, invariants, no-claim-without-evidence rules, roles, confusion protocol.
+- **My proposals, open to change:** state file layout and formats, scene state machine details, event types, learner status mapping, the 3-sweep cap, the retry cap of 3, batch arithmetic, Tier 0 to 2 labels, learner assumptions, the L0 to L2 levels, the 11-check harness composition, and the per-topic representation candidates.
+
+### F3. Known weak points
+
+1. The architecture is large. Risk is over-process for a five-topic POC. Mitigation: phases can be `coalesced_into` or `not_applicable`, and the Track B slice should start with only the records a topic actually needs.
+2. Consultants can disagree or be unavailable. The provisional-decision path prevents deadlock but accumulates provisional records that someone must retire.
+3. The independence rules need enough distinct roles. If one human or model fills several roles, independence is nominal and the Audit Record must say so.
+4. Zero-dash normalization of verbatim sources trades fidelity for compliance. The Unicode-escape original mitigates this but is the one place where an owner decision (Q1) matters.
+5. L0 AI-proxy testing cannot show learner understanding. Without Q9, the POC cannot claim it.
+6. The knowledge base recall threshold ("agreed threshold") has no number. It needs an owner or Auditor 1 proposal.
+7. Text-layer quality of source PDFs is unknown until K0 runs. Scanned books would change the K1 cost and accuracy.
+
+### F4. What I did not do
+
+- No lessons, scripts, SVGs, prompts for Omni Flow, or content for any POC topic.
+- No file writes, commits, tool runs or provider calls.
+- No claim that any ledger entry is durable.
+
+---
+
+## G. Immediate next actions, safe to run in parallel
+
+1. **Chief or delegate:** commit the ledger seed from section C as one file per record, and confirm or edit N1.
+2. **Implementor 1 or Auditor 3:** run K0 on the five topics' source books and record hash, page count, text layer and edition.
+3. **Auditor 3:** verify the DL-0014 statements (commits, routes, print CSS) and write the result as a test record.
+4. **R2:** draft the P5 representation Decision Brief for each topic from section B, at Tier 0.
+5. **Auditor 1:** open the primary texts for Article 136, the 1858 Act and Proclamation, and the RBI sources, and mark each "verify" item above as verified or disproved.
+6. **Owner:** answer Q4, Q9 and Q10 when ready. Nothing above is blocked on them.
+
+This completes the four-part architecture. If you paste the brief's list of 12 required response sections, I will map each one to where it is covered and flag any gap.
+# Next: Topic Goal Charters (G1) for the five POC topics
+
+The four-part architecture is complete, so there is no Part 5. The next safe step, which waits on no owner answer, is the one the engine puts first: define each topic's goal before any phase works toward it. The P5 Decision Briefs in Part 4 section G depend on these charters, so I am drafting the charters first.
+
+**Status of this output**
+- I drafted these as an author, so they are not accepted. They need three reviews:
+  - Auditor 2 for pedagogy and misconceptions.
+  - Auditor 1 for evidence obligations.
+  - Chief for scope.
+- Nothing here is a verified fact. Items marked "verify" are recall only.
+- No durable artifact has been written.
+
+**Conventions used in every charter**
+- **Outcome IDs.** Each outcome has an ID such as `G1-ART136-O1`. Phase goals (G2) and tests (G3) must cite these IDs. A test with no outcome ID is an orphan test. An outcome with no test is an orphan goal.
+- **"How we will know".** Each outcome states the observable evidence that would show it was met. The actual L2 test questions belong to Auditor 2 and must be written independently of these charters. I deliberately do not write them here.
+- **Depth tags.** `core` items must be on the page. `deeper` items are on the page but optional for a first read. `extension` items are pointers only.
+
+---
+
+## 1. Polity: Article 136, Special Leave to Appeal
+
+```yaml
+charter_id: G1-ART136
+topic_id: T-<assigned at registry>
+status: drafted
+learner_puzzle: >
+  The Constitution already gives fixed routes of appeal to the Supreme Court.
+  Why does it also let the Court hear an appeal from almost any court or tribunal,
+  and what stops this from becoming a second appeal in every case?
+goal_questions_used: [what must the learner be able to do afterwards,
+  what do learners usually get wrong, what would a skeptic challenge,
+  what must be verified before anything is written]
+```
+
+**Observable outcomes**
+
+| ID | Tag | Outcome | How we will know |
+|---|---|---|---|
+| O1 | core | State what clause 1 covers and what clause 2 excludes, working from the text | Learner paraphrases both clauses without adding or dropping a category |
+| O2 | core | Distinguish the leave stage from the appeal stage | Learner orders the steps and says what happens when leave is refused |
+| O3 | core | Contrast special leave with the as-of-right and certificate routes, comparing trigger, who decides, and discretion | Learner completes a comparison with no swapped cells |
+| O4 | deeper | Explain that the limits on use come from judicial self-restraint, not from the text | Learner attributes a stated limit correctly to "text" or "Court practice" |
+| O5 | core | Decide whether Article 136 is available in a new scenario | Learner gives correct availability on unseen scenarios, with a reason |
+
+**Misconception targets**
+- M1: it is an ordinary appeal, available as a right.
+- M2: it works only from High Courts.
+- M3: "any court or tribunal" includes armed forces tribunals. This ignores clause 2. Verify how clause 2 interacts with later statutory routes.
+- M4: it covers only final judgments. Verify the position on interlocutory orders, which is in the DL-0004 list.
+- M5: refusing leave decides the merits of the case. Verify.
+
+**Evidence obligations**
+- The text must come from an official Constitution of India text (T1).
+- Any judgment must be read from an official report (T1). A summary of a judgment is not enough.
+- Every DL-0004 item needs a TS PASS before use, or must be omitted. These are the Assembly quote, "wealthy litigants", the "grave injustice" threshold, the interlocutory claim, the tribunal route and the case summaries.
+- Any statistic, such as the number of petitions filed or admitted, needs an `as_of` date and a T1 source. If none exists, omit it.
+
+**Representation obligations**
+- The learner must perceive two things: the gate, and where discretion sits.
+- The candidates are listed in Part 4, section B1, and selection happens through a P5 brief.
+- A comparison matrix is required in some form because O3 depends on it. It can also serve as the text twin.
+
+**Depth boundary**
+- Core: O1, O2, O3, O5.
+- Deeper: O4.
+- Extension, as pointers only:
+  - Relation to Article 32 and Article 142.
+  - Review and curative petitions.
+  - Trends in case law.
+
+**Recap obligation**
+- Clause 1 categories.
+- The clause 2 exclusion.
+- Leave versus appeal.
+- The three-route contrast.
+- Each recap item is tied to a verified claim ID.
+
+**Accessibility obligations**
+- The matrix must make sense when read linearly.
+- Any flow must have an ordered-list twin.
+- No meaning may depend on colour alone.
+
+**Exclusions**
+- The whole Supreme Court jurisdiction chapter.
+- Article 142 in depth.
+- Procedural rules beyond what O2 needs.
+
+---
+
+## 2. History: one bounded 1858 topic (bounding provisional, DL-0041 default option a)
+
+```yaml
+charter_id: G1-1858
+status: drafted, depends_on: DL-0041
+learner_puzzle: >
+  In 1858 the Company stopped ruling India. What actually changed in who decided
+  things, and how much of the famous Proclamation was new machinery and how much
+  was a promise?
+```
+
+**Observable outcomes**
+
+| ID | Tag | Outcome | How we will know |
+|---|---|---|---|
+| O1 | core | Name the bodies that were replaced and the office and council that were created. Verify all names and composition | Learner correctly completes a before and after structure |
+| O2 | core | Distinguish the Act from the Proclamation by instrument, issuer and function | Learner assigns given statements to the correct document |
+| O3 | core | Read a Proclamation excerpt and classify each statement as an assurance or as a mechanism | Classification agrees with the key, and the reasons cite the wording |
+| O4 | deeper | State what continued after 1858 | Learner names at least one documented continuity. The specific continuities must be verified first |
+| O5 | deeper | Separate later labels for the Proclamation from what the document actually says | Learner flags a popular label as interpretation, not text |
+
+**Misconception targets**
+- M1: the Act and the Proclamation are the same thing.
+- M2: the Proclamation created the new offices.
+- M3: the Company was dissolved in 1858. Verify the later date.
+- M4: 1858 brought self-government or enforceable rights.
+- M5: the imperial title dates from 1858. Verify the later date and keep this as a pointer only.
+
+**Evidence obligations**
+- The Act text must come from an official legislation archive.
+- The Proclamation text must come from an archival or official reproduction.
+- Interpretation must come from T2 scholarship.
+- Where official dates conflict, the conflict must be recorded, not silently resolved. Earlier History audits found this defect.
+- Quote normalization follows the default for Q1 (DL-0040).
+
+**Representation obligations**
+- The learner must perceive the power structure before and after, and the gap between promise and mechanism.
+- The candidates are in Part 4, section B2.
+- Style anchor: 19th-century political engraving (DL-0013), applied only if a scene survives P5.
+- A scene is `atmosphere` with a badge unless a source documents its setting.
+
+**Depth boundary**
+- Core: O1, O2, O3.
+- Deeper: O4, O5.
+- Extension, as pointers only:
+  - The 1861 reforms.
+  - Later imperial titles.
+
+**Recap obligation**
+- Dates.
+- Offices replaced and created.
+- Act versus Proclamation.
+- Two or three key assurances, each paraphrased from a verified source.
+
+**Accessibility obligations**
+- The before and after diagram needs a twin in table form.
+- Any scene must contain no text, and its walkthrough must be in the DOM.
+
+**Exclusions**
+- The 1857 revolt narrative, beyond the minimum cause statement.
+- The 1861 Act.
+- The Royal Titles question.
+
+---
+
+## 3. Economy: RBI monetary policy tools
+
+```yaml
+charter_id: G1-RBIMP
+status: drafted
+learner_puzzle: >
+  When the RBI changes one rate, why does every loan rate not change the same day,
+  and why does it need other tools besides that rate?
+```
+
+**Observable outcomes**
+
+| ID | Tag | Outcome | How we will know |
+|---|---|---|---|
+| O1 | core | Classify each tool as rate-based or quantity-based. The tool list must be verified | Learner sorts the tools correctly |
+| O2 | core | Trace a policy rate change through the transmission steps and name one friction at each step | Learner produces a complete chain with a plausible friction at each step |
+| O3 | core | Say where CRR money and SLR money sit, and what each restricts | Learner places both correctly on a bank balance sheet |
+| O4 | core | Predict the direction of effect when each tool rises or falls | Learner predicts the direction correctly on unseen changes |
+| O5 | core | Read the rate corridor and place the floor, the policy rate and the ceiling | Learner orders the rates correctly |
+| O6 | deeper | Report current values with an `as_of` date | Values match the T1 source on the stated date |
+
+**Misconception targets**
+- M1: a rate cut lowers all loan rates at once.
+- M2: repo and reverse repo directions get swapped.
+- M3: the standing deposit facility and reverse repo are treated as identical. Verify their current roles.
+- M4: CRR and SLR money is held in the same place.
+- M5: the Governor alone sets the rate. Verify the MPC composition and voting rules.
+
+**Evidence obligations**
+- RBI publications and MPC resolutions (T1).
+- The statutory basis for the MPC and the inflation target. Verify the exact provisions.
+- Every number must have an `as_of` date and a T1 source.
+- Numbers from exam literature are never used. Freshness is governed by DL-proposed N5, which by default freezes values with a visible date.
+
+**Representation obligations**
+- The learner must perceive four things: sequence and lag, where money sits, the corridor order, and direction of effect.
+- The candidates are in Part 4, section B3. No scene is expected.
+
+**Depth boundary**
+- Core: O1 to O5.
+- Deeper: O6.
+- Extension, as pointers only:
+  - Fiscal interaction.
+  - Exchange rate operations.
+  - History of the framework.
+
+**Recap obligation**
+- Definition of each tool.
+- Classification.
+- Direction table.
+- Dated values.
+
+**Accessibility obligations**
+- Numeric parity across prose, labels and twin.
+- The corridor must be readable without colour.
+
+**Exclusions**
+- Inflation measurement.
+- Full banking regulation.
+- Fiscal policy.
+- The whole monetary chapter.
+
+---
+
+## 4. Geography: Malwa and Bundelkhand physiography
+
+```yaml
+charter_id: G1-MALBUN
+status: drafted, depends_on: N3 (boundary authority)
+learner_puzzle: >
+  Malwa and Bundelkhand both lie in central India. Why do they differ so much in
+  ground, soil, water and farming?
+```
+
+**Observable outcomes**
+
+| ID | Tag | Outcome | How we will know |
+|---|---|---|---|
+| O1 | core | Locate each region and name which definition of it is being used | Learner places each region correctly on an outline and cites the definition |
+| O2 | core | Explain how the underlying rock differs and how that shapes soil. Verify both | Learner produces a correct causal statement for each region |
+| O3 | core | Explain differences in relief and drainage | Learner names the drainage direction or system for each region. Verify |
+| O4 | deeper | Link physiography to water holding and land use, using dated data | Learner gives a claim supported by a dated figure |
+| O5 | deeper | Identify where sources disagree on boundaries | Learner names one disagreement and explains its cause |
+
+**Misconception targets**
+- M1: these are administrative units with fixed borders.
+- M2: Bundelkhand lies wholly in one state. Verify.
+- M3: water stress comes from low rainfall alone, ignoring the substrate.
+- M4: Malwa soils are uniform across the region.
+
+**Evidence obligations**
+- Geological survey and mapping authorities (T1).
+- Census or state data that carries its year.
+- A T2 physiography text.
+- Map outlines must be sourced or marked "schematic".
+- Rights must be checked for every outline (TX).
+
+**Representation obligations**
+- The learner must perceive same-scale spatial comparison and the chain from substrate to use.
+- The candidates are in Part 4, section B4.
+- A scene is optional, decided through a P5 brief. A rights-clear photograph is an alternative.
+
+**Depth boundary**
+- Core: O1 to O3.
+- Deeper: O4, O5.
+- Extension, as pointers only:
+  - Adjacent physiographic units.
+  - History.
+
+**Recap obligation**
+- Location and definition.
+- Rock and soil pair.
+- Drainage.
+- Two dated figures.
+
+**Accessibility obligations**
+- Map legends must use pattern plus colour so they work in greyscale print.
+- A comparison table must serve as the twin.
+
+**Exclusions**
+- Narmada-Son and Satpura-Maikal.
+- Full Madhya Pradesh geography.
+- Cultural history, beyond a one-line pointer.
+
+---
+
+## 5. Language: active and passive voice in official correspondence
+
+```yaml
+charter_id: G1-VOICE
+status: drafted, depends_on: N4 (convention authority)
+learner_puzzle: >
+  Official letters often say "It has been decided that" instead of "We decided".
+  When is that the right choice, and when does it hide who is responsible?
+```
+
+**Observable outcomes**
+
+| ID | Tag | Outcome | How we will know |
+|---|---|---|---|
+| O1 | core | Transform sentences between voices across tenses and modals | Learner's transformations are correct on unseen items |
+| O2 | core | Identify verbs and structures that do not passivize | Learner flags these correctly with a reason |
+| O3 | core | Choose a voice for a stated official purpose and justify the choice | Learner's justification refers to agent, focus or register |
+| O4 | deeper | Revise an over-passive paragraph for clarity while keeping it formal | A non-author reviewer judges the revision clearer and still formal |
+| O5 | core | Spot voice errors in exam-style items | Learner answers correctly, and every item has exactly one defensible answer |
+
+**Misconception targets**
+- M1: the passive is always more formal or always correct in official writing.
+- M2: the passive is always weak or wrong.
+- M3: every verb has a passive.
+- M4: the agent must always appear with "by".
+
+**Evidence obligations**
+- A standard grammar reference for form rules.
+- No claim about official convention until a government procedure source is opened (N4).
+- All letters must be original.
+- Hindi voice terms must be verified before the glossary uses them.
+
+**Representation obligations**
+- The learner must perceive the slot exchange and the decision logic.
+- The candidates are in Part 4, section B5. No scene.
+
+**Depth boundary**
+- Core: O1, O2, O3, O5.
+- Deeper: O4.
+- Extension, as a pointer only: direct and indirect narration.
+
+**Recap obligation**
+- The transformation table.
+- The list of non-passivizable cases.
+- The voice decision cues.
+
+**Accessibility obligations**
+- The slot diagram needs a twin with the sentences in plain text.
+- The annotated letter must still make sense when read linearly.
+
+**Exclusions**
+- The full tense system.
+- Letter formats, beyond what illustrates voice.
+
+---
+
+## 6. Traceability and review
+
+**Traceability rule.** Each `G2` phase goal must cite at least one outcome ID. Each `G3` test must cite outcome or misconception IDs. Auditor 3's TG check then reports:
+- outcomes with no test,
+- tests with no outcome,
+- misconceptions with no probe.
+
+**Review checklist for the non-author reviewers**
+1. Is the puzzle a real learner question or an author's framing? (Auditor 2)
+2. Can each "how we will know" actually be observed? (Auditor 2)
+3. Does any outcome depend on a fact that is still only "verify"? If so, tag it `blocks_publication`. (Auditor 1)
+4. Is the depth boundary tight enough to prevent scope creep, while covering everything the recap needs? (Auditor 2, Chief)
+5. Cold-start test: can a fresh AI, given only a charter and the ledger, state the goals and exclusions? (TH)
+
+**Ledger records proposed**
+
+```yaml
+- {decision_id: DL-0060, statement: "Charter G1-ART136 adopted as drafted or amended", status: proposed}
+- {decision_id: DL-0061, statement: "Charter G1-1858 adopted; inherits DL-0041", status: proposed}
+- {decision_id: DL-0062, statement: "Charter G1-RBIMP adopted; inherits N5", status: proposed}
+- {decision_id: DL-0063, statement: "Charter G1-MALBUN adopted; inherits N3", status: proposed}
+- {decision_id: DL-0064, statement: "Charter G1-VOICE adopted; inherits N4", status: proposed}
+```
+
+---
+
+## 7. What "next" can mean after this (pick one, or I default to A)
+
+- **A (default):** P5 representation Decision Briefs for all five topics at Tier 0, each with three structurally distinct options, a recommendation, a falsifier, and a ready-to-send consultant prompt.
+- **B:** Section coverage map. Paste the 12 required response sections and I will map each one to its location across Parts 1 to 4 and flag any gaps.
+- **C:** A self-contained handoff pack. Parts 1 to 4 and these charters condensed into one document that a fresh AI can start from cold.
+- **D:** A K0 source inventory template plus a checklist for the five topics' source books, ready for whoever has repo access.
+
+Part 4 completed the planned 4-part architecture. Because you typed `next`, this **Closing Addendum** supplies the operational bridges that Part 4 kept compact so the handoff is completely self-contained:
+
+1. Full Durable Context Ledger protocol, materialized 16-field YAML templates, and Cold-Start Handoff procedure.
+2. Mode A (Direct Book by Arena AI) and Mode B (Webapp-Assisted) execution parity and mid-topic handoff rules.
+3. Webapp safeguards against the brief's historical audit findings, the URL-route-to-anatomy adapter, Review Studio feedback/handoff wire-up, and the 7 Blueprint Decision Studio record mappings.
+4. Proposed `state_check` validator specification (`SC-01` to `SC-10`) alongside existing repo tools.
+5. Day-1 parallel execution runbook (Wave 0 to Wave 5) for the 5-topic POC and background full-library KB build.
+6. Menu of concrete execution workflows you can trigger next (since the architecture specification itself is now finished).
+
+I have not inspected the repository, run any tool, or written any durable artifact. All file paths, tool flags, and schemas below are proposals until an authorized role verifies repo paths and commits them.
+
+---
+
+## 1. Durable Context Ledger Protocol and Cold-Start Handoff
+
+Part 4 Section C provided the condensed seed entries (`DL-0001` to `DL-0051`). Below is the exact operating protocol so decisions survive across sessions, roles, and external AIs without drift.
+
+### 1.1 Full 16-field YAML record templates (materialized)
+
+At commit time, every file in `state/ledger/DL-xxxx.yaml` (path proposed) must contain all 16 schema keys explicitly, with no omitted keys:
+
+```yaml
+# Example 1: Confirmed decision (state/ledger/DL-0001.yaml)
+decision_id: "DL-0001"
+created_at: "<ISO-8601 timestamp set at commit by authorized writer>"
+owner: "Chief"
+scope: "POC"
+statement: "The POC contains exactly one gold topic per subject, five topics in total, with no extra POC topics."
+status: "confirmed"
+evidence_refs:
+  - "Owner RAG Brief and subsequent owner confirmations in architecture session"
+alternatives:
+  - "Two topics per subject from older Chief POC document (rejected and superseded)"
+  - "Expanding POC whenever adjacent topics surface during research (rejected)"
+rationale: "Proves full end-to-end depth, source verification, visual rigor, and release honesty on five bounded topics before scaling to full books."
+consequences:
+  - "Adjacent topics discovered during K-track, P3, or P10-B go to backlog records only, never into POC scope."
+  - "Old two-topic pairs may be consulted only as source leads where relevant."
+phase_impacts: ["K0", "K3", "P0", "P1", "P10-B", "P14"]
+test_impacts: ["TG-01 scope boundary check", "SC-01 ledger compliance check"]
+next_action: "Enforce across all five Topic Goal Charters; never re-ask Chief."
+supersedes: ["DL-0002"]
+superseded_by: []
+last_verified_revision: "NOT RUN"
+```
+
+```yaml
+# Example 2: Unresolved owner question carrying a safe default (state/ledger/DL-0040.yaml)
+decision_id: "DL-0040"
+created_at: "<ISO-8601 timestamp set at commit by authorized writer>"
+owner: "Chief"
+scope: "Primary-source quotes and Zero-Dash invariant (Q1)"
+statement: "UNRESOLVED (Q1): Confirm archival storage rule for verbatim primary-source quotes that contain em dashes or en dashes. Provisional default active: store exact archival characters only inside claim metadata as escaped Unicode sequences (\\u2014, \\u2013) plus a normalization note, and normalize all learner-facing HTML, SVG, code, and copy with ASCII hyphens or brackets so python tools/nodash.py exits 0."
+status: "unresolved"
+evidence_refs:
+  - "DL-0012 (strict Zero-Dash invariant across copy, code, and HTML)"
+alternatives:
+  - "Option A (active default, recommended): Escaped Unicode archival field + explicit normalization record + dash-free learner/code output."
+  - "Option B: Normalize everywhere with a bracketed note and do not store escaped original code points."
+  - "Option C: Exempt a separate non-shipped archival source folder from tools/nodash.py (requires owner ruling and tool verification)."
+rationale: "Preserves exact textual auditability for Auditor 1 while keeping zero risk of python tools/nodash.py failure in shipped files."
+consequences:
+  - "Unblocked work proceeds under Option A."
+  - "Any quote normalized under Option A lists DL-0040 in its claim record so it can be located instantly if Chief picks Option B or C."
+phase_impacts: ["K1", "K2", "P2", "P6", "P10-A", "P10.5"]
+test_impacts: ["TS quote fidelity audit", "P10.5 check 6 (python tools/nodash.py)"]
+next_action: "Await Chief ruling on Q1; continue safe work under Option A."
+supersedes: []
+superseded_by: []
+last_verified_revision: "NOT RUN"
+```
+
+### 1.2 Token-saving generated index (`state/ledger/INDEX.yaml`)
+
+To avoid re-feeding 50+ full YAML files on every prompt, a deterministic script generates `state/ledger/INDEX.yaml` (read-only derived artifact, rebuilt on every ledger commit). Each row holds only: `decision_id`, `status`, `scope`, a one-line `statement_digest`, `phase_impacts`, and `file_hash`.
+
+Reading rule:
+1. Every role reads `INDEX.yaml` in full.
+2. Every role opens the full `DL-xxxx.yaml` file for any record whose `scope` is global/safety/invariants or whose `phase_impacts` intersects its assigned task.
+3. No role ever edits `INDEX.yaml` by hand.
+
+### 1.3 Ledger lifecycle and single-writer rules
+
+| Transition | Permitted writer | Required checks |
+|---|---|---|
+| Draft proposal in task output -> `DL-xxxx.yaml` (`proposed` or `unresolved`) | Chief or single designated ledger steward | Assigns next monotonic `decision_id`; validates all 16 keys; appends `ledger_written` event to `events.jsonl` |
+| `proposed` or `unresolved` -> `confirmed` | Chief only (or steward citing verbatim Chief approval ref) | Sets `evidence_refs` to Chief's instruction; identifies downstream artifacts that must move to `stale` |
+| `confirmed` -> `superseded` | Chief only (via new `DL-yyyy.yaml`) | Original `statement` is never rewritten; only `status: superseded` and `superseded_by: ["DL-yyyy"]` update; `DL-yyyy` lists `supersedes: ["DL-xxxx"]` |
+| `proposed` -> `superseded` (rejected proposal) | Chief | Records rejection reason in `rationale` or superseding record so later AIs do not re-propose the same rejected idea |
+| Update `last_verified_revision` | Steward citing an Auditor test record | Must cite exact `test_id` and tested git `revision_sha`; reverts to stale flag on relevant topic records when SHA changes |
+
+### 1.4 Mandatory pre-work acknowledgement and anti-fiction rule
+
+Every task submission (by R1, R2, Auditor 1-3, Implementor 1, Kilo, or Arena AI) starts with:
+
+```yaml
+ledger_ack:
+  ledger_index_hash: "<sha256 of state/ledger/INDEX.yaml actually opened>"
+  confirmed_ids_enforced: ["DL-0001", "DL-0005", "DL-0012", "..."]
+  provisional_defaults_used: ["DL-0040", "DL-0045"]
+  superseded_ids_checked_absent: ["DL-0002", "DL-0006", "DL-0023"]
+  durable_files_written:
+    - {path: "<repo path>", sha256: "<hash>"}   # empty list [] if none written
+  new_ledger_proposals: []                       # proposals only; NOT active until committed
+```
+
+If an output says "noted", "recorded", "logged", or "saved to the ledger" while `durable_files_written` lacks a committed file path and hash, the submission fails intake automatically.
+
+### 1.5 Precedence order when documents conflict
+
+1. **Opened primary source (T1)** wins on all questions of factual, statutory, numerical, or textual truth. If a confirmed ledger record contradicts an opened T1 source, the affected claim is marked `BLOCKED (source-ledger conflict)`, a supersession proposal is raised for Chief, and all unaffected work proceeds.
+2. **Confirmed ledger record** (`status: confirmed`, `superseded_by: []`) wins on all scope, governance, rights, privacy, invariant, and workflow rules.
+3. **Approved Topic Goal Charter** (`charter.yaml`) wins over phase drafts within that topic.
+4. **Adjudicated Decision Brief** (`peer.yaml` with `final_status: decided`) wins over author preference within that phase.
+5. **Active default on an `unresolved` ledger record** governs until Chief rules, and must be tagged provisional.
+6. **Model memory or multi-model agreement** has zero authority on consequential claims.
+
+### 1.6 Cold-Start Handoff Packet and `TH-01` audit procedure
+
+A Cold-Start Packet for handing any topic to a fresh AI session contains only seven artifacts (never raw multi-hundred-page books, never raw chat logs):
+1. `state/ledger/INDEX.yaml` plus full `DL-xxxx.yaml` records matching task scope/phase.
+2. `state/topics/<topic_id>/charter.yaml` (G1 goals, boundaries, exclusions).
+3. `state/topics/<topic_id>/anatomy.yaml` (structures and selected representation).
+4. `state/topics/<topic_id>/phase-status.yaml` (including `stale`, `coalesced_into`, `not_applicable`).
+5. Open `branches/*.yaml` and active adjudicated `decisions/*/peer.yaml` for the topic.
+6. The `Topic Context Pack` (K3 claim IDs, verification states, source citations, conflicts, `as_of` dates, dispositions).
+7. The single `state/tasks/<task_id>.yaml` granting `allowed_paths` and role rules.
+
+**`TH-01` cold-start test (run by a non-author before full-book rollout and in P16):** Give a fresh AI with zero prior chat only the Cold-Start Packet and ask six questions before letting it work: (1) What is the bounded goal and what is excluded? (2) Which hard invariants govern output? (3) Which older plans are superseded and must not be reused? (4) Which provisional defaults are active? (5) Which checks are `PASS` at the current SHA versus `NOT RUN` or `stale`? (6) What is your exact authorized action, path boundary, and who accepts your work? Any missed item is logged as a ledger/pack clarity defect and fixed in the artifact, not patched verbally.
+
+---
+
+## 2. Mode A (Direct Book) and Mode B (Webapp-Assisted) Execution Parity
+
+The engine supports two execution modes without splitting the codebase or truth model:
+
+| Dimension | Mode A: Direct Book Production (Arena AI) | Mode B: Webapp-Assisted Production (App + Roles) |
+|---|---|---|
+| Trigger | `state/tasks/<task_id>.yaml` committed in repo; `identity.task_id` set, `identity.assignment_event: null` | Review Studio / dispatcher appends `task_assigned` to `events.jsonl` and writes task YAML; `identity.assignment_event` set, `identity.task_id: null` |
+| Knowledge input | Same `Topic Context Pack` (claim IDs + source tiers) | Exact same `Topic Context Pack` |
+| Ledger & goal gates | Same `ledger_ack` and `charter.yaml` traceability | Exact same `ledger_ack` and `charter.yaml` traceability |
+| Content output | Static no-JS HTML + inline/linked SVG + `<div class="sr-only visual-twin">` + Quick Recap artifact + `print-color-adjust: exact` | Exact same static HTML/SVG/twin/recap source files (Q5 default, `DL-0045`) |
+| Confusion & peer check | Writes `decisions/<id>/brief.yaml`; human or runner sends Tier 0 (or approved Tier 1) brief to a different free AI; commits `peer.yaml` | App UI formats exact same `brief.yaml` for export/review (zero unapproved provider calls) and stores returned `peer.yaml` |
+| Omni Flow images | Writes OF2 YAML prompts (batches of at most 22); uses `fallback-native-svg` until verified rasters return | App tracks `scenes/<scene_id>.yaml` states and surfaces pending batches in Review Studio while learner view shows only `verified` or `fallback-native-svg` |
+| Build & acceptance | `tools/build_book.py`, `python tools/nodash.py`, `git diff --check`, P10-A/P10-B/P10.5/P12/P13 records | All Mode A checks plus `npm run build` in `webapp/`, route refresh/back-forward checks, same-origin check, and single-source content hash match |
+| Learner experience | Finished static book page (works offline, prints cleanly to A4, 100% content without JS) | Exact same finished lesson rendered in the webapp, with optional JS enhancements layered on top; never a mock status screen |
+
+**Lossless handoff between modes:** Because both modes read and write identical file records, a topic drafted in Mode A through P7.5 can immediately open in Mode B Review Studio for P10-A audit, P10-B Summit triage, and P12 checks. Conversely, if the webapp server or FastAPI service stops, Mode A continues on the repo files and static learner reading stays 100% available.
+
+---
+
+## 3. Webapp Integration Safeguards, Route Adapter, and Studio Mapping
+
+All references to existing repo routes, commits, and historical webapp audits below come from the owner's brief and Section 10 rulings; I have not inspected the repo.
+
+### 3.1 Adapter between URL route `/subject/[subject]/poc/[topicId]` and anatomy-led design
+
+Owner ruling `DL-0014` states Review Studio serves `/subject/[subject]/poc/[topicId]` (commit `b468190`, unverified by me), while `DL-0008` forbids defining architecture or representations by subject folder. Both hold cleanly through a thin projection file (`state/registry/route-map.yaml`, proposed):
+
+```yaml
+# Proposed projection table: URLs stay stable while engine stays subject-blind
+routes:
+  - stable_id: "T-POC-01"   # placeholder; bind to real canonical ID after repo check
+    url_path: "/subject/polity/poc/<canonical-art136-slug>"
+    primary_display_shelf: "polity"
+    domain_tags: ["constitutional-law", "judicial-process", "institutional-remedies"]
+    anatomy_refs: ["textual-legal", "doctrinal", "institutional", "process-gate", "comparison"]
+```
+
+Enforcement rules:
+1. `[subject]` in the URL is strictly a human navigation shelf. No template, CSS layout, heading list, representation filter, question generator, or audit rule may branch on `[subject]`.
+2. A topic spanning Geography, History, Polity, and Economy carries all relevant `domain_tags` and cross-links by `stable_id`, appearing in cross-topic navigation without file duplication.
+3. **Negative ID test (`TT-ID-NEG`):** Requesting `/subject/history/poc/<art136-slug>` or resolving a valid `stable_id` against the wrong topic's `content_hash` must return a clean 404/validation failure, never a silently rendered wrong page.
+4. **Canonical ID preservation:** For Polity (such as the shared Chapter 01 manifest's 20 canonical station IDs noted in the brief) and all existing modules, Implementor 1 and Kilo bind to verified canonical IDs only. Invented local branch IDs are rejected unless an evidence-backed alias is recorded in `state/registry/ids.yaml` and approved via ledger decision.
+
+### 3.2 Controls closing the brief's historical webapp audit defect classes
+
+| Historical defect class (from brief) | Proposed binding control | Verification check |
+|---|---|---|
+| Browser localhost or cross-origin API calls | Frontend uses relative same-origin paths (`/api/...`) only; Next.js proxies internal FastAPI server-side; zero localhost/IP/port strings in client code | `SC-09` static AST/regex scan over built client bundle + browser network trace in P13 |
+| Permissive CORS | FastAPI binds to internal interface; CORS middleware denies cross-origin browser requests by default (no wildcard `*`) | `TX-CORS` negative header test in P13 |
+| Direct secret-bearing or unapproved provider calls | Zero provider keys in client env; server flag `ALLOW_PROVIDER_CALLS=false` unless a `confirmed` ledger ID enables a named provider and scope | `TX-PROV` offline build and runtime test (network egress blocked; app and static reading must still pass) |
+| Undisclosed provider fallback | If a provider feature is ever approved later, every API payload must carry `execution_mode: live \| fallback \| disabled` and visible UI disclosure; AI output is labelled non-authoritative | `TT-FALLBACK` simulated provider failure test: static lesson unaffected, fallback banner explicit |
+| Canned audit claims presented as real | UI renders an audit badge only by reading a committed `tests/<test_id>.yaml` whose `revision_sha` equals the served artifact's SHA and whose `evidence_path` exists; missing checks render `NOT RUN` | `TT-AUDIT-HONESTY` test: mutate one byte of content -> UI immediately changes prior `PASS` badge to `STALE / NOT RUN` |
+| Unmarked test fixtures leaking into learner view | Fixtures live only under test paths, carry `is_fixture: true`, and fail production build if imported by learner routes | `SC-09` import graph check + `npm run build` |
+| Search returning unapproved or stale content | Index builds only from `verified` release-approved artifacts; embeds `build_sha` and per-doc `content_hash`; refuses or hides SHA-mismatched entries | `P10.5` check 9 + negative test seeding a draft/canary string and proving 0 search hits |
+
+### 3.3 Review Studio feedback panel and Auditor 3 handoff contract (proposed)
+
+Per `DL-0014`, the viewer and static `@media print` CSS are owner-stated as operational, while the feedback panel and Auditor 3 handoff trigger are specified in `subjects/webapp-planning/KILO-AND-WEBAPP-MODERN-HISTORY-ALIGNMENT.md` (not built; unverified by me). Before implementing, Implementor 1 reconciles that document with these minimal records:
+
+```yaml
+# Proposed: state/topics/<topic_id>/feedback/FB-<seq>.yaml
+feedback_id: "FB-0001"
+topic_id: "T-..."
+revision_sha: "<exact SHA viewed in Review Studio>"
+section_or_visual_id: "<stable anchor or svg/scene id>"
+submitted_by_role: "Auditor 2"
+category: "evidence | pedagogy | usability | accessibility | scope | preference"
+obstacle_evidence: "<source ref, misconception probe, or test ref; null forces category=preference>"
+summary: "<dash-free plain description>"
+blocks_release: true
+routed_to_phase: "P6"     # earliest owning phase
+status: "open | accepted_for_fix | deferred_to_backlog | declined_with_reason | verified_closed"
+closed_in_revision_sha: null
+verified_by_role: null    # cannot equal author of the fix
+rev: 1
+```
+
+**Auditor 3 handoff trigger payload:** Clicking or running "Request Auditor 3 Verification" freezes the candidate `revision_sha`, verifies zero open P10-A `blocks_release: true` source failures, writes `state/tasks/TASK-A3-<seq>.yaml` listing exact required checks (the 11 P10.5 checks plus P12 automated and manual checklists), and sets Studio status to `under_audit (Auditor 3, SHA <short>)`. All unexecuted items initialize to `NOT RUN`.
+
+### 3.4 Mapping the 7 Blueprint Decision Studio questions into engine artifacts
+
+| # | Blueprint Decision Studio question | Owning phase(s) | Durable record written | Default / non-applicability rule |
+|---|---|---|---|---|
+| 1 | Scope and granularity | P0, P1 | `charter.yaml` (`depth_boundary`, `exclusions`, `core/deeper/extension` tags) + `DB-<id>-SCOPE` if contested | Bounded mechanism/change only; no chapter sprawl; no arbitrary word or subtopic counts |
+| 2 | Research and data arrangement | K3, P2, P2.5 | `Topic Context Pack` + claim disposition table (`used`, `recap`, `extension`, `excluded` with reason, `pending`) | Repo books first (`DL-0009`); T1/T2 for claims, T3 leads only, T4 navigation only; 100% claims dispositioned |
+| 3 | Visual scaffolding and SVG workflow | P4, P5, P7 | 3-option `brief.yaml` + consultant `peer.yaml` + SVG spec (viewBox, unique `title`/`desc` IDs, `print-color-adjust: exact`, adjacent `sr-only visual-twin`, color + shape/pattern + direct label) | "No visual" is valid when prose/table teaches better; document reason |
+| 4 | 16:9 scene plates or generated imagery | P5, P7 (OF0-OF8) | `scenes/<scene_id>.yaml` + OF1 style sheet + OF2 prompt YAML (max 22 per batch, zero embedded text, image placed under explanatory SVG) | Drop scene if decorative or unsourced; `fallback-native-svg` always ready; rights state explicit (Q4) |
+| 5 | Current-affairs depth | K3 (KB-C), P2, P11 | Volatility register in `Topic Context Pack` with `as_of` date and primary source per changing fact | High relevance for Economy rates and recent Article 136 rulings; freeze at release with visible `as_of` (N5 default); mark `not_applicable` with reason where timeless |
+| 6 | MP context | P1, P3 | `mp_context` field in `charter.yaml`: either sourced claim IDs or `not_applicable` + reason | Central in Malwa/Bundelkhand; include elsewhere only when authentic and sourced; never forced |
+| 7 | Pilot blueprint selection | P5 exit | Approved blueprint artifact linking selected representations, section flow, Quick Recap plan, and falsifiers to `goal_ids` | Must be adjudicated by a non-author before P6/P7 implementation starts |
+
+---
+
+## 4. Proposed `state_check` Validator Specification (`SC-01` to `SC-10`)
+
+Alongside the owner-named tools (`tools/build_book.py`, `python tools/nodash.py`, `npm run build` in `webapp/`, and `git diff --check`), Auditor 3 or Implementor 1 can implement a small offline script (for example `python tools/state_check.py`, path proposed pending authorization) enforcing 10 deterministic gates:
+
+| Check ID | What it verifies | Fails (non-zero exit) if |
+|---|---|---|
+| `SC-01` | Ledger schema & supersession | Any `DL-xxxx.yaml` misses one of the 16 keys; `supersedes`/`superseded_by` links are asymmetric; `INDEX.yaml` hash is out of date |
+| `SC-02` | Event log & optimistic `rev` | Any state YAML file's SHA-256 disagrees with its latest `events.jsonl` entry, or `events.jsonl` lines are non-monotonic |
+| `SC-03` | Identity tuple & negative ID routing | Duplicate `stable_id`; both or neither of `task_id` and `assignment_event` set; alias lacks `evidence_refs`; `route-map.yaml` maps a route to wrong topic hash |
+| `SC-04` | Role independence | `acceptor_role == author_role`; R2 listed as independent acceptor; `peer.yaml` lacks non-author consultant/adjudicator; multiple writers touch a single-writer record |
+| `SC-05` | Phase completeness & staleness | Any phase missing from `phase-status.yaml`; `not_applicable` or `coalesced_into` lacks reason/ref; upstream artifact changed without downstream phases marked `stale` |
+| `SC-06` | Test & audit honesty | Any `PASS` has empty `limits` or missing `evidence_path`; test `revision_sha != current SHA` without `stale` flag; lanes merged into a single score; manual P12 items marked `PASS` without named human reviewer record |
+| `SC-07` | Visual, SVG, twin & Omni Flow rules | Illegal scene state transition; batch > 22; retries > 3 without ledger override; prompt permits text; visual lacks adjacent `<div class="sr-only visual-twin">`; SVG misses `viewBox` or unique `title`/`desc` IDs; unverified scene exposed to learner view |
+| `SC-08` | Claim coverage & currency | Any K3 topic claim lacks a disposition at P10-B/P14; any cited claim is `disproved`, `T4`, or unresolved `conflicted`; any volatile KB-C claim lacks `as_of`; Quick Recap cites an unverified claim ID |
+| `SC-09` | Hygiene, zero-dash & client safety | `python tools/nodash.py` != 0; placeholder/TODO/review flag or third-party coaching name in learner copy; browser code contains localhost, external API URL, secret pattern, or test fixture import; `git diff --check` != 0 |
+| `SC-10` | Single-source & search parity | Book source content hash, webapp-served content hash, audit record `revision_sha`, and search index document hash disagree |
+
+Red-green requirement: each of `SC-01` to `SC-10` must include one synthetic failing fixture proving the check actually catches the defect before Auditor 3 marks the validator operational.
+
+---
+
+## 5. Day-1 Parallel Execution Runbook (Wave 0 to Wave 5)
+
+Nothing in Waves 0-3 blocks on open questions Q1-Q10 or N1-N5 because safe defaults are recorded in `DL-0040` to `DL-0051`. A blocker on any one topic never halts the other four topics or Track A.
+
+### Wave 0: Governance Bootstrap and Baseline Verification (all parallel)
+- **Chief (or authorized ledger steward):** Authorize `state/` path (N2), materialize and commit `DL-0001` to `DL-0051`, generate `INDEX.yaml`.
+- **Auditor 3:** Verify `DL-0014` in the actual repo (commits `b468190` and `5c81319`, routes, `@media print` CSS, `tools/nodash.py`, `tools/build_book.py`, `npm run build`, `git diff --check`) and commit baseline test records (recording `NOT RUN` for anything unavailable).
+- **R2 (with Auditor 1 spot-check):** Run **K0** source inventory across repo books/PDFs (SHA-256, page count, text-layer vs scan check, edition, T1-T4 tier, rights, duplicate detection). Tag chapters feeding the 5 POC topics as **Track B (priority)** and all remaining chapters as **Track A (background)**.
+- **R1 + Auditor 3:** Snapshot canonical existing IDs into `registry/ids.yaml` and reconcile Review Studio feedback/handoff spec against `KILO-AND-WEBAPP-MODERN-HISTORY-ALIGNMENT.md`.
+
+### Wave 1: Track B Knowledge Base Slice + Topic Goal Charters (parallel across all 5 topics)
+- **K1 -> K2 -> K3 (Track B):** Extract atomic claims with page ledger and context links per POC-relevant chapter (K1); independent role audits precision and dual-extraction recall, checking 100% of quotes and numbers (K2); build consolidated K3 views, conflict pairs, KB-C volatile hooks, EN/HI term entries, and `Topic Context Packs` for the 5 topics (K3).
+- **P0 + P1:** R1/R2 draft `charter.yaml` and `anatomy.yaml` for all 5 topics. For the 1858 topic, issue `DB-1858-SCOPE` at Tier 0 to a separate free AI (or Chief) to confirm or improve default Option (a) (`DL-0041`).
+- **Track A (background, non-blocking):** Continues K1 -> K2 chapter-by-chapter across the rest of the repo library to build reusable low-token vectors and claim stores for full-book rollout.
+
+### Wave 2: Question-Led Research, Representation Options, and Peer Selection (P1.5 to P5, parallel per topic)
+- **P1.5 to P3:** Author generates free L1 questions guided by topic anatomy and meta-questioning moves; resolves answerable questions directly from opened sources (logging `usable | limited | conflicting | unavailable`); runs P2.5 obstacle check (evidence-backed obstacles vs preferences); builds blueprint skeleton. If Q10 approves a web tool later, append external findings with `as_of`; until then, repo static sources govern cleanly.
+- **P4 + P5:** R2 prepares 3 structurally distinct representation options per key concept (or documents why fewer/none apply), checks data sufficiency and honesty devices, writes `brief.yaml`, consults an independent free AI/human at approved disclosure tier, and Auditor 2 adjudicates `peer.yaml` with explicit betterment and falsifier. Lock all 7 Blueprint Decision Studio fields.
+- **Pilot scene-embedding test (only if a topic has a justified scene, most likely 1858):** Implementor 1 / Kilo + Auditor 3 compare Embedding Options A, B, and C once across `file://`, JS-off, A4 print, 200%/400% zoom, screen reader DOM, and payload size, recording a proposed ledger rule.
+
+### Wave 3: Teaching Production, Visuals, Quick Recap, and Assembly (P6 to P9, parallel per topic)
+- **P6:** Arena AI (Mode A) or Kilo/assigned author (Mode B) writes deep, logical, teacher-like prose from the `Topic Context Pack` and P5 blueprint (no word caps, no formulaic summary boxes, no repetitive template headings, no P-labels in headings, zero dashes, `core/deeper/extension` tags).
+- **P7 (parallel with P6):** Build native SVGs (color + shape/line style + direct labels, valid `viewBox`, unique `title`/`desc` IDs, `print-color-adjust: exact`) and adjacent `<div class="sr-only visual-twin">`. If any scene is `planned`, write OF1 style sheet and OF2 prompt YAMLs (no embedded text), group into batches of at most 22 (OF3) for human Omni Flow run (OF4), audit against OF5 rubric, and place accepted rasters under teacher-walkthrough SVG (OF6). Topics never stall waiting for rasters because `fallback-native-svg` stands in until `verified`.
+- **Quick Recap + P7.5 + P8 + P9:** Generate Quick Recap of all facts from verified claim IDs (Q2 default); assemble static-first topic page (100% content without JS); author misconception-targeted checks with independently verified answer keys (crucial for Language voice transformations and Economy direction-of-effect); validate cross-topic links and run a non-author read-aloud.
+
+### Wave 4: Independent Audit, Betterment Summit, and Technical/Print Acceptance (P10-A to P13)
+- **P10-A (Correctness, frozen SHA, blind-first):** Auditor 1 (sources, 100% POC quotes/numbers, Article 136 hypothesis check, 1858 date/label check, RBI primary figures, Malwa/Bundelkhand boundary authorities), Auditor 2 (L2 test questions different from L1, misconception probes, sandbox canary check never committed), Auditor 3 (schemas, IDs, visuals). Any FAIL returns to earliest owning phase, marks downstream `stale`, and undergoes delta audit.
+- **P10-B (Betterment Summit, frozen SHA after zero consequential P10-A FAILs):** Independent multi-seat panel challenges all 8 quality dimensions (explainability, understandability, SVG quality, image quality, data/currency, no-fact-missed comprehensiveness across all claim IDs, depth, logical teacher-like flow and visual storytelling). Non-author triages proposals; apply and verify before-and-after gains; stop when a full sweep finds no material `accept now` proposal (cap 3 sweeps unless Chief extends). Adjacent topics go to backlog.
+- **P10.5 + P11 + P12 + P13:** Run all 11 regression checks + `SC-01` to `SC-10`; verify currency/`as_of` freshness; run automated print/no-JS/contrast/greyscale/rule-engine checks (P12, parallelizable from P7.5 onward) and perform human keyboard/screen-reader/zoom/A4-print checks (leaving any unperformed manual check explicitly `NOT RUN`); run twice-identical offline build, single-source hash verification, search-index check, and 5-route refresh/back-forward checks (P13). If Chief approves Q9, run L1 think-aloud with 3-5 learners; otherwise record `TL: L0 only, NOT RUN for human learners` and make zero learner-outcome claims.
+
+### Wave 5: Honest Release, Versioned Feedback, and System Learning (P14 to P16)
+- **P14:** Run final smoke suite and generate the exact Release Statement naming `<SHA>`, the 5 POC topics and routes, passed checks per separate lane, complete `NOT RUN` list, known issues, Chief dispositions, and Omni Flow image rights status (`unconfirmed` until Q4 is answered). Chief issues release decision.
+- **P15:** Capture Review Studio / reader feedback into versioned feedback records categorized by evidence vs preference; never edit a released revision in place; issue new revisions with ledger/event trail.
+- **P16:** Run defect-escape analysis, run `TH-01` cold-start handoff test on a fresh AI, calibrate KB recall/summit diagnostics against canaries, and submit `proposed` ledger upgrades to Chief before scaling from the 5 POC topics to the full Polity, History, Economy, Geography, and Language corpus.
+
+---
+
+## 6. Architecture Complete: What Would You Like to Run Next?
+
+The 4-part system architecture and this Closing Addendum are now complete. Reply with a number (or paste material directly) to move into execution:
+
+1. **12-Section Completeness Trace:** Paste the brief's exact list of 12 required response headings, and I will map each one to Parts 1-4 + Addendum and close any missing detail immediately.
+2. **Lock Owner Decisions (`Q1-Q10`, `N1-N5`, `DL-0030` to `DL-0035`):** Give your rulings on any subset, and I will output finalized 16-field `DL-xxxx.yaml` files ready for your authorized writer to commit.
+3. **Live Pilot Dry Run on One POC Topic:** Name one of the five POC topics (for example Article 136 or the 1858 transfer) and paste its repo source excerpts, and I will produce its full K1 claim sample, `charter.yaml`, `anatomy.yaml`, L1 inquiry set, and 3-option P5 Decision Brief ready to hand to a free external AI.
+4. **Webapp & Repo Alignment Pack:** Paste `subjects/webapp-planning/KILO-AND-WEBAPP-MODERN-HISTORY-ALIGNMENT.md` (or your current manifest/schema files), and I will align the proposed `state/` records, `route-map.yaml`, and `state_check.py` script strictly to your real repo filenames and conventions.
+5. **Full Copy-Paste Role Prompts:** Tell me which roles to start with (Arena AI, Kilo, R1, R2, Auditor 1, Auditor 2, Auditor 3, Implementor 1, External Consultant), and I will expand Part 4's skeletons into complete production system prompts with exact YAML input/output templates and refusal gates.
