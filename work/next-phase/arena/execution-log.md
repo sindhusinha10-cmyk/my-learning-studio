@@ -296,3 +296,17 @@ browser cases per OD-02. F-21 and V10b, which were standing FAIL rows in cycle 5
 - The harness V7b formerly required F-03 and F-04 defect anchors to remain: amended only
   that superseded scope assertion after explicit release; the unapproved F-02 anchor is
   still guarded. The unchanged TD-04 and TD-05 criteria are tested, not weakened.
+
+### Entry 11: TR-04 trigger check and owner ratification
+
+- Fetched and fast-forwarded clean checkout from `d66607a960f74d2eb93c7b30de69bde33eae00f4`
+  to `9c78b0ab7b941574b578e006d42866f736ce721c` after inspecting all changed paths.
+  `git cat-file -e origin/arena/f3417d95-mp:history/audit/KILO-HISTORY-AUDIT-01.md`
+  returned nonzero, so TR-04 remains BLOCKED. Frozen target diff against `6ed87de1` is empty.
+- Recorded owner ratification of catalog fixes and harness, sole register writer, and
+  immediate TR-04 trigger as OD-09. No target files changed and no Kilo findings invented.
+- Reviewed Cline commits `636f142ca25a8eec05724829348af9192be08b59` and
+  `56b271a5602763e36b073b5284f0bf34c8488236`: neither provides a completed browser run.
+  All ten current POC files still have one physical line; F-23 remains OPEN.
+- `python3 tools/nodash.py /home/user/mp/polity/figures.html /home/user/mp/polity/scenes.html`
+  exited 0 on commit `9c78b0ab7b941574b578e006d42866f736ce721c`. It does not test rendering.
