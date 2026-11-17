@@ -1,0 +1,35 @@
+{
+  "audit_role": "Auditor 3 technical integrity review",
+  "input_commit": "0f1add97bcaaf56ffe5a38c96f335e110d9ddfb3",
+  "input_snapshot_manifest": "/home/user/mp/work/knowledge-base/auditor-3/INTAKE-MANIFEST.json",
+  "scope": "Rebuilt Researcher 2 pilot-v1 only: 5 source objects, selected PDF pages, 15 authored evidence records, claims and coverage rows.",
+  "counts": {
+    "sources": 5,
+    "scope_pages": 15,
+    "page_rows": 15,
+    "evidence": 15,
+    "coverage": 15,
+    "claims": 15,
+    "page_dispositions": {
+      "PARTIAL": 15
+    }
+  },
+  "coverage_denominators": {
+    "distinct_sources": 5,
+    "declared_page_positions": 15,
+    "present_page_rows": 15,
+    "partial_page_rows": 15,
+    "extraction_completeness": "NOT_ESTABLISHED; selected-page sample only"
+  },
+  "issues": [],
+  "observations": [
+    "At least one printed page label is null. Physical PDF page remains present; printed label uncertainty is explicit.",
+    "Pilot source records have no aliases field. Check exact duplicate paths against inventory before treating the pilot source list as alias-complete."
+  ],
+  "limits": [
+    "Does not establish semantic entailment or primary-source authenticity.",
+    "Does not inspect every modality on each selected PDF page.",
+    "The page denominator is only the explicitly selected page set, not any complete source chapter.",
+    "A validator pass cannot detect facts omitted together with their evidence and links."
+  ]
+}
