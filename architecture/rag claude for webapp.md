@@ -2916,3 +2916,1533 @@ The 4-part system architecture and this Closing Addendum are now complete. Reply
 3. **Live Pilot Dry Run on One POC Topic:** Name one of the five POC topics (for example Article 136 or the 1858 transfer) and paste its repo source excerpts, and I will produce its full K1 claim sample, `charter.yaml`, `anatomy.yaml`, L1 inquiry set, and 3-option P5 Decision Brief ready to hand to a free external AI.
 4. **Webapp & Repo Alignment Pack:** Paste `subjects/webapp-planning/KILO-AND-WEBAPP-MODERN-HISTORY-ALIGNMENT.md` (or your current manifest/schema files), and I will align the proposed `state/` records, `route-map.yaml`, and `state_check.py` script strictly to your real repo filenames and conventions.
 5. **Full Copy-Paste Role Prompts:** Tell me which roles to start with (Arena AI, Kilo, R1, R2, Auditor 1, Auditor 2, Auditor 3, Implementor 1, External Consultant), and I will expand Part 4's skeletons into complete production system prompts with exact YAML input/output templates and refusal gates.
+# P5 Representation Decision Briefs for the five POC topics (Tier 0)
+
+I have not inspected the repository and have written no durable artifact. These briefs are drafts by me as author, so they are not decisions. Each needs a non-author distinctness check, a consultant verdict and a non-author adjudication before anything is `decided`.
+
+**Disclosure.** Each consultant payload is Tier 0: structure and questions only. It contains no quotations, dates, numbers, case names or source text. The send is a human act, because I cannot send anything and the system makes no provider call.
+
+**Two revisions to Part 4, section B.** Writing the briefs against the charters showed candidate gaps, so I changed them:
+- **Polity.** The courtroom storyboard is demoted to a separate image-role question. In its place is an annotated-clause option, because charter outcome O1 is about reading wording and the storyboard cannot serve it.
+- **History.** The timeline is replaced by an instrument comparison, because outcome O2 (Act versus Proclamation) is a comparison need. The topic is bounded, so a short dated list inline is enough for order.
+
+**How to read the coverage tables.** Charter outcomes need different relations. No single visual serves all of them, so each brief shows which option serves which outcome and then asks the consultant whether two visuals are over-production. "No visual for this outcome" is a valid result.
+
+---
+
+## 1. DB-ART136: Article 136
+
+```yaml
+decision_id: DB-ART136-P5-01
+topic_id: T-<registry>
+phase: P5
+decision_kind: representation
+goal_ids: [G1-ART136-O1, O2, O3, O5]
+question: "Which structure lets the learner see the gate and where discretion sits, and compare this route with the fixed routes?"
+status: drafted
+author_role: RAG AI
+distinctness_check: {passed: pending, checked_by: "non-author, not yet assigned"}
+disclosure_tier: 0
+```
+
+**What must be perceived**
+- The order of steps, with a leave stage before any hearing.
+- Where discretion sits and where it does not.
+- How this route differs from fixed routes in trigger, decider and scope.
+- The wording boundaries of the provision.
+
+**Data sufficiency gate.** Nothing is drawn until Auditor 1 has opened the official text and any cited judgment. Cells that cannot be verified are left out. They are not shown faded.
+
+| Field | Option A: Route-and-gate flow | Option B: Route comparison matrix | Option C: Annotated clause text |
+|---|---|---|---|
+| Main relation encoded | Order and gating (process) | Differences across routes (comparison) | Wording to scope (textual) |
+| Reading operation | Follow a path and stop at a gate | Scan across a row, then down a column | Read a phrase, then its note |
+| What it omits | Fine wording of what is covered | Sequence of steps | Other routes and order |
+| Clarifies | Leave versus appeal, refusal outcome | Why routes are not interchangeable | Inclusions and exclusions |
+| Hides | Whether a route is available in an edge case | The leave stage as a moment in time | The place of the provision among other routes |
+| Evidence needed | Procedure source for each step | Source per cell | Official text only |
+| Cost | Medium (native SVG plus ordered-list twin) | Low to medium (table, SVG optional) | Low |
+| Main risk | Implies every step is routine | Cells swapped or over-simplified | Becomes a wall of text |
+| Falsifier | A reader of the diagram alone cannot say what follows a refusal | A reader fills a scenario table and swaps cells | A reader paraphrases the text and still adds or drops a category |
+
+**Coverage**
+
+| Outcome | A | B | C |
+|---|---|---|---|
+| O1 wording | no | no | yes |
+| O2 leave versus appeal | yes | partial | no |
+| O3 route contrast | partial | yes | no |
+| O5 scenario availability | partial | yes | partial |
+
+**Recommendation.** B is primary, as the SVG-plus-twin pair. A is secondary, because O2 depends on order. C is rendered as annotated inline text, not as a separate graphic.
+- **Reason:** the learner puzzle is "why a second kind of route", and a contrast serves it best.
+- **Weakest point:** B hides the sequence, which A covers.
+
+**Image role (separate sub-question).** No scene. A courtroom image would add atmosphere only and the charter lists no outcome it serves. Default: `dropped` with that reason. The engraving style anchor does not apply to a post-1950 topic.
+
+**Consultant payload (Tier 0, ready to send)**
+
+```
+TOPIC (structure only): a constitutional provision giving a top court a discretionary power to hear appeals, working alongside fixed routes of appeal.
+LEARNER: adult competitive-exam candidate, English, no prior law training.
+LEARNER QUESTION: why does a discretionary route exist next to fixed routes, and what keeps it from becoming a second appeal in every case?
+MUST BE PERCEIVED: (1) order of steps with a gate before any hearing; (2) where discretion sits; (3) how this route differs from fixed routes in trigger, decider and scope; (4) the wording boundaries of the provision.
+OPTIONS:
+A. Flow diagram of routes with a gate (shows order).
+B. Comparison matrix of routes across trigger, decider, discretion, scope (shows differences).
+C. Phrase-by-phrase annotated reading of the provision (shows wording to scope).
+OUR RECOMMENDATION: B as primary, A as secondary, C as inline annotated text.
+Please see the common consultant instructions below.
+```
+
+---
+
+## 2. DB-1858: the bounded 1858 topic
+
+This brief depends on DL-0041, where the default bounding is option (a), provisional. If the owner chooses (b) or (c), outcomes O1 and O2 change and this brief must be redone.
+
+```yaml
+decision_id: DB-1858-P5-01
+phase: P5
+decision_kind: representation
+goal_ids: [G1-1858-O1, O2, O3, O5]
+question: "Which structure shows who decided before and after, separates a statute from a declaration, and lets the learner tell an assurance from a mechanism?"
+depends_on: DL-0041
+disclosure_tier: 0
+status: drafted
+```
+
+| Field | Option A: Before-and-after institution diagram | Option B: Annotated source with promise-versus-mechanism table | Option C: Two-instrument comparison |
+|---|---|---|---|
+| Main relation encoded | Who held power, replaced by whom (power) | Statement to its kind and wording (evidence) | Statute versus declaration across issuer, form, function (comparison) |
+| Reading operation | Compare two structures left to right | Read an excerpt, then classify each statement | Scan across two columns |
+| What it omits | Wording, promises | Institutions beyond those the excerpt mentions | Institutional structure |
+| Clarifies | What was replaced and created | What the document says, as opposed to later labels | Why the two are not the same thing |
+| Hides | What continued unchanged | How the new machinery worked | The text itself |
+| Evidence needed | Official statute, T2 for composition | Archival text of the declaration | Both texts |
+| Cost | Medium (native SVG plus table twin) | Medium, plus quote handling (Q1 default) | Low |
+| Main risk | Looks like a clean break and hides continuity | Reader mistakes assurance for enforceable change | Reduces both to a single line each |
+| Falsifier | A reader cannot state one thing that continued | A reader classifies unseen statements against the key and disagrees on reasons | A reader assigns given statements to the wrong instrument |
+
+**Coverage**
+
+| Outcome | A | B | C |
+|---|---|---|---|
+| O1 before and after | yes | no | partial |
+| O2 Act versus Proclamation | partial | partial | yes |
+| O3 assurance versus mechanism | no | yes | no |
+| O4 continuities | partial | no | no |
+| O5 labels versus text | no | yes | partial |
+
+**Recommendation.** A is primary and B is secondary. C is folded into A's labelled arrows or kept as a small table.
+- **Reason:** A is the only option that serves O1, which is the largest gap. B is the only one that serves O3 and O5.
+- **Weakest point:** A hides continuity. The charter requires O4, so the diagram must carry a visible "unchanged" band, and its source must be verified.
+- **Absence view.** Continuity is shown as a labelled note or table, never as generated ghost shapes.
+
+**Image role (separate sub-question).** Conditional.
+- A public-reading scene in the engraving style (DL-0013) is allowed only as `atmosphere`, with the "illustrative reconstruction" badge, zero embedded text and a text twin.
+- It stays `planned` until a source documents the setting. Otherwise it is `dropped` and the learner gets A and B only.
+- The scene cannot invent costumes, faces or architecture. If the sources cannot support the scene, the alternative is a native engraving-style border or no scene at all.
+
+**Consultant payload (Tier 0)**
+
+```
+TOPIC (structure only): a mid-19th-century change in who governed a colony, delivered through two different instruments, one a statute and one a public declaration. Exact scope of the topic is still being fixed.
+LEARNER: adult competitive-exam candidate, English.
+LEARNER QUESTION: what actually changed in who made decisions, and how much of the declaration was promise and how much was machinery?
+MUST BE PERCEIVED: (1) power structure before and after; (2) the two instruments are different; (3) each statement in the declaration is an assurance or a mechanism; (4) later labels are separate from the text.
+OPTIONS:
+A. Before-and-after diagram of governing bodies (power).
+B. Annotated excerpt with a promise-versus-mechanism table (evidence).
+C. Two-instrument comparison table (comparison).
+OUR RECOMMENDATION: A primary, B secondary, C folded into A.
+QUESTION FOR YOU ALSO: is the scope itself right for a single teaching topic, or should it be narrower or wider?
+```
+
+---
+
+## 3. DB-RBIMP: RBI monetary policy tools
+
+```yaml
+decision_id: DB-RBIMP-P5-01
+phase: P5
+decision_kind: representation
+goal_ids: [G1-RBIMP-O1, O2, O3, O4, O5]
+question: "Which structure shows why a rate change does not reach loan rates the same day, and also lets the learner place money and read the rate order?"
+disclosure_tier: 0
+status: drafted
+```
+
+| Field | Option A: Transmission flow with lag markers | Option B: Bank balance-sheet view | Option C: Rate corridor number line |
+|---|---|---|---|
+| Main relation encoded | Sequence with delay and friction (process) | Where money sits, what each tool claims (structure) | Order and spacing of rates (quantity) |
+| Reading operation | Follow a chain and note a friction at each step | Compare two sides of a ledger | Read position on a line |
+| What it omits | Where reserves physically sit | Time and sequence | Everything except rate order |
+| Clarifies | Lag and uneven pass-through | CRR versus SLR placement | The floor, policy rate and ceiling order |
+| Hides | Magnitudes | The transmission chain | Why the rates matter |
+| Evidence needed | RBI statements on transmission, T2 for frictions | RBI definitions per tool | RBI rates with `as_of` |
+| Cost | Medium | Medium | Low |
+| Main risk | Looks mechanical and certain | Overloaded with line items | Numbers go stale |
+| Falsifier | A reader cannot name a friction at one step | A reader places CRR or SLR money on the wrong side | A reader orders the three rates wrongly |
+
+**Coverage**
+
+| Outcome | A | B | C |
+|---|---|---|---|
+| O1 classify tools | no | no | no |
+| O2 transmission chain | yes | no | no |
+| O3 where money sits | no | yes | no |
+| O4 direction of effect | partial | no | no |
+| O5 corridor order | no | no | yes |
+| O6 dated values | no | no | partial |
+
+O1 and O4 are served by a classification table and a direction table. These are plain text structures, not visuals. A table can be the right answer, so I count it as an option outcome and not a gap.
+
+**Recommendation.** A is primary, because the learner puzzle is about delay and friction.
+- B is supporting, only if Auditor 1 confirms a simple enough balance-sheet view exists.
+- C may be an ordered list. A number line is worth drawing only if the spacing is real data at an `as_of`. Otherwise the ordered list is enough.
+- **Weakest point:** A can imply a clean pipeline. The friction labels must be sourced.
+
+**Image role.** None. The mechanism is abstract and a generated image adds only atmosphere. The default is native SVG, and a scene is `dropped` with that reason.
+
+**Consultant payload (Tier 0)**
+
+```
+TOPIC (structure only): how a central bank's policy tools work, including rate-based and quantity-based tools, and how a change in one rate moves through the banking system.
+LEARNER: adult competitive-exam candidate, English.
+LEARNER QUESTION: why does a change in one rate not change every loan rate the same day, and why are other tools needed?
+MUST BE PERCEIVED: (1) the chain with delay and a friction at each step; (2) where reserve money and liquid-asset holdings sit on a bank's books; (3) the order of the floor, policy rate and ceiling; (4) the direction of effect when each tool changes.
+OPTIONS:
+A. Transmission flow with lag markers (process).
+B. Bank balance-sheet view of where each requirement sits (structure).
+C. Rate corridor number line (quantity).
+ALSO: classification and direction are planned as plain tables.
+OUR RECOMMENDATION: A primary, B supporting, C as ordered list unless real spacing data is available.
+QUESTION FOR YOU ALSO: is a bank balance sheet too heavy for this learner, and what would replace it?
+```
+
+---
+
+## 4. DB-MALBUN: Malwa and Bundelkhand physiography
+
+This brief depends on N3, the boundary authority. If no definition is found, the maps become schematic locators.
+
+```yaml
+decision_id: DB-MALBUN-P5-01
+phase: P5
+decision_kind: representation
+goal_ids: [G1-MALBUN-O1, O2, O3, O4, O5]
+question: "Which structure shows where each region is, why the ground differs, and how that leads to differences in water and land use, without inventing geography?"
+depends_on: N3
+disclosure_tier: 0
+status: drafted
+```
+
+| Field | Option A: Paired thematic maps | Option B: Schematic cross-section | Option C: Causal chain from substrate to land use |
+|---|---|---|---|
+| Main relation encoded | Location and spatial pattern (space) | Layers and relief (space and process) | Cause to effect (process) |
+| Reading operation | Compare two maps at the same scale | Read from bottom layer to surface | Follow a chain of causes |
+| What it omits | Mechanism | Horizontal extent | Place and extent |
+| Clarifies | Where, and what the pattern looks like | How rock, soil and relief stack | Why the differences matter |
+| Hides | Why the pattern exists | Anything not on the cut line | Local variation |
+| Evidence needed | Sourced outlines and a stated boundary definition | Geological survey data | T2 text plus data with years |
+| Cost | High (sourced outlines and rights) | Medium | Low to medium |
+| Main risk | Invented geometry or false precision | Looks accurate when schematic | Overstates a single cause |
+| Falsifier | A reader places a region on an outline and cannot name the definition used | A reader draws an unseen cross-section and gets layers wrong | A reader blames rainfall alone |
+
+**Coverage**
+
+| Outcome | A | B | C |
+|---|---|---|---|
+| O1 location and definition | yes | no | no |
+| O2 rock and soil | no | yes | partial |
+| O3 relief and drainage | partial | partial | partial |
+| O4 water and land use | no | no | yes |
+| O5 boundary disagreement | partial | no | no |
+
+O5 is better served by a short comparison table than by a visual.
+
+**Recommendation.** A is primary for O1, and C is primary for the learner puzzle. B is deferred to `deeper`, because it needs data that may not exist yet.
+- If the sourced outline does not pass the data sufficiency gate, A becomes a plainly labelled schematic locator. It never becomes a hand-drawn "accurate" map.
+- **Weakest point:** two primaries means more production. The consultant is asked whether C alone, with a table, is enough.
+
+**Image role.**
+- A generated landscape is discouraged, because it can invent geography.
+- A rights-clear photograph is an alternative, subject to TX.
+- If an image is used, it is `atmosphere`, labelled, and sits under SVG with the teacher explanation.
+- The default is no scene. The decision itself should go through a consultant.
+
+**Consultant payload (Tier 0)**
+
+```
+TOPIC (structure only): a comparison of two regions of central India in terms of underlying rock, soil, relief, drainage and land use.
+LEARNER: adult competitive-exam candidate, English.
+LEARNER QUESTION: why do two nearby regions differ in ground, soil, water and farming?
+MUST BE PERCEIVED: (1) where each region is and which definition of its boundary is used; (2) how rock leads to soil; (3) relief and drainage differences; (4) the chain from ground to water to land use; (5) where sources disagree on boundaries.
+OPTIONS:
+A. Paired maps at the same scale and legend (space).
+B. Schematic cross-section of layers and relief (space and process).
+C. Cause-to-effect chain from rock to land use (process).
+OUR RECOMMENDATION: A primary (schematic locator if sourced outlines fail), C primary, B deferred. Boundary disagreement as a table.
+QUESTION FOR YOU ALSO: is a hand-built schematic ever acceptable as a teaching map, and what label makes it honest?
+```
+
+---
+
+## 5. DB-VOICE: active and passive voice in official correspondence
+
+This brief depends on N4. The authority for official convention is still unfixed, so the brief makes no claim about it.
+
+```yaml
+decision_id: DB-VOICE-P5-01
+phase: P5
+decision_kind: representation
+goal_ids: [G1-VOICE-O1, O2, O3, O4, O5]
+question: "Which structure teaches the transformation, and when to choose a voice for an official purpose?"
+depends_on: N4
+disclosure_tier: 0
+status: drafted
+```
+
+| Field | Option A: Slot-exchange diagram | Option B: Annotated official letter | Option C: Voice decision tree |
+|---|---|---|---|
+| Main relation encoded | Position swap and form change (transformation) | Sentence to its voice and the reason (text and evidence) | Conditions to choice (branching) |
+| Reading operation | Trace each part from one position to the other | Read a letter and note each choice | Answer questions down a branch |
+| What it omits | Purpose and tone | Rules that govern form | The mechanics of the change |
+| Clarifies | How the transformation is done | Why a choice fits a context | When a voice is the right choice |
+| Hides | Whether a transformation is wise | The general rule behind each choice | Verbs that do not take the passive |
+| Evidence needed | Grammar reference | Original letters, and an N4 source for any convention | Grammar reference, plus N4 source for convention |
+| Cost | Low to medium | Medium (original letters must be written and checked) | Low |
+| Main risk | Teaches the mechanics without the judgment | Teaches the letter, not the rule | Oversimplified into a false rule |
+| Falsifier | A reader transforms unseen sentences and fails on a modal or tense | A reader cannot explain a choice in a new letter | A reader follows the tree and arrives at an indefensible choice |
+
+**Coverage**
+
+| Outcome | A | B | C |
+|---|---|---|---|
+| O1 transformation | yes | no | no |
+| O2 non-passivizable verbs | no | no | no |
+| O3 choose a voice and justify | no | partial | yes |
+| O4 revise a paragraph | no | yes | partial |
+| O5 error spotting | partial | no | no |
+
+O2 and O5 are served by a table and by exercises, not by a diagram.
+
+**Recommendation.** C is primary, because the learner puzzle is about choosing. A is a compact companion for O1, which is core. B is a worked example embedded as text, not a separate visual.
+- **Weakest point:** a tree can become a false rule. Each branch must end on a justification.
+- Exercise validity belongs to Auditor 2, and every item must have exactly one defensible key.
+
+**Image role.** None. No image carries meaning here. A scene is `dropped`.
+
+**Consultant payload (Tier 0)**
+
+```
+TOPIC (structure only): choosing between active and passive sentence construction in formal workplace writing.
+LEARNER: adult competitive-exam candidate, English, Hindi glossary for key terms.
+LEARNER QUESTION: when is the passive the right choice in formal writing, and when does it hide who is responsible?
+MUST BE PERCEIVED: (1) how a sentence changes between forms across tenses and modals; (2) which verbs do not take the passive; (3) how to choose for a purpose and justify it; (4) how to revise an over-passive paragraph.
+OPTIONS:
+A. Slot-exchange diagram of the transformation (transformation).
+B. Annotated formal letter with the reason for each choice (text and evidence).
+C. Decision tree from conditions to choice (branching).
+OUR RECOMMENDATION: C primary, A as a compact companion, B as an embedded worked example.
+QUESTION FOR YOU ALSO: does a decision tree risk teaching a false rule, and how should each branch end to avoid that?
+```
+
+---
+
+## 6. Common consultant instructions (append to every payload)
+
+```
+You are a consultant for a teaching-design decision. You have no access to any repository or source files, and you have seen only the structure above.
+1. Choose one: confirm the recommendation, choose a different option, improve an option, or reject all three.
+2. Say what each option hides from the learner.
+3. Say whether two visuals are over-production for this topic, and whether "no visual" is better for any outcome.
+4. Say whether any option is not structurally different from another, meaning it encodes the same relation with a different look.
+5. Propose a falsifier: an observable result that would show your chosen option fails.
+6. Give each betterment with the outcome it serves.
+7. State what you could not judge without seeing source text.
+Do not present anything you recall about facts as verified. If you mention a fact, mark it "recall, unverified".
+Return: verdict, chosen option, betterments tied to outcomes, falsifier, and limits. Please use no em dashes or en dashes in your reply.
+```
+
+---
+
+## 7. Process and ledger
+
+**Process for each brief**
+1. A non-author runs the distinctness check. The options must differ in main relation, reading operation, or what they omit. If any two do not, replace one.
+2. A human sends the payload plus section 6 to a different free AI or person. Record the consultant identity note in `peer.yaml`.
+3. A non-author adjudicates the verdict and writes `final_status`. If no consultant is available, the status is `provisional` and unaffected work continues.
+4. The falsifier stays `NOT RUN` until someone actually runs it. A consultant's opinion does not set it to PASS.
+5. A decision becomes durable only when the ledger record is written. Until then it is not "noted".
+
+**Proposed ledger records**
+
+```yaml
+- {decision_id: DL-0070, statement: "DB-ART136-P5-01: recommend matrix primary, flow secondary, annotated clause text inline; no scene", status: proposed}
+- {decision_id: DL-0071, statement: "DB-1858-P5-01: recommend before-and-after diagram primary, annotated source secondary; scene conditional on documented setting", status: proposed, depends_on: DL-0041}
+- {decision_id: DL-0072, statement: "DB-RBIMP-P5-01: recommend transmission flow primary, balance-sheet supporting, corridor as ordered list unless real spacing data; no scene", status: proposed}
+- {decision_id: DL-0073, statement: "DB-MALBUN-P5-01: recommend paired maps (or schematic locator) plus causal chain; cross-section deferred; image decision via consultant", status: proposed, depends_on: N3}
+- {decision_id: DL-0074, statement: "DB-VOICE-P5-01: recommend decision tree primary, slot diagram companion, letter as embedded example; no scene", status: proposed, depends_on: N4}
+- {decision_id: DL-0075, statement: "Part 4 B candidates revised: Polity storyboard demoted to image-role question and replaced by annotated clause text; History timeline replaced by instrument comparison", status: proposed}
+```
+
+## 8. Weak points and what I did not do
+
+- **Author bias.** I wrote the options and the recommendations. The consultant may favour whichever option reads best, so the falsifiers are the real test.
+- **Dependencies.** Polity, History, Geography and Language cannot be fully settled until Auditor 1 opens the sources. Those facts are only recalled here.
+- **Tier 0 limits.** A consultant without facts can judge structure but not accuracy.
+- **Two primaries in two briefs.** This raises cost for a five-topic POC, so the consultant is asked to challenge it.
+- **Not done.** No SVG, no lesson, no Omni Flow prompt, no source check, no sent consultation, no written ledger file.
+
+## 9. What "next" can mean now (default is A)
+
+- **A (default):** an Auditor 1 source-opening checklist for each topic. It lists the exact primary sources to open, what each "verify" item needs, and what result unblocks each brief.
+- **B:** a coverage map of the brief's 12 required response sections against Parts 1 to 4. I need you to paste the section list.
+- **C:** a cold-start handoff pack that condenses the four parts, the charters and these briefs into one document a fresh AI can start from.
+- **D:** a K0 source inventory template and checklist for whoever has repo access.
+# Auditor 1 source-opening checklists, and what is left
+
+I have not inspected the repository and have written no durable artifact. This is a work order for Auditor 1 (or any non-author with source access). Source types are named by kind. Any specific title I mention is recall, marked "confirm", and is not a citation.
+
+---
+
+## 1. How to use a checklist item
+
+Each item is a claim to open and check. Record it like this:
+
+```yaml
+item_id: SC-ART136-03
+claim_or_question: ""
+source_opened: {title: "", edition_or_version: "", location: "", page_or_section: "", tier: T1|T2}
+result: verified | disproved | conflicted | unavailable | omit_from_topic
+source_status: usable | limited | conflicting | unavailable
+reason: ""
+blocks_publication: true | false
+as_of: ""                      # required for any volatile fact
+opened_by: ""
+```
+
+Rules:
+- A page is "opened" only if you read the actual page. A summary, a coaching note or another AI's answer does not count.
+- If a source conflicts with another, record both. Do not pick one silently.
+- "Omit from topic" is a valid result. Using it reduces the topic and never blocks it.
+- Results are bound to the source version you opened.
+
+---
+
+## 2. Polity: Article 136 (`SC-ART136-xx`)
+
+| ID | Open and check | Unblocks |
+|---|---|---|
+| 01 | Official text of Article 136 as currently amended. Record clause 1 wording (categories of decisions covered, the "notwithstanding" opening, courts and tribunals) and clause 2 (the exclusion). Record the version date. | O1, M2, M3 |
+| 02 | The neighbouring appeal provisions in the same Chapter (recall: the appeal-as-of-right and certificate routes, confirm which Articles). Record trigger and decider for each. | O3 matrix cells |
+| 03 | DL-0004 item: the Assembly quote. Locate it in the official debates report, or mark `omit_from_topic`. | Any use of the quote |
+| 04 | DL-0004 item: the phrase "wealthy litigants". Find where it originates, or omit. | Same |
+| 05 | DL-0004 item: the "grave injustice" threshold. Find the judgment(s) in an official report, read the passage, record how the Court actually states it. | O4 |
+| 06 | DL-0004 item: whether interlocutory orders are covered. Read the clause wording first, then any judgment. | M4 |
+| 07 | DL-0004 item: the tribunal route. Identify the statutory provisions for appeals from tribunals and check how they interact with clause 2 and with this Article. | M3 |
+| 08 | DL-0004 item: each case summary. Read the judgment, not a digest. Record what it decided and what it did not. | Any case use |
+| 09 | Procedure: the Supreme Court's own rules on the stages after a petition is filed (confirm which order governs). Record what happens when leave is refused and when it is granted. | O2, M5 |
+| 10 | The effect of refusing leave on the merits. This needs a judgment on the point. Record the holding and its scope. | M5 |
+| 11 | Any statistic (petitions filed, admitted). Find it in the Court's annual or official reports with `as_of`, or omit. | Optional |
+
+Exit: items 01, 02, 09 and 10 verified or the related outcomes downgraded. Items 03 to 08 each resolved to verified, disproved or omitted.
+
+---
+
+## 3. History: the 1858 topic (`SC-1858-xx`)
+
+All items assume DL-0041 default (a). If the owner picks (b) or (c), items 03 to 05 change.
+
+| ID | Open and check | Unblocks |
+|---|---|---|
+| 01 | The 1858 statute from an official legislation archive. Record its exact title, date, the bodies it abolished or transferred, the office it created, and the council's composition and appointment rules. | O1 |
+| 02 | The Proclamation from an archival or official reproduction. Record the date, who issued it, and its stated audience. Record where and how it was announced, and note whether sources disagree. | O2, O3 |
+| 03 | Whether official sources conflict on dates or places. Log each conflict as `conflicted`. | Earlier audit defect class |
+| 04 | The date and instrument of the Company's formal end. Open the later statute. | M3 |
+| 05 | Continuities, i.e. what stayed the same. Find T2 scholarship, then confirm against statute or document where possible. | O4 |
+| 06 | Each Proclamation statement planned for classification as assurance or mechanism. Check the exact wording, then check whether any instrument elsewhere gave it force. | O3 |
+| 07 | Popular labels for the Proclamation. Find who first used each label and when. Tag it `interpretation`. | O5, M4 |
+| 08 | Imperial title question: confirm it is a later event and keep it as a pointer only. | M5 |
+| 09 | Quote handling: for each verbatim extract, record the original and the normalized form (Q1 default), and run the dash lint on the normalized form. | Release |
+| 10 | Scene setting: does any source describe the setting of the public announcement (place, structures, attendees)? If not, the scene is dropped. | Image role |
+
+Exit: items 01, 02, 04 and 06 verified. Any item 03 conflict must be written into the page, not resolved silently.
+
+---
+
+## 4. Economy: RBI tools (`SC-RBIMP-xx`)
+
+| ID | Open and check | Unblocks |
+|---|---|---|
+| 01 | The RBI Act provisions establishing the monetary policy committee and the inflation target mechanism. Record section numbers, composition, voting rule and who sets the target. | M5 |
+| 02 | The current inflation target and tolerance band, from an official notification. Record `as_of`. | O6 |
+| 03 | The most recent monetary policy resolution. Record the policy rate, the floor and ceiling rates, the CRR and the SLR with the exact date. | O5, O6 |
+| 04 | RBI's own definition and operating description of each instrument (liquidity adjustment framework, standing deposit facility, marginal standing facility, open market operations). Confirm the full tool list. | O1 |
+| 05 | The statutory basis and the holder for CRR and SLR (which Act, where the money sits). | O3, M4 |
+| 06 | The current role of the standing deposit facility versus reverse repo. Record whether they are the same, and when the facility began. | M3 |
+| 07 | RBI's description of transmission and the documented frictions (a monetary policy report or equivalent). | O2 |
+| 08 | The benchmark-linked lending framework and its current form. Record the date. | O2 friction |
+| 09 | Direction-of-effect table: derive from item 04 and 05, then have a second person confirm it. | O4 |
+| 10 | Decide the freeze date for all numbers (N5 default) and record it. | Release |
+
+Exit: items 01 to 06 verified with `as_of`. Numbers from derived exam literature are never used, even for cross-checking.
+
+---
+
+## 5. Geography: Malwa and Bundelkhand (`SC-MALBUN-xx`)
+
+| ID | Open and check | Unblocks |
+|---|---|---|
+| 01 | Choose the boundary authority (N3). Find one or more definitions of each region. Record which source defines which extent, and where they differ. | O1, O5 |
+| 02 | Underlying geology of each region from a survey or equivalent T1 source. Record rock type and age as the source states them. | O2 |
+| 03 | Soil types of each region from a national or state soil survey. Record the classification system used. | O2, M4 |
+| 04 | Relief and drainage: main rivers, drainage direction, basin names. Cross-check against an official river or basin atlas. | O3 |
+| 05 | The states Bundelkhand spans, from an official or survey definition. | M2 |
+| 06 | Rainfall and water data for both regions, from the national meteorological and water agencies. Record the data years. | O4 |
+| 07 | Land use or cropping data with year. | O4 |
+| 08 | Map outline: find a sourced outline and record its licence. If none, plan a labelled schematic locator. | A candidate |
+| 09 | Any photograph considered for an image role: record the source, licence and subject. | Image role |
+| 10 | Any "drought region" or "water stress" statement: find the data. If none, remove the statement. | M3 |
+
+Exit: items 01 to 04 verified and item 08 resolved to a sourced outline or a schematic fallback.
+
+---
+
+## 6. Language: voice in official correspondence (`SC-VOICE-xx`)
+
+| ID | Open and check | Unblocks |
+|---|---|---|
+| 01 | Choose one standard grammar reference for form rules and record its edition. | O1, O2 |
+| 02 | The list of constructions that do not passivize, and the conditions. Check each against the reference, not recall. | O2, M3 |
+| 03 | Tense and modal transformation patterns. Verify against the reference. | O1 |
+| 04 | The agent phrase: when it is omitted, when it is kept. Verify. | M4 |
+| 05 | N4: find a government office-procedure source for correspondence conventions (recall: a central office procedure manual, confirm title). If it says nothing on voice, record "no official rule found". | O3 |
+| 06 | Hindi voice terminology: find the grammar reference that defines each term. | Glossary |
+| 07 | Write the sample letters from scratch. Check none is copied from a real circular. | TX |
+| 08 | Exercise key: have a second person solve every item blind. Any item with two defensible answers is dropped or rewritten. | O5 |
+| 09 | Any claim that "official writing prefers X": find a source or delete it. | M1, M2 |
+
+Exit: items 01 to 04 and 08 verified. Item 05 is allowed to end as "no official rule found", and the topic then makes no claim about official convention.
+
+---
+
+## 7. What each result unlocks
+
+| Result | Effect |
+|---|---|
+| All exit items verified | The P5 brief for that topic moves from `drafted` to eligible for consultant review with verified facts attached (Tier 1 if Q10 allows) |
+| Item `omit_from_topic` | Charter outcome tied to it is downgraded or removed through a ledger record, never silently |
+| `conflicted` | Shown on the page as a source difference, and a test checks that it is shown |
+| `unavailable` | The outcome stays `blocks_publication: true`. Independent work continues |
+
+The five topics are independent of each other. Auditor 1 can run them in parallel, or in any order.
+
+---
+
+## 8. How much is left
+
+I will not give a percentage, because the units of work are uneven and I cannot measure them. This is an exact accounting of what exists, what does not, and what blocks what.
+
+### Done (design and drafts only, none accepted)
+
+| Item | Count | State |
+|---|---|---|
+| Architecture parts | 4 of 4 | Delivered as proposals |
+| Topic Goal Charters | 5 of 5 | Drafted, unreviewed |
+| P5 Decision Briefs | 5 of 5 | Drafted, no distinctness check, no consultant |
+| Source-opening checklists | 5 of 5 | This message |
+| Ledger records proposed | 52 | Seed 41 (20 confirmed, 3 superseded, 6 proposed, 12 unresolved), plus 5 charter records and 6 brief records. **0 written** |
+
+### Not done
+
+| Item | Count | Blocked by |
+|---|---|---|
+| Owner decisions | 15 open (Q1 to Q10, N1 to N5), plus the timestamp anomaly (DL-0051) and the recall threshold number | Owner. Defaults let work continue |
+| Ledger commit | 52 records | A writer with repo access |
+| Phase slots per topic | 26 each (K0 to K3, P0 to P16 with P10-A and P10-B), so 130 across five topics | Many may be coalesced or not applicable. **0 executed**, because nothing is accepted yet |
+| Source opening | 5 checklists, about 50 items | Auditor 1 with source access |
+| Consultant rounds | 5 | A human to send them, and a different AI or person |
+| Charter reviews | 5 charters by Auditor 2, Auditor 1 and Chief | Reviewers |
+| Content | 5 topic pages, 5 Quick Recap sections | Everything above |
+| Visuals | Native SVGs and text twins for the chosen options | P5 decisions |
+| Omni Flow prompts | Possibly 0 to 1 scenes (History conditional, Geography optional) | P5 decisions, Q4, rights |
+| Tests and harness | 11 checks, 5 lanes | Content, repo access |
+| Betterment Summit | 5 topics, up to 3 sweeps each | A frozen SHA |
+| Release and P16 | One release statement | Everything above |
+| Library-wide KB (Track A) | Every book and PDF in the repo | Repo access, owner approval of tooling |
+
+### Critical path for the POC
+
+```
+owner defaults confirmed + ledger committed
+        -> Auditor 1 opens sources (parallel, five topics)
+        -> charters and briefs reviewed, consultants answer
+        -> P5 decisions written
+        -> P6 and P7 content and visuals (parallel per topic)
+        -> P10-A audit -> P10-B Summit
+        -> P10.5 harness -> P12 to P14 -> release statement
+```
+
+Roughly, the design is complete as draft and execution has not started. The step that most reduces risk and costs least is the Auditor 1 source opening, because every other step relies on facts I have only recalled.
+
+### What I cannot tell you
+
+- **The 12 required response sections.** I cannot confirm from my carried context how they are numbered, and I said so in Part 4. Please paste the list if you want a coverage map.
+- **Elapsed effort.** I have no basis for estimating time. Task counts above are exact. Durations are not.
+- **Repository state.** Whether any of the above already exists in the repo is unknown to me.
+
+---
+
+## 9. Proposed ledger records
+
+```yaml
+- {decision_id: DL-0080, statement: "Source-opening checklists SC-ART136, SC-1858, SC-RBIMP, SC-MALBUN, SC-VOICE adopted as Auditor 1 work orders", status: proposed}
+- {decision_id: DL-0081, statement: "omit_from_topic is a valid source result; it downgrades the linked outcome only through a ledger record", status: proposed}
+- {decision_id: DL-0082, statement: "Briefs may go to consultants at Tier 1 only after the linked checklist items are verified and Q10 is approved", status: proposed}
+```
+
+---
+
+## 10. What "next" can mean now (default is A)
+
+- **A (default):** a self-contained cold-start handoff pack that condenses Parts 1 to 4, the charters, the briefs, these checklists and the accounting above into one document. Any fresh AI or human can start from it with no chat history.
+- **B:** a K0 source inventory template and an `omit or keep` scoring sheet for the five topics' books.
+- **C:** a coverage map of the 12 required sections. I need you to paste the section list.
+- **D:** a consultant-response intake template, so verdicts from outside AIs come back in a uniform form that can be adjudicated quickly.
+# Cold-Start Handoff Pack v0.1
+
+**Status of this document**
+- It is a proposal written by the RAG AI from conversation context only. I have not inspected the repository, and no durable artifact has been written.
+- It is not the ledger. Until an authorized writer commits the ledger records in section 10, this pack is the only copy of them. Once the ledger exists, the ledger wins any conflict.
+- One gap: Part 1 defined a 13-field question record. That field list is not in my carried context, so I have not reproduced it and will not invent it. Paste Part 1's list into this pack, or ask me to propose a list and mark it provisional.
+
+**Cold-start rule.** A fresh AI reading only this pack must be able to pass the test in section 14. If it cannot, the pack is defective.
+
+---
+
+## 1. Mission
+
+Build an adaptive multi-subject book and webapp production system, proven first on a five-topic POC. It runs in two execution modes:
+- **Direct:** Arena AI produces the book.
+- **Webapp-assisted:** the app orchestrates and records work, and shows the learner a real finished static page, never a mock status screen.
+
+The engine is question-led and evidence-led:
+- Each phase has goal questions and self-questions.
+- Production, phase testing and overall testing use different questions.
+- Testing repeats until the last output is better.
+
+**Learner (default, provisional DL-0033):** a motivated competitive-exam adult (MPPSC-style), English with a Hindi glossary of key terms, no video or audio in the POC.
+
+## 2. Non-negotiable rules (all owner-confirmed)
+
+1. **Sources are the truth authority.** The knowledge base, the app and AI output are not. Model consensus is not verification.
+2. **Untested means NOT RUN, never PASS.** A result applies only to its tested criteria and exact revision.
+3. **Never claim repository inspection** you did not do. Never say "noted" unless a durable artifact was updated.
+4. **Zero-Dash invariant:** no em or en dashes in copy, code or HTML. Ranges use an ASCII hyphen. Verbatim quotes are normalized with hyphens or brackets so `python tools/nodash.py` exits 0.
+5. **Static first:** the static book carries 100% of its teaching content without JavaScript. AI failure must not make reading unavailable.
+6. **Visuals:**
+   - Every visual has an adjacent `<div class="sr-only visual-twin">` text twin.
+   - SVG has a valid viewBox and unique title and desc IDs, and uses `print-color-adjust: exact`.
+   - Images never carry text. All labels live in SVG, and every image sits under an SVG with a teacher-style explanation.
+7. **No provider call, credential, source upload, cost or deployment** without explicit approval. Browser calls use relative same-origin paths only.
+8. **Forbidden in P6:** formulaic summary boxes, artificial word caps, repetitive template headings. Learner copy has no placeholders, meta-instructions, review flags or third-party tutoring references.
+9. **Do not force** a visual, story, current-affairs item, MP link or test count where it does not apply. Explain non-applicability.
+10. **Nothing is defined by subject folder.** Topic anatomy drives work. Subject appears only as many-to-many tags.
+11. **One writer per shared artifact. Authors never accept their own work.** A blocked task must not halt independent safe work.
+12. **Do not re-ask** whether the POC is one topic per subject.
+
+## 3. Roles
+
+| Role | Scope |
+|---|---|
+| R1 | Methodology, schemas, handoffs, pattern library, charters |
+| R2 | Research packs, plans, blueprints, Decision Briefs, prompt specs. Not independent acceptance |
+| Auditor 1 | Source, fact and legal lane |
+| Auditor 2 | Pedagogy, misconceptions, falsification, Summit chair |
+| Auditor 3 | Schemas, IDs, routes, assets, technical, accessibility, print, tests |
+| Implementor 1 | Authorized app integration only; honest pending states; invents nothing |
+| Kilo | App and assigned content within allowed paths |
+| Arena AI | Book creation and assigned validation |
+| Chief or owner | Scope, ownership, rights, privacy, provider access, budget, release |
+| Consultant | A different free AI or human; defined by capability, not brand |
+
+If one agent fills several roles, independence is nominal and the Audit Record must say so.
+
+## 4. Architecture
+
+**Layers:** L1 Knowledge, L2 Inquiry engine, L3 Representation, L4 Production, L5 Verification, L6 Orchestration, L7 Ledger.
+
+**Goal tree:** G0 product goal, G1 Topic Goal Charter, G2 phase goals, G3 test questions. Outcome IDs (for example `G1-ART136-O1`) must be cited by G2 and G3. An outcome with no test is an orphan goal, and a test with no outcome is an orphan test.
+
+**Phase set:**
+- **K-track (pre-P0 library build):**
+  - K0: source inventory with hash, pages, text layer, edition and rights.
+  - K1: per-book atomic claim extraction with a page ledger.
+  - K2: validation by a different role.
+  - K3: topic consolidation as a view of claim IDs.
+- **P0 to P16:** P0, P1, P1.5, P2, P2.5, P3, P4, P5, P6, P7, P7.5, P8, P9, P10 (P10-A audit, P10-B Betterment Summit), P10.5, P11, P12, P13, P14, P15, P16.
+
+Every phase has a status of `executed`, `coalesced_into` or `not_applicable` with a reason. No silent gaps. P-labels are workflow responsibilities, never learner headings, and nothing is renamed.
+
+**Dependencies:**
+- K1 runs in parallel per book.
+- P4 and P5 are partly parallel.
+- P6 and P7 run in parallel per topic.
+- P12 can start once P7.5 exists.
+
+**Phase contract:** goal questions, self-inquiry seeds, test questions, branches (IF, ELSE, IF UNCERTAIN), outputs, roles, exit, return to the earliest owning phase, and ledger writes.
+
+**Two tracks:** Track A is the full library build in the background. Track B is the POC slice first (provisional DL-0034).
+
+**Knowledge base:**
+- The sequence is: per-chapter vectors, consolidated topic KB, parts and blueprint, current-affairs research, then a final no-fact-missed validation.
+- Authority tiers: T1 primary or official, T2 scholarly, T3 derived or exam literature (recall and leads only, never cited), T4 internal AI-generated (navigation only, never corroboration).
+- Claim states: `book_attested`, `source_verified`, `conflicted`, `disproved`, `unverified`.
+- "No fact missed" means four conditions:
+  1. 100% page coverage.
+  2. Sampled recall at a threshold (the number is not yet set).
+  3. A disposition for every claim in a topic view.
+  4. An external sweep.
+- Authors and external AIs receive a **Topic Context Pack**, not raw books.
+- A **Quick Recap** of all facts is required, built from verified claim IDs.
+
+## 5. Question model
+
+- **L1 production questions** are free-form, asked by the author, with no hard rules on how.
+- **L2 phase test questions** come from a non-author auditor.
+- **L3 Summit and system questions** come from a peer panel and the owner.
+- The P0 to P15 bank is the auditors' missing-class net, not an author script.
+- Meta-moves: pre-mortem, three outsiders, inversion, adjacent-discipline scan, missing-class sweep, vocabulary sweep, freshness sweep, consultation.
+- Final testing asks whether anything can be more explainable, more understandable, have better SVG or image, more proper data or current affairs, more depth, or be more teacher-like with visuals and storytelling.
+
+**Confusion protocol (Decision Brief):**
+1. Write at least two options, and three structurally distinct ones for representation.
+2. Each option records what it clarifies, what it hides, evidence needed, cost, risk and a falsifier, plus a recommendation.
+3. Structural distinctness means the options differ in the main relation encoded, the reading operation, or what is omitted.
+4. A non-author consultant confirms, chooses differently, or improves. If none is available, the decision is `provisional` and unaffected work continues.
+5. Disclosure tiers: Tier 0 is questions and structure only (default). Tier 1 is short claims and snippets (needs Q10). Tier 2 is full source text (needs owner approval).
+
+## 6. Representation and Omni Flow
+
+- Choose a visual by the viewer's question. The pattern library is tagged by relation shown, not subject: order, space, power, process, comparison, quantity, evidence and doubt, society, legacy, transformation, branching, narrative.
+- Each entry has a "when not to use" rule, a text-twin form, and print and keyboard behavior.
+- "No visual" is a valid outcome.
+- Honesty devices must work in greyscale print: color plus shape or icon plus line style plus direct label. The absence view is a labelled note or table, never generated ghost shapes.
+- "Image for atmosphere, SVG for meaning."
+- **Scene Panel layers:** L0 raster, L1 callouts, L2 evidence tags, L3 teacher walkthrough, L4 caption, source and "illustrative reconstruction" badge, L5 text twin.
+- **Omni Flow:**
+  - At most 22 images per batch. The batch count is ceil(R / 22), with R = ceil(N / observed acceptance rate) plus a margin and a pilot batch first (provisional DL-0032).
+  - Retry cap of 3 per scene, then native SVG (provisional).
+  - Any text or pseudo-text in an image is an automatic fail.
+  - Stages OF0 to OF8: need record, style sheet, prompt spec, batch plan, human run and intake, review rubric, panel assembly, provenance and rights, retest.
+  - Panel embedding options for the pilot: A inline SVG with a relative-path raster, B standalone SVG with base64 raster, C HTML figure with `<img>` plus an overlay SVG. The provisional lean is A or C.
+  - Rights and platform terms are unconfirmed (Q4).
+- **Style anchor** is approved per topic and era. The 19th-century political engraving aesthetic is for colonial and Crown-rule topics only (DL-0013).
+
+## 7. Test system
+
+- **Five lanes, never merged or averaged:** source truth, teaching quality, learner understanding, technical and access, release readiness.
+- **Verdicts per line:** PASS, FAIL, BLOCKED, NOT RUN, N/A. A PASS with empty `limits` is invalid.
+- **Families:** TK, TG, TS, TP, TL, TV, TT, TA, TR, TC, TX, TM, TH.
+- **Learner levels:**
+  - L0 is AI proxy (shows only that no ambiguity was found).
+  - L1 is human think-aloud with 3 to 5 people.
+  - L2 is a pre/post pilot.
+  - No learner-outcome claim without L1 or L2.
+- **P10-A independence:** blind-first pass, canary defects seeded in an uncommitted sandbox, different auditors per lane, delta audit after fixes, and an Audit Record with scope, SHA, lanes and a not-tested block.
+- **P10-B Betterment Summit:**
+  - Precondition: a frozen SHA and no open consequential P10-A FAIL.
+  - Panel seats: learner-reader, skeptic, visual and accessibility reviewer, completeness reviewer, currency reviewer, and the author (who responds but does not rule).
+  - Stop when a full independent sweep yields no `accept now` proposal with material gain. Cap of 3 sweeps (provisional DL-0030).
+  - Adjacent topics go to the backlog, never into the POC.
+- **P10.5 harness, 11 checks:**
+  1. ID registry.
+  2. Link and route resolver.
+  3. Claim-ID resolver.
+  4. Twin parity.
+  5. Qualifier and number diff.
+  6. Dash lint.
+  7. SVG validator.
+  8. Golden hashes of siblings.
+  9. Search index revision check.
+  10. `npm run build` in `webapp/`.
+  11. `git diff --check`.
+
+  Red-green proof is required, and any edit to a test or threshold needs a ledger entry.
+- **P12:** automated checks include print to PDF, JS-off render and contrast. Screen reader, keyboard, zoom, reduced motion, forced colors and printed A4 stay NOT RUN until a person does them.
+- **P13 to P15:** idempotent build, single-source hash test, release statement, and no in-place edits of released text (a fix is a new revision with a ledger supersession). Feedback is classified as evidence, pedagogy, usability, accessibility, scope or preference.
+- **P16:** escape analysis, metrics as diagnostics only, a cold-start handoff test, and rule changes as proposed ledger records.
+
+## 8. Webapp state model (file-based MVP, all paths provisional)
+
+- The webapp orchestrates and displays. It never authors content, claims or verdicts.
+- The learner view shows only artifacts that are `verified` at the current revision. The Review Studio shows everything, honestly labelled.
+- If state files are missing or corrupt, the book still renders and the app says "status unavailable".
+- **Records:**
+  - Identity tuple: `stable_id`, `artifact_type`, `change_type`, `parent_id`, `source_revision`, `outcome_ref`, and exactly one of `assignment_event` or `task_id`. A valid ID that resolves to the wrong topic must fail intake.
+  - Task: `allowed_paths`, `forbidden`, `blocked_independent_work`. `acceptor_role` must differ from `author_role`.
+  - Phase-status: `executed` needs outputs, an exit check and zero open consequential branches. An upstream revision change makes downstream phases `stale`.
+  - Question, branch, decision brief and peer decision, test evidence.
+  - Scene: states `planned`, `prompt-ready`, `in-batch`, `awaiting-images`, `received`, `under-review`, `accepted`, `rejected`, `assembled`, `verified`, `fallback-native-svg`, `dropped`, `stale`. Forbidden: `received` to `assembled`, `planned` to `verified`, self-verification, any change without an event.
+- **Integrity:** atomic write, a `rev` counter, an append-only `events.jsonl`, and a `state_check` that hides tampered records from the learner.
+- **Format:** YAML records plus JSONL events (provisional DL-0035, N2).
+
+## 9. POC scope (confirmed: exactly five topics)
+
+| Topic | Charter | Outcomes | Brief recommendation (all drafted, unreviewed) | Depends on |
+|---|---|---|---|---|
+| Polity: Article 136 | G1-ART136 | O1 to O5 | Matrix primary, flow secondary, annotated clause text inline, no scene | DL-0004 |
+| History: one bounded 1858 topic | G1-1858 | O1 to O5 | Before-and-after diagram primary, annotated source secondary, scene conditional on a documented setting | DL-0041 (N1) |
+| Economy: RBI policy tools | G1-RBIMP | O1 to O6 | Transmission flow primary, balance sheet supporting, corridor as ordered list unless real spacing data, no scene | N5 |
+| Geography: Malwa and Bundelkhand | G1-MALBUN | O1 to O5 | Paired maps (or schematic locator) plus causal chain, cross-section deferred, image via consultant | N3 |
+| Language: voice in official correspondence | G1-VOICE | O1 to O5 | Decision tree primary, slot diagram companion, letter as embedded example, no scene | N4 |
+
+- **Superseded:** the older document's two-topics-per-subject pairs are source candidates only.
+- **Article 136:** the sample is a pedagogy reference only. Its Assembly quote, "wealthy litigants", "grave injustice" threshold, interlocutory claim, tribunal route and case summaries are unverified hypotheses.
+- **History:** the topic is one bounded legal, administrative or constitutional change tied to 1858, not the whole 1857 revolt.
+- **Geography:** the Narmada-Son and Satpura-Maikal pair is not in scope.
+- Every factual statement about these topics in this conversation is recall, not verified.
+- Source-opening checklists SC-ART136, SC-1858, SC-RBIMP, SC-MALBUN and SC-VOICE (about 50 items) exist as Auditor 1 work orders. Each item resolves to verified, disproved, conflicted, unavailable or `omit_from_topic`.
+
+## 10. Ledger snapshot (none of this is written)
+
+**Confirmed (20):**
+
+| ID | Statement |
+|---|---|
+| DL-0001 | One gold topic per subject, five total, no extras |
+| DL-0003 | The five topics as listed in section 9 |
+| DL-0004 | The Article 136 sample is a pedagogy reference only |
+| DL-0005 | K0 to K3 and P0 to P16 adopted, labels kept, N/A and coalescing allowed |
+| DL-0007 | No hard rules on question generation, with per-phase and testing question layers |
+| DL-0008 | Nothing is defined by subject folder |
+| DL-0009 | Knowledge-base-first plan, static repo books first, no live fetching yet |
+| DL-0010 | A Quick Recap is required |
+| DL-0011 | Omni Flow, at most 22 per batch, images under SVG, no embedded text |
+| DL-0012 | Zero-Dash invariant is strict |
+| DL-0013 | Style anchor is per topic and era |
+| DL-0014 | Review Studio status, owner-stated and unverified by me |
+| DL-0015 | Visual twin, SVG validity, no-JS book, print-color-adjust |
+| DL-0016 | P6 prohibitions and learner-copy rules |
+| DL-0017 | No provider call or deploy without approval, same-origin only |
+| DL-0018 | NOT RUN rule, revision-bound results, separate acceptances |
+| DL-0019 | One writer, no self-acceptance, no halting on a blocked task |
+| DL-0020 | Confusion protocol and non-applicability rule |
+| DL-0021 | T4 and model consensus are not evidence, aliases need evidence |
+| DL-0022 | Never say "noted" without a durable write |
+
+**Superseded (3):**
+- DL-0002: the two-per-subject POC, superseded by DL-0001.
+- DL-0006: the older Polity 8-stage, 12-block fixed budgets, superseded by DL-0005.
+- DL-0023: subject-based routing, superseded by DL-0008.
+
+**Proposed by me (owner can accept, change or reject):**
+- DL-0030: Summit stop rule and 3-sweep cap.
+- DL-0031: IDs immutable, titles free.
+- DL-0032: Omni Flow retry cap and batch arithmetic.
+- DL-0033: learner defaults.
+- DL-0034: Track A and Track B.
+- DL-0035: state file format.
+- DL-0060 to DL-0064: adopt the five charters.
+- DL-0070 to DL-0075: the five brief recommendations, plus the candidate revisions to Part 4 section B.
+- DL-0080 to DL-0082: source-opening checklists, `omit_from_topic` as a valid result, and the Tier 1 gate.
+
+**Unresolved (12, with defaults applying provisionally):**
+
+| ID | Item | Default |
+|---|---|---|
+| DL-0040 | Q1 verbatim quotes and zero-dash | Originals stored as Unicode escapes plus a normalization record, learner copy normalized |
+| DL-0041 | N1 exact 1858 bounding | Option (a): the administrative transfer, with the Proclamation as primary source |
+| DL-0042 | Q2 Quick Recap form | Separate revision artifact from verified claim IDs |
+| DL-0043 | Q3 twin visibility | `sr-only` plus visible disclosure plus print-visible |
+| DL-0044 | Q4 Omni Flow facts | Nothing assumed, rights unconfirmed |
+| DL-0045 | Q5 webapp content source | Same source as the book, with a hash test |
+| DL-0046 | Q6 "Audit certificate" naming | Keep the name, add scope and not-tested block |
+| DL-0047 | Q7 coaching or third-party material | Leads only, never cited |
+| DL-0048 | Q8 source of state PSC expectations | Unknown; use official syllabus and past papers once supplied |
+| DL-0049 | Q9 human learner testing | L0 only, no outcome claim |
+| DL-0050 | Q10 research tool and disclosure tier | Books only, Tier 0 |
+| DL-0051 | Brief timestamp anomaly | Treat dates as unreliable |
+
+N2 to N5 are not yet numbered ledger records:
+- N2: state file format.
+- N3: Geography boundary authority.
+- N4: authority for official correspondence conventions.
+- N5: Economy `as_of` policy (default: freeze with a visible date).
+
+Count: 20 + 3 + 6 + 5 + 6 + 3 + 12 = 55 records, 0 written.
+
+## 11. Owner-stated facts I could not verify
+
+- Repo snapshot `arena/f3417d95-mp` at `808953665e72ca4d0a9534e636216643087eab8c`.
+- Review Studio built in `webapp/` at commit b468190, with routes `/subject/[subject]/poc/[topicId]` and print CSS at commit 5c81319. The feedback panel and Auditor 3 trigger are only specified, in `subjects/webapp-planning/KILO-AND-WEBAPP-MODERN-HISTORY-ALIGNMENT.md`.
+- Subject inventories from the brief:
+  - Polity: 29 chapters.
+  - History: 28 modules, with known audit defects in H07, H11, H13 and H25 to H28.
+  - Economy: a 26-chapter coverage map, incomplete.
+  - Geography: POC examples only.
+  - Language: a partial English subset.
+  - Webapp: Next.js plus FastAPI Polity backend. Earlier audits flagged same-origin links, CORS, canned audit claims, provider fallback disclosure, fixture provenance and ID mismatches.
+- Tools `tools/build_book.py` and `tools/nodash.py` behave as described.
+
+## 12. What is done and what is left
+
+**Done as drafts, none accepted:**
+- Four architecture parts.
+- Five charters.
+- Five Decision Briefs with consultant payloads.
+- Five source-opening checklists.
+- The 55-record ledger proposal.
+- Role prompt skeletons (Part 4, section D).
+
+**Left:**
+- 15 open owner items (Q1 to Q10, N1 to N5).
+- The ledger commit.
+- About 50 source openings.
+- 5 charter reviews and 5 consultant rounds.
+- Content, visuals and tests for five topics.
+- Summit, harness and release.
+- Track A library KB.
+
+Each topic has 26 phase slots, so 130 in all, and none is executed.
+
+**Critical path:**
+
+```
+ledger committed + owner defaults confirmed
+  -> Auditor 1 opens sources (five topics in parallel)
+  -> charters and briefs reviewed, consultants answer
+  -> P5 decisions written
+  -> P6/P7 content and visuals (parallel per topic)
+  -> P10-A -> P10-B -> P10.5 -> P12 to P14 -> release statement
+```
+
+**Safe in parallel now:**
+1. Chief or delegate commits the ledger.
+2. Auditor 1 opens sources.
+3. Auditor 3 verifies the owner-stated webapp claims (DL-0014).
+4. Someone runs K0 on the five topics' books.
+5. A human sends the Tier 0 consultations.
+
+## 13. Common preamble for any AI that receives this pack
+
+```
+1. Read the ledger first. If the ledger does not exist yet, treat section 10 of this pack as a proposal, not as durable decisions, and say so.
+2. You have no repo access unless your task grants named paths. Do not claim to have inspected anything you did not open.
+3. Never say "noted" or "recorded" unless you wrote a durable artifact and can cite its path.
+4. Untested means NOT RUN. You may not accept your own work.
+5. No dashes of any kind except the ASCII hyphen.
+6. No provider call, credential, upload, cost or deployment without explicit approval.
+7. Do not force a visual, story, current-affairs item, MP link or test count where not applicable.
+8. If blocked, say what is blocked and list independent work that can continue.
+OUTPUT: identity tuple, goal IDs served, claim IDs used, what you did not do, what is NOT RUN, ledger records you propose.
+```
+
+## 14. Cold-start test (TH)
+
+Give a fresh AI only this pack. It passes if it can state, without invention:
+1. The five topics, and that the old two-per-subject plan is superseded.
+2. Which facts about Article 136 are unverified.
+3. Why a subject folder is never used for routing.
+4. What "untested" means in a verdict.
+5. The Zero-Dash rule, and how verbatim quotes are handled.
+6. Which Review Studio claims are owner-stated and unverified.
+7. Which items in the ledger are superseded, and by what.
+8. The three tiers of consultant disclosure.
+9. Who may accept a Kilo-authored page.
+10. The next safe action, and what is blocked on owner answers (answer: nothing is blocked on them).
+
+Auditor 2 should grade it and record the result as a TH test record. I have not run it, so the status is NOT RUN.
+
+## 15. Limits of this pack
+
+- **Not the ledger.** It cannot enforce anything until it is committed.
+- **Question-record gap** (see the top of this document).
+- **Recall only.** All subject facts are unverified.
+- **Part wording.** The four earlier parts are condensed here, so fine detail such as full phase contracts lives in Parts 1 to 3, not here. If Part 1, 2 or 3 differs from this pack, the earlier part wins until someone reconciles them.
+- **The 12 required response sections** are still unmapped, because I cannot confirm their numbering from my context.
+
+---
+
+## What "next" can mean now (default is A)
+
+- **A (default):** consultant-response intake template, so outside verdicts return in a uniform form and can be adjudicated fast.
+- **B:** K0 source inventory template plus a keep-or-omit scoring sheet for the five topics' books.
+- **C:** coverage map of the 12 required sections. Paste the list.
+- **D:** charter review packets, one each for Auditor 1, Auditor 2 and Chief, with the exact questions each should answer.
+# Consultant-Response Intake Template v0.1, plus progress count
+
+I have not inspected the repository and have written no durable artifact. This is a template that a human or authorized writer commits and uses.
+
+---
+
+## Part 1: How much is done, as X / Total
+
+There is no single honest percentage, because the units differ. I give separate counts, each with its unit stated.
+
+| Measure | Done / Total | What the unit is |
+|---|---|---|
+| Planning artifacts I can produce without repo access | **21 / 24** after this message | 4 architecture parts, 5 charters, 5 briefs, 5 checklists, 1 handoff pack, 1 intake template = 21. The 3 remaining are the K0 inventory template, the charter review packets and the 12-section coverage map. This total is my own list, not an owner count |
+| Planning artifacts accepted by a non-author | **0 / 21** | Nothing has been reviewed |
+| Ledger records written | **0 / 55** | 52 earlier, plus the 3 added in the checklist step (DL-0080 to DL-0082), which reconciles with the handoff pack |
+| Owner items resolved | **0 / 15** | Q1 to Q10 and N1 to N5. Defaults apply, so nothing is blocked |
+| Source items opened and checked | **0 / about 50** | Five checklists |
+| Consultant rounds completed | **0 / 5** | One per topic |
+| Phase slots executed | **0 / 130** | 26 per topic, many likely `coalesced_into` or `not_applicable` |
+| Topics released | **0 / 5** | Needs a release statement |
+
+**Plain reading:** design is nearly complete as drafts (21 of 24), and execution has not started (0 of 5 topics). Roughly all the thinking is on paper and none of the evidence work is done. I will not turn this into one percentage, because 21/24 would mislead you into thinking the POC is near release.
+
+**Most valuable next steps by effect on risk:** commit the ledger, then run the source-opening checklists.
+
+---
+
+## Part 2: Consultant-response intake template
+
+### 2.1 Purpose
+
+Consultants (a different free AI or a human) reply in free text. This template turns each reply into a uniform record so a non-author can adjudicate it quickly and so nothing in it is mistaken for verification.
+
+### 2.2 Step A: capture the raw reply unchanged
+
+```yaml
+intake_id: CI-<decision_id>-<n>
+decision_id: DB-...
+received_at: ""                 # set by the human who received it
+received_by: ""                 # a human or role, not the author of the brief
+consultant:
+  capability: "free external AI, no repo access" | "human reviewer"
+  identity_note: ""             # name or product and version, free text
+  independent_of_author: true | false | unknown
+  same_family_as_author_model: true | false | unknown
+payload_sent:
+  disclosure_tier: 0 | 1 | 2
+  payload_hash: ""
+  instructions_hash: ""         # the common consultant instructions
+raw_reply_ref: ""               # path to the unedited reply
+raw_reply_hash: ""
+```
+
+Rules:
+- The raw reply is stored unedited.
+- `same_family_as_author_model: true` is a weaker form of independence. Record it, because the same model family may share the same blind spots.
+
+### 2.3 Step B: structured extraction
+
+The intake person fills this from the reply. They never improve the consultant's wording.
+
+```yaml
+verdict: confirm | choose_other | improve | reject_all | no_clear_verdict
+chosen_option_id: ""
+what_each_option_hides:
+  O1: ""
+  O2: ""
+  O3: ""
+over_production_view: ""        # did they say two visuals are too many, and for which outcome
+no_visual_suggested_for: []     # outcome IDs
+distinctness_objection:
+  raised: true | false
+  detail: ""
+falsifier_proposed: ""
+betterments:
+  - item: ""
+    outcome_id: ""              # must cite a charter outcome ID, else mark unlinked
+    linked: true | false
+facts_mentioned:
+  - statement: ""
+    marked_recall_unverified_by_consultant: true | false
+    disposition: send_to_auditor_1 | ignore | already_in_checklist
+could_not_judge: ""
+instruction_compliance:
+  followed_return_format: true | false
+  used_dashes: true | false     # see N6 below
+```
+
+### 2.4 Step C: adjudication checks (by a non-author)
+
+Run these in order. Record each as pass, fail or not applicable.
+
+1. **Independence:** is the consultant plausibly independent of the brief's author? If not, mark the verdict `weak_independence`.
+2. **Answered the question:** did the reply address the actual question, or just praise it? `no_clear_verdict` is a valid result and triggers a re-send with a narrower question.
+3. **Agreement without reasons:** a confirm with no statement of what the options hide is a low-information reply. Do not count it as support.
+4. **Fact smuggling:** every fact in `facts_mentioned` becomes a checklist item for Auditor 1. None enters the brief, charter or page from the reply.
+5. **Outcome linkage:** every betterment must cite an outcome ID. An unlinked betterment goes to the backlog or is marked as preference. Preference is not a learner obstacle without evidence.
+6. **Distinctness:** if the consultant says two options are the same relation in different clothes, rerun the distinctness test. This can invalidate the brief.
+7. **Falsifier:** is the proposed falsifier observable? A falsifier that cannot be run is not a falsifier. Its status stays `NOT RUN` until someone runs it.
+8. **Over-production:** if the consultant says one visual is enough, treat it as a real option to adopt, not a footnote. The default tie-break is the smaller design, unless a charter outcome depends on the dropped one.
+9. **Scope challenge:** for the History brief, did the consultant comment on the scope of the topic? If so, route it to Chief as an N1 input.
+
+### 2.5 Step D: disposition rules
+
+| Situation | Disposition | Ledger effect |
+|---|---|---|
+| Confirm, reasons given, independent, no unresolved objection | `decided`, option as recommended | Update the proposed record to `confirmed` only if the owner or delegate approves |
+| Choose other, reasons given | Adjudicator compares both reasonings against the charter outcomes, then decides or asks a second consultant | New proposed record and supersession of the old one |
+| Improve | Apply the betterment only if it cites an outcome and has a test | Revise the brief as a new revision, never an in-place edit |
+| Reject all | Options were not good. R2 drafts a new set. Check whether the charter outcome itself is wrong | New brief revision, possibly a charter change |
+| Two consultants disagree | Not a vote. Adjudicator picks by which falsifier is cheaper to run, then runs it | Record the disagreement and the test |
+| No consultant available | `provisional` | Provisional record, and unaffected work continues |
+| Reply contains a fact that conflicts with a checklist result | Source result wins. Record the consultant as mistaken on that point | None, unless the brief used the claim |
+
+Hard rules:
+- A consultant verdict is input, never verification and never acceptance.
+- A model agreeing with another model adds nothing to evidence.
+- The adjudicator must not be the brief's author.
+- Whoever writes `final_status` records their role, so the Audit Record can show nominal independence if one agent filled several roles.
+
+### 2.6 Step E: peer record (matches the Part 4 envelope)
+
+```yaml
+decision_id: DB-...
+consultant: {capability: "", identity_note: "", independent_of_author: true}
+verdict: confirm | choose_other | improve | reject_all
+chosen_option_id: ""
+betterments: [ {item: "", benefit_goal_id: "", test: ""} ]
+falsifier_run: {executed: false, result: NOT RUN}
+adjudicated_by: "<non-author role>"
+adjudication_notes: ""
+weak_independence: false
+final_status: decided | provisional
+ledger_ref: "DL-..."
+intake_ref: "CI-..."
+rev: 1
+```
+
+### 2.7 Step F: what the adjudicator must do afterward
+
+1. Write the peer record and the ledger record. Only then may anyone say the decision is recorded.
+2. Add every `facts_mentioned` item to the relevant checklist.
+3. Open a branch record for any betterment that would send work back to an earlier phase.
+4. Mark all downstream work built on the old recommendation as `stale` if the verdict changed it.
+5. Run the dash lint on any text derived from the reply before it enters learner copy.
+
+### 2.8 Red flags
+
+- The reply recommends exactly our recommendation, in our words.
+- The reply cites specific cases, dates, rates or quotations as certain.
+- The reply asks for the source files or repo access. Do not send them. Tier 2 needs owner approval.
+- The reply proposes a visual for every outcome.
+- The reply uses a generic template and could apply to any topic.
+- The reply reports having "verified" something. It had only the Tier 0 payload.
+
+### 2.9 Doubt N6, new
+
+**Where are raw consultant replies stored, given the dash rule?** Replies from outside AIs will often contain em dashes, and the Zero-Dash lint may scan the repository.
+
+| Option | Effect |
+|---|---|
+| A (recommended) | Store raw replies outside the lint scope, in a folder the lint excludes by a ledger-recorded rule, and write extraction records in clean form |
+| B | Store raw replies with dashes replaced by hyphens and keep a hash of the original text in the intake record. This changes the evidence, so it needs a normalization record as Q1 does |
+| C | Do not store raw replies. Keep only the extraction. This loses auditability and is not recommended |
+
+Default now: A, logged provisional. Whoever excludes a path from the lint must record the exclusion in the ledger, because it is a threshold change.
+
+### 2.10 Proposed ledger records
+
+```yaml
+- {decision_id: DL-0090, statement: "Consultant intake template CI adopted; raw reply stored unedited with hash; adjudicator is a non-author", status: proposed}
+- {decision_id: DL-0091, statement: "Facts mentioned by consultants are routed to Auditor 1 and never enter content from the reply", status: proposed}
+- {decision_id: DL-0092, statement: "N6: raw consultant replies stored outside the dash lint scope by a recorded exclusion; default A", status: unresolved}
+- {decision_id: DL-0093, statement: "Same-model-family consultant is recorded as weaker independence", status: proposed}
+```
+
+Updated ledger total: 59 records proposed, 0 written. Of those, 3 are superseded, 20 confirmed, and 13 are unresolved (the 12 earlier plus N6). The other 23 are proposed.
+
+---
+
+## Limits
+
+- Created by me, so it is unreviewed. Auditor 2 should check whether the adjudication steps can be run by one person in reasonable time.
+- It cannot detect a consultant that is the same underlying model as the author, unless a human tells the intake person.
+- It gives no number for how many consultants per brief. The default is one, with a second only on disagreement or `no_clear_verdict`.
+- The 12 required sections are still unmapped. The 13-field question record is still missing from my context.
+
+---
+
+## What "next" can mean now (default is A)
+
+- **A (default):** charter review packets, one each for Auditor 1, Auditor 2 and Chief, with the exact questions each should answer.
+- **B:** K0 source inventory template and a keep-or-omit scoring sheet.
+- **C:** coverage map of the 12 required sections. Paste the list, plus the 13-field question record from Part 1 if you have it.
+- **D:** a single-page "Monday morning" runbook for the human who will commit the ledger and send the consultations.
+
+After A, B and C, all 24 planning artifacts would exist (24/24). The count would still say nothing about execution, which would remain at 0 of 5 topics.
+Ran inspect latest lines in rag claude for webapp.md
+
+### Review of What Claude Outputted
+
+Claude has just delivered the **P5 Representation Decision Briefs** and the **External Consultant Intake & Adjudication Protocol** (Lines 2919 to 4072). 
+
+At the end (Lines 4060-4072), Claude stops with:
+> **"What 'next' can mean now (default is A):"**
+> - **A (default):** Charter review packets, one each for Auditor 1, Auditor 2 and Chief, with the exact questions each should answer.
+> - **B:** K0 source inventory template and a keep-or-omit scoring sheet.
+> - **C:** Coverage map of the 12 required sections.
+> - **D:** A single-page "Monday morning" runbook for the human who will commit the ledger and send the consultations.
+>
+> *"After A, B and C, all 24 planning artifacts would exist (24/24). The count would still say nothing about execution, which would remain at 0 of 5 topics."*
+
+Claude itself honestly notes: **"The count would still say nothing about execution, which would remain at 0 of 5 topics."**
+We have reached the point where the architecture and protocols are 100% complete. Continuing to generate more meta-planning packets (A, B, C, D) will keep execution at zero.
+
+---
+
+### What to Reply to Claude
+
+We want Claude to stop generating meta-planning rubrics and **actually generate the substantive teaching content and visual code for Topic 1 (Modern History 1858)**, or package the single-page execution runbook (Option D) alongside the first draft.
+
+Here is the exact, copyable reply to send to Claude:
+
+```markdown
+We have enough meta-planning; 24/24 planning artifacts are theoretical until tested on real content. It is time to execute.
+
+Adopt Option D (the compact Monday-morning runbook), but immediately pair it with Phase P6 content generation for our first topic:
+
+Topic: Modern History - The 1858 Government of India Act and Queen Victoria's Proclamation
+
+Execute:
+1. Deliver the single-page Monday-Morning Runbook.
+2. Deliver the complete, production-grade P6 teaching draft for the 1858 topic:
+   - Deep, teacher-like storytelling with zero formulaic boxes.
+   - Exact statutory mechanisms (Secretary of State in Council, Court of Directors/Board of Control abolished, Crown title).
+   - The distinction between promises (Proclamation) and statutory reality (Act).
+   - Embedded SVG visual (Before/After Institutional Power Matrix) with accessible text twin.
+   - Strictly 0 em-dashes and 0 en-dashes.
+```
+
+---
+
+### Why this reply is optimal:
+1. It acknowledges its Option D (giving you the clean operational runbook).
+2. It breaks through the endless planning loop and forces Claude to deliver the actual **P6 teaching lesson and SVG visual** for Modern History 1858.
+3. Once generated, we can immediately plug that lesson into our new webapp route (`/subject/history/poc/1858-proclamation-impact`) to see the real student experience!
+# 1858 Execution Pack: Runbook plus P6 Draft v0.1
+
+I have not inspected the repository and have written no file. Every fact in the draft comes from my recall, not from an opened source. The learner copy is clean, so the verification register sits outside it in section 3. The draft is complete in form but cannot be released until Auditor 1 clears that register and P10-A runs.
+
+**One correction to your brief.** "Crown title" is not an 1858 mechanism. The 1858 Act moved the government to the Crown. The Empress of India title came from the Royal Titles Act of 1876 and is dated 1877 in my recall. The draft covers it only as a pointer, as the charter's exclusions require, and shows it as a common trap.
+
+---
+
+## 1. Monday-Morning Runbook (one page)
+
+**Before 09:00.** Name one ledger writer. Name one non-author reviewer each for facts, pedagogy and technical checks. If one person fills several seats, write "nominal independence" in every record they touch.
+
+**Block 1, 09:00 to 10:00: ledger (writer).**
+- Create one file per record from the handoff pack, section 10, plus the later proposed records DL-0060 to DL-0093.
+- Keep each record's stated status. Record the repo SHA in `last_verified_revision` only for checks actually run. Otherwise write NOT RUN.
+- Run `git diff --check`.
+- Do not write "noted" in any commit message.
+
+**Block 2, 10:00 to 11:00: draft intake (Implementor 1).**
+- Place the section 2 fragment at the path Implementor 1 confirms. Create no new subject folder.
+- Run `python tools/nodash.py`. It must exit 0. If it fails, fix the text, not the tool.
+- Run the documented book build, then `npm run build` in `webapp/`.
+- Record each result as a TT test record with the exact SHA. Anything not run stays NOT RUN.
+
+**Block 3, 10:00 onward, in parallel: Auditor 1.**
+- Open SC-1858-01 (the statute), -02 (the Proclamation) and -04 (the Company's end) first.
+- Then work through the section 3 register, marking each row verified, disproved, conflicted, unavailable or omit.
+- Every correction becomes a new draft revision. No in-place edits.
+
+**Block 4, in parallel: Auditor 3.**
+- Verify the DL-0014 claims (commits b468190 and 5c81319, the route, the print CSS).
+- Run K0 on the 1858 source books.
+
+**Block 5, any time: a human.**
+- Send the DB-1858 Tier 0 payload with the common consultant instructions to a different AI or person.
+- Store the raw reply under the N6 default, outside the dash-lint scope, with the exclusion recorded in the ledger.
+
+**Block 6, 15 minutes: owner.**
+- Confirm N1 option (a), because the draft is built on it. Q1 (quotes) and Q3 (twin visibility) also touch this draft. Everything else keeps its default.
+
+**End of day, these must exist:**
+- Ledger files.
+- Test records.
+- The register with its closed rows.
+- A list of open items.
+
+**Never today:**
+- No release.
+- No provider call.
+- No image batch, because this draft has no scene.
+- No edit to released text.
+
+If any block stalls, the others continue.
+
+---
+
+## 2. P6 teaching draft v0.1 (HTML fragment)
+
+```html
+<article class="topic-page">
+<h1>When the Company handed India to the Crown</h1>
+
+<p>Start with a dispatch that never existed. Imagine a district officer in Bengal around 1850 who wants the government to change how a land dispute is settled. His case travels up through the Governor-General in Council at Calcutta. If it needs a decision from home, it is sent to London, and there it meets not one authority but two.</p>
+
+<p>At East India House sat the Court of Directors, a body chosen mainly by the Company's shareholders. It drafted the orders that went out to India. Above it, since 1784, sat the Board of Control, headed by a minister of the Crown, which could read those drafts, change them and send them back. Only then did the order travel east to be carried out.</p>
+
+<p>This arrangement is called double government, and it was odd even in its own time. The Company had stopped trading in 1833 and yet it still ruled, with Parliament supervising from outside and reviewing its charter in 1813, 1833 and 1853. Its position was that of a ruler on licence.</p>
+
+<h2>A summer of decision</h2>
+
+<p>The rebellion of 1857 did not invent the idea of ending Company rule. Reform of the arrangement had been argued over for years. What 1857 did was make delay hard to defend. If a government of that size was going to answer to anyone, the argument ran, it had better answer to Parliament directly, through a minister Parliament could question. A bill brought in early in 1858 lapsed when the ministry that proposed it fell. Its successors wrote another, and it received the Queen's assent on 2 August 1858 as an Act for the Better Government of India.</p>
+
+<h2>What the statute did to the machinery</h2>
+
+<p>The Act's central sentence is blunt. India was to be governed by and in the name of the Queen. The territories and revenues the Company had held passed to the Crown.</p>
+
+<p>Then comes the part that matters most. The two London bodies were abolished. The Court of Directors and the Board of Control ceased to exist, and their powers went to a single new officer, the Secretary of State for India, one of the Queen's principal Secretaries of State and so a member of the ministry. The first holder was Lord Stanley.</p>
+
+<p>A lone minister was not what Parliament wanted either. So the Act gave him a Council of India of fifteen members. For the first council the Crown named eight and the Court of Directors chose seven. At least nine of the fifteen had to be people who had served or lived in India for some years, so that the council would not be a room of London politicians. Members held their seats on good behaviour and could not simply be dismissed by the minister. In law, the body that exercised the old powers was spoken of as the Secretary of State in Council.</p>
+
+<p>How much power did the council really hold? The Secretary of State presided, and on most questions he could overrule it. The serious restraint was money: spending the revenues of India needed the agreement of a majority of the council. Parliament gained a window too, because the Act required the accounts of India's revenue and expenditure to be laid before it each year.</p>
+
+<p>Three smaller changes fit the same pattern. The Company's European troops passed into the Crown's service. The Governor-General, whose council went on running India from day to day, came to be called Viceroy in everyday and ceremonial use, though the statute still spoke of the Governor-General. And competition by examination, introduced in 1853, remained the route into the covenanted civil service, with the examination held in London.</p>
+
+<p>Hold the whole change in one picture. Read the matrix row by row. The left side is the world before the Act and the right side is the world after. A hatched box marks something replaced or created. A dashed box marks something carried over.</p>
+
+<figure class="visual" id="fig-1858-matrix">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" width="100%" role="img" aria-labelledby="svg1858-title svg1858-desc" style="print-color-adjust:exact;-webkit-print-color-adjust:exact" font-family="sans-serif">
+<title id="svg1858-title">Who held power over India, before and after 1858</title>
+<desc id="svg1858-desc">A seven row matrix comparing Company rule before the Government of India Act 1858 with direct Crown rule after it. Five rows changed: who held the territories, who made policy in London, who checked decisions, who answered to Parliament, and whose European troops. Two rows were carried over: who ruled in India day to day, and who paid the costs.</desc>
+<defs>
+<pattern id="svg1858-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="8" height="8" fill="#eef3fa"/>
+<line x1="0" y1="0" x2="0" y2="8" stroke="#b7c6dc" stroke-width="1.5"/>
+</pattern>
+</defs>
+<text x="480" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">Who held power over India, before and after 1858</text>
+<rect x="210" y="44" width="350" height="30" fill="#333"/>
+<text x="385" y="64" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">Before: Company rule, Parliament watching</text>
+<rect x="600" y="44" width="350" height="30" fill="#1f3a68"/>
+<text x="775" y="64" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">After: direct Crown rule</text>
+
+<g>
+<text x="10" y="108" font-size="14" font-weight="bold" fill="#111">Who held the territories</text>
+<text x="10" y="128" font-size="12" font-style="italic" fill="#111">Changed in 1858</text>
+<rect x="210" y="84" width="350" height="58" fill="#f0f0f0" stroke="#333" stroke-width="2"/>
+<text x="222" y="108" font-size="14" fill="#111">The East India Company, holding India</text>
+<text x="222" y="128" font-size="14" fill="#111">under charters Parliament renewed</text>
+<polygon points="568,103 590,113 568,123" fill="#1f3a68"/>
+<rect x="600" y="84" width="350" height="58" fill="url(#svg1858-hatch)" stroke="#1f3a68" stroke-width="3"/>
+<text x="612" y="108" font-size="14" fill="#111">The Crown directly: the Company's</text>
+<text x="612" y="128" font-size="14" fill="#111">territories pass to the Queen</text>
+</g>
+
+<g>
+<text x="10" y="174" font-size="14" font-weight="bold" fill="#111">Who made policy in London</text>
+<text x="10" y="194" font-size="12" font-style="italic" fill="#111">Changed in 1858</text>
+<rect x="210" y="150" width="350" height="58" fill="#f0f0f0" stroke="#333" stroke-width="2"/>
+<text x="222" y="174" font-size="14" fill="#111">The Court of Directors, supervised</text>
+<text x="222" y="194" font-size="14" fill="#111">by the Board of Control</text>
+<polygon points="568,169 590,179 568,189" fill="#1f3a68"/>
+<rect x="600" y="150" width="350" height="58" fill="url(#svg1858-hatch)" stroke="#1f3a68" stroke-width="3"/>
+<text x="612" y="174" font-size="14" fill="#111">A Secretary of State for India,</text>
+<text x="612" y="194" font-size="14" fill="#111">a member of the ministry</text>
+</g>
+
+<g>
+<text x="10" y="240" font-size="14" font-weight="bold" fill="#111">Who checked the decision</text>
+<text x="10" y="260" font-size="12" font-style="italic" fill="#111">Changed in 1858</text>
+<rect x="210" y="216" width="350" height="58" fill="#f0f0f0" stroke="#333" stroke-width="2"/>
+<text x="222" y="240" font-size="14" fill="#111">The Board of Control could alter or</text>
+<text x="222" y="260" font-size="14" fill="#111">overrule what the Directors drafted</text>
+<polygon points="568,235 590,245 568,255" fill="#1f3a68"/>
+<rect x="600" y="216" width="350" height="58" fill="url(#svg1858-hatch)" stroke="#1f3a68" stroke-width="3"/>
+<text x="612" y="240" font-size="14" fill="#111">A 15-member Council of India advises;</text>
+<text x="612" y="260" font-size="14" fill="#111">he may overrule it on most matters</text>
+</g>
+
+<g>
+<text x="10" y="306" font-size="14" font-weight="bold" fill="#111">Who answered to Parliament</text>
+<text x="10" y="326" font-size="12" font-style="italic" fill="#111">Changed in 1858</text>
+<rect x="210" y="282" width="350" height="58" fill="#f0f0f0" stroke="#333" stroke-width="2"/>
+<text x="222" y="306" font-size="14" fill="#111">Indirectly: through the head of the</text>
+<text x="222" y="326" font-size="14" fill="#111">Board of Control, a minister</text>
+<polygon points="568,301 590,311 568,321" fill="#1f3a68"/>
+<rect x="600" y="282" width="350" height="58" fill="url(#svg1858-hatch)" stroke="#1f3a68" stroke-width="3"/>
+<text x="612" y="306" font-size="14" fill="#111">Directly: the Secretary of State</text>
+<text x="612" y="326" font-size="14" fill="#111">answers to Parliament</text>
+</g>
+
+<g>
+<text x="10" y="372" font-size="14" font-weight="bold" fill="#111">Whose European troops</text>
+<text x="10" y="392" font-size="12" font-style="italic" fill="#111">Changed in 1858</text>
+<rect x="210" y="348" width="350" height="58" fill="#f0f0f0" stroke="#333" stroke-width="2"/>
+<text x="222" y="382" font-size="14" fill="#111">The Company's own European regiments</text>
+<polygon points="568,367 590,377 568,387" fill="#1f3a68"/>
+<rect x="600" y="348" width="350" height="58" fill="url(#svg1858-hatch)" stroke="#1f3a68" stroke-width="3"/>
+<text x="612" y="382" font-size="14" fill="#111">Transferred to the Crown's service</text>
+</g>
+
+<g>
+<text x="10" y="438" font-size="14" font-weight="bold" fill="#111">Who ruled in India</text>
+<text x="10" y="458" font-size="12" font-style="italic" fill="#111">Carried over</text>
+<rect x="210" y="414" width="350" height="58" fill="#ffffff" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="222" y="448" font-size="14" fill="#111">The Governor-General in Council</text>
+<rect x="568" y="431" width="22" height="4" fill="#333"/>
+<rect x="568" y="441" width="22" height="4" fill="#333"/>
+<rect x="600" y="414" width="350" height="58" fill="#ffffff" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="612" y="438" font-size="14" fill="#111">The Governor-General in Council,</text>
+<text x="612" y="458" font-size="14" fill="#111">now also styled Viceroy</text>
+</g>
+
+<g>
+<text x="10" y="504" font-size="14" font-weight="bold" fill="#111">Who paid the costs</text>
+<text x="10" y="524" font-size="12" font-style="italic" fill="#111">Carried over</text>
+<rect x="210" y="480" width="350" height="58" fill="#ffffff" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="222" y="514" font-size="14" fill="#111">The revenues of India</text>
+<rect x="568" y="497" width="22" height="4" fill="#333"/>
+<rect x="568" y="507" width="22" height="4" fill="#333"/>
+<rect x="600" y="480" width="350" height="58" fill="#ffffff" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="612" y="504" font-size="14" fill="#111">The revenues of India, including the</text>
+<text x="612" y="524" font-size="14" fill="#111">cost of the new India Office</text>
+</g>
+
+<rect x="10" y="556" width="36" height="22" fill="url(#svg1858-hatch)" stroke="#1f3a68" stroke-width="3"/>
+<text x="54" y="572" font-size="12" fill="#111">Hatched box: replaced or created in 1858</text>
+<rect x="320" y="556" width="36" height="22" fill="#ffffff" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="364" y="572" font-size="12" fill="#111">Dashed box: carried over</text>
+<polygon points="560,556 582,567 560,578" fill="#1f3a68"/>
+<text x="590" y="572" font-size="12" fill="#111">Triangle marks a change, two bars mark continuity</text>
+</svg>
+<div class="sr-only visual-twin">
+<table>
+<caption>Who held power over India, before and after the Government of India Act 1858</caption>
+<thead><tr><th>Question</th><th>Before 1858</th><th>After 1858</th><th>Changed or carried over</th></tr></thead>
+<tbody>
+<tr><td>Who held the territories</td><td>The East India Company, holding India under charters Parliament renewed</td><td>The Crown directly: the Company's territories pass to the Queen</td><td>Changed</td></tr>
+<tr><td>Who made policy in London</td><td>The Court of Directors, supervised by the Board of Control</td><td>A Secretary of State for India, a member of the ministry</td><td>Changed</td></tr>
+<tr><td>Who checked the decision</td><td>The Board of Control could alter or overrule what the Directors drafted</td><td>A 15-member Council of India advises; the Secretary of State may overrule it on most matters</td><td>Changed</td></tr>
+<tr><td>Who answered to Parliament</td><td>Indirectly: through the head of the Board of Control, a minister</td><td>Directly: the Secretary of State answers to Parliament</td><td>Changed</td></tr>
+<tr><td>Whose European troops</td><td>The Company's own European regiments</td><td>Transferred to the Crown's service</td><td>Changed</td></tr>
+<tr><td>Who ruled in India</td><td>The Governor-General in Council</td><td>The Governor-General in Council, now also styled Viceroy</td><td>Carried over</td></tr>
+<tr><td>Who paid the costs</td><td>The revenues of India</td><td>The revenues of India, including the cost of the new India Office</td><td>Carried over</td></tr>
+</tbody>
+</table>
+</div>
+<figcaption>Who held power over India before and after the Government of India Act 1858. Based on the provisions of the Act (21 and 22 Victoria, chapter 106).</figcaption>
+</figure>
+
+<p>Look at the rows, not the columns. Every row that changed is in London: who held the territory, who made policy, who checked it, who faced Parliament. The rows that stayed are in India and in the treasury. That pattern is the heart of 1858. The Crown took over the top of the structure and left the working parts where they were, and the bills were still paid from the revenues of India.</p>
+
+<h2>Three months later, a voice from Allahabad</h2>
+
+<p>The Act was law passed in London in August. The Proclamation was a different kind of thing, issued in the Queen's name three months later and read out at Allahabad on 1 November 1858 by Lord Canning, who as Governor-General was now also styled Viceroy. It was addressed to the princes, chiefs and people of India, and its job was to tell them in plain language what the change of rulers meant. Notice the order. The machinery came first and the announcement second. In law, the government of India had already passed to the Crown, so the reading at Allahabad explained a settled fact and did not create it.</p>
+
+<p>What did the Queen's voice say? In summary, the Crown took on toward Indians the same duties it owed its other subjects. It wanted no extension of its territory. It would respect the rights, dignity and honour of the princes and keep the treaties made with them. It would not interfere with anyone's religion. It would admit people to public office whatever their race or creed, according to their education, ability and integrity. It would respect the ancient rights, usages and customs of India. And it offered pardon to rebels who laid down their arms, except those directly involved in the murder of British subjects.</p>
+
+<h2>A promise is not a clause</h2>
+
+<p>Here is a test to apply to every sentence of a document like this: which instrument would carry it out?</p>
+
+<p>Some promises could be kept by a decision of the government alone. No further annexation, honouring the treaties and the pardon were of this kind. A minister or a Governor-General could simply act on them, and the princes' fears after the annexing years of Lord Dalhousie were answered by practice. After 1858 the Crown did not annex states by the doctrine of lapse, and in 1859 Canning issued assurances about adoption.</p>
+
+<p>Other promises needed rules and institutions, and here a gap opens. Appointment to office by merit, whatever a man's race, meant in practice the civil service examination, and the Act had left that examination in London. A candidate from India had to cross the sea to sit it. The first Indian to enter the service through it, Satyendranath Tagore, did so in 1863, five years after the Proclamation. Whether the promise was meant sincerely is a matter on which historians differ, and neither the document nor the statute settles it. What can be said is that the statute provided the route and the route was narrow.</p>
+
+<p>A third kind of promise, equal protection of the law and respect for ancient usages, was a statement of principle. The Proclamation was a declaration of intent, not a statute, and it set up no machinery by which anyone could demand its fulfilment. Its value lay elsewhere. Later generations of Indian public men quoted it back to the government, using the Crown's own words as the standard against which to measure the government's conduct. That is a real historical role, but it is a political role and not a legal one.</p>
+
+<h2>What stayed put</h2>
+
+<p>Because the Act changed the top, much of the rest continued. The Governor-General's council went on governing in India. The revenue system, the courts and the civil service carried on under the Crown as they had under the Company. Treaty relations with the princes were inherited, not rewritten. And the Company itself did not vanish with the Act. Its shareholders were paid their dividends from the revenues of India, and its legal existence ended only when the arrangement was wound up in 1874. That is why a statement that the Company was dissolved in 1858 is wrong, or at best badly phrased.</p>
+
+<h2>Names that came later</h2>
+
+<p>Two names often get attached to this topic that do not belong to 1858. One is a title. Queen Victoria did not become Empress of India in 1858. The Royal Titles Act of 1876 gave her that title, and it was proclaimed in India in 1877. In 1858 she was simply Queen, and what the Crown took over was the government, not a new imperial style. The other is a label. Writers have sometimes called the Proclamation a great charter of Indian liberties. That description was added later by admirers and critics, and the document itself is a statement of policy. When you meet a claim about 1858, ask whether it describes the text, the statute, or something that history later hung on them.</p>
+
+<p>So keep two pictures in your head. One is a statute that moved the machinery in London. The other is a proclamation that spoke to India about what the new rulers meant to do with it. The first moved offices and money. The second moved hopes. When the two disagreed, as they sometimes did, the statute was the one with officials, budgets and a Parliament behind it.</p>
+</article>
+```
+
+**Implementation notes (outside learner copy).**
+- **Identity tuple:** `artifact_type: topic_page`, `change_type: new`, `source_revision` set at intake, and `task_id` or `assignment_event` set by the assigner. The `stable_id` comes from the registry. I have not invented one.
+- **Twin print and visibility (Q3 default):**
+  - `.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`
+  - `@media print{.visual-twin{position:static;width:auto;height:auto;clip:auto;white-space:normal}}`
+  - A visible "text version" disclosure belongs in the page template.
+- **No scene.** The setting of the Allahabad reading is undocumented in my context, so the scene stays dropped until SC-1858-10 finds a source. That is a valid P5 outcome under the charter.
+- **No verbatim quotations.** The Proclamation is paraphrased, so Q1 is not triggered here. Charter outcome O3 asks for wording, so after SC-1858-02 an annotated excerpt can be inserted and normalized per DL-0040.
+- **Dash check:** I wrote the fragment without em or en dashes, but I have not run `tools/nodash.py`. Status: NOT RUN.
+
+---
+
+## 3. Verification register (Auditor 1 work order, all NOT RUN)
+
+Each row is a claim in the draft. Results use the SC-1858 checklist states.
+
+| # | Claim in the draft | Check against |
+|---|---|---|
+| 1 | Act: 21 and 22 Vict. c. 106, assent 2 August 1858, "for the Better Government of India" | The statute text (SC-01) |
+| 2 | Government by and in the name of the Queen, with territories and revenues vested in the Crown | Statute text |
+| 3 | Court of Directors and Board of Control abolished, powers to the Secretary of State | Statute text |
+| 4 | Secretary of State is a principal Secretary of State and a member of the ministry. Lord Stanley was the first holder | Statute plus T2 |
+| 5 | Council of 15: eight named by the Crown, seven chosen by the Court of Directors at first | Statute text |
+| 6 | At least nine members with Indian service or residence | Statute text |
+| 7 | Members hold office on good behaviour and are not dismissible by the Secretary of State | Statute text |
+| 8 | The Secretary of State may overrule the council on most matters. Spending of Indian revenue needs a council majority. The phrase "Secretary of State in Council" | Statute text |
+| 9 | Annual accounts laid before Parliament | Statute text |
+| 10 | The Company's European troops pass to the Crown | Statute text and T2 |
+| 11 | The statute says Governor-General. Viceroy is the everyday and ceremonial style | Statute, Proclamation, T2 |
+| 12 | Open competition from 1853, London examination preserved by the 1858 Act | 1853 and 1858 statutes |
+| 13 | A bill early in 1858 lapsed with the ministry. The successor ministry's bill passed | T2 |
+| 14 | Board of Control from 1784. Charter reviews in 1813, 1833 and 1853. Trade ended 1833. Directors "chosen mainly by shareholders" (I recall the 1853 Act reduced the Court's size and added Crown nominees, so the number was deliberately left out) | Statutes (SC-04) |
+| 15 | Proclamation: read at Allahabad on 1 November 1858 by Lord Canning, addressed to the princes, chiefs and people | Archival text (SC-02, SC-03 for any conflicts) |
+| 16 | The seven promises as paraphrased | Archival text |
+| 17 | In law the transfer preceded the Proclamation (effective date of the Act) | Statute commencement |
+| 18 | No annexation by lapse after 1858. Canning's adoption assurances in 1859 | T2 plus primary |
+| 19 | Satyendranath Tagore was the first Indian in the service, in 1863 | T2 |
+| 20 | The Proclamation is not a statute and created no machinery for enforcement | Text plus T2 legal commentary |
+| 21 | Later Indian leaders quoted the Proclamation back to the government | T2 with a named instance (SC-07) |
+| 22 | Company shareholders paid from Indian revenues. Legal end in 1874 | The 1873 and 1874 enactments (SC-04) |
+| 23 | Royal Titles Act 1876, title proclaimed in India in 1877 | Statute and T2 (SC-08) |
+| 24 | The "great charter of Indian liberties" label is a later description | SC-07 |
+| 25 | The India Office cost falls on Indian revenues. The Board of Control's president was a minister | Statute and T2 |
+| 26 | Continuities: courts, revenue system, civil service, treaties inherited | T2 with statute where possible (SC-05) |
+
+Exit rule: rows 1 to 10, 15, 16 and 22 must be verified. Any disproved row triggers a new revision. Any row that ends as omit shrinks the draft through a ledger record.
+
+---
+
+## 4. Is planning done or left?
+
+**Done enough to execute.** The planning is no longer the constraint. I count the runbook as my 22nd planning artifact (22 of 25 on my own list). The 3 undone ones are:
+- the K0 inventory template,
+- the charter review packets,
+- the 12-section coverage map.
+
+None of them blocks this topic. The review packets are the most useful. For this topic, the draft itself is the better review object.
+
+**Execution counts, honestly:**
+
+| Measure | Done / Total |
+|---|---|
+| P6 drafts written | 1 / 5 (1858 only) |
+| P6 drafts verified | 0 / 5 |
+| Register rows opened | 0 / 26 |
+| Quick Recap for 1858 | 0 / 1 (it needs verified claim IDs first) |
+| Topics released | 0 / 5 |
+
+**What is left for 1858, in order:**
+1. Auditor 1 clears the register.
+2. Fixes go in as revision 2.
+3. P10-A runs with independent auditors.
+4. P10-B, the Betterment Summit.
+5. P10.5 and the build.
+6. The Quick Recap.
+7. The release statement.
+
+**Where this draft is weakest, for your review:**
+- **Verification:** all 26 register rows are unverified.
+- **Visual:** only one visual exists, and no engraving scene.
+- **Archive:** the draft quotes nothing from the archive yet.
+- **Sourcing:** no named historian is cited. Rows 13, 18, 19 and 21 need T2 sources.
+- **Learner testing:** nobody has read it for learner understanding. L0 and L1 are both NOT RUN.
+
+**Next, your choice (default A):**
+- **A:** Auditor 2's blind pedagogy pass on this draft, as a written checklist, so a non-author can attack it today.
+- **B:** The P6 draft for the next topic (Polity Article 136), under the same rules.
+- **C:** The 1858 Quick Recap skeleton, with every line pointing at a register row so it cannot outrun the evidence.
