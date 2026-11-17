@@ -509,3 +509,8 @@ implemented this cycle, verified live, and codified as harness checks so they ca
    source and book files protected since `6ed87de1`, matching eight paths. V13 runs the
    five new TR-04 regression tests. The re-baseline is due to explicit owner direction,
    not a weakening of the factual or topic acceptance criteria.
+8. Certifying run at the pushed implementation commit `7665c276500d1d7aa29808bcff9422cce3851c60`:
+   `.venv-tr08/bin/python work/next-phase/arena/tools/validate_workspace.py --self work/next-phase/arena/evidence/VALIDATION-7665c27.log`
+   exited 0 with 23 checks, zero FAIL and browser checks NOT RUN. The L2 build and live
+   API rows read historical evidence, not new executions. Full table is retained in the
+   named log. This does not close QA-19 or independent review QA-20.
