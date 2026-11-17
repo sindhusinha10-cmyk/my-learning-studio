@@ -402,3 +402,54 @@ implemented this cycle, verified live, and codified as harness checks so they ca
    TD-06/09/10/14 remain NOT RUN. `9c78b0ab7b941574b578e006d42866f736ce721c`
    modifies `polity/figures.html` and `polity/scenes.html`; the absolute-path nodash
    command on both exited 0. This is not a browser or factual validation.
+
+### 5.12 Fallback architecture and router at `c7944e2`
+
+1. Shared base: `c7944e21404fa09e364af5051eb96efc1418a58c` on
+   `arena/f3417d95-mp`, fast-forwarded after inspecting changed paths.
+   Chief's architecture and benchmark were added at
+   `e819ad0a38859d6ed1fb82185ef12605917364f2`; Kilo's frontend fallback-router
+   changes landed at `c7944e21404fa09e364af5051eb96efc1418a58c` in
+   `webapp/src/lib/polityApi.ts`. Cline's benchmark report landed at
+   `6f6c5d5`. These are commit references, not certification that the design works.
+2. **Fresh build FAIL, P0, Kilo to repair:** from `webapp/`, `npm run build` exited 1
+   at the duplicate `queryWithFallback` export (`polityApi.ts:149,222`). The separate
+   `./node_modules/.bin/tsc --noEmit --pretty false` exited 2: the router also removed
+   four exports used by `page.tsx` and `SubjectDetail.tsx`, returns `model` where its
+   type expects `modelId`, uses undefined `res` after declaring `response`, and refers
+   to undefined exported types. Full evidence: `work/next-phase/arena/evidence/BUILD-c7944e2.log`
+   and `TSC-c7944e2.log`. TypeScript generated a tracked build-info change; Arena restored
+   only that generated change to its original clean contents after the test.
+3. **Fallback safety and contract, P1, Kilo to repair:** the new routing table includes
+   paid models and OpenAI fallback (`polityApi.ts:79-81,107-114`), contrary to the
+   existing no-paid-provider constraint. `modelId.split('/')[0]` at lines 130 and 162
+   does not resolve the `kilo-auto`, `google`, or `nvidia` prefixes to configured provider
+   keys; returned `attempts` is hardcoded at line 192. The helper returns an API key
+   at line 137 and is in a module imported by client components; avoid exposing secrets
+   and keep provider calls on an explicitly server-only boundary. These are static review
+   findings, not a claim of an observed leak or provider execution. No provider requests,
+   credentials, or book uploads were used in these checks.
+4. **Workspace harness:** exact requested command
+   `python work/next-phase/arena/tools/validate_workspace.py` exited 1: 22 checks,
+   one FAIL in V12 because system Python cannot import FastAPI. The installed Python
+   3.11 virtual environment command `.venv-tr08/bin/python work/next-phase/arena/tools/validate_workspace.py`
+   exited 0: 22 checks, zero FAIL and the browser row NOT RUN. Both logs are in
+   `work/next-phase/arena/evidence/HARNESS-SYSTEM-PYTHON-c7944e2.log` and
+   `HARNESS-VENV-c7944e2.log`. V8 reads older live and build logs rather than executing
+   fresh tests; its historical L2 PASS does not override the fresh build failure above.
+   The harness needs a current-build regression check before it can certify app readiness.
+5. **Zero-dash inventory FAIL:** `python3 work/next-phase/arena/tools/scan_tracked_nodash.py`
+   scanned 2,306 git-tracked UTF-8 regular files at `c7944e2`; 302 contain 10,501 em and
+   6,508 en characters. It excluded 441 binary or non-UTF-8 files and ignored untracked
+   and generated files, so it is not a claim about every possible artifact. Full path and
+   count evidence: `work/next-phase/arena/evidence/NODASH-TRACKED-c7944e2.log`.
+   `python3 tools/nodash.py` exited 1 because eight configured served paths are missing;
+   the existing listed surfaces reported clean. `tools/nodash.py` with absolute paths for
+   the three newly committed text files exited 0. Evidence: `NODASH-SERVED-c7944e2.log`
+   and `NODASH-NEW-c7944e2.log`. Do not bulk-rewrite third-party source or other agents'
+   files merely to produce a green scan. Route violations to the appropriate owners.
+6. TR-04 remains BLOCKED: `history/audit/KILO-HISTORY-AUDIT-01.md` absent at the
+   shared base. The owner-directed immediate action applies once Kilo pushes that audit.
+   Browser testing is NOT RUN. Next: Kilo repairs the build and safe fallback contract;
+   Arena retests the exact fix SHA and extends the harness so it cannot mistake historical
+   build evidence for the current revision.

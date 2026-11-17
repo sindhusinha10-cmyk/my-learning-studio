@@ -1,0 +1,30 @@
+  missing: 01a-trading-company.html
+  missing: 01b-company-rule.html
+  missing: 01c-crown-and-transfer.html
+  figures.html: clean
+  scenes.html: clean
+  book/01a-trading-company.html: clean
+  book/01b-company-rule.html: clean
+  book/01c-crown-and-transfer.html: clean
+  book/02-making-of-constitution.html: clean
+  missing: book/05-union-and-territory.html
+  book/06-citizenship.html: clean
+  missing: book/07-fundamental-rights.html
+  book/12-union-executive.html: clean
+  book/13-union-legislature.html: clean
+  book/14-state-executive.html: clean
+  book/15-state-legislature.html: clean
+  book/16-supreme-court.html: clean
+  book/17-high-courts.html: clean
+  missing: book/18-emergency-provisions.html
+  book/19-centre-state-relations.html: clean
+  book/21-local-government.html: clean
+  book/23-constitutional-bodies.html: clean
+  book/24-non-constitutional-bodies.html: clean
+  missing: book/26-elections-reforms.html
+  missing: book/28-exam-laboratories.html
+  book/read.html: clean
+  ../subjects/polity/composite-visuals.html: clean
+  ../subjects/polity/autonomous-creative-showcase.html: clean
+
+8 problem(s). An em dash or en dash may not be used as punctuation; rewrite the sentence.

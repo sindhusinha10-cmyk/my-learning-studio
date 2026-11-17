@@ -1,0 +1,24 @@
+src/app/page.tsx(6,3): error TS2724: '"@/lib/polityApi"' has no exported member named 'fetchBackendStats'. Did you mean 'BackendStats'?
+src/app/page.tsx(7,3): error TS2724: '"@/lib/polityApi"' has no exported member named 'fetchPipelinePhases'. Did you mean 'PipelinePhase'?
+src/app/page.tsx(8,3): error TS2305: Module '"@/lib/polityApi"' has no exported member 'fetchFreeModels'.
+src/app/page.tsx(9,3): error TS2305: Module '"@/lib/polityApi"' has no exported member 'searchPolityKnowledge'.
+src/components/SubjectDetail.tsx(41,3): error TS2724: '"@/lib/polityApi"' has no exported member named 'fetchBackendStats'. Did you mean 'BackendStats'?
+src/components/SubjectDetail.tsx(42,3): error TS2724: '"@/lib/polityApi"' has no exported member named 'fetchPipelinePhases'. Did you mean 'PipelinePhase'?
+src/lib/polityApi.ts(136,7): error TS2561: Object literal may only specify known properties, but 'model' does not exist in type '{ provider: string; modelId: string; apiKey: string; baseUrl: string; }'. Did you mean to write 'modelId'?
+src/lib/polityApi.ts(149,23): error TS2323: Cannot redeclare exported variable 'queryWithFallback'.
+src/lib/polityApi.ts(182,12): error TS2304: Cannot find name 'res'.
+src/lib/polityApi.ts(183,33): error TS2304: Cannot find name 'res'.
+src/lib/polityApi.ts(184,49): error TS2304: Cannot find name 'res'.
+src/lib/polityApi.ts(187,26): error TS2304: Cannot find name 'res'.
+src/lib/polityApi.ts(195,44): error TS18046: 'err' is of type 'unknown'.
+src/lib/polityApi.ts(206,23): error TS2323: Cannot redeclare exported variable 'answerFactualQuestion'.
+src/lib/polityApi.ts(214,23): error TS2323: Cannot redeclare exported variable 'answerDeepResearchQuestion'.
+src/lib/polityApi.ts(222,10): error TS2323: Cannot redeclare exported variable 'queryWithFallback'.
+src/lib/polityApi.ts(222,10): error TS2484: Export declaration conflicts with exported declaration of 'queryWithFallback'.
+src/lib/polityApi.ts(222,29): error TS2323: Cannot redeclare exported variable 'answerFactualQuestion'.
+src/lib/polityApi.ts(222,29): error TS2484: Export declaration conflicts with exported declaration of 'answerFactualQuestion'.
+src/lib/polityApi.ts(222,52): error TS2323: Cannot redeclare exported variable 'answerDeepResearchQuestion'.
+src/lib/polityApi.ts(222,52): error TS2484: Export declaration conflicts with exported declaration of 'answerDeepResearchQuestion'.
+src/lib/polityApi.ts(223,15): error TS2304: Cannot find name 'FactCheckResult'.
+src/lib/polityApi.ts(223,32): error TS2304: Cannot find name 'FactCheckResultItem'.
+src/lib/polityApi.ts(223,53): error TS2304: Cannot find name 'FactCheckSummary'.

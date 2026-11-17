@@ -1,0 +1,35 @@
+=== ARENA VALIDATION HARNESS at c7944e21404f ===
+[PASS] V1 git sanity (HEAD==origin, clean tree): c7944e21404f
+[PASS] V2 zero-dash on Arena-owned docs and evidence: 40 files scanned
+[PASS] V3 volume suite 28 of 28: All scanned history modules passed 100% of Acceptance Criteria!
+[PASS] V3 verify_topic_acceptance on all src and book copies: 56 files, failures=[]
+[PASS] V4 structural sweep over 56 history book files: no truncated tails, dup ids, parity or a11y defects
+[PASS] V5 frozen audit targets untouched since 6ed87de1: empty diff
+[PASS] V6 doc consistency (shas resolve, finding ids match, QA unique, evidence tracked): 39 shas checked, 28 evidence files tracked
+[PASS] V2b zero-dash on TR-08 touched code files: 6 files scanned
+[PASS] V7 TR-08 fixes hold (F-09 compile, F-01 same-origin, F-14 offline font, F-12 fixture, F-17 disclosure): all five authorized fixes verified at HEAD
+[PASS] V7b scope discipline: unreleased F-02 CORS unchanged: F-02 anchor intact; owner released F-03/F-04 in cycle 7
+[PASS] V9 Kilo 01A dossier claim (5 subtopics, zero-dash, no VERIFY tags): claim independently confirmed at HEAD
+[PASS] V9b app fixture exposes 01A.5 (blueprint-complete vs app-complete distinction): fixture carries 01A.5 transcribed from the verified dossier (TR-08)
+[PASS] V10 catalog integrity: no empty chapters, 01A intact, stations resolve, atoms indexed: chapters=39 topics=43 subtopics=178 stations=18/18 atoms=60
+[PASS] V10b id contract: every fixture 01A subtopic id resolves in the backend catalog: all 5 fixture ids resolve
+[PASS] V11 canonical atom layer: 01A.1 to 01A.5 resolve with provenance, no clobber, zero dashes: loaded=5 crosswalk=5 legacy ids intact
+[PASS] V11b gitignore covers generated artifacts (QA-13 ruling): `.next/`, `node_modules/` and `.venv*/` present and effective
+[FAIL] V12 F-03/F-04 adversarial backend regression: , line 8, in <module>
+    from subjects.polity import app as module
+  File "/home/user/mp/subjects/polity/app.py", line 16, in <module>
+    from fastapi import FastAPI, HTTPException, Query
+ModuleNotFoundError: No module named 'fastapi'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+[PASS] V8 TD-04 live retest: TD-04-CYCLE7.log: criterion met, see log
+[PASS] V8 TD-05 live retest: TD-05-CYCLE7.log: criterion met, see log
+[PASS] V8 TD-13 live retest: TD-13-LIVE.log: criterion met, see log
+[PASS] V8 L2 offline production build: build compiles and exits 0 with restricted egress (F-14 fixed)
+[NOT RUN] V8 browser cases TD-06/09/10/14: real browser required; delegated per OD-02 with repro steps
+=== RESULT: 22 checks, 1 FAIL ===
