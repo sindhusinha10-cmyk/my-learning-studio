@@ -453,3 +453,21 @@ implemented this cycle, verified live, and codified as harness checks so they ca
    Browser testing is NOT RUN. Next: Kilo repairs the build and safe fallback contract;
    Arena retests the exact fix SHA and extends the harness so it cannot mistake historical
    build evidence for the current revision.
+
+### 5.13 Workspace validation at `65d28cf`
+
+1. Fast-forwarded the clean checkout to `65d28cfd3bbd35e3e67a4f8bed21a701762f1e36`.
+   Kilo's `history/audit/KILO-HISTORY-AUDIT-01.md` was absent in that shared ref;
+   TR-04 remains BLOCKED under OD-09. The Researcher 2 squad framework is present.
+2. The requested `python work/next-phase/arena/tools/validate_workspace.py` returned
+   exit 1: 22 checks, one FAIL (V12) because system Python lacks FastAPI, and the browser
+   row NOT RUN. `.venv-tr08/bin/python work/next-phase/arena/tools/validate_workspace.py`
+   returned exit 0, 22 checks, zero FAIL, with the browser row still NOT RUN. Full outputs:
+   `work/next-phase/arena/evidence/HARNESS-SYSTEM-PYTHON-65d28cf.log` and
+   `work/next-phase/arena/evidence/HARNESS-VENV-65d28cf.log`. No all-checks-pass claim
+   is justified while a case is NOT RUN.
+3. The harness V8 L2 PASS reads the historical build log, not a build of this revision.
+   A fresh `cd webapp && NEXT_TELEMETRY_DISABLED=1 npm run build` exited 1 on duplicate
+   `queryWithFallback` export in `src/lib/polityApi.ts`. Evidence:
+   `work/next-phase/arena/evidence/BUILD-65d28cf.log`. The router repair and current-build
+   harness gate remain open as recorded in Section 5.12. No provider calls were made.
