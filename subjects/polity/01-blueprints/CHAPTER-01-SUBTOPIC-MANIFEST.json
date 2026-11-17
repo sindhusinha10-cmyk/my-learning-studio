@@ -1,0 +1,126 @@
+{
+  "chapter": "01",
+  "title": "Historical Background: From Merchant Enclaves to Constitutional Lineage (1600-1947)",
+  "subtopics": [
+    {
+      "id": "01A.1",
+      "title": "Pre-Colonial Administrative Prototype & Judicial Enclaves",
+      "station_id": "01.1.1",
+      "renderable_svg": false
+    },
+    {
+      "id": "01A.2",
+      "title": "Royal Charters, Factory Enclaves & Early Judicial Evolution (1600-1726)",
+      "station_id": "01.1.2",
+      "renderable_svg": false
+    },
+    {
+      "id": "01A.3",
+      "title": "Imperial Decline & Territorial Hegemony (1707-1764)",
+      "station_id": "01.1.3",
+      "renderable_svg": false
+    },
+    {
+      "id": "01A.4",
+      "title": "Farrukhsiyar Farman of 1717 & Dastak Revenue Abuse",
+      "station_id": "01.1.4",
+      "renderable_svg": false
+    },
+    {
+      "id": "01A.5",
+      "title": "Treaty of Allahabad (1765) & Clive Dual Government",
+      "station_id": "01.1.5",
+      "renderable_svg": false
+    },
+    {
+      "id": "01B.1",
+      "title": "Regulating Act of 1773 & Supreme Court of Judicature 1774",
+      "station_id": "01.2.1",
+      "renderable_svg": false
+    },
+    {
+      "id": "01B.2",
+      "title": "Act of Settlement 1781 & Executive Immunity",
+      "station_id": "01.2.2",
+      "renderable_svg": false
+    },
+    {
+      "id": "01B.3",
+      "title": "Pitt India Act 1784 & Board of Control Dualism",
+      "station_id": "01.2.3",
+      "renderable_svg": false
+    },
+    {
+      "id": "01B.4",
+      "title": "Act of 1786 & Cornwallis Veto Powers",
+      "station_id": "01.2.4",
+      "renderable_svg": false
+    },
+    {
+      "id": "01B.5",
+      "title": "Charter Act of 1793 & Fiscal Territorial Guarantees",
+      "station_id": "01.2.5",
+      "renderable_svg": false
+    },
+    {
+      "id": "01B.6",
+      "title": "Wellesley Subsidiary Alliance & Non-Regulation Provinces",
+      "station_id": "01.2.6",
+      "renderable_svg": false
+    },
+    {
+      "id": "01B.7",
+      "title": "Charter Act of 1813 & Abolition of Commercial Monopoly",
+      "station_id": "01.2.7",
+      "renderable_svg": false
+    },
+    {
+      "id": "01B.8",
+      "title": "Charter Act of 1833 & Legislative Unification of India",
+      "station_id": "01.2.8",
+      "renderable_svg": false
+    },
+    {
+      "id": "01C.1",
+      "title": "Charter Act of 1853 & The Fourth Law Member Integration",
+      "station_id": "01.3.1",
+      "renderable_svg": false
+    },
+    {
+      "id": "01C.2",
+      "title": "Macaulay Committee of 1854 & Open Civil Service Competition",
+      "station_id": "01.3.2",
+      "renderable_svg": false
+    },
+    {
+      "id": "01C.3",
+      "title": "Revolt of 1857 & Government of India Act 1858 (Crown Rule)",
+      "station_id": "01.3.3",
+      "renderable_svg": false
+    },
+    {
+      "id": "01C.4",
+      "title": "Indian Councils Act 1861 & Portfolio System Inception",
+      "station_id": "01.3.4",
+      "renderable_svg": false
+    },
+    {
+      "id": "01C.5",
+      "title": "Indian Councils Act 1892 & Indirect Election Embryo",
+      "station_id": "01.3.5",
+      "renderable_svg": false
+    },
+    {
+      "id": "01C.6",
+      "title": "Morley-Minto Reforms 1909 & Communal Electorates",
+      "station_id": "01.3.6",
+      "renderable_svg": false
+    },
+    {
+      "id": "01C.7",
+      "title": "Government of India Act 1919 (Montagu-Chelmsford Dyarchy)",
+      "station_id": "01.3.7",
+      "renderable_svg": false
+    }
+  ]
+}
