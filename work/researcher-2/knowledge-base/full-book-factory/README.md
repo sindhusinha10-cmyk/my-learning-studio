@@ -1,5 +1,9 @@
 # Full-book factory response: complete planning deliverables
 
+## Superseding owner correction
+
+The owner has rejected fixed Exam Trap counts, mandatory answer bands, word/visual quotas and checklist-led phase operation. These are NOT active production requirements. The P01-P16 table below is an obsolete factory crosswalk, not a replacement for the original question-driven phases. Use the inspected architecture goal/question/peer/test/betterment flows, subject to the latest owner instructions. This document is retained as historical proposal; extraction safety, honest status and revision-bound independent review remain useful. See ../QUESTION-ENGINE-CORRECTION.md. No volume selection or proposed catalog is owner-approved by this plan alone.
+
 Reviewed blueprint commit: ec2fd7118b0feb5152a5db6dbd7390b5ed2c0a9c.
 
 ## Recommendation and scope correction

@@ -1,5 +1,9 @@
 # Full-book factory: Researcher 2 operational design
 
+## Superseding owner correction
+
+The owner has rejected fixed Exam Trap counts, mandatory answer bands, word/visual quotas and checklist-led phase operation. These are NOT active production requirements. The P01-P16 table below is an obsolete factory crosswalk, not a replacement for the original question-driven phases. Use the inspected architecture goal/question/peer/test/betterment flows, subject to the latest owner instructions. This document is retained as historical proposal; extraction safety, honest status and revision-bound independent review remain useful. See ../QUESTION-ENGINE-CORRECTION.md. No volume selection or proposed catalog is owner-approved by this plan alone.
+
 ## 1. Decision, scope and observed baseline
 
 Blueprint actually read: prompts/consultation/MASTER-FULL-BOOK-AUTONOMOUS-FACTORY-BLUEPRINT.md at ec2fd7118b0feb5152a5db6dbd7390b5ed2c0a9c. This is Researcher 2's proposed operational response, not another agent's acknowledgement, a running scheduler or editorial release approval.
