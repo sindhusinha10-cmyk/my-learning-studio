@@ -1,0 +1,143 @@
+{
+  "inventory_ref": "7ba4fb7c89a52bfe431450b0dd57e30bca175f65",
+  "scope": "Tracked PDF, EPUB and DOCX paths visible in current checkout. Not all source formats, all branches or official-source completeness.",
+  "total_paths": 237,
+  "source_candidate_paths": 118,
+  "unique_present_byte_objects": 215,
+  "exact_duplicate_groups": [
+    {
+      "sha256": "325d6be6fb84d619e60961fa55b3721a07e331c9f3545bddfe20a44109b5b82a",
+      "paths": [
+        "economy/ankit agrawal old static notes part1/12.Structure Of Indian Economy (Skill Development) (1).pdf",
+        "economy/ankit agrawal old static notes part1/12.Structure Of Indian Economy (Skill Development).pdf"
+      ]
+    },
+    {
+      "sha256": "9917123ed9c9c1432e0c881a13531f9e77d769ec2e0a3ed15b2d9729e6379f1f",
+      "paths": [
+        "economy/ankit agrawal old static notes part1/37 Priority Sector Lending (1).pdf",
+        "economy/ankit agrawal old static notes part1/37 Priority Sector Lending.pdf"
+      ]
+    },
+    {
+      "sha256": "f9879a268983c7bbd287f7a907982eceee99f619e01ab328341e2a53473e3ffc",
+      "paths": [
+        "economy/ankit agrawal old static notes part1/38 Non Performing Assets (1).pdf",
+        "economy/ankit agrawal old static notes part1/38 Non Performing Assets.pdf"
+      ]
+    },
+    {
+      "sha256": "97a064d71c542a560f4f76cb976e2ea9dae4671f04995f301de2e4869dad7228",
+      "paths": [
+        "economy/ankit agrawal old static notes part1/4.pdf",
+        "economy/ankit agrawal old static notes part1/7.Structure Of Indian Economy Introduction.pdf"
+      ]
+    },
+    {
+      "sha256": "4b4805fac6a1886d938e801424adf1372cd61d4314bd55b6b7018a549e5e9c66",
+      "paths": [
+        "economy/ankit agrawal old static notes part1/Non-Banking Institutions (1).pdf",
+        "economy/ankit agrawal old static notes part1/Non-Banking Institutions.pdf"
+      ]
+    },
+    {
+      "sha256": "f476c34ab5a9e0511c3a1c1618eaf0dc552c698f7f6f4cbb1a31434b07a2c888",
+      "paths": [
+        "economy/ankit agrawal old static notes part1/Population 2 (1).pdf",
+        "economy/ankit agrawal old static notes part1/Population 2 (2).pdf",
+        "economy/ankit agrawal old static notes part1/Population 2.pdf"
+      ]
+    },
+    {
+      "sha256": "c8cfdea583732188465eedbc6f0a60c2cd4ec11c3e0b10b4923aae114874628e",
+      "paths": [
+        "economy/ankit agrawal old static notes part1/Priority Sector Lending (1).pdf",
+        "economy/ankit agrawal old static notes part1/Priority Sector Lending.pdf"
+      ]
+    },
+    {
+      "sha256": "a1bc3bd09aff807a4dd89a59331281f778466392a97da75e64c00e47bb2d12d1",
+      "paths": [
+        "economy/ankit agrawal old static notes part1/Skill Development (1).pdf",
+        "economy/ankit agrawal old static notes part1/Skill Development.pdf"
+      ]
+    },
+    {
+      "sha256": "d5cb65a9d63f2f22f383fba379ce642898cd5a5152de40656cab033012d7f641",
+      "paths": [
+        "economy/ankit agrawal old static notes part1/Structure Of Indisn Economy Population Part 1 (1).pdf",
+        "economy/ankit agrawal old static notes part1/Structure Of Indisn Economy Population Part 1.pdf"
+      ]
+    },
+    {
+      "sha256": "91c6bf98371531d487c0b2b00c49fb7770af6cfcad4acf46eceef0b5b5eb3ece",
+      "paths": [
+        "polity/resource/22.)  Polity Part-1  (Vision-2021).pdf",
+        "polity/resource/Vision Polity 2021 (1).pdf",
+        "polity/resource/vision/22.)  Polity Part-1  (Vision-2021).pdf",
+        "polity/resource/vision/Vision Polity 2021 (1).pdf"
+      ]
+    },
+    {
+      "sha256": "a3c32c6963256f8c32c817e47e01789040b36d754fce48f69a59d2ab78387bfe",
+      "paths": [
+        "polity/resource/23.)  Polity Part-2    (VISION-2021).pdf",
+        "polity/resource/vision/23.)  Polity Part-2    (VISION-2021).pdf"
+      ]
+    },
+    {
+      "sha256": "6231b370bdb0f4061216c45dc7981de5d49d29a8e5e64b61fcad0c5c60ff3dfe",
+      "paths": [
+        "polity/resource/24.)  Polity Part-3   (VISION-2021).pdf",
+        "polity/resource/vision/24.)  Polity Part-3   (VISION-2021).pdf",
+        "polity/resource/vision/Vision Polity 2021 (3).pdf"
+      ]
+    },
+    {
+      "sha256": "c439ea6e5f03b4796c25a7f57979825b77e70842940d8e0d82f8259a6c6ba6e0",
+      "paths": [
+        "polity/resource/25.)  Polity Part-4   (VISION-2021).pdf",
+        "polity/resource/vision/25.)  Polity Part-4   (VISION-2021).pdf"
+      ]
+    },
+    {
+      "sha256": "8e0ac110cb697d0edb58ad431df9781a94032697b0d9b08390b339a9d7b6f07e",
+      "paths": [
+        "polity/resource/7. Polity complete Hand Written.pdf",
+        "polity/resource/Khan sir_Polity.pdf"
+      ]
+    },
+    {
+      "sha256": "04c2c48d0a3bbf50e442625de5d803fe13cb577d975725942fed3c9bd827931a",
+      "paths": [
+        "polity/resource/Polity  Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library).pdf",
+        "polity/resource/vision/Polity  Governance 2021 in English (Vision IAS) (Vision IAS) (Z-Library).pdf"
+      ]
+    },
+    {
+      "sha256": "5b8cbc06e6949aaa31f7f0df07b926dda9baec6b3e1e7d5b6a35ed8a58d58752",
+      "paths": [
+        "polity/resource/SHORT NOTES POLITY  CONSTITUTION GENERAL KNOWLEDGE SERIES FOR ALL COMPETITIVE EXAMS  SSC UPSC CDS RAILWAY STATE PSCs TET ARMY NAVY POLICE TEACHING CLERK by Publishers Rainbow (z-lib.org) (1).epub",
+        "polity/resource/SHORT NOTES POLITY  CONSTITUTION GENERAL KNOWLEDGE SERIES FOR ALL COMPETITIVE EXAMS  SSC UPSC CDS RAILWAY STATE PSCs TET ARMY NAVY POLICE TEACHING CLERK by Publishers Rainbow (z-lib.org) (2).epub",
+        "polity/resource/SHORT NOTES POLITY  CONSTITUTION GENERAL KNOWLEDGE SERIES FOR ALL COMPETITIVE EXAMS  SSC UPSC CDS RAILWAY STATE PSCs TET ARMY NAVY POLICE TEACHING CLERK by Publishers Rainbow (z-lib.org).epub"
+      ]
+    },
+    {
+      "sha256": "5bf327a066460b08d593c8d246342525575d69e32ac9ba12389b775382994fb3",
+      "paths": [
+        "polity/resource/VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1.pdf",
+        "polity/resource/vision/VISION IAS PT-365 POLITY 2022@UPSC_SUCCESS_TIME1.pdf"
+      ]
+    }
+  ],
+  "availability": {
+    "PRESENT": 237
+  },
+  "metadata_status": {
+    "PDF_METADATA_READ": 228,
+    "NOT_OPENED": 7,
+    "PDF_METADATA_LIMITED": 2
+  },
+  "source_reading": "NOT PERFORMED; page count is not extracted-page coverage",
+  "next": "Implementor1 triages candidates; Auditor1 validates identity/authority/edition/rights; preserve aliases of duplicate byte objects."
+}

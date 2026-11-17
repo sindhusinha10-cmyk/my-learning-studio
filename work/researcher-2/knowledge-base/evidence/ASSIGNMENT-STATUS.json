@@ -1,0 +1,52 @@
+{
+  "request": "Owner authorized detailed four-agent execution prompts. Files prepared/issued via Git, not live agent dispatch.",
+  "inputs": {
+    "own_input_ref": "7ba4fb7c89a52bfe431450b0dd57e30bca175f65",
+    "researcher1_published_tip": "728d9608b95b4e350495434f45f03533c216d857",
+    "shared_tip": "b4681906f980986ac78466e51602cc75c0d0ac42",
+    "researcher1_recommendation": "Owner-pasted text used; claimed 1664-line updated file not observed at fetched tips."
+  },
+  "assignments": [
+    {
+      "role": "Implementor 1",
+      "prompt": "work/researcher-2/knowledge-base/IMPLEMENTOR-1-EXECUTION-PROMPT.md",
+      "prompt_sha256": "fe52e9122b451136af38daeb83e34696fcc244c2141af89a115d664cfa11245d",
+      "new_write_namespace": "work/knowledge-base/implementor-1/",
+      "status": "ISSUED_VIA_GIT_FILES",
+      "acknowledged": false,
+      "execution_observed": false,
+      "review_complete": false
+    },
+    {
+      "role": "Auditor 1",
+      "prompt": "work/researcher-2/knowledge-base/AUDITOR-1-SOURCE-AND-FIDELITY-PROMPT.md",
+      "prompt_sha256": "ea91494afc32548afd3018d03a04749496e64dd1d89ad68153b75cc05c183efe",
+      "new_write_namespace": "work/knowledge-base/auditor-1/",
+      "status": "ISSUED_VIA_GIT_FILES",
+      "acknowledged": false,
+      "execution_observed": false,
+      "review_complete": false
+    },
+    {
+      "role": "Auditor 2",
+      "prompt": "work/researcher-2/knowledge-base/AUDITOR-2-CONSOLIDATION-AND-COGNITION-PROMPT.md",
+      "prompt_sha256": "c98523bf830880d8e387257f8e1eac40f6fd62cdd515430ecc1876e004cf59fe",
+      "new_write_namespace": "work/knowledge-base/auditor-2/",
+      "status": "ISSUED_VIA_GIT_FILES",
+      "acknowledged": false,
+      "execution_observed": false,
+      "review_complete": false
+    },
+    {
+      "role": "Auditor 3",
+      "prompt": "work/researcher-2/knowledge-base/AUDITOR-3-INTEGRITY-RETRIEVAL-AND-EXPORT-PROMPT.md",
+      "prompt_sha256": "628b61960bfa11ac22dd1c8c5867b0c0e28be74dda1bfe89c5ec6cfccbedb785",
+      "new_write_namespace": "work/knowledge-base/auditor-3/",
+      "status": "ISSUED_VIA_GIT_FILES",
+      "acknowledged": false,
+      "execution_observed": false,
+      "review_complete": false
+    }
+  ],
+  "published_namespace_check": "work/knowledge-base absent at inspected shared tip; agents must still check own worktrees and unpublished locks."
+}

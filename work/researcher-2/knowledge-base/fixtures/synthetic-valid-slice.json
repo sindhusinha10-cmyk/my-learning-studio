@@ -1,0 +1,65 @@
+{
+  "scope": {
+    "SRC-FIXTURE": [
+      1
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "SRC-FIXTURE",
+      "pages": 1,
+      "synthetic": true
+    }
+  ],
+  "pages": [
+    {
+      "page_id": "P1",
+      "source_id": "SRC-FIXTURE",
+      "pdf_page": 1,
+      "printed_label": null,
+      "disposition": "EXTRACTED_UNREVIEWED",
+      "modalities": [
+        "prose"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "issue": ""
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "source_id": "SRC-FIXTURE",
+      "page_ids": [
+        "P1"
+      ],
+      "kind": "authored_example",
+      "statement": "Fixture only: no claim about a real book.",
+      "support_locator": "Synthetic fixture page 1",
+      "status": "synthetic",
+      "qualifiers": [
+        "Not empirical evidence"
+      ],
+      "export_permission": "synthetic_clear"
+    }
+  ],
+  "coverage": [
+    {
+      "evidence_id": "E1",
+      "disposition": "included",
+      "destination": "C1",
+      "reason": "Synthetic structural demonstration"
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "text": "Synthetic demonstration only",
+      "evidence_ids": [
+        "E1"
+      ],
+      "status": "synthetic"
+    }
+  ]
+}
