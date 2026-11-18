@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">1858 Constitutional Shift: Company to Crown</title>
+  <desc id="desc">Flow diagram of Government of India Act 1858. BEFORE: East India Company -> Court of Directors (London) -> Board of Control (Parliamentary oversight) -> Governor-General in Council (Calcutta). AFTER: Secretary of State for India (Cabinet minister, London) -> India Council (15 members) -> Viceroy &amp; Governor-General (Calcutta) -> Executive Council -> Provincial Governments. Key changes: Company dissolved, Crown assumes direct rule, Secretary of State responsible to Parliament, Viceroy becomes Crown representative, Indian Civil Service recruitment opened to competitive exam (1855), Queen's Proclamation Nov 1858 promises religious tolerance, respect for treaties, no annexation without cause.</desc>
+  
+  <!-- Semantic text twin as HTML table -->
+  <!--
+  <table>
+    <thead>
+      <tr>
+        <th>Institution Before 1858</th>
+        <th>Institution After 1858</th>
+        <th>Key Change</th>
+        <th>Authority</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>East India Company</td><td>Secretary of State for India</td><td>Company dissolved; Crown assumes direct rule</td><td>Parliament</td></tr>
+      <tr><td>Court of Directors (London)</td><td>India Council (15 members)</td><td>Advisory body replaces commercial directors</td><td>Secretary of State</td></tr>
+      <tr><td>Board of Control (Parliamentary oversight)</td><td>Secretary of State responsible to Parliament</td><td>Direct ministerial accountability</td><td>Parliament</td></tr>
+      <tr><td>Governor-General in Council (Calcutta)</td><td>Viceroy &amp; Governor-General (Calcutta)</td><td>Viceroy becomes Crown representative</td><td>Secretary of State / Crown</td></tr>
+      <tr><td>Executive Council (subordinate)</td><td>Executive Council (formalized)</td><td>Statutory basis under Act</td><td>Viceroy</td></tr>
+      <tr><td>Provincial Governments (Company agents)</td><td>Provincial Governments (Crown agents)</td><td>Direct Crown authority</td><td>Viceroy / Secretary of State</td></tr>
+      <tr><td>Patronage-based civil service</td><td>Competitive exam recruitment (1855)</td><td>Merit-based Indian Civil Service</td><td>Secretary of State / Civil Service Commission</td></tr>
+      <tr><td>Company commercial policies</td><td>Queen's Proclamation Nov 1858</td><td>Religious tolerance, treaty respect, no annexation without cause</td><td>Crown</td></tr>
+    </tbody>
+  </table>
+  -->
+  
+  <!-- Background -->
+  <rect width="960" height="540" fill="#fafafa"/>
+  
+  <!-- Title -->
+  <text x="480" y="35" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="22" font-weight="700" fill="#1a1a1a">1858 Constitutional Shift: Company to Crown</text>
+  <text x="480" y="58" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13" fill="#444">Government of India Act 1858</text>
+  
+  <!-- Divider line -->
+  <line x1="60" y1="70" x2="900" y2="70" stroke="#ddd" stroke-width="1"/>
+  
+  <!-- BEFORE Section -->
+  <text x="120" y="95" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#c0392b">BEFORE 1858</text>
+  <text x="120" y="115" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#666">East India Company Structure</text>
+  
+  <!-- AFTER Section -->
+  <text x="840" y="95" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="16" font-weight="700" fill="#27ae60">AFTER 1858</text>
+  <text x="840" y="115" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#666">Crown Direct Rule Structure</text>
+  
+  <!-- BEFORE Flow Boxes -->
+  <!-- Box 1: East India Company -->
+  <g transform="translate(40, 140)">
+    <rect x="0" y="0" width="160" height="70" rx="8" ry="8" fill="#fdeaea" stroke="#c0392b" stroke-width="2"/>
+    <text x="80" y="22" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#c0392b">East India Company</text>
+    <text x="80" y="40" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Commercial entity</text>
+    <text x="80" y="54" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Holds charter</text>
+  </g>
+  
+  <!-- Arrow 1 -->
+  <g transform="translate(200, 175)">
+    <path d="M0 0 L40 0" stroke="#c0392b" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  </g>
+  
+  <!-- Box 2: Court of Directors -->
+  <g transform="translate(240, 140)">
+    <rect x="0" y="0" width="160" height="70" rx="8" ry="8" fill="#fdeaea" stroke="#c0392b" stroke-width="2"/>
+    <text x="80" y="22" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#c0392b">Court of Directors</text>
+    <text x="80" y="38" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">London headquarters</text>
+    <text x="80" y="52" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">24 elected directors</text>
+  </g>
+  
+  <!-- Arrow 2 -->
+  <g transform="translate(400, 175)">
+    <path d="M0 0 L40 0" stroke="#c0392b" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  </g>
+  
+  <!-- Box 3: Board of Control -->
+  <g transform="translate(440, 140)">
+    <rect x="0" y="0" width="160" height="70" rx="8" ry="8" fill="#fdeaea" stroke="#c0392b" stroke-width="2"/>
+    <text x="80" y="22" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#c0392b">Board of Control</text>
+    <text x="80" y="38" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Parliamentary oversight</text>
+    <text x="80" y="52" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">6 commissioners</text>
+  </g>
+  
+  <!-- Arrow 3 -->
+  <g transform="translate(600, 175)">
+    <path d="M0 0 L40 0" stroke="#c0392b" stroke-width="2" fill="none" marker-end="url(#arrowRed)"/>
+  </g>
+  
+  <!-- Box 4: Governor-General in Council -->
+  <g transform="translate(640, 140)">
+    <rect x="0" y="0" width="200" height="70" rx="8" ry="8" fill="#fdeaea" stroke="#c0392b" stroke-width="2"/>
+    <text x="100" y="22" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#c0392b">Governor-General in Council</text>
+    <text x="100" y="38" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Calcutta (Fort William)</text>
+    <text x="100" y="52" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Executive authority</text>
+  </g>
+  
+  <!-- AFTER Flow Boxes -->
+  <!-- Box 1: Secretary of State -->
+  <g transform="translate(40, 260)">
+    <rect x="0" y="0" width="200" height="70" rx="8" ry="8" fill="#e8f8ee" stroke="#27ae60" stroke-width="2"/>
+    <text x="100" y="22" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#27ae60">Secretary of State for India</text>
+    <text x="100" y="38" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Cabinet minister, London</text>
+    <text x="100" y="52" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Responsible to Parliament</text>
+  </g>
+  
+  <!-- Arrow 1 After -->
+  <g transform="translate(240, 295)">
+    <path d="M0 0 L40 0" stroke="#27ae60" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  </g>
+  
+  <!-- Box 2: India Council -->
+  <g transform="translate(280, 260)">
+    <rect x="0" y="0" width="180" height="70" rx="8" ry="8" fill="#e8f8ee" stroke="#27ae60" stroke-width="2"/>
+    <text x="90" y="22" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#27ae60">India Council</text>
+    <text x="90" y="38" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">15 members</text>
+    <text x="90" y="52" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Advisory body</text>
+  </g>
+  
+  <!-- Arrow 2 After -->
+  <g transform="translate(460, 295)">
+    <path d="M0 0 L40 0" stroke="#27ae60" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  </g>
+  
+  <!-- Box 3: Viceroy &amp; Governor-General -->
+  <g transform="translate(500, 260)">
+    <rect x="0" y="0" width="200" height="70" rx="8" ry="8" fill="#e8f8ee" stroke="#27ae60" stroke-width="2"/>
+    <text x="100" y="22" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#27ae60">Viceroy &amp; Governor-General</text>
+    <text x="100" y="38" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Calcutta, Crown rep</text>
+    <text x="100" y="52" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Appointed by Crown</text>
+  </g>
+  
+  <!-- Arrow 3 After -->
+  <g transform="translate(700, 295)">
+    <path d="M0 0 L40 0" stroke="#27ae60" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  </g>
+  
+  <!-- Box 4: Executive Council -->
+  <g transform="translate(740, 260)">
+    <rect x="0" y="0" width="180" height="70" rx="8" ry="8" fill="#e8f8ee" stroke="#27ae60" stroke-width="2"/>
+    <text x="90" y="22" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#27ae60">Executive Council</text>
+    <text x="90" y="38" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Statutory basis</text>
+    <text x="90" y="52" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Portfolio system</text>
+  </g>
+  
+  <!-- Arrow 4 After -->
+  <g transform="translate(920, 295)">
+    <path d="M0 0 L30 0" stroke="#27ae60" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  </g>
+  
+  <!-- Box 5: Provincial Governments (placed below) -->
+  <g transform="translate(580, 350)">
+    <rect x="0" y="0" width="180" height="70" rx="8" ry="8" fill="#e8f8ee" stroke="#27ae60" stroke-width="2"/>
+    <text x="90" y="22" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="12" font-weight="600" fill="#27ae60">Provincial Governments</text>
+    <text x="90" y="38" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Bengal, Madras, Bombay</text>
+    <text x="90" y="52" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="10" fill="#555">Crown agents</text>
+  </g>
+  
+  <!-- Vertical arrow from Executive Council to Provincial -->
+  <g transform="translate(830, 330)">
+    <path d="M0 0 L0 20" stroke="#27ae60" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  </g>
+  
+  <!-- Key Changes Box -->
+  <g transform="translate(40, 350)">
+    <rect x="0" y="0" width="520" height="170" rx="8" ry="8" fill="#fef9e7" stroke="#f39c12" stroke-width="2"/>
+    <text x="260" y="24" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="14" font-weight="700" fill="#b7950b">Key Changes Under Government of India Act 1858</text>
+    
+    <text x="15" y="48" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Company dissolved; Crown assumes direct sovereignty over India</text>
+    <text x="15" y="64" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Secretary of State (Cabinet minister) replaces Court of Directors and Board of Control</text>
+    <text x="15" y="80" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">India Council (15 members) advisory only; no executive power</text>
+    <text x="15" y="96" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Governor-General becomes Viceroy: personal representative of the Crown</text>
+    <text x="15" y="112" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Indian Civil Service recruitment opened to competitive examination (1855)</text>
+    <text x="15" y="128" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Queen's Proclamation Nov 1858: religious tolerance, respect treaties, no annexation without cause</text>
+    <text x="15" y="144" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Executive Council formalized with portfolio system (Canning's 1861 Act precursor)</text>
+    <text x="15" y="160" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Provincial Governments become Crown agents; Lt. Governors appointed</text>
+  </g>
+  
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arrowRed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c0392b"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#27ae60"/>
+    </marker>
+  </defs>
+  
+  <!-- Legend -->
+  <g transform="translate(40, 510)">
+    <rect x="0" y="0" width="14" height="14" rx="3" ry="3" fill="#fdeaea" stroke="#c0392b" stroke-width="2"/>
+    <text x="20" y="11" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Pre-1858 Company structure</text>
+    <rect x="260" y="0" width="14" height="14" rx="3" ry="3" fill="#e8f8ee" stroke="#27ae60" stroke-width="2"/>
+    <text x="280" y="11" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Post-1858 Crown structure</text>
+    <rect x="520" y="0" width="14" height="14" rx="3" ry="3" fill="#fef9e7" stroke="#f39c12" stroke-width="2"/>
+    <text x="540" y="11" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="11" fill="#333">Key changes summary</text>
+  </g>
+</svg>

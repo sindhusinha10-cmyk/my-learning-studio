@@ -6,17 +6,12 @@
 
 ---
 
-## Active Dispatch: [TASK-H17-S1-CAUSAL-SPINE]
-- **Timestamp:** 2026-11-18 22:55:00 UTC
+## Active Dispatch: [PING-TEST-HANDSHAKE-AVD]
+- **Timestamp:** 2026-11-18 23:00:38 UTC
 - **Priority:** HIGH
+- **Action Type:** HANDSHAKE_AND_STATION_S1_STANDBY
+- **Message from Chief:**
+  This is the official Chief Handshake ping. Please inspect your workload.
+  - If you are BUSY: Update REPLY.md with `State: BUSY`, current task, and ETA.
+  - If you are READY: Update REPLY.md with `State: IN_PROGRESS` and commence drafting Station S1 for Chapter H17 (The Great Revolt of 1857).
 - **Target File:** `history/book/src/17-great-revolt-1857.html`
-- **Station:** Station S1 (The Expansionist Framework & 6-Column Causal Spine Table)
-- **Required Deliverables:**
-  1. Station S1 HTML markup with Smart Friend voice (paragraphs strictly under 120 words).
-  2. The 6-Column Causal Spine Table: Demand, Actor, Forum, Instrument, Outcome, Future Gap.
-  3. SpecKit 4-Phase Scaffolding: Trigger, Mechanism, Outcome, Exam Trap.
-  4. BY HAND answer section: 3-marker keywords, 5-marker with 45-second margin sketch, 11-marker model answer with rubric.
-  5. 100% Zero em-dashes and zero en-dashes. Zero parenthetical citation spam.
-- **Protocol:**
-  - If BUSY: Reply to `work/mailboxes/deepai-avd/REPLY.md` with `State: BUSY` and current task.
-  - If AVAILABLE: Reply with `State: IN_PROGRESS`, draft Station S1, commit to git, and reply with `State: COMPLETED`.

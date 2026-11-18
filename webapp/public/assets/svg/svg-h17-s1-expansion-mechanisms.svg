@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">Subsidiary Alliance vs Doctrine of Lapse: Two Expansion Mechanisms</title>
+  <desc id="desc">Comparative mechanism stepper. Subsidiary Alliance (Wellesley 1798): Indian ruler accepts British troops, pays subsidy, surrenders external affairs, British resident at court. Examples: Hyderabad 1798, Mysore 1799, Awadh 1801, Bhonsle 1803, Scindia 1804. Doctrine of Lapse (Dalhousie 1848-1856): Adopted heir without natural successor lapses state to British. Examples: Satara 1848, Jaitpur 1849, Sambalpur 1849, Baghat 1850, Udaipur 1852, Jhansi 1853, Nagpur 1854, Awadh 1856 (by different pretext).</desc>
+  
+  <!-- Semantic text twin as comment -->
+  <!--
+  <table>
+    <thead>
+      <tr>
+        <th>Mechanism</th>
+        <th>Architect</th>
+        <th>Year</th>
+        <th>Principle</th>
+        <th>Key Examples</th>
+        <th>Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Subsidiary Alliance</td>
+        <td>Lord Wellesley</td>
+        <td>1798</td>
+        <td>Indian ruler accepts British troops, pays subsidy, surrenders external affairs, British resident at court</td>
+        <td>Hyderabad 1798, Mysore 1799, Awadh 1801, Bhonsle 1803, Scindia 1804</td>
+        <td>British control over defense and foreign policy without direct administration</td>
+      </tr>
+      <tr>
+        <td>Doctrine of Lapse</td>
+        <td>Lord Dalhousie</td>
+        <td>1848-1856</td>
+        <td>Adopted heir without natural successor lapses state to British</td>
+        <td>Satara 1848, Jaitpur 1849, Sambalpur 1849, Baghat 1850, Udaipur 1852, Jhansi 1853, Nagpur 1854, Awadh 1856</td>
+        <td>Direct annexation of princely states</td>
+      </tr>
+    </tbody>
+  </table>
+  -->
+  
+  <!-- Definitions for markers and gradients -->
+  <defs>
+    <!-- Arrow marker for flow lines -->
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1a1a2e" />
+    </marker>
+    
+    <!-- Gradient for Subsidiary Alliance column -->
+    <linearGradient id="saGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a5f;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f1f3a;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient for Doctrine of Lapse column -->
+    <linearGradient id="dlGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#5a1a1a;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3a0f0f;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient for step cards -->
+    <linearGradient id="stepGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f0f0f0;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Highlight gradient for step numbers -->
+    <linearGradient id="numberGradientSA" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2a6fb8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e3a5f;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="numberGradientDL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#c0392b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5a1a1a;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="960" height="540" fill="#fafafa" />
+  
+  <!-- Title bar -->
+  <rect x="0" y="0" width="960" height="70" fill="#1a1a2e" />
+  <text x="480" y="42" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">Subsidiary Alliance vs Doctrine of Lapse: Two Expansion Mechanisms</text>
+  
+  <!-- Column headers -->
+  <!-- Subsidiary Alliance Column -->
+  <rect x="40" y="90" width="420" height="60" rx="8" ry="8" fill="url(#saGradient)" />
+  <text x="250" y="130" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">Subsidiary Alliance</text>
+  <text x="250" y="150" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="12" fill="#d0d8e8" text-anchor="middle">Architect: Lord Wellesley | Year: 1798</text>
+  
+  <!-- Doctrine of Lapse Column -->
+  <rect x="500" y="90" width="420" height="60" rx="8" ry="8" fill="url(#dlGradient)" />
+  <text x="710" y="130" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">Doctrine of Lapse</text>
+  <text x="710" y="150" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="12" fill="#f8d0d0" text-anchor="middle">Architect: Lord Dalhousie | Year: 1848-1856</text>
+  
+  <!-- Principle boxes -->
+  <!-- SA Principle -->
+  <rect x="40" y="170" width="420" height="55" rx="6" ry="6" fill="#e8f0f8" stroke="#2a6fb8" stroke-width="2" />
+  <text x="60" y="195" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="11" font-weight="600" fill="#1e3a5f">Principle:</text>
+  <text x="60" y="215" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" fill="#1a1a2e">Indian ruler accepts British troops, pays subsidy, surrenders external affairs, British resident at court</text>
+  
+  <!-- DL Principle -->
+  <rect x="500" y="170" width="420" height="55" rx="6" ry="6" fill="#f8e8e8" stroke="#c0392b" stroke-width="2" />
+  <text x="520" y="195" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="11" font-weight="600" fill="#5a1a1a">Principle:</text>
+  <text x="520" y="215" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" fill="#1a1a2e">Adopted heir without natural successor lapses state to British</text>
+  
+  <!-- Steps for Subsidiary Alliance (5 steps) -->
+  <g id="saSteps">
+    <!-- Step 1 -->
+    <g class="step" transform="translate(40, 245)">
+      <!-- Step number circle -->
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientSA)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+      
+      <!-- Step card -->
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#d0d8e8" stroke-width="1" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#1e3a5f">Ruler signs treaty accepting British protection</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#4a5a7a">Cedes control of external affairs</text>
+    </g>
+    
+    <!-- Arrow connector -->
+    <line x1="65" y1="295" x2="65" y2="305" stroke="#2a6fb8" stroke-width="2" marker-end="url(#arrowhead)" />
+    
+    <!-- Step 2 -->
+    <g class="step" transform="translate(40, 305)">
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientSA)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#d0d8e8" stroke-width="1" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#1e3a5f">British troops stationed in ruler's territory</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#4a5a7a">Subsidy paid in cash or territory cession</text>
+    </g>
+    
+    <line x1="65" y1="355" x2="65" y2="365" stroke="#2a6fb8" stroke-width="2" marker-end="url(#arrowhead)" />
+    
+    <!-- Step 3 -->
+    <g class="step" transform="translate(40, 365)">
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientSA)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#d0d8e8" stroke-width="1" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#1e3a5f">British Resident appointed at ruler's court</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#4a5a7a">Monitors internal affairs and succession</text>
+    </g>
+    
+    <line x1="65" y1="415" x2="65" y2="425" stroke="#2a6fb8" stroke-width="2" marker-end="url(#arrowhead)" />
+    
+    <!-- Step 4 -->
+    <g class="step" transform="translate(40, 425)">
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientSA)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#d0d8e8" stroke-width="1" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#1e3a5f">Ruler cannot employ Europeans without British consent</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#4a5a7a">Prevents French or other foreign influence</text>
+    </g>
+    
+    <line x1="65" y1="475" x2="65" y2="485" stroke="#2a6fb8" stroke-width="2" marker-end="url(#arrowhead)" />
+    
+    <!-- Step 5 -->
+    <g class="step" transform="translate(40, 485)">
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientSA)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#2a6fb8" stroke-width="2" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#1e3a5f">Outcome: British control without direct administration</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#2a6fb8">Examples: Hyderabad 1798, Mysore 1799, Awadh 1801, Bhonsle 1803, Scindia 1804</text>
+    </g>
+  </g>
+  
+  <!-- Steps for Doctrine of Lapse (5 steps) -->
+  <g id="dlSteps">
+    <!-- Step 1 -->
+    <g class="step" transform="translate(500, 245)">
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientDL)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#f0d0d0" stroke-width="1" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#5a1a1a">Ruler dies without natural male heir</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#7a4a4a">Adoption of heir requires British approval</text>
+    </g>
+    
+    <line x1="525" y1="295" x2="525" y2="305" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowhead)" />
+    
+    <!-- Step 2 -->
+    <g class="step" transform="translate(500, 305)">
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientDL)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#f0d0d0" stroke-width="1" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#5a1a1a">British Government refuses adoption sanction</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#7a4a4a">Declares state lapsed to paramount power</text>
+    </g>
+    
+    <line x1="525" y1="355" x2="525" y2="365" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowhead)" />
+    
+    <!-- Step 3 -->
+    <g class="step" transform="translate(500, 365)">
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientDL)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#f0d0d0" stroke-width="1" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#5a1a1a">State annexed directly to British India</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#7a4a4a">No subsidiary treaty, no resident, full administration</text>
+    </g>
+    
+    <line x1="525" y1="415" x2="525" y2="425" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowhead)" />
+    
+    <!-- Step 4 -->
+    <g class="step" transform="translate(500, 425)">
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientDL)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#f0d0d0" stroke-width="1" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#5a1a1a">Pension granted to adopted heir (if any)</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#7a4a4a">Heir retains title but no sovereignty</text>
+    </g>
+    
+    <line x1="525" y1="475" x2="525" y2="485" stroke="#c0392b" stroke-width="2" marker-end="url(#arrowhead)" />
+    
+    <!-- Step 5 -->
+    <g class="step" transform="translate(500, 485)">
+      <circle cx="25" cy="25" r="22" fill="url(#numberGradientDL)" />
+      <text x="25" y="30" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+      <rect x="55" y="2" width="355" height="46" rx="6" ry="6" fill="url(#stepGradient)" stroke="#c0392b" stroke-width="2" />
+      <text x="70" y="22" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="600" fill="#5a1a1a">Outcome: Direct annexation of princely states</text>
+      <text x="70" y="38" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="9" fill="#c0392b">Examples: Satara 1848, Jaitpur 1849, Sambalpur 1849, Baghat 1850, Udaipur 1852, Jhansi 1853, Nagpur 1854, Awadh 1856</text>
+    </g>
+  </g>
+  
+  <!-- Comparison summary bar at bottom -->
+  <rect x="40" y="505" width="880" height="25" rx="4" ry="4" fill="#1a1a2e" />
+  <text x="480" y="522" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" font-weight="500" fill="#ffffff" text-anchor="middle">Subsidiary Alliance = Indirect Control (Resident + Troops + Subsidy)  |  Doctrine of Lapse = Direct Annexation (Lapse + Full Administration)</text>
+</svg>

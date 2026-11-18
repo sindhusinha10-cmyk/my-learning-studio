@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">1857 Uprising Epicenters in Central India</title>
+  <desc id="desc">Geographic stepper of 1857 resistance centers in MP region: Jhansi (Rani Lakshmibai, June 1857), Gwalior (Scindia loyal to British, then Tantia Tope June 1858), Sagar (Maharajpur, June 1857), Damoh (Raja Devi Singh, July 1857), Jabalpur (Shankar Shah, Raghunath Shah, September 1857), Mandla (Raja Shankar Shah, October 1857), Sehore (Sipahi mutiny, August 1857), Indore (Saadat Khan, July 1857), Mhow (cantonment mutiny, July 1857), Bhopal (Nawab loyal to British, contained spread). Key leaders: Tantia Tope, Rani Lakshmibai, Rao Sahib, Nana Sahib. British suppression: Sir Hugh Rose Central India Field Force 1858.</desc>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="540" fill="#f8f8f8"/>
+
+  <!-- Map outline suggestion for Central India / MP region -->
+  <path d="M180,120 Q250,80 320,90 Q380,100 420,80 Q480,70 520,90 Q580,110 620,130 Q650,180 640,240 Q630,300 600,350 Q550,380 500,370 Q450,360 400,380 Q350,400 300,380 Q250,360 220,320 Q200,280 190,220 Q170,180 180,120 Z" fill="#e8e8e8" stroke="#999" stroke-width="1.5"/>
+
+  <!-- Major rivers as reference -->
+  <path d="M200,200 Q280,220 340,240 Q400,260 460,270 Q520,280 580,290" fill="none" stroke="#a8c8e8" stroke-width="2" opacity="0.6"/>
+  <text x="200" y="195" font-family="system-ui, sans-serif" font-size="10" fill="#557799" text-anchor="middle">Narmada</text>
+
+  <path d="M300,350 Q360,360 420,350 Q480,340 540,330" fill="none" stroke="#a8c8e8" stroke-width="1.5" opacity="0.6"/>
+  <text x="420" y="345" font-family="system-ui, sans-serif" font-size="9" fill="#557799" text-anchor="middle">Betwa</text>
+
+  <!-- Epicenter markers and stepper connections -->
+  <!-- Stepper line connecting centers chronologically -->
+  <path d="M180,140 C230,150 280,170 330,185 C380,200 430,210 480,210 C530,210 580,200 620,185" fill="none" stroke="#c00" stroke-width="2" stroke-dasharray="8,4" opacity="0.7"/>
+
+  <!-- 1. Jhansi (June 1857) - Bottom right area -->
+  <g transform="translate(520, 200)">
+    <circle cx="0" cy="0" r="10" fill="#c00" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="22" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111">Jhansi</text>
+    <text x="22" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444">Rani Lakshmibai</text>
+    <text x="22" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666">June 1857</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#c00">1</text>
+  </g>
+
+  <!-- 2. Gwalior (June 1858 - Tantia Tope) - North of Jhansi -->
+  <g transform="translate(580, 140)">
+    <circle cx="0" cy="0" r="10" fill="#c00" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="22" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111">Gwalior</text>
+    <text x="22" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444">Tantia Tope</text>
+    <text x="22" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666">June 1858</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#c00">2</text>
+  </g>
+
+  <!-- 3. Sagar / Maharajpur (June 1857) - East -->
+  <g transform="translate(420, 250)">
+    <circle cx="0" cy="0" r="10" fill="#c00" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="22" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111">Sagar</text>
+    <text x="22" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444">Maharajpur</text>
+    <text x="22" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666">June 1857</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#c00">3</text>
+  </g>
+
+  <!-- 4. Damoh (July 1857) - East of Sagar -->
+  <g transform="translate(480, 290)">
+    <circle cx="0" cy="0" r="10" fill="#c00" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="22" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111">Damoh</text>
+    <text x="22" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444">Raja Devi Singh</text>
+    <text x="22" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666">July 1857</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#c00">4</text>
+  </g>
+
+  <!-- 5. Jabalpur (Sep 1857) - South East -->
+  <g transform="translate(380, 330)">
+    <circle cx="0" cy="0" r="10" fill="#c00" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="-80" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111" text-anchor="end">Jabalpur</text>
+    <text x="-80" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444" text-anchor="end">Shankar Shah, Raghunath Shah</text>
+    <text x="-80" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666" text-anchor="end">Sept 1857</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#c00">5</text>
+  </g>
+
+  <!-- 6. Mandla (Oct 1857) - Further South East -->
+  <g transform="translate(320, 370)">
+    <circle cx="0" cy="0" r="10" fill="#c00" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="-80" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111" text-anchor="end">Mandla</text>
+    <text x="-80" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444" text-anchor="end">Raja Shankar Shah</text>
+    <text x="-80" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666" text-anchor="end">Oct 1857</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#c00">6</text>
+  </g>
+
+  <!-- 7. Sehore (Aug 1857) - West central -->
+  <g transform="translate(280, 280)">
+    <circle cx="0" cy="0" r="10" fill="#c00" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="22" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111">Sehore</text>
+    <text x="22" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444">Sipahi Mutiny</text>
+    <text x="22" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666">Aug 1857</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#c00">7</text>
+  </g>
+
+  <!-- 8. Indore (July 1857) - West -->
+  <g transform="translate(220, 240)">
+    <circle cx="0" cy="0" r="10" fill="#c00" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="22" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111">Indore</text>
+    <text x="22" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444">Saadat Khan</text>
+    <text x="22" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666">July 1857</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#c00">8</text>
+  </g>
+
+  <!-- 9. Mhow (July 1857) - Near Indore -->
+  <g transform="translate(200, 270)">
+    <circle cx="0" cy="0" r="10" fill="#c00" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="22" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111">Mhow</text>
+    <text x="22" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444">Cantonment Mutiny</text>
+    <text x="22" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666">July 1857</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#c00">9</text>
+  </g>
+
+  <!-- 10. Bhopal (Nawab loyal) - North West -->
+  <g transform="translate(240, 180)">
+    <circle cx="0" cy="0" r="10" fill="#28a" stroke="#fff" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#28a" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="22" y="4" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#111">Bhopal</text>
+    <text x="22" y="18" font-family="system-ui, sans-serif" font-size="9" fill="#444">Nawab Loyal</text>
+    <text x="22" y="30" font-family="system-ui, sans-serif" font-size="8" fill="#666">Contained Spread</text>
+    <text x="-12" y="0" font-family="system-ui, sans-serif" font-size="14" font-weight="bold" fill="#28a">10</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(20, 20)">
+    <rect x="0" y="0" width="280" height="160" fill="#fff" stroke="#ccc" stroke-width="1" rx="4"/>
+    <text x="10" y="20" font-family="system-ui, sans-serif" font-size="13" font-weight="bold" fill="#111">1857 Central India Epicenters</text>
+
+    <!-- Red dot legend -->
+    <circle cx="15" cy="40" r="6" fill="#c00"/>
+    <text x="28" y="44" font-family="system-ui, sans-serif" font-size="11" fill="#111">Rebellion Center</text>
+
+    <!-- Blue dot legend -->
+    <circle cx="15" cy="60" r="6" fill="#28a"/>
+    <text x="28" y="64" font-family="system-ui, sans-serif" font-size="11" fill="#111">British Loyal / Contained</text>
+
+    <!-- Dashed circle -->
+    <circle cx="15" cy="82" r="8" fill="none" stroke="#c00" stroke-width="1.5" stroke-dasharray="4,4"/>
+    <text x="28" y="86" font-family="system-ui, sans-serif" font-size="11" fill="#111">Influence Zone</text>
+
+    <!-- Stepper line -->
+    <line x1="15" y1="105" x2="45" y2="105" stroke="#c00" stroke-width="2" stroke-dasharray="8,4"/>
+    <text x="55" y="109" font-family="system-ui, sans-serif" font-size="11" fill="#111">Chronological Flow</text>
+
+    <!-- Key leaders -->
+    <text x="10" y="130" font-family="system-ui, sans-serif" font-size="10" font-weight="bold" fill="#333">Key Leaders:</text>
+    <text x="10" y="144" font-family="system-ui, sans-serif" font-size="10" fill="#444">Tantia Tope, Rani Lakshmibai, Rao Sahib, Nana Sahib</text>
+  </g>
+
+  <!-- British suppression note -->
+  <g transform="translate(660, 480)">
+    <rect x="0" y="0" width="280" height="40" fill="#fff3f3" stroke="#c00" stroke-width="1" rx="4"/>
+    <text x="10" y="16" font-family="system-ui, sans-serif" font-size="11" font-weight="bold" fill="#c00">British Suppression:</text>
+    <text x="10" y="32" font-family="system-ui, sans-serif" font-size="10" fill="#555">Sir Hugh Rose Central India Field Force 1858</text>
+  </g>
+
+  <!-- Region label -->
+  <text x="480" y="30" font-family="system-ui, sans-serif" font-size="16" font-weight="bold" fill="#111" text-anchor="middle">Central India (Madhya Pradesh Region) - 1857 Uprising</text>
+  <text x="480" y="50" font-family="system-ui, sans-serif" font-size="11" fill="#666" text-anchor="middle">Geographic Stepper of Resistance Strongholds</text>
+
+  <!-- Semantic text twin as comment -->
+  <!--
+  <table>
+    <thead>
+      <tr>
+        <th>Center</th>
+        <th>Region</th>
+        <th>Leader</th>
+        <th>Date</th>
+        <th>Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Jhansi</td>
+        <td>Bundelkhand</td>
+        <td>Rani Lakshmibai</td>
+        <td>June 1857</td>
+        <td>Major rebellion center; fell to British April 1858</td>
+      </tr>
+      <tr>
+        <td>Gwalior</td>
+        <td>Gwalior State</td>
+        <td>Tantia Tope / Scindia</td>
+        <td>June 1858</td>
+        <td>Scindia loyal to British; Tantia Tope captured June 1858</td>
+      </tr>
+      <tr>
+        <td>Sagar</td>
+        <td>Sagar Division</td>
+        <td>Maharajpur</td>
+        <td>June 1857</td>
+        <td>Early uprising; suppressed by British forces</td>
+      </tr>
+      <tr>
+        <td>Damoh</td>
+        <td>Damoh District</td>
+        <td>Raja Devi Singh</td>
+        <td>July 1857</td>
+        <td>Local rebellion; contained</td>
+      </tr>
+      <tr>
+        <td>Jabalpur</td>
+        <td>Jabalpur Division</td>
+        <td>Shankar Shah, Raghunath Shah</td>
+        <td>September 1857</td>
+        <td>Leaders executed; rebellion crushed</td>
+      </tr>
+      <tr>
+        <td>Mandla</td>
+        <td>Mandla District</td>
+        <td>Raja Shankar Shah</td>
+        <td>October 1857</td>
+        <td>Tribal uprising; suppressed</td>
+      </tr>
+      <tr>
+        <td>Sehore</td>
+        <td>Sehore District</td>
+        <td>Sipahi Mutiny</td>
+        <td>August 1857</td>
+        <td>Sepoy mutiny; quickly contained</td>
+      </tr>
+      <tr>
+        <td>Indore</td>
+        <td>Indore State</td>
+        <td>Saadat Khan</td>
+        <td>July 1857</td>
+        <td>Rebellion in Holkar territory; suppressed</td>
+      </tr>
+      <tr>
+        <td>Mhow</td>
+        <td>Mhow Cantonment</td>
+        <td>Cantonment Mutiny</td>
+        <td>July 1857</td>
+        <td>Military cantonment revolt; put down</td>
+      </tr>
+      <tr>
+        <td>Bhopal</td>
+        <td>Bhopal State</td>
+        <td>Nawab (Loyal)</td>
+        <td>1857-1858</td>
+        <td>Nawab remained loyal; contained spread in region</td>
+      </tr>
+    </tbody>
+  </table>
+  -->
+</svg>
