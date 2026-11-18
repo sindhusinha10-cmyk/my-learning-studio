@@ -5,6 +5,8 @@ __pycache__/
 polity/work/preview/
 
 *.log
+# the shared coordination claim ledger is authored state, not a build log
+!work/factory/coordination/CLAIMS.log
 scratch/
 .kilo/
 Oct 26 - 01_03/
@@ -20,3 +22,9 @@ node_modules/
 **/resource/**/*.PDF
 **/resource/**/*.epub
 **/resource/**/*.zip
+
+# Large PDFs (>100MB) violating GitHub push limits
+geography/resource/*.pdf
+history/resource/mp_gk/*.pdf
+.env.keys
+_temp/

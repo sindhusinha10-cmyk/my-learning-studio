@@ -155,7 +155,7 @@ def reader_page(bodies, css, title='The Constitution and How It Was Made'):
                '<span>|</span><span>arrow keys move between sections</span></div>')
     body = (f'{toolbar}<div id="prog"></div>'
             f'<div class="rwrap"><nav class="rrail"><h2>Contents</h2>'
-            f'{"".join(rail)}</nav><div class="rbody">{"".join(secs)}</div></div>'
+            f'{"".join(rail)}</nav><main class="rbody">{"".join(secs)}</main></div>'
             f'<div class="rhint">drag a wide table sideways, or hold shift and scroll</div>'
             f'<script>{READER_JS}</script>')
     return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'

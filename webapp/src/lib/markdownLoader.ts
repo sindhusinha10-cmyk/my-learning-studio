@@ -28,7 +28,13 @@ export function loadPocMarkdown(subjectSlug: string, topicId: string): MarkdownC
 
 export function loadChapterMarkdown(subjectSlug: string, chapterId: string): MarkdownContent | null {
   try {
-    const bookPath = path.join(process.cwd(), subjectSlug, 'book', 'src');
+    let bookPath = path.join(process.cwd(), subjectSlug, 'book', 'src');
+    if (!fs.existsSync(bookPath)) {
+      bookPath = path.join(process.cwd(), '..', subjectSlug, 'book', 'src');
+    }
+    if (!fs.existsSync(bookPath)) {
+      return null;
+    }
     const files = fs.readdirSync(bookPath);
     const chapterFile = files.find(f => f.startsWith(chapterId + '-') && f.endsWith('.html'));
     if (!chapterFile) {
@@ -59,18 +65,7 @@ export function parseMarkdown(raw: string): MarkdownContent {
   }
 
   const titleMatch = content.match(/^#\s+(.+)$/m);
-  const title = titleMatch ? titleMatch[1].trim() : 'Untitled';
+  const title = frontmatter.title || (titleMatch ? titleMatch[1] : 'Untitled');
 
   return { title, content, frontmatter };
-}
-
-export function listPocTopics(subjectSlug: string): string[] {
-  try {
-    const dirPath = path.join(SUBJECTS_ROOT, subjectSlug, 'poc');
-    if (!fs.existsSync(dirPath)) return [];
-    const files = fs.readdirSync(dirPath);
-    return files.filter(f => f.endsWith('.md')).map(f => f.replace('.md', ''));
-  } catch {
-    return [];
-  }
 }

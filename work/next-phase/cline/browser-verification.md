@@ -77,7 +77,7 @@
 
 ## Zero-Dash Invariant
 
-- ✅ All 10 dossier files verified: 0 em-dashes (—), 0 en-dashes (–)
+- ✅ All 10 dossier files verified: 0 em-dashes ( - ), 0 en-dashes (-)
 - ✅ Only standard hyphens (-) used throughout
 - ✅ MPPSC Exam Traps sections free of special dashes
 

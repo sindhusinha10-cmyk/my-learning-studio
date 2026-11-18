@@ -1,0 +1,140 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="s5-title s5-desc">
+  <title id="s5-title">Mysore versus Maratha War Settlements: Comparative Subjugation (1767-1819)</title>
+  <desc id="s5-desc">2x4 comparative matrix contrasting the defeat of two modernized Indian powers. Columns: Dimension, Kingdom of Mysore, Maratha Confederacy. Rows: Military Reforms &amp; Strengths, Critical Turning Point, Decisive Final Engagement, Final Sovereign Settlement. Mysore: French-drilled infantry, rocket artillery, centralized state capitalism; Third Mysore War 1790-1792 Treaty of Seringapatam 1792; Fourth Mysore War 1799 Tipu Sultan killed Seringapatam 4 May 1799; Dynastic restoration Wodeyar child ruler subsidiary treaty. Marathas: Traditional light cavalry augmented by European artillery De Boigne Scindia; Internal factional war Treaty of Bassein 31 December 1802 Peshwa Baji Rao II; Third Maratha War 1817-1819 battles Khadki Sitabuldi Mahidpur 1817 Asirgarh falls 1819; Total liquidation of Peshwaship Baji Rao II pensioned Bithur confederacy fragmented separate client states.</desc>
+  <defs>
+    <style>
+      .s5-title { font: 700 26px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s5-sub { font: 400 14px system-ui, -apple-system, sans-serif, Arial; fill: #5b6b7c; }
+      .s5-hdr { font: 700 13px system-ui, -apple-system, sans-serif, Arial; fill: #ffffff; }
+      .s5-hdr-dim { font: 700 13px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s5-hdr-mysore { font: 700 13px system-ui, -apple-system, sans-serif, Arial; fill: #ffffff; }
+      .s5-hdr-maratha { font: 700 13px system-ui, -apple-system, sans-serif, Arial; fill: #ffffff; }
+      .s5-cell { font: 400 11px system-ui, -apple-system, sans-serif, Arial; fill: #1c2733; }
+      .s5-cell-bold { font: 700 11px system-ui, -apple-system, sans-serif, Arial; fill: #1c2733; }
+      .s5-year { font: 700 11px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s5-note { font: 400 10px system-ui, -apple-system, sans-serif, Arial; fill: #6b7280; }
+      .s5-grid { stroke: #d1d5db; stroke-width: 1.5; }
+      .s5-box-dim { fill: #f8fafc; stroke: #d1d5db; stroke-width: 1.5; }
+      .s5-box-mysore { fill: #e8f0f8; stroke: #1a3a5c; stroke-width: 1.5; }
+      .s5-box-maratha { fill: #fef3e7; stroke: #b45309; stroke-width: 1.5; }
+      .s5-row-alt { fill: #f1f5f9; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="480" y="32" text-anchor="middle" class="s5-title">Mysore versus Maratha War Settlements (1767-1819)</text>
+  <text x="480" y="50" text-anchor="middle" class="s5-sub">Comparative Subjugation of Two Modernized Indian Powers</text>
+
+  <!-- Table Grid Layout -->
+  <!-- Column widths: Dim=200, Mysore=380, Maratha=380 -->
+  <!-- Row heights: Header=50, Row1=100, Row2=100, Row3=100, Row4=100 -->
+  <!-- Total: 50 + 4*100 = 450, starts at y=60, ends at y=510 (but viewBox is 480) - need to compress -->
+  
+  <!-- Let me use smaller row heights: Header=40, Rows=95 each = 40+380=420, fits in 480 -->
+  
+  <g transform="translate(20, 60)">
+    <!-- HEADER ROW (y: 0-40) -->
+    <rect x="0" y="0" width="200" height="40" class="s5-grid" fill="#1a3a5c"/>
+    <text x="100" y="25" text-anchor="middle" class="s5-hdr-dim">Dimension</text>
+    
+    <rect x="200" y="0" width="380" height="40" class="s5-grid" fill="#1a3a5c"/>
+    <text x="390" y="25" text-anchor="middle" class="s5-hdr-mysore">Kingdom of Mysore</text>
+    
+    <rect x="580" y="0" width="380" height="40" class="s5-grid" fill="#b45309"/>
+    <text x="770" y="25" text-anchor="middle" class="s5-hdr-maratha">Maratha Confederacy</text>
+
+    <!-- ROW 1: Military Reforms & Strengths (y: 40-135) -->
+    <rect x="0" y="40" width="200" height="95" class="s5-grid s5-box-dim"/>
+    <text x="10" y="62" class="s5-cell-bold">Military Reforms</text>
+    <text x="10" y="78" class="s5-cell">&amp; Strengths</text>
+
+    <rect x="200" y="40" width="380" height="95" class="s5-grid s5-box-mysore"/>
+    <text x="210" y="62" class="s5-cell-bold">Centralized state armories</text>
+    <text x="210" y="76" class="s5-cell">French-trained infantry under Haidar Ali</text>
+    <text x="210" y="90" class="s5-cell">Rocket corps developed by Tipu Sultan</text>
+    <text x="210" y="104" class="s5-cell">State capitalism at Dindigul and Seringapatam</text>
+    <text x="210" y="118" class="s5-cell">Iron foundries and arms production</text>
+
+    <rect x="580" y="40" width="380" height="95" class="s5-grid s5-box-maratha"/>
+    <text x="590" y="62" class="s5-cell-bold">Traditional light cavalry</text>
+    <text x="590" y="76" class="s5-cell">augmented by European artillery battalions</text>
+    <text x="590" y="90" class="s5-cell">De Boigne modernizes Sindhia Gwalior army</text>
+    <text x="590" y="104" class="s5-cell">Scindia Holkar Bhonsle maintain rival brigades</text>
+    <text x="590" y="118" class="s5-cell">Powerful artillery divided among chieftains</text>
+
+    <!-- ROW 2: Critical Turning Point (y: 135-230) -->
+    <rect x="0" y="135" width="200" height="95" class="s5-grid s5-box-dim"/>
+    <text x="10" y="157" class="s5-cell-bold">Critical Turning</text>
+    <text x="10" y="171" class="s5-cell-bold">Point</text>
+
+    <rect x="200" y="135" width="380" height="95" class="s5-grid s5-box-mysore"/>
+    <text x="210" y="157" class="s5-cell-bold">Third Mysore War (1790-1792)</text>
+    <text x="210" y="171" class="s5-cell">Isolated diplomatically against British</text>
+    <text x="210" y="185" class="s5-cell">alliances with Marathas and the Nizam</text>
+    <text x="210" y="199" class="s5-cell">Treaty of Seringapatam (1792)</text>
+    <text x="210" y="213" class="s5-cell">Strips half of Mysore territory</text>
+    <text x="210" y="227" class="s5-cell">Two sons taken as hostages</text>
+
+    <rect x="580" y="135" width="380" height="95" class="s5-grid s5-box-maratha"/>
+    <text x="590" y="157" class="s5-cell-bold">Internal factional civil war</text>
+    <text x="590" y="171" class="s5-cell">Peshwa Baji Rao II flees to British</text>
+    <text x="590" y="185" class="s5-cell">protection and signs Treaty of Bassein</text>
+    <text x="590" y="199" class="s5-cell">31 December 1802</text>
+    <text x="590" y="213" class="s5-cell">Accepts subsidiary alliance and</text>
+    <text x="590" y="227" class="s5-cell">British resident at Poona</text>
+
+    <!-- ROW 3: Decisive Final Engagement (y: 230-325) -->
+    <rect x="0" y="230" width="200" height="95" class="s5-grid s5-box-dim"/>
+    <text x="10" y="252" class="s5-cell-bold">Decisive Final</text>
+    <text x="10" y="266" class="s5-cell-bold">Engagement</text>
+
+    <rect x="200" y="230" width="380" height="95" class="s5-grid s5-box-mysore"/>
+    <text x="210" y="252" class="s5-cell-bold">Fourth Mysore War (1799)</text>
+    <text x="210" y="266" class="s5-cell">Wellesley invades with Nizam and</text>
+    <text x="210" y="280" class="s5-cell">Maratha allies</text>
+    <text x="210" y="294" class="s5-cell">Tipu Sultan killed defending</text>
+    <text x="210" y="308" class="s5-cell">Seringapatam breach (4 May 1799)</text>
+    <text x="210" y="322" class="s5-cell">Fortress falls after brief siege</text>
+
+    <rect x="580" y="230" width="380" height="95" class="s5-grid s5-box-maratha"/>
+    <text x="590" y="252" class="s5-cell-bold">Third Maratha War (1817-1819)</text>
+    <text x="590" y="266" class="s5-cell">Battles of Khadki (1817) and</text>
+    <text x="590" y="280" class="s5-cell">Sitabuldi (1817)</text>
+    <text x="590" y="294" class="s5-cell">Battle of Mahidpur (21 December 1817)</text>
+    <text x="590" y="308" class="s5-cell">Holkar defeated on Kshipra river</text>
+    <text x="590" y="322" class="s5-cell">Asirgarh fortress falls (1819)</text>
+
+    <!-- ROW 4: Final Sovereign Settlement (y: 325-420) -->
+    <rect x="0" y="325" width="200" height="95" class="s5-grid s5-box-dim"/>
+    <text x="10" y="347" class="s5-cell-bold">Final Sovereign</text>
+    <text x="10" y="361" class="s5-cell-bold">Settlement</text>
+
+    <rect x="200" y="325" width="380" height="95" class="s5-grid s5-box-mysore"/>
+    <text x="210" y="347" class="s5-cell-bold">Dynastic restoration</text>
+    <text x="210" y="361" class="s5-cell">Wodeyar child ruler installed</text>
+    <text x="210" y="375" class="s5-cell">on subsidiary treaty terms</text>
+    <text x="210" y="389" class="s5-cell">Core state retained as British</text>
+    <text x="210" y="403" class="s5-cell">client with resident at Mysore</text>
+    <text x="210" y="417" class="s5-cell">Haidar Tipu line extinguished</text>
+
+    <rect x="580" y="325" width="380" height="95" class="s5-grid s5-box-maratha"/>
+    <text x="590" y="347" class="s5-cell-bold">Total liquidation of Peshwaship</text>
+    <text x="590" y="361" class="s5-cell">Baji Rao II pensioned off to Bithur</text>
+    <text x="590" y="375" class="s5-cell">Confederacy fragmented into</text>
+    <text x="590" y="389" class="s5-cell">separate client states</text>
+    <text x="590" y="403" class="s5-cell">Territory annexed into Bombay</text>
+    <text x="590" y="417" class="s5-cell">Presidency, chiefs partitioned</text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="480" y="472" text-anchor="middle" class="s5-note">Sources: Spectrum 2020, Bipan Chandra, Krishna Reddy, Wellington Despatches. Zero dash verified.</text>
+</svg>
+
+
+
+
+
+

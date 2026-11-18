@@ -1,0 +1,167 @@
+# Article 136 claim register. Companion file: ART136-EVIDENCE-PACK.md (contains the verification log).
+# authority: BARE_TEXT | TEXTBOOK | SECONDARY_REFERENCE
+# status: OPENED_VERIFIED | PENDING_SOURCE | UNVERIFIED
+# pdf_index and printed_page are null for non-PDF sources; they were read from the page header of the extracted text, never computed.
+# quote is verbatim from the opened source when OPENED_VERIFIED, else null.
+
+- id: ART136-E01
+  statement: >-
+    Article 136(1) opens with the non-obstante words "Notwithstanding anything in this
+    Chapter", so the power operates across the whole of Chapter IV (Union Judiciary) and
+    is not conditioned on the certificate route of Articles 132 to 134A.
+  authority: BARE_TEXT
+  source_file: polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md
+  source_sha256_short: "15701bd0f5ea"
+  pdf_index: null
+  printed_page: null
+  status: OPENED_VERIFIED
+  quote: "(1) Notwithstanding anything in this Chapter, the Supreme Court may, in its discretion, grant special leave to appeal from any judgment, decree, determination, sentence or order in any cause or matter passed or made by any court or tribunal in the territory of India."
+
+- id: ART136-E02
+  statement: >-
+    Article 136(1) makes the grant discretionary: the Supreme Court "may, in its
+    discretion, grant special leave to appeal".
+  authority: BARE_TEXT
+  source_file: polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md
+  source_sha256_short: "15701bd0f5ea"
+  pdf_index: null
+  printed_page: null
+  status: OPENED_VERIFIED
+  quote: "the Supreme Court may, in its discretion, grant special leave to appeal"
+
+- id: ART136-E03
+  statement: >-
+    Article 136(1) reaches "any judgment, decree, determination, sentence or order in any
+    cause or matter passed or made" by the listed authorities.
+  authority: BARE_TEXT
+  source_file: polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md
+  source_sha256_short: "15701bd0f5ea"
+  pdf_index: null
+  printed_page: null
+  status: OPENED_VERIFIED
+  quote: "from any judgment, decree, determination, sentence or order in any cause or matter passed or made"
+
+- id: ART136-E04
+  statement: >-
+    Article 136(1) is exercisable against any decision of "any court or tribunal in the
+    territory of India", not only against a High Court.
+  authority: BARE_TEXT
+  source_file: polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md
+  source_sha256_short: "15701bd0f5ea"
+  pdf_index: null
+  printed_page: null
+  status: OPENED_VERIFIED
+  quote: "by any court or tribunal in the territory of India."
+
+- id: ART136-E05
+  statement: >-
+    Article 136(2) excludes from clause (1) any judgment, determination, sentence or order
+    passed or made by any court or tribunal constituted by or under any law relating to
+    the Armed Forces.
+  authority: BARE_TEXT
+  source_file: polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md
+  source_sha256_short: "15701bd0f5ea"
+  pdf_index: null
+  printed_page: null
+  status: OPENED_VERIFIED
+  quote: "(2) Nothing in clause (1) shall apply to any judgment, determination, sentence or order passed or made by any court or tribunal constituted by or under any law relating to the Armed Forces."
+
+- id: ART136-E06
+  statement: >-
+    Laxmikanth 8e, under "Appeal by Special Leave", sets out the appellate jurisdiction
+    heads (constitutional, civil, criminal) and then the special leave heads, stating the
+    grant is discretionary and cannot be claimed as a matter of right, may be against a
+    final or interlocutory judgment, may relate to any matter, and may be against any
+    court or tribunal except a military court.
+  authority: TEXTBOOK
+  source_file: polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+  source_sha256_short: "b399e02193b7"
+  pdf_index: 420
+  printed_page: 421
+  status: OPENED_VERIFIED
+  quote: "(i) It is a discretionary power and hence, cannot be claimed as a matter of right."
+
+- id: ART136-E07
+  statement: >-
+    Laxmikanth 8e states on printed page 422 that the scope of Article 136 is very wide
+    and vests the Supreme Court with plenary jurisdiction to hear appeals.
+  authority: TEXTBOOK
+  source_file: polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+  source_sha256_short: "b399e02193b7"
+  pdf_index: 421
+  printed_page: 422
+  status: OPENED_VERIFIED
+  quote: "Thus, the scope of this provision is very wide and it vests the Supreme Court with a plenary jurisdiction to hear appeals."
+
+- id: ART136-E08
+  statement: >-
+    Laxmikanth 8e quotes the Supreme Court's self-imposed standard on the exercise of the
+    Article 136 power, that being an exceptional and overriding power it must be exercised
+    sparingly, with caution, and only in special extraordinary situations.
+  authority: TEXTBOOK
+  source_file: polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+  source_sha256_short: "b399e02193b7"
+  pdf_index: 421
+  printed_page: 422
+  status: OPENED_VERIFIED
+  quote: "being an exceptional and overriding power, it has to be exercised sparingly and with caution and only in special extraordinary situations"
+
+- id: ART136-E09
+  statement: >-
+    Laxmikanth 8e, in the chapter summary list on printed page 433, item 9, records what
+    Article 136 authorises, namely a special leave appeal from any court or tribunal
+    except a military tribunal or court martial.
+  authority: TEXTBOOK
+  source_file: polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+  source_sha256_short: "b399e02193b7"
+  pdf_index: 432
+  printed_page: 433
+  status: OPENED_VERIFIED
+  quote: "9. Article 136 authorises the Supreme Court to grant special leave to appeal from any court or tribunal (except military tribunal and court martial)."
+
+- id: ART136-E10
+  statement: >-
+    Laxmikanth 8e reports on printed page 421 the textbook paraphrase of Article 136,
+    that the Supreme Court is authorised to grant special leave in its discretion from any
+    judgment in any matter passed by any court or tribunal in the country, except a
+    military tribunal or court martial.
+  authority: TEXTBOOK
+  source_file: polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+  source_sha256_short: "b399e02193b7"
+  pdf_index: 420
+  printed_page: 421
+  status: OPENED_VERIFIED
+  quote: "The Supreme Court is authorised to grant in its discretion special leave to appeal from any judgement in any matter passed by any court or tribunal in the country (except military tribunal and court martial)."
+
+- id: ART136-E11
+  statement: >-
+    Kunhayammed v. State of Kerala is reported, in the bare-text resource file, as
+    distinguishing the leave stage from the appellate stage: dismissal of a special leave
+    petition in limine without a speaking order does not attract the doctrine of merger,
+    and once leave is granted the petition converts into a regular appeal. The reporter
+    citation "(2000) 6 SCC 359" is reproduced from that secondary resource only; no law
+    report volume exists in this repo and none was opened, so the reporter citation is
+    NOT verified.
+  authority: SECONDARY_REFERENCE
+  source_file: polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md
+  source_sha256_short: "15701bd0f5ea"
+  pdf_index: null
+  printed_page: null
+  status: PENDING_SOURCE
+  quote: null
+
+- id: ART136-E12
+  statement: >-
+    Pritam Singh v. The State is reported, in the bare-text resource file, as a
+    Constitution Bench formulation that the discretionary power under Article 136 must be
+    exercised sparingly and only where substantial and grave injustice has been done. The
+    reporter citation "1950 SCR 453" is reproduced from that secondary resource only; no
+    law report volume exists in this repo and none was opened, so the reporter citation is
+    NOT verified.
+  authority: SECONDARY_REFERENCE
+  source_file: polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md
+  source_sha256_short: "15701bd0f5ea"
+  pdf_index: null
+  printed_page: null
+  status: PENDING_SOURCE
+  quote: null

@@ -1,0 +1,12 @@
+{
+  "workflow": {
+    "auto_advance": false,
+    "compact_content": true
+  },
+  "models": {
+    "default": "gemini-3.8-flash-high"
+  },
+  "intel": {
+    "enabled": true
+  }
+}

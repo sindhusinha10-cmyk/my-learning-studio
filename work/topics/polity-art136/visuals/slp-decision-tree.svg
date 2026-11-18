@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="100%" role="img" aria-labelledby="fig-a136-gates-title fig-a136-gates-desc" preserveAspectRatio="xMidYMid meet">
+<title id="fig-a136-gates-title">The two gates of a special leave petition under Article 136</title>
+<desc id="fig-a136-gates-desc">A decision flow in two gates. Gate 1 is the petition for special leave, where the Supreme Court decides only whether to grant leave. If leave is refused in limine without a speaking order, the petition ends and the doctrine of merger does not operate on the judgment below. If leave is granted, the petition becomes a regular appeal and the second gate opens. At Gate 2 the appellate jurisdiction is exercised and the doctrine of merger applies to the judgment under appeal.</desc>
+<defs>
+<marker id="a136-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 L10 5 L0 10 z" fill="#183a56"/>
+</marker>
+</defs>
+<rect width="760" height="560" fill="#ffffff"/>
+
+<rect x="20" y="16" width="720" height="54" rx="8" fill="#edf3f8" stroke="#183a56" stroke-width="2"/>
+<text x="380" y="40" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="bold" fill="#102c42">Article 136: one power, two separate gates</text>
+<text x="380" y="61" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#102c42">Clause 1 wording: may, in its discretion, grant special leave to appeal</text>
+
+<rect x="170" y="96" width="420" height="84" rx="8" fill="#edf3f8" stroke="#183a56" stroke-width="2"/>
+<text x="380" y="122" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="bold" fill="#102c42">GATE 1: petition for special leave</text>
+<text x="380" y="146" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#102c42">The Court decides only whether leave should be granted.</text>
+<text x="380" y="167" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#102c42">No appeal has yet been heard on the merits.</text>
+
+<path d="M380 180 V204 M200 204 H560 M200 204 V228 M560 204 V228" fill="none" stroke="#183a56" stroke-width="3" marker-end="url(#a136-arrow)"/>
+
+<rect x="20" y="234" width="330" height="126" rx="8" fill="#f8f4e7" stroke="#705821" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="185" y="259" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="bold" fill="#342a10">Leave refused in limine</text>
+<text x="185" y="282" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#342a10">Dismissed without a speaking order.</text>
+<text x="185" y="303" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#342a10">The petition ends at this gate.</text>
+<text x="185" y="327" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#342a10">Merger does not operate.</text>
+<text x="185" y="347" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#342a10">The judgment below stands.</text>
+
+<rect x="410" y="234" width="330" height="126" rx="8" fill="#eaf4ed" stroke="#21583b" stroke-width="3"/>
+<text x="575" y="259" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="bold" fill="#143927">Leave granted</text>
+<text x="575" y="282" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#143927">The petition converts into a regular appeal.</text>
+<text x="575" y="303" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#143927">The special leave stage is over.</text>
+<text x="575" y="327" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#143927">The second gate opens.</text>
+<text x="575" y="347" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#143927">Appeal heard on the merits.</text>
+
+<path d="M575 360 V392" fill="none" stroke="#183a56" stroke-width="3" marker-end="url(#a136-arrow)"/>
+
+<rect x="410" y="398" width="330" height="98" rx="8" fill="#dcebdf" stroke="#21583b" stroke-width="2"/>
+<text x="575" y="423" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="bold" fill="#143927">GATE 2: full appeal</text>
+<text x="575" y="446" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#143927">Appellate jurisdiction is exercised.</text>
+<text x="575" y="467" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="bold" fill="#143927">Doctrine of merger applies.</text>
+<text x="575" y="486" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#143927">The judgment below merges in the decree above.</text>
+
+<rect x="20" y="398" width="330" height="98" rx="8" fill="#f4f4f4" stroke="#555555" stroke-width="2"/>
+<text x="185" y="423" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#222222">Why the distinction matters</text>
+<text x="185" y="446" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#222222">A non speaking dismissal is not a decision</text>
+<text x="185" y="465" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#222222">on the merits, so it cannot be treated</text>
+<text x="185" y="484" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#222222">as a binding precedent on the question.</text>
+
+<rect x="20" y="512" width="720" height="34" rx="6" fill="#ffffff" stroke="#999999" stroke-width="1"/>
+<text x="32" y="534" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333333">Reading the shapes: dashed border and amber fill mark a closed path. Solid border and green fill mark a path that continues. Every box carries a text label, so greyscale printing keeps every distinction.</text>
+</svg>

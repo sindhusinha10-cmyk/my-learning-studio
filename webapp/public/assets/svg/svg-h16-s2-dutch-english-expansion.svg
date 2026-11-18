@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" role="img" aria-labelledby="s2-title s2-desc">
+  <title id="s2-title">Dutch vs English Expansion in India: Spice Islands vs Coastal Factories</title>
+  <desc id="s2-desc">Chronological stepper and comparison matrix. Dutch: VOC 1602, Masulipatnam 1605, Pulicat 1609/1610, Surat 1616, Bimlipatam 1641, Chinsurah 1653, Nagapattinam 1658, Amboyna 1623 massacre, Bedara 1759 end. English: Charter 1600, Hawkins 1608, Swally 1612, Surat factory 1613, Roe 1615-1619, Golden Farman 1632, Madras 1639, Bombay 1662/1668, Calcutta 1690/1698, Fort William 1700, Farrukhsiyar Farman 1717.</desc>
+  <defs>
+    <style>
+      .s2-title { font: 700 28px Georgia, "Times New Roman", serif; fill: #183a56; }
+      .s2-sub { font: 400 16px Georgia, "Times New Roman", serif; fill: #5b6b7c; }
+      .s2-hdr { font: 700 15px Arial, Helvetica, sans-serif; fill: #fff; }
+      .s2-hdr-dutch { fill: #705821; }
+      .s2-hdr-eng { fill: #183a56; }
+      .s2-cell { font: 400 13px Georgia, "Times New Roman", serif; fill: #1c2733; }
+      .s2-cell-bold { font-weight: 700; }
+      .s2-year { font: 700 14px Arial, Helvetica, sans-serif; fill: #183a56; }
+      .s2-year-dutch { fill: #705821; }
+      .s2-year-eng { fill: #183a56; }
+      .s2-label { font: 700 13px Arial, Helvetica, sans-serif; fill: #1c2733; }
+      .s2-note { font: 400 11px Georgia, "Times New Roman", serif; fill: #5b6b7c; }
+      .s2-arrow { stroke: #183a56; stroke-width: 2; fill: none; }
+      .s2-arrow-dutch { stroke: #705821; }
+      .s2-arrow-eng { stroke: #183a56; }
+      .s2-marker { fill: #183a56; }
+      .s2-marker-dutch { fill: #705821; }
+      .s2-marker-eng { fill: #183a56; }
+      .s2-box-dutch { fill: #f8f4e7; stroke: #705821; stroke-width: 2; }
+      .s2-box-eng { fill: #edf3f8; stroke: #183a56; stroke-width: 2; }
+      .s2-box-shared { fill: #eaf4ed; stroke: #21583b; stroke-width: 2; }
+      .s2-grid { stroke: #d7e0e8; stroke-width: 1; }
+    </style>
+    <marker id="s2-arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#183a56"/>
+    </marker>
+    <marker id="s2-arrowhead-dutch" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#705821"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1000" height="720" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="500" y="38" text-anchor="middle" class="s2-title">Dutch vs English Expansion in India (1600-1760)</text>
+  <text x="500" y="62" text-anchor="middle" class="s2-sub">Chronological Stepper: Dutch Spice Islands Focus vs English Coastal Factory Consolidation</text>
+
+  <!-- DUTCH TIMELINE (left column) -->
+  <g transform="translate(30, 90)">
+    <!-- Header -->
+    <rect x="0" y="0" width="460" height="40" rx="6" class="s2-box-dutch"/>
+    <text x="230" y="26" text-anchor="middle" class="s2-hdr s2-hdr-dutch">DUTCH VOC  -  SPICE ISLANDS FOCUS</text>
+
+    <!-- Timeline items -->
+    <g class="s2-year-dutch">
+      <text x="10" y="60">1602</text>
+    </g>
+    <rect x="10" y="68" width="440" height="50" rx="5" class="s2-box-dutch"/>
+    <text x="20" y="90" class="s2-label">VOC Chartered</text>
+    <text x="20" y="108" class="s2-cell">Vereenigde Oostindische Compagnie formed; 21-year monopoly on East Indies trade</text>
+
+    <path d="M230 128 L230 148" class="s2-arrow s2-arrow-dutch" marker-end="url(#s2-arrowhead-dutch)"/>
+
+    <text x="10" y="172" class="s2-year-dutch">1605</text>
+    <rect x="10" y="180" width="440" height="50" rx="5" class="s2-box-dutch"/>
+    <text x="20" y="202" class="s2-label">Masulipatnam Factory</text>
+    <text x="20" y="220" class="s2-cell">First Dutch factory in India (Coromandel Coast); prelude to Pulicat</text>
+
+    <path d="M230 240 L230 260" class="s2-arrow s2-arrow-dutch" marker-end="url(#s2-arrowhead-dutch)"/>
+
+    <text x="10" y="284" class="s2-year-dutch">1609/1610</text>
+    <rect x="10" y="292" width="440" height="50" rx="5" class="s2-box-dutch"/>
+    <text x="20" y="314" class="s2-label">Pulicat Factory</text>
+    <text x="20" y="332" class="s2-cell">Spectrum: 1609 (main) / 1610 (summary); Krishna Reddy: 1610. Fortified port, Coromandel</text>
+
+    <path d="M230 352 L230 372" class="s2-arrow s2-arrow-dutch" marker-end="url(#s2-arrowhead-dutch)"/>
+
+    <text x="10" y="396" class="s2-year-dutch">1616</text>
+    <rect x="10" y="404" width="440" height="50" rx="5" class="s2-box-dutch"/>
+    <text x="20" y="426" class="s2-label">Surat Factory</text>
+    <text x="20" y="444" class="s2-cell">Gujarat coast factory; competed with English (est. 1613) and Portuguese</text>
+
+    <path d="M230 464 L230 484" class="s2-arrow s2-arrow-dutch" marker-end="url(#s2-arrowhead-dutch)"/>
+
+    <text x="10" y="508" class="s2-year-dutch">1623</text>
+    <rect x="10" y="516" width="440" height="50" rx="5" class="s2-box-dutch"/>
+    <text x="20" y="538" class="s2-label">Amboyna Massacre</text>
+    <text x="20" y="556" class="s2-cell">VOC executed 10 English, 9 Japanese, 1 Portuguese at Amboyna (Spice Islands); ended English presence in Indonesia</text>
+
+    <path d="M230 576 L230 596" class="s2-arrow s2-arrow-dutch" marker-end="url(#s2-arrowhead-dutch)"/>
+
+    <text x="10" y="620" class="s2-year-dutch">1641-1658</text>
+    <rect x="10" y="628" width="440" height="50" rx="5" class="s2-box-dutch"/>
+    <text x="20" y="650" class="s2-label">Bimlipatam 1641, Chinsurah 1653, Nagapattinam 1658</text>
+    <text x="20" y="668" class="s2-cell">Bengal and Coromandel expansion; Chinsurah became major Bengal settlement</text>
+
+    <path d="M230 688 L230 708" class="s2-arrow s2-arrow-dutch" marker-end="url(#s2-arrowhead-dutch)"/>
+
+    <text x="10" y="732" class="s2-year-dutch">1759</text>
+    <rect x="10" y="740" width="440" height="40" rx="5" class="s2-box-dutch"/>
+    <text x="20" y="762" class="s2-label">Battle of Bedara (Bidara/Hooghly)</text>
+    <text x="20" y="778" class="s2-cell">Dutch power in India ended; English supremacy confirmed in Bengal</text>
+  </g>
+
+  <!-- ENGLISH TIMELINE (right column) -->
+  <g transform="translate(510, 90)">
+    <!-- Header -->
+    <rect x="0" y="0" width="460" height="40" rx="6" class="s2-box-eng"/>
+    <text x="230" y="26" text-anchor="middle" class="s2-hdr s2-hdr-eng">ENGLISH EIC  -  COASTAL FACTORY CONSOLIDATION</text>
+
+    <text x="10" y="60" class="s2-year-eng">1600</text>
+    <rect x="10" y="68" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="90" class="s2-label">Charter Granted</text>
+    <text x="20" y="108" class="s2-cell">31 Dec 1600; Queen Elizabeth I; 15-year monopoly; Company of Merchants of London</text>
+
+    <path d="M230 128 L230 148" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="172" class="s2-year-eng">1608</text>
+    <rect x="10" y="180" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="202" class="s2-label">Hawkins at Agra</text>
+    <text x="20" y="220" class="s2-cell">William Hawkins on Hector; mansabdar of 400 at Jahangir court; Portuguese intrigue blocked him</text>
+
+    <path d="M230 240 L230 260" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="284" class="s2-year-eng">1612</text>
+    <rect x="10" y="292" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="314" class="s2-label">Swally Victory</text>
+    <text x="20" y="332" class="s2-cell">Thomas Best defeated Portuguese off Swally (Surat); Krishan Reddy p.1444; enabled factory permission</text>
+
+    <path d="M230 352 L230 372" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="396" class="s2-year-eng">1613</text>
+    <rect x="10" y="404" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="426" class="s2-label">Jahangir Farman  -  Surat Factory</text>
+    <text x="20" y="444" class="s2-cell">First permanent English factory; followed Swally victory</text>
+
+    <path d="M230 464 L230 484" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="508" class="s2-year-eng">1615-1619</text>
+    <rect x="10" y="516" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="538" class="s2-label">Sir Thomas Roe Embassy</text>
+    <text x="20" y="556" class="s2-cell">Ambassador to Jahangir; secured factories at Agra, Ahmedabad, Broach; no commercial treaty</text>
+
+    <path d="M230 576 L230 596" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="620" class="s2-year-eng">1632</text>
+    <rect x="10" y="628" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="650" class="s2-label">Golconda Golden Farman</text>
+    <text x="20" y="668" class="s2-cell">500 pagodas/year; Masulipatnam trade privileges</text>
+
+    <path d="M230 688 L230 708" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="732" class="s2-year-eng">1639</text>
+    <rect x="10" y="740" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="762" class="s2-label">Madras / Fort St. George</text>
+    <text x="20" y="778" class="s2-cell">Francis Day leased from Chandragiri Raja; first English fortress in India</text>
+
+    <path d="M230 808 L230 828" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="852" class="s2-year-eng">1662/1668</text>
+    <rect x="10" y="860" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="882" class="s2-label">Bombay (Dowry/Lease)</text>
+    <text x="20" y="898" class="s2-cell">Charles II dowry 1662 (Krishna Reddy: 1661); leased to EIC 1668 at 10 pounds/year</text>
+
+    <path d="M230 920 L230 940" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="964" class="s2-year-eng">1690/1698</text>
+    <rect x="10" y="972" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="994" class="s2-label">Calcutta / Sutanuti Factory</text>
+    <text x="20" y="1012" class="s2-cell">Job Charnock 1690; zamindari of Sutanuti, Gobindapur, Kalikata 1698 (Rs 1,200)</text>
+
+    <path d="M230 1032 L230 1052" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="1076" class="s2-year-eng">1700</text>
+    <rect x="10" y="1084" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="1106" class="s2-label">Fort William Named</text>
+    <text x="20" y="1122" class="s2-cell">Calcutta settlement fortified; named Fort William</text>
+
+    <path d="M230 1142 L230 1162" class="s2-arrow s2-arrow-eng" marker-end="url(#s2-arrowhead)"/>
+
+    <text x="10" y="1186" class="s2-year-eng">1717</text>
+    <rect x="10" y="1194" width="440" height="50" rx="5" class="s2-box-eng"/>
+    <text x="20" y="1216" class="s2-label">Farrukhsiyar Farman (Magna Carta)</text>
+    <text x="20" y="1232" class="s2-cell">Bengal trade exempt from customs except Rs 3,000/year; Dastak passes (later abused)</text>
+  </g>
+
+  <!-- COMPARISON MATRIX (bottom section) -->
+  <g transform="translate(30, 1050)">
+    <rect x="0" y="0" width="940" height="40" rx="6" class="s2-box-shared"/>
+    <text x="470" y="26" text-anchor="middle" class="s2-hdr" style="fill:#21583b;">COMPARISON MATRIX: DUTCH vs ENGLISH STRATEGIC ORIENTATION</text>
+
+    <!-- Table header -->
+    <rect x="0" y="50" width="940" height="38" fill="#edf3f8" stroke="#d7e0e8" stroke-width="1"/>
+    <text x="60" y="76" text-anchor="middle" class="s2-hdr">DIMENSION</text>
+    <text x="280" y="76" text-anchor="middle" class="s2-hdr-dutch">DUTCH VOC</text>
+    <text x="620" y="76" text-anchor="middle" class="s2-hdr-eng">ENGLISH EIC</text>
+
+    <!-- Row 1 -->
+    <rect x="0" y="88" width="940" height="56" fill="#ffffff" stroke="#d7e0e8" stroke-width="1"/>
+    <text x="60" y="116" text-anchor="middle" class="s2-label">Primary Focus</text>
+    <text x="280" y="116" text-anchor="middle" class="s2-cell">Spice Islands (Indonesia): nutmeg, cloves, mace; Amboyna, Banda, Ternate</text>
+    <text x="620" y="116" text-anchor="middle" class="s2-cell">Indian Coast: textiles, opium, saltpetre; Surat, Madras, Bombay, Calcutta</text>
+
+    <!-- Row 2 -->
+    <rect x="0" y="144" width="940" height="56" fill="#f8f8f8" stroke="#d7e0e8" stroke-width="1"/>
+    <text x="60" y="172" text-anchor="middle" class="s2-label">Organisation</text>
+    <text x="280" y="172" text-anchor="middle" class="s2-cell">State-backed company (VOC); sovereign powers: wage war, treaty, coin money, govern</text>
+    <text x="620" y="172" text-anchor="middle" class="s2-cell">Chartered company (EIC); Crown monopoly; relied on Mughal farmans for legitimacy</text>
+
+    <!-- Row 3 -->
+    <rect x="0" y="200" width="940" height="56" fill="#ffffff" stroke="#d7e0e8" stroke-width="1"/>
+    <text x="60" y="228" text-anchor="middle" class="s2-label">Naval Power</text>
+    <text x="280" y="228" text-anchor="middle" class="s2-cell">Superior fleet; controlled shipbuilding; timber scarcity hurt rivals (Spectrum p.57)</text>
+    <text x="620" y="228" text-anchor="middle" class="s2-cell">Relied on Mughal permission; naval parity only after Swally 1612; later built Bombay dockyard</text>
+
+    <!-- Row 4 -->
+    <rect x="0" y="256" width="940" height="56" fill="#f8f8f8" stroke="#d7e0e8" stroke-width="1"/>
+    <text x="60" y="284" text-anchor="middle" class="s2-label">Territorial Model</text>
+    <text x="280" y="284" text-anchor="middle" class="s2-cell">Fortified factories; no inland conquest; Batavia (1619) as HQ for spice monopoly</text>
+    <text x="620" y="284" text-anchor="middle" class="s2-cell">Coastal factories evolving to fortified settlements; Madras 1639, Bombay 1668, Calcutta 1698</text>
+
+    <!-- Row 5 -->
+    <rect x="0" y="312" width="940" height="56" fill="#ffffff" stroke="#d7e0e8" stroke-width="1"/>
+    <text x="60" y="340" text-anchor="middle" class="s2-label">Key Turning Point</text>
+    <text x="280" y="340" text-anchor="middle" class="s2-cell">Amboyna 1623: expelled English from Spice Islands; concentrated on Indonesia</text>
+    <text x="620" y="340" text-anchor="middle" class="s2-cell">Swally 1612: broke Portuguese naval dominance; enabled Surat factory</text>
+
+    <!-- Row 6 -->
+    <rect x="0" y="368" width="940" height="56" fill="#f8f8f8" stroke="#d7e0e8" stroke-width="1"/>
+    <text x="60" y="396" text-anchor="middle" class="s2-label">Bengal Presence</text>
+    <text x="280" y="396" text-anchor="middle" class="s2-cell">Chinsurah 1653; never dominant; focused on Hooghly trade, not territory</text>
+    <text x="620" y="396" text-anchor="middle" class="s2-cell">Calcutta 1690/1698; Fort William 1700; Farrukhsiyar Farman 1717; became power base</text>
+
+    <!-- Row 7 -->
+    <rect x="0" y="424" width="940" height="56" fill="#ffffff" stroke="#d7e0e8" stroke-width="1"/>
+    <text x="60" y="452" text-anchor="middle" class="s2-label">Exit from India</text>
+    <text x="280" y="452" text-anchor="middle" class="s2-cell">Battle of Bedara 1759; Dutch power ended; retained Indonesia until 1949</text>
+    <text x="620" y="452" text-anchor="middle" class="s2-cell">Battle of Plassey 1757; territorial empire; Crown rule 1858 after 1857 revolt</text>
+
+    <!-- Row 8 -->
+    <rect x="0" y="480" width="940" height="56" fill="#f8f8f8" stroke="#d7e0e8" stroke-width="1"/>
+    <text x="60" y="508" text-anchor="middle" class="s2-label">Source Mapping</text>
+    <text x="280" y="508" text-anchor="middle" class="s2-cell">Spectrum pp.67, 88, 120; Krishna Reddy pp.1443, 1446; printed = PDF - 31</text>
+    <text x="620" y="508" text-anchor="middle" class="s2-cell">Spectrum pp.61, 68-71, 87-89; Krishna Reddy pp.1442-1444; printed = PDF - 31</text>
+
+    <!-- Exam trap note -->
+    <rect x="0" y="546" width="940" height="70" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="20" y="570" class="s2-label" style="fill:#92400e;">EXAM TRAP: Charter Order vs Arrival Order</text>
+    <text x="20" y="590" class="s2-cell" style="fill:#1c2733;">English chartered 1600 (before Dutch 1602), BUT Dutch arrived India 1605 (before English 1608). MPPSC tests this distinction explicitly. Learn both sequences separately.</text>
+  </g>
+
+  <!-- Source footer -->
+  <text x="30" y="1500" class="s2-note">Sources: Spectrum 2020 (PDF pages cited; printed = PDF - 31), Krishna Reddy (PDF pages cited). All years cross-checked; contested years shown with alternatives.</text>
+  <text x="30" y="1518" class="s2-note">Colour never sole signal: Dutch = amber/brown tones; English = blue tones; Shared = green tones. Shapes, labels, and table twins carry same information.</text>
+</svg>

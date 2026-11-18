@@ -1,0 +1,89 @@
+#### LAYER canonical polity/book/src files 44
+scripts 0 dash_files 0 svg 43 twinned_adjacency 0 unpaired 43 svg_missing_title 37 svg_missing_desc 37 files_without_main 44 broken_links 0
+#### LAYER polity/book recursive files 90
+scripts 1 dash_files 0 svg 342 twinned_adjacency 0 unpaired 342 svg_missing_title 330 svg_missing_desc 330 files_without_main 90 broken_links 0
+#### LAYER older polity/src files 33
+scripts 0 dash_files 23 svg 80 twinned_adjacency 0 unpaired 80 svg_missing_title 80 svg_missing_desc 80 files_without_main 33 broken_links 0
+#### LAYER polity root top-level only files 35
+scripts 35 dash_files 7 svg 572 twinned_adjacency 0 unpaired 572 svg_missing_title 572 svg_missing_desc 572 files_without_main 0 broken_links 68
+#### LAYER broad polity recursive files 182
+scripts 42 dash_files 40 svg 1026 twinned_adjacency 0 unpaired 1026 svg_missing_title 1014 svg_missing_desc 1014 files_without_main 140 broken_links 73
+#### SERVING SET DEFINITION
+inventory canonical names: 44
+index-linked names: 40
+serving union: 55
+serving files present in canonical layer: 44
+#### BROKEN LINK CLASSIFICATION (broad layer)
+PHANTOM_INDEX_TARGET	polity/01-historical-background.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/01-historical-background.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/01b-crown-rule.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/01b-crown-rule.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/02-making-of-constitution.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/02-making-of-constitution.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/03a-the-assembly.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/03a-the-assembly.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/03b-the-charges.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/03b-the-charges.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/03c-the-legacy.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/03c-the-legacy.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/04-mains-answer.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/04-mains-answer.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/05-preamble.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/05-preamble.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/06-citizenship.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/06-citizenship.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/07-union-and-territories.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/07-union-and-territories.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/08a-architecture-of-rights.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/08a-architecture-of-rights.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/08b-equality-and-freedom.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/08b-equality-and-freedom.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/08c-exploitation-religion-minorities.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/08c-exploitation-religion-minorities.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/09-dpsp.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/09-dpsp.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/10-amendment-basic-structure.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/10-amendment-basic-structure.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/11-system-of-government.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/11-system-of-government.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/12-union-executive.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/12-union-executive.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/13-union-legislature.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/13-union-legislature.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/14-state-executive.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/14-state-executive.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/15-state-legislature.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/15-state-legislature.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/16-supreme-court.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/16-supreme-court.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/17-high-courts.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/17-high-courts.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/18-emergency.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/18-emergency.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/19-centre-state-relations.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/19-centre-state-relations.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/20-inter-state-relations.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/20-inter-state-relations.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/21-local-government.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/21-local-government.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/22-uts-scheduled-tribal-areas.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/22-uts-scheduled-tribal-areas.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/23-constitutional-bodies.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/23-constitutional-bodies.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/24-non-constitutional-bodies.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/24-non-constitutional-bodies.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/25-regulatory-quasi-judicial.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/25-regulatory-quasi-judicial.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/26-elections-rpa.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/26-elections-rpa.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/27-administration-governance.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/27-administration-governance.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/27-administration-governance.html	-> 29-mains-answer.html
+ARCHIVE_ORIGIN	polity/archive/03-elite-document.html	-> notes.css
+ARCHIVE_ORIGIN	polity/archive/03-preamble.html	-> notes.css
+ARCHIVE_ORIGIN	polity/archive/08-fundamental-rights.html	-> notes.css
+PHANTOM_INDEX_TARGET	polity/figures.html	-> 29-mains-answer.html
+PHANTOM_INDEX_TARGET	polity/index.html	-> 28-elite-document.html
+PHANTOM_INDEX_TARGET	polity/index.html	-> 29-mains-answer.html
+ARCHIVE_ORIGIN	polity/work/archive/superseded/03-elite-document.html	-> notes.css
+ARCHIVE_ORIGIN	polity/work/archive/superseded/08-fundamental-rights.html	-> notes.css

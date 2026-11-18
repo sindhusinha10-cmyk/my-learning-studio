@@ -1,0 +1,27 @@
+ORIGINAL:
+file	defect	detail
+04-preamble.html	UNSUPPORTED_CLAIM	C-2: status PENDING_SOURCE
+04-preamble.html	UNSUPPORTED_CLAIM	C-9: no claims ledger row
+manifest	MISSING_CHAPTER	03: 03-assembly.html
+dir	DUPLICATE_CHAPTER	01a: approved family has extra files 01a-historical-background.html
+04-preamble.html	BROKEN_LINK	nonexistent-appendix.html
+05-citizenship.html	VISUAL_WITHOUT_TWIN	1 of 1 svg without adjacent sr-only visual-twin (figures seen: 1)
+06-union.html	NO_REVIEW	no review record names this chapter
+TOTAL	7
+orig exit=1
+ADVERSARIAL:
+file	defect	detail
+01a-historical-background.html	UNSUPPORTED_CLAIM	C-1: no claims ledger row
+01a-trading-company.html	UNSUPPORTED_CLAIM	C-1: no claims ledger row
+02-making-of-constitution.html	UNSUPPORTED_CLAIM	C-1: no claims ledger row
+04-preamble.html	UNSUPPORTED_CLAIM	C-2: no claims ledger row
+04-preamble.html	UNSUPPORTED_CLAIM	C-9: no claims ledger row
+05-citizenship.html	UNSUPPORTED_CLAIM	C-1: no claims ledger row
+06-union.html	UNSUPPORTED_CLAIM	C-1: no claims ledger row
+manifest	MISSING_CHAPTER	03: 03-assembly.html
+dir	DUPLICATE_CHAPTER	01a: approved family has extra files 01a-historical-background.html
+04-preamble.html	BROKEN_LINK	nonexistent-appendix.html
+02-making-of-constitution.html	VISUAL_WITHOUT_TWIN	1 of 2 svg without adjacent sr-only visual-twin (figures seen: 1)
+05-citizenship.html	VISUAL_WITHOUT_TWIN	1 of 1 svg without adjacent sr-only visual-twin (figures seen: 1)
+TOTAL	12
+adv exit=1

@@ -1,0 +1,5313 @@
+claims:
+- claim_id: kb-h16-s1-0001
+  claim_index: 1
+  claim_text: Vasco da Gama reached Calicut in May 1498
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 54, printed p. 23
+    pdf_page: '54'
+    printed_page: '23'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0002
+  claim_index: 2
+  claim_text: Spectrum describes this as their virtual monopoly over the trade in
+    eastern goods, especially spices
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 56, printed p. 25
+    pdf_page: '56'
+    printed_page: '25'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0003
+  claim_index: 3
+  claim_text: When the Portuguese began interfering with the route, Venice's lucrative
+    commerce was at risk, and Venice encouraged the Egyptian Mameluke Sultan to raise
+    a fleet in the Red Sea against them
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57, printed p. 26
+    pdf_page: '57'
+    printed_page: '26'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0004
+  claim_index: 4
+  claim_text: Third, there was a vague hope that the exploration of Africa would open
+    a link with the kingdom of the legendary Prior John, so that the Muslims could
+    be attacked from two sides
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 56, printed p. 25
+    pdf_page: '56'
+    printed_page: '25'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0005
+  claim_index: 5
+  claim_text: Bartholomew Dias rounded the Cape of Good Hope in 1487 and sailed up
+    the eastern coast, convinced that the sea route to India had been found
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 54, printed p. 23
+    pdf_page: '54'
+    printed_page: '23'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0006
+  claim_index: 6
+  claim_text: Three ships under Vasco da Gama reached Calicut in May 1498, led by
+    a Gujarati pilot named Abdul Majid
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 54, printed p. 23
+    pdf_page: '54'
+    printed_page: '23'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0007
+  claim_index: 7
+  claim_text: The Hindu ruler of Calicut, the Zamorin, also given as Samuthiri, received
+    da Gama without alarm, because his kingdom's prosperity rested on Calicut's position
+    as an entrepot, that is a port where goods are stored and resold on their way
+    to other markets
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 54, printed p. 23
+    pdf_page: '54'
+    printed_page: '23'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0008
+  claim_index: 8
+  claim_text: Albuquerque acquired Goa from the Sultan of Bijapur in 1510, and Spectrum
+    calls it the first bit of Indian territory to be under the Europeans since Alexander
+    the Great
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57
+    pdf_page: '57'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0009
+  claim_index: 9
+  claim_text: Francisco de Almeida was told to consolidate the Portuguese position
+    and to destroy Muslim trade by seizing Aden, Ormuz and Malacca, and was advised
+    to build fortresses at Anjadiva, Cochin, Cannanore and Kilwa
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 56, printed p. 25
+    pdf_page: '56'
+    printed_page: '25'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0010
+  claim_index: 10
+  claim_text: Spectrum gives the policy and the permit arrangement one name, the Blue
+    Water Policy, also called the cartaze system
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57
+    pdf_page: '57'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0011
+  claim_index: 11
+  claim_text: 'Spectrum prints a line attributed to Almeida, and it is safer in paraphrase
+    than in quotation marks: while the Portuguese stayed powerful at sea they would
+    hold India as theirs, and without that power a fortress on shore would be of little
+    use'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57, printed p. 26
+    pdf_page: '57'
+    printed_page: '26'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0012
+  claim_index: 12
+  claim_text: Spectrum places the defeat in 1507 and the victory the next year
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57
+    pdf_page: '57'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0013
+  claim_index: 13
+  claim_text: Spectrum's own chronology dates that victory to 1509, against the combined
+    fleet of Gujarat, Egypt and the Zamorin
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 64, printed p. 33
+    pdf_page: '64'
+    printed_page: '33'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0014
+  claim_index: 14
+  claim_text: 'Spectrum calls him the real founder of Portuguese power in the East,
+    and describes the method precisely: bases overlooking all the entrances to the
+    sea, and a permit system imposed on other ships'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57
+    pdf_page: '57'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0015
+  claim_index: 15
+  claim_text: There were Portuguese strongholds in East Africa, off the Red Sea, at
+    Ormuz, in Malabar, and at Malacca
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57
+    pdf_page: '57'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0016
+  claim_index: 16
+  claim_text: Spectrum names the whole arrangement the cartaze system
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57, printed p. 26
+    pdf_page: '57'
+    printed_page: '26'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0017
+  claim_index: 17
+  claim_text: Spectrum names the whole arrangement the cartaze system (PDF page 57,
+    printed page 26), and Krishna Reddy describes the cartaz as a letter of protection
+    sold at the fortified outposts
+  raw_status: TO_CLASSIFY
+  source:
+    book: Krishna Reddy Indian History
+    locator: PDF p. 1447
+    pdf_page: '1447'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0018
+  claim_index: 18
+  claim_text: The Portuguese controlled the major ship building centres of the region,
+    and the shortage of timber for ship building in the Gulf and the Red Sea made
+    it harder for rivals to answer them at sea
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57
+    pdf_page: '57'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0019
+  claim_index: 19
+  claim_text: 'Albuquerque abolished sati in the area he ruled: Spectrum records the
+    abolition as a feature of his rule'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57, printed p. 26
+    pdf_page: '57'
+    printed_page: '26'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0020
+  claim_index: 20
+  claim_text: 'Albuquerque abolished sati in the area he ruled: Spectrum records the
+    abolition as a feature of his rule (PDF page 57, printed page 26) and, in its
+    summary, as a ban in his area of influence'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 87, printed p. 56
+    pdf_page: '87'
+    printed_page: '56'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0021
+  claim_index: 21
+  claim_text: The Portuguese controlled the major ship building centres, and timber
+    was scarce in the Gulf and the Red Sea
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57
+    pdf_page: '57'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0022
+  claim_index: 22
+  claim_text: 'And Portugal stayed longer than any other European power: the Portuguese
+    were the first Europeans to come to India and the last to leave, and Goa, Daman
+    and Diu were retaken only in 1961'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 60, printed p. 29
+    pdf_page: '60'
+    printed_page: '29'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0023
+  claim_index: 23
+  claim_text: Goa became the capital, moved there from Cochin in 1530
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 58, printed p. 27
+    pdf_page: '58'
+    printed_page: '27'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0024
+  claim_index: 24
+  claim_text: Krishna Reddy puts both acquisitions in 1534
+  raw_status: TO_CLASSIFY
+  source:
+    book: Krishna Reddy Indian History
+    locator: PDF p. 1442
+    pdf_page: '1442'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0025
+  claim_index: 25
+  claim_text: The Dutch watched and chartered the Dutch Vereenigde Oostindische Compagnie,
+    the VOC, in 1602
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 87, printed p. 56
+    pdf_page: '87'
+    printed_page: '56'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0026
+  claim_index: 26
+  claim_text: They opened factories at Masulipatnam in 1605
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 88, printed p. 57
+    pdf_page: '88'
+    printed_page: '57'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0027
+  claim_index: 27
+  claim_text: At Pulicat they opened a factory, dated 1609 in Spectrum's main text
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67, printed p. 36
+    pdf_page: '67'
+    printed_page: '36'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0028
+  claim_index: 28
+  claim_text: At Pulicat they opened a factory, dated 1609 in Spectrum's main text
+    (PDF page 67, printed page 36) and 1610 in the same book's summary
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 88
+    pdf_page: '88'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0029
+  claim_index: 29
+  claim_text: At Pulicat they opened a factory, dated 1609 in Spectrum's main text
+    (PDF page 67, printed page 36) and 1610 in the same book's summary (PDF page 88)
+    and in Krishna Reddy
+  raw_status: TO_CLASSIFY
+  source:
+    book: Krishna Reddy Indian History
+    locator: PDF p. 1443
+    pdf_page: '1443'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0030
+  claim_index: 30
+  claim_text: Surat followed in 1616, then Bimlipatam, Chinsurah in 1653 and Nagapattinam
+    in 1658
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67, printed p. 36
+    pdf_page: '67'
+    printed_page: '36'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0031
+  claim_index: 31
+  claim_text: The Amboyna Massacre of 1623 was the worst collision in the spice islands,
+    but Spectrum dates the English turn towards India later, to the 1667 compromise
+    in which the British withdrew their claims on Indonesia and the Dutch retired
+    from India
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67, printed p. 36
+    pdf_page: '67'
+    printed_page: '36'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0032
+  claim_index: 32
+  claim_text: 'Read "retired" as a change of commercial priority rather than a departure:
+    Spectrum''s own next page has Dutch forces taking English ships in the Bay of
+    Bengal in the third Anglo-Dutch War of 1672 to 1674'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 68, printed p. 37
+    pdf_page: '68'
+    printed_page: '37'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0033
+  claim_index: 33
+  claim_text: At Bedara in November 1759 the Dutch were "defeated and humbled" by
+    English forces
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 120, printed p. 89
+    pdf_page: '120'
+    printed_page: '89'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0034
+  claim_index: 34
+  claim_text: At Bedara in November 1759 the Dutch were "defeated and humbled" by
+    English forces (PDF page 120, printed page 89), and Spectrum says the same fight,
+    which it elsewhere calls Hooghly, "dealt a crushing blow to Dutch ambitions in
+    India"
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 68, printed p. 37
+    pdf_page: '68'
+    printed_page: '37'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0035
+  claim_index: 35
+  claim_text: 'The name of that last fight is itself unsettled: Spectrum also calls
+    it the battle of Hooghly'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 68, printed p. 37
+    pdf_page: '68'
+    printed_page: '37'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0036
+  claim_index: 36
+  claim_text: 'The name of that last fight is itself unsettled: Spectrum also calls
+    it the battle of Hooghly (PDF page 68, printed page 37) and the Battle of Bidara'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 88
+    pdf_page: '88'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0037
+  claim_index: 37
+  claim_text: 'The name of that last fight is itself unsettled: Spectrum also calls
+    it the battle of Hooghly (PDF page 68, printed page 37) and the Battle of Bidara
+    (PDF page 88), and Krishna Reddy calls it Bedera'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Krishna Reddy Indian History
+    locator: PDF p. 1443
+    pdf_page: '1443'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0038
+  claim_index: 38
+  claim_text: The English East India Company was chartered earlier than the Dutch,
+    on 31 December 1600, when Queen Elizabeth I granted it a fifteen year monopoly
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 68, printed p. 37
+    pdf_page: '68'
+    printed_page: '37'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0039
+  claim_index: 39
+  claim_text: Captain William Hawkins sailed on the Hector in 1608
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 61, printed p. 30
+    pdf_page: '61'
+    printed_page: '30'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0040
+  claim_index: 40
+  claim_text: Captain William Hawkins sailed on the Hector in 1608 (PDF page 61, printed
+    page 30), reached Surat and Jahangir's Agra court, and was appointed a mansabdar
+    of 400 at a salary of Rs 30,000, a rank in the Mughal official hierarchy which,
+    Spectrum notes, he apparently never received
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 62, printed p. 31
+    pdf_page: '62'
+    printed_page: '31'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0041
+  claim_index: 41
+  claim_text: Portuguese intrigue then blocked him, and he left Agra in November 1611
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 69, printed p. 38
+    pdf_page: '69'
+    printed_page: '38'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0042
+  claim_index: 42
+  claim_text: Jahangir's Farman of 1613 authorised the first permanent English factory
+    at Surat
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 69, printed p. 38
+    pdf_page: '69'
+    printed_page: '38'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0043
+  claim_index: 43
+  claim_text: There had already been a temporary post at Masulipatnam in 1611
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 69
+    pdf_page: '69'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0044
+  claim_index: 44
+  claim_text: The Golconda Sultan's Golden Farman in 1632, at 500 pagodas a year
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70, printed p. 39
+    pdf_page: '70'
+    printed_page: '39'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0045
+  claim_index: 45
+  claim_text: George in 1639
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70
+    pdf_page: '70'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0046
+  claim_index: 46
+  claim_text: King Charles II receiving Bombay in a Portuguese dowry in 1662 and leasing
+    it to the Company in 1668 for ten pounds a year
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 69, printed p. 38
+    pdf_page: '69'
+    printed_page: '38'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0047
+  claim_index: 47
+  claim_text: King Charles II receiving Bombay in a Portuguese dowry in 1662 and leasing
+    it to the Company in 1668 for ten pounds a year (PDF page 69, printed page 38)
+    added a second western port through a European treaty and a royal lease rather
+    than an Indian grant; Krishna Reddy dates the dowry to 1661
+  raw_status: TO_CLASSIFY
+  source:
+    book: Krishna Reddy Indian History
+    locator: PDF p. 1442
+    pdf_page: '1442'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0048
+  claim_index: 48
+  claim_text: Job Charnock's factory at Sutanuti in 1690, permission to buy the zamindari
+    of Sutanuti, Gobindapur and Kalikata in 1698 for Rs 1,200, and the name Fort William
+    in 1700
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0049
+  claim_index: 49
+  claim_text: 3,000, and permitted it to issue passes called dastaks
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0050
+  claim_index: 50
+  claim_text: 'No source read for this station shows the English taking the cartaz
+    over, and the two passes were held in different ways: the Portuguese made other
+    people''s ships buy a cartaz at their own fortified outposts (Krishna Reddy, PDF
+    page 1447), while the dastak was a privilege granted by a Mughal emperor to the
+    Company''s own trade'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0051
+  claim_index: 51
+  claim_text: The Danes came in 1616 and founded Tranquebar in 1620, selling their
+    Indian settlements to Britain in 1845
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 84, printed p. 53
+    pdf_page: '84'
+    printed_page: '53'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0052
+  claim_index: 52
+  claim_text: The Danes came in 1616 and founded Tranquebar in 1620, selling their
+    Indian settlements to Britain in 1845 (PDF page 84, printed page 53); Spectrum
+    gives no date for Serampore, and the 1676 date rests on Krishna Reddy
+  raw_status: TO_CLASSIFY
+  source:
+    book: Krishna Reddy Indian History
+    locator: PDF p. 1446
+    pdf_page: '1446'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0053
+  claim_index: 53
+  claim_text: Colbert, Louis XIV's minister, founded the Compagnie des Indes Orientales
+    in 1664 with royal backing and a fifty year monopoly
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 73, printed p. 42
+    pdf_page: '73'
+    printed_page: '42'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0054
+  claim_index: 54
+  claim_text: The French opened Surat in 1667 under Francois Caron
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 73
+    pdf_page: '73'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0055
+  claim_index: 55
+  claim_text: The French opened Surat in 1667 under Francois Caron (PDF page 73);
+    Krishna Reddy gives 1668 for the same factory
+  raw_status: TO_CLASSIFY
+  source:
+    book: Krishna Reddy Indian History
+    locator: PDF p. 1446
+    pdf_page: '1446'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0056
+  claim_index: 56
+  claim_text: Masulipatnam followed in 1669
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 73
+    pdf_page: '73'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0057
+  claim_index: 57
+  claim_text: Portuguese attention had turned to Brazil and to religious policy, the
+    Dutch had concentrated on their more profitable trade in Indonesia
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67, printed p. 36
+    pdf_page: '67'
+    printed_page: '36'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0058
+  claim_index: 58
+  claim_text: Portuguese attention had turned to Brazil and to religious policy, the
+    Dutch had concentrated on their more profitable trade in Indonesia (PDF page 67,
+    printed page 36), and the Danish presence was small
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 84
+    pdf_page: '84'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0059
+  claim_index: 59
+  claim_text: 'Both the Portuguese and the Danes kept settlements long after this:
+    the Danes sold theirs only in 1845, and the Portuguese held Goa until 1961'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 60, printed p. 29
+    pdf_page: '60'
+    printed_page: '29'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0060
+  claim_index: 60
+  claim_text: Cochin, with the first Portuguese fort in 1503, was the first of those
+    bases, and Goa, taken in 1510, became the first seat of settled Portuguese territory
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 64, printed p. 33
+    pdf_page: '64'
+    printed_page: '33'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0061
+  claim_index: 61
+  claim_text: 3,000, through Dastak passes, which Company servants then abused by
+    selling passes to Indian merchants
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 122, printed p. 91
+    pdf_page: '122'
+    printed_page: '91'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0062
+  claim_index: 62
+  claim_text: Portuguese settlers introduced tobacco and cashew nut, and better plantation
+    varieties of coconut
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 58, printed p. 27
+    pdf_page: '58'
+    printed_page: '27'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0063
+  claim_index: 63
+  claim_text: The Portuguese state in the East was called the Estado da India
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 59
+    pdf_page: '59'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0064
+  claim_index: 64
+  claim_text: Nino da Cunha moved the Portuguese capital from Cochin to Goa in 1530
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 58, printed p. 27
+    pdf_page: '58'
+    printed_page: '27'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0065
+  claim_index: 65
+  claim_text: Goa was taken from the Sultan of Bijapur
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 57, printed p. 26
+    pdf_page: '57'
+    printed_page: '26'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0066
+  claim_index: 66
+  claim_text: Amboyna Massacre 1623
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67
+    pdf_page: '67'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0067
+  claim_index: 67
+  claim_text: 'Battle of Bedara, November 1759: the Dutch were defeated and humbled
+    there by English forces'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 120, printed p. 89
+    pdf_page: '120'
+    printed_page: '89'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0068
+  claim_index: 68
+  claim_text: 'Battle of Bedara, November 1759: the Dutch were defeated and humbled
+    there by English forces (PDF page 120, printed page 89), and Spectrum says the
+    same fight dealt a crushing blow to Dutch ambitions in India'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 68, printed p. 37
+    pdf_page: '68'
+    printed_page: '37'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0069
+  claim_index: 69
+  claim_text: Dutch ships were still fighting in Indian waters in the third Anglo-Dutch
+    War of 1672 to 1674, after the 1667 compromise
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 68
+    pdf_page: '68'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0070
+  claim_index: 70
+  claim_text: 'English: charter 31 December 1600, fifteen year monopoly, Company of
+    Merchants of London'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 68, printed p. 37
+    pdf_page: '68'
+    printed_page: '37'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0071
+  claim_index: 71
+  claim_text: Hawkins 1608 to 1611 on the Hector, a mansabdar of 400
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 61 and 62
+    pdf_page: 61 and 62
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0072
+  claim_index: 72
+  claim_text: 3,000, Dastaks
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0073
+  claim_index: 73
+  claim_text: 'Danes: 1616, Tranquebar 1620, Serampore 1676 (Krishna Reddy PDF page
+    1446), settlements sold to Britain 1845'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 84, printed p. 53
+    pdf_page: '84'
+    printed_page: '53'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0074
+  claim_index: 74
+  claim_text: 'French: Compagnie des Indes Orientales 1664 under Colbert'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 73, printed p. 42
+    pdf_page: '73'
+    printed_page: '42'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0075
+  claim_index: 75
+  claim_text: 'French: Compagnie des Indes Orientales 1664 under Colbert (PDF page
+    73, printed page 42), Surat 1667 under Francois Caron (Krishna Reddy says 1668),
+    Masulipatnam 1669, Pondicherry site granted in 1673 by Sher Khan Lodi, governor
+    of Valikondapuram under the Bijapur Sultan, founded 1674 by Francois Martin'
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 74, printed p. 43
+    pdf_page: '74'
+    printed_page: '43'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0076
+  claim_index: 76
+  claim_text: By 1740 the armed contest had narrowed to Britain and France, because
+    Portuguese attention turned to Brazil and religious policy, the Dutch concentrated
+    on their trade in Indonesia
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67, printed p. 36
+    pdf_page: '67'
+    printed_page: '36'
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s1-0077
+  claim_index: 77
+  claim_text: By 1740 the armed contest had narrowed to Britain and France, because
+    Portuguese attention turned to Brazil and religious policy, the Dutch concentrated
+    on their trade in Indonesia (PDF page 67, printed page 36), and the Danish presence
+    stayed small
+  raw_status: TO_CLASSIFY
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 84
+    pdf_page: '84'
+    printed_page: ''
+    source_class: scholarship
+  station: S1
+  station_name: A licence to sail (1498-1515)
+  status: verified
+- claim_id: kb-h16-s2-0001
+  claim_index: 1
+  claim_text: Dutch company formed 1602; States-General amalgamated trading companies
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 66, printed p. 35
+    pdf_page: '66'
+    printed_page: '35'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0002
+  claim_index: 2
+  claim_text: Dutch company empowered to wage war, conclude treaties, take territory,
+    erect fortresses
+  raw_status: Stated as supported; PDF 66 carries all four powers, PDF 88 lists three
+    of the four only (wage wars, make trea
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 66, 88, printed p. 35, 57
+    pdf_page: 66, 88
+    printed_page: 35, 57
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0003
+  claim_index: 3
+  claim_text: Same charter dated March 1602, called a charter of the Dutch parliament,
+    same four powers
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1443
+    pdf_page: '1443'
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0004
+  claim_index: 4
+  claim_text: English charter 31 December 1600; fifteen year monopoly; Governor and
+    Company of Merchants of London
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 68, printed p. 37
+    pdf_page: '68'
+    printed_page: '37'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0005
+  claim_index: 5
+  claim_text: A monopoly is a right against other English subjects, not against Indian
+    rulers, and carries no power to fortify
+  raw_status: Inference from claims 2 and 4
+  source:
+    book: none
+    locator: 'PDF p. '
+    pdf_page: ''
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0006
+  claim_index: 6
+  claim_text: First Dutch factory at Masulipatnam, 1605
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 66, printed p. 35
+    pdf_page: '66'
+    printed_page: '35'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0007
+  claim_index: 7
+  claim_text: Dutch captured Nagapatam from the Portuguese and made it their main
+    south Indian stronghold
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67, printed p. 36
+    pdf_page: '67'
+    printed_page: '36'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0008
+  claim_index: 8
+  claim_text: Dutch won all Portuguese forts on the Malabar coast, 1663
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 64, printed p. 33
+    pdf_page: '64'
+    printed_page: '33'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0009
+  claim_index: 9
+  claim_text: Spice trade came under Dutch control
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 65, printed p. 34
+    pdf_page: '65'
+    printed_page: '34'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0010
+  claim_index: 10
+  claim_text: Dutch supplanted the Portuguese as the most dominant European trading
+    power in the East, including India
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1443
+    pdf_page: '1443'
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0011
+  claim_index: 11
+  claim_text: English were still lagging behind the Dutch in the seventeenth century
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1451
+    pdf_page: '1451'
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0012
+  claim_index: 12
+  claim_text: Dutch Pulicat factory dated 1609 in Spectrum's main text and 1610 in
+    its own summary and in Krishna Reddy
+  raw_status: Source conflict; the year is therefore omitted from the prose rather
+    than chosen
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 67 and 88; 1443, printed p. 36 and 57
+    pdf_page: 67 and 88; 1443
+    printed_page: 36 and 57
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: conflicted
+- claim_id: kb-h16-s2-0013
+  claim_index: 13
+  claim_text: Dutch not interested in empire building in India; main interest in the
+    Spice Islands
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 68, printed p. 37
+    pdf_page: '68'
+    printed_page: '37'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0014
+  claim_index: 14
+  claim_text: Amboyna 1623; ten Englishmen and nine Japanese killed
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67, printed p. 36
+    pdf_page: '67'
+    printed_page: '36'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0015
+  claim_index: 15
+  claim_text: English had no access to the Spice Islands after Amboyna and concentrated
+    on India and textiles
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1451
+    pdf_page: '1451'
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0016
+  claim_index: 16
+  claim_text: '1667 compromise: British withdrew claims on Indonesia, Dutch retired
+    from India'
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67, printed p. 36
+    pdf_page: '67'
+    printed_page: '36'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0017
+  claim_index: 17
+  claim_text: November 1612; Dragon under Best with Osiander fought a Portuguese fleet
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 62, printed p. 31
+    pdf_page: '62'
+    printed_page: '31'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0018
+  claim_index: 18
+  claim_text: The fight was off Surat; the name Swally comes from Krishna Reddy only
+  raw_status: Partial in Spectrum, named only in Krishna Reddy
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 69; 1444, printed p. 38
+    pdf_page: 69; 1444
+    printed_page: '38'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: pending
+- claim_id: kb-h16-s2-0019
+  claim_index: 19
+  claim_text: Jahangir had no navy worth its name and was impressed by the English
+    success
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 62, printed p. 31
+    pdf_page: '62'
+    printed_page: '31'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0020
+  claim_index: 20
+  claim_text: Early 1613 permission to establish a factory at Surat under Thomas Aldworth
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 69, printed p. 38
+    pdf_page: '69'
+    printed_page: '38'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0021
+  claim_index: 21
+  claim_text: The Surat factory was the Company's first factory at Surat
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 88, printed p. 57
+    pdf_page: '88'
+    printed_page: '57'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0022
+  claim_index: 22
+  claim_text: Roe 1615 to February 1619; failed to conclude a commercial treaty; secured
+    factories at Agra, Ahmedabad, Broach
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 69, printed p. 38
+    pdf_page: '69'
+    printed_page: '38'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0023
+  claim_index: 23
+  claim_text: '1613: Portuguese captured Mughal ships; Jahangir ordered Muqarrab Khan
+    to obtain compensation'
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 62, printed p. 31
+    pdf_page: '62'
+    printed_page: '31'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0024
+  claim_index: 24
+  claim_text: 'Spectrum''s chronology compresses the episode to "1612: Loss of Surat
+    to the English"'
+  raw_status: Source conflict, internal to one book
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 64, printed p. 33
+    pdf_page: '64'
+    printed_page: '33'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: conflicted
+- claim_id: kb-h16-s2-0025
+  claim_index: 25
+  claim_text: Golden Farman from the Sultan of Golconda, 1632, 500 pagodas a year
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70, printed p. 39
+    pdf_page: '70'
+    printed_page: '39'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0026
+  claim_index: 26
+  claim_text: Shah Shuja allowed the English to trade in Bengal, 1651, Rs 3,000 a
+    year in lieu of all duties
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70, printed p. 39
+    pdf_page: '70'
+    printed_page: '39'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0027
+  claim_index: 27
+  claim_text: Customs officers at local checkposts obstructed the Company despite
+    the farmans
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70, printed p. 39
+    pdf_page: '70'
+    printed_page: '39'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0028
+  claim_index: 28
+  claim_text: Factory means a trading post or store house, not a manufactory
+  raw_status: Gloss in the textbook; "factors" usage in Spectrum
+  source:
+    book: Tamil Nadu Board; Spectrum 2020
+    locator: PDF p. 6; 60
+    pdf_page: 6; 60
+    printed_page: ''
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0029
+  claim_index: 29
+  claim_text: 1639 Francis Day got permission from the ruler of Chandragiri to build
+    a fortified factory at Madras
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70, printed p. 39
+    pdf_page: '70'
+    printed_page: '39'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0030
+  claim_index: 30
+  claim_text: The Company wanted a fortified settlement at Hooghly so that force could
+    be used if necessary
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70, printed p. 39
+    pdf_page: '70'
+    printed_page: '39'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0031
+  claim_index: 31
+  claim_text: Hooghly sacked October 1686; English took Thana, raided Hijli, stormed
+    Balasore; forced out to the mouth of the Ganga
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70, 71, printed p. 39, 40
+    pdf_page: 70, 71
+    printed_page: 39, 40
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0032
+  claim_index: 32
+  claim_text: Charnock treaty February 1690; returned to Sutanuti August 1690
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0033
+  claim_index: 33
+  claim_text: Factory established 10 February 1691, the day of an imperial farman,
+    Rs 3,000 a year, "continue contentedly their trade in Bengal"
+  raw_status: Stated as supported, identical text in both editions
+  source:
+    book: Spectrum 2020; Rajiv Ahir
+    locator: PDF p. 71; 74, printed p. 40; 44
+    pdf_page: 71; 74
+    printed_page: 40; 44
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0034
+  claim_index: 34
+  claim_text: The 1691 farman was issued by Aurangzeb
+  raw_status: 'Partial: Krishna Reddy names him, Spectrum does not'
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1445
+    pdf_page: '1445'
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: pending
+- claim_id: kb-h16-s2-0035
+  claim_index: 35
+  claim_text: Sutanuti fortified 1696, using Sobha Singh's rebellion as the pretext
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0036
+  claim_index: 36
+  claim_text: 1698 permission to buy the zamindari of Sutanuti, Gobindapur and Kalikata
+    for Rs 1,200
+  raw_status: Stated as supported, with the 1698 acquisition also in Krishna Reddy
+    (PDF 1445), which names the three village
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 71; 1445, printed p. 40
+    pdf_page: 71; 1445
+    printed_page: '40'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0037
+  claim_index: 37
+  claim_text: Charnock purchased the three villages in 1690
+  raw_status: Source conflict against claims 32, 33 and 36; not followed
+  source:
+    book: Tamil Nadu Board
+    locator: PDF p. 6
+    pdf_page: '6'
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: conflicted
+- claim_id: kb-h16-s2-0038
+  claim_index: 38
+  claim_text: Fort William named 1700; seat of the eastern presidency; Sir Charles
+    Eyre first president
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0039
+  claim_index: 39
+  claim_text: Bengal was a large and rich province, advanced in trade and commerce
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70, printed p. 39
+    pdf_page: '70'
+    printed_page: '39'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0040
+  claim_index: 40
+  claim_text: Dutch carried textiles and silk from Bengal, saltpetre from Bihar, opium
+    and rice from the Ganga valley
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 67, printed p. 36
+    pdf_page: '67'
+    printed_page: '36'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0041
+  claim_index: 41
+  claim_text: Bombay gifted to Charles II by the King of Portugal as dowry on marriage
+    to Catherine, 1662; to the Company 1668 for ten pounds a year
+  raw_status: 'Stated as supported, with the dated claim carried by more than PDF
+    69: PDF 88 gives the substance only and no'
+  source:
+    book: Spectrum 2020; Udaan; Krishna Reddy
+    locator: PDF p. 69, 88; 11; 1444, printed p. 38, 57
+    pdf_page: 69, 88; 11; 1444
+    printed_page: 38, 57
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0042
+  claim_index: 42
+  claim_text: The bride is named Catherine of Braganza
+  raw_status: 'Stated as supported, more than one witness: named in Udaan and also
+    in Spectrum; the 2020 edition (PDF 72) and'
+  source:
+    book: Udaan; Spectrum 2020; Rajiv Ahir
+    locator: PDF p. 11; 72; 75
+    pdf_page: 11; 72; 75
+    printed_page: ''
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0043
+  claim_index: 43
+  claim_text: Bombay lay inside the Portuguese-controlled west coast tract from Mumbai
+    to Daman and Diu
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 59, printed p. 28
+    pdf_page: '59'
+    printed_page: '28'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0044
+  claim_index: 44
+  claim_text: Western presidency moved from Surat to Bombay, 1687
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 69; 1444, printed p. 38
+    pdf_page: 69; 1444
+    printed_page: '38'
+    source_class: secondary
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0045
+  claim_index: 45
+  claim_text: Bombay came with no Indian grant to renew, unlike Surat, Madras and
+    Bengal
+  raw_status: Inference from claims 41 and 43
+  source:
+    book: none
+    locator: 'PDF p. '
+    pdf_page: ''
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0046
+  claim_index: 46
+  claim_text: The Bengal settlement sat at the outlet of a revenue-paying province,
+    which is why it outgrew the western factory
+  raw_status: Inference from claims 39, 40 and 36; the sources record the outcome,
+    not the reason
+  source:
+    book: none
+    locator: 'PDF p. '
+    pdf_page: ''
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s2-0047
+  claim_index: 47
+  claim_text: A farman is a written order of a ruler granting or confirming a right
+  raw_status: Standard usage gloss; no page read defines the term, and the gloss is
+    widened from "Mughal emperor" to "ruler"
+  source:
+    book: none
+    locator: 'PDF p. '
+    pdf_page: ''
+    printed_page: ''
+    source_class: scholarship
+  station: S2
+  station_name: Dutch and English entry (1612-1698)
+  status: verified
+- claim_id: kb-h16-s3-0001
+  claim_index: 1
+  claim_text: Both companies came to trade and both had visions of establishing political
+    power over the region
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 75, printed p. 44
+    pdf_page: '75'
+    printed_page: '44'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0002
+  claim_index: 2
+  claim_text: The rivalry began with the Austrian War of Succession and ended with
+    the Seven Years War
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 75, printed p. 44
+    pdf_page: '75'
+    printed_page: '44'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0003
+  claim_index: 3
+  claim_text: In 1740 the Nizam was old and fighting the Marathas while subordinates
+    speculated on his death; the Coromandel coast had no strong ruler
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 75, printed p. 44
+    pdf_page: '75'
+    printed_page: '44'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0004
+  claim_index: 4
+  claim_text: Carnatic was the European name for the Coromandel coast and its hinterland
+  raw_status: Gloss in the textbook
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 75, printed p. 44
+    pdf_page: '75'
+    printed_page: '44'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0005
+  claim_index: 5
+  claim_text: Four files head the first war "First Carnatic War (1740-48)"
+  raw_status: Stated as supported; the Spectrum 2020 and Rajiv Ahir printings are
+    one book twice, so this is three independe
+  source:
+    book: Spectrum 2020; Rajiv Ahir; revision note
+    locator: PDF p. 75; 79; 9; 7, printed p. 44; 49; 9; 3
+    pdf_page: 75; 79; 9; 7
+    printed_page: 44; 49; 9; 3
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0006
+  claim_index: 6
+  claim_text: Krishna Reddy dates the first war 1745 to 1748
+  raw_status: Source conflict; row 5 gives 1740 to 1748 and this page gives 1745 to
+    1748, both spans are given in the prose,
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1652
+    pdf_page: '1652'
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: conflicted
+- claim_id: kb-h16-s3-0007
+  claim_index: 7
+  claim_text: No source read gives 1746 to 1748 as the first war's span; 1746 is the
+    year the fighting reached India
+  raw_status: Source conflict; the span adopted is 1740 to 1748 with 1746 named as
+    the year of the fighting
+  source:
+    book: Spectrum 2020; Rajiv Ahir; revision note
+    locator: PDF p. 75, 76; 79; 9; 7; 1652, printed p. 44, 45; 49; 9; 3
+    pdf_page: 75, 76; 79; 9; 7; 1652
+    printed_page: 44, 45; 49; 9; 3
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: conflicted
+- claim_id: kb-h16-s3-0008
+  claim_index: 8
+  claim_text: France did not favour extending hostilities to India; the English navy
+    under Barnet seized French ships to provoke France
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 76; 1652, printed p. 45
+    pdf_page: 76; 1652
+    printed_page: '45'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0009
+  claim_index: 9
+  claim_text: France seized Madras in 1746 under La Bourdonnais
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 76, printed p. 45
+    pdf_page: '76'
+    printed_page: '45'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0010
+  claim_index: 10
+  claim_text: The English appealed to Anwar-ud-din, Nawab of the Carnatic, for help
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 76, printed p. 45
+    pdf_page: '76'
+    printed_page: '45'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0011
+  claim_index: 11
+  claim_text: The French refused to obey the Nawab
+  raw_status: Partial; this page states the refusal, Spectrum states the appeal and
+    not the refusal, and the prose says the
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1652
+    pdf_page: '1652'
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: pending
+- claim_id: kb-h16-s3-0012
+  claim_index: 12
+  claim_text: At St Thome a small French force under Captain Paradise defeated a larger
+    Indian army under Mahfuz Khan on the banks of the Adyar
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 76, printed p. 45
+    pdf_page: '76'
+    printed_page: '45'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0013
+  claim_index: 13
+  claim_text: About 10,000 of the Nawab's men against around 1,000 French
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1652
+    pdf_page: '1652'
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0014
+  claim_index: 14
+  claim_text: The fight showed that a small disciplined army could defeat a much larger
+    Indian army, and the war brought out the importance of naval force
+  raw_status: Stated as supported; both are direct quotations in the prose
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 76, printed p. 45
+    pdf_page: '76'
+    printed_page: '45'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0015
+  claim_index: 15
+  claim_text: St Thome is dated 1746
+  raw_status: Partial; the year is given in the later assessment of Dupleix, not on
+    the page describing the battle, so the b
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 79, printed p. 48
+    pdf_page: '79'
+    printed_page: '48'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: pending
+- claim_id: kb-h16-s3-0016
+  claim_index: 16
+  claim_text: Aix-la-Chapelle in 1748 ended the war, returned Madras, and the French
+    received their North American territories
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 76; 1652, printed p. 45
+    pdf_page: 76; 1652
+    printed_page: '45'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0017
+  claim_index: 17
+  claim_text: Nizam-ul-Mulk died in 1748 and the Marathas released Chanda Sahib the
+    same year
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 76, 77, printed p. 45, 46
+    pdf_page: 76, 77
+    printed_page: 45, 46
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0018
+  claim_index: 18
+  claim_text: Nasir Jang was opposed by Muzaffar Jang, the Nizam's grandson, who claimed
+    the Mughal Emperor had appointed him governor of the Carnatic; Anwar-ud-din
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0019
+  claim_index: 19
+  claim_text: The French backed Muzaffar Jang and Chanda Sahib; the English backed
+    Nasir Jang and Anwar-ud-din and later his son Muhammad Ali
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 77; 1652, printed p. 46
+    pdf_page: 77; 1652
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0020
+  claim_index: 20
+  claim_text: 'Ambur, near Vellore, 1749: Anwar-ud-din defeated and killed by the
+    combined armies of Muzaffar Jang, Chanda Sahib and the French'
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0021
+  claim_index: 21
+  claim_text: Muzaffar Jang became subahdar of the Deccan; Dupleix was appointed governor
+    of all Mughal territories south of the Krishna
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0022
+  claim_index: 22
+  claim_text: A French army under Bussy was stationed at Hyderabad to secure French
+    interests
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0023
+  claim_index: 23
+  claim_text: Territory near Pondicherry and some areas on the Orissa coast, including
+    Masulipatnam, were ceded to the French
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0024
+  claim_index: 24
+  claim_text: The pages do not call the Orissa coast cession the Northern Sarkars,
+    and this station therefore does not use that name
+  raw_status: Partial; the page records the cession as "some areas on the Orissa coast
+    (including Masulipatnam)" and carries
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: pending
+- claim_id: kb-h16-s3-0025
+  claim_index: 25
+  claim_text: Dupleix was the first European to interfere in the internal politics
+    of Indian rulers, and placed a French army at Hyderabad at the expense of the
+    sub
+  raw_status: Stated as supported; the practice is described and the policy name that
+    a later module owns is deliberately no
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 79, printed p. 48
+    pdf_page: '79'
+    printed_page: '48'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0026
+  claim_index: 26
+  claim_text: Clive was then an agent ("factor") of the English company and proposed
+    a diversionary raid on Arcot to the governor of Madras, Saunders
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0027
+  claim_index: 27
+  claim_text: In August 1751 Clive attacked and captured Arcot with 210 men
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0028
+  claim_index: 28
+  claim_text: Chanda Sahib returned with 4,000 men and failed to retake the fort after
+    a siege of 53 days, from 23 September to 14 November
+  raw_status: Stated as supported; the page gives no year for the siege dates, and
+    the prose gives none
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0029
+  claim_index: 29
+  claim_text: Mysore, Tanjore and the Maratha chief Morari Rao came in on the English
+    side; Trichinopoly was relieved; Law and Chanda Sahib surrendered at Srirangam
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0030
+  claim_index: 30
+  claim_text: Spectrum says Muhammad Ali executed Chanda Sahib while the British declined
+    to interfere
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 77, printed p. 46
+    pdf_page: '77'
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0031
+  claim_index: 31
+  claim_text: Krishna Reddy says Chanda Sahib was killed in 1752 by a general of Tanjore,
+    an ally of the British
+  raw_status: Source conflict; row 30 gives Muhammad Ali as the killer and this page
+    gives a Tanjore general, and the prose
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1653
+    pdf_page: '1653'
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: conflicted
+- claim_id: kb-h16-s3-0032
+  claim_index: 32
+  claim_text: Muhammad Ali was placed on the throne of the Carnatic
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 77; 1653, printed p. 46
+    pdf_page: 77; 1653
+    printed_page: '46'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0033
+  claim_index: 33
+  claim_text: Dupleix was recalled in 1754 because of the initial defeat of the French
+    army and the heavy cost of his political decisions
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 79, printed p. 48
+    pdf_page: '79'
+    printed_page: '48'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0034
+  claim_index: 34
+  claim_text: The recalling authority is given as the directors and the French authorities
+    by Spectrum and as the French government by Krishna Reddy
+  raw_status: Source conflict; the prose gives both attributions, states that the
+    fact of the recall is not in doubt, and ch
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 79; 1653, printed p. 48
+    pdf_page: 79; 1653
+    printed_page: '48'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: conflicted
+- claim_id: kb-h16-s3-0035
+  claim_index: 35
+  claim_text: Godeheu's treaty barred interference in the quarrels of native princes
+    and left each party in possession of the territories it actually occupied
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 79, 80, printed p. 48, 49
+    pdf_page: 79, 80
+    printed_page: 48, 49
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0036
+  claim_index: 36
+  claim_text: The 1754 treaty is given no name on any page read for this station
+  raw_status: Partial; these pages describe the terms and supply no name, so the claim
+    concerns what the pages omit, and the
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 79, 80, printed p. 48, 49
+    pdf_page: 79, 80
+    printed_page: 48, 49
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: pending
+- claim_id: kb-h16-s3-0037
+  claim_index: 37
+  claim_text: It became evident that the countenance of Indian authority was no longer
+    necessary for European success, and that Indian authority was becoming depend
+  raw_status: Stated as supported; direct quotation in the prose
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 80, printed p. 49
+    pdf_page: '80'
+    printed_page: '49'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0038
+  claim_index: 38
+  claim_text: Muhammad Ali in the Carnatic and Salabat Jang in Hyderabad became clients
+    rather than patrons
+  raw_status: Stated as supported; direct quotation in the prose
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 80, printed p. 49
+    pdf_page: '80'
+    printed_page: '49'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0039
+  claim_index: 39
+  claim_text: The third war runs 1758 to 1763, and the Seven Years War began in 1756
+    when Austria wanted to recover Silesia
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 80; 1653, printed p. 49
+    pdf_page: 80; 1653
+    printed_page: '49'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0040
+  claim_index: 40
+  claim_text: Lally captured the English forts of St David and Vizianagaram in 1758
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 80; 1653, printed p. 49
+    pdf_page: 80; 1653
+    printed_page: '49'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0041
+  claim_index: 41
+  claim_text: The English inflicted heavy losses on D'Ache's fleet at Masulipatnam
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 80, printed p. 49
+    pdf_page: '80'
+    printed_page: '49'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0042
+  claim_index: 42
+  claim_text: Pocock defeated D'Ache in three naval battles, and D'Ache left for France
+    in 1759
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1653
+    pdf_page: '1653'
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0043
+  claim_index: 43
+  claim_text: 'Wandiwash, or Vandavasi, 22 January 1760: Coote routed Lally and took
+    Bussy prisoner'
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 81; 1653, printed p. 50
+    pdf_page: 81; 1653
+    printed_page: '50'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0044
+  claim_index: 44
+  claim_text: In March 1760 the English replaced the French as the Nizam's protectors
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1653
+    pdf_page: '1653'
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0045
+  claim_index: 45
+  claim_text: Pondicherry was defended for eight months and surrendered on 16 January
+    1761, with Jinji and Mahe lost
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 81, printed p. 50
+    pdf_page: '81'
+    printed_page: '50'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0046
+  claim_index: 46
+  claim_text: Paris 1763 restored the French factories; French political influence
+    disappeared; the French confined themselves to enclaves and commerce
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 81; 1653, printed p. 50
+    pdf_page: 81; 1653
+    printed_page: '50'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0047
+  claim_index: 47
+  claim_text: 'Dodwell: English supplies of food and money from Bengal, recruits from
+    Europe and grain from the north, the French only overland, and this enabled Coo'
+  raw_status: Stated as supported; quoted historian, attributed by name and edition
+    in the prose and expressly not presented
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 81, printed p. 50
+    pdf_page: '81'
+    printed_page: '50'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0048
+  claim_index: 48
+  claim_text: The inevitability passage, with the comment on native rulers' foresight,
+    is Spectrum's own reflection
+  raw_status: Stated as supported; an attributed judgement, which the prose quotes,
+    names as the book's authorial view, and
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 82, printed p. 51
+    pdf_page: '82'
+    printed_page: '51'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0049
+  claim_index: 49
+  claim_text: 'Causes of English success: private enterprise against a state concern,
+    a superior navy, three places against one, and French funds short'
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 82, printed p. 51
+    pdf_page: '82'
+    printed_page: '51'
+    source_class: secondary
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0050
+  claim_index: 50
+  claim_text: A proxy victory transfers a ruler, and a ruler is not a right
+  raw_status: Inference; no locator, because no page states the distinction. Derived
+    from rows 21 to 45, and the prose marks
+  source:
+    book: none
+    locator: 'PDF p. '
+    pdf_page: ''
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0051
+  claim_index: 51
+  claim_text: The taxonomy's three routes describe places and have no category for
+    a client
+  raw_status: Inference; no locator, because it is a judgement about the classification
+    inherited from the previous station
+  source:
+    book: none
+    locator: 'PDF p. '
+    pdf_page: ''
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0052
+  claim_index: 52
+  claim_text: What the French lost by 1763 was the ability to protect the rulers who
+    had made their grants, not the grants themselves
+  raw_status: Inference; no locator, because no page read records a revocation of
+    the cessions and the prose says so rather
+  source:
+    book: none
+    locator: 'PDF p. '
+    pdf_page: ''
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s3-0053
+  claim_index: 53
+  claim_text: The naval reverse caused rather than merely preceded the land defeat
+  raw_status: Inference; no locator, because the pages state the naval causation and
+    never state the causal order in one sen
+  source:
+    book: none
+    locator: 'PDF p. '
+    pdf_page: ''
+    printed_page: ''
+    source_class: scholarship
+  station: S3
+  station_name: Troops for a throne (1740-1763)
+  status: verified
+- claim_id: kb-h16-s4-0001
+  claim_index: 1
+  claim_text: Bengal was the richest province of the Mughal empire; the Nawab's authority
+    extended over the regions now constituting Bihar and Odisha
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 117, printed p. 86
+    pdf_page: '117'
+    printed_page: '86'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0002
+  claim_index: 2
+  claim_text: Shah Shuja allowed the English to trade in Bengal in 1651 for Rs 3,000
+    a year in lieu of all duties
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 70, printed p. 39
+    pdf_page: '70'
+    printed_page: '39'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0003
+  claim_index: 3
+  claim_text: The imperial farman of 10 February 1691 permitted the English to continue
+    their trade in Bengal on Rs 3,000 a year
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0004
+  claim_index: 4
+  claim_text: In 1698 the English obtained permission to buy the zamindari of Sutanuti,
+    Gobindapur and Kalikata for Rs 1,200
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0005
+  claim_index: 5
+  claim_text: The settlement was fortified in 1696 on the pretext of Sobha Singh's
+    rebellion; it was named Fort William in 1700
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, printed p. 40
+    pdf_page: '71'
+    printed_page: '40'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0006
+  claim_index: 6
+  claim_text: The 1717 farman exempted the Company's Bengal trade from additional
+    customs duties except the annual Rs 3,000, permitted it to issue dastaks, and
+    perm
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 71, 72, printed p. 40, 41
+    pdf_page: 71, 72
+    printed_page: 40, 41
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0007
+  claim_index: 7
+  claim_text: During the Maratha incursions the English obtained permission from the
+    Nawab to dig a ditch and throw up an entrenchment around Fort William
+  raw_status: Stated as supported in two editions of one book, which is one witness
+  source:
+    book: Spectrum 2020; Rajiv Ahir
+    locator: PDF p. 118; 125, printed p. 87; 95
+    pdf_page: 118; 125
+    printed_page: 87; 95
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0008
+  claim_index: 8
+  claim_text: By 1756 the English had fortified Calcutta without the Nawab's permission
+  raw_status: 'Partial: Spectrum gives it as a grievance of Siraj''s, Krishna Reddy
+    as a cause of Plassey and as done against'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 119; 1653, printed p. 88
+    pdf_page: 119; 1653
+    printed_page: '88'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: pending
+- claim_id: kb-h16-s4-0009
+  claim_index: 9
+  claim_text: A tension therefore exists between the licensed ditch of claim 7 and
+    the unlicensed fortification of claim 8; the pages do not resolve whether these
+    a
+  raw_status: 'Inference: the pages record a permission and a later complaint without
+    dating either precisely, so the prose d'
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 118, 119, printed p. 87, 88
+    pdf_page: 118, 119
+    printed_page: 87, 88
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0010
+  claim_index: 10
+  claim_text: The dastak was a trade permit exempting the goods specified from payment
+    of duties
+  raw_status: Gloss in the textbook
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 122, printed p. 91
+    pdf_page: '122'
+    printed_page: '91'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0011
+  claim_index: 11
+  claim_text: Company servants claimed the dastak privilege for private trade, sold
+    dastaks to Indian merchants for a commission, and used coercive methods to buy
+    c
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 122, printed p. 91
+    pdf_page: '122'
+    printed_page: '91'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0012
+  claim_index: 12
+  claim_text: Alivardi Khan died in April 1756 and was succeeded by Siraj-ud-daula
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 118, printed p. 87
+    pdf_page: '118'
+    printed_page: '87'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0013
+  claim_index: 13
+  claim_text: Siraj had a rival cousin at Purnea, a hostile aunt, the dismissed commander
+    Mir Jafar, and a court faction around Jagat Seth, Omichand and Rai Durlabh
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 118, 119, printed p. 87, 88
+    pdf_page: 118, 119
+    printed_page: 87, 88
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0014
+  claim_index: 14
+  claim_text: Mir Jafar was a rebellious commander of the army; no source read attaches
+    the title Bakshi to him
+  raw_status: 'Partial: the command is stated, the title is absent from every page
+    read, and absence is not proof'
+  source:
+    book: Spectrum 2020; Rajiv Ahir
+    locator: PDF p. 118; 125, printed p. 87; 95
+    pdf_page: 118; 125
+    printed_page: 87; 95
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: pending
+- claim_id: kb-h16-s4-0015
+  claim_index: 15
+  claim_text: Siraj attacked and seized the English fort at Calcutta
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 119, printed p. 88
+    pdf_page: '119'
+    printed_page: '88'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0016
+  claim_index: 16
+  claim_text: The sack of Calcutta is dated to 1756 with no month given
+  raw_status: 'Partial: the year is stated, the month is stated nowhere in the pages
+    read'
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 35, 119, printed p. 4, 88
+    pdf_page: 35, 119
+    printed_page: 4, 88
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: pending
+- claim_id: kb-h16-s4-0017
+  claim_index: 17
+  claim_text: The Black Hole story is recorded and immediately doubted, historians
+    either rejecting it or holding the number of victims much smaller
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 119, printed p. 88
+    pdf_page: '119'
+    printed_page: '88'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0018
+  claim_index: 18
+  claim_text: Clive arrived at Calcutta from Madras with a strong force
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 119, printed p. 88
+    pdf_page: '119'
+    printed_page: '88'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0019
+  claim_index: 19
+  claim_text: Clive and Watson captured Chandernagore from the French in 1757
+  raw_status: Stated as supported, on a single witness; this page sits one page before
+    the range the station map lists for K
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1653
+    pdf_page: '1653'
+    printed_page: ''
+    source_class: scholarship
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0020
+  claim_index: 20
+  claim_text: Clive's secret agreement was with Mir Jafar, Rai Durlabh, Jagat Seth,
+    described as an influential banker, and Omichand; Mir Jafar was to be made Nawab
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 119, 120, printed p. 88, 89
+    pdf_page: 119, 120
+    printed_page: 88, 89
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0021
+  claim_index: 21
+  claim_text: Plassey was fought on 23 June 1757 and the English victory was decided
+    before the battle was fought
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 120; 1654, printed p. 89
+    pdf_page: 120; 1654
+    printed_page: '89'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0022
+  claim_index: 22
+  claim_text: Of the Nawab's generals only Mir Madan and Mohan Lal fought; Mir Jafar,
+    Yar Lutuf Khan and Rai Durlabh stood aside as spectators
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1654
+    pdf_page: '1654'
+    printed_page: ''
+    source_class: scholarship
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0023
+  claim_index: 23
+  claim_text: Siraj-ud-daula was captured and murdered by the order of Mir Jafar's
+    son Miran
+  raw_status: Stated as supported; the source does not use the word execution
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 120, printed p. 89
+    pdf_page: '120'
+    printed_page: '89'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0024
+  claim_index: 24
+  claim_text: Mir Jafar gave large sums of money and the zamindari of 24 Parganas
+    to the English
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 120, printed p. 89
+    pdf_page: '120'
+    printed_page: '89'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0025
+  claim_index: 25
+  claim_text: The sovereignty of the English over Calcutta was recognised and a Resident
+    was posted at the Nawab's court
+  raw_status: Stated as supported; the word sovereignty is Spectrum's own and is qualified
+    in the prose
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 120, printed p. 89
+    pdf_page: '120'
+    printed_page: '89'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0026
+  claim_index: 26
+  claim_text: There was no apparent change in the form of government, and supreme
+    control passed to Clive, on whose support the new Nawab depended
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 120, printed p. 89
+    pdf_page: '120'
+    printed_page: '89'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0027
+  claim_index: 27
+  claim_text: The 1760 treaty ceded Burdwan, Midnapur and Chittagong, gave the Company
+    half the Sylhet chunam trade, required payment of outstanding dues and five l
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 121, printed p. 90
+    pdf_page: '121'
+    printed_page: '90'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0028
+  claim_index: 28
+  claim_text: Under Company pressure Mir Jafar resigned in favour of Mir Kasim, with
+    a pension of Rs 1,500 a year
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 121, printed p. 90
+    pdf_page: '121'
+    printed_page: '90'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0029
+  claim_index: 29
+  claim_text: Mir Kasim was the ablest of Alivardi's successors; he moved the capital
+    to Munger for distance from Calcutta, reorganised the bureaucracy and remodell
+  raw_status: Stated as supported; the page says nothing of gun or ordnance works
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 121, printed p. 90
+    pdf_page: '121'
+    printed_page: '90'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0030
+  claim_index: 30
+  claim_text: Mir Kasim abolished the duties altogether and the British protested,
+    insisting on preferential treatment
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 122; 1654, printed p. 91
+    pdf_page: 122; 1654
+    printed_page: '91'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0031
+  claim_index: 31
+  claim_text: War broke out in 1763; the English won at Katwah, Murshidabad, Giria,
+    Sooty and Munger; Mir Kasim fled to Awadh and formed a confederacy with Shuja-ud
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 122, printed p. 91
+    pdf_page: '122'
+    printed_page: '91'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0032
+  claim_index: 32
+  claim_text: Mir Jafar was made Nawab again in 1763
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 122; 1655, printed p. 91
+    pdf_page: 122; 1655
+    printed_page: '91'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0033
+  claim_index: 33
+  claim_text: After Buxar Mir Jafar handed over Midnapore, Burdwan and Chittagong
+    for the maintenance of the English army, and the English were permitted duty-free
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 122, 123, printed p. 91, 92
+    pdf_page: 122, 123
+    printed_page: 91, 92
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0034
+  claim_index: 34
+  claim_text: Buxar was fought on 22 October 1764 by Major Hector Munro against Mir
+    Kasim, Shuja-ud-daulah and Shah Alam II
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 122; 1655, printed p. 91
+    pdf_page: 122; 1655
+    printed_page: '91'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0035
+  claim_index: 35
+  claim_text: The importance of Buxar lay in the defeat of the Mughal Emperor as well
+    as the Nawab of Bengal
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 122, printed p. 91
+    pdf_page: '122'
+    printed_page: '91'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0036
+  claim_index: 36
+  claim_text: The allies lost through lack of coordination among three disparate allies
+    with different interests
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1655
+    pdf_page: '1655'
+    printed_page: ''
+    source_class: scholarship
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0037
+  claim_index: 37
+  claim_text: Buxar made the British de facto rulers of Bengal, Bihar and Orissa,
+    made the Nawab of Awadh a dependent and the Mughal Emperor its pensioner
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1655
+    pdf_page: '1655'
+    printed_page: ''
+    source_class: scholarship
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0038
+  claim_index: 38
+  claim_text: Clive concluded two treaties at Allahabad in August 1765; Krishna Reddy
+    gives one tripartite treaty on 16 August 1765
+  raw_status: 'Source conflict: the terms agree, the number and date of the instruments
+    do not, and the prose says so'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 123; 1656, printed p. 92
+    pdf_page: 123; 1656
+    printed_page: '92'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: conflicted
+- claim_id: kb-h16-s4-0039
+  claim_index: 39
+  claim_text: Shuja-ud-Daula surrendered Allahabad and Kara to Shah Alam, paid Rs
+    50 lakh war indemnity, and confirmed Balwant Singh at Banaras
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 123; 1656, printed p. 92
+    pdf_page: 123; 1656
+    printed_page: '92'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0040
+  claim_index: 40
+  claim_text: Shuja was to maintain an English garrison at his own expense and grant
+    the Company trading privileges throughout his dominions
+  raw_status: Stated as supported; this is mandatory correction C2 of SPEC-VERIFICATION
+    and reverses the superseded wording
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1656
+    pdf_page: '1656'
+    printed_page: ''
+    source_class: scholarship
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0041
+  claim_index: 41
+  claim_text: Awadh was not annexed because it would have obliged the Company to protect
+    an extensive land frontier; the treaty made Awadh a buffer state
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 124, printed p. 93
+    pdf_page: '124'
+    printed_page: '93'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0042
+  claim_index: 42
+  claim_text: Shah Alam agreed to reside at Allahabad under Company protection, to
+    grant the diwani of Bengal, Bihar and Orissa in lieu of Rs 26 lakh a year, and
+    to
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 123, printed p. 92
+    pdf_page: '123'
+    printed_page: '92'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0043
+  claim_index: 43
+  claim_text: The diwani was conferred four days before the treaty, and the Emperor
+    was to receive Rs 26 lakh from Bengal revenues but revert his royal jagir to the
+  raw_status: Stated as supported, on a single witness
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1656
+    pdf_page: '1656'
+    printed_page: ''
+    source_class: scholarship
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0044
+  claim_index: 44
+  claim_text: The Emperor's farman legalised the Company's political gains in Bengal
+    and made him a useful rubber stamp
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 124, printed p. 93
+    pdf_page: '124'
+    printed_page: '93'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0045
+  claim_index: 45
+  claim_text: In the dual system both diwani and nizamat came under Company control;
+    the Company exercised diwani as diwan and nizamat through its right to nominate
+  raw_status: Stated as supported; this is mandatory correction C1 of SPEC-VERIFICATION
+    and replaces the superseded claim th
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 124, printed p. 93
+    pdf_page: '124'
+    printed_page: '93'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0046
+  claim_index: 46
+  claim_text: The Company appointed two deputy diwans, Mohammad Reza Khan for Bengal
+    and Raja Sitab Roy for Bihar, and Reza Khan also acted as deputy nazim or deput
+  raw_status: Stated as supported; this is the factual basis for claim 48 and is why
+    the correction can be shown rather than
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 124, printed p. 93
+    pdf_page: '124'
+    printed_page: '93'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0047
+  claim_index: 47
+  claim_text: The system left the appearance of authority to the ruler while keeping
+    sovereign power with the Company, and the Nawab depended on the Company for fun
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 124, printed p. 93
+    pdf_page: '124'
+    printed_page: '93'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0048
+  claim_index: 48
+  claim_text: By a treaty with Najm-ud-daula in February 1765 the administration was
+    left to a deputy subahdar nominated by the British and not dismissible by the
+    N
+  raw_status: Stated as supported, on a single witness; the prose uses it for the
+    ordering of nizamat before diwani
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1655
+    pdf_page: '1655'
+    printed_page: ''
+    source_class: scholarship
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0049
+  claim_index: 49
+  claim_text: The dual system led to an administrative breakdown and proved disastrous
+    for the people of Bengal; neither the Company nor the Nawab cared for adminis
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 124, printed p. 93
+    pdf_page: '124'
+    printed_page: '93'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0050
+  claim_index: 50
+  claim_text: A disastrous famine occurred in 1770 in eastern India
+  raw_status: Stated as supported; the page calls it a disastrous famine and gives
+    no such label as Great Bengal Famine
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 170, printed p. 139
+    pdf_page: '170'
+    printed_page: '139'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0051
+  claim_index: 51
+  claim_text: The pages read record the dual system and the famine separately and
+    assert no causal relation between them
+  raw_status: 'Inference: drawn from the silence of the two pages about each other;
+    absence of a link is not proof that none'
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 124, 170, printed p. 93, 139
+    pdf_page: 124, 170
+    printed_page: 93, 139
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0052
+  claim_index: 52
+  claim_text: Warren Hastings did away with the dual system in 1772, pensioned off
+    the Nawab and took direct charge of administering Bengal
+  raw_status: Stated as supported, both halves witnessed separately
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 124; 1656, printed p. 93
+    pdf_page: 124; 1656
+    printed_page: '93'
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0053
+  claim_index: 53
+  claim_text: The 1765 grant covered Bengal, Bihar and Orissa, which is the territory
+    over which the Nawab's authority already ran
+  raw_status: 'Inference: each half is stated on its own page, and the identity of
+    the two scopes is my reading of them'
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 117, 123, printed p. 86, 92
+    pdf_page: 117, 123
+    printed_page: 86, 92
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s4-0054
+  claim_index: 54
+  claim_text: The Company collected revenue from 1757, through the zamindari of 24
+    Parganas and the districts ceded in 1760 and 1763, but held no title to the reven
+  raw_status: 'Inference: the sources describe each grant and never compare them,
+    so the distinction is mine and the prose ma'
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 120, 121, 123, printed p. 89, 90, 92
+    pdf_page: 120, 121, 123
+    printed_page: 89, 90, 92
+    source_class: secondary
+  station: S4
+  station_name: The revenue and the palace (1756-1772)
+  status: verified
+- claim_id: kb-h16-s5-0001
+  claim_index: 1
+  claim_text: A Hindu kingdom under the Wodeyars emerged in the Mysore region in 1612
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 125, printed p. 94
+    pdf_page: '125'
+    printed_page: '94'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0002
+  claim_index: 2
+  claim_text: Chikka Krishnaraja Wodeyar II ruled from 1734 to 1766; Nanjaraj and
+    Devaraj reduced him to a puppet
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 125, printed p. 94
+    pdf_page: '125'
+    printed_page: '94'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0003
+  claim_index: 3
+  claim_text: The English feared Mysore because of its proximity to the French, its
+    control of Malabar trade and the threat to Madras
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 125, printed p. 94
+    pdf_page: '125'
+    printed_page: '94'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0004
+  claim_index: 4
+  claim_text: Haidar Ali was born in 1721, began as a horseman and became de facto
+    ruler of Mysore in 1761
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 125, 126, printed p. 94, 95
+    pdf_page: 125, 126
+    printed_page: 94, 95
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0005
+  claim_index: 5
+  claim_text: Maratha and Nizam incursions imposed heavy financial demands; Mysore
+    became financially and politically weak
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 126, printed p. 95
+    pdf_page: '126'
+    printed_page: '95'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0006
+  claim_index: 6
+  claim_text: Haidar concluded that Maratha cavalry needed swift cavalry, Nizami cannon
+    needed effective artillery, and western arms needed western manufacture
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 126, printed p. 95
+    pdf_page: '126'
+    printed_page: '95'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0007
+  claim_index: 7
+  claim_text: Haidar took French help to set up an arms factory at Dindigul and introduced
+    western training
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 126, printed p. 95
+    pdf_page: '126'
+    printed_page: '95'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0008
+  claim_index: 8
+  claim_text: Haidar captured Dod Ballapur, Sera, Bednur and Hoskote in 1761 to 1763
+    and subdued the Poligars
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 126, printed p. 95
+    pdf_page: '126'
+    printed_page: '95'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0009
+  claim_index: 9
+  claim_text: The Marathas under Madhavrao defeated Haidar in 1764, 1766 and 1771,
+    and he bought peace with large sums
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 126, printed p. 95
+    pdf_page: '126'
+    printed_page: '95'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0010
+  claim_index: 10
+  claim_text: After Madhavrao's death in 1772 Haidar raided Maratha territory in 1774
+    to 1776 and recovered his losses
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 126, printed p. 95
+    pdf_page: '126'
+    printed_page: '95'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0011
+  claim_index: 11
+  claim_text: In 1766 the English concluded a treaty with the Nizam and took the Northern
+    Circars in return for protection against Haidar
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 126, printed p. 95
+    pdf_page: '126'
+    printed_page: '95'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0012
+  claim_index: 12
+  claim_text: Haidar had territorial disputes with the Nawab of Arcot and differences
+    with the Marathas
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 126, printed p. 95
+    pdf_page: '126'
+    printed_page: '95'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0013
+  claim_index: 13
+  claim_text: The Nizam, the Marathas and the English allied against Haidar
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 127, printed p. 96
+    pdf_page: '127'
+    printed_page: '96'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0014
+  claim_index: 14
+  claim_text: Haidar paid the Marathas to turn neutral, offered the Nizam a share
+    of conquests, converted him into an ally and attacked the Nawab of Arcot
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 127, printed p. 96
+    pdf_page: '127'
+    printed_page: '96'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0015
+  claim_index: 15
+  claim_text: The war continued a year and a half without conclusion, then Haidar
+    appeared before Madras and the English concluded a humiliating treaty on 4 April
+    1769
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 127, printed p. 96
+    pdf_page: '127'
+    printed_page: '96'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0016
+  claim_index: 16
+  claim_text: The Treaty of Madras provided for exchange of prisoners, mutual restitution
+    of conquests, and English help if Haidar were attacked
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 127, printed p. 96
+    pdf_page: '127'
+    printed_page: '96'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0017
+  claim_index: 17
+  claim_text: The first war is dated 1767 to 1769 by Spectrum and 1766 to 1769 by
+    Krishna Reddy
+  raw_status: 'Source conflict: the station states both and uses 1767 to 1769'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 126; 1657, printed p. 95
+    pdf_page: 126; 1657
+    printed_page: '95'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: conflicted
+- claim_id: kb-h16-s5-0018
+  claim_index: 18
+  claim_text: In 1771 the Marathas attacked Haidar and the English failed to aid him,
+    and he accused them of breach of the Treaty of Madras
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 127, printed p. 96
+    pdf_page: '127'
+    printed_page: '96'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0019
+  claim_index: 19
+  claim_text: Haidar found the French more helpful for guns, saltpetre and lead, and
+    French war material came through Mahe on the Malabar coast
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 127, printed p. 96
+    pdf_page: '127'
+    printed_page: '96'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0020
+  claim_index: 20
+  claim_text: The American war of independence put France at war with England; the
+    English tried to capture Mahe, which Haidar regarded as under his protection
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 127, printed p. 96
+    pdf_page: '127'
+    printed_page: '96'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0021
+  claim_index: 21
+  claim_text: Haidar allied with the Marathas and the Nizam, attacked the Carnatic,
+    took Arcot and defeated Colonel Baillie
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 127, 128, printed p. 96, 97
+    pdf_page: 127, 128
+    printed_page: 96, 97
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0022
+  claim_index: 22
+  claim_text: Baillie's defeat is dated 1781 by Spectrum and 1780 by Krishna Reddy
+  raw_status: 'Source conflict: the station uses 1780 and records the disagreement'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 128; 1658, printed p. 97
+    pdf_page: 128; 1658
+    printed_page: '97'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: conflicted
+- claim_id: kb-h16-s5-0023
+  claim_index: 23
+  claim_text: Eyre Coote detached the Marathas and the Nizam; Haidar was defeated
+    at Porto Novo in November 1781
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 128, printed p. 97
+    pdf_page: '128'
+    printed_page: '97'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0024
+  claim_index: 24
+  claim_text: Haidar regrouped, defeated an English force and captured its commander
+    Braithwaite
+  raw_status: Stated as supported; Krishna Reddy gives 1782
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 128; 1658, printed p. 97
+    pdf_page: 128; 1658
+    printed_page: '97'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0025
+  claim_index: 25
+  claim_text: Haidar Ali died of cancer on 7 December 1782
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 128, printed p. 97
+    pdf_page: '128'
+    printed_page: '97'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0026
+  claim_index: 26
+  claim_text: Tipu carried on the war about a year without result, and the Treaty
+    of Mangalore of March 1784 restored each side's conquests
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 128; 1658, printed p. 97
+    pdf_page: 128; 1658
+    printed_page: '97'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0027
+  claim_index: 27
+  claim_text: Tipu organised his army on the European model with Persian words of
+    command and used French officers to train soldiers without letting them become
+    a pressure group
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 130, printed p. 99
+    pdf_page: '130'
+    printed_page: '99'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0028
+  claim_index: 28
+  claim_text: In 1796 Tipu set up a Board of Admiralty, planned 22 battleships and
+    20 frigates, and established three dockyards; the plans did not fructify
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 130, printed p. 99
+    pdf_page: '130'
+    printed_page: '99'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0029
+  claim_index: 29
+  claim_text: Tipu is credited as a pioneer of rocket technology, wrote a manual on
+    rockets, and introduced sericulture
+  raw_status: Stated as supported; the sources describe rockets and a manual only
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 130, printed p. 99
+    pdf_page: '130'
+    printed_page: '99'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0030
+  claim_index: 30
+  claim_text: Tipu supported a Jacobin Club at Seringapatam in 1797, became a member
+    and planted the Tree of Liberty
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 130, printed p. 99
+    pdf_page: '130'
+    printed_page: '99'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0031
+  claim_index: 31
+  claim_text: The third war began over Travancore's purchase of Jalkottal and Cannanore;
+    Tipu declared war in April 1790
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 128, printed p. 97
+    pdf_page: '128'
+    printed_page: '97'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0032
+  claim_index: 32
+  claim_text: Tipu defeated Meadows in 1790; Cornwallis took command in 1791, captured
+    Bangalore in March 1791 and attacked Seringapatam twice with Maratha and Nizam
+    support
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 128; 1659, printed p. 97
+    pdf_page: 128; 1659
+    printed_page: '97'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0033
+  claim_index: 33
+  claim_text: The Treaty of Seringapatam of 1792 took about half of Mysore's territory,
+    with Baramahal, Dindigul and Malabar to the English
+  raw_status: Stated as supported; the sources give nearly half and half, and the
+    station writes about half
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 128, 129; 1659, printed p. 97, 98
+    pdf_page: 128, 129; 1659
+    printed_page: 97, 98
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0034
+  claim_index: 34
+  claim_text: The cession was divided so that each ally's share touched its own boundary,
+    the Nizam took the largest share, and Travancore gained almost nothing
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1659, 1660
+    pdf_page: 1659, 1660
+    printed_page: ''
+    source_class: scholarship
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0035
+  claim_index: 35
+  claim_text: A war indemnity of three crore rupees was imposed, half immediately
+    and the rest in instalments, with Tipu's two sons held as hostages
+  raw_status: Stated as supported; Krishna Reddy gives 3.6 crore total with 1.6 crore
+    immediate
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 129; 1659, printed p. 98
+    pdf_page: 129; 1659
+    printed_page: '98'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0036
+  claim_index: 36
+  claim_text: Tipu fulfilled the treaty and got his sons released; in 1796 he refused
+    to place the Wodeyar minor on the throne and declared himself sultan
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 129, printed p. 98
+    pdf_page: '129'
+    printed_page: '98'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0037
+  claim_index: 37
+  claim_text: Wellesley became Governor General in 1798 and the chargesheet against
+    Tipu named envoys to Arabia, Afghanistan, Kabul, Zaman Shah, the Isle of France
+    and Versailles
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 129, printed p. 98
+    pdf_page: '129'
+    printed_page: '98'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0038
+  claim_index: 38
+  claim_text: The fourth war ran from 17 April to 4 May 1799 and ended with the fall
+    of Seringapatam; Tipu was defeated by Stuart and then Harris, with Arthur Wellesley
+    present
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 129; 1660, printed p. 98
+    pdf_page: 129; 1660
+    printed_page: '98'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0039
+  claim_index: 39
+  claim_text: Tipu died fighting; his family was interned at Vellore and his treasures
+    confiscated
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 131; 1660, printed p. 100
+    pdf_page: 131; 1660
+    printed_page: '100'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0040
+  claim_index: 40
+  claim_text: The English placed Krishnaraja III, a boy of the Wodeyar family, on
+    the throne on treaty terms; the Marathas refused Soonda and Harponelly; the Nizam
+    took Gooty and Gurramkonda; the English took Kanara, Wynad, Coimbatore, Dwaraporam
+    and Seringapatam
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 131; 1660, printed p. 100
+    pdf_page: 131; 1660
+    printed_page: '100'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0041
+  claim_index: 41
+  claim_text: The Maratha confederacy assigned each prominent family a sphere of influence;
+    the five houses were the Gaekwad, the Bhonsle, the Holkar, the Sindhia and the
+    Peshwa
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 132, printed p. 101
+    pdf_page: '132'
+    printed_page: '101'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0042
+  claim_index: 42
+  claim_text: The Third Battle of Panipat in 1761 and Madhavrao I's death in 1772
+    weakened the Peshwa's control, and the chiefs quarrelled more often than they
+    united
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 132, printed p. 101
+    pdf_page: '132'
+    printed_page: '101'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0043
+  claim_index: 43
+  claim_text: Narayanrao was assassinated by Raghunathrao; Sawai Madhavrao was born
+    after his father's death; twelve chiefs under Nana Phadnavis ruled as regents
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 133, printed p. 102
+    pdf_page: '133'
+    printed_page: '102'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0044
+  claim_index: 44
+  claim_text: The Treaty of Surat of 1775 ceded Salsette and Bassein and part of the
+    Surat and Bharuch revenues for 2,500 soldiers
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 133; 1663, printed p. 102
+    pdf_page: 133; 1663
+    printed_page: '102'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0045
+  claim_index: 45
+  claim_text: The Calcutta Council condemned the Treaty of Surat and made the Treaty
+    of Purandhar in 1776; Bombay rejected it, and in 1777 Nana Phadnavis granted the
+    French a west-coast port
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 133; 1663, printed p. 102
+    pdf_page: 133; 1663
+    printed_page: '102'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0046
+  claim_index: 46
+  claim_text: Mahadji Sindhia drew the English into the ghats near Talegaon, attacked
+    the Khopali supply base, used scorched earth, and forced the surrender at Wadgaon
+    in mid-January 1779
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 134; 1663, printed p. 103
+    pdf_page: 134; 1663
+    printed_page: '103'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0047
+  claim_index: 47
+  claim_text: Hastings rejected the Treaty of Wadgaon; Goddard took Ahmedabad in February
+    1779 and Bassein in December 1780, Popham took Gwalior in August 1780, and Camac
+    defeated Sindhia at Sipri in February 1781
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 134, printed p. 103
+    pdf_page: '134'
+    printed_page: '103'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0048
+  claim_index: 48
+  claim_text: Sindhia proposed the Treaty of Salbai, signed in May 1782, ratified
+    by Hastings in June 1782 and Phadnavis in February 1783, guaranteeing twenty years
+    of peace
+  raw_status: Stated as supported; the station does not call the role mediation
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 134; 1664, printed p. 103
+    pdf_page: 134; 1664
+    printed_page: '103'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0049
+  claim_index: 49
+  claim_text: Salbai kept Salsette with the English, restored everything taken since
+    Purandhar, and made Sindhia the mutual guarantor of the terms
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 134, 135; 1664, printed p. 103, 104
+    pdf_page: 134, 135; 1664
+    printed_page: 103, 104
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0050
+  claim_index: 50
+  claim_text: Bajirao II became Peshwa after Madhavrao Narayan's suicide in 1795;
+    Nana Phadnavis died in 1800; the Peshwa murdered Vithuji on 1 April 1801
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 135, printed p. 104
+    pdf_page: '135'
+    printed_page: '104'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0051
+  claim_index: 51
+  claim_text: Holkar defeated the Peshwa and Sindhia at Hadapsar on 25 October 1802;
+    Bajirao fled to Bassein and signed a treaty on 31 December 1802
+  raw_status: 'Source conflict: Krishna Reddy dates the treaty 13 December 1802 and
+    the station states both'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 135; 1664, printed p. 104
+    pdf_page: 135; 1664
+    printed_page: '104'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: conflicted
+- claim_id: kb-h16-s5-0052
+  claim_index: 52
+  claim_text: Under Bassein the Peshwa received 6,000 infantry with artillery permanently
+    stationed, ceded revenue of Rs 26 lakh, surrendered Surat, gave up chauth claims
+    on the Nizam and submitted his foreign relations to English control
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 135, 136; 1664, 1665, printed p. 104, 105
+    pdf_page: 135, 136; 1664, 1665
+    printed_page: 104, 105
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0053
+  claim_index: 53
+  claim_text: Arthur Wellesley defeated the combined forces of Sindhia and Bhonsle
+    at Assaye and Argaon in 1803
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 136; 1661, printed p. 105
+    pdf_page: 136; 1661
+    printed_page: '105'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0054
+  claim_index: 54
+  claim_text: Bhonsle signed at Deogaon on 17 December 1803, ceding Cuttack and Balasore
+    and accepting a British envoy
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 136; 1665, printed p. 105
+    pdf_page: 136; 1665
+    printed_page: '105'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0055
+  claim_index: 55
+  claim_text: Sindhia signed at Surji-Anjangaon on 30 December 1803, ceding the Ganga-Yamuna
+    doab and control of Delhi, Agra and the Rajput states; the Company was to provide
+    six battalions paid from ceded revenues
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 136; 1665, 1666, printed p. 105
+    pdf_page: 136; 1665, 1666
+    printed_page: '105'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0056
+  claim_index: 56
+  claim_text: Holkar's coalition attempt failed and the war ended with the Treaty
+    of Rajpurghat, dated 1806 by Spectrum and 24 December 1805 by Krishna Reddy
+  raw_status: 'Source conflict: the station states both'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 136; 1666, printed p. 105
+    pdf_page: 136; 1666
+    printed_page: '105'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: conflicted
+- claim_id: kb-h16-s5-0057
+  claim_index: 57
+  claim_text: The Pindaris were mercenaries attached to Maratha armies who plundered
+    when the Marathas weakened; Amir Khan and Karim Khan surrendered and Chitu fled
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Tamil Nadu Board
+    locator: PDF p. 137; 26, printed p. 106
+    pdf_page: 137; 26
+    printed_page: '106'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0058
+  claim_index: 58
+  claim_text: Hastings assembled a force of 1,13,000 men and 300 guns, attacking from
+    four sides, and the Pindaris were suppressed by 1818
+  raw_status: Stated as supported, single witness for the numbers
+  source:
+    book: Tamil Nadu Board
+    locator: PDF p. 26
+    pdf_page: '26'
+    printed_page: ''
+    source_class: scholarship
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0059
+  claim_index: 59
+  claim_text: The Peshwa attacked the Residency at Poona, Appa Sahib at Nagpur, and
+    the Holkar prepared for war; the Peshwa was defeated at Khirki, the Bhonsle at
+    Sitabuldi and the Holkar at Mahidpur
+  raw_status: Stated as supported; the station writes Khadki with Kirkee in brackets
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 137, 138, printed p. 106, 107
+    pdf_page: 137, 138
+    printed_page: 106, 107
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0060
+  claim_index: 60
+  claim_text: Kirkee and Sitabaldi are the spellings used by Krishna Reddy's chronology
+    and the Tamil Nadu board for the same two actions
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy; Tamil Nadu Board
+    locator: PDF p. 1616; 26
+    pdf_page: 1616; 26
+    printed_page: ''
+    source_class: scholarship
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0061
+  claim_index: 61
+  claim_text: One source dates the Holkar's defeat to 21 December 1817 but places
+    it at Baroda, so the day and the place cannot both be asserted
+  raw_status: 'Source conflict: the station uses December 1817 at Mahidpur'
+  source:
+    book: Tamil Nadu Board; Spectrum 2020
+    locator: PDF p. 26; 138, printed p. 107
+    pdf_page: 26; 138
+    printed_page: '107'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: conflicted
+- claim_id: kb-h16-s5-0062
+  claim_index: 62
+  claim_text: The third war is dated 1817 to 1819 by Spectrum and 1817 to 1818 by
+    Krishna Reddy
+  raw_status: 'Source conflict: the station uses 1817 to 1819 and explains the difference'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 137; 1662, printed p. 106
+    pdf_page: 137; 1662
+    printed_page: '106'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: conflicted
+- claim_id: kb-h16-s5-0063
+  claim_index: 63
+  claim_text: A new Treaty of Poona was signed in June 1817 and the Treaty of Gwalior
+    with Sindhia in November 1817, with Sindhia to provide 5,000 horse and British
+    forces admitted to Handi and Asirgarh
+  raw_status: Stated as supported; Krishna Reddy dates Gwalior 5 November 1817
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 138; 1666, 1667, printed p. 107
+    pdf_page: 138; 1666, 1667
+    printed_page: '107'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0064
+  claim_index: 64
+  claim_text: The Treaty of Mandasor with the Holkar in January 1818 ceded claims
+    south of the Satpura hills and north of the Bundi hills and accepted a British
+    field force and minister
+  raw_status: Stated as supported; Krishna Reddy dates it 6 January 1818 and numbers
+    him Malhar Rao Holkar II
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 138; 1667, printed p. 107
+    pdf_page: 138; 1667
+    printed_page: '107'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0065
+  claim_index: 65
+  claim_text: The Peshwa surrendered in June 1818, the confederacy was dissolved,
+    the Peshwaship abolished, and Bajirao became a British retainer at Bithur near
+    Kanpur on a pension
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 138; 1616, printed p. 107
+    pdf_page: 138; 1616
+    printed_page: '107'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0066
+  claim_index: 66
+  claim_text: Pratap Singh, a descendant of Shivaji, was made ruler of a small principality
+    at Satara
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 138; 1662, printed p. 107
+    pdf_page: 138; 1662
+    printed_page: '107'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0067
+  claim_index: 67
+  claim_text: Asirgarh capitulated in 1819
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1616
+    pdf_page: '1616'
+    printed_page: ''
+    source_class: scholarship
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0068
+  claim_index: 68
+  claim_text: The Company paid salaries regularly and most Indian rulers did not have
+    enough money to do so; the Marathas at times diverted campaigns to collect revenue
+    to pay troops
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 115, 116, printed p. 84, 85
+    pdf_page: 115, 116
+    printed_page: 84, 85
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0069
+  claim_index: 69
+  claim_text: Indian rulers depended on personal retinues or mercenary elements not
+    amenable to discipline, who could rebel or join opponents
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 116, printed p. 85
+    pdf_page: '116'
+    printed_page: '85'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0070
+  claim_index: 70
+  claim_text: Company officers were selected by reliability and skill rather than
+    hereditary or clan ties, and the Company had a long list of second-line leaders
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 116, printed p. 85
+    pdf_page: '116'
+    printed_page: '85'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0071
+  claim_index: 71
+  claim_text: Company income paid dividends and financed its Indian wars, and English
+    trade profits and sea power made resources available in time of need
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 116, 117, printed p. 85, 86
+    pdf_page: 116, 117
+    printed_page: 85, 86
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0072
+  claim_index: 72
+  claim_text: Many Indian rulers imported European arms and employed European officers
+    but their armies became imitators of the Company's
+  raw_status: Gloss and judgement in the textbook, marked as such in the prose
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 115, printed p. 84
+    pdf_page: '115'
+    printed_page: '84'
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0073
+  claim_index: 73
+  claim_text: In 1792 and 1803 territory was granted by defeated rulers in treaty
+    form, so the settlements are grants in form and conquests in fact
+  raw_status: 'Inference: the sources describe each treaty and never characterise
+    the route, so the classification is the station''s argument'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 128, 129; 136; 1659, 1665, printed p. 97, 98, 105
+    pdf_page: 128, 129; 136; 1659, 1665
+    printed_page: 97, 98, 105
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0074
+  claim_index: 74
+  claim_text: Mysore produced one treaty per war while the confederacy produced a
+    cluster of separate treaties, one per house
+  raw_status: 'Inference: drawn from the count of instruments across the range, not
+    stated on any one page'
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 127 to 138, printed p. 96 to 107
+    pdf_page: 127 to 138
+    printed_page: 96 to 107
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s5-0075
+  claim_index: 75
+  claim_text: The number of instruments in a settlement reflects the constitution
+    of the defeated state, one treasury against five
+  raw_status: 'Inference: the confederacy''s structure and the separate treaties are
+    each stated; the connection is the station''s reading'
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 132, 138, printed p. 101, 107
+    pdf_page: 132, 138
+    printed_page: 101, 107
+    source_class: secondary
+  station: S5
+  station_name: Two reformed armies (1767-1819)
+  status: verified
+- claim_id: kb-h16-s6-0001
+  claim_index: 1
+  claim_text: In 1807 Lord Minto sent Metcalfe to Lahore, Elphinstone to Kabul and
+    Malcolm to Teheran; Metcalfe's alliance offer failed over the cis-Sutlej question
+  raw_status: Stated as supported; Metcalfe at p146, Kabul and Teheran missions at
+    p141
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 141, 146, printed p. 110, 115
+    pdf_page: 141, 146
+    printed_page: 110, 115
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0002
+  claim_index: 2
+  claim_text: Ranjit Singh offered to accept an offensive and defensive alliance if
+    the English stayed neutral in a Sikh-Afghan war and recognised him sovereign of
+    the entire Punjab including the Malwa cis-Sutlej territories
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 146, printed p. 115
+    pdf_page: '146'
+    printed_page: '115'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0003
+  claim_index: 3
+  claim_text: Ranjit Singh signed the Treaty of Amritsar on 25 April 1809, accepting
+    the Sutlej as the boundary between his dominions and the Company's
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 146, printed p. 115
+    pdf_page: '146'
+    printed_page: '115'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0004
+  claim_index: 4
+  claim_text: The treaty checked Ranjit Singh's ambition to extend his rule over the
+    entire Sikh nation, and he then turned west, taking Multan in 1818, Kashmir in
+    1819 and Peshawar in 1834
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 146, printed p. 115
+    pdf_page: '146'
+    printed_page: '115'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0005
+  claim_index: 5
+  claim_text: In June 1838 Ranjit Singh signed the Tripartite Treaty but refused passage
+    to the British army through his territories to attack Dost Mohammad
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 146, printed p. 115
+    pdf_page: '146'
+    printed_page: '115'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0006
+  claim_index: 6
+  claim_text: Ranjit Singh died in June 1839
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 146, printed p. 115
+    pdf_page: '146'
+    printed_page: '115'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0007
+  claim_index: 7
+  claim_text: Kharak Singh was not efficient; court factions became active in his
+    brief reign and he died suddenly in 1839
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 147, printed p. 116
+    pdf_page: '147'
+    printed_page: '116'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0008
+  claim_index: 8
+  claim_text: Nav Nihal Singh died by accident while returning from his father's funeral,
+    producing an anarchic situation in the Punjab
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 147, printed p. 116
+    pdf_page: '147'
+    printed_page: '116'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0009
+  claim_index: 9
+  claim_text: Sher Singh succeeded and was murdered in late 1843
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 147, printed p. 116
+    pdf_page: '147'
+    printed_page: '116'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0010
+  claim_index: 10
+  claim_text: Three rulers were murdered within six years, 1839 to 1845, and Dalip
+    Singh, a minor son of Ranjit, succeeded in 1845
+  raw_status: Stated as supported; the sources do not agree on how the first two died,
+    and the prose records both accounts
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1668
+    pdf_page: '1668'
+    printed_page: ''
+    source_class: scholarship
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0011
+  claim_index: 11
+  claim_text: Daleep Singh was proclaimed Maharaja with Rani Jindan as regent and
+    Hira Singh Dogra as wazir
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 147, printed p. 116
+    pdf_page: '147'
+    printed_page: '116'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0012
+  claim_index: 12
+  claim_text: Hira Singh was murdered in 1844; Jawahar Singh was deposed and put to
+    death in 1845; Lal Singh became wazir and Teja Singh commander of the forces
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 147, printed p. 116
+    pdf_page: '147'
+    printed_page: '116'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0013
+  claim_index: 13
+  claim_text: Ranjit Singh's able generals, Mohkam Chand, Dewan Chand, Hari Singh
+    Nalwa and Ram Dayal, were already dead; pay was irregular; unworthy appointments
+    produced indiscipline
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 147, printed p. 116
+    pdf_page: '147'
+    printed_page: '116'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0014
+  claim_index: 14
+  claim_text: The army, the pillar of the Sikh state, was far less strong than it
+    appeared, and the absence of control over the Khalsa is listed as a cause of the
+    first war
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 147; 1668, printed p. 116
+    pdf_page: 147; 1668
+    printed_page: '116'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0015
+  claim_index: 15
+  claim_text: The Lahore government allowed British troops to pass through its territory
+    twice, once retreating from Afghanistan and once marching back, and the marches
+    caused commotion and economic dislocation
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 147, printed p. 116
+    pdf_page: '147'
+    printed_page: '116'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0016
+  claim_index: 16
+  claim_text: The English traded in Sindh under a farman of the Mughal Emperor of
+    1630 giving them in Sindhi ports the privileges they enjoyed elsewhere
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 140, printed p. 109
+    pdf_page: '140'
+    printed_page: '109'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0017
+  claim_index: 17
+  claim_text: A factory was built at Thatta in 1758 under a parwana of the Kallora
+    prince Ghulam Shah, who ratified the treaty in 1761 and excluded other Europeans;
+    the advantage lasted until 1775
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 140, printed p. 109
+    pdf_page: '140'
+    printed_page: '109'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0018
+  claim_index: 18
+  claim_text: The Talpuras, a Baluch tribe, settled in Sindh in the 1770s and under
+    Mir Fath Ali Khan held the country by 1783; the Char Yar divided it in 1800 and
+    called themselves the Amirs
+  raw_status: Stated as supported; Krishna Reddy dates the Amirs to 1783 and names
+    three units, Hyderabad, Mirpur and Khairpur
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 140, printed p. 109
+    pdf_page: '140'
+    printed_page: '109'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0019
+  claim_index: 19
+  claim_text: In 1809 Lord Minto sent an ambassador and concluded a friendship treaty
+    with the Amirs, their first treaty with the English, excluding the French and
+    exchanging agents
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 141; 1670, printed p. 110
+    pdf_page: 141; 1670
+    printed_page: '110'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0020
+  claim_index: 20
+  claim_text: The treaty was renewed in 1820 with an article excluding the Americans
+    and settling border disputes near Kachch
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 141, printed p. 110
+    pdf_page: '141'
+    printed_page: '110'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0021
+  claim_index: 21
+  claim_text: In 1832 Bentinck sent Colonel Pottinger; the treaty allowed free passage
+    and use of the Indus for trade but barred warships and war material, barred English
+    merchants from settling, required passports and barred military dues
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 141; 1670, printed p. 110
+    pdf_page: 141; 1670
+    printed_page: '110'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0022
+  claim_index: 22
+  claim_text: Auckland became Governor-General in 1836 and treated Sindh as a necessary
+    first step for his Afghan plans, since Ranjit Singh could resist coercion and
+    the Amirs could not
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 142, printed p. 111
+    pdf_page: '142'
+    printed_page: '111'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0023
+  claim_index: 23
+  claim_text: After Ranjit Singh took Rojhan, Pottinger was sent to Hyderabad; the
+    Amirs first refused and then signed in 1838, permitting English intervention with
+    the Sikhs and a Resident escorted by troops, making Sindh a protectorate
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 142, printed p. 111
+    pdf_page: '142'
+    printed_page: '111'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0024
+  claim_index: 24
+  claim_text: 'In February 1839, under threat of superior force, the Amirs accepted
+    a subsidiary treaty: a British force at Shikarpur and Bukkar, three lakh rupees
+    a year from the Amirs, no foreign negotiations, a store-room at Karachi, abolition
+    of Indus tolls and an auxiliary force for the Afghan war'
+  raw_status: Stated as supported; the three lakh figure is Grover's, quoted in Spectrum
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 143; 1670, printed p. 112
+    pdf_page: 143; 1670
+    printed_page: '112'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0025
+  claim_index: 25
+  claim_text: The first Anglo-Afghan war of 1839 to 1842 was fought on Sindhi soil
+    and the Amirs paid for it as the treaty required, and were then charged with hostility
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 143, printed p. 112
+    pdf_page: '143'
+    printed_page: '112'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0026
+  claim_index: 26
+  claim_text: Ellenborough, pressed by the Afghan reverses, sent Outram to require
+    the cession of important provinces, fuel for steamers and an end to minting, and
+    a succession dispute was used to intervene through Napier
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 143, printed p. 112
+    pdf_page: '143'
+    printed_page: '112'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0027
+  claim_index: 27
+  claim_text: Napier was appointed British Resident in Sindh in 1842 in place of Outram;
+    he destroyed Imamgarh in 1843, the Baluchis attacked the Residency, and the Baluchi
+    army was defeated at Miani, with Sher Muhammad of Mirpur defeated at Dabo and
+    expelled
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1670, 1671
+    pdf_page: 1670, 1671
+    printed_page: ''
+    source_class: scholarship
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0028
+  claim_index: 28
+  claim_text: In 1843, under Governor-General Ellenborough, Sindh was merged into
+    the British Empire and Charles Napier was appointed its first governor
+  raw_status: Stated as supported; both sources print governor, and neither prints
+    civil governor
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 144; 1671, printed p. 113
+    pdf_page: 144; 1671
+    printed_page: '113'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0029
+  claim_index: 29
+  claim_text: The whole of Sindh capitulated quickly and the Amirs were made captives
+    and banished from Sindh
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 143, printed p. 112
+    pdf_page: '143'
+    printed_page: '112'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0030
+  claim_index: 30
+  claim_text: The causes of the annexation of Sindh were deliberately manufactured,
+    and the annexation followed the loss of prestige in Afghanistan
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 144, printed p. 113
+    pdf_page: '144'
+    printed_page: '113'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0031
+  claim_index: 31
+  claim_text: Elphinstone remarked that coming from Afghanistan it put one in mind
+    of a bully knocked down in the street who went home to beat his wife in revenge
+  raw_status: Attributed quotation, printed in the source
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 144, printed p. 113
+    pdf_page: '144'
+    printed_page: '113'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0032
+  claim_index: 32
+  claim_text: Napier wrote that there was no right to seize Sindh yet it would be
+    done, and Outram wrote that he was sick of a policy of the sword
+  raw_status: Attributed quotations, printed in the source
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 144, printed p. 113
+    pdf_page: '144'
+    printed_page: '113'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0033
+  claim_index: 33
+  claim_text: Napier is said to have telegraphed the Governor-General that he had
+    sinned, after occupying Sindh
+  raw_status: Reported anecdote in the source, marked as reported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1671
+    pdf_page: '1671'
+    printed_page: ''
+    source_class: scholarship
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0034
+  claim_index: 34
+  claim_text: The Sikh army crossed the Sutlej on 11 December 1845, which gave the
+    English the justification to declare war
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 147, 148, printed p. 116, 117
+    pdf_page: 147, 148
+    printed_page: 116, 117
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0035
+  claim_index: 35
+  claim_text: The causes of the first war were the anarchy after Ranjit Singh, the
+    suspicions raised in the Sikh army by the Company's campaigns and the annexation
+    of Sindh, and the increase of English troops near the border
+  raw_status: Stated as supported; Spectrum gives causes, Krishna Reddy corroborates
+    Sindh 1843
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 148; 1668, printed p. 117
+    pdf_page: 148; 1668
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0036
+  claim_index: 36
+  claim_text: Spectrum traces the suspicions of the Sikh army to the Company's military
+    campaigns of that period, which it dates to 1841, the year it also prints for
+    the annexation of Sindh; the same book dates the annexation of Sindh to 1843
+  raw_status: 'Source conflict internal to one book: the station follows the same
+    book''s 1843 date for Sindh and drops Gwalior, uncarried here'
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 148, 144, printed p. 117, 113
+    pdf_page: 148, 144
+    printed_page: 117, 113
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: conflicted
+- claim_id: kb-h16-s6-0037
+  claim_index: 37
+  claim_text: The Company's encirclement of the Punjab included Ferozpur in 1835,
+    Shikarpur in 1836, Residents at Ludhiana and in Sindh by 1838, and an army on
+    that frontier rising from 2,500 in 1836 to 14,000 in 1843
+  raw_status: Stated as supported; single witness for the numbers
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1668
+    pdf_page: '1668'
+    printed_page: ''
+    source_class: scholarship
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0038
+  claim_index: 38
+  claim_text: The British had 20,000 to 30,000 troops and the Sikhs about 50,000 under
+    the overall command of Lal Singh
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 148, printed p. 117
+    pdf_page: '148'
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0039
+  claim_index: 39
+  claim_text: The Sikhs were defeated at Mudki on 18 December 1845 and at Ferozeshah
+    on 21 and 22 December 1845, with Teja Singh in command at the second
+  raw_status: Stated as supported; Krishna Reddy prints Ferozpur for the same engagement
+    and mistypes the year
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 148; 1668, printed p. 117
+    pdf_page: 148; 1668
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0040
+  claim_index: 40
+  claim_text: The Sikhs were defeated at Aliwal on 28 January 1846 and at Sobraon
+    on 10 February 1846, the second characterized by Krishna Reddy as among the hardest
+    fought battles in Indian history
+  raw_status: Stated as supported; dates from Spectrum, hardest-fought characterization
+    from Krishna Reddy
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 148; 1668, printed p. 117
+    pdf_page: 148; 1668
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0041
+  claim_index: 41
+  claim_text: Lahore fell to the British forces on 20 February 1846 without a fight
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 148, printed p. 117
+    pdf_page: '148'
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0042
+  claim_index: 42
+  claim_text: Buddewal is listed by Spectrum among five successive Sikh defeats and
+    recorded by Krishna Reddy as a British defeat, Harry Smith being beaten there
+    by Ranjur Singh Majhithia
+  raw_status: 'Source conflict: the station names the engagement and assigns no winner'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 148; 1668, printed p. 117
+    pdf_page: 148; 1668
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: conflicted
+- claim_id: kb-h16-s6-0043
+  claim_index: 43
+  claim_text: The Sikh defeats are attributed by Spectrum to the treachery of Lal
+    Singh and Teja Singh
+  raw_status: Stated as the source's attribution; the station reports it as an allegation
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 148, printed p. 117
+    pdf_page: '148'
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0044
+  claim_index: 44
+  claim_text: The war indemnity under the Treaty of Lahore was more than one crore
+    of rupees, or one and a half crore in Krishna Reddy, of which only half could
+    be paid
+  raw_status: Source conflict on the amount; the station writes more than one crore
+    and records both
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 148; 1668, printed p. 117
+    pdf_page: 148; 1668
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: conflicted
+- claim_id: kb-h16-s6-0045
+  claim_index: 45
+  claim_text: The Jalandhar Doab, between the Beas and the Sutlej, was annexed to
+    the Company's dominions
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 148; 1668, printed p. 117
+    pdf_page: 148; 1668
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0046
+  claim_index: 46
+  claim_text: A British Resident was established at Lahore under Henry Lawrence; the
+    Sikh army was reduced; Daleep Singh was recognised with Rani Jindan as regent
+    and Lal Singh as wazir
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 148; 1668, printed p. 117
+    pdf_page: 148; 1668
+    printed_page: '117'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0047
+  claim_index: 47
+  claim_text: Because the indemnity could not be paid, Kashmir including Jammu was
+    sold to Gulab Singh; Spectrum prints the price as 75 lakh rupees and Krishna Reddy
+    prints no price
+  raw_status: 'Partial: the station states no figure for the sale because the witnesses
+    do not agree'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 148, 149; 1668, printed p. 117, 118
+    pdf_page: 148, 149; 1668
+    printed_page: 117, 118
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: pending
+- claim_id: kb-h16-s6-0048
+  claim_index: 48
+  claim_text: The transfer of Kashmir to Gulab Singh was formalised by a separate
+    treaty on 16 March 1846
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 149, printed p. 118
+    pdf_page: '149'
+    printed_page: '118'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0049
+  claim_index: 49
+  claim_text: The Treaty of Bhairowal of December 1846 removed Rani Jindan as regent
+    and set up a council of regency of eight Sikh sardars presided over by Henry Lawrence
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 149; 1669, printed p. 118
+    pdf_page: 149; 1669
+    printed_page: '118'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0050
+  claim_index: 50
+  claim_text: Under Bhairowal a British force was stationed at Lahore at a cost of
+    22 lakh rupees to the Sikhs, and the Governor-General took power to garrison any
+    fort in the Punjab
+  raw_status: Stated as supported; single witness for both terms
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1669
+    pdf_page: '1669'
+    printed_page: ''
+    source_class: scholarship
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0051
+  claim_index: 51
+  claim_text: Mulraj, governor of Multan, was replaced over an increase in annual
+    revenue, revolted and murdered the two English officers accompanying the new governor,
+    Vans Agnew and Anderson
+  raw_status: Stated as supported; Spectrum gives no names and Krishna Reddy names
+    both officers
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 149; 1669, printed p. 118
+    pdf_page: 149; 1669
+    printed_page: '118'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0052
+  claim_index: 52
+  claim_text: Sher Singh was sent to suppress the revolt and joined it, producing
+    a general uprising, and Dalhousie obtained the pretext to annex the Punjab
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 149; 1669, printed p. 118
+    pdf_page: 149; 1669
+    printed_page: '118'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0053
+  claim_index: 53
+  claim_text: Rani Jindan was sent to Benares as a pensioner, and by Krishna Reddy
+    was moved to Shaikpur and then Benares with a drastic reduction of pension
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 149; 1669, printed p. 118
+    pdf_page: 149; 1669
+    printed_page: '118'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0054
+  claim_index: 54
+  claim_text: Gough met Sher Singh at Ramnagar in 1848 with no result, and at Chillianwala
+    in January 1849 with no result
+  raw_status: Stated as supported; Krishna Reddy gives only the year 1849
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 149; 1669, printed p. 118
+    pdf_page: 149; 1669
+    printed_page: '118'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0055
+  claim_index: 55
+  claim_text: Multan was captured by Gough and Mulraj surrendered and was transported
+    for life
+  raw_status: Stated as supported; Spectrum records the revolt and not the sentence
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1669
+    pdf_page: '1669'
+    printed_page: ''
+    source_class: scholarship
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0056
+  claim_index: 56
+  claim_text: The Sikhs were finally defeated at Gujarat on 21 February 1849, the
+    Sikh army surrendered at Rawalpindi and the Afghan allies were chased out of India
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 149; 1669, printed p. 118
+    pdf_page: 149; 1669
+    printed_page: '118'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0057
+  claim_index: 57
+  claim_text: Gujarat is placed on the Jhelum by Spectrum and near the Chenab by Krishna
+    Reddy
+  raw_status: 'Source conflict: the station gives no river'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 149; 1669, printed p. 118
+    pdf_page: 149; 1669
+    printed_page: '118'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: conflicted
+- claim_id: kb-h16-s6-0058
+  claim_index: 58
+  claim_text: The war ended with the surrender of the Sikh army and Sher Singh in
+    1849 and the annexation of the Punjab
+  raw_status: Stated as supported; no source gives a day within 1849
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 150; 1669, printed p. 119
+    pdf_page: 150; 1669
+    printed_page: '119'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0059
+  claim_index: 59
+  claim_text: Daleep Singh was pensioned off and sent to England with his mother
+  raw_status: Stated as supported
+  source:
+    book: Krishna Reddy
+    locator: PDF p. 1670
+    pdf_page: '1670'
+    printed_page: ''
+    source_class: scholarship
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0060
+  claim_index: 60
+  claim_text: Dalhousie received the thanks of the British Parliament and a promotion
+    in the peerage as Marquess
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 150, printed p. 119
+    pdf_page: '150'
+    printed_page: '119'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0061
+  claim_index: 61
+  claim_text: A three-member board of commissioners governed the Punjab after annexation,
+    comprising Henry Lawrence, John Lawrence and Charles Mansel
+  raw_status: Stated as supported
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 150; 1670, printed p. 119
+    pdf_page: 150; 1670
+    printed_page: '119'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0062
+  claim_index: 62
+  claim_text: Ellenborough annexed Sindh and Hardinge fought the first Anglo-Sikh
+    war and concluded the Treaty of Lahore
+  raw_status: Stated as supported; second witnesses outside Spectrum
+  source:
+    book: Tamil Nadu Board; Udaan 2021
+    locator: PDF p. 34; 101, printed p. 53; 97
+    pdf_page: 34; 101
+    printed_page: 53; 97
+    source_class: scholarship
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0063
+  claim_index: 63
+  claim_text: Dalhousie's second Anglo-Sikh war of 1848 to 1849 ended in the annexation
+    of the Punjab in 1849
+  raw_status: Stated as supported
+  source:
+    book: Udaan 2021
+    locator: PDF p. 101, printed p. 97
+    pdf_page: '101'
+    printed_page: '97'
+    source_class: scholarship
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0064
+  claim_index: 64
+  claim_text: In 1846 a Sikh ruler, regency and wazir survived under a treaty with
+    a Resident at the court, while in 1849 the state was annexed with no treaty and
+    no recognised ruler
+  raw_status: Inference from the treaty terms and the annexation result, which the
+    sources state separately and never compare
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 148, 149, 150; 1668, 1669, printed p. 117, 118, 119
+    pdf_page: 148, 149, 150; 1668, 1669
+    printed_page: 117, 118, 119
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0065
+  claim_index: 65
+  claim_text: The 1846 settlement combined a cession, a sale to a third party and
+    a protectorate inside one document
+  raw_status: 'Inference: each clause is stated and the threefold reading is the station''s
+    argument'
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 148, 149, printed p. 117, 118
+    pdf_page: 148, 149
+    printed_page: 117, 118
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0066
+  claim_index: 66
+  claim_text: The sign of the terminal case is that no Indian sovereign remained whose
+    signature the settlement needed
+  raw_status: 'Inference: the banishment of the Amirs and the annexation without treaty
+    are stated, and the criterion is the station''s argument'
+  source:
+    book: Spectrum 2020; Krishna Reddy
+    locator: PDF p. 143, 144, 150; 1670, 1671, printed p. 112, 113, 119
+    pdf_page: 143, 144, 150; 1670, 1671
+    printed_page: 112, 113, 119
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+- claim_id: kb-h16-s6-0067
+  claim_index: 67
+  claim_text: Annexation on the ground of conquest did not require the legal theory
+    that later organised annexation in other states
+  raw_status: Inference from the sequence; the doctrine and its roster are taught
+    in H17 and are not narrated here
+  source:
+    book: Spectrum 2020
+    locator: PDF p. 150, printed p. 119
+    pdf_page: '150'
+    printed_page: '119'
+    source_class: secondary
+  station: S6
+  station_name: The treaty and the annexation (1843-1849)
+  status: verified
+schema_version: kimi-5.1-track-a
+station_distribution:
+  S1: 77
+  S2: 47
+  S3: 53
+  S4: 54
+  S5: 75
+  S6: 67
+status_summary:
+  conflicted: 18
+  pending: 10
+  verified: 345
+title: Advent of Europeans and British Territorial Expansion
+topic_id: h16-advent-europeans-expansion
+total_claims: 373

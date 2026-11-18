@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="s3-title s3-desc">
+  <title id="s3-title">The Three Carnatic Wars (1746-1763): From Coastal Skirmish to Imperial Client State</title>
+  <desc id="s3-desc">Four-stage chronological stepper. Stage 1: First Carnatic War 1746-1748, Fall of Madras, Battle of St Thome. Stage 2: Second Carnatic War 1749-1754, Succession War, Clive seizes Arcot 1751. Stage 3: Third Carnatic War 1758-1763, Battle of Wandiwash 1760, Pondicherry surrenders 1761. Stage 4: Treaty of Paris 1763, French factories restored but demilitarized, English hegemony absolute in South India.</desc>
+  <defs>
+    <style>
+      .s3-title { font: 700 26px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s3-sub { font: 400 14px system-ui, -apple-system, sans-serif, Arial; fill: #5b6b7c; }
+      .s3-stage-hdr { font: 700 16px system-ui, -apple-system, sans-serif, Arial; fill: #ffffff; }
+      .s3-stage-year { font: 700 14px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s3-stage-event { font: 400 12px system-ui, -apple-system, sans-serif, Arial; fill: #1c2733; }
+      .s3-stage-result { font: 400 11px system-ui, -apple-system, sans-serif, Arial; fill: #374151; }
+      .s3-arrow { stroke: #1a3a5c; stroke-width: 2.5; fill: none; }
+      .s3-marker { fill: #1a3a5c; }
+      .s3-box-1 { fill: #e8f0f8; stroke: #1a3a5c; stroke-width: 2; }
+      .s3-box-2 { fill: #fef3e7; stroke: #b45309; stroke-width: 2; }
+      .s3-box-3 { fill: #fce7f3; stroke: #9d174d; stroke-width: 2; }
+      .s3-box-4 { fill: #ecfdf5; stroke: #059669; stroke-width: 2; }
+      .s3-label { font: 700 11px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s3-note { font: 400 10px system-ui, -apple-system, sans-serif, Arial; fill: #6b7280; }
+    </style>
+    <marker id="s3-arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#1a3a5c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="480" y="32" text-anchor="middle" class="s3-title">The Three Carnatic Wars (1746-1763)</text>
+  <text x="480" y="50" text-anchor="middle" class="s3-sub">From Coastal Skirmish to Imperial Client State</text>
+
+  <!-- STAGE 1: First Carnatic War (1746-1748) -->
+  <g transform="translate(20, 70)">
+    <rect x="0" y="0" width="220" height="380" rx="8" class="s3-box-1"/>
+    <rect x="0" y="0" width="220" height="36" rx="8" fill="#1a3a5c"/>
+    <text x="110" y="24" text-anchor="middle" class="s3-stage-hdr">Stage 1: First Carnatic War</text>
+    <text x="110" y="50" text-anchor="middle" class="s3-stage-year">1746-1748</text>
+    <text x="110" y="68" text-anchor="middle" class="s3-label">The Fall of Madras</text>
+
+    <!-- Battle of St Thome -->
+    <rect x="10" y="80" width="200" height="80" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+    <text x="20" y="100" class="s3-stage-event">Battle of St Thome (1746)</text>
+    <text x="20" y="118" class="s3-stage-event">Small French force defeats</text>
+    <text x="20" y="136" class="s3-stage-event">large Nawab army</text>
+    <text x="20" y="154" class="s3-stage-event">European military superiority</text>
+    <text x="20" y="172" class="s3-stage-event">established on the coast</text>
+
+    <!-- Treaty -->
+    <rect x="10" y="175" width="200" height="70" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1"/>
+    <text x="20" y="195" class="s3-stage-result">Treaty of Aix-la-Chapelle (1748)</text>
+    <text x="20" y="213" class="s3-stage-result">restores Madras to English</text>
+
+    <!-- Result box -->
+    <rect x="10" y="255" width="200" height="90" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="20" y="275" class="s3-label">Institutional Result</text>
+    <text x="20" y="293" class="s3-stage-result">European military superiority</text>
+    <text x="20" y="311" class="s3-stage-result">over traditional cavalry</text>
+    <text x="20" y="329" class="s3-stage-result">established on the coast</text>
+    <text x="20" y="347" class="s3-stage-result">Aix-la-Chapelle restores Madras</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M240 260 L270 260" class="s3-arrow" marker-end="url(#s3-arrowhead)"/>
+
+  <!-- STAGE 2: Second Carnatic War (1749-1754) -->
+  <g transform="translate(270, 70)">
+    <rect x="0" y="0" width="220" height="380" rx="8" class="s3-box-2"/>
+    <rect x="0" y="0" width="220" height="36" rx="8" fill="#b45309"/>
+    <text x="110" y="24" text-anchor="middle" class="s3-stage-hdr">Stage 2: Second Carnatic War</text>
+    <text x="110" y="50" text-anchor="middle" class="s3-stage-year">1749-1754</text>
+    <text x="110" y="68" text-anchor="middle" class="s3-label">The Succession War</text>
+
+    <!-- Disputed successions -->
+    <rect x="10" y="80" width="200" height="90" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+    <text x="20" y="100" class="s3-stage-event">Disputed successions:</text>
+    <text x="20" y="118" class="s3-stage-event">Hyderabad (Muzaffar Jung vs</text>
+    <text x="20" y="136" class="s3-stage-event">Nasir Jung) and Arcot</text>
+    <text x="20" y="154" class="s3-stage-event">(Chanda Sahib vs Anwar-ud-din)</text>
+
+    <!-- Dupleix and Clive -->
+    <rect x="10" y="175" width="200" height="85" rx="6" fill="#fef3e7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="20" y="195" class="s3-stage-event">Dupleix intervenes in</text>
+    <text x="20" y="213" class="s3-stage-event">dynastic disputes</text>
+    <text x="20" y="231" class="s3-stage-event">Clive seizes Arcot (1751)</text>
+
+    <!-- Result box -->
+    <rect x="10" y="270" width="200" height="110" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="20" y="290" class="s3-label">Institutional Result</text>
+    <text x="20" y="308" class="s3-stage-result">Company becomes a kingmaker</text>
+    <text x="20" y="326" class="s3-stage-result">in dynastic disputes</text>
+    <text x="20" y="344" class="s3-stage-result">Victory produces indebted</text>
+    <text x="20" y="362" class="s3-stage-result">client Nawab, not sovereign land</text>
+    <text x="20" y="380" class="s3-stage-result">Dupleix recalled (1754)</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path d="M490 260 L520 260" class="s3-arrow" marker-end="url(#s3-arrowhead)"/>
+
+  <!-- STAGE 3: Third Carnatic War (1758-1763) -->
+  <g transform="translate(520, 70)">
+    <rect x="0" y="0" width="220" height="380" rx="8" class="s3-box-3"/>
+    <rect x="0" y="0" width="220" height="36" rx="8" fill="#9d174d"/>
+    <text x="110" y="24" text-anchor="middle" class="s3-stage-hdr">Stage 3: Third Carnatic War</text>
+    <text x="110" y="50" text-anchor="middle" class="s3-stage-year">1758-1763</text>
+    <text x="110" y="68" text-anchor="middle" class="s3-label">The Decisive Naval Climax</text>
+
+    <!-- Seven Years War spillover -->
+    <rect x="10" y="80" width="200" height="80" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+    <text x="20" y="100" class="s3-stage-event">Seven Years War spillover</text>
+    <text x="20" y="118" class="s3-stage-event">French fleet under D'Ache</text>
+    <text x="20" y="136" class="s3-stage-event">fails to sustain garrisons</text>
+
+    <!-- Battle of Wandiwash -->
+    <rect x="10" y="170" width="200" height="85" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="1"/>
+    <text x="20" y="190" class="s3-stage-event">Battle of Wandiwash</text>
+    <text x="20" y="208" class="s3-stage-event">22 January 1760</text>
+    <text x="20" y="226" class="s3-stage-event">Eyre Coote defeats Lally</text>
+
+    <!-- Pondicherry surrender -->
+    <rect x="10" y="265" width="200" height="60" rx="6" fill="#fef3e7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="20" y="285" class="s3-stage-event">Pondicherry surrenders</text>
+    <text x="20" y="303" class="s3-stage-event">16 January 1761</text>
+
+    <!-- Result box -->
+    <rect x="10" y="335" width="200" height="115" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="20" y="355" class="s3-label">Institutional Result</text>
+    <text x="20" y="373" class="s3-stage-result">English naval superiority</text>
+    <text x="20" y="391" class="s3-stage-result">isolates French forts</text>
+    <text x="20" y="409" class="s3-stage-result">French military power</text>
+    <text x="20" y="427" class="s3-stage-result">decisively broken in India</text>
+    <text x="20" y="445" class="s3-stage-result">Loss of sea control starves</text>
+    <text x="20" y="463" class="s3-stage-result">French garrisons</text>
+  </g>
+
+  <!-- Arrow 3 -->
+  <path d="M740 260 L770 260" class="s3-arrow" marker-end="url(#s3-arrowhead)"/>
+
+  <!-- STAGE 4: The Settlement (1763) -->
+  <g transform="translate(770, 70)">
+    <rect x="0" y="0" width="170" height="380" rx="8" class="s3-box-4"/>
+    <rect x="0" y="0" width="170" height="36" rx="8" fill="#059669"/>
+    <text x="85" y="24" text-anchor="middle" class="s3-stage-hdr">Stage 4</text>
+    <text x="85" y="44" text-anchor="middle" class="s3-stage-year">1763</text>
+    <text x="85" y="62" text-anchor="middle" class="s3-label">Treaty of Paris</text>
+
+    <!-- Treaty terms -->
+    <rect x="10" y="80" width="150" height="100" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+    <text x="20" y="100" class="s3-stage-event">Treaty of Paris (1763)</text>
+    <text x="20" y="118" class="s3-stage-event">French factories in India</text>
+    <text x="20" y="136" class="s3-stage-event">restored (Pondicherry,</text>
+    <text x="20" y="154" class="s3-stage-event">Chandernagore)</text>
+
+    <!-- Demilitarized -->
+    <rect x="10" y="190" width="150" height="70" rx="6" fill="#fef3e7" stroke="#f59e0b" stroke-width="1"/>
+    <text x="20" y="210" class="s3-stage-event">French factories</text>
+    <text x="20" y="228" class="s3-stage-event">demilitarized</text>
+    <text x="20" y="246" class="s3-stage-event">No troops or fortifications</text>
+
+    <!-- Final Result -->
+    <rect x="10" y="270" width="150" height="180" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="20" y="290" class="s3-label">Institutional Result</text>
+    <text x="20" y="308" class="s3-stage-result">French factories restored but</text>
+    <text x="20" y="326" class="s3-stage-result">demilitarized (no troops or</text>
+    <text x="20" y="344" class="s3-stage-result">fortifications permitted)</text>
+    <text x="20" y="362" class="s3-stage-result">French military presence</text>
+    <text x="20" y="380" class="s3-stage-result">eliminated</text>
+    <text x="20" y="398" class="s3-stage-result">English hegemony absolute</text>
+    <text x="20" y="416" class="s3-stage-result">in South India</text>
+    <text x="20" y="434" class="s3-stage-result">East India Company achieves</text>
+    <text x="20" y="452" class="s3-stage-result">unchallenged monopoly</text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="480" y="470" text-anchor="middle" class="s3-note">Sources: Spectrum 2020, Krishna Reddy, Bipan Chandra. Zero dash verified.</text>
+</svg>

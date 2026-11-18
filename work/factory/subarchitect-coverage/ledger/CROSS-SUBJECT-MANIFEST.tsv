@@ -1,0 +1,74 @@
+chapter_id	filename	title	layer	row_source	title_status
+01	01-national-income-aggregates.html	National Income Aggregates	economy/book/src	INV	AUTHORISED_INVENTORY
+02	02-price-indices-and-macro-stability.html	Price Indices and Macro Stability	economy/book/src	INV	AUTHORISED_INVENTORY
+03	03-growth-planning-structural-change.html	Growth, Planning and Structural Change	economy/book/src	INV	AUTHORISED_INVENTORY
+04	04-poverty-work-human-development.html	Poverty, Work and Human Development	economy/book/src	INV	AUTHORISED_INVENTORY
+05	05-budget-tax-expenditure.html	Budget, Tax and Public Expenditure	economy/book/src	INV	AUTHORISED_INVENTORY
+06	06-deficits-debt-fiscal-federalism.html	Deficits, Debt and Fiscal Federalism	economy/book/src	INV	AUTHORISED_INVENTORY
+07	07-money-inflation-rbi.html	Money, Inflation and the RBI	economy/book/src	INV	AUTHORISED_INVENTORY
+08	08-banking-markets-inclusion.html	Banking, Markets and Financial Inclusion	economy/book/src	INV	AUTHORISED_INVENTORY
+09	09-land-agriculture-climate.html	Land, Agriculture and Climate	economy/book/src	INV	AUTHORISED_INVENTORY
+10	10-agri-inputs-institutions-innovation.html	Farm Inputs, Institutions and Innovation	economy/book/src	INV	AUTHORISED_INVENTORY
+11	11-agri-markets-value-chains.html	Agricultural Markets and Value Chains	economy/book/src	INV	AUTHORISED_INVENTORY
+12	12-food-security-allied-livelihoods.html	Food Security and Allied Livelihoods	economy/book/src	INV	AUTHORISED_INVENTORY
+13	13-industry-msme-jobs.html	Industry, MSMEs and Jobs	economy/book/src	INV	AUTHORISED_INVENTORY
+14	14-infrastructure-energy-logistics.html	Infrastructure, Energy and Logistics	economy/book/src	INV	AUTHORISED_INVENTORY
+15	15-services-digital-tourism.html	Services, Digital Work and Tourism	economy/book/src	INV	AUTHORISED_INVENTORY
+16	16-external-sector-global-order.html	External Sector and the Global Order	economy/book/src	INV	AUTHORISED_INVENTORY
+17	17-mp-macro-profile.html	Madhya Pradesh Macro Profile	economy/book/src	INV	AUTHORISED_INVENTORY
+18	18-mp-agriculture-water-food.html	Madhya Pradesh Agriculture, Water and Food	economy/book/src	INV	AUTHORISED_INVENTORY
+19	19-mp-industry-msme-investment.html	Madhya Pradesh Industry, MSMEs and Investment	economy/book/src	INV	AUTHORISED_INVENTORY
+20	20-mp-natural-resources.html	Madhya Pradesh Natural Resources	economy/book/src	INV	AUTHORISED_INVENTORY
+21	21-mp-human-development-skills.html	Madhya Pradesh Human Development and Skills	economy/book/src	INV	AUTHORISED_INVENTORY
+22	22-mp-rural-urban-tribal-economies.html	Madhya Pradesh Rural, Urban and Tribal Economies	economy/book/src	INV	AUTHORISED_INVENTORY
+23	23-mp-public-finance-administration.html	Madhya Pradesh Public Finance and Administration	economy/book/src	INV	AUTHORISED_INVENTORY
+24	24-statistics-evidence.html	Statistics and Evidence	economy/book/src	INV	AUTHORISED_INVENTORY
+25	25-schemes-delivery-systems.html	Schemes and Delivery Systems	economy/book/src	INV	AUTHORISED_INVENTORY
+26	26-budgets-surveys-current-economy.html	Budgets, Surveys and the Current Economy	economy/book/src	INV	AUTHORISED_INVENTORY
+01	01-macro-foundations.html	01-macro-foundations	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+13	13-industrial-policy-disinvestment.html	13-industrial-policy-disinvestment	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+14	14-infrastructure-logistics.html	14-infrastructure-logistics	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+15	15-services-sector-gig-economy.html	15-services-sector-gig-economy	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+16	16-external-sector-bop-forex.html	16-external-sector-bop-forex	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+17	17-mp-macroeconomic-profile.html	17-mp-macroeconomic-profile	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+18	18-mp-agriculture-irrigation.html	18-mp-agriculture-irrigation	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+19	19-mp-mandi-bhavantar-scheme.html	19-mp-mandi-bhavantar-scheme	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+20	20-mp-industrial-corridors.html	20-mp-industrial-corridors	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+21	21-mp-tribal-rural-economy.html	21-mp-tribal-rural-economy	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+22	22-mp-welfare-dbt-schemes.html	22-mp-welfare-dbt-schemes	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+23	23-mp-state-finance-budget.html	23-mp-state-finance-budget	economy/book/src	OBS	UNAPPROVED_LEGACY_VARIANT
+01	01-ancient-sources-stone-age.html	01-ancient-sources-stone-age	history/book/src	OBS	PROPOSED
+02	02-indus-valley-civilization.html	02-indus-valley-civilization	history/book/src	OBS	PROPOSED
+03	03-vedic-age-philosophy.html	03-vedic-age-philosophy	history/book/src	OBS	PROPOSED
+04	04-mahajanapadas-buddhism-jainism.html	04-mahajanapadas-buddhism-jainism	history/book/src	OBS	PROPOSED
+05	05-mauryan-empire-ashoka-dhamma.html	05-mauryan-empire-ashoka-dhamma	history/book/src	OBS	PROPOSED
+06	06-post-mauryan-dynasties-art.html	06-post-mauryan-dynasties-art	history/book/src	OBS	PROPOSED
+07	07-gupta-empire-classical-age.html	07-gupta-empire-classical-age	history/book/src	OBS	PROPOSED
+08	08-post-gupta-harsha-kannauj.html	08-post-gupta-harsha-kannauj	history/book/src	OBS	PROPOSED
+09	09-delhi-sultanate.html	09-delhi-sultanate	history/book/src	OBS	PROPOSED
+10	10-vijayanagara-bahmani.html	10-vijayanagara-bahmani	history/book/src	OBS	PROPOSED
+11	11-mughal-empire.html	11-mughal-empire	history/book/src	OBS	PROPOSED
+12	12-bhakti-sufi.html	12-bhakti-sufi	history/book/src	OBS	PROPOSED
+13	13-maratha-empire.html	13-maratha-empire	history/book/src	OBS	PROPOSED
+14	14-late-mughal.html	14-late-mughal	history/book/src	OBS	PROPOSED
+15	15-sikh-empire.html	15-sikh-empire	history/book/src	OBS	PROPOSED
+16	16-advent-europeans-expansion.html	16-advent-europeans-expansion	history/book/src	OBS	PROPOSED
+17	17-great-revolt-1857.html	17-great-revolt-1857	history/book/src	OBS	PROPOSED
+18	18-socio-religious-reform-movements.html	18-socio-religious-reform-movements	history/book/src	OBS	PROPOSED
+19	19-early-nationalism-inc.html	19-early-nationalism-inc	history/book/src	OBS	PROPOSED
+20	20-gandhian-era-mass-movements.html	20-gandhian-era-mass-movements	history/book/src	OBS	PROPOSED
+21	21-revolutionary-movements.html	21-revolutionary-movements	history/book/src	OBS	PROPOSED
+22	22-peasant-tribal-trade-union.html	22-peasant-tribal-trade-union	history/book/src	OBS	PROPOSED
+23	23-subhas-bose-ina-final-surge.html	23-subhas-bose-ina-final-surge	history/book/src	OBS	PROPOSED
+24	24-partition-independence-integration.html	24-partition-independence-integration	history/book/src	OBS	PROPOSED
+25	25-major-dynasties-of-madhya-pradesh.html	25-major-dynasties-of-madhya-pradesh	history/book/src	OBS	PROPOSED
+26	26-tribal-and-regional-freedom-fighters-of-mp.html	26-tribal-and-regional-freedom-fighters-of-mp	history/book/src	OBS	PROPOSED
+27	27-world-heritage-and-historic-monuments-of-mp.html	27-world-heritage-and-historic-monuments-of-mp	history/book/src	OBS	PROPOSED
+28	28-art-architecture-festivals-literature-mp.html	28-art-architecture-festivals-literature-mp	history/book/src	OBS	PROPOSED
+01	01-grammar-foundations.html	Grammar Foundations, stations G01 to G04	language/english/book/src	INV	AUTHORISED_INVENTORY
+00	00-primer-sentence-anatomy.html	00-primer-sentence-anatomy	language/english/book/src	OBS	OBSERVED_OUTSIDE_INVENTORY
+06	06-prepositions-phrasal-verbs.html	06-prepositions-phrasal-verbs	language/english/book/src	OBS	OBSERVED_OUTSIDE_INVENTORY
+07	07-articles-determiners-modifiers.html	07-articles-determiners-modifiers	language/english/book/src	OBS	OBSERVED_OUTSIDE_INVENTORY
+08	08-sentence-correction.html	08-sentence-correction	language/english/book/src	OBS	OBSERVED_OUTSIDE_INVENTORY
+09	09-vocabulary-comprehension.html	09-vocabulary-comprehension	language/english/book/src	OBS	OBSERVED_OUTSIDE_INVENTORY
+10	10-composition-translation.html	10-composition-translation	language/english/book/src	OBS	OBSERVED_OUTSIDE_INVENTORY
