@@ -17,16 +17,17 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MAILBOX_DIR = os.path.join(ROOT_DIR, "work", "mailboxes")
 MASTER_STATUS_FILE = os.path.join(MAILBOX_DIR, "MASTER-ROSTER-STATUS.md")
 
-NODES = ["deepai-avd", "deepai-legion", "kilo", "cline"]
+NODES = ["deepai-avd", "deepai-legion", "kilo", "cline-avd", "cline-legion"]
 NODE_NAMES = {
     "deepai-avd": "DeepAI_AVD",
     "deepai-legion": "DeepAI_Legion",
     "kilo": "Kilo_Lead_Helper",
-    "cline": "Cline"
+    "cline-avd": "Cline_AVD",
+    "cline-legion": "Cline_Legion"
 }
 
 def get_now_utc():
-    return datetime.timezone.utc and datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 def get_git_head():
     try:
@@ -148,7 +149,8 @@ def update_master_status():
 - **DeepAI AVD:** `work/mailboxes/deepai-avd/`
 - **DeepAI Legion:** `work/mailboxes/deepai-legion/`
 - **Kilo (Lead Helper):** `work/mailboxes/kilo/`
-- **Cline:** `work/mailboxes/cline/`
+- **Cline AVD:** `work/mailboxes/cline-avd/`
+- **Cline Legion:** `work/mailboxes/cline-legion/`
 """
     with open(MASTER_STATUS_FILE, "w", encoding="utf-8") as f:
         f.write(master_content)
