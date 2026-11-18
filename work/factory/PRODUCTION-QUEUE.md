@@ -22,7 +22,7 @@ These records conflict. The 1858 slice is owner-relayed and is already in progre
 
 | Order | Book | Unit | Canonical topic | State |
 |---|---|---|---|---|
-| 1 | History | Crown Rule 1858 proving slice | `history-1858` | DRAFT R4 IN TEACHING AND TECHNICAL REVIEW, SOURCE REVIEW HOLD |
+| 1 | History | Crown Rule 1858 proving slice | `history-1858` | REVIEWED R4 COMMITTED, TEACHING AND TECHNICAL CLOSED, RELEASE HELD |
 
 ## After the 1858 slice
 

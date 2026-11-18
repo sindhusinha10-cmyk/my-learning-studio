@@ -3,15 +3,16 @@
   "recorded_at": "2026-11-18",
   "workspace": "F:/Code by Akshat/mppsc deepai",
   "branch": "arena/deepai-master-factory",
-  "local_head": "350bdf3b326b92f4402890481fad206a845c2c5c",
+  "local_head": "305fb84b075960902e86f411d8e36d63281a8b36",
   "expected_baseline": "01232f8c2a0ddc38e184e54ba04321877fc61666",
   "remote_head": "29cd1f0749a623e9780f369f6d1079e2601dac9d",
   "branch_mismatch": {
     "status": "OPEN",
-    "statement": "Local HEAD is not the launch baseline. The workspace was not reset, merged or switched.",
+    "statement": "Local HEAD is a new factory commit on top of 350bdf3. It is still not the launch baseline. The workspace was not reset, merged or switched.",
     "merge_base_local_expected": "6e1e89773f09faff7bffe54d0dfec0a03f17eac6",
     "expected_is_remote_ancestor": true,
-    "prompt_recovery": "_temp/FINAL-DEEPAI-MASTER-PROMPT.md from 01232f8"
+    "prompt_recovery": "_temp/FINAL-DEEPAI-MASTER-PROMPT.md from 01232f8",
+    "head_before_factory_commit": "350bdf3b326b92f4402890481fad206a845c2c5c"
   },
   "governing_prompt": {
     "path": "_temp/FINAL-DEEPAI-MASTER-PROMPT.md",
@@ -26,8 +27,8 @@
   "queue_item": {
     "topic_id": "history-1858",
     "charter_id": "G1-1858",
-    "stage": "TEACHING_AND_TECHNICAL_CLOSED_R4",
-    "artifact_status": "DRAFT_R4_TEACHING_TECH_CLOSED",
+    "stage": "REVIEWED_R4_COMMITTED",
+    "artifact_status": "DRAFT_R4_TEACHING_TECH_CLOSED_COMMITTED",
     "release_status": "HELD"
   },
   "evidence": {
@@ -92,7 +93,6 @@
     "Assistive-technology screen-reader proof not run",
     "Learner testing not run",
     "Owner release approval not run",
-    "Reviewed r4 tree not yet committed",
     "Branch mismatch remains open",
     "Canonical history/book/src and webapp/public/book copies not made before release clearance"
   ],
@@ -140,8 +140,8 @@
     "unknown_cost": "DO_NOT_CALL",
     "no_free_route": "FREE_CAPACITY_UNAVAILABLE"
   },
-  "next_safe_action": "Commit the reviewed r4 tree at the recorded hashes. Keep history/book/src and webapp/public/book unpopulated until release clearance. The owner must obtain the primary Act and Proclamation and decide rights; the assistive-technology screen-reader proof remains outstanding.",
-  "resume_instruction": "Read this checkpoint, the two decision records, all review records, and the frozen r4 artifacts. Do not reset, merge or switch. Do not reopen r1 to r3. Release is held on A1, rights and owner approval.",
+  "next_safe_action": "Owner must obtain a provenance-bearing Government of India Act 1858 and Proclamation text, decide rights, and authorise any release. The assistive-technology screen-reader proof remains outstanding. Do not copy to history/book/src or webapp/public/book before release clearance.",
+  "resume_instruction": "Read this checkpoint, the two decision records, all review records, and the frozen r4 artifacts. The reviewed tree is committed at 305fb84. Do not reset, merge or switch. Release is held on A1, rights and owner approval.",
   "draft_r2": {
     "html_path": "work/topics/history-1858/content/draft-r2.html",
     "html_sha256": "d5aa9ff0049a8fdd534120d4f80b9b45f4f6ae4aa9b23edba9f8e1836846917d",
@@ -173,5 +173,11 @@
     "claims_path": "work/topics/history-1858/content/draft-r3-claims.yaml",
     "claims_sha256": "5223a80c3367258b390fa3fc8853e78625a983af8b210173913937e5d101eca5",
     "status": "SUPERSEDED_BY_R4"
+  },
+  "factory_commit": {
+    "sha": "305fb84b075960902e86f411d8e36d63281a8b36",
+    "parent": "350bdf3b326b92f4402890481fad206a845c2c5c",
+    "subject": "feat(factory): close 1858 r4 teaching and technical review",
+    "frozen_artifact_sha256": "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b"
   }
 }

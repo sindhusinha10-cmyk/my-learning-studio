@@ -89,6 +89,17 @@ This is not `RELEASED`. No owner release decision exists.
 
 Local HEAD remains `350bdf3b326b92f4402890481fad206a845c2c5c`, which is not the launch baseline `01232f8c2a0ddc38e184e54ba04321877fc61666`. The imported pack commit `ef0c20826039009ec496b7c8dc43320467c9b00b` exists but is not an ancestor of local HEAD. No reset, merge or branch switch is authorised by this decision. These limits must travel to any handoff.
 
-## 8. Next action
+## 8. Commit
 
-Commit the reviewed tree at the recorded r4 hashes. Do not copy to `history/book/src/` or `webapp/public/book/` before release clearance. The owner must acquire a provenance-bearing Government of India Act 1858 and Proclamation text, decide rights, and authorise any release. The assistive-technology screen-reader check remains outstanding.
+The reviewed tree was committed at `305fb84b075960902e86f411d8e36d63281a8b36`, parent `350bdf3b326b92f4402890481fad206a845c2c5c`.
+
+The committed blob hashes were checked after the commit:
+
+- `git show HEAD:work/topics/history-1858/content/draft-r4.html` gives SHA-256 `dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b`.
+- `git show HEAD:work/topics/history-1858/content/draft-r4-claims.yaml` gives SHA-256 `fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b`.
+
+`.gitattributes` marks the content HTML and YAML files as `-text` so the reviewed CRLF bytes are preserved in the commit rather than normalized.
+
+## 9. Next action
+
+Do not copy to `history/book/src/` or `webapp/public/book/` before release clearance. The owner must acquire a provenance-bearing Government of India Act 1858 and Proclamation text, decide rights, and authorise any release. The assistive-technology screen-reader check remains outstanding.

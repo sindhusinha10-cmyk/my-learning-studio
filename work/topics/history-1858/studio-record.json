@@ -16,7 +16,7 @@
     "artifact_type": "topic_page",
     "path": "history/book/src/17b-crown-rule-1858.html",
     "sha256": null,
-    "status": "TEACHING_AND_TECHNICAL_CLOSED",
+    "status": "TEACHING_AND_TECHNICAL_CLOSED_COMMITTED",
     "revision": "DRAFT_R4",
     "draft_path": "work/topics/history-1858/content/draft-r4.html",
     "draft_sha256": "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b",
@@ -313,7 +313,8 @@
       "note": "No benchmark cycle"
     }
   ],
-  "next_action": "Commit the reviewed r4 tree. Keep canonical and public copies unpopulated until release clearance. Owner must obtain primary Act and Proclamation and decide rights.",
+  "next_action": "Owner must obtain the primary Act and Proclamation and decide rights. Keep canonical and public copies unpopulated until release clearance. The screen-reader AT proof remains outstanding.",
   "release_note": "Not released. A1 and A3 blocked; A2 and A5 not run; A4 partial on the assistive-technology screen-reader proof; rights unresolved.",
-  "highest_honest_state": "TEACHING_AND_TECHNICAL_CLOSED at r4; not ACCEPTED, not RELEASE_CANDIDATE, not RELEASED."
+  "highest_honest_state": "TEACHING_AND_TECHNICAL_CLOSED at r4; not ACCEPTED, not RELEASE_CANDIDATE, not RELEASED.",
+  "reviewed_tree_commit": "305fb84b075960902e86f411d8e36d63281a8b36"
 }

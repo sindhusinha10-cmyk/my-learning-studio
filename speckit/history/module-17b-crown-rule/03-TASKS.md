@@ -79,4 +79,4 @@ Pod 2 must not edit:
 
 ## Next safe action
 
-Commit the reviewed r4 tree at the recorded hashes. Keep `history/book/src/` and `webapp/public/book/` unpopulated until release clearance. The owner must obtain a provenance-bearing Act and Proclamation and decide rights. The assistive-technology screen-reader proof remains outstanding.
+The reviewed r4 tree is committed at `305fb84b075960902e86f411d8e36d63281a8b36`. Keep `history/book/src/` and `webapp/public/book/` unpopulated until release clearance. The owner must obtain a provenance-bearing Act and Proclamation and decide rights. The assistive-technology screen-reader proof remains outstanding.
