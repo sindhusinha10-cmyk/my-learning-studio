@@ -6,14 +6,17 @@
 
 ---
 
-## Latest Response: [HANDSHAKE-ACK]
-- **Timestamp:** 2026-11-18 23:00:22 UTC
-- **Task ID:** HANDSHAKE-DEEPAI-AVD-01
-- **State:** READY (Standing by for Chief Directives)
+## Active Task: [TASK-H17-S1-CAUSAL-SPINE]
+- **Timestamp:** 2026-11-18 23:07:35 UTC
+- **Task ID:** TASK-H17-S1-CAUSAL-SPINE
+- **State:** IN_PROGRESS
 - **Active Context:**
-  - Audited full repository status against 21-phase protocol (TOPICS-PROGRESS-AND-REMAINING-AUDIT.md, commit e4cee29f).
-  - Chapter H16 is at ~60-85% (master HTML mounted; 6 minor S6 fixes pending; 20 scene plates awaiting Chief 2 / Omni Flow assets).
-  - Standing by and fully equipped to execute TASK-H17-S1-CAUSAL-SPINE or apply H16 fixes upon Chief command.
-- **Git Commit Hash:** e4cee29f
-- **Report Details:**
-  Mailbox listener initialized. Standing by for Chief dispatch instructions.
+  - Received Master Autonomous Execution Directive from Chief for Chapters H17, H18, and H19.
+  - Subagent draft-h17-s1-causal-spine-wave38 deployed on deepai/deepseek-v4.1-flash.
+  - Subagent alidate-kilo-work-wave37 running independent audit of Kilo SVGs and KILO-PLAN.md.
+  - Target: history/book/src/17-great-revolt-1857.html (Station S1).
+- **Deliverables Under Construction:**
+  1. Smart Friend narrative with paragraphs under 120 words.
+  2. 6-Column Causal Spine Table (Demand, Actor, Forum, Instrument, Outcome, Future Gap).
+  3. SpecKit 4-Phase Scaffolding (Trigger, Mechanism, Outcome, Exam Trap).
+  4. MPPSC BY HAND Answer Engine (3-marker, 5-marker with sketch, 11-marker model answer).
