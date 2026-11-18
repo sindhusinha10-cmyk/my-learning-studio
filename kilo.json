@@ -1,0 +1,399 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "provider": {
+    "openrouter": {
+      "type": "openai",
+      "options": {
+        "apiKey": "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",
+        "baseURL": "https://openrouter.ai/api/v1"
+      },
+      "models": {
+        "inclusionai/ling-3.2-flash:free": {
+          "name": "inclusionai/ling-3.2-flash:free (Free)"
+        },
+        "baidu/ernie-5.5-flash-preview:free": {
+          "name": "baidu/ernie-5.5-flash-preview:free (Free)"
+        },
+        "thinkingmachines/inkling-2-small:free": {
+          "name": "thinkingmachines/inkling-2-small:free (Free)"
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "name": "liquid/lfm-3-1.7b:free (Free)"
+        },
+        "particle-ai/particle-1:free": {
+          "name": "particle-ai/particle-1:free (Free)"
+        },
+        "recursive/flint-v1.0:free": {
+          "name": "recursive/flint-v1.0:free (Free)"
+        },
+        "nvidia/nemotron-3.5-super-vl:free": {
+          "name": "nvidia/nemotron-3.5-super-vl:free (Free)"
+        },
+        "dots-studio/dots-3-note-preview:free": {
+          "name": "dots-studio/dots-3-note-preview:free (Free)"
+        },
+        "nvidia/nemotron-3.5-lightning:free": {
+          "name": "nvidia/nemotron-3.5-lightning:free (Free)"
+        },
+        "cohere/north-mini-code:free": {
+          "name": "cohere/north-mini-code:free (Free)"
+        },
+        "nvidia/nemotron-3-ultra-550b-a55b:free": {
+          "name": "nvidia/nemotron-3-ultra-550b-a55b:free (Free)"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free (Free)"
+        },
+        "google/gemma-4-26b-a4b-it:free": {
+          "name": "google/gemma-4-26b-a4b-it:free (Free)"
+        },
+        "google/gemma-4-31b-it:free": {
+          "name": "google/gemma-4-31b-it:free (Free)"
+        },
+        "google/lyria-3-pro-preview": {
+          "name": "google/lyria-3-pro-preview (Free)"
+        },
+        "google/lyria-3-clip-preview": {
+          "name": "google/lyria-3-clip-preview (Free)"
+        },
+        "openrouter/free": {
+          "name": "openrouter/free (Free)"
+        }
+      }
+    },
+    "coarena": {
+      "type": "openai",
+      "options": {
+        "apiKey": "coa_5da7f5ac6909afe50e21837ae9df9f0c",
+        "baseURL": "https://coarena.ai/api/v1"
+      },
+      "models": {
+        "claude-fable-5": {
+          "name": "claude-fable-5 (Free Tier $1/day)"
+        },
+        "claude-fable-5-1": {
+          "name": "claude-fable-5-1 (Free Tier $1/day)"
+        },
+        "claude-fable-5-2": {
+          "name": "claude-fable-5-2 (Free Tier $1/day)"
+        },
+        "claude-haiku-5-5": {
+          "name": "claude-haiku-5-5 (Free Tier $1/day)"
+        },
+        "claude-opus-5-5": {
+          "name": "claude-opus-5-5 (Free Tier $1/day)"
+        },
+        "claude-sonnet-5-5": {
+          "name": "claude-sonnet-5-5 (Free Tier $1/day)"
+        },
+        "deepseek-v4-1-flash-1017": {
+          "name": "deepseek-v4-1-flash-1017 (Free Tier $1/day)"
+        },
+        "gemini-3-8-flash": {
+          "name": "gemini-3-8-flash (Free Tier $1/day)"
+        },
+        "gemini-4-argon": {
+          "name": "gemini-4-argon (Free Tier $1/day)"
+        },
+        "gemini-4-carbon": {
+          "name": "gemini-4-carbon (Free Tier $1/day)"
+        },
+        "gpt-6-1-sol": {
+          "name": "gpt-6-1-sol (Free Tier $1/day)"
+        },
+        "gpt-6-1-terra": {
+          "name": "gpt-6-1-terra (Free Tier $1/day)"
+        },
+        "gpt-6-2-astra": {
+          "name": "gpt-6-2-astra (Free Tier $1/day)"
+        },
+        "gpt-6-2-sol": {
+          "name": "gpt-6-2-sol (Free Tier $1/day)"
+        },
+        "gpt-6-astra": {
+          "name": "gpt-6-astra (Free Tier $1/day)"
+        },
+        "gpt-6-luna": {
+          "name": "gpt-6-luna (Free Tier $1/day)"
+        },
+        "grok-4-7": {
+          "name": "grok-4-7 (Free Tier $1/day)"
+        },
+        "hy4": {
+          "name": "hy4 (Free Tier $1/day)"
+        },
+        "kimi-k3-1-pro": {
+          "name": "kimi-k3-1-pro (Free Tier $1/day)"
+        },
+        "mimo-v2-6-pro": {
+          "name": "mimo-v2-6-pro (Free Tier $1/day)"
+        }
+      }
+    },
+    "cloudflare": {
+      "type": "openai",
+      "options": {
+        "apiKey": "cfat_sIbKINKlYsJ6LeaMFULy6txgpWygGLJLIYMo9759a608f09b",
+        "baseURL": "https://api.cloudflare.com/client/v4/accounts/201d094215c32c2ea61a4269d09bd16a/ai/v1"
+      },
+      "models": {
+        "@cf/pipecat-ai/smart-turn-v2": {
+          "name": "@cf/pipecat-ai/smart-turn-v2 (Free 10k Neurons/day)"
+        },
+        "@cf/thinkingmachines/inkling-2-small": {
+          "name": "@cf/thinkingmachines/inkling-2-small (Free 10k Neurons/day)"
+        },
+        "@cf/openai/gpt-oss-120b": {
+          "name": "@cf/openai/gpt-oss-120b (Free 10k Neurons/day)"
+        },
+        "@cf/baai/bge-m3": {
+          "name": "@cf/baai/bge-m3 (Free 10k Neurons/day)"
+        },
+        "@cf/huggingface/distilbert-sst-2-int8": {
+          "name": "@cf/huggingface/distilbert-sst-2-int8 (Free 10k Neurons/day)"
+        },
+        "@cf/google/gemma-2b-it-lora": {
+          "name": "@cf/google/gemma-2b-it-lora (Free 10k Neurons/day)"
+        },
+        "@cf/black-forest-labs/flux-2-klein-9b": {
+          "name": "@cf/black-forest-labs/flux-2-klein-9b (Free 10k Neurons/day)"
+        },
+        "@cf/meta/llama-3.2-3b-instruct": {
+          "name": "@cf/meta/llama-3.2-3b-instruct (Free 10k Neurons/day)"
+        },
+        "@cf/meta/llama-guard-3-8b": {
+          "name": "@cf/meta/llama-guard-3-8b (Free 10k Neurons/day)"
+        },
+        "@cf/qwen/qwen3-embedding-0.6b": {
+          "name": "@cf/qwen/qwen3-embedding-0.6b (Free 10k Neurons/day)"
+        },
+        "@cf/myshell-ai/melotts": {
+          "name": "@cf/myshell-ai/melotts (Free 10k Neurons/day)"
+        },
+        "@cf/mistral/mistral-7b-instruct-v0.2-lora": {
+          "name": "@cf/mistral/mistral-7b-instruct-v0.2-lora (Free 10k Neurons/day)"
+        },
+        "@cf/deepgram/aura-2-es": {
+          "name": "@cf/deepgram/aura-2-es (Free 10k Neurons/day)"
+        },
+        "@cf/moonshotai/kimi-k2.7-code": {
+          "name": "@cf/moonshotai/kimi-k2.7-code (Free 10k Neurons/day)"
+        },
+        "@cf/openai/whisper": {
+          "name": "@cf/openai/whisper (Free 10k Neurons/day)"
+        },
+        "@cf/zai-org/glm-5.3": {
+          "name": "@cf/zai-org/glm-5.3 (Free 10k Neurons/day)"
+        },
+        "@cf/utter-project/eurollm-9b-it": {
+          "name": "@cf/utter-project/eurollm-9b-it (Free 10k Neurons/day)"
+        },
+        "@cf/pfnet/plamo-embedding-1b": {
+          "name": "@cf/pfnet/plamo-embedding-1b (Free 10k Neurons/day)"
+        },
+        "@cf/llava-hf/llava-1.5-7b-hf": {
+          "name": "@cf/llava-hf/llava-1.5-7b-hf (Free 10k Neurons/day)"
+        },
+        "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b": {
+          "name": "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b (Free 10k Neurons/day)"
+        },
+        "@cf/runwayml/stable-diffusion-v1-5-inpainting": {
+          "name": "@cf/runwayml/stable-diffusion-v1-5-inpainting (Free 10k Neurons/day)"
+        },
+        "@cf/deepgram/flux": {
+          "name": "@cf/deepgram/flux (Free 10k Neurons/day)"
+        },
+        "@cf/deepgram/nova-3": {
+          "name": "@cf/deepgram/nova-3 (Free 10k Neurons/day)"
+        },
+        "@cf/black-forest-labs/flux-1-schnell": {
+          "name": "@cf/black-forest-labs/flux-1-schnell (Free 10k Neurons/day)"
+        },
+        "@cf/meta/llama-3.1-8b-instruct-fp8": {
+          "name": "@cf/meta/llama-3.1-8b-instruct-fp8 (Free 10k Neurons/day)"
+        },
+        "@cf/zai-org/glm-5.3-flash": {
+          "name": "@cf/zai-org/glm-5.3-flash (Free 10k Neurons/day)"
+        },
+        "@cf/meta/llama-3.2-1b-instruct": {
+          "name": "@cf/meta/llama-3.2-1b-instruct (Free 10k Neurons/day)"
+        },
+        "@cf/moonshotai/kimi-k2.6": {
+          "name": "@cf/moonshotai/kimi-k2.6 (Free 10k Neurons/day)"
+        },
+        "@cf/cloudflare/clef": {
+          "name": "@cf/cloudflare/clef (Free 10k Neurons/day)"
+        },
+        "@cf/zai-org/glm-4.7-flash": {
+          "name": "@cf/zai-org/glm-4.7-flash (Free 10k Neurons/day)"
+        },
+        "@cf/microsoft/resnet-50": {
+          "name": "@cf/microsoft/resnet-50 (Free 10k Neurons/day)"
+        },
+        "@cf/bytedance/stable-diffusion-xl-lightning": {
+          "name": "@cf/bytedance/stable-diffusion-xl-lightning (Free 10k Neurons/day)"
+        },
+        "@cf/meta-llama/llama-2-7b-chat-hf-lora": {
+          "name": "@cf/meta-llama/llama-2-7b-chat-hf-lora (Free 10k Neurons/day)"
+        },
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+          "name": "@cf/meta/llama-3.3-70b-instruct-fp8-fast (Free 10k Neurons/day)"
+        },
+        "@cf/ibm-granite/granite-4.0-h-micro": {
+          "name": "@cf/ibm-granite/granite-4.0-h-micro (Free 10k Neurons/day)"
+        },
+        "@cf/lykon/dreamshaper-8-lcm": {
+          "name": "@cf/lykon/dreamshaper-8-lcm (Free 10k Neurons/day)"
+        },
+        "@cf/deepseek-ai/deepseek-v4-flash-0731": {
+          "name": "@cf/deepseek-ai/deepseek-v4-flash-0731 (Free 10k Neurons/day)"
+        },
+        "@cf/leonardo/phoenix-1.0": {
+          "name": "@cf/leonardo/phoenix-1.0 (Free 10k Neurons/day)"
+        },
+        "@cf/stabilityai/stable-diffusion-xl-base-1.0": {
+          "name": "@cf/stabilityai/stable-diffusion-xl-base-1.0 (Free 10k Neurons/day)"
+        },
+        "@cf/cloudflare/clairic": {
+          "name": "@cf/cloudflare/clairic (Free 10k Neurons/day)"
+        },
+        "@cf/meta/m2m100-1.2b": {
+          "name": "@cf/meta/m2m100-1.2b (Free 10k Neurons/day)"
+        },
+        "@cf/ai4bharat/indictrans2-en-indic-1B": {
+          "name": "@cf/ai4bharat/indictrans2-en-indic-1B (Free 10k Neurons/day)"
+        },
+        "@cf/black-forest-labs/flux-2-klein-4b": {
+          "name": "@cf/black-forest-labs/flux-2-klein-4b (Free 10k Neurons/day)"
+        },
+        "@cf/baai/bge-small-en-v1.5": {
+          "name": "@cf/baai/bge-small-en-v1.5 (Free 10k Neurons/day)"
+        },
+        "@cf/swiss-ai/apertus-v1.5-8b": {
+          "name": "@cf/swiss-ai/apertus-v1.5-8b (Free 10k Neurons/day)"
+        },
+        "@cf/cloudflare/clef-omni": {
+          "name": "@cf/cloudflare/clef-omni (Free 10k Neurons/day)"
+        },
+        "@cf/qwen/qwen2.5-coder-32b-instruct": {
+          "name": "@cf/qwen/qwen2.5-coder-32b-instruct (Free 10k Neurons/day)"
+        },
+        "@cf/zai-org/glm-5.2": {
+          "name": "@cf/zai-org/glm-5.2 (Free 10k Neurons/day)"
+        },
+        "@cf/nvidia/nemotron-3-120b-a12b": {
+          "name": "@cf/nvidia/nemotron-3-120b-a12b (Free 10k Neurons/day)"
+        },
+        "@cf/baai/bge-base-en-v1.5": {
+          "name": "@cf/baai/bge-base-en-v1.5 (Free 10k Neurons/day)"
+        },
+        "@cf/aisingapore/gemma-sea-lion-v4-27b-it": {
+          "name": "@cf/aisingapore/gemma-sea-lion-v4-27b-it (Free 10k Neurons/day)"
+        },
+        "@cf/qwen/qwen3-30b-a3b-fp8": {
+          "name": "@cf/qwen/qwen3-30b-a3b-fp8 (Free 10k Neurons/day)"
+        },
+        "@cf/black-forest-labs/flux-2-dev": {
+          "name": "@cf/black-forest-labs/flux-2-dev (Free 10k Neurons/day)"
+        },
+        "@cf/google/gemma-7b-it-lora": {
+          "name": "@cf/google/gemma-7b-it-lora (Free 10k Neurons/day)"
+        },
+        "@cf/google/gemma-4-26b-a4b-it": {
+          "name": "@cf/google/gemma-4-26b-a4b-it (Free 10k Neurons/day)"
+        },
+        "@cf/mistralai/mistral-small-3.1-24b-instruct": {
+          "name": "@cf/mistralai/mistral-small-3.1-24b-instruct (Free 10k Neurons/day)"
+        },
+        "@cf/deepseek-ai/deepseek-v4-pro-0813": {
+          "name": "@cf/deepseek-ai/deepseek-v4-pro-0813 (Free 10k Neurons/day)"
+        },
+        "@cf/meta/llama-3.2-11b-vision-instruct": {
+          "name": "@cf/meta/llama-3.2-11b-vision-instruct (Free 10k Neurons/day)"
+        },
+        "@cf/daily-co/phonellm-mini-alpha-2": {
+          "name": "@cf/daily-co/phonellm-mini-alpha-2 (Free 10k Neurons/day)"
+        },
+        "@cf/qwen/qwen3.8-27b": {
+          "name": "@cf/qwen/qwen3.8-27b (Free 10k Neurons/day)"
+        },
+        "@cf/openai/whisper-tiny-en": {
+          "name": "@cf/openai/whisper-tiny-en (Free 10k Neurons/day)"
+        },
+        "@cf/deepseek-ai/deepseek-v4.1-flash-1017": {
+          "name": "@cf/deepseek-ai/deepseek-v4.1-flash-1017 (Free 10k Neurons/day)"
+        },
+        "@cf/openai/whisper-large-v3-turbo": {
+          "name": "@cf/openai/whisper-large-v3-turbo (Free 10k Neurons/day)"
+        },
+        "@cf/deepgram/aura-1": {
+          "name": "@cf/deepgram/aura-1 (Free 10k Neurons/day)"
+        },
+        "@cf/openai/gpt-oss-20b": {
+          "name": "@cf/openai/gpt-oss-20b (Free 10k Neurons/day)"
+        },
+        "@cf/google/embeddinggemma-300m": {
+          "name": "@cf/google/embeddinggemma-300m (Free 10k Neurons/day)"
+        },
+        "@cf/baai/bge-reranker-base": {
+          "name": "@cf/baai/bge-reranker-base (Free 10k Neurons/day)"
+        },
+        "@cf/moondream/moondream3.1-9B-A2B": {
+          "name": "@cf/moondream/moondream3.1-9B-A2B (Free 10k Neurons/day)"
+        },
+        "@cf/leonardo/lucid-origin": {
+          "name": "@cf/leonardo/lucid-origin (Free 10k Neurons/day)"
+        },
+        "@cf/meta/llama-4-scout-17b-16e-instruct": {
+          "name": "@cf/meta/llama-4-scout-17b-16e-instruct (Free 10k Neurons/day)"
+        },
+        "@cf/cloudflare/clef-flash": {
+          "name": "@cf/cloudflare/clef-flash (Free 10k Neurons/day)"
+        },
+        "@cf/google/embeddinggemma-2": {
+          "name": "@cf/google/embeddinggemma-2 (Free 10k Neurons/day)"
+        },
+        "@cf/qwen/qwq-32b": {
+          "name": "@cf/qwen/qwq-32b (Free 10k Neurons/day)"
+        },
+        "@cf/baai/bge-large-en-v1.5": {
+          "name": "@cf/baai/bge-large-en-v1.5 (Free 10k Neurons/day)"
+        },
+        "@cf/deepgram/aura-2-en": {
+          "name": "@cf/deepgram/aura-2-en (Free 10k Neurons/day)"
+        }
+      }
+    },
+    "opencode": {
+      "type": "openai",
+      "options": {
+        "baseURL": "https://opencode.ai/inference/openai/v1"
+      },
+      "models": {
+        "deepseek-v4.1-flash-free": {
+          "name": "deepseek-v4.1-flash-free"
+        },
+        "qwen3.5-coder-free": {
+          "name": "qwen3.5-coder-free"
+        },
+        "gpt-5o-mini-free": {
+          "name": "gpt-5o-mini-free"
+        },
+        "flint-40b-free": {
+          "name": "flint-40b-free"
+        },
+        "big-pickle": {
+          "name": "big-pickle"
+        }
+      }
+    }
+  },
+  "enabled_providers": [
+    "openrouter",
+    "coarena",
+    "cloudflare",
+    "opencode"
+  ],
+  "model": "openrouter/openrouter/free",
+  "small_model": "coarena/deepseek-v4-1-flash-1017"
+}
