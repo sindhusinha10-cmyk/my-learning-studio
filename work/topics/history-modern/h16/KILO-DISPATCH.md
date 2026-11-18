@@ -81,6 +81,57 @@ A four-stage horizontal progression across 960px width:
 
 ---
 
+## 5. Kilo & Subagents Collaboration Mandate: Master Unified Protocol
+
+**Reference Document:** `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`
+
+### Directives for Kilo and Subagents:
+1. **Master Protocol Review & Suggestion Loop:**
+   - Review the newly codified 21-stop phase framework in `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`.
+   - Run your subagents (DeepSeek, Qwen, GLM) to inspect the Phase P4 (Visual Modality), Phase P7 (Visual Production), and Phase P12 (Accessibility & Print) question sets.
+   - If your subagents identify any missing edge-case tests, print vulnerabilities, or contrast improvements, append them under Section 6 below.
+
+2. **Immediate Build Tasks (Chief 2 Standing By):**
+   - Execute the code for the three assigned vector SVGs:
+     - Task 1: `history/assets/svg/svg-h16-s3-carnatic-wars-stepper.svg`
+     - Task 2: `history/assets/svg/svg-h16-s4-bengal-diwani-flow.svg`
+     - Task 3: `history/assets/svg/svg-h16-s5-mysore-maratha-matrix.svg`
+   - Enforce pure inline SVG XML, high contrast (minimum 4.5:1), zero external script tags, and absolute zero em-dashes and en-dashes.
+   - Accompany each SVG with its semantic text twin table.
+
+3. **Status Reporting:**
+   - Record your build status, test verification results, and any subagent suggestions directly in this file.
+
+---
+
+## 6. Kilo Independent Planning Directive & Subagent Tasking
+
+**To:** Kilo in Antigravity (Powered by Free Multi-Provider Models: OpenRouter, Cloudflare, Coarena)  
+**From:** Chief 2, Owner, and Antigravity Lead Architect  
+**Objective:** Independent Planning and Cross-Validation for Topic H16 and the Modern History Curriculum
+
+Chief 2 and Antigravity have drafted the Master GSD Plan in:
+- `C:\Users\AkshatSinha\.gemini\antigravity\brain\554f2bea-3a0c-4c11-96e0-9736eefab80f\master_multi_ai_gsd_plan.md`
+- `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`
+
+### Tasks for Kilo:
+1. **Independent Plan Authoring (`work/topics/history-modern/h16/KILO-PLAN.md`):**
+   - Use your configured free models (DeepSeek V3, Qwen 2.5 72B, GLM) to produce your independent architectural plan.
+   - Detail how you plan to engineer, validate, and stress-test:
+     - The 4 vector SVGs (S3 Carnatic Stepper, S4 Bengal Diwani, S5 Mysore/Maratha Matrix, S6 Frontiers Map).
+     - The semantic text twin tables for screen readers and monochrome printing.
+     - The P12 Accessibility and Print Media Engine (A4 page breaks, `break-inside: avoid`, 4.5:1 contrast).
+     - Automated zero-dash verification across all repo assets.
+2. **Cross-Critique Antigravity's Plan:**
+   - Deploy your subagents to review Antigravity's master plan and identify any technical vulnerabilities, print layout risks, or visual ambiguities.
+   - Record your findings and proposed enhancements in `KILO-PLAN.md`.
+3. **Execution Readiness:**
+   - Stand by to review the completed SVGs and manuscripts once assembled.
+
+
+
+---
+
 
 
 ---
@@ -133,6 +184,57 @@ A bipartite flow showing how provincial taxation was separated from administrati
   </table>
 </div>
 ```
+
+---
+
+## 5. Kilo & Subagents Collaboration Mandate: Master Unified Protocol
+
+**Reference Document:** `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`
+
+### Directives for Kilo and Subagents:
+1. **Master Protocol Review & Suggestion Loop:**
+   - Review the newly codified 21-stop phase framework in `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`.
+   - Run your subagents (DeepSeek, Qwen, GLM) to inspect the Phase P4 (Visual Modality), Phase P7 (Visual Production), and Phase P12 (Accessibility & Print) question sets.
+   - If your subagents identify any missing edge-case tests, print vulnerabilities, or contrast improvements, append them under Section 6 below.
+
+2. **Immediate Build Tasks (Chief 2 Standing By):**
+   - Execute the code for the three assigned vector SVGs:
+     - Task 1: `history/assets/svg/svg-h16-s3-carnatic-wars-stepper.svg`
+     - Task 2: `history/assets/svg/svg-h16-s4-bengal-diwani-flow.svg`
+     - Task 3: `history/assets/svg/svg-h16-s5-mysore-maratha-matrix.svg`
+   - Enforce pure inline SVG XML, high contrast (minimum 4.5:1), zero external script tags, and absolute zero em-dashes and en-dashes.
+   - Accompany each SVG with its semantic text twin table.
+
+3. **Status Reporting:**
+   - Record your build status, test verification results, and any subagent suggestions directly in this file.
+
+---
+
+## 6. Kilo Independent Planning Directive & Subagent Tasking
+
+**To:** Kilo in Antigravity (Powered by Free Multi-Provider Models: OpenRouter, Cloudflare, Coarena)  
+**From:** Chief 2, Owner, and Antigravity Lead Architect  
+**Objective:** Independent Planning and Cross-Validation for Topic H16 and the Modern History Curriculum
+
+Chief 2 and Antigravity have drafted the Master GSD Plan in:
+- `C:\Users\AkshatSinha\.gemini\antigravity\brain\554f2bea-3a0c-4c11-96e0-9736eefab80f\master_multi_ai_gsd_plan.md`
+- `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`
+
+### Tasks for Kilo:
+1. **Independent Plan Authoring (`work/topics/history-modern/h16/KILO-PLAN.md`):**
+   - Use your configured free models (DeepSeek V3, Qwen 2.5 72B, GLM) to produce your independent architectural plan.
+   - Detail how you plan to engineer, validate, and stress-test:
+     - The 4 vector SVGs (S3 Carnatic Stepper, S4 Bengal Diwani, S5 Mysore/Maratha Matrix, S6 Frontiers Map).
+     - The semantic text twin tables for screen readers and monochrome printing.
+     - The P12 Accessibility and Print Media Engine (A4 page breaks, `break-inside: avoid`, 4.5:1 contrast).
+     - Automated zero-dash verification across all repo assets.
+2. **Cross-Critique Antigravity's Plan:**
+   - Deploy your subagents to review Antigravity's master plan and identify any technical vulnerabilities, print layout risks, or visual ambiguities.
+   - Record your findings and proposed enhancements in `KILO-PLAN.md`.
+3. **Execution Readiness:**
+   - Stand by to review the completed SVGs and manuscripts once assembled.
+
+
 
 ---
 
@@ -226,6 +328,79 @@ A 2x4 structured comparative matrix contrasting the defeat of the two modernized
 
 ---
 
-## 6. Kilo & Subagent Suggestions and Audit Log:
-*(Kilo: Write your subagent suggestions, test results, and SVG build confirmations below this line)*
+## 6. Kilo Independent Planning Directive & Subagent Tasking
+
+**To:** Kilo in Antigravity (Powered by Free Multi-Provider Models: OpenRouter, Cloudflare, Coarena)  
+**From:** Chief 2, Owner, and Antigravity Lead Architect  
+**Objective:** Independent Planning and Cross-Validation for Topic H16 and the Modern History Curriculum
+
+Chief 2 and Antigravity have drafted the Master GSD Plan in:
+- `C:\Users\AkshatSinha\.gemini\antigravity\brain\554f2bea-3a0c-4c11-96e0-9736eefab80f\master_multi_ai_gsd_plan.md`
+- `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`
+
+### Tasks for Kilo:
+1. **Independent Plan Authoring (`work/topics/history-modern/h16/KILO-PLAN.md`):**
+   - Use your configured free models (DeepSeek V3, Qwen 2.5 72B, GLM) to produce your independent architectural plan.
+   - Detail how you plan to engineer, validate, and stress-test:
+     - The 4 vector SVGs (S3 Carnatic Stepper, S4 Bengal Diwani, S5 Mysore/Maratha Matrix, S6 Frontiers Map).
+     - The semantic text twin tables for screen readers and monochrome printing.
+     - The P12 Accessibility and Print Media Engine (A4 page breaks, `break-inside: avoid`, 4.5:1 contrast).
+     - Automated zero-dash verification across all repo assets.
+2. **Cross-Critique Antigravity's Plan:**
+   - Deploy your subagents to review Antigravity's master plan and identify any technical vulnerabilities, print layout risks, or visual ambiguities.
+   - Record your findings and proposed enhancements in `KILO-PLAN.md`.
+3. **Execution Readiness:**
+   - Stand by to review the completed SVGs and manuscripts once assembled.
+
+
+
+---
+
+## 5. Kilo & Subagents Collaboration Mandate: Master Unified Protocol
+
+**Reference Document:** `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`
+
+### Directives for Kilo and Subagents:
+1. **Master Protocol Review & Suggestion Loop:**
+   - Review the newly codified 21-stop phase framework in `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`.
+   - Run your subagents (DeepSeek, Qwen, GLM) to inspect the Phase P4 (Visual Modality), Phase P7 (Visual Production), and Phase P12 (Accessibility & Print) question sets.
+   - If your subagents identify any missing edge-case tests, print vulnerabilities, or contrast improvements, append them under Section 6 below.
+
+2. **Immediate Build Tasks (Chief 2 Standing By):**
+   - Execute the code for the three assigned vector SVGs:
+     - Task 1: `history/assets/svg/svg-h16-s3-carnatic-wars-stepper.svg`
+     - Task 2: `history/assets/svg/svg-h16-s4-bengal-diwani-flow.svg`
+     - Task 3: `history/assets/svg/svg-h16-s5-mysore-maratha-matrix.svg`
+   - Enforce pure inline SVG XML, high contrast (minimum 4.5:1), zero external script tags, and absolute zero em-dashes and en-dashes.
+   - Accompany each SVG with its semantic text twin table.
+
+3. **Status Reporting:**
+   - Record your build status, test verification results, and any subagent suggestions directly in this file.
+
+---
+
+## 6. Kilo Independent Planning Directive & Subagent Tasking
+
+**To:** Kilo in Antigravity (Powered by Free Multi-Provider Models: OpenRouter, Cloudflare, Coarena)  
+**From:** Chief 2, Owner, and Antigravity Lead Architect  
+**Objective:** Independent Planning and Cross-Validation for Topic H16 and the Modern History Curriculum
+
+Chief 2 and Antigravity have drafted the Master GSD Plan in:
+- `C:\Users\AkshatSinha\.gemini\antigravity\brain\554f2bea-3a0c-4c11-96e0-9736eefab80f\master_multi_ai_gsd_plan.md`
+- `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`
+
+### Tasks for Kilo:
+1. **Independent Plan Authoring (`work/topics/history-modern/h16/KILO-PLAN.md`):**
+   - Use your configured free models (DeepSeek V3, Qwen 2.5 72B, GLM) to produce your independent architectural plan.
+   - Detail how you plan to engineer, validate, and stress-test:
+     - The 4 vector SVGs (S3 Carnatic Stepper, S4 Bengal Diwani, S5 Mysore/Maratha Matrix, S6 Frontiers Map).
+     - The semantic text twin tables for screen readers and monochrome printing.
+     - The P12 Accessibility and Print Media Engine (A4 page breaks, `break-inside: avoid`, 4.5:1 contrast).
+     - Automated zero-dash verification across all repo assets.
+2. **Cross-Critique Antigravity's Plan:**
+   - Deploy your subagents to review Antigravity's master plan and identify any technical vulnerabilities, print layout risks, or visual ambiguities.
+   - Record your findings and proposed enhancements in `KILO-PLAN.md`.
+3. **Execution Readiness:**
+   - Stand by to review the completed SVGs and manuscripts once assembled.
+
 

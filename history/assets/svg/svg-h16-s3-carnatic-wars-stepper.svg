@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="100%" height="auto" role="img" aria-labelledby="s3-title s3-desc">
+  <title id="s3-title">The Three Carnatic Wars: Anglo-French Duel for South India (1746-1763)</title>
+  <desc id="s3-desc">Three-stage stepper showing First Carnatic War (1746-1748, Battle of St. Thome), Second Carnatic War (1749-1754, Battle of Ambur and Siege of Arcot), and Third Carnatic War (1758-1763, Battle of Wandiwash and Treaty of Paris).</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title-text { font-family: Georgia, serif; font-size: 24px; font-weight: bold; fill: #183a56; }
+      .sub-text { font-family: Arial, sans-serif; font-size: 13px; fill: #5b6b7c; }
+      .panel-card { fill: #f8fafc; stroke: #d7e0e8; stroke-width: 1.5; rx: 8; }
+      .panel-hdr-1 { fill: #1b6ca8; }
+      .panel-hdr-2 { fill: #6b46c1; }
+      .panel-hdr-3 { fill: #21583b; }
+      .hdr-text { font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; fill: #ffffff; }
+      .sec-title { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #183a56; }
+      .body-text { font-family: Arial, sans-serif; font-size: 11.5px; fill: #1c2733; }
+      .highlight-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
+      .badge-clash { fill: #9b2c2c; }
+      .badge-treaty { fill: #21583b; }
+      .badge-text { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #ffffff; }
+      .flow-arrow { stroke: #183a56; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .connector { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 4 3; }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#183a56" />
+    </marker>
+  </defs>
+
+  <rect width="1000" height="680" class="bg" />
+
+  <!-- Header -->
+  <text x="500" y="36" text-anchor="middle" class="title-text">The Three Carnatic Wars (1746-1763)</text>
+  <text x="500" y="58" text-anchor="middle" class="sub-text">Evolution of Kingmaker Imperialism and the Collapse of the French Colonial Ambition</text>
+
+  <!-- PANEL 1: FIRST CARNATIC WAR -->
+  <g transform="translate(30, 80)">
+    <rect width="300" height="560" class="panel-card" />
+    <rect width="300" height="36" rx="8" class="panel-hdr-1" />
+    <rect y="20" width="300" height="16" class="panel-hdr-1" />
+    <text x="150" y="23" text-anchor="middle" class="hdr-text">FIRST WAR: 1746-1748</text>
+
+    <!-- Trigger -->
+    <rect x="12" y="48" width="276" height="68" class="highlight-box" />
+    <text x="20" y="66" class="sec-title">European Trigger</text>
+    <text x="20" y="84" class="body-text">War of the Austrian Succession (1740-48).</text>
+    <text x="20" y="100" class="body-text">English fleet under Barnett seizes French ships.</text>
+
+    <!-- Key Operations -->
+    <rect x="12" y="126" width="276" height="95" class="highlight-box" />
+    <text x="20" y="144" class="sec-title">French Counterstroke (1746)</text>
+    <text x="20" y="162" class="body-text">Dupleix joins Admiral La Bourdonnais;</text>
+    <text x="20" y="178" class="body-text">French capture Fort St. George (Madras).</text>
+    <text x="20" y="194" class="body-text">Nawab Anwar-ud-din demands Madras.</text>
+
+    <!-- Decisive Clash -->
+    <rect x="12" y="231" width="276" height="135" class="highlight-box" style="stroke: #9b2c2c; stroke-width: 1.5;" />
+    <rect x="20" y="241" width="165" height="20" rx="3" class="badge-clash" />
+    <text x="26" y="255" class="badge-text">BATTLE OF ST. THOME (1746)</text>
+    <text x="20" y="278" class="sec-title">The Adyar Tactical Revelation</text>
+    <text x="20" y="296" class="body-text">Capt. Paradis: 230 French + 700 sepoys.</text>
+    <text x="20" y="312" class="body-text">Nawab Army: 10,000 cavalry under Mahfuz.</text>
+    <text x="20" y="330" class="body-text">Result: Disciplined musket volleys and field</text>
+    <text x="20" y="346" class="body-text">guns rout massive Indian cavalry in 20 min.</text>
+
+    <!-- Outcome / Treaty -->
+    <rect x="12" y="378" width="276" height="125" class="highlight-box" style="stroke: #21583b; stroke-width: 1.5;" />
+    <rect x="20" y="388" width="170" height="20" rx="3" class="badge-treaty" />
+    <text x="26" y="402" class="badge-text">TREATY OF AIX-LA-CHAPELLE</text>
+    <text x="20" y="426" class="body-text">Year: 1748 (European status quo ante).</text>
+    <text x="20" y="444" class="body-text">Madras restored to British in exchange</text>
+    <text x="20" y="460" class="body-text">for Louisbourg in North America.</text>
+    <text x="20" y="480" class="sec-title" style="fill: #1b6ca8;">Lesson: Indian dynasties militarily vulnerable.</text>
+
+    <!-- Takeaway footer -->
+    <rect x="12" y="512" width="276" height="36" rx="4" fill="#edf3f8" />
+    <text x="150" y="534" text-anchor="middle" class="body-text" style="font-weight: bold;">Proved European discipline beats numbers</text>
+  </g>
+
+  <!-- PANEL 2: SECOND CARNATIC WAR -->
+  <g transform="translate(350, 80)">
+    <rect width="300" height="560" class="panel-card" />
+    <rect width="300" height="36" rx="8" class="panel-hdr-2" />
+    <rect y="20" width="300" height="16" class="panel-hdr-2" />
+    <text x="150" y="23" text-anchor="middle" class="hdr-text">SECOND WAR: 1749-1754</text>
+
+    <!-- Dynastic Trigger -->
+    <rect x="12" y="48" width="276" height="80" class="highlight-box" />
+    <text x="20" y="66" class="sec-title">Indian Succession Crisis (1748)</text>
+    <text x="20" y="82" class="body-text">Death of Nizam-ul-Mulk of Hyderabad.</text>
+    <text x="20" y="98" class="body-text">Disputed Thrones: Hyderabad and Carnatic.</text>
+    <text x="20" y="114" class="body-text">French and British back rival claimants.</text>
+
+    <!-- Proxy Alignment -->
+    <rect x="12" y="138" width="276" height="95" class="highlight-box" />
+    <text x="20" y="154" class="sec-title">Proxy Alignment Table</text>
+    <text x="20" y="172" class="body-text" style="fill: #6b46c1; font-weight: bold;">French Bloc: Muzaffar Jung + Chanda Sahib</text>
+    <text x="20" y="190" class="body-text" style="fill: #1b6ca8; font-weight: bold;">British Bloc: Nasir Jung + Muhammad Ali</text>
+    <text x="20" y="208" class="body-text">1749 Battle of Ambur: Anwar-ud-din killed.</text>
+    <text x="20" y="224" class="body-text">French take Northern Circars; Bussy at court.</text>
+
+    <!-- Clive's Stroke -->
+    <rect x="12" y="243" width="276" height="125" class="highlight-box" style="stroke: #1b6ca8; stroke-width: 1.5;" />
+    <rect x="20" y="253" width="140" height="20" rx="3" style="fill: #1b6ca8;" />
+    <text x="26" y="267" class="badge-text">CLIVE AT ARCOT (1751)</text>
+    <text x="20" y="290" class="sec-title">Diversionary Masterstroke</text>
+    <text x="20" y="308" class="body-text">Clive (age 26) with 500 men seizes Arcot.</text>
+    <text x="20" y="324" class="body-text">Holds 53-day siege against 4,000 troops.</text>
+    <text x="20" y="340" class="body-text">Relieves Trichinopoly; Chanda Sahib killed.</text>
+    <text x="20" y="356" class="body-text">Muhammad Ali secured as British Nawab.</text>
+
+    <!-- Outcome / Recall -->
+    <rect x="12" y="378" width="276" height="125" class="highlight-box" style="stroke: #6b46c1; stroke-width: 1.5;" />
+    <rect x="20" y="388" width="160" height="20" rx="3" class="panel-hdr-2" />
+    <text x="26" y="402" class="badge-text">TREATY OF PONDICHERRY</text>
+    <text x="20" y="426" class="body-text">Year: 1754 (French recall Dupleix).</text>
+    <text x="20" y="444" class="body-text">Charles Godeheu signs compromise truce.</text>
+    <text x="20" y="460" class="body-text">Both pledge not to intervene in princes' wars.</text>
+    <text x="20" y="480" class="sec-title" style="fill: #6b46c1;">Fatal error: Dupleix genius abandoned.</text>
+
+    <!-- Takeaway footer -->
+    <rect x="12" y="512" width="276" height="36" rx="4" fill="#edf3f8" />
+    <text x="150" y="534" text-anchor="middle" class="body-text" style="font-weight: bold;">Subsidiary principle invented by Dupleix</text>
+  </g>
+
+  <!-- PANEL 3: THIRD CARNATIC WAR -->
+  <g transform="translate(670, 80)">
+    <rect width="300" height="560" class="panel-card" />
+    <rect width="300" height="36" rx="8" class="panel-hdr-3" />
+    <rect y="20" width="300" height="16" class="panel-hdr-3" />
+    <text x="150" y="23" text-anchor="middle" class="hdr-text">THIRD WAR: 1758-1763</text>
+
+    <!-- Global Trigger -->
+    <rect x="12" y="48" width="276" height="68" class="highlight-box" />
+    <text x="20" y="66" class="sec-title">European Trigger</text>
+    <text x="20" y="84" class="body-text">Seven Years War (1756-1763) breaks out.</text>
+    <text x="20" y="100" class="body-text">Count de Lally dispatched as French Gen.</text>
+
+    <!-- French Blunders -->
+    <rect x="12" y="126" width="276" height="95" class="highlight-box" />
+    <text x="20" y="144" class="sec-title">Lally Strategic Blunder (1758)</text>
+    <text x="20" y="162" class="body-text">Attacks Fort St. David and Tanjore.</text>
+    <text x="20" y="178" class="body-text">Recalls Bussy from Hyderabad Durbar.</text>
+    <text x="20" y="194" class="body-text">British immediately seize Northern Circars.</text>
+
+    <!-- Decisive Clash -->
+    <rect x="12" y="231" width="276" height="135" class="highlight-box" style="stroke: #9b2c2c; stroke-width: 1.5;" />
+    <rect x="20" y="241" width="175" height="20" rx="3" class="badge-clash" />
+    <text x="26" y="255" class="badge-text">BATTLE OF WANDIWASH (1760)</text>
+    <text x="20" y="278" class="sec-title">Sir Eyre Coote crushes Lally</text>
+    <text x="20" y="296" class="body-text">Date: 22 January 1760 near Madras.</text>
+    <text x="20" y="312" class="body-text">British complete victory; Bussy captured.</text>
+    <text x="20" y="330" class="body-text">1761: Pondicherry falls after 8-month siege.</text>
+    <text x="20" y="346" class="body-text">Lally surrenders; later executed in Paris.</text>
+
+    <!-- Outcome / Treaty -->
+    <rect x="12" y="378" width="276" height="125" class="highlight-box" style="stroke: #21583b; stroke-width: 1.5;" />
+    <rect x="20" y="388" width="135" height="20" rx="3" class="badge-treaty" />
+    <text x="26" y="402" class="badge-text">TREATY OF PARIS (1763)</text>
+    <text x="20" y="426" class="body-text">French factories restored (Pondicherry,</text>
+    <text x="20" y="442" class="body-text">Chandernagore, Mahe, Karaikal).</text>
+    <text x="20" y="458" class="body-text">Strictly unfortified trading posts only.</text>
+    <text x="20" y="478" class="sec-title" style="fill: #21583b;">French political empire extinguished.</text>
+
+    <!-- Takeaway footer -->
+    <rect x="12" y="512" width="276" height="36" rx="4" fill="#edf3f8" />
+    <text x="150" y="534" text-anchor="middle" class="body-text" style="font-weight: bold;">British emerge as sole European power</text>
+  </g>
+
+  <!-- Bottom Global Summary Connector Bar -->
+  <g transform="translate(30, 650)">
+    <line x1="0" y1="0" x2="940" y2="0" stroke="#cbd5e1" stroke-width="1" />
+    <text x="470" y="16" text-anchor="middle" class="sub-text">Crucial Distinction: Wars 1 and 3 triggered by European continental wars; War 2 triggered purely by Indian dynastic succession.</text>
+  </g>
+</svg>
