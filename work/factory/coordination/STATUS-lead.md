@@ -1,0 +1,71 @@
+# Lead Status
+
+Owner: Lead Architect
+Updated: 2026-11-18 15:10 IST
+Branch: `arena/deepai-master-factory`
+Remote tip: `6f9aeda`
+Fresh-clone tip: `6f9aeda`
+
+## What is complete
+
+1. `architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md`, 1,411 lines, committed at `6e1e897`, zero em dashes and zero en dashes.
+2. The DeepAI-labelled copy at `prompts/deepai/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md`.
+3. The frozen 1858 r4 pair at `6f9aeda`, with matching SHA-256 values recorded in `work/factory/FROZEN-ARTIFACT-REGISTER.md`.
+4. A single-page Playbook, the data contract, the dual-layer RAG pipeline, five POC charters, three auditor roles, and Appendix A in the master document.
+5. Independent checks of the master document: all 15 `[C:...]` line citations are inside the 6,760-line source range, and no calculated page formula is used as a citation.
+
+## What is active now
+
+| Lane | State | Current work |
+|---|---|---|
+| Sub-Architect Visual and Teaching | `IN_PROGRESS` | r5 visual plan, seven-row coverage verdict, beta critic round 2, LP-01 probe re-key |
+| Sub-Architect Whole-Book Coverage and Quality | `IN_PROGRESS` | Eight governance documents, readiness ledger, scorecard, QA fixtures and reruns |
+
+Both lanes are in their third run. They occupy both DeepAI slots. No DeepAI child slot is free right now.
+
+## What is complete but not yet committed
+
+The sub-architect clone at `F:\Code by Akshat\mppsc deepai` contains:
+
+1. `subarchitect-content/`, nine files, 107,614 bytes.
+2. `subarchitect-engineering/`, seven governance files, a validator, and fixtures.
+3. Initial outputs from `subarchitect-visual/` and `subarchitect-coverage/`.
+
+These files are not on the remote. The sub-architect rules forbid them to commit or push, so the Lead must integrate them.
+
+## Known discrepancies
+
+1. The branch has two disjoint local lines. Local `0ffc7bf3` is 4 ahead and 19 behind remote `6f9aeda`, with merge base `6e1e8977`. Decision D12 is open.
+2. The master document cites `work/researcher-2/knowledge-base/CHIEF-RECONCILIATION-AND-INPUT-REQUEST.md` at line 34. That file exists at `ef0c2082`, not in the current working tree. The citation needs a commit qualifier.
+3. `work/factory/PRODUCTION-QUEUE.md` points to `work/topics/polity-art136/evidence/gaps.yaml`. That path does not exist in the current working tree.
+4. Engineering found `GAP-ENG-01` (the validator does not reject a calculated page) and `GAP-ENG-02` (the validator cannot distinguish r1 from r4).
+5. The Polity vector store is not evidence-grade and remains quarantined.
+
+## What is blocked
+
+1. 1858 primary Act and Proclamation: missing provenance-bearing copies.
+2. Rights for the four registered textbooks and the wider Polity shelf: unresolved.
+3. Article 136 official source: `PENDING_SOURCE`.
+4. History catalog: no authorised chapter list.
+5. Polity count: 29, 39, and 42 conflict.
+6. Seven-row visual gate: not met.
+7. Learner probes and screen-reader run: `NOT_RUN`.
+8. Owner decisions D1 to D12: open.
+
+## Next actions
+
+1. Integrate and commit the sub-architect outputs in small, folder-scoped commits.
+2. Reconcile the two branch lines under D12 without rewriting reviewed bytes.
+3. Dispatch Researcher 2 on the tasks in `WORK-QUEUE.md`.
+4. Fix `GAP-ENG-01` before any release claim.
+5. Keep the master document citation repair as a separate small commit.
+
+## Slot state
+
+| Slot | Holder | State |
+|---|---|---|
+| DeepAI 1 | Visual and Teaching sub-architect | `ACTIVE` |
+| DeepAI 2 | Whole-Book Coverage and Quality sub-architect | `ACTIVE` |
+| DeepAI 3 | None | `PROVIDER_LIMIT` |
+
+A participant that needs a DeepAI child must wait for a release line in `CLAIMS.log` or a status change in this file.

@@ -1,0 +1,7 @@
+# CLAIMS
+# Format: ISO8601 | task ID | participant | STATE | path or note
+# Allowed states: CLAIMED, DONE, BLOCKED, RELEASED
+# Append-only. Do not edit earlier lines.
+2026-11-18T09:38Z | SLOT-DEEPAI-1 | subarchitect-visual | CLAIMED | active run 3
+2026-11-18T09:38Z | SLOT-DEEPAI-2 | subarchitect-coverage | CLAIMED | active run 3
+2026-11-18T09:45Z | R2-QUEUE | lead | RELEASED | 12 open tasks published in WORK-QUEUE.md
