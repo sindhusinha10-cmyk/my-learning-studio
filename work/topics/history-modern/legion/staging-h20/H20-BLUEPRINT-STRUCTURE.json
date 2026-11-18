@@ -1,0 +1,617 @@
+{
+  "blueprintId": "H20-B1-001",
+  "mirrorOf": "work/topics/history-modern/legion/staging-h20/H20-BLUEPRINT.md",
+  "chapter": {
+    "id": "H20",
+    "title": "The Gandhian Era and Mass Movements (1907-1942)",
+    "canonicalTarget": "history/book/src/20-gandhian-era-mass-movements.html",
+    "stagingRoot": "work/topics/history-modern/legion/staging-h20",
+    "spanInChapter": "1907 to 1944, with the 1907-1915 bridge taught inside H20 and 1943-46 handed to H23 and H24"
+  },
+  "status": "DRAFT_FOR_INDEPENDENT_REVIEW",
+  "formatResolution": {
+    "rule": "R-L03 owner correction applied",
+    "readerSurface": "free-form tiered headings, prose, structured lists, tables, steppers, justified SVG figures",
+    "rejected": [
+      "compulsory Trigger/Mechanism/Outcome/ExamTrap boxes",
+      "S4 instruction of four phase divs per station",
+      "word caps and per-section quotas",
+      "model-answer bands for 3-marker, 5-marker and 11-marker",
+      "fixed visual quotas and callouts per section"
+    ],
+    "adoptedFromS4": [
+      "meta-strip",
+      "source-strip",
+      "station ids and legacy anchor spans",
+      "svg-wrap and plate-wrap figures with figcaption",
+      "sr-only visual-twin semantic equivalents",
+      "print page-break rules with print-color-adjust exact",
+      "strong and em instead of b and i",
+      "h4 and list spacing rules"
+    ]
+  },
+  "bodyWordTargetTotal": {
+    "min": 9000,
+    "max": 10950,
+    "note": "target range, not a cap and not a per-heading quota"
+  },
+  "sections": [
+    {
+      "id": "H20-BRIDGE",
+      "sectionNumber": 1,
+      "htmlAnchor": "h20-bridge",
+      "legacyAnchors": [],
+      "heading": "1. The Bridge Years, 1907-1915: Repression, Home Rule and the Lucknow Turn",
+      "purpose": "Fill the 1907-1915 gap left by H19 and supply the 1917-1919 constitutional furniture that sections 3 and 4 depend on, as one bounded teaching section.",
+      "learnerQuestion": "What had already failed, and what had already been conceded, before Gandhi had a mass base?",
+      "targetWordRange": { "min": 700, "max": 850 },
+      "requiredH3": [
+        "The split, and the five laws that followed",
+        "Wartime repression: the Defence of India Act and the men it interned",
+        "The overseas plan that failed: Ghadr, Komagata Maru and 21 February 1915",
+        "Two leagues, two headquarters, two dates",
+        "Lucknow 1916 did two different things",
+        "The constitutional answer, 1917-1919"
+      ],
+      "claimIds": [
+        "H20-N-001", "H20-N-002", "H20-N-003", "H20-N-004", "H20-N-005",
+        "H20-N-006", "H20-N-007", "H20-N-008", "H20-N-009", "H20-N-010",
+        "H20-N-011", "H20-N-012", "H20-N-013", "H20-N-014", "H20-N-015",
+        "H20-N-016", "H20-N-017", "H20-N-018", "H20-N-019", "H20-N-020",
+        "H20-N-021", "H20-N-022", "H20-N-023", "H20-N-024", "H20-N-025"
+      ],
+      "conditionalClaimIds": ["H20-N-024"],
+      "unresolved": [
+        "H20-N-003 statute names not read, name no statute",
+        "H20-N-004 conviction year implied, not printed",
+        "H20-N-010 is a plan, not an occurrence"
+      ],
+      "crossReferences": ["H19 tail: Surat 1907 link sentence only", "H21: organized revolutionary work after 1915, one sentence", "H22: wartime peasant and tribal analysis", "H23 and H24: single forward pointer"],
+      "visualIds": [],
+      "tableIds": ["T-01"],
+      "lane": "H20-LA",
+      "status": "planned"
+    },
+    {
+      "id": "H20-LAB",
+      "sectionNumber": 2,
+      "htmlAnchor": "h20-lab",
+      "legacyAnchors": ["h20-s1"],
+      "heading": "2. The Method Is Built Locally: Champaran, Ahmedabad and Kheda, 1917-1918",
+      "purpose": "Show the three local campaigns as the laboratory in which one constant procedure and three added instruments were assembled.",
+      "learnerQuestion": "Which single instrument did each campaign add, and what stayed constant across all three?",
+      "targetWordRange": { "min": 750, "max": 900 },
+      "requiredH3": [
+        "A year of deliberate silence",
+        "Champaran: the order that was defied",
+        "Ahmedabad: the fast as a bargaining instrument",
+        "Kheda: withholding revenue without withholding discipline",
+        "What the three campaigns transferred, and what they did not demand"
+      ],
+      "claimIds": [
+        "H20-N-026", "H20-N-027", "H20-N-028", "H20-N-029", "H20-N-030",
+        "H20-N-033", "H20-N-034", "H20-N-035", "H20-N-037", "H20-N-038",
+        "H20-N-039", "H20-N-160"
+      ],
+      "conditionalClaimIds": ["H20-N-031", "H20-N-032", "H20-N-036"],
+      "unresolved": [
+        "Kheda first non-cooperation label is contested and has no row; use exam-shorthand attribution plus mechanism",
+        "9 January 1915 and Pravasi Bharatiya Divas have no row; print January 1915 unless a row is opened"
+      ],
+      "crossReferences": ["H22: tinkathia as an agrarian structure and peasant analysis", "H26: none"],
+      "visualIds": ["FIG-H20-1"],
+      "tableIds": [],
+      "lane": "H20-LA",
+      "status": "planned"
+    },
+    {
+      "id": "H20-1919",
+      "sectionNumber": 3,
+      "htmlAnchor": "h20-rowlatt-1919",
+      "legacyAnchors": ["h20-s2"],
+      "heading": "3. The Black Act and the Bagh: Rowlatt, Jallianwala and the Failure of Inquiry, 1919",
+      "purpose": "Carry the statutory mechanism, the three April dates, the paired casualty figures and the accurate inquiry finding that the draft currently gets wrong.",
+      "learnerQuestion": "Why did a law that was never used against most of its opponents destroy the credibility of the constitutional method?",
+      "targetWordRange": { "min": 800, "max": 950 },
+      "requiredH3": [
+        "What the Act actually allowed",
+        "Every elected Indian member voted against it",
+        "The April sequence: launch, massacre, withdrawal",
+        "After the firing: martial law, honours and the price of inquiry",
+        "The Indemnity Act, not the report, is the scandal",
+        "What 1919 transferred to 1920"
+      ],
+      "claimIds": [
+        "H20-N-040", "H20-N-041", "H20-N-042", "H20-N-043", "H20-N-044",
+        "H20-N-045", "H20-N-046", "H20-N-047", "H20-N-048", "H20-N-049",
+        "H20-N-052", "H20-N-053"
+      ],
+      "conditionalClaimIds": ["H20-N-050", "H20-N-051", "H20-N-054"],
+      "unresolved": [
+        "div-01 Kaiser-i-Hind placement 1919 aftermath versus 1 August 1920",
+        "div-02 Morning Post collection 26000 versus 30000 pounds",
+        "casualty figures must be printed as an official pair plus the Congress estimate"
+      ],
+      "crossReferences": ["H21: revolutionary turn after 1919, one sentence", "H22: Punjab agrarian distress and recruitment pressure named only"],
+      "visualIds": [],
+      "tableIds": ["T-02"],
+      "lane": "H20-LA",
+      "status": "planned"
+    },
+    {
+      "id": "H20-KHILAFAT",
+      "sectionNumber": 4,
+      "htmlAnchor": "h20-khilafat-ncm",
+      "legacyAnchors": ["h20-s3"],
+      "heading": "4. Two Movements, One Programme: Khilafat and Non-Cooperation, 1919-1922",
+      "purpose": "Keep the Khilafat occasion, the Congress method and the parallel Akali and peasant strands analytically separate, with three defensible launch dates by body.",
+      "learnerQuestion": "How did a religious grievance become the vehicle for a political general strike, and who actually launched what on which date?",
+      "targetWordRange": { "min": 850, "max": 1000 },
+      "requiredH3": [
+        "The Khalifa as a political fact",
+        "Three bodies, three launch dates",
+        "What the programme asked people to give up",
+        "Nagpur December 1920: the creed changes",
+        "Who moved, and who left",
+        "Chauri Chaura and the order to stop",
+        "Three explanations for one withdrawal"
+      ],
+      "claimIds": [
+        "H20-N-055", "H20-N-056", "H20-N-057", "H20-N-058", "H20-N-059",
+        "H20-N-060", "H20-N-061", "H20-N-062", "H20-N-063", "H20-N-065",
+        "H20-N-066", "H20-N-067", "H20-N-068", "H20-N-158"
+      ],
+      "conditionalClaimIds": ["H20-N-064"],
+      "unresolved": [
+        "H20-N-064 Bardoli CWC day not printed, use February 1922 only",
+        "withdrawal has three competing explanations; single-cause answers are incomplete",
+        "Khilafat collapse in November 1922 is a separate cause from Chauri Chaura"
+      ],
+      "crossReferences": ["H22: peasant and tribal participation in 1920-22, trade union organisation", "H21: none"],
+      "visualIds": [],
+      "tableIds": ["T-03"],
+      "lane": "H20-LB",
+      "status": "planned"
+    },
+    {
+      "id": "H20-SWARAJISTS",
+      "sectionNumber": 5,
+      "htmlAnchor": "h20-swarajists",
+      "legacyAnchors": ["h20-s4"],
+      "heading": "5. Councils as an Arena: Swarajists, No-Changers and the Case for Entry, 1922-1926",
+      "purpose": "Teach the interlude as an institutional argument that produced a party and later a readmission, not as a 1907-style rupture.",
+      "learnerQuestion": "Why did council entry split the leadership without splitting the organisation?",
+      "targetWordRange": { "min": 600, "max": 750 },
+      "requiredH3": [
+        "After the arrests: the transitional argument",
+        "Gaya 1922: the defeat, then the secession",
+        "The 1923 compromise and what the Swarajists won",
+        "Council work: the ceiling of obstruction",
+        "Constructive work as preparation, and its recorded limits"
+      ],
+      "claimIds": [
+        "H20-N-069", "H20-N-070", "H20-N-071", "H20-N-072", "H20-N-073",
+        "H20-N-074", "H20-N-075", "H20-N-159"
+      ],
+      "conditionalClaimIds": [],
+      "unresolved": [
+        "brief session list Madras/Gaya/City Congress is defective; Gaya December 1922, Delhi compromise September 1923 is a meeting, Madras December 1927 belongs to section 6"
+      ],
+      "crossReferences": ["H22: No-Changer constructive work as organisation analysis", "H20-MP: Central Provinces assembly majority stated once here, referred back with a clause"],
+      "visualIds": [],
+      "tableIds": [],
+      "lane": "H20-LB",
+      "status": "planned"
+    },
+    {
+      "id": "H20-SIMON",
+      "sectionNumber": 6,
+      "htmlAnchor": "h20-simon-purna",
+      "legacyAnchors": [],
+      "heading": "6. From Statutory Commission to Purna Swaraj: Simon, the Nehru Report and Lahore, 1927-1930",
+      "purpose": "Hold four documents and four date functions apart, and explain why the constitutional route produced the demand it was designed to avoid.",
+      "learnerQuestion": "Why did the constitutional route produce a demand it was designed to avoid?",
+      "targetWordRange": { "min": 700, "max": 850 },
+      "requiredH3": [
+        "Seven members, none of them Indian",
+        "The report nobody waited for",
+        "What the Nehru Report conceded and to whom",
+        "Three documents, three dates: Delhi Proposals, Jinnah's amendments, Fourteen Points",
+        "Lahore December 1929: resolution, flag, pledge",
+        "26 January 1930 is neither the resolution nor the march"
+      ],
+      "claimIds": [
+        "H20-N-076", "H20-N-077", "H20-N-078", "H20-N-079", "H20-N-080",
+        "H20-N-081", "H20-N-082", "H20-N-084", "H20-N-085", "H20-N-086",
+        "H20-N-087", "H20-N-088", "H20-N-089", "H20-N-090", "H20-N-091",
+        "H20-N-092"
+      ],
+      "conditionalClaimIds": ["H20-N-083", "H20-N-157"],
+      "unresolved": [
+        "H20-N-083 Nehru Report month August 1928 is MED; print 1928 unless the marker is carried",
+        "H20-N-157 is HIGH but not a page-locator claim; print the 1950 commencement echo as an attributed observation only"
+      ],
+      "crossReferences": ["H21: Lajpat Rai death aftermath and the revolutionary response, one sentence"],
+      "visualIds": [],
+      "tableIds": [],
+      "lane": "H20-LB",
+      "status": "planned"
+    },
+    {
+      "id": "H20-CDM",
+      "sectionNumber": 7,
+      "htmlAnchor": "h20-cdm-poona",
+      "legacyAnchors": ["h20-s5"],
+      "heading": "7. Salt as Leverage: Civil Disobedience, Bargaining and the Poona Pact, 1930-1934",
+      "purpose": "Carry the movement's mechanism, its regional forms, three distinct closures and the Poona Pact, in the chapter's longest section.",
+      "learnerQuestion": "Why salt, what did the march actually do, and why did the movement end three times?",
+      "targetWordRange": { "min": 1000, "max": 1200 },
+      "requiredH3": [
+        "Eleven demands and one choice",
+        "The march: letter, walk, breach",
+        "After the arrest: the no-tax phase and the forests",
+        "Regional forms that MPPSC asks for",
+        "The pact of 1931: what each side gave",
+        "Karachi 1931: the first statement of what swaraj meant",
+        "Three conferences, three outcomes",
+        "Resumption 1932 and the second phase",
+        "The Award, the fast and the Poona Pact",
+        "What the Pact did and did not settle"
+      ],
+      "claimIds": [
+        "H20-N-093", "H20-N-094", "H20-N-095", "H20-N-096", "H20-N-098",
+        "H20-N-099", "H20-N-100", "H20-N-101", "H20-N-102", "H20-N-103",
+        "H20-N-104", "H20-N-105", "H20-N-106", "H20-N-109", "H20-N-110",
+        "H20-N-111", "H20-N-112", "H20-N-113", "H20-N-114", "H20-N-115",
+        "H20-N-116", "H20-N-117", "H20-N-118", "H20-N-119", "H20-N-120",
+        "H20-N-121", "H20-N-122"
+      ],
+      "conditionalClaimIds": ["H20-N-097", "H20-N-107", "H20-N-108"],
+      "unresolved": [
+        "div-03 arrest 4 May 1930 versus 5 May 1930",
+        "div-04 pact 5 March 1931 as exam answer versus 14 February 1931 in Spectrum",
+        "April 1934 withdrawal is not a consequence of the Poona Pact",
+        "80000 jailed belongs to the 1932 second phase, not 1930"
+      ],
+      "crossReferences": ["H22: no-rent campaigns and forest rights analysis", "H21: Chittagong raid named as a regional form, handed over", "H26: MP jungle satyagraha detail"],
+      "visualIds": ["FIG-H20-2", "STEP-H20-1"],
+      "tableIds": ["T-05"],
+      "lane": "H20-LC",
+      "status": "planned"
+    },
+    {
+      "id": "H20-ACT1935",
+      "sectionNumber": 8,
+      "htmlAnchor": "h20-act-1935-ministries",
+      "legacyAnchors": [],
+      "heading": "8. A Constitution Without Power: The 1935 Act, the 1937 Ministries and the 1939 Break",
+      "purpose": "Compressed treatment of what the national movement did with the Act: reject it, contest the elections, work the ministries, resign over the war.",
+      "learnerQuestion": "Why did a bigger electorate and real ministries still leave the Congress unsatisfied?",
+      "targetWordRange": { "min": 650, "max": 800 },
+      "requiredH3": [
+        "Four provisions, three of them inoperative",
+        "The second-stage debate: office as tactic",
+        "1937: the numbers that matter",
+        "What the ministries did, and what they could not do",
+        "Tripuri 1939 and the break over federation and war"
+      ],
+      "claimIds": [
+        "H20-N-123", "H20-N-124", "H20-N-125", "H20-N-126", "H20-N-127",
+        "H20-N-128", "H20-N-129", "H20-N-131", "H20-N-132", "H20-N-133",
+        "H20-N-134", "H20-N-135", "H20-N-136", "H20-N-137", "H20-N-138",
+        "H20-N-140", "H20-N-141"
+      ],
+      "conditionalClaimIds": ["H20-N-130", "H20-N-139", "H20-N-156"],
+      "unresolved": [
+        "div-05 Faizpur December 1936 misdated late 1937 in one printing",
+        "div-06 passed August 1935 versus described as enforced July 1935",
+        "H20-N-139 resignations October 1939 with spread to mid-November",
+        "H20-N-156 is LOW and needs an attributed proposition with no page locator"
+      ],
+      "crossReferences": ["polity lane: federalism, three lists, emergency provisions, dyarchy levels", "H23: everything Bose did after Tripuri", "H24: 1946-50 constitutional translation"],
+      "visualIds": [],
+      "tableIds": ["T-04"],
+      "lane": "H20-LC",
+      "status": "planned"
+    },
+    {
+      "id": "H20-QUIT",
+      "sectionNumber": 9,
+      "htmlAnchor": "h20-quit-india",
+      "legacyAnchors": ["h20-s6"],
+      "heading": "9. Do or Die: The 1942 Resolution, Its Suppression and Its Afterlife, 1942-1944",
+      "purpose": "Show a movement that began with a resolution nobody could implement, and keep decision, ratification and arrest as three separate dates.",
+      "learnerQuestion": "Why did the most explosive movement of the era begin with a resolution nobody could implement?",
+      "targetWordRange": { "min": 800, "max": 950 },
+      "requiredH3": [
+        "Five pressures, one decision",
+        "Wardha, Gowalia Tank, and the night of 9 August",
+        "The instructions that were read but never issued",
+        "Who moved after the leaders were gone",
+        "Parallel governments: where they were and where they were not",
+        "Who did not join, and why that is an exam point",
+        "Repression, and the difference between three numbers"
+      ],
+      "claimIds": [
+        "H20-N-142", "H20-N-143", "H20-N-144", "H20-N-145", "H20-N-146",
+        "H20-N-147", "H20-N-148", "H20-N-149", "H20-N-150", "H20-N-151",
+        "H20-N-152", "H20-N-154"
+      ],
+      "conditionalClaimIds": ["H20-N-153"],
+      "unresolved": [
+        "18 July is not a date in this section; 14 July 1942 CWC decision, 8 August 1942 ratification, 9 August 1942 arrests",
+        "instructions read out but never formally issued is the analytical point behind the absent central command",
+        "379 and 10000 and 1.5 to 3 million belong to three different events"
+      ],
+      "crossReferences": ["H23: INA, postwar trials, 1945-46", "H24: independence and partition", "H26: MP tribal fighters in 1942", "H22: peasant participation analysis"],
+      "visualIds": ["STEP-H20-2"],
+      "tableIds": [],
+      "lane": "H20-LC",
+      "status": "planned"
+    },
+    {
+      "id": "H20-MP",
+      "sectionNumber": 10,
+      "htmlAnchor": "h20-mp",
+      "legacyAnchors": [],
+      "heading": "10. Madhya Pradesh in the Gandhian Era: What the Sources Establish",
+      "purpose": "Place MP participation into the national narrative using only VERIFIED or VERIFIED-LOCAL claims, with unverified leads handled as an explicit pending-source note.",
+      "learnerQuestion": "What can actually be established about Madhya Pradesh in this period, and how does it connect to the national sequence without inventing correspondence?",
+      "targetWordRange": { "min": 700, "max": 900 },
+      "requiredH3": [
+        "Why the canonical record is thin here",
+        "Two institutional anchors: Nagpur 1920, Nagpur 1930",
+        "The programme item that reached the forests",
+        "The session held in Madhya Pradesh: Tripuri 1939",
+        "What the local record adds, and how far it can be trusted",
+        "What the sources do not settle",
+        "MP exam traps that are safe to teach"
+      ],
+      "claimIds": [
+        "H20-M-001", "H20-M-002", "H20-M-003", "H20-M-004", "H20-M-005",
+        "H20-M-006", "H20-M-030", "H20-M-009", "H20-M-010", "H20-M-011",
+        "H20-M-012", "H20-M-013", "H20-M-029"
+      ],
+      "conditionalClaimIds": ["H20-M-007", "H20-M-008"],
+      "unresolved": [
+        "LEAD items excluded from copy: H20-M-014, M-015, M-016, M-017, M-018, M-019, M-021, M-022, M-023, M-024, M-025, M-027, M-028",
+        "REFUTED items usable only as named errors: H20-M-020, H20-M-026",
+        "Charan Paduka gets one cross-reference sentence to H26, no village, no casualty count, no officer rank",
+        "Quit India princely-state list drops Sitamau, Sailana, Bhainsdehi, Mandsaur and Shajapur entirely"
+      ],
+      "crossReferences": ["H26: Charan Paduka, flag satyagraha, Ganjan Singh Korku, Ghunghuti, Manshu Ojha", "H22: forest rights and peasant analysis", "H24: 1956 reorganisation and Nagpur transfer", "H23: Bose after Tripuri"],
+      "visualIds": ["FIG-H20-3"],
+      "tableIds": ["T-06", "T-07"],
+      "lane": "H20-LD",
+      "status": "planned"
+    },
+    {
+      "id": "H20-SYNTHESIS",
+      "sectionNumber": 11,
+      "htmlAnchor": "h20-synthesis",
+      "legacyAnchors": [],
+      "heading": "11. Reading the Record: How to Reason Across Phases, Dates and Divergence",
+      "purpose": "Teach answer reasoning from the chapter's own material without printing model-answer bands, fill-in templates or mark allocations.",
+      "learnerQuestion": "Given an unfamiliar question on this period, how do I decide what to select, how deep to go, and what to do with two conflicting dates?",
+      "targetWordRange": { "min": 650, "max": 800 },
+      "requiredH3": [
+        "Diagnose the question before recalling the content",
+        "Four kinds of question this period actually asks",
+        "Choosing evidence by function, not by chapter order",
+        "Two dates, one sentence: the disclosure habit",
+        "Where a diagram helps an answer and where it wastes a page",
+        "The three errors that cost most in this unit"
+      ],
+      "claimIds": ["citation-only: any H20-N or H20-M id already used in sections 1 to 10"],
+      "conditionalClaimIds": [],
+      "unresolved": [
+        "no 3-marker, 5-marker or 11-marker model answer",
+        "no band descriptors and no write-these-five-points scaffolding",
+        "no new fact may be introduced here"
+      ],
+      "crossReferences": ["all reader-surface sections for citation"],
+      "visualIds": [],
+      "tableIds": [],
+      "lane": "H20-LD",
+      "status": "planned"
+    },
+    {
+      "id": "H20-COMPANION",
+      "sectionNumber": 12,
+      "htmlAnchor": "h20-companion",
+      "legacyAnchors": [],
+      "heading": "12. Revision Companion: The Chapter in One Sitting",
+      "purpose": "Compact second-pass surface that condenses without introducing a claim, shipped as the final section and as a standalone print fragment at assembly.",
+      "learnerQuestion": "What must be in my head the night before, in the order my memory actually retrieves it?",
+      "targetWordRange": { "min": 800, "max": 1000 },
+      "requiredH3": [
+        "Phase ladder with dates as functions",
+        "Six divergences, one line each",
+        "Numbers, each tied to its event",
+        "People and institutions by phase",
+        "What changed between 1919 and 1942",
+        "The three errors"
+      ],
+      "claimIds": ["citation-only: any H20-N or H20-M id already used in sections 1 to 10"],
+      "conditionalClaimIds": [],
+      "unresolved": [
+        "inherits every body flag; a conditional claim keeps its MED marker here or is dropped",
+        "may not carry an MP claim that section 10 excluded"
+      ],
+      "crossReferences": ["sections 1 to 10"],
+      "visualIds": [],
+      "tableIds": ["T-08"],
+      "lane": "H20-LD",
+      "status": "planned"
+    }
+  ],
+  "lanes": [
+    {
+      "id": "H20-LA",
+      "ownedSections": ["H20-BRIDGE", "H20-LAB", "H20-1919"],
+      "permittedClaimRange": "H20-N-001 to H20-N-054",
+      "ownedFile": "work/topics/history-modern/legion/staging-h20/drafts/lane-a-bridge-to-1919.md",
+      "deliverable": "one markdown draft fragment",
+      "carriesCorrections": ["C-01", "C-03", "C-04", "C-05", "C-06"],
+      "visualOwnership": ["FIG-H20-1 twin text and node claim list", "T-01", "T-02"],
+      "prohibition": "may not write in any other file, may not use H20-N-055 or later, may not repair other sections, may not touch the existing HTML"
+    },
+    {
+      "id": "H20-LB",
+      "ownedSections": ["H20-KHILAFAT", "H20-SWARAJISTS", "H20-SIMON"],
+      "permittedClaimRange": "H20-N-055 to H20-N-092",
+      "ownedFile": "work/topics/history-modern/legion/staging-h20/drafts/lane-b-khilafat-to-purna.md",
+      "deliverable": "one markdown draft fragment",
+      "carriesCorrections": [],
+      "visualOwnership": ["T-03"],
+      "prohibition": "may not write in any other file, may not use H20-N-093 or later, may not re-teach sections 1 to 3, may not invent a session"
+    },
+    {
+      "id": "H20-LC",
+      "ownedSections": ["H20-CDM", "H20-ACT1935", "H20-QUIT"],
+      "permittedClaimRange": "H20-N-093 to H20-N-154, plus H20-N-155 as a section-head reference only",
+      "ownedFile": "work/topics/history-modern/legion/staging-h20/drafts/lane-c-cdm-to-quit-india.md",
+      "deliverable": "one markdown draft fragment",
+      "carriesCorrections": ["C-02"],
+      "visualOwnership": ["FIG-H20-2 twin text and node claim list", "STEP-H20-1", "STEP-H20-2", "T-04", "T-05"],
+      "prohibition": "may not write in any other file, may not use H20-M identifiers, may not print a model-answer band, may not touch the existing HTML"
+    },
+    {
+      "id": "H20-LD",
+      "ownedSections": ["H20-MP", "H20-SYNTHESIS", "H20-COMPANION"],
+      "permittedClaimRange": "H20-M-001 to H20-M-030 restricted to the allow-list, plus citation-only use of H20-N-001 to H20-N-160 in sections 11 and 12",
+      "ownedFile": "work/topics/history-modern/legion/staging-h20/drafts/lane-d-mp-synthesis-companion.md",
+      "deliverable": "one markdown draft fragment",
+      "carriesCorrections": [],
+      "visualOwnership": ["FIG-H20-3 twin text and node claim list", "T-06", "T-07", "T-08"],
+      "prohibition": "may not write in any other file, may not teach an MP claim outside the allow-list, may not name excluded MP places or persons, may not add national facts"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "FIG-H20-1",
+      "type": "inline SVG comparative triad with constant base strip",
+      "section": "H20-LAB",
+      "learnerQuestion": "How did Gandhi's method evolve across the three 1917-18 satyagrahas?",
+      "relationship": "one constant procedure beneath three columns, each column adding exactly one instrument",
+      "nodeClaimIds": ["H20-N-026", "H20-N-027", "H20-N-028", "H20-N-029", "H20-N-030", "H20-N-033", "H20-N-034", "H20-N-035", "H20-N-037", "H20-N-038", "H20-N-039", "H20-N-160"],
+      "whyNotAlternative": "a timeline loses the constant-versus-variable relationship; a table flattens it; a mind map scatters the comparison",
+      "semanticTextEquivalent": "ordered list, one item per campaign naming added instrument, constant applied, demand, settlement, claim ids, and what none of the three demanded",
+      "printBehaviour": "fills at roughly 10, 35 and 70 per cent grey, 1.5px strokes, 11px minimum labels, doubled rule under the constant strip, no gradients or shadows",
+      "insertionPoint": "section 2 closing h3, after the paragraph on what the campaigns did not demand"
+    },
+    {
+      "id": "FIG-H20-2",
+      "type": "inline SVG closure and return band",
+      "section": "H20-CDM",
+      "learnerQuestion": "How do decisions, negotiations, withdrawals and re-mobilizations relate without implying inevitability?",
+      "relationship": "five mobilizations, each leaving by a differently typed exit, with labelled return arrows naming the deciding body",
+      "nodeClaimIds": ["H20-N-044", "H20-N-063", "H20-N-064", "H20-N-104", "H20-N-105", "H20-N-106", "H20-N-114", "H20-N-115", "H20-N-116", "H20-N-117", "H20-N-119", "H20-N-120"],
+      "whyNotAlternative": "a single timeline implies inevitability, which is the error under test; a table hides the return arrows that carry the point",
+      "semanticTextEquivalent": "numbered list of exits with type, deciding body, date and what it permitted next, plus an explicit sentence that no phase led inevitably to the next",
+      "printBehaviour": "line style plus fill encodes exit type, labels outside the band, fixed band height within one third of an A4 page, never split",
+      "insertionPoint": "section 7, after the Poona Pact h3 closes"
+    },
+    {
+      "id": "FIG-H20-3",
+      "type": "inline SVG two-lane chronology with labelled absences",
+      "section": "H20-MP",
+      "learnerQuestion": "How do the national and MP chronologies align 1919-1942 without inventing correspondence?",
+      "relationship": "two parallel lanes with two sourced connectors and one MP-located session, and visible 'not sourced' spans wherever no link exists",
+      "nodeClaimIds": ["H20-N-043", "H20-N-059", "H20-N-090", "H20-N-098", "H20-N-143", "H20-M-001", "H20-M-002", "H20-M-003", "H20-M-004", "H20-M-005", "H20-M-006"],
+      "whyNotAlternative": "a merged timeline asserts unsourced correspondence that H20-M-030 denies; an MP map would imply district coverage the chapter does not have",
+      "semanticTextEquivalent": "two-column list with 'no sourced MP counterpart' in empty MP cells and the Nagpur present-day state caveat",
+      "printBehaviour": "national nodes filled squares at 70 per cent grey, MP nodes open squares with 1.5px outlines, 'not sourced' spans as dotted rules with words in text, no colour-only status encoding",
+      "insertionPoint": "section 10, after 'Why the canonical record is thin here'"
+    },
+    {
+      "id": "STEP-H20-1",
+      "type": "static numbered stepper, HTML ordered list",
+      "section": "H20-CDM",
+      "learnerQuestion": "What actually happened between the letter to the viceroy and the raid that never happened?",
+      "relationship": "strict five-step sequence with date functions attached",
+      "nodeClaimIds": ["H20-N-095", "H20-N-096", "H20-N-097"],
+      "whyNotAlternative": "the content is strictly ordered with no branching or comparison, so an SVG would add decoration and a print failure mode",
+      "semanticTextEquivalent": "the ordered list is itself semantic; the twin states each step's date function in a sentence",
+      "printBehaviour": "numbered circles at 60 per cent grey with black numerals, 0.5pt connectors, page-break-inside avoid on the list",
+      "insertionPoint": "section 7, inside 'The march: letter, walk, breach'"
+    },
+    {
+      "id": "STEP-H20-2",
+      "type": "static numbered stepper, HTML ordered list",
+      "section": "H20-QUIT",
+      "learnerQuestion": "Why is 8 August 1942 not the whole story of the movement's launch?",
+      "relationship": "four steps plus one visible void for the unissued instructions",
+      "nodeClaimIds": ["H20-N-142", "H20-N-143", "H20-N-145", "H20-N-146", "H20-N-147", "H20-N-148"],
+      "whyNotAlternative": "the causal point is sequence plus one void, which a numbered list shows without inventing a node",
+      "semanticTextEquivalent": "ordered list with a parenthetical at step two stating the instructions were read out but never issued",
+      "printBehaviour": "as STEP-H20-1, kept on one page with the following paragraph",
+      "insertionPoint": "section 9, inside 'Wardha, Gowalia Tank, and the night of 9 August'"
+    }
+  ],
+  "tables": [
+    { "id": "T-01", "section": "H20-BRIDGE", "content": "bridge chronology with a function column", "claimIds": ["H20-N-001", "H20-N-003", "H20-N-004", "H20-N-005", "H20-N-006", "H20-N-009", "H20-N-010", "H20-N-012", "H20-N-013", "H20-N-015", "H20-N-018", "H20-N-021", "H20-N-024", "H20-N-025"] },
+    { "id": "T-02", "section": "H20-1919", "content": "1919 date-function table", "claimIds": ["H20-N-040", "H20-N-043", "H20-N-044", "H20-N-047", "H20-N-048", "H20-N-052", "H20-N-053"] },
+    { "id": "T-03", "section": "H20-KHILAFAT", "content": "three bodies, three launch dates", "claimIds": ["H20-N-056", "H20-N-057", "H20-N-058", "H20-N-059"] },
+    { "id": "T-04", "section": "H20-ACT1935", "content": "1935 framework in four blocks with a status column", "claimIds": ["H20-N-123", "H20-N-124", "H20-N-125", "H20-N-126", "H20-N-127", "H20-N-128"] },
+    { "id": "T-05", "section": "H20-CDM", "content": "Award and Pact by the numbers", "claimIds": ["H20-N-116", "H20-N-119", "H20-N-120", "H20-N-121"] },
+    { "id": "T-06", "section": "H20-MP", "content": "verified MP matrix with confidence column, HIGH claims only", "claimIds": ["H20-M-001", "H20-M-002", "H20-M-003", "H20-M-004", "H20-M-005", "H20-M-006", "H20-M-030"] },
+    { "id": "T-07", "section": "H20-MP", "content": "local record with attribution and confidence", "claimIds": ["H20-M-007", "H20-M-008", "H20-M-009", "H20-M-010"] },
+    { "id": "T-08", "section": "H20-COMPANION", "content": "revision tables, citation only", "claimIds": [] }
+  ],
+  "noVisualDecisions": [
+    { "id": "NV-01", "section": "H20-1919", "decision": "no Hunter Committee diagram", "reason": "two claims and a date-function table carry it; a diagram would teach the inquiry sequence rather than the report finding" },
+    { "id": "NV-02", "section": "H20-ACT1935", "decision": "no 1935 Act SVG", "reason": "enumerative and status-based content; the table is safer in print" },
+    { "id": "NV-03", "section": "H20-MP", "decision": "no MP map", "reason": "only two safe locational nodes, one outside present-day MP, and a map implies district coverage the chapter lacks" },
+    { "id": "NV-04", "section": "H20-QUIT", "decision": "no cross-event casualty comparison graphic", "reason": "379 dead, 10000 deaths and 1.5 to 3 million famine deaths belong to three unrelated events and a graphic would teach the number-scrambling error" },
+    { "id": "NV-05", "section": "whole chapter", "decision": "no phase wheel or trigger-mechanism-outcome summary graphic", "reason": "the rejected format returning through the visual door" }
+  ],
+  "corrections": [
+    { "id": "C-01", "section": "H20-1919", "instruction": "replace the Hunter whitewash sentence with the report's actual censure of Dyer plus the Indemnity Act sequence", "claimIds": ["H20-N-052", "H20-N-053"] },
+    { "id": "C-02", "section": "H20-QUIT", "instruction": "remove the 73-year-old qualifier for Matangini Hazra; she was born 1892 and killed September 1942, about 49; no coverage row exists, so drop the age or open a row before print", "claimIds": [] },
+    { "id": "C-03", "section": "H20-1919", "instruction": "add the elected Indian members voting against the Rowlatt Act with the Jinnah, Malaviya and Mazhar-ul-Haq resignations", "claimIds": ["H20-N-042"] },
+    { "id": "C-04", "section": "H20-1919", "instruction": "give casualties as an official pair plus the Congress estimate", "claimIds": ["H20-N-049"] },
+    { "id": "C-05", "section": "H20-1919", "instruction": "add Gandhi's 18 April 1919 withdrawal of the Rowlatt satyagraha with reason and consequence", "claimIds": ["H20-N-044"] },
+    { "id": "C-06", "section": "H20-LAB", "instruction": "soften or drop the unattributed first non-cooperation label for Kheda", "claimIds": ["H20-N-037", "H20-N-038", "H20-N-039"] },
+    { "id": "C-07", "section": "whole chapter", "instruction": "strong and em instead of b and i, add meta-strip and source-strip, adopt the H16 and H17 print block, add h4 and list CSS", "claimIds": [] },
+    { "id": "C-08", "section": "whole chapter", "instruction": "remove every phase div and phase-label from the reader surface", "claimIds": [] }
+  ],
+  "divergences": [
+    { "id": "div-01", "fact": "Gandhi's Kaiser-i-Hind title", "readings": ["surrendered in the 1919 aftermath (H20-N-050)", "formal return of medals 1 August 1920 (H20-N-051)"], "handling": "state both in one disclosure sentence" },
+    { "id": "div-02", "fact": "Morning Post collection", "readings": ["26000 pounds", "30000 pounds"], "handling": "print no amount, or both with the contradiction named", "claimIds": ["H20-N-054"] },
+    { "id": "div-03", "fact": "Gandhi's arrest in the salt satyagraha", "readings": ["4 May 1930", "5 May 1930"], "handling": "print 4 May 1930, name the standard variant once", "claimIds": ["H20-N-097"] },
+    { "id": "div-04", "fact": "Gandhi-Irwin Pact signing", "readings": ["5 March 1931 as exam answer", "14 February 1931 in Spectrum"], "handling": "print 5 March 1931, name Spectrum's 14 February once", "claimIds": ["H20-N-107", "H20-N-108"] },
+    { "id": "div-05", "fact": "Faizpur session", "readings": ["December 1936", "late 1937 in one printing"], "handling": "print December 1936, disclose the misprint in one clause", "claimIds": ["H20-N-130"] },
+    { "id": "div-06", "fact": "Government of India Act 1935", "readings": ["passed August 1935", "described as enforced July 1935"], "handling": "teach passage August 1935 and provincial autonomy 1937; never print enforced July 1935", "claimIds": ["H20-N-123"] }
+  ],
+  "riskRegister": [
+    { "id": "R-01", "risk": "MP ledger rows carry the wrong edition label", "detail": "TSV labels S-M01 as the 2019 print while P1 registers the 805-page file as the 2017 23rd edition and the 879-page file as 2019; D2 locators match the 2017 pagination", "action": "relabel the edition on H20-M-001 to M-004, M-026 and M-030; never convert printed pages between editions" },
+    { "id": "R-02", "risk": "HIGH flags are author flags", "detail": "L-03 records no independent verification", "action": "sample-verify one claim per section and all divergence claims against print" },
+    { "id": "R-03", "risk": "single-source claims", "detail": "H20-N-031, N-032, N-036, N-051, N-083, N-108, N-155, N-156 and all of H20-M-007 to M-018", "action": "carry MED or attribution in copy, open a second source or drop the detail" },
+    { "id": "R-04", "risk": "coaching-derived MP material", "detail": "one non-canonical MP test-series compilation with a glyph-lossy Devanagari layer", "action": "never cited as authority, confidence column mandatory, omission preferred to assertion" },
+    { "id": "R-05", "risk": "OCR-pending sources", "detail": "MP tribes unit 10 has zero text layer, hash prefix 52a8d09e; Grover and Basu are image-only", "action": "no page-level claim until OCR; treat NOT FOUND as file-scoped" },
+    { "id": "R-06", "risk": "H26 inconsistencies", "detail": "Charan Paduka village Navgaon versus Singhpur, Fisher as Colonel versus Agent, unsourced Ganjan Singh Korku, Durga Shankar Mehta conflict", "action": "H20 inherits none of them; validator raises them as H26 exposures" },
+    { "id": "R-07", "risk": "silent divergence resolution", "detail": "six live divergences", "action": "each appears once as a disclosure sentence and is checked in review" },
+    { "id": "R-08", "risk": "number scrambling", "detail": "379, 10000, 1.5 to 3 million; 78, 147, 18 per cent; 716 of 1161 of 1585; 42 of 141", "action": "attach every number to its event and function; NV-04 forbids the comparison graphic" },
+    { "id": "R-09", "risk": "format regression", "detail": "phase boxes, caps, bands and quotas keep re-entering from the launch pack and the S4 skeleton", "action": "a reviewer finding any of them returns the file" },
+    { "id": "R-10", "risk": "zero-dash regression", "detail": "ranges and quoted scans reintroduce en and em dashes", "action": "python scan on every fragment and on the assembled HTML" },
+    { "id": "R-11", "risk": "attribution hygiene", "detail": "P1 recorded watermark strings inside two local PDFs", "action": "source strip names printed works only" },
+    { "id": "R-12", "risk": "thinness relapse", "detail": "current draft about 2700 words, S4 judged it under-weight by at least 40 per cent", "action": "compare shipped per-section words to the ranges and record any shortfall" },
+    { "id": "R-13", "risk": "MP over-claim", "detail": "H26 carries richer unsourced detail authors may import", "action": "the allow-list is exhaustive; any MP name outside it fails review" },
+    { "id": "R-14", "risk": "duplicating the polity lane", "detail": "1935 constitutional architecture belongs to polity", "action": "compressed treatment only, T-04 is the minimum" },
+    { "id": "R-15", "risk": "print failure", "detail": "wide tables, small SVG labels, th fill loss", "action": "A4 proof pass, five-column ceiling, 11px SVG label minimum, H16 and H17 print block" }
+  ],
+  "openDecisions": [
+    "whether to open a row for the 9 January 1915 day and Pravasi Bharatiya Divas",
+    "whether to open a row for Matangini Hazra or drop the name",
+    "whether H26 is softened on Ganjan Singh Korku and on the Charan Paduka village and rank",
+    "whether the companion also ships as the standalone print fragment",
+    "whether the module title is retitled to 1907-1942"
+  ],
+  "assemblyContract": {
+    "mergeOrder": ["H20-LA", "H20-LB", "H20-LC", "H20-LD"],
+    "assemblyOwns": ["head and style block", "meta-strip", "source-strip", "figure numbering", "figcaption text", "sr-only visual twins", "page-break rules", "legacy anchor spans", "h4 and list CSS"],
+    "checks": ["zero-dash scan", "no-JS content check", "print proof", "claim coverage audit", "semantic twin audit", "sibling consistency at H19 and H21", "word range comparison"],
+    "notRunRule": "recorded as NOT_RUN, never as a pass"
+  }
+}
