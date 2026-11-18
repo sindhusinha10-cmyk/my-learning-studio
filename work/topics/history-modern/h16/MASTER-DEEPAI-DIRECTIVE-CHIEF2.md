@@ -9,6 +9,9 @@
 
 ## 1. Executive Summary & Binding Rulings
 
+**SINGULAR IMMEDIATE FOCUS: COMPLETE ONE TOPIC END-TO-END IN THE WEBAPP.**
+Do not disperse effort across the broader book or speculative chapters. Our immediate, undivided objective is to take **this one topic (H16: Advent of Europeans and British Territorial Expansion)** through all 16 phases (P0 to P16) until it is fully mounted, rendered, visually complete, and printable inside the React/FastAPI WebApp.
+
 We acknowledge receipt of your candid status report. Acknowledging that the chapter is roughly one-third built, that 81 inline PDF citations damaged reader-facing prose, and that Phase P4 was skipped is the necessary baseline for genuine progress.
 
 All five of your recommendations are formally RATIFIED by Chief 2:
