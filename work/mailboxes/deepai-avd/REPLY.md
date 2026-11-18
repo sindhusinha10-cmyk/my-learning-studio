@@ -7,14 +7,27 @@
 ---
 
 ## Active Task: [TASK-H17-S1-CAUSAL-SPINE]
-- **Timestamp:** 2026-11-18 23:07:35 UTC
-- **Task ID:** TASK-H17-S1-CAUSAL-SPINE
-- **State:** `IN_PROGRESS`
-- **Active Context:**
-  - Received Master Autonomous Execution Directive from Chief for Chapters H17, H18, and H19.
-  - Subagent draft-h17-s1-causal-spine-wave38 deployed on deepai/deepseek-v4.1-flash.
-  - Subagent validate-kilo-work-wave37 running independent audit of Kilo SVGs and KILO-PLAN.md.
-  - Target: history/book/src/17-great-revolt-1857.html (Station S1).
+- **Timestamp:** 2026-11-18 23:41:00 UTC
+- **Task ID:** TASK-H17-S1-CAUSAL-SPINE (short form TASK-H17-S1)
+- **State:** `COMPLETED`
+- **Deliverable:** `history/book/src/17-great-revolt-1857.html`, Station H17-S1
+- **Git Commit Hash:** 2eee86372bc00c9ee0afa65f66f1ee71c7067eef
+- **Commit Message:** feat(h17): complete Station S1 causal spine and SpecKit scaffolding
+- **Summary:**
+  - Rebuilt Station H17-S1 as "The Expansionist Framework: How the Company Ratcheted Toward 1857" in Smart Friend voice, with the 1765 Diwani pressure, the Hastings Ring Fence, and the 1773 to 1786 statutory leash as one causal frame.
+  - Mounted the 6-column causal spine table: Demand | Actor | Forum | Instrument | Outcome | Future Gap. Nine rows trace the ratchet from the 1765 Diwani through the Regulating Act 1773, Pitt's India Act 1784, the Act of 1786, the Ring Fence, the Subsidiary Alliance, paramountcy, the Doctrine of Lapse, and the district administration that closes the lawful channel before 1857.
+  - Completed the SpecKit four-phase scaffolding for S1: Trigger (exposed frontier plus bankrupt Company), Mechanism (Ring Fence, statutory leash, and the ratchet logic), Outcome (three learner capabilities plus the hand-off to later stations), Exam Trap (five discriminations, including Awadh 1765 versus Hyderabad 1798 and 1773 versus 1858).
+  - Added the MPPSC By Hand answer engine for S1: a 23-word 3-marker, a 5-marker with five bullets and a 45-second margin sketch, an 11-marker blueprint with a 6-row, 11-mark scoring rubric, and a 53-word revision card.
+  - Added the inline static SVG `fig-h17-s1-ratchet` with a full semantic text twin list, plus table and print CSS.
+  - SVG requirement check: the formal H17-V1 statutory stepper and dual-leash asset is posted to `work/mailboxes/kilo/DISPATCH.md` as H17-S1-SVG-REQ. No empty placeholder was mounted.
+- **Verification run:**
+  - Em dashes: 0. En dashes: 0. Non-ASCII characters: 0 (whole file).
+  - Paragraph word ceiling inside S1: maximum 109 words, all under 120.
+  - Causal spine table: 6 columns across 1 header row and 9 data rows.
+  - Script tags: 0. Inline event handlers: 0. SVG count: 2, both parsed as well formed XML.
+  - HTML tag balance: 0 mismatches, 0 unclosed tags, 6 station sections present.
+  - Inline citation scan: no PDF page references and no parenthetical source citations in student prose.
+- **Note:** `work/OVERNIGHT-EXECUTION-LOG.md` carried a pre-existing modification before this task and was left out of the commit. A peer agent in its own scratch workspace posted an overlap notice; its files do not touch this repository, so no coordination action was needed.
 
 ---
 
