@@ -61,7 +61,15 @@ DeepAI's model configuration has been audited. To maximize reasoning while prese
 
 ---
 
-## 5. The Kilo Command Bridge (Chief 2 & Antigravity)
+## 5. Visual Asset Generation: Chief 2, Omni Flow & Kilo Roles
+
+1. **Image Production (16:9 Scene Plates & Badges):**
+   - **Chief 2 owns Image Generation**: DeepAI specifies the visual scenes in Phase P4. Chief 2 will generate the images directly (using Antigravity image-generator or Omni Flow via detailed prompt manifests).
+   - Strict Image Rules: 16:9 panoramic scenes, zero text/typography inside the image, vintage engraving/period-accurate historical style, accurate flags (e.g. 1757 Mughal/British naval ensigns).
+2. **SVG Figures & Text Twins (Kilo):**
+   - Kilo in Antigravity builds all vector SVGs (viewBox="0 0 960 480", static, print-safe, zero dashes) and accessibility text twins based on DeepAI's specifications in `KILO-DISPATCH.md`.
+
+## 6. The Kilo Command Bridge (Chief 2 & Antigravity)
 
 Kilo operates inside the Antigravity IDE under the direct command of **Chief 2**. Kilo is fully configured with multi-provider free models (OpenRouter, Cloudflare, Coarena, Kilo-Auto) with zero rate restrictions.
 
