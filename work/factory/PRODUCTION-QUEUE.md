@@ -34,7 +34,7 @@ Do not silently treat 1858 as the first History module. It follows the earlier c
 
 Polity, Economy, Geography and Language have their own POC topics in the master architecture. They remain queued behind the 1858 proving slice unless the owner changes priority.
 
-- `polity-art136`: evidence package exists, no authoring yet.
+- `polity-art136`: HOLD. The official Constitution text and an official law report or judgment are absent. The acquisition order is recorded in `work/topics/polity-art136/evidence/gaps.yaml`; every candidate claim remains `PENDING_SOURCE`. No authoring may start before the official Article 136 page is registered and reviewed.
 - `economy-rbi-policy-tools`: charter only.
 - `geography-malwa-bundelkhand`: charter only.
 - `language-official-voice`: charter only.
