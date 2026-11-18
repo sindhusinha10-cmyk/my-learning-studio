@@ -55,7 +55,7 @@ The record offers competing explanations and this chapter discloses them rather 
 
 The leadership's own account is different in kind and is about method as much as about violence. On that account the people had not yet learned non-violence, a violent movement would hand the government the excuse for armed suppression, the movement was showing fatigue, and the government was in no mood to negotiate. Chauri Chaura then functions as evidence rather than as cause: the deaths showed what a mass in motion could do, and the question was whether a movement that killed could survive the answer a state would give it. [N-063][N-064][N-066]
 
-The third explanation is structural and is routinely merged with the first. The Khilafat question collapsed on its own: in November 1922 Mustafa Kamal deprived the Sultan of political power and Turkey became secular, and the caliphate was abolished in 1924. Those dates fall after the withdrawal, so the collapse explains why the movement was not resumed, not why the order to stop was given, and narrating it as a consequence of Chauri Chaura confuses a cause of non-resumption with a cause of suspension. The parallel Khilafat, Congress and Akali and peasant strands are analysed in H22 and kept apart here. [N-067][N-063]
+The third explanation is structural and is routinely merged with the first. The Khilafat question collapsed on its own: in November 1922 Mustafa Kamal deprived the Sultan of political power and Turkey became secular, and the caliphate was abolished in 1924. Those dates fall after the withdrawal, so the collapse explains why the movement was not resumed, not why the order to stop was given, and narrating it as a consequence of Chauri Chaura confuses a cause of non-resumption with a cause of suspension. The parallel Khilafat, Congress, Akali and peasant strands are analysed in H22 and kept apart here. [N-067][N-063]
 
 ## [H20-SWARAJISTS] 5. Councils as an Arena: Swarajists, No-Changers and the Case for Entry, 1922-1926
 
@@ -69,7 +69,7 @@ The argument was about arena, not about goal. Both accepted swaraj and that non-
 
 The Swarajist proposal was defeated at the Gaya session in December 1922. C.R. Das and Motilal Nehru then resigned the presidency and the secretaryship and announced the Congress-Khilafat Swarajya Party, commonly the Swaraj Party, with Das as president and Motilal among the secretaries. The order matters: Gaya is the defeat inside the Congress, and the party is the secession afterwards, so an answer that says the Congress approved council entry at Gaya has the sequence backwards. [N-070]
 
-Why this was not a replay of Surat is the institutional point of the section. A party that could defeat a proposal, lose its two senior office holders to a new group, and then readmit that group on a formula within a year is a party with rules and a shared programme, however bitter the language. The proof is not a statement of goodwill but the sequence that follows, which is a compromise in September 1923 and an endorsement at Belgaum in December 1924. [N-070][N-071][N-073]
+Why this was not a replay of Surat is the institutional point of the section. A party that could defeat a proposal, lose its two senior office holders to a new group, and then readmit that group on a formula within a year is a party with rules and a shared programme, however bitter the language. The proof is not a statement of goodwill but the sequence that follows, which is a compromise in September 1923 and an endorsement at Belgaum in December 1924, where Gandhi presided, the only Congress session he ever presided over. [N-070][N-071][N-073]
 
 ### The 1923 compromise and what the Swarajists won
 
@@ -107,7 +107,7 @@ The agitation also produced a casualty that reshaped the next phase: Lala Lajpat
 
 The commission's report appeared in May 1930 and recommended, in effect, the opposite of what Indian opinion had asked for. There was to be no responsibility at the centre, communal electorates were retained and extended, there was to be no universal franchise, Sindh and Burma were to be separated, and legislatures granted to the North West Frontier Province and Baluchistan. Read as a list, it is a plan for provincial devolution under a central executive that remains unanswerable. [N-080]
 
-Its timing is the teaching point. The report was published after Lahore had declared complete independence and while civil disobedience was under way, so it answered a question that had already been withdrawn. A document designed to settle whether India was ready for further reform arrived when the demand had stopped being further reform, and the interval between 1927 and 1930 is the period in which the argument travelled from dominion status to independence. [N-080][N-090]
+The report was published after Lahore had declared complete independence and while civil disobedience was under way, so it answered a question that had already been withdrawn. A document designed to settle whether India was ready for further reform arrived when the demand had stopped being further reform, and the interval between 1927 and 1930 is the period in which the argument travelled from dominion status to independence. [N-080][N-090]
 
 ### What the Nehru Report conceded and to whom
 
@@ -123,7 +123,7 @@ The Fourteen Points matter for what they contain, not for how many items they li
 
 ### Lahore December 1929: resolution, flag, pledge
 
-The goal changed before the session, in two documents that are often skipped. Irwin's declaration of 31 October 1929 promised dominion status as the natural issue of constitutional progress, with no time scale. The Delhi Manifesto of 2 November 1929 then set conditions for attending the Round Table Conference, and Irwin rejected them. A promise without a timetable, followed by the rejection of the conditions for testing it, left the Congress with nothing to accept, and dominion status began to look like a word used to postpone a decision. [N-087][N-088]
+Two documents changed the goal before the session. Irwin's declaration of 31 October 1929 promised dominion status as the natural issue of constitutional progress, with no time scale. The Delhi Manifesto of 2 November 1929 then set conditions for attending the Round Table Conference, and Irwin rejected them. A promise without a timetable, followed by the rejection of the conditions for testing it, left the Congress with nothing to accept, and dominion status began to look like a word used to postpone a decision. [N-087][N-088]
 
 Jawaharlal Nehru was nominated president for Lahore in December 1929, with Gandhi's backing, although fifteen of the eighteen Provincial Congress Committees opposed him. The session resolved to boycott the Round Table Conference, declared complete independence as the aim, authorised the Working Committee to launch civil disobedience including non payment of taxes, asked legislators to resign, and fixed 26 January 1930 as the first Independence Day. At midnight on 31 December 1929, on the banks of the Ravi, Nehru hoisted the newly adopted tricolour. [N-089][N-090][N-091]
 
@@ -155,6 +155,6 @@ What 26 January 1930 did not do is equally important. It carried no programme of
 
 **Heading authority:** the h2 and h3 text follows the blueprint v1 section plan, which H20-BLUEPRINT-R2 replaces with heading freedom. The headings are retained because they are already descriptive claims rather than stock labels, and no content obligation of sections 4, 5 or 6 is left unmet inside them.
 
-**Length recorded:** section 4 runs at roughly 1,550 words, section 5 at roughly 960 and section 6 at roughly 1,270, against blueprint targets of 850 to 1,000, 600 to 750 and 700 to 850. The excess is spread across eighteen subheadings, the mandated T-03 table and the disclosure obligations, and no paragraph was padded to reach a count.
+**Length recorded:** section 4 runs at 1,583 words, section 5 at 963 and section 6 at 1,451, a total of 3,997 for the three sections, against blueprint targets of 850 to 1,000, 600 to 750 and 700 to 850. That is about five per cent above the dispatch band and fifty per cent above the blueprint's own sums, which is the same calibration the sibling lane recorded for sections 1 to 3. The excess is spread across eighteen subheadings, the mandated T-03 table and four disclosure obligations (the three explanations for the withdrawal, the Nehru Report month, the 1923 chamber size, and the Delhi Proposals gap), and no paragraph was padded to reach a count; the manuscript was cut in three passes and every remaining paragraph carries a distinct fact or a distinct mechanism.
 
 **Zero-dash check:** no em-dash and no en-dash character appears in this fragment. Hyphens only, for ranges and compounds.

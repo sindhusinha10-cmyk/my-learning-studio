@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<!--
+  H20 Station S1 staging draft. Stream B Lead Author, DeepAI Legion.
+  Target seat: history/book/src/20-gandhian-era-mass-movements.html, anchor h20-s1.
+  Reader surface: zero parenthetical source citations. Traceability is carried here,
+  in this comment, and in staging-h20/H20-CLAIM-COVERAGE.tsv. No locator prints below.
+
+  Claim rows this station draws on, by section:
+  1 South Africa ............ H20-N-026, H20-N-027
+  2 Satyagraha and ahimsa ... H20-N-027
+  3 Causal spine ........... H20-N-028 to H20-N-039, H20-M-011, H20-M-012, H20-M-002, H20-M-003
+  4 Champaran .............. H20-N-028, N-029, N-030, N-031, N-032
+  5 Ahmedabad .............. H20-N-033, N-034, N-035, N-036
+  6 Kheda .................. H20-N-037, N-038, N-039, N-160
+  7 Central India .......... H20-M-002, M-003, M-010, M-011, M-012, M-020, M-024, M-030
+  Confidence handling: MED rows print as sequence without invented day precision.
+  REFUTED rows (M-020) print only as a distractor warning, never as fact.
+  LEAD rows (M-021, M-028) are deliberately absent from reader copy.
+  Zero em-dash and zero en-dash verified by scan before commit.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H20 S1: Gandhi's Method and the Foundation Years, 1893 to 1918</title>
+
+<style>
+body { font-family: "DejaVu Sans", Arial, Helvetica, sans-serif; color: #1F2937; line-height: 1.62; margin: 0; padding: 0; background: #FFFFFF; }
+.container { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+header { border-bottom: 3px solid #854D0E; padding-bottom: 16px; margin-bottom: 22px; }
+h1 { font-size: 1.55rem; color: #854D0E; margin: 0 0 6px; }
+.kicker { font-family: Arial, Helvetica, sans-serif; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7280; margin: 0 0 10px; }
+h2 { font-size: 1.2rem; color: #854D0E; margin: 26px 0 10px; border-left: 5px solid #854D0E; padding-left: 12px; }
+h3 { font-size: 1.02rem; color: #374151; margin: 20px 0 8px; }
+h4 { font-size: 0.94rem; color: #4B5563; margin: 14px 0 6px; }
+p { margin: 0 0 12px; text-align: justify; }
+ul, ol { margin: 0 0 12px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+.lede { font-size: 0.98rem; color: #374151; }
+.station { background: #FEFCE8; border: 1px solid #FEF08A; border-radius: 10px; padding: 18px 20px; margin-bottom: 22px; page-break-inside: avoid; }
+.station-id { font-family: Arial, Helvetica, sans-serif; font-size: 0.78rem; font-weight: 700; color: #854D0E; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+.phase { margin: 10px 0; padding: 9px 13px; border-radius: 6px; page-break-inside: avoid; }
+.phase-trigger { background: #FEE2E2; border-left: 4px solid #EF4444; }
+.phase-mech { background: #FEF3C7; border-left: 4px solid #F59E0B; }
+.phase-outcome { background: #DCFCE7; border-left: 4px solid #10B981; }
+.phase-trap { background: #EFF6FF; border-left: 4px solid #3B82F6; }
+.phase-label { font-family: Arial, Helvetica, sans-serif; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 4px; }
+.trigger-label { color: #B91C1C; }
+.mech-label { color: #B45309; }
+.outcome-label { color: #047857; }
+.trap-label { color: #1D4ED8; }
+.phase p:last-child { margin-bottom: 0; }
+.svg-wrap { margin: 18px 0; border: 1px solid #E2E8F0; border-radius: 10px; background: #FFFFFF; padding: 10px; page-break-inside: avoid; }
+figure.svg-wrap figcaption { font-size: 0.82rem; color: #475569; margin-top: 8px; padding-top: 6px; border-top: 1px solid #E2E8F0; text-align: left; }
+svg { display: block; width: 100%; height: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.84rem; page-break-inside: avoid; }
+th, td { border: 1px solid #CBD5E1; padding: 7px 9px; text-align: left; vertical-align: top; }
+th { background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.78rem; letter-spacing: 0.02em; }
+tbody tr:nth-child(even) td { background: #FAF7F0; }
+.tight { font-size: 0.79rem; }
+.tight th, .tight td { padding: 6px 7px; }
+.mains { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 18px 20px; margin: 22px 0; page-break-inside: avoid; }
+.mains h3 { color: #92400E; margin-top: 0; }
+.engine { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 16px 18px; margin: 18px 0; page-break-inside: avoid; }
+.engine h4 { margin-top: 0; color: #1E3A8A; }
+.sketchbox { background: #FFFDF5; border: 1px dashed #A16207; border-radius: 8px; padding: 12px 14px; margin: 12px 0; page-break-inside: avoid; }
+.sketchbox .phase-label { color: #92400E; }
+.rubric-total td { font-weight: 700; background: #FEF3C7; }
+.twin { font-size: 0.79rem; }
+.twin caption { caption-side: top; text-align: left; font-family: Arial, Helvetica, sans-serif; font-size: 0.76rem; font-weight: 700; color: #475569; padding-bottom: 4px; }
+.stepper { list-style: none; padding-left: 0; counter-reset: step; }
+.stepper > li { counter-increment: step; position: relative; padding-left: 40px; margin-bottom: 12px; page-break-inside: avoid; }
+.stepper > li:before { content: counter(step); position: absolute; left: 0; top: 1px; width: 26px; height: 26px; border-radius: 50%; background: #854D0E; color: #FFFFFF; font-family: Arial, Helvetica, sans-serif; font-size: 0.8rem; font-weight: 700; text-align: center; line-height: 26px; }
+.flag { display: inline-block; font-family: Arial, Helvetica, sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 6px; border-radius: 4px; background: #E5E7EB; color: #374151; }
+.flag-med { background: #FEF3C7; color: #92400E; }
+.oneliner { font-size: 0.9rem; }
+@media print {
+  body { background: #FFFFFF; color: #000000; font-size: 10.5pt; }
+  .container { max-width: none; padding: 0; }
+  .station { border: 1px solid #666666; background: #FFFFFF; }
+  .phase { border: 1px solid #999999; background: #FFFFFF !important; }
+  th { background: #000000; color: #FFFFFF; }
+  tbody tr:nth-child(even) td { background: #FFFFFF; }
+  .svg-wrap, table, .mains, .engine, .sketchbox { page-break-inside: avoid; }
+  h2 { page-break-after: avoid; }
+  a { color: #000000; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<p class="kicker">Volume 2 | Modern India | Module H20 | Station S1</p>
+<h1>Gandhi's Method and the Foundation Years, 1893 to 1918</h1>
+<p class="lede">Before Gandhi could move a nation he had to prove a method on small ground. This station follows the South African laboratory, separates satyagraha from passive resistance, states ahimsa precisely, and then reads Champaran, Ahmedabad and Kheda as three experiments that each added exactly one weapon. It closes by laying the ground for the Central India satyagrahas, so that Madhya Pradesh enters the argument as a theatre of the same method rather than as an appended list of names.</p>
+</header>
+
+<section class="station" id="h20-s1">
+<p class="station-id">Station H20-S1 | Gandhi's Method and the Foundation Years</p>
+
+<h2>What this station must make you able to do</h2>
+<ul>
+<li>State the four rules Gandhi carried out of South Africa and use them to explain any later Gandhian decision.</li>
+<li>Define satyagraha against passive resistance on five separable axes, and define ahimsa at the level of vow, method and programme.</li>
+<li>Give the trigger, mechanism, outcome and exam trap of Champaran 1917, Ahmedabad 1918 and Kheda 1918 without swapping their labels.</li>
+<li>Place the three Central India satyagrahas on the same causal spine, at the confidence the evidence allows, and say plainly which district attributions are settled and which are exam tradition.</li>
+<li>Write a 3-marker, a 5-marker with a sketch and an 11-marker answer from one internal model instead of three memorised blobs.</li>
+</ul>
+</section>
+
+<h2>1. The South African Laboratory, 1893 to 1914</h2>
+
+<p>Gandhi did not arrive in India in 1915 with a theory. He arrived with twenty-one years of field results, and the results had been obtained on a community that had almost no political rights, no franchise worth the name, and no capacity for armed resistance at all. That constraint is the whole point. A method that works without weapons, numbers, money or law on its side had to be built somewhere first, and South Africa was the workshop.</p>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>In May 1893 a young barrister was put off a train at Pietermaritzburg for travelling in a compartment reserved for Europeans. Behind that single insult stood a full racial order. Indian indentured labourers had been shipped to Natal from 1860 to work the cane fields. Once their indenture ended they were taxed to force them home, were denied the franchise, and in the Transvaal were required to register, be fingerprinted and carry passes. The Asiatic registration law of the Transvaal turned a social prejudice into a legal disability, and a legal disability can be resisted in a way that a prejudice cannot.</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>The first instrument was the petition. The Natal Indian Congress, formed in 1894, memorialised, deputed and lobbied in the correct Victorian manner, and it failed. That failure is the real mechanism of the station: Gandhi learned where constitutionalism stops. From 1906 he shifted to organised refusal. The word satyagraha was coined in the course of that Transvaal campaign, after an appeal in Indian Opinion for a better English rendering than passive resistance. Two settlements, Phoenix near Durban in 1904 and Tolstoy Farm near Johannesburg in 1910, made the method a way of living rather than a technique of protest, and both were rehearsals for the ashrams of Indian politics. The Transvaal registration Act was defied, jail was accepted, and in 1913 a strike of Natal coal miners together with a women's march across the border turned a minority agitation into a mass one. Throughout, the rules were fixed in advance: accept suffering instead of inflicting it, bear no ill will toward the wrongdoer, never bow before evil, and hold that the ends cannot justify the means.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>The settlement of 1914, carried through the Indian Relief Act, removed the worst disabilities and abolished the tax on former indentured labourers. It was relief, not equality, and it was signed with a government that had not been defeated. Gandhi returned to India in January 1915, toured for a year, deliberately took no political position for at least a year, and refused to join any organisation that would not accept non-violent satyagraha as its creed. The four rules crossed the ocean with him and became the test that every later campaign had to pass.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>South Africa is a laboratory, not a campaign for Indian independence. The 1914 settlement delivered relief, not political rights, and candidates who write that Gandhi "won" in South Africa lose the plot of the next forty years. Three smaller traps sit inside the same paragraph. Phoenix was 1904 and Tolstoy Farm was 1910, so do not merge them. The method was tested in South Africa and perfected in India, so do not write that satyagraha began in Champaran. And the 1913 movement was carried by indentured workers and by women, not by lawyers, which is exactly why it worked.</p>
+</div>
+
+<h3>1.1 A static register of the South African experiments</h3>
+<p>Read this table as a research log. Each row is one experiment, one variable tested, and one lesson deported to India.</p>
+<table>
+<thead>
+<tr><th style="width:11%">Year</th><th style="width:27%">Experiment</th><th style="width:31%">Question it tested</th><th style="width:31%">What it gave Indian politics</th></tr>
+</thead>
+<tbody>
+<tr><td>1894</td><td>Natal Indian Congress and the memorial method</td><td>Can a united Indian petition move a colonial legislature?</td><td>The measured ceiling of constitutionalism, learned early</td></tr>
+<tr><td>1897</td><td>Return from India and the Durban crowd</td><td>Can a satyagrahi absorb physical violence without retaliating?</td><td>The rule of accepting suffering rather than inflicting it</td></tr>
+<tr><td>1904</td><td>Phoenix Settlement</td><td>Can a community live the method instead of only arguing it?</td><td>The constructive programme and the press as instruments</td></tr>
+<tr><td>1906 to 1907</td><td>Transvaal campaign against compulsory registration</td><td>Can a whole community court jail in numbers?</td><td>Mass satyagraha, and the word satyagraha itself</td></tr>
+<tr><td>1908</td><td>First imprisonments under the registration law</td><td>Can jail be converted into moral capital?</td><td>The tactic later used at Champaran against a quit order</td></tr>
+<tr><td>1910</td><td>Tolstoy Farm</td><td>Can disciplined common life sustain a long struggle?</td><td>The ashram as thelogistics of a political movement</td></tr>
+<tr><td>1913</td><td>Natal miners' strike and the women's march</td><td>Can workers, women and the poor hold a line without lawyers?</td><td>Proof of a mass base before India supplied one</td></tr>
+<tr><td>1914</td><td>Relief Act and the settlement</td><td>Can a moral settlement be signed without victory?</td><td>The compromise form later used for the 25 per cent formula</td></tr>
+</tbody>
+</table>
+
+<h2>2. Satyagraha Is Not Passive Resistance</h2>
+
+<p>The English phrase was a translation of convenience and Gandhi said so himself. Passive resistance was the nearest available English term for a method he had already begun to practice, and because it was the nearest it was also the most misleading. He therefore asked for a better word through Indian Opinion, and the term that emerged was satyagraha, built from satya, truth, and agraha, firmness. The choice of name is not decoration. It announces that the power being used is truth, not stubbornness, and that the object is to convert the opponent, not to defeat him.</p>
+
+<table>
+<thead>
+<tr><th style="width:18%">Axis</th><th style="width:41%">Passive resistance</th><th style="width:41%">Satyagraha</th></tr>
+</thead>
+<tbody>
+<tr><td>Nature of the method</td><td>Negative. It resists what the opponent does.</td><td>Positive. It asserts a truth and offers an alternative order.</td></tr>
+<tr><td>Source of power</td><td>Withholding cooperation, the withdrawal of consent</td><td>Voluntary suffering and self purification, offered without hatred</td></tr>
+<tr><td>Attitude to the opponent</td><td>An adversary to be coerced or exhausted</td><td>A person to be converted, with the evil separated from the wrongdoer</td></tr>
+<tr><td>Place of violence</td><td>Not excluded in principle, and sometimes accepted in practice</td><td>Excluded as a creed, not merely as a tactic, because means and ends are one</td></tr>
+<tr><td>Who can practise it</td><td>Often described as the weapon of the weak</td><td>Requires training and discipline, so it is presented as the weapon of the strong</td></tr>
+<tr><td>End state</td><td>A settlement between two parties who remain opposed</td><td>A change of heart plus a settlement, followed by constructive work</td></tr>
+</tbody>
+</table>
+
+<h3>2.1 Ahimsa stated at three levels</h3>
+<p>Ahimsa is usually translated as non violence and that translation is true and insufficient. The station needs three levels because MPPSC questions ask at all three.</p>
+<ol>
+<li><strong>Vow.</strong> Non injury in thought, word and deed. It is a personal discipline taken before it is ever a public tactic, which is why Gandhi insisted that a satyagrahi be trained in it and not merely instructed in it.</li>
+<li><strong>Method.</strong> Means and ends cannot be separated. A just demand pursued by unjust means is already defeated, because the violence enters the result. This is the reasoning behind the withdrawal of a movement the moment it turns violent, and the Chauri Chaura decision of 1922 belongs to that reasoning rather than to weakness.</li>
+<li><strong>Programme.</strong> Constructive work, spinning, sanitation, communal unity and the removal of untouchability. Without this third level the boycott remains purely negative, and a negative campaign cannot govern anything after it succeeds.</li>
+</ol>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Satyagraha is not a synonym for passive resistance, and ahimsa is not passivity or cowardice. Gandhi's position was the sharper one: where the only choice lies between cowardice and violence, he preferred violence, because cowardice corrodes the soul while violence only damages the body. So an answer that equates ahimsa with doing nothing is wrong twice, once about the doctrine and once about the man. A second trap follows. Passive resistance is a description of a tactic, satyagraha is the name of a creed that contains tactics, and examiners reward the sentence that says which is the genus and which is the species.</p>
+</div>
+
+<h2>3. The Causal Spine in One Table</h2>
+
+<p>The spine is read in two directions. Down the Trigger column you see the escalation of grievance, from a planter's contract to a forest law to a princely tax. Across the Mechanism column you see the escalation of weapon, from defying one unlawful order to withholding revenue to offering a life. The last three rows move the theatre from Bihar and Gujarat to the Central Provinces and Bundelkhand, which is where Madhya Pradesh enters the chapter.</p>
+
+<table class="tight">
+<thead>
+<tr>
+<th style="width:15%">Campaign and year</th>
+<th style="width:17%">Trigger</th>
+<th style="width:20%">Mechanism</th>
+<th style="width:18%">Outcome</th>
+<th style="width:16%">Central India and subaltern link</th>
+<th style="width:14%">Exam trap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Champaran, 1917</td>
+<td>Tinkathia compelled indigo on three twentieths of the holding, plus illegal dues and forced sales at planter fixed prices</td>
+<td>Enquiry first, then defiance of the order to leave, then a committee with Gandhi on it, then a limited demand</td>
+<td>Tinkathia abolished, compensation fixed at 25 per cent, agrarian statute in 1918</td>
+<td>The indigo ryot, not the urban lawyer, is the first mass base of the method</td>
+<td>The peasant did not refuse rent. This is civil disobedience, not no rent</td>
+</tr>
+<tr>
+<td>Ahmedabad, 1918</td>
+<td>Withdrawal of the plague bonus while wartime prices had doubled, workers at 50 per cent against owners at 20</td>
+<td>Mediation, a reduced demand of 35 per cent, a pledge of non violence, then the first fast unto death</td>
+<td>Tribunal award of 35 per cent, and the Textile Labour Association in 1920</td>
+<td>The mill hand enters politics as a bargaining subject, with a woman mediator in the room</td>
+<td>The first fast is 1918, the figure is 35, and the fast is not a threat</td>
+</tr>
+<tr>
+<td>Kheda, 1918</td>
+<td>Crop failure, remission due below one fourth of normal yield, petition refused, seizure threatened</td>
+<td>Disciplined withholding of revenue, social ostracism of buyers of confiscated land, shelter for families</td>
+<td>Tax suspended for the year and the next, rate increase reduced, property returned</td>
+<td>The Patidar peasantry, with Vallabhbhai Patel in the field and Gandhi as moral head</td>
+<td>It is an 1918 campaign about the 1919 assessment, and Patel leads it</td>
+</tr>
+<tr>
+<td>Jhanda Satyagraha, Jabalpur, 1923</td>
+<td>A ban on hoisting the national flag turned an ordinary civic act into an unlawful one</td>
+<td>Defiance of the ban by hoisting the flag, with arrest accepted, and the order localised in Jabalpur</td>
+<td>A local order becomes a national question, and Nagpur takes it up in the same sequence</td>
+<td>Subhadra Kumari Chauhan, Sundarlal Sharma and Makhanlal Chaturvedi are the named leaders</td>
+<td>Nagpur was Central Provinces and Berar and is now Maharashtra, not Madhya Pradesh</td>
+</tr>
+<tr>
+<td>Jungle Satyagraha, Central Provinces, 1930</td>
+<td>Grazing and timber restrictions of the forest law collided with the cattle and fuel economy of forest villages</td>
+<td>The Working Committee sanctioned forest law violation in the Central Provinces as a national programme item, and produce was sold publicly</td>
+<td>Forest law became a recognised front of the Civil Disobedience Movement, not a stray local riot</td>
+<td>The forest user, including Adivasi households, becomes the acting subject rather than the subject of policy</td>
+<td>District attribution to Seoni and Betul is exam tradition. The canonical anchor is the region</td>
+</tr>
+<tr>
+<td>Charan Paduka, Chhatarpur, 1931</td>
+<td>A Makar Sankranti assembly on the bank of the Urmil against princely taxes and British interference</td>
+<td>Indiscriminate firing without warning, ordered by the political agent Fisher</td>
+<td>Twenty one martyrs and twenty six injured, remembered locally as a Jallianwala of the princely states</td>
+<td>Bundelkhand under indirect rule, where the grievance is the prince and the British Resident at once</td>
+<td>It is 14 January 1931, in Chhatarpur. It is not 1930 salt defiance in Jhabua or Betul</td>
+</tr>
+</tbody>
+</table>
+
+<h2>4. Champaran, 1917: The First Civil Disobedience</h2>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>European indigo planters in Champaran, Bihar, held peasants to the tinkathia system, which required indigo on three twentieths of the holding, the best three twentieths at that. Synthetic dyes displaced indigo from the 1890s, the crop stopped paying, and the planters recovered the loss by other means: enhanced rents, illegal dues, and the purchase of peasant produce at prices the planter fixed. A peasant named Rajkumar Shukla followed Gandhi to Lucknow and then to Ahmedabad until he agreed to go and look.</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>The sequence is the teaching. First inquiry, not agitation. Gandhi collected depositions from village after village with Rajendra Prasad, Mazhar ul Haq, Mahadeo Desai, Narhari Parekh and J. B. Kripalani. Then the authorities served a notice requiring him to leave the district, and this is the hinge of the campaign: he refused to obey an unjust order and accepted the punishment it carried. The government did not arrest him, it retreated. A committee of inquiry was appointed, and Gandhi was nominated to it. The demand was then narrowed to two points, abolition of tinkathia and refund of illegally extracted dues, and when the refund could not be settled in full the planters' side was met at 25 per cent of the money that had been taken. Standard chronologies place the Motihari arrival and the quit notice in April 1917, the committee in June and its report in October; the year and the sequence are firm and the exact days are the weakest link in the chain.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>Tinkathia was abolished and the peasants were partly compensated, with an agrarian statute in 1918 as the statutory follow through. Within a decade the planters had left Champaran. The campaign also produced a cadre, since Brajkishore Prasad, Anugrah Narayan Sinha, Ramnavmi Prasad and Shambhusharan Varma stayed in Bihar to build the organisation that the next decade would use.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Champaran is the first civil disobedience because a specific unlawful order was disobeyed, not because a tax was withheld. The peasant paid his rent. Candidates who write "the peasants refused to pay rent to the planters" have confused Champaran with Kheda and forfeit the point. Two smaller traps: 25 per cent is the proportion of the illegally extracted money that was refunded, not a rent reduction, and the agrarian statute belongs to 1918, so 1917 is the campaign and 1918 is the legislation.</p>
+</div>
+
+<h2>5. Ahmedabad, 1918: The First Political Fast</h2>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>Ahmedabad mill workers had been paid a plague bonus during the epidemic, and wartime inflation had roughly doubled prices. The owners proposed to withdraw the bonus once the emergency passed. Workers demanded a 50 per cent increase in wages and the owners offered 20. Workers were dismissed, and the owners began importing weavers from Bombay to break the resistance.</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>The dispute was already a dispute about how to bargain, so the mechanism is procedural before it is moral. Anusuya Sarabhai, sister of the mill owner Ambalal Sarabhai, mediated and brought in Gandhi, who was trusted on both sides. He did three things in order. He asked the workers to reduce their demand from 50 to 35 per cent, which converted an ambitious claim into a defensible one. He bound them by a pledge of non violence, so that a wage strike would not become a street fight. Then, when negotiation stalled, he undertook a fast unto death, his first. The fast was addressed simultaneously to the owners, whose conscience he meant to reach, and to the workers, whose pledge he meant to hold. The issue went to a tribunal, which awarded 35 per cent.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>The workers received 35 per cent, a figure between their 50 and the owners' 20, and the strike was withdrawn on an arbitration award rather than a capitulation. The organisational legacy is the Ahmedabad Textile Labour Association, founded in 1920, which made Ahmedabad a laboratory for peaceful industrial arbitration in a period when most of the world was choosing between unions and police.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>The first fast is Ahmedabad 1918. It is not Champaran, and it is not the 1932 fast against separate electorates. The number is 35 per cent, not 50 and not 20, and the three figures should always be written together because the mark lies in the relationship. The deeper trap is conceptual: a fast is not a threat to the opponent, it is an appeal to conscience backed by the taker's own body, which is why it can only be used once in a setting before it loses its force.</p>
+</div>
+
+<h2>6. Kheda, 1918: The First No Tax Campaign</h2>
+
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>Drought ruined the Kheda harvest. Under the revenue code, remission was due where the yield fell below one fourth of the normal produce. The Gujarat Sabha petitioned for suspension of the assessment, the government refused, and it threatened seizure of property and land from those who did not pay.</p>
+</div>
+
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>This is the first campaign in which the sanction is revenue itself, and its success depended on discipline rather than enthusiasm. Gandhi asked the peasants not to pay, but his role was that of spiritual head. The field political leadership belonged to Vallabhbhai Patel, with Narahari Parikh, Mohanlal Pandya and Ravi Shankar Vyas. Villages held the line while property, land and livelihood were seized. Households that lost everything were sheltered by Gujaratis elsewhere, and anyone who bought confiscated land was socially ostracised. That last sanction is the real machinery: the movement governed its own members more effectively than the state could punish them.</p>
+</div>
+
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>The government suspended the tax for the year in question and for the next, reduced the increase in the rate, and returned confiscated property. The deeper outcome was the political awakening of a peasantry and the discovery of a lieutenant, since Patel had now demonstrated that he could organise a district where Gandhi could only inspire it.</p>
+</div>
+
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Kheda is an 1918 campaign about the assessment for 1919, and that single sentence disposes of most wrong answers. The field leader is Vallabhbhai Patel and the moral head is Gandhi, so "Kheda was led by Gandhi" is a half mark answer. And Kheda is non cooperation only in the narrow sense of withholding revenue; it is not the Non Cooperation Movement of 1920 to 1922, which is a different station in this chapter.</p>
+</div>
+
+<h3>6.1 The transfer ledger: what each campaign actually added</h3>
+<p>Each of the three campaigns contributed a distinct weapon and revealed a distinct limit. Learn the pair, not the campaign alone.</p>
+<table>
+<thead>
+<tr><th style="width:16%">Campaign</th><th style="width:20%">Weapon added</th><th style="width:20%">New social base</th><th style="width:22%">Organisational lesson</th><th style="width:22%">Limit revealed</th></tr>
+</thead>
+<tbody>
+<tr><td>Champaran 1917</td><td>Defiance of an unlawful order</td><td>Indigo ryots of north Bihar</td><td>Enquiry before demand, then a narrowed demand</td><td>Worked because a planter class could be publicly shamed</td></tr>
+<tr><td>Ahmedabad 1918</td><td>The political fast</td><td>Urban mill workers</td><td>Arbitration backed by moral pressure</td><td>A fast cannot be routinised without losing force</td></tr>
+<tr><td>Kheda 1918</td><td>Disciplined withholding of revenue</td><td>Peasantry of Kheda district</td><td>Social sanction inside the community</td><td>Remedial and local, with no demand for independence</td></tr>
+</tbody>
+</table>
+
+<h2>7. Ground for Central India: Three Satyagrahas MPPSC Treats as MP History</h2>
+
+<p>Here the station has to be honest about its evidence, because the honesty is itself examinable. The standard national narratives do not carry a district level account of Madhya Pradesh participation between 1915 and 1942. In the standard survey, the word Jabalpur appears in the Gandhian era once, and it appears as a gloss on the Tripuri session of 1939 rather than as a site of satyagraha. So the MP module cannot be built by transferring national sentences onto districts. It has to be built from the regional register, at the confidence that register allows, and stated with the distinction between what is regionally anchored and what is exam tradition.</p>
+
+<h3>7.1 Jhanda Satyagraha, Jabalpur, 1923</h3>
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>A prohibition on hoisting the national flag converted the most ordinary civic act of the period into an unlawful one. The order was small, local and administrative, which is precisely the kind of order that satyagraha is designed to meet.</p>
+</div>
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>Volunteers hoisted the flag and accepted arrest. The defiance was repeated, so the order could not be enforced without producing prisoners, and the local question of a flag became a national question of the right to a symbol. The names attached to the Jabalpur sequence are Subhadra Kumari Chauhan, Sundarlal Sharma and Makhanlal Chaturvedi, with Nathuram Modi recorded as a flag satyagrahi there. Nagpur took up the same sequence within the year.</p>
+</div>
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>The flag ceased to be a concession and became a claim. The full 1923 sequence, its order of events and its provincial spread belong to Chapter H26, which is where the station for the regional freedom fighters sits; this station uses the Jhanda Satyagraha only as the first proof that the Gandhian technique had a Central Indian field.</p>
+</div>
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Nagpur was the capital of the Central Provinces and Berar and is now in Maharashtra. Writing Nagpur inside Madhya Pradesh as constituted after 1956 is a straightforward error, and it appears in answers every year because the 1920 Nagpur session of the Congress, where the non cooperation programme was endorsed and the creed was changed to swaraj by peaceful and legitimate means, sits in the same mental file as the 1923 flag agitation. Keep the two apart by year and by province.</p>
+</div>
+
+<h3>7.2 Jungle Satyagraha, Central Provinces, 1930</h3>
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>The forest law governed grazing, timber and the collection of minor produce, and it collided directly with the cattle and fuel economy of forest villages. A household that cannot graze a cow or cut grass has lost not a luxury but a livelihood, which is why forest law produced some of the sharpest rural confrontations of the period.</p>
+</div>
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>After Gandhi's arrest in May 1930 the Working Committee sanctioned violation of the forest laws in the Central Provinces as an item of the all India programme, which is the strongest single sentence available on paper for the CP. In Maharashtra, Karnataka and the Central Provinces, grazing and timber restrictions were defied and illegally acquired forest produce was sold publicly. Public sale is the mechanism worth remembering: it converts a private act of necessity into a deliberate, witnessed, political act.</p>
+</div>
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>Forest law became a recognised front of the Civil Disobedience Movement rather than a stray local disturbance. A regional campaign entered the national programme, and the forest user entered politics as an acting subject.</p>
+</div>
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Two levels of confidence must be kept apart. The canonical anchor is regional: the Central Provinces, named as a region, with forest law as the issue and the Working Committee as the authorising body. The district attribution to Seoni and Betul is exam tradition, and the Ghunghuti episode in the Umariya region is documented in the regional compilation rather than in the canonical survey. Names that circulate for these events have not been verified and should not be printed as settled fact in an answer; where a name is uncertain, write the region and the mechanism, which are certain, and leave the name out. This is not caution for its own sake, it is the difference between a sentence that can be defended and a sentence that cannot.</p>
+</div>
+
+<h3>7.3 Charan Paduka, Chhatarpur, 14 January 1931</h3>
+<div class="phase phase-trigger">
+<p class="phase-label trigger-label">Trigger</p>
+<p>Chhatarpur was a princely state in Bundelkhand under indirect British control, so a political demand there had two faces, the prince and the Resident behind him. A peaceful assembly was called on Makar Sankranti on the bank of the Urmil river against princely taxes and against British interference in the state.</p>
+</div>
+<div class="phase phase-mech">
+<p class="phase-label mech-label">Mechanism</p>
+<p>The political agent Fisher ordered indiscriminate firing on the assembly without warning. Twenty one people were killed and twenty six were injured. Twenty one people who had gathered for a religious bathing day and a political petition were shot by a state acting under paramountcy, which is why the memory of the event outlived the state itself.</p>
+</div>
+<div class="phase phase-outcome">
+<p class="phase-label outcome-label">Outcome</p>
+<p>Charan Paduka entered regional memory as the Jallianwala Bagh of the princely states and of Madhya Pradesh. The detail, the local committee, the memorial and the princely state reforms that followed belong to Chapter H26; here the event serves as the third point on the Central India spine.</p>
+</div>
+<div class="phase phase-trap">
+<p class="phase-label trap-label">Exam Trap</p>
+<p>Three errors are common and all three are fatal to the answer. The year is 1931, not 1930. The place is Chhatarpur in Bundelkhand, not Jhabua or Betul, and the issue is princely taxation and paramountcy, not the salt law. The date is 14 January 1931, on Makar Sankranti. The village name is disputed between the regional compilation and the district account, so an answer should give the district and the river rather than gamble on a village.</p>
+</div>
+
+<h3>7.4 The subaltern spine that this station establishes</h3>
+<p>Line up the acting subjects in the order the station met them. The indigo ryot of Champaran, the mill hand of Ahmedabad, the Patidar peasant of Kheda, the flag volunteer of Jabalpur, the forest user of the Central Provinces, the princely subject of Chhatarpur under fire. That sequence is the argument. The Gandhian era is not a story about a lawyer who acquired a following; it is a story about six different kinds of ordinary producer discovering that withdrawal, discipline and visible suffering could be converted into political leverage. The presence of women names in the regional file, and of a woman mediator in the Ahmedabad settlement, is part of the same shift and should be written as agency rather than as colour.</p>
+
+<h2>8. Figure 1: The Satyagraha Method Loop</h2>
+<p>The loop is the single most reusable diagram in this chapter. Every campaign in H20, from Champaran to Quit India, can be plotted on it, and any answer that needs structure rather than facts can be organised by walking round it.</p>
+
+<figure class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380" role="img" aria-labelledby="svg-h20-s1-loop-title svg-h20-s1-loop-desc">
+<title id="svg-h20-s1-loop-title">The Satyagraha Method Loop in Seven Steps</title>
+<desc id="svg-h20-s1-loop-desc">A serpentine seven step process diagram: enquiry, lawful demand, defiance of an unlawful order, acceptance of suffering, negotiation, settlement, and constructive follow up, with a return arrow from the seventh step to the first.</desc>
+<rect width="960" height="380" fill="#F8FAFC"/>
+<text x="480" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#1E293B">THE SATYAGRAHA METHOD LOOP</text>
+<text x="480" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#475569">Seven steps, one return, and the rule that step seven feeds step one</text>
+
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="40" y="60" width="200" height="76" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+<circle cx="60" cy="80" r="12" fill="#2563EB"/>
+<text x="60" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">1</text>
+<text x="140" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Enquiry</text>
+<text x="140" y="112" text-anchor="middle" font-size="10" fill="#334155">facts before demands</text>
+
+<rect x="280" y="60" width="200" height="76" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+<circle cx="300" cy="80" r="12" fill="#2563EB"/>
+<text x="300" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">2</text>
+<text x="380" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Lawful demand</text>
+<text x="380" y="112" text-anchor="middle" font-size="10" fill="#334155">petition and deadline</text>
+
+<rect x="520" y="60" width="200" height="76" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+<circle cx="540" cy="80" r="12" fill="#2563EB"/>
+<text x="540" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">3</text>
+<text x="620" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Defiance</text>
+<text x="620" y="112" text-anchor="middle" font-size="10" fill="#334155">one unlawful order</text>
+
+<rect x="760" y="60" width="200" height="76" rx="8" fill="#EFF6FF" stroke="#2563EB"/>
+<circle cx="780" cy="80" r="12" fill="#2563EB"/>
+<text x="780" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">4</text>
+<text x="860" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E3A8A">Suffering</text>
+<text x="860" y="112" text-anchor="middle" font-size="10" fill="#334155">no retaliation</text>
+
+<rect x="760" y="230" width="200" height="76" rx="8" fill="#FEF3C7" stroke="#B45309"/>
+<circle cx="780" cy="250" r="12" fill="#B45309"/>
+<text x="780" y="254" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">5</text>
+<text x="860" y="262" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400E">Negotiation</text>
+<text x="860" y="282" text-anchor="middle" font-size="10" fill="#334155">from moral ground</text>
+
+<rect x="520" y="230" width="200" height="76" rx="8" fill="#FEF3C7" stroke="#B45309"/>
+<circle cx="540" cy="250" r="12" fill="#B45309"/>
+<text x="540" y="254" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">6</text>
+<text x="620" y="262" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400E">Settlement</text>
+<text x="620" y="282" text-anchor="middle" font-size="10" fill="#334155">terms put in writing</text>
+
+<rect x="280" y="230" width="200" height="76" rx="8" fill="#DCFCE7" stroke="#047857"/>
+<circle cx="300" cy="250" r="12" fill="#047857"/>
+<text x="300" y="254" text-anchor="middle" font-size="11" font-weight="bold" fill="#FFFFFF">7</text>
+<text x="380" y="262" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">Constructive work</text>
+<text x="380" y="282" text-anchor="middle" font-size="10" fill="#334155">sanction and follow up</text>
+
+<polygon points="240,98 276,98 276,92 284,102 276,112 276,106 240,106" fill="#2563EB"/>
+<polygon points="480,98 516,98 516,92 524,102 516,112 516,106 480,106" fill="#2563EB"/>
+<polygon points="720,98 756,98 756,92 764,102 756,112 756,106 720,106" fill="#2563EB"/>
+<polygon points="856,136 864,136 864,222 856,222 860,230" fill="#2563EB"/>
+<polygon points="760,268 724,268 724,262 716,272 724,282 724,276 760,276" fill="#B45309"/>
+<polygon points="520,268 484,268 484,262 476,272 484,282 484,276 520,276" fill="#B45309"/>
+
+<path d="M 280 268 H 160 V 98 H 48" fill="none" stroke="#047857" stroke-width="2.5"/>
+<polygon points="56,98 40,90 40,106" fill="#047857"/>
+<text x="150" y="188" font-size="10" fill="#065F46" transform="rotate(-90 150 188)">return to step one</text>
+
+<text x="480" y="348" text-anchor="middle" font-size="10.5" fill="#475569">Read the loop as a test: a campaign that skips step one fails on evidence, and one that stops at step four leaves no settlement behind.</text>
+</g>
+</svg>
+<figcaption><strong>Figure H20-S1-1.</strong> The method loop. Champaran entered at step three by defying a quit order, Ahmedabad used step five by converting a wage dispute into arbitration, and Kheda used step four by absorbing seizure until the administration conceded. The loop is also the safest structure for an 11-marker answer.</figcaption>
+</figure>
+
+<table class="twin">
+<caption>Text twin of Figure H20-S1-1, for print, screen readers and revision</caption>
+<thead><tr><th style="width:8%">Step</th><th style="width:26%">Stage</th><th style="width:34%">What happens</th><th style="width:32%">Test that it has been done properly</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Enquiry</td><td>Facts are collected before any demand is framed</td><td>The demand can be stated in one sentence with a number in it</td></tr>
+<tr><td>2</td><td>Lawful demand</td><td>Petition, deputation and a deadline are used first</td><td>The refusal is on record, so the moral onus has shifted</td></tr>
+<tr><td>3</td><td>Defiance</td><td>One specific unlawful order is broken openly</td><td>The order is named, not the whole system</td></tr>
+<tr><td>4</td><td>Suffering</td><td>Punishment is accepted without retaliation</td><td>No counter violence, no secrecy, no evasion</td></tr>
+<tr><td>5</td><td>Negotiation</td><td>Talks resume because the administration needs an exit</td><td>The satyagrahi negotiates from strength, not fatigue</td></tr>
+<tr><td>6</td><td>Settlement</td><td>Terms are recorded, even if partial</td><td>The compromise is defensible to the affected people</td></tr>
+<tr><td>7</td><td>Constructive work</td><td>Organisation, discipline and social sanction are built</td><td>The campaign has left a permanent institution behind</td></tr>
+</tbody>
+</table>
+
+<h2>9. Figure 2: The 45-Second Ballpoint Sketch</h2>
+<p>This is the sketch to draw in the margin of a 5-marker answer when the question asks you to explain the foundation years. It takes three straight lines and three boxes, and it survives bad handwriting because it is a staircase and not a picture.</p>
+
+<figure class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="svg-h20-s1-sketch-title svg-h20-s1-sketch-desc">
+<title id="svg-h20-s1-sketch-title">Forty Five Second Ballpoint Sketch of the Three Weapon Ladder</title>
+<desc id="svg-h20-s1-sketch-desc">A three step staircase with Champaran at the lowest step adding defiance of an unlawful order, Ahmedabad at the middle step adding the political fast, and Kheda at the top step adding disciplined withholding of revenue, with an arrow marking rising moral pressure.</desc>
+<rect width="960" height="430" fill="#FFFDF5"/>
+<text x="480" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#1E293B">SKETCH IN 45 SECONDS: THE THREE WEAPON LADDER</text>
+<text x="480" y="48" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-style="italic" fill="#475569">One staircase, three boxes, one arrow. Drawn left to right, rising.</text>
+
+<g stroke="#78350F" stroke-width="2.5" fill="none">
+<path d="M 60 375 H 300 V 300 H 540 V 225 H 780 V 150 H 900"/>
+</g>
+
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="70" y="300" width="225" height="70" rx="6" fill="#FEF2F2" stroke="#B91C1C"/>
+<text x="182" y="322" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#7F1D1D">CHAMPARAN 1917</text>
+<text x="182" y="340" text-anchor="middle" font-size="10" fill="#334155">weapon added: defiance of</text>
+<text x="182" y="356" text-anchor="middle" font-size="10" fill="#334155">one unlawful order</text>
+
+<rect x="310" y="225" width="225" height="70" rx="6" fill="#FFFBEB" stroke="#B45309"/>
+<text x="422" y="247" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#78350F">AHMEDABAD 1918</text>
+<text x="422" y="265" text-anchor="middle" font-size="10" fill="#334155">weapon added: the political</text>
+<text x="422" y="281" text-anchor="middle" font-size="10" fill="#334155">fast, first of its kind</text>
+
+<rect x="550" y="150" width="225" height="70" rx="6" fill="#ECFDF5" stroke="#047857"/>
+<text x="662" y="172" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#065F46">KHEDA 1918</text>
+<text x="662" y="190" text-anchor="middle" font-size="10" fill="#334155">weapon added: disciplined</text>
+<text x="662" y="206" text-anchor="middle" font-size="10" fill="#334155">withholding of revenue</text>
+
+<polygon points="897,150 883,143 883,157" fill="#78350F"/>
+<text x="836" y="132" text-anchor="middle" font-size="10" font-weight="bold" fill="#78350F">rising moral pressure</text>
+
+<line x1="52" y1="390" x2="52" y2="140" stroke="#78350F" stroke-width="2"/>
+<polygon points="52,132 45,146 59,146" fill="#78350F"/>
+<text x="44" y="270" font-size="10" fill="#78350F" text-anchor="middle" transform="rotate(-90 44 270)">time</text>
+
+<text x="480" y="408" text-anchor="middle" font-size="10.5" fill="#475569">Label the box that the sketch does not show: none of the three demanded independence, which is why all three could be settled.</text>
+</g>
+</svg>
+<figcaption><strong>Figure H20-S1-2.</strong> The ladder sketch. Three horizontal strokes, three vertical risers, three boxes, one arrow. In an answer it performs the labour of a paragraph: it shows escalation of method and it shows that the escalation happened without escalation of demand.</figcaption>
+</figure>
+
+<table class="twin">
+<caption>Text twin of Figure H20-S1-2, and the stroke order for drawing it</caption>
+<thead><tr><th style="width:10%">Stroke</th><th style="width:30%">Draw this</th><th style="width:30%">Label it with</th><th style="width:30%">Say this while labelling</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>One rising zigzag, four treads, three risers</td><td>Time on the vertical axis</td><td>The ladder is temporal, so the order cannot be swapped</td></tr>
+<tr><td>2</td><td>A box on the lowest tread</td><td>Champaran 1917, defying an unlawful order</td><td>First civil disobedience, and no rent was withheld</td></tr>
+<tr><td>3</td><td>A box on the middle tread</td><td>Ahmedabad 1918, the political fast</td><td>Demand reduced to 35 per cent, then the fast</td></tr>
+<tr><td>4</td><td>A box on the top tread</td><td>Kheda 1918, withholding revenue</td><td>Patel in the field, Gandhi as moral head</td></tr>
+<tr><td>5</td><td>One arrow along the top, pointing right</td><td>Rising moral pressure</td><td>Pressure rose, but the demand stayed local and remedial</td></tr>
+</tbody>
+</table>
+
+<h2>10. Answer Engine</h2>
+
+<p>One internal model serves all three mark bands. The 3-marker names the mechanism, the 5-marker explains one mechanism with a sketch, and the 11-marker runs the whole causal spine and then judges it. Writing three separate answers from memory is what produces the fourth class of answer that is accurate but shapeless.</p>
+
+<div class="engine">
+<h4>10.1 Three marker: the keyword bank</h4>
+<p>A 3-marker in MPPSC history rarely wants a paragraph. It wants three correct discriminators, and it is marked by a human looking for them. Write one sentence, then the keywords in order.</p>
+<table class="tight">
+<thead><tr><th style="width:38%">Question stem</th><th style="width:34%">Three keywords that must appear</th><th style="width:28%">The sentence that completes the mark</th></tr></thead>
+<tbody>
+<tr><td>Why is Champaran called the first civil disobedience?</td><td>tinkathia, quit order defied, inquiry committee with Gandhi</td><td>The order to leave was broken, not a tax withheld</td></tr>
+<tr><td>Why is Ahmedabad called the first hunger strike?</td><td>plague bonus, 50 against 20, fast unto death</td><td>The fast produced a tribunal award of 35 per cent</td></tr>
+<tr><td>Why is Kheda called the first no tax campaign?</td><td>remission below one fourth, Gujarat Sabha, withholding revenue</td><td>Revenue was the sanction, and Patel was the field leader</td></tr>
+<tr><td>Define satyagraha in one line</td><td>truth force, voluntary suffering, conversion not defeat</td><td>It is a creed of means, not a tactic of pressure</td></tr>
+<tr><td>Distinguish satyagraha from passive resistance</td><td>negative against positive, weapon of the weak against weapon of the strong, violence excluded as creed</td><td>Passive resistance resists an act, satyagraha asserts an order</td></tr>
+<tr><td>What is ahimsa at the level of method?</td><td>means and ends, no retaliation, withdrawal after violence</td><td>An unjust means contaminates a just demand</td></tr>
+<tr><td>Name the four rules carried from South Africa</td><td>accept suffering, no ill will, never bow to evil, ends do not justify means</td><td>All four are rules of restraint, not rules of tactics</td></tr>
+<tr><td>Why is Charan Paduka a landmark in MP?</td><td>14 January 1931, Urmil river, Chhatarpur, firing on a Makar Sankranti assembly</td><td>A princely state killed unarmed petitioners, as at Jallianwala</td></tr>
+<tr><td>What did the Working Committee sanction in 1930 for the Central Provinces?</td><td>violation of forest laws, all India programme, public sale of forest produce</td><td>A regional grievance became a national programme item</td></tr>
+<tr><td>Why does the Jhanda Satyagraha matter?</td><td>Jabalpur, 1923, ban on hoisting, arrest accepted</td><td>A local order became a national question of the flag</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="engine">
+<h4>10.2 Five marker: one mechanism plus one sketch</h4>
+<p>The 5-marker is a 3-marker with a mechanism and an illustration. Use four moves: define, narrate the mechanism, sketch, close with what it proved. The sketch replaces the fourth paragraph, not the first.</p>
+
+<div class="sketchbox">
+<p class="phase-label">Model answer 1 | Distinguish between satyagraha and passive resistance. 5 marks</p>
+<p><strong>Define.</strong> Passive resistance is the withdrawal of cooperation from an opponent in order to make his position unworkable. Satyagraha is the assertion of a truth through voluntary suffering, with the object of converting rather than defeating the opponent.</p>
+<p><strong>Mechanism.</strong> The difference is not in the outward act, which is often identical, but in the intention and the training behind it. Passive resistance is described as the weapon of the weak because it needs only numbers and endurance. Satyagraha demands a creed of non violence, a discipline of self purification, and a constructive programme, and for that reason Gandhi called it the weapon of the strong. Where passive resistance accepts violence as an accident of struggle, satyagraha withdraws a movement once violence appears, because it holds that means and ends are inseparable.</p>
+<p><strong>Sketch.</strong> Draw two columns of three rows. Left column: resists an act, withholds consent, settlement between adversaries. Right column: asserts an order, offers suffering, change of heart plus settlement. Join the rows with arrows pointing right and label the arrow "conversion".</p>
+<p><strong>Close.</strong> One is a tactic that can be used by a party, the other is a creed that must be adopted by a person, and every Gandhian campaign is designed to move the first into the second.</p>
+</div>
+
+<div class="sketchbox">
+<p class="phase-label">Model answer 2 | Explain the significance of the Champaran Satyagraha. 5 marks</p>
+<p><strong>Define.</strong> Champaran in 1917 was the first Indian campaign in which Gandhi broke a specific unlawful order and accepted the consequence, which is why it is called the first civil disobedience.</p>
+<p><strong>Mechanism.</strong> The tinkathia system required indigo on three twentieths of the holding, and once synthetic dyes ruined the crop the planters recovered the loss through enhanced rents, illegal dues and forced sales at prices they fixed. Gandhi enquired first, was served an order to leave, defied it, and was rewarded with a retreat by the authorities and a place on the inquiry committee. The demand was then narrowed to abolition and refund, and the refund settled at 25 per cent.</p>
+<p><strong>Sketch.</strong> Draw a funnel. Wide mouth labelled "grievance: rent, dues, forced sale". Three narrowing bands labelled enquiry, defiance, committee. Narrow spout labelled "two demands: abolition and refund".</p>
+<p><strong>Close.</strong> Significance lies in the form rather than the size, since a local agrarian grievance established that an unjust order could be beaten by disciplined refusal, and it trained the Bihar leadership that carried the next decade.</p>
+</div>
+</div>
+
+<div class="engine">
+<h4>10.3 Eleven marker: the model rubric</h4>
+<p>An 11-marker is not a longer 5-marker. It is a judgement. The examiner is buying a chain of causation, correct discrimination between three similar things, and an evaluation that names a limit.</p>
+
+<table class="tight">
+<thead><tr><th style="width:52%">Component</th><th style="width:12%">Marks</th><th style="width:36%">What earns it</th></tr></thead>
+<tbody>
+<tr><td>Opening frame: what the method is, and why it needed a laboratory before it could be scaled</td><td>2</td><td>A definition of satyagraha and ahimsa, in one or two sentences, with the South African provenance stated</td></tr>
+<tr><td>Body: the three campaigns as a causal chain, each contributing one distinct weapon</td><td>5</td><td>Trigger, mechanism and outcome of each, plus the discrimination that stops the three labels from being swapped</td></tr>
+<tr><td>Subaltern and Central India specificity</td><td>2</td><td>The acting subject named in each campaign, plus one Central Indian case placed correctly by date and province</td></tr>
+<tr><td>Evaluation and stated limit</td><td>2</td><td>The judgement that all three were local and remedial, which is why they succeeded and why they could not become the national formula without the Rowlatt shock</td></tr>
+<tr class="rubric-total"><td>Total</td><td>11</td><td>A shape, not a word count</td></tr>
+</tbody>
+</table>
+
+<h4>Skeleton of the eleven marker</h4>
+<ol class="stepper">
+<li><strong>Frame the station.</strong> Satyagraha is truth force practised through non violent suffering, and ahimsa is its creed at the level of vow, method and programme. Gandhi arrived in January 1915 with the method already tested, and spent two years refusing office until an organisation accepted it as creed.</li>
+<li><strong>Champaran 1917.</strong> The tinkathia compulsion, the illegal dues, the enquiry, the quit order defied, the committee, the two demands, the 25 per cent compromise, the 1918 statute. Name the weapon: defiance of an unlawful order.</li>
+<li><strong>Ahmedabad 1918.</strong> The plague bonus withdrawn against doubled prices, 50 against 20, mediation, the demand reduced to 35, the pledge of non violence, the first fast unto death, the tribunal award, the Textile Labour Association in 1920. Name the weapon: the political fast.</li>
+<li><strong>Kheda 1918.</strong> Crop failure, remission due below one fourth, the petition refused, seizure threatened, revenue withheld, social ostracism of buyers of confiscated land, shelter for affected families, and the settlement that suspended the tax for two years and returned property. Name the weapon: disciplined withholding of revenue, and name Patel as the field leader.</li>
+<li><strong>State the transfer.</strong> Three campaigns produced a repertoire, enquiry, unlawful order defied, limited demand, arbitration, constructive follow up, and three lieutenants, one of whom was to become the organisation's principal organiser.</li>
+<li><strong>Enter Central India.</strong> The same method appears at Jabalpur in 1923 over the flag, in the Central Provinces in 1930 over forest law after the Working Committee adopted it as a programme item, and at Chhatarpur on 14 January 1931 where a Makar Sankranti assembly was fired on. Name the acting subject in each, the flag volunteer, the forest user and the princely subject.</li>
+<li><strong>Judge and close.</strong> The three foundation campaigns succeeded because they were local and remedial and asked for no more than the law already allowed. That is also their ceiling. A method that can win a refund cannot win a constitution, and the Rowlatt Act of 1919 is what forced the method from grievance to national demand.</li>
+</ol>
+
+<h4>What separates a 7 from an 11</h4>
+<table class="tight">
+<thead><tr><th style="width:30%">Habit</th><th style="width:35%">The 7-mark answer does this</th><th style="width:35%">The 11-mark answer does this instead</th></tr></thead>
+<tbody>
+<tr><td>Ordering</td><td>Describes the three campaigns one after another</td><td>Shows each campaign adding a weapon that the next one needed</td></tr>
+<tr><td>Dates</td><td>Prints every date it can remember</td><td>Prints only dates that carry an argument, and uses a range where the day is contested</td></tr>
+<tr><td>Leaders</td><td>Lists names around each event</td><td>Assigns each name a function, mediator, moral head, field organiser</td></tr>
+<tr><td>Specificity</td><td>Adds Madhya Pradesh as a final paragraph</td><td>Uses a Central Indian case inside the causal chain, with its province correct</td></tr>
+<tr><td>Evaluation</td><td>Says the campaigns were successful</td><td>Says what success could not reach, and why the next phase needed a different trigger</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>11. Trap Register</h2>
+<table class="tight">
+<thead><tr><th style="width:5%">No</th><th style="width:47%">The trap</th><th style="width:48%">The correction to write</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Swapping the three labels: civil disobedience, hunger strike, no tax</td><td>Champaran is the first civil disobedience, Ahmedabad the first fast, Kheda the first no tax campaign, one label each</td></tr>
+<tr><td>2</td><td>Writing that Champaran peasants refused rent</td><td>They paid rent. The unlawful order was defied, not the revenue</td></tr>
+<tr><td>3</td><td>Treating 25 per cent as a rent reduction</td><td>It is the share of illegally extracted money refunded, and the statute is 1918</td></tr>
+<tr><td>4</td><td>Putting the first fast in 1932 or in Champaran</td><td>Ahmedabad 1918, and 1932 is the fast against separate electorates</td></tr>
+<tr><td>5</td><td>Writing 50 or 20 for Ahmedabad</td><td>35 per cent is the award, and all three numbers should be written as a relationship</td></tr>
+<tr><td>6</td><td>Making Gandhi the field leader at Kheda</td><td>Patel was the field political leader, Gandhi the moral head</td></tr>
+<tr><td>7</td><td>Confusing the 1918 Kheda campaign with the 1919 assessment</td><td>The campaign is 1918 and the assessment it contested was for 1919</td></tr>
+<tr><td>8</td><td>Placing Nagpur inside Madhya Pradesh, or merging 1920 with 1923</td><td>Nagpur was Central Provinces and Berar, now Maharashtra. The session is 1920, the flag agitation 1923</td></tr>
+<tr><td>9</td><td>Writing Charan Paduka as 1930 salt defiance in Jhabua or Betul</td><td>14 January 1931, Chhatarpur, Urmil river, a Makar Sankranti assembly, princely taxes</td></tr>
+<tr><td>10</td><td>Printing unverified district names and person names for the forest campaign</td><td>The canonical anchor is the Central Provinces as a region with forest law as the issue. Write the region and the mechanism</td></tr>
+<tr><td>11</td><td>Calling satyagraha a synonym for passive resistance</td><td>Passive resistance is the tactic, satyagraha is the creed that contains it</td></tr>
+<tr><td>12</td><td>Calling ahimsa passivity or cowardice</td><td>Ahimsa requires training and is described as the weapon of the strong</td></tr>
+</tbody>
+</table>
+
+<h2>12. Revision One Liners</h2>
+<ul class="oneliner">
+<li>Gandhi returned in January 1915, toured a year, and refused office until an organisation accepted non violent satyagraha as creed.</li>
+<li>The four South African rules are restraint rules: accept suffering, bear no ill will, never bow to evil, and hold that ends do not justify means.</li>
+<li>Phoenix is 1904, Tolstoy Farm is 1910, and the settlement is 1914.</li>
+<li>Satyagraha is truth force. Passive resistance is the approximate English term that Gandhi rejected as a misnomer.</li>
+<li>Ahimsa works at three levels: vow, method and constructive programme.</li>
+<li>Champaran 1917 abolished tinkathia and refunded 25 per cent.</li>
+<li>Ahmedabad 1918 began at 50 against 20 and ended at 35 with the first fast unto death.</li>
+<li>Kheda 1918 contested the 1919 assessment and was won with Patel in the field.</li>
+<li>The three foundation campaigns were local and remedial, which is exactly why they succeeded and why they could not scale.</li>
+<li>Jabalpur 1923 turned a ban on hoisting the flag into a national question.</li>
+<li>After May 1930 the Working Committee made forest law violation in the Central Provinces an all India programme item.</li>
+<li>Charan Paduka was 14 January 1931 at Chhatarpur on the Urmil, twenty one killed, and it is not a salt law event.</li>
+</ul>
+
+</div>
+</body>
+</html>
