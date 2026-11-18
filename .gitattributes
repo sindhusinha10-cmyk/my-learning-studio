@@ -1,4 +1,3 @@
-
 # Preserve exact reviewed bytes for the frozen teaching artifacts.
 work/topics/history-1858/content/*.html -text
 work/topics/history-1858/content/*.yaml -text
