@@ -1,0 +1,311 @@
+schema: "visual-plan-proposal/1"
+plan_id: "VP-H1858-R5-PROPOSED"
+topic_id: "history-1858"
+charter_ref: "G1-1858"
+gate_ref: "G1-1858-A3"
+gate_status_at_plan_time: "BLOCKED"
+plan_status: "PROPOSED"
+evidence_revision: "POST_AUDIT_AUD1-H1858-R1"
+frozen_artifacts_read_only:
+  - path: "work/topics/history-1858/content/draft-r4.html"
+    sha256: "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b"
+    note: "Not edited by this plan. The frozen r4 matrix has five verified rows."
+  - path: "work/topics/history-1858/content/draft-r4-claims.yaml"
+    sha256: "fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b"
+    note: "Not edited by this plan."
+deviation_ref: "decisions/DR-1858-001-AUTHORITY-AND-DEVIATIONS.md, D4"
+gap_refs: ["H1858-G09", "H1858-G13", "H1858-G01", "H1858-G02", "H1858-G03", "H1858-G04"]
+
+purpose: |
+  This is the missing visual plan for the charter-required seven-row static institutional matrix.
+  It records what each of the seven charter rows can honestly say at the current committed evidence
+  revision, what must be visibly bounded, and what a future r5 must do. It does not claim gate A3
+  is passed. Every acceptance test below is NOT_RUN. No row is promoted from unsupported to drawable
+  by this plan; promotion requires a new evidence revision or an owner charter amendment.
+
+hard_limits:
+  - "No Section 41 rule, label or edge may appear anywhere in the figure or the twin."
+  - "The London Council of India must stay distinct from the Governor-General's council in India."
+  - "H1858-E05 must always carry its single-secondary qualifier."
+  - "Opened-but-uncommitted Grover page observations (GROVER PDF 233 / printed 203 and PDF 234 /
+    printed 204, CFR-03) are not claims and must not fill a row."
+  - "No general knowledge, no second textbook outside the registered four, no coaching material."
+  - "Zero em-dashes and zero en-dashes in any learner-facing artifact."
+
+reader_question_binding:
+  charter_viewer_question: >-
+    Who acquired authority in London, who continued to govern in India, and which parts were
+    continuity rather than redesign?
+  svg_title: "Who held authority over India before and after the 1858 settlement"
+  svg_title_id: "fig-1858-matrix-title"
+  svg_desc: >-
+    A seven row comparison of territories, metropolitan policy authority, the checking council in
+    London, parliamentary accountability, European troops, the Governor-General and council in India,
+    and payment from Indian revenues, before and after the 1858 transfer. Rows without a committed
+    packet assertion are bounded panels labelled UNSUPPORTED and draw no before state, no after
+    state and no change marker. The description must state the count of verified rows and the count
+    of bounded rows separately.
+  svg_desc_id: "fig-1858-matrix-desc"
+
+rows:
+
+  - row_id: "R1-territories"
+    charter_row_label: "territories"
+    reader_question: "What happened to the Company's territories in 1858: who came to hold them, and on what terms does the packet say anything?"
+    before_state: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW. No committed unit describes a before state for territories as a row."
+    after_state: >-
+      NO_COMMITTED_PACKET_ASSERTS_THIS_ROW beyond what H1858-E01 already says: the settlement
+      transferred government from the East India Company to the Crown. No committed unit names which
+      territories moved, in what order, or on what terms.
+    row_kind: "boundary"
+    supporting_claim_ids: []
+    nearest_claim_id_only: "H1858-E01"
+    nearest_claim_note: >-
+      H1858-E01 may be cited in the twin only as the nearest account, exactly as the frozen r4
+      boundary table does. It must not be widened into a territories assertion.
+    source_status: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW"
+    exact_qualifier_language: >-
+      The committed packet does not assert this row. It does not say which territories moved, in what
+      order, or on what terms. Related observations on already opened Grover pages mention transfer
+      of government, territories and revenues, but those observations are not committed claims at this
+      evidence revision and cannot be used here.
+    text_twin_cells:
+      question: "What did the packet say about territories themselves?"
+      before: "Not asserted by any committed packet unit."
+      after: "Not asserted by any committed packet unit. The nearest account, H1858-E01, describes a transfer of governing authority only."
+      changed_or_carried_over: "UNSUPPORTED boundary row. No change or continuity marker may be drawn."
+      source_ids: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW (nearest account: H1858-E01)"
+      qualifier: "The committed packet does not name territories, an order of transfer, or terms. Do not read this row as silence in the sources; it is silence in the committed packet only."
+    drawability: "must_be_marked_unsupported"
+    draw_specification: >-
+      Bounded panel only: full-width rule box inside the row band, hatched boundary border, centred
+      label UNSUPPORTED - no committed packet assertion, plus the qualifier line. No before box, no
+      after box, no triangle, no bars, no map, no territory names.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Reviewer confirms the row draws no body boxes and no marker; the panel label reads exactly as
+        the unsupported boundary wording above; the twin Source IDs cell contains
+        NO_COMMITTED_PACKET_ASSERTS_THIS_ROW; H1858-E01 appears only as a nearest account and its
+        packet text is not widened; no territory is named anywhere in the row or cell.
+
+  - row_id: "R2-london-policy-authority"
+    charter_row_label: "London policy authority"
+    reader_question: "Who directed policy for India from London after the settlement, and who did it before?"
+    before_state: "East India Company governing, with the Board of Control arrangement (H1858-E06)."
+    after_state: "Secretary of State for India, a British Cabinet minister through whom Crown government of India was conducted (H1858-E03)."
+    row_kind: "change"
+    supporting_claim_ids: ["H1858-E03", "H1858-E06"]
+    source_status: "SOURCE_VERIFIED at TEXTBOOK authority (AUD1-H1858-R1)"
+    exact_qualifier_language: >-
+      The textbooks call the old arrangement dual control, a description rather than a statutory term.
+      The change did not abolish every council or tier of administration. Responsibility to British
+      institutions did not mean representative control by Indians.
+    text_twin_cells:
+      question: "Who directed India policy from London?"
+      before: "East India Company governing, with the Board of Control arrangement. Drawn as a hatched box: a body the settlement replaced."
+      after: "Secretary of State for India, a British Cabinet minister through whom Crown government of India was conducted. Drawn as a hatched box: a body the settlement created."
+      changed_or_carried_over: "Changed. Marked with a triangle."
+      source_ids: "H1858-E03 H1858-E06"
+      qualifier: "Dual control is a textbook description, not a statutory term. The change did not abolish every council or tier. Responsibility to British institutions was not representative control by Indians."
+    drawability: "draw"
+    draw_specification: >-
+      Hatched before box and hatched after box, triangle marker, direct label changed. This is the
+      only row where a verified before state is compared, so it keeps the triangle.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Reviewer confirms both boxes carry the hatch pattern, the triangle appears only on this row,
+        the four text cells match the twin cells above, and the data-claim attributes carry exactly
+        H1858-E03 and H1858-E06 with no additional claim ID.
+
+  - row_id: "R3-checking-council"
+    charter_row_label: "checking council"
+    reader_question: "What body checked or assisted the London policy maker after 1858, and does the packet describe any earlier checking body?"
+    before_state: "Not established in this packet. No earlier metropolitan checking body is asserted by a committed unit."
+    after_state: "Council of India in London, fifteen members, textbook-described, assisting the Secretary of State (H1858-E04). Initial selection of eight Crown nominees and seven Court of Directors choices is a single secondary account (H1858-E05)."
+    row_kind: "change"
+    change_note: "A created body, but recorded as after-state-only because no committed before state exists for comparison."
+    supporting_claim_ids: ["H1858-E04", "H1858-E05"]
+    source_status: "SOURCE_VERIFIED at TEXTBOOK authority; H1858-E05 is single-secondary (only one source states the eight and seven selection account)"
+    exact_qualifier_language: >-
+      Fifteen members is a textbook description, not a clause read from the Act. The initial selection
+      of eight Crown nominees and seven Court of Directors choices is one textbook's account with no
+      second source in this packet; it must be marked as a single secondary-source statement. This
+      London council is not the Governor-General's council in India. No financial concurrence rule is
+      stated or drawn, and no Section 41 edge appears.
+    text_twin_cells:
+      question: "What council assisted or checked the Secretary of State in London?"
+      before: "Not established in this packet. No earlier body is asserted or drawn; the cell is a labelled light panel."
+      after: "Council of India in London, fifteen members, textbook-described, assisting the Secretary of State. Drawn as a hatched box: a body the settlement created."
+      changed_or_carried_over: "After-state described; before-state not established. No triangle is drawn; the after state is labelled directly."
+      source_ids: "H1858-E04 H1858-E05"
+      qualifier: "Fifteen is a textbook description, not Act wording. The eight and seven initial selection is a single secondary-source statement with no second source in this packet. This London council is not the Governor-General's council in India. No financial concurrence rule is stated or drawn."
+    drawability: "draw"
+    draw_specification: >-
+      Light labelled panel in the before column, hatched after box, direct after-state label and a
+      before-unknown note in the marker column. No triangle. The E05 single-secondary note travels in
+      the qualifier line of the twin and as the SVG note line, not as a second drawn box.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Reviewer confirms the before cell reads Not established in this packet, the after box names
+        the Council of India as a London body, the words Council of India are visibly distinguished
+        from any Indian council wording elsewhere, the single-secondary qualifier for H1858-E05 is
+        present in the twin, and no Section 41 text or edge exists anywhere in the figure.
+
+  - row_id: "R4-parliamentary-accountability"
+    charter_row_label: "parliamentary accountability"
+    reader_question: "To whom was India policy answerable after 1858, and does the packet describe the earlier route of answerability?"
+    before_state: "Not established in this packet. The committed units do not describe how Indian affairs were answerable before the settlement as a row of its own."
+    after_state: "Crown government conducted through a Cabinet minister, with responsibility to Parliament described by the textbooks (H1858-E03)."
+    row_kind: "change"
+    change_note: "New channel described, recorded as after-state-only; no verified earlier route to compare."
+    supporting_claim_ids: ["H1858-E03"]
+    source_status: "SOURCE_VERIFIED at TEXTBOOK authority (AUD1-H1858-R1)"
+    exact_qualifier_language: >-
+      Accountability is described generally by the textbooks and is not quoted from the Act. It ran to
+      British institutions and did not amount to representative control by Indians.
+    text_twin_cells:
+      question: "Was India policy answerable to Parliament?"
+      before: "Not established in this packet. The earlier route of answerability is not described by a committed unit; the cell is a labelled light panel."
+      after: "Crown government conducted through a Cabinet minister, with responsibility to Parliament described. Drawn as a hatched box: the new Crown channel."
+      changed_or_carried_over: "After-state described; earlier route not established. No triangle is drawn; the after state is labelled directly."
+      source_ids: "H1858-E03"
+      qualifier: "Described generally, not quoted from the Act. Responsibility to British institutions did not mean representative control by Indians."
+    drawability: "draw"
+    draw_specification: >-
+      Light labelled before panel, hatched after box, direct after-state label. Same shape as the
+      frozen r4 row three; keep IDs and structure consistent when renumbered in r5.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Reviewer confirms the only claim ID on the row is H1858-E03, the before cell states packet
+        non-establishment rather than source silence, and no date, section number or quotation is
+        drawn for the accountability route.
+
+  - row_id: "R5-european-troops"
+    charter_row_label: "European troops"
+    reader_question: "What changed about European troops in India in 1858, and can the committed packet state a before-and-after for them?"
+    before_state: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW."
+    after_state: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW. The opened Grover page on army reorganisation is not a committed claim at this evidence revision and must not be used to fill this row."
+    row_kind: "boundary"
+    supporting_claim_ids: []
+    nearest_claim_id_only: "H1858-E16"
+    nearest_claim_note: >-
+      H1858-E16 supplies 1857-1858 reconquest and coercion context only. It states no troop figure,
+      ratio or composition and may appear only as the nearest account, never as row backing.
+    source_status: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW"
+    exact_qualifier_language: >-
+      The committed packet does not assert this row. It states no European troop figure, no ratio, and
+      no army composition for 1858. An opened Grover page discusses army reorganisation, but that
+      observation is not one of the eighteen committed units and cannot be used here. This row must
+      not be read as evidence that nothing changed.
+    text_twin_cells:
+      question: "What does the packet say about European troops before and after 1858?"
+      before: "Not asserted by any committed packet unit."
+      after: "Not asserted by any committed packet unit. The nearest account, H1858-E16, is reconquest context and states no figure, ratio or composition."
+      changed_or_carried_over: "UNSUPPORTED boundary row. No change or continuity marker may be drawn."
+      source_ids: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW (nearest account: H1858-E16)"
+      qualifier: "No European troop figure, ratio or composition is asserted by the committed packet. The uncommitted page observation is not usable as a claim. Do not read the boundary as source silence or as no change."
+    drawability: "must_be_marked_unsupported"
+    draw_specification: >-
+      Bounded panel only, identical shape and border treatment to R1. No regiment icons, no bar for
+      numbers, no ratio graphic, no map.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Reviewer confirms no numeral or ratio that could read as a troop figure appears in the row,
+        the panel label reads UNSUPPORTED - no committed packet assertion, H1858-E16 appears only as
+        a nearest account, and no claim ID is widened to cover this row.
+
+  - row_id: "R6-governor-general-in-council"
+    charter_row_label: "Governor-General in Council"
+    reader_question: "Who continued to govern in India, and does the packet describe the council that sat with the Governor-General?"
+    before_state: "Governor-General heads government in India (H1858-E07). The composition of the Governor-General's council is not established by any committed unit."
+    after_state: "The same office continues; the Viceroy designation expresses Crown representation rather than a separately staffed second office (H1858-E07). Lord Canning is identified as first Viceroy (H1858-E08). Council composition: NO_COMMITTED_PACKET_ASSERTS_THIS_ROW."
+    row_kind: "continuity"
+    composition_sub_row_kind: "boundary"
+    supporting_claim_ids: ["H1858-E07", "H1858-E08"]
+    composition_supporting_claim_ids: []
+    source_status: "PARTIAL_OFFICE_ONLY. The office continuity is SOURCE_VERIFIED at TEXTBOOK authority; the council composition has no committed packet assertion."
+    exact_qualifier_language: >-
+      The office of Governor-General continued; the textbooks distinguish a customary designation from
+      a statutory title, so exact legal title history needs primary confirmation. No appointment date
+      is inferred for Canning and the office is not dated to November 1858. The Governor-General's
+      council in India is a different body from the Council of India in London; its membership, size
+      and appointment are not asserted by the committed packet, and an opened page describing a
+      four-member council is not a committed claim and must not be drawn.
+    text_twin_cells:
+      question: "Who governed in India, and who sat in council with them?"
+      before: "Governor-General heads government in India. Drawn with a dashed border: an office carried over. The composition of the Governor-General's council is not asserted by any committed packet unit."
+      after: "The same office continues; the Viceroy designation expresses Crown representation rather than a separately staffed second office; Lord Canning is identified as first Viceroy. Drawn with a dashed border: an office carried over. Council composition: not asserted."
+      changed_or_carried_over: "Office carried over. Marked with two bars. The composition half of this row is an UNSUPPORTED boundary with no marker."
+      source_ids: "H1858-E07 H1858-E08 (office only); composition: NO_COMMITTED_PACKET_ASSERTS_THIS_ROW"
+      qualifier: "Customary designation is distinguished from statutory title. No appointment date is inferred for Canning. The London Council of India and the Governor-General's council in India are different bodies; only the office continuity is verified here, and no composition is drawn for the Indian council."
+    drawability: "draw_for_office__must_be_marked_unsupported_for_composition"
+    draw_specification: >-
+      Split row. Left and right body boxes for the office use the dashed continuity border and two
+      bars, as in the frozen r4 row four. Within the same row band, the council-composition part is
+      a narrow bounded sub-panel labelled UNSUPPORTED - composition not asserted, using the same
+      border treatment as R1 and R5, placed directly under the after box so the reader cannot merge
+      it with the London council row (R3). No member count, no names, no seats.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Reviewer confirms the office boxes claim only H1858-E07 and H1858-E08; the composition panel
+        carries NO_COMMITTED_PACKET_ASSERTS_THIS_ROW and no numeral; the row text never calls the
+        Indian council the Council of India; the London row (R3) and this row are visually separated;
+        and no date is attached to the Viceroy designation or to Canning.
+
+  - row_id: "R7-payment-from-indian-revenues"
+    charter_row_label: "payment from Indian revenues"
+    reader_question: "Who paid for the India Office, and does the packet date when that financing began or compare it with any earlier arrangement?"
+    before_state: "Not established in this packet. No earlier financing arrangement is compared by a committed unit."
+    after_state: "India Office salaries, pensions and establishment charges were paid from Indian government revenues (H1858-E14). Start date not established."
+    row_kind: "change"
+    change_note: >-
+      Classified as an after-state-only financing fact, not an institution created by the settlement,
+      and not the Section 41 financial concurrence rule.
+    supporting_claim_ids: ["H1858-E14"]
+    source_status: "SOURCE_VERIFIED at TEXTBOOK authority; H1858-E14 is single-secondary (one textbook states this financing fact)"
+    exact_qualifier_language: >-
+      One textbook states this financing fact. The accounts do not date when it began. It is not a
+      statutory clause, it is not the financial concurrence rule known as Section 41, and no such
+      rule is stated or drawn here.
+    text_twin_cells:
+      question: "What did India Office costs come out of?"
+      before: "Not established in this packet. No earlier financing arrangement is compared; the cell is a labelled light panel."
+      after: "India Office salaries, pensions and establishment charges paid from Indian government revenues. Drawn as a plain box: a financing fact, not a body."
+      changed_or_carried_over: "After-state only. Before-state not established; no marker shape and no body drawn; start not dated."
+      source_ids: "H1858-E14"
+      qualifier: "One textbook states this. It is not the Section 41 financial concurrence rule, and no concurrence rule is stated or drawn. The start of this financing is not dated by the packet."
+    drawability: "draw"
+    draw_specification: >-
+      Light labelled before panel; plain (unhatched, undashed) after box with no marker shape, exactly
+      as the frozen r4 row five. The marker column reads after only, no before state, start not dated.
+      Under no circumstances may an edge, arrow or annotation connect this row to any concurrence rule.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Reviewer confirms the after box is plain, carries only H1858-E14, the single-secondary
+        qualifier appears in the twin, no edge or line connects this row to the council rows, and the
+        strings Section 41 and concurrence appear in the figure only inside an explicit negation
+        ("not the Section 41 rule"), never as a drawn rule or label of a relation.
+
+figure_level_acceptance_tests:
+  all_status: "NOT_RUN"
+  tests:
+    - "The SVG declares exactly seven charter rows R1 to R7 in charter order, with a valid viewBox, unique title and desc IDs, and role=img with aria-labelledby."
+    - "The title and desc name the row counts honestly: five drawn verified rows (R2, R3, R4, R6-office, R7) and two unsupported bounded rows (R1, R5) plus one split row (R6)."
+    - "Greyscale render keeps every distinction: hatch vs plain vs dashed vs light panel vs boundary panel remain separable at print size without colour."
+    - "Print proof at A4 shows no clipped text and the boundary panels are visually unmistakable."
+    - "Adjacent sr-only text twin has the six charter columns and seven body rows; every cell matches the drawn label or is an explicit unsupported statement."
+    - "Zero em-dashes and zero en-dashes; zero Section 41 rules or edges; zero new claim IDs; zero quotation."
+    - "Auditor 1 or owner records any claim promotion separately; this plan promotes none."
+
+status_legend:
+  PROPOSED: "This plan itself. No approval implied."
+  NOT_RUN: "A check with no recorded execution at any revision."
+  BLOCKED: "Gate A3 as recorded in the charter; not closed by this plan."
+  UNSUPPORTED: "No committed packet unit asserts the row at this evidence revision."

@@ -188,3 +188,22 @@ folder-scoped except for the two landmark files, which are named explicitly.
 Next: commit this closeout, then copy the lane log when it lands, then run
 the read-only Polity canonical fold-in with the corrected adjacency checker.
 
+## 2026-11-18 16:12 IST: Closeout committed and pushed
+
+Commit `f7e4637` on branch `arena/deepai-master-factory`:
+
+1. 63 files changed, 3,153 insertions, 83 deletions.
+2. Preserved 64 coverage lane files and the Lead log.
+3. Merged all 19 proposed rows into `DEFECT-REGISTER.md` section 8.
+4. Added the `read.html` and `tools/reader.py` main landmark fix.
+5. Pushed as a fast-forward from `a35467b` to `f7e4637`.
+6. No force push. No history rewrite. Remote branch now at `f7e4637`.
+
+Standing security note: the remote URL still embeds a personal access
+token. The owner must rotate it. No token value is written in any file.
+
+Next: copy the coverage lane `LANE-LOG.md` when its logging turn finishes,
+then run the read-only Polity canonical fold-in with the corrected
+adjacency checker. The fold-in may not choose a canonical count.
+
+
