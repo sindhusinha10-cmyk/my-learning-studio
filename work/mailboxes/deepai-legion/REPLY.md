@@ -295,3 +295,53 @@ A concurrent Stream B session in this worktree resolved a .gitattributes and .gi
 at 70052902 and a18959ea. That resolution stands; this lane did not redo it and appended to this
 outbox instead of rewriting it. Sections 10 to 12 above were re-appended after that merge
 because the union resolution kept the remote side of this file.
+
+## 14. Station S1 delivered as a station page
+
+Dispatched task carried out exactly as written: Station S1 drafted at
+`work/topics/history-modern/legion/staging-h20/s1-gandhi-foundation.html`.
+
+What the page contains, in order: the South African laboratory with a four phase block and an
+eight row experiment register; satyagraha against passive resistance on six axes with ahimsa at
+the level of vow, method and programme; the six column causal spine table across Champaran,
+Ahmedabad, Kheda, Jhanda 1923, Jungle 1930 and Charan Paduka 1931; four phase blocks for each of
+the three foundation campaigns; a transfer ledger of weapons added and limits revealed; three
+Central India blocks with their own four phase treatment; two static SVG figures, the method loop
+and the 45 second ballpoint ladder, each with a text twin; the answer engine in three bands; a
+twelve row trap register; and twelve revision one liners.
+
+Invariants, measured rather than asserted: zero em dashes, zero en dashes, zero non ASCII bytes in
+the whole file; zero script tags, zero event handlers, zero images; two SVG blocks both parsing as
+well formed XML; ten tables all column consistent, the causal spine at six columns and six rows;
+zero parenthetical citations and zero bracket markers in reader copy, with traceability carried in
+a head comment and in `H20-CLAIM-COVERAGE.tsv`; page complete and printable with JavaScript
+disabled. Teaching diagnostic run: mean sentence 16.4 words, longest paragraph 68 words, mean
+paragraph 43, no paragraph over 70.
+
+Format ruling recorded honestly, because it contradicts an earlier position in this outbox. The
+dispatch for this station asked explicitly for the six column causal spine plus SpecKit four phase
+scaffolding plus the 3, 5 and 11 marker answer engine, and AGENTS.md section 3 makes Trigger,
+Mechanism, Outcome and Exam Trap house rules. This lane built the station to that instruction. The
+free form reader surface remains the rule for the assembled chapter body, so the four phase blocks
+here are the station layer and not a licence to retrofit boxes onto the lanes.
+
+Evidence discipline. Verified rows carry the argument. Champaran, Ahmedabad and Kheda use the HIGH
+rows only, with day level precision confined to the sequence and flagged as the weakest link.
+Charan Paduka prints 14 January 1931, Chhatarpur, Urmil, Makar Sankranti, twenty one killed and
+twenty six injured, and never as 1930 salt defiance in Jhabua or Betul. For the forest campaign the
+page teaches the region and the mechanism, because the Central Provinces anchor and the Working
+Committee sanction are HIGH, while the Seoni and Betul attribution is exam tradition and the
+Ghunghuti episode is regional compilation. Names that have no searchable support are kept out of
+reader copy, and the page says so out loud rather than pretending silence is the same as proof.
+Jabalpur 1923 is present with its four named leaders, and Nagpur is placed in Central Provinces
+and Berar, now Maharashtra, as a trap rather than as an MP location.
+
+One integration decision is now needed and it is not this lane's to take. Lane A already narrates
+Champaran, Ahmedabad and Kheda in H20-LAB, so this station and that lane cover the same ground.
+Printing both would duplicate the reader surface. The recommendation is to keep lane A as the
+narrated body, take the causal spine table, the two figures and the answer engine from this
+station, and let the station page stand as the section 1 teaching and answer layer. The integrator
+should rule, and no file owned by another lane was modified to force the choice.
+
+Files touched by this task: the station file above and this outbox. The `lane-c` working change
+that is currently in flight belongs to the sibling session and was deliberately not staged.
