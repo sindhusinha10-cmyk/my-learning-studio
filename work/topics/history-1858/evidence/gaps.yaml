@@ -1,0 +1,658 @@
+schema: master-gap-register/1
+topic_id: history-1858
+charter_ref: G1-1858
+evidence_packet_ref: work/topics/history-1858/evidence/evidence-packet.yaml
+source_register_ref: work/topics/history-1858/evidence/source-register.yaml
+imported_pack_commit: ef0c20826039009ec496b7c8dc43320467c9b00b
+gap_summary:
+  total: 13
+  open_blocking_gaps: 8
+  unexecuted_checks: 4
+  whole_book_completion: 0
+  statement: 'No gap below is filled from memory, a formula, a chapter number, a coaching
+    compilation or model
+
+    consensus. A blocked claim blocks only its dependents. The bounded secondary explanation
+    supported by
+
+    the 18 evidence units may still be drafted, provided every qualifier travels with
+    it.
+
+    '
+gaps:
+- gap_id: H1858-G01
+  title: Primary Government of India Act 1858 is absent and unopened
+  category: PRIMARY_SOURCE
+  status: OPEN
+  severity: BLOCKING
+  blocking_scope: CLAUSE_LEVEL_TEACHING_AND_RELEASE
+  statement: 'No official text of the Government of India Act 1858 is registered or
+    opened in this package. The four
+
+    registered sources are secondary textbooks. Exact section wording, section numbering
+    and legal operation
+
+    are therefore not established.
+
+    '
+  affects_claim_ids:
+  - H1858-E01
+  - H1858-E04
+  - H1858-E05
+  - H1858-E06
+  - H1858-E07
+  - H1858-E09
+  - H1858-E12
+  - H1858-E13
+  - H1858-E14
+  - H1858-E18
+  affects_outcome_ids:
+  - G1-1858-O1
+  - G1-1858-O2
+  - G1-1858-O3
+  - G1-1858-O5
+  blocks:
+  - Any sentence that quotes or closely paraphrases a section of the Act.
+  - Any claim about the legal form of the transfer beyond the secondary description.
+  - Any statement that a named section was or was not enacted as a textbook summary
+    suggests.
+  does_not_block:
+  - A bounded secondary explanation that the settlement transferred government from
+    the Company to the Crown.
+  - Teaching the difference between a London authority and the administration in India,
+    with qualifications.
+  attempted_evidence:
+  - Filename and register inventory over 98 PDF files under history/ and polity/.
+    No Government of India Act 1858, statute volume, gazette, parliamentary record
+    or official law report was found.
+  - The only local 1858 narrative file found is unsourced learner prose at subjects/history/poc/1858-proclamation-impact.md.
+    It carries no locator and is not a primary text.
+  - This was a filename and register inventory, not a full-text search of every PDF.
+    It does not prove universal absence outside this checkout.
+  required_to_close: 'An authorized official or archival reproduction of the Act with
+    provenance, a measured physical page
+
+    count, and observed page pairs, plus an independent opened-source record.
+
+    '
+  owner_route: Chief or owner supplies an authorized primary-text access route.
+  next_action: Request the official Act record and its provenance before any clause-level
+    drafting.
+- gap_id: H1858-G02
+  title: Primary Proclamation text is absent and unopened
+  category: PRIMARY_SOURCE
+  status: OPEN
+  severity: BLOCKING
+  blocking_scope: CLAUSE_LEVEL_TEACHING_AND_RELEASE
+  statement: 'No primary reproduction of the Queen''s Proclamation of 1 November 1858
+    is registered or opened. The
+
+    Proclamation''s exact text, exceptions, addressees and legal effect are known
+    only through secondary
+
+    summaries.
+
+    '
+  affects_claim_ids:
+  - H1858-E09
+  - H1858-E10
+  - H1858-E11
+  - H1858-E12
+  - H1858-E13
+  affects_outcome_ids:
+  - G1-1858-O2
+  - G1-1858-O3
+  - G1-1858-O4
+  blocks:
+  - Exact quotation of any Proclamation assurance.
+  - Any definitive statement about the legal effect of the Proclamation.
+  - Any claim that a reported exception is the complete set of exceptions.
+  does_not_block:
+  - Classifying the reported statements as assurance or mechanism, when the classification
+    names the secondary source and its limit.
+  - Distinguishing the Act from the Proclamation as instruments.
+  attempted_evidence:
+  - Same local filename and register inventory as H1858-G01. No Proclamation text,
+    gazette or archival reproduction was found.
+  - The only local Proclamation image is an illustrative painting at image repo/p06-1858-proclamation.jpg
+    and polity/assets/img/p06-1858-proclamation.jpg. It has no documentary provenance
+    and cannot authenticate the ceremony or supply text.
+  required_to_close: 'An authorized archival or official reproduction of the Proclamation
+    with provenance and observed
+
+    locators, plus independent opened-source review.
+
+    '
+  owner_route: Chief or owner supplies an authorized primary-text access route.
+  next_action: Request a provenance-bearing Proclamation reproduction alongside the
+    Act.
+- gap_id: H1858-G03
+  title: Section 41 financial concurrence is not established
+  category: PRIMARY_SOURCE
+  status: OPEN
+  severity: BLOCKING
+  blocking_scope: FINANCIAL_CLAUSE_AND_RELEASE
+  statement: 'The exact wording and operation of the Act''s financial concurrence
+    provision, commonly cited as
+
+    Section 41, are not established. Spectrum describes the Council in broad advisory
+    terms. Grover records
+
+    India Office charges paid from Indian revenues. Neither is the clause, and a general
+    advisory description
+
+    cannot prove that concurrence was never required.
+
+    '
+  affects_claim_ids:
+  - H1858-E04
+  - H1858-E06
+  - H1858-E14
+  affects_outcome_ids:
+  - G1-1858-O1
+  blocks:
+  - Any statement that the Secretary of State required Council concurrence for a class
+    of expenditure.
+  - Any statement that the Secretary of State could act alone in every matter.
+  - Any Section 41 edge, label or exception in the institutional visual.
+  does_not_block:
+  - Saying that the Council's precise financial powers remain unverified.
+  - Saying that India Office salaries, pensions and establishment charges were paid
+    from Indian revenues, attributed to Grover.
+  attempted_evidence:
+  - The 18 committed units contain no clause text. The evidence register explicitly
+    lists Section 41 as not established.
+  - The inspected Grover pages 230, 233 and 234 do not supply the clause. The inspected
+    Spectrum pages describe the Council generally and must not settle a statutory
+    exception.
+  required_to_close: Opened primary Act text at the exact section, with independent
+    page attestation.
+  owner_route: Auditor 1 after primary Act acquisition.
+  next_action: Withhold the rule from learner copy and from the visual until the Act
+    is opened.
+- gap_id: H1858-G04
+  title: Council initial selection and tenure rest on a limited secondary account
+  category: EVIDENCE_DEPTH
+  status: OPEN
+  severity: LIMITING
+  blocking_scope: COUNCIL_COMPOSITION_DETAIL
+  statement: 'Only one committed evidence unit, H1858-E05, states the initial selection
+    account of eight Crown
+
+    nominees and seven Court of Directors selections, with later co-option. No second
+    source in this pack
+
+    corroborates it. A separate page of the same textbook also describes appointment
+    and tenure terms that
+
+    the selection account does not reconcile. Council eligibility, tenure and vacancy
+    rules are not
+
+    established.
+
+    '
+  affects_claim_ids:
+  - H1858-E04
+  - H1858-E05
+  - H1858-E06
+  affects_outcome_ids:
+  - G1-1858-O1
+  blocks:
+  - Presenting the eight and seven split as settled statutory fact.
+  - Teaching tenure, eligibility or the rule for filling later vacancies.
+  - Merging initial appointment with later replacement.
+  does_not_block:
+  - Marking the composition as a single secondary-source statement in the twin and
+    prose.
+  - Teaching that a Council of India existed in London and was distinct from councils
+    in India.
+  attempted_evidence:
+  - Cross-check of the 18 packets found no second selection account.
+  - CFR-03 records the observed appointment and tenure summary at GROVER PDF 233 /
+    printed 203.
+  required_to_close: Primary Act text on composition and vacancies, plus a second
+    independent source or an independent opened-page attestation.
+  owner_route: Auditor 1 with primary Act access.
+  next_action: Keep the split qualified and mark it single secondary in the visual
+    twin.
+- gap_id: H1858-G05
+  title: Source rights are unresolved
+  category: RIGHTS
+  status: OPEN
+  severity: BLOCKING
+  blocking_scope: QUOTATION_AND_RAW_EXPORT
+  statement: 'All four registered sources carry imported rights status UNRESOLVED_NO_RAW_EXPORT.
+    No permission,
+
+    licence or quotation quota has been established. Local possession does not improve
+    rights.
+
+    '
+  affects_claim_ids:
+  - H1858-E01
+  - H1858-E02
+  - H1858-E03
+  - H1858-E04
+  - H1858-E05
+  - H1858-E06
+  - H1858-E07
+  - H1858-E08
+  - H1858-E09
+  - H1858-E10
+  - H1858-E11
+  - H1858-E12
+  - H1858-E13
+  - H1858-E14
+  - H1858-E15
+  - H1858-E16
+  - H1858-E17
+  - H1858-E18
+  affects_outcome_ids:
+  - G1-1858-O1
+  - G1-1858-O2
+  - G1-1858-O3
+  - G1-1858-O4
+  - G1-1858-O5
+  blocks:
+  - Any exact quotation in learner copy.
+  - Any raw text export, bulk extract or public redistribution.
+  - A quotation quota claim that is not backed by a recorded rights decision.
+  does_not_block:
+  - Authored paraphrase that names the source, physical page, printed page and qualifier.
+  - Private review of the registered local files.
+  attempted_evidence:
+  - Imported sources.json records UNRESOLVED_NO_RAW_EXPORT for all four sources. The
+    imported dispatch manifest records raw_source_export false.
+  - No rights-holder correspondence or licence record was found in the imported pack.
+  required_to_close: A recorded rights decision for each source, or a documented quotation-only
+    policy with limits.
+  owner_route: Owner and release reviewer.
+  next_action: Draft paraphrase-only copy and keep exact quotation count at zero.
+- gap_id: H1858-G06
+  title: Authenticity and edition identity are only partly established
+  category: AUTHENTICITY
+  status: OPEN
+  severity: LIMITING
+  blocking_scope: EDITION_SPECIFIC_CLAIMS
+  statement: 'Local file hashes match the imported registry, so byte identity is verified.
+    Publisher authenticity is
+
+    not established. Spectrum''s inspected file states 2017 while a separate local
+    file named 2020_Edition was identified
+
+    by an older pilot as 2019. NCERT''s edition and year are not established in the
+    inspected pages. Grover''s
+
+    body is image-backed and its text layer carries only a promotional overlay.
+
+    '
+  affects_claim_ids:
+  - H1858-E01
+  - H1858-E02
+  - H1858-E03
+  - H1858-E04
+  - H1858-E05
+  - H1858-E06
+  - H1858-E07
+  - H1858-E08
+  - H1858-E09
+  - H1858-E10
+  - H1858-E11
+  - H1858-E12
+  - H1858-E13
+  - H1858-E14
+  - H1858-E15
+  - H1858-E16
+  - H1858-E17
+  - H1858-E18
+  affects_outcome_ids:
+  - G1-1858-O1
+  - G1-1858-O2
+  - G1-1858-O3
+  - G1-1858-O4
+  - G1-1858-O5
+  blocks:
+  - Any claim that a page is the authentic publisher text beyond the inspected file.
+  - Transferring a page offset from one edition or file to another.
+  - Calling the Spectrum 2017 locators valid for the separate 2019 or 2020 named file.
+  does_not_block:
+  - Citing the inspected file by path, hash, physical page and observed printed page.
+  - Using a textbook statement as bounded secondary evidence with a qualifier.
+  attempted_evidence:
+  - SHA-256 of all four local files matches sources.json.
+  - 'Physical page counts were measured: GROVER 616, SPECTRUM 805, DUBE 481, NCERT
+    178.'
+  - Printed labels were checked on the opened pages or their text layer; see source-register.yaml.
+  required_to_close: Publisher or archive provenance, or an explicit owner decision
+    that file-level identity is sufficient for bounded paraphrase.
+  owner_route: Auditor 1 and owner.
+  next_action: Keep path, hash, edition and page pair together in every citation.
+- gap_id: H1858-G07
+  title: Independent source review executed with a primary-source hold
+  category: REVIEW
+  status: CLOSED_WITH_VERDICT_HOLD_PRIMARY_SOURCE
+  severity: RESOLVED
+  blocking_scope: NONE_FOR_BOUNDED_TEXTBOOK_AUTHORING; RELEASE REMAINS BLOCKED BY
+    G01, G02, G03, G05 AND G13
+  closure_record: work/topics/history-1858/reviews/auditor-1-source-review-r1.md
+  closure_verdict: HOLD_PRIMARY_SOURCE
+  closure_note: 'Auditor 1 opened all 10 cited pages, checked all 18 claims, and promoted
+    E01 to E14 and E16 to E18
+
+    to SOURCE_VERIFIED at TEXTBOOK authority. E15 remains UNVERIFIED as an inference.
+    The review permits
+
+    bounded textbook-authority drafting with every qualifier attached, but it does
+    not close the primary
+
+    Act, Proclamation or Section 41 gaps and does not approve release.
+
+    '
+  statement: 'This gap described the pre-audit state. Auditor 1 has now opened every
+    cited page, recorded a verdict
+
+    for every claim, and created the review record. The promotion is limited to TEXTBOOK
+    authority and
+
+    does not upgrade statutory, tenure, rights or release claims.
+
+    '
+  affects_claim_ids:
+  - H1858-E01
+  - H1858-E02
+  - H1858-E03
+  - H1858-E04
+  - H1858-E05
+  - H1858-E06
+  - H1858-E07
+  - H1858-E08
+  - H1858-E09
+  - H1858-E10
+  - H1858-E11
+  - H1858-E12
+  - H1858-E13
+  - H1858-E14
+  - H1858-E15
+  - H1858-E16
+  - H1858-E17
+  - H1858-E18
+  affects_outcome_ids:
+  - G1-1858-O1
+  - G1-1858-O2
+  - G1-1858-O3
+  - G1-1858-O4
+  - G1-1858-O5
+  blocks:
+  - Release.
+  - Any claim wider than the opened TEXTBOOK pages.
+  - Any clause-level or statutory claim.
+  does_not_block:
+  - Bounded textbook-authority drafting with qualifiers.
+  - Auditor 2 teaching review of the resulting draft.
+  - Auditor 3 technical checks of the resulting static page.
+  attempted_evidence:
+  - Pre-audit review_status was PRODUCER_CHECK_ONLY for all four sources.
+  - AUD1-H1858-R1 now supplies the independent opened-source record for all 10 cited
+    pages and all 18 claims.
+  required_to_close: Completed by AUD1-H1858-R1. Primary sources remain separately
+    required by G01, G02 and G03.
+  owner_route: Auditor 1, independent of Pod 1.
+  next_action: Apply the metadata corrections, retain the E15 inference limit, and
+    keep release blocked on G01, G02, G03, G05 and G13.
+- gap_id: H1858-G08
+  title: Independent teaching review and learner testing have not been executed
+  category: REVIEW
+  status: NOT_RUN
+  severity: BLOCKING
+  blocking_scope: ASSESSMENT_AND_RELEASE
+  statement: 'The eight transfer probes T1 to T8 and the eight falsification statements
+    F1 to F8 are authored inputs,
+
+    not results. No non-author administration, learner response, misconception record
+    or fresh scenario
+
+    exists. Outcome acceptance cannot be claimed.
+
+    '
+  affects_claim_ids:
+  - H1858-E01
+  - H1858-E02
+  - H1858-E03
+  - H1858-E04
+  - H1858-E05
+  - H1858-E06
+  - H1858-E07
+  - H1858-E08
+  - H1858-E09
+  - H1858-E10
+  - H1858-E11
+  - H1858-E12
+  - H1858-E13
+  - H1858-E14
+  - H1858-E15
+  - H1858-E16
+  - H1858-E17
+  - H1858-E18
+  affects_outcome_ids:
+  - G1-1858-O1
+  - G1-1858-O2
+  - G1-1858-O3
+  - G1-1858-O4
+  - G1-1858-O5
+  blocks:
+  - Any assessment PASS claim.
+  - Any statement that learners achieve an outcome.
+  - Reuse of the supplied answer key as evidence of learning.
+  does_not_block:
+  - Reviewing probe design against outcome IDs.
+  - Independent work on source gaps and visual specifications.
+  attempted_evidence:
+  - Imported 04-audit-probes.md states that the probes are not results of a learner
+    trial.
+  - Imported dispatch manifest records Auditor 2 as pending.
+  required_to_close: A non-author administers fresh probes and records actual responses,
+    evidence used and revised reasoning.
+  owner_route: Auditor 2, independent of the author.
+  next_action: Schedule probe administration only after source review, so probes do
+    not test unstable claims.
+- gap_id: H1858-G09
+  title: Technical, print and accessibility checks are partially executed; screen-reader
+    proof is outstanding
+  category: REVIEW
+  status: PARTIAL
+  severity: BLOCKING
+  blocking_scope: RELEASE
+  statement: 'The r4 learner page exists and the executable technical, print, greyscale
+    and offline checks were run at the frozen r4 SHA. A real assistive-technology
+    screen-reader run was not performed. Keyboard operation is not applicable because
+    the page has no controls. A4 therefore remains open on the screen-reader item.
+
+    '
+  affects_claim_ids: []
+  affects_outcome_ids:
+  - G1-1858-O1
+  blocks:
+  - Any technical PASS claim or release.
+  - Any statement that the visual is accessible or print safe.
+  does_not_block:
+  - Writing the visual specification and the twin columns.
+  attempted_evidence:
+  - Auditor 3 AUD3-H1858-R4 ran at HTML SHA dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b
+    and claim-map SHA fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b.
+  - 'Executed: zero-dash scan, HTML structure, no-JS and no-network scan, SVG and
+    twin checks, claim-map cross-check, 8-page A4 PDF, page-by-page print inspection,
+    greyscale matrix check and network-isolated load.'
+  - 'Not executed: a person or recorded assistive-technology screen-reader run. Keyboard
+    was not applicable because no controls exist.'
+  required_to_close: A person or recorded assistive-technology screen-reader run at
+    the exact revision, or an explicit owner waiver. A4 must not be marked complete
+    on DOM inspection alone.
+  owner_route: Auditor 3.
+  next_action: Run the assistive-technology screen-reader check at r4 or record an
+    owner waiver. Keep A4 PARTIAL and release held.
+- gap_id: H1858-G10
+  title: Retrieval evaluation has not been run at this revision
+  category: RETRIEVAL
+  status: NOT_RUN
+  severity: LIMITING
+  blocking_scope: RECALL_CLAIM
+  statement: 'Layer A recall is discovery only. No gold-set query run, precision record
+    or negative test is recorded
+
+    for this packet set. The imported pack provides a rebuildable lexical index tool,
+    but Pod 1 did not run
+
+    it or claim semantic retrieval.
+
+    '
+  affects_claim_ids: []
+  affects_outcome_ids:
+  - G1-1858-O1
+  - G1-1858-O2
+  - G1-1858-O3
+  - G1-1858-O4
+  - G1-1858-O5
+  blocks:
+  - Any claim about search quality, recall completeness or semantic coverage.
+  - Using retrieval rank as evidence for a fact.
+  does_not_block:
+  - Direct packet-based drafting.
+  - Lexical candidate discovery, clearly labelled unreviewed.
+  attempted_evidence:
+  - Imported dispatch manifest records a rebuildable lexical authored-paraphrase index
+    and no semantic embeddings.
+  - No retrieval result file was found in the imported pack.
+  required_to_close: A gold set per outcome with expected claim IDs, negative cases
+    and recorded results at the current revision.
+  owner_route: Auditor 3 or the retrieval owner.
+  next_action: Define the gold set from the 18 claim IDs before any search-quality
+    statement.
+- gap_id: H1858-G11
+  title: Whole-book coverage remains zero
+  category: COVERAGE
+  status: OPEN
+  severity: LIMITING
+  blocking_scope: COMPLETENESS_CLAIM
+  statement: 'Ten selected page rows are registered, all PARTIAL_TOPIC_SELECTION.
+    There is no page ledger for every
+
+    physical page of any source, no sampled recall at a published threshold, no disposition
+    for every
+
+    claim in a topic view and no external omission sweep.
+
+    '
+  affects_claim_ids:
+  - H1858-E01
+  - H1858-E02
+  - H1858-E03
+  - H1858-E04
+  - H1858-E05
+  - H1858-E06
+  - H1858-E07
+  - H1858-E08
+  - H1858-E09
+  - H1858-E10
+  - H1858-E11
+  - H1858-E12
+  - H1858-E13
+  - H1858-E14
+  - H1858-E15
+  - H1858-E16
+  - H1858-E17
+  - H1858-E18
+  affects_outcome_ids:
+  - G1-1858-O4
+  - G1-1858-O5
+  blocks:
+  - Any whole-book, no-fact-missed or exhaustive-coverage claim.
+  - Treating a textbook as fully processed.
+  does_not_block:
+  - A bounded topic slice with honest PARTIAL status.
+  attempted_evidence:
+  - coverage.json contains exactly 10 rows, all PARTIAL_TOPIC_SELECTION.
+  - Measured physical page totals are 616, 805, 481 and 178, so 10 rows cannot represent
+    whole books.
+  required_to_close: A full page ledger and a published sampling and omission method
+    per source, if whole-book coverage is ever claimed.
+  owner_route: Researcher with auditor verification.
+  next_action: Keep the bounded statement and never widen it to whole-book completion.
+- gap_id: H1858-G12
+  title: Charter acceptance and owner release approval are absent
+  category: GOVERNANCE
+  status: NOT_RUN
+  severity: BLOCKING
+  blocking_scope: RELEASE
+  statement: 'G1-1858 remains a design contract in the master architecture. No owner
+    has accepted the charter, the
+
+    evidence revision or the eventual release. Rights, privacy, cost, hosting and
+    independent acceptance
+
+    remain unresolved.
+
+    '
+  affects_claim_ids: []
+  affects_outcome_ids:
+  - G1-1858-O1
+  - G1-1858-O2
+  - G1-1858-O3
+  - G1-1858-O4
+  - G1-1858-O5
+  blocks:
+  - Any claim that the topic is approved, complete or released.
+  does_not_block:
+  - Pod 1 evidence conversion.
+  - Drafting after source review, under an explicit draft status.
+  attempted_evidence:
+  - Master architecture Part 4.1 and Appendix A.6 state that the charters are drafts
+    and no topic is publication-approved.
+  - No owner approval record exists for this topic.
+  required_to_close: Owner acceptance of charter, evidence revision and release note,
+    with independent reviewers recorded.
+  owner_route: Owner.
+  next_action: Present the evidence package and charter for owner decision after Auditor
+    1 review.
+- gap_id: H1858-G13
+  title: Required visual rows are not fully claim-backed
+  category: VISUAL_EVIDENCE
+  status: OPEN
+  severity: BLOCKING
+  blocking_scope: VISUAL_GATE
+  statement: 'The G1-1858 visual contract requires seven twin rows. Territories and
+    European troops have no committed
+
+    packet that asserts them. Governor-General in Council has a committed packet for
+    continuity of the office
+
+    but none for council composition. The opened Grover pages contain related discussion,
+    but page observation
+
+    alone is not a committed claim and cannot be used to widen E01 or E07.
+
+    '
+  affects_claim_ids:
+  - H1858-E01
+  - H1858-E07
+  affects_outcome_ids:
+  - G1-1858-O1
+  blocks:
+  - Drawing territories or European troops as verified rows.
+  - Claiming that all seven required rows are evidence-backed.
+  - Presenting a full council composition for the Governor-General in Council.
+  does_not_block:
+  - The five rows that do map to committed claim IDs.
+  - Omitting the unsupported rows and labelling the matrix partial.
+  attempted_evidence:
+  - GROVER PDF 233 / printed 203 mentions transfer of government, territories and
+    revenues, but this is not one of the 18 committed units.
+  - GROVER PDF 234 / printed 204 discusses army reorganisation and describes a four-member
+    Governor-General's Council, but no committed packet states those details.
+  - 'The r4 boundary table is packet-scoped: it says the committed packet does not
+    assert these details, not that the sources are silent.'
+  required_to_close: Add independently verified claims at a new evidence revision,
+    or amend the charter to omit or qualify the affected rows.
+  owner_route: Auditor 1 for claims; owner for any charter amendment.
+  next_action: Keep the five verified matrix rows plus the separate boundary table.
+    Do not draw a seven-row matrix as evidence-backed. Add committed claims at a new
+    evidence revision before any row promotion.

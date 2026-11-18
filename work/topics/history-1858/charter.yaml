@@ -1,0 +1,310 @@
+schema: "master-charter/1"
+charter_id: "G1-1858"
+canonical_topic_id: "history-1858"
+display_title: "Crown Rule 1858"
+route_alias: "1858-proclamation-impact"
+subject_tags: ["history", "constitutional-history"]
+cross_discipline_tags: ["institutional-history", "source-criticism"]
+charter_status: "DESIGN_CONTRACT_NOT_ACCEPTED"
+artifact_status_at_this_step: "BOUNDED_DRAFT_R2_UNDER_REPAIR"
+evidence_packet_ref: "work/topics/history-1858/evidence/evidence-packet.yaml"
+source_register_ref: "work/topics/history-1858/evidence/source-register.yaml"
+gap_register_ref: "work/topics/history-1858/evidence/gaps.yaml"
+
+bounding:
+  statement: |
+    One bounded legal and administrative change associated with 1858, with the Proclamation as a
+    primary-source target.
+  inherits: "DL-0041 option (a)"
+  in_scope:
+    - "The transfer of government from the East India Company to the Crown as described by secondary textbooks."
+    - "The metropolitan offices and council described for London, with composition qualified."
+    - "The continuation of the Governor-General in India and the Viceroy designation as a Crown representation."
+    - "The Act and the Proclamation as distinct instruments, with reported dates attributed to the secondary source."
+    - "Reported Proclamation assurances about princes, religion, law and service, classified as assurance or mechanism."
+    - "Administrative continuity alongside the change in sovereign authority."
+  out_of_scope:
+    - "Clause-level Act wording or legal operation before an official Act is opened."
+    - "Section 41 financial concurrence or veto."
+    - "The Proclamation's exact text or a complete list of its exceptions."
+    - "Council appointment, tenure and eligibility as settled statutory fact."
+    - "The imperial title as an 1858 event. The Royal Titles Act and the later proclamation are outside 1858."
+    - "Self-government, representative control by Indians or enforceable individual rights in 1858."
+    - "A claim that the Company was legally dissolved in 1858."
+    - "The Councils Act of 1861 as 1858 content. It is a pointer outside the bounded topic."
+    - "Whole-book coverage or an exhaustive source census."
+    - "A documentary Allahabad scene or an authenticated ceremony image."
+    - "Third-party coaching channels, exam compilations or model memory as authority."
+    - "Release, publication, navigation registration or a promised chapter in this step."
+
+learner_puzzle: |
+  In 1858 the Company stopped governing India. What actually changed in who decided things, and how much of
+  the famous Proclamation was new machinery versus a promise?
+
+outcomes:
+  - outcome_id: "G1-1858-O1"
+    depth: "core"
+    learner_can: "Name the bodies replaced and the office and council created, with composition qualified."
+    evidence_of_success: "Correct before-and-after structure, with a visible limit where a fact is secondary-only."
+    primary_claim_ids: ["H1858-E01", "H1858-E03", "H1858-E04", "H1858-E05", "H1858-E06", "H1858-E07", "H1858-E14", "H1858-E15"]
+    status: "NOT_RUN"
+  - outcome_id: "G1-1858-O2"
+    depth: "core"
+    learner_can: "Distinguish the Act from the Proclamation by instrument, issuer and function."
+    evidence_of_success: "Assigns statements to the correct instrument and explains why."
+    primary_claim_ids: ["H1858-E02", "H1858-E09", "H1858-E10"]
+    status: "NOT_RUN"
+  - outcome_id: "G1-1858-O3"
+    depth: "core"
+    learner_can: "Classify Proclamation statements as assurance or mechanism."
+    evidence_of_success: "Classification gives a verified paraphrase, not a quotation, and separates promise from implementation. Exact wording is not assessed at textbook authority."
+    primary_claim_ids: ["H1858-E10", "H1858-E11", "H1858-E12", "H1858-E13"]
+    status: "NOT_RUN"
+  - outcome_id: "G1-1858-O4"
+    depth: "deeper"
+    learner_can: "State what continued after 1858."
+    evidence_of_success: "Names a documented continuity and attributes it to an opened source."
+    primary_claim_ids: ["H1858-E02", "H1858-E07", "H1858-E15", "H1858-E16"]
+    status: "NOT_RUN"
+  - outcome_id: "G1-1858-O5"
+    depth: "deeper"
+    learner_can: "Separate later labels from what the 1858 documents say."
+    evidence_of_success: "Flags the imperial title as undated here and the 1861 reform as later, without inventing a date for either."
+    primary_claim_ids: ["H1858-E08", "H1858-E12", "H1858-E17", "H1858-E18"]
+    status: "NOT_RUN"
+
+misconception_targets:
+  - misconception_id: "M1"
+    statement: "The Act and the Proclamation are one instrument."
+    probe_ids: ["T1"]
+    probe_mapping_status: "MAPPED_NOT_ADMINISTERED"
+    status: "NOT_RUN"
+  - misconception_id: "M2"
+    statement: "The Proclamation created the new offices."
+    probe_ids: ["T1"]
+    probe_mapping_status: "MAPPED_NOT_ADMINISTERED"
+    status: "NOT_RUN"
+  - misconception_id: "M3"
+    statement: "The Company was legally dissolved in 1858."
+    probe_ids: ["T6"]
+    probe_mapping_status: "MAPPED_NOT_ADMINISTERED"
+    status: "NOT_RUN"
+  - misconception_id: "M4"
+    statement: "1858 brought self-government or enforceable individual rights."
+    probe_ids: ["T4"]
+    probe_mapping_status: "MAPPED_NOT_ADMINISTERED"
+    status: "NOT_RUN"
+  - misconception_id: "M5"
+    statement: "The imperial title dates from 1858. The Royal Titles Act is later, and the title was proclaimed later still."
+    probe_ids: ["T5"]
+    probe_mapping_status: "MAPPED_NOT_ADMINISTERED"
+    status: "NOT_RUN"
+
+evidence_obligations:
+  committed_evidence_units: 18
+  selected_page_rows: 10
+  registered_sources: 4
+  authority_ceiling: "TEXTBOOK"
+  primary_sources_required:
+    - "Official Government of India Act 1858 text with provenance and observed locators."
+    - "Archival or official Proclamation reproduction with provenance and observed locators."
+  evidence_rules:
+    - "Use the official Act text and an archival or official Proclamation reproduction before any clause-level claim."
+    - "Keep the four textbooks at TEXTBOOK authority. They cannot settle exact statutory wording."
+    - "Do not transfer page offsets between the 2017 Spectrum file and the separate 2019 or 2020 files."
+    - "Do not present the imperial title as an 1858 event."
+    - "Record conflicting official dates rather than silently choosing one."
+    - "Keep the 1861 reforms as a pointer outside the bounded topic."
+    - "Cite every textbook statement by source ID, repository path, file hash, physical PDF page and observed printed page."
+    - "Never calculate a page from a chapter number, a multiplier or an edition offset."
+    - "Keep every selected page row marked PARTIAL_TOPIC_SELECTION."
+    - "Do not mark a claim SOURCE_VERIFIED without an independent opened-source record at the same evidence revision."
+  prohibited_inference:
+    - "A general advisory description of the Council cannot prove the Section 41 financial rule in either direction."
+    - "A reported Proclamation assurance is not evidence of implementation."
+    - "Two textbooks agreeing is not independent verification."
+    - "A file hash proves local byte identity, not publisher authenticity or factual truth."
+  unresolved_primary_gaps:
+    - "H1858-G01"
+    - "H1858-G02"
+    - "H1858-G03"
+    - "H1858-G04"
+
+visual_obligations:
+  decision: "ONE_REQUIRED_STATIC_MATRIX"
+  viewer_question: "Who acquired authority in London, who continued to govern in India, and which parts were continuity rather than redesign?"
+  form: "Static two-column matrix with seven rows required by this charter."
+  draft_deviation_ref: "decisions/DR-1858-001-AUTHORITY-AND-DEVIATIONS.md"
+  draft_actual_form: "Five verified matrix rows plus a separate three-row evidence-boundary table."
+  draft_actual_svg_desc: "A five row comparison, with rows two and three carrying direct after-state labels because no before-state is established."
+  encoding:
+    - "Hatched fill for replaced or created bodies."
+    - "Dashed borders for continuity."
+    - "Triangle marker for change and two bars for continuity."
+    - "Do not rely on colour alone."
+    - "Greyscale must preserve every distinction."
+  svg_required: true
+  svg_title: "Who held authority over India before and after the 1858 settlement"
+  svg_title_id: "fig-1858-matrix-title"
+  svg_desc: "A seven row comparison of metropolitan authority, Indian administration, accountability, and financing before and after the 1858 transfer, distinguishing changed institutions from continuities."
+  svg_desc_id: "fig-1858-matrix-desc"
+  viewbox_required: true
+  twin_required: true
+  twin_form: "Adjacent equivalent div with class sr-only visual-twin, present in the digital artifact and not only as an external reference."
+  twin_columns:
+    - "Question"
+    - "Before"
+    - "After"
+    - "Changed or carried over"
+    - "Source IDs"
+    - "Qualifier"
+  required_twin_rows:
+    - "territories"
+    - "London policy authority"
+    - "checking council"
+    - "parliamentary accountability"
+    - "European troops"
+    - "Governor-General in Council"
+    - "payment from Indian revenues"
+  source_mapping: ["H1858-E01", "H1858-E03", "H1858-E04", "H1858-E05", "H1858-E06", "H1858-E07", "H1858-E14", "H1858-E15"]
+  uncovered_required_rows:
+    - row: "territories"
+      status: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW"
+      note: "GROVER PDF 233 / printed 203 mentions transfer of government, territories and revenues, but that observation is not one of the 18 committed units. Do not widen H1858-E01."
+    - row: "European troops"
+      status: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW"
+      note: "GROVER PDF 234 / printed 204 discusses army reorganization, but no committed packet states a European troop figure or ratio."
+    - row: "Governor-General in Council"
+      status: "PARTIAL_OFFICE_ONLY"
+      note: "H1858-E07 supports continuity of the Governor-General. Council composition is not in any committed packet."
+  uncovered_rows_gap_ref: "H1858-G13"
+  mandatory_qualifiers_in_twin:
+    - "Mark H1858-E05 as a single secondary-source statement."
+    - "Do not invent a Section 41 financial rule or draw a Section 41 edge."
+    - "Distinguish the London Council from the Governor-General's council in India."
+  scene_decision:
+    approved: false
+    statement: |
+      No documentary scene is approved. A generated Allahabad scene would be atmosphere only, must contain no
+      typography, must carry an illustrative-reconstruction badge, and cannot authenticate the ceremony. If no
+      documented setting exists, omit the scene.
+  sample_image_note: |
+    The local image at image repo/p06-1858-proclamation.jpg is an illustrative painting, not a documentary
+    record. It is not evidence and cannot authenticate the ceremony.
+  status: "NOT_RUN"
+
+assessment:
+  authoring_status: "PROBES_AUTHORED_NOT_ADMINISTERED"
+  transfer_probes:
+    - probe_id: "T1"
+      label: "Missing statute"
+      status: "NOT_RUN"
+    - probe_id: "T2"
+      label: "Reversed order"
+      status: "NOT_RUN"
+    - probe_id: "T3"
+      label: "Overruled council"
+      status: "NOT_RUN"
+    - probe_id: "T4"
+      label: "1860 petition"
+      status: "NOT_RUN"
+    - probe_id: "T5"
+      label: "1877 newspaper"
+      status: "NOT_RUN"
+    - probe_id: "T6"
+      label: "Company in 1862"
+      status: "NOT_RUN"
+    - probe_id: "T7"
+      label: "Governor-General title"
+      status: "NOT_RUN"
+    - probe_id: "T8"
+      label: "Continuity audit"
+      status: "NOT_RUN"
+  falsification_statements:
+    authored: 8
+    administered: 0
+    status: "NOT_RUN"
+  administration_rule: "A non-author administers fresh probes and records actual responses before any assessment PASS is claimed."
+  misconception_mapping: "Auditor 2 R1 recommended M1 to T1, M2 to T1, M3 to T6, M4 to T4 and M5 to T5. No probe was administered, so every status remains NOT_RUN."
+
+acceptance_gates:
+  - gate_id: "G1-1858-A1"
+    lane: "SOURCE"
+    requirement: |
+      The official Act and a provenance-bearing Proclamation are opened. Every published claim maps to an
+      opened locator. No page is calculated. Conflicts and qualifiers are retained. Auditor 1 records a verdict
+      at the exact evidence revision.
+    status: "BLOCKED"
+    current_evidence: "AUD1-H1858-R1 promotes E01 to E14 and E16 to E18 to SOURCE_VERIFIED at TEXTBOOK authority and leaves E15 UNVERIFIED as an inference. H1858-G01, H1858-G02 and H1858-G03 remain open, so the primary-source part of A1 is not met and release is held."
+  - gate_id: "G1-1858-A2"
+    lane: "TEACHING"
+    requirement: |
+      Every outcome O1 to O5 and every misconception M1 to M5 has an administered probe. T1 to T8 are run by a
+      non-author with recorded responses. No answer key is reused as a learner result.
+    status: "NOT_RUN"
+    current_evidence: "Probes are authored only. H1858-G08 remains open."
+  - gate_id: "G1-1858-A3"
+    lane: "VISUAL"
+    requirement: |
+      The seven-row matrix exists as static SVG with a valid viewBox, unique title and description IDs,
+      direct labels and an adjacent equivalent text twin. Greyscale and print checks pass. No Section 41 edge
+      appears. H1858-E05 is marked single secondary.
+    status: "BLOCKED"
+    current_evidence: "The bounded draft has five verified rows plus a three-row evidence-boundary table. The charter seven-row requirement is not met. H1858-G09 and H1858-G13 remain open, and print and greyscale checks are not run."
+  - gate_id: "G1-1858-A4"
+    lane: "TECHNICAL"
+    requirement: |
+      The page is complete with JavaScript disabled, carries print CSS and a PDF proof, passes screen-reader
+      reading order, and contains zero em-dashes and zero en-dashes.
+    status: "PARTIAL"
+    current_evidence: |
+      The r4 page at HTML SHA dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b and
+      claim-map SHA fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b passed the executable
+      technical and print checks recorded in AUD3-H1858-R4: zero dashes, no client JavaScript, no network
+      dependency, valid SVG and twin, 8-page A4 proof, greyscale matrix check and network-isolated load.
+      A real assistive-technology screen-reader run was NOT performed. Keyboard is not applicable because
+      the page has no controls. A4 remains PARTIAL on the screen-reader item and must not be called complete.
+  - gate_id: "G1-1858-A5"
+    lane: "RELEASE"
+    requirement: |
+      Revisions match across code, content, evidence and report. Rights are decided. Independent source,
+      teaching and technical verdicts exist. The owner approves the release note, and the note is no wider than
+      the evidence.
+    status: "NOT_RUN"
+    current_evidence: "H1858-G05, H1858-G12 and H1858-G13 remain open. AUD1-H1858-R1 is a source review, not a release approval. No topic is publication-approved."
+
+depth_boundary: |
+  The learner explanation stops at the bounded 1858 settlement and its reported assurances. It may name 1861,
+  the Royal Titles Act and the later imperial proclamation only as later events outside the slice. It must not
+  supply Section 41, exact Act wording, a complete Proclamation text, Council tenure rules, implementation
+  outcomes or whole-book coverage.
+
+recap_obligation: |
+  A Quick Recap is a separate revision artifact derived after verification. It may use only verified claim IDs
+  used by the final page, adds no new fact, keeps the H1858-E05 single-secondary qualifier, and excludes any
+  Section 41 rule. A draft recap is present in the bounded draft; it is not accepted and adds no new fact.
+
+blocking_gaps_at_this_step:
+  - "H1858-G01"
+  - "H1858-G02"
+  - "H1858-G03"
+  - "H1858-G05"
+  - "H1858-G08"
+  - "H1858-G09"
+  - "H1858-G12"
+  - "H1858-G13"
+
+source_review:
+  review_id: "AUD1-H1858-R1"
+  record_ref: "work/topics/history-1858/reviews/auditor-1-source-review-r1.md"
+  verdict: "HOLD_PRIMARY_SOURCE"
+  authority_ceiling: "TEXTBOOK"
+  verified_claim_ids: ["H1858-E01", "H1858-E02", "H1858-E03", "H1858-E04", "H1858-E05", "H1858-E06", "H1858-E07", "H1858-E08", "H1858-E09", "H1858-E10", "H1858-E11", "H1858-E12", "H1858-E13", "H1858-E14", "H1858-E16", "H1858-E17", "H1858-E18"]
+  inference_only_claim_ids: ["H1858-E15"]
+  permitted_scope: "Bounded textbook-authority drafting with every qualifier attached."
+  held_scope: ["Clause-level Act teaching", "Exact Proclamation text", "Section 41", "Council tenure", "Rights clearance", "Release"]
+
+next_action: |
+  Finish the r2 repair from the phase architect and Auditor 2 records, freeze the exact r2 SHA, then
+  commission Auditor 2 r2 and Auditor 3 on that same revision. The owner must obtain a provenance-bearing
+  Act and Proclamation before release.
