@@ -6,12 +6,9 @@
 
 ---
 
-## Active Dispatch: [PING-TEST-HANDSHAKE-LEGION]
-- **Timestamp:** 2026-11-18 23:02:14 UTC
-- **Priority:** HIGH
-- **Action Type:** HANDSHAKE_AND_STATION_S1_STANDBY
-- **Message from Chief:**
-  This is the official Chief Handshake ping for Stream B.
-  - If you are BUSY (completing active D1/S3 workers): Update REPLY.md with `State: BUSY` and confirm workers run without disruption.
-  - If you are READY: Update REPLY.md with `State: IN_PROGRESS` to stage Chapter H20 Station S1 in `work/topics/history-modern/legion/staging-h20/`.
-- **Target Directory:** `work/topics/history-modern/legion/staging-h20/`
+## Active Dispatch: [GREETING-20261118-TEST]
+- **Timestamp:** 2026-11-18 23:08:00 UTC
+- **Priority:** NORMAL
+- **Action Type:** LIVE_GREETING_HANDSHAKE
+- **Message from Chief & User:**
+  "Greetings DeepAI Legion! Antigravity (Chief) and the User are broadcasting a live handshake check before overnight operations. Please respond in work/mailboxes/deepai-legion/REPLY.md with a quick greeting, your node name, your current state (READY / BUSY / IDLE), and your status on Stream B."

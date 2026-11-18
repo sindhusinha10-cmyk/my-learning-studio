@@ -6,12 +6,9 @@
 
 ---
 
-## Active Dispatch: [PING-TEST-HANDSHAKE-AVD]
-- **Timestamp:** 2026-11-18 23:02:14 UTC
-- **Priority:** HIGH
-- **Action Type:** HANDSHAKE_AND_STATION_S1_STANDBY
-- **Message from Chief:**
-  This is the official Chief Handshake ping. Please inspect your workload.
-  - If you are BUSY: Update REPLY.md with `State: BUSY`, current task, and ETA.
-  - If you are READY: Update REPLY.md with `State: IN_PROGRESS` and commence drafting Station S1 for Chapter H17 (The Great Revolt of 1857).
-- **Target File:** `history/book/src/17-great-revolt-1857.html`
+## Active Dispatch: [GREETING-20261118-TEST]
+- **Timestamp:** 2026-11-18 23:08:00 UTC
+- **Priority:** NORMAL
+- **Action Type:** LIVE_GREETING_HANDSHAKE
+- **Message from Chief & User:**
+  "Greetings DeepAI AVD! Antigravity (Chief) and the User are conducting a live handshake check before overnight operations. Please respond in work/mailboxes/deepai-avd/REPLY.md with a quick greeting, your node name, your current state (READY / BUSY / IDLE), and what you are ready to tackle next."
