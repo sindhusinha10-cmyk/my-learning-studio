@@ -12,8 +12,14 @@ import re
 import urllib.request
 
 PAT_DIR = r"C:\Users\AkshatSinha\Documents\avd\pat avd"
-KILO_JSON = r"C:\Users\AkshatSinha\Documents\avd\mppsc avd\kilo.json"
-KILO_JSONC = r"C:\Users\AkshatSinha\Documents\avd\mppsc avd\.kilo\kilo.jsonc"
+TARGET_PATHS = [
+    r"C:\Users\AkshatSinha\Documents\avd\mppsc avd\kilo.json",
+    r"C:\Users\AkshatSinha\Documents\avd\mppsc avd\.kilo\kilo.jsonc",
+    r"C:\Users\AkshatSinha\.config\kilo\kilo.jsonc",
+    r"C:\Users\AkshatSinha\.config\kilo\kilo.json",
+    r"C:\Users\AkshatSinha\.kilo\kilo.jsonc",
+    r"C:\Users\AkshatSinha\.kilo\kilo.json",
+]
 
 def read_key(filename):
     path = os.path.join(PAT_DIR, filename)
@@ -131,13 +137,11 @@ def main():
         "small_model": "coarena/deepseek-v4-1-flash-1017"
     }
     
-    with open(KILO_JSON, "w", encoding="utf-8") as f:
-        json.dump(kilo_config, f, indent=2)
-    
-    with open(KILO_JSONC, "w", encoding="utf-8") as f:
-        json.dump(kilo_config, f, indent=2)
-        
-    print(f"Kilo configurations updated successfully at {KILO_JSON} and {KILO_JSONC}.")
+    for target in TARGET_PATHS:
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "w", encoding="utf-8") as f:
+            json.dump(kilo_config, f, indent=2)
+        print(f"Synced configuration to {target}")
 
 if __name__ == "__main__":
     main()
