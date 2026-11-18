@@ -1,0 +1,4 @@
+
+# Preserve reviewed CRLF bytes for content files
+work/topics/history-1858/content/draft-r4.html -text
+work/topics/history-1858/content/draft-r4-claims.yaml -text
