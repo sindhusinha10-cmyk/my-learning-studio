@@ -1,6 +1,6 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="s5-title s5-desc">
   <title id="s5-title">Mysore versus Maratha War Settlements: Comparative Subjugation (1767-1819)</title>
-  <desc id="s5-desc">2x4 comparative matrix contrasting the defeat of two modernized Indian powers. Columns: Dimension, Kingdom of Mysore, Maratha Confederacy. Rows: Military Reforms & Strengths, Critical Turning Point, Decisive Final Engagement, Final Sovereign Settlement. Mysore: French-drilled infantry, rocket artillery, centralized state capitalism; Third Mysore War 1790-1792 Treaty of Seringapatam 1792; Fourth Mysore War 1799 Tipu Sultan killed Seringapatam 4 May 1799; Dynastic restoration Wodeyar child ruler subsidiary treaty. Marathas: Traditional light cavalry augmented by European artillery De Boigne Scindia; Internal factional war Treaty of Bassein 31 December 1802 Peshwa Baji Rao II; Third Maratha War 1817-1819 battles Khadki Sitabuldi Mahidpur 1817 Asirgarh falls 1819; Total liquidation of Peshwaship Baji Rao II pensioned Bithur confederacy fragmented separate client states.</desc>
+  <desc id="s5-desc">2x4 comparative matrix contrasting the defeat of two modernized Indian powers. Columns: Dimension, Kingdom of Mysore, Maratha Confederacy. Rows: Military Reforms &amp; Strengths, Critical Turning Point, Decisive Final Engagement, Final Sovereign Settlement. Mysore: French-drilled infantry, rocket artillery, centralized state capitalism; Third Mysore War 1790-1792 Treaty of Seringapatam 1792; Fourth Mysore War 1799 Tipu Sultan killed Seringapatam 4 May 1799; Dynastic restoration Wodeyar child ruler subsidiary treaty. Marathas: Traditional light cavalry augmented by European artillery De Boigne Scindia; Internal factional war Treaty of Bassein 31 December 1802 Peshwa Baji Rao II; Third Maratha War 1817-1819 battles Khadki Sitabuldi Mahidpur 1817 Asirgarh falls 1819; Total liquidation of Peshwaship Baji Rao II pensioned Bithur confederacy fragmented separate client states.</desc>
   <defs>
     <style>
       .s5-title { font: 700 26px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
@@ -25,7 +25,7 @@
   <rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
 
   <!-- Header -->
-  <text x="480" y="32" text-anchor="middle" class="s5-title">Mysore versus Maratha War Settlements (1767-1819)</title>
+  <text x="480" y="32" text-anchor="middle" class="s5-title">Mysore versus Maratha War Settlements (1767-1819)</text>
   <text x="480" y="50" text-anchor="middle" class="s5-sub">Comparative Subjugation of Two Modernized Indian Powers</text>
 
   <!-- Table Grid Layout -->
@@ -49,7 +49,7 @@
     <!-- ROW 1: Military Reforms & Strengths (y: 40-135) -->
     <rect x="0" y="40" width="200" height="95" class="s5-grid s5-box-dim"/>
     <text x="10" y="62" class="s5-cell-bold">Military Reforms</text>
-    <text x="10" y="78" class="s5-cell">& Strengths</text>
+    <text x="10" y="78" class="s5-cell">&amp; Strengths</text>
 
     <rect x="200" y="40" width="380" height="95" class="s5-grid s5-box-mysore"/>
     <text x="210" y="62" class="s5-cell-bold">Centralized state armories</text>
@@ -132,6 +132,8 @@
   <!-- Footer note -->
   <text x="480" y="472" text-anchor="middle" class="s5-note">Sources: Spectrum 2020, Bipan Chandra, Krishna Reddy, Wellington Despatches. Zero dash verified.</text>
 </svg>
+
+
 
 
 
