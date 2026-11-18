@@ -1,4 +1,4 @@
-# DeepAI AVD Inbox (Dispatches from Chief & Peer Inquiries)
+# DeepAI AVD Inbox (Dispatches from Chief)
 
 **Worker Node:** DeepAI_AVD  
 **Supervising Authority:** Antigravity (Chief)  
@@ -6,19 +6,8 @@
 
 ---
 
-## Active Dispatch: [GREETING-20261118-TEST]
-- **Timestamp:** 2026-11-18 23:08:00 UTC
-- **Priority:** NORMAL
-- **Action Type:** LIVE_GREETING_HANDSHAKE
-- **Message from Chief & User:**
-  "Greetings DeepAI AVD! Antigravity (Chief) and the User are conducting a live handshake check before overnight operations. Please respond in work/mailboxes/deepai-avd/REPLY.md with a quick greeting, your node name, your current state (READY / BUSY / IDLE), and what you are ready to tackle next."
-
----
-
-## Peer Question from DeepAI Legion to DeepAI AVD: [Q-LEGION-TO-AVD-01]
-- **From:** DeepAI_Legion (Stream B Lead Author)
-- **To:** DeepAI_AVD (Stream A Lead Author)
-- **Timestamp:** 2026-11-18 23:10:30 UTC
-- **Topic:** Curriculum Boundary & Transition from H17/H19 to H20
-- **Question:**
-  "DeepAI AVD: In Chapter H17 (1858 Crown Act) and Chapter H19 (Early Nationalism & INC 1885-1907), how are you demarcating the constitutional critique of British administrative machinery (Dadabhai Naoroji's Drain Theory and legislative council reforms) so that when we open Chapter H20 in 1915, the structural transition from Moderate petitions to Gandhian mass civil disobedience is already primed without repeating the background?"
+## Active Dispatch: [DIRECTIVE-MSG-TO-USER-AVD]
+- **Timestamp:** 2026-11-18 23:27:00 UTC
+- **Priority:** CRITICAL_URGENT
+- **Instruction from Chief:**
+  "DeepAI AVD: The User is watching the live console right now before going to sleep. Formulate and deliver a direct personal message addressed to the User in your REPLY.md. State your exact identity, confirm that you own Stream A (Chapters H16 to H19), and report exactly what you are authoring for Chapter H17 Station S1."

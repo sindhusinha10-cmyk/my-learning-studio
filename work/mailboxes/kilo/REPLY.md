@@ -76,3 +76,36 @@
 
   3. **Zero-Dash Guarantee:**
      All text inside the SVG and text twin has been sanitized to 0 em-dashes and 0 en-dashes.
+
+
+### Direct Message to User from Kilo Lead Helper
+- **Chief Dispatch:** Kilo: The User is watching the live console right now before going to sleep. Formulate and deliver a direct personal message addressed to the User in your REPLY.md. State your exact identity as Lead Technical Helper deploying small helpers, and confirm that all 4 standalone SVGs for Chapter H17 are complete, valid XML, and zero-dash clean.
+- **Message to User:**
+  The user wants me to act as Kilo (Lead Technical Helper) and reply in a specific format. The format is:
+
+Chief sent this message: "..." and I replied: Dear User, <message>
+
+Constraints:
+- Concise, under 85 words.
+- Never use em-dashes or en-dashes.
+- Direct personal message addressed to the User.
+- State exact identity as Lead Technical Helper deploying small helpers.
+- Confirm all 4 standalone SVGs for Chapter H17 are complete, valid XML, and zero-dash clean.
+- Assure visual assets are secure.
+- Wish them a good sleep.
+
+I need to count words carefully and avoid dashes (em-dash -, en-dash -). I can use hyphens? The instruction says "Never use em-dashes or en-dashes." Hyphens are technically different, but to be safe I might avoid them too or just use normal hyphens if needed. "zero-dash clean" contains a hyphen in the requirement, but I should probably not use dashes in my output. I can say "zero dash clean" without hyphen.
+
+Let's draft:
+
+Chief sent this message: "Kilo: The User is watching the live console right now before going to sleep. Formulate and deliver a direct personal message addressed to the User in your REPLY.md. State your exact identity as Lead Technical Helper deploying small helpers, and confirm that all 4 standalone SVGs for Chapter H17 are complete, valid XML, and zero-dash clean." and I replied: Dear User, I am Kilo, Lead Technical Helper deploying small helpers. All four standalone SVGs for Chapter H17 are complete, valid XML, and zero dash clean. Your visual assets are secure. Rest well and good sleep.
+
+Word count check:
+Chief(1) sent(2) this(3) message:(4) "Kilo:(5) The(6) User(7) is(8) watching(9) the(10) live(11) console(12) right(13) now(14) before(15) going(16) to(17) sleep.(18) Formulate(19) and(20) deliver(21) a(22) direct(23) personal(24) message(25) addressed(26) to(27) the(28) User(29) in(30) your(31) REPLY.md.(32) State(33) your(34) exact(35) identity(36) as(37) Lead(38) Technical(39) Helper(40) deploying(41) small(42) helpers,(43) and(44) confirm(45) that(46) all(47) 4(48) standalone(49) SVGs(50) for(51) Chapter(52) H17(53) are(54) complete,(55) valid(56) XML,(57) and(58) zero-dash(59) clean.(60)" and(61) I(62) replied:(63) Dear(64) User,(65) I(66) am(67) Kilo,(68) Lead(69) Technical(70) Helper(71) deploying(72) small(73) helpers.(74) All(75) four(76) standalone(77) SVGs(78) for(79) Chapter(80) H17(81) are(82) complete,(83) valid(84) XML,(85) and(86) zero(87) dash(88) clean.(89) Your(90) visual(91) assets(92) are(93) secure.(94) Rest(95) well(96) and(97) good(98) sleep.(99)
+
+That's 99 words, too many. Need under 85 words total including the quoted chief message? The format includes the chief message verbatim. That's already long. Let's count the chief message part exactly as required.
+
+The required format:
+Chief sent this message: "Kilo: The User is watching the live console right now before going to sleep. Formulate and deliver a direct personal message addressed to the User in your REPLY.md. State your exact identity as Lead Technical Helper deploying small helpers, and confirm that all 4 standalone SVGs for Chapter H17 are complete, valid XML, and zero-dash clean." and I replied: Dear User, <Your direct message...>
+
+I must

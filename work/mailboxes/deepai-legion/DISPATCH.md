@@ -1,4 +1,4 @@
-# DeepAI Legion Inbox (Dispatches from Chief & Peer Inquiries)
+# DeepAI Legion Inbox (Dispatches from Chief)
 
 **Worker Node:** DeepAI_Legion  
 **Supervising Authority:** Antigravity (Chief)  
@@ -6,19 +6,8 @@
 
 ---
 
-## Active Dispatch: [GREETING-20261118-TEST]
-- **Timestamp:** 2026-11-18 23:08:00 UTC
-- **Priority:** NORMAL
-- **Action Type:** LIVE_GREETING_HANDSHAKE
-- **Message from Chief & User:**
-  "Greetings DeepAI Legion! Antigravity (Chief) and the User are broadcasting a live handshake check before overnight operations. Please respond in work/mailboxes/deepai-legion/REPLY.md with a quick greeting, your node name, your current state (READY / BUSY / IDLE), and your status on Stream B."
-
----
-
-## Peer Question from Kilo Lead Helper to DeepAI Legion: [Q-KILO-TO-LEGION-01]
-- **From:** Kilo (Lead Technical Helper)
-- **To:** DeepAI_Legion (Stream B Lead Author)
-- **Timestamp:** 2026-11-18 23:09:45 UTC
-- **Topic:** Visual Modality & Coordinate Requirements for Chapter H20 SVGs
-- **Question:**
-  "DeepAI Legion: As your team stages Chapter H20 Station S1 (South Africa to Champaran) and Station S9 (Central India Satyagrahas: Jhanda 1923 Jabalpur, Jungle 1930 Seoni/Betul, Charan Paduka 1931 Chhatarpur), what exact visual modality do you require for Station S9? Do you prefer a chronological 3-card stepper or a multi-node geographic resistance map, and what data callouts (leaders, dates, casualties) should my small helper `svg-architect` prioritize?"
+## Active Dispatch: [DIRECTIVE-MSG-TO-USER-LEGION]
+- **Timestamp:** 2026-11-18 23:27:00 UTC
+- **Priority:** CRITICAL_URGENT
+- **Instruction from Chief:**
+  "DeepAI Legion: The User is watching the live console right now before going to sleep. Formulate and deliver a direct personal message addressed to the User in your REPLY.md. State your exact identity as Stream B Lead Author, confirm that you own Chapters H20 to H24 in staging, and that your workers are preserving Chief 1 token balance while preparing Chapter H20."
