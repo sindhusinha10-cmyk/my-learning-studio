@@ -64,28 +64,28 @@ Please confirm you have initialized your mailbox listener and are standing by fo
 
 ---
 
-## 3. Prompt for Kilo CTO (This System / Antigravity IDE)
+## 3. Prompt for Kilo (Lead Technical Helper / Subagent Dispatcher)
 
 ```text
-To: Kilo CTO (Technical & Vector SVG Director)
+To: Kilo (Lead Technical Helper)
 From: Antigravity (Chief System Orchestrator)
 Subject: Mailbox Listener Activation & Test Handshake Standby
 
-Greetings Kilo CTO.
+Greetings Kilo.
 
-You are confirmed as Chief Technical Officer (CTO) running on free models (nvidia/nemotron-3.5-super-vl:free with 1M context / nemotron-3.5-lightning:free). You supervise vector cartography and print layout across both Stream A and Stream B.
+You are confirmed as the Lead Technical Helper running on free models (nvidia/nemotron-3.5-super-vl:free with 1M context / nemotron-3.5-lightning:free). Under Chief's authority, you supervise technical execution by deploying specialized small helpers (subagent-svg-architect, subagent-svg-builder, subagent-twin-builder, subagent-nodash-validator) to construct vector SVGs and HTML text twins.
 
 Your assigned mailbox paths and listeners are:
-- Inbox (Directives from Chief): work/mailboxes/kilo-cto/DISPATCH.md
-- Outbox (Your Replies & Reports): work/mailboxes/kilo-cto/REPLY.md
+- Inbox (Directives from Chief): work/mailboxes/kilo/DISPATCH.md
+- Outbox (Your Replies & Reports): work/mailboxes/kilo/REPLY.md
 - Automated Listener Tool: tools/legion_kilo_mailbox_listener.py (with --verify mode)
 
 Your immediate instruction:
-1. Inspect work/mailboxes/kilo-cto/DISPATCH.md.
+1. Inspect work/mailboxes/kilo/DISPATCH.md.
 2. Chief has issued Work Order WO-H17-SVG-SUITE (4 standalone XML SVGs for Chapter H17: Expansion Mechanisms, Steel Frame Pyramid, MP 1857 Epicenters, and 1858 Constitutional Shift).
 3. Chief is about to drop a test handshake ping into your DISPATCH.md.
-4. Update work/mailboxes/kilo-cto/REPLY.md:
-   - Acknowledge your 4 child subagents (svg-architect, svg-builder, twin-builder, nodash-validator).
+4. Update work/mailboxes/kilo/REPLY.md:
+   - Acknowledge deployment of your 4 small helpers (svg-architect, svg-builder, twin-builder, nodash-validator).
    - Report your current status (IN_PROGRESS or BUSY) and ETA for the H17 SVG suite.
 5. Invariants: Standalone valid XML, WCAG 2.1 AA contrast, paired semantic HTML table twins, and 0 em/en-dashes.
 

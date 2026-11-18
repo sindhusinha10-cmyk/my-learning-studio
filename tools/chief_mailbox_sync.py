@@ -17,16 +17,16 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MAILBOX_DIR = os.path.join(ROOT_DIR, "work", "mailboxes")
 MASTER_STATUS_FILE = os.path.join(MAILBOX_DIR, "MASTER-ROSTER-STATUS.md")
 
-NODES = ["deepai-avd", "deepai-legion", "kilo-cto", "cline"]
+NODES = ["deepai-avd", "deepai-legion", "kilo", "cline"]
 NODE_NAMES = {
     "deepai-avd": "DeepAI_AVD",
     "deepai-legion": "DeepAI_Legion",
-    "kilo-cto": "Kilo_CTO",
+    "kilo": "Kilo_Lead_Helper",
     "cline": "Cline"
 }
 
 def get_now_utc():
-    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    return datetime.timezone.utc and datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 def get_git_head():
     try:
@@ -61,14 +61,14 @@ def print_status_dashboard():
     print("        CHIEF MULTI-AGENT COMMAND & MAILBOX DASHBOARD (GIT-BACKED)")
     print(f"        Authority: Antigravity (Chief) | Time: {get_now_utc()}")
     print("=" * 80)
-    print(f"{'Node ID':<16} | {'State':<12} | {'Task ID':<22} | {'Commit':<10} | {'Last Update'}")
+    print(f"{'Node ID':<18} | {'State':<12} | {'Task ID':<22} | {'Commit':<10} | {'Last Update'}")
     print("-" * 80)
     
     for node in NODES:
         info = parse_reply(node)
         display_name = NODE_NAMES[node]
         state_str = f"[{info['state']}]"
-        print(f"{display_name:<16} | {state_str:<12} | {info['task'][:22]:<22} | {info['commit'][:10]:<10} | {info['timestamp']}")
+        print(f"{display_name:<18} | {state_str:<12} | {info['task'][:22]:<22} | {info['commit'][:10]:<10} | {info['timestamp']}")
         if info['active'] != "None":
             print(f"  -> Progress: {info['active']}")
     print("-" * 80)
@@ -147,7 +147,7 @@ def update_master_status():
 
 - **DeepAI AVD:** `work/mailboxes/deepai-avd/`
 - **DeepAI Legion:** `work/mailboxes/deepai-legion/`
-- **Kilo CTO:** `work/mailboxes/kilo-cto/`
+- **Kilo (Lead Helper):** `work/mailboxes/kilo/`
 - **Cline:** `work/mailboxes/cline/`
 """
     with open(MASTER_STATUS_FILE, "w", encoding="utf-8") as f:
