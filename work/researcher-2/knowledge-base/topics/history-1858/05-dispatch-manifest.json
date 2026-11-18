@@ -1,0 +1,87 @@
+{
+  "topic": "history-1858",
+  "state": "BOUNDED_SECONDARY_EVIDENCE_READY_FOR_REVIEW",
+  "producer": "Researcher 2",
+  "input_git_commit": "a03d61f77a8a3b5b7f91ca21bdcd5d10126ee436",
+  "source_count": 4,
+  "evidence_units": 18,
+  "selected_pages": 10,
+  "all_pages_partial": true,
+  "whole_books_completed": 0,
+  "retrieval": "REBUILDABLE_LEXICAL_AUTHORED_PARAPHRASE_INDEX",
+  "semantic_embeddings": "NOT_BUILT",
+  "raw_source_export": false,
+  "review_states": {
+    "implementor-1": "PENDING_NEW_PACK_REVIEW_NO_DISPATCH_INFERRED",
+    "auditor-1": "PENDING_NEW_PACK_REVIEW_NO_DISPATCH_INFERRED",
+    "auditor-2": "PENDING_NEW_PACK_REVIEW_NO_DISPATCH_INFERRED",
+    "auditor-3": "PENDING_NEW_PACK_REVIEW_NO_DISPATCH_INFERRED"
+  },
+  "open_questions": [
+    "Primary Act/proclamation authentication and clause-level financial exception",
+    "Rights and wider storage/export permission",
+    "Independent source-forward fidelity and omission review",
+    "Browser rendering and screen-reader test"
+  ],
+  "recipient_actions": {
+    "implementor-1": "Draft supported explanation; preserve qualifications and unresolved clauses",
+    "auditor-1": "Verify exact page hashes, paraphrases and source-forward omissions",
+    "auditor-2": "Check conceptual transfer with fresh scenarios",
+    "auditor-3": "Rebuild index; validate integrity, retrieval, XML and rendering"
+  },
+  "checks": {
+    "producer_test_methods": 6,
+    "result": "PASS",
+    "limits": "No semantic, legal, rights, browser or independent-review acceptance"
+  },
+  "files": [
+    {
+      "path": "01-evidence-register.md",
+      "sha256": "819570822d003617d33498b3c22868b215c1c9a2dd675eb94620befaf75976f9"
+    },
+    {
+      "path": "02-fact-sheet.md",
+      "sha256": "38f7cd576dd81e00f1f405d43b897bbce4ace96c3f455ed67fd9221501a9aba5"
+    },
+    {
+      "path": "03-visual-spec.md",
+      "sha256": "c3cf8e0149825b6c3b64c64d9f3324501c955d4c0a250dd0dd8a8ce1a6776afd"
+    },
+    {
+      "path": "04-audit-probes.md",
+      "sha256": "6983fa9b61e0077e49300ea93d13683a4ddcdc2a1e094f856b8167009eb7ca87"
+    },
+    {
+      "path": "PRODUCER-TESTS.txt",
+      "sha256": "b4e6b34a13d2429039c50beedcf88a99f86a280daaef1e303733da718133f469"
+    },
+    {
+      "path": "README.md",
+      "sha256": "2517b0d28a5cbdd1d55cff7408627c26fc214a5bbb92ed7c0e9d5bf9563af867"
+    },
+    {
+      "path": "coverage.json",
+      "sha256": "a8a8ee5fe562ac10a6b775c2ed9511415f9acc1a3b9ac558f7ea4d5ed30d15b6"
+    },
+    {
+      "path": "evidence.json",
+      "sha256": "2fba866622855aec9aa97db8bdcaafd43686c1a2f87015321174ab136c5cb24c"
+    },
+    {
+      "path": "institutional-map.svg",
+      "sha256": "d802fa25b465a6d9a94b9ecff5a562f1548c3e1e570559365dbd81faa5181f55"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "25e6263b5de86f2c5157ba8ab74e957e9d49a057e2c91f28baf7cbfb51875139"
+    },
+    {
+      "path": "test_pack.py",
+      "sha256": "df63b526c1f924e6238723881ec7c4db1980b9642020b64277525343ec13fed4"
+    },
+    {
+      "path": "use_pack.py",
+      "sha256": "4506f2fef9da0689e0344adba22fbbf3e5d90ec2893f49c484e6b7fd074c592d"
+    }
+  ]
+}

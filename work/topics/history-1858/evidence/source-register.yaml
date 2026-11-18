@@ -1,0 +1,185 @@
+schema: "master-source-register/1"
+topic_id: "history-1858"
+charter_ref: "G1-1858"
+packet_set: "EP-H1858"
+
+imported_input:
+  pack_path: "work/researcher-2/knowledge-base/topics/history-1858/"
+  pack_commit: "ef0c20826039009ec496b7c8dc43320467c9b00b"
+  state: "READ_ONLY_IMPORTED_INPUT"
+  files_read:
+    - "sources.json"
+    - "evidence.json"
+    - "coverage.json"
+    - "README.md"
+    - "01-evidence-register.md"
+    - "02-fact-sheet.md"
+    - "03-visual-spec.md"
+    - "04-audit-probes.md"
+    - "05-dispatch-manifest.json"
+  note: "Pod 1 converted this committed pack. No file under work/researcher-2 was modified."
+
+intake_validation:
+  method: "SHA-256 over local file bytes with Python hashlib. Physical page count from pypdf 6.18.0 len(PdfReader.pages). Every cited page pair was compared with sources.json, evidence.json and coverage.json. Printed labels were additionally checked against the opened page or its text layer as recorded per page."
+  hash_result: "4 of 4 MATCH"
+  page_count_result: "4 of 4 MEASURED"
+  page_pair_result: "10 of 10 rows MATCH the imported JSON"
+  limits:
+    - "Hash identity proves local byte identity, not publisher authenticity."
+    - "A text-layer label check is not a body inspection and does not upgrade the producer inspection method."
+    - "No whole-book OCR, page census, rights review or independent acceptance was performed by Pod 1."
+
+scope:
+  registered_sources: 4
+  authority_ceiling: "TEXTBOOK"
+  whole_book_completion: 0
+  page_census: "NONE"
+  opened_page_rows: 10
+  all_opened_rows: "PARTIAL_TOPIC_SELECTION"
+
+sources:
+  - source_key: "GROVER"
+    source_id: "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6"
+    repository_path: "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf"
+    sha256: "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6"
+    hash_validation: "MATCH"
+    authors:
+      - "B. L. Grover"
+      - "Alka Mehta"
+    title: "A New Look at Modern Indian History"
+    edition_statement: "32nd edition 2018, reprint 2018; visually checked PDF4"
+    edition_caveat: "Imprint observed by the producer on PDF4. Publisher bytes are not authenticated by the local hash."
+    physical_pdf_page_count: 616
+    page_count_method: "pypdf 6.18.0 len(PdfReader.pages)"
+    text_layer: "IMAGE_BACKED"
+    text_layer_note: "Extraction at PDF 230, 233 and 234 returns only a short promotional overlay, not book body text. The body was read visually by the producer."
+    authority: "TEXTBOOK"
+    imported_authority: "SECONDARY_OR_TEXTBOOK_NOT_PRIMARY_ACT"
+    rights: "UNRESOLVED"
+    imported_rights: "UNRESOLVED_NO_RAW_EXPORT"
+    review_status: "PRODUCER_CHECK_ONLY"
+    selected_pdf_pages: [230, 233, 234]
+    opened_pages:
+      - pdf_page: 230
+        printed_page: "200"
+        method: "VISUAL"
+        printed_label_check: "CONFIRMED_VISUAL"
+        note: "Printed 200 visible at the page head during Pod 1 page-pair validation. Body carries the Council formation, dual-control ending and Proclamation assurances used by E05, E06, E10, E12, E13 and E15."
+      - pdf_page: 233
+        printed_page: "203"
+        method: "VISUAL"
+        printed_label_check: "CONFIRMED_VISUAL"
+        note: "Printed 203 visible at the page foot. Page carries the transfer narrative and Canning reference used by E01, E02, E04 and E08."
+      - pdf_page: 234
+        printed_page: "204"
+        method: "VISUAL"
+        printed_label_check: "CONFIRMED_VISUAL"
+        note: "Printed 204 visible at the page head. Page carries India Office expenditure and Viceroy continuity used by E07 and E14."
+
+  - source_key: "SPECTRUM"
+    source_id: "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f"
+    repository_path: "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf"
+    sha256: "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f"
+    hash_validation: "MATCH"
+    authors:
+      - "Rajiv Ahir"
+    editor: "Kalpana Rajaram"
+    title: "A Brief History of Modern India"
+    edition_statement: "Revised and Enlarged Edition 2017; extracted PDF1-2, different bytes from older pilot 2019 copy"
+    edition_caveat: "This file is not the separate local file named Spectrum_Modern_India_2020_Edition.pdf, whose title page the older pilot identified as 2019. Page offsets must never transfer between the files."
+    physical_pdf_page_count: 805
+    page_count_method: "pypdf 6.18.0 len(PdfReader.pages)"
+    text_layer: "READABLE"
+    text_layer_note: "Extracted text is readable at all four selected pages. PDF 230 was also visually checked by the producer."
+    authority: "TEXTBOOK"
+    imported_authority: "SECONDARY_OR_TEXTBOOK_NOT_PRIMARY_ACT"
+    rights: "UNRESOLVED"
+    imported_rights: "UNRESOLVED_NO_RAW_EXPORT"
+    review_status: "PRODUCER_CHECK_ONLY"
+    selected_pdf_pages: [229, 230, 592, 612]
+    opened_pages:
+      - pdf_page: 229
+        printed_page: "200"
+        method: "TEXT_READ"
+        printed_label_check: "CONFIRMED_TEXT_LAYER"
+        note: "Extracted page text opens with the printed label 200."
+      - pdf_page: 230
+        printed_page: "201"
+        method: "VISUAL"
+        printed_label_check: "CONFIRMED_TEXT_LAYER"
+        note: "Producer records a visual check. Pod 1 text extraction opens with the printed label 201."
+      - pdf_page: 592
+        printed_page: "569"
+        method: "TEXT_READ"
+        printed_label_check: "CONFIRMED_TEXT_LAYER"
+        note: "Extracted page text opens with the printed label 569."
+      - pdf_page: 612
+        printed_page: "589"
+        method: "TEXT_READ"
+        printed_label_check: "CONFIRMED_TEXT_LAYER"
+        note: "Extracted page text opens with the printed label 589."
+
+  - source_key: "DUBE"
+    source_id: "SRC-e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852"
+    repository_path: "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf"
+    sha256: "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852"
+    hash_validation: "MATCH"
+    authors:
+      - "Ishita Banerjee-Dube"
+    title: "A History of Modern India"
+    edition_statement: "First published 2014; extracted PDF2"
+    edition_caveat: "Imprint observed by the producer. Publisher bytes are not authenticated by the local hash."
+    physical_pdf_page_count: 481
+    page_count_method: "pypdf 6.18.0 len(PdfReader.pages)"
+    text_layer: "READABLE"
+    text_layer_note: "PDF 152 was both text read and visually checked by the producer. Pod 1 text extraction opens with the printed label 136."
+    authority: "TEXTBOOK"
+    imported_authority: "SECONDARY_OR_TEXTBOOK_NOT_PRIMARY_ACT"
+    rights: "UNRESOLVED"
+    imported_rights: "UNRESOLVED_NO_RAW_EXPORT"
+    review_status: "PRODUCER_CHECK_ONLY"
+    selected_pdf_pages: [152]
+    opened_pages:
+      - pdf_page: 152
+        printed_page: "136"
+        method: "VISUAL"
+        printed_label_check: "CONFIRMED_TEXT_LAYER"
+        note: "Imported locator method is VISUAL. The pack README additionally records a text read at the same page; the stricter imported method is preserved."
+
+  - source_key: "NCERT"
+    source_id: "SRC-f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102"
+    repository_path: "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf"
+    sha256: "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102"
+    hash_validation: "MATCH"
+    authors:
+      - "NCERT"
+    title: "Themes in Indian History, Part III"
+    edition_statement: "Edition/year not established in inspected pages"
+    edition_caveat: "Do not infer an edition or printing year from the filename or from another NCERT file."
+    physical_pdf_page_count: 178
+    page_count_method: "pypdf 6.18.0 len(PdfReader.pages)"
+    text_layer: "CORRUPT_MAPPING"
+    text_layer_note: "Character mapping is corrupt across the body. PDF 52 and 53 were read visually by the producer. Pod 1 text extraction shows the printed label fragments 306 and 307 but not reliable body text."
+    authority: "TEXTBOOK"
+    imported_authority: "SECONDARY_OR_TEXTBOOK_NOT_PRIMARY_ACT"
+    rights: "UNRESOLVED"
+    imported_rights: "UNRESOLVED_NO_RAW_EXPORT"
+    review_status: "PRODUCER_CHECK_ONLY"
+    selected_pdf_pages: [52, 53]
+    opened_pages:
+      - pdf_page: 52
+        printed_page: "306"
+        method: "VISUAL"
+        printed_label_check: "CONFIRMED_TEXT_LAYER"
+        note: "Header text layer ends with the printed label 306 while body characters are corrupt. Used only for repression context in E16."
+      - pdf_page: 53
+        printed_page: "307"
+        method: "VISUAL"
+        printed_label_check: "CONFIRMED_TEXT_LAYER"
+        note: "Header text layer opens with the printed label 307 while body characters are corrupt. Used only for source criticism in E17."
+
+bounded_authority_statement: |
+  All four sources are secondary textbooks at TEXTBOOK authority. They can support a bounded institutional
+  explanation with visible qualifiers. They cannot establish exact statutory wording, the legal operation of a
+  section, the primary Proclamation text, official dates, or implemented practice. They are not primary statute
+  and are not an official gazette, law report or archival reproduction.

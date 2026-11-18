@@ -1,0 +1,634 @@
+schema: "master-claim-map/1"
+topic_id: "history-1858"
+charter_ref: "G1-1858"
+artifact_path: "work/topics/history-1858/content/draft-r3.html"
+artifact_type: "STATIC_TEACHING_PAGE"
+artifact_status: "DRAFT_R3_NOT_RELEASE_APPROVED"
+artifact_revision: "r3"
+artifact_sha256: "9874a3defa472066266b4653ff7a6bcce7b637dc0d72c76fdca048a3a19703dd"
+authoring_pod: "Pod 2, Authoring and Visual Twins"
+evidence_packet_ref: "work/topics/history-1858/evidence/evidence-packet.yaml"
+evidence_revision: "POST_AUDIT_AUD1-H1858-R1"
+source_review_ref: "AUD1-H1858-R1"
+source_review_verdict: "HOLD_PRIMARY_SOURCE"
+authority_ceiling: "TEXTBOOK"
+specification_ref: "speckit/history/module-17b-crown-rule/01-SPECIFICATION.md"
+technical_plan_ref: "speckit/history/module-17b-crown-rule/02-TECHNICAL-PLAN.md"
+
+purpose: |-
+  This file records every claim ID used in the learner page, the section or figure where it is used,
+  and the role it plays there. It is the authoring trace record. It is not a source review, not a
+  teaching review and not a release record.
+
+counts:
+  packet_claim_ids_available: 18
+  verified_fact_claim_ids_available: 17
+  inference_only_claim_ids_available: 1
+  claim_ids_used_in_page: 18
+  verified_facts_used: 17
+  interpretation_claim_uses: 3
+  interpretation_only_uses: 1
+  data_claim_attributes_total: 118
+  assertions_without_claim_id: 0
+
+count_definitions:
+  verified_facts_used: |-
+    Count of distinct packet claim IDs at status SOURCE_VERIFIED (TEXTBOOK) that are used on the page.
+    All 17 promoted claims are used.
+  interpretation_claim_uses: |-
+    Count of distinct claims typed INTERPRETATION by the packet (H1858-E02, H1858-E17, H1858-E18) that
+    are used on the page.
+  interpretation_only_uses: |-
+    Count of claims used only as labelled interpretation and never as fact (H1858-E15).
+  assertions_without_claim_id: |-
+    Count of paragraphs, list items, table body rows, figure caption and visual labels that assert a
+    historical fact but carry no data-claim attribute. Verified as zero.
+  data_claim_attributes_total: |-
+    Raw count of data-claim attributes in the HTML, measured with a regular expression over the file.
+    One attribute may cite several claim IDs.
+
+claim_role_legend:
+  FACT: "Used to state a verified packet claim at TEXTBOOK authority, with its qualifiers attached."
+  INTERPRETATION: "Packet-typed interpretation, used with the framing the packet gives it."
+  INTERPRETATION_ONLY: "Inference that must never appear as a fact; visibly labelled and excluded from the Recap."
+
+sections:
+  - id: "header-standfirst"
+    heading: "Page title and standfirst"
+    claims:
+      - id: "H1858-E01"
+        role: "FACT"
+      - id: "H1858-E03"
+        role: "FACT"
+      - id: "H1858-E09"
+        role: "FACT"
+  - id: "start-with-the-puzzle"
+    heading: "Start with the puzzle"
+    claims:
+      - id: "H1858-E02"
+        role: "INTERPRETATION"
+      - id: "H1858-E16"
+        role: "FACT"
+      - id: "H1858-E01"
+        role: "FACT"
+      - id: "H1858-E09"
+        role: "FACT"
+      - id: "H1858-E10"
+        role: "FACT"
+      - id: "H1858-E03"
+        role: "FACT"
+      - id: "H1858-E04"
+        role: "FACT"
+      - id: "H1858-E06"
+        role: "FACT"
+      - id: "H1858-E11"
+        role: "FACT"
+      - id: "H1858-E12"
+        role: "FACT"
+      - id: "H1858-E13"
+        role: "FACT"
+  - id: "what-changed-in-london"
+    heading: "What changed in London"
+    claims:
+      - id: "H1858-E06"
+        role: "FACT"
+      - id: "H1858-E03"
+        role: "FACT"
+      - id: "H1858-E04"
+        role: "FACT"
+      - id: "H1858-E05"
+        role: "FACT"
+        qualifier: "Single secondary-source statement. Marked as such in the prose."
+  - id: "what-continued-in-india"
+    heading: "What continued in India"
+    claims:
+      - id: "H1858-E07"
+        role: "FACT"
+      - id: "H1858-E08"
+        role: "FACT"
+  - id: "labelled-interpretation"
+    heading: "Labelled interpretation: change and continuity together"
+    claims:
+      - id: "H1858-E15"
+        role: "INTERPRETATION_ONLY"
+        qualifier: |-
+          Presented in a visually distinct block, labelled as an inference drawn across two textbooks.
+          Excluded from the institutional matrix and from the Quick Recap. Never stated as a fact.
+  - id: "two-instruments-two-jobs"
+    heading: "Two instruments, two jobs (including Table 1)"
+    claims:
+      - id: "H1858-E09"
+        role: "FACT"
+        qualifier: "Both dates carry a visible textbook attribution and a visible official-record limit."
+      - id: "H1858-E01"
+        role: "FACT"
+      - id: "H1858-E06"
+        role: "FACT"
+      - id: "H1858-E08"
+        role: "FACT"
+      - id: "H1858-E10"
+        role: "FACT"
+      - id: "H1858-E11"
+        role: "FACT"
+      - id: "H1858-E12"
+        role: "FACT"
+      - id: "H1858-E13"
+        role: "FACT"
+      - id: "H1858-E03"
+        role: "FACT"
+      - id: "H1858-E04"
+        role: "FACT"
+  - id: "reading-the-promises"
+    heading: "Reading the promises (including Table 2)"
+    claims:
+      - id: "H1858-E10"
+        role: "FACT"
+      - id: "H1858-E11"
+        role: "FACT"
+      - id: "H1858-E12"
+        role: "FACT"
+      - id: "H1858-E13"
+        role: "FACT"
+      - id: "H1858-E17"
+        role: "INTERPRETATION"
+        qualifier: "Source criticism applied to records and pictures; no claim about any named image."
+  - id: "what-1858-did-not-do"
+    heading: "What 1858 did not do (including Table 3)"
+    claims:
+      - id: "H1858-E01"
+        role: "FACT"
+      - id: "H1858-E03"
+        role: "FACT"
+      - id: "H1858-E11"
+        role: "FACT"
+      - id: "H1858-E12"
+        role: "FACT"
+      - id: "H1858-E04"
+        role: "FACT"
+      - id: "H1858-E14"
+        role: "FACT"
+      - id: "H1858-E07"
+        role: "FACT"
+      - id: "H1858-E18"
+        role: "INTERPRETATION"
+      - id: "H1858-E09"
+        role: "FACT"
+  - id: "institutional-matrix"
+    heading: "Who held authority: the institutional matrix (Figure 1, SVG, twin and caption)"
+    claims:
+      - id: "H1858-E06"
+        role: "FACT"
+        figure_row: "metropolitan policy authority, before state"
+      - id: "H1858-E03"
+        role: "FACT"
+        figure_row: "metropolitan policy authority, after state; parliamentary accountability"
+      - id: "H1858-E04"
+        role: "FACT"
+        figure_row: "checking council in London; London council note"
+      - id: "H1858-E05"
+        role: "FACT"
+        figure_row: "checking council, single-secondary qualifier line"
+      - id: "H1858-E07"
+        role: "FACT"
+        figure_row: "government in India, both states"
+      - id: "H1858-E08"
+        role: "FACT"
+        figure_row: "government in India, Canning qualifier in the twin"
+      - id: "H1858-E14"
+        role: "FACT"
+        figure_row: "payment from Indian revenues"
+      - id: "H1858-E01"
+        role: "FACT"
+        figure_row: "figure title label only; no row depends on it"
+  - id: "evidence-boundary-table"
+    heading: "Evidence boundary: three comparisons the accounts do not support (Table 4)"
+    claims:
+      - id: "H1858-E01"
+        role: "FACT"
+        note: "Nearest claim for the territories row. The row states that the packet does not assert the detail."
+      - id: "H1858-E16"
+        role: "FACT"
+        note: "Nearest claim for the European troops row. The row states that the packet does not assert the detail."
+      - id: "H1858-E07"
+        role: "FACT"
+        note: "Nearest claim for the Governor-General's Council composition row. The row states that the packet does not assert the detail."
+      - id: "H1858-E04"
+        role: "FACT"
+  - id: "quick-recap"
+    heading: "Quick Recap"
+    claims:
+      - id: "H1858-E01"
+        role: "FACT"
+      - id: "H1858-E03"
+        role: "FACT"
+      - id: "H1858-E04"
+        role: "FACT"
+      - id: "H1858-E05"
+        role: "FACT"
+        qualifier: "Recap keeps the single-textbook wording for initial selection."
+      - id: "H1858-E06"
+        role: "FACT"
+      - id: "H1858-E07"
+        role: "FACT"
+      - id: "H1858-E08"
+        role: "FACT"
+      - id: "H1858-E09"
+        role: "FACT"
+        qualifier: "Dates are attributed to the textbook inside the recap item."
+      - id: "H1858-E10"
+        role: "FACT"
+      - id: "H1858-E11"
+        role: "FACT"
+      - id: "H1858-E12"
+        role: "FACT"
+      - id: "H1858-E13"
+        role: "FACT"
+      - id: "H1858-E14"
+        role: "FACT"
+      - id: "H1858-E18"
+        role: "INTERPRETATION"
+  - id: "sources-and-closing-note"
+    heading: "Source register (Table 5) and closing note"
+    claims:
+      - id: "H1858-E01"
+        role: "FACT"
+      - id: "H1858-E03"
+        role: "FACT"
+      - id: "H1858-E17"
+        role: "INTERPRETATION"
+    note: |-
+      The four source rows also carry the claim IDs whose locators sit in that source, so the register
+      doubles as a reverse locator index.
+
+claims:
+  - id: "H1858-E01"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locations:
+      - "header-standfirst"
+      - "start-with-the-puzzle"
+      - "two-instruments-two-jobs (Table 1, 1858 Act row)"
+      - "what-1858-did-not-do (list item, Table 3 row)"
+      - "institutional-matrix (figure title label, caption)"
+      - "evidence-boundary-table (territories row)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "Governing authority changed; colonial rule did not end."
+      - "Legal form of the transfer is not established by the packet."
+  - id: "H1858-E02"
+    role: "INTERPRETATION"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "INTERPRETATION"
+    authority: "TEXTBOOK"
+    locations:
+      - "start-with-the-puzzle"
+    qualifiers_carried:
+      - "Causal framing from secondary accounts, not a dated sequence of decisions."
+  - id: "H1858-E03"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locations:
+      - "header-standfirst"
+      - "start-with-the-puzzle"
+      - "what-changed-in-london (prose and body list)"
+      - "two-instruments-two-jobs (closing paragraph)"
+      - "what-1858-did-not-do (list item, Table 3 rows)"
+      - "institutional-matrix (both London rows, twin, caption)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "Responsibility to British institutions did not mean representative control by Indians."
+      - "Parliamentary accountability is described generally, not quoted from the Act."
+  - id: "H1858-E04"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locations:
+      - "start-with-the-puzzle"
+      - "what-changed-in-london (prose and body list)"
+      - "two-instruments-two-jobs (closing paragraph)"
+      - "what-1858-did-not-do (financial powers item)"
+      - "institutional-matrix (checking council row, notes, twin, caption)"
+      - "evidence-boundary-table (two councils paragraph)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "Fifteen members is a textbook description, not a clause of the Act."
+      - "The London council is not the Governor-General's council in India."
+      - "No financial concurrence rule is stated or drawn."
+  - id: "H1858-E05"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    single_source: true
+    locations:
+      - "what-changed-in-london"
+      - "institutional-matrix (SVG note line, twin qualifier)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "Single secondary-source statement: eight Crown nominees, seven Court of Directors selections."
+      - "No second source in the packet repeats the split."
+      - "Appointment, tenure and later vacancy detail are not taught; the quarantined co-option account is not repeated on the page."
+  - id: "H1858-E06"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locations:
+      - "start-with-the-puzzle"
+      - "what-changed-in-london"
+      - "two-instruments-two-jobs (Table 1)"
+      - "institutional-matrix (metropolitan policy authority row, twin, caption)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "Dual control is a description, not a statutory term."
+      - "The change did not abolish every council or tier of administration."
+  - id: "H1858-E07"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locations:
+      - "what-continued-in-india"
+      - "what-1858-did-not-do (imperial title item)"
+      - "institutional-matrix (government in India row, twin, caption)"
+      - "evidence-boundary-table (Governor-General's Council row and two councils paragraph)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "Customary designation is distinguished from statutory title."
+      - "Exact legal title history needs primary confirmation."
+      - "Council composition in India is not asserted."
+  - id: "H1858-E08"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locations:
+      - "what-continued-in-india"
+      - "two-instruments-two-jobs (Table 1, Proclamation row)"
+      - "institutional-matrix (twin qualifier, Canning sentence)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "No inference that Canning first became Governor-General in November 1858."
+  - id: "H1858-E09"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "DATE"
+    authority: "TEXTBOOK"
+    single_source: true
+    locations:
+      - "header-standfirst"
+      - "start-with-the-puzzle"
+      - "two-instruments-two-jobs (prose, Table 1, boundary box, Table 3)"
+      - "reading-the-promises (intro)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "2 August 1858 and 1 November 1858 are textbook-attributed dates, not checked against an official record."
+      - "Only Spectrum supplies both dates in this packet."
+      - "The two instruments are distinct."
+  - id: "H1858-E10"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locations:
+      - "start-with-the-puzzle"
+      - "two-instruments-two-jobs (Table 1)"
+      - "reading-the-promises (Table 2, assurance test paragraph)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "An assurance is not independence, equal sovereignty or evidence of compliance."
+      - "Paramountcy is asserted in the same statement as the assurance."
+  - id: "H1858-E11"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    single_source: true
+    locations:
+      - "start-with-the-puzzle"
+      - "reading-the-promises (Table 2, assurance test paragraph)"
+      - "what-1858-did-not-do (enforceable rights item)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "Distinguished from subsequent practice and from an enforceable modern guarantee."
+      - "Implementation is not established."
+  - id: "H1858-E12"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locations:
+      - "start-with-the-puzzle"
+      - "two-instruments-two-jobs (Table 1)"
+      - "reading-the-promises (Table 2, assurance test paragraph)"
+      - "what-1858-did-not-do (enforceable rights item)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "A promise is not evidence of immediate equal access."
+      - "The later recruitment discussion is not redated to 1858."
+  - id: "H1858-E13"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    single_source: true
+    locations:
+      - "start-with-the-puzzle"
+      - "two-instruments-two-jobs (Table 1)"
+      - "reading-the-promises (Table 2, assurance test paragraph)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "Not an unconditional pardon for every rebel."
+      - "The exact legal scope and the complete set of exceptions are not established."
+  - id: "H1858-E14"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    single_source: true
+    locations:
+      - "what-1858-did-not-do (financial powers item)"
+      - "institutional-matrix (payment from Indian revenues row, twin, caption)"
+      - "quick-recap"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "One textbook states this financing fact."
+      - "It is not the financial concurrence rule, and no such rule is drawn."
+  - id: "H1858-E15"
+    role: "INTERPRETATION_ONLY"
+    packet_status: "UNVERIFIED"
+    packet_claim_type: "INTERPRETATION"
+    authority: "TEXTBOOK"
+    locations:
+      - "labelled-interpretation (visually distinct block, labelled as inference)"
+      - "sources-and-closing-note (reverse locator rows only, no new statement)"
+    exclusions:
+      - "Not used in the institutional matrix or its twin."
+      - "Not used in the Quick Recap."
+      - "Never stated as a fact anywhere on the page."
+    qualifiers_carried:
+      - "Interpretive synthesis drawn across two textbooks, not an assertion that the change was meaningless."
+    note: |-
+      H1858-E15 is the only claim on the page carrying UNVERIFIED status. The prose states in the same
+      block that it is an inference and that it is kept out of the Recap.
+  - id: "H1858-E16"
+    role: "FACT"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locations:
+      - "start-with-the-puzzle"
+      - "evidence-boundary-table (European troops row)"
+    qualifiers_carried:
+      - "Context only for the settlement; not evidence for clauses or council membership."
+      - "States no troop figure, ratio or army composition."
+  - id: "H1858-E17"
+    role: "INTERPRETATION"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "INTERPRETATION"
+    authority: "TEXTBOOK"
+    locations:
+      - "reading-the-promises (source criticism paragraph)"
+      - "sources-and-closing-note"
+    qualifiers_carried:
+      - "A painting of a ceremony is not documentary evidence of the exact event."
+      - "No named image is used on the page."
+  - id: "H1858-E18"
+    role: "INTERPRETATION"
+    packet_status: "SOURCE_VERIFIED"
+    packet_claim_type: "INTERPRETATION"
+    authority: "TEXTBOOK"
+    locations:
+      - "what-1858-did-not-do (1861 item)"
+      - "quick-recap"
+    qualifiers_carried:
+      - "1861 is a later, separate development and not 1858 content."
+      - "No 1861 provision is described."
+
+figure_and_twin:
+  figure_id: "fig-1858-matrix"
+  form: "ONE_STATIC_INLINE_SVG_WITH_ADJACENT_SR_ONLY_TWIN"
+  viewer_question: "Who acquired authority in London, who continued to govern in India, and which parts were continuity rather than redesign?"
+  rows:
+    - question: "Metropolitan policy authority"
+      before: "East India Company governing, with the Board of Control"
+      after: "Secretary of State for India, a Cabinet minister"
+      marker: "changed (triangle), hatched boxes"
+      claim_ids: ["H1858-E06", "H1858-E03"]
+    - question: "Checking council in London"
+      before: "Not established in this packet"
+      after: "Council of India, London, fifteen members (textbook-described)"
+      marker: "after-state described, before-state not established, direct after-state label, hatched box, no triangle"
+      claim_ids: ["H1858-E04", "H1858-E05"]
+    - question: "Parliamentary accountability"
+      before: "Not established in this packet"
+      after: "Crown government through a Cabinet minister, with responsibility to Parliament"
+      marker: "after-state described, earlier route not established, direct after-state label, hatched box, no triangle"
+      claim_ids: ["H1858-E03"]
+    - question: "Government in India"
+      before: "Governor-General heads government in India"
+      after: "Same office continues; Viceroy designation expresses Crown representation"
+      marker: "carried over (two bars), dashed boxes"
+      claim_ids: ["H1858-E07", "H1858-E08"]
+    - question: "Payment from Indian revenues"
+      before: "Not established in this packet"
+      after: "India Office salaries, pensions and establishment charges paid from Indian revenues"
+      marker: "after-state only, before-state not established, no marker shape, plain box, no body drawn"
+      claim_ids: ["H1858-E14"]
+  twin_columns:
+    - "Question"
+    - "Before"
+    - "After"
+    - "Changed or carried over"
+    - "Source IDs"
+    - "Qualifier"
+  twin_rows: 5
+  section_41_edge_drawn: false
+  territories_row_drawn: false
+  european_troops_row_drawn: false
+  governor_general_council_composition_row_drawn: false
+  encoding:
+    - "Hatching marks a body the settlement replaced or created."
+    - "Dashed border marks continuity."
+    - "Triangle marks the one compared authority change; rows without a verified before-state carry direct after-state labels. Two bars mark continuity."
+    - "The financing row is marked after only because no earlier financing arrangement is established."
+    - "Light panels mark an absent before-state and are labelled as such."
+    - "No distinction depends on colour; greyscale keeps every difference through pattern, line style, shape and direct label."
+
+promise_classification:
+  - promise: "Princes and territory"
+    kind: "ASSURANCE_PLUS_PARAMOUNTCY"
+    claim_ids: ["H1858-E10"]
+  - promise: "Religion"
+    kind: "ASSURANCE"
+    single_source: true
+    claim_ids: ["H1858-E11"]
+  - promise: "Law and public employment"
+    kind: "ASSURANCE"
+    claim_ids: ["H1858-E12"]
+  - promise: "Amnesty"
+    kind: "CONDITIONAL_ASSURANCE"
+    single_source: true
+    claim_ids: ["H1858-E13"]
+
+deliberately_absent_content:
+  - item: "Clause-level Act wording or legal operation"
+    reason: "The Act is not in the committed packet."
+  - item: "The financial concurrence rule known as Section 41"
+    reason: "Absent from the packet; no rule is named, described or drawn anywhere on the page or in the figure."
+  - item: "Council tenure, eligibility and vacancy rules"
+    reason: "Not established; the page mentions tenure only to say it is not established and does not reconcile the initial selection account with it."
+  - item: "Exact Proclamation text, quotations and a complete exception list"
+    reason: "Absent from the packet; the page reports and classifies but never quotes."
+  - item: "Implementation of any promise"
+    reason: "No claim supports implementation; the page separates promise from delivery in every promise row."
+  - item: "Company legal dissolution"
+    reason: "Not asserted; the page states that the packet describes a transfer of governing authority only."
+  - item: "Imperial title as an 1858 event"
+    reason: "Out of scope; the page states it is not an 1858 event and does not date it."
+  - item: "1861 reforms as 1858 content"
+    reason: "Kept as a later pointer only, with no provision described."
+  - item: "Territories, European troops and Governor-General's Council composition as verified figure rows"
+    reason: "No committed claim asserts them; they appear only in the labelled evidence-boundary table."
+  - item: "Page numbers beyond the reviewed locator pairs"
+    reason: "No calculated page, edition offset or whole-book coverage claim appears."
+  - item: "Third-party coaching or video references"
+    reason: "Prohibited by repository rule; zero occurrences."
+
+labelled_non_claim_text:
+  note: |-
+    The page also contains text that asserts no historical fact and therefore carries no data-claim.
+    These are recorded here so that the zero count is auditable rather than rhetorical.
+  items:
+    - count: 1
+      text: "Topic label in the page header (Crown Rule 1858)."
+    - count: 6
+      text: "Table header rows containing column labels only."
+    - count: 4
+      text: "SVG column labels: Question, Before 1858, After 1858, Marker."
+    - count: 5
+      text: "SVG legend entries describing the encoding keys."
+    - count: 6
+      text: "Table captions that name the table rather than assert a fact."
+    - count: 13
+      text: "Page, section and sub-section headings, including the h1 title."
+    - count: 1
+      text: "Evidence-boundary introductory paragraph that states only what the committed packet does not assert."
+  total: 36

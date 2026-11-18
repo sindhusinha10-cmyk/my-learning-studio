@@ -1,0 +1,236 @@
+# G1-ART136 charter contract.
+# Extracted from the master architecture, section 4.2 only.
+# This is a design contract. It is not a verified lesson and not publication approval.
+
+charter_id: G1-ART136
+canonical_topic: polity-art136
+charter_status: DESIGN_CONTRACT
+publication_approved: false
+learner_html_written: false
+extracted_from: architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md
+extracted_section: "4.2 G2: Article 136, Special Leave to Appeal"
+extraction_commit: 350bdf3b326b92f4402890481fad206a845c2c5c
+extraction_date: 2026-11-18
+independence_note: >
+  Extracted by the research sub-agent. No acceptance is claimed. A non-author
+  reviewer must still accept the charter, the evidence and any later draft.
+
+learner_puzzle: >
+  The Constitution already gives fixed appeal routes to the Supreme Court. Why
+  does it also allow a discretionary route from almost any court or tribunal,
+  and what stops it from becoming a second appeal in every case?
+
+observable_outcomes:
+  - id: G1-ART136-O1
+    depth: core
+    learner_can: >
+      State what clause 1 covers and clause 2 excludes from the constitutional text.
+    evidence_of_success: >
+      Paraphrases both clauses without adding or dropping a category.
+    status: NOT_RUN
+  - id: G1-ART136-O2
+    depth: core
+    learner_can: >
+      Distinguish the leave stage from the appeal stage.
+    evidence_of_success: >
+      Orders the steps and states what refusal of leave does.
+    status: NOT_RUN
+  - id: G1-ART136-O3
+    depth: core
+    learner_can: >
+      Contrast special leave with as-of-right and certificate routes.
+    evidence_of_success: >
+      Completes a comparison of trigger, decider, and discretion without swapped cells.
+    status: NOT_RUN
+  - id: G1-ART136-O4
+    depth: deeper
+    learner_can: >
+      Explain that limits on use come from judicial self-restraint, not the text.
+    evidence_of_success: >
+      Correctly attributes a stated limit to text or Court practice.
+    status: NOT_RUN
+  - id: G1-ART136-O5
+    depth: core
+    learner_can: >
+      Decide availability on unseen scenarios.
+    evidence_of_success: >
+      Gives correct availability and a reason on new fact patterns.
+    status: NOT_RUN
+
+evidence_obligations:
+  - id: EO-1
+    rule: The constitutional text comes from an official Constitution of India source.
+    derivation: DIRECT
+    status: BLOCKED_NO_OFFICIAL_SOURCE
+  - id: EO-2
+    rule: Every judgment proposition is read from an official report, never a coaching summary.
+    derivation: DIRECT
+    status: BLOCKED_NO_OFFICIAL_SOURCE
+  - id: EO-3
+    rule: >
+      The DL-0004 sample items remain unverified hypotheses: the Assembly quotation,
+      wealthy litigants, the grave injustice threshold, the interlocutory claim,
+      the tribunal route, and the case summaries.
+    derivation: DIRECT
+    status: PENDING_SOURCE
+  - id: EO-4
+    rule: A statistic needs a dated official source or is omitted.
+    derivation: DIRECT
+    status: PENDING_SOURCE
+  - id: EO-5
+    rule: No textbook page is cited unless that physical page is opened and registered.
+    derivation: DIRECT
+    status: APPLIED_IN_SOURCE_REGISTER
+
+excluded_scope:
+  - id: EX-1
+    exclusion: No documentary or illustrative scene.
+    basis: "Master 4.2, Visual and twin: Scene: None."
+    derivation: DIRECT
+  - id: EX-2
+    exclusion: No statistic or count without a dated official source.
+    basis: "Master 4.2, Evidence rules."
+    derivation: DIRECT
+  - id: EX-3
+    exclusion: >
+      The DL-0004 sample items are not learner content while they remain unverified
+      hypotheses.
+    basis: "Master 4.2, Evidence rules."
+    derivation: DIRECT
+  - id: EX-4
+    exclusion: >
+      No coaching compilation, textbook summary or exam note is authority for a
+      judgment proposition or for the wording of the constitutional text.
+    basis: "Master 4.2, Evidence rules; Part 1 rule 5."
+    derivation: DIRECT
+  - id: EX-5
+    exclusion: No page cited that was not opened, and no page derived by calculation.
+    basis: "Master Part 3.7; Part 1 rule 5."
+    derivation: DIRECT
+  - id: EX-6
+    exclusion: >
+      Articles 132, 133, 134 and 134A are used only for the contrast that O3
+      requires. Their own detail, history and case law are outside this topic.
+    basis: "Master 4.2, O3 and the three-route visual."
+    derivation: DERIVED
+
+misconception_targets:
+  derivation_note: >
+    Master 4.2 states probe types and a list of unverified hypotheses but does not
+    number misconception targets. The targets below are derived from those probe
+    types and hypotheses. Each is a hypothesis about learner error, not a legal
+    finding, and each stays PENDING_SOURCE until an official source is opened.
+  targets:
+    - id: G1-ART136-M1
+      target: Special leave is a right of appeal that a litigant can claim.
+      correction_required: Discretionary character at the leave stage.
+      probe_type: discretion attribution
+      status: PENDING_SOURCE
+    - id: G1-ART136-M2
+      target: Refusing leave is the same as deciding the appeal against the litigant.
+      correction_required: Separation of the leave gate from the appeal itself.
+      probe_type: gate versus room
+      status: PENDING_SOURCE
+    - id: G1-ART136-M3
+      target: Special leave reaches courts martial and military tribunals.
+      correction_required: Clause 2 exclusion.
+      probe_type: clause boundary
+      status: PENDING_SOURCE
+    - id: G1-ART136-M4
+      target: Article 136 is confined to High Court judgments.
+      correction_required: Reach across courts and tribunals, qualified by clause 2.
+      probe_type: clause boundary
+      status: PENDING_SOURCE
+    - id: G1-ART136-M5
+      target: The text itself imposes a grave injustice threshold, a wealth test, or a final order rule.
+      correction_required: Attribution of limits to text or to Court practice.
+      probe_type: discretion attribution
+      status: PENDING_SOURCE
+    - id: G1-ART136-M6
+      target: Article 136 is a fourth appeal as of right beside Articles 132 to 134.
+      correction_required: Route classification by trigger, decider and discretion.
+      probe_type: route classification
+      status: PENDING_SOURCE
+
+visual_obligations:
+  primary_visual:
+    form: three-route comparison matrix
+    rows:
+      - constitutional source
+      - trigger
+      - who decides
+      - discretion
+      - exclusion
+      - typical limit
+    status: NOT_RUN
+  optional_flow:
+    form: ordered flow of leave, then appeal, then disposal
+    allowed_only_if: every step is supported by an opened source
+    status: NOT_RUN
+  text_twin:
+    form: linear readable table with the same six rows
+    ordered_list_twin_required_for_flow: true
+    conditional_rule: >
+      The twin may state that refusal of leave and the merits of the appeal are
+      different questions only if an opened source supports that wording.
+    accessibility: >
+      Adjacent sr-only twin, valid viewBox, unique title and desc ids, direct
+      labels, print-color-adjust exact, and no reliance on colour alone.
+    status: NOT_RUN
+  scene: NONE
+
+assessment:
+  probe_types:
+    - clause boundary
+    - gate versus room
+    - route classification
+    - discretion attribution
+    - unseen availability
+  independent_l2_set:
+    promised_in_master: true
+    written: false
+    status: NOT_RUN
+  note: >
+    Master 4.2 records that the promised independent L2 set is not written, so
+    the probe status is NOT RUN. A supplied answer key is not a learner test.
+
+acceptance_gates:
+  - id: AG-1
+    gate: O1 clause paraphrase checked against an opened official Constitution of India source.
+    blocks: [G1-ART136-O1, G1-ART136-M3]
+    status: BLOCKED
+    reason: No official Constitution of India file exists locally.
+  - id: AG-2
+    gate: Every judgment proposition traced to an opened official report.
+    blocks: [G1-ART136-O2, G1-ART136-O4, G1-ART136-M2, G1-ART136-M5]
+    status: BLOCKED
+    reason: No official law report or judgment copy exists locally.
+  - id: AG-3
+    gate: Route matrix cells complete with no swapped trigger, decider or discretion entry.
+    blocks: [G1-ART136-O3, G1-ART136-M6]
+    status: NOT_RUN
+  - id: AG-4
+    gate: Unseen availability scenarios scored by a non-author, with the reason codes recorded.
+    blocks: [G1-ART136-O5]
+    status: NOT_RUN
+  - id: AG-5
+    gate: >
+      Visual plus adjacent text twin present, zero em-dash and zero en-dash,
+      and teaching content complete with JavaScript disabled.
+    blocks: [G1-ART136-O1, G1-ART136-O2, G1-ART136-O3, G1-ART136-O4, G1-ART136-O5]
+    status: NOT_RUN
+  - id: AG-6
+    gate: Independent acceptance. The author cannot accept their own artifact.
+    blocks: [all outcomes]
+    status: NOT_RUN
+  - id: AG-7
+    gate: No unopened page cited and no page derived by calculation.
+    blocks: [all outcomes]
+    status: PARTIAL_PRODUCER_CHECK
+    reason: The evidence package registers only opened pages, but Auditor 1 has not re-opened them.
+
+release_boundary:
+  learner_html: NOT_WRITTEN
+  claim_status_ceiling: PENDING_SOURCE
+  publication_approved: false
+  next_step: Acquire an official Constitution of India text and an official law report before any clause level teaching.

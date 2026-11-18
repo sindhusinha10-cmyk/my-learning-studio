@@ -1,0 +1,319 @@
+{
+  "schema": "factory-studio-topic-record/1",
+  "topic_id": "history-1858",
+  "display_title": "Crown Rule 1858",
+  "charter_id": "G1-1858",
+  "subject_tags": [
+    "history",
+    "constitutional-history"
+  ],
+  "canonical_route": "/book/history/17b-crown-rule-1858.html",
+  "route_aliases": [
+    "1858-proclamation-impact"
+  ],
+  "artifact": {
+    "artifact_id": "topic-page:history-1858",
+    "artifact_type": "topic_page",
+    "path": "history/book/src/17b-crown-rule-1858.html",
+    "sha256": null,
+    "status": "TEACHING_AND_TECHNICAL_CLOSED",
+    "revision": "DRAFT_R4",
+    "draft_path": "work/topics/history-1858/content/draft-r4.html",
+    "draft_sha256": "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b",
+    "canonical_tree": "history/book/src/",
+    "draft_claims_sha256": "fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b"
+  },
+  "evidence": {
+    "revision": "POST_AUDIT_AUD1-H1858-R1",
+    "packet_path": "work/topics/history-1858/evidence/evidence-packet.yaml",
+    "packet_sha256": "3b424cfa010f98c83fe3839db09ecb24f00aacb17e159615d1cd6af2c1ea8183",
+    "review_basis_claim_semantic_sha256": "d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35",
+    "post_audit_claim_semantic_sha256": "cd5b7215923df7fbd1625ac9fb5a26782f64b74ca37c26bf02415b7abc96e950",
+    "verified_claims": 17,
+    "inference_only_claims": 1,
+    "authority_ceiling": "TEXTBOOK",
+    "whole_book_completion": 0
+  },
+  "sources": [
+    {
+      "key": "GROVER",
+      "title": "A New Look at Modern Indian History",
+      "repository_path": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "edition": "32nd edition 2018, reprint 2018",
+      "physical_pages": 616,
+      "authority": "TEXTBOOK",
+      "rights": "UNRESOLVED",
+      "pages_used": [
+        [
+          230,
+          "200"
+        ],
+        [
+          233,
+          "203"
+        ],
+        [
+          234,
+          "204"
+        ]
+      ]
+    },
+    {
+      "key": "SPECTRUM",
+      "title": "A Brief History of Modern India",
+      "repository_path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "edition": "Revised and Enlarged Edition 2017",
+      "physical_pages": 805,
+      "authority": "TEXTBOOK",
+      "rights": "UNRESOLVED",
+      "pages_used": [
+        [
+          229,
+          "200"
+        ],
+        [
+          230,
+          "201"
+        ],
+        [
+          592,
+          "569"
+        ],
+        [
+          612,
+          "589"
+        ]
+      ]
+    },
+    {
+      "key": "DUBE",
+      "title": "A History of Modern India",
+      "repository_path": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "edition": "First published 2014",
+      "physical_pages": 481,
+      "authority": "TEXTBOOK",
+      "rights": "UNRESOLVED",
+      "pages_used": [
+        [
+          152,
+          "136"
+        ]
+      ]
+    },
+    {
+      "key": "NCERT",
+      "title": "Themes in Indian History, Part III",
+      "repository_path": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "edition": "Not established in inspected pages",
+      "physical_pages": 178,
+      "authority": "TEXTBOOK",
+      "rights": "UNRESOLVED",
+      "pages_used": [
+        [
+          52,
+          "306"
+        ],
+        [
+          53,
+          "307"
+        ]
+      ]
+    }
+  ],
+  "gaps": {
+    "total": 13,
+    "open_blocking": 8,
+    "unexecuted_checks": 4,
+    "blocking_ids": [
+      "H1858-G01",
+      "H1858-G02",
+      "H1858-G03",
+      "H1858-G05",
+      "H1858-G08",
+      "H1858-G09",
+      "H1858-G12",
+      "H1858-G13"
+    ],
+    "closed_ids": [
+      "H1858-G07"
+    ]
+  },
+  "reviews": [
+    {
+      "lane": "SOURCE",
+      "review_id": "AUD1-H1858-R1",
+      "reviewer_role": "Independent Auditor 1",
+      "model_family": "Qwen",
+      "artifact_revision": "d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35",
+      "verdict": "HOLD_PRIMARY_SOURCE",
+      "record": "work/topics/history-1858/reviews/auditor-1-source-review-r1.md",
+      "limits": [
+        "TEXTBOOK authority only",
+        "Primary Act absent",
+        "Primary Proclamation absent",
+        "Section 41 absent",
+        "Rights unresolved"
+      ]
+    },
+    {
+      "lane": "TEACHING",
+      "review_id": "AUD2-H1858-R4",
+      "reviewer_role": "Auditor 2",
+      "model_family": "Qwen",
+      "artifact_revision": "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b",
+      "verdict": "ACCEPT_FOR_SOURCE_AND_TECHNICAL_CLOSE",
+      "record": "work/topics/history-1858/reviews/auditor-2-teaching-r4.md",
+      "limits": [
+        "AI review, not learner evidence",
+        "No probe administered"
+      ]
+    },
+    {
+      "lane": "TECHNICAL",
+      "review_id": "AUD3-H1858-R4",
+      "reviewer_role": "Auditor 3",
+      "model_family": "Qwen",
+      "artifact_revision": "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b",
+      "verdict": "TECHNICAL_AND_PRINT_CHECKS_PASS_AT_R4",
+      "record": "work/topics/history-1858/reviews/auditor-3-technical-r4.md",
+      "limits": [
+        "Screen reader NOT RUN",
+        "Integrated build NOT RUN",
+        "Keyboard not applicable, not tested"
+      ]
+    },
+    {
+      "lane": "PROGRESSION",
+      "review_id": "PA-H1858-R4",
+      "reviewer_role": "Phase Architect",
+      "model_family": "Qwen",
+      "artifact_revision": "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b",
+      "verdict": "RECOMMEND_APPROVAL",
+      "record": "work/topics/history-1858/reviews/phase-architect-progression-r4.md",
+      "limits": [
+        "Progression step only",
+        "Not acceptance",
+        "Not release approval"
+      ]
+    },
+    {
+      "lane": "RELEASE",
+      "review_id": null,
+      "reviewer_role": "Owner",
+      "verdict": "NOT_RUN",
+      "record": null,
+      "limits": [
+        "Primary sources, rights and owner decision absent"
+      ]
+    }
+  ],
+  "phase_states": [
+    {
+      "phase": "P0",
+      "status": "DONE",
+      "note": "Topic identity and scope bounded"
+    },
+    {
+      "phase": "P1",
+      "status": "PARTIAL",
+      "note": "10 pages opened across four textbooks"
+    },
+    {
+      "phase": "P1.5",
+      "status": "PARTIAL",
+      "note": "Source lane reviewed; primary source branch held"
+    },
+    {
+      "phase": "P2",
+      "status": "DONE",
+      "note": "Charter outcomes defined"
+    },
+    {
+      "phase": "P3",
+      "status": "PARTIAL",
+      "note": "Coverage gaps recorded; whole-book census not attempted"
+    },
+    {
+      "phase": "P4",
+      "status": "DONE",
+      "note": "Visual form selected"
+    },
+    {
+      "phase": "P5",
+      "status": "DONE",
+      "note": "Technical plan and blueprint recorded"
+    },
+    {
+      "phase": "P6",
+      "status": "DONE",
+      "note": "r4 bounded draft reviewed and closed for teaching and technical checks"
+    },
+    {
+      "phase": "P7",
+      "status": "PARTIAL",
+      "note": "Five verified rows plus boundary table; A3 remains blocked on the charter seven-row requirement"
+    },
+    {
+      "phase": "P7.5",
+      "status": "NOT_RUN",
+      "note": "No consolidation yet"
+    },
+    {
+      "phase": "P8",
+      "status": "NOT_RUN",
+      "note": "No depth review yet"
+    },
+    {
+      "phase": "P9",
+      "status": "NOT_RUN",
+      "note": "No editorial review yet"
+    },
+    {
+      "phase": "P10",
+      "status": "DONE",
+      "note": "Auditor 2 R4 accepted at the r4 SHA; no learner testing"
+    },
+    {
+      "phase": "P10.5",
+      "status": "NOT_RUN",
+      "note": "No regression test yet"
+    },
+    {
+      "phase": "P11",
+      "status": "NOT_RUN",
+      "note": "Cross-chapter check not started"
+    },
+    {
+      "phase": "P12",
+      "status": "PARTIAL",
+      "note": "Print, greyscale and offline checks pass; screen reader NOT RUN"
+    },
+    {
+      "phase": "P13",
+      "status": "NOT_RUN",
+      "note": "Assembly not started"
+    },
+    {
+      "phase": "P14",
+      "status": "BLOCKED",
+      "note": "Release held on primary sources and rights"
+    },
+    {
+      "phase": "P15",
+      "status": "NOT_RUN",
+      "note": "No learner feedback"
+    },
+    {
+      "phase": "P16",
+      "status": "NOT_RUN",
+      "note": "No benchmark cycle"
+    }
+  ],
+  "next_action": "Commit the reviewed r4 tree. Keep canonical and public copies unpopulated until release clearance. Owner must obtain primary Act and Proclamation and decide rights.",
+  "release_note": "Not released. A1 and A3 blocked; A2 and A5 not run; A4 partial on the assistive-technology screen-reader proof; rights unresolved.",
+  "highest_honest_state": "TEACHING_AND_TECHNICAL_CLOSED at r4; not ACCEPTED, not RELEASE_CANDIDATE, not RELEASED."
+}

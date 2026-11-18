@@ -1,0 +1,409 @@
+# Pod 1 acquisition gaps and candidate claim checklist, Topic 2.
+# Nothing here is verified. Every claim is PENDING_SOURCE.
+# A gap is recorded instead of a guess.
+
+gaps_id: GAPS-POLITY-ART136-01
+topic_id: polity-art136
+charter_ref: G1-ART136
+branch: arena/deepai-master-factory
+commit: 350bdf3b326b92f4402890481fad206a845c2c5c
+register_ref: work/topics/polity-art136/evidence/source-register.yaml
+gap_date: 2026-11-18
+produced_by: research sub-agent, Pod 1
+producer_status: PRODUCER_CHECK_ONLY
+publication_approved: false
+
+gap_summary: >
+  The two sources that this charter makes mandatory are both absent from the
+  working tree: an official Constitution of India text and an official law report
+  or judgment copy. Four secondary files were opened and registered for
+  orientation. They can support a route taxonomy and a list of questions. They
+  cannot support clause wording, a judgment holding, or a verified legal
+  proposition. Five of five outcomes remain unserved and every candidate claim
+  stays PENDING_SOURCE.
+
+blocking: true
+outcomes_blocked:
+  - G1-ART136-O1
+  - G1-ART136-O2
+  - G1-ART136-O3
+  - G1-ART136-O4
+  - G1-ART136-O5
+
+gaps:
+  - id: GAP-ART136-01
+    severity: BLOCKING
+    requirement: Official Constitution of India text.
+    what_is_missing: >
+      An official publication of the Constitution of India, as amended, from the
+      Ministry of Law and Justice or the Legislative Department. No such file exists
+      in this working tree.
+    local_substitutes_that_are_only_secondary:
+      - LAX8E clause summaries at PDF 408 and 420, which paraphrase but do not quote.
+      - SGCON chapter 17 commentary at PDF 363 to 365, which paraphrases but does not quote.
+      - The two architecture design documents, which quote a draft of the clause and
+        expressly say the text must be verified first. They are not sources.
+    blocks_outcomes: [G1-ART136-O1, G1-ART136-O2, G1-ART136-O3, G1-ART136-O4]
+    safest_next_action: >
+      Obtain the official consolidated Constitution of India as a downloaded file
+      from the Legislative Department or India Code route approved by the owner.
+      Place it under a new folder such as polity/resource/official/, compute the
+      SHA-256 and the physical page count, open the page that carries Article 136,
+      record the printed page label as observed, and register it before any clause
+      claim is drafted.
+    acceptance_evidence: Opened official page with a registered locator pair and an independent check.
+    status: OPEN
+    stop_rule: >
+      Do not write clause wording, do not quote the clause, and do not teach a
+      category list until this gap closes.
+
+  - id: GAP-ART136-02
+    severity: BLOCKING
+    requirement: Official law report or official judgment copy.
+    what_is_missing: >
+      Any report volume with a cause title, citation, coram and disposal, or any
+      judgment copy published by the court. No AIR, SCC or SCR volume and no court
+      website judgment is present locally.
+    local_substitutes_that_are_only_secondary:
+      - ONLYIAS is a coaching compilation of case summaries. It is the only local case
+        file and it is demonstrated wrong at printed 47, where it calls the special
+        leave petition Article 131.
+      - SGCON footnote 14 cites Mohd Khalil Chisti versus State of Rajasthan, 2013.
+        That is a lead to a report, not a report.
+      - LAX8E page 422 quotes the Court with no case name, year or paragraph.
+    blocks_outcomes: [G1-ART136-O2, G1-ART136-O4]
+    safest_next_action: >
+      For each proposition that survives drafting, obtain the official judgment copy
+      from the Supreme Court website or the cited report volume, then open the
+      paragraph relied on and register the case name, citation, paragraph and the
+      printed page or paragraph locator. Close one proposition at a time rather than
+      collecting summaries.
+    acceptance_evidence: Opened judgment with paragraph locator and an independent check of the quoted words.
+    status: OPEN
+    stop_rule: No judgment holding may be stated while this gap is open.
+
+  - id: GAP-ART136-03
+    severity: BLOCKING
+    requirement: Clause 2 carve out confirmed from the official text.
+    what_is_missing: >
+      The exact class of courts or tribunals that clause 2 excludes. The two textbooks
+      describe it as military tribunals and courts martial, in slightly different
+      words. The official text was not opened.
+    local_substitutes_that_are_only_secondary:
+      - LAX8E PDF 408 and PDF 420.
+      - SGCON PDF 364.
+    blocks_outcomes: [G1-ART136-O1, G1-ART136-M3]
+    safest_next_action: Read clause 2 on the official page acquired under GAP-ART136-01 and record its words and its sub clause structure.
+    acceptance_evidence: The registered official page row plus a paraphrase that adds no category.
+    status: OPEN
+    stop_rule: No learner copy may state the exclusion class until this closes.
+
+  - id: GAP-ART136-04
+    severity: BLOCKING
+    requirement: Limits on the use of the power attributed correctly.
+    what_is_missing: >
+      The source for the practice based limits. The phrase sparingly and with caution
+      appears in LAX8E page 422 without attribution, and SGCON page 17.21 footnotes it
+      to a 2013 case and page 17.22 states six guidelines without a locator for each.
+      No official judgment was opened.
+    local_substitutes_that_are_only_secondary:
+      - LAX8E PDF 409.
+      - SGCON PDF 365.
+    blocks_outcomes: [G1-ART136-O4, G1-ART136-M5]
+    safest_next_action: >
+      Choose at most two practice limits for the first draft, obtain the official
+      judgment for each, and drop any limit that cannot be traced. Do not carry the
+      urgent public importance condition from a table into learner copy.
+    acceptance_evidence: One opened judgment paragraph per stated limit.
+    status: OPEN
+    stop_rule: No practice limit may be presented as text or as settled law while untraced.
+
+  - id: GAP-ART136-05
+    severity: BLOCKING
+    requirement: The Constituent Assembly quotation listed as a DL-0004 sample item.
+    what_is_missing: >
+      The official Constituent Assembly Debates report volume and page. Its content is
+      not established in any local file, and no local file reproduces it with a locator.
+    local_substitutes_that_are_only_secondary: NONE_IDENTIFIED
+    blocks_outcomes: [G1-ART136-O4]
+    safest_next_action: >
+      Obtain the official Debates volume from the Parliament digital library route
+      approved by the owner, open the cited sitting, and record volume, sitting date
+      and page. If the quotation cannot be located, drop it.
+    acceptance_evidence: Opened debate page with volume, sitting and page.
+    status: OPEN
+    stop_rule: Do not quote and do not paraphrase the Assembly item.
+
+  - id: GAP-ART136-06
+    severity: BLOCKING
+    requirement: The interlocutory and tribunal reach claims.
+    what_is_missing: >
+      A source that supports or limits the claim that special leave can be granted
+      against an interlocutory order and against a tribunal. Both textbooks say so.
+      Neither quotes the clause, and no judgment was opened.
+    local_substitutes_that_are_only_secondary:
+      - LAX8E PDF 408 aspect (ii).
+      - SGCON PDF 364 and Table 17.1 at PDF 365.
+    blocks_outcomes: [G1-ART136-O1, G1-ART136-O5, G1-ART136-M4]
+    safest_next_action: Read clause 1 on the official page, then take one tribunal example and one interlocutory example to an official judgment.
+    acceptance_evidence: Official clause page plus one judgment per example.
+    status: OPEN
+    stop_rule: Do not state these reaches as text guarantees.
+
+  - id: GAP-ART136-07
+    severity: BLOCKING
+    requirement: The grave injustice threshold and the wealth test.
+    what_is_missing: >
+      Any local source using the wealth test was not found at all. The grave injustice
+      wording appears only as a textbook guideline, not as clause wording and not with
+      a judgment locator.
+    local_substitutes_that_are_only_secondary:
+      - SGCON PDF 365 guideline four.
+      - LAX8E silent on both.
+    blocks_outcomes: [G1-ART136-O4, G1-ART136-M5]
+    safest_next_action: >
+      Treat both as misconceptions to test, not as claims to teach. Source them only if
+      a later draft needs them, and then only from an official judgment.
+    acceptance_evidence: Either an opened judgment or a recorded decision to omit.
+    status: OPEN
+    stop_rule: Do not present either phrase as constitutional text.
+
+  - id: GAP-ART136-08
+    severity: NON_BLOCKING_FOR_OUTLINE
+    requirement: Case summaries used in the chapter.
+    what_is_missing: >
+      Official copies of any case the chapter names. The only local compilation has a
+      demonstrated article number error and watermarks.
+    local_substitutes_that_are_only_secondary:
+      - ONLYIAS PDF 48, quarantined.
+    blocks_outcomes: [G1-ART136-O4, G1-ART136-O5]
+    safest_next_action: Keep a case list as leads only, and close each one through GAP-ART136-02 before it reaches a draft.
+    acceptance_evidence: Per case, an opened official copy.
+    status: OPEN
+    stop_rule: No case name may appear in learner copy without an opened official copy.
+
+  - id: GAP-ART136-09
+    severity: BLOCKING_FOR_RELEASE
+    requirement: Rights and file authenticity.
+    what_is_missing: >
+      Permission to store or reproduce text, and proof that the local files are
+      licensed copies. Every registered file is a third party download, and LAX8E
+      pages carry an added promotional footer that is not book content.
+    local_substitutes_that_are_only_secondary: ALL_REGISTERED_SOURCES
+    blocks_outcomes: [all]
+    safest_next_action: Owner decision on rights. Until then, store authored paraphrase and locators only, and export no raw page text.
+    acceptance_evidence: Recorded owner rights decision.
+    status: OPEN
+    stop_rule: Do not export raw text or page images from unresolved sources.
+
+  - id: GAP-ART136-10
+    severity: BLOCKING_FOR_RELEASE
+    requirement: Independent source review.
+    what_is_missing: Auditor 1 has not re-opened any page. Only the producer has.
+    local_substitutes_that_are_only_secondary: NOT_APPLICABLE
+    blocks_outcomes: [all]
+    safest_next_action: Route this register and the gaps file to an independent Auditor 1 who did not author them.
+    acceptance_evidence: A revision bound audit that names the inspected pages and method.
+    status: OPEN
+    stop_rule: No claim or page row may be upgraded by the producer alone.
+
+  - id: GAP-ART136-11
+    severity: NON_BLOCKING
+    requirement: Whole shelf coverage statement.
+    what_is_missing: >
+      No whole shelf scan was performed. Image only and encrypted files were not swept
+      page by page, and duplicate scans were not reconciled.
+    local_substitutes_that_are_only_secondary: NOT_APPLICABLE
+    blocks_outcomes: []
+    safest_next_action: Keep the coverage statement at ZERO and state the scope as a bounded orientation slice.
+    acceptance_evidence: Not required for this pod, because no completion is claimed.
+    status: RECORDED_LIMIT
+    stop_rule: Do not claim complete coverage of the local polity shelf.
+
+candidate_claims:
+  note: >
+    A checklist for the next pod. Each row is a proposition to verify, not a finding.
+    Where a local secondary page is given, the page was opened and registered, and it
+    still cannot verify the proposition.
+  rows:
+    - id: C-ART136-01
+      serves: [G1-ART136-O1]
+      claim_text: >
+        Clause 1 confers a discretionary power on the Supreme Court to grant special
+        leave to appeal from decisions of courts and tribunals in the territory of
+        India, and it opens with an override phrase directed at the preceding articles
+        of the same chapter.
+      exact_wording_established: false
+      local_secondary_lead: LAX8E PDF 408 and PDF 420
+      blocking_gaps: [GAP-ART136-01]
+      status: PENDING_SOURCE
+    - id: C-ART136-02
+      serves: [G1-ART136-O1]
+      claim_text: >
+        Clause 2 removes one class of courts or tribunals from clause 1, and that class
+        is connected with the armed forces.
+      exact_wording_established: false
+      local_secondary_lead: LAX8E PDF 420, SGCON PDF 364
+      blocking_gaps: [GAP-ART136-01, GAP-ART136-03]
+      status: PENDING_SOURCE
+    - id: C-ART136-03
+      serves: [G1-ART136-O2]
+      claim_text: >
+        Leave and appeal are two distinct stages, and a refusal of leave is not a
+        decision on the merits of the appeal.
+      exact_wording_established: false
+      local_secondary_lead: SGCON PDF 363 describes the gate, no local page states the negative
+      blocking_gaps: [GAP-ART136-01, GAP-ART136-02]
+      status: PENDING_SOURCE
+    - id: C-ART136-04
+      serves: [G1-ART136-O2]
+      claim_text: >
+        The Court decides whether to grant leave, and the leave decision is discretionary
+        rather than a right of the litigant.
+      exact_wording_established: false
+      local_secondary_lead: LAX8E PDF 408, SGCON PDF 364
+      blocking_gaps: [GAP-ART136-01]
+      status: PENDING_SOURCE
+    - id: C-ART136-05
+      serves: [G1-ART136-O3]
+      claim_text: >
+        Articles 132, 133 and 134 each require a High Court certificate or a stated
+        triggering condition, while Article 136 rests on the discretion of the Supreme
+        Court.
+      exact_wording_established: false
+      local_secondary_lead: LAX8E PDF 408, SGCON PDF 363
+      blocking_gaps: [GAP-ART136-01]
+      status: PENDING_SOURCE
+    - id: C-ART136-06
+      serves: [G1-ART136-O3]
+      claim_text: >
+        Article 132 appeals turn on a substantial question of law about the
+        interpretation of the Constitution.
+      exact_wording_established: false
+      local_secondary_lead: SGCON PDF 363, LAX8E PDF 408
+      blocking_gaps: [GAP-ART136-01]
+      status: PENDING_SOURCE
+    - id: C-ART136-07
+      serves: [G1-ART136-O3]
+      claim_text: >
+        Article 133 governs civil appeals on a certificate, and the former monetary
+        threshold was removed by a constitutional amendment.
+      exact_wording_established: false
+      local_secondary_lead: LAX8E PDF 408, SGCON PDF 363
+      blocking_gaps: [GAP-ART136-01]
+      status: PENDING_SOURCE
+    - id: C-ART136-08
+      serves: [G1-ART136-O3]
+      claim_text: >
+        Article 134 governs criminal appeals, including a death sentence route that does
+        not depend on a certificate.
+      exact_wording_established: false
+      local_secondary_lead: LAX8E PDF 408, SGCON PDF 364
+      blocking_gaps: [GAP-ART136-01]
+      status: PENDING_SOURCE
+    - id: C-ART136-09
+      serves: [G1-ART136-O3]
+      claim_text: >
+        Article 134A provides the certificate mechanism for appeals to the Supreme Court,
+        and the textbooks attribute its insertion to the forty fourth amendment.
+      exact_wording_established: false
+      local_secondary_lead: SGCON PDF 363 states the forty fourth amendment, not cross checked
+      blocking_gaps: [GAP-ART136-01]
+      status: PENDING_SOURCE
+    - id: C-ART136-10
+      serves: [G1-ART136-O4]
+      claim_text: >
+        The clause does not itself set a gravity threshold, a wealth condition or a
+        final order rule, so limits on its use are a matter of judicial practice.
+      exact_wording_established: false
+      local_secondary_lead: none, and the local tables add conditions that the clause summaries do not contain
+      blocking_gaps: [GAP-ART136-01, GAP-ART136-04, GAP-ART136-07]
+      status: PENDING_SOURCE
+    - id: C-ART136-11
+      serves: [G1-ART136-O4]
+      claim_text: >
+        The Supreme Court has described the power as one to be exercised sparingly in
+        special or extraordinary circumstances.
+      exact_wording_established: false
+      local_secondary_lead: LAX8E PDF 409 unattributed, SGCON PDF 364 footnotes a 2013 case
+      blocking_gaps: [GAP-ART136-02, GAP-ART136-04]
+      status: PENDING_SOURCE
+    - id: C-ART136-12
+      serves: [G1-ART136-O1, G1-ART136-O5]
+      claim_text: >
+        Special leave can be sought against an interlocutory order as well as a final
+        order.
+      exact_wording_established: false
+      local_secondary_lead: LAX8E PDF 408, SGCON PDF 365
+      blocking_gaps: [GAP-ART136-02, GAP-ART136-06]
+      status: PENDING_SOURCE
+    - id: C-ART136-13
+      serves: [G1-ART136-O1, G1-ART136-O5]
+      claim_text: >
+        Special leave can be sought against a tribunal and not only against a High Court,
+        subject to the clause 2 carve out.
+      exact_wording_established: false
+      local_secondary_lead: LAX8E PDF 408, SGCON PDF 364
+      blocking_gaps: [GAP-ART136-01, GAP-ART136-03, GAP-ART136-06]
+      status: PENDING_SOURCE
+    - id: C-ART136-14
+      serves: [G1-ART136-O5]
+      claim_text: >
+        Availability on a new fact pattern can be decided by applying the clause limits
+        and the stated practice limits separately.
+      exact_wording_established: false
+      local_secondary_lead: none, because this is an assessment design decision
+      blocking_gaps: [GAP-ART136-01, GAP-ART136-02]
+      status: PENDING_SOURCE
+
+conflicts_to_preserve:
+  - id: CONFLICT-ART136-01
+    between: SGCON PDF 365 Table 17.1 row (vi) and LAX8E PDF 408
+    conflict: >
+      SGCON adds that special leave is available only where the case involves matters of
+      urgent public importance. LAX8E does not state that condition.
+    resolution: NOT_RESOLVED
+    handling: Do not average. Do not teach the condition until an official source supports it.
+  - id: CONFLICT-ART136-02
+    between: SGCON PDF 364 and LAX8E PDF 420
+    conflict: >
+      SGCON says the appeal lies from any court including Administrative Tribunals
+      except courts martial. LAX8E says except a military tribunal and court martial.
+      The two carve outs are worded differently and neither is the clause text.
+    resolution: NOT_RESOLVED
+    handling: Wait for the official clause 2 page.
+  - id: CONFLICT-ART136-03
+    between: SGCON PDF 365 Table 17.1 row (v) and LAX8E PDF 408
+    conflict: >
+      SGCON states that a granted petition gets immediate consideration and priority
+      over the regular list. LAX8E is silent on listing practice.
+    resolution: NOT_RESOLVED
+    handling: Omit from learner copy unless an official source supports it.
+  - id: CONFLICT-ART136-04
+    between: ONLYIAS PDF 48 and LAX8E PDF 420
+    conflict: >
+      ONLYIAS labels the special leave petition as Article 131. Article 131 is the
+      original jurisdiction provision, and LAX8E item 9 at printed 433 assigns special
+      leave to Article 136.
+    resolution: RESOLVED_AGAINST_ONLYIAS_ON_SECONDARY_GROUNDS
+    handling: ONLYIAS is quarantined. The point still needs an official text page.
+  - id: CONFLICT-ART136-05
+    between: SGCON PDF 363 and the official amendment record
+    conflict: >
+      SGCON attributes the insertion of Article 134A to the forty fourth amendment.
+      No official amendment record was opened to confirm the number.
+    resolution: NOT_RESOLVED
+    handling: Do not state the amendment number in learner copy yet.
+
+acquisition_order:
+  - 1 Obtain and register the official Constitution of India text. Closes GAP-ART136-01 and GAP-ART136-03.
+  - 2 Read and register the Article 136 page, both clauses, as the first official row.
+  - 3 Obtain one official judgment for the practice limit chosen for O4. Closes part of GAP-ART136-02 and GAP-ART136-04.
+  - 4 Obtain the official Constituent Assembly Debates page only if the Assembly item is kept. Closes GAP-ART136-05.
+  - 5 Obtain the official certification for Articles 132 to 134A only to the depth O3 needs.
+  - 6 Owner rights decision, then independent Auditor 1 review. Closes GAP-ART136-09 and GAP-ART136-10.
+
+next_action: >
+  Acquire the official Constitution of India text under an owner approved route,
+  register its hash and physical page count, and open the page carrying Article 136.
+  Do not draft clause wording before that page is registered.

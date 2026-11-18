@@ -1,0 +1,431 @@
+# Pod 1 evidence source register, Topic 2.
+# Every page row below was opened in this working tree. No page is calculated.
+# No claim is verified here. Secondary text is orientation only.
+
+register_id: SRCREG-POLITY-ART136-01
+topic_id: polity-art136
+charter_ref: G1-ART136
+branch: arena/deepai-master-factory
+commit: 350bdf3b326b92f4402890481fad206a845c2c5c
+register_date: 2026-11-18
+produced_by: research sub-agent, Pod 1
+producer_status: PRODUCER_CHECK_ONLY
+claim_status_ceiling: PENDING_SOURCE
+publication_approved: false
+independent_review: NOT_RUN
+
+official_source_audit:
+  method:
+    - Repository file listing of every PDF and EPUB outside .git.
+    - Filename and path search for constitution, judgment, report, AIR, SCC and SCR.
+    - Git index search with git ls-files for tracked constitution or judgment files.
+    - Full text scan of every polity PDF that carries a text layer for the clause 1
+      opening phrase and for the phrase special leave.
+    - Text scan of all markdown, text and HTML files for the clause 1 opening phrase.
+  constitution_of_india_official_text:
+    status: ABSENT
+    evidence: >
+      No file in this working tree is a publication of the Constitution of India by
+      the Ministry of Law and Justice, the Legislative Department, India Code or any
+      other official publisher. The clause 1 opening phrase was found in no polity
+      PDF and in no repository text file except the two architecture design documents,
+      which are not sources. A design document quoting a clause is a drafting lead,
+      not an opened official page.
+  official_law_report_or_judgment_copy:
+    status: ABSENT
+    evidence: >
+      No AIR, SCC or SCR volume is present. No judgment copy bearing a court cause
+      title, neutral citation, coram and disposal is present. The only case material
+      is a coaching compilation of case summaries, which is a lead at best.
+  consequence: >
+    Clause level teaching for Article 136 is blocked. The five outcomes cannot pass
+    their evidence gates from local files. No legal proposition in this package is
+    marked verified.
+
+sources:
+  - key: LAX8E
+    source_id: SRC-3187a709c64ced924b18f4d0e831fbb27f4c9cd87fac4c298a31f2e4cd1cd82b
+    sha256: 3187a709c64ced924b18f4d0e831fbb27f4c9cd87fac4c298a31f2e4cd1cd82b
+    path: polity/resource/Laxmikant 8th edition (M. Laxmikant) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+    author: M. Laxmikanth
+    title: Indian Polity
+    edition_statement: >
+      Eighth edition as printed in the running header of every inspected page
+      (INDIAN POLITY BY M LAXMIKANTH 8TH EDITION). Imprint page not opened, so the
+      year, printing and publisher statement are not established.
+    physical_pdf_page_count: 1186
+    text_layer: READABLE
+    authority: TEXTBOOK_SECONDARY
+    rights: UNRESOLVED_NO_RAW_EXPORT
+    authenticity_note: >
+      Each inspected page carries an added promotional footer line that is not book
+      content. The file hash proves byte identity only. It does not establish a
+      licensed copy, an edition year or factual reliability.
+    opened_pages:
+      - pdf_page: 408
+        printed_page: "421"
+        method: VISUAL_AND_TEXT_READ
+        visual_confirmed: true
+        observed: >
+          Section (d) Appeal by Special Leave, with four listed aspects: discretionary
+          and not claimable as of right, available in a final or interlocutory
+          judgment, may relate to any matter, and may be granted against any court or
+          tribunal except a military court. Running header and footer folio 421 read
+          on the rendered page.
+        limits: Paraphrase of what this textbook says. Not the constitutional text.
+      - pdf_page: 409
+        printed_page: "422"
+        method: VISUAL_AND_TEXT_READ
+        visual_confirmed: true
+        observed: >
+          A quotation attributed to the Supreme Court that the power is exceptional
+          and overriding and must be exercised sparingly and with caution. The page
+          gives no case name, year, volume or paragraph for the quotation. Running
+          header and footer folio 422 read on the rendered page.
+        limits: Unattributed textbook quotation. It cannot support a judgment proposition.
+      - pdf_page: 413
+        printed_page: "426"
+        method: VISUAL_AND_TEXT_READ
+        visual_confirmed: true
+        observed: >
+          Table 26.1 comparing the Indian and American Supreme Courts. Row 3 credits
+          the Indian court with very wide discretion to grant special leave against
+          any court or tribunal except military. Footer folio 426 read on the
+          rendered page.
+        limits: Comparative table. No clause text and no case citation.
+      - pdf_page: 420
+        printed_page: "433"
+        method: VISUAL_AND_TEXT_READ
+        visual_confirmed: true
+        observed: >
+          Numbered list of judicial review provisions. Item 9 states that Article 136
+          authorises the Supreme Court to grant special leave to appeal from any court
+          or tribunal except a military tribunal and court martial. Footer folio 433
+          read on the rendered page.
+        limits: One sentence summary. It is not the wording of clause 1 or clause 2.
+
+  - key: SGCON
+    source_id: SRC-0aa165597082a4495a8beb01621af32f5c605fa06f3ba65936519118142edc77
+    sha256: 0aa165597082a4495a8beb01621af32f5c605fa06f3ba65936519118142edc77
+    path: polity/resource/Indian Constitution  Indain Polity For Civil Service Preliminary  Main Examinations (S. G. Subramanian) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+    author: S. G. Subramanian
+    title: Indian Constitution and Indian Polity for Civil Service Preliminary and Main Examinations
+    edition_statement: >
+      Not established. The opened pages are chapter 17 pages with chapter based
+      folios 17.20 to 17.22 and no imprint page was opened.
+    physical_pdf_page_count: 521
+    text_layer: READABLE
+    authority: TEXTBOOK_SECONDARY
+    rights: UNRESOLVED_NO_RAW_EXPORT
+    authenticity_note: No promotional overlay observed on the inspected pages.
+    opened_pages:
+      - pdf_page: 363
+        printed_page: "17.20"
+        method: VISUAL_AND_TEXT_READ
+        visual_confirmed: true
+        observed: >
+          Appellate jurisdiction taxonomy in four categories, with appeal by special
+          leave as the fourth. States that the Article 134A certificate is not
+          binding on the Supreme Court. Header folio 17.20 read on the rendered page.
+        limits: Textbook taxonomy. It cannot settle the relationship between the routes.
+      - pdf_page: 364
+        printed_page: "17.21"
+        method: VISUAL_AND_TEXT_READ
+        visual_confirmed: true
+        observed: >
+          Section Appeal by Special Leave. Describes the jurisdiction as of the
+          widest amplitude over the court appealed from, the nature of the decision,
+          the nature of the proceeding and the grounds, and calls it a plenary
+          jurisdiction. Footnotes cite P. M. Bakshi, Constitution of India, 13th
+          edition, page 157, and Mohd Khalil Chisti versus State of Rajasthan, 2013.
+        limits: >
+          Both footnotes are themselves secondary. The case is a lead to an official
+          report, not a verified judgment proposition. The Bakshi page is a digest,
+          not an official publication of the Constitution.
+      - pdf_page: 365
+        printed_page: "17.22"
+        method: VISUAL_AND_TEXT_READ
+        visual_confirmed: true
+        observed: >
+          Table 17.1 contrasting ordinary appeal with appeal by special leave, plus
+          six numbered practice guidelines. The table adds conditions that are not in
+          the textbook's own clause summary, including a requirement of urgent public
+          importance.
+        limits: >
+          Table entries are the author's synthesis. Because they add conditions not
+          shown in any opened official text, they must not travel into learner copy
+          as law.
+
+  - key: ONLYIAS
+    source_id: SRC-7fdf77523612403f21a5c214c39629416ecfbc5ee42374cde33547e888989873
+    sha256: 7fdf77523612403f21a5c214c39629416ecfbc5ee42374cde33547e888989873
+    path: polity/resource/A Complete Solution to Important Judgements and Their Significance for upsc civil services examination (Only IAS) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+    author: Only IAS
+    title: A Complete Solution to Important Judgements and their Significance
+    edition_statement: >
+      Not established. The contents page was opened and shows a numbered case list.
+      No imprint page and no year statement was observed.
+    physical_pdf_page_count: 61
+    text_layer: READABLE
+    authority: COACHING_COMPILATION_LEAD_ONLY
+    rights: UNRESOLVED_NO_RAW_EXPORT
+    authenticity_note: >
+      Branded coaching material with watermarks. It is not a law report and not a
+      judgment copy.
+    opened_pages:
+      - pdf_page: 2
+        printed_page: "1"
+        method: TEXT_READ
+        visual_confirmed: false
+        observed: Contents page of case summaries by topic.
+        limits: Identity and scope only. No legal content.
+      - pdf_page: 48
+        printed_page: "47"
+        method: VISUAL_AND_TEXT_READ
+        visual_confirmed: true
+        observed: >
+          Item 19 Pardoning Power, case K M Nanavati versus State of Maharashtra
+          (1959). The page labels the special leave petition as Article 131 and states
+          that a special leave petition and the Governor pardoning power cannot
+          operate together. Footer folio 47 read on the rendered page.
+        limits: >
+          This entry is wrong on the article number, since Article 131 is original
+          jurisdiction, and it is unreliable on the case. The page is retained only as
+          a documented example of why a coaching compilation cannot be authority. No
+          proposition from this page may be used.
+
+  - key: JNPANDEY
+    source_id: SRC-25d86f1f3c7f9723771fbe396cab1682506bbadf2281226ec2861cd1995c95d1
+    sha256: 25d86f1f3c7f9723771fbe396cab1682506bbadf2281226ec2861cd1995c95d1
+    path: polity/resource/JN Pandey - constitution (JN Pandey) (Z-Library).pdf
+    author: J. N. Pandey
+    title: Constitutional Law of India, Hindi rendering
+    edition_statement: Not established. No imprint page was opened in a readable encoding.
+    physical_pdf_page_count: 550
+    text_layer: CORRUPT_MAPPING
+    authority: TEXTBOOK_SECONDARY
+    rights: UNRESOLVED_NO_RAW_EXPORT
+    authenticity_note: >
+      Body text is set in a legacy Devanagari font whose extracted characters do not
+      map to Unicode. Search returns nothing usable even though pages render. The
+      printed folio in Latin digits does extract.
+    opened_pages:
+      - pdf_page: 5
+        printed_page: NONE_OBSERVED
+        method: TEXT_READ
+        visual_confirmed: false
+        observed: Preface text in unmapped legacy font.
+        limits: Unreadable as text. No legal content taken.
+      - pdf_page: 10
+        printed_page: NONE_OBSERVED
+        method: TEXT_READ
+        visual_confirmed: false
+        observed: Contents list in unmapped legacy font.
+        limits: Unreadable as text. No legal content taken.
+      - pdf_page: 100
+        printed_page: "66"
+        method: TEXT_READ
+        visual_confirmed: false
+        observed: Folio 66 extracts, body mapping corrupt.
+        limits: Folio only. No content taken.
+      - pdf_page: 300
+        printed_page: "264"
+        method: TEXT_READ
+        visual_confirmed: false
+        observed: Folio 264 extracts, body mapping corrupt.
+        limits: Folio only. No content taken.
+      - pdf_page: 470
+        printed_page: "433"
+        method: TEXT_READ
+        visual_confirmed: false
+        observed: Folio 433 extracts, body mapping corrupt.
+        limits: Folio only. No content taken.
+    folio_observation: >
+      The physical to printed offset is 34 at PDF page 100, 36 at PDF page 300 and
+      37 at PDF page 470. Because the offset is not constant, no page in this file may
+      be derived for any other physical page. This is a worked example of why the
+      architecture bans calculated pages.
+
+listed_not_registered:
+  - path: polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+    sha256: b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510
+    physical_pdf_page_count: 1198
+    text_layer: READABLE
+    probe_result: >
+      Special leave hits at PDF pages 203, 420, 421, 426, 428, 433, 814 and 987.
+      No clause 1 opening phrase found anywhere in the file.
+    reason_not_registered: >
+      A second scan of the same textbook with different bytes and a different page
+      offset. Its pages were not opened. Page numbers from LAX8E must never be
+      transferred to this file.
+  - path: polity/resource/Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk).pdf
+    sha256: 625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302
+    physical_pdf_page_count: 513
+    text_layer: IMAGE_BACKED
+    probe_result: Only 2 of 513 pages return any text. No searchable locator.
+    reason_not_registered: >
+      Image only. An Article 136 locator cannot be found without a visual sweep of a
+      513 page scan, and the work is a textbook in any case. Not inspected for this
+      topic.
+  - path: polity/resource/Introduction to the Constitution of India by D D Basu (z-lib.org).pdf
+    sha256: c18681e7b93931010fc8e5d2cea0e9d37b6df52a59f6fcfa89fcb99d1912cf7d
+    physical_pdf_page_count: 248
+    text_layer: IMAGE_BACKED
+    probe_result: No page returns text.
+    reason_not_registered: >
+      Image only and a different partial copy. Not inspected for this topic. The
+      repository note that Basu is image only is confirmed for these two files.
+  - path: architecture/kimi for webapp.md
+    sha256: not_recorded
+    physical_pdf_page_count: not_applicable
+    text_layer: READABLE
+    probe_result: >
+      Contains a rendering of the clause 1 wording and a rule table that opens with
+      the clause 1 phrase.
+    reason_not_registered: >
+      Architecture design input, not a source. Read only. Quoting a clause is not
+      opening an official page. This file was not modified.
+  - path: architecture/rag claude for webapp.md
+    sha256: not_recorded
+    physical_pdf_page_count: not_applicable
+    text_layer: READABLE
+    probe_result: >
+      Contains a draft lesson paragraph quoting clause 1 and an instruction to verify
+      the text first.
+    reason_not_registered: >
+      Architecture design input, not a source. Read only. It states the text must be
+      verified first, and it has not been. This file was not modified.
+
+page_ledger:
+  - source_key: LAX8E
+    pdf_page: 408
+    printed_page: "421"
+    disposition: EXTRACTED
+    claim_ids: []
+    omissions: Orientation only. Not a whole page census.
+  - source_key: LAX8E
+    pdf_page: 409
+    printed_page: "422"
+    disposition: EXTRACTED
+    claim_ids: []
+    omissions: Orientation only. Unattributed quotation retained as a gap.
+  - source_key: LAX8E
+    pdf_page: 413
+    printed_page: "426"
+    disposition: EXTRACTED
+    claim_ids: []
+    omissions: Orientation only. Single comparison row read.
+  - source_key: LAX8E
+    pdf_page: 420
+    printed_page: "433"
+    disposition: EXTRACTED
+    claim_ids: []
+    omissions: Orientation only. Single numbered item read.
+  - source_key: SGCON
+    pdf_page: 363
+    printed_page: "17.20"
+    disposition: EXTRACTED
+    claim_ids: []
+    omissions: Orientation only. Taxonomy read, not the full chapter.
+  - source_key: SGCON
+    pdf_page: 364
+    printed_page: "17.21"
+    disposition: EXTRACTED
+    claim_ids: []
+    omissions: Orientation only. Footnotes recorded as leads, not sources.
+  - source_key: SGCON
+    pdf_page: 365
+    printed_page: "17.22"
+    disposition: EXTRACTED
+    claim_ids: []
+    omissions: Orientation only. Table conditions retained as a conflict to check.
+  - source_key: ONLYIAS
+    pdf_page: 2
+    printed_page: "1"
+    disposition: EXTRACTED
+    claim_ids: []
+    omissions: Identity only.
+  - source_key: ONLYIAS
+    pdf_page: 48
+    printed_page: "47"
+    disposition: QUARANTINED
+    claim_ids: []
+    omissions: Error documented. Nothing usable extracted.
+  - source_key: JNPANDEY
+    pdf_page: 5
+    printed_page: NONE_OBSERVED
+    disposition: UNREADABLE
+    claim_ids: []
+    omissions: Legacy font mapping.
+  - source_key: JNPANDEY
+    pdf_page: 10
+    printed_page: NONE_OBSERVED
+    disposition: UNREADABLE
+    claim_ids: []
+    omissions: Legacy font mapping.
+  - source_key: JNPANDEY
+    pdf_page: 100
+    printed_page: "66"
+    disposition: FOLIO_ONLY
+    claim_ids: []
+    omissions: Body unreadable as text.
+  - source_key: JNPANDEY
+    pdf_page: 300
+    printed_page: "264"
+    disposition: FOLIO_ONLY
+    claim_ids: []
+    omissions: Body unreadable as text.
+  - source_key: JNPANDEY
+    pdf_page: 470
+    printed_page: "433"
+    disposition: FOLIO_ONLY
+    claim_ids: []
+    omissions: Body unreadable as text.
+
+coverage:
+  official_sources_registered: 0
+  secondary_sources_registered: 4
+  opened_page_rows: 14
+  page_rows_measured_by_calculation: 0
+  claim_rows_verified: 0
+  whole_shelf_completion: ZERO
+  scope_statement: >
+    A bounded orientation slice over four secondary files. Not a whole shelf census,
+    not the polity book, and not a substitute for the constitutional text.
+
+validation:
+  date: 2026-11-18
+  performed_by: research sub-agent, Pod 1
+  checks:
+    - check: YAML parse
+      tool: python yaml.safe_load
+      result: PASS
+      detail: Three YAML files parse without error.
+    - check: SHA-256 recomputation
+      tool: python hashlib
+      result: PASS
+      detail: All four registered sources match their recorded digest byte for byte.
+    - check: Physical page count
+      tool: PyMuPDF fitz.open and len()
+      result: PASS
+      detail: 1186, 521, 61 and 550 as declared.
+    - check: Page pair presence
+      tool: PyMuPDF text read of each recorded page
+      result: PASS
+      detail: >
+        Every recorded physical page is inside the measured file and every recorded
+        printed label was found in that page's own text. Single digit and chapter
+        style labels were confirmed at their own position on the page, not by
+        substring alone. No page value was produced by arithmetic.
+    - check: Page ledger consistency
+      tool: python set comparison
+      result: PASS
+      detail: The fourteen ledger rows match the fourteen opened page rows exactly.
+    - check: Prohibited dash scan
+      tool: python count of U+2014 and U+2013
+      result: PASS
+      detail: Zero em-dash and zero en-dash in the four generated files.
+  not_run:
+    - Independent Auditor 1 re-open of every page.
+    - Rights determination.
+    - Any whole shelf census.

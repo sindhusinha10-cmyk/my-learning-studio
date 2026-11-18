@@ -1,0 +1,925 @@
+schema: "master-evidence-packet/1"
+packet_set_id: "EP-H1858"
+topic_id: "history-1858"
+charter_ref: "G1-1858"
+source_register_ref: "work/topics/history-1858/evidence/source-register.yaml"
+evidence_revision: "POST_AUDIT_AUD1-H1858-R1"
+imported_pack_commit: "ef0c20826039009ec496b7c8dc43320467c9b00b"
+
+scope:
+  committed_evidence_units: 18
+  selected_page_rows: 10
+  whole_book_completion: 0
+  page_census: "NONE"
+  exact_quotations: 0
+  inference_units: 1
+  bounded_slice_statement: |
+    This packet set converts only the 18 committed evidence units and the 10 selected page rows of the
+    imported pack. It is not a whole-book census of any source and does not claim that no relevant page
+    exists elsewhere. Every selected page row keeps PARTIAL_TOPIC_SELECTION.
+
+status_mapping:
+  imported_claim_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+  master_claim_status_used: "UNVERIFIED"
+  reason: |
+    The master schema reserves SOURCE_VERIFIED for a claim that has an independent opened-source record at
+    the same evidence revision. No such independent record exists for this pack. The producer status is
+    preserved verbatim in imported_status, and the master status stays UNVERIFIED. BOOK_ATTESTED is not
+    claimed either, because the pack records producer inspection only and no independent page attestation.
+  coverage_status: "PARTIAL_TOPIC_SELECTION"
+  review_status: "AUDITED_AUD1-H1858-R1"
+  review_record: "work/topics/history-1858/reviews/auditor-1-source-review-r1.md"
+  review_basis_claim_semantic_sha256: "d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+  post_audit_claim_semantic_sha256: "cd5b7215923df7fbd1625ac9fb5a26782f64b74ca37c26bf02415b7abc96e950"
+  semantic_delta_note: "The only semantic-field change after review is the per-packet review-status qualifier, which changed from NOT RUN to the AUD1-H1858-R1 scope note. Claim text, locators, authority, context links, conflicts and factual limits are unchanged."
+  post_audit_status_note: |
+    Status promotion changes only the status and review fields. The claim text, locators, inspection methods, qualifiers, context links, conflicts and limits are unchanged. The content hash recorded above is the exact semantic snapshot the independent reviewer inspected. E15 remains UNVERIFIED because it is an inference.
+
+source_identity_index:
+  GROVER:
+    source_id: "SRC-5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6"
+    repository_path: "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf"
+    sha256: "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6"
+    edition_statement: "32nd edition 2018, reprint 2018; visually checked PDF4"
+    physical_pdf_page_count: 616
+    authority: "TEXTBOOK"
+    rights: "UNRESOLVED"
+  SPECTRUM:
+    source_id: "SRC-0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f"
+    repository_path: "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf"
+    sha256: "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f"
+    edition_statement: "Revised and Enlarged Edition 2017; extracted PDF1-2, different bytes from older pilot 2019 copy"
+    physical_pdf_page_count: 805
+    authority: "TEXTBOOK"
+    rights: "UNRESOLVED"
+  DUBE:
+    source_id: "SRC-e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852"
+    repository_path: "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf"
+    sha256: "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852"
+    edition_statement: "First published 2014; extracted PDF2"
+    physical_pdf_page_count: 481
+    authority: "TEXTBOOK"
+    rights: "UNRESOLVED"
+  NCERT:
+    source_id: "SRC-f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102"
+    repository_path: "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf"
+    sha256: "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102"
+    edition_statement: "Edition/year not established in inspected pages"
+    physical_pdf_page_count: 178
+    authority: "TEXTBOOK"
+    rights: "UNRESOLVED"
+
+locator_invariant: |
+  Every locator carries a source_key that resolves in source_identity_index, a real physical PDF page within
+  the measured page count, an observed printed page, the producer inspection method, and the page coverage
+  status. The pair_check field records that the pair was compared with evidence.json and coverage.json.
+  No page value in this file was calculated, interpolated or transferred from another edition.
+
+conflict_register:
+  - conflict_id: "CFR-01"
+    kind: "CLAIM_CONFLICT_SCAN"
+    status: "NONE_RECORDED"
+    statement: |
+      No direct contradiction between the 18 committed evidence units was recorded in the imported pack.
+      Agreement between secondary textbooks is not independent verification of a fact.
+  - conflict_id: "CFR-02"
+    kind: "SOURCE_IDENTITY_CONFLICT"
+    status: "UNRESOLVED"
+    statement: |
+      The inspected Spectrum file states 2017 on its own title pages. A separate local file named
+      Spectrum_Modern_India_2020_Edition.pdf was identified by the older pilot as a 2019 title page. They are
+      different files with different bytes. No page offset may move between them.
+    guard: "Hash, path, edition and locator travel together. Locators in this packet set resolve only to the 2017 file hash."
+  - conflict_id: "CFR-03"
+    kind: "INTERNAL_TENSION_WITHIN_ONE_SOURCE"
+    status: "UNRESOLVED"
+    statement: |
+      E05 cites GROVER PDF 230 / printed 200 for an eight Crown nominee and seven Court of Directors account
+      of initial selection, with later co-option. During page-pair validation, GROVER PDF 233 / printed 203
+      was also seen to describe a Council of fifteen members appointed at first for life and later for periods
+      of 10 to 15 years. The two opened pages describe appointment, selection and tenure in different terms and
+      neither page reconciles them. This is an intake observation at an already opened page, not a new evidence
+      unit, and it does not add a nineteenth claim.
+    affected_claim_ids: ["H1858-E05", "H1858-E04"]
+    blocks: "Any learner statement on appointment, tenure, eligibility or vacancy rules."
+    does_not_block: "The bounded statement that the Secretary of State was assisted by a Council of India in London, with composition marked as a single secondary account."
+    required_action: "Auditor 1 opens GROVER PDF 230 and 233 together and the primary Act before any composition or tenure detail is taught."
+
+packets:
+  - packet_id: "EP-H1858-01"
+    claim_id: "H1858-E01"
+    title: "Company government and Crown sovereignty"
+    claim_text: >-
+      The 1858 settlement transferred government from the East India Company to the Crown. This changed the
+      governing authority; it did not itself end colonial rule.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 233
+        printed_page: "203"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "SPECTRUM"
+        pdf_page: 229
+        printed_page: "200"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "SPECTRUM"
+        pdf_page: 612
+        printed_page: "589"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Secondary descriptions agree; not an independently collated Act transcript."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E02", "H1858-E15"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "Cannot establish the Act's exact words or the legal form of the transfer."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-02"
+    claim_id: "H1858-E02"
+    title: "The rebellion and the decision to transfer"
+    claim_text: >-
+      These accounts connect the administrative settlement to the crisis exposed by the revolt of 1857,
+      rather than treating 1858 as an isolated institutional redesign.
+    extraction_type: "PARAPHRASE"
+    claim_type: "INTERPRETATION"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 233
+        printed_page: "203"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "SPECTRUM"
+        pdf_page: 229
+        printed_page: "200"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Causal framing from secondary accounts, not proof that every change happened at once."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E01"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "Causal framing is an interpretation, not a dated sequence of decisions."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-03"
+    claim_id: "H1858-E03"
+    title: "The metropolitan office"
+    claim_text: >-
+      The Secretary of State for India was a British cabinet minister through whom Crown government of India
+      was conducted, with responsibility to Parliament described by Spectrum.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "SPECTRUM"
+        pdf_page: 612
+        printed_page: "589"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "DUBE"
+        pdf_page: 152
+        printed_page: "136"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Responsibility to British institutions did not mean representative control by Indians."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E04", "H1858-E07"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "Parliamentary accountability is described generally, not quoted from the Act."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-04"
+    claim_id: "H1858-E04"
+    title: "The London advisory body"
+    claim_text: >-
+      The Secretary of State was assisted by a Council of India of fifteen. This London body must not be
+      confused with the Governor-General's council operating in India.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 233
+        printed_page: "203"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "SPECTRUM"
+        pdf_page: 612
+        printed_page: "589"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "DUBE"
+        pdf_page: 152
+        printed_page: "136"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Do not turn a general advisory description into a legal conclusion about every financial power."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E03", "H1858-E06"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01", "CFR-03"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "The size of the Council is a secondary statement. Its powers, especially financial concurrence, are not established."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-05"
+    claim_id: "H1858-E05"
+    title: "Initial Council selection"
+    claim_text: >-
+      Grover describes eight initial Council members nominated by the Crown and seven initially selected by
+      the Court of Directors, with later replacement by council co-option.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    single_source: true
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 230
+        printed_page: "200"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Single secondary-source statement. Initial arrangements and later vacancies are different questions; verify against the Act before statutory publication."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+      - "Only one source states this selection account. CFR-03 records a separate tenure and appointment summary on another page of the same textbook."
+    context_claim_ids: ["H1858-E04", "H1858-E06"]
+    conflicts: []
+    conflict_register_refs: ["CFR-03"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "No second source in this pack corroborates the eight and seven account."
+      - "Tenure, eligibility and vacancy rules are not established."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-06"
+    claim_id: "H1858-E06"
+    title: "Ending dual control"
+    claim_text: >-
+      The change ended the earlier Company/Board of Control arrangement for Indian affairs and concentrated
+      metropolitan direction in Crown government through the Secretary of State.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 230
+        printed_page: "200"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "SPECTRUM"
+        pdf_page: 592
+        printed_page: "569"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "SPECTRUM"
+        pdf_page: 612
+        printed_page: "589"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Do not interpret this as the abolition of every council or tier of administration."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E04"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "The words dual control are a description, not a statutory term quoted from the Act."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-07"
+    claim_id: "H1858-E07"
+    title: "Government in India continued"
+    claim_text: >-
+      The Governor-General continued to head government in India; the new Viceroy designation expressed
+      Crown representation rather than replacement by a separately staffed second office.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 234
+        printed_page: "204"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "DUBE"
+        pdf_page: 152
+        printed_page: "136"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "SPECTRUM"
+        pdf_page: 612
+        printed_page: "589"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Grover explicitly distinguishes customary designation from statutory title. Exact legal title history requires primary confirmation."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E03", "H1858-E15"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "Does not establish whether the Viceroy designation had statutory force at any later date."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-08"
+    claim_id: "H1858-E08"
+    title: "Canning"
+    claim_text: >-
+      Grover identifies Lord Canning as first Viceroy; Spectrum associates the announcement at Allahabad
+      with Canning.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 233
+        printed_page: "203"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "SPECTRUM"
+        pdf_page: 229
+        printed_page: "200"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "No inference that Canning first became Governor-General in November 1858."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: []
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "Does not establish the exact date of any appointment or the ceremony's documentary record."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-09"
+    claim_id: "H1858-E09"
+    title: "Act versus announcement"
+    claim_text: >-
+      Spectrum places parliamentary passage of the Act on 2 August 1858 and the Queen's Proclamation
+      announcement at Allahabad on 1 November 1858. These are distinct events and instruments.
+    extraction_type: "PARAPHRASE"
+    claim_type: "DATE"
+    authority: "TEXTBOOK"
+    single_source: true
+    locators:
+      - source_key: "SPECTRUM"
+        pdf_page: 229
+        printed_page: "200"
+        inspection: "TEXT_READ"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Date attribution is to this secondary source; primary Act/proclamation not inspected."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+      - "Only one source in this pack supplies both dates."
+    context_claim_ids: ["H1858-E02"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "Both dates remain secondary and unconfirmed against an official record."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-10"
+    claim_id: "H1858-E10"
+    title: "Territorial assurance"
+    claim_text: >-
+      The proclamation account rejects further territorial expansion and promises respect for princes'
+      rights and dignity, while also describing their subordination to Crown paramountcy.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 230
+        printed_page: "200"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "SPECTRUM"
+        pdf_page: 230
+        printed_page: "201"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "An assurance to princes is not independence, equal sovereignty or evidence of universal compliance."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E11", "H1858-E12"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "A secondary summary of an assurance is not the Proclamation's exact wording."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-11"
+    claim_id: "H1858-E11"
+    title: "Religious assurance"
+    claim_text: >-
+      Spectrum reports a promise of religious freedom without interference from British officials.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    single_source: true
+    locators:
+      - source_key: "SPECTRUM"
+        pdf_page: 230
+        printed_page: "201"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Promise must be distinguished from subsequent practice and from an absolute modern legal guarantee."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+      - "Only one source in this pack records this assurance."
+    context_claim_ids: ["H1858-E10"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "Does not establish implementation or an enforceable right."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-12"
+    claim_id: "H1858-E12"
+    title: "Law and public employment"
+    claim_text: >-
+      The proclamation account promises impartial protection under law and opportunities in service without
+      racial or religious exclusion; Grover notes that later recruitment arrangements restricted access in
+      practice.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "SPECTRUM"
+        pdf_page: 230
+        printed_page: "201"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "GROVER"
+        pdf_page: 230
+        printed_page: "200"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "A promise is not evidence of immediate equal access. The cited discussion of 1861 must not be redated to 1858."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E18"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "Promise and later practice are separate facts and must stay separate in learner copy."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-13"
+    claim_id: "H1858-E13"
+    title: "Conditional amnesty"
+    claim_text: >-
+      Grover describes an amnesty excluding persons convicted of directly participating in the murder of
+      British subjects.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    single_source: true
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 230
+        printed_page: "200"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Do not simplify this to unconditional pardon for every rebel or a primary-text legal test; inspect the actual proclamation for exact scope."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+      - "Only one source in this pack records the exception."
+    context_claim_ids: ["H1858-E10"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "The exact legal scope and wording of the exception are not established."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-14"
+    claim_id: "H1858-E14"
+    title: "India Office expenditure"
+    claim_text: >-
+      Grover states that salaries, pensions and establishment charges of the India Office were paid from
+      Indian government revenues.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    single_source: true
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 234
+        printed_page: "204"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Does not establish a particular statutory clause or the wording of the Secretary's own salary provision."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+      - "Payment from Indian revenues must not be presented as the Section 41 financial concurrence rule."
+    context_claim_ids: ["H1858-E04"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "A financing fact is not the missing financial concurrence clause."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-15"
+    claim_id: "H1858-E15"
+    title: "Continuity alongside institutional change"
+    claim_text: >-
+      Grover emphasizes continuity of the Governor-General and civil/military services, while Banerjee-Dube
+      locates the new authority in Crown/India Office institutions. A change of sovereign governance can
+      coexist with administrative continuity.
+    extraction_type: "INFERENCE"
+    claim_type: "INTERPRETATION"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "GROVER"
+        pdf_page: 230
+        printed_page: "200"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+      - source_key: "DUBE"
+        pdf_page: 152
+        printed_page: "136"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Interpretive synthesis; not an assertion that the change was meaningless."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E01", "H1858-E07"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "UNVERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Typed as INFERENCE and cannot inherit the source status of either textbook page."
+      - "Not a whole-page census."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-16"
+    claim_id: "H1858-E16"
+    title: "Repression is part of the context"
+    claim_text: >-
+      NCERT describes slow British reconquest in the Gangetic plain, military coercion and attempts to
+      split resistance through differentiated treatment of landholders.
+    extraction_type: "PARAPHRASE"
+    claim_type: "FACT"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "NCERT"
+        pdf_page: 52
+        printed_page: "306"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Context only. Do not use this page as evidence for the Act's sections or Council membership."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E02"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "The NCERT text layer is corrupt; the producer read the page visually."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-17"
+    claim_id: "H1858-E17"
+    title: "Representations need criticism"
+    claim_text: >-
+      NCERT explains that surviving accounts and pictures are uneven: official British records are
+      abundant, rebel perspectives scarcer, and pictures can express the producers' political viewpoint.
+    extraction_type: "PARAPHRASE"
+    claim_type: "INTERPRETATION"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "NCERT"
+        pdf_page: 53
+        printed_page: "307"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "A visual of a proclamation ceremony is not automatically documentary evidence of the exact event."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: []
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "The NCERT text layer is corrupt; the producer read the page visually."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+  - packet_id: "EP-H1858-18"
+    claim_id: "H1858-E18"
+    title: "Avoid retrospective reform bundles"
+    claim_text: >-
+      The settlement of 1858 must be distinguished from subsequent council/legislative reforms:
+      Banerjee-Dube's discussion moves from the new London structure into the separate Councils Act of 1861.
+    extraction_type: "PARAPHRASE"
+    claim_type: "INTERPRETATION"
+    authority: "TEXTBOOK"
+    locators:
+      - source_key: "DUBE"
+        pdf_page: 152
+        printed_page: "136"
+        inspection: "VISUAL"
+        coverage_status: "PARTIAL_TOPIC_SELECTION"
+        pair_check: "MATCH"
+    qualifiers:
+      - "Selected page gives transition, not exhaustive coverage of 1861 or later legislation."
+      - "TEXTBOOK authority, not primary statute, an official gazette or a law report."
+      - "Page coverage is PARTIAL_TOPIC_SELECTION."
+      - "Independent opened-source review AUD1-H1858-R1 covers E01 to E14 and E16 to E18 at TEXTBOOK authority; E15 remains an inference."
+    context_claim_ids: ["H1858-E12"]
+    conflicts: []
+    conflict_register_refs: ["CFR-01"]
+    status: "SOURCE_VERIFIED"
+    imported_status: "PRODUCER_SUPPORTED_SECONDARY_PENDING_INDEPENDENT_REVIEW"
+    reviewed_by: "AUD1-H1858-R1"
+    review_revision: "AUD1-H1858-R1:d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35"
+    limits:
+      - "Not a whole-page census."
+      - "1861 is a pointer outside the bounded topic and is not described as an 1858 event."
+      - "Rights unresolved, so no raw text is exported here."
+    as_of: null
+    raw_export: false
+
+page_ledger:
+  summary:
+    physical_page_rows: 10
+    all_rows_status: "PARTIAL_TOPIC_SELECTION"
+    whole_book_completion: 0
+    page_census: "NONE"
+    note: |
+      Each row records a selected page, not a whole-page census. Disposition EXTRACTED means some topic
+      elements were captured. It does not mean the page was exhausted. The imported coverage status is
+      preserved separately as coverage_status.
+  rows:
+    - source_key: "GROVER"
+      pdf_page: 230
+      printed_page: "200"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E05", "H1858-E06", "H1858-E10", "H1858-E12", "H1858-E13", "H1858-E15"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"
+    - source_key: "GROVER"
+      pdf_page: 233
+      printed_page: "203"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E01", "H1858-E02", "H1858-E04", "H1858-E08"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"
+    - source_key: "GROVER"
+      pdf_page: 234
+      printed_page: "204"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E07", "H1858-E14"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"
+    - source_key: "SPECTRUM"
+      pdf_page: 229
+      printed_page: "200"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E01", "H1858-E02", "H1858-E08", "H1858-E09"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"
+    - source_key: "SPECTRUM"
+      pdf_page: 230
+      printed_page: "201"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E10", "H1858-E11", "H1858-E12"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"
+    - source_key: "SPECTRUM"
+      pdf_page: 592
+      printed_page: "569"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E06"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"
+    - source_key: "SPECTRUM"
+      pdf_page: 612
+      printed_page: "589"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E01", "H1858-E03", "H1858-E04", "H1858-E06", "H1858-E07"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"
+    - source_key: "DUBE"
+      pdf_page: 152
+      printed_page: "136"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E03", "H1858-E04", "H1858-E07", "H1858-E15", "H1858-E18"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"
+    - source_key: "NCERT"
+      pdf_page: 52
+      printed_page: "306"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E16"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"
+    - source_key: "NCERT"
+      pdf_page: 53
+      printed_page: "307"
+      disposition: "EXTRACTED"
+      coverage_status: "PARTIAL_TOPIC_SELECTION"
+      claim_ids: ["H1858-E17"]
+      omissions: "Other page elements and later developments not exhaustively captured; not a whole-page census."
+      pair_check: "MATCH"

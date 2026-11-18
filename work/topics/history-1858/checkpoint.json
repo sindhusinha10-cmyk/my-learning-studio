@@ -1,0 +1,177 @@
+{
+  "checkpoint_id": "H1858-CP-2026-11-18-04",
+  "recorded_at": "2026-11-18",
+  "workspace": "F:/Code by Akshat/mppsc deepai",
+  "branch": "arena/deepai-master-factory",
+  "local_head": "350bdf3b326b92f4402890481fad206a845c2c5c",
+  "expected_baseline": "01232f8c2a0ddc38e184e54ba04321877fc61666",
+  "remote_head": "29cd1f0749a623e9780f369f6d1079e2601dac9d",
+  "branch_mismatch": {
+    "status": "OPEN",
+    "statement": "Local HEAD is not the launch baseline. The workspace was not reset, merged or switched.",
+    "merge_base_local_expected": "6e1e89773f09faff7bffe54d0dfec0a03f17eac6",
+    "expected_is_remote_ancestor": true,
+    "prompt_recovery": "_temp/FINAL-DEEPAI-MASTER-PROMPT.md from 01232f8"
+  },
+  "governing_prompt": {
+    "path": "_temp/FINAL-DEEPAI-MASTER-PROMPT.md",
+    "sha256": "c486ddeea04bed6804be5229be0dbbbdb047f4f562110c2a059b96e23b287b65",
+    "lines": 609,
+    "read_complete": true
+  },
+  "architecture": {
+    "path": "architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md",
+    "sha256": "56800d48b3429ae87185b44aa3025615f55d4c6355eb20608d3fe9873c86bb74"
+  },
+  "queue_item": {
+    "topic_id": "history-1858",
+    "charter_id": "G1-1858",
+    "stage": "TEACHING_AND_TECHNICAL_CLOSED_R4",
+    "artifact_status": "DRAFT_R4_TEACHING_TECH_CLOSED",
+    "release_status": "HELD"
+  },
+  "evidence": {
+    "revision": "POST_AUDIT_AUD1-H1858-R1",
+    "review_basis_claim_semantic_sha256": "d1ef3efd8508fe10cf91ebb1b0cc46b047159da4315ad0ff971219a771b83d35",
+    "post_audit_claim_semantic_sha256": "cd5b7215923df7fbd1625ac9fb5a26782f64b74ca37c26bf02415b7abc96e950",
+    "packet_sha256_at_review": "640972e799b6b60d51c1f241daa572a90bbb054d73054d46e122c11f87e1be70",
+    "packet_sha256_current": "3b424cfa010f98c83fe3839db09ecb24f00aacb17e159615d1cd6af2c1ea8183",
+    "verified_claims": 17,
+    "inference_only_claims": 1,
+    "authority_ceiling": "TEXTBOOK",
+    "whole_book_completion": 0
+  },
+  "reviews": {
+    "source": {
+      "review_id": "AUD1-H1858-R1",
+      "model": "deepai/qwen-3.8-flash",
+      "verdict": "HOLD_PRIMARY_SOURCE",
+      "record": "work/topics/history-1858/reviews/auditor-1-source-review-r1.md",
+      "status": "COMPLETE"
+    },
+    "teaching": {
+      "review_id": "AUD2-H1858-R4",
+      "model": "deepai/qwen-3.8-flash",
+      "verdict": "ACCEPT_FOR_SOURCE_AND_TECHNICAL_CLOSE",
+      "record": "work/topics/history-1858/reviews/auditor-2-teaching-r4.md",
+      "status": "COMPLETE_AT_R4"
+    },
+    "technical": {
+      "review_id": "AUD3-H1858-R4",
+      "model": "deepai/qwen-3.8-flash",
+      "verdict": "TECHNICAL_AND_PRINT_CHECKS_PASS_AT_R4",
+      "record": "work/topics/history-1858/reviews/auditor-3-technical-r4.md",
+      "status": "COMPLETE_AT_R4",
+      "limits": [
+        "Screen reader NOT RUN",
+        "Integrated build X12 NOT RUN",
+        "Keyboard not applicable, not tested"
+      ]
+    },
+    "release": {
+      "status": "NOT_RUN",
+      "required_authority": "owner"
+    },
+    "progression": {
+      "review_id": "PA-H1858-R4",
+      "model": "deepai/qwen-3.8-flash",
+      "verdict": "RECOMMEND_APPROVAL",
+      "record": "work/topics/history-1858/reviews/phase-architect-progression-r4.md",
+      "status": "COMPLETE_AT_R4"
+    }
+  },
+  "open_blockers": [
+    "Official Government of India Act 1858 not opened",
+    "Provenance-bearing Proclamation reproduction not opened",
+    "Section 41 financial concurrence not established",
+    "Council tenure, eligibility and vacancy rules not established",
+    "Source rights unresolved",
+    "Territories visual row unsupported",
+    "European troops visual row unsupported",
+    "Governor-General Council composition unsupported",
+    "Assistive-technology screen-reader proof not run",
+    "Learner testing not run",
+    "Owner release approval not run",
+    "Reviewed r4 tree not yet committed",
+    "Branch mismatch remains open",
+    "Canonical history/book/src and webapp/public/book copies not made before release clearance"
+  ],
+  "in_flight": {
+    "status": "NONE",
+    "note": "All r4 reviews and the progression gate are terminal. No delegated task is running."
+  },
+  "artifacts_created": [
+    "work/topics/history-1858/reviews/auditor-1-source-review-r1.md",
+    "work/topics/history-1858/reviews/phase-architect-planning-r1.md",
+    "work/topics/history-1858/reviews/auditor-2-teaching-r1.md",
+    "work/topics/history-1858/content/draft-r1.html",
+    "work/topics/history-1858/content/draft-r1-claims.yaml",
+    "work/topics/history-1858/content/draft-r2.html",
+    "work/topics/history-1858/content/draft-r2-claims.yaml",
+    "speckit/history/module-17b-crown-rule/01-SPECIFICATION.md",
+    "speckit/history/module-17b-crown-rule/02-TECHNICAL-PLAN.md",
+    "speckit/history/module-17b-crown-rule/03-TASKS.md",
+    "speckit/history/module-17b-crown-rule/04-TEST-PLAN.md",
+    "work/factory/COLD-START-CHECK.md",
+    "work/factory/FREE-MODEL-ADMISSION-MATRIX.md",
+    "work/factory/STUDIO-INTEGRATION-PLAN.md",
+    "work/factory/BASELINE-BUILD-OBSERVATION.md",
+    "decisions/DR-1858-001-AUTHORITY-AND-DEVIATIONS.md",
+    "work/topics/history-1858/studio-record.json",
+    "work/topics/history-1858/content/draft-r3.html",
+    "work/topics/history-1858/content/draft-r3-claims.yaml",
+    "work/topics/history-1858/content/draft-r4.html",
+    "work/topics/history-1858/content/draft-r4-claims.yaml",
+    "work/topics/history-1858/reviews/auditor-2-teaching-r2.md",
+    "work/topics/history-1858/reviews/auditor-2-teaching-r3.md",
+    "work/topics/history-1858/reviews/auditor-3-technical-r2.md",
+    "work/topics/history-1858/reviews/auditor-2-teaching-r4.md",
+    "work/topics/history-1858/reviews/auditor-3-technical-r4.md",
+    "work/topics/history-1858/reviews/phase-architect-progression-r4.md",
+    "decisions/DR-1858-002-PROGRESSION-R4.md",
+    "work/topics/history-1858/evidence/gaps.yaml"
+  ],
+  "free_routes": [
+    "deepai/deepseek-v4.1-flash",
+    "deepai/qwen-3.8-flash"
+  ],
+  "fallback": {
+    "paid_fallback": "FORBIDDEN",
+    "unknown_cost": "DO_NOT_CALL",
+    "no_free_route": "FREE_CAPACITY_UNAVAILABLE"
+  },
+  "next_safe_action": "Commit the reviewed r4 tree at the recorded hashes. Keep history/book/src and webapp/public/book unpopulated until release clearance. The owner must obtain the primary Act and Proclamation and decide rights; the assistive-technology screen-reader proof remains outstanding.",
+  "resume_instruction": "Read this checkpoint, the two decision records, all review records, and the frozen r4 artifacts. Do not reset, merge or switch. Do not reopen r1 to r3. Release is held on A1, rights and owner approval.",
+  "draft_r2": {
+    "html_path": "work/topics/history-1858/content/draft-r2.html",
+    "html_sha256": "d5aa9ff0049a8fdd534120d4f80b9b45f4f6ae4aa9b23edba9f8e1836846917d",
+    "html_bytes": 52954,
+    "claims_path": "work/topics/history-1858/content/draft-r2-claims.yaml",
+    "claims_sha256": "6e2b9cf03df6cb21b43df0d851f356f63ed1190aaacdf1ebb633b82559cb2a23",
+    "status": "FROZEN_FOR_REVIEW",
+    "review_ready": true
+  },
+  "draft_r4": {
+    "html_path": "work/topics/history-1858/content/draft-r4.html",
+    "html_sha256": "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b",
+    "html_bytes": 53257,
+    "claims_path": "work/topics/history-1858/content/draft-r4-claims.yaml",
+    "claims_sha256": "fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b",
+    "status": "TEACHING_AND_TECHNICAL_CLOSED",
+    "review_ready": false
+  },
+  "highest_honest_state": "TEACHING_AND_TECHNICAL_CLOSED at r4 hashes; not ACCEPTED, not RELEASE_CANDIDATE, not RELEASED.",
+  "cancelled_runs": [
+    {
+      "task_id": "node:delegated-task:command%3Amcp%3A69833ed8-8bc8-43c1-991d-9d4ab3fc4f1e%3Adelegate-task%3Adeepai-factory-auditor3-1858-r3",
+      "reason": "Superseded by r4 after Auditor 2 R3 requested two boundary fixes; no r3 technical record was written."
+    }
+  ],
+  "draft_r3": {
+    "html_path": "work/topics/history-1858/content/draft-r3.html",
+    "html_sha256": "9874a3defa472066266b4653ff7a6bcce7b637dc0d72c76fdca048a3a19703dd",
+    "claims_path": "work/topics/history-1858/content/draft-r3-claims.yaml",
+    "claims_sha256": "5223a80c3367258b390fa3fc8853e78625a983af8b210173913937e5d101eca5",
+    "status": "SUPERSEDED_BY_R4"
+  }
+}
