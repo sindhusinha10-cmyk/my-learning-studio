@@ -113,9 +113,9 @@
   <g transform="translate(50, 480)">
     <rect x="0" y="0" width="280" height="80" fill="#fff" stroke="#ccc" stroke-width="1" rx="4"/>
     <text x="10" y="20" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1a1a2e">Hierarchy Key</text>
-    <text x="10" y="40" font-family="system-ui, sans-serif" font-size="10" fill="#1a1a2e">▲ Pyramid tiers = British appointed officials</text>
-    <text x="10" y="55" font-family="system-ui, sans-serif" font-size="10" fill="#1a1a2e">■ Bands = ICS / Indian subordinate staff</text>
-    <text x="10" y="70" font-family="system-ui, sans-serif" font-size="10" fill="#c0392b">▬▬▬ Red dashed box = ICS Steel Frame</text>
+    <text x="10" y="40" font-family="system-ui, sans-serif" font-size="10" fill="#1a1a2e">Pyramid tiers: British appointed officials</text>
+    <text x="10" y="55" font-family="system-ui, sans-serif" font-size="10" fill="#1a1a2e">Bands: ICS / Indian subordinate staff</text>
+    <text x="10" y="70" font-family="system-ui, sans-serif" font-size="10" fill="#c0392b">Red dashed box: ICS Steel Frame</text>
   </g>
   
   <!-- Semantic text twin as comment -->
