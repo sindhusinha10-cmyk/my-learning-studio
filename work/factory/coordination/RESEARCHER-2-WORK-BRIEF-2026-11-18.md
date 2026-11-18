@@ -148,12 +148,13 @@ File name: `MSG-YYYYMMDD-HHMM-<from>-<seq>.md`. Append-only. Reply in the other 
 
 ## 8. Slot etiquette
 
-1. The DeepAI account allows two active DeepAI children or launched threads at one time. It is account-wide and includes nested children.
-2. The two slots are currently held by the Visual and Coverage sub-architects. No free DeepAI slot exists at dispatch time.
-3. Take `NO_SLOT` tasks first. Most Researcher 2 tasks are source reading and file work and need no DeepAI child.
-4. If you need a DeepAI child, write to `to-lead/` with the task ID and the exact child prompt. The Lead will tell you when a slot frees.
-5. If you have a free lane and the Lead does not, claim the next `OPEN` task. If the Lead has a free lane and you do not, the Lead claims it. The claim line in `CLAIMS.log` decides.
-6. Release the slot and the claim when the task is done or blocked.
+1. The Lead can hold two active direct DeepAI children at one time. A third direct child was refused. Nested lanes have shown their own two-child scope, so do not rely on the total across the account being capped at two.
+2. The two direct slots are held by the Visual and Coverage sub-architects. No direct DeepAI slot is free at dispatch time.
+3. The Antigravity GUI lanes (Kilo, Cline, iCline, Antigravity) do not consume a DeepAI slot. See `LANE-REGISTER.md`. Do not use a GUI lane without a claim line.
+4. Take `NO_SLOT` tasks first. Most Researcher 2 tasks are source reading and file work and need no DeepAI child.
+5. If you need a DeepAI child, write to `to-lead/` with the task ID and the exact child prompt. The Lead will tell you when a slot frees.
+6. If you have a free lane and the Lead does not, claim the next `OPEN` task. If the Lead has a free lane and you do not, the Lead claims it. The claim line in `CLAIMS.log` decides.
+7. Release the slot and the claim when the task is done or blocked.
 
 ## 9. Evidence standard
 

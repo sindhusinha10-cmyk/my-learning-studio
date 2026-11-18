@@ -1,10 +1,10 @@
 # Lead Status
 
 Owner: Lead Architect
-Updated: 2026-11-18 15:27 IST
+Updated: 2026-11-18 15:37 IST
 Branch: `arena/deepai-master-factory`
-Remote tip: `4fafaf8`
-Fresh-clone tip: `4fafaf8`
+Remote tip: `70114a5`
+Fresh-clone tip: `70114a5`
 
 ## What is complete
 
@@ -18,10 +18,10 @@ Fresh-clone tip: `4fafaf8`
 
 | Lane | State | Current work |
 |---|---|---|
-| Sub-Architect Visual and Teaching | `IN_PROGRESS` | r5 visual plan, seven-row coverage verdict, beta critic round 2, LP-01 probe re-key |
-| Sub-Architect Whole-Book Coverage and Quality | `IN_PROGRESS` | Eight governance documents, readiness ledger, scorecard, QA fixtures and reruns |
+| Sub-Architect Visual and Teaching | `IN_PROGRESS` | r5 visual plan, seven-row coverage verdict, beta critic round 2 complete, probe answerability check running |
+| Sub-Architect Whole-Book Coverage and Quality | `IN_PROGRESS` | Eight governance documents, readiness ledger, scorecard, QA fixtures and reruns, run 4 |
 
-Both lanes are in their third run. They occupy both DeepAI slots. No DeepAI child slot is free right now.
+Both lanes are in their third and fourth runs. They occupy both of the Lead's direct DeepAI slots. Nested children run in their own scope. No direct DeepAI slot is free right now.
 
 ## Free GUI lanes
 
@@ -79,9 +79,9 @@ These files are not on the remote. The sub-architect rules forbid them to commit
 
 | Slot | Holder | State |
 |---|---|---|
-| DeepAI 1 | Visual and Teaching sub-architect | `ACTIVE` |
-| DeepAI 2 | Whole-Book Coverage and Quality sub-architect | `ACTIVE` |
-| DeepAI 3 | None | `PROVIDER_LIMIT` |
+| DeepAI direct 1 | Visual and Teaching sub-architect | `ACTIVE` |
+| DeepAI direct 2 | Whole-Book Coverage and Quality sub-architect | `ACTIVE` |
+| DeepAI direct 3 | None | `REFUSED_WHEN_TWO_ACTIVE` |
 | Kilo GUI | Not dispatched | `READY` |
 | Cline GUI | Not dispatched | `READY` |
 | iCline GUI | Not dispatched | `READY` |

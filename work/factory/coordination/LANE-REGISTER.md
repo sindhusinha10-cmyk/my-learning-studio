@@ -8,7 +8,7 @@ Purpose: use the free GUI lanes in Antigravity alongside the two DeepAI slots, w
 
 ## 1. Why these lanes exist
 
-The DeepAI account allows two active DeepAI children or launched threads at one time. That cap does not apply to Kilo Code, Cline, iCline, or Antigravity when they run as separate GUI sessions on separate free models. Those lanes add capacity without consuming a DeepAI slot.
+The DeepAI orchestration layer refuses a third direct child in the same parent scope. The Lead observed the refusal when two direct children were active. Nested lanes have shown their own two-child scope, so the safe rule is two active children per scope, checked before every dispatch. That cap does not apply to Kilo Code, Cline, iCline, or Antigravity when they run as separate GUI sessions on separate free models. Those lanes add capacity without consuming a DeepAI slot.
 
 They do not add independence. A free model reviewing a free model is still a same-family review unless the review record says otherwise. Every lane output is `PROPOSED` until a named human or a different-family reviewer accepts it.
 

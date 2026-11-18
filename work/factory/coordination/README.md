@@ -136,7 +136,7 @@ The Lead checks the mailbox at the start and end of each work session. Researche
 
 ## 6. Claim and slot etiquette
 
-1. The DeepAI account allows at most two active DeepAI subagents or launched threads at one time. The limit is account-wide and includes nested children.
+1. The Lead can hold at most two active direct DeepAI children at one time. A third direct child was refused with the provider message about two active subagents. Nested lanes have shown their own two-child scope, so do not assume the total across the account is capped at two.
 2. A participant that uses a non-DeepAI lane does not consume a DeepAI slot. A participant that deploys DeepAI children does consume one.
 3. Before starting a task, append one line to `CLAIMS.log`:
 
@@ -153,7 +153,7 @@ The Lead checks the mailbox at the start and end of each work session. Researche
 5. One participant, one claimed task at a time. Release before claiming the next.
 6. If two participants claim the same task in the same minute, the earlier line wins and the later participant takes the next task.
 7. If a task needs a DeepAI slot and none is free, mark it `WAITING_SLOT` in your status file and take a no-slot task instead.
-8. Never start a second DeepAI child while two are already active. The provider will refuse it, and a refused call is not a dispatch.
+8. Never start a third direct DeepAI child in the same scope while two are already active. The provider will refuse it, and a refused call is not a dispatch.
 9. The Antigravity GUI lanes (Kilo, Cline, iCline, Antigravity) do not consume a DeepAI slot. They still follow the claim, ownership, and output rules in this file and in `LANE-REGISTER.md`.
 10. A GUI lane may run at the same time as the two DeepAI children, but one lane takes one task only. Do not run two lanes on the same task.
 
