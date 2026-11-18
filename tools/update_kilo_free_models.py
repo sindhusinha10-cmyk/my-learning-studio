@@ -13,12 +13,8 @@ import urllib.request
 
 PAT_DIR = r"C:\Users\AkshatSinha\Documents\avd\pat avd"
 TARGET_PATHS = [
-    r"C:\Users\AkshatSinha\Documents\avd\mppsc avd\kilo.json",
     r"C:\Users\AkshatSinha\Documents\avd\mppsc avd\.kilo\kilo.jsonc",
     r"C:\Users\AkshatSinha\.config\kilo\kilo.jsonc",
-    r"C:\Users\AkshatSinha\.config\kilo\kilo.json",
-    r"C:\Users\AkshatSinha\.kilo\kilo.jsonc",
-    r"C:\Users\AkshatSinha\.kilo\kilo.json",
 ]
 
 def read_key(filename):
