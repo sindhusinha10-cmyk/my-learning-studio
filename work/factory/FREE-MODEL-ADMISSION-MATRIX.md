@@ -15,6 +15,18 @@ No inference probe may run before price and permission checks for its route. A m
 
 Both routes are used through the app-owned delegation system. The live catalogue confirms their availability in the DeepAI provider with the inherited model `deepai/deepseek-v4.1-flash`.
 
+## Owner-directed provisional Cline coding route
+
+Owner direction on 2026-11-18 permits Cline free models for specialist coding work, with the DeepAI free routes as fallback.
+
+| Route | Role | Admission state | Limits |
+|---|---|---|---|
+| `acpRegistry_cline` / `cohere/north-mini-code:free` | Coding and tooling specialist | CATALOG OBSERVED, NOT TESTED | Cohere North Mini Code, free suffix, 256K context, up to 64K output, Apache 2.0. Account entitlement and zero-cost routing are unconfirmed. |
+| `acpRegistry_cline` / `recursive/flint-v1.0:free` | Coding fallback | CATALOG OBSERVED, NOT TESTED | Recursive Flint, free suffix, coding-agent model. Account entitlement and zero-cost routing are unconfirmed. |
+| `deepai/deepseek-v4.1-flash` | Final fallback | Admitted free route | Use if both Cline free routes fail or cannot be proven zero-cost. |
+
+This provisional route does not override the no-paid-spillover rule. Before the first Cline coding call, record the provider, exact model ID, options, observation time, and result. If the account shows a zero allowance, a paid requirement, or an unknown charge, stop and use the DeepAI free fallback. Do not remove the `:free` suffix. Do not select a metered Cline model.
+
 ## Not admitted for delegated work
 
 The live catalogue lists many additional DeepAI, Cline, Antigravity and other routes. They remain `NOT ADMITTED` for this factory unless all of the following are recorded:

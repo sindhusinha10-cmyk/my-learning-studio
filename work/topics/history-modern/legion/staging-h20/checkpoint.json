@@ -1,0 +1,15 @@
+{
+  "checkpointId": "STAGING-H20-CP-001",
+  "phase": "P0-P1 (wave 1 in flight)",
+  "goalId": "H20-H24 sequential production, Stream B",
+  "resumeInstruction": "Resume with: (1) collect wave-1 results (D1 national narrative on DeepSeek, S3 source intake on Qwen); (2) dispatch queued H20-D2-MP (DeepSeek), H20-S4-CHAPTER-AUDIT (MiniMax), H20-S5-KILO-RUNTIME (GLM) as slots free; (3) draft H20-CLAIM-COVERAGE.tsv from dossiers + source intake; (4) write H20-BLUEPRINT.md + SPEC-HIS-H20.md (speckit format per history/speckit/SPEC-HIS-H17 precedent); (5) independent review wave on Qwen + third-family model; (6) authoring wave on DeepSeek (MP sections + revision companion + visuals spec); (7) integrate into staging HTML; (8) tests T1-T6; (9) repair round; (10) checkpoint + commit staged artifacts to arena/deepai-master-factory (staging only, no canonical writes).",
+  "inFlight": ["H20-D1-NATIONAL", "H20-S3-SOURCE-INTAKE"],
+  "filesOwned": "work/topics/history-modern/legion/staging-h20/**",
+  "hardRules": ["zero em/en dash", "canonical sources only", "no JS teaching content", "no MP fact without coverage row", "no fabricated worker acknowledgment", "no Stream A edits", "no branch switch/reset"],
+  "nextAction": "await wave-1 completion notifications, then continue",
+  "userDirectivesLog": [
+    "Owner directive: use different free models as specialist subagents; tough work to DeepSeek; distribute so no single agent (including controller) is overloaded; github/git work stays with the controller thread.",
+    "Owner directive: no subagent count limit intent expressed, but orchestrator caps concurrency at 2; queued dispatch recorded honestly.",
+    "Owner directive: use GSD/Speckit/BMAD artifacts as applicable (speckit spec format adopted for H20)."
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "registryId": "STAGING-H20-TASK-REGISTRY-001",
+  "updatedAt": "wave-1-dispatch",
+  "lane": "Stream B / H20",
+  "controller": "DeepAI Legion Stream B Chapter Architect (DeepAI Code thread d6953b5c-d460-44c0-a3fb-dfd255afc863)",
+  "branch": "arena/deepai-master-factory (no branch switch performed)",
+  "launchPack": {
+    "source": "origin/arena/0bc8aeb1-mp",
+    "commit": "0cbf9274",
+    "files": [
+      "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-STREAM-B-LAUNCH.md",
+      "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-RECONCILIATION-REVIEW.md",
+      "work/researcher-2/knowledge-base/deepai-prompt-design/H20-KILO-FIRST-TASK.md",
+      "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-CHIEF1-BRIEF.md"
+    ],
+    "note": "Architect baseline ef6862eb not present in any local or remote ref inspected; mapping accepted per approved mapping in launch pack as directed. Do not ask owner again."
+  },
+  "freeRoutePolicy": {
+    "admitted": ["deepai/deepseek-v4.1-flash (tough authoring/research, per FREE-MODEL-ADMISSION-MATRIX)", "deepai/qwen-3.8-flash (independent review, per matrix)"],
+    "ownerDirective": "Owner directed 2026-11-18 (this thread): use multiple free specialist subagents, no single-agent overload; DeepSeek for the tough work. Additional deepai-provider free flash routes (minimax-m3.1-flash, glm-5.3-flash) admitted as specialist/technical lanes under this owner directive; recorded here as the owner exception. Metered Cline routes remain NOT admitted.",
+    "concurrency": "Orchestrator enforces max 2 concurrent DeepAI subagents; dispatch queue below."
+  },
+  "tasks": [
+    {
+      "id": "H20-D1-NATIONAL",
+      "model": "deepai/deepseek-v4.1-flash",
+      "role": "research: national narrative 1915-1942",
+      "output": "staging-h20/dossiers/D1-NATIONAL-NARRATIVE.md",
+      "status": "RUNNING",
+      "taskId": "node:delegated-task:...adf0e605-c2ed-475b-ac69-7ac67022f689"
+    },
+    {
+      "id": "H20-S3-SOURCE-INTAKE",
+      "model": "deepai/qwen-3.8-flash",
+      "role": "library verification: editions, hashes, locators, mp_gk searches",
+      "output": "staging-h20/P1-SOURCE-INTAKE.md",
+      "status": "RUNNING",
+      "taskId": "node:delegated-task:...a6533b12-3ec5-431f-a8bd-e578fbd6ba88"
+    },
+    {
+      "id": "H20-S3-SOURCE-INTAKE",
+      "model": "deepai/qwen-3.8-flash",
+      "role": "library verification: editions, hashes, locators, mp_gk searches",
+      "output": "staging-h20/P1-SOURCE-INTAKE.md",
+      "status": "COMPLETED",
+      "resultDigest": "Spectrum_Brief verified as 2017 23rd ed (matches Researcher2); file named 2020 actually 2019 print; per-edition locators observed for NCM ch16 / CDM ch19 / Quit India ch23 in both editions (no cross-edition page transfer); NCERT Part3 Theme Eleven at print p288 = PDF p34; Grover, supM 8-11 and 15.tribal are image-only (edition unverifiable, pending OCR); mp_gk PDFs have NO text layer so Charan Paduka/Korku/Betul searches are NOT_FOUND-IN-TEXT-LAYER (not proof of absence); rights: short-locator citation only, Telegram watermark strings barred. Peer message with verified locators sent to D1."
+    },
+    {
+      "id": "H20-D2-MP",
+      "model": "deepai/deepseek-v4.1-flash",
+      "role": "research: MP participation leads verification",
+      "output": "staging-h20/dossiers/D2-MP-PARTICIPATION.md",
+      "status": "RUNNING",
+      "taskId": "node:delegated-task:...566c10de-99e9-496e-abfb-86bace9a6db6",
+      "note": "Task updated with S3 findings: local mp_gk/modern supM PDFs are image-only; D2 instructed to treat them as PENDING_OCR and attribute from canonical literature memory instead."
+    },
+    {
+      "id": "H20-S4-CHAPTER-AUDIT",
+      "model": "deepai/minimax-m3.1-flash",
+      "role": "technical audit of existing draft and sibling conventions",
+      "output": "staging-h20/S4-CHAPTER-AUDIT.md",
+      "status": "QUEUED_SLOT_LIMIT"
+    },
+    {
+      "id": "H20-S5-KILO-RUNTIME",
+      "model": "deepai/glm-5.3-flash",
+      "role": "Kilo listener/runtime audit and honest dispatch record",
+      "output": "staging-h20/kilo/S5-RUNTIME-AUDIT.md",
+      "status": "QUEUED_SLOT_LIMIT"
+    }
+  ],
+  "charterConflicts": [
+    {
+      "id": "R-L03-CLARIF-001",
+      "issue": "Launch pack reintroduces mandatory Trigger/Mechanism/Outcome/ExamTrap modules, word caps, answer bands, fixed visual quotas; owner rejected compulsory lesson boxes and quotas.",
+      "resolution": "Use the four-phase reasoning as drafting discipline; reader surface stays free-form; no fixed counts. Record in P0-CHARTER.md section 8; escalate as focused architect clarification, not a blocker."
+    }
+  ],
+  "chief1Channel": {
+    "attempted": "mcp broadcast_message to discoverable peers on this host/account (actual available channel)",
+    "result": "No Legion Chief1 session exists on this host; no reply. Decision packet staged in staging-h20/CHIEF1-DECISION-PACKET.md for reserved gates. Honest limitation recorded, no fabricated Chief1 response."
+  },
+  "kiloHandoff": {
+    "task": "LEGION-H20-KILO-001",
+    "status": "PREPARED_NOT_SENT pending S5 runtime audit; listener classified FILE_OBSERVER_ONLY by Researcher2 (code-inspected); no real Kilo session available; no self-generated acknowledgment will be recorded."
+  }
+}
