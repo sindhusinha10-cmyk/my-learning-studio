@@ -17,13 +17,14 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MAILBOX_DIR = os.path.join(ROOT_DIR, "work", "mailboxes")
 MASTER_STATUS_FILE = os.path.join(MAILBOX_DIR, "MASTER-ROSTER-STATUS.md")
 
-NODES = ["deepai-avd", "deepai-legion", "kilo", "cline-avd", "cline-legion"]
+NODES = ["deepai-avd", "deepai-legion", "kilo", "cline-avd", "cline-legion", "arena-researcher2"]
 NODE_NAMES = {
     "deepai-avd": "DeepAI_AVD",
     "deepai-legion": "DeepAI_Legion",
     "kilo": "Kilo_Lead_Helper",
     "cline-avd": "Cline_AVD",
-    "cline-legion": "Cline_Legion"
+    "cline-legion": "Cline_Legion",
+    "arena-researcher2": "Arena_Researcher2"
 }
 
 def get_now_utc():
@@ -151,6 +152,7 @@ def update_master_status():
 - **Kilo (Lead Helper):** `work/mailboxes/kilo/`
 - **Cline AVD:** `work/mailboxes/cline-avd/`
 - **Cline Legion:** `work/mailboxes/cline-legion/`
+- **Arena Researcher 2:** `work/mailboxes/arena-researcher2/`
 """
     with open(MASTER_STATUS_FILE, "w", encoding="utf-8") as f:
         f.write(master_content)
