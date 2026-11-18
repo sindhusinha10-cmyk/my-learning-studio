@@ -1,10 +1,10 @@
 # Lead Status
 
 Owner: Lead Architect
-Updated: 2026-11-18 15:10 IST
+Updated: 2026-11-18 15:27 IST
 Branch: `arena/deepai-master-factory`
-Remote tip: `6f9aeda`
-Fresh-clone tip: `6f9aeda`
+Remote tip: `4fafaf8`
+Fresh-clone tip: `4fafaf8`
 
 ## What is complete
 
@@ -22,6 +22,20 @@ Fresh-clone tip: `6f9aeda`
 | Sub-Architect Whole-Book Coverage and Quality | `IN_PROGRESS` | Eight governance documents, readiness ledger, scorecard, QA fixtures and reruns |
 
 Both lanes are in their third run. They occupy both DeepAI slots. No DeepAI child slot is free right now.
+
+## Free GUI lanes
+
+Kilo Code, Cline, iCline, and Antigravity are available in the Antigravity IDE. They do not consume a DeepAI slot. Scoped prompts are ready and no lane task has been dispatched yet.
+
+| Lane | Prompt | State |
+|---|---|---|
+| Kilo | `PROMPT-KILO-01.md` | `READY` |
+| Cline | `PROMPT-CLINE-01.md` | `READY` |
+| iCline | `PROMPT-ICLINE-01.md` | `READY` |
+| Antigravity decision | `PROMPT-ANTIGRAVITY-01.md` | `READY` |
+| Arena | `NOT WRITTEN` | `PLANNED` |
+
+Kilo already has an active pre-1857 task at 28 percent. Do not interrupt it. Open a new Kilo session before dispatching `LANE-KILO-01`.
 
 ## What is complete but not yet committed
 
@@ -57,8 +71,9 @@ These files are not on the remote. The sub-architect rules forbid them to commit
 1. Integrate and commit the sub-architect outputs in small, folder-scoped commits.
 2. Reconcile the two branch lines under D12 without rewriting reviewed bytes.
 3. Dispatch Researcher 2 on the tasks in `WORK-QUEUE.md`.
-4. Fix `GAP-ENG-01` before any release claim.
-5. Keep the master document citation repair as a separate small commit.
+4. Dispatch the free GUI lanes on `LANE-KILO-01`, `LANE-CLINE-01`, `LANE-ICLINE-01`, and `LANE-ANTIGRAVITY-01`.
+5. Fix `GAP-ENG-01` before any release claim.
+6. Keep the master document citation repair as a separate small commit.
 
 ## Slot state
 
@@ -67,5 +82,9 @@ These files are not on the remote. The sub-architect rules forbid them to commit
 | DeepAI 1 | Visual and Teaching sub-architect | `ACTIVE` |
 | DeepAI 2 | Whole-Book Coverage and Quality sub-architect | `ACTIVE` |
 | DeepAI 3 | None | `PROVIDER_LIMIT` |
+| Kilo GUI | Not dispatched | `READY` |
+| Cline GUI | Not dispatched | `READY` |
+| iCline GUI | Not dispatched | `READY` |
+| Antigravity GUI | Not dispatched | `READY` |
 
 A participant that needs a DeepAI child must wait for a release line in `CLAIMS.log` or a status change in this file.

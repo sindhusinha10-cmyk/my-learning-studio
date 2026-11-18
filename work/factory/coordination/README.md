@@ -154,6 +154,8 @@ The Lead checks the mailbox at the start and end of each work session. Researche
 6. If two participants claim the same task in the same minute, the earlier line wins and the later participant takes the next task.
 7. If a task needs a DeepAI slot and none is free, mark it `WAITING_SLOT` in your status file and take a no-slot task instead.
 8. Never start a second DeepAI child while two are already active. The provider will refuse it, and a refused call is not a dispatch.
+9. The Antigravity GUI lanes (Kilo, Cline, iCline, Antigravity) do not consume a DeepAI slot. They still follow the claim, ownership, and output rules in this file and in `LANE-REGISTER.md`.
+10. A GUI lane may run at the same time as the two DeepAI children, but one lane takes one task only. Do not run two lanes on the same task.
 
 ## 7. Status vocabulary
 
@@ -197,7 +199,20 @@ Truth rules:
 6. No edits to the frozen r4 pair.
 7. Every claim about repository state names a path, a commit, or a command output.
 
-## 10. Current participants and lanes
+## 10. Free GUI lanes
+
+Kilo Code, Cline, iCline, and Antigravity run as separate GUI sessions inside Antigravity. They add capacity without using the two DeepAI slots. The lane table, admission rule, auto-approve rule, and dispatch helper are in `LANE-REGISTER.md`. The prompts are in `prompts/`.
+
+The lanes are not independent reviewers. A free model reviewed by another free model is a same-family review. Every lane output is `PROPOSED` until a named human or a different-family reviewer accepts it.
+
+Dispatch example:
+
+```bash
+python tools/lane_dispatch.py --list-windows
+python tools/lane_dispatch.py --lane kilo --prompt work/factory/coordination/prompts/PROMPT-KILO-01.md --wait 5
+```
+
+## 11. Current participants and lanes
 
 | Participant | Current state | Folder |
 |---|---|---|
@@ -207,5 +222,10 @@ Truth rules:
 | Whole-Book Coverage and Quality | Active, run 3 | `work/factory/subarchitect-coverage/` |
 | Content and Research | Complete, outputs not yet committed | `work/factory/subarchitect-content/` |
 | Engineering, Git and Release | Complete, outputs not yet committed | `work/factory/subarchitect-engineering/` |
+| Kilo GUI lane | Ready, not dispatched | `work/factory/lanes/kilo/` |
+| Cline GUI lane | Ready, not dispatched | `work/factory/lanes/cline/` |
+| iCline GUI lane | Ready, not dispatched | `work/factory/lanes/icline/` |
+| Antigravity decision lane | Ready, not dispatched | `work/factory/lanes/antigravity/` |
+| Arena GUI lane | `PLANNED`, link not shared yet | `work/factory/lanes/arena/` |
 
 The sub-architect outputs currently live in `F:\Code by Akshat\mppsc deepai` and are not yet on the remote. A fresh clone will not contain them until the Lead commits and pushes. Do not treat their absence in a fresh clone as evidence that the work does not exist.

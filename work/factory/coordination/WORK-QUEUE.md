@@ -1,6 +1,6 @@
 # Work Queue
 
-Updated: 2026-11-18 15:10 IST
+Updated: 2026-11-18 15:25 IST
 Rule: claim one task in `CLAIMS.log` before starting. Read the task packet named in the row. Do not start a task whose dependency is open.
 
 Slot values:
@@ -35,6 +35,20 @@ Slot values:
 | R2-10 | Confirm the quarantine of the Polity vector store and write the rebuild specification: hashes, editions, PDF and printed page pairs, rights, review state, embedding identity. | `R2-10-KB-REBUILD-SPEC.md` | `NO_SLOT` | none | `OPEN` |
 | R2-11 | Catalogue Economy rows E-01 to E-32 with exact citations, or mark each row `NOT_CATALOGUED`. | `R2-11-ECONOMY-ROW-CATALOG.md` | `NO_SLOT` | none | `OPEN` |
 | R2-12 | Audit every evidence pack for calculated pages and unresolvable locators. Record each defect and the exact replacement rule. | `R2-12-PAGE-LOCATOR-AUDIT.md` | `NO_SLOT` | none | `OPEN` |
+
+## Free GUI lane tasks
+
+These run in Antigravity and do not consume a DeepAI slot. Prompts are in `prompts/`. See `LANE-REGISTER.md` for the admission and auto-approve rules.
+
+| ID | Task | Output | Slot | Dependency | Claim |
+|---|---|---|---|---|---|
+| LANE-KILO-01 | Static teaching surface audit: script, print CSS, SVG twin, script tag, alt text, anchor, dash checks | `work/factory/lanes/kilo/LANE-KILO-01.md` | `GUI` | `AGENTS.md` read | `OPEN` |
+| LANE-CLINE-01 | Citation and locator audit: calculated pages, out-of-range `[C:]` and `[E:]`, missing source identity | `work/factory/lanes/cline/LANE-CLINE-01.md` | `GUI` | none | `OPEN` |
+| LANE-ICLINE-01 | Copy integrity scan: em dash, en dash, smart quotes, mojibake, non-ASCII | `work/factory/lanes/icline/LANE-ICLINE-01.md` | `GUI` | none | `OPEN` |
+| LANE-ANTIGRAVITY-01 | D6 decision memo on the five Polity Display 01 files, read-only | `work/factory/lanes/antigravity/LANE-ANTIGRAVITY-01.md` | `GUI` | none | `OPEN` |
+| LANE-ARENA-01 | First arena.ai task, to be defined when the link and model are shared | `work/factory/lanes/arena/` | `GUI` | owner link | `PLANNED` |
+
+A GUI lane task is not assigned to Researcher 2. Any participant with an idle Antigravity window may claim it. One lane, one task. Do not run Kilo and Cline on the same task.
 
 ## Later, not open for claim yet
 
