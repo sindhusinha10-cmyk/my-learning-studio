@@ -1,0 +1,153 @@
+#### LAYER economy/book/src pages 38 manifest_rows 38
+#### CLASS COUNTS {'DUPLICATE_CHAPTER': 12, 'VISUAL_WITHOUT_TWIN': 36, 'NO_REVIEW': 38} TOTAL 86
+dir	DUPLICATE_CHAPTER	01: inventory-approved family has extra legacy files 01-macro-foundations.html
+dir	DUPLICATE_CHAPTER	13: inventory-approved family has extra legacy files 13-industrial-policy-disinvestment.html
+dir	DUPLICATE_CHAPTER	14: inventory-approved family has extra legacy files 14-infrastructure-logistics.html
+dir	DUPLICATE_CHAPTER	15: inventory-approved family has extra legacy files 15-services-sector-gig-economy.html
+dir	DUPLICATE_CHAPTER	16: inventory-approved family has extra legacy files 16-external-sector-bop-forex.html
+dir	DUPLICATE_CHAPTER	17: inventory-approved family has extra legacy files 17-mp-macroeconomic-profile.html
+dir	DUPLICATE_CHAPTER	18: inventory-approved family has extra legacy files 18-mp-agriculture-irrigation.html
+dir	DUPLICATE_CHAPTER	19: inventory-approved family has extra legacy files 19-mp-mandi-bhavantar-scheme.html
+dir	DUPLICATE_CHAPTER	20: inventory-approved family has extra legacy files 20-mp-industrial-corridors.html
+dir	DUPLICATE_CHAPTER	21: inventory-approved family has extra legacy files 21-mp-tribal-rural-economy.html
+dir	DUPLICATE_CHAPTER	22: inventory-approved family has extra legacy files 22-mp-welfare-dbt-schemes.html
+dir	DUPLICATE_CHAPTER	23: inventory-approved family has extra legacy files 23-mp-state-finance-budget.html
+01-macro-foundations.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+01-national-income-aggregates.html	VISUAL_WITHOUT_TWIN	9 of 9 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+02-price-indices-and-macro-stability.html	VISUAL_WITHOUT_TWIN	8 of 8 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+03-growth-planning-structural-change.html	VISUAL_WITHOUT_TWIN	9 of 9 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+04-poverty-work-human-development.html	VISUAL_WITHOUT_TWIN	5 of 5 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+05-budget-tax-expenditure.html	VISUAL_WITHOUT_TWIN	4 of 4 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+06-deficits-debt-fiscal-federalism.html	VISUAL_WITHOUT_TWIN	4 of 4 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+07-money-inflation-rbi.html	VISUAL_WITHOUT_TWIN	7 of 7 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+08-banking-markets-inclusion.html	VISUAL_WITHOUT_TWIN	4 of 4 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+09-land-agriculture-climate.html	VISUAL_WITHOUT_TWIN	5 of 5 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+10-agri-inputs-institutions-innovation.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+11-agri-markets-value-chains.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+12-food-security-allied-livelihoods.html	VISUAL_WITHOUT_TWIN	4 of 4 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+13-industrial-policy-disinvestment.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+13-industry-msme-jobs.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+14-infrastructure-energy-logistics.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+14-infrastructure-logistics.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+15-services-digital-tourism.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+15-services-sector-gig-economy.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+16-external-sector-bop-forex.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+16-external-sector-global-order.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+17-mp-macro-profile.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+17-mp-macroeconomic-profile.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+18-mp-agriculture-irrigation.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+18-mp-agriculture-water-food.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+19-mp-industry-msme-investment.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+19-mp-mandi-bhavantar-scheme.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+20-mp-industrial-corridors.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+20-mp-natural-resources.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+21-mp-human-development-skills.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+21-mp-tribal-rural-economy.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+22-mp-rural-urban-tribal-economies.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+22-mp-welfare-dbt-schemes.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+23-mp-public-finance-administration.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+23-mp-state-finance-budget.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+24-statistics-evidence.html	VISUAL_WITHOUT_TWIN	6 of 6 svg lack a qualifying adjacent twin (in-figure svgs: 0, twinned in figure: 0, svgs outside figures count as unpaired)
+01-macro-foundations.html	NO_REVIEW	no review Target line names this exact file
+01-national-income-aggregates.html	NO_REVIEW	no review Target line names this exact file
+02-price-indices-and-macro-stability.html	NO_REVIEW	no review Target line names this exact file
+03-growth-planning-structural-change.html	NO_REVIEW	no review Target line names this exact file
+04-poverty-work-human-development.html	NO_REVIEW	no review Target line names this exact file
+05-budget-tax-expenditure.html	NO_REVIEW	no review Target line names this exact file
+06-deficits-debt-fiscal-federalism.html	NO_REVIEW	no review Target line names this exact file
+07-money-inflation-rbi.html	NO_REVIEW	no review Target line names this exact file
+08-banking-markets-inclusion.html	NO_REVIEW	no review Target line names this exact file
+09-land-agriculture-climate.html	NO_REVIEW	no review Target line names this exact file
+10-agri-inputs-institutions-innovation.html	NO_REVIEW	no review Target line names this exact file
+11-agri-markets-value-chains.html	NO_REVIEW	no review Target line names this exact file
+12-food-security-allied-livelihoods.html	NO_REVIEW	no review Target line names this exact file
+13-industrial-policy-disinvestment.html	NO_REVIEW	no review Target line names this exact file
+13-industry-msme-jobs.html	NO_REVIEW	no review Target line names this exact file
+14-infrastructure-energy-logistics.html	NO_REVIEW	no review Target line names this exact file
+14-infrastructure-logistics.html	NO_REVIEW	no review Target line names this exact file
+15-services-digital-tourism.html	NO_REVIEW	no review Target line names this exact file
+15-services-sector-gig-economy.html	NO_REVIEW	no review Target line names this exact file
+16-external-sector-bop-forex.html	NO_REVIEW	no review Target line names this exact file
+16-external-sector-global-order.html	NO_REVIEW	no review Target line names this exact file
+17-mp-macro-profile.html	NO_REVIEW	no review Target line names this exact file
+17-mp-macroeconomic-profile.html	NO_REVIEW	no review Target line names this exact file
+18-mp-agriculture-irrigation.html	NO_REVIEW	no review Target line names this exact file
+18-mp-agriculture-water-food.html	NO_REVIEW	no review Target line names this exact file
+19-mp-industry-msme-investment.html	NO_REVIEW	no review Target line names this exact file
+19-mp-mandi-bhavantar-scheme.html	NO_REVIEW	no review Target line names this exact file
+20-mp-industrial-corridors.html	NO_REVIEW	no review Target line names this exact file
+20-mp-natural-resources.html	NO_REVIEW	no review Target line names this exact file
+21-mp-human-development-skills.html	NO_REVIEW	no review Target line names this exact file
+21-mp-tribal-rural-economy.html	NO_REVIEW	no review Target line names this exact file
+22-mp-rural-urban-tribal-economies.html	NO_REVIEW	no review Target line names this exact file
+22-mp-welfare-dbt-schemes.html	NO_REVIEW	no review Target line names this exact file
+23-mp-public-finance-administration.html	NO_REVIEW	no review Target line names this exact file
+23-mp-state-finance-budget.html	NO_REVIEW	no review Target line names this exact file
+24-statistics-evidence.html	NO_REVIEW	no review Target line names this exact file
+25-schemes-delivery-systems.html	NO_REVIEW	no review Target line names this exact file
+26-budgets-surveys-current-economy.html	NO_REVIEW	no review Target line names this exact file
+#### LAYER history/book/src pages 28 manifest_rows 28
+#### CLASS COUNTS {'VISUAL_WITHOUT_TWIN': 20, 'NO_REVIEW': 28} TOTAL 48
+01-ancient-sources-stone-age.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+05-mauryan-empire-ashoka-dhamma.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+07-gupta-empire-classical-age.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+09-delhi-sultanate.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+10-vijayanagara-bahmani.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+11-mughal-empire.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+13-maratha-empire.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+16-advent-europeans-expansion.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+17-great-revolt-1857.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 3, twinned in figure: 0, svgs outside figures count as unpaired)
+18-socio-religious-reform-movements.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+19-early-nationalism-inc.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+20-gandhian-era-mass-movements.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+21-revolutionary-movements.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+22-peasant-tribal-trade-union.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+23-subhas-bose-ina-final-surge.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+24-partition-independence-integration.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+25-major-dynasties-of-madhya-pradesh.html	VISUAL_WITHOUT_TWIN	2 of 2 svg lack a qualifying adjacent twin (in-figure svgs: 2, twinned in figure: 0, svgs outside figures count as unpaired)
+26-tribal-and-regional-freedom-fighters-of-mp.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+27-world-heritage-and-historic-monuments-of-mp.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+28-art-architecture-festivals-literature-mp.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+01-ancient-sources-stone-age.html	NO_REVIEW	no review Target line names this exact file
+02-indus-valley-civilization.html	NO_REVIEW	no review Target line names this exact file
+03-vedic-age-philosophy.html	NO_REVIEW	no review Target line names this exact file
+04-mahajanapadas-buddhism-jainism.html	NO_REVIEW	no review Target line names this exact file
+05-mauryan-empire-ashoka-dhamma.html	NO_REVIEW	no review Target line names this exact file
+06-post-mauryan-dynasties-art.html	NO_REVIEW	no review Target line names this exact file
+07-gupta-empire-classical-age.html	NO_REVIEW	no review Target line names this exact file
+08-post-gupta-harsha-kannauj.html	NO_REVIEW	no review Target line names this exact file
+09-delhi-sultanate.html	NO_REVIEW	no review Target line names this exact file
+10-vijayanagara-bahmani.html	NO_REVIEW	no review Target line names this exact file
+11-mughal-empire.html	NO_REVIEW	no review Target line names this exact file
+12-bhakti-sufi.html	NO_REVIEW	no review Target line names this exact file
+13-maratha-empire.html	NO_REVIEW	no review Target line names this exact file
+14-late-mughal.html	NO_REVIEW	no review Target line names this exact file
+15-sikh-empire.html	NO_REVIEW	no review Target line names this exact file
+16-advent-europeans-expansion.html	NO_REVIEW	no review Target line names this exact file
+17-great-revolt-1857.html	NO_REVIEW	no review Target line names this exact file
+18-socio-religious-reform-movements.html	NO_REVIEW	no review Target line names this exact file
+19-early-nationalism-inc.html	NO_REVIEW	no review Target line names this exact file
+20-gandhian-era-mass-movements.html	NO_REVIEW	no review Target line names this exact file
+21-revolutionary-movements.html	NO_REVIEW	no review Target line names this exact file
+22-peasant-tribal-trade-union.html	NO_REVIEW	no review Target line names this exact file
+23-subhas-bose-ina-final-surge.html	NO_REVIEW	no review Target line names this exact file
+24-partition-independence-integration.html	NO_REVIEW	no review Target line names this exact file
+25-major-dynasties-of-madhya-pradesh.html	NO_REVIEW	no review Target line names this exact file
+26-tribal-and-regional-freedom-fighters-of-mp.html	NO_REVIEW	no review Target line names this exact file
+27-world-heritage-and-historic-monuments-of-mp.html	NO_REVIEW	no review Target line names this exact file
+28-art-architecture-festivals-literature-mp.html	NO_REVIEW	no review Target line names this exact file
+#### LAYER language/english/book/src pages 7 manifest_rows 7
+#### CLASS COUNTS {'VISUAL_WITHOUT_TWIN': 6, 'NO_REVIEW': 7} TOTAL 13
+00-primer-sentence-anatomy.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+01-grammar-foundations.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+06-prepositions-phrasal-verbs.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+07-articles-determiners-modifiers.html	VISUAL_WITHOUT_TWIN	1 of 1 svg lack a qualifying adjacent twin (in-figure svgs: 1, twinned in figure: 0, svgs outside figures count as unpaired)
+09-vocabulary-comprehension.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 3, twinned in figure: 0, svgs outside figures count as unpaired)
+10-composition-translation.html	VISUAL_WITHOUT_TWIN	3 of 3 svg lack a qualifying adjacent twin (in-figure svgs: 3, twinned in figure: 0, svgs outside figures count as unpaired)
+00-primer-sentence-anatomy.html	NO_REVIEW	no review Target line names this exact file
+01-grammar-foundations.html	NO_REVIEW	no review Target line names this exact file
+06-prepositions-phrasal-verbs.html	NO_REVIEW	no review Target line names this exact file
+07-articles-determiners-modifiers.html	NO_REVIEW	no review Target line names this exact file
+08-sentence-correction.html	NO_REVIEW	no review Target line names this exact file
+09-vocabulary-comprehension.html	NO_REVIEW	no review Target line names this exact file
+10-composition-translation.html	NO_REVIEW	no review Target line names this exact file

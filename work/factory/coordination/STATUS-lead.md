@@ -1,10 +1,10 @@
 # Lead Status
 
 Owner: Lead Architect
-Updated: 2026-11-18 15:47 IST
+Updated: 2026-11-18 16:00 IST
 Branch: `arena/deepai-master-factory`
-Remote tip: `891c6fc`
-Fresh-clone tip: `891c6fc`
+Remote tip: `82e004d`
+Fresh-clone tip: `82e004d`
 
 ## What is complete
 
@@ -66,6 +66,20 @@ The Coverage sub-architect's priority is fixed in `work/factory/coordination/DEC
 5. No human runner is designated. A2 and A4 remain `NOT_RUN` for independent status.
 
 The shared register is `work/factory/DEFECT-REGISTER.md`. It starts with 12 rows.
+
+## Coverage A result
+
+A is complete. The run stalled after writing the files and before reporting, so the Lead interrupted it and preserved the outputs at `work/factory/subarchitect-coverage/`.
+
+| Layer | Files | Findings | Duplicate | No review | Twin failure | Unsupported | Missing | Broken link |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Economy | 38 | 86 | 12 | 38 | 36 | 0 | 0 | 0 |
+| History | 28 | 48 | 0 | 28 | 20 | 0 | 0 | 0 |
+| Language | 7 | 13 | 0 | 7 | 6 | 0 | 0 | 0 |
+
+These counts use the stricter containment twin contract. The Lead has since set the canonical contract to adjacency, which the master document uses. Under adjacency, History passes 26 of 26 SVG and its twin findings are withdrawn. Economy remains 121 of 121 unpaired and Language 10 of 10 unpaired, both S1.
+
+The lane is restarted on B: narrowed Polity serving-layer re-scan and attribution memo.
 
 ## What is blocked
 
