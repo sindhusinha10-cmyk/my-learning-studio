@@ -1,10 +1,10 @@
 # Lead Status
 
 Owner: Lead Architect
-Updated: 2026-11-18 15:37 IST
+Updated: 2026-11-18 15:47 IST
 Branch: `arena/deepai-master-factory`
-Remote tip: `70114a5`
-Fresh-clone tip: `70114a5`
+Remote tip: `891c6fc`
+Fresh-clone tip: `891c6fc`
 
 ## What is complete
 
@@ -54,6 +54,18 @@ These files are not on the remote. The sub-architect rules forbid them to commit
 3. `work/factory/PRODUCTION-QUEUE.md` points to `work/topics/polity-art136/evidence/gaps.yaml`. That path does not exist in the current working tree.
 4. Engineering found `GAP-ENG-01` (the validator does not reject a calculated page) and `GAP-ENG-02` (the validator cannot distinguish r1 from r4).
 5. The Polity vector store is not evidence-grade and remains quarantined.
+
+## Coverage lane decisions
+
+The Coverage sub-architect's priority is fixed in `work/factory/coordination/DECISIONS-COVERAGE-2026-11-18.md`:
+
+1. P0: cross-subject manifest and fixed checker over History, Economy, and Language, including the Packet 4 extension.
+2. P1: narrowed Polity serving-layer re-scan and defect-attribution memo. Do not fix the recursive legacy layer before the split.
+3. P2: one-page release gate checklist template. Do not apply it to r4 until D1, D5, D6, D7, and D12 are decided.
+4. Free lanes handle deterministic verification. DeepAI slots are not used for transcription.
+5. No human runner is designated. A2 and A4 remain `NOT_RUN` for independent status.
+
+The shared register is `work/factory/DEFECT-REGISTER.md`. It starts with 12 rows.
 
 ## What is blocked
 
