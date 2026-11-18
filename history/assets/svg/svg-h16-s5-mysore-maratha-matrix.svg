@@ -158,28 +158,28 @@
     <!-- Col 1: Battle of Mahidpur -->
     <g transform="translate(20, 36)">
       <text x="0" y="16" class="mp-title">1. Battle of Mahidpur (21 Dec 1817)</text>
-      <text x="0" y="34" class="mp-item">• Kshipra river shallows, Ujjain district.</text>
-      <text x="0" y="50" class="mp-item">• Malcolm and Hislop vs Malhar Rao Holkar II.</text>
-      <text x="0" y="66" class="mp-item">• Holkar heavy brass ordnance (63 guns) captured.</text>
-      <text x="0" y="82" class="mp-item">• Decisive military termination of Holkar power.</text>
+      <text x="0" y="34" class="mp-item">  Kshipra river shallows, Ujjain district.</text>
+      <text x="0" y="50" class="mp-item">  Malcolm and Hislop vs Malhar Rao Holkar II.</text>
+      <text x="0" y="66" class="mp-item">  Holkar heavy brass ordnance (63 guns) captured.</text>
+      <text x="0" y="82" class="mp-item">  Decisive military termination of Holkar power.</text>
     </g>
 
     <!-- Col 2: Treaty of Mandasor -->
     <g transform="translate(330, 36)">
       <text x="0" y="16" class="mp-title">2. Treaty of Mandasor (6 Jan 1818)</text>
-      <text x="0" y="34" class="mp-item">• Holkar cedes lands south of Narmada River.</text>
-      <text x="0" y="50" class="mp-item">• Renounces claims over Rajput states.</text>
-      <text x="0" y="66" class="mp-item">• British Subsidiary Force stationed at Indore.</text>
-      <text x="0" y="82" class="mp-item">• Administrative seat shifted from Maheshwar to Indore.</text>
+      <text x="0" y="34" class="mp-item">  Holkar cedes lands south of Narmada River.</text>
+      <text x="0" y="50" class="mp-item">  Renounces claims over Rajput states.</text>
+      <text x="0" y="66" class="mp-item">  British Subsidiary Force stationed at Indore.</text>
+      <text x="0" y="82" class="mp-item">  Administrative seat shifted from Maheshwar to Indore.</text>
     </g>
 
     <!-- Col 3: Asirgarh & Sindhia -->
     <g transform="translate(640, 36)">
       <text x="0" y="16" class="mp-title">3. Fall of Asirgarh (9 April 1819)</text>
-      <text x="0" y="34" class="mp-item">• "Dakhin ka Dwar" (Burhanpur) besieged for 20 days.</text>
-      <text x="0" y="50" class="mp-item">• Held by Killadar Jeswant Rao Lar for Appa Sahib.</text>
-      <text x="0" y="66" class="mp-item">• Final military act of 3rd Maratha War in MP.</text>
-      <text x="0" y="82" class="mp-item">• Treaty of Gwalior (1817): Sindhia forced to submit.</text>
+      <text x="0" y="34" class="mp-item">  "Dakhin ka Dwar" (Burhanpur) besieged for 20 days.</text>
+      <text x="0" y="50" class="mp-item">  Held by Killadar Jeswant Rao Lar for Appa Sahib.</text>
+      <text x="0" y="66" class="mp-item">  Final military act of 3rd Maratha War in MP.</text>
+      <text x="0" y="82" class="mp-item">  Treaty of Gwalior (1817): Sindhia forced to submit.</text>
     </g>
   </g>
 </svg>

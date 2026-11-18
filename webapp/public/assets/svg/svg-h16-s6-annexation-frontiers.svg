@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" height="auto" role="img" aria-labelledby="s6-title s6-desc">
+  <title id="s6-title">The Northwest Frontier Annexations: Sindh and Punjab (1843-1849)</title>
+  <desc id="s6-desc">Strategic geographic vector map showing the annexation of Sindh (1843 battles of Miani and Dabo) and the conquest of Punjab (1845-1849 battles of Sobraon, Chillianwala, and Gujrat), advancing the British frontier to the Indus and Khyber Pass.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .map-land { fill: #e2e8f0; stroke: #94a3b8; stroke-width: 1.5; }
+      .river { stroke: #38bdf8; stroke-width: 2.5; fill: none; stroke-linecap: round; }
+      .river-minor { stroke: #7dd3fc; stroke-width: 1.5; fill: none; stroke-linecap: round; }
+      
+      .title-text { font-family: Georgia, serif; font-size: 22px; font-weight: bold; fill: #183a56; }
+      .sub-text { font-family: Arial, sans-serif; font-size: 12.5px; fill: #5b6b7c; }
+      .river-lbl { font-family: Georgia, serif; font-size: 11px; font-style: italic; fill: #0284c7; }
+      
+      .corridor-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 6; }
+      .corridor-hdr-sindh { fill: #c05621; }
+      .corridor-hdr-sikh1 { fill: #1b6ca8; }
+      .corridor-hdr-sikh2 { fill: #9b2c2c; }
+      .corridor-title { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #ffffff; }
+      
+      .site-pin { fill: #dc2626; stroke: #ffffff; stroke-width: 2; }
+      .site-lbl { font-family: Arial, sans-serif; font-size: 11px; font-weight: bold; fill: #1e293b; }
+      .site-date { font-family: Arial, sans-serif; font-size: 9.5px; fill: #64748b; }
+      
+      .boundary-line { stroke: #dc2626; stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+      .frontier-box { fill: #f0fdf4; stroke: #166534; stroke-width: 2; rx: 8; }
+      .frontier-hdr { font-family: Arial, sans-serif; font-size: 12px; font-weight: bold; fill: #166534; }
+      .frontier-txt { font-family: Arial, sans-serif; font-size: 11px; fill: #14532d; }
+    </style>
+  </defs>
+
+  <rect width="960" height="520" class="bg" />
+
+  <!-- Header -->
+  <text x="480" y="30" text-anchor="middle" class="title-text">The Northwest Frontier Consolidation (1843-1849)</text>
+  <text x="480" y="50" text-anchor="middle" class="sub-text">From the Great Game to the Khyber Pass: Annexation of Sindh and the Two Anglo-Sikh Wars</text>
+
+  <!-- GEOGRAPHIC SCHEMATIC: RIVERS & LAND -->
+  <!-- Indus River System (Schematic Paths) -->
+  <!-- Indus Main -->
+  <path d="M 320,60 Q 280,140 250,220 T 200,340 T 160,460" class="river" />
+  <text x="135" y="440" class="river-lbl">Indus River</text>
+
+  <!-- Jhelum -->
+  <path d="M 400,80 Q 370,120 330,170 T 280,240" class="river-minor" />
+  <text x="350" y="115" class="river-lbl">Jhelum</text>
+
+  <!-- Chenab -->
+  <path d="M 440,90 Q 400,140 350,190 T 290,260" class="river-minor" />
+  <text x="390" y="145" class="river-lbl">Chenab</text>
+
+  <!-- Ravi (Lahore) -->
+  <path d="M 490,120 Q 440,165 380,220 T 310,290" class="river-minor" />
+  <text x="430" y="180" class="river-lbl">Ravi</text>
+
+  <!-- Sutlej (1809 Boundary Line) -->
+  <path d="M 550,160 Q 490,200 420,250 T 330,320" class="river" style="stroke: #0284c7; stroke-width: 3;" />
+  <text x="490" y="215" class="river-lbl">Sutlej River</text>
+
+  <!-- 1809 Treaty of Amritsar Frontier Marker -->
+  <path d="M 560,145 L 320,335" class="boundary-line" />
+  <text x="490" y="250" class="site-lbl" style="fill: #b91c1c; font-size: 10px;">1809 Treaty of Amritsar Frontier (Sutlej)</text>
+
+  <!-- BATTLE PINS & CARDS -->
+
+  <!-- COORDINATE 1: SINDH CAMPAIGN (1843) -->
+  <g transform="translate(40, 180)">
+    <rect width="210" height="155" class="corridor-box" />
+    <rect width="210" height="24" rx="6" class="corridor-hdr-sindh" />
+    <rect y="14" width="210" height="10" class="corridor-hdr-sindh" />
+    <text x="105" y="16" text-anchor="middle" class="corridor-title">SINDH CONQUEST (1843)</text>
+    <text x="10" y="42" class="site-lbl">Sir Charles Napier</text>
+    <text x="10" y="58" class="sub-text" style="font-size: 11px;">"A humane piece of rascality"</text>
+    <text x="10" y="78" class="site-lbl">Battle of Miani (17 Feb 1843)</text>
+    <text x="10" y="93" class="site-date">2,200 British beat 20,000 Baluchs</text>
+    <text x="10" y="112" class="site-lbl">Battle of Dabo (Mar 1843)</text>
+    <text x="10" y="127" class="site-date">Mirpur forces crushed</text>
+    <text x="10" y="145" class="site-lbl" style="fill: #c05621;">Napier dispatch: "Peccavi"</text>
+  </g>
+
+  <!-- Pin for Miani/Dabo -->
+  <circle cx="185" cy="380" r="5" class="site-pin" />
+  <text x="195" y="384" class="site-lbl">Miani &amp; Dabo (1843)</text>
+
+  <!-- COORDINATE 2: FIRST SIKH WAR (1845-1846) -->
+  <g transform="translate(560, 75)">
+    <rect width="230" height="175" class="corridor-box" />
+    <rect width="230" height="24" rx="6" class="corridor-hdr-sikh1" />
+    <rect y="14" width="230" height="10" class="corridor-hdr-sikh1" />
+    <text x="115" y="16" text-anchor="middle" class="corridor-title">FIRST SIKH WAR (1845-1846)</text>
+    <text x="10" y="40" class="site-lbl">Hardinge &amp; Gough vs Khalsa</text>
+    <text x="10" y="55" class="sub-text" style="font-size: 10.5px;">Treachery of Lal Singh &amp; Tej Singh</text>
+    <text x="10" y="74" class="site-lbl">1. Mudki &amp; Ferozeshah (1845)</text>
+    <text x="10" y="89" class="site-lbl">2. Aliwal (Jan 1846)</text>
+    <text x="10" y="106" class="site-lbl">3. Battle of Sobraon (10 Feb 1846)</text>
+    <text x="10" y="120" class="site-date">Sutlej boat bridge severed; Khalsa routed</text>
+    <text x="10" y="138" class="site-lbl">Treaty of Lahore (Mar 1846)</text>
+    <text x="10" y="152" class="site-date">Jalandhar Doab ceded; Kashmir sold</text>
+    <text x="10" y="166" class="site-date">to Gulab Singh for Rs 75 Lakh (Amritsar)</text>
+  </g>
+
+  <!-- Pin for Sobraon -->
+  <circle cx="460" cy="190" r="5" class="site-pin" />
+  <text x="470" y="186" class="site-lbl">Sobraon (1846)</text>
+
+  <!-- Pin for Lahore -->
+  <circle cx="410" cy="180" r="6" style="fill: #183a56; stroke: #fff; stroke-width: 2;" />
+  <text x="360" y="175" class="site-lbl" style="fill: #183a56;">Lahore Fort</text>
+
+  <!-- COORDINATE 3: SECOND SIKH WAR (1848-1849) -->
+  <g transform="translate(560, 265)">
+    <rect width="230" height="150" class="corridor-box" />
+    <rect width="230" height="24" rx="6" class="corridor-hdr-sikh2" />
+    <rect y="14" width="230" height="10" class="corridor-hdr-sikh2" />
+    <text x="115" y="16" text-anchor="middle" class="corridor-title">SECOND SIKH WAR (1848-1849)</text>
+    <text x="10" y="40" class="site-lbl">Rebellion of Mulraj (Multan)</text>
+    <text x="10" y="56" class="sub-text" style="font-size: 10.5px;">Chattar Singh rebels in Hazara</text>
+    <text x="10" y="74" class="site-lbl">Battle of Chillianwala (Jan 1849)</text>
+    <text x="10" y="88" class="site-date">Heavy British casualties under Gough</text>
+    <text x="10" y="106" class="site-lbl">Battle of Gujrat (21 Feb 1849)</text>
+    <text x="10" y="120" class="site-date">"Battle of the Guns": Sikh artillery broken</text>
+    <text x="10" y="138" class="site-lbl" style="fill: #9b2c2c;">29 Mar 1849: Dalhousie Annexation</text>
+  </g>
+
+  <!-- Pin for Chillianwala & Gujrat -->
+  <circle cx="370" cy="130" r="5" class="site-pin" />
+  <text x="310" y="130" class="site-lbl">Gujrat (1849)</text>
+
+  <!-- Pin for Multan -->
+  <circle cx="310" cy="270" r="5" class="site-pin" />
+  <text x="255" y="275" class="site-lbl">Multan</text>
+
+  <!-- BOTTOM STRATEGIC SYNTHESIS CARD -->
+  <g transform="translate(40, 435)">
+    <rect width="880" height="65" class="frontier-box" />
+    <text x="440" y="22" text-anchor="middle" class="frontier-hdr">THE CLOSE OF THE EXPANSION ERA: REACHING THE SCIENTIFIC NATURAL FRONTIER</text>
+    <text x="440" y="40" text-anchor="middle" class="frontier-txt">By 1849, the English East India Company absorbed the entire subcontinent up to the Khyber Pass and the Sulaiman Range.</text>
+    <text x="440" y="55" text-anchor="middle" class="frontier-txt">The child Maharaja Duleep Singh surrendered sovereignty and the Koh-i-Noor diamond; Punjab placed under John Lawrence.</text>
+  </g>
+</svg>

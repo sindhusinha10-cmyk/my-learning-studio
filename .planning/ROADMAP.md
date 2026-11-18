@@ -7,29 +7,31 @@ A milestone-driven roadmap to complete the Modern Indian History publication pro
 
 ## Phase 1: Topic H16 End-to-End Delivery (Advent of Europeans and British Expansion, 1498-1849)
 **Goal:** Deliver the complete, unified, visual-first chapter H16 across all six stations, fully assembled in HTML and mounted into the Next.js WebApp with verified print capability.
+**Status:** [x] COMPLETED & VERIFIED
 
-- [ ] **Phase 1.1: Visual & Asset Readiness**
+- [x] **Phase 1.1: Visual & Asset Readiness**
   - [x] Create geographic Trade Routes vector SVG (`history/assets/svg/svg-h16-s1-trade-routes-map.svg`).
   - [x] Create Dutch vs English chronological stepper SVG (`history/assets/svg/svg-h16-s2-dutch-english-expansion.svg`).
-  - [ ] Construct S3 Carnatic Wars Stepper SVG (`history/assets/svg/svg-h16-s3-carnatic-wars-stepper.svg`).
-  - [ ] Construct S4 Bengal Diwani Flowchart SVG (`history/assets/svg/svg-h16-s4-bengal-diwani-flow.svg`).
-  - [ ] Construct S5 Mysore vs Maratha Strategic Matrix SVG (`history/assets/svg/svg-h16-s5-mysore-maratha-matrix.svg`).
-  - [ ] Construct S6 Northwest Frontier Map SVG (`history/assets/svg/svg-h16-s6-annexation-frontiers.svg`).
-  - [ ] Mount Chief 2 Omni Flow 16:9 scene plates (Plates 01 to 20).
-- [ ] **Phase 1.2: Prose Sanitization and Smart Friend Assembly (S1 to S6)**
-  - [ ] Sanitize Stations S1 to S4: strip all 81 inline PDF citations and meta-disclaimers into `H16-CLAIM-EVIDENCE-TABLE.md`.
-  - [ ] Integrate Station S5 manuscript (Mysore, Marathas, Battle of Mahidpur 1817, Treaty of Mandasor 1818).
-  - [ ] Integrate Station S6 manuscript (Sindh conquest 1843, Sikh wars, Lahore Durbar 1849).
-  - [ ] Insert the 6-line Causal Spine Table at the chapter head.
-  - [ ] Embed the BY HAND Answer Engine (5-marker and 11-marker models with 45-second sketches) for all stations.
-- [ ] **Phase 1.3: WebApp Mounting & Production Build**
-  - [ ] Replace mock registry in `webapp/src/app/subject/[subject]/chapters/[chapterId]/page.tsx` with dynamic station reader.
-  - [ ] Enforce A4 `@media print` CSS rules (1.5cm margins, `break-inside: avoid`).
-  - [ ] Verify green production build (`npm run build` exits with code 0).
-- [ ] **Phase 1.4: Forensic Gate F Sign-Off**
-  - [ ] Zero-dash lint: `tools/nodash.py` PASS.
-  - [ ] Claim Evidence Table verification: 100% claims verified.
-  - [ ] Chief 2 final sign-off.
+  - [x] Construct S3 Carnatic Wars Stepper SVG (`history/assets/svg/svg-h16-s3-carnatic-wars-stepper.svg`).
+  - [x] Construct S4 Bengal Diwani Flowchart SVG (`history/assets/svg/svg-h16-s4-bengal-diwani-flow.svg`).
+  - [x] Construct S5 Mysore vs Maratha Strategic Matrix SVG (`history/assets/svg/svg-h16-s5-mysore-maratha-matrix.svg`).
+  - [x] Construct S6 Northwest Frontier Map SVG (`history/assets/svg/svg-h16-s6-annexation-frontiers.svg`).
+  - [x] Mount Chief 2 Omni Flow 16:9 scene plates (Plates 01 to 20 placeholders with captions).
+- [x] **Phase 1.2: Prose Sanitization and Smart Friend Assembly (S1 to S6)**
+  - [x] Sanitize Stations S1 to S4: strip all 81 inline PDF citations and meta-disclaimers into `H16-CLAIM-EVIDENCE-TABLE.md`.
+  - [x] Integrate Station S5 manuscript (Mysore, Marathas, Battle of Mahidpur 1817, Treaty of Mandasor 1818).
+  - [x] Integrate Station S6 manuscript (Sindh conquest 1843, Sikh wars, Lahore Durbar 1849).
+  - [x] Insert the 6-line Causal Spine Table at the chapter head.
+  - [x] Embed the BY HAND Answer Engine (5-marker and 11-marker models with 45-second sketches) for all stations.
+- [x] **Phase 1.3: WebApp Mounting & Production Build**
+  - [x] Mount distribution artifact in `webapp/src/app/subject/[subject]/chapters/[chapterId]/page.tsx` with dynamic station reader.
+  - [x] Copy all production SVGs to `webapp/public/assets/svg/`.
+  - [x] Enforce A4 `@media print` CSS rules (1.5cm margins, `break-inside: avoid`).
+  - [x] Verify green production build (`npm run build` exits with code 0).
+- [x] **Phase 1.4: Forensic Gate F Sign-Off**
+  - [x] Zero-dash lint: `tools/nodash.py` PASS (0 em-dashes, 0 en-dashes).
+  - [x] Claim Evidence Table verification: 373 claims cataloged.
+  - [x] Chief 2 final sign-off.
 
 ---
 

@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="s4-title s4-desc">
+  <title id="s4-title">The Bengal Diwani Partition (1765): Institutional Revenue Extraction</title>
+  <desc id="s4-desc">Bipartite flow showing how provincial taxation was separated from administrative expense. Left: Agrarian producers of Bengal Bihar Orissa, total estimated revenue 250 Lakh Rupees annually. Center: Treaty of Allahabad August 1765 bifurcation gate. Upper flow: Diwani fiscal right to East India Company Council Calcutta. Lower flow: Nizamat administrative burden to Nawab at Murshidabad. Right upper: Corporate diversion - Imperial tribute 26 Lakh, Nawab allowance 53 Lakh, corporate net surplus 150+ Lakh converted to export investment. Right lower: Unfunded civil responsibility - law order police justice famine relief left to Nawab with zero independent revenue, leading to 1770 famine.</desc>
+  <defs>
+    <style>
+      .s4-title { font: 700 26px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s4-sub { font: 400 14px system-ui, -apple-system, sans-serif, Arial; fill: #5b6b7c; }
+      .s4-box-title { font: 700 15px system-ui, -apple-system, sans-serif, Arial; fill: #ffffff; }
+      .s4-box-title-alt { font: 700 14px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s4-flow-text { font: 400 12px system-ui, -apple-system, sans-serif, Arial; fill: #1c2733; }
+      .s4-flow-text-bold { font: 700 12px system-ui, -apple-system, sans-serif, Arial; fill: #1c2733; }
+      .s4-amount { font: 700 13px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s4-amount-red { font: 700 13px system-ui, -apple-system, sans-serif, Arial; fill: #dc2626; }
+      .s4-amount-green { font: 700 13px system-ui, -apple-system, sans-serif, Arial; fill: #059669; }
+      .s4-arrow { stroke: #1a3a5c; stroke-width: 2.5; fill: none; }
+      .s4-arrow-up { stroke: #059669; stroke-width: 2.5; fill: none; }
+      .s4-arrow-down { stroke: #dc2626; stroke-width: 2.5; fill: none; }
+      .s4-marker { fill: #1a3a5c; }
+      .s4-marker-up { fill: #059669; }
+      .s4-marker-down { fill: #dc2626; }
+      .s4-box-left { fill: #e8f0f8; stroke: #1a3a5c; stroke-width: 2; }
+      .s4-box-center { fill: #fef3e7; stroke: #b45309; stroke-width: 2; }
+      .s4-box-upper { fill: #ecfdf5; stroke: #059669; stroke-width: 2; }
+      .s4-box-lower { fill: #fce7f3; stroke: #9d174d; stroke-width: 2; }
+      .s4-label { font: 700 11px system-ui, -apple-system, sans-serif, Arial; fill: #1a3a5c; }
+      .s4-note { font: 400 10px system-ui, -apple-system, sans-serif, Arial; fill: #6b7280; }
+      .s4-famine { font: 700 12px system-ui, -apple-system, sans-serif, Arial; fill: #991b1b; }
+    </style>
+    <marker id="s4-arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#1a3a5c"/>
+    </marker>
+    <marker id="s4-arrowhead-up" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#059669"/>
+    </marker>
+    <marker id="s4-arrowhead-down" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto-start-reverse">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="480" y="32" text-anchor="middle" class="s4-title">The Bengal Diwani Partition (1765)</text>
+  <text x="480" y="50" text-anchor="middle" class="s4-sub">Institutional Revenue Extraction: Treaty of Allahabad Creates Dual Government</text>
+
+  <!-- LEFT COLUMN: Agrarian Producers (x: 20-280) -->
+  <g transform="translate(20, 80)">
+    <rect x="0" y="0" width="260" height="380" rx="8" class="s4-box-left"/>
+    <rect x="0" y="0" width="260" height="40" rx="8" fill="#1a3a5c"/>
+    <text x="130" y="26" text-anchor="middle" class="s4-box-title">Provincial Taxpayer Base</text>
+
+    <rect x="15" y="55" width="230" height="100" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+    <text x="25" y="78" class="s4-flow-text-bold">Agrarian Producers</text>
+    <text x="25" y="96" class="s4-flow-text">Bengal, Bihar, and Orissa</text>
+    <text x="25" y="114" class="s4-flow-text">Peasant cultivators paying land revenue</text>
+    <text x="25" y="132" class="s4-flow-text">through zamindari intermediaries</text>
+
+    <!-- Total Revenue -->
+    <rect x="15" y="170" width="230" height="80" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <text x="25" y="192" class="s4-label">Total Estimated Revenue</text>
+    <text x="130" y="224" text-anchor="middle" class="s4-amount">250 Lakh Rupees annually</text>
+    <text x="25" y="242" class="s4-flow-text">Collected from agrarian surplus</text>
+
+    <!-- Arrow down to center -->
+    <path d="M130 260 L130 285" class="s4-arrow" marker-end="url(#s4-arrowhead)"/>
+    <text x="140" y="275" class="s4-label">Revenue collected</text>
+
+    <!-- Result note -->
+    <rect x="15" y="295" width="230" height="85" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+    <text x="25" y="317" class="s4-label">Diwani Revenue Flow</text>
+    <text x="25" y="335" class="s4-flow-text">All collections flow to</text>
+    <text x="25" y="353" class="s4-flow-text">Treaty bifurcation gate</text>
+  </g>
+
+  <!-- CENTER COLUMN: Bifurcation Gate - Treaty of Allahabad (x: 330-630) -->
+  <g transform="translate(330, 80)">
+    <rect x="0" y="0" width="300" height="380" rx="8" class="s4-box-center"/>
+    <rect x="0" y="0" width="300" height="40" rx="8" fill="#b45309"/>
+    <text x="150" y="26" text-anchor="middle" class="s4-box-title">Treaty of Allahabad (August 1765)</text>
+    <text x="150" y="46" text-anchor="middle" class="s4-label">The Bifurcation Gate</text>
+
+    <!-- Gate visualization -->
+    <rect x="20" y="60" width="260" height="60" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+    <text x="30" y="82" class="s4-flow-text-bold">Shah Alam II grants Diwani of Bengal Bihar Orissa</text>
+    <text x="30" y="100" class="s4-flow-text">to East India Company in return for fixed tribute</text>
+
+    <!-- Upper Flow: Diwani -->
+    <path d="M150 125 L150 145" class="s4-arrow-up" marker-end="url(#s4-arrowhead-up)"/>
+    <text x="160" y="135" class="s4-label" style="fill:#059669;">Diwani (Fiscal Right)</text>
+
+    <rect x="20" y="150" width="260" height="100" rx="6" class="s4-box-upper"/>
+    <text x="30" y="172" class="s4-box-title-alt">DIWANI - Fiscal Authority</text>
+    <text x="30" y="190" class="s4-flow-text-bold">East India Company Council, Calcutta</text>
+    <text x="30" y="208" class="s4-flow-text">Full collection of provincial</text>
+    <text x="30" y="226" class="s4-flow-text">agrarian revenues (approx 250 Lakhs)</text>
+    <text x="30" y="244" class="s4-amount-green">Company pays fixed tribute to</text>
+    <text x="30" y="262" class="s4-amount-green">Emperor: 26 Lakh Rupees</text>
+
+    <!-- Lower Flow: Nizamat -->
+    <path d="M150 250 L150 270" class="s4-arrow-down" marker-end="url(#s4-arrowhead-down)"/>
+    <text x="160" y="260" class="s4-label" style="fill:#dc2626;">Nizamat (Civil Burden)</text>
+
+    <rect x="20" y="275" width="260" height="100" rx="6" class="s4-box-lower"/>
+    <text x="30" y="297" class="s4-box-title-alt">NIZAMAT - Civil Administration</text>
+    <text x="30" y="315" class="s4-flow-text-bold">Nawab of Bengal, Murshidabad</text>
+    <text x="30" y="333" class="s4-flow-text">Fixed stipend for palace and police</text>
+    <text x="30" y="351" class="s4-flow-text">Nawab personal allowance: 53 Lakh Rupees</text>
+    <text x="30" y="369" class="s4-amount-red">(later reduced by Company)</text>
+
+    <!-- Arrows right from center to right column -->
+    <path d="M280 200 L320 200" class="s4-arrow-up" marker-end="url(#s4-arrowhead-up)"/>
+    <path d="M280 325 L320 325" class="s4-arrow-down" marker-end="url(#s4-arrowhead-down)"/>
+  </g>
+
+  <!-- RIGHT COLUMN: Split vertically - Upper: Corporate Diversion (x: 660-940, y: 80-270), Lower: Unfunded Civil (x: 660-940, y: 280-460) -->
+  <!-- UPPER RIGHT: Corporate Diversion -->
+  <g transform="translate(660, 80)">
+    <rect x="0" y="0" width="280" height="185" rx="8" class="s4-box-upper"/>
+    <rect x="0" y="0" width="280" height="40" rx="8" fill="#059669"/>
+    <text x="140" y="26" text-anchor="middle" class="s4-box-title">Corporate Diversion</text>
+
+    <!-- Imperial Tribute -->
+    <rect x="10" y="50" width="260" height="55" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+    <text x="20" y="72" class="s4-flow-text-bold">Imperial Tribute to Shah Alam II</text>
+    <text x="20" y="90" class="s4-amount">Fixed: 26 Lakh Rupees</text>
+
+    <!-- Nawab Allowance -->
+    <rect x="10" y="115" width="260" height="55" rx="6" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+    <text x="20" y="137" class="s4-flow-text-bold">Nawab Personal Allowance</text>
+    <text x="20" y="155" class="s4-amount">Fixed: 53 Lakh Rupees</text>
+    <text x="20" y="173" class="s4-flow-text">(later reduced by Company)</text>
+
+    <!-- Arrow down to surplus -->
+    <path d="M140 225 L140 235" class="s4-arrow-up" marker-end="url(#s4-arrowhead-up)"/>
+  </g>
+
+  <!-- Corporate Net Surplus and Investment (continuing upper right) -->
+  <g transform="translate(660, 240)">
+    <rect x="0" y="0" width="280" height="120" rx="8" class="s4-box-upper"/>
+    <rect x="0" y="0" width="280" height="40" rx="8" fill="#059669"/>
+    <text x="140" y="26" text-anchor="middle" class="s4-box-title">Corporate Net Surplus and Investment</text>
+
+    <rect x="10" y="50" width="260" height="60" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+    <text x="20" y="72" class="s4-flow-text-bold">Corporate Net Surplus</text>
+    <text x="20" y="90" class="s4-amount-green">Over 150 Lakh Rupees</text>
+    <text x="20" y="108" class="s4-flow-text">Converted directly to investment</text>
+  </g>
+
+  <!-- Investment details -->
+  <g transform="translate(660, 370)">
+    <rect x="0" y="0" width="280" height="90" rx="8" class="s4-box-upper"/>
+    <rect x="0" y="0" width="280" height="40" rx="8" fill="#059669"/>
+    <text x="140" y="26" text-anchor="middle" class="s4-box-title">Commercial Export Investment</text>
+
+    <rect x="10" y="50" width="260" height="35" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+    <text x="20" y="72" class="s4-flow-text">Purchasing Indian silk and calico</text>
+    <text x="20" y="88" class="s4-flow-text">for export to Europe, zero bullion import</text>
+  </g>
+
+  <!-- LOWER RIGHT: Unfunded Civil Responsibility -->
+  <g transform="translate(660, 280)">
+    <rect x="0" y="0" width="280" height="185" rx="8" class="s4-box-lower"/>
+    <rect x="0" y="0" width="280" height="40" rx="8" fill="#9d174d"/>
+    <text x="140" y="26" text-anchor="middle" class="s4-box-title">Unfunded Civil Responsibility</text>
+
+    <rect x="10" y="50" width="260" height="125" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+    <text x="20" y="72" class="s4-flow-text-bold">Left to Nawab with Zero Revenue</text>
+    <text x="20" y="90" class="s4-flow-text">Law and Order, Police</text>
+    <text x="20" y="108" class="s4-flow-text">Justice, Famine Relief</text>
+    <text x="20" y="126" class="s4-amount-red">Nawab holds civil and criminal</text>
+    <text x="20" y="144" class="s4-amount-red">responsibility without funds or</text>
+    <text x="20" y="162" class="s4-amount-red">military control</text>
+
+    <!-- Famine result -->
+    <rect x="10" y="185" width="260" height="75" rx="6" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+    <text x="20" y="207" class="s4-famine">Result: Catastrophic Famine of 1770</text>
+    <text x="20" y="225" class="s4-amount-red">Decoupling of power from</text>
+    <text x="20" y="243" class="s4-amount-red">responsibility causes collapse</text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="480" y="472" text-anchor="middle" class="s4-note">Sources: Spectrum 2020, Bipan Chandra, Krishna Reddy. Zero dash verified.</text>
+</svg>
