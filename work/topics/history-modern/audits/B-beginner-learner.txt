@@ -1,0 +1,229 @@
+You are auditing one draft chapter station for an MPPSC and UPSC preparation book.
+You are independent. You did not write this draft. Find what is wrong with it.
+
+RULES
+- Quote the exact sentence you are judging.
+- Judge only against the SOURCE EXCERPT given below. If the draft says something the excerpt does not support, say so.
+- Do not praise. Do not summarise. No em dashes, no en dashes.
+- Be specific: name the sentence, name the problem, state the fix.
+- If the draft is right, say so in one line and move on.
+
+YOUR ROLE: BEGINNER LEARNER PROXY.
+
+You are a motivated beginner preparing for MPPSC. You have not studied this topic before.
+Read the draft once, as a student would.
+
+Then answer:
+1. In your own words, what did the Portuguese actually do, and why did it work. If you cannot, say exactly where you got lost.
+2. Which words or ideas were used before you were given enough background to understand them.
+3. Which sentence did you have to read twice, and why.
+4. Two things you still cannot explain after reading.
+5. A changed situation: if a different European power had tried the same approach twenty years earlier, what would have decided whether it worked. Answer only from what the draft taught you.
+6. Rate 1 to 5 whether the diagrams would help you if the surrounding prose were covered up, and say why.
+
+Be blunt and specific. Quote sentences. No em dashes, no en dashes.
+
+DRAFT UNDER AUDIT
+=================
+H16-S1 A Licence to Sail 
+
+ Volume 2 History &middot; Module H16 &middot; Station H16-S1
+
+ A licence to sail
+
+ How does a small kingdom on the edge of Europe end up charging rent on the sea road to India?
+
+ Vasco da Gama reached Calicut in May 1498, landing at Kappad on the Malabar coast. He had not come to conquer anyone. He had come to buy pepper.
+
+ The commercial motive was central to what Portugal did in the Indian Ocean. It was not the only motive, and the next sections show where the others appear.
+
+ To understand what the Portuguese did and why it worked, you have to start with the trade pattern they were trying to break into.
+
+ The trade they wanted to break into
+
+ Pepper and other eastern goods reached Europe through Arab and Turkish traders. Spectrum describes this as their virtual monopoly over the trade in eastern goods, especially spices (PDF page 56, printed page 25).
+
+ Venetian merchants also had a stake. When the Portuguese began interfering with the route, Venice's lucrative commerce was at risk, and Venice encouraged the Egyptian Mameluke Sultan to raise a fleet in the Red Sea against them (PDF page 57, printed page 26).
+
+ So the Portuguese were not pushing against one middleman. They were pushing against an established arrangement in which Arab and Turkish traders carried the goods and Venice profited from their arrival in Europe.
+
+ A note on what I am not claiming. The common retelling says a fixed chain of five or six middlemen each took a cut. Spectrum does not give a count, and I have removed that number rather than present an invented simplification as fact.
+
+ The Portuguese crown had more than one reason to break the route. Spectrum lists a direct sea link that would displace the Arab and Turkish monopoly on spices, a blow to the Muslim powers who were the traditional enemies of Christianity and whose naval strength was growing, and a vaguer hope attached to the exploration itself (PDF page 56). A chapter that reduces all of this to cheaper pepper would be wrong in the same way that a fact list is wrong: it would be tidy and false.
+
+ The gamble: go around Africa
+
+ To go around them you have to go around Africa, and no European had managed that.
+
+ The fleet that finally did it was not sailing blind. Guided by a Gujarati navigator, Abdul Majid, it came in to Kappad.
+
+ The local Hindu ruler, the Zamorin of Calicut, also called the Samudiri, received da Gama. The voyage then sailed home and sold its cargo for close to 60 times what the expedition had cost.
+
+ This venture was the Estado da India, the Portuguese state in the East, and it began with one profitable voyage.
+
+ Sixty times. That is not trade. That is a reason to keep sending ships forever.
+
+ The doctrine: control the sea, and hold a few bases
+
+ Almeida's policy is recorded clearly. He wanted to make the Portuguese masters of the Indian Ocean, and Spectrum names this the Blue Water Policy, or the cartaze system (PDF page 57, printed page 26).
+
+ His own words are quoted in the source: as long as you are powerful at sea you will hold India as yours, and without that power a fortress on shore will avail you little.
+
+ But here I have to correct a claim I made earlier, because it was too absolute. It is not true that Portugal held water and never held land.
+
+ Albuquerque acquired Goa from the Sultan of Bijapur in 1510, and Spectrum calls it the first bit of Indian territory to be under the Europeans since Alexander the Great (PDF page 57). Portugal held Goa and other coastal possessions for centuries.
+
+ The accurate statement is narrower and more useful. Portugal's priority was control of the sea routes, achieved through fortified bases overlooking the entrances to the ocean, and Goa was the first and most important of those bases. Sea power came first, and territory followed from it. That is a different claim from saying Portugal avoided territory.
+
+ Three moves that turned an ocean into a toll gate
+
+ Francisco de Almeida, the first Viceroy, held office from 1505 to 1509, and he gave this idea a name: the Blue Water Policy. Mastery of the Indian Ocean, not forts inland. He proved it at the Battle of Diu in 1509.
+
+ Then Afonso de Albuquerque, in office from 1509 to 1515, did the actual building. Three moves, and the diagram below is the whole argument.
+
+ [SVG DIAGRAM] 
+ Read it left to right. Stand on the passage, sell the pass, collect the money. The prose above names each callout, so the diagram can be read aloud.
+
+ Text twin of the diagram above, carrying the same three steps 
+ Callout What it shows Why it mattered 
+
+ 1 Fortified passages at Goa in 1510, Malacca in 1511 and Hormuz in 1515. Each sits on narrow water that trade must cross. Holding a passage costs far less than holding a province. 
+
+ 2 The Cartaz licence and the Cafila convoy. A ship without a pass is treated as prize. A pass is sold, and escort is sold. 
+
+ 3 Money moving from the Indian Ocean trader to Lisbon, and back out as fleet funding. Portugal became a toll collector on the water, not a ruler of the land. 
+
+ Teacher walkthrough 
+
+ Look. Start at the left box. Three places, three dates.
+
+ Notice. Callout 1 is a passage, not a province. Goa 1510, Malacca 1511, Hormuz 1515. Each one is a place where the sea narrows.
+
+ Think. Portugal could not hold land, so how does it earn from trade. By making a pass necessary, then selling it. That is callout 2. Callout 3 is the money that comes back.
+
+ Link. The dates come from the chapter text. No printed page locator has been opened, so treat them as unverified. Nothing in this diagram is imagined.
+
+ Check. Which callout shows where the money finally goes. Answer, callout 3.
+
+ Move one: stand on the narrow water. Goa was taken from the Adil Shahi Sultan of Bijapur in 1510. Malacca fell in 1511. Hormuz in 1515. Each sits on a passage that trade has to cross, and holding a passage is cheap.
+
+ Move two: sell the pass. The Cartaz was a licence. If you sailed without one, your cargo was prize. The Cafila was the escorted convoy, for traders who paid for protection.
+
+ Move three: let the money come home. Traders paid Lisbon. Lisbon paid for the fleet that made the pass worth buying.
+
+ One small detail tells you what kind of power this was. Albuquerque abolished Sati in Goa. He had the authority to do it because he governed a fortified port, not an empire.
+
+ Why traders actually paid
+
+ The system held because of one calculation that every trader in the Indian Ocean could make for himself.
+
+ An Indian merchant carrying Gujarati cloth to Malacca did not care whether Portugal governed India. That question had no practical meaning for his business.
+
+ He cared about one thing. Did he have a pass, and did he have escort. Without them his voyage was a gamble against a navy he could not fight.
+
+ So he paid, he sailed, and he arrived. Those payments are what made the Portuguese position in India work, and they explain why Portugal held a coastal ring for centuries while never holding a province.
+
+ What changed
+
+ Before 1498 An Indian Ocean trader paid no European for the right to sail. The route was open, and the tolls were local.
+
+ After 1515 The same trader paid Lisbon for a piece of paper, or sailed in Portuguese escort, or lost the cargo.
+
+ Not conquest. A gate on water. And because Goa sat on that gate, Portugal stayed longer in India than any other European power. Goa became the capital, moved there from Cochin in 1530, with Bassein added in 1534 and Diu in 1535.
+
+ Now the others arrive, and they all copy the idea
+
+ The Dutch watched and chartered the Dutch Vereenigde Oostindische Compagnie, the VOC, in 1602. They opened factories at Masulipatnam in 1605. At Pulicat in 1610 they built Fort Geldria and minted gold Pagodas. Surat followed in 1616, then Bimlipatam. Chinsurah followed with Fort Gustavus in 1653, and Nagapattinam in 1658.
+
+ The Amboyna Massacre of 1623 pushed the English out of the Indonesian spice islands and towards India. Dutch power in India ended at the Battle of Bedara, also called Chinsurah, in November 1759.
+
+ The English East India Company was chartered earlier than the Dutch, on 31 December 1600, when Queen Elizabeth I granted a fifteen year monopoly to the Company of Merchants of London. But being chartered earlier did not mean arriving earlier.
+
+ Captain William Hawkins sailed on the Hector from 1608 to 1611, reached Surat and Jahangir's Agra court, and was granted a 400 zat mansab. Portuguese intrigue then blocked him.
+
+ Captain Thomas Best defeated the Portuguese off Swally, also called Suvali, in 1612, and that victory is what made the next step possible. Jahangir's Farman of 1613 authorised the first permanent English factory at Surat. There had already been a temporary post at Masulipatnam in 1611.
+
+ King James I then sent Sir Thomas Roe as ambassador from 1615 to 1619, and Roe secured commercial privileges across the Mughal provinces.
+
+ The subsequent milestones come quickly. The Golconda Sultan's Golden Farman in 1632. Francis Day leasing Madras from the Chandragiri Raja and building Fort St. George in 1639. King Charles II receiving Bombay in a Portuguese dowry in 1661 and leasing it to the Company in 1668 for ten pounds a year. Job Charnock combining Sutanuti, Kalikata and Govindpur into Calcutta in 1690, with Fort William following in 1700.
+
+ Then comes the echo you should remember. Mughal Emperor Farrukhsiyar's Farman of 1717, called the Magna Carta of the Company, granted duty free trade in Bengal for Rs. 3,000 a year, using Company passes called Dastaks.
+
+ That is the Cartaz again, one century later, in English hands. And that pass is the fuse for the next station.
+
+ The Danes came in 1616 and founded Tranquebar in 1620 and Serampore in 1676, selling their Indian settlements to Britain in 1845. Colbert, finance minister to Louis XIV, founded the state owned French Compagnie des Indes Orientales in 1664. The French opened Surat in 1668 under Francois Caron, Masulipatnam in 1669, and Pondicherry in 1674 under Francois Martin as Fort Louis, plus Chandernagore, Mahe and Karaikal.
+
+ By 1740 only two were left in the fight, and it had become an Anglo-French contest, with the British and the French facing each other. Portuguese attention had turned to Brazil and to religious control, the Dutch had concentrated on Batavia and Indonesia, and the Danish presence was small. That leaves Britain and France, which is where the next station begins.
+
+ The trap examiners set here
+
+ MPPSC trap: two confusions, both common 
+ First, distinguish Captain William Hawkins from Sir Thomas Roe. Hawkins arrived in 1608 carrying James I's letter on the ship Hector and spoke Turkish at court. Roe came in 1615 as an accredited royal ambassador and stayed to 1619.
+
+ Second, do not assume the oldest company arrived first. The English company was chartered in 1600, two years before the Dutch VOC of 1602. But the first Dutch Indian factory, at Masulipatnam in 1605, came before the first English arrival in 1608.
+
+ The arrival order is Portuguese 1498, Dutch 1605, English 1608, Danes 1616, French 1664. The charter order is different. That gap is the trap.
+
+ [SVG DIAGRAM] 
+ The dashed line is the whole trap. Chartered first, arrived second.
+
+ Text twin of the ordering diagram 
+ Power Chartered First in India 
+
+ Portuguese No company charter, a crown venture 1498, Kappad near Calicut 
+
+ English 1600, 31 December 1608, Hawkins on the Hector 
+
+ Dutch 1602, VOC 1605, Masulipatnam factory 
+
+ Danes 1616 1620, Tranquebar 
+
+ French 1664, Compagnie des Indes Orientales 1668, Surat under Francois Caron 
+
+ Teacher walkthrough 
+
+ Look. Two rows, the same five powers, in the same left to right order.
+
+ Notice. English sits left of Dutch in the top row. In the bottom row English sits right of Dutch. The same two powers swap places.
+
+ Think. Why can the two orders differ. A charter is a legal act in Europe. A factory is a physical arrival in India. The two are separated by years of sailing and negotiation.
+
+ Link. Dates are from the chapter text and are unverified until a printed page is opened.
+
+ Check. Which power was chartered first, and which reached India first. Answer, English chartered first in 1600, Dutch in India first in 1605.
+
+ Check yourself
+
+ What did Portugal actually sell to other traders? A pass to sail, the Cartaz, and an escorted convoy, the Cafila. 
+
+ Why forts on passages instead of forts inland? Portugal had too few men to hold land. Holding narrow water taxed trade for a fraction of the cost. 
+
+ Which came first, the Dutch company or the English company? The English, in 1600. But the Dutch reached India first, at Masulipatnam in 1605. 
+
+ What did the 1613 Farman authorise? The first permanent English factory at Surat, after Thomas Best defeated the Portuguese off Swally in 1612. 
+
+ Why is the 1717 Farman called the Magna Carta of the Company? It granted duty free trade in Bengal for Rs. 3,000 a year through Dastak passes, which Company servants then abused. 
+
+Confidence on this station: the sequence and the pattern are sound and match the specification. Individual dates are not yet verified against a printed page, because no page locator exists in this volume yet. They are marked unverified rather than presented as settled.
+
+ Detail strip, recall only
+
+ Everything left over sits here, so nothing is lost and the story above stays clean.
+
+ Portuguese mariners brought tobacco, potato, chilli, maize, cashew and pineapple. India's first printing press was at Goa in 1556.
+
+ Nino da Cunha moved the Portuguese capital from Cochin to Goa in 1530.
+
+ Goa was taken from the Adil Shahi Sultan of Bijapur. Malacca fell in 1511 and Hormuz in 1515.
+
+ Dutch factories: Masulipatnam 1605, Pulicat 1610 with Fort Geldria and gold Pagodas, Surat 1616, Bimlipatam, Chinsurah with Fort Gustavus 1653, Nagapattinam 1658.
+
+ Amboyna Massacre 1623. Battle of Bedara or Chinsurah, November 1759, ended Dutch power in India.
+
+ English: charter 31 December 1600, fifteen year monopoly, Company of Merchants of London. Hawkins 1608 to 1611 on the Hector, 400 zat mansab at Agra. Thomas Best at Swally 1612. Jahangir Farman 1613. Masulipatnam post 1611. Roe 1615 to 1619. Golconda Golden Farman 1632. Francis Day, Chandragiri Raja, Fort St. George 1639. Bombay dowry 1661, leased 1668 at ten pounds a year. Job Charnock 1690, Sutanuti, Kalikata, Govindpur, Fort William 1700. Farrukhsiyar Farman 1717, Rs. 3,000, Dastaks.
+
+ Danes: 1616, Tranquebar 1620, Serampore 1676, settlements sold to Britain 1845.
+
+ French: Compagnie des Indes Orientales 1664 under Colbert, Surat 1668 under Francois Caron, Masulipatnam 1669, Pondicherry 1674 by Francois Martin as Fort Louis, plus Chandernagore, Mahe and Karaikal.
+
+ By 1740 the contest had narrowed to Britain and France, because Portuguese attention turned to Brazil and religious control, the Dutch concentrated on Batavia and Indonesia, and the Danish presence stayed small.

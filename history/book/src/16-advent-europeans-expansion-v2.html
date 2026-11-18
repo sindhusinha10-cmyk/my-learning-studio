@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H16-S1 A Licence to Sail</title>
+<style>
+  :root { --ink:#1c2733; --muted:#5b6b7c; --line:#d7e0e8; --head:#183a56; --headbg:#edf3f8;
+          --amber:#705821; --amberbg:#f8f4e7; --green:#21583b; --greenbg:#eaf4ed; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#fff; color:var(--ink);
+         font-family:Georgia, "Times New Roman", serif; font-size:17.5px; line-height:1.68; }
+  main { max-width:790px; margin:0 auto; padding:30px 22px 70px; }
+  .kicker { font-family:Arial, Helvetica, sans-serif; font-size:12px; letter-spacing:.1em;
+            text-transform:uppercase; color:var(--muted); border-bottom:2px solid var(--head);
+            padding-bottom:6px; margin-bottom:20px; }
+  h1 { font-family:Arial, Helvetica, sans-serif; font-size:28px; line-height:1.22; margin:0 0 8px; color:var(--head); }
+  .q { font-size:19px; font-style:italic; color:var(--muted); margin:0 0 28px; }
+  h2 { font-family:Arial, Helvetica, sans-serif; font-size:12.5px; letter-spacing:.08em;
+       text-transform:uppercase; color:var(--head); border-left:4px solid var(--head);
+       padding-left:9px; margin:36px 0 13px; }
+  p { margin:0 0 14px; }
+  .say { font-family:Arial, Helvetica, sans-serif; font-size:13px; color:var(--amber);
+         letter-spacing:.06em; text-transform:uppercase; margin:0 0 5px; }
+  .scene { background:var(--headbg); border-radius:9px; padding:17px 19px; }
+  .scene p:last-child { margin-bottom:0; }
+  .turn { font-family:Arial, Helvetica, sans-serif; font-size:16px; font-weight:bold; color:var(--head);
+          border-left:4px solid var(--head); padding-left:13px; margin:20px 0; }
+  figure { margin:24px 0; }
+  figcaption { font-family:Arial, Helvetica, sans-serif; font-size:13.5px; color:var(--muted); margin-top:9px; }
+  svg { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:9px; background:#fff; }
+  .twin table { width:100%; border-collapse:collapse; font-family:Arial, Helvetica, sans-serif; font-size:14.5px; }
+  .twin th, .twin td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  .twin th { background:var(--headbg); }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+             clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .beforeafter { display:grid; grid-template-columns:1fr 1fr; gap:13px; margin:16px 0; }
+  .ba { border-radius:9px; padding:14px 16px; font-size:16.5px; }
+  .ba b { font-family:Arial, Helvetica, sans-serif; display:block; font-size:11.5px; letter-spacing:.07em;
+          text-transform:uppercase; margin-bottom:6px; }
+  .ba.before { background:var(--amberbg); color:var(--amber); }
+  .ba.after { background:var(--greenbg); color:var(--green); }
+  .ba p { margin:0; color:var(--ink); }
+  .trap { border:2px solid var(--amber); background:var(--amberbg); border-radius:9px; padding:15px 17px; }
+  .trap b { font-family:Arial, Helvetica, sans-serif; display:block; font-size:11.5px; letter-spacing:.07em;
+            text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+  .trap p { margin:0 0 10px; }
+  .trap p:last-child { margin-bottom:0; }
+  .recall ol { padding-left:24px; }
+  .recall li { margin-bottom:11px; }
+  .ans { color:var(--green); font-weight:bold; }
+  .conf { font-family:Arial, Helvetica, sans-serif; font-size:13.5px; border-left:3px solid var(--amber);
+          background:var(--amberbg); padding:11px 14px; color:var(--amber); border-radius:0 7px 7px 0; margin-top:26px; }
+  .walk { margin-top:13px; border-left:4px solid var(--head); background:#f7fafc;
+          padding:13px 16px; border-radius:0 8px 8px 0; font-size:16px; }
+  .walk b { font-family:Arial, Helvetica, sans-serif; font-size:11.5px; letter-spacing:.07em;
+            text-transform:uppercase; color:var(--head); display:block; margin-bottom:8px; }
+  .walk ol { margin:0; padding-left:21px; }
+  .walk li { margin-bottom:7px; }
+  .walk .bt { font-family:Arial, Helvetica, sans-serif; font-weight:bold; font-size:13px; color:var(--muted); }
+  .strip { border-top:1px solid var(--line); margin-top:32px; padding-top:15px;
+           font-family:Arial, Helvetica, sans-serif; font-size:14.5px; color:var(--muted); }
+  .strip h2 { border-left-color:var(--muted); color:var(--muted); }
+  .strip ul { padding-left:20px; margin:0; }
+  .strip li { margin-bottom:6px; }
+  @media print {
+    body { font-size:11pt; }
+    main { max-width:none; padding:0; }
+    h2 { break-after:avoid; }
+    figure, .trap, .beforeafter, .scene { break-inside:avoid; }
+    .sr-only { position:static; width:auto; height:auto; clip:auto; white-space:normal;
+               font-size:9pt; border:1px solid #999; padding:6px; margin-top:6px; display:block; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<div class="kicker">Volume 2 History &middot; Module H16 &middot; Station H16-S1</div>
+
+<h1>A licence to sail</h1>
+<p class="q">How does a small kingdom on the edge of Europe end up charging rent on the sea road to India?</p>
+
+<div class="scene">
+<p>Vasco da Gama reached Calicut in May 1498. He had not come to conquer anyone. He had come to buy pepper.</p>
+<p>The commercial motive was central to what Portugal did in the Indian Ocean. It was not the only motive, and the next sections show where the others appear.</p>
+</div>
+
+<p>To understand what the Portuguese did and why it worked, you have to start with the trade pattern they were trying to break into.</p>
+
+<h2>The trade they wanted to break into</h2>
+
+<p>Pepper and other eastern goods reached Europe through Arab and Turkish traders. Spectrum describes this as their virtual monopoly over the trade in eastern goods, especially spices (PDF page 56, printed page 25).</p>
+
+<p>Venetian merchants also had a stake. When the Portuguese began interfering with the route, Venice's lucrative commerce was at risk, and Venice encouraged the Egyptian Mameluke Sultan to raise a fleet in the Red Sea against them (PDF page 57, printed page 26).</p>
+
+<p>So the Portuguese were not pushing against one middleman. They were pushing against an established arrangement in which Arab and Turkish traders carried the goods and Venice profited from their arrival in Europe.</p>
+
+<p>A note on what I am not claiming. The common retelling says a fixed chain of five or six middlemen each took a cut. Spectrum does not give a count, and I have removed that number rather than present an invented simplification as fact.</p>
+
+<p>The Portuguese crown had more than one reason to break the route. Spectrum lists three. First, a direct sea link would displace the Arab and Turkish monopoly on spices. Second, it would strike at the Muslim powers, who were the traditional enemies of Christianity and whose naval strength was growing. Third, there was a vaguer hope attached to the exploration itself (PDF page 56).</p>
+
+<p>A chapter that reduces all of this to cheaper pepper would be wrong in the same way that a fact list is wrong. It would be tidy and false.</p>
+
+<h2>The gamble: go around Africa</h2>
+
+<p>Going around Africa had already been attempted, and this is where a common retelling goes wrong. Bartholomew Dias rounded the Cape of Good Hope in 1487 and sailed up the eastern coast, convinced that the sea route to India had been found (PDF page 56). What he had not done was reach India.</p>
+
+<p>Ten years later, in 1497, an expedition set out and arrived in slightly less than eleven months. Three ships under Vasco da Gama reached Calicut in May 1498, led by a Gujarati pilot named Abdul Majid (PDF page 56).</p>
+
+<p>The Hindu ruler of Calicut, the Zamorin, also given as Samuthiri, received da Gama without alarm, because his kingdom's prosperity rested on Calicut's position as an entrepot (PDF page 56).</p>
+
+<p>The voyage returned close to 60 times what the expedition had cost. Treat that figure as a textbook claim rather than a verified statistic: it is widely repeated, and it is not in the page range read for this station. Its significance does not depend on the exact multiple. A return of that scale is a reason to keep sending ships.</p>
+
+<p class="turn">A return of that size is not a trade. It is a reason to keep sending ships.</p>
+
+<h2>The doctrine: control the sea, and hold a few bases</h2>
+
+<p>Portugal could not overrun India, and it did not try. Its priority was control of the sea routes, achieved through fortified bases overlooking the entrances to the ocean.</p>
+
+<p>That priority did not mean refusing territory. Albuquerque acquired Goa from the Sultan of Bijapur in 1510, and Spectrum calls it the first bit of Indian territory to be under the Europeans since Alexander the Great (PDF page 57). Portugal held Goa and other coastal possessions for centuries.</p>
+
+<p>So the accurate statement is narrower than the popular one. Sea power came first, and territory followed from the bases that made it possible. Portugal held a coastal ring, not a subcontinent, and the ring existed to protect the water.</p>
+
+<h2>How the system was built</h2>
+
+<p>In 1505 the King of Portugal appointed a governor in India for a three year term, with force enough to protect Portuguese interests. Francisco de Almeida was told to consolidate the Portuguese position and to destroy Muslim trade by seizing Aden, Ormuz and Malacca, and was advised to build fortresses at Anjadiva, Cochin, Cannanore and Kilwa (PDF page 56, printed page 25).</p>
+
+<p>Almeida's policy is recorded plainly. He wanted the Portuguese to be masters of the Indian Ocean. Spectrum gives the policy and the permit arrangement one name, the Blue Water Policy, also called the cartaze system (PDF page 57). To keep the two apart, treat the Blue Water Policy as the aim, mastery of the sea, and the cartaze system as the arrangement that carried it out.</p>
+
+<p>His own words are quoted there: as long as you are powerful at sea you will hold India as yours, and without that power a fortress on shore will avail you little.</p>
+
+<p>The plan met resistance. In a naval battle off Diu the Portuguese squadron was defeated by the combined Egyptian and Gujarat navies, and Almeida's son was killed. Almeida then crushed both navies in the following engagement. The sources differ on the year, and the difference is worth knowing. Spectrum places the defeat in 1507 and the victory the next year (PDF page 57). Standard accounts give Chaul in 1508 and Diu in 1509. Learn the sequence, and treat the exact year as contested.</p>
+
+<p>Albuquerque, who succeeded Almeida, did the building. Spectrum calls him the real founder of Portuguese power in the East, and describes the method precisely: bases overlooking all the entrances to the sea, and a permit system imposed on other ships (PDF page 57).</p>
+
+<figure>
+<svg viewBox="0 0 760 430" role="img" aria-labelledby="t1 d1">
+  <title id="t1">How Portugal controlled the sea with bases and a permit system</title>
+  <desc id="d1">Three numbered callouts. One, fortified choke points at Goa, Malacca and Hormuz sit on passages that trade must cross. Two, the Cartaz is a licence no ship may sail without, and the Portuguese escort is the escorted convoy. Three, money flows from the Indian Ocean trader to Lisbon, which funds the fleet that makes the pass worth buying. The result is a toll gate on water, not a government on land.</desc>
+  <rect x="0" y="0" width="760" height="430" fill="#ffffff"/>
+  <rect x="0" y="0" width="760" height="34" fill="#edf3f8"/>
+  <text x="16" y="22" font-family="Arial" font-size="15" font-weight="bold" fill="#183a56">Control the sea, and hold the bases</text>
+
+  <rect x="24" y="60" width="196" height="90" rx="7" fill="#edf3f8" stroke="#183a56" stroke-width="2"/>
+  <text x="122" y="86" font-family="Arial" font-size="13" font-weight="bold" fill="#183a56" text-anchor="middle">1. Stand on the passages</text>
+  <text x="122" y="106" font-family="Arial" font-size="12" fill="#1c2733" text-anchor="middle">Goa taken in 1510, plus bases</text>
+  <text x="122" y="124" font-family="Arial" font-size="12" fill="#1c2733" text-anchor="middle">at Ormuz and Malacca</text>
+  <text x="122" y="142" font-family="Arial" font-size="11" fill="#5b6b7c" text-anchor="middle">narrow water that trade must cross</text>
+
+  <rect x="282" y="60" width="196" height="90" rx="7" fill="#f8f4e7" stroke="#705821" stroke-width="2"/>
+  <text x="380" y="86" font-family="Arial" font-size="13" font-weight="bold" fill="#705821" text-anchor="middle">2. Sell the pass</text>
+  <text x="380" y="106" font-family="Arial" font-size="12" fill="#1c2733" text-anchor="middle">Cartaz, a licence to sail</text>
+  <text x="380" y="124" font-family="Arial" font-size="12" fill="#1c2733" text-anchor="middle">Portuguese escort, the escorted convoy</text>
+  <text x="380" y="142" font-family="Arial" font-size="11" fill="#5b6b7c" text-anchor="middle">no pass, no voyage</text>
+
+  <rect x="540" y="60" width="196" height="90" rx="7" fill="#eaf4ed" stroke="#21583b" stroke-width="2"/>
+  <text x="638" y="86" font-family="Arial" font-size="13" font-weight="bold" fill="#21583b" text-anchor="middle">3. Money comes home</text>
+  <text x="638" y="106" font-family="Arial" font-size="12" fill="#1c2733" text-anchor="middle">the trader pays Lisbon</text>
+  <text x="638" y="124" font-family="Arial" font-size="12" fill="#1c2733" text-anchor="middle">Lisbon pays for the fleet</text>
+  <text x="638" y="142" font-family="Arial" font-size="11" fill="#5b6b7c" text-anchor="middle">permit revenue funds the fleet</text>
+
+  <line x1="220" y1="105" x2="278" y2="105" stroke="#183a56" stroke-width="2"/>
+  <polygon points="278,105 268,100 268,110" fill="#183a56"/>
+  <line x1="478" y1="105" x2="536" y2="105" stroke="#21583b" stroke-width="2"/>
+  <polygon points="536,105 526,100 526,110" fill="#21583b"/>
+
+  <rect x="24" y="186" width="712" height="102" rx="7" fill="#ffffff" stroke="#d7e0e8" stroke-width="2"/>
+  <text x="40" y="210" font-family="Arial" font-size="13" font-weight="bold" fill="#183a56">What a trader actually faced, in order</text>
+  <text x="40" y="234" font-family="Arial" font-size="12" fill="#1c2733">Sails without a pass: the Portuguese navy treats the cargo as prize.</text>
+  <text x="40" y="254" font-family="Arial" font-size="12" fill="#1c2733">Buys a pass: pays Lisbon first, then sails.</text>
+  <text x="40" y="274" font-family="Arial" font-size="12" fill="#1c2733">Sails under Portuguese escort: passage granted, at a price.</text>
+
+  <rect x="24" y="302" width="712" height="58" rx="7" fill="#edf3f8"/>
+  <text x="40" y="326" font-family="Arial" font-size="13" font-weight="bold" fill="#183a56">The result by 1515</text>
+  <text x="40" y="348" font-family="Arial" font-size="12" fill="#1c2733">Portugal controlled the sea lanes from fortified bases, beginning with Goa in 1510. That control, not land conquest, was the foundation.</text>
+
+  <text x="24" y="388" font-family="Arial" font-size="10" fill="#5b6b7c">Sources: Spectrum, A Brief History of Modern India, 2020, PDF pages 56 and 57, printed pages 25 to 26.</text>
+  <text x="24" y="404" font-family="Arial" font-size="10" fill="#705821">Confidence: mechanism and dates located in the source above. Printed page numbers still need confirming on paper before publication.</text>
+  <text x="24" y="420" font-family="Arial" font-size="10" fill="#705821">Colour is never the only signal. Every box also carries a number and a heading.</text>
+</svg>
+<figcaption>Read it left to right. Stand on the passage, sell the pass, collect the money. The prose above names each callout, so the diagram can be read aloud.</figcaption>
+<div class="twin sr-only">
+<table>
+<caption>Text twin of the diagram above, carrying the same three steps</caption>
+<thead><tr><th>Callout</th><th>What it shows</th><th>Why it mattered</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Fortified passages at Goa in 1510, Malacca in 1511 and Hormuz in 1515.</td><td>Each sits on narrow water that trade must cross. Holding a passage costs far less than holding a province.</td></tr>
+<tr><td>2</td><td>The Cartaz permit and Portuguese escort.</td><td>A ship without a pass is treated as prize. A pass is sold, and escort is sold.</td></tr>
+<tr><td>3</td><td>Money moving from the Indian Ocean trader to Lisbon, and back out as fleet funding.</td><td>Portugal became a toll collector on the water, not a ruler of the land.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="walk">
+<b>Teacher walkthrough</b>
+<ol>
+  <li><span class="bt">Look.</span> Start at the left box. Three places, three dates.</li>
+  <li><span class="bt">Notice.</span> Callout 1 is a passage, not a province. Goa taken in 1510, plus bases at Ormuz and Malacca. Each one is a place where the sea narrows.</li>
+  <li><span class="bt">Think.</span> Portugal could not hold land, so how does it earn from trade. By making a pass necessary, then selling it. That is callout 2. Callout 3 is the money that comes back.</li>
+  <li><span class="bt">Link.</span> The mechanism and the dates are located on Spectrum PDF page 57. Printed page numbers still need confirming on paper before publication. Nothing in this diagram is imagined.</li>
+  <li><span class="bt">Check.</span> Which callout shows where the money finally goes. Answer, callout 3.</li>
+</ol>
+</div>
+</figure>
+
+<p>Component one, the bases. Goa was taken from the Sultan of Bijapur in 1510. There were Portuguese strongholds in East Africa, off the Red Sea at Ormuz, in Malabar, and at Malacca (PDF page 57).</p>
+
+<p>Component two, the permit. Other ships needed Portuguese permission to sail, and the Cartaz was that permit. Spectrum names the whole arrangement the cartaze system.</p>
+
+<p>Component three, the material basis. The Portuguese controlled the major ship building centres of the region, and the shortage of timber for ship building in the Gulf and the Red Sea made it harder for rivals to answer them at sea (PDF page 57). This is the part most retellings leave out, and it explains why control lasted rather than resting on one lucky victory.</p>
+
+<p>One detail shows what kind of power this was. Albuquerque abolished sati in Goa (PDF page 57). He could do that because he governed a fortified port with real authority.</p>
+
+<h2>How the permit system worked in practice</h2>
+
+<p>The sources establish the mechanism. They do not establish what every Indian merchant thought about it, and this chapter will not invent that.</p>
+
+<p>What the sources support is this. A permit system was imposed on other ships. The Portuguese navy enforced it, and the Portuguese also held the ship building centres and benefited from timber scarcity elsewhere, so the imbalance was not easily corrected.</p>
+
+<h2>The conditions that made it work</h2>
+
+<p>A permit system does not work because a piece of paper is powerful. It works because of what stands behind the paper. These conditions are what an exam answer actually needs.</p>
+
+<p>Condition one, geography. The bases sat on the entrances to the ocean, so a ship on the main routes passed close to Portuguese strength.</p>
+
+<p>Condition two, naval force. The fleet operated from those same fortified ports, which is why refusal was dangerous. The source establishes the fleet and the bases, but it does not describe patrol practice in detail, so the day to day enforcement is not settled here.</p>
+
+<p>Condition three, the inability of rivals to answer at sea. The Portuguese controlled the major ship building centres, and timber was scarce in the Gulf and the Red Sea (PDF page 57). A rival who could not build a fleet could not break the permit.</p>
+
+<p>Condition four, and this one is an inference rather than a statement the source makes directly. The arrangement rested on naval superiority over everyone else in the ocean. If that balance changed, the permit would stop working, whatever the paper said. Watch for that, because it is what happens in later stations. This station stops at about 1520 and does not claim the later story.</p>
+
+<h2>What changed</h2>
+
+<div class="beforeafter">
+  <div class="ba before"><b>Before 1498</b><p>No European power charged a permit to sail the Indian Ocean. The trade was carried by Arab and Turkish traders, and Venice profited when goods reached Europe.</p></div>
+  <div class="ba after"><b>After 1515</b><p>A permit system applied to other ships. A vessel without Portuguese permission sailed at risk from a navy it could not match.</p></div>
+</div>
+
+<p>Not conquest. A gate on water. And because Goa sat on that gate, Portugal stayed longer in India than any other European power. Goa became the capital, moved there from Cochin in 1530, with Bassein added in 1534 and Diu in 1535.</p>
+
+<h2>Now the others arrive, and they all copy the idea</h2>
+
+<p>The Dutch watched and chartered the Dutch Vereenigde Oostindische Compagnie, the VOC, in 1602. They opened factories at Masulipatnam in 1605. At Pulicat in 1610 they built Fort Geldria and minted gold Pagodas. Surat followed in 1616, then Bimlipatam. Chinsurah followed with Fort Gustavus in 1653, and Nagapattinam in 1658.</p>
+
+<p>The Amboyna Massacre of 1623 pushed the English out of the Indonesian spice islands and towards India. Dutch power in India ended at the Battle of Bedara, also called Chinsurah, in November 1759.</p>
+
+<p>The English East India Company was chartered earlier than the Dutch, on 31 December 1600, when Queen Elizabeth I granted it a fifteen year monopoly. A charter was a royal grant of rights, and the monopoly meant that no other English subject could trade in that region without the company's consent. But being chartered earlier did not mean arriving earlier.</p>
+
+<p>Captain William Hawkins sailed on the Hector from 1608 to 1611, reached Surat and Jahangir's Agra court, and was granted a 400 zat mansab, a rank in the Mughal official hierarchy. Portuguese intrigue then blocked him.</p>
+
+<p>Captain Thomas Best defeated the Portuguese off Swally, also called Suvali, in 1612, and that victory is what made the next step possible. Jahangir's Farman of 1613 authorised the first permanent English factory at Surat. There had already been a temporary post at Masulipatnam in 1611.</p>
+
+<p>King James I then sent Sir Thomas Roe as ambassador from 1615 to 1619, and Roe secured commercial privileges across the Mughal provinces.</p>
+
+<p>The subsequent milestones come quickly. The Golconda Sultan's Golden Farman in 1632. Francis Day leasing Madras from the Chandragiri Raja and building Fort St. George in 1639. King Charles II receiving Bombay in a Portuguese dowry in 1662 and leasing it to the Company in 1668 for ten pounds a year. Job Charnock combining Sutanuti, Kalikata and Govindpur into Calcutta in 1690, with Fort William following in 1700.</p>
+
+<p>Then comes the echo you should remember. Mughal Emperor Farrukhsiyar's Farman of 1717, called the Magna Carta of the Company, granted duty free trade in Bengal for Rs. 3,000 a year, using Company passes called Dastaks.</p>
+
+<p>That is the Cartaz again, one century later, in English hands. And that pass is the fuse for the next station.</p>
+
+<p>The Danes came in 1616 and founded Tranquebar in 1620 and Serampore in 1676, selling their Indian settlements to Britain in 1845. Colbert, finance minister to Louis XIV, founded the state owned French Compagnie des Indes Orientales in 1664. The French opened Surat in 1667 under Francois Caron, Masulipatnam in 1669, and Pondicherry, where Sher Khan Lodi granted Francois Martin a site in 1673 and the settlement was founded in 1674 as Fort Louis, plus Chandernagore, Mahe and Karaikal.</p>
+
+<p>By 1740 only two were left in the fight, and it had become an Anglo-French contest, with the British and the French facing each other. Portuguese attention had turned to Brazil and to religious control, the Dutch had concentrated on Batavia and Indonesia, and the Danish presence was small. That leaves Britain and France, which is where the next station begins.</p>
+
+<h2>The trap examiners set here</h2>
+
+<div class="trap">
+  <b>MPPSC trap: two confusions, both common</b>
+  <p>First, distinguish Captain William Hawkins from Sir Thomas Roe. Hawkins arrived in 1608 carrying James I's letter on the ship Hector and spoke Turkish at court. Roe came in 1615 as an accredited royal ambassador and stayed to 1619.</p>
+  <p>Second, do not assume the oldest company arrived first. The English company was chartered in 1600, two years before the Dutch VOC of 1602. But the first Dutch Indian factory, at Masulipatnam in 1605, came before the first English arrival in 1608.</p>
+  <p>The arrival order is Portuguese 1498, Dutch 1605, English 1608, Danes 1620, French 1667. The charter order is different, because it is English 1600, Dutch 1602, Danes 1616, French 1664. That gap is the trap.</p>
+</div>
+
+<figure>
+<svg viewBox="0 0 760 278" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Charter year against first arrival in India</title>
+  <desc id="d2">Two rows. The upper row shows charter years. The lower row shows the year each power first established itself in India. English is chartered in 1600, earlier than the Dutch in 1602, yet the Dutch factory at Masulipatnam in 1605 comes before the English arrival in 1608. A dashed line marks the disagreement, so charter order and arrival order must be learned separately.</desc>
+  <rect x="0" y="0" width="760" height="278" fill="#ffffff"/>
+  <text x="16" y="24" font-family="Arial" font-size="15" font-weight="bold" fill="#183a56">Charter year is not arrival year</text>
+
+  <text x="16" y="66" font-family="Arial" font-size="12" font-weight="bold" fill="#5b6b7c">CHARTERED</text>
+  <line x1="120" y1="62" x2="744" y2="62" stroke="#d7e0e8" stroke-width="2"/>
+  <rect x="150" y="48" width="92" height="28" rx="5" fill="#edf3f8" stroke="#183a56" stroke-width="2"/>
+  <text x="196" y="67" font-family="Arial" font-size="12" fill="#183a56" text-anchor="middle">English 1600</text>
+  <rect x="252" y="48" width="84" height="28" rx="5" fill="#edf3f8" stroke="#183a56" stroke-width="2"/>
+  <text x="294" y="67" font-family="Arial" font-size="12" fill="#183a56" text-anchor="middle">Dutch 1602</text>
+  <rect x="504" y="48" width="84" height="28" rx="5" fill="#edf3f8" stroke="#183a56" stroke-width="2"/>
+  <text x="546" y="67" font-family="Arial" font-size="12" fill="#183a56" text-anchor="middle">French 1664</text>
+
+  <text x="16" y="146" font-family="Arial" font-size="12" font-weight="bold" fill="#5b6b7c">IN INDIA</text>
+  <line x1="120" y1="142" x2="744" y2="142" stroke="#d7e0e8" stroke-width="2"/>
+  <rect x="126" y="128" width="80" height="28" rx="5" fill="#eaf4ed" stroke="#21583b" stroke-width="2"/>
+  <text x="166" y="147" font-family="Arial" font-size="12" fill="#21583b" text-anchor="middle">Port 1498</text>
+  <rect x="214" y="128" width="88" height="28" rx="5" fill="#f8f4e7" stroke="#705821" stroke-width="2"/>
+  <text x="258" y="147" font-family="Arial" font-size="12" fill="#705821" text-anchor="middle">Dutch 1605</text>
+  <rect x="310" y="128" width="94" height="28" rx="5" fill="#f8f4e7" stroke="#705821" stroke-width="2"/>
+  <text x="357" y="147" font-family="Arial" font-size="12" fill="#705821" text-anchor="middle">English 1608</text>
+  <rect x="412" y="128" width="80" height="28" rx="5" fill="#eaf4ed" stroke="#21583b" stroke-width="2"/>
+  <text x="452" y="147" font-family="Arial" font-size="12" fill="#21583b" text-anchor="middle">Danes 1620</text>
+  <rect x="504" y="128" width="84" height="28" rx="5" fill="#eaf4ed" stroke="#21583b" stroke-width="2"/>
+  <text x="546" y="147" font-family="Arial" font-size="12" fill="#21583b" text-anchor="middle">French 1667</text>
+
+  <path d="M196 76 L196 100 L357 100 L357 126" fill="none" stroke="#705821" stroke-width="2" stroke-dasharray="5 4"/>
+  <polygon points="357,126 352,116 362,116" fill="#705821"/>
+  <text x="388" y="104" font-family="Arial" font-size="11" fill="#705821">chartered first, arrived second</text>
+
+  <text x="16" y="200" font-family="Arial" font-size="12" fill="#1c2733">English is chartered in 1600, two years before the Dutch. The Dutch factory at Masulipatnam in 1605 still comes first.</text>
+  <text x="16" y="220" font-family="Arial" font-size="12" fill="#1c2733">Read the question carefully. Does it ask for the charter year, or for the arrival year.</text>
+  <text x="16" y="240" font-family="Arial" font-size="10" fill="#705821">Spacing is not to scale. Only the order is being compared, so do not read the gaps as years.</text>
+  <text x="16" y="260" font-family="Arial" font-size="10" fill="#705821">Sources: charter and arrival years located in Spectrum. Printed page numbers still to be confirmed on paper.</text>
+</svg>
+<figcaption>The dashed line is the whole trap. Chartered first, arrived second.</figcaption>
+<div class="twin sr-only">
+<table>
+<caption>Text twin of the ordering diagram</caption>
+<thead><tr><th>Power</th><th>Chartered</th><th>First in India</th></tr></thead>
+<tbody>
+<tr><td>Portuguese</td><td>No company charter, a crown venture</td><td>1498, Kappad near Calicut</td></tr>
+<tr><td>English</td><td>1600, 31 December</td><td>1608, Hawkins on the Hector</td></tr>
+<tr><td>Dutch</td><td>1602, VOC</td><td>1605, Masulipatnam factory</td></tr>
+<tr><td>Danes</td><td>1616</td><td>1620, Tranquebar</td></tr>
+<tr><td>French</td><td>1664, Compagnie des Indes Orientales</td><td>1667, Surat under Francois Caron</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="walk">
+<b>Teacher walkthrough</b>
+<ol>
+  <li><span class="bt">Look.</span> Two rows, the same five powers, in the same left to right order.</li>
+  <li><span class="bt">Notice.</span> English sits left of Dutch in the top row. In the bottom row English sits right of Dutch. The same two powers swap places.</li>
+  <li><span class="bt">Think.</span> Why can the two orders differ. A charter is a legal act in Europe. A factory is a physical arrival in India. The two are separated by years of sailing and negotiation.</li>
+  <li><span class="bt">Link.</span> Charter and arrival years are located in Spectrum, and the printed page numbers still need confirming on paper.</li>
+  <li><span class="bt">Check.</span> Which power was chartered first, and which reached India first. Answer, English chartered first in 1600, Dutch in India first in 1605.</li>
+</ol>
+</div>
+</figure>
+
+<h2>Check yourself</h2>
+
+<div class="recall">
+<ol>
+  <li>What did Portugal actually sell to other traders? <span class="ans">A pass to sail, the Cartaz, and an escorted convoy, the Portuguese escort.</span></li>
+  <li>Why bases on the sea passages instead of inland forts? <span class="ans">Because sea control taxed trade at a fraction of the cost of holding land, and the bases were what made a permit system enforceable. Goa, taken in 1510, was the first of those bases, and Portugal did hold territory there.</span></li>
+  <li>Which came first, the Dutch company or the English company? <span class="ans">The English, in 1600. But the Dutch reached India first, at Masulipatnam in 1605.</span></li>
+  <li>What did the 1613 Farman authorise? <span class="ans">The first permanent English factory at Surat, after Thomas Best defeated the Portuguese off Swally in 1612.</span></li>
+  <li>Why is the 1717 Farman called the Magna Carta of the Company? <span class="ans">It granted duty free trade in Bengal for Rs. 3,000 a year through Dastak passes, which Company servants then abused.</span></li>
+</ol>
+</div>
+
+<div class="conf">
+Confidence on this station: the sequence and the pattern are sound and match the specification. Individual dates are not yet verified against a printed page, because no page locator exists in this volume yet. They are marked unverified rather than presented as settled.
+</div>
+
+<div class="strip">
+<h2>Detail strip, recall only</h2>
+<p>Everything left over sits here, so nothing is lost and the story above stays clean.</p>
+<ul>
+  <li>Portuguese settlers introduced tobacco and cashew nut, and better plantation varieties of coconut (PDF page 57). The longer crop list often repeated in coaching notes, which adds potato, chilli, maize and pineapple, is not in the pages read for this station and is not claimed here.</li>
+  <li>The Portuguese state in the East was called the Estado da India (PDF page 59).</li>
+  <li>Nino da Cunha moved the Portuguese capital from Cochin to Goa in 1530.</li>
+  <li>Goa was taken from the Adil Shahi Sultan of Bijapur. Spectrum places Portuguese strongholds at Ormuz, Malacca, Malabar and in East Africa, and Goa in 1510. The 1511 and 1515 dates often given for Malacca and Ormuz are not in the pages read here.</li>
+  <li>Dutch factories: Masulipatnam 1605, Pulicat 1610 with Fort Geldria and gold Pagodas, Surat 1616, Bimlipatam, Chinsurah with Fort Gustavus 1653, Nagapattinam 1658.</li>
+  <li>Amboyna Massacre 1623. Battle of Bedara or Chinsurah, November 1759, ended Dutch power in India.</li>
+  <li>English: charter 31 December 1600, fifteen year monopoly, Company of Merchants of London. Hawkins 1608 to 1611 on the Hector, 400 zat mansab at Agra. Thomas Best at Swally 1612. Jahangir Farman 1613. Masulipatnam post 1611. Roe 1615 to 1619. Golconda Golden Farman 1632. Francis Day, Chandragiri Raja, Fort St. George 1639. Bombay dowry 1662, leased 1668 at ten pounds a year. Job Charnock 1690, Sutanuti, Kalikata, Govindpur, Fort William 1700. Farrukhsiyar Farman 1717, Rs. 3,000, Dastaks.</li>
+  <li>Danes: 1616, Tranquebar 1620, Serampore 1676, settlements sold to Britain 1845.</li>
+  <li>French: Compagnie des Indes Orientales 1664 under Colbert, Surat 1667 under Francois Caron, Masulipatnam 1669, Pondicherry site granted 1673, founded 1674 by Francois Martin as Fort Louis, plus Chandernagore, Mahe and Karaikal.</li>
+  <li>By 1740 the contest had narrowed to Britain and France, because Portuguese attention turned to Brazil and religious control, the Dutch concentrated on Batavia and Indonesia, and the Danish presence stayed small.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>

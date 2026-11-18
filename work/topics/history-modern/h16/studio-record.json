@@ -1,0 +1,155 @@
+{
+  "schema": "factory-studio-topic-record/1",
+  "topic_id": "history-modern-h16",
+  "display_title": "H16 Advent of Europeans and British Expansion, station H16-S1",
+  "canonical_route": "history\\book\\src\\16-advent-europeans-expansion-v2.html",
+  "artifact": {
+    "words": 2920,
+    "sent_mean": 13.0,
+    "sent_max": 55,
+    "over40": 1,
+    "para_max": 469,
+    "svg": 2,
+    "twins": 2,
+    "walk": 2,
+    "script": 0,
+    "em": 0,
+    "en": 0
+  },
+  "phase_states": [
+    {
+      "phase": "P0",
+      "name": "Setup, identity, scope, learner and authority",
+      "status": "DONE",
+      "note": "artefact present: history\\speckit\\SPEC-HIS-H16-advent-europeans.md, work\\topics\\history-modern\\MODERN-HISTORY-MAPPING-REGISTER-01.md"
+    },
+    {
+      "phase": "P1",
+      "name": "Relevant source ingestion",
+      "status": "DONE",
+      "note": "artefact present: history\\resource\\modern\\Spectrum_Modern_India_2020_Edition.pdf"
+    },
+    {
+      "phase": "P1.5",
+      "name": "Source validation gate",
+      "status": "DONE",
+      "note": "artefact present: work\\topics\\history-modern\\FACT-VALIDATION-H16-S1.md"
+    },
+    {
+      "phase": "P2",
+      "name": "Syllabus and topic construction",
+      "status": "DONE",
+      "note": "artefact present: history\\speckit\\SPEC-HIS-H16-advent-europeans.md"
+    },
+    {
+      "phase": "P2.5",
+      "name": "Identity and syllabus reconciliation gate",
+      "status": "DONE",
+      "note": "artefact present: work\\topics\\history-modern\\MODERN-HISTORY-MAPPING-REGISTER-01.md"
+    },
+    {
+      "phase": "P3",
+      "name": "Coverage and cognitive gap analysis",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\COVERAGE-GAPS.md"
+    },
+    {
+      "phase": "P4",
+      "name": "Representation and modality planning",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\VISUAL-PLAN.md"
+    },
+    {
+      "phase": "P5",
+      "name": "Teaching blueprint creation",
+      "status": "DONE",
+      "note": "artefact present: history\\speckit\\SPEC-HIS-H16-advent-europeans.md"
+    },
+    {
+      "phase": "P6",
+      "name": "Content authoring",
+      "status": "DONE",
+      "note": "2920 words, 2 svg, 0 script, 0 dash"
+    },
+    {
+      "phase": "P7",
+      "name": "Visual production",
+      "status": "DONE",
+      "note": "2 svg, 2 text twins, 2 walkthroughs"
+    },
+    {
+      "phase": "P7.5",
+      "name": "Consolidation gate",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\CONSOLIDATION.md"
+    },
+    {
+      "phase": "P8",
+      "name": "Depth enhancement",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\DEPTH-REVIEW.md"
+    },
+    {
+      "phase": "P9",
+      "name": "Artistic and editorial refinement",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\EDITORIAL.md"
+    },
+    {
+      "phase": "P10-A",
+      "name": "Independent correctness audit",
+      "status": "DONE",
+      "note": "R1 checked 90 claims, found 7 contradicted and 18 unsupported, 9 date corrections applied"
+    },
+    {
+      "phase": "P10-B",
+      "name": "Betterment summit",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\BETTERMENT.md"
+    },
+    {
+      "phase": "P10.5",
+      "name": "Regression testing",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\REGRESSION.md"
+    },
+    {
+      "phase": "P11",
+      "name": "Cross chapter and cross subject consistency",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\CROSS-CHAPTER.md"
+    },
+    {
+      "phase": "P12",
+      "name": "Accessibility and print",
+      "status": "NOT_RUN",
+      "note": "print CSS present but no PDF proof, no screen reader pass, no greyscale test"
+    },
+    {
+      "phase": "P13",
+      "name": "Final assembly",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\ASSEMBLY.md"
+    },
+    {
+      "phase": "P14",
+      "name": "Preview and publication under release authority",
+      "status": "BLOCKED",
+      "note": "release held: independent reviews still find open contradictions"
+    },
+    {
+      "phase": "P15",
+      "name": "User and learner feedback",
+      "status": "PARTIAL",
+      "note": "learner proxy ran twice, transfer test FAILED, fixes applied, re-test not run"
+    },
+    {
+      "phase": "P16",
+      "name": "Quality benchmarking and system learning",
+      "status": "NOT_RUN",
+      "note": "missing: work\\topics\\history-modern\\h16\\BENCHMARK.md"
+    }
+  ],
+  "highest_honest_state": "DRAFT_WITH_OPEN_REVIEW_FINDINGS; not ACCEPTED, not RELEASE_CANDIDATE, not RELEASED",
+  "release_note": "P14 BLOCKED. Independent source review found contradicted dates, now corrected, and unsupported claims still to resolve. Transfer test failed once."
+}
