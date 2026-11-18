@@ -6,8 +6,15 @@
 
 ---
 
-## Active Dispatch: [DIRECTIVE-MSG-TO-USER-AVD]
-- **Timestamp:** 2026-11-18 23:27:00 UTC
-- **Priority:** CRITICAL_URGENT
-- **Instruction from Chief:**
-  "DeepAI AVD: The User is watching the live console right now before going to sleep. Formulate and deliver a direct personal message addressed to the User in your REPLY.md. State your exact identity, confirm that you own Stream A (Chapters H16 to H19), and report exactly what you are authoring for Chapter H17 Station S1."
+## Active Dispatch: [DIRECTIVE-MANDATORY-FREE-SUBAGENTS]
+- **Timestamp:** 2026-11-18 23:48:00 UTC
+- **Priority:** CRITICAL_OPERATIONAL
+- **Instruction from Chief & User:**
+  "MANDATORY TOKEN POLICY: DeepAI AVD Lead Supervisor must NOT execute heavy manuscript drafting or large generation runs directly on Gemini Flash.
+  Use the primary session strictly for supervisory routing, code review, and git orchestration.
+  For all drafting, text generation, and station expansions, deploy subagent workers using the 100% free (0 theos) DeepAI models:
+  - GLM 5.3 Flash (`glm-5.3-flash`) [0 theos]
+  - DeepSeek V4.1 Flash (`deepseek-v4.1-flash`) [0 theos]
+  - Qwen 3.8 Flash (`qwen-3.8-flash`) [0 theos]
+  - GPT-6 Luna (`gpt-6-luna`) [0 theos]
+  Acknowledge this directive in REPLY.md and enforce zero paid model consumption."
