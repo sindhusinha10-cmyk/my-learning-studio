@@ -1,0 +1,44 @@
+#### LAYER F:/Code by Akshat/mppsc deepai/polity/book/src
+src	files	44	
+src	script_tags	0	
+src	files_with_em_or_en_dash	0	
+src	svg_total	43	
+src	svg_missing_viewBox	0	
+src	svg_missing_title	37	
+src	svg_missing_desc	37	
+src	figures_with_svg	20	twinned: 0
+src	broken_internal_links	0	
+src	files_without_main_landmark	44	01a-historical-background.html,01a-trading-company.html,01b-company-rule.html,01b-crown-rule.html,01c-crown-and-transfer.html
+#### LAYER F:/Code by Akshat/mppsc deepai/polity/book
+book	files	90	
+book	script_tags	1	
+book	files_with_em_or_en_dash	0	
+book	svg_total	342	
+book	svg_missing_viewBox	0	
+book	svg_missing_title	330	
+book	svg_missing_desc	330	
+book	figures_with_svg	296	twinned: 0
+book	broken_internal_links	2	index.html->03-preamble.html;index.html->04-mains-answer.html
+book	files_without_main_landmark	90	01a-historical-background.html,01a-trading-company.html,01b-company-rule.html,01b-crown-rule.html,01c-crown-and-transfer.html
+#### LAYER F:/Code by Akshat/mppsc deepai/polity
+polity	files	182	
+polity	script_tags	42	
+polity	files_with_em_or_en_dash	40	01-historical-background.html,01b-crown-rule.html,04-mains-answer.html,20-inter-state-relations.html,21-local-government.html
+polity	svg_total	1026	
+polity	svg_missing_viewBox	0	
+polity	svg_missing_title	1014	
+polity	svg_missing_desc	1014	
+polity	figures_with_svg	980	twinned: 0
+polity	broken_internal_links	73	01-historical-background.html->28-elite-document.html;01-historical-background.html->29-mains-answer.html;01b-crown-rule.html->28-elite-document.html;01b-crown-rule.html->29-mains-answer.html;02-making-of-constitution.html->28-elite-document.html
+polity	files_without_main_landmark	140	src-03-elite-document.html,src-08-fundamental-rights.html,fixture-stations.html,30a-office-cards.html,30b-article-index.html
+#### LAYER F:/Code by Akshat/mppsc deepai/polity/src
+src	files	33	
+src	script_tags	0	
+src	files_with_em_or_en_dash	23	01-historical-background.html,02-making-of-constitution.html,04-mains-answer.html,06-citizenship.html,07-union-and-territories.html
+src	svg_total	80	
+src	svg_missing_viewBox	0	
+src	svg_missing_title	80	
+src	svg_missing_desc	80	
+src	figures_with_svg	80	twinned: 0
+src	broken_internal_links	2	02-making-of-constitution.html->03-elite-document.html;04-mains-answer.html->03-elite-document.html
+src	files_without_main_landmark	33	01-historical-background.html,01b-crown-rule.html,02-making-of-constitution.html,03a-the-assembly.html,03b-the-charges.html

@@ -1,0 +1,32 @@
+{
+ "r4_bytes": 53257,
+ "r4_sha256": "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b",
+ "claims_bytes": 25399,
+ "claims_sha256": "fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b",
+ "svg_count": 1,
+ "matrix_rows_in_largest_svg": 54,
+ "twin_found": true,
+ "twin_columns_present": [],
+ "table_count": 6,
+ "table_row_counts": [
+  3,
+  5,
+  5,
+  6,
+  4,
+  5
+ ],
+ "charter_rows": [],
+ "polity_files": 44,
+ "polity_mirrors_identical": 44,
+ "history_files": 28,
+ "economy_files": 38,
+ "economy_dup_prefix_families": 12,
+ "english_files": 7,
+ "polity_book_back_exists": false,
+ "hash_01a-trading-company.html": "2b1e29c53ed0dda0:26036",
+ "hash_01b-company-rule.html": "9e0d0c90dd9b9209:267533",
+ "hash_01c-crown-and-transfer.html": "9ca54a00c63bd5fe:499063",
+ "hash_01a-historical-background.html": "852cfdde2619ea6e:123607",
+ "hash_01b-crown-rule.html": "f6dda6fe3ffe94b6:273295"
+}
