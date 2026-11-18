@@ -1,0 +1,538 @@
+{
+  "output": "h20-staging.html",
+  "bytes": 125142,
+  "sections": [
+    {
+      "id": "H20-BRIDGE",
+      "heading": "1. The Bridge Years, 1907-1915: Repression, Home Rule and the Lucknow Turn",
+      "lines": 55
+    },
+    {
+      "id": "H20-LAB",
+      "heading": "2. The Method Is Built Locally: Champaran, Ahmedabad and Kheda, 1917-1918",
+      "lines": 47
+    },
+    {
+      "id": "H20-1919",
+      "heading": "3. The Black Act and the Bagh: Rowlatt, Jallianwala and the Failure of Inquiry, 1919",
+      "lines": 86
+    },
+    {
+      "id": "H20-KHILAFAT",
+      "heading": "4. Two Movements, One Programme: Khilafat and Non-Cooperation, 1919-1922",
+      "lines": 58
+    },
+    {
+      "id": "H20-SWARAJISTS",
+      "heading": "5. Councils as an Arena: Swarajists, No-Changers and the Case for Entry, 1922-1926",
+      "lines": 33
+    },
+    {
+      "id": "H20-SIMON",
+      "heading": "6. From Statutory Commission to Purna Swaraj: Simon, the Nehru Report and Lahore, 1927-1930",
+      "lines": 66
+    },
+    {
+      "id": "H20-CDM",
+      "heading": "7. Salt as Leverage: Civil Disobedience, Bargaining and the Poona Pact, 1930-1934",
+      "lines": 126
+    },
+    {
+      "id": "H20-ACT1935",
+      "heading": "8. A Constitution Without Power: The 1935 Act, the 1937 Ministries and the 1939 Break",
+      "lines": 58
+    },
+    {
+      "id": "H20-QUIT",
+      "heading": "9. Do or Die: Quit India and Its Aftermath, 1942-1944 [N-155]",
+      "lines": 84
+    }
+  ],
+  "lanesMissing": [
+    "lane-d-mp-synthesis-companion.md"
+  ],
+  "claimsUsed": {
+    "N-001": [
+      "H20-BRIDGE"
+    ],
+    "N-002": [
+      "H20-BRIDGE"
+    ],
+    "N-003": [
+      "H20-BRIDGE"
+    ],
+    "N-004": [
+      "H20-BRIDGE"
+    ],
+    "N-005": [
+      "H20-BRIDGE"
+    ],
+    "N-006": [
+      "H20-BRIDGE"
+    ],
+    "N-007": [
+      "H20-BRIDGE"
+    ],
+    "N-008": [
+      "H20-BRIDGE"
+    ],
+    "N-009": [
+      "H20-BRIDGE"
+    ],
+    "N-010": [
+      "H20-BRIDGE"
+    ],
+    "N-011": [
+      "H20-BRIDGE"
+    ],
+    "N-012": [
+      "H20-BRIDGE"
+    ],
+    "N-013": [
+      "H20-BRIDGE"
+    ],
+    "N-014": [
+      "H20-BRIDGE"
+    ],
+    "N-015": [
+      "H20-BRIDGE"
+    ],
+    "N-016": [
+      "H20-BRIDGE"
+    ],
+    "N-017": [
+      "H20-BRIDGE"
+    ],
+    "N-018": [
+      "H20-BRIDGE"
+    ],
+    "N-019": [
+      "H20-BRIDGE"
+    ],
+    "N-020": [
+      "H20-BRIDGE"
+    ],
+    "N-021": [
+      "H20-BRIDGE"
+    ],
+    "N-022": [
+      "H20-BRIDGE"
+    ],
+    "N-023": [
+      "H20-BRIDGE"
+    ],
+    "N-024": [
+      "H20-1919",
+      "H20-BRIDGE"
+    ],
+    "N-025": [
+      "H20-BRIDGE"
+    ],
+    "N-026": [
+      "H20-LAB"
+    ],
+    "N-027": [
+      "H20-LAB"
+    ],
+    "N-028": [
+      "H20-LAB"
+    ],
+    "N-029": [
+      "H20-LAB"
+    ],
+    "N-030": [
+      "H20-1919",
+      "H20-LAB"
+    ],
+    "N-031": [
+      "H20-LAB"
+    ],
+    "N-032": [
+      "H20-LAB"
+    ],
+    "N-033": [
+      "H20-LAB"
+    ],
+    "N-034": [
+      "H20-LAB"
+    ],
+    "N-035": [
+      "H20-LAB"
+    ],
+    "N-036": [
+      "H20-LAB"
+    ],
+    "N-037": [
+      "H20-LAB"
+    ],
+    "N-038": [
+      "H20-LAB"
+    ],
+    "N-039": [
+      "H20-LAB"
+    ],
+    "N-040": [
+      "H20-1919"
+    ],
+    "N-041": [
+      "H20-1919"
+    ],
+    "N-042": [
+      "H20-1919"
+    ],
+    "N-043": [
+      "H20-1919"
+    ],
+    "N-044": [
+      "H20-1919"
+    ],
+    "N-045": [
+      "H20-1919"
+    ],
+    "N-046": [
+      "H20-1919"
+    ],
+    "N-047": [
+      "H20-1919"
+    ],
+    "N-048": [
+      "H20-1919"
+    ],
+    "N-049": [
+      "H20-1919"
+    ],
+    "N-050": [
+      "H20-1919"
+    ],
+    "N-051": [
+      "H20-1919"
+    ],
+    "N-052": [
+      "H20-1919"
+    ],
+    "N-053": [
+      "H20-1919"
+    ],
+    "N-054": [
+      "H20-1919"
+    ],
+    "N-055": [
+      "H20-KHILAFAT"
+    ],
+    "N-056": [
+      "H20-KHILAFAT"
+    ],
+    "N-057": [
+      "H20-KHILAFAT"
+    ],
+    "N-058": [
+      "H20-KHILAFAT"
+    ],
+    "N-059": [
+      "H20-KHILAFAT"
+    ],
+    "N-060": [
+      "H20-KHILAFAT"
+    ],
+    "N-061": [
+      "H20-KHILAFAT",
+      "H20-SWARAJISTS"
+    ],
+    "N-062": [
+      "H20-KHILAFAT",
+      "H20-SWARAJISTS"
+    ],
+    "N-063": [
+      "H20-KHILAFAT"
+    ],
+    "N-064": [
+      "H20-KHILAFAT"
+    ],
+    "N-065": [
+      "H20-KHILAFAT"
+    ],
+    "N-066": [
+      "H20-KHILAFAT"
+    ],
+    "N-067": [
+      "H20-KHILAFAT"
+    ],
+    "N-068": [
+      "H20-KHILAFAT"
+    ],
+    "N-069": [
+      "H20-SWARAJISTS"
+    ],
+    "N-070": [
+      "H20-SWARAJISTS"
+    ],
+    "N-071": [
+      "H20-SWARAJISTS"
+    ],
+    "N-072": [
+      "H20-SWARAJISTS"
+    ],
+    "N-073": [
+      "H20-SWARAJISTS"
+    ],
+    "N-074": [
+      "H20-SWARAJISTS"
+    ],
+    "N-075": [
+      "H20-SIMON",
+      "H20-SWARAJISTS"
+    ],
+    "N-076": [
+      "H20-SIMON"
+    ],
+    "N-077": [
+      "H20-SIMON"
+    ],
+    "N-078": [
+      "H20-SIMON"
+    ],
+    "N-079": [
+      "H20-SIMON"
+    ],
+    "N-080": [
+      "H20-SIMON"
+    ],
+    "N-081": [
+      "H20-SIMON"
+    ],
+    "N-082": [
+      "H20-SIMON"
+    ],
+    "N-083": [
+      "H20-SIMON"
+    ],
+    "N-084": [
+      "H20-SIMON"
+    ],
+    "N-085": [
+      "H20-SIMON"
+    ],
+    "N-086": [
+      "H20-SIMON"
+    ],
+    "N-087": [
+      "H20-SIMON"
+    ],
+    "N-088": [
+      "H20-SIMON"
+    ],
+    "N-089": [
+      "H20-SIMON"
+    ],
+    "N-090": [
+      "H20-KHILAFAT",
+      "H20-SIMON"
+    ],
+    "N-091": [
+      "H20-SIMON"
+    ],
+    "N-092": [
+      "H20-SIMON"
+    ],
+    "N-093": [
+      "H20-CDM"
+    ],
+    "N-094": [
+      "H20-CDM",
+      "H20-QUIT"
+    ],
+    "N-095": [
+      "H20-CDM"
+    ],
+    "N-096": [
+      "H20-CDM"
+    ],
+    "N-097": [
+      "H20-CDM"
+    ],
+    "N-098": [
+      "H20-CDM"
+    ],
+    "N-099": [
+      "H20-CDM"
+    ],
+    "N-100": [
+      "H20-CDM"
+    ],
+    "N-101": [
+      "H20-CDM"
+    ],
+    "N-102": [
+      "H20-CDM"
+    ],
+    "N-103": [
+      "H20-CDM"
+    ],
+    "N-104": [
+      "H20-CDM"
+    ],
+    "N-105": [
+      "H20-CDM",
+      "H20-QUIT"
+    ],
+    "N-106": [
+      "H20-CDM"
+    ],
+    "N-107": [
+      "H20-CDM"
+    ],
+    "N-108": [
+      "H20-CDM"
+    ],
+    "N-109": [
+      "H20-CDM"
+    ],
+    "N-110": [
+      "H20-CDM"
+    ],
+    "N-111": [
+      "H20-CDM"
+    ],
+    "N-112": [
+      "H20-CDM"
+    ],
+    "N-113": [
+      "H20-CDM"
+    ],
+    "N-114": [
+      "H20-CDM"
+    ],
+    "N-115": [
+      "H20-CDM",
+      "H20-QUIT"
+    ],
+    "N-116": [
+      "H20-CDM"
+    ],
+    "N-117": [
+      "H20-CDM"
+    ],
+    "N-118": [
+      "H20-CDM"
+    ],
+    "N-119": [
+      "H20-CDM"
+    ],
+    "N-120": [
+      "H20-CDM"
+    ],
+    "N-121": [
+      "H20-CDM"
+    ],
+    "N-122": [
+      "H20-CDM"
+    ],
+    "N-123": [
+      "H20-ACT1935"
+    ],
+    "N-124": [
+      "H20-ACT1935"
+    ],
+    "N-125": [
+      "H20-ACT1935"
+    ],
+    "N-126": [
+      "H20-ACT1935",
+      "H20-QUIT"
+    ],
+    "N-127": [
+      "H20-ACT1935"
+    ],
+    "N-128": [
+      "H20-ACT1935"
+    ],
+    "N-129": [
+      "H20-ACT1935"
+    ],
+    "N-130": [
+      "H20-ACT1935"
+    ],
+    "N-131": [
+      "H20-ACT1935"
+    ],
+    "N-132": [
+      "H20-ACT1935"
+    ],
+    "N-133": [
+      "H20-ACT1935"
+    ],
+    "N-134": [
+      "H20-ACT1935"
+    ],
+    "N-135": [
+      "H20-ACT1935"
+    ],
+    "N-136": [
+      "H20-ACT1935"
+    ],
+    "N-137": [
+      "H20-ACT1935"
+    ],
+    "N-138": [
+      "H20-ACT1935"
+    ],
+    "N-139": [
+      "H20-ACT1935"
+    ],
+    "N-140": [
+      "H20-ACT1935"
+    ],
+    "N-141": [
+      "H20-ACT1935"
+    ],
+    "N-142": [
+      "H20-ACT1935",
+      "H20-QUIT"
+    ],
+    "N-143": [
+      "H20-QUIT"
+    ],
+    "N-144": [
+      "H20-QUIT"
+    ],
+    "N-145": [
+      "H20-QUIT"
+    ],
+    "N-146": [
+      "H20-QUIT"
+    ],
+    "N-147": [
+      "H20-QUIT"
+    ],
+    "N-148": [
+      "H20-QUIT"
+    ],
+    "N-149": [
+      "H20-QUIT"
+    ],
+    "N-150": [
+      "H20-QUIT"
+    ],
+    "N-151": [
+      "H20-QUIT"
+    ],
+    "N-152": [
+      "H20-QUIT"
+    ],
+    "N-153": [
+      "H20-QUIT"
+    ],
+    "N-154": [
+      "H20-QUIT"
+    ],
+    "N-155": [
+      "H20-QUIT"
+    ],
+    "N-156": [
+      "H20-ACT1935"
+    ]
+  },
+  "claimsUsedCount": 156,
+  "claimsUnknownToLedger": [],
+  "ledgerRows": 380
+}

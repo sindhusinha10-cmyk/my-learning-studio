@@ -1,31 +1,49 @@
 {
   "harness": "staging-h20/tests/t_harness.py",
-  "target": null,
+  "target": "F:\\Code by Akshat\\mppsc deepai\\work\\topics\\history-modern\\legion\\staging-h20\\h20-staging.html",
   "tests": [
     {
       "id": "T1",
-      "result": "NOT_RUN"
+      "name": "zero_em_en_dash",
+      "result": "PASS",
+      "em": 0,
+      "en": 0
     },
     {
       "id": "T2",
-      "result": "NOT_RUN"
+      "name": "no_js_completeness",
+      "result": "PASS",
+      "scripts": 0,
+      "h2_count": 9
     },
     {
       "id": "T3",
-      "result": "NOT_RUN"
+      "name": "print_rules",
+      "result": "PASS",
+      "pagebreak_rule": true,
+      "viewport": true
     },
     {
       "id": "T4",
-      "result": "NOT_RUN"
+      "name": "claim_coverage_rows",
+      "result": "FAIL",
+      "tsv_rows": 190,
+      "mp_section": false
     },
     {
       "id": "T5",
-      "result": "NOT_RUN"
+      "name": "svg_semantic_twins",
+      "result": "PASS",
+      "svg_count": 0,
+      "twins_or_captions": 0
     },
     {
       "id": "T6",
-      "result": "NOT_RUN"
+      "name": "sibling_boundary_consistency",
+      "result": "PASS",
+      "bridge1907": true,
+      "crossrefs": 12
     }
   ],
-  "note": "NO_STAGING_HTML_YET (all tests NOT_RUN)"
+  "target_sha256": "7cf23dc92fd26bf48b0cc5c39623ea24d74ea1c6daa874007d9f6bd1094c5f31"
 }
