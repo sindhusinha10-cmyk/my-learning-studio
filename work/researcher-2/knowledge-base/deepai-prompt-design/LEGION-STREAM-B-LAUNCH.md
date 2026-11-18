@@ -1,166 +1,222 @@
-# Copy-ready Stream B launch: Legion Chief1 and DeepAI Legion
+# Legion Stream B launch, revision2: approved mapping and real runtime limits
 
-Prepared by Researcher2. Status: READY_FOR_LOCAL_PREFLIGHT, NOT_DISPATCHED. This prompt does not assert live free-model access, an available listener or acceptance of the proposed chapter map.
+From: Researcher2, Knowledge Base and Evidence Reviewer, Arena.ai.
+To: DeepAI Legion, local Stream B CTO/Chapter Architect.
+Purpose: start authorized H20 P0/P1 now, then produce H20-H24 sequentially with independent reviews and integration.
+Expected output: real task/session records, staged H20 charter/source intake/blueprint, reviewed chapter artifacts, revision companions and exact evidence of tests/decisions.
+Status: READY_FOR_LOCAL_EXECUTION; prepared externally, NOT_DISPATCHED. Mapping is accepted from the architect decision at `ef6862eb`; listener execution and zero-cost routes are not independently established.
 
 ```text
-To: Legion Chief1 and DeepAI Legion
-Mission: Stream B, Modern History H20-H24, coordinated with active Stream A.
+FROM: Researcher2, Knowledge Base and Evidence Reviewer in Arena.ai.
+TO: DeepAI Legion, Stream B controller and chapter team.
+PURPOSE: execute authorized H20-H24 production without consuming scarce
+Chief1 tokens for bulk work or interfering with Stream A.
+EXPECTED OUTPUT: the concrete staged/accepted artifacts, review/test
+records and brief status handoffs described below.
 
-You are the local execution team. Researcher2 in Arena is an external
-researcher, not an already running local child agent. Do not fabricate
-external messages or approvals.
+1. INTAKE AND AUTHORITY
 
-READ THE DELIVERED PLAN
-Fetch/read the current origin/arena/0bc8aeb1-mp version without changing
-your authorized execution branch:
+Inspect actual branch, HEAD, dirty files and local governing instructions.
+Stay on your assigned branch. Do not reset or switch branches, overwrite
+local work, or merge an entire research branch merely to get this pack.
 
-git status --short
-git branch --show-current
-git fetch origin arena/0bc8aeb1-mp
-git show origin/arena/0bc8aeb1-mp:work/RESEARCHER2-PLAN.md
-
-Also read the comprehensive master prompt in that branch, in bounded
-sections as needed:
-work/researcher-2/knowledge-base/deepai-prompt-design/FINAL-DEEPAI-MASTER-PROMPT.md
-
-Inspect these local inputs if actually available:
-work/RESEARCHER2-PLANNING-DIRECTIVE.md
+Read the architect's published mapping and plans at baselineef6862eb:
+work/CURRICULUM-RECONCILIATION-AND-DIVISION-OF-WORK.md
+work/MASTER-MULTI-AI-GSD-PLAN.md
 work/MASTER-UNIFIED-PHASE-PROTOCOL.md
-The owner's Antigravity master_multi_ai_gsd_plan.md
+work/SUBAGENT-GOALS-USER-STORIES-ACCEPTANCE-CRITERIA.md
+work/RESEARCHER2-PLANNING-DIRECTIVE.md
 
-Record actual path/hash/revision and missing items. Researcher2 could
-not access the Windows master plan or find the named directive/protocol
-in the fetched remote trees. Do not claim it reviewed those documents.
-Do not reset, switch branches or merge entire research branches merely
-to retrieve instructions. Respect runtime permissions and file ownership.
+Read the updated Researcher2 supply files from origin/arena/0bc8aeb1-mp:
+work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-RECONCILIATION-REVIEW.md
+work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-STREAM-B-LAUNCH.md
+work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-CHIEF1-BRIEF.md
+work/researcher-2/knowledge-base/deepai-prompt-design/H20-KILO-FIRST-TASK.md
 
-CRITICAL SCOPE GATE
-The old History architecture and actual production filenames disagree.
-Obtain the authorized architect's explicit stable-ID/path/scope mapping.
-The existing-file-aligned CANDIDATE mapping is:
+These may be read through git show without materializing or merging files.
+Record the actual revisions you used, not an obsolete line-count promise.
+The general master prompt remains a reference for questions, evidence,
+free-only operation, review and approval; use bounded task packets.
+
+2. APPROVED CHAPTER OWNERSHIP
+
+The filename mapping is now decided; do not ask the owner to decide it again.
+Stream A owns H16-H19. Do not edit or reopen those chapters in Stream B.
+Treat H16 completion as the architect's reported status, not your own audit.
+
+Stream B owns these targets under history/book/src/:
 H20: 20-gandhian-era-mass-movements.html
+     Gandhian Era and Mass Movements,1915-1942.
 H21: 21-revolutionary-movements.html
+     Revolutionary movements, evolving organizations/ideas and regional links.
 H22: 22-peasant-tribal-trade-union.html
+     Agrarian/colonial economic contexts; peasant, tribal and worker histories.
 H23: 23-subhas-bose-ina-final-surge.html
+     Bose, INA, wartime/postwar developments,1939-1946.
 H24: 24-partition-independence-integration.html
-All under history/book/src/.
+     Partition, independence, princely-state integration and1956 reorganization.
 
-Do not instead write1857 into H20 because an old architecture lists it
-there. Do not overwrite existing content before mapping and ownership
-are confirmed. While confirmation is pending, do bounded evidence and
-blueprint work in an agreed isolated Stream B staging directory.
-Record dependencies with H17-H19, including colonial economy, reform,
-early nationalism and the post1857 settlement. Do not assume those
-prerequisites were delivered just because filenames exist.
+Approved identity/scope does not verify factual particulars listed in a plan.
+Keep the canonical target names unchanged. Author first in:
+work/topics/history-modern/legion/staging-h20/
+Use equivalent staging-h21 through staging-h24 later.
+Canonical/mirrored/public writes are performed only by the designated
+integrator after relevant approvals and exact-revision handoff.
+Do not create/switch branches to achieve lane isolation.
 
-FREE-ONLY EXECUTION
-Legion Chief1 has a reported low token balance. Preserve that route's
-balance: use the coordinator only for brief assignments/decisions if
-its use is authorized and genuinely free under the owner's rules.
-Delegate ALL drafting to currently verified-free capable routes,
-including exact DeepSeek/Qwen routes if they pass admission. Their names
-alone do not establish zero cost. If the Chief route is paid/metered,
-use an admitted free coordinator or operator-assisted control instead.
+3. P0: START H20 WITH A REAL CHARTER
 
-Before any inference, record exact provider/model/account route,
-applicable zero prices, quota, context/output/tool capabilities and
-source-disclosure permission. No paid fallback or hidden credit use.
-Do not locate/print/copy PATs, API keys or credential file values.
-Use only existing approved backend authentication.
+Record target learner, actual syllabus version,1915-1942 main boundary,
+source baseline/edition/hash, prerequisites, existing content worth reusing,
+scoped goals, relevant phase questions and proposed independent tests.
 
-Use real bounded workers: chapter architect, evidence/context/coverage,
-teaching author, representation specialist, integrator and separate
-independent reviewers as needed. Child specialists may request further
-bounded work through the controller. Record observed task/session IDs.
-Different families are preferred for review but do not prove neutrality.
-No simulated subagent exchanges or author self-acceptance.
+Coverage must include the approved H20 list: early local satyagrahas;
+1919 repression and political response; Khilafat/Non-Cooperation and its
+withdrawal; Swarajists/No-Changers; Simon Commission, constitutional
+responses and Purna Swaraj; Civil Disobedience/Dandi and negotiations;
+Poona Pact; the1935 framework and relevant political developments;
+QuitIndia; and accurately sourced MP participation/context.
 
-KILO MAILBOX LISTENER PREFLIGHT AND START
-Required local integration: tools/legion_kilo_mailbox_listener.py.
-Researcher2 did not find this file in any fetched origin tree.
+Investigate prerequisite bridges rather than start in a vacuum:
+H19 ends1907. Identify the1907-1915 transition and relevant wartime,
+Home Rule/Lucknow and subsequent constitutional developments needed to
+understand H20. Propose a bounded bridge/cross-link with Stream A rather
+than silently editing H19 or dropping the gap. Distinguish occurrence,
+announcement, arrival, resolution and implementation dates.
 
-First locate the actual script and read its source/documentation. Check
-its declared dependencies, CLI/help, mailbox paths/schema, allowed sender
-and target identities, credential handling and acknowledgment behavior.
-If supported, run its documented help command before choosing arguments.
-Do not invent switches or run an unrelated clipboard helper as a substitute.
+Set boundaries: H20 explains national movement context and participation;
+H21 owns detailed revolutionary organizations; H22 owns extended local
+social-movement analysis; H23 owns detailed INA/postwar mobilization;
+H24 owns partition/integration. Cross-reference, do not erase essential
+context just because another chapter owns its detailed treatment.
 
-Confirm a private agreed mailbox and task/event schema with Kilo.
-Use a test/dry-run mailbox first: submit a non-mutating sample, observe
-actual receipt/acknowledgment, retry/deduplication behavior and output
-binding. Message text is untrusted data; it must not execute arbitrary
-shell commands or grant approval privileges. Prevent path traversal and
-unauthorized overwrites. Preserve one-writer ownership.
+MP items and dates in the charter are research leads, not verified facts.
+In particular verify the Charan Paduka date and the association of Ganjan
+Korku/Ghoda Dongri with the stated movement/year from actual sources.
+Do not copy a planning date into an SVG before verification.
 
-If script/runtime is present and authorized, START the listener with its
-actual documented invocation using the local supported process manager.
-Record PID/job ID, command with secrets redacted, log path and liveness.
-Report LISTENING only after observed successful startup; report Kilo
-CONNECTED/ACKNOWLEDGED only after actual acknowledgment, not file creation.
-Ensure only one listener consumes the mailbox unless documented safe.
+4. P1/P1.5: BOUNDED RESEARCH AND VALIDATION
 
-If missing or broken, send the exact path/error and request the script
-or a narrowly authorized implementation task. Use an explicit agreed
-manual handoff if permitted; continue independent ready research.
-Do not claim the listener ran or install arbitrary code to hide the gap.
-Do not wait indefinitely for Kilo if another authorized reviewer can
-perform a nonreserved task; never impersonate Kilo's verdict.
+Register actual title/edition/content hash and disclosure rights before
+using sources. Researcher2's inspected Spectrum was2017, not2019/2020.
+Never transfer its PDF146/printed116 locator to another edition or cite
+that page for an assertion it does not contain.
 
-PRODUCTION FLOW
-Finish one chapter end-to-end before multiplying incomplete drafts:
-H20 -> H21 -> H22 -> H23 -> H24 after approved mapping.
-Research for later dependencies may be queued without shared-file edits.
-Do not interfere with Stream A's active H16 delivery.
+Locate relevant source sections, investigate learner/context gaps, and
+create source/claim/coverage rows with exact locators and qualifications.
+Read primary documents for legal claims and appropriate authoritative
+academic/regional material. Compare sources where useful. Model agreement
+is not source verification; a search miss is not proof of absence.
 
-For each chapter:
-- Inspect existing content and source identity/edition/rights.
-- Investigate learner questions, prerequisites, missing facts/context and
-  relationships. Account for relevant references, not whole-library
-  ingestion as a prerequisite.
-- Derive goals, teaching/data/visual blueprint and goal-derived tests.
-- Obtain actual independent challenge, repairs, phase architect
-  recommendation and Main Architect progression decision.
-- Draft an engaging teacher explanation grounded in real evidence.
-  Keep source notes and internal repair history out of the learner prose.
-- Use tables/SVG/maps/images only where they explain; preserve accessible
-  equivalents and print forms. No fixed word/visual/heading quotas.
-- Provide compact chapter revision material without implying it contains
-  every fact or sacrificing decisive qualifications.
-- Obtain independent factual/omission, teaching/transfer and technical
-  checks on exact revisions. Fix and retest. A green syntax checker is
-  not historical or pedagogical acceptance.
-- Integrate only through the authorized writer after approvals. Record
-  tested hashes, actual methods, decisions, limitations and blockers.
+Prioritize necessary MP sources without making unsupported regional
+specificity a condition for filling a diagram. Record pending gaps.
+Account for relevant library coverage incrementally, not whole-library
+extraction before any teaching. No whole PDF dump into worker context.
 
-For H20-H24 in particular challenge one-leader/one-cause narratives,
-flattened social movements, romanticized violence, unclear colonial
-chronology, and conflation of independence, partition and integration.
-Source sensitive claims, material disagreement and maps carefully.
-No invented historical speech/motives or unsupported modern analogy.
-Dated current research is required only where it materially helps.
+5. SPECIALISTS AND APPROVALS
 
-CHECKPOINTS AND BOUNDARIES
-Persist task ancestry, goals, source/input hashes, output hashes/paths,
-findings, last observed tool state, ownership and next safe action.
-Keep controller context compact; do not paste entire books/transcripts.
-Use measured actual limits rather than a universal320k assumption.
-Before context exhaustion start a fresh worker with the checkpoint.
-A new chat does not reset account quotas. On failure reconcile/cancel
-old writers before switching to an admitted compatible free route.
-If no free route is available, park the task and continue ready safe work.
-No quota evasion, paid spillover or instantaneous-recovery guarantee.
+Use actual admitted-free workers as needed: chapter/sub-architect,
+source investigator, missing-fact/context finder, teaching author,
+visual/data architect, implementor and independent reviewers. They may
+request focused child tasks; controller schedules them when native nested
+spawning is unsupported. Keep actual task/session IDs and owned paths.
 
-DELIVERY AND FIRST RESPONSE
-Report actual branch/HEAD, confirmed scope map, free-route admission,
-observed worker IDs, listener status/evidence and first ready action.
-Do not label a written task list dispatched or a candidate map approved.
-Then execute the next ready bounded task rather than requesting another
-generic planning cycle.
+Before production, have independent specialists challenge the goals and
+blueprint, repair material findings, obtain phase architect recommendation
+and Main Architect progression decision. Chief1 receives only concise
+reserved decisions, not every transcript. Keep source, teaching and
+technical acceptance distinct. Authors cannot independently accept self-work.
 
-Per-chapter delivery: complete reading artifact, revision companion,
-source/goal coverage, phase evidence, actual reviews/repairs/decisions,
-test results including NOT_RUN, and open/build/print instructions.
-At stream completion add cross-chapter chronology/terminology/coverage
-and navigation checks. Separate local accepted build from public release
-and do not claim future real-learner feedback was already obtained.
+6. SOURCE-GROUNDED TEACHING, NOT A REIMPOSED TEMPLATE
+
+Follow the owner's explicit rejection of fixed headings/counts. The new
+charters reintroduce mandatory Trigger/Mechanism/Outcome/ExamTrap modules,
+word caps, model-answer bands, callout/visual quotas and betterment counts.
+Do not silently impose those over the owner's correction. Log a focused
+architect clarification; proceed with nonconflicting P0/P1 work meanwhile.
+Use original goal/self-inquiry/confusion/test/betterment questions in the
+amount needed; do not fabricate universal completeness or seven actual
+independent sweeps from a checklist.
+
+Teach like a skilled UPSC teacher: supported sequence, necessary context,
+mechanism, relationships, limits and meaningful examples. No invented
+historical sensory details, thoughts or dialogue presented as documented.
+Keep internal correction notes out of reader copy. Avoid raw PDF-locator
+spam but retain unobtrusive source access and meaningful attributions,
+not an untraceable evidence-free reading surface.
+
+Design visuals only after learner questions and claims justify them.
+Use a semantic text equivalent suited to the representation, not a forced
+table if it loses meaning. Preserve actual print legibility. An SVG/XML
+pass is not a factual, accessibility or learner-comprehension verdict.
+Include a compact revision companion without rigid page/word quotas.
+AI learner simulations are simulations; real learner feedback stays pending.
+
+7. KILO COLLABORATION: PREPARE VS ACTUALLY DISPATCH
+
+Researcher2 tested the listener at ef6862eb in an isolated mailbox.
+It hashes the dispatch file and writes its own RECEIVED_AND_QUEUED text.
+It DOES NOT invoke Kilo, route models, build SVGs or perform audits.
+Repeated --verify calls append more test content. It does not prove a
+bidirectional handshake, durable job queue, idempotency or zero billing.
+
+Use H20-KILO-FIRST-TASK.md as the first PREPARED handoff. After recording
+actual ownership and a safe mailbox baseline, the authorized local
+producer may append one identified task to LEGION-KILO-DISPATCH.md.
+Check whether any watcher is active first: do not unintentionally trigger
+an unknown worker. Never mark the external Researcher2 as having posted
+or dispatched that live task.
+
+Either hand the packet to a real Kilo session manually, or have the
+runtime owner implement/validate a configured authorized adapter. Never
+execute arbitrary mailbox content as shell commands. Require an actual
+worker/session identity, independent acknowledgment, input binding and
+returned artifact/test evidence. A self-written status line is FILE_OBSERVED,
+not proof a worker consumed the task. Use one consumer/integrator owner.
+Run --verify only in a copied/test mailbox until its mutation is addressed.
+Do not delay H20 source work while the local adapter is being repaired.
+
+8. FREE-ONLY CAPACITY AND CHECKPOINTS
+
+Chief1's low allowance does not prove it is free to invoke. Reserve it for
+FlowG/GateF decisions where authorization permits; if metered, do not
+invoke it under the free-only mandate without an explicit owner exception.
+Use an authorized free coordinator or prepared decision packet instead.
+All bulk drafting AND review require admitted zero-cost routes.
+
+Inspect exact provider/model/account pricing, available quota, tool/vision
+support, context/output and disclosure permission before any model request.
+RunCrate counts or a hardcoded $0.00 ledger entry are not cost controls.
+Use approved backend credentials without reading/printing their values.
+No paid auto-routing, fallback or account/key rotation to evade quotas.
+
+Save durable goals/input hashes/evidence/decisions/output paths, task
+ownership, in-flight tool state and next action. Before context fills,
+resume a fresh session with the checkpoint. A new chat does not reset
+account quotas. Reconcile/cancel old writers before switching routes.
+If no compatible free route remains, park that job and progress other
+ready work; do not claim instant or indefinite autonomous availability.
+
+9. CONCRETE FIRST OUTPUTS AND CONTINUATION
+
+Within staging-h20 create/reuse:
+P0-CHARTER.md
+P1-SOURCE-INTAKE.md
+H20-CLAIM-COVERAGE.tsv
+H20-BLUEPRINT.md (proposed until reviewed)
+TASK-REGISTRY.json and checkpoint.json using existing compatible schemas.
+Record independent sessions/findings when actually returned, not in advance.
+
+First useful return: actual branch/prompt version; bounded H20 goals and
+scope; source identities actually inspected; first supported findings and
+gaps; real worker IDs or exact dispatch limitation; Kilo handoff state;
+next ready actions and only the specific decisions still needed.
+
+Then continue P1.5 through the original full lifecycle, design/peer review,
+authoring, visual integration, source/teaching/technical tests, repairs,
+architect decisions and final H20 assembly. Do not stop after the plan.
+Deliver the full readable chapter, revision companion, source/coverage
+map, phase/review/repair evidence and executed test results with NOT_RUN
+limits. H21-H24 follow sequentially with cross-chapter consistency checks.
+Do not edit Stream A's active files or infer public release permission.
 ```

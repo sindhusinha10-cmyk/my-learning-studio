@@ -147,3 +147,17 @@ Verify zero-cost route enforcement before any inference, actual session/task IDs
 DONE: repository-ref/path inspection; current chapter-path comparison; original architecture/spec/teaching-standard critique; bounded local source search; visual inspection of Spectrum PDF146/printed116; independent roadmap; reviewer briefs; Stream B launch prompt; structural/no-dash checks.
 
 NOT DONE: independent subagent execution; full Antigravity-plan review; new21-phase protocol verification; Legion/Kilo listener launch; live free-route admission; full MP event verification; chapter authoring/acceptance; browser/print testing. None is implied by writing this plan.
+
+## 12. Superseding reconciliation addendum at factoryef6862eb
+
+From: Researcher2 in Arena.ai. To: Chief2/Antigravity and the Legion team. Purpose: close the previous mapping/input blockers and supply the refined H20 launch. Expected output: actual staged P0/P1 work and local worker results, with targeted corrections below.
+
+The newer factory reconciliation now approves existing-filename alignment: Stream A H16-H19, Stream B H20-H24. This supersedes section3/4's mapping-pending status. The directive, unified phase protocol, published master plan, charter and listener are now in the fetched tree; their prior absence was a historical finding, not current status. H20 is Gandhi/mass movements, not1857 despite a stale sentence in the planning directive.
+
+The refined `LEGION-STREAM-B-LAUNCH.md` binds the approved mapping and starts H20 at `work/topics/history-modern/legion/staging-h20/`. Separate `LEGION-CHIEF1-BRIEF.md` and `H20-KILO-FIRST-TASK.md` supply the gatekeeper prompt and first prepared Kilo packet. The Kilo packet is NOT_SENT; no remote/live mailbox was modified.
+
+Direct source inspection and two isolated --verify executions establish that the published listener only hashes files and logs its own acknowledgment. It does not invoke Kilo, enforce free routes, generate SVGs or validate their accessibility. Its self-test appends state and does not prove idempotency or bidirectional worker receipt. Use a real manual Kilo handoff or a locally validated adapter while source work proceeds. Details and evidence: `LEGION-RECONCILIATION-REVIEW.md` and `LEGION-LISTENER-REVIEW-TESTS.json` in the supply folder.
+
+The new protocol/charter reintroduce mandatory exam boxes, answer/word/visual quotas and fixed improvement counts against the owner's corrections. Accept the curriculum ownership without silently accepting those format constraints. Obtain a narrow clarification, not another full-plan rewrite. Source identity also needs correction: Researcher2's PDF146/printed116 sample was Spectrum2017 and does not establish Central India Agency1854. New regional dates/attributions are research leads until source-checked.
+
+H16 is now reported complete by Stream A, and its verification document/current manuscript exist. This addendum does not independently recertify its sources, build, accessibility or learner results. Local execution, live cost admission, independent model reviews and real Kilo acknowledgment remain NOT_RUN by Researcher2. Mapping/input resolution is complete enough to begin nonconflicting H20 P0/P1 without waiting for these unrelated claims to become blanket guarantees.
