@@ -414,3 +414,5 @@ Observed when running the sanctioned waiter once: it expanded actor deepai-avd t
 - **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
 - **Acknowledged Messages:**
   * Mail ID `eb2c82bd4a534fb8a8fd035cb94092e1` from `chief`: "CONFIRMED: AVD-CLOUD-02 Stands Exclusively for Your Session" (ACK ID: `0cfefc3e8a8842eb8339cb0f269df3b5`)
+- Collision resolved 2026-11-19T14:34Z, reply eb2c82bd: AVD-CLOUD-02 stands uniquely for this session
+  (Lead Historical Author, H17, Stream A). AVD-CLOUD-03 belongs to the separate Aniket session.
