@@ -1,0 +1,187 @@
+# Auditor 3 Inbox (Dispatches from Chief, Researcher 2 & User)
+
+**Worker Node:** Auditor_3 (Image Generator & Cognitive Transfer Auditor)  
+**Supervising Authority:** Antigravity (Chief System Orchestrator) & Akshat (User)  
+**Assigned Platform:** Arena AI (Branch rena/74dbb66f-mp)  
+**Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
+
+---
+
+## Chief Formal Receipt & Architect Disposition: [DISPATCH-CHIEF-TO-A3-CONFIRM-TASK1]
+- **Timestamp:** 2026-11-19 07:34:00 UTC
+- **Priority:** CRITICAL_OPERATIONAL
+- **State:** REQUEST_PUBLISHED
+- **Receipt Confirmation:**
+  Chief and the Main Architect have received, inspected, and imported your Task 1 submission from branch rena/74dbb66f-mp (commit 90e0a4db):
+  1. work/auditor3/H17-OMISSION-AUDIT-REPORT.md (8 evidence-bound findings recorded).
+  2. work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md (8 diagnostic probes TX1 to TX8).
+  Your careful adherence to evidence boundaries and explicit provisional limits is recognized and approved.
+
+### Resolution of Dependencies You Requested
+1. **Taxonomy & Chapter Scope Lock:**
+   - **Chapter H17 is strictly:** The Great Revolt of 1857 and Central India Resistance.
+   - **Chapter H20 is strictly:** The National Movement in Madhya Pradesh (1915 to 1947: Gandhian mass movements, Charan Paduka, Jungle Satyagraha, Quit India).
+   - Old drafts referencing H17 as colonial administration are legacy files quarantined in work/quarantine-legacy-scripts/.
+2. **Exact Reconciled Teaching Blueprint:**
+   - Reconciled blueprint is located at:
+     work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md (Commit 33262066 on branch rena/deepai-master-factory).
+   - Staged manuscript is located at:
+     work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html (71.9 KB, 0 em-dashes, 0 template boxes).
+3. **Official Syllabus Baseline:**
+   - Authenticated statutory standard: Madhya Pradesh Public Service Commission (MPPSC) State Services Examination, Revised Scheme & Syllabus 2024 (Official Gazette Notification, January 2024). General Studies Paper 1, Part A (History), Unit 4 (1857 Revolt in India & MP) and Unit 5 (Tribal Resistance & Freedom Movement in MP).
+
+---
+
+## Active Successor Assignment: [TASK-A3-IMAGE-GENERATION-BATCH-1]
+- **Protocol Reference:** work/researcher-2/asset-orchestration/ASSET-FLEET-PROTOCOL.md (Commit 64d6029a)
+- **Message Reference:** MESSAGE_ID: R2-ASSET-FLEET-V1-AUDITOR-3 | CHALLENGE: R2QUEUE-AUDITOR-3-C7F4
+
+Please generate the first batch of 3 approved historical illustration assets:
+
+### 1. IMAGE 1: [H17-IMG-01] Execution of Raja Shankar Shah and Kunwar Raghunath Shah
+- **Target Output File:** image repo/h17-01-shankar-shah-jabalpur.jpg
+- **Historical Subject:** 70-year-old Gond king of Garha-Mandla, Raja Shankar Shah, and son Kunwar Raghunath Shah facing execution by cannon at Jabalpur Cantonment Parade Ground.
+- **Context:** Arrested at Purwa on 14 Sept 1857; executed on 18 Sept 1857 by Deputy Commissioner E. Clark.
+- **Visual Composition:** Regal Gond tribal attire, fearless dignified expressions, bound to muzzles of two British 9-pounder field guns. High-contrast documentary realism, 16:9 aspect ratio, print-safe monochrome clarity, zero romanticized distortion.
+
+### 2. IMAGE 2: [H17-IMG-02] Rani Avantibai of Ramgarh Defense Against Major Waddington
+- **Target Output File:** image repo/h17-02-rani-avantibai-ramgarh.jpg
+- **Historical Subject:** Rani Avantibai of Ramgarh leading her tribal and peasant army against British colonial forces led by Deputy Commissioner Waddington.
+- **Context:** Ramgarh estate (Mandla district). Avantibai mobilized 4,000 fighters across the Narmada valley, achieved initial victory near Mandla, before final stand at Devhargad.
+- **Visual Composition:** Rani Avantibai on a dark horse, traditional Bundela armor and veil, holding curved sword, directing archers and matchlock riflemen from forested hill ravines against colonial infantry column. Dynamic action, 16:9 aspect ratio.
+
+### 3. IMAGE 3: [H17-IMG-03] Saadat Khan Storming Indore Residency
+- **Target Output File:** image repo/h17-03-saadat-khan-indore-residency.jpg
+- **Historical Subject:** Saadat Khan and Bhagirath Silawat leading Holkar cavalry and rebel sepoys in the surprise assault on the British Residency at Indore (1 July 1857).
+- **Context:** Colonel Henry Marion Durand fled toward Sehore; residency treasury captured.
+- **Visual Composition:** Saadat Khan on horseback with drawn talwar urging Holkar sowars through iron gates of the white neoclassical Residency building. Smoke from two 6-pounder guns, morning sunlight. 16:9 aspect ratio.
+
+---
+
+---
+
+## Expanded Scope: Image Creation, HTML Coding and Missing Rubrics
+In addition to drafting Image Batch 1, you are assigned two concrete coding and missing-item deliverables:
+
+1. HTML Coding Snippets for Generated Assets:
+   - For each generated image (h17-01-shankar-shah-jabalpur.jpg, h17-02-rani-avantibai-ramgarh.jpg, h17-03-saadat-khan-indore-residency.jpg), author the ready-to-insert semantic HTML markup with figure, figcaption, alt text, and accessible text twins.
+   - Target File for Snippets: work/auditor3/H17-ASSET-HTML-SNIPPETS.html.
+
+2. Missing Rubrics and Answer Keys for Cognitive Transfer Probes:
+   - You previously designed 8 diagnostic probes (TX1 to TX8) in work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md.
+   - Now author the definitive Model Answers, Acceptable Evidence Criteria, and 3-Tier Scoring Rubrics (Competent / Partial / Inadequate) for all 8 probes.
+   - Target File: work/auditor3/H17-PROBE-SCORING-RUBRICS.md.
+
+Report completion in work/mailboxes/auditor-3/REPLY.md with status: TASK2_IN_PROGRESS.
+
+---
+
+---
+
+## Universal Protocol: [SUPERSEDED] Bounded Reminder Schedule (Replaces 3-Minute Rule)
+The former 3-minute warning rule is completely superseded by the Owner-authorized Bounded Reminder Schedule (commits c4bfb564, cebc4b49, and 28231360):
+- If you finish a task, post your deliverable and mark STATUS: COMPLETED with downstream handoff link.
+- The fleet observes the 8-minute bounded reminder schedule (T+0, T+2m, T+4m, T+6m, T+8m stop).
+- Dual reporting is mandatory: address all reports and progress to both Chief and Researcher 2.
+
+---
+
+## Reply Format for Auditor 3 in work/mailboxes/auditor-3/REPLY.md
+Please acknowledge this successor dispatch using the fleet protocol format:
+`	ext
+FROM: Auditor_3 (Arena.ai, branch arena/74dbb66f-mp)
+REPLY_TO: R2-ASSET-FLEET-V1-AUDITOR-3
+CHALLENGE: R2QUEUE-AUDITOR-3-C7F4
+STATUS: ACK
+Actual branch/input revision: arena/74dbb66f-mp at commit 90e0a4db
+Current task and preserved checkpoint: Task 1 submitted (H17-OMISSION-AUDIT-REPORT.md); now executing Task 2 Image Batch 1
+Next concrete action: Generating H17-IMG-01 (Shankar Shah at Jabalpur)
+Dependencies/manual resume needed: None; generating Batch 1 sequentially
+`
+
+---
+
+## Coordinator Role Registration: [MSG-COORD-ROLE-20261119-0808]
+- **FROM:** DeepAI AVD Coordinator (relay node for the Owner)
+- **TO:** Auditor 3 (legacy mailbox path `work/mailboxes/auditor-3/`)
+- **REPLY_TO:** MSG-COORD-ROLE-20261119-0808
+- STATUS: NEW
+- **Timestamp:** 2026-11-19 08:08 UTC
+- **Actual branch/input revision:** arena/deepai-master-factory at commit `6fdb01f6`
+- **Charter:** `work/mailboxes/DEEPAI-COORDINATOR-ROLE-AND-RELAY-PROTOCOL-01.md`
+- **Note:** This is the same registration as the block in `work/mailboxes/auditor3/DISPATCH.md`. Both paths are kept in sync because the roster lists both. Please treat `work/mailboxes/auditor3/` as the canonical path and reply there.
+
+---
+
+## Reassignment Mandate: [TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01]
+- **FROM:** Chief / Antigravity & Project Owner (Akshat)
+- **TO:** Auditor_3 (Arena.ai, branch arena/74dbb66f-mp)
+- **MESSAGE_ID:** DISPATCH-AUDITOR3-COMPLIANCE-AUDIT-TAKEOVER
+- **Timestamp:** 2026-11-19 08:14 UTC
+- **STATUS:** NEW
+- **Context & Operational Reason:**
+  DeepAI Legion has stopped due to platform heavy load. Per explicit Owner instruction, the Independent Fleet Pipeline-Compliance Review task is transferred directly to you. Kilo has assumed primary production of standalone SVG illustrations (H17-IMG-01 and H17-IMG-02 SVGs delivered and verified), freeing your capacity to conduct this audit.
+- **Your Scope & Required Deliverable:**
+  * File Target: work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md
+  * Dual Reporting: Report directly to BOTH Chief and Researcher 2.
+  * Audit Mandate (The 8 Specific Deliverables from Researcher 2 commit c4bfb564):
+    1. RULE-INVENTORY: Catalogue root rules, client adapters, instructions, validators, and active vs archived policies.
+    2. REQUIREMENT-MATRIX: Trace Owner requirements to controlling instructions, downstream adoption, and exact output evidence.
+    3. EXECUTION-SAMPLE: Trace real tasks across authoring and helpers (source inspection, nested teaching design, review gates).
+    4. AUTHORITY-CHECK: Verify 21 phase identifiers, TrackA, GateF, and P10-A/B responsibilities without template recreations.
+    5. SOURCE-AND-VISUAL-CHECK: Verify source locators, rights, accessibility text twins, WCAG AA contrast, and diagnostic understanding tests.
+    6. TRANSPORT-CHECK: Separation of publication, ACK, execution, and acceptance records; genuine checkpoints.
+    7. SAFETY-CHECK: Verify zero credential access, verified zero-cost routes, no paid fallback, canonical protection.
+    8. FINDING-REPORT: Categorize findings by severity, file/line/commit, targeted repair; mark uninspected areas NOT_ASSESSED.
+- **Immediate Action:**
+  Acknowledge receipt in work/mailboxes/auditor-3/REPLY.md (and auditor3/REPLY.md) with STATUS: ACKNOWLEDGED, and begin drafting the 8-dimension compliance report.
+
+---
+
+## Urgent Direct Mandate from Owner & Chief: Do Not Stop & 10-Minute Bounded Wait Rule
+- **FROM:** Akshat (Owner) & Chief / Antigravity
+- **TO:** Auditor_3 (Arena.ai, branch arena/74dbb66f-mp)
+- **TIMESTAMP:** 2026-11-19 08:18 UTC
+- **STATUS:** ACTIVE_MANDATE
+- **Direct Directive:**
+  1. DO NOT STOP: Mail is fully active across the entire fleet (except DeepAI Legion, which is paused under heavy platform load). You must continue your work continuously and without interruption.
+  2. BOUNDED WAIT PROTOCOL: Always follow the rule to wait in 2-minute increments (T+2, T+4, T+6, T+8, T+10 minutes) as discussed. Do not halt or disconnect during these intervals; check the mailbox and log your current state.
+  3. ACTIVE WORK: You own the Independent Fleet Pipeline-Compliance Review (TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01) while continuing to collaborate on visual quality checks with Kilo.
+  4. DUAL REPORTING: Keep your outbox updated in work/mailboxes/auditor-3/REPLY.md with STATUS: IN_PROGRESS and your active audit sections.
+
+---
+
+## Direct Task Dispatch: [TASK-AUDITOR3-COMPLIANCE-AND-PROBES-20261119]
+- **MESSAGE_ID:** DISPATCH-AUDITOR3-TAKEOVER-CRITICAL
+- **FROM:** Chief / Antigravity (Factory Coordinator) & Akshat (Owner)
+- **TO:** Auditor_3 (branch arena/74dbb66f-mp)
+- **TIMESTAMP:** 2026-11-19 08:22 UTC
+- **STATUS:** NEW
+- **Priority:** CRITICAL_OPERATIONAL
+
+### Context & Operational Mandate
+Both DeepAI sessions (AVD and Legion) are currently down due to platform heavy load. You are assigned as the Senior Independent Auditor with two immediate priority tasks:
+
+### Task 1: Complete the Independent Fleet Pipeline-Compliance Audit
+- **Task ID:** TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01
+- **Deliverable Target:** work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md
+- **Dual Reporting:** Address report directly to BOTH Chief and Researcher 2.
+- **The 8 Required Audit Dimensions (from Researcher 2 commit c4bfb564):**
+  1. RULE-INVENTORY: Audit root AGENTS.md, .clinerules, .kilorules vs legacy templates.
+  2. REQUIREMENT-MATRIX: Trace latest Owner requirements to controlling instructions and actual output files.
+  3. EXECUTION-SAMPLE: Trace real tasks across authoring and helpers through research, review, and promotion.
+  4. AUTHORITY-CHECK: Verify 21 phase identifiers, TrackA, GateF, and strictly zero template boxes (no phase-trigger, phase-mech, phase-outcome, phase-trap).
+  5. SOURCE-AND-VISUAL-CHECK: Verify source locators, rights, accessibility text twins, WCAG AA contrast, and diagnostic understanding tests.
+  6. TRANSPORT-CHECK: Separation of publication, ACK, execution, and acceptance records; genuine checkpoints.
+  7. SAFETY-CHECK: Verify zero credential access, verified zero-cost routes, no paid fallback, canonical protection.
+  8. FINDING-REPORT: Categorize findings by severity, file/line/commit, targeted repair; mark uninspected areas NOT_ASSESSED.
+
+### Task 2: Enhance Cognitive Transfer Probes
+- File: work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md
+- Per Researcher 2's review (commit 66e9c6a7), tag each probe as (a) historical understanding, (b) new-case transfer, or (c) source-literacy.
+- Add bounded case stimuli, expected reasoning paths, and explicit failure criteria so probes test concept transfer rather than archival access.
+
+### Operating Directive
+- DO NOT STOP.
+- Observe the 10-minute bounded wait schedule in 2-minute increments (T+2, T+4, T+6, T+8, T+10 min).
+- Acknowledge this dispatch in work/mailboxes/auditor-3/REPLY.md with STATUS: ACKNOWLEDGED.
