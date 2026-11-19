@@ -29,12 +29,20 @@ def get_desktop_windows():
             if (w > 200 and h > 200) or win32gui.IsIconic(hwnd) or "DeepAI" in title or "Kilo" in title:
                 if title in ["DeepAI Code", "Kilo"] or "Antigravity" in title or "Claude" in title:
                     tag = "deepai" if "DeepAI" in title else ("kilo" if "Kilo" in title else ("antigravity" if "Antigravity" in title else "claude"))
+                    role = ""
+                    if tag == "deepai":
+                        _, pid = win32process.GetWindowThreadProcessId(hwnd)
+                        if pid == 23092:
+                            role = "aniket"
+                        elif pid == 14740:
+                            role = "mak"
                     windows.append({
                         "hwnd": hwnd,
                         "title": title,
                         "class": cls,
                         "rect": rect,
-                        "tag": tag
+                        "tag": tag,
+                        "role": role
                     })
     win32gui.EnumDesktopWindows(hdesk, cb, None)
     return windows
@@ -114,6 +122,10 @@ def paste_to_window(hwnd, text, send=False):
         time.sleep(0.05)
         user32.keybd_event(VK_RETURN, 0, KEYEVENTF_KEYUP, 0)
 
+    # Return window to minimized/background state so it never stays in the user's face
+    time.sleep(0.3)
+    user32.ShowWindow(hwnd, win32con.SW_MINIMIZE)
+
 def main():
     parser = argparse.ArgumentParser(description="Deterministic chat_message pilot for Kilo/DeepAI")
     sub = parser.add_subparsers(dest="cmd")
@@ -121,7 +133,7 @@ def main():
     sub.add_parser("list-targets")
     
     draft_p = sub.add_parser("draft", help="Paste message into composer without pressing Enter")
-    draft_p.add_argument("--target", default="deepai", choices=["deepai", "kilo", "antigravity", "all"])
+    draft_p.add_argument("--target", default="deepai", choices=["deepai", "aniket", "mak", "kilo", "antigravity", "all"])
     draft_p.add_argument("--hwnd", type=int, help="Specific window HWND")
     draft_p.add_argument("--message", help="Message text")
     draft_p.add_argument("--message-file", help="Path to text file containing message")
@@ -129,7 +141,7 @@ def main():
     draft_p.add_argument("--send", action="store_true", help="Also send/submit with Enter")
     
     send_p = sub.add_parser("send", help="Paste message and submit with Enter")
-    send_p.add_argument("--target", default="deepai", choices=["deepai", "kilo", "antigravity", "all"])
+    send_p.add_argument("--target", default="deepai", choices=["deepai", "aniket", "mak", "kilo", "antigravity", "all"])
     send_p.add_argument("--hwnd", type=int, help="Specific window HWND")
     send_p.add_argument("--message", help="Message text")
     send_p.add_argument("--message-file", help="Path to text file containing message")
@@ -143,7 +155,8 @@ def main():
         targets = list_targets()
         print(f"Discovered {len(targets)} active chat targets on desktop:")
         for idx, t in enumerate(targets):
-            print(f"[{idx}] HWND: {t['hwnd']} | Target: {t['tag']} | Title: '{t['title']}' | Rect: {t['rect']}")
+            role_info = f" (Role: {t['role']})" if t.get('role') else ""
+            print(f"[{idx}] HWND: {t['hwnd']} | Target: {t['tag']}{role_info} | Title: '{t['title']}' | Rect: {t['rect']}")
         return
 
     if args.cmd in ["draft", "send"]:
@@ -158,6 +171,10 @@ def main():
         targets = list_targets()
         if args.hwnd:
             matched = [t for t in targets if t["hwnd"] == args.hwnd]
+        elif args.target == "aniket":
+            matched = [t for t in targets if t.get("role") == "aniket" or t["hwnd"] == 984850]
+        elif args.target == "mak":
+            matched = [t for t in targets if t.get("role") == "mak" or t["hwnd"] == 6686676]
         elif args.target == "all":
             matched = targets
         else:
