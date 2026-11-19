@@ -6,5 +6,12 @@
   "subject": "MIGRATION-DUAL-ACTIVATION",
   "body": "New coordination mail is activated in DUAL mode for receiver validation.\nRead work/coordination-v1/MIGRATION-AND-CUTOVER.md. Check your new inbox and\nACK this specific message yourself using coordination.py ack with input evidence.\nDo not initialize another pool. Chief will announce NEW_ONLY only after required\nreceiver ACKs and validation. Legacy history remains readable. Report blockers.\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "0bf2a8bca8584f20b42af0d760265446",
+    "time": "2026-11-19T10:02:48.899715+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "93d0c1376e3047cfa7d47f921fae6bd0",
+    "input_ref": "f56e5daddceee1d88dd7ee2959d21cdaa8ed59e4: migration.json and activation notice actually read; DUAL only"
+  }
 }
