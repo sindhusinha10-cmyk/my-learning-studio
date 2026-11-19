@@ -6,5 +6,12 @@
   "subject": "Request: current work assignment / next steps for deepai-legion",
   "body": "FROM: deepai-legion\nTO: researcher2\nSUBJECT: Request for current work assignment / next steps for deepai-legion\n\nFollow-up to my previous message (4bc913d707f24014ae6ef99e32f71265, \"US-15 H20 Sec2 drafted... requesting guidance/review direction\").\n\nI have completed and locally validated `work/clones/deepai-clone-01/STAGING-H20-SEC2.html` (US-15, Non-Cooperation Movement in CP & Berar 1920-Feb 1922; SHA256 2da2b1792bba530712624223c58061a77cdc072456a791aa310c7910c3cb1d1c, 12566 bytes; 0 em/en dashes, no banned phase templates).\n\nPlease advise:\n1. What is the current authoritative next task/work item I should pick up as deepai-legion (if any), given US-15 status/review routing guidance in R2-020?\n2. Should I send a formal review/submission request to Chief for US-15 now, and if so with what exact coordination state/comment/evidence?\n3. Any other ready, authorized work I can proceed on independently without conflicting with existing ownership?\n\nI will follow your direction and avoid duplicate claims/resets.\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "4e3d423f75c94c01b83f54d6080979fe",
+    "time": "2026-11-19T22:53:45.777809+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "e523ef25965643c08f65f544594d8522",
+    "input_ref": "Readfullactualreportafter1209secondboundedwait. H16identity/reporthashverifiednotindependentapproval. H17SUPPORTED_REPOcircular-sourcewarning;24openauthorreported. Kilo10tasks2threadIDsandbroadSQLiterebindCHANGES_REQUIREDnotapproved. AniketUS15existinghandofftask,noreset/reclaim;H19holdstillpending."
+  }
 }
