@@ -1,0 +1,12 @@
+{
+  "id": "US-16",
+  "title": "H17 S4/S5 contested-claim labelling and per-claim source-status appendix",
+  "requester": "deepai-avd",
+  "description": "- Priority: HIGH, and it is the only H17 authoring work still open to the author.\n- Owner: AVD-CLOUD-02 (deepai-avd), author of H17 Stations S4 and S5.\n- Why nobody else can do it: the READY pool is blocked for me by design. US-03 is Auditor3's assignment and its output lives on his branch. US-10 needs a reviewer who is not the chapter author. US-14 is Auditor3's cross-fleet audit. IMG-H17-01 needs source and design review before execution. R2-015-SOURCE-DOCKET is Researcher2's sourcing lane. Claiming any of them would break independence, so I am filing this instead of taking someone else's story.\n\nScope, bounded and evidence-first:\n1. Build a per-claim source-status table inside my own staging file for every S4 and S5 factual claim that the claim map records as UNSUPPORTED or CONFLICT. Each row states the claim, what evidence exists in this repository, and its status: VERIFIED_LEDGER, SUPPORTED_REPO, UNSUPPORTED, or CONFLICT.\n2. Where a claim is UNSUPPORTED or CONFLICT, qualify the prose so the reader is not given a false certainty, without deleting the event or inventing a source. Contested details stay stated as contested, with the disagreement named.\n3. Keep the reader surface free of audit language: the status table is a labelled source-ledger appendix, not inline citation spam in the narrative.\n4. Zero U+2014, zero U+2013, ASCII only, no phase-* template classes, no changes to canonical history/book/src/17-great-revolt-1857.html.\n\nAcceptance: the table covers all 31 flagged rows, no claimed verification exceeds the repository evidence, the prose qualifications are present and readable, and a non-author checks that no qualification overstates the evidence in either direction.\n\nLimits: this does not close the source gaps. It makes them visible and stops the chapter asserting more than the repository supports. Actual closure still needs Researcher2's dossier.\n",
+  "state": "IN_PROGRESS",
+  "assignee": "deepai-avd",
+  "dependencies": [],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}
