@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">Charan Paduka Firing 14 January 1931</title>
+  <desc id="desc">Broad sandy riverbanks of the Urmil river with leafless winter trees. Unarmed villagers in rural Bundelkhand attire fleeing in panic as British-officered troops fire volleys from river bluffs above. Makar Sankranti public assembly at Charan Paduka near Chhatarpur. Known as Jallianwala Bagh of Madhya Pradesh. 14 January 1931.</desc>
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B0C4DE"/>
+      <stop offset="50%" stop-color="#D6E4F0"/>
+      <stop offset="100%" stop-color="#E8EDF2"/>
+    </linearGradient>
+    <linearGradient id="riverGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A5D6E"/>
+      <stop offset="50%" stop-color="#5D7A8E"/>
+      <stop offset="100%" stop-color="#4A5D6E"/>
+    </linearGradient>
+    <linearGradient id="sandGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C9B896"/>
+      <stop offset="50%" stop-color="#B8A484"/>
+      <stop offset="100%" stop-color="#A08D6D"/>
+    </linearGradient>
+    <linearGradient id="bluffGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6B5B4A"/>
+      <stop offset="100%" stop-color="#4A3D2E"/>
+    </linearGradient>
+    <linearGradient id="treeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3D352D"/>
+      <stop offset="100%" stop-color="#2A241E"/>
+    </linearGradient>
+    <filter id="smokeBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComponentTransfer in="blur" result="smoke">
+        <feFuncA type="table" tableValues="0 0.15 0.25 0.35 0.45"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+  <!-- Sky -->
+  <rect x="0" y="0" width="960" height="540" fill="url(#skyGradient)"/>
+  <!-- Distant bluffs left -->
+  <path d="M0 320 L120 200 L200 280 L280 180 L360 260 L440 160 L520 240 L600 140 L680 220 L760 120 L840 200 L920 100 L960 80 L960 540 L0 540 Z" fill="url(#bluffGradient)" opacity="0.7"/>
+  <!-- Distant bluffs right -->
+  <path d="M960 300 L880 180 L800 260 L720 160 L640 240 L560 140 L480 220 L400 120 L320 200 L240 100 L160 180 L80 80 L0 60 L0 540 L960 540 Z" fill="url(#bluffGradient)" opacity="0.5"/>
+  <!-- River Urmil -->
+  <path d="M0 420 Q160 380 320 400 Q480 420 640 390 Q800 360 960 380 L960 540 L0 540 Z" fill="url(#riverGradient)"/>
+  <!-- River highlight -->
+  <path d="M0 410 Q160 370 320 390 Q480 410 640 380 Q800 350 960 370" stroke="#7A9BB8" stroke-width="2" fill="none" opacity="0.6"/>
+  <!-- Sandy riverbank near -->
+  <path d="M0 440 Q120 420 240 435 Q360 450 480 430 Q600 410 720 425 Q840 440 960 420 L960 540 L0 540 Z" fill="url(#sandGradient)"/>
+  <!-- Sand texture lines -->
+  <g stroke="#8B7D5E" stroke-width="1.5" opacity="0.4">
+    <line x1="50" y1="450" x2="150" y2="460"/>
+    <line x1="200" y1="445" x2="300" y2="455"/>
+    <line x1="350" y1="440" x2="450" y2="450"/>
+    <line x1="500" y1="435" x2="600" y2="445"/>
+    <line x1="650" y1="430" x2="750" y2="440"/>
+    <line x1="800" y1="425" x2="900" y2="435"/>
+  </g>
+  <!-- Leafless winter trees left bank -->
+  <g stroke="url(#treeGradient)" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <g transform="translate(80, 400)">
+      <line x1="0" y1="0" x2="0" y2="-80"/>
+      <line x1="0" y1="-20" x2="-15" y2="-45"/>
+      <line x1="0" y1="-20" x2="15" y2="-45"/>
+      <line x1="0" y1="-45" x2="-10" y2="-65"/>
+      <line x1="0" y1="-45" x2="10" y2="-65"/>
+      <line x1="0" y1="-65" x2="-5" y2="-80"/>
+      <line x1="0" y1="-65" x2="5" y2="-80"/>
+    </g>
+    <g transform="translate(180, 390)">
+      <line x1="0" y1="0" x2="0" y2="-70"/>
+      <line x1="0" y1="-15" x2="-12" y2="-35"/>
+      <line x1="0" y1="-15" x2="12" y2="-35"/>
+      <line x1="0" y1="-35" x2="-8" y2="-55"/>
+      <line x1="0" y1="-35" x2="8" y2="-55"/>
+    </g>
+    <g transform="translate(280, 410)">
+      <line x1="0" y1="0" x2="0" y2="-60"/>
+      <line x1="0" y1="-12" x2="-10" y2="-30"/>
+      <line x1="0" y1="-12" x2="10" y2="-30"/>
+    </g>
+  </g>
+  <!-- Leafless winter trees right bank -->
+  <g stroke="url(#treeGradient)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7">
+    <g transform="translate(700, 380)">
+      <line x1="0" y1="0" x2="0" y2="-50"/>
+      <line x1="0" y1="-10" x2="-8" y2="-25"/>
+      <line x1="0" y1="-10" x2="8" y2="-25"/>
+    </g>
+    <g transform="translate(800, 390)">
+      <line x1="0" y1="0" x2="0" y2="-45"/>
+      <line x1="0" y1="-8" x2="-6" y2="-20"/>
+      <line x1="0" y1="-8" x2="6" y2="-20"/>
+    </g>
+    <g transform="translate(880, 370)">
+      <line x1="0" y1="0" x2="0" y2="-40"/>
+      <line x1="0" y1="-6" x2="-5" y2="-18"/>
+      <line x1="0" y1="-6" x2="5" y2="-18"/>
+    </g>
+  </g>
+  <!-- British troops on bluffs (left group) -->
+  <g transform="translate(200, 180)">
+    <!-- Officer -->
+    <g fill="#1A2332">
+      <ellipse cx="0" cy="-35" rx="8" ry="10"/>
+      <rect x="-10" y="-25" width="20" height="30" rx="2"/>
+      <rect x="-14" y="5" width="28" height="25" rx="2"/>
+      <line x1="-10" y1="30" x2="-15" y2="55" stroke="#1A2332" stroke-width="4" stroke-linecap="round"/>
+      <line x1="10" y1="30" x2="15" y2="55" stroke="#1A2332" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- Soldiers -->
+    <g fill="#2D3A4A">
+      <g transform="translate(-40, 0)">
+        <ellipse cx="0" cy="-35" rx="6" ry="8"/>
+        <rect x="-8" y="-27" width="16" height="25" rx="1"/>
+        <rect x="-10" y="-2" width="20" height="20" rx="1"/>
+        <line x1="-8" y1="18" x2="-12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(-70, 10)">
+        <ellipse cx="0" cy="-35" rx="6" ry="8"/>
+        <rect x="-8" y="-27" width="16" height="25" rx="1"/>
+        <rect x="-10" y="-2" width="20" height="20" rx="1"/>
+        <line x1="-8" y1="18" x2="-12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(-100, -5)">
+        <ellipse cx="0" cy="-35" rx="6" ry="8"/>
+        <rect x="-8" y="-27" width="16" height="25" rx="1"/>
+        <rect x="-10" y="-2" width="20" height="20" rx="1"/>
+        <line x1="-8" y1="18" x2="-12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(30, 0)">
+        <ellipse cx="0" cy="-35" rx="6" ry="8"/>
+        <rect x="-8" y="-27" width="16" height="25" rx="1"/>
+        <rect x="-10" y="-2" width="20" height="20" rx="1"/>
+        <line x1="-8" y1="18" x2="-12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(60, 10)">
+        <ellipse cx="0" cy="-35" rx="6" ry="8"/>
+        <rect x="-8" y="-27" width="16" height="25" rx="1"/>
+        <rect x="-10" y="-2" width="20" height="20" rx="1"/>
+        <line x1="-8" y1="18" x2="-12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- Rifle muzzles firing -->
+    <g stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.9">
+      <line x1="-40" y1="-20" x2="-55" y2="-35"/>
+      <line x1="-70" y1="-10" x2="-85" y2="-25"/>
+      <line x1="-100" y1="-25" x2="-115" y2="-40"/>
+      <line x1="30" y1="-20" x2="15" y2="-35"/>
+      <line x1="60" y1="-10" x2="45" y2="-25"/>
+    </g>
+    <!-- Muzzle flash -->
+    <g fill="#FFD700" opacity="0.8">
+      <ellipse cx="-55" cy="-35" rx="4" ry="3"/>
+      <ellipse cx="-85" cy="-25" rx="3" ry="2.5"/>
+      <ellipse cx="-115" cy="-40" rx="4" ry="3"/>
+      <ellipse cx="15" cy="-35" rx="4" ry="3"/>
+      <ellipse cx="45" cy="-25" rx="3" ry="2.5"/>
+    </g>
+  </g>
+  <!-- British troops on bluffs (right group) -->
+  <g transform="translate(680, 150)">
+    <g fill="#2D3A4A">
+      <g transform="translate(0, 0)">
+        <ellipse cx="0" cy="-35" rx="6" ry="8"/>
+        <rect x="-8" y="-27" width="16" height="25" rx="1"/>
+        <rect x="-10" y="-2" width="20" height="20" rx="1"/>
+        <line x1="-8" y1="18" x2="-12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(-35, 10)">
+        <ellipse cx="0" cy="-35" rx="6" ry="8"/>
+        <rect x="-8" y="-27" width="16" height="25" rx="1"/>
+        <rect x="-10" y="-2" width="20" height="20" rx="1"/>
+        <line x1="-8" y1="18" x2="-12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(35, 5)">
+        <ellipse cx="0" cy="-35" rx="6" ry="8"/>
+        <rect x="-8" y="-27" width="16" height="25" rx="1"/>
+        <rect x="-10" y="-2" width="20" height="20" rx="1"/>
+        <line x1="-8" y1="18" x2="-12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(-70, -5)">
+        <ellipse cx="0" cy="-35" rx="6" ry="8"/>
+        <rect x="-8" y="-27" width="16" height="25" rx="1"/>
+        <rect x="-10" y="-2" width="20" height="20" rx="1"/>
+        <line x1="-8" y1="18" x2="-12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+        <line x1="8" y1="18" x2="12" y2="40" stroke="#2D3A4A" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+    <!-- Rifle muzzles firing -->
+    <g stroke="#FFD700" stroke-width="3" stroke-linecap="round" opacity="0.9">
+      <line x1="0" y1="-20" x2="-15" y2="-35"/>
+      <line x1="-35" y1="-10" x2="-50" y2="-25"/>
+      <line x1="35" y1="-25" x2="20" y2="-40"/>
+      <line x1="-70" y1="-15" x2="-85" y2="-30"/>
+    </g>
+    <!-- Muzzle flash -->
+    <g fill="#FFD700" opacity="0.8">
+      <ellipse cx="-15" cy="-35" rx="4" ry="3"/>
+      <ellipse cx="-50" cy="-25" rx="3" ry="2.5"/>
+      <ellipse cx="20" cy="-40" rx="4" ry="3"/>
+      <ellipse cx="-85" cy="-30" rx="3" ry="2.5"/>
+    </g>
+  </g>
+  <!-- Smoke from gunfire -->
+  <g filter="url(#smokeBlur)" fill="#8A8A8A" opacity="0.4">
+    <ellipse cx="150" cy="150" rx="40" ry="30"/>
+    <ellipse cx="200" cy="140" rx="35" ry="25"/>
+    <ellipse cx="650" cy="120" rx="30" ry="22"/>
+    <ellipse cx="700" cy="130" rx="35" ry="28"/>
+    <ellipse cx="740" cy="115" rx="25" ry="20"/>
+  </g>
+  <!-- Bullets/tracer lines -->
+  <g stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" opacity="0.7">
+    <line x1="160" y1="160" x2="200" y2="300"/>
+    <line x1="190" y1="155" x2="240" y2="290"/>
+    <line x1="220" y1="150" x2="180" y2="310"/>
+    <line x1="660" y1="130" x2="600" y2="280"/>
+    <line x1="690" y1="135" x2="650" y2="290"/>
+    <line x1="720" y1="125" x2="750" y2="270"/>
+    <line x1="750" y1="120" x2="700" y2="300"/>
+  </g>
+  <!-- Villagers fleeing (left group) -->
+  <g transform="translate(150, 430)">
+    <!-- Woman with child -->
+    <g fill="#5D4E3D">
+      <ellipse cx="-10" cy="-40" rx="7" ry="9"/>
+      <path d="M-17 -30 Q-20 -10 -12 5 Q-10 10 -8 15 L-6 25 L-4 15 Q-2 10 0 5 Q8 -10 5 -30 Z"/>
+      <ellipse cx="-10" cy="-48" rx="4" ry="5" fill="#4A3D2E"/>
+      <line x1="-12" y1="5" x2="-18" y2="25" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="-8" y1="5" x2="-2" y2="25" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g fill="#4A3D2E" transform="translate(-18, -50)">
+      <ellipse cx="0" cy="0" rx="4" ry="5"/>
+      <path d="M-4 0 Q-6 -5 -2 -15 Q0 -20 2 -15 Q6 -5 4 0 Z"/>
+    </g>
+    <!-- Running man -->
+    <g fill="#5D4E3D" transform="translate(20, 0)">
+      <ellipse cx="0" cy="-40" rx="7" ry="9"/>
+      <path d="M-8 -30 Q-10 -5 -4 15 Q-2 20 0 25 L4 25 L2 15 Q4 -5 2 -30 Z"/>
+      <line x1="-4" y1="5" x2="-10" y2="30" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="4" y1="5" x2="12" y2="20" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="-8" y2="-15" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="8" y2="-15" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Elderly man -->
+    <g fill="#5D4E3D" transform="translate(55, 0)">
+      <ellipse cx="0" cy="-40" rx="7" ry="9"/>
+      <path d="M-8 -30 Q-12 -10 -6 10 Q-4 15 -2 20 L2 20 L0 15 Q2 -10 -2 -30 Z"/>
+      <line x1="-4" y1="10" x2="-10" y2="35" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="2" y1="10" x2="8" y2="35" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="-2" y1="-5" x2="-10" y2="-10" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="-2" y1="-5" x2="6" y2="-10" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Villagers fleeing (center group) -->
+  <g transform="translate(380, 420)">
+    <!-- Woman running -->
+    <g fill="#5D4E3D">
+      <ellipse cx="0" cy="-40" rx="6" ry="8"/>
+      <path d="M-7 -30 Q-9 -8 -2 15 Q0 20 2 25 L6 25 L4 15 Q6 -8 4 -30 Z"/>
+      <line x1="-3" y1="5" x2="-9" y2="30" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="3" y1="5" x2="9" y2="30" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="-6" y2="-18" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="6" y2="-18" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Man falling/hit -->
+    <g fill="#5D4E3D" transform="translate(30, -10)">
+      <ellipse cx="0" cy="-20" rx="7" ry="9"/>
+      <path d="M-8 -10 Q-12 10 -4 30 Q-2 35 0 40 L8 40 L6 35 Q8 10 4 -10 Z"/>
+      <line x1="-4" y1="20" x2="-15" y2="45" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="4" y1="20" x2="15" y2="45" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="-10" y2="5" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="10" y2="5" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Child -->
+    <g fill="#4A3D2E" transform="translate(60, 5)">
+      <ellipse cx="0" cy="-30" rx="5" ry="6"/>
+      <path d="M-5 -22 Q-7 -8 -1 10 Q1 15 3 18 L7 18 L5 10 Q7 -8 5 -22 Z"/>
+      <line x1="-2" y1="0" x2="-6" y2="20" stroke="#4A3D2E" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="2" y1="0" x2="6" y2="20" stroke="#4A3D2E" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Man helping fallen -->
+    <g fill="#5D4E3D" transform="translate(-35, -5)">
+      <ellipse cx="0" cy="-40" rx="7" ry="9"/>
+      <path d="M-8 -30 Q-10 -8 -2 15 Q0 20 2 25 L6 25 L4 15 Q6 -8 4 -30 Z"/>
+      <line x1="-3" y1="5" x2="-9" y2="30" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="3" y1="5" x2="9" y2="30" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="-12" y2="-5" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="12" y2="-5" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Villagers fleeing (right group) -->
+  <g transform="translate(600, 430)">
+    <!-- Woman with pot on head -->
+    <g fill="#5D4E3D">
+      <ellipse cx="0" cy="-40" rx="7" ry="9"/>
+      <ellipse cx="0" cy="-50" rx="6" ry="4" fill="#6B5B4A"/>
+      <path d="M-8 -30 Q-10 -5 -2 15 Q0 20 2 25 L6 25 L4 15 Q6 -5 4 -30 Z"/>
+      <line x1="-3" y1="5" x2="-9" y2="30" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="3" y1="5" x2="9" y2="30" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="-6" y2="-15" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="6" y2="-15" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Running man -->
+    <g fill="#5D4E3D" transform="translate(35, 0)">
+      <ellipse cx="0" cy="-40" rx="7" ry="9"/>
+      <path d="M-8 -30 Q-10 -5 -4 15 Q-2 20 0 25 L4 25 L2 15 Q4 -5 2 -30 Z"/>
+      <line x1="-4" y1="5" x2="-10" y2="30" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="4" y1="5" x2="12" y2="20" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="-8" y2="-15" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="8" y2="-15" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Elderly woman -->
+    <g fill="#5D4E3D" transform="translate(70, 0)">
+      <ellipse cx="0" cy="-40" rx="6" ry="8"/>
+      <path d="M-7 -30 Q-9 -10 -3 10 Q-1 15 1 20 L5 20 L3 15 Q5 -10 3 -30 Z"/>
+      <line x1="-2" y1="10" x2="-8" y2="35" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="2" y1="10" x2="8" y2="35" stroke="#5D4E3D" stroke-width="3" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="-6" y2="-15" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="0" y1="-5" x2="6" y2="-15" stroke="#5D4E3D" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Blood spots on sand -->
+  <g fill="#8B0000" opacity="0.7">
+    <ellipse cx="400" cy="445" rx="4" ry="2"/>
+    <ellipse cx="415" cy="450" rx="3" ry="2"/>
+    <ellipse cx="430" cy="442" rx="5" ry="3"/>
+    <ellipse cx="455" cy="448" rx="4" ry="2"/>
+    <ellipse cx="385" cy="455" rx="3" ry="2"/>
+  </g>
+  <!-- Fallen bodies -->
+  <g fill="#5D4E3D" opacity="0.8">
+    <g transform="translate(390, 460)">
+      <ellipse cx="0" cy="0" rx="12" ry="5"/>
+      <ellipse cx="-8" cy="-8" rx="6" ry="7"/>
+    </g>
+    <g transform="translate(440, 455)">
+      <ellipse cx="0" cy="0" rx="10" ry="4"/>
+      <ellipse cx="7" cy="-6" rx="5" ry="6"/>
+    </g>
+    <g transform="translate(350, 470)">
+      <ellipse cx="0" cy="0" rx="8" ry="3"/>
+      <ellipse cx="-5" cy="-5" rx="4" ry="5"/>
+    </g>
+  </g>
+  <!-- Date marker -->
+  <text x="480" y="520" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" fill="#1A2332" font-weight="600">Charan Paduka Massacre - 14 January 1931</text>
+  <!-- Semantic text twin as HTML table in comment -->
+  <!--
+  <div class="sr-only visual-twin">
+    <table>
+      <thead>
+        <tr><th>Element</th><th>Description</th><th>Historical Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sky</td><td>Pale winter morning sky gradient</td><td>Cold January dawn at Charan Paduka</td></tr>
+        <tr><td>Distant Bluffs</td><td>Layered sandstone river bluffs on both banks</td><td>River bluffs from which British-officered troops fired volleys</td></tr>
+        <tr><td>Urmil River</td><td>Blue-gray river flowing horizontally across lower third</td><td>Urmil river near Chhatarpur where villagers were trapped</td></tr>
+        <tr><td>Sandy Riverbank</td><td>Beige sand gradient with texture lines</td><td>Broad sandy banks where Makar Sankranti assembly gathered</td></tr>
+        <tr><td>Leafless Winter Trees</td><td>Bare branched trees on both riverbanks</td><td>Winter trees marking the season of the massacre</td></tr>
+        <tr><td>British Troops Left Group</td><td>Officer and five sepoys in dark uniforms firing rifles</td><td>Colonial police under Political Agent Colonel Fisher</td></tr>
+        <tr><td>British Troops Right Group</td><td>Four sepoys in dark uniforms firing rifles</td><td>Additional firing position on opposite bluff</td></tr>
+        <tr><td>Muzzle Flashes</td><td>Yellow-white flashes at rifle muzzles</td><td>Active volleys being fired into the crowd</td></tr>
+        <tr><td>Gun Smoke</td><td>Gray blurred ellipses above firing positions</td><td>Black powder smoke from sustained volley fire</td></tr>
+        <tr><td>Bullet Tracers</td><td>Yellow lines arcing from bluffs to riverbank</td><td>Projectiles targeting unarmed villagers below</td></tr>
+        <tr><td>Villagers Left Group</td><td>Woman with child, running man, elderly man</td><td>Unarmed villagers in rural Bundelkhand attire fleeing</td></tr>
+        <tr><td>Villagers Center Group</td><td>Running woman, falling man, child, man helping fallen</td><td>Panic and casualties at the river loop with no exit</td></tr>
+        <tr><td>Villagers Right Group</td><td>Woman with pot, running man, elderly woman</td><td>Desperate flight toward river with no escape route</td></tr>
+        <tr><td>Blood Spots</td><td>Dark red ellipses on sand</td><td>Casualties from close-range volley fire</td></tr>
+        <tr><td>Fallen Bodies</td><td>Prone figures on riverbank</td><td>Dead and wounded from the massacre</td></tr>
+        <tr><td>Date Marker</td><td>Text label at bottom center</td><td>Charan Paduka Massacre - 14 January 1931</td></tr>
+      </tbody>
+    </table>
+  </div>
+  -->
+</svg>

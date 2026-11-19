@@ -1,0 +1,528 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">Jabalpur Jhanda Satyagraha 18 March 1923</title>
+  <desc id="desc">Young satyagrahis in white khadi dhotis and Gandhi caps unfurling the charkha-centered Tricolour on the stone balustrade of the Victorian-Gothic Jabalpur Town Hall. Colonial police with batons advance below. Key figures: Sunderlal, Nathuram Modi, Subhadra Kumari Chauhan, Premchand Jain. 18 March 1923.</desc>
+
+  <!-- DEF: gradients and patterns -->
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c3e50"/>
+      <stop offset="50%" stop-color="#34495e"/>
+      <stop offset="100%" stop-color="#1a252f"/>
+    </linearGradient>
+    <linearGradient id="stoneGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7f8c8d"/>
+      <stop offset="50%" stop-color="#6c7b7d"/>
+      <stop offset="100%" stop-color="#5d6d6e"/>
+    </linearGradient>
+    <linearGradient id="khadiGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdfefd"/>
+      <stop offset="100%" stop-color="#e8ebe8"/>
+    </linearGradient>
+    <linearGradient id="flagSaffron" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff9933"/>
+      <stop offset="100%" stop-color="#e67e22"/>
+    </linearGradient>
+    <linearGradient id="flagWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#ecf0f1"/>
+    </linearGradient>
+    <linearGradient id="flagGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#138808"/>
+      <stop offset="100%" stop-color="#0e6b07"/>
+    </linearGradient>
+    <linearGradient id="policeUniform" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b2a4a"/>
+      <stop offset="100%" stop-color="#0f1a2e"/>
+    </linearGradient>
+    <pattern id="khadiTexture" patternUnits="userSpaceOnUse" width="8" height="8">
+      <rect width="8" height="8" fill="#e8ebe8"/>
+      <path d="M0 4 L8 4 M4 0 L4 8" stroke="#d0d8d0" stroke-width="0.3" opacity="0.5"/>
+    </pattern>
+    <pattern id="stoneTexture" patternUnits="userSpaceOnUse" width="20" height="20">
+      <rect width="20" height="20" fill="#6c7b7d"/>
+      <path d="M0 10 L20 10 M10 0 L10 20" stroke="#5d6d6e" stroke-width="0.4" opacity="0.4"/>
+      <rect x="2" y="2" width="4" height="4" fill="#7f8c8d" opacity="0.3"/>
+      <rect x="14" y="14" width="4" height="4" fill="#7f8c8d" opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- BACKGROUND: sky -->
+  <rect x="0" y="0" width="960" height="540" fill="url(#skyGradient)"/>
+
+  <!-- TOWN HALL: Victorian-Gothic structure -->
+  <!-- Main building body -->
+  <rect x="120" y="80" width="720" height="320" fill="url(#stoneGradient)"/>
+  <rect x="120" y="80" width="720" height="320" fill="url(#stoneTexture)"/>
+
+  <!-- Central tower/dome base -->
+  <rect x="400" y="20" width="160" height="80" fill="url(#stoneGradient)"/>
+  <rect x="400" y="20" width="160" height="80" fill="url(#stoneTexture)"/>
+
+  <!-- Dome -->
+  <ellipse cx="480" cy="20" rx="80" ry="35" fill="url(#stoneGradient)"/>
+  <ellipse cx="480" cy="20" rx="80" ry="35" fill="url(#stoneTexture)"/>
+  <ellipse cx="480" cy="20" rx="75" ry="30" fill="none" stroke="#4a5a5b" stroke-width="2"/>
+
+  <!-- Dome finial -->
+  <path d="M480 0 L480 -15" stroke="#2c3e50" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="480" cy="-15" r="4" fill="#2c3e50"/>
+
+  <!-- Gothic arched windows - main facade -->
+  <g fill="#1a252f">
+    <!-- Row 1: large arched windows -->
+    <path d="M160 120 L160 200 Q160 220 180 220 L260 220 Q280 220 280 200 L280 120 Z"/>
+    <path d="M320 120 L320 200 Q320 220 340 220 L420 220 Q440 220 440 200 L440 120 Z"/>
+    <path d="M500 120 L500 200 Q500 220 520 220 L600 220 Q620 220 620 200 L620 120 Z"/>
+    <path d="M660 120 L660 200 Q660 220 680 220 L760 220 Q780 220 780 200 L780 120 Z"/>
+
+    <!-- Row 2: smaller arched windows -->
+    <path d="M170 240 L170 290 Q170 305 185 305 L245 305 Q260 305 260 290 L260 240 Z"/>
+    <path d="M330 240 L330 290 Q330 305 345 305 L405 305 Q420 305 420 290 L420 240 Z"/>
+    <path d="M480 240 L480 290 Q480 305 495 305 L555 305 Q570 305 570 290 L570 240 Z"/>
+    <path d="M640 240 L640 290 Q640 305 655 305 L715 305 Q730 305 730 290 L730 240 Z"/>
+    <path d="M770 240 L770 290 Q770 305 785 305 L835 305 Q850 305 850 290 L850 240 Z"/>
+  </g>
+
+  <!-- Window frames and tracery -->
+  <g stroke="#4a5a5b" stroke-width="1.5" fill="none">
+    <path d="M160 120 L160 200 Q160 220 180 220 L260 220 Q280 220 280 200 L280 120"/>
+    <path d="M220 120 L220 210"/>
+    <path d="M180 180 L260 180"/>
+    <path d="M160 160 Q220 140 280 160"/>
+
+    <path d="M320 120 L320 200 Q320 220 340 220 L420 220 Q440 220 440 200 L440 120"/>
+    <path d="M380 120 L380 210"/>
+    <path d="M340 180 L420 180"/>
+    <path d="M320 160 Q380 140 440 160"/>
+
+    <path d="M500 120 L500 200 Q500 220 520 220 L600 220 Q620 220 620 200 L620 120"/>
+    <path d="M560 120 L560 210"/>
+    <path d="M520 180 L600 180"/>
+    <path d="M500 160 Q560 140 620 160"/>
+
+    <path d="M660 120 L660 200 Q660 220 680 220 L760 220 Q780 220 780 200 L780 120"/>
+    <path d="M720 120 L720 210"/>
+    <path d="M680 180 L760 180"/>
+    <path d="M660 160 Q720 140 780 160"/>
+
+    <!-- Row 2 frames -->
+    <path d="M170 240 L170 290 Q170 305 185 305 L245 305 Q260 305 260 290 L260 240"/>
+    <path d="M207 240 L207 297"/>
+    <path d="M330 240 L330 290 Q330 305 345 305 L405 305 Q420 305 420 290 L420 240"/>
+    <path d="M367 240 L367 297"/>
+    <path d="M480 240 L480 290 Q480 305 495 305 L555 305 Q570 305 570 290 L570 240"/>
+    <path d="M517 240 L517 297"/>
+    <path d="M640 240 L640 290 Q640 305 655 305 L715 305 Q730 305 730 290 L730 240"/>
+    <path d="M677 240 L677 297"/>
+    <path d="M770 240 L770 290 Q770 305 785 305 L835 305 Q850 305 850 290 L850 240"/>
+    <path d="M802 240 L802 297"/>
+  </g>
+
+  <!-- Stone balustrade on top of building -->
+  <g fill="url(#stoneGradient)">
+    <rect x="110" y="70" width="740" height="12" rx="2"/>
+    <rect x="110" y="70" width="740" height="12" rx="2" fill="url(#stoneTexture)"/>
+    <!-- Balusters -->
+    <g fill="#5d6d6e">
+      <rect x="120" y="65" width="8" height="20" rx="1"/>
+      <rect x="150" y="65" width="8" height="20" rx="1"/>
+      <rect x="180" y="65" width="8" height="20" rx="1"/>
+      <rect x="210" y="65" width="8" height="20" rx="1"/>
+      <rect x="240" y="65" width="8" height="20" rx="1"/>
+      <rect x="270" y="65" width="8" height="20" rx="1"/>
+      <rect x="300" y="65" width="8" height="20" rx="1"/>
+      <rect x="330" y="65" width="8" height="20" rx="1"/>
+      <rect x="360" y="65" width="8" height="20" rx="1"/>
+      <rect x="390" y="65" width="8" height="20" rx="1"/>
+      <rect x="420" y="65" width="8" height="20" rx="1"/>
+      <rect x="450" y="65" width="8" height="20" rx="1"/>
+      <rect x="480" y="65" width="8" height="20" rx="1"/>
+      <rect x="510" y="65" width="8" height="20" rx="1"/>
+      <rect x="540" y="65" width="8" height="20" rx="1"/>
+      <rect x="570" y="65" width="8" height="20" rx="1"/>
+      <rect x="600" y="65" width="8" height="20" rx="1"/>
+      <rect x="630" y="65" width="8" height="20" rx="1"/>
+      <rect x="660" y="65" width="8" height="20" rx="1"/>
+      <rect x="690" y="65" width="8" height="20" rx="1"/>
+      <rect x="720" y="65" width="8" height="20" rx="1"/>
+      <rect x="750" y="65" width="8" height="20" rx="1"/>
+      <rect x="780" y="65" width="8" height="20" rx="1"/>
+      <rect x="810" y="65" width="8" height="20" rx="1"/>
+    </g>
+  </g>
+
+  <!-- Corner turrets -->
+  <g fill="url(#stoneGradient)">
+    <rect x="100" y="20" width="30" height="80"/>
+    <rect x="830" y="20" width="30" height="80"/>
+    <rect x="100" y="20" width="30" height="80" fill="url(#stoneTexture)"/>
+    <rect x="830" y="20" width="30" height="80" fill="url(#stoneTexture)"/>
+  </g>
+
+  <!-- Turret crenellations -->
+  <g fill="#5d6d6e">
+    <rect x="102" y="15" width="8" height="10"/>
+    <rect x="115" y="15" width="8" height="10"/>
+    <rect x="832" y="15" width="8" height="10"/>
+    <rect x="845" y="15" width="8" height="10"/>
+  </g>
+
+  <!-- SATYAGRAHIS on balustrade (white khadi dhotis, Gandhi caps) -->
+  <!-- Group 1: Left side - Sunderlal raising flag -->
+  <g id="satyagrahi-1" transform="translate(280, 70)">
+    <!-- Dhoti -->
+    <path d="M0 0 L-25 50 L-15 50 L-10 20 L-5 50 L5 50 L10 20 L15 50 L25 50 Z" fill="url(#khadiGradient)"/>
+    <path d="M0 0 L-25 50 L-15 50 L-10 20 L-5 50 L5 50 L10 20 L15 50 L25 50 Z" fill="url(#khadiTexture)"/>
+    <!-- Upper body -->
+    <path d="M-15 0 L-12 -30 L12 -30 L15 0 Z" fill="url(#khadiGradient)"/>
+    <path d="M-15 0 L-12 -30 L12 -30 L15 0 Z" fill="url(#khadiTexture)"/>
+    <!-- Gandhi cap -->
+    <path d="M-14 -30 L-10 -45 L10 -45 L14 -30 Z" fill="url(#khadiGradient)"/>
+    <path d="M-14 -30 L-10 -45 L10 -45 L14 -30 Z" fill="url(#khadiTexture)"/>
+    <path d="M-14 -30 L-10 -45 L10 -45 L14 -30" stroke="#bdc3c7" stroke-width="1.5" fill="none"/>
+    <!-- Arms raised holding flag pole -->
+    <path d="M-12 -20 L-20 -50" stroke="#5d6d6e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12 -20 L-5 -50" stroke="#5d6d6e" stroke-width="3" stroke-linecap="round"/>
+    <!-- Hands -->
+    <circle cx="-20" cy="-50" r="4" fill="#d4c4a8"/>
+    <circle cx="-5" cy="-50" r="4" fill="#d4c4a8"/>
+    <!-- Face -->
+    <circle cx="0" cy="-38" r="8" fill="#d4c4a8"/>
+    <circle cx="-3" cy="-40" r="1.5" fill="#2c3e50"/>
+    <circle cx="3" cy="-40" r="1.5" fill="#2c3e50"/>
+    <path d="M-4 -35 Q0 -32 4 -35" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Group 2: Nathuram Modi beside flag -->
+  <g id="satyagrahi-2" transform="translate(340, 70)">
+    <path d="M0 0 L-25 50 L-15 50 L-10 20 L-5 50 L5 50 L10 20 L15 50 L25 50 Z" fill="url(#khadiGradient)"/>
+    <path d="M0 0 L-25 50 L-15 50 L-10 20 L-5 50 L5 50 L10 20 L15 50 L25 50 Z" fill="url(#khadiTexture)"/>
+    <path d="M-15 0 L-12 -30 L12 -30 L15 0 Z" fill="url(#khadiGradient)"/>
+    <path d="M-15 0 L-12 -30 L12 -30 L15 0 Z" fill="url(#khadiTexture)"/>
+    <path d="M-14 -30 L-10 -45 L10 -45 L14 -30 Z" fill="url(#khadiGradient)"/>
+    <path d="M-14 -30 L-10 -45 L10 -45 L14 -30 Z" fill="url(#khadiTexture)"/>
+    <path d="M-14 -30 L-10 -45 L10 -45 L14 -30" stroke="#bdc3c7" stroke-width="1.5" fill="none"/>
+    <path d="M-10 -20 L-15 -45" stroke="#5d6d6e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 -20 L5 -45" stroke="#5d6d6e" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-15" cy="-45" r="4" fill="#d4c4a8"/>
+    <circle cx="5" cy="-45" r="4" fill="#d4c4a8"/>
+    <circle cx="0" cy="-38" r="8" fill="#d4c4a8"/>
+    <circle cx="-3" cy="-40" r="1.5" fill="#2c3e50"/>
+    <circle cx="3" cy="-40" r="1.5" fill="#2c3e50"/>
+    <path d="M-4 -35 Q0 -32 4 -35" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Group 3: Subhadra Kumari Chauhan (female figure) -->
+  <g id="satyagrahi-3" transform="translate(400, 70)">
+    <path d="M0 0 L-22 45 L-12 45 L-8 18 L-4 45 L4 45 L8 18 L12 45 L22 45 Z" fill="url(#khadiGradient)"/>
+    <path d="M0 0 L-22 45 L-12 45 L-8 18 L-4 45 L4 45 L8 18 L12 45 L22 45 Z" fill="url(#khadiTexture)"/>
+    <path d="M-12 0 L-10 -28 L10 -28 L12 0 Z" fill="url(#khadiGradient)"/>
+    <path d="M-12 0 L-10 -28 L10 -28 L12 0 Z" fill="url(#khadiTexture)"/>
+    <path d="M-12 -28 L-8 -42 L8 -42 L12 -28 Z" fill="url(#khadiGradient)"/>
+    <path d="M-12 -28 L-8 -42 L8 -42 L12 -28 Z" fill="url(#khadiTexture)"/>
+    <path d="M-12 -28 L-8 -42 L8 -42 L12 -28" stroke="#bdc3c7" stroke-width="1.5" fill="none"/>
+    <path d="M-8 -18 L-15 -40" stroke="#5d6d6e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M8 -18 L2 -40" stroke="#5d6d6e" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="-15" cy="-40" r="3.5" fill="#d4c4a8"/>
+    <circle cx="2" cy="-40" r="3.5" fill="#d4c4a8"/>
+    <circle cx="0" cy="-36" r="7" fill="#d4c4a8"/>
+    <circle cx="-2" cy="-38" r="1.2" fill="#2c3e50"/>
+    <circle cx="2" cy="-38" r="1.2" fill="#2c3e50"/>
+    <path d="M-3 -33 Q0 -30 3 -33" stroke="#2c3e50" stroke-width="1.2" fill="none"/>
+    <!-- Hair indication -->
+    <path d="M-7 -40 Q0 -45 7 -40" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Group 4: Premchand Jain -->
+  <g id="satyagrahi-4" transform="translate(460, 70)">
+    <path d="M0 0 L-25 50 L-15 50 L-10 20 L-5 50 L5 50 L10 20 L15 50 L25 50 Z" fill="url(#khadiGradient)"/>
+    <path d="M0 0 L-25 50 L-15 50 L-10 20 L-5 50 L5 50 L10 20 L15 50 L25 50 Z" fill="url(#khadiTexture)"/>
+    <path d="M-15 0 L-12 -30 L12 -30 L15 0 Z" fill="url(#khadiGradient)"/>
+    <path d="M-15 0 L-12 -30 L12 -30 L15 0 Z" fill="url(#khadiTexture)"/>
+    <path d="M-14 -30 L-10 -45 L10 -45 L14 -30 Z" fill="url(#khadiGradient)"/>
+    <path d="M-14 -30 L-10 -45 L10 -45 L14 -30 Z" fill="url(#khadiTexture)"/>
+    <path d="M-14 -30 L-10 -45 L10 -45 L14 -30" stroke="#bdc3c7" stroke-width="1.5" fill="none"/>
+    <path d="M-12 -20 L-22 -48" stroke="#5d6d6e" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12 -20 L2 -48" stroke="#5d6d6e" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-22" cy="-48" r="4" fill="#d4c4a8"/>
+    <circle cx="2" cy="-48" r="4" fill="#d4c4a8"/>
+    <circle cx="0" cy="-38" r="8" fill="#d4c4a8"/>
+    <circle cx="-3" cy="-40" r="1.5" fill="#2c3e50"/>
+    <circle cx="3" cy="-40" r="1.5" fill="#2c3e50"/>
+    <path d="M-4 -35 Q0 -32 4 -35" stroke="#2c3e50" stroke-width="1.5" fill="none"/>
+  </g>
+
+  <!-- Additional satyagrahis in background -->
+  <g id="background-satyagrahis" fill="url(#khadiGradient)" stroke="#bdc3c7" stroke-width="1">
+    <g transform="translate(540, 70) scale(0.8)">
+      <path d="M0 0 L-25 50 L-15 50 L-10 20 L-5 50 L5 50 L10 20 L15 50 L25 50 Z"/>
+      <path d="M-15 0 L-12 -30 L12 -30 L15 0 Z"/>
+      <path d="M-14 -30 L-10 -45 L10 -45 L14 -30 Z"/>
+    </g>
+    <g transform="translate(600, 70) scale(0.8)">
+      <path d="M0 0 L-25 50 L-15 50 L-10 20 L-5 50 L5 50 L10 20 L15 50 L25 50 Z"/>
+      <path d="M-15 0 L-12 -30 L12 -30 L15 0 Z"/>
+      <path d="M-14 -30 L-10 -45 L10 -45 L14 -30 Z"/>
+    </g>
+    <g transform="translate(660, 70) scale(0.8)">
+      <path d="M0 0 L-25 50 L-15 50 L-10 20 L-5 50 L5 50 L10 20 L15 50 L25 50 Z"/>
+      <path d="M-15 0 L-12 -30 L12 -30 L15 0 Z"/>
+      <path d="M-14 -30 L-10 -45 L10 -45 L14 -30 Z"/>
+    </g>
+  </g>
+
+  <!-- NATIONAL TRICOLOUR FLAG with CHARKHA -->
+  <g id="flag" transform="translate(310, -40)">
+    <!-- Flag pole -->
+    <rect x="0" y="0" width="4" height="120" fill="#2c3e50"/>
+    <rect x="0" y="0" width="4" height="120" fill="#1a252f" opacity="0.3"/>
+
+    <!-- Flag cloth (3 horizontal stripes) -->
+    <!-- Saffron -->
+    <rect x="4" y="0" width="80" height="26" fill="url(#flagSaffron)"/>
+    <!-- White -->
+    <rect x="4" y="26" width="80" height="26" fill="url(#flagWhite)"/>
+    <!-- Green -->
+    <rect x="4" y="52" width="80" height="26" fill="url(#flagGreen)"/>
+
+    <!-- Flag outline -->
+    <rect x="4" y="0" width="80" height="78" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+
+    <!-- Charkha (spinning wheel) centered on white band -->
+    <g transform="translate(44, 39)">
+      <!-- Outer wheel -->
+      <circle cx="0" cy="0" r="11" fill="none" stroke="#0e6b07" stroke-width="2"/>
+      <!-- Spokes (8 spokes) -->
+      <g stroke="#0e6b07" stroke-width="1.5">
+        <line x1="0" y1="0" x2="0" y2="-11"/>
+        <line x1="0" y1="0" x2="7.8" y2="-7.8"/>
+        <line x1="0" y1="0" x2="11" y2="0"/>
+        <line x1="0" y1="0" x2="7.8" y2="7.8"/>
+        <line x1="0" y1="0" x2="0" y2="11"/>
+        <line x1="0" y1="0" x2="-7.8" y2="7.8"/>
+        <line x1="0" y1="0" x2="-11" y2="0"/>
+        <line x1="0" y1="0" x2="-7.8" y2="-7.8"/>
+      </g>
+      <!-- Center hub -->
+      <circle cx="0" cy="0" r="2.5" fill="#0e6b07"/>
+      <!-- Spindle -->
+      <rect x="-1" y="11" width="2" height="8" fill="#0e6b07"/>
+    </g>
+
+    <!-- Flag ripple effect -->
+    <path d="M84 0 Q88 15 84 30 Q88 45 84 60 Q88 75 84 78" fill="none" stroke="#2c3e50" stroke-width="1" opacity="0.3"/>
+  </g>
+
+  <!-- COLONIAL POLICE advancing below -->
+  <g id="police" fill="url(#policeUniform)">
+    <!-- Row 1: front line -->
+    <g transform="translate(200, 420)">
+      <!-- Figure 1 -->
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <!-- Helmet -->
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <!-- Baton -->
+      <path d="M10 10 L25 -10" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>
+      <!-- Face -->
+      <circle cx="-3" cy="-32" r="1.5" fill="#d4c4a8"/>
+      <circle cx="3" cy="-32" r="1.5" fill="#d4c4a8"/>
+    </g>
+
+    <g transform="translate(280, 420)">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M10 10 L25 -10" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-3" cy="-32" r="1.5" fill="#d4c4a8"/>
+      <circle cx="3" cy="-32" r="1.5" fill="#d4c4a8"/>
+    </g>
+
+    <g transform="translate(360, 420)">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M-10 10 L-25 -10" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-3" cy="-32" r="1.5" fill="#d4c4a8"/>
+      <circle cx="3" cy="-32" r="1.5" fill="#d4c4a8"/>
+    </g>
+
+    <g transform="translate(440, 420)">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M10 10 L25 -10" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-3" cy="-32" r="1.5" fill="#d4c4a8"/>
+      <circle cx="3" cy="-32" r="1.5" fill="#d4c4a8"/>
+    </g>
+
+    <g transform="translate(520, 420)">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M-10 10 L-25 -10" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-3" cy="-32" r="1.5" fill="#d4c4a8"/>
+      <circle cx="3" cy="-32" r="1.5" fill="#d4c4a8"/>
+    </g>
+
+    <g transform="translate(600, 420)">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M10 10 L25 -10" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-3" cy="-32" r="1.5" fill="#d4c4a8"/>
+      <circle cx="3" cy="-32" r="1.5" fill="#d4c4a8"/>
+    </g>
+
+    <g transform="translate(680, 420)">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M-10 10 L-25 -10" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-3" cy="-32" r="1.5" fill="#d4c4a8"/>
+      <circle cx="3" cy="-32" r="1.5" fill="#d4c4a8"/>
+    </g>
+
+    <g transform="translate(760, 420)">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M10 10 L25 -10" stroke="#3d2b1f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-3" cy="-32" r="1.5" fill="#d4c4a8"/>
+      <circle cx="3" cy="-32" r="1.5" fill="#d4c4a8"/>
+    </g>
+
+    <!-- Row 2: behind -->
+    <g transform="translate(240, 440)" opacity="0.7" scale="0.85">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M10 10 L25 -10" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(320, 440)" opacity="0.7" scale="0.85">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M-10 10 L-25 -10" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(400, 440)" opacity="0.7" scale="0.85">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M10 10 L25 -10" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(480, 440)" opacity="0.7" scale="0.85">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M-10 10 L-25 -10" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(560, 440)" opacity="0.7" scale="0.85">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M10 10 L25 -10" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(640, 440)" opacity="0.7" scale="0.85">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M-10 10 L-25 -10" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(720, 440)" opacity="0.7" scale="0.85">
+      <path d="M0 0 L-18 80 L-10 80 L-8 30 L-4 80 L4 80 L8 30 L10 80 L18 80 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <path d="M-10 0 L-8 -25 L8 -25 L10 0 Z" stroke="#0f1a2e" stroke-width="1"/>
+      <ellipse cx="0" cy="-30" rx="10" ry="12"/>
+      <path d="M-12 -30 L-10 -42 L10 -42 L12 -30 Z"/>
+      <rect x="-10" y="-42" width="20" height="6"/>
+      <path d="M10 10 L25 -10" stroke="#3d2b1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- GROUND / STREET -->
+  <rect x="0" y="500" width="960" height="40" fill="#2c3e50"/>
+  <rect x="0" y="500" width="960" height="40" fill="#1a252f" opacity="0.5"/>
+  <!-- Cobblestone texture -->
+  <g stroke="#1a252f" stroke-width="0.5" opacity="0.3">
+    <line x1="0" y1="500" x2="960" y2="500"/>
+    <line x1="0" y1="510" x2="960" y2="510"/>
+    <line x1="0" y1="520" x2="960" y2="520"/>
+    <line x1="0" y1="530" x2="960" y2="530"/>
+    <line x1="100" y1="500" x2="100" y2="540"/>
+    <line x1="200" y1="500" x2="200" y2="540"/>
+    <line x1="300" y1="500" x2="300" y2="540"/>
+    <line x1="400" y1="500" x2="400" y2="540"/>
+    <line x1="500" y1="500" x2="500" y2="540"/>
+    <line x1="600" y1="500" x2="600" y2="540"/>
+    <line x1="700" y1="500" x2="700" y2="540"/>
+    <line x1="800" y1="500" x2="800" y2="540"/>
+    <line x1="900" y1="500" x2="900" y2="540"/>
+  </g>
+
+  <!-- DATE MARKER -->
+  <text x="480" y="525" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="600" fill="#ecf0f1">18 March 1923</text>
+
+  <!-- SEMANTIC TEXT TWIN as HTML table in comment -->
+  <!--
+  <div class="sr-only visual-twin">
+    <table>
+      <thead>
+        <tr><th>Element</th><th>Description</th><th>Historical Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Sky</td><td>Dark overcast morning sky</td><td>Early morning of 18 March 1923, tense atmosphere</td></tr>
+        <tr><td>Town Hall</td><td>Victorian-Gothic stone building with arched windows, central dome, corner turrets</td><td>Jabalpur Town Hall, civic architecture of British era</td></tr>
+        <tr><td>Stone balustrade</td><td>Balustrade with repeating balusters along roof edge</td><td>Where satyagrahis stood to hoist the flag</td></tr>
+        <tr><td>Satyagrahi 1 (left)</td><td>Figure in white khadi dhoti and Gandhi cap, arms raised to flag pole</td><td>Sunderlal, key leader of Jabalpur Jhanda Satyagraha</td></tr>
+        <tr><td>Satyagrahi 2</td><td>Figure in white khadi dhoti and Gandhi cap, assisting flag</td><td>Nathuram Modi, prominent local activist</td></tr>
+        <tr><td>Satyagrahi 3</td><td>Female figure in white khadi sari-style garment and Gandhi cap</td><td>Subhadra Kumari Chauhan, poet and freedom fighter</td></tr>
+        <tr><td>Satyagrahi 4</td><td>Figure in white khadi dhoti and Gandhi cap, supporting flag</td><td>Premchand Jain, participant in the satyagraha</td></tr>
+        <tr><td>Background satyagrahis</td><td>Additional figures in white khadi on balustrade</td><td>Other volunteers joining the flag hoisting</td></tr>
+        <tr><td>National Flag</td><td>Tricolour with saffron-white-green horizontal bands, charkha centered on white band</td><td>1923 version of National Flag with spinning wheel (charkha) emblem</td></tr>
+        <tr><td>Charkha</td><td>Eight-spoked spinning wheel in dark green on white band</td><td>Symbol of self-reliance and swadeshi movement</td></tr>
+        <tr><td>Flag pole</td><td>Dark vertical pole rising from balustrade</td><td>Hoisted atop Town Hall dome</td></tr>
+        <tr><td>Police row 1</td><td>Eight colonial police constables in dark uniforms with pith helmets, batons raised</td><td>British-officered police ordered to haul down the flag</td></tr>
+        <tr><td>Police row 2</td><td>Seven additional police behind, semi-transparent</td><td>Reinforcements advancing on the Town Hall</td></tr>
+        <tr><td>Batons</td><td>Wooden lathis held aloft by police</td><td>Symbol of colonial repression</td></tr>
+        <tr><td>Ground</td><td>Dark cobblestone street</td><td>Town Hall forecourt where police assembled</td></tr>
+        <tr><td>Date marker</td><td>Text: 18 March 1923</td><td>Date of Jabalpur Jhanda Satyagraha</td></tr>
+      </tbody>
+    </table>
+  </div>
+  -->
+</svg>
