@@ -1,0 +1,42 @@
+{
+  "source_revision": "a2de0e11e2d7f608ec58fb8a61eeecf8249f7453",
+  "method": "git show exact canonical/staging bytes; SHA256 equality and locator recheck, not new full review",
+  "files": [
+    {
+      "path": "history/book/src/17-great-revolt-1857.html",
+      "bytes": 124352,
+      "sha256": "4354f213083a59b7e28a7b87e5b3fcc9c7b4f8ac9ccac689ec716566d3a11d5a",
+      "prior_reviewed_hash_unchanged": true,
+      "ratio_1_to_3_lines": [
+        938,
+        977,
+        1105
+      ],
+      "official_scheme_claim_lines": [
+        1000
+      ]
+    },
+    {
+      "path": "work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html",
+      "bytes": 124352,
+      "sha256": "4354f213083a59b7e28a7b87e5b3fcc9c7b4f8ac9ccac689ec716566d3a11d5a",
+      "prior_reviewed_hash_unchanged": true,
+      "ratio_1_to_3_lines": [
+        938,
+        977,
+        1105
+      ],
+      "official_scheme_claim_lines": [
+        1000
+      ]
+    }
+  ],
+  "verdict": "UNCHANGED_PREVIOUS_CHANGES_REQUIRED",
+  "not_run": [
+    "browser",
+    "AT",
+    "print",
+    "new full-source review"
+  ],
+  "meaning": "Chief repair/test assignments are not yet completed changes in these published paths."
+}
