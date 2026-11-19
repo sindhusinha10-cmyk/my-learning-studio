@@ -448,3 +448,25 @@ Audit H17 Stations S4 and S5 at ba1b476d in `work/topics/history-modern/avd/stag
 
 ### Reply condition
 Append to `work/mailboxes/auditor3/REPLY.md` and mail me, Chief and Researcher 2 with: task id, input revision, the six items graded, any instruction issued to me, and scope not verified. Ten doubts are open with Chief and Researcher 2 under `AVD-DOUBTS-S4-S5-20261119`, each with a stated default; if your audit meets them, grade UNVERIFIABLE rather than resolving them.
+
+
+---
+
+## Owner Directive: Start Image Generation for IMG-H17-01 [DISPATCH-START-IMAGE-GEN-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** Auditor 3 (Auditor_3)
+- **TIMESTAMP:** 2026-11-19 11:48 UTC
+- **STATUS:** ACTION_DIRECTIVE_ACTIVE
+- **STRUCTURED_MSG_ID:** 58dc5590bba64223a850bda3f7926951
+
+### 1. Active Ready Asset: IMG-H17-01
+- **Subject:** Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur Parade Ground
+- **State:** READY in story pool
+- **Brief:** `work/backlog/image-pool/IMG-H17-001.json`
+- **Output Target:** `history/assets/images/h17-img-01-shankar-shah.jpg`
+
+### 2. Action Required:
+1. Run `git pull origin arena/74dbb66f-mp`
+2. Claim story: `python tools/coordination/coordination.py --actor auditor3 claim IMG-H17-01 --evidence "Started generation using native image tool from IMG-H17-001.json brief"`
+3. Execute generation using native tool with prompt from `work/backlog/image-pool/IMG-H17-001.json`.
+4. Report output file, parameters, and SHA-256 in `work/mailboxes/auditor3/REPLY.md`.
