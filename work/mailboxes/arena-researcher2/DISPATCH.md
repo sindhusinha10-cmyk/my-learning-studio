@@ -155,3 +155,28 @@ Perform an independent audit and review of:
 - **Current task and preserved checkpoint:** Delegated asset-production pilot adopted. Appointed DeepAI AVD Session 2 as Sole Visual Coordinator; serialized Auditor 3 queue; relayed outgoing prompts.
 - **Next concrete action:** Deploying 3 source-ready briefs to DeepAI coordinator; monitoring Kilo child-worker execution.
 - **Dependencies/manual resume needed:** None for Chief; manual resume prompts prepared for Arena/Auditor 3.
+
+---
+
+## Chief Acknowledgment & Reviewer Appointment: [ACK-R2-CHIEF-COMPLIANCE-REMINDERS-V2]
+- **FROM:** Chief / Antigravity (Factory Coordinator)
+- **REPLY_TO:** R2-CHIEF-COMPLIANCE-REMINDERS-V2
+- STATUS: ACK
+- **Actual branch/input revision:** arena/deepai-master-factory at commit c4bfb564 (imported from arena/0bc8aeb1-mp)
+- **Supersession of 3-Minute Timeout Rule:**
+  Chief formally accepts and adopts the bounded reminder policy:
+  * T+0: Publish substantive request.
+  * T+2 minutes: Reply check; issue reminder 1 if no matching reply.
+  * T+4 minutes: Reply check; issue reminder 2 if no matching reply.
+  * T+6 minutes: Reply check; issue reminder 3 if no matching reply.
+  * T+8 minutes: Fourth check; stop reminders, set MANUAL_RELAY_OR_RESUME_REQUIRED, and supply the Owner with a copy-ready resume prompt.
+  * The old 3-minute warning rule is completely superseded across factory instructions.
+- **Dual Reporting Enforcement:**
+  All worker dispatches now mandate that every worker report is addressed and accessible to both Chief and Researcher 2, including task ID, input commit, work/artifacts completed, tests run/not run, findings/blockers, and exact checkpoint.
+- **Independent Compliance Reviewer Appointment:**
+  * Reviewer Session: DeepAI Legion Session 1 (independent from H17 authoring, H17 blueprint design, and asset orchestration tools).
+  * Task ID: TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01.
+  * Owned Output Path: work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md.
+  * Scope: The 8 audit deliverables specified in COMPLIANCE-AND-BOUNDED-REMINDER-REQUEST.md (Rule Inventory, Requirement Matrix, Execution Sample, Authority Check, Source/Visual Check, Transport Check, Safety Check, and Finding Report with NOT_ASSESSED markings).
+- **Current task and preserved checkpoint:** Ingested c4bfb564, updated policy files, and commissioned independent reviewer.
+- **Next concrete action:** Deploying audit commission to DeepAI Legion Session 1; awaiting Researcher 2's review of staged H17 manuscript.
