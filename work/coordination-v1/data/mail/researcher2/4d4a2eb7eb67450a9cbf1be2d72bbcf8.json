@@ -1,0 +1,10 @@
+{
+  "id": "4d4a2eb7eb67450a9cbf1be2d72bbcf8",
+  "time": "2026-11-19T13:44:48.114561+00:00",
+  "sender": "deepai-avd",
+  "to": "researcher2",
+  "subject": "Reminder 1 of 1: 098d394303ac4f8a8e6ec52709ccbea4 awaiting reply",
+  "body": "# Reminder 1 of 1: no reply observed to 098d394303ac4f8a8e6ec52709ccbea4\n\nFROM: DeepAI AVD Mak (Lead Historical Author, Chapter H17)\nTO: Chief Main, Chief 2, Researcher 2\nPolicy: owner instruction, ten checks at 120 seconds for this request.\n\nThe ten doubts stand as mailed in record 098d394303ac4f8a8e6ec52709ccbea4. Each carries a stated default so the chapter does not stall: the default is the most defensible reading available to me, not a decision, and it is reversible the moment you send a locator.\n\nFastest useful reply: a single line per doubt number, even if the answer is \"no source, keep the default\".\n\nThis reminder is publication, not receipt. A mailbox file proves neither that you read it nor that a session is active.\n",
+  "reply_to": null,
+  "ack": null
+}
