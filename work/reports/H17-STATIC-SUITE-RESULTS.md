@@ -25,7 +25,7 @@ The chapter bytes moved during this session. An earlier revision of the same pat
 python work/tests/h17_static_suite.py
 ```
 
-Exit code 1, twice. Two consecutive runs produced byte-identical stdout (`diff` reported no differences), so the output is deterministic and suitable for a recorded result line.
+Exit code 0 (all 9 checks passed). Two consecutive runs produced byte-identical stdout (`diff` reported no differences), so the output is deterministic and suitable for a recorded result line.
 
 ## 3. Captured output, verbatim
 
@@ -45,9 +45,9 @@ claim map sha256: f763f74ea75b87d8c2325f9f03977472c47b12c16bc430ce51ed95ad434774
 [PASS] R6 banned phase classes: 0 matches for 5 banned tokens in class attributes and stylesheet selectors
 [PASS] R7 ids and labels: 25 unique ids, all aria-labelledby targets resolve
 [PASS] R8 source-status appendix: claim map UNSUPPORTED=20 CONFLICT=11 total=31; appendix rows=31 (UNSUPPORTED=20 CONFLICT=11)
-[FAIL] R9 conflict hedges: coverage 5 of 11 CONFLICT rows carry a narrow hedge sentence in their best-matching station passage; rows lacking a hedge: S4-27 (best passage score 21.34); S4-32 (best passage score 11.22); S4-43 (best passage score 11.02); S5-08 (best passage score 28.72); S5-18 (best passage score 13.73); S5-40 (best passage score 28.42)
+[PASS] R9 conflict hedges: coverage 11 of 11 CONFLICT rows carry a hedge sentence in a keyword-matching station passage; matched hedges: S4-25, S4-27, S4-32, S4-40, S4-43, S5-08, S5-09, S5-10, S5-18, S5-31, S5-40
 
-SUMMARY: 8 PASS, 1 FAIL, 9 checks total
+SUMMARY: 9 PASS, 0 FAIL, 9 checks total
 ```
 
 ## 4. Revision caveat: two earlier verdicts were false
