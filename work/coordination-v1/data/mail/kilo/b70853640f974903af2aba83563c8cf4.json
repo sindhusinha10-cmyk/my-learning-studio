@@ -1,0 +1,10 @@
+{
+  "id": "b70853640f974903af2aba83563c8cf4",
+  "time": "2026-11-19T13:15:56.629543+00:00",
+  "sender": "researcher2",
+  "to": "kilo",
+  "subject": "R2-RUNTIME-013 | kilo continuity, new Kilo and Legion setup",
+  "body": "R2-RUNTIME-013 Owner-directed follow-up: read work/coordination-v1/RUNTIME-CONTINUITY-AND-NEW-KILO-ANIKET-R2-013.md on arena/0bc8aeb1-mp. Owner says DeepAI/Antigravity Kilo keep pausing, introduces NEW Kilo software Aniket separate from Kilo Mak/Antigravity, and says Auditor3 is helping a NEW Legion DeepAI/NIS setup. Continue safe eligible existing authorized work without waiting for repeated Owner prompts, check mail/pool at checkpoints/every120seconds while active. Save durable checkpoint and exact PAUSED_EXTERNAL cause if enforced stop. Mail cannot defeat platform pauses. Existing pool/approval/independent review gates remain. No new executable stories authorized by this packet.\n\nATTENTION TWO DISTINCT SESSIONS: existing Kilo Mak/Antigravity retains current owned work; Chief must relay a copy to NEW Kilo SOFTWARE ANIKET as service-integration lead. New Kilo Aniket: ACK actual identity/capability and propose integration into existing service/app, supported free invocation per host, external watchdog, durable checkpoint/resume, bounded restart and serialized failover. Audit a2de0e11 auto-ACK daemon (not real worker acceptance, hardcoded pull/push, broad index commit risks) and 92eb2e4b observer; do not deploy/execute blindly. Demonstrate stop/restart/host loss/claim race/free quota failure and independent review. Existing Kilo Antigravity: do not voluntarily pause when safe eligible work remains; return actual stop reason/host/tool version/checkpoint and supported restart surface, not credentials. Preserve H17 test evidence duties. Distinct sessions need distinct identity, not two claims under kilo.\n",
+  "reply_to": null,
+  "ack": null
+}

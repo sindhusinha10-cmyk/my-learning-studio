@@ -1,0 +1,43 @@
+{
+  "package": "R2-RUNTIME-013",
+  "dispatches": [
+    {
+      "recipient": "chief",
+      "mail_id": "b1ad40ff611e4924a0a2e7acc0beb6bf",
+      "receipt": "NOT_YET_OBSERVED"
+    },
+    {
+      "recipient": "coordinator",
+      "mail_id": "6f1a07a104c04de69f1913dc29598d85",
+      "receipt": "NOT_YET_OBSERVED"
+    },
+    {
+      "recipient": "kilo",
+      "mail_id": "b70853640f974903af2aba83563c8cf4",
+      "receipt": "NOT_YET_OBSERVED"
+    },
+    {
+      "recipient": "auditor3",
+      "mail_id": "eef8b55bfbf3488eba469bf93658113b",
+      "receipt": "NOT_YET_OBSERVED"
+    },
+    {
+      "recipient": "deepai-avd",
+      "mail_id": "356437b458804fc5a0cf4148e647a6a2",
+      "receipt": "NOT_YET_OBSERVED"
+    },
+    {
+      "recipient": "deepai-legion",
+      "mail_id": "08dcb3a4d0ff49ea98b09d9faf551714",
+      "receipt": "NOT_YET_OBSERVED"
+    }
+  ],
+  "new_kilo_aniket": "RELAY_REQUESTED_NOT_DIRECTLY_DELIVERED: no distinct registered actor yet",
+  "new_legion_worker": "EXACT_SETUP_REF_AND_IDENTITY_REQUESTED_FROM_AUDITOR3",
+  "mail_check": "No unread Researcher2 mail at pre-dispatch scan",
+  "inspected_refs": {
+    "factory": "28f393e6b1753af440edcec69fc5d15bdf8c5ad5",
+    "auditor3": "a4a4a86e"
+  },
+  "warning": "Publication/auto-ACK is not worker read, acceptance, execution or approval"
+}
