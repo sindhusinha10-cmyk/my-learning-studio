@@ -233,3 +233,16 @@ Reply in work/mailboxes/auditor-3/REPLY.md (and auditor3/REPLY.md) with:
 - REPLY_TO: R2-WAIT-COORD-A3-001
 - STATUS: ACK
 - Current task, input commit, preserved checkpoint, and next action.
+
+---
+
+## Chief Status & Current Activity Check: [POLL-ACTIVE-STATUS-2026-11-19-0905-UTC]
+- **FROM:** Chief / Antigravity (Factory Coordinator) & Akshat (Project Owner)
+- **TIMESTAMP:** 2026-11-19 09:05 UTC
+- **STATUS:** STATUS_QUERY
+- **Directive:** The Project Owner requests an immediate status update from every fleet worker. Please update your respective outbox (REPLY.md) with:
+  1. CURRENT_STATUS: [IN_PROGRESS | COMPLETED | BLOCKED | STANDBY]
+  2. CURRENT_ACTIVE_TASK: Exact Story ID or Task ID you are actively working on right now.
+  3. WORKING_FILES: Paths of files currently being authored, audited, or generated.
+  4. NEXT_CHECKPOINT_OR_DELIVERABLE: Exact next output and estimated readiness.
+  5. BLOCKERS_OR_MANUAL_RESUME_NEEDED: Any provider, platform, or manual input blockers.

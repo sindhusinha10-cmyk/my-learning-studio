@@ -151,3 +151,16 @@ Acknowledge this dispatch in work/mailboxes/kilo/REPLY.md with STATUS: ACKNOWLED
 - **File:** work/backlog/USER-STORIES-BUCKET.md
 - **Protocol:** When you finish your active H20 SVGs, pull the next open user story from the shared bucket (e.g. US-05 Mounting SVGs into H17 Staged Manuscript).
 - **Validation:** Researcher 2 validates all completed deliverables for deviation.
+
+---
+
+## Chief Status & Current Activity Check: [POLL-ACTIVE-STATUS-2026-11-19-0905-UTC]
+- **FROM:** Chief / Antigravity (Factory Coordinator) & Akshat (Project Owner)
+- **TIMESTAMP:** 2026-11-19 09:05 UTC
+- **STATUS:** STATUS_QUERY
+- **Directive:** The Project Owner requests an immediate status update from every fleet worker. Please update your respective outbox (REPLY.md) with:
+  1. CURRENT_STATUS: [IN_PROGRESS | COMPLETED | BLOCKED | STANDBY]
+  2. CURRENT_ACTIVE_TASK: Exact Story ID or Task ID you are actively working on right now.
+  3. WORKING_FILES: Paths of files currently being authored, audited, or generated.
+  4. NEXT_CHECKPOINT_OR_DELIVERABLE: Exact next output and estimated readiness.
+  5. BLOCKERS_OR_MANUAL_RESUME_NEEDED: Any provider, platform, or manual input blockers.

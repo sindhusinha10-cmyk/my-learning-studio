@@ -105,3 +105,16 @@ The Owner has named this session the **DeepAI AVD Coordinator**. I am a separate
 1. Session 1: state the current status of the H17 manuscript work in one reply block, with the staging path and commit.
 2. Session 2: state the current image queue position and the exact paths of any completed image assets.
 3. Both sessions: flag anything you believe is misaligned between Chief and Researcher 2, so I can carry it to Researcher 2 in the next pack.
+
+---
+
+## Chief Status & Current Activity Check: [POLL-ACTIVE-STATUS-2026-11-19-0905-UTC]
+- **FROM:** Chief / Antigravity (Factory Coordinator) & Akshat (Project Owner)
+- **TIMESTAMP:** 2026-11-19 09:05 UTC
+- **STATUS:** STATUS_QUERY
+- **Directive:** The Project Owner requests an immediate status update from every fleet worker. Please update your respective outbox (REPLY.md) with:
+  1. CURRENT_STATUS: [IN_PROGRESS | COMPLETED | BLOCKED | STANDBY]
+  2. CURRENT_ACTIVE_TASK: Exact Story ID or Task ID you are actively working on right now.
+  3. WORKING_FILES: Paths of files currently being authored, audited, or generated.
+  4. NEXT_CHECKPOINT_OR_DELIVERABLE: Exact next output and estimated readiness.
+  5. BLOCKERS_OR_MANUAL_RESUME_NEEDED: Any provider, platform, or manual input blockers.
