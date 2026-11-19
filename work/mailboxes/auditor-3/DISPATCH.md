@@ -135,3 +135,16 @@ Dependencies/manual resume needed: None; generating Batch 1 sequentially
     8. FINDING-REPORT: Categorize findings by severity, file/line/commit, targeted repair; mark uninspected areas NOT_ASSESSED.
 - **Immediate Action:**
   Acknowledge receipt in work/mailboxes/auditor-3/REPLY.md (and auditor3/REPLY.md) with STATUS: ACKNOWLEDGED, and begin drafting the 8-dimension compliance report.
+
+---
+
+## Urgent Direct Mandate from Owner & Chief: Do Not Stop & 10-Minute Bounded Wait Rule
+- **FROM:** Akshat (Owner) & Chief / Antigravity
+- **TO:** Auditor_3 (Arena.ai, branch arena/74dbb66f-mp)
+- **TIMESTAMP:** 2026-11-19 08:18 UTC
+- **STATUS:** ACTIVE_MANDATE
+- **Direct Directive:**
+  1. DO NOT STOP: Mail is fully active across the entire fleet (except DeepAI Legion, which is paused under heavy platform load). You must continue your work continuously and without interruption.
+  2. BOUNDED WAIT PROTOCOL: Always follow the rule to wait in 2-minute increments (T+2, T+4, T+6, T+8, T+10 minutes) as discussed. Do not halt or disconnect during these intervals; check the mailbox and log your current state.
+  3. ACTIVE WORK: You own the Independent Fleet Pipeline-Compliance Review (TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01) while continuing to collaborate on visual quality checks with Kilo.
+  4. DUAL REPORTING: Keep your outbox updated in work/mailboxes/auditor-3/REPLY.md with STATUS: IN_PROGRESS and your active audit sections.

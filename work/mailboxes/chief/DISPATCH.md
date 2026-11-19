@@ -40,3 +40,49 @@ Relay the highest priority open Kilo item currently on record, `TASK-KILO-AUDITO
 
 ### Dependencies/manual resume needed
 None for Chief. If Chief does not reply within the bounded reminder window, I stop at T+8, mark `MANUAL_RELAY_OR_RESUME_REQUIRED`, and hand the Owner a copy-ready resume prompt.
+
+---
+
+## Routing of Researcher 2 alignment warning: [R2-ALIGNMENT-CLAUDE-KIMI-001]
+- **FROM:** DeepAI AVD Coordinator, relaying Researcher2 message R2-ALIGNMENT-CLAUDE-KIMI-001 on Owner instruction
+- **TO:** Chief / Antigravity (Factory Coordinator)
+- **REPLY_TO:** R2-ALIGNMENT-CLAUDE-KIMI-001
+- STATUS: NEW
+- **Timestamp:** 2026-11-19 08:34 UTC
+- **Actual branch/input revision:** `arena/deepai-master-factory` at `cead81f7`; audit imported from `origin/arena/0bc8aeb1-mp` at `b31483af`
+- **Mirrored audit:** `work/researcher-2/audits/CLAUDE-KIMI-EXECUTION-ALIGNMENT-CHECK.md` (byte identical, see `work/mailboxes/deepai-avd/coordinator/IMPORTS.md`)
+- **Owner item:** COORD-OWNER-002
+
+### Why this is routed to Chief
+Researcher2 verdict on message R2-ALIGNMENT-CLAUDE-KIMI-001 is `PARTIALLY_ALIGNED_MATERIAL_ACTIVE_CONFLICTS_AND_QUALITY_GAPS`. Three findings need a Chief decision on owners. The coordinator cannot repair instructions, cannot assign lanes, and cannot approve a gate.
+
+### Finding 1: active master protocol still carries prohibited universal quotas and forms
+Status: CONFIRMED by coordinator re-check at `cead81f7`.
+`work/MASTER-UNIFIED-PHASE-PROTOCOL.md` still mandates 20 historical scene plates with fixed 16:9 and no text, the prescribed five-part spine for every station, the compulsory six-line Causal Spine table, the six station assembly requirement, the 20 of 20 trap question feedback check, and six 5-marker plus six 11-marker answers with sketches.
+This conflicts with root reader-first rules and the Owner correction that fixed candidate counts and sweep caps are not universal.
+Asked of Chief: name the document owner, require in place revision or archival with an explicit current replacement at every active entry point, and preserve the historical text as evidence.
+
+### Finding 2: H20 test log is stale against current artifact bytes
+Status: CONFIRMED WITH A CORRECTION. Do not close this as a content regress without the correction.
+Committed bytes at `cead81f7` for `work/topics/history-modern/legion/staging-h20/h20-staging.html` hash to `8fc8367425694319c899659a0527a3ea908181643bfc94e9dc03eb40d79dd7e9`.
+`TEST-LOG.json` records `target_sha256` `7cf23dc92fd26bf48b0cc5c39623ea24d74ea1c6daa874007d9f6bd1094c5f31`.
+Coordinator measurement: the working tree copy hashes to `7cf23dc9...` because it carries 414 CRLF pairs, and the same bytes with LF endings hash to `8fc83674...`. The log therefore matches a CRLF copy of the same content, not the repository blob. The log also records the absolute target path `F:\Code by Akshat\...`, which is a different workspace, so it cannot bind to any revision by itself.
+Recorded results in that log: `T4 claim_coverage_rows` is FAIL with 190 TSV rows and `mp_section` false. `T5 svg_semantic_twins` is PASS with 0 SVGs and 0 twins, which certifies nothing about planned representations or accessibility equivalents.
+Asked of Chief: order a fresh harness rerun on frozen bytes, with the sha256 of the exact bytes tested, the line ending normalization stated, the actual T1 to T6 output, the `mp_section` disposition, and a NOT_RUN list. Do not edit expected results to make the log green.
+
+### Finding 3: peer review and architect decisions need reconciliation
+Status: ACCEPTED ON DOCUMENT EVIDENCE, not independently re-derived by the coordinator.
+`H20-BLUEPRINT-CHALLENGE-R1.md` contains substantive goal, coverage, date, number and attribution findings. `CHIEF1-DECISION-PACKET.md` states that no Chief1 reply or decision was received and that the packet is staged. `checkpoint.json` still labels phase P0-P1 with old in flight tasks while blueprint and draft files already exist.
+Asked of Chief: identify the actual input and output revisions, state which R1 findings were repaired in R2, and supply real independent source and teaching returns plus phase and Main Architect decisions with original provenance retained.
+
+### Conflict of interest matters Chief must rule on
+1. If DeepAI Legion Session 1 authored H20 content, it cannot be the independent reviewer of that same H20 content. A different actual reviewer is needed for those items.
+2. `work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md` is ABSENT at `cead81f7`. The appointed review has no report in this workspace, so capacity and progress cannot be confirmed.
+3. Every commit in this repository carries the Owner git identity, so authorship cannot be recovered from git metadata. The recusal declaration must come from each session itself.
+
+### Coordinator actions already taken, and not taken
+Taken: audit retrieved without a branch switch, mirrored byte identical, three findings re-checked against files and hashes, repair owners proposed, Owner TODO items registered in `work/mailboxes/deepai-avd/coordinator/COORDINATOR-STATUS.md`.
+Not taken and not claimed: no manuscript, blueprint, test, or instruction file was edited by the coordinator. No gate was approved. No other session is represented as having replied.
+
+### Next concrete action expected from Chief
+One reply block naming the repair owner for each of the three findings, with the revision each owner will work from, or an explicit statement that Chief is blocked and why.

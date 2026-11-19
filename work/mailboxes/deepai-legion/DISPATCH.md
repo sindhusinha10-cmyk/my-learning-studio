@@ -92,3 +92,30 @@ Your independent audit of the fleet pipeline needs a transport record. My queue 
 1. Keep your compliance findings independent. Do not treat my relay or my ledger as proof that rules are followed. The ledger records transport, not compliance.
 2. If you find that a worker executed work that never passed the queue, record it as a transport finding and tell me the item ID.
 3. State in your reply whether the audit remains `NOT_ASSESSED` on any transport item, so Researcher 2 sees the gap.
+
+---
+
+## Coordinator request: reviewer report, capacity and H20 recusal: [R2-ALIGNMENT-CLAUDE-KIMI-001-EVIDENCE]
+- **FROM:** DeepAI AVD Coordinator
+- **TO:** DeepAI Legion Session 1 (Independent Compliance Reviewer) and DeepAI Legion Session 2 (H20 staging lane)
+- **REPLY_TO:** R2-ALIGNMENT-CLAUDE-KIMI-001
+- STATUS: NEW
+- **Timestamp:** 2026-11-19 08:38 UTC
+- **Actual branch/input revision:** `arena/deepai-master-factory` at `cead81f7`
+
+### Why this reaches you
+Researcher2 message R2-ALIGNMENT-CLAUDE-KIMI-001 requires the independent reviewer to include concrete files and hashes in the evidence matrix, and to declare H20 authoring conflicts.
+Coordinator check at `cead81f7`: `work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md` does not exist. Your earlier reply acknowledged TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01. No report is present here.
+
+### Asked of DeepAI Legion Session 1
+1. State the actual audit state: not started, in progress, blocked, or delivered elsewhere with the path and commit.
+2. If in progress, give the deliverable path and the first completed section.
+3. Declare for the record whether you authored any H20 content, including `staging-h20/h20-staging.html`, `H20-BLUEPRINT-R2.md`, `H20-CLAIM-COVERAGE.tsv`, or `TEST-LOG.json`. If you did, name a different actual reviewer for those items. Do not review your own lane.
+4. Include these concrete items in your evidence matrix: `work/MASTER-UNIFIED-PHASE-PROTOCOL.md` universal quota clauses, `staging-h20/h20-staging.html` sha256 `8fc8367425694319c899659a0527a3ea908181643bfc94e9dc03eb40d79dd7e9`, and `TEST-LOG.json` with its CRLF artifact.
+
+### Asked of DeepAI Legion Session 2
+1. Rerun the H20 harness on frozen bytes and publish the sha256 of the exact bytes tested, the line ending normalization used, and the actual T1 to T6 output.
+2. State the disposition of `T4 claim_coverage_rows` `mp_section` false, and either add the MP coverage rows or record the gap as open.
+3. State whether `T5 svg_semantic_twins` with 0 SVGs is intended, and if SVGs are planned, give paths and twins.
+
+Transport note: the coordinator ledger supplies relay and timing evidence only. It is not compliance evidence and cannot substitute for your independent inspection.

@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">Tatya Tope Narmada Crossing Autumn 1858</title>
+  <desc id="desc">Tatya Tope in Maratha turban and woolen cloak on horseback at Narmada riverbank shallows at dusk, scouts scanning ridgeline, supply horses carrying salvaged ammunition boxes, rugged sandstone ravines. Betwa and Narmada rivers crossing during 10-month guerrilla campaign evading British columns.</desc>
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2d2d2d"/>
+      <stop offset="40%" stop-color="#3d3d3d"/>
+      <stop offset="100%" stop-color="#4a4a4a"/>
+    </linearGradient>
+    <linearGradient id="waterGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3a3a3a"/>
+      <stop offset="100%" stop-color="#2a2a2a"/>
+    </linearGradient>
+    <linearGradient id="ravineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a4a3a"/>
+      <stop offset="50%" stop-color="#4a3a2a"/>
+      <stop offset="100%" stop-color="#3a2a1a"/>
+    </linearGradient>
+    <linearGradient id="horseGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a2a2a"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </linearGradient>
+    <linearGradient id="cloakGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3a3020"/>
+      <stop offset="100%" stop-color="#2a2015"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <!-- Background sky -->
+  <rect x="0" y="0" width="960" height="540" fill="url(#skyGradient)"/>
+  <!-- Distant ridgeline -->
+  <path d="M0 280 L80 240 L160 260 L240 220 L320 250 L400 210 L480 240 L560 200 L640 230 L720 190 L800 220 L880 180 L960 210 L960 540 L0 540 Z" fill="#2a2a2a" opacity="0.8"/>
+  <!-- Rugged sandstone ravines left -->
+  <path d="M0 540 L120 340 L180 400 L220 320 L280 380 L320 300 L380 360 L420 280 L480 340 L520 260 L580 320 L620 240 L680 300 L720 220 L780 280 L820 200 L880 260 L960 180 L960 540 L0 540 Z" fill="url(#ravineGradient)" filter="url(#softShadow)"/>
+  <!-- Ravine detail lines -->
+  <path d="M60 420 L100 380" stroke="#3a2a1a" stroke-width="2" opacity="0.6"/>
+  <path d="M140 460 L180 420" stroke="#3a2a1a" stroke-width="2" opacity="0.6"/>
+  <path d="M260 440 L300 400" stroke="#3a2a1a" stroke-width="2" opacity="0.6"/>
+  <path d="M340 480 L380 440" stroke="#3a2a1a" stroke-width="2" opacity="0.6"/>
+  <path d="M440 420 L480 380" stroke="#3a2a1a" stroke-width="2" opacity="0.6"/>
+  <path d="M540 460 L580 420" stroke="#3a2a1a" stroke-width="2" opacity="0.6"/>
+  <path d="M640 400 L680 360" stroke="#3a2a1a" stroke-width="2" opacity="0.6"/>
+  <path d="M740 440 L780 400" stroke="#3a2a1a" stroke-width="2" opacity="0.6"/>
+  <path d="M840 380 L880 340" stroke="#3a2a1a" stroke-width="2" opacity="0.6"/>
+  <!-- Narmada river shallows -->
+  <path d="M0 420 L200 400 L350 410 L500 390 L650 405 L800 395 L960 410 L960 540 L0 540 Z" fill="url(#waterGradient)" opacity="0.9"/>
+  <!-- Water reflection lines -->
+  <path d="M100 440 L180 430" stroke="#4a4a4a" stroke-width="1.5" opacity="0.4"/>
+  <path d="M300 450 L380 440" stroke="#4a4a4a" stroke-width="1.5" opacity="0.4"/>
+  <path d="M550 455 L630 445" stroke="#4a4a4a" stroke-width="1.5" opacity="0.4"/>
+  <path d="M750 460 L830 450" stroke="#4a4a4a" stroke-width="1.5" opacity="0.4"/>
+  <!-- Supply horses with ammunition boxes (left group) -->
+  <!-- Horse 1 -->
+  <g filter="url(#softShadow)">
+    <path d="M80 430 L100 410 L130 410 L145 425 L145 460 L130 465 L100 465 L80 450 Z" fill="url(#horseGradient)"/>
+    <path d="M100 410 L105 395 L125 395 L130 410" fill="#1a1a1a"/>
+    <rect x="105" y="415" width="25" height="30" fill="#3a3020" stroke="#2a2015" stroke-width="1.5"/>
+    <rect x="110" y="418" width="15" height="8" fill="#4a3a2a"/>
+    <rect x="105" y="435" width="25" height="5" fill="#2a2015"/>
+  </g>
+  <!-- Horse 2 -->
+  <g filter="url(#softShadow)">
+    <path d="M150 440 L170 420 L200 420 L215 435 L215 470 L200 475 L170 475 L150 460 Z" fill="url(#horseGradient)"/>
+    <path d="M170 420 L175 405 L195 405 L200 420" fill="#1a1a1a"/>
+    <rect x="175" y="425" width="25" height="30" fill="#3a3020" stroke="#2a2015" stroke-width="1.5"/>
+    <rect x="180" y="428" width="15" height="8" fill="#4a3a2a"/>
+    <rect x="175" y="445" width="25" height="5" fill="#2a2015"/>
+  </g>
+  <!-- Horse 3 -->
+  <g filter="url(#softShadow)">
+    <path d="M220 450 L240 430 L270 430 L285 445 L285 480 L270 485 L240 485 L220 470 Z" fill="url(#horseGradient)"/>
+    <path d="M240 430 L245 415 L265 415 L270 430" fill="#1a1a1a"/>
+    <rect x="245" y="435" width="25" height="30" fill="#3a3020" stroke="#2a2015" stroke-width="1.5"/>
+    <rect x="250" y="438" width="15" height="8" fill="#4a3a2a"/>
+    <rect x="245" y="455" width="25" height="5" fill="#2a2015"/>
+  </g>
+  <!-- Tatya Tope on horseback (central figure) -->
+  <g filter="url(#softShadow)">
+    <!-- Horse -->
+    <path d="M420 410 L450 380 L500 380 L520 405 L520 450 L500 455 L450 455 L420 435 Z" fill="url(#horseGradient)"/>
+    <path d="M450 380 L455 360 L495 360 L500 380" fill="#1a1a1a"/>
+    <path d="M460 400 L470 430 L490 430 L480 400 Z" fill="#2a2a2a"/>
+    <!-- Tatya Tope figure -->
+    <!-- Woolen cloak -->
+    <path d="M440 370 L460 340 L500 340 L520 370 L520 420 L440 420 Z" fill="url(#cloakGradient)" stroke="#2a2015" stroke-width="2"/>
+    <!-- Cloak folds -->
+    <path d="M455 340 L455 410" stroke="#2a2015" stroke-width="1.5" opacity="0.5"/>
+    <path d="M480 340 L480 410" stroke="#2a2015" stroke-width="1.5" opacity="0.5"/>
+    <path d="M500 340 L500 410" stroke="#2a2015" stroke-width="1.5" opacity="0.5"/>
+    <!-- Turban -->
+    <path d="M455 340 L470 315 L495 315 L510 340 L510 350 L455 350 Z" fill="#3a3020" stroke="#2a2015" stroke-width="1.5"/>
+    <path d="M465 315 L465 300 L495 300 L495 315" fill="#2a2015"/>
+    <!-- Face (simplified) -->
+    <ellipse cx="482" cy="355" rx="12" ry="14" fill="#5a4a3a"/>
+    <!-- Eyes -->
+    <ellipse cx="478" cy="353" rx="1.5" ry="2" fill="#1a1a1a"/>
+    <ellipse cx="486" cy="353" rx="1.5" ry="2" fill="#1a1a1a"/>
+    <!-- Mustache -->
+    <path d="M472 362 Q482 368 492 362" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+    <!-- Reins -->
+    <path d="M470 380 Q480 390 490 410" stroke="#2a2015" stroke-width="2" fill="none"/>
+    <path d="M490 380 Q495 390 500 410" stroke="#2a2015" stroke-width="2" fill="none"/>
+    <!-- Sword hilt at belt -->
+    <rect x="505" y="375" width="8" height="25" fill="#2a2015" stroke="#3a3020" stroke-width="1"/>
+    <rect x="503" y="370" width="12" height="6" fill="#4a3a2a"/>
+  </g>
+  <!-- Scouts on ridgeline (right side) -->
+  <!-- Scout 1 -->
+  <g filter="url(#softShadow)">
+    <path d="M700 220 L715 200 L735 200 L745 215 L745 245 L735 250 L715 250 L700 235 Z" fill="url(#horseGradient)"/>
+    <path d="M715 200 L720 185 L730 185 L735 200" fill="#1a1a1a"/>
+    <path d="M710 205 L720 180 L740 185 L730 210" fill="#3a3020" stroke="#2a2015" stroke-width="1.5"/>
+    <ellipse cx="725" cy="210" rx="5" ry="6" fill="#5a4a3a"/>
+    <path d="M730 210 L745 200" stroke="#2a2015" stroke-width="2" fill="none"/> <!-- Raised arm/binoculars -->
+  </g>
+  <!-- Scout 2 -->
+  <g filter="url(#softShadow)">
+    <path d="M780 200 L795 180 L815 180 L825 195 L825 225 L815 230 L795 230 L780 215 Z" fill="url(#horseGradient)"/>
+    <path d="M795 180 L800 165 L810 165 L815 180" fill="#1a1a1a"/>
+    <path d="M790 185 L800 160 L820 165 L810 190" fill="#3a3020" stroke="#2a2015" stroke-width="1.5"/>
+    <ellipse cx="805" cy="190" rx="5" ry="6" fill="#5a4a3a"/>
+    <path d="M810 190 L825 180" stroke="#2a2015" stroke-width="2" fill="none"/> <!-- Raised arm/binoculars -->
+  </g>
+  <!-- Scout 3 (distant) -->
+  <g filter="url(#softShadow)">
+    <path d="M850 190 L860 175 L875 175 L885 185 L885 210 L875 215 L860 215 L850 200 Z" fill="url(#horseGradient)" opacity="0.7"/>
+    <path d="M860 175 L863 165 L872 165 L875 175" fill="#1a1a1a" opacity="0.7"/>
+    <path d="M858 180 L865 160 L878 165 L870 185" fill="#3a3020" stroke="#2a2015" stroke-width="1" opacity="0.7"/>
+  </g>
+  <!-- Distant cavalry column (far right) -->
+  <g opacity="0.4">
+    <path d="M880 300 L890 285 L910 285 L915 295 L915 320 L910 325 L890 325 L880 310 Z" fill="#1a1a1a"/>
+    <path d="M920 290 L930 275 L950 275 L955 285 L955 310 L950 315 L930 315 L920 300 Z" fill="#1a1a1a"/>
+    <path d="M935 310 L945 295 L965 295 L970 305 L970 330 L965 335 L945 335 L935 320 Z" fill="#1a1a1a"/>
+  </g>
+  <!-- Ammunition boxes detail on supply horses -->
+  <g font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" fill="#4a3a2a">
+    <text x="112" y="438" text-anchor="middle">AMMO</text>
+    <text x="182" y="448" text-anchor="middle">AMMO</text>
+    <text x="252" y="458" text-anchor="middle">AMMO</text>
+  </g>
+  <!-- Dusk light rays -->
+  <g stroke="#5a4a3a" stroke-width="1" opacity="0.15" fill="none">
+    <path d="M480 150 L460 250"/>
+    <path d="M480 150 L480 250"/>
+    <path d="M480 150 L500 250"/>
+    <path d="M480 150 L520 250"/>
+    <path d="M480 150 L540 250"/>
+  </g>
+  <!-- River bank edge highlights -->
+  <path d="M0 420 L960 410" stroke="#4a4a4a" stroke-width="2" opacity="0.5" fill="none"/>
+  <!-- Foreground rocks -->
+  <ellipse cx="50" cy="500" rx="30" ry="15" fill="#3a2a1a" stroke="#2a1a10" stroke-width="1.5"/>
+  <ellipse cx="150" cy="510" rx="25" ry="12" fill="#3a2a1a" stroke="#2a1a10" stroke-width="1.5"/>
+  <ellipse cx="850" cy="505" rx="35" ry="18" fill="#3a2a1a" stroke="#2a1a10" stroke-width="1.5"/>
+  <ellipse cx="920" cy="515" rx="20" ry="10" fill="#3a2a1a" stroke="#2a1a10" stroke-width="1.5"/>
+  <!-- Semantic text twin as HTML table in comment -->
+  <!--
+  <div class="sr-only visual-twin">
+    <table>
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>Description</th>
+          <th>Historical Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tatya Tope</td>
+          <td>Central figure on horseback wearing Maratha turban and woolen cloak</td>
+          <td>Leader of 10-month guerrilla campaign evading British columns under Napier, Michel, and Roberts</td>
+        </tr>
+        <tr>
+          <td>Horse</td>
+          <td>Dark cavalry mount at riverbank shallows</td>
+          <td>Veteran campaign horse used in Betwa and Narmada river crossings</td>
+        </tr>
+        <tr>
+          <td>Woolen Cloak</td>
+          <td>Heavy draped cloak with visible folds</td>
+          <td>Autumn 1858 campaign wear for Central Indian wilderness</td>
+        </tr>
+        <tr>
+          <td>Maratha Turban</td>
+          <td>Traditional wrapped turban with folded crown</td>
+          <td>Distinctive Maratha headgear identifying Tatya Tope</td>
+        </tr>
+        <tr>
+          <td>Sword Hilt</td>
+          <td>Visible at belt on right side</td>
+          <td>Talwar carried throughout guerrilla operations</td>
+        </tr>
+        <tr>
+          <td>Supply Horses (3)</td>
+          <td>Pack horses carrying wooden ammunition boxes marked AMMO</td>
+          <td>Salvaged ammunition transported during mobile campaign</td>
+        </tr>
+        <tr>
+          <td>Ammunition Boxes</td>
+          <td>Rectangular wooden crates on pack saddles</td>
+          <td>Critical supplies for sustained guerrilla warfare</td>
+        </tr>
+        <tr>
+          <td>Scouts (3)</td>
+          <td>Mounted figures on ridgeline scanning horizon</td>
+          <td>Forward scouts watching for converging British columns</td>
+        </tr>
+        <tr>
+          <td>Raised Arm/Binoculars</td>
+          <td>Scouts with raised arms holding field glasses</td>
+          <td>Tactical observation of British troop movements</td>
+        </tr>
+        <tr>
+          <td>Distant Cavalry Column</td>
+          <td>Faint line of horsemen far right</td>
+          <td>British pursuit columns under Napier, Michel, or Roberts</td>
+        </tr>
+        <tr>
+          <td>Narmada River Shallows</td>
+          <td>Wide river with gentle reflections at dusk</td>
+          <td>Crossing point during Betwa and Narmada river campaign</td>
+        </tr>
+        <tr>
+          <td>Sandstone Ravines</td>
+          <td>Rugged layered ravines with geological strata lines</td>
+          <td>Central Indian terrain providing cover and concealment</td>
+        </tr>
+        <tr>
+          <td>Ravine Strata Lines</td>
+          <td>Diagonal lines showing sedimentary rock layers</td>
+          <td>Geological feature of Vindhya and Satpura ranges</td>
+        </tr>
+        <tr>
+          <td>Distant Ridgeline</td>
+          <td>Silhouetted hills against dusk sky</td>
+          <td>Vantage points for scouting British converging columns</td>
+        </tr>
+        <tr>
+          <td>Dusk Sky Gradient</td>
+          <td>Dark to medium gray atmospheric gradient</td>
+          <td>Autumn 1858 evening light during campaign</td>
+        </tr>
+        <tr>
+          <td>Dusk Light Rays</td>
+          <td>Subtle rays breaking through clouds</td>
+          <td>Atmospheric effect of late afternoon sun</td>
+        </tr>
+        <tr>
+          <td>Foreground Rocks</td>
+          <td>Scattered sandstone boulders at river edge</td>
+          <td>Typical Narmada riverbank geology</td>
+        </tr>
+        <tr>
+          <td>Reins</td>
+          <td>Leather reins connecting rider to horse bit</td>
+          <td>Standard cavalry tack of period</td>
+        </tr>
+        <tr>
+          <td>Water Reflections</td>
+          <td>Horizontal lines suggesting calm water surface</td>
+          <td>Shallow crossing point on Narmada</td>
+        </tr>
+        <tr>
+          <td>River Bank Edge</td>
+          <td>Highlighted boundary between water and land</td>
+          <td>Transition zone for cavalry crossing</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  -->
+</svg>

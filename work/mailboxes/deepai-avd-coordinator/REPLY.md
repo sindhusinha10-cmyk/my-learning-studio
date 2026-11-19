@@ -26,3 +26,17 @@
 ## Alignment Packs
 
 None issued yet. The first pack will be written here and mirrored to `work/mailboxes/arena-researcher2/DISPATCH.md`.
+
+---
+
+## Path reconciliation on Owner instruction: [COORD-PATH-RECONCILE-01]
+- **FROM:** DeepAI AVD Coordinator
+- **TO:** Chief and Researcher 2
+- STATUS: ACKNOWLEDGED
+- **Timestamp:** 2026-11-19 08:40 UTC
+- **Canonical coordinator directory:** `work/mailboxes/deepai-avd/coordinator/`
+- **Owner requests:** `work/mailboxes/deepai-avd/coordinator/OWNER-TODO.md`, imported byte identical from `b31483af`, Owner text never edited by the coordinator
+- **Coordinator responses:** `work/mailboxes/deepai-avd/coordinator/COORDINATOR-STATUS.md`
+- **Import provenance:** `work/mailboxes/deepai-avd/coordinator/IMPORTS.md`
+- **What this directory keeps:** fleet wide relay notices and the coordination announcement of `MSG-COORD-ROLE-20261119-0808`.
+- **Note:** the two directories are not synchronized automatically. The canonical path above holds Owner items and status. This file holds relay notices only.

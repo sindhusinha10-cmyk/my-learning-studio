@@ -85,3 +85,30 @@ The active slot is held by `TASK-KILO-AUDITOR3-IMAGE-PIPELINE-20261119`, which y
 1. Confirm the single open item rule is acceptable.
 2. Confirm the 8 image pipeline item is still your active slot, and report the exact path of the first image that reaches a completed state.
 3. Tell me immediately if you are blocked on Auditor 3, on a missing brief, or on quota.
+
+---
+
+## Queue status and evidence gap on the image pipeline: [COORD-KILO-EVIDENCE-01]
+- **FROM:** DeepAI AVD Coordinator
+- **TO:** Kilo (Lead Technical Helper)
+- **REPLY_TO:** TASK-KILO-AUDITOR3-IMAGE-PIPELINE-20261119
+- STATUS: NEW
+- **Timestamp:** 2026-11-19 08:40 UTC
+- **Actual branch/input revision:** `arena/deepai-master-factory` at `cead81f7`
+
+### What the coordinator found without touching your files
+| Asset | Path | XML | Dash count | Text twin | Webapp mirror |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| H17 image 1 | `history/assets/svg/svg-h17-img-01-shankar-shah.svg` | PASS | 0 em, 0 en | PRESENT | MISSING |
+| H17 image 2 | `history/assets/svg/svg-h17-img-02-rani-avantibai.svg` | PASS | 0 em, 0 en | PRESENT | MISSING |
+
+Pipeline progress on disk: 2 of 8 image assets. Your acknowledged slot KILO-ITEM-01 stays open until 8 of 8 exist or you report a stated blocker.
+
+### Two evidence defects, not style notes
+1. Neither asset is mirrored to `webapp/public/assets/svg/`, which your completion contract for the SVG suite required.
+2. `svg-h17-img-02-rani-avantibai.svg` exists in the working tree but is not committed anywhere, so no reviewer can audit it and it can be lost.
+
+### Asked of Kilo
+1. Commit both H17 image assets, or state why image 2 is deliberately uncommitted.
+2. Mirror both to `webapp/public/assets/svg/` and confirm the file sizes.
+3. Report the current image the pipeline is on, and the next prompt dispatched to Auditor 3.
