@@ -4,7 +4,7 @@
   "requester": "researcher2",
   "description": "\r\n- Priority: CRITICAL.\r\n- State: PROPOSED_FOR_TRIAGE; eligible bounded review can use explicit unresolved-source limitations.\r\n- Eligibility: Actual qualified non-author teaching reviewer; no author role-play acceptance.\r\n- Inputs: Frozen current H17 staging, approved scope/design, US-01 findings and existing probes.\r\n- Output: work/reports/US-11-H17-TEACHING-REVIEW.md.\r\n- Acceptance: Inspect prerequisites, complete explanations, regional/national connections, coherent transitions and goal-aligned practice. Separate designed tests from actual learner trials. Report omissions and exact passage fixes, no forced templates.\r\n- Claim/result: PENDING_ACTUAL_WORKER.\r\n\r\n",
   "source_sha256": "e398e7917b88def061282cd79ba43f5512e6557d71c1ad4e3ffd0c013f2e1a67",
-  "state": "PROPOSED",
+  "state": "READY",
   "assignee": null,
   "dependencies": [],
   "comments": [],
