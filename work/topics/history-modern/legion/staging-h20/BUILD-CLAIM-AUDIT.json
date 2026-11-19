@@ -1,6 +1,6 @@
 {
   "output": "h20-staging.html",
-  "bytes": 198969,
+  "bytes": 168534,
   "sections": [
     {
       "id": "H20-BRIDGE",
@@ -98,11 +98,9 @@
       "H20-MP"
     ],
     "M-009": [
-      "H20-COMPANION",
       "H20-MP"
     ],
     "M-010": [
-      "H20-COMPANION",
       "H20-MP"
     ],
     "M-011": [
@@ -476,7 +474,6 @@
     ],
     "N-098": [
       "H20-CDM",
-      "H20-COMPANION",
       "H20-SYNTHESIS"
     ],
     "N-099": [
@@ -698,5 +695,7 @@
     "fig-h20-2",
     "fig-h20-3"
   ],
+  "buildNotesBlocks": 6,
+  "buildNotesFile": "BUILD-NOTES.md",
   "ledgerRows": 380
 }

@@ -43,8 +43,8 @@
       "name": "sibling_boundary_consistency",
       "result": "PASS",
       "bridge1907": true,
-      "crossrefs": 13
+      "crossrefs": 7
     }
   ],
-  "target_sha256": "0e77d9d548f9ecfe09a55e84a1800ccd88a6c64062e082f51e6e9ee0b0188915"
+  "target_sha256": "3b0cde2139333523c23ef62f6ac819178094f30cf291f674759151611969270e"
 }

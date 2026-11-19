@@ -116,7 +116,8 @@ def convert_table(lines, used, section_id):
         return ""
     # drop a trailing claim-only column so reader copy carries no citation spam
     def is_claim_col(cells):
-        return len(cells) > 2 and all(MARKER_RE.search(c) or c.lower() in ("claim", "claims", "claim ids") for c in cells)
+        # a trailing claim column is build metadata, not reader copy
+        return len(cells) > 2 and cells[-1].strip().lower() in ("claim", "claims", "claim ids")
     body = []
     for cells in rows:
         if len(cells) == 1 and re.match(r"^(Table|Figure)\b", cells[0], re.I):
@@ -162,8 +163,12 @@ FIG_BY_TWIN = {
 }
 
 
-def convert_section(section_id, heading, body_lines, used, figures=None):
+META_BLOCK_TITLES = ("claims footer", "build-time gap block", "gap register", "build-time notes")
+
+
+def convert_section(section_id, heading, body_lines, used, figures=None, notes=None):
     figures = figures or {}
+    notes = notes if notes is not None else []
     out = ['<section class="section" id="%s">' % section_id.lower()]
     out.append('<span class="section-id">%s</span>' % section_id)
     out.append("<h2>%s</h2>" % inline(strip_markers(heading, used, section_id)))
@@ -212,7 +217,16 @@ def convert_section(section_id, heading, body_lines, used, figures=None):
             continue
         if s.startswith("### "):
             flush()
-            out.append("<h3>%s</h3>" % inline(strip_markers(s[4:], used, section_id)))
+            title = strip_markers(s[4:], used, section_id)
+            if title.strip().lower().startswith(META_BLOCK_TITLES):
+                i += 1
+                block = []
+                while i < len(body_lines) and not re.match(r"^##\s", body_lines[i]):
+                    block.append(body_lines[i])
+                    i += 1
+                notes.append("\n## %s in %s\n\n%s\n" % (title, section_id, "\n".join(block).strip()))
+                continue
+            out.append("<h3>%s</h3>" % inline(title))
             i += 1
             continue
         m_figpara = re.match(r"^\*\*Figure\s+(H20\.\d)", s)
@@ -229,7 +243,16 @@ def convert_section(section_id, heading, body_lines, used, figures=None):
         m = re.match(r"^#+\s+(.*)$", s)
         if m:
             flush()
-            out.append("<h3>%s</h3>" % inline(strip_markers(m.group(1), used, section_id)))
+            gtitle = strip_markers(m.group(1), used, section_id)
+            if gtitle.strip().lower().startswith(META_BLOCK_TITLES):
+                i += 1
+                block = []
+                while i < len(body_lines) and not re.match(r"^#+\s", body_lines[i]):
+                    block.append(body_lines[i])
+                    i += 1
+                notes.append(chr(10).join(["", "## %s in %s" % (gtitle, section_id), "", "%s" % chr(10).join(block).strip()]))
+                continue
+            out.append("<h3>%s</h3>" % inline(gtitle))
             i += 1
             continue
         if re.match(r"^[-*]\s+", s):
@@ -290,7 +313,16 @@ def main():
         if cur_id:
             sections.append((cur_id, cur_head, buf))
 
-    body = "\n".join(convert_section(sid, head, buf, used, figures) for sid, head, buf in sections)
+    notes = []
+    body = "\n".join(convert_section(sid, head, buf, used, figures, notes) for sid, head, buf in sections)
+
+    notes_path = os.path.join(STAGING, "BUILD-NOTES.md")
+    with open(notes_path, "w", encoding="utf-8") as fh:
+        fh.write("# H20 build-time notes\n\n")
+        fh.write("These blocks are build metadata: claim footers, gap blocks and the unverified-lead ")
+        fh.write("register. They are kept out of reader copy and out of the printed chapter, and are ")
+        fh.write("preserved here for reviewers and future researchers.\n\n")
+        fh.write("\n".join(notes))
 
     # FIG H20.3 is owned by the Madhya Pradesh section (lane D supplied a build spec, not prose)
     if "fig-h20-3" in figures and 'id="h20-mp"' in body:
@@ -337,6 +369,8 @@ def main():
         "claimsUsedCount": len(used),
         "claimsUnknownToLedger": unknown,
         "figuresSpliced": sorted(figures.keys()),
+        "buildNotesBlocks": len(notes),
+        "buildNotesFile": "BUILD-NOTES.md",
         "ledgerRows": len(ledger),
     }
     json.dump(audit, open(AUDIT, "w", encoding="utf-8"), indent=2)
