@@ -1,6 +1,6 @@
 {
   "output": "h21-staging.html",
-  "bytes": 112005,
+  "bytes": 113546,
   "sections": [
     {
       "id": "H21-FORM",
@@ -25,12 +25,12 @@
     {
       "id": "H21-GHADAR",
       "heading": "5. A Party of Migrant Soldiers: Ghadar, Komagata Maru and the Rising That Did Not Happen, 1913 to 1915",
-      "lines": 39
+      "lines": 41
     },
     {
       "id": "H21-LAW",
       "heading": "6. The Answer Is Always a Statute: Repression as the Mechanism, 1907 to 1934",
-      "lines": 87
+      "lines": 88
     },
     {
       "id": "H21-HRA",
@@ -55,12 +55,12 @@
     {
       "id": "H21-MP",
       "heading": "11. An Agency Birth and a United Provinces Career: Madhya Pradesh in This Record",
-      "lines": 37
+      "lines": 36
     },
     {
       "id": "H21-METHOD",
       "heading": "12. What They Did, What They Meant, What Memory Made of Them",
-      "lines": 101
+      "lines": 104
     }
   ],
   "lanesMissing": [],
