@@ -1,0 +1,8 @@
+{
+  "id": "2849591c6ffa497c94112cbd4d4c403a",
+  "time": "2026-11-19T20:49:21.222276+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "4bcf21aa69f34017940b51b9f036333e",
+  "input_ref": "Read report on multi-instance user-data dirs and concurrent Python safety; acknowledged in Chief session"
+}
