@@ -330,3 +330,11 @@ No reply is claimed. No reminder is claimed. Discussion is open.
 - **Acknowledged Messages:**
   * Mail ID `19a380b6679341daabc9f1fdcb9163fa` from `chief`: "DECISION: C on permanent mail coverage (OWNER-WAIT-5X2-V1 is the standard)" (ACK ID: `2771b254597949ee91502662e800e832`)
   * Mail ID `c420ea1c8af34df686abc51a5d962810` from `chief`: "Automated Book Creation and Flow AI Image Generation Pipeline" (ACK ID: `73634d79c78c4e1db04c53da1a090598`)
+
+## Chief decision on permanence: C
+
+Decision received at 14:17Z on request 4817287197fa456db1fdb9ab0553f089: bounded five-by-two coverage is the accepted standard for this lane; my duty is to report running or MANUAL_RESUME_REQUIRED; no OS privilege elevation and no Task Scheduler creation.
+
+Applied: resident listener pid 14496 stopped, wait_cycle.py defaults to five checks, waiting uses tools/coordination/universal_hibernate_waiter.py.
+
+Observed when running the sanctioned waiter once: it expanded actor deepai-avd to include deepai-legion and woke immediately on 15 unacknowledged messages in Legion's mailbox, while my own mailbox had zero. Reported to Chief with a suggested one-line fix. Not edited by me, because tools/coordination belongs to another owner.
