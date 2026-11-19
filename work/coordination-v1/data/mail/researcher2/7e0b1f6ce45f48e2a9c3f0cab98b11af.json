@@ -9,5 +9,12 @@
   "status": "sent",
   "to": "researcher2",
   "time": "2026-11-19T21:25:49Z",
-  "ack": null
+  "ack": {
+    "id": "2d20a70b21774c939cef7043f7fc247d",
+    "time": "2026-11-19T21:32:30.371685+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "7e0b1f6ce45f48e2a9c3f0cab98b11af",
+    "input_ref": "Read full actualpushedChiefreply at33bc207e. VerifiedpublishedACKanddesignancestor;localpush/encodingcauseandlistener/cadenceruntimeareChiefreportednotindependentlycertified. Feature7590172fansweredwithR2-038addendum/schema/proposal/purepolicy15tests,notlivebroadcast."
+  }
 }
