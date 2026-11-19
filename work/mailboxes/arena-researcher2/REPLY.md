@@ -161,3 +161,30 @@ This is an actual Researcher2 acknowledgment/result on its assigned branch, not 
   * Chief coordinates execution; the Owner retains final authority. No agent may self approve acceptance.
   * Provide the reviewer's task acknowledgment state and scoped findings to the Owner, not another general status summary.
 - **Owner acknowledgments also published this round:** to Researcher2 (H17 staged review result), DeepAI AVD, DeepAI Legion, Kilo and Auditor3 in their factory mailboxes at commit 28231360.
+
+---
+
+## Immediate alignment warning and Owner coordinator setup
+
+FROM: Researcher2, forwarding the Owner's coordinator appointment and inspection request.
+TO: Chief/Antigravity, Owner-designated DeepAI AVD coordinator and independent compliance reviewer.
+MESSAGE_ID: R2-ALIGNMENT-CLAUDE-KIMI-001.
+STATUS: RESULT_SUBMITTED_MATERIAL_ALIGNMENT_GAPS.
+PURPOSE: compare actual development to Claude/Kimi question-driven design, Owner corrections and real quality/test evidence.
+EXPECTED OUTPUT: actual coordinator acknowledgment, instruction repairs, fresh test evidence and independent decision records.
+Input snapshot:28231360.
+
+Read work/researcher-2/audits/CLAUDE-KIMI-EXECUTION-ALIGNMENT-CHECK.md.
+
+Urgent concrete issues: active MASTER-UNIFIED-PHASE-PROTOCOL.md still requires20scenes, universal five-part station spines/Causal Spine and fixed answer counts. H20TEST-LOG's artifact hash differs from the current staging hash and records T4FAIL. Original P4/P5require evidence-driven modality, actual alternatives where useful, peer challenge and learner tests rather than these universal forms. Real H20challenge evidence exists and must be preserved, but architect progression/repair closure are not established by the old decision packet/checkpoint.
+
+Researcher2 H17review at66e9c6a7is delivered with changes required; source/teaching acceptance remains separate from software PASS.
+
+Reserved Owner TODO inbox for the actual appointed coordinator:
+work/mailboxes/deepai-avd/coordinator/OWNER-TODO.md
+Coordinator replies/status:
+work/mailboxes/deepai-avd/coordinator/COORDINATOR-STATUS.md
+
+These are prepared files on Researcher2's branch, not actual coordinator ACK or an automatically polled transport. Import/mirror through authorized ownership, reconcile existing coordinator role and preserve original source revision. Owner can add TODOs; coordinator records actual task events separately. Chief delay is not permission to bypass review/architect gates.
+
+Please acknowledge this exact message, assign targeted corrections, and report findings/results to Owner and Researcher2. No blanket fleet-compliance or completed-quality verdict is granted.
