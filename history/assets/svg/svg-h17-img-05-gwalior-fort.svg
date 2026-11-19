@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">Rebel Entry into Gwalior Fort 1 June 1858</title>
+  <desc id="desc">Rani Lakshmibai in warrior attire beside Rao Sahib entering Gwalior Fort Elephant Gate (Hathi Pol). Vast sandstone ramparts, Man Mandir palace towers, cheering local soldiers, rebel coalition led by Rani Lakshmibai of Jhansi, Rao Sahib, and Tatya Tope. 1 June 1858.</desc>
+  <!--
+  <div class="sr-only visual-twin">
+    <table>
+      <thead>
+        <tr><th>Element</th><th>Description</th><th>Historical Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Fort Ramparts</td><td>Vast sandstone walls dominating the composition</td><td>Gwalior Fort Gopachal hill fortress, 3km long walls, 35m high</td></tr>
+        <tr><td>Man Mandir Palace</td><td>Twin palace towers with blue tile bands visible above ramparts</td><td>Built by Man Singh Tomar 1486-1516, distinctive blue ceramic tiles</td></tr>
+        <tr><td>Elephant Gate (Hathi Pol)</td><td>Massive arched gateway with elephant motif carvings</td><td>Main eastern entrance, historically used for royal processions</td></tr>
+        <tr><td>Rani Lakshmibai</td><td>Warrior queen in Maratha cavalry attire with sword</td><td>Jhansi ruler, entered Gwalior 1 June 1858 after Morar victory</td></tr>
+        <tr><td>Rao Sahib</td><td>Nephew of Nana Sahib, beside Rani Lakshmibai on horseback</td><td>Joint commander of rebel forces in Central India campaign</td></tr>
+        <tr><td>Tatya Tope</td><td>Maratha general in woolen cloak behind lead riders</td><td>Master tactician, 10-month guerrilla campaign across Central India</td></tr>
+        <tr><td>Rebel Cavalry</td><td>Maratha and Bundela horsemen following through gate</td><td>Veteran cavalry from Jhansi, Kalpi, and Bundelkhand</td></tr>
+        <tr><td>Cheering Local Soldiers</td><td>Gwalior garrison sepoys welcoming rebels on ramparts</td><td>Scindia forces defected after Morar defeat 30 May 1858</td></tr>
+        <tr><td>Artillery on Ramparts</td><td>Captured British and Scindia guns positioned on walls</td><td>Fort arsenal seized intact, over 300 pieces of ordnance</td></tr>
+        <tr><td>State Treasury</td><td>Treasury buildings visible within fort interior</td><td>Jayajirao Scindia and Dinkar Rao fled to Agra with British</td></tr>
+        <tr><td>Sandstone Cliff Face</td><td>Vertical rock face of Gopachal hill below ramparts</td><td>Natural defensive position, 100m sheer drop to plain</td></tr>
+        <tr><td>Morning Sky</td><td>Pale pre-monsoon sky with scattered clouds</td><td>1 June 1858 dawn entry after night march from Morar</td></tr>
+      </tbody>
+    </table>
+  </div>
+  -->
+  <defs>
+    <linearGradient id="skyGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B8D4E8"/>
+      <stop offset="100%" stop-color="#E8F2F8"/>
+    </linearGradient>
+    <linearGradient id="sandstoneGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C9A876"/>
+      <stop offset="50%" stop-color="#B8956A"/>
+      <stop offset="100%" stop-color="#A0825A"/>
+    </linearGradient>
+    <linearGradient id="sandstoneDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B7355"/>
+      <stop offset="100%" stop-color="#6D5A3D"/>
+    </linearGradient>
+    <linearGradient id="rampartShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5D4E37"/>
+      <stop offset="100%" stop-color="#3D3322"/>
+    </linearGradient>
+    <linearGradient id="blueTile" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="50%" stop-color="#2E5A8A"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+    <linearGradient id="horseGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A3728"/>
+      <stop offset="50%" stop-color="#5D4635"/>
+      <stop offset="100%" stop-color="#4A3728"/>
+    </linearGradient>
+    <linearGradient id="whiteHorse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E8E4E0"/>
+      <stop offset="50%" stop-color="#D4D0CC"/>
+      <stop offset="100%" stop-color="#E8E4E0"/>
+    </linearGradient>
+    <linearGradient id="fabricRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8B1A1A"/>
+      <stop offset="100%" stop-color="#5D1010"/>
+    </linearGradient>
+    <linearGradient id="fabricSaffron" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C46210"/>
+      <stop offset="100%" stop-color="#8B4513"/>
+    </linearGradient>
+    <linearGradient id="fabricWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0EDE8"/>
+      <stop offset="100%" stop-color="#D4D0C8"/>
+    </linearGradient>
+    <linearGradient id="metalSteel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A8B0B8"/>
+      <stop offset="50%" stop-color="#8A929A"/>
+      <stop offset="100%" stop-color="#6D757D"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D4A843"/>
+      <stop offset="50%" stop-color="#C8962E"/>
+      <stop offset="100%" stop-color="#D4A843"/>
+    </linearGradient>
+    <linearGradient id="cloakGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3D3328"/>
+      <stop offset="100%" stop-color="#2A241E"/>
+    </linearGradient>
+    <linearGradient id="turbanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8D4A8"/>
+      <stop offset="100%" stop-color="#C8B088"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="url(#skyGradient)"/>
+  <path d="M0 540 L0 400 Q240 320 480 340 Q720 360 960 380 L960 540 Z" fill="url(#rampartShadow)" opacity="0.3"/>
+  <path d="M0 380 Q240 300 480 320 Q720 340 960 360 L960 420 Q720 400 480 380 Q240 360 0 380 Z" fill="url(#sandstoneDark)"/>
+  <path d="M0 420 Q160 380 320 390 Q480 400 640 385 Q800 370 960 390 L960 540 L0 540 Z" fill="url(#sandstoneGradient)"/>
+  <path d="M50 420 Q100 360 180 370 Q240 380 300 370 Q360 360 420 380 Q480 400 540 375 Q600 350 680 370 Q740 390 800 365 Q860 340 920 375 Q960 410 960 440 L0 440 Z" fill="url(#sandstoneDark)" opacity="0.6"/>
+  <rect x="180" y="120" width="120" height="220" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="2"/>
+  <rect x="200" y="100" width="80" height="20" fill="url(#blueTile)"/>
+  <rect x="190" y="115" width="100" height="8" fill="#1E3A5F"/>
+  <rect x="195" y="135" width="90" height="4" fill="#2E5A8A"/>
+  <rect x="200" y="150" width="80" height="4" fill="#1E3A5F"/>
+  <rect x="185" y="280" width="110" height="40" fill="url(#sandstoneDark)"/>
+  <rect x="190" y="290" width="100" height="10" fill="url(#blueTile)"/>
+  <rect x="195" y="310" width="90" height="8" fill="#1E3A5F"/>
+  <ellipse cx="240" cy="340" rx="50" ry="30" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="1.5"/>
+  <path d="M190 340 Q240 310 290 340" stroke="url(#sandstoneDark)" stroke-width="2" fill="none"/>
+  <rect x="660" y="140" width="100" height="200" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="2"/>
+  <rect x="675" y="120" width="70" height="20" fill="url(#blueTile)"/>
+  <rect x="670" y="135" width="80" height="6" fill="#1E3A5F"/>
+  <rect x="675" y="150" width="70" height="4" fill="#2E5A8A"/>
+  <rect x="665" y="300" width="90" height="35" fill="url(#sandstoneDark)"/>
+  <rect x="670" y="310" width="80" height="10" fill="url(#blueTile)"/>
+  <rect x="675" y="330" width="70" height="6" fill="#1E3A5F"/>
+  <ellipse cx="710" cy="355" rx="45" ry="25" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="1.5"/>
+  <path d="M665 355 Q710 325 755 355" stroke="url(#sandstoneDark)" stroke-width="2" fill="none"/>
+  <path d="M320 280 Q380 220 440 280" stroke="url(#sandstoneDark)" stroke-width="4" fill="none"/>
+  <path d="M330 290 Q380 250 430 290" stroke="#C9A876" stroke-width="3" fill="none"/>
+  <path d="M340 300 Q380 270 420 300" stroke="#B8956A" stroke-width="2" fill="none"/>
+  <ellipse cx="380" cy="270" rx="25" ry="15" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="1.5"/>
+  <path d="M355 270 Q380 250 405 270" stroke="url(#blueTile)" stroke-width="3" fill="none"/>
+  <path d="M355 275 Q380 260 405 275" stroke="url(#blueTile)" stroke-width="2" fill="none"/>
+  <rect x="355" y="285" width="50" height="8" fill="url(#sandstoneDark)"/>
+  <path d="M360 293 Q380 285 400 293" stroke="#1E3A5F" stroke-width="2" fill="none"/>
+  <path d="M360 293 L380 320 L400 293" stroke="url(#sandstoneDark)" stroke-width="1.5" fill="none"/>
+  <ellipse cx="400" cy="330" rx="60" ry="40" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="2"/>
+  <path d="M340 330 Q400 290 460 330" stroke="url(#sandstoneDark)" stroke-width="3" fill="none"/>
+  <path d="M350 335 Q400 310 450 335" stroke="#C9A876" stroke-width="2" fill="none"/>
+  <rect x="375" y="290" width="50" height="60" fill="url(#sandstoneDark)"/>
+  <path d="M380 290 Q400 270 420 290" stroke="#1E3A5F" stroke-width="2" fill="none"/>
+  <path d="M385 295 Q400 285 415 295" stroke="url(#blueTile)" stroke-width="1.5" fill="none"/>
+  <path d="M385 305 Q400 300 415 305" stroke="url(#blueTile)" stroke-width="1.5" fill="none"/>
+  <path d="M385 315 Q400 310 415 315" stroke="url(#blueTile)" stroke-width="1.5" fill="none"/>
+  <rect x="180" y="340" width="30" height="60" fill="url(#metalSteel)"/>
+  <rect x="205" y="340" width="30" height="60" fill="url(#metalSteel)"/>
+  <rect x="180" y="340" width="55" height="8" fill="url(#goldTrim)"/>
+  <rect x="180" y="392" width="55" height="8" fill="url(#goldTrim)"/>
+  <circle cx="207" cy="350" r="3" fill="url(#goldTrim)"/>
+  <circle cx="207" cy="382" r="3" fill="url(#goldTrim)"/>
+  <rect x="725" y="355" width="25" height="50" fill="url(#metalSteel)"/>
+  <rect x="745" y="355" width="25" height="50" fill="url(#metalSteel)"/>
+  <rect x="725" y="355" width="45" height="6" fill="url(#goldTrim)"/>
+  <rect x="725" y="399" width="45" height="6" fill="url(#goldTrim)"/>
+  <circle cx="747" cy="365" r="2.5" fill="url(#goldTrim)"/>
+  <circle cx="747" cy="389" r="2.5" fill="url(#goldTrim)"/>
+  <ellipse cx="440" cy="385" rx="35" ry="45" fill="url(#horseGradient)"/>
+  <ellipse cx="425" cy="365" rx="18" ry="12" fill="url(#horseGradient)"/>
+  <ellipse cx="435" cy="360" rx="10" ry="8" fill="url(#horseGradient)"/>
+  <path d="M425 360 Q415 350 420 345 Q425 340 430 342" stroke="url(#horseGradient)" stroke-width="4" fill="none"/>
+  <path d="M430 342 Q435 335 432 330" stroke="#2A241E" stroke-width="3" fill="none"/>
+  <path d="M445 375 Q455 390 450 405" stroke="url(#horseGradient)" stroke-width="5" fill="none"/>
+  <path d="M460 380 Q470 395 465 410" stroke="url(#horseGradient)" stroke-width="5" fill="none"/>
+  <ellipse cx="495" cy="390" rx="32" ry="42" fill="url(#whiteHorse)"/>
+  <ellipse cx="480" cy="370" rx="16" ry="11" fill="url(#whiteHorse)"/>
+  <ellipse cx="490" cy="365" rx="9" ry="7" fill="url(#whiteHorse)"/>
+  <path d="M480 365 Q470 355 475 350 Q480 345 485 347" stroke="url(#whiteHorse)" stroke-width="4" fill="none"/>
+  <path d="M485 347 Q490 340 487 335" stroke="#2A241E" stroke-width="3" fill="none"/>
+  <path d="M500 385 Q510 400 505 415" stroke="url(#whiteHorse)" stroke-width="5" fill="none"/>
+  <path d="M515 390 Q525 405 520 420" stroke="url(#whiteHorse)" stroke-width="5" fill="none"/>
+  <path d="M410 340 Q400 310 415 290 Q425 285 435 295 Q440 305 430 320 Q425 325 420 330 Z" fill="url(#cloakGradient)"/>
+  <ellipse cx="425" cy="295" rx="14" ry="16" fill="#D4B896"/>
+  <path d="M415 290 Q410 285 418 282 Q422 280 428 283 Q430 285 424 290 Z" fill="#D4B896"/>
+  <path d="M425 285 Q420 275 430 270" stroke="#2A241E" stroke-width="1.5" fill="none"/>
+  <rect x="412" y="288" width="26" height="12" fill="url(#turbanGradient)"/>
+  <path d="M410 288 Q425 278 440 288" stroke="url(#turbanGradient)" stroke-width="3" fill="none"/>
+  <path d="M410 292 Q425 285 440 292" stroke="url(#turbanGradient)" stroke-width="2" fill="none"/>
+  <ellipse cx="425" cy="288" rx="2" ry="1.5" fill="url(#goldTrim)"/>
+  <path d="M418 288 Q425 280 432 288" stroke="url(#goldTrim)" stroke-width="1" fill="none"/>
+  <path d="M425 310 Q415 320 430 335" stroke="url(#cloakGradient)" stroke-width="8" fill="none"/>
+  <path d="M430 315 Q435 325 432 335" stroke="url(#fabricWhite)" stroke-width="3" fill="none"/>
+  <path d="M432 305 Q438 312 435 320" stroke="url(#fabricSaffron)" stroke-width="2" fill="none"/>
+  <ellipse cx="470" cy="350" rx="12" ry="14" fill="#D4B896"/>
+  <path d="M462 345 Q458 340 465 337 Q470 335 475 338 Q478 340 472 345 Z" fill="#D4B896"/>
+  <rect x="458" y="338" width="24" height="8" fill="url(#turbanGradient)"/>
+  <path d="M456 338 Q470 330 484 338" stroke="url(#turbanGradient)" stroke-width="2" fill="none"/>
+  <ellipse cx="470" cy="338" rx="2" ry="1.5" fill="url(#goldTrim)"/>
+  <path d="M470 365 Q465 375 475 390" stroke="url(#fabricSaffron)" stroke-width="6" fill="none"/>
+  <path d="M472 368 Q470 380 478 395" stroke="url(#fabricWhite)" stroke-width="3" fill="none"/>
+  <path d="M470 365 Q468 370 470 375" stroke="url(#metalSteel)" stroke-width="2" fill="none"/>
+  <path d="M468 375 Q465 380 472 385" stroke="url(#metalSteel)" stroke-width="2" fill="none"/>
+  <path d="M500 350 Q495 340 510 325 Q520 320 525 328 Q528 335 518 345 Q512 350 505 350 Z" fill="#D4B896"/>
+  <rect x="498" y="330" width="26" height="10" fill="url(#fabricRed)"/>
+  <path d="M496 330 Q511 322 526 330" stroke="url(#fabricRed)" stroke-width="2" fill="none"/>
+  <ellipse cx="511" cy="330" rx="2" ry="1.5" fill="url(#goldTrim)"/>
+  <path d="M500 360 Q495 370 505 385" stroke="url(#fabricWhite)" stroke-width="6" fill="none"/>
+  <path d="M502 362 Q500 375 508 390" stroke="url(#fabricSaffron)" stroke-width="3" fill="none"/>
+  <path d="M510 355 Q515 365 512 375" stroke="url(#metalSteel)" stroke-width="2" fill="none"/>
+  <path d="M512 375 Q518 385 515 395" stroke="url(#metalSteel)" stroke-width="2" fill="none"/>
+  <ellipse cx="400" cy="410" rx="25" ry="18" fill="url(#horseGradient)"/>
+  <ellipse cx="385" cy="400" rx="12" ry="8" fill="url(#horseGradient)"/>
+  <ellipse cx="392" cy="395" rx="7" ry="5" fill="url(#horseGradient)"/>
+  <ellipse cx="430" cy="415" rx="22" ry="16" fill="url(#whiteHorse)"/>
+  <ellipse cx="415" cy="405" rx="11" ry="7" fill="url(#whiteHorse)"/>
+  <ellipse cx="422" cy="400" rx="6" ry="5" fill="url(#whiteHorse)"/>
+  <ellipse cx="355" cy="420" rx="20" ry="14" fill="url(#horseGradient)"/>
+  <ellipse cx="340" cy="412" rx="10" ry="6" fill="url(#horseGradient)"/>
+  <ellipse cx="347" cy="408" rx="5" ry="4" fill="url(#horseGradient)"/>
+  <ellipse cx="455" cy="425" rx="18" ry="13" fill="url(#whiteHorse)"/>
+  <ellipse cx="440" cy="418" rx="9" ry="5" fill="url(#whiteHorse)"/>
+  <ellipse cx="447" cy="414" rx="5" ry="3" fill="url(#whiteHorse)"/>
+  <ellipse cx="325" cy="430" rx="16" ry="12" fill="url(#horseGradient)"/>
+  <ellipse cx="312" cy="424" rx="8" ry="5" fill="url(#horseGradient)"/>
+  <ellipse cx="318" cy="421" rx="4" ry="3" fill="url(#horseGradient)"/>
+  <ellipse cx="480" cy="435" rx="15" ry="11" fill="url(#whiteHorse)"/>
+  <ellipse cx="466" cy="430" rx="7" ry="4" fill="url(#whiteHorse)"/>
+  <ellipse cx="472" cy="427" rx="3" ry="2" fill="url(#whiteHorse)"/>
+  <path d="M180 400 Q200 390 195 375 Q190 365 185 370" stroke="#C9A876" stroke-width="2" fill="none"/>
+  <path d="M210 405 Q225 395 220 380 Q215 370 210 375" stroke="#B8956A" stroke-width="2" fill="none"/>
+  <path d="M160 410 Q175 400 170 385 Q165 375 160 380" stroke="#A0825A" stroke-width="2" fill="none"/>
+  <path d="M750 390 Q765 380 760 365 Q755 355 750 360" stroke="#C9A876" stroke-width="2" fill="none"/>
+  <path d="M780 395 Q795 385 790 370 Q785 360 780 365" stroke="#B8956A" stroke-width="2" fill="none"/>
+  <path d="M730 400 Q745 390 740 375 Q735 365 730 370" stroke="#A0825A" stroke-width="2" fill="none"/>
+  <circle cx="200" cy="430" r="4" fill="#C9A876"/>
+  <circle cx="215" cy="435" r="3" fill="#B8956A"/>
+  <circle cx="185" cy="440" r="3" fill="#A0825A"/>
+  <circle cx="760" cy="420" r="4" fill="#C9A876"/>
+  <circle cx="775" cy="425" r="3" fill="#B8956A"/>
+  <circle cx="745" cy="430" r="3" fill="#A0825A"/>
+  <rect x="530" y="360" width="80" height="4" fill="url(#metalSteel)"/>
+  <rect x="525" y="365" width="90" height="3" fill="#8A929A"/>
+  <rect x="535" y="370" width="70" height="2" fill="#6D757D"/>
+  <rect x="540" y="385" width="60" height="3" fill="url(#metalSteel)"/>
+  <rect x="535" y="390" width="70" height="2" fill="#8A929A"/>
+  <rect x="545" y="395" width="50" height="2" fill="#6D757D"/>
+  <path d="M180 360 Q200 340 195 325" stroke="url(#metalSteel)" stroke-width="1.5" fill="none"/>
+  <path d="M205 360 Q220 340 215 325" stroke="url(#metalSteel)" stroke-width="1.5" fill="none"/>
+  <path d="M725 370 Q740 350 735 335" stroke="url(#metalSteel)" stroke-width="1.5" fill="none"/>
+  <path d="M750 370 Q765 350 760 335" stroke="url(#metalSteel)" stroke-width="1.5" fill="none"/>
+  <rect x="50" y="460" width="120" height="40" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="1.5"/>
+  <rect x="45" y="450" width="130" height="12" fill="url(#sandstoneDark)"/>
+  <rect x="200" y="455" width="100" height="45" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="1.5"/>
+  <rect x="195" y="445" width="110" height="12" fill="url(#sandstoneDark)"/>
+  <rect x="350" y="460" width="140" height="35" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="1.5"/>
+  <rect x="345" y="450" width="150" height="12" fill="url(#sandstoneDark)"/>
+  <rect x="550" y="465" width="110" height="30" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="1.5"/>
+  <rect x="545" y="455" width="120" height="12" fill="url(#sandstoneDark)"/>
+  <rect x="720" y="450" width="150" height="50" fill="url(#sandstoneGradient)" stroke="url(#sandstoneDark)" stroke-width="1.5"/>
+  <rect x="715" y="440" width="160" height="12" fill="url(#sandstoneDark)"/>
+  <ellipse cx="480" cy="35" rx="180" ry="80" fill="#D4DCE8" opacity="0.4"/>
+  <ellipse cx="200" cy="60" rx="120" ry="50" fill="#C8D4E0" opacity="0.3"/>
+  <ellipse cx="760" cy="45" rx="150" ry="60" fill="#C8D4E0" opacity="0.3"/>
+  <ellipse cx="880" cy="80" rx="80" ry="30" fill="#D4DCE8" opacity="0.4"/>
+  <path d="M370 330 Q375 325 372 322" stroke="#2A241E" stroke-width="1.5" fill="none"/>
+  <path d="M372 322 Q378 318 375 315" stroke="#2A241E" stroke-width="1.5" fill="none"/>
+  <path d="M375 315 Q380 310 378 307" stroke="#2A241E" stroke-width="1.5" fill="none"/>
+  <path d="M428 338 Q432 335 430 332" stroke="#2A241E" stroke-width="1" fill="none"/>
+  <path d="M430 332 Q433 328 432 325" stroke="#2A241E" stroke-width="1" fill="none"/>
+  <path d="M500 330 Q503 327 502 324" stroke="#2A241E" stroke-width="1" fill="none"/>
+  <path d="M502 324 Q505 321 504 318" stroke="#2A241E" stroke-width="1" fill="none"/>
+  <text x="480" y="500" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="14" font-weight="600" fill="#1A1A2E" text-anchor="middle" letter-spacing="0.5">Rani Lakshmibai of Jhansi  and  Rao Sahib  entering Hathi Pol  1 June 1858</text>
+  <text x="480" y="518" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="11" fill="#2D2D44" text-anchor="middle">Tatya Tope  and rebel cavalry follow  Gwalior garrison sepoys cheer from ramparts  Maharaja Jayajirao Scindia fled to Agra</text>
+  <text x="480" y="532" font-family="system-ui, -apple-system, sans-serif, Arial" font-size="10" fill="#3D3D55" text-anchor="middle">Gwalior Fort Gopachal  Man Mandir Palace towers  Sandstone ramparts 35m high  Treasury and arsenal captured</text>
+</svg>
