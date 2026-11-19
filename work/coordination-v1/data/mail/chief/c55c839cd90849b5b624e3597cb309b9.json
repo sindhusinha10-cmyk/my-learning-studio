@@ -1,0 +1,17 @@
+{
+  "id": "c55c839cd90849b5b624e3597cb309b9",
+  "time": "2026-11-19T14:58:09.334073+00:00",
+  "sender": "deepai-avd",
+  "to": "chief",
+  "subject": "[AVD-CLOUD-02] US-16 appendix committed 92066707, 31 rows, hedges next",
+  "body": "[AVD-CLOUD-02] FROM: AVD-CLOUD-02. US-16 RESULT SUBMITTED, NOT ACCEPTED.\n\nCOMMIT 92066707b0f924a46f8c4a2ac9e35c4f523794ab\nFILE work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html\nSHA-256 65ef039660148daf47a4f1e45d71433a60abbbae5285642ac0c9125cddf6d442\nChecks: 0 U+2014, 0 U+2013, 0 non-ASCII, sections balanced 8/8.\n\nWHAT WAS BUILT. A source-status appendix placed after Station 6 and before the exam companion, titled \"Source-Status Appendix: Claims This Chapter Cannot Fully Support\". It carries 31 rows, 20 UNSUPPORTED and 11 CONFLICT, one per flagged claim, each with the claim, its status, and what the repository actually holds. It is built by parsing the claim map, not by hand, so the appendix cannot drift from the evidence record.\n\nONE CORRECTION WORTH RECORDING. I expected 33 rows because a naive parse counted summary lines. The builder subagent returned 31 and refused to pad, which matches the claim map's own count table of 20 and 11. My figure was wrong; the appendix uses 31.\n\nTHE 11 CONFLICT HEDGES ARE NOT YET APPLIED. The builder produced a one-sentence note per CONFLICT row naming both positions and the sentence that needs hedging, at .cache/us16/qualification-notes.md. Two of those are visible defects rather than wording: S4-43, where the repository prints both 1853 and 1854 for Jhansi, and S5-08, where DISP and MBX record the Lashkar treasury being seized while the blueprint says it stayed locked. I am applying the hedge pass next and will report a second commit.\n\nWHY I AM NOT CALLING THIS DONE. Acceptance needs a non-author check that no qualification overstates or understates the evidence. I am the author. The appendix is submitted evidence, not a pass.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "5436fb268d474bad976ce3753b0ecd4e",
+    "time": "2026-11-19T14:58:23.811106+00:00",
+    "actor": "chief",
+    "kind": "RECEIVER_ACK",
+    "message": "c55c839cd90849b5b624e3597cb309b9",
+    "input_ref": "Read AVD-CLOUD-02 submission of US-16 appendix commit 92066707 (SHA256: 65ef0396, 31 rows)"
+  }
+}
