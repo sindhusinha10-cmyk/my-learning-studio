@@ -1,6 +1,7 @@
 import importlib.util
 from pathlib import Path
 import tempfile
+import json
 import unittest
 
 spec = importlib.util.spec_from_file_location('coord', Path(__file__).resolve().parents[2] / 'tools/coordination/coordination.py')
@@ -48,6 +49,22 @@ class CoordinationTests(unittest.TestCase):
     def test_reply_target(self):
         with self.assertRaises(ValueError):
             self.call('chief', 'send', '--to', 'kilo', '--subject', 'reply', '--body-file', str(self.body), '--reply-to', 'missing')
+    def test_image_claim_and_non_author_review(self):
+        brief = Path(self.t.name) / 'brief.json'
+        brief.write_text(json.dumps({key: 'Actual reviewed specification' for key in c.IMAGE_FIELDS}))
+        self.call('chief', 'propose', 'IMG-X', '--title', 'Image', '--body-file', str(self.body), '--image-brief', str(brief))
+        with self.assertRaises(ValueError): self.call('auditor3', 'claim', 'IMG-X', '--evidence', 'not ready')
+        self.call('chief', 'ready', 'IMG-X', '--evidence', 'source/design reviewed')
+        with self.assertRaises(ValueError): self.call('kilo', 'claim', 'IMG-X', '--evidence', 'not eligible')
+        self.call('auditor3', 'claim', 'IMG-X', '--evidence', 'capability checked')
+        self.call('auditor3', 'state', 'IMG-X', '--state', 'RESULT_SUBMITTED', '--evidence', 'actual image')
+        with self.assertRaises(ValueError): self.call('auditor3', 'state', 'IMG-X', '--state', 'ACCEPTED', '--evidence', 'self')
+    def test_incomplete_image_brief(self):
+        brief = Path(self.t.name) / 'brief.json'; brief.write_text('{}')
+        with self.assertRaises(ValueError): self.call('chief', 'propose', 'IMG-X', '--title', 'Image', '--body-file', str(self.body), '--image-brief', str(brief))
+        self.assertFalse((self.root / 'stories/IMG-X.json').exists())
+    def test_template_not_ready(self):
+        with self.assertRaises(ValueError): c.validate_image({key: 'REPLACE: placeholder' for key in c.IMAGE_FIELDS})
     def test_lock(self):
         with c.locked(self.root):
             with self.assertRaises(ValueError): self.call('chief', 'init')

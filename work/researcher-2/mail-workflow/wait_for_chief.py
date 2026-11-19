@@ -47,6 +47,36 @@ def inspect(message):
                     result['matches'].append({'commit': commit.strip(), 'path': path, 'mail': mail})
     return result
 
+def bounded_deviation_check():
+    """Four-minute idle checkpoint: inspect recorded active-story controls, not factual truth."""
+    ref = 'refs/remotes/origin/arena/deepai-master-factory'
+    _, revision = transport.run('rev-parse', ref)
+    code, files = transport.run('ls-tree', '-r', '--name-only', ref, 'work/coordination-v1/data/stories')
+    report = {'revision': revision.strip(), 'scope': 'Recorded story ownership/review only; no source/content/runtime audit', 'inspected': [], 'findings': []}
+    if code:
+        report['findings'].append('Story inventory unavailable'); return report
+    owners = {}
+    for path in files.splitlines():
+        if not path.endswith('.json'): continue
+        code, raw = transport.run('show', ref + ':' + path)
+        if code: continue
+        try: story = json.loads(raw)
+        except ValueError:
+            report['findings'].append(path + ': invalid JSON'); continue
+        report['inspected'].append(path)
+        owner = story.get('assignee')
+        if story.get('state') in ('IN_PROGRESS', 'CHANGES_REQUIRED'):
+            if not owner: report['findings'].append(path + ': active without owner')
+            if owner in ('researcher2', 'coordinator'): report['findings'].append(path + ': ineligible execution owner')
+            owners.setdefault(owner, []).append(story.get('id'))
+        if story.get('state') in ('ACCEPTED', 'CLOSED'):
+            review = story.get('review') or {}
+            if not review or review.get('actor') == owner:
+                report['findings'].append(path + ': independent review missing/self-authored')
+    for owner, ids in owners.items():
+        if owner and len(ids) > 1: report['findings'].append(str(owner) + ': multiple recorded active stories ' + str(ids))
+    return report
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--message', required=True)
@@ -68,6 +98,8 @@ def main():
     for n in range(1, MAX_CHECKS + 1):
         time.sleep(INTERVAL_SECONDS)
         observed = inspect(a.message)
+        if n == 2 and not observed['matches']:
+            observed['four_minute_idle_deviation_check'] = bounded_deviation_check()
         status = 'REPLY_OBSERVED_REQUIRES_READING_AND_ACTION' if observed['matches'] else ('FIVE_UNANSWERED_CHECKS_STOPPED_MANUAL_RESUME_REQUIRED' if n == MAX_CHECKS else 'NO_REPLY_REMINDER_' + str(n))
         text = f'\n## Check {n}: {status}\n\nFROM: Researcher2.\nTO: Chief.\nREPLY_TO: {a.message}.\nPolicy: {POLICY}.\nObserved at: {datetime.now(timezone.utc).isoformat()}.\nEvidence: {json.dumps(observed)}\n'
         if not observed['matches']:

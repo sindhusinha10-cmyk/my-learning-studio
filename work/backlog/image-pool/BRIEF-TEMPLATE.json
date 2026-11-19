@@ -1,0 +1,15 @@
+{
+  "learning_goal": "REPLACE: exact learner question this image answers; why prose/diagram alone is insufficient",
+  "placement": "REPLACE: chapter, stable heading ID, input commit, surrounding explanation and desired teaching use",
+  "source_refs": "REPLACE: actual inspected source titles/editions/pages or archival locators, permitted reference assets and review references",
+  "supported_facts": "REPLACE: source-supported date/place/people, clothing/objects/geography constraints and confidence",
+  "uncertainties": "REPLACE: disputed or unverified details to omit, abstract or label explicitly",
+  "prompt": "REPLACE: comprehensive self-contained prompt: subject, action, spatial arrangement, perspective, period constraints, style, permitted references, pedagogical focal point and no misleading invented particulars",
+  "negative_prompt": "REPLACE: forbidden anachronisms, unverified flags/portraits/architecture, fabricated quotes, decorative gore, unwanted lettering and misleading photorealistic authenticity",
+  "illustration_label": "REPLACE: exact caption label identifying generated reconstruction/schematic, never archival evidence",
+  "rights": "REPLACE: reference permissions, permitted disclosure, required attribution and output handling",
+  "caption": "REPLACE: explanatory caption connecting the image to the learning goal and its limitations",
+  "accessible_equivalent": "REPLACE: equivalent complete factual explanation of what must be learned without seeing the image",
+  "output_spec": "REPLACE: image format, useful dimensions/aspect ratio, print needs, output path and naming; no universal ratio/quota",
+  "review_plan": "REPLACE: non-author factual/teaching/technical reviewer criteria, misleading-detail checks, rendering/print checks and acceptance authority"
+}
