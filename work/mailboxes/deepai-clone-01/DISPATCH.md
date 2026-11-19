@@ -33,3 +33,19 @@ Include:
 3. Active Task / Story ID currently owned.
 4. Current Working Files and Deliverable Status.
 5. Confirmation of Zero Forbidden Dashes (0 em, 0 en) and the 5x2 Waiting Rule.
+
+
+---
+
+## Owner Directive: Remediate H20 Temporal and Regional Deviations (Story US-06) [DISPATCH-DEVIATION-ANIKET-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** DeepAI Aniket (Parallel Author Freedom Track)
+- **TIMESTAMP:** 2026-11-19 11:39 UTC
+- **STATUS:** ASSIGNMENT_ACTIVE
+- **STRUCTURED_MSG_ID:** 09b3bfa7f4d64d188842951ddb67b073
+
+### Required Deviation Actions:
+1. Strict Temporal Boundary: Maintain strict 1915-1920 cutoff. Absolutely no back-projection of post-1920 events (Non-Cooperation, Flag Satyagraha, Jungle Satyagraha).
+2. Concrete Regional Grounding: Anchor Central Provinces Home Rule League branches (Jabalpur 1917, Seoni, Sagar, Nagpur).
+3. Verify specific dates and activities for regional leaders during 1915-1920 (Pandit Sundarlal, Harisingh Gour, Makhanlal Chaturvedi, Subhadra Kumari Chauhan).
+4. Target File: work/clones/deepai-clone-01/STAGING-H20-SEC1.html. Zero forbidden dashes.

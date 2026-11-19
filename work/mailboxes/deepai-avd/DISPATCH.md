@@ -136,3 +136,21 @@ Include:
 3. Active Task / Story ID currently owned.
 4. Current Working Files and Deliverable Status.
 5. Confirmation of Zero Forbidden Dashes (0 em, 0 en) and the 5x2 Waiting Rule.
+
+
+---
+
+## Owner Directive: Remediate H17 Factual and Coverage Deviations [DISPATCH-DEVIATION-MAK-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** DeepAI Mak (Lead Author Core Track)
+- **TIMESTAMP:** 2026-11-19 11:39 UTC
+- **STATUS:** ASSIGNMENT_ACTIVE
+- **STRUCTURED_MSG_ID:** b0d56239e48a4b11b77a9e2b2b475622
+
+### Required Deviation Actions:
+1. Rani Avantibai of Ramgarh: Fix genealogy to confirm husband Raja Vikramaditya Singh (incapacitated/ill), son of Raja Lakshman Singh, state seized by Court of Wards. Accurately depict Kheri defense, Mandla advance, and final stand at Devhargad.
+2. Tribal Leadership Temporal Distinction: Distinguish Ambapani battle (11 April 1858) led by Khajya Nayak and Bhima Nayak from Tantia Bhil's guerrilla actions which occurred in the 1870s-1880s.
+3. Gwalior Treasury Seizure: Clearly explain the capture of the Lashkar treasury by rebel forces under Tatya Tope and Rani Lakshmibai to distribute pay to rebel sepoys, and Jayajirao Scindia's flight to Agra.
+4. General Service Enlistment Act 1856: Accurately qualify that the oath applied to future recruits of the Bengal Army.
+5. Missing Regional Resistance Centers: Add Raja Bakhtavali of Shahgarh, Raja Mardan Singh of Banpur, Rahatgarh Fort siege, and Fazil & Adil Mohammad Khan of Garhi Ambapani.
+6. Target File: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html. Zero forbidden dashes.

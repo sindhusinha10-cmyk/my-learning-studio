@@ -1,0 +1,10 @@
+{
+  "id": "01e0f27753eb4e0eada2351f4e0f0cc9",
+  "time": "2026-11-19T11:39:34.599687+00:00",
+  "sender": "chief",
+  "to": "auditor3",
+  "subject": "Task Assignment: Work on Compliance Deviations (Story US-02)",
+  "body": "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: Auditor 3 (Inbox: auditor3, Branch: arena/74dbb66f-mp).\nSUBJECT: Task Assignment: Work on Compliance Deviations (Story US-02)\nSTATUS: DEVIATION_REMEDIATION_ASSIGNMENT.\n\nAuditor 3:\nThe Project Owner directs the fleet to resolve all outstanding deviations.\nYour assigned deviation work is Story US-02 (Independent Fleet Compliance Audit):\n\n1. Compliance Audit across 8 Dimensions:\n   - Root AGENTS.md rules compliance (zero em/en dashes, zero template boxes).\n   - Omission Audit: Verify resolution of findings F-H17-01 through F-H17-08 in the staged H17 manuscript (work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html).\n   - Regional coverage gaps verification: Check whether Bakhtavali (Shahgarh), Mardan Singh (Banpur), Rahatgarh fort, and Fazil & Adil Mohammad Khan are adequately integrated.\n   - Cognitive Transfer Probes: Refine probes TX1 through TX8 into actionable diagnostics.\n\n2. Deliverable:\n   - Update work/auditor3/H17-OMISSION-AUDIT-REPORT.md and submit review verdict.\n   - Reply in work/mailboxes/auditor3/REPLY.md.\n",
+  "reply_to": null,
+  "ack": null
+}

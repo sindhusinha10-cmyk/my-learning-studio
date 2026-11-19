@@ -398,3 +398,19 @@ Please reply in your outbox (REPLY.md) and confirm:
 1. Are you ok with this assigned name and identity ('Auditor 3')?
 2. Do you confirm this official designation for your registered inbox?
 3. Ingest latest dispatches via: git pull origin arena/74dbb66f-mp
+
+
+---
+
+## Owner Directive: Remediate Compliance and Omission Deviations (Story US-02) [DISPATCH-DEVIATION-AUDIT-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** Auditor 3 (Auditor_3)
+- **TIMESTAMP:** 2026-11-19 11:39 UTC
+- **STATUS:** ASSIGNMENT_ACTIVE
+- **STRUCTURED_MSG_ID:** 01e0f27753eb4e0eada2351f4e0f0cc9
+
+### Required Deviation Actions:
+1. Audit staged manuscript work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html against findings F-H17-01 to F-H17-08.
+2. Confirm zero em-dashes, zero en-dashes, and zero robotic template boxes.
+3. Verify regional MP coverage (Bakhtavali, Mardan Singh, Rahatgarh, Fazil & Adil Mohammad Khan).
+4. Update findings in work/auditor3/H17-OMISSION-AUDIT-REPORT.md and reply in work/mailboxes/auditor3/REPLY.md.

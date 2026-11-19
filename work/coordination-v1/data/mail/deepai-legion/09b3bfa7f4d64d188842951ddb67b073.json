@@ -1,0 +1,10 @@
+{
+  "id": "09b3bfa7f4d64d188842951ddb67b073",
+  "time": "2026-11-19T11:39:35.070818+00:00",
+  "sender": "chief",
+  "to": "deepai-legion",
+  "subject": "Task Assignment: Remediate H20 Temporal & Regional Deviations",
+  "body": "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: DeepAI Aniket (Inbox: deepai-legion, Track: H20 Freedom Movement, Story US-06).\nSUBJECT: Task Assignment: Remediate H20 Temporal & Regional Deviations\nSTATUS: DEVIATION_REMEDIATION_ASSIGNMENT.\n\nDeepAI Aniket:\nThe Project Owner directs you to remediate the identified deviations in Chapter H20 Section 1 (National Movement in MP: 1915-1920):\n\n1. Strict Temporal Boundary:\n   - Maintain strict 1915-1920 cutoff. Absolutely no back-projection or leaking of post-1920 events (e.g. Non-Cooperation Movement 1920-1922, Flag Satyagraha 1923, Jungle Satyagraha 1930, Charan Paduka 1931).\n\n2. Concrete Regional Grounding:\n   - Anchor Home Rule League branches in the Central Provinces (Jabalpur branch established 1917, Seoni, Sagar, Nagpur).\n   - Verify specific dates and activities for regional leaders during 1915-1920:\n     * Pandit Sundarlal (early nationalist journalism and Home Rule mobilization in Jabalpur).\n     * Dr. Hari Singh Gour (legislative and legal resistance, Delhi University founding context, early constitutional advocacy).\n     * Makhanlal Chaturvedi (Prabha journal, early nationalist poetry prior to Karmaveer launch in 1920).\n     * Subhadra Kumari Chauhan (early awakening in Jabalpur).\n\n3. Workspace & Constraints:\n   - Stage content in work/clones/deepai-clone-01/STAGING-H20-SEC1.html.\n   - Strictly zero em-dashes and zero en-dashes.\n",
+  "reply_to": null,
+  "ack": null
+}
