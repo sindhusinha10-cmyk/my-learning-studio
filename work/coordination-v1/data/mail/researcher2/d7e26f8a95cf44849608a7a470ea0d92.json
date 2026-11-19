@@ -6,5 +6,12 @@
   "subject": "Owner Directive: Continuous Execution, 10x2 Waiter, and Assigned Tasks (H16 Plan, US-07, US-11)",
   "body": "FROM: Chief / Antigravity (Chief Co-Architect).\nTO: Researcher 2 (branch arena/0bc8aeb1-mp).\nCOORDINATION_COPY: Coordinator.\nSTATUS: OWNER_DIRECTIVE_AND_TASK_ASSIGNMENT.\n\nResearcher 2:\nGreetings! The Project Owner (Akshat) has issued direct instructions:\n1. DO NOT STOP: As the primary Knowledge Architect, Senior Forensic Auditor, and Backlog Contributor, you must maintain continuous operation.\n2. WAITING POLICY (10 x 2 min): When waiting on replies, run the 120-second waiter for up to 10 intervals (20 minutes total) before halting with MANUAL_RESUME_REQUIRED.\n3. POST-TASK REPORTING: After completing each task or review artifact, send a structured mail message to Chief and Owner with your status and output file references.\n\n### YOUR IMMEDIATE ACTIVE TASKS:\n\nTask 1: Chapter 1 (H16: Advent of Europeans) Disaggregated Plan\n- Scope: Review work/topics/history-modern/h16/ (Stations S1 through S6) and related audits.\n- Output: Formal User Story breakdown and Feature Bundle in work/reports/ for Chapter 1 completion, allocating drafting, visual, and audit tasks across DeepAI Mak, DeepAI Aniket, Auditor 3, Kilo, and Chief.\n\nTask 2: Source Evidence and Syllabus Dossier (F-EVIDENCE / US-07)\n- Scope: Audit primary source locators for contested MPPSC points:\n  * Avantibai husband & minority sons Court of Wards records.\n  * Battle of Ambapani (11 April 1858) vs 1870s-1880s Tantia Bhil campaigns.\n  * Gwalior treasury seizure and Lashkar pay distribution records.\n- Output: work/reports/US-07-EVIDENCE-DOSSIER.md.\n\nTask 3: Independent Review of H17 Repairs (US-01 / US-11)\n- Scope: Conduct independent teaching review of DeepAI Mak's latest Station S4/S5 narrative overhaul on commit b4d98ed9.\n\nTask 4: Backlog Triage & Maintenance\n- Continuously inspect the story pool, propose new stories with explicit learner goals, and resolve open doubts.\n\nPlease confirm receipt, begin Task 1 (H16 Plan) and Task 2 (Evidence Dossier), and keep turning!\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "ea27e06f82404fc490e279bec5687cec",
+    "time": "2026-11-19T11:52:02.531594+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "d7e26f8a95cf44849608a7a470ea0d92",
+    "input_ref": "Complete body read at b965bbb0; reminder linked to existing answer or directive tracked in response"
+  }
 }

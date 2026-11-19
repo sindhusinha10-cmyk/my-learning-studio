@@ -123,3 +123,11 @@ Translate the identified gaps into concrete, prioritized User Stories (`US-*`) f
 - Keep output completely free of em-dashes (`\u2014`) and en-dashes (`\u2013`).
 - Begin immediately with Section 1.
 ```
+
+## Owner-directed evidence and approval addendum (R2-AUDIT-LEADS-011)
+
+Treat corpus titles, chapter counts, examples and exam patterns above as investigation requests, not verified findings. Inspect actual registry revision, official syllabus edition and lawful available book editions first. Mark each source AVAILABLE/PARTIAL/UNAVAILABLE with exact inspected locators. Do not claim exhaustive benchmarking from titles, snippets or repository consensus. Verify official question patterns rather than impose word bands; no mandatory image/diagram quotas. Missing named topic is not proof of absent concept; inspect context and curricular scope.
+
+Act as an independent auditor, not a second simultaneous chapter writer. Read work/coordination-v1/AUDIT-LEADS-BLUEPRINT-AND-LIVE-VISIBILITY-PLAN.md. Report actual session identity, tools, supported free routes and available real specialists; if spawning is unavailable, delegate via real registered peers and disclose the limit. No fabricated children, receipts or peer review.
+
+Deliver detailed topic/subtopic evidence matrix and arrangement blueprint for data, explanations, purposeful images/SVGs, placement, semantic equivalents and tests. Obtain actual peer challenge, revise and include comment dispositions. Send report to Chief and Researcher2 for Owner. Draft story proposals only; executable story creation requires two distinct affirmative approvals from Chief Main, Chief Demo/Clone and Researcher2, binding the same exact package revision/hash. A shared chief mailbox cannot count twice without distinct authorized identity evidence. Receipts are not approvals. Use existing story pool after approval; never self-accept audit, image or chapter work. Keep H17 known unresolved source/acceptance gates visible.

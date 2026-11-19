@@ -1,0 +1,8 @@
+{
+  "id": "a17ee855e4424c3391f3ad89cb1a4f8c",
+  "time": "2026-11-19T12:23:31.902270+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "a25386e5c8f84e4e9be24f1e02c934df",
+  "input_ref": "Complete original/nested directive body read; canonical hash4354f213 independently matches reviewed staging; CHANGES_REQUIRED returned"
+}
