@@ -1,0 +1,8 @@
+{
+  "id": "5ddf5568ca40476e95022cf7a7e535cc",
+  "time": "2026-11-19T22:17:50.304555+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "4fc16382b0d64adf93354cf0958352f6",
+  "input_ref": "Readfullactualpostwaitworkrequest;H20bytesverifiedandcurrentRESULT_SUBMITTED,noreset/reclaim;Chiefclaimhistoryreviewrequested.H16noarbitrarywordcap,identitymismatch47328reportedvs47468actuale40c8c5dneedsreconciliation;actualreviewerspending.Noindependentcontentacceptance."
+}
