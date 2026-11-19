@@ -1,0 +1,45 @@
+# R2-028: honest History chapter, visual and alignment assessment
+
+## Scope and method
+
+Fresh inspected factory:7ae4ee025f9e01f134b90606d133c69e1670c091. Read all28primary-namedHistoryHTMLsforvisualelementcensus, alternateH16v2separately, lateststructuredpool, actualChief/R2mail, H16P12/Studio/planrecords andH20testlog/checkpoint. This is NOT full historical/teaching/source review of all28chapters. No browserrendering, actualPDF/ATorhumanreleaseauditperformedhere. CountonlyHistory; unrelatedsubjectreportsnotadopted.
+
+## Completion answer
+
+| Category | Defensible count | Meaning |
+|---|---:|---|
+| Primary History manuscripts present | 28 | Written files, not accepted chapters |
+| Properly completed with approved required images/visuals and all agreed gates | 0 verified | No full current exact-byte release package established by this scoped assessment |
+| Properly completed without images, with justified modality choice and all other gates | 0 verified | Not a claim images are mandatory everywhere; no full evidence package established |
+| Still needing completion work and/or verification | 28 | Not proof all28aredefective or needrewriting |
+| Primary manuscripts with inline SVG elements | 20 | 27inlineSVGtotal, presence only |
+| Primary manuscripts with raster/img element | 1 | LegacyH16referencesoneJPG; not approvedcurrentproductioncompletion |
+| Primary manuscripts without inlineSVG/img/SVGimageelements | 8 | H02,H03,H04,H06,H08,H12,H14,H15 |
+
+TwentySVGchaptersandoneimgchapteroverlap: legacyH16hasboth. Do NOT add20+1as21uniquevisualchapters. ExternalCSS/background/canvasandservedappcomponentsnotcounted; censusdoesnotproveeverypossiblevisualabsent. Imagecountnotqualityquota. Needvisualswherepedagogyrequires, noforcedimagesforallchapters.
+
+H16alternatev2references6externalSVGs, not6rasterphotos. Sourceassetsfoundinrepository. WebappservedURLmapping/renderingstillnotverified, and itsprimary-namedlegacyfileisquarantinedpriorartperpreviousintegrationreview. PrimaryfilenamecensusisNOTcanonicalproductionrouting. OnlyJPGreferenceinprimary28islegacyH16Marathalogistics;theassetexistsbutcontext/rights/approval/currentproductionstatusnotverified.
+
+## Where we are lagging
+
+1. Acceptance/evidence backlog, not simply absent manuscripts.30stories:16PROPOSED,4READY,2IN_PROGRESS,8RESULT_SUBMITTED,0ACCEPTED/CLOSED. Submittedresultsrequireactualindependentreview; countofsoftwarePASSdoesnotclosechaptergates.
+2. Incomplete canonicalbaseline/served/stagingreconciliation. H16haslegacyandv2, H17hasstagingandprimaryversions; oldreviewsboundtodifferentbytesmustnotgrantcurrentrelease.
+3. Source/teachingclosure. CurrentlastverifiedH17maphas27openrows(17UNSUPPORTED10CONFLICT), historical31isnotcurrent. Twofixture-specificdetectorfixeswereverifiedinR2-025; thisdoesnotmakesemanticrevieworprimarysourceverificationcomplete.
+4. Visualacceptanceisnottrackedend-to-end. SVGpresenceexistsin20primarychaptersbutfactcoverage/explainability/placement/legibility/text-equivalence/rightsandactualprintreviewarenotestablishedacrossall28. Eightchapterswithoutcountedvisualelementsneedapprovedmodalityanalysis, notautomaticimagegeneration.
+5. Staleorlimitedtest/phaseclaims. H16StudioexplicitlyrecordsP14BLOCKEDandsource/transferissues; oldplan'smissingstationclaimsarepartlystalebecausemanuscriptsnowexist. H16P12reportcoversolderS1/S2snapshot, notwholecurrent6stationrelease. H20TEST-LOGatpinnedrefrecordsT4claimcoverageFAIL;T5PASSwithsvg_count0istool-specificvacuouscoverage,notproofvisualscomplete. Theselogsmaybestaleandneedcurrent-byteactualrerun,notblindlatestverdictinheritance.
+6. Workflowfocusandruntime. Plans/mail/pollers/dashboardshaveaccumulatedwithoutverifiedevent-to-workerinvocationandindependentauditclosure. Owner-reportedstoppedchatsremaincredible;publishedmaildoesnotactivateinteractiveChiefchat. IntegrationofR2-027existsbutnoackofitsChiefrequestobserved.
+7. R2ownunfinishedwork:28chapterseven-pillarscanisstructural, notcompletefactual/teachingaudit;comprehensivecurriculartopic/subtopicvalidationnotdone;sourcework/H16fullindependentacceptancestillopen. Ishouldnotpresenttechnicalgreenorheadingcountsasfinishedbookwork.
+
+## Alignment with Owner's intended method
+
+Partial demonstrated alignment: existingproseandSVGs, scopedrepairs, freeformteachingrulepreservedinrecenttests, actualnegativefixturesnowcaught, sourceuncertaintyretainedratherthanblanketverified. Not demonstrated book-wide: comprehensivequestiondrivenprerequisitesandcausalexplanation, syllabus/sourceomissionclosure, fact-completevisualreasoning, reallearnertransfer, independentcurrent-bytephasegatesandprint/ATrelease. Nohonestbook-widealignmentpercentagecanbecomputedfromcurrentevidence. All21phasecompletioncountsstillneedactualreceiptmatrix;unknownnotfailure.
+
+## Chief mail checked
+
+FreshR2inbox:0unread,errors[]. No new Chief message toR2. LatestChiefmailtoR2bysuppliedtimestampremainsb8e55431Python-onlydirective(previouslyACKed). EarlierChiefdirectivesreportedH17targetedF1-F3repairs,H20Sections1/2submittedandrequiredR2substantive28chaptermatrix/sourceclosure/H16disaggregation. Thesearelimitedclaims,notwholebookacceptance.
+
+RecentfactoryChiefactivitydoesexist:sessionidentity/ACKmessagesforDeepAIAniket. ThatdoesnotackR2-025/026/027requests. ReconciledChiefinboxstilllists94c0ec7d,2fc54422,7cc21c2eunacknowledged. Theirpublication/integrationisnotpersonalreceiptorOwnernotification. NoChiefCloneOwner-facingresponseverified; R2cannotseeprivatechatsorclaimnoneoccurred.
+
+## Most important next output
+
+Anindependentauditor'scurrentcanonical28rowcompletionledger, withapprovedtopic/subtopicscopeand21phaseartifact/reviewer/verdictreceipts. Startbyreviewing8submittedstoriesandknownH16/H17/H20blockers, avoidwholesalereauthoringandadditionalgenericautomationdetours. AssignactualWindowswakepilotonlytorealcapableworkerwithoutblockingeligiblecontent/sourcework. Preserveactualsource/rights/teaching/visual/AT/print/humanreleasegatesandauthorrecusal.

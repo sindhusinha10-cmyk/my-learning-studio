@@ -13,36 +13,41 @@ def setup_desktop():
         hdesk.SetThreadDesktop()
         return hdesk
     except Exception as e:
-        print(f"Warning: could not bind WinSta0/default desktop: {e}")
         return None
 
 def get_desktop_windows():
     hdesk = setup_desktop()
     windows = []
     def cb(hwnd, extra):
-        title = win32gui.GetWindowText(hwnd)
-        cls = win32gui.GetClassName(hwnd)
-        rect = win32gui.GetWindowRect(hwnd)
-        w = rect[2] - rect[0]
-        h = rect[3] - rect[1]
-        if w > 200 and h > 200:
-            if title in ["DeepAI Code", "Kilo"] or "DeepSeek" in title:
-                tag = "deepai" if "DeepAI" in title else ("kilo" if "Kilo" in title else "deepseek")
-                windows.append({
-                    "hwnd": hwnd,
-                    "title": title,
-                    "class": cls,
-                    "rect": rect,
-                    "tag": tag
-                })
+        if win32gui.IsWindowVisible(hwnd):
+            title = win32gui.GetWindowText(hwnd)
+            cls = win32gui.GetClassName(hwnd)
+            rect = win32gui.GetWindowRect(hwnd)
+            w = rect[2] - rect[0]
+            h = rect[3] - rect[1]
+            if w > 200 and h > 200:
+                if title in ["DeepAI Code", "Kilo"] or "DeepSeek" in title or "Claude" in title:
+                    tag = "deepai" if "DeepAI" in title else ("kilo" if "Kilo" in title else ("claude" if "Claude" in title else "deepseek"))
+                    windows.append({
+                        "hwnd": hwnd,
+                        "title": title,
+                        "class": cls,
+                        "rect": rect,
+                        "tag": tag
+                    })
     win32gui.EnumDesktopWindows(hdesk, cb, None)
     return windows
 
 def list_targets():
     return get_desktop_windows()
 
-def set_focus_and_paste(hwnd, text, send=False):
-    # Copy text to Windows clipboard
+def paste_to_window(hwnd, text, send=False):
+    rect = win32gui.GetWindowRect(hwnd)
+    left, top, right, bottom = rect
+    width = right - left
+    height = bottom - top
+
+    # Set clipboard
     win32clipboard.OpenClipboard()
     win32clipboard.EmptyClipboard()
     win32clipboard.SetClipboardText(text, win32clipboard.CF_UNICODETEXT)
@@ -54,13 +59,34 @@ def set_focus_and_paste(hwnd, text, send=False):
     user32.AttachThreadInput(cur_tid, target_tid, True)
     user32.ShowWindow(hwnd, win32con.SW_RESTORE)
     user32.BringWindowToTop(hwnd)
-    user32.SetForegroundWindow(hwnd)
-    user32.SetFocus(hwnd)
+    # Use user32 directly with try/except to avoid throwing on Windows focus restriction
+    try:
+        user32.SetForegroundWindow(hwnd)
+    except:
+        pass
+    try:
+        user32.SetFocus(hwnd)
+    except:
+        pass
     user32.AttachThreadInput(cur_tid, target_tid, False)
 
+    time.sleep(0.4)
+
+    # Click inside the composer area (bottom center)
+    target_x = left + int(width * 0.55)
+    target_y = bottom - 75
+
+    user32.SetCursorPos(target_x, target_y)
+    time.sleep(0.1)
+
+    MOUSEEVENTF_LEFTDOWN = 0x0002
+    MOUSEEVENTF_LEFTUP = 0x0004
+    user32.mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0)
+    time.sleep(0.05)
+    user32.mouse_event(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
     time.sleep(0.3)
 
-    # Post Ctrl+V to window
+    # Paste via Ctrl+V
     VK_CONTROL = 0x11
     KEY_V = 0x56
     KEYEVENTF_KEYUP = 0x0002
@@ -72,7 +98,7 @@ def set_focus_and_paste(hwnd, text, send=False):
     user32.keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
 
     if send:
-        time.sleep(0.1)
+        time.sleep(0.3)
         VK_RETURN = 0x0D
         user32.keybd_event(VK_RETURN, 0, 0, 0)
         time.sleep(0.05)
@@ -85,12 +111,14 @@ def main():
     sub.add_parser("list-targets")
     
     draft_p = sub.add_parser("draft")
-    draft_p.add_argument("--target", required=True, choices=["deepai", "kilo", "deepseek"])
+    draft_p.add_argument("--target", required=True, choices=["deepai", "kilo", "deepseek", "all"])
+    draft_p.add_argument("--hwnd", type=int, help="Specific window HWND")
     draft_p.add_argument("--message", help="Message text")
     draft_p.add_argument("--message-file", help="Path to text file containing message")
     
     send_p = sub.add_parser("send")
-    send_p.add_argument("--target", required=True, choices=["deepai", "kilo", "deepseek"])
+    send_p.add_argument("--target", required=True, choices=["deepai", "kilo", "deepseek", "all"])
+    send_p.add_argument("--hwnd", type=int, help="Specific window HWND")
     send_p.add_argument("--message", help="Message text")
     send_p.add_argument("--message-file", help="Path to text file containing message")
     send_p.add_argument("--delivery-id", required=True, help="Unique delivery ID")
@@ -115,22 +143,28 @@ def main():
             sys.exit(1)
 
         targets = list_targets()
-        matched = [t for t in targets if t["tag"] == args.target]
+        if args.hwnd:
+            matched = [t for t in targets if t["hwnd"] == args.hwnd]
+        elif args.target == "all":
+            matched = targets
+        else:
+            matched = [t for t in targets if t["tag"] == args.target]
+
         if not matched:
             print(f"Error: Target '{args.target}' window not found.")
             sys.exit(1)
 
-        target = matched[0]
-        hwnd = target["hwnd"]
-        print(f"Binding to Target: {target['tag']} (HWND {hwnd}, Title: '{target['title']}')")
-
         is_send = (args.cmd == "send" and args.send)
-        set_focus_and_paste(hwnd, msg, send=is_send)
 
-        if not is_send:
-            print(f"DRAFTED: Successfully pasted message into {target['tag']} composer (HWND {hwnd}) without submitting.")
-        else:
-            print(f"SUBMITTED: Message submitted with delivery-id {args.delivery_id} to {target['tag']} (HWND {hwnd}).")
+        for target in matched:
+            hwnd = target["hwnd"]
+            print(f"Targeting: {target['tag']} (HWND {hwnd}, Title: '{target['title']}')")
+            paste_to_window(hwnd, msg, send=is_send)
+            if not is_send:
+                print(f"DRAFTED: Successfully pasted message into {target['tag']} composer (HWND {hwnd}).")
+            else:
+                print(f"SUBMITTED: Message submitted with delivery-id {args.delivery_id} to {target['tag']} (HWND {hwnd}).")
+            time.sleep(1.0)
 
 if __name__ == "__main__":
     main()
