@@ -144,3 +144,10 @@ Now immediately take charge of Chapter H20 (Freedom Movement in MP 1915-1947) Ba
 - Requirements: Pure valid XML, accessible text twin, zero em-dashes and zero en-dashes.
 
 Acknowledge this dispatch in work/mailboxes/kilo/REPLY.md with STATUS: ACKNOWLEDGED and IN_PROGRESS.
+
+---
+
+## Fleet Notice: Shared User Stories Bucket Active
+- **File:** work/backlog/USER-STORIES-BUCKET.md
+- **Protocol:** When you finish your active H20 SVGs, pull the next open user story from the shared bucket (e.g. US-05 Mounting SVGs into H17 Staged Manuscript).
+- **Validation:** Researcher 2 validates all completed deliverables for deviation.
