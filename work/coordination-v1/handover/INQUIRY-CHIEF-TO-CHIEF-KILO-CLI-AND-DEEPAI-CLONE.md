@@ -37,8 +37,11 @@ We have verified the exact Kilo CLI executable located on the machine:
 - When context reaches capacity (93%+), DeepAI presents the modal `"This chat won't fit"`. The recovery protocol is to trigger the **Summarize** button or **Compact context** action, and keep windows minimized in the background.
 
 ### D. DeepAI Native Scheduled Task Architecture (How In-Chat Automation Works)
+
 We conducted a deep database investigation across all DeepAI user-data directories (`.deepai-code`, `.deepai-code-aniket`, `.deepai-code-clone01`) and uncovered exactly how in-chat scheduled prompts work:
+
 1. **Underlying Engine:** DeepAI Code embeds a native SQLite event store at `<user-data-dir>\userdata\statev2.sqlite`.
+
 2. **Schema & Table `scheduled_tasks`:**
    Each scheduled task contains:
    - `task_id`: Unique identifier (e.g. `scheduled-task:f3740c38-48cc-467c-bf70-d02c8d0b41f8`).
@@ -49,18 +52,83 @@ We conducted a deep database investigation across all DeepAI user-data directori
    - `project_id`: Bound workspace ID (e.g. `mcp:17b70cfd-afe4-444c-8bff-58007ca58283` -> `C:\Users\AkshatSinha\Documents\avd\mppsc avd`).
    - `thread_id`: **The exact conversation thread bound to the task** (e.g. `3391fcfd-035a-424a-a353-06df5b7efc3d`, which maps directly to the chat titled `You are DeepAI AVD Mak...` in `orchestration_v2_projection_threads`).
    - `model_selection_json`: Pinned model configuration (e.g. `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}`).
+
 3. **How It Identifies Which Chat & Profile:**
    - **Profile Isolation:** The scheduled task lives strictly inside that profile's `statev2.sqlite`. For example, `C:\Users\AkshatSinha\.deepai-code` had 1 task, while `.deepai-code-aniket` and `.deepai-code-clone01` had 0 tasks.
    - **Chat Identification:** The `thread_id` foreign key points directly to the conversation thread. Whenever the timer triggers, the scheduler dispatches a new turn directly into that thread!
-4. **How to Run In-Chat Automation in Other Profiles (e.g., Aniket or Rakesh):**
-   To create a live automation thread in Aniket (`.deepai-code-clone01`) or Rakesh (`.deepai-rakesh-profile`) that queries work instead of spamming static mail checks:
-   - Create a dedicated "Automation" conversation thread in that window.
-   - Insert a row into that profile's `statev2.sqlite -> scheduled_tasks` table:
-     * `thread_id`: The ID of the dedicated Automation thread.
-     * `schedule_json`: `{"type":"interval","everyMs":300000}` (e.g. 5 minutes or dynamic backoff).
-     * `prompt`: *"Check work pool via 'python tools/coordination/coordination.py --actor deepai-aniket features' for READY work, notify Chief via mail, and compact chat context."*
-     * `enabled`: 1.
-   - This keeps the worker node alert and eager to pull new stories without polluting substantive authoring threads.
+
+4. **Five Chat Configurations for Mak and Aniket (Automation via Scheduled Tasks):**
+
+The following 5 dedicated automation threads shall be created in each profile's DeepAI window, with corresponding rows inserted into that profile's `statev2.sqlite -> scheduled_tasks` table. Each thread is bound to a specific `thread_id` (conversation thread ID) and runs independently without polluting authoring threads.
+
+#### 4.1 Mak Profile (`.deepai-code`) — 5 Automation Threads
+
+| # | Thread Purpose | Thread Title | Schedule | Prompt (injected into chat) | Model Selection |
+|---|----------------|--------------|----------|----------------------------|-----------------|
+| 1 | Mail & Pool Monitor | `Automation: Mail & Pool Check` | `{"type":"interval","everyMs":120000}` (2 min) | "Check work/mailboxes/deepai-avd/ for new dispatches, poll coordination pool via `python tools/coordination/coordination.py --actor deepai-avd features`, acknowledge new mail, and compact context if >90%." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+| 2 | Story Progress Tracker | `Automation: Story Progress` | `{"type":"interval","everyMs":300000}` (5 min) | "Query coordination pool for stories assigned to deepai-avd (US-01, US-02, US-05, US-11, US-12). Report current status, blockers, and next checkpoint. Compact context if >90%." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+| 3 | Static Suite Runner | `Automation: Static Tests` | `{"type":"interval","everyMs":600000}` (10 min) | "Run `python work/tests/h17_static_suite.py` on current H17 staged manuscript. Report PASS/FAIL, zero-dash count, SVG validation, and any regressions. Post results to work/mailboxes/deepai-avd/REPLY.md." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+| 4 | Image Pipeline Coordinator | `Automation: Image Pipeline` | `{"type":"interval","everyMs":180000}` (3 min) | "Check work/mailboxes/auditor-3/REPLY.md for image completion. If H17-IMG-01 done, dispatch H17-IMG-02 to auditor-3/DISPATCH.md. Log dispatch to kilo/REPLY.md. Compact context if >90%." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+| 5 | Context Compactor | `Automation: Context Compaction` | `{"type":"interval","everyMs":900000}` (15 min) | "Check current chat context usage via DeepAI API. If >90%, trigger 'Compact context' action. Log compaction event. Resume monitoring." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+
+**Mak Profile SQLite Inserts (run in `.deepai-code\userdata\statev2.sqlite`):**
+```sql
+INSERT INTO scheduled_tasks (task_id, title, prompt, enabled, schedule_json, project_id, thread_id, model_selection_json) VALUES
+('scheduled-task:mak-mail-monitor', 'Automation: Mail & Pool Check', 'Check work/mailboxes/deepai-avd/ for new dispatches, poll coordination pool via python tools/coordination/coordination.py --actor deepai-avd features, acknowledge new mail, and compact context if >90%.', 1, '{"type":"interval","everyMs":120000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_MAK_1>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}'),
+('scheduled-task:mak-story-tracker', 'Automation: Story Progress', 'Query coordination pool for stories assigned to deepai-avd (US-01, US-02, US-05, US-11, US-12). Report current status, blockers, and next checkpoint. Compact context if >90%.', 1, '{"type":"interval","everyMs":300000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_MAK_2>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}'),
+('scheduled-task:mak-static-tests', 'Automation: Static Tests', 'Run python work/tests/h17_static_suite.py on current H17 staged manuscript. Report PASS/FAIL, zero-dash count, SVG validation, and any regressions. Post results to work/mailboxes/deepai-avd/REPLY.md.', 1, '{"type":"interval","everyMs":600000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_MAK_3>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}'),
+('scheduled-task:mak-image-pipeline', 'Automation: Image Pipeline', 'Check work/mailboxes/auditor-3/REPLY.md for image completion. If H17-IMG-01 done, dispatch H17-IMG-02 to auditor-3/DISPATCH.md. Log dispatch to kilo/REPLY.md. Compact context if >90%.', 1, '{"type":"interval","everyMs":180000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_MAK_4>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}'),
+('scheduled-task:mak-compactor', 'Automation: Context Compaction', 'Check current chat context usage via DeepAI API. If >90%, trigger Compact context action. Log compaction event. Resume monitoring.', 1, '{"type":"interval","everyMs":900000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_MAK_5>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}');
+```
+
+#### 4.2 Aniket Profile (`.deepai-code-clone01`) — 5 Automation Threads
+
+| # | Thread Purpose | Thread Title | Schedule | Prompt (injected into chat) | Model Selection |
+|---|----------------|--------------|----------|----------------------------|-----------------|
+| 1 | Mail & Pool Monitor | `Automation: Mail & Pool Check` | `{"type":"interval","everyMs":120000}` (2 min) | "Check work/mailboxes/deepai-aniket/ for new dispatches, poll coordination pool via `python tools/coordination/coordination.py --actor deepai-aniket features`, acknowledge new mail, and compact context if >90%." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+| 2 | Story Progress Tracker | `Automation: Story Progress` | `{"type":"interval","everyMs":300000}` (5 min) | "Query coordination pool for stories assigned to deepai-aniket (US-03, US-04, US-06, US-07, US-08). Report current status, blockers, and next checkpoint. Compact context if >90%." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+| 3 | Research & Source Fetcher | `Automation: Source Research` | `{"type":"interval","everyMs":600000}` (10 min) | "Run `python tools/research/fetch_sources.py --actor deepai-aniket --story US-03,US-04,US-06`. Fetch primary sources for assigned stories. Save findings to work/research/. Compact context if >90%." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+| 4 | H20 Content Builder | `Automation: H20 Content` | `{"type":"interval","everyMs":600000}` (10 min) | "Advance H20 chapter content for US-04/US-06. Write to staging-h20/20-freedom-movement-mp.staged.html. Verify zero-dash, SVG placement. Compact context if >90%." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+| 5 | Context Compactor | `Automation: Context Compaction` | `{"type":"interval","everyMs":900000}` (15 min) | "Check current chat context usage via DeepAI API. If >90%, trigger 'Compact context' action. Log compaction event. Resume monitoring." | `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}` |
+
+**Aniket Profile SQLite Inserts (run in `.deepai-code-clone01\userdata\statev2.sqlite`):**
+```sql
+INSERT INTO scheduled_tasks (task_id, title, prompt, enabled, schedule_json, project_id, thread_id, model_selection_json) VALUES
+('scheduled-task:aniket-mail-monitor', 'Automation: Mail & Pool Check', 'Check work/mailboxes/deepai-aniket/ for new dispatches, poll coordination pool via python tools/coordination/coordination.py --actor deepai-aniket features, acknowledge new mail, and compact context if >90%.', 1, '{"type":"interval","everyMs":120000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_ANIKET_1>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}'),
+('scheduled-task:aniket-story-tracker', 'Automation: Story Progress', 'Query coordination pool for stories assigned to deepai-aniket (US-03, US-04, US-06, US-07, US-08). Report current status, blockers, and next checkpoint. Compact context if >90%.', 1, '{"type":"interval","everyMs":300000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_ANIKET_2>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}'),
+('scheduled-task:aniket-source-research', 'Automation: Source Research', 'Run python tools/research/fetch_sources.py --actor deepai-aniket --story US-03,US-04,US-06. Fetch primary sources for assigned stories. Save findings to work/research/. Compact context if >90%.', 1, '{"type":"interval","everyMs":600000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_ANIKET_3>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}'),
+('scheduled-task:aniket-h20-builder', 'Automation: H20 Content', 'Advance H20 chapter content for US-04/US-06. Write to staging-h20/20-freedom-movement-mp.staged.html. Verify zero-dash, SVG placement. Compact context if >90%.', 1, '{"type":"interval","everyMs":600000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_ANIKET_4>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}'),
+('scheduled-task:aniket-compactor', 'Automation: Context Compaction', 'Check current chat context usage via DeepAI API. If >90%, trigger Compact context action. Log compaction event. Resume monitoring.', 1, '{"type":"interval","everyMs":900000}', 'mcp:17b70cfd-afe4-444c-8bff-58007ca58283', '<THREAD_ID_ANIKET_5>', '{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}');
+```
+
+4.3 **Deployment Commands (run once per profile):**
+
+```powershell
+# For Mak profile (.deepai-code)
+python tools/update_pinned_automations.py --profile mak --deploy-all
+
+# For Aniket profile (.deepai-code-clone01)
+python tools/update_pinned_automations.py --profile aniket --deploy-all
+
+# Verify all 10 tasks registered
+python tools/check_deepai_statev2.py --profile mak --list-tasks
+python tools/check_deepai_statev2.py --profile aniket --list-tasks
+```
+
+4.4 **Thread ID Mapping (to be filled after thread creation):**
+
+| Profile | Thread | Purpose | Thread ID (fill after creation) |
+|---------|--------|---------|--------------------------------|
+| Mak | 1 | Mail & Pool Monitor | `<THREAD_ID_MAK_1>` |
+| Mak | 2 | Story Progress Tracker | `<THREAD_ID_MAK_2>` |
+| Mak | 3 | Static Suite Runner | `<THREAD_ID_MAK_3>` |
+| Mak | 4 | Image Pipeline Coordinator | `<THREAD_ID_MAK_4>` |
+| Mak | 5 | Context Compactor | `<THREAD_ID_MAK_5>` |
+| Aniket | 1 | Mail & Pool Monitor | `<THREAD_ID_ANIKET_1>` |
+| Aniket | 2 | Story Progress Tracker | `<THREAD_ID_ANIKET_2>` |
+| Aniket | 3 | Research & Source Fetcher | `<THREAD_ID_ANIKET_3>` |
+| Aniket | 4 | H20 Content Builder | `<THREAD_ID_ANIKET_4>` |
+| Aniket | 5 | Context Compactor | `<THREAD_ID_ANIKET_5>` |
 
 ---
 
