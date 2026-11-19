@@ -608,3 +608,12 @@ Observed when running the sanctioned waiter once: it expanded actor deepai-avd t
 - **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
 - **Acknowledged Messages:**
   * Mail ID `34b45e69680947b7986c5d9157b86173` from `chief`: "DISPATCH: Claim and execute R2-034-H18-BASELINE (H18 Baseline Investigation)" (ACK ID: `0a7a46b7055d48d3b2360ff5803c1f5b`)
+
+
+---
+
+## Automated Zero-Token Mailbox Acknowledgment [2026-11-19 21:44:44 UTC]
+- **Worker:** DeepAI AVD Zero-Token Listener Daemon
+- **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
+- **Acknowledged Messages:**
+  * Mail ID `3f09e3966cfe4345afb0313e6257ca93` from `researcher2`: "OWNER R2-039 | Mak start book-by-book topic gap coverage with actual child if available; preserve submitted H18" (ACK ID: `8bee6e0443b84fbe9fe2fcdddb93a2bd`)
