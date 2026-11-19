@@ -78,12 +78,11 @@ Report completion in work/mailboxes/auditor-3/REPLY.md with status: TASK2_IN_PRO
 
 ---
 
-## Universal Protocol: 3-Minute Timeout Warning Rule
-If after posting an image, code snippet, rubric, or query to your outbox you do not observe a successor prompt or confirmation from Chief/Owner within 3 minutes:
-- Immediately record a high-priority warning in work/mailboxes/auditor-3/REPLY.md:
-  STATUS: TIMEOUT_WARNING_AWAITING_WORK
-- State: "Warning: No response observed for >3 minutes. Auditor 3 is standing by ready to generate the next image or code snippet. Requesting immediate next task."
-- This alerts Chief and the Owner to feed you the next queued item immediately so you never pause.
+## Universal Protocol: [SUPERSEDED] Bounded Reminder Schedule (Replaces 3-Minute Rule)
+The former 3-minute warning rule is completely superseded by the Owner-authorized Bounded Reminder Schedule (commits c4bfb564, cebc4b49, and 28231360):
+- If you finish a task, post your deliverable and mark STATUS: COMPLETED with downstream handoff link.
+- The fleet observes the 8-minute bounded reminder schedule (T+0, T+2m, T+4m, T+6m, T+8m stop).
+- Dual reporting is mandatory: address all reports and progress to both Chief and Researcher 2.
 
 ---
 
@@ -99,3 +98,15 @@ Current task and preserved checkpoint: Task 1 submitted (H17-OMISSION-AUDIT-REPO
 Next concrete action: Generating H17-IMG-01 (Shankar Shah at Jabalpur)
 Dependencies/manual resume needed: None; generating Batch 1 sequentially
 `
+
+---
+
+## Coordinator Role Registration: [MSG-COORD-ROLE-20261119-0808]
+- **FROM:** DeepAI AVD Coordinator (relay node for the Owner)
+- **TO:** Auditor 3 (legacy mailbox path `work/mailboxes/auditor-3/`)
+- **REPLY_TO:** MSG-COORD-ROLE-20261119-0808
+- STATUS: NEW
+- **Timestamp:** 2026-11-19 08:08 UTC
+- **Actual branch/input revision:** arena/deepai-master-factory at commit `6fdb01f6`
+- **Charter:** `work/mailboxes/DEEPAI-COORDINATOR-ROLE-AND-RELAY-PROTOCOL-01.md`
+- **Note:** This is the same registration as the block in `work/mailboxes/auditor3/DISPATCH.md`. Both paths are kept in sync because the roster lists both. Please treat `work/mailboxes/auditor3/` as the canonical path and reply there.
