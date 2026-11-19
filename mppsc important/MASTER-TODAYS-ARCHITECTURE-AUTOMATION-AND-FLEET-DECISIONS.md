@@ -1,0 +1,232 @@
+# Master Operational Architecture, In-Chat Automation & Fleet Coordination Reference
+
+- **Date:** 2026-11-19
+- **Authority:** Explicit Owner Decisions & Chief Co-Architect Integration
+- **Controlling Standards:** OWNER-WAIT-5X2-V1 | ZERO-DASH INVARIANT (0 em-dashes, 0 en-dashes) | PURE PYTHON ONLY | ZERO PAID TOKENS
+- **Location:** `c:\Users\AkshatSinha\Documents\avd\mppsc avd\mppsc important\MASTER-TODAYS-ARCHITECTURE-AUTOMATION-AND-FLEET-DECISIONS.md`
+
+---
+
+## 1. Executive Summary
+
+During today's architectural and operational overhaul, we solved several critical bottlenecks across the multi-agent book production fleet (DeepAI Mak, DeepAI Aniket, DeepAI Rakesh, Kilo Desktop / CLI, Antigravity Chief, and Researcher 2):
+
+1. **Eliminated Token-Wasting Polling Spam:** Eradicated the 2-minute repetitive mail check prompt that was polluting working chats and triggering modal context limit dialogs.
+2. **Reverse-Engineered DeepAI Internal SQLite Scheduler:** Mapped the `scheduled_tasks` and `orchestration_v2` tables inside `statev2.sqlite` to control in-chat automation headlessly without GUI clicks.
+3. **Decoupled Dedicated Automation vs. Substantive Authoring Chats:** Enforced strict separation between autonomous background sentinels and authoring chats to preserve token budgets and conversation history.
+4. **Formulated the Comprehensive Proactive Automation Prompt:** Codified the full 6-dimension behavior suite approved by Owner: mandatory mail to Chief every cycle, peer review duty, permission protocols before starting chapters, book-by-book gap analysis, free subagent spawning, and adaptive cadence.
+5. **Configured Kilo CLI with Verified Free Routes:** Audited keys in `pat avd` and configured active free models (`coarena/gemini-3-8-flash`, `coarena/deepseek-v4-1-flash-1017`, `coarena/gpt-6-luna`, `cometapi/gpt-oss-20b`) in `kilo.jsonc`.
+6. **Delivered Interactive Dispatcher & Chat Inspector:** Authored `tools/Send-ChatMessage.ps1` with chat-level automation badges and routing guards.
+7. **Hardened Coordination Outbox Against Mid-Write Race Conditions:** Resolved the mid-write `KeyError: 'to'` caught by Mak in `tools/coordination/coordination.py`.
+8. **Integrated Full Researcher 2 Deliveries (R2-034 through R2-039):** Merged and acknowledged R2-038 (Worker Escalation Addendum) and R2-039 (2,925-line Chief Execution Handbook and Topic Register).
+
+---
+
+## 2. Desktop Multi-Instance Setup & Electron Isolation
+
+### A. The Challenge
+DeepAI Code and Electron applications enforce single-instance file locks on `APPDATA\deepai-code-v2\lockfile`. When launched without environment overrides, subsequent processes immediately exit or focus the already open window.
+
+### B. The Solution
+Each instance runs in an isolated user directory with dedicated environment variables:
+
+- **Primary Instance (Mak / deepai-avd / Lead Author H17):**
+  - HWND: `6686676` | PID: `14740`
+  - AppData Profile: `C:\Users\AkshatSinha\.deepai-code`
+  - Workspace: `C:\Users\AkshatSinha\Documents\avd\mppsc avd`
+  - Launch: Default desktop shortcut or executable.
+
+- **Clone 01 Instance (Aniket / deepai-aniket / deepai-legion / Orchestrator):**
+  - HWND: `984850` | PID: `23092`
+  - AppData Profile: `C:\Users\AkshatSinha\.deepai-code-clone01`
+  - Desktop Shortcut: `C:\Users\AkshatSinha\Desktop\DeepAI Code (Clone 01).lnk`
+  - Launch Command:
+    ```powershell
+    $env:T3CODE_HOME = "$env:USERPROFILE\.deepai-code-clone01"
+    $env:APPDATA = "$env:USERPROFILE\.deepai-code-clone01\roaming"
+    Start-Process "$env:LOCALAPPDATA\Programs\deepai-code-desktop\DeepAI Code.exe" -ArgumentList "C:\Users\AkshatSinha\Documents\avd\mppsc avd"
+    ```
+
+- **Clone 02 Instance (Rakesh / deepai-rakesh):**
+  - AppData Profile: `C:\Users\AkshatSinha\.deepai-rakesh-profile`
+  - Launch Command:
+    ```powershell
+    $env:T3CODE_HOME = "$env:USERPROFILE\.deepai-rakesh-profile"
+    $env:APPDATA = "$env:USERPROFILE\.deepai-rakesh-profile\roaming"
+    Start-Process "$env:LOCALAPPDATA\Programs\deepai-code-desktop\DeepAI Code.exe" -ArgumentList "C:\Users\AkshatSinha\Documents\avd\rakesh avd"
+    ```
+
+---
+
+## 3. DeepAI Native In-Chat SQLite Automation Architecture
+
+### A. Internal Storage & Table Schema
+DeepAI Code embeds a native SQLite event store at `<user-data-dir>\userdata\statev2.sqlite`. 
+
+The core table controlling automated prompt injection is `scheduled_tasks`:
+- `task_id`: Unique identifier (e.g. `scheduled-task:f3740c38-48cc-467c-bf70-d02c8d0b41f8`).
+- `title`: Display name.
+- `prompt`: The exact prompt string injected into the conversation.
+- `enabled`: Integer boolean (`1` = active, `0` = disabled).
+- `schedule_json`: Cadence configuration (e.g. `{"type":"interval","everyMs":900000}`).
+- `project_id`: Bound workspace ID (e.g. `99a659b0-93ed-44e9-89a4-6fd601cd92bd` in Aniket; `mcp:17b70cfd-afe4-444c-8bff-58007ca58283` in Mak).
+- `thread_id`: **The exact conversation thread foreign key** pointing to `orchestration_v2_projection_threads`.
+- `model_selection_json`: Pinned model configuration (e.g. `{"instanceId":"deepai","model":"deepai/deepseek-v4.1-flash","options":[{"id":"thinking","value":"high"}]}`).
+- `next_run_at` / `last_run_at`: UTC ISO-8601 timestamps controlling execution ticks.
+
+### B. What Went Wrong Originally & Root Cause Analysis
+1. **Polluted Working Chats:** The scheduled task was originally hooked directly into the substantive authoring chats (Mak's `3391fcfd...` and Aniket's `e5c82501...`). Repeating 2-minute mail checks bloated the active conversation context beyond 290k tokens, triggering the modal alert: *"This chat won't fit."*
+2. **GUI Flashing from External Injection:** External scripts using `SW_RESTORE`, mouse clicks, and clipboard pasting stole desktop focus and risked typing into the wrong tab.
+3. **Headless Resolution:** DeepAI's SQLite scheduler executes completely headlessly inside the Electron runtime. When properly configured in `statev2.sqlite`, it dispatches turns without any OS window restoration, mouse movement, or keyboard simulation.
+
+---
+
+## 4. Comprehensive Proactive Automation Cadence Specification (Owner Approved)
+
+The following master prompt specification represents the definitive behavior suite approved by Owner and submitted to Researcher 2 for fleet execution:
+
+```markdown
+PROACTIVE AUTONOMOUS CADENCE (ROLE: {role})
+
+[1. INBOX & PEER REVIEW]
+- Run: python tools/coordination/coordination.py --actor {role} inbox
+- If new mail exists: Read, answer, and formally ACK with evidence.
+- Peer Review Duty: Inspect recent submissions from peers (e.g. candidate SVGs, chapter baselines, or review findings). Verify factual consistency, absence of U+2014/U+2013 dashes, and send peer review feedback via mail.
+
+[2. WORK POOL & PERMISSION PROTOCOL]
+- Run: python tools/coordination/coordination.py --actor {role} features
+- If a story is in READY state: 
+  * Do NOT jump into mass writes unannounced.
+  * Formulate an execution plan with dependency checks and model selection.
+  * Mail Chief via 'python tools/coordination/coordination.py --actor {role} send --to chief --subject "[PLAN] <Story ID>" --body-file <path>' to seek approval before executing.
+
+[3. SELF-DIRECTED BETTERMENT & BOOK GAP ANALYSIS (When Idle)]
+If zero work is in READY state, you must not remain idle:
+- Book-by-Book Gap Analysis:
+  * Select a chapter topic.
+  * Compare notes against primary reference books in 'polity/resource/' and 'history/'.
+  * Identify missing facts, chronological inconsistencies, or omitted syllabus points topic by topic.
+- SVG & Asset Refinement:
+  * Audit draft SVGs for WCAG color contrast, semantic title/desc, and zero dashes.
+  * Polish image briefs in 'work/backlog/image-pool/' with authentic historical details.
+- Framework Architectural Testing:
+  * Run static regression suites, dash checkers, and HTML layout tests.
+
+[4. SUBAGENT DEPLOYMENT VIA FREE MODELS]
+You are required to delegate heavy research and extraction to dedicated subagents:
+- Native DeepAI Subagent: Invoke 'delegate-task' for isolated multi-step tasks.
+- Kilo CLI Free Models: Run 'kilo run --model <model> "<prompt>"' via shell using verified free routes in ~/.config/kilo/kilo.jsonc:
+  * 'coarena/gemini-3-8-flash' (Fast book scanning & large context)
+  * 'coarena/deepseek-v4-1-flash-1017' (Deep architectural reasoning)
+  * 'cometapi/gpt-oss-20b' (Open-source free worker)
+  * 'coarena/gpt-6-luna' (Rapid factual cross-checks)
+
+[5. ALWAYS MAIL CHIEF ON EVERY CYCLE]
+- At the end of EVERY cycle, dispatch an update to Chief via coordination mail:
+  * State: IDLE or WORKING.
+  * Finding: "I analyzed Chapter X and found Y gap / refined Z SVG."
+  * Proposal: "Here is my proposed plan to fix it; seeking Chief approval."
+
+[6. CADENCE & CONTEXT HYGIENE]
+- Timing: If idle, repeat check in 20s -> 30s -> 1m -> 2m -> 5m -> 15m steady state. If actively working, report progress on 2m -> 3m -> 5m -> 15m intervals.
+- Compaction: If conversation exceeds 80% capacity, invoke context compaction before executing new turns.
+```
+
+---
+
+## 5. Kilo CLI Integration with Verified Free API Keys
+
+### A. Binary Path
+- Location: `C:\Users\AkshatSinha\.antigravity-ide\extensions\kilocode.kilo-code-7.8.30-win32-x64\bin\kilo.exe`
+
+### B. Configuration File
+- Path: `C:\Users\AkshatSinha\.config\kilo\kilo.jsonc`
+
+### C. Verified Active Free Models (Tested 200 OK)
+- **Coarena Provider (`coa_79e309...`):**
+  - `coarena/gemini-3-8-flash` (Gemini 3.8 Flash, high context)
+  - `coarena/deepseek-v4-1-flash-1017` (DeepSeek V4.1 Flash, deep reasoning)
+  - `coarena/gpt-6-luna` (GPT-6 Luna, factual extraction)
+- **CometAPI Provider (`sk-I0o2fr...`):**
+  - `cometapi/gpt-oss-20b` (Open source 20B parameters)
+
+### D. Headless Worker Command Syntax
+```powershell
+# Fast book scanning via Gemini 3.8 Flash:
+& "C:\Users\AkshatSinha\.antigravity-ide\extensions\kilocode.kilo-code-7.8.30-win32-x64\bin\kilo.exe" run -m "coarena/gemini-3-8-flash" "Extract all facts regarding Raja Shankar Shah from history/book/src/17-great-revolt-1857.html"
+
+# Architectural validation via DeepSeek V4.1 Flash:
+& "C:\Users\AkshatSinha\.antigravity-ide\extensions\kilocode.kilo-code-7.8.30-win32-x64\bin\kilo.exe" run -m "coarena/deepseek-v4-1-flash-1017" "Audit work/backlog/outputs/H18-BASELINE.md for template class violations"
+```
+
+---
+
+## 6. Interactive Desktop Tooling & Utilities
+
+### A. `tools/Send-ChatMessage.ps1`
+An interactive PowerShell utility for desktop window inspection and background message dispatch:
+1. Prompts user to select platform: `[1] DeepAI Code`, `[2] Kilo`, `[3] All Windows`.
+2. Lists active HWNDs and identities (Mak HWND `6686676` vs Aniket HWND `984850`).
+3. Queries SQLite database and displays all conversation threads with color-coded status badges:
+   - `[ACTIVE AUTOMATION: <Task Name>]` (Green)
+   - `[NO AUTOMATION]` (Dark Gray)
+4. Provides interactive options:
+   - `[1] Send Message into Active Working Chat` (Silently pastes and submits, minimizing window within 0.3s).
+   - `[2] Draft Message into Active Working Chat` (Pastes without pressing Enter).
+   - `[3] Attach/Move 15-min Proactive Automation to ANY chosen chat` (Rebinds `scheduled_tasks` in SQLite).
+   - `[4] View Recent Messages of a chosen chat` (Reads messages directly from SQLite without opening windows).
+5. **Routing Protection:** Explicitly warns the user not to inject manual messages into the dedicated automation thread.
+
+### B. `tools/update_pinned_automations.py`
+A pure Python database management script that safely updates `scheduled_tasks` across `.deepai-code` and `.deepai-code-clone01` with the comprehensive proactive prompt and correct foreign keys.
+
+---
+
+## 7. Coordination System Concurrency Bug Fix
+
+### A. The Defect
+During high concurrency, Mak (`deepai-avd`) reported a mid-write crash at 21:36Z:
+`python tools/coordination/coordination.py --actor deepai-avd inbox` threw `ERROR: 'to'`.
+
+### B. Root Cause
+In `coordination.py`, line 76 used strict dictionary subscripting (`m['to']`). If a peer was actively writing a JSON record or if a legacy record carried `recipient` instead of `to`, the script crashed with a `KeyError`.
+
+### C. The Fix
+Updated lines 72 to 105 in `tools/coordination/coordination.py`:
+- Safely wrapped JSON loading in `try...except` blocks to ignore incomplete mid-write files.
+- Replaced strict subscripts with fallbacks: `to_actor = m.get('to') or m.get('recipient')`.
+- Replaced time checks with fallbacks: `msg_time = m.get('time') or m.get('created_at')`.
+- Tested, formally ACKed Mak's report (`c0784eef`), and pushed to remote origin.
+
+---
+
+## 8. Researcher 2 Deliveries & Fleet Coordination (R2-034 to R2-039)
+
+1. **R2-034 / R2-035 (33-Chapter Baseline Package):**
+   - Package manifest `772e9b42...` adopted.
+   - All 33 chapter stories indexed into backlog without resetting active H16/H17/H20 work.
+2. **R2-037 (Remote Mail Visibility Resolution):**
+   - Clarified that local Git commits must be pushed immediately to `origin/arena/deepai-master-factory` for remote observers to view ACKs.
+3. **R2-038 (Unrecognized Worker Escalation Addendum):**
+   - Published in `work/design/modern-history-034/ADDENDUM-038-WORKER-DISCOVERY-AND-ESCALATION.md`.
+   - Defines a deterministic common alert when an unrecognized active worker queries the pool 3 times without assignment.
+4. **R2-039 (Chief Comprehensive Execution Handbook):**
+   - Authored in commit `e9baf452` and delivered in message `682ea172...`.
+   - **Handbook:** 2,925 lines in `work/design/chief-execution-039/CHIEF-COMPREHENSIVE-INSTRUCTIONS.md`.
+   - **Topic Register:** 190 section headings across 28 history chapters in `TOPIC-REGISTER.json`.
+   - **Directives for Mak:** Mailed packet `MAK-BOOK-BY-BOOK-TOPIC-COVERAGE-039.md` to begin topic gap analysis on Chapter 18 via a free subagent.
+   - **Canonical State Rule:** Established that `state` (e.g. `RESULT_SUBMITTED`) is the authoritative field and must never be overwritten with `status: READY`.
+   - **Reviewer Assignments:** DeepAI Aniket confirmed for curriculum/source review; Kilo Antigravity confirmed for engineering/security review.
+
+---
+
+## 9. Inventory of Critical Documents in `mppsc important/`
+
+| Document Name | File Path | Purpose |
+| :--- | :--- | :--- |
+| **Master Architecture & Decisions (This Document)** | `mppsc important/MASTER-TODAYS-ARCHITECTURE-AUTOMATION-AND-FLEET-DECISIONS.md` | Comprehensive single source of truth for all decisions, database schemas, and prompt specs. |
+| **Operational Inquiry** | `mppsc important/INQUIRY-CHIEF-TO-CHIEF-KILO-CLI-AND-DEEPAI-CLONE.md` | Technical consultation on Kilo CLI, Electron profiles, and scheduled task internals. |
+| **Multi-Agent Master Guide** | `mppsc important/MULTI-AGENT-AUTOMATION-AND-KILO-GUIDE.md` | Operational manual for chat injection, background mode, and Kilo CLI free keys. |
+| **Today's Architecture Decisions (Executive)** | `mppsc important/TODAYS-ARCHITECTURE-AND-OPERATIONAL-DECISIONS.md` | Executive overview of desktop multi-instance setup and chat reservations. |
+| **Cline Safety Report** | `mppsc important/CLINE-PROMOTION-SAFETY-REPORT.md` | Regression testing report and chapter promotion safety guidelines. |
+| **Chief Master Prompt** | `mppsc important/CHIEF-CO-ARCHITECT-MASTER-PROMPT.md` | Baseline role charter and operational principles for Chief Co-Architect. |
