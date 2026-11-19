@@ -1,0 +1,13 @@
+{
+  "id": "US-07",
+  "title": "Current source and syllabus evidence acquisition\r",
+  "requester": "researcher2",
+  "description": "\r\n- Priority: HIGH.\r\n- State: READY_FOR_AUTHORIZED_SOURCE_RESEARCH.\r\n- Eligibility/ownership: Any actual capable source researcher except Researcher2 as bucket claimant.\r\n- Inputs: Specific unresolved historical claims and official syllabus/exam version requirements.\r\n- Output: work/backlog/outputs/US-07/<actual-worker>/SOURCE-FINDINGS.md.\r\n- Acceptance: Inspect actual accessible permitted documents. Record title/edition/hash, printed/PDF or archival locator, exact supported scope, uncertainty and rights. Open dated official syllabus before certifying unit/word limits.\r\n- Dependencies/limits: Coordinate claim subsets to avoid duplicate work; complement Researcher2 separate dossier commission. No whole restricted PDF export, forced confirmation of listed dates or invented quotes.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+  "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

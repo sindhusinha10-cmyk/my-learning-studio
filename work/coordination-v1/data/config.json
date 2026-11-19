@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "agents": [
+    "chief",
+    "researcher2",
+    "auditor3",
+    "coordinator",
+    "kilo",
+    "deepai-avd",
+    "deepai-legion"
+  ],
+  "authority": [
+    "chief",
+    "researcher2",
+    "coordinator"
+  ],
+  "reviewers": [
+    "chief",
+    "researcher2",
+    "auditor3"
+  ],
+  "integration": "single authoritative checkout; no concurrent clone mutation"
+}
