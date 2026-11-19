@@ -147,3 +147,16 @@ After each completed task, inspect authoritative remote mail immediately and han
   * System clipboard paste inserts the exact text cleanly.
   * Simulated VK_RETURN triggers execution in the target chat without user manual intervention.
 - Automated Daemon Supervision: Background supervisors monitor task status and dispatch successor assignments automatically upon completion of predecessor milestones.
+
+
+### 8.3 Silent background mode and automatic context compaction recovery
+- **Silent Background Execution:**
+  * By default, prompt injection operates silently without popping up or stealing active desktop focus from the user.
+  * Windows are minimized or kept in background state (`SW_SHOWNOACTIVATE` / `SW_MINIMIZE`) immediately after input delivery.
+- **Handling "This chat won't fit" Context Limit Dialog:**
+  * DeepAI Code displays a modal warning dialog `"This chat won't fit. This message and the chat history exceed the model's estimated capacity."` when context window exceeds 90-95% capacity.
+  * **Automatic Recovery Protocol:**
+    1. Maximize window temporarily (`SW_MAXIMIZE`) or click the modal **Summarize** button at `(window_center_x + 95, window_center_y + 45)`.
+    2. Alternatively, trigger the dedicated **Compact context** button located on the right sidebar at `(window_right - 130, window_top + 280)`.
+    3. Return the window immediately to minimized/background state (`SW_MINIMIZE`) to prevent visual interruption.
+    4. Resubmit the pending message cleanly into the newly compacted conversation.
