@@ -31,7 +31,7 @@ def render():
     'Source/teaching/visual review; technical regression; browser; accessibility; actual print; human/release gates.',
     'Track A continuous claims and Gate F release tracked separately. P10-A/B are lane responsibilities.',
     'Mail sent to Auditor3, Chief, Kilo Aniket and coordinator. Actual audit acknowledgment pending.',
-    'Data illustration, not a browser screenshot. Expand/search the accompanying offline index.html.']):text(40,y+43+j*30,line,17,'#b6c4d8')
+    '30 artifacts mechanically checked with no checked-rule findings. Not source/AT/print acceptance.']):text(40,y+43+j*30,line,17,'#b6c4d8')
     text(40,1662,'Pinned factory: '+data['revision'],14,'#94d6ff')
     im.save(OUT/'chapter-phase-overview.png')
 if __name__=='__main__':render()

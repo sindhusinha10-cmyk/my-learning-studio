@@ -25,3 +25,9 @@ Owner requested continued work, not stopping after requests or treating unavaila
 - R2nexteligiblequeue: reconcileactualmail/receipts, checkreturnedproductionIDfix/semanticreview, substantivechapter/source/teachingomissionreviewagainstapprovedscope, H16canonical/servedbaselineandproposaldecision; do not do author-ownedrepairoracceptowncontribution.
 
 This request has produced real additional work but the whole book and independent audit are NOT complete. Publishing requests does not mean agents have executed them. The current session cannot manufacture independent verdicts, human trials or continuous post-turn reasoning. Preserve the actionable queue and inspect actual returned evidence on continuation rather than claim completion.
+
+## Additional executed book-wide technical work (supersedes earlier29testcount)
+
+Added read-only technical snapshot auditor and8positive/negative tests. Fresh pinned scan checked30artifacts: all28primaryHTMLs, alternateH16v2andH17staging. No findings in checkedhardrules:encoding/scripts/events/duplicateIDs/internalanchors/SVGXML/headingclosure/ARIAIDreferences. This is not a count of acceptedchapters or completephases. Browservisual/source/teaching/AT/print/humanreleaseNOT_RUNbythisscan. Findingsandperfilehasheslinkedinthedashboard, withoutchanging588phaseunknownstoPASS.
+
+All37PythoncoordinationtestsnowPASS; dashboardDOMsmokerepeatedPASSaftertechnicalviewaddition. Latestactualmailscanunread0errors[]; noAuditor3ACKorcompletedindependentauditobserved. Externalpreviewgatewaystillnotverified; directlyviewablePNGandselfcontainedHTMLprovided. No post-turnautonomousreviewclaim.

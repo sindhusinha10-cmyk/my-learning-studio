@@ -5050,5 +5050,660 @@
     ],
     "acceptance": "NOT_GRANTED",
     "remaining": "Verify reviewer artifact/identity/recusal; repair R8/semantic review R9; synchronize all source claims and figure/timeline/text twins; source review remains27rowsopen at current map; human/browser/AT/print/release not established."
+  },
+  "technical_snapshot": {
+    "revision": "0cd35a417e919a73385bab429d00f3408f40aefb",
+    "scope": "Mechanical snapshot, not completion audit. All primary-named History manuscripts plus alternate H16/staged H17; do not count alternates as extra chapters.",
+    "files_checked": 30,
+    "primary_files_checked": 28,
+    "files_with_hard_rule_findings": 0,
+    "NOT_RUN": [
+      "Primary/secondary factual verification",
+      "Teaching/prerequisite completeness",
+      "Actual browser visual rendering",
+      "Keyboard/screen reader",
+      "Actual monochrome PDF/print",
+      "Human learner transfer/release"
+    ],
+    "results": [
+      {
+        "path": "history/book/src/01-ancient-sources-stone-age.html",
+        "sha256": "02c61a2d9dfb4ac6259a7594062257c916f5f50c04ad619b2d4b591b8e29a796",
+        "bytes": 16002,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/02-indus-valley-civilization.html",
+        "sha256": "2104099f7e49d2870c916d44dc4de01a0171ce5b9751031d63944c3752204531",
+        "bytes": 8735,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/03-vedic-age-philosophy.html",
+        "sha256": "3e125aba3677c504707aa80126e37bb1410c64b7e832ce0342f022a49f6bcfa9",
+        "bytes": 8614,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/04-mahajanapadas-buddhism-jainism.html",
+        "sha256": "e6a580c67c23fb2f2bb2da5aa982e873884675a93a2d5fc5a784b46514803923",
+        "bytes": 9041,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+        "sha256": "df61e54eca369910cbfb3ab702ba1f4d8a399b1d8c33f9eea3b1308cbbaf3293",
+        "bytes": 39094,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/06-post-mauryan-dynasties-art.html",
+        "sha256": "d338066e96861f997b63bfd0816c47158fbbf6bd1c78c30475f01810f63d7c82",
+        "bytes": 8825,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/07-gupta-empire-classical-age.html",
+        "sha256": "53f5685a6e2eee5dd8b55786e4c288032efdbc349f63a5c2c13a92cd86a01586",
+        "bytes": 25471,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": [
+            "https://www.britannica.com/biography/Chandragupta-II",
+            "https://www.britannica.com/biography/Varahamihira"
+          ]
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/08-post-gupta-harsha-kannauj.html",
+        "sha256": "9b89aef83b0bdbcc318d1f345ec549a6d9c0d848ce67ac69524fef298e46c24f",
+        "bytes": 9388,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/09-delhi-sultanate.html",
+        "sha256": "8d44c7b8a5fe912606a564717ae4c003376222bed95afc746ad7cb3968524c90",
+        "bytes": 20587,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/10-vijayanagara-bahmani.html",
+        "sha256": "eed7fc75211dc089698c93d87db169f4a9ba0fe42ded946966396dc14d05ea3a",
+        "bytes": 18364,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/11-mughal-empire.html",
+        "sha256": "d686fd1419e9251a57768184b9c15fd36c52f51f376f9becf7f5325b6698f848",
+        "bytes": 25056,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": [
+            "https://timesofindia.indiatimes.com/city/agra/statues-of-akbars-navratnas-to-come-up-in-fatehpur-sikri-fort/articleshow/45514859.cms"
+          ]
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/12-bhakti-sufi.html",
+        "sha256": "da02e07e78f27538a7038054507fd67c8be4a26a7b595fe7119aa264d5bab892",
+        "bytes": 10094,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/13-maratha-empire.html",
+        "sha256": "a7b0906c1ed8d0acc690d030a1e5b763d754bf93c285021cf3a21f07aacb6e55",
+        "bytes": 25114,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/14-late-mughal.html",
+        "sha256": "59109ca129a770e2bc0b8f4e99bce10f630f96aba790cca52c44b4a8e174ecab",
+        "bytes": 10164,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/15-sikh-empire.html",
+        "sha256": "4c4819faef295176a3f5e13916971f4a44d9368abcb68e90299c707ac6a283e0",
+        "bytes": 10363,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/16-advent-europeans-expansion-v2.html",
+        "sha256": "3d5c6a4cfef50dfc403055e2d6a83fbed90c121c37d777b543060f77e54bd9e8",
+        "bytes": 129987,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/16-advent-europeans-expansion.html",
+        "sha256": "1b0233e0a36221188ccdcca225336b88ee994d52a376f2a2001e6faf56c813f1",
+        "bytes": 55944,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/17-great-revolt-1857.html",
+        "sha256": "3167994e2bf45c57da3f2bfb651fa1d84040da7535b78ade6676239032fb9aca",
+        "bytes": 124623,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/18-socio-religious-reform-movements.html",
+        "sha256": "e42d514260cf99d7c65bcb7e94953eb676f3ef42d855521b72934f57878873c9",
+        "bytes": 27636,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/19-early-nationalism-inc.html",
+        "sha256": "50e1c546e44c596b77194d2540ee454d3892a969e57b2cd9750a8f9ce530eb16",
+        "bytes": 27896,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/20-gandhian-era-mass-movements.html",
+        "sha256": "fd868c0e9fc89bc83cbabe8d470387476f3eec742401486d861337f9d560a437",
+        "bytes": 30302,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/21-revolutionary-movements.html",
+        "sha256": "dcced0768d19b604fac1a04cc192618a3acb5d44891ad5ca465d524a287339ca",
+        "bytes": 28453,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/22-peasant-tribal-trade-union.html",
+        "sha256": "ae8d04548fb30c322fd16610a2f7006fcb73558dab803442e1525d5cb5b3aad0",
+        "bytes": 27978,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/23-subhas-bose-ina-final-surge.html",
+        "sha256": "ba9e93204ca5ff95a43da7dead55ee952225cfe3865a72cd16d4b28127b76a43",
+        "bytes": 27713,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/24-partition-independence-integration.html",
+        "sha256": "25529aa8f39ffc1e2f089554da184bc25a9dfeb6dfd6201e5acd074592e04349",
+        "bytes": 29707,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/25-major-dynasties-of-madhya-pradesh.html",
+        "sha256": "f0c0b6a4888d059208c148199bd9752f22cec828d8e0a1683fc059023537cf3f",
+        "bytes": 61750,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/26-tribal-and-regional-freedom-fighters-of-mp.html",
+        "sha256": "99ab18fa947020428163ef0a269dbbad516a7806032c8883a2d3fd206d3ce97d",
+        "bytes": 50158,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": [
+            "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1756123",
+            "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2189915"
+          ]
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/27-world-heritage-and-historic-monuments-of-mp.html",
+        "sha256": "b0cd33d8b2571f90ac7d06045b14d3298d066aec45c6e2cdc76afbb1431c9a12",
+        "bytes": 47848,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "history/book/src/28-art-architecture-festivals-literature-mp.html",
+        "sha256": "8148f09446a647f59dfe84ac00fa1d608d9ad9262cfc272823da0f1853d5936b",
+        "bytes": 54772,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      },
+      {
+        "path": "work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html",
+        "sha256": "beb63427df1dec8f72914d4ee1b398cc411315fd9d76a27d46620772090f9455",
+        "bytes": 136344,
+        "technical_verdict": "NO_FINDINGS_IN_CHECKED_RULES",
+        "failed_rule_groups": [],
+        "findings": {
+          "forbidden_dash_count": 0,
+          "script_elements": 0,
+          "inline_event_handler_count": 0,
+          "duplicate_ids": [],
+          "broken_same_document_anchors": [],
+          "missing_relative_reference_candidates": [],
+          "svg_xml_errors": [],
+          "heading_parse_errors": [],
+          "images_missing_alt_attribute": 0,
+          "unresolved_aria_labelledby": [],
+          "external_resource_or_link_references": []
+        },
+        "limits": "Missing relative references require served-route/build resolution, not automatically defects. Alt presence not semantic adequacy. SVG XML not visual accuracy. No factual/source/teaching/browser/AT/print/human/release acceptance."
+      }
+    ]
   }
 }
