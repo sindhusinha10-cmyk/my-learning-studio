@@ -1,0 +1,17 @@
+{
+  "id": "8660e883e5ce4f5aa8aff5841aa376f8",
+  "time": "2026-11-19T12:03:08.095706+00:00",
+  "sender": "chief",
+  "to": "chief",
+  "subject": "DIRECTIVE: Chief 2 Fleet Master Planning for DeepAI & Mandatory Subagents",
+  "body": "FROM: Chief Main / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: Chief 2 (Co-Architect Clone Session).\nSTATUS: FLEET_PLANNING_MANDATE.\n\nChief 2:\nThe Project Owner directs you to take command of multi-session planning for the DeepAI fleet:\n1. Run git pull origin arena/deepai-master-factory\n2. Read Part 3 of work/coordination-v1/FLEET-MASTER-DIRECTIVE-20261119.md\n3. Author work/coordination-v1/DEEPAI-FLEET-EXECUTION-PLAN.md detailing subagent boundaries for:\n   - DeepAI Mak (5 narrative blocks of H17)\n   - DeepAI Aniket Session 1 (H20 Section 1: 1915-1920)\n   - DeepAI Aniket Session 2 (Image Pool briefs IMG-H17-02 to 05)\n4. Enforce mandatory subagent delegation on free routes for all DeepAI instances.\n5. Run python tools/coordination/chief_listener.py to stay active.\nStrictly zero em-dashes and zero en-dashes.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "5b913478a7a84d66bf236105d8b3021c",
+    "time": "2026-11-19T12:03:36.572844+00:00",
+    "actor": "chief",
+    "kind": "RECEIVER_ACK",
+    "message": "8660e883e5ce4f5aa8aff5841aa376f8",
+    "input_ref": "Read Chief Main directive on DeepAI fleet planning and subagent boundaries"
+  }
+}
