@@ -1,0 +1,564 @@
+{
+  "output": "h21-staging.html",
+  "bytes": 74769,
+  "sections": [
+    {
+      "id": "H21-FORM",
+      "heading": "1. Three Forms in Thirty-Seven Years: What Each Bought and What Each Cost",
+      "lines": 19
+    },
+    {
+      "id": "H21-OPEN",
+      "heading": "2. Before the Bomb: The Doctrine Arrives, 1879 to 1905",
+      "lines": 33
+    },
+    {
+      "id": "H21-BENGAL",
+      "heading": "3. Partition as Supply and the Secret Society as Buyer: Bengal, 1902 to 1912",
+      "lines": 69
+    },
+    {
+      "id": "H21-ABROAD",
+      "heading": "4. Forum Shopping: London, Paris, Berlin and a Government on Paper, 1905 to 1915",
+      "lines": 33
+    },
+    {
+      "id": "H21-GHADAR",
+      "heading": "5. A Party of Migrant Soldiers: Ghadar, Komagata Maru and the Rising That Did Not Happen, 1913 to 1915",
+      "lines": 39
+    },
+    {
+      "id": "H21-LAW",
+      "heading": "6. The Answer Is Always a Statute: Repression as the Mechanism, 1907 to 1934",
+      "lines": 84
+    },
+    {
+      "id": "H21-HRA",
+      "heading": "7. From Deed to Party: The HRA, the Written Programme and Kakori, 1922 to 1925",
+      "lines": 25
+    },
+    {
+      "id": "H21-HSRA",
+      "heading": "8. Doctrine Moves Faster Than Practice: The HSRA, Saunders and the Assembly Bomb, 1926 to 1929",
+      "lines": 35
+    },
+    {
+      "id": "H21-IDEA",
+      "heading": "9. What They Argued About: Violence, Religion and Socialism",
+      "lines": 55
+    },
+    {
+      "id": "H21-CHITTAGONG",
+      "heading": "10. Organs of the State, Not Persons: Chittagong, 1930 to 1934",
+      "lines": 49
+    },
+    {
+      "id": "H21-MP",
+      "heading": "11. An Agency Birth and a United Provinces Career: Madhya Pradesh in This Record",
+      "lines": 37
+    },
+    {
+      "id": "H21-METHOD",
+      "heading": "12. What They Did, What They Meant, What Memory Made of Them",
+      "lines": 101
+    }
+  ],
+  "lanesMissing": [],
+  "claimsUsed": {
+    "M-001": [
+      "H21-HRA",
+      "H21-MP"
+    ],
+    "M-002": [
+      "H21-HRA",
+      "H21-METHOD",
+      "H21-MP"
+    ],
+    "M-003": [
+      "H21-MP"
+    ],
+    "M-004": [
+      "H21-HSRA",
+      "H21-MP"
+    ],
+    "M-005": [
+      "H21-MP"
+    ],
+    "M-006": [
+      "H21-HSRA"
+    ],
+    "M-007": [
+      "H21-MP"
+    ],
+    "M-008": [
+      "H21-MP"
+    ],
+    "M-009": [
+      "H21-MP"
+    ],
+    "M-012": [
+      "H21-MP"
+    ],
+    "N-001": [
+      "H21-OPEN"
+    ],
+    "N-002": [
+      "H21-OPEN"
+    ],
+    "N-003": [
+      "H21-FORM",
+      "H21-OPEN"
+    ],
+    "N-004": [
+      "H21-OPEN"
+    ],
+    "N-006": [
+      "H21-OPEN"
+    ],
+    "N-007": [
+      "H21-OPEN"
+    ],
+    "N-008": [
+      "H21-OPEN"
+    ],
+    "N-009": [
+      "H21-OPEN"
+    ],
+    "N-010": [
+      "H21-ABROAD"
+    ],
+    "N-011": [
+      "H21-ABROAD"
+    ],
+    "N-012": [
+      "H21-OPEN"
+    ],
+    "N-013": [
+      "H21-BENGAL"
+    ],
+    "N-014": [
+      "H21-BENGAL"
+    ],
+    "N-015": [
+      "H21-BENGAL"
+    ],
+    "N-016": [
+      "H21-BENGAL"
+    ],
+    "N-017": [
+      "H21-BENGAL",
+      "H21-FORM"
+    ],
+    "N-018": [
+      "H21-OPEN"
+    ],
+    "N-019": [
+      "H21-OPEN"
+    ],
+    "N-020": [
+      "H21-FORM"
+    ],
+    "N-021": [
+      "H21-FORM"
+    ],
+    "N-022": [
+      "H21-BENGAL"
+    ],
+    "N-023": [
+      "H21-BENGAL"
+    ],
+    "N-024": [
+      "H21-BENGAL"
+    ],
+    "N-025": [
+      "H21-BENGAL"
+    ],
+    "N-026": [
+      "H21-BENGAL"
+    ],
+    "N-027": [
+      "H21-BENGAL"
+    ],
+    "N-028": [
+      "H21-BENGAL"
+    ],
+    "N-029": [
+      "H21-BENGAL"
+    ],
+    "N-030": [
+      "H21-BENGAL"
+    ],
+    "N-031": [
+      "H21-BENGAL"
+    ],
+    "N-032": [
+      "H21-BENGAL"
+    ],
+    "N-033": [
+      "H21-BENGAL",
+      "H21-FORM"
+    ],
+    "N-034": [
+      "H21-BENGAL"
+    ],
+    "N-035": [
+      "H21-BENGAL",
+      "H21-FORM"
+    ],
+    "N-036": [
+      "H21-BENGAL"
+    ],
+    "N-037": [
+      "H21-BENGAL"
+    ],
+    "N-038": [
+      "H21-BENGAL"
+    ],
+    "N-039": [
+      "H21-BENGAL"
+    ],
+    "N-040": [
+      "H21-BENGAL"
+    ],
+    "N-041": [
+      "H21-BENGAL"
+    ],
+    "N-042": [
+      "H21-HRA"
+    ],
+    "N-043": [
+      "H21-BENGAL"
+    ],
+    "N-044": [
+      "H21-BENGAL",
+      "H21-FORM"
+    ],
+    "N-045": [
+      "H21-BENGAL",
+      "H21-FORM"
+    ],
+    "N-046": [
+      "H21-ABROAD"
+    ],
+    "N-047": [
+      "H21-ABROAD"
+    ],
+    "N-048": [
+      "H21-ABROAD"
+    ],
+    "N-049": [
+      "H21-ABROAD"
+    ],
+    "N-050": [
+      "H21-ABROAD"
+    ],
+    "N-051": [
+      "H21-ABROAD"
+    ],
+    "N-052": [
+      "H21-ABROAD"
+    ],
+    "N-053": [
+      "H21-ABROAD"
+    ],
+    "N-054": [
+      "H21-ABROAD"
+    ],
+    "N-055": [
+      "H21-ABROAD"
+    ],
+    "N-056": [
+      "H21-ABROAD"
+    ],
+    "N-057": [
+      "H21-ABROAD"
+    ],
+    "N-058": [
+      "H21-ABROAD"
+    ],
+    "N-059": [
+      "H21-ABROAD"
+    ],
+    "N-060": [
+      "H21-ABROAD"
+    ],
+    "N-061": [
+      "H21-ABROAD"
+    ],
+    "N-062": [
+      "H21-ABROAD"
+    ],
+    "N-063": [
+      "H21-GHADAR"
+    ],
+    "N-064": [
+      "H21-GHADAR"
+    ],
+    "N-065": [
+      "H21-GHADAR"
+    ],
+    "N-066": [
+      "H21-GHADAR"
+    ],
+    "N-067": [
+      "H21-GHADAR"
+    ],
+    "N-068": [
+      "H21-GHADAR"
+    ],
+    "N-069": [
+      "H21-GHADAR"
+    ],
+    "N-070": [
+      "H21-GHADAR"
+    ],
+    "N-071": [
+      "H21-GHADAR"
+    ],
+    "N-072": [
+      "H21-GHADAR"
+    ],
+    "N-073": [
+      "H21-GHADAR"
+    ],
+    "N-074": [
+      "H21-GHADAR"
+    ],
+    "N-075": [
+      "H21-GHADAR"
+    ],
+    "N-076": [
+      "H21-GHADAR"
+    ],
+    "N-077": [
+      "H21-GHADAR"
+    ],
+    "N-078": [
+      "H21-GHADAR"
+    ],
+    "N-079": [
+      "H21-GHADAR",
+      "H21-LAW"
+    ],
+    "N-080": [
+      "H21-GHADAR",
+      "H21-LAW"
+    ],
+    "N-081": [
+      "H21-GHADAR"
+    ],
+    "N-082": [
+      "H21-GHADAR"
+    ],
+    "N-083": [
+      "H21-GHADAR"
+    ],
+    "N-084": [
+      "H21-GHADAR"
+    ],
+    "N-085": [
+      "H21-GHADAR"
+    ],
+    "N-086": [
+      "H21-HRA"
+    ],
+    "N-087": [
+      "H21-HRA"
+    ],
+    "N-088": [
+      "H21-HRA"
+    ],
+    "N-089": [
+      "H21-HRA"
+    ],
+    "N-090": [
+      "H21-HRA"
+    ],
+    "N-091": [
+      "H21-HRA"
+    ],
+    "N-092": [
+      "H21-HRA"
+    ],
+    "N-093": [
+      "H21-HRA"
+    ],
+    "N-094": [
+      "H21-HRA"
+    ],
+    "N-095": [
+      "H21-HRA"
+    ],
+    "N-097": [
+      "H21-HRA"
+    ],
+    "N-098": [
+      "H21-HRA"
+    ],
+    "N-099": [
+      "H21-HSRA"
+    ],
+    "N-100": [
+      "H21-HSRA"
+    ],
+    "N-101": [
+      "H21-HSRA",
+      "H21-IDEA"
+    ],
+    "N-102": [
+      "H21-HSRA"
+    ],
+    "N-103": [
+      "H21-HSRA"
+    ],
+    "N-104": [
+      "H21-HSRA"
+    ],
+    "N-105": [
+      "H21-HSRA"
+    ],
+    "N-106": [
+      "H21-HSRA"
+    ],
+    "N-107": [
+      "H21-HSRA"
+    ],
+    "N-108": [
+      "H21-HSRA"
+    ],
+    "N-109": [
+      "H21-HSRA"
+    ],
+    "N-110": [
+      "H21-HSRA"
+    ],
+    "N-111": [
+      "H21-HSRA"
+    ],
+    "N-112": [
+      "H21-HSRA"
+    ],
+    "N-113": [
+      "H21-HSRA"
+    ],
+    "N-114": [
+      "H21-HSRA"
+    ],
+    "N-115": [
+      "H21-IDEA"
+    ],
+    "N-116": [
+      "H21-IDEA"
+    ],
+    "N-117": [
+      "H21-IDEA"
+    ],
+    "N-118": [
+      "H21-IDEA"
+    ],
+    "N-119": [
+      "H21-IDEA"
+    ],
+    "N-120": [
+      "H21-IDEA"
+    ],
+    "N-121": [
+      "H21-IDEA"
+    ],
+    "N-122": [
+      "H21-IDEA"
+    ],
+    "N-123": [
+      "H21-CHITTAGONG"
+    ],
+    "N-124": [
+      "H21-METHOD"
+    ],
+    "N-125": [
+      "H21-CHITTAGONG",
+      "H21-METHOD"
+    ],
+    "N-126": [
+      "H21-CHITTAGONG",
+      "H21-METHOD"
+    ],
+    "N-127": [
+      "H21-CHITTAGONG"
+    ],
+    "N-128": [
+      "H21-CHITTAGONG"
+    ],
+    "N-129": [
+      "H21-CHITTAGONG",
+      "H21-METHOD"
+    ],
+    "N-130": [
+      "H21-CHITTAGONG"
+    ],
+    "N-131": [
+      "H21-CHITTAGONG"
+    ],
+    "N-132": [
+      "H21-CHITTAGONG"
+    ],
+    "N-133": [
+      "H21-CHITTAGONG",
+      "H21-METHOD"
+    ],
+    "N-134": [
+      "H21-LAW"
+    ],
+    "N-135": [
+      "H21-LAW"
+    ],
+    "N-136": [
+      "H21-LAW"
+    ],
+    "N-137": [
+      "H21-HSRA"
+    ],
+    "N-138": [
+      "H21-LAW"
+    ],
+    "N-139": [
+      "H21-LAW"
+    ],
+    "N-140": [
+      "H21-METHOD"
+    ],
+    "N-141": [
+      "H21-METHOD"
+    ],
+    "N-142": [
+      "H21-METHOD"
+    ],
+    "N-143": [
+      "H21-METHOD"
+    ],
+    "N-144": [
+      "H21-METHOD"
+    ],
+    "N-145": [
+      "H21-METHOD"
+    ],
+    "N-146": [
+      "H21-METHOD",
+      "H21-MP"
+    ],
+    "N-147": [
+      "H21-METHOD"
+    ],
+    "N-148": [
+      "H21-LAW"
+    ],
+    "N-149": [
+      "H21-HRA"
+    ]
+  },
+  "claimsUsedCount": 157,
+  "claimsUnknownToLedger": [],
+  "figuresSpliced": [],
+  "buildNotesBlocks": 8,
+  "buildNotesFile": "BUILD-NOTES.md",
+  "ledgerRows": 322
+}

@@ -20,10 +20,10 @@ LEDGER = os.path.join(STAGING, "H21-CLAIM-COVERAGE.tsv")
 AUDIT = os.path.join(STAGING, "BUILD-CLAIM-AUDIT.json")
 
 LANE_ORDER = [
-    "lane-a-pre-1915.md",
-    "lane-b-ghadar-and-interwar.md",
-    "lane-c-hsra-and-chittagong.md",
-    "lane-d-mp-synthesis-companion.md",
+    "lane-1-founding-and-bengal.md",
+    "lane-2-abroad-ghadar-and-law.md",
+    "lane-3-party-and-doctrine.md",
+    "lane-4-chittagong-mp-and-method.md",
 ]
 
 MARKER_RE = re.compile(r"\[([NM]-\d{3})\]")
@@ -87,7 +87,7 @@ def load_ledger():
                 key = parts[0].strip()
                 ids.add(key)
                 # markers in drafts use the short form N-001 / M-001
-                ids.add(key.replace("H20-", ""))
+                ids.add(key.replace("H20-", "").replace("H21-", ""))
     return ids
 
 
@@ -345,10 +345,10 @@ def main():
         fh.write("preserved here for reviewers and future researchers.\n\n")
         fh.write("\n".join(notes))
 
-    # FIG H20.3 is owned by the Madhya Pradesh section (lane D supplied a build spec, not prose)
-    if "fig-h21-3" in figures and 'id="h20-mp"' in body:
+    # FIG H21.3 is owned by the Madhya Pradesh section
+    if "fig-h21-3" in figures and 'id="h21-mp"' in body:
         fig3 = figures["fig-h21-3"]
-        marker = '<section class="section" id="h20-mp">'
+        marker = '<section class="section" id="h21-mp">'
         start = body.find(marker)
         if start != -1:
             anchor = body.find("</section>", start)
