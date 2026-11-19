@@ -52,7 +52,8 @@
       "stories": [
         "US-08",
         "US-13",
-        "R2-015-SESSION-ROUTES"
+        "R2-015-SESSION-ROUTES",
+        "R2-038-UNRECOGNIZED-WORKER-ESCALATION"
       ],
       "policy": "BOUNDED_SUPPORT_NOT_NEW_INFRASTRUCTURE"
     },
@@ -809,6 +810,14 @@
       "reconcile-all-eight-work-families",
       "independent-baseline-review",
       "propose-atomic-next-stories"
+    ],
+    "R2-038-UNRECOGNIZED-WORKER-ESCALATION": [
+      "restricted-discovery-intake",
+      "actual-attempt-and-active-session-evidence",
+      "idempotent-common-alert-outbox",
+      "eligible-offers-and-single-fenced-claim",
+      "webapp-state-and-recovery",
+      "independent-negative-and-live-pilot-review"
     ]
   }
 }

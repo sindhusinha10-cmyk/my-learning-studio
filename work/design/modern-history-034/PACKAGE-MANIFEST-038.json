@@ -1,0 +1,49 @@
+{
+  "parent_package_commit": "e435ec72",
+  "parent_manifest_sha256": "772e9b42fdeabefe372d7f08d85eb681ef764d060767be6af81fc5aec77be511",
+  "status": "PROPOSED_FOR_ACTUAL_PEER_REVIEW",
+  "files": [
+    {
+      "path": "work/design/modern-history-034/ADDENDUM-038-WORKER-DISCOVERY-AND-ESCALATION.md",
+      "sha256": "0d06c8b446c38161b7e145028267c51b409328065a6541705d95230a45707379"
+    },
+    {
+      "path": "work/design/modern-history-034/worker-escalation.schema.json",
+      "sha256": "19eb8f376984cd3f9a9621cccd261e53e768f77d04d0b9dae6ab236bdcd30b69"
+    },
+    {
+      "path": "work/design/modern-history-034/TRACEABILITY-038.json",
+      "sha256": "a4e07a87f3ba218c77717e3bf575531e4b2dd40b88d76444426156b56cdfc443"
+    },
+    {
+      "path": "tools/coordination/plan_idle_worker_escalation.py",
+      "sha256": "3ee47a6a1e3574a4765b79c623b275dc5d08f4c12161539f2fe1dd0c701600a5"
+    },
+    {
+      "path": "tests/coordination/test_idle_worker_escalation.py",
+      "sha256": "83586364e33450243e4656d9fbe7b509d3e573a4c124d0f81ddb6824cc744987"
+    },
+    {
+      "path": "tests/coordination/test_design_traceability.py",
+      "sha256": "25c6802bd3413379ec307852bfa68c1671e560c3db662d6c2dfab245fe938032"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-038-UNRECOGNIZED-WORKER-ESCALATION.json",
+      "sha256": "4316cc52a2e2f50728bac8d345a9df16bb85bfccd483f24d597dce59f3c27db7"
+    },
+    {
+      "path": "work/backlog/features/catalog.json",
+      "sha256": "6290e465351b0f6503d7574a966e209405b89d7f4dbc03544c86cce27b166f8d"
+    }
+  ],
+  "validation": {
+    "python_coordination_tests": 71,
+    "new_escalation_policy_tests": 15,
+    "result": "PASS",
+    "JSON": "PASS_PARSE_ONLY",
+    "authenticated_intake": "NOT_IMPLEMENTED",
+    "durable_fanout_and_CAS": "NOT_IMPLEMENTED",
+    "live_three_attempt_pilot": "NOT_RUN"
+  },
+  "limits": "Pureplanneronly,noactualbroadcast/registration/assignment/wake. Existingcatalogtestupdatedtoallowonlydocumentedaddendumstorymembership,preservingalloldfieldsandmemberships."
+}

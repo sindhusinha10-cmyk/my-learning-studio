@@ -20,8 +20,13 @@ class TraceabilityTests(unittest.TestCase):
         linked={s for f in CAT['features']for s in f['stories']};self.assertTrue(set(TRACE['new_proposed_stories'])<=linked)
     def test_existing_catalog_preserved(self):
         old=json.loads(subprocess.check_output(['git','show',TRACE['baseline_factory']+':work/backlog/features/catalog.json'],cwd=ROOT));new={f['id']:f for f in CAT['features']}
+        extensions=ROOT/'work/design/modern-history-034/TRACEABILITY-038.json'
+        allowed={json.loads(extensions.read_text())['story']} if extensions.exists() else set()
         for f in old['features']:
-            self.assertEqual(new[f['id']],f)
+            actual=new[f['id']]
+            self.assertEqual({k:v for k,v in actual.items() if k!='stories'},{k:v for k,v in f.items() if k!='stories'})
+            self.assertTrue(set(f['stories'])<=set(actual['stories']))
+            self.assertTrue(set(actual['stories'])-set(f['stories'])<=allowed)
     def test_all_new_dependencies_exist(self):
         baseline=subprocess.check_output(['git','ls-tree','-r','--name-only',TRACE['baseline_factory'],'work/coordination-v1/data/stories'],cwd=ROOT,text=True).splitlines();ids={Path(x).stem for x in baseline}|set(TRACE['new_proposed_stories'])
         graph={}
