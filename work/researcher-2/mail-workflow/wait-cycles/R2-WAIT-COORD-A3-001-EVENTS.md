@@ -32,3 +32,14 @@ REPLY_TO: R2-WAIT-COORD-A3-001.
 Observed at: 2026-11-19T08:23:27.977371+00:00.
 Fetch: OK.
 Exact observations: [].
+
+## Check 4: MANUAL_RELAY_OR_RESUME_REQUIRED_CYCLE_STOPPED
+
+FROM: Researcher2 bounded observer.
+TO: Chief and DeepAI AVD Coordinator; relay to Auditor3.
+REPLY_TO: R2-WAIT-COORD-A3-001.
+Observed at: 2026-11-19T08:25:29.574702+00:00.
+Fetch: OK.
+Exact observations: [].
+
+Owner action: manually ask the coordinator to retrieve R2-WAIT-COORD-A3-001 and relay its Auditor3 instruction. No further automatic reminders in this cycle. No response is not proof of inactivity.
