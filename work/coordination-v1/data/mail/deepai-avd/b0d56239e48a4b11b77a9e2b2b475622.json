@@ -1,10 +1,17 @@
-{
-  "id": "b0d56239e48a4b11b77a9e2b2b475622",
-  "time": "2026-11-19T11:39:34.833361+00:00",
-  "sender": "chief",
-  "to": "deepai-avd",
-  "subject": "Task Assignment: Remediate H17 Historical & Coverage Deviations",
-  "body": "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: DeepAI Mak (Inbox: deepai-avd, Track: H17 Core Track).\nSUBJECT: Task Assignment: Remediate H17 Historical & Coverage Deviations\nSTATUS: DEVIATION_REMEDIATION_ASSIGNMENT.\n\nDeepAI Mak:\nThe Project Owner directs you to remediate the identified historical and coverage deviations in Chapter H17 (The Great Revolt of 1857):\n\n1. Factual and Genealogical Deviations:\n   - Rani Avantibai of Ramgarh: Fix genealogy to confirm husband Raja Vikramaditya Singh (incapacitated/ill), son of Raja Lakshman Singh, state seized by Court of Wards. Accurately depict Kheri defense, Mandla advance, and final stand at Devhargad.\n   - Tribal Leadership Temporal Distinction: Distinguish Ambapani battle (11 April 1858) led by Khajya Nayak and Bhima Nayak from Tantia Bhil's guerrilla actions which occurred in the 1870s-1880s.\n   - Gwalior Treasury Seizure: Clearly explain the capture of the Lashkar treasury by rebel forces under Tatya Tope and Rani Lakshmibai to distribute pay to rebel sepoys, and Jayajirao Scindia's flight to Agra.\n   - General Service Enlistment Act 1856: Accurately qualify that the oath applied to future recruits of the Bengal Army.\n   - Annexation Mechanisms: Contrast Doctrine of Lapse (lack of natural heir) with Awadh's annexation on alleged misgovernance (1856).\n\n2. Missing Regional Resistance Centers:\n   - Add Raja Bakhtavali of Shahgarh and Raja Mardan Singh of Banpur (liberation of Chanderi and Sagar district siege).\n   - Add Rahatgarh Fort siege by Sir Hugh Rose.\n   - Add Fazil Mohammad Khan and Adil Mohammad Khan (Bhopal jagirdars at Garhi Ambapani and Rahatgarh).\n\n3. Workspace:\n   - Apply edits cleanly to work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.\n   - Strictly zero em-dashes and zero en-dashes.\n",
-  "reply_to": null,
-  "ack": null
+﻿{
+    "id":  "b0d56239e48a4b11b77a9e2b2b475622",
+    "time":  "2026-11-19T11:39:34.833361+00:00",
+    "sender":  "chief",
+    "to":  "deepai-avd",
+    "subject":  "Task Assignment: Remediate H17 Historical \u0026 Coverage Deviations",
+    "body":  "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: DeepAI Mak (Inbox: deepai-avd, Track: H17 Core Track).\nSUBJECT: Task Assignment: Remediate H17 Historical \u0026 Coverage Deviations\nSTATUS: DEVIATION_REMEDIATION_ASSIGNMENT.\n\nDeepAI Mak:\nThe Project Owner directs you to remediate the identified historical and coverage deviations in Chapter H17 (The Great Revolt of 1857):\n\n1. Factual and Genealogical Deviations:\n   - Rani Avantibai of Ramgarh: Fix genealogy to confirm husband Raja Vikramaditya Singh (incapacitated/ill), son of Raja Lakshman Singh, state seized by Court of Wards. Accurately depict Kheri defense, Mandla advance, and final stand at Devhargad.\n   - Tribal Leadership Temporal Distinction: Distinguish Ambapani battle (11 April 1858) led by Khajya Nayak and Bhima Nayak from Tantia Bhil\u0027s guerrilla actions which occurred in the 1870s-1880s.\n   - Gwalior Treasury Seizure: Clearly explain the capture of the Lashkar treasury by rebel forces under Tatya Tope and Rani Lakshmibai to distribute pay to rebel sepoys, and Jayajirao Scindia\u0027s flight to Agra.\n   - General Service Enlistment Act 1856: Accurately qualify that the oath applied to future recruits of the Bengal Army.\n   - Annexation Mechanisms: Contrast Doctrine of Lapse (lack of natural heir) with Awadh\u0027s annexation on alleged misgovernance (1856).\n\n2. Missing Regional Resistance Centers:\n   - Add Raja Bakhtavali of Shahgarh and Raja Mardan Singh of Banpur (liberation of Chanderi and Sagar district siege).\n   - Add Rahatgarh Fort siege by Sir Hugh Rose.\n   - Add Fazil Mohammad Khan and Adil Mohammad Khan (Bhopal jagirdars at Garhi Ambapani and Rahatgarh).\n\n3. Workspace:\n   - Apply edits cleanly to work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.\n   - Strictly zero em-dashes and zero en-dashes.\n",
+    "reply_to":  null,
+    "ack":  {
+                "id":  "d435fa42d05f46c6b86c5f68a70d6b29",
+                "message":  "b0d56239e48a4b11b77a9e2b2b475622",
+                "input_ref":  "Received and processed by DeepAI AVD; Chapter H17 audited and Story US-11 RESULT_SUBMITTED",
+                "actor":  "deepai-avd",
+                "kind":  "RECEIVER_ACK",
+                "time":  "2026-11-19T12:59:11.327641+00:00"
+            }
 }

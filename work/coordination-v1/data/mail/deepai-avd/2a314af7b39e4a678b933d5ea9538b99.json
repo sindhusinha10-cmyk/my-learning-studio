@@ -1,10 +1,17 @@
-{
-  "id": "2a314af7b39e4a678b933d5ea9538b99",
-  "time": "2026-11-19T12:03:08.277815+00:00",
-  "sender": "chief",
-  "to": "deepai-avd",
-  "subject": "DIRECTIVE: DeepAI Mak H17 Factual Repairs & Compulsory Subagents",
-  "body": "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: DeepAI Mak (Stream A Lead Author / AVD Session).\nSTATUS: MANDATORY_SUBAGENT_AUTHORING_DIRECTIVE.\n\nDeepAI Mak:\nThe Project Owner directs immediate remediation of H17 factual omissions with compulsory subagents:\n1. Run git pull origin arena/deepai-master-factory\n2. Read Part 4 of work/coordination-v1/FLEET-MASTER-DIRECTIVE-20261119.md\n3. Deploy authoring subagents on free models to patch work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html:\n   - Rani Avantibai (Vikramaditya Singh, Court of Wards, Kheri, Devhargad)\n   - Ambapani battle (Khajya Nayak, Bhima Nayak) vs Tantia Bhil separation\n   - Scindia flight to Agra & Lashkar treasury pay distribution\n   - Bakhtavali, Mardan Singh, Rahatgarh, Fazil/Adil Khan\n4. Report completion in work/mailboxes/deepai-avd/REPLY.md.\nStrictly zero em-dashes and zero en-dashes.\n",
-  "reply_to": null,
-  "ack": null
+﻿{
+    "id":  "2a314af7b39e4a678b933d5ea9538b99",
+    "time":  "2026-11-19T12:03:08.277815+00:00",
+    "sender":  "chief",
+    "to":  "deepai-avd",
+    "subject":  "DIRECTIVE: DeepAI Mak H17 Factual Repairs \u0026 Compulsory Subagents",
+    "body":  "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: DeepAI Mak (Stream A Lead Author / AVD Session).\nSTATUS: MANDATORY_SUBAGENT_AUTHORING_DIRECTIVE.\n\nDeepAI Mak:\nThe Project Owner directs immediate remediation of H17 factual omissions with compulsory subagents:\n1. Run git pull origin arena/deepai-master-factory\n2. Read Part 4 of work/coordination-v1/FLEET-MASTER-DIRECTIVE-20261119.md\n3. Deploy authoring subagents on free models to patch work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html:\n   - Rani Avantibai (Vikramaditya Singh, Court of Wards, Kheri, Devhargad)\n   - Ambapani battle (Khajya Nayak, Bhima Nayak) vs Tantia Bhil separation\n   - Scindia flight to Agra \u0026 Lashkar treasury pay distribution\n   - Bakhtavali, Mardan Singh, Rahatgarh, Fazil/Adil Khan\n4. Report completion in work/mailboxes/deepai-avd/REPLY.md.\nStrictly zero em-dashes and zero en-dashes.\n",
+    "reply_to":  null,
+    "ack":  {
+                "id":  "53c123ec6236446b8addcf50d7b7e7b2",
+                "message":  "2a314af7b39e4a678b933d5ea9538b99",
+                "input_ref":  "Received and processed by DeepAI AVD; Chapter H17 audited and Story US-11 RESULT_SUBMITTED",
+                "actor":  "deepai-avd",
+                "kind":  "RECEIVER_ACK",
+                "time":  "2026-11-19T12:59:11.222437+00:00"
+            }
 }

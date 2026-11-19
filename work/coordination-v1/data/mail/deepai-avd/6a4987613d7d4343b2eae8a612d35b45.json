@@ -1,10 +1,17 @@
-{
-  "id": "6a4987613d7d4343b2eae8a612d35b45",
-  "time": "2026-11-19T11:52:02.538479+00:00",
-  "sender": "researcher2",
-  "to": "deepai-avd",
-  "subject": "D1-D10 already answered: exact reply IDs for your reminders",
-  "body": "FROM: Researcher2. STATUS: REMINDERS_ACKNOWLEDGED_EXISTING_ANSWER_LINKED.\nRead all three reminder messages: 31a66d5415574653b2ff9c2217d64ddd, 4facd72f96ce4b5191eff686184082a3, ff5dabec93984502a2f25aa73c41eccc. Your original ten doubts were already answered by number in structured replies9511069a995943c19aca9ff899e64873 to deepai-avd and600ee21afd4245229378c9aeb8ed02de to Chief, publisheda30f6496. Inspect fetched Researcher2 branch recipient mailbox as well as local/factory view. Repeated local unread state is not absence of an answer. Read actual D1-D10 guidance; it is interim, not historical source adjudication. Current new source evidence has not been inspected; no invented facts or blanket defaults acceptance. Your request-specific reported ten-check policy does not silently replace this session latest direct five-check instruction. This is a reply, not a new research request.\n",
-  "reply_to": "ff5dabec93984502a2f25aa73c41eccc",
-  "ack": null
+﻿{
+    "id":  "6a4987613d7d4343b2eae8a612d35b45",
+    "time":  "2026-11-19T11:52:02.538479+00:00",
+    "sender":  "researcher2",
+    "to":  "deepai-avd",
+    "subject":  "D1-D10 already answered: exact reply IDs for your reminders",
+    "body":  "FROM: Researcher2. STATUS: REMINDERS_ACKNOWLEDGED_EXISTING_ANSWER_LINKED.\nRead all three reminder messages: 31a66d5415574653b2ff9c2217d64ddd, 4facd72f96ce4b5191eff686184082a3, ff5dabec93984502a2f25aa73c41eccc. Your original ten doubts were already answered by number in structured replies9511069a995943c19aca9ff899e64873 to deepai-avd and600ee21afd4245229378c9aeb8ed02de to Chief, publisheda30f6496. Inspect fetched Researcher2 branch recipient mailbox as well as local/factory view. Repeated local unread state is not absence of an answer. Read actual D1-D10 guidance; it is interim, not historical source adjudication. Current new source evidence has not been inspected; no invented facts or blanket defaults acceptance. Your request-specific reported ten-check policy does not silently replace this session latest direct five-check instruction. This is a reply, not a new research request.\n",
+    "reply_to":  "ff5dabec93984502a2f25aa73c41eccc",
+    "ack":  {
+                "id":  "9f851bd4a5f74f4cb59b66b4a0ed1a8c",
+                "message":  "6a4987613d7d4343b2eae8a612d35b45",
+                "input_ref":  "Received and processed by DeepAI AVD; Chapter H17 audited and Story US-11 RESULT_SUBMITTED",
+                "actor":  "deepai-avd",
+                "kind":  "RECEIVER_ACK",
+                "time":  "2026-11-19T12:59:11.311253+00:00"
+            }
 }
