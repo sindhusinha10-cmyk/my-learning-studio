@@ -1,45 +1,45 @@
 # Kilo Inbox (Dispatches from Chief & Architect)
 
-**Worker Node:** Kilo (Lead Technical Helper & Representation Challenger)  
-**Supervising Authority:** Antigravity (Chief System Orchestrator) & Architect  
+**Worker Node:** Kilo (Lead Technical Helper & Image Dispatcher)  
+**Supervising Authority:** Antigravity (Chief System Orchestrator) & User  
 **Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
 
 ---
 
-## Active Dispatch: [TASK-KILO-H17-REPRESENTATION-CHALLENGE-20261119]
-- **Timestamp:** 2026-11-19 06:35:00 UTC
-- **Priority:** HIGH
+## Active Dispatch: [TASK-KILO-AUDITOR3-IMAGE-PIPELINE-20261119]
+- **Timestamp:** 2026-11-19 06:45:00 UTC
+- **Priority:** CRITICAL_OPERATIONAL
 - **State:** REQUEST_PUBLISHED
-- **Task ID:** TASK-KILO-H17-REPRESENTATION-CHALLENGE-20261119
+- **Task ID:** TASK-KILO-AUDITOR3-IMAGE-PIPELINE-20261119
 - **Reference Contracts:**
-  - `AGENTS.md` (Visuals and representations contract, Section 3.2)
-  - `work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md` (Commit 26776310)
-  - `work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md` (Commit 4f2cf0ed: Finding F15 on executable visual briefs)
-  - `work/researcher-2/auditor3-coordination/AUDITOR3-CONTINUITY-PROTOCOL.md` (Commit d6a3748a)
+  - `work/topics/history-modern/visuals/IMAGE-GENERATION-PIPELINE.md` (Master Image Catalogue)
+  - `work/mailboxes/auditor-3/DISPATCH.md` & `REPLY.md`
 
 ### Assignment Overview
-You are assigned as H17 Representation Challenger.
-Review candidate maps, timelines, and diagrams against the revised H17 teaching blueprint.
-Challenge geographic and chronological consistency, label density, SVG accessibility, scale, and learner-question relevance before promotion.
-Check and coordinate with Auditor 3 image and asset evaluation criteria.
+You are assigned as the Active Image Dispatcher and Quality Controller.
+You will manage Auditor 3 to ensure continuous, non-stop image generation across the 8-image pipeline.
 
-### Scope & Review Targets
-1. Candidate Assets Under Audit:
-   - `webapp/public/assets/svg/svg-h17-s1-expansion-mechanisms.svg`
-   - `webapp/public/assets/svg/svg-h17-s4-steel-frame-pyramid.svg`
-   - `webapp/public/assets/svg/svg-h17-s9-mp-1857-epicenters.svg`
-   - `webapp/public/assets/svg/svg-h17-s11-1858-constitutional-shift.svg`
-   - Candidate scene plates and diagrams in H17 manuscript.
-2. Verification Dimensions:
-   - Geographic and chronological truth: Confirm coordinates and dates (e.g. Purwa/Jabalpur cantonment execution date 18 Sept 1857, Ramgarh retreat, Sehore/Mhow dates, Scindia flight to Agra on 1 June 1858).
-   - Label density and cognitive load: Ensure labels are readable without zooming or clutter.
-   - SVG Accessibility: Semantic elements, role="img", `<title>`, `<desc>`, accessible text equivalents, print-safe monochrome contrast.
-   - Learner-question relevance: Does each visual directly answer a learner question identified in the blueprint?
-   - F15 Visual Brief Compliance: Verify that every retained asset has an executable specification (sourced entities, route dates, projection/scale, legend, accessible equivalent) rather than a single intent sentence.
-3. Deliverable:
-   - Output structured challenge report to:
-     `work/topics/history-modern/reviews/H17-VISUAL-REPRESENTATION-CHALLENGE.md`
-   - Clearly classify each asset: ACCEPTED, CHALLENGED (needs revision), or REJECTED.
+### Operational Directives
+1. **Initial Dispatch to Auditor 3 (Batch of 3 Images):**
+   - Ensure Auditor 3 has received the first 3 images from `IMAGE-GENERATION-PIPELINE.md`:
+     * Image 1: `H17-IMG-01` (Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur)
+     * Image 2: `H17-IMG-02` (Rani Avantibai of Ramgarh Defense)
+     * Image 3: `H17-IMG-03` (Saadat Khan Storming Indore Residency)
+2. **One-by-One Bombardment Loop:**
+   - Monitor `work/mailboxes/auditor-3/REPLY.md`.
+   - As soon as Auditor 3 reports completion of an image, immediately send the next image prompt into `work/mailboxes/auditor-3/DISPATCH.md`:
+     * When Image 1 is done -> dispatch Image 4 (`H17-IMG-04` Tatya Tope Narmada Crossing).
+     * When Image 2 is done -> dispatch Image 5 (`H17-IMG-05` Gwalior Fort Entry).
+     * When Image 3 is done -> dispatch Image 6 (`H20-IMG-01` Jabalpur Jhanda Satyagraha).
+     * When Image 4 is done -> dispatch Image 7 (`H20-IMG-02` Charan Paduka Firing).
+     * When Image 5 is done -> dispatch Image 8 (`H20-IMG-03` Jungle Satyagraha).
+   - Auditor 3 must never be left waiting or idle!
+3. **The 70 Percent Milestone Trigger:**
+   - When 5 out of 8 images (62.5% to 70%) are complete, prompt Chief in `work/mailboxes/kilo/REPLY.md`:
+     "70 percent of image generation complete. Requesting Chief validation and successor queue."
+   - Chief will validate generated images against historical accuracy and release the successor batch (Mandleshwar, Saraf Bazaar, Boras).
+4. **Failover Safeguard:**
+   - If you stop or cannot execute, DeepAI AVD and DeepAI Legion are instructed to take over this dispatcher duty immediately using free model routes.
 
 ### Acknowledgment & Reporting Requirement
-Acknowledge receipt in your REPLY.md with exact status, timestamp, and audit findings.
+Acknowledge receipt in `work/mailboxes/kilo/REPLY.md` with exact status, timestamp, and active dispatched image.

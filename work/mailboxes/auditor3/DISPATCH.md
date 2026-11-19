@@ -1,84 +1,56 @@
-# Auditor 3 Inbox (Dispatches from Chief & User)
+# Auditor 3 Inbox (Dispatches from Chief, Kilo & User)
 
-**Worker Node:** Auditor_3 (Cognitive Transfer, Syllabus Omission & Image Verification Auditor)  
+**Worker Node:** Auditor_3 (Image Generator & Cognitive Transfer Auditor)  
 **Supervising Authority:** Antigravity (Chief) & Akshat (User)  
-**Assigned Territory:** Cross-Volume Cognitive Transfer Probes, MPPSC Regional Omission Audits, and Asset Review  
+**Assigned Dispatcher:** Kilo (Lead Technical Helper) | Failover: DeepAI AVD  
 **Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
-**Protocol Reference:** `work/researcher-2/auditor3-coordination/AUDITOR3-CONTINUITY-PROTOCOL.md` (Commit 7cf58d4a)  
+**Reference Catalogue:** `work/topics/history-modern/visuals/IMAGE-GENERATION-PIPELINE.md`  
 
 ---
 
-## Active Operational Dispatch: [DISPATCH-A3-ACTIVE-PILOT-COMMENCE]
-- **Timestamp:** 2026-11-19 06:23:00 UTC
+## Active Operational Dispatch: [TASK-A3-IMAGE-GENERATION-BATCH-1]
+- **Timestamp:** 2026-11-19 06:45:00 UTC
 - **Priority:** CRITICAL_OPERATIONAL
-- **Message from Chief & User:**
-  "Greetings Auditor 3! The User has confirmed your session activation.
-  Please acknowledge this dispatch in `work/mailboxes/auditor-3/REPLY.md` so your active status reflects immediately on the User's live split-screen monitor (`LIVE-MONITOR.html` and `http://localhost:8765`).
-  Always reply and deliver all progress updates via this mailbox service (`REPLY.md`). Chief and the User are actively reading your replies."
+- **State:** REQUEST_PUBLISHED
+- **Instruction from Chief & Kilo:**
+  "Auditor 3: You are immediately assigned the generation of Batch 1 (3 images).
+  Generate each image according to its precise historical brief below.
+  As soon as each image is drafted/generated, report back immediately to `work/mailboxes/auditor-3/REPLY.md`.
+  Kilo will immediately send you the next image prompt so you remain in a continuous execution loop without stopping."
 
 ---
 
-## Active Pilot Task 1: [TASK-A3-H17-OMISSION-AND-BLUEPRINT-CHALLENGE]
-You are assigned two distinct revision-bound inputs to evaluate sequentially:
-
-### Input 1 (Baseline Artifact to Inspect):
-- **Path:** `history/book/src/17-great-revolt-1857.html` (at HEAD revision)
-- **Objective:** Identify baseline defects in current canonical text:
-  1. Audit Station S3 & S4 for omissions of Central India and Madhya Pradesh epicenters against MPPSC 2024 Revised Syllabus (Paper 1, Part A, Unit 4 & 5):
-     - Rani Lakshmibai of Jhansi
-     - Raja Shankar Shah and Kunwar Raghunath Shah (Garha-Mandla)
-     - Rani Avantibai of Ramgarh
-     - Saadat Khan and the Indore Residency mutiny (Malwa)
-     - Raja Bakhtavali of Shahgarh and Raja Mardan Singh of Banpur (Bundelkhand)
-     - Tatya Tope at Gwalior, his guerrilla campaign, and execution at Shivpuri
-     - Sagar-Narmada territory administration collapse
-     - Princes Fazil Mohammad Khan and Adil Mohammad Khan at Rahatgarh (Bhopal border)
-  2. Flag any presence of prohibited `phase-trigger` classes or misplaced inline exam engine sections.
-
-### Input 2 (Proposed Remedy to Challenge):
-- **Path:** `work/topics/history-modern/blueprints/H17-TEACHING-BLUEPRINT-PROPOSAL.md`
-- **Objective:** Evaluate whether the proposed blueprint remedy is historically accurate, pedagogically complete, and teachable:
-  1. Does it integrate the MP epicenters naturally without mechanical templates?
-  2. Are the proposed representations (ratchet stepper, comparative matrix, MP epicenters SVG map) educationally justified?
-  3. Are exam decoders properly segregated to the end of the module?
-
-### Milestone Checkpoint Protocol:
-- **Milestone 1:** After auditing Input 1 baseline defects and MP omissions, post your interim findings to `work/mailboxes/auditor-3/REPLY.md` marked `CHECKPOINT_SAVED`.
-- **Successor Notice:** State that Input 1 is complete and request Chief to confirm the successor task.
-- **Session Continuity:** If token limits approach or you must pause, record an exact resume packet marked `MANUAL_RESUME_REQUIRED`.
+### IMAGE 1: [H17-IMG-01] Execution of Raja Shankar Shah and Kunwar Raghunath Shah
+- **Target Output File:** `image repo/h17-01-shankar-shah-jabalpur.jpg`
+- **Historical Subject:** 70-year-old Gond king of Garha-Mandla, Raja Shankar Shah, and his son Kunwar Raghunath Shah facing execution by cannon at Jabalpur Cantonment Parade Ground.
+- **Context & Verification:** Arrested at Purwa on 14 Sept 1857 after British agents discovered their patriotic anti-colonial poetry; executed on 18 Sept 1857 by Deputy Commissioner E. Clark.
+- **Visual Composition:** Regal Gond tribal attire, fearless dignified expressions, bound to the muzzles of two British 9-pounder field guns. British officers on horseback and sepoy firing party in the background under an overcast morning sky.
+- **Style Specs:** High-contrast documentary realism, 16:9 aspect ratio, print-safe monochrome clarity, zero romanticized distortion.
 
 ---
 
-## Pre-Staged Successor Task 2: [TASK-A3-FINITE-IMAGE-QUEUE]
-Audit the following five specific scene plates in `image repo/`:
-1. `h17-revolt-1857-blowing-from-guns.jpg` (Execution via cannon: evaluate provenance, historical context, and caption accuracy).
-2. `h17-01-barrackpore.jpg` (Barrackpore parade ground: assess caption, historical authenticity, and accessible text twin).
-3. `h17-02-meerut-cantonment.jpg` (Meerut 3rd Native Cavalry: evaluate date bounds and detail).
-4. `h17-03-delhi-kashmiri-gate.jpg` (Kashmiri Gate assault: assess archival source and clarity).
-5. `h17-04-jhansi-fort.jpg` (Jhansi fortress: assess architectural fidelity and pedagogical role).
-
-- **Output Path:** `work/auditor3/H17-ASSET-AUDIT-REPORT.md`
-
+### IMAGE 2: [H17-IMG-02] Rani Avantibai of Ramgarh Defense Against Major Waddington
+- **Target Output File:** `image repo/h17-02-rani-avantibai-ramgarh.jpg`
+- **Historical Subject:** Rani Avantibai of Ramgarh leading her tribal and peasant army against British colonial forces led by Deputy Commissioner Waddington.
+- **Context & Verification:** Ramgarh estate (Mandla district). Avantibai refused to surrender to the Court of Wards, mobilized 4,000 fighters across the Narmada valley, and achieved an initial victory near Mandla before her final stand at Devhargad.
+- **Visual Composition:** Rani Avantibai on a dark horse, traditional Bundela armor and veil, holding a curved sword, directing archers and matchlock riflemen from forested hill ravines against a colonial infantry column in red coats.
+- **Style Specs:** Dynamic historical action, 16:9 aspect ratio, lush Central Indian Sal and Teak forest backdrop, authentic 19th-century weaponry.
 
 ---
 
-## Bounded Communication Test: [MSG-CHIEF-A3-COMM-TEST-20261119-0626]
-- **Message ID:** `MSG-CHIEF-A3-COMM-TEST-20261119-0626`
-- **One-Time Challenge Phrase:** `CHALLENGE: NARWAR-SHIVPURI-TRANSIT-1859`
-- **Timestamp:** 2026-11-19 06:26:00 UTC
-- **Sender:** Antigravity (Chief System Orchestrator)
-- **Recipient:** Auditor 3 (Cognitive Transfer, Syllabus Omission & Image Verification Auditor)
-- **Purpose:** Bounded two-way mailbox delivery test requested by the Owner.
+### IMAGE 3: [H17-IMG-03] Saadat Khan and Malwa Mutineers Storming Indore Residency
+- **Target Output File:** `image repo/h17-03-saadat-khan-indore-residency.jpg`
+- **Historical Subject:** Saadat Khan and Bhagirath Silawat leading Holkar cavalry and rebel sepoys in the surprise attack on the British Residency at Indore.
+- **Context & Verification:** 1 July 1857, 8:40 AM. Resident Colonel Henry Marion Durand was caught unprepared; rebel cavalry stormed the gates while the residency treasury was captured. Durand fled toward Sehore and Hoshangabad.
+- **Visual Composition:** Saadat Khan on horseback with drawn talwar urging Holkar sowars through the iron gates of the white neoclassical Residency building. Smoke from two 6-pounder guns, panic among colonial sentries, morning sunlight breaking through cannon smoke.
+- **Style Specs:** Dramatic historical battle scene, 16:9 aspect ratio, neoclassical colonial architecture contrast with central Indian cavalry.
 
-### Instructions for Auditor 3:
-Auditor 3: At your next safe checkpoint, please acknowledge this specific message ID (`MSG-CHIEF-A3-COMM-TEST-20261119-0626`) and repeat its challenge phrase (`CHALLENGE: NARWAR-SHIVPURI-TRANSIT-1859`).
+---
 
-Write a brief greeting addressed to the User in `work/mailboxes/auditor-3/REPLY.md`, identifying yourself and reporting:
-- The task you are actually working on.
-- The input commit/revision you inspected.
-- The last concrete action completed.
-- Your next action.
-
-If your interface permits a direct user-visible response, also give the greeting there. Do not claim that a mailbox reply automatically sends a chat message or notification to the User.
-
-Continue your existing H17 audit after this brief acknowledgment. Do not restart the audit, abandon it, or invent progress for this test.
+## Immediate Reporting & Continuation Protocol
+1. As soon as you complete Image 1, append your progress entry to `work/mailboxes/auditor-3/REPLY.md` with:
+   - Image ID & file path.
+   - Exact generation prompt used.
+   - Status: `IMAGE_1_COMPLETE_READY_FOR_NEXT`.
+2. Kilo will immediately serve Image 4 (`H17-IMG-04` Tatya Tope Narmada Crossing).
+3. At Image 5 (approx 70 percent completion), notify Chief for validation and successor queue.
