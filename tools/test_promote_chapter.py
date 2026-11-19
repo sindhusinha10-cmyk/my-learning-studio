@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Tests for promote_chapter.py ensuring canonical promotion fails closed on gate errors."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+spec_path = Path(__file__).resolve().parent.parent / 'work' / 'researcher-2' / 'governance' / 'check_gate.py'
+import importlib.util
+spec = importlib.util.spec_from_file_location('gate', spec_path)
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
+
+class PromotionToolTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+        
+        def save(name, text):
+            (self.root / name).write_text(text, encoding='utf-8')
+            return {'path': name, 'sha256': hashlib.sha256(text.encode('utf-8')).hexdigest()}
+            
+        self.art = save('reader.html', '<main><h1>History</h1><p>Compliant reader content without boxes.</p></main>')
+        self.ev = save('fixture-evidence.md', 'Synthetically verified peer evidence.')
+        
+        self.m = {
+            'schema_version': 1,
+            'chapter_id': 'TEST_H01',
+            'author': 'author_agent',
+            'artifact': self.art,
+            'open_essential_defects': [],
+            'progression': 'APPROVE_PROMOTION',
+            'source_map': self.ev,
+            'coverage_map': self.ev,
+            'blueprint': self.ev,
+            'revision_companion': self.ev,
+            'rubric': self.ev,
+            'promotion_decision': self.ev,
+            'pipeline': {
+                k: {'status': 'COMPLETE', 'actor': 'fixture_actor', 'evidence': self.ev}
+                for k in ['extraction', 'gap_research', 'blueprint_review', 'assembly', 'forensic_audit']
+            },
+            'phases': {
+                k: {'status': 'PASS', 'question_refs': ['q1'], 'evidence': self.ev}
+                for k in gate.PHASES
+            },
+            'reviews': [
+                {
+                    'lane': k,
+                    'verdict': 'PASS',
+                    'reviewer': 'independent_reviewer',
+                    'artifact_sha256': self.art['sha256'],
+                    'evidence': self.ev,
+                    'inputs': [self.ev]
+                }
+                for k in ['source', 'teaching', 'technical', 'forensic']
+            ],
+            'tests': {
+                k: {'status': 'PASS', 'artifact_sha256': self.art['sha256'], 'evidence': self.ev}
+                for k in ['source', 'teaching_transfer', 'rendering', 'accessibility', 'print', 'build']
+            }
+        }
+        self.manifest_path = self.root / 'manifest.json'
+        self.manifest_path.write_text(json.dumps(self.m, indent=2), encoding='utf-8')
+
+    def test_promotion_succeeds_on_valid_manifest(self):
+        dest = self.root / 'canonical' / 'final.html'
+        tool_script = Path(__file__).resolve().parent / 'promote_chapter.py'
+        res = subprocess.run([
+            'python', str(tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(self.manifest_path),
+            '--dest', str(dest)
+        ], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, f"Expected 0, got {res.returncode}: {res.stderr}")
+        self.assertTrue(dest.exists())
+        self.assertIn("Gate validation PASSED", res.stdout)
+
+    def test_promotion_blocks_on_phase_box(self):
+        bad_art = self.root / 'reader.html'
+        bad_art.write_text('<main><div class="phase-trigger">Old Box</div></main>', encoding='utf-8')
+        digest = hashlib.sha256(bad_art.read_bytes()).hexdigest()
+        self.m['artifact']['sha256'] = digest
+        self.manifest_path.write_text(json.dumps(self.m, indent=2), encoding='utf-8')
+        
+        dest = self.root / 'canonical' / 'final.html'
+        tool_script = Path(__file__).resolve().parent / 'promote_chapter.py'
+        res = subprocess.run([
+            'python', str(tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(self.manifest_path),
+            '--dest', str(dest)
+        ], capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertFalse(dest.exists())
+        self.assertIn("prohibited phase-box element", res.stderr)
+
+    def test_promotion_blocks_on_author_self_review(self):
+        self.m['reviews'][0]['reviewer'] = self.m['author']
+        self.manifest_path.write_text(json.dumps(self.m, indent=2), encoding='utf-8')
+        
+        dest = self.root / 'canonical' / 'final.html'
+        tool_script = Path(__file__).resolve().parent / 'promote_chapter.py'
+        res = subprocess.run([
+            'python', str(tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(self.manifest_path),
+            '--dest', str(dest)
+        ], capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertFalse(dest.exists())
+        self.assertIn("author self-review", res.stderr)
+
+if __name__ == '__main__':
+    unittest.main()

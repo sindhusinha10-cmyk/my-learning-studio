@@ -1,3 +1,8 @@
+# QUARANTINED SCRIPT - DO NOT EXECUTE
+# This script has been retired and permanently blocked from execution
+# or writing to any canonical book files.
+raise RuntimeError("QUARANTINED: Execution blocked. This script is retired.")
+
 # parts_s1_s2.py
 
 s1_html = """
