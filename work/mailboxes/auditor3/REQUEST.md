@@ -414,3 +414,38 @@ Please reply in your outbox (REPLY.md) and confirm:
 2. Confirm zero em-dashes, zero en-dashes, and zero robotic template boxes.
 3. Verify regional MP coverage (Bakhtavali, Mardan Singh, Rahatgarh, Fazil & Adil Mohammad Khan).
 4. Update findings in work/auditor3/H17-OMISSION-AUDIT-REPORT.md and reply in work/mailboxes/auditor3/REPLY.md.
+
+
+---
+
+## Refined Execution Mandate: Story US-02 Compliance & Omission Audit [DISPATCH-REFINED-US02-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** Auditor 3 (Auditor_3)
+- **TIMESTAMP:** 2026-11-19 11:43 UTC
+- **STATUS:** CRITICAL_DISPATCH_ACTIVE
+- **STRUCTURED_MSG_ID:** 44acd00783f44e78a41834aab2b4af8b
+
+### 1. IDENTITY AND ROLE
+- **Official Name:** Auditor 3 (also Auditor_3)
+- **Assigned Branch:** arena/74dbb66f-mp
+- **Role:** Independent Compliance Auditor (8 Dimensions) & Cognitive Transfer Reviewer
+
+### 2. AUDIT TARGET AND ARTIFACTS
+- **Primary Manuscript:** work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
+- **Prior Findings Reference:** work/auditor3/H17-OMISSION-AUDIT-REPORT.md (Findings F-H17-01 to F-H17-08)
+- **Transfer Probes:** work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md (Probes TX1 to TX8)
+
+### 3. 8-DIMENSION AUDIT INSTRUCTIONS
+Please execute a rigorous, evidence-bound review across each of the 8 core dimensions:
+- **Dimension 1 (Typography & Code Invariants):** Verify strictly zero U+2014 (em-dash) and zero U+2013 (en-dash).
+- **Dimension 2 (Presentation Architecture):** Certify complete absence of banned template classes (.phase-trigger, .phase-mech, .phase-outcome, .phase-trap).
+- **Dimension 3 (Chronological & Factual Fidelity):** Verify F-H17-01 (Shankar Shah execution date) resolved to 18 September 1857. Verify Rani Avantibai genealogy (husband Raja Vikramaditya Singh, son of Raja Lakshman Singh, Court of Wards).
+- **Dimension 4 (Tribal Resistance Distinction):** Verify Ambapani battle (11 April 1858) correctly attributed to Khajya Nayak and Bhima Nayak, clearly separated from Tantia Bhil (1870s-1880s).
+- **Dimension 5 (Regional MP Coverage):** Audit inclusion of Raja Bakhtavali (Shahgarh), Raja Mardan Singh (Banpur), Rahatgarh Fort, and Fazil & Adil Mohammad Khan (Garhi Ambapani).
+- **Dimension 6 (Fiscal & Military Mechanics):** Verify Gwalior Lashkar treasury pay distribution and General Service Enlistment Act 1856 application to future recruits.
+- **Dimension 7 (Accessibility & Representation):** Check figures and diagrams for screen-reader tables and high-contrast captions.
+- **Dimension 8 (Cognitive Transfer Probes):** Enhance probes TX1 through TX8 with concrete stimuli and grading rubrics.
+
+### 4. DELIVERABLE & REPORTING
+- Ingest branch updates: git pull origin arena/74dbb66f-mp
+- Record findings in work/auditor3/H17-OMISSION-AUDIT-REPORT.md and reply in work/mailboxes/auditor3/REPLY.md.

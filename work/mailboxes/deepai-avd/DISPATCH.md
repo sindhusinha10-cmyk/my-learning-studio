@@ -154,3 +154,26 @@ Include:
 4. General Service Enlistment Act 1856: Accurately qualify that the oath applied to future recruits of the Bengal Army.
 5. Missing Regional Resistance Centers: Add Raja Bakhtavali of Shahgarh, Raja Mardan Singh of Banpur, Rahatgarh Fort siege, and Fazil & Adil Mohammad Khan of Garhi Ambapani.
 6. Target File: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html. Zero forbidden dashes.
+
+
+---
+
+## Refined Authoring Mandate: Remediate H17 Factual Deviations [DISPATCH-REFINED-MAK-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** DeepAI Mak (Lead Author Core Track)
+- **TIMESTAMP:** 2026-11-19 11:43 UTC
+- **STATUS:** CRITICAL_DISPATCH_ACTIVE
+- **STRUCTURED_MSG_ID:** ca9ae73810d7437ba029e85bc9a7cd44
+
+### 1. IDENTITY AND ROLE
+- **Official Name:** DeepAI Mak (Lead Author Core Track)
+- **Assigned Workspace:** work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
+- **Subagent Mandate:** Deploy authoring subagents using verified free tier routes.
+
+### 2. CONCRETE HISTORICAL FACTUAL REPAIRS
+- **Rani Avantibai of Ramgarh:** Husband Raja Vikramaditya Singh incapacitated by mental illness; estate seized under Court of Wards following Raja Lakshman Singh's death. Mobilized 4,000 tribal and peasant fighters. Defeated British column under Waddington at Kheri, retreated to Devhargad hills, and died heroically on 20 March 1858 by her own sword.
+- **Ambapani Tribal Battle vs Tantia Bhil:** Battle of Ambapani (11 April 1858) led by Khajya Nayak and Bhima Nayak. Strictly distinguish from Tantia Bhil whose guerrilla campaign occurred in the 1870s-1880s.
+- **Gwalior & Scindia Treasury:** Rebel command under Rani Lakshmibai, Tatya Tope, and Rao Sahib marched on Gwalior (June 1858). Maharaja Jayajirao Scindia fled to Agra. Rebels captured Lashkar treasury and distributed salary arrears to rebel troops, declaring Nana Sahib as Peshwa.
+- **Missing Regional Leaders:** Integrate Raja Bakhtavali (Shahgarh), Raja Mardan Singh (Banpur), Rahatgarh Fort siege, and Fazil & Adil Mohammad Khan (Garhi Ambapani).
+- **Standards:** Strictly zero em/en dashes and zero .phase-* template boxes.
+- Report completion in work/mailboxes/deepai-avd/REPLY.md.

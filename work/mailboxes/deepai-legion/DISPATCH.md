@@ -166,3 +166,33 @@ Include:
 2. Concrete Regional Grounding: Anchor Central Provinces Home Rule League branches (Jabalpur 1917, Seoni, Sagar, Nagpur).
 3. Verify specific dates and activities for regional leaders during 1915-1920 (Pandit Sundarlal, Harisingh Gour, Makhanlal Chaturvedi, Subhadra Kumari Chauhan).
 4. Target File: work/clones/deepai-clone-01/STAGING-H20-SEC1.html. Zero forbidden dashes.
+
+
+---
+
+## Refined Authoring Mandate: Story US-06 H20 Section 1 [DISPATCH-REFINED-ANIKET-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** DeepAI Aniket (Parallel Author Freedom Track)
+- **TIMESTAMP:** 2026-11-19 11:43 UTC
+- **STATUS:** CRITICAL_DISPATCH_ACTIVE
+- **STRUCTURED_MSG_ID:** 32286027d8824b86b770220d5985f1be
+
+### 1. IDENTITY AND ROLE
+- **Official Name:** DeepAI Aniket (Parallel Author Freedom Track)
+- **Assigned Workspace:** work/clones/deepai-clone-01/STAGING-H20-SEC1.html
+- **Deliverable:** Story US-06 (Early Awakening and Home Rule in MP 1915-1920)
+- **Subagent Mandate:** Deploy specialized authoring subagents on free tier routes.
+
+### 2. CHRONOLOGICAL AND HISTORICAL BOUNDARIES
+- **Strict 1915-1920 Cutoff:** Formative awakening from Gandhi's return (1915) to eve of Non-Cooperation (1920).
+- **Explicit Exclusion:** Do NOT leak Non-Cooperation (1920-1922), Flag Satyagraha (1923), Jungle Satyagraha (1930), or Charan Paduka (1931).
+
+### 3. CORE SUBSTANTIVE REQUIREMENTS
+- **CP Home Rule League:** Established 1917 under Tilak and Besant's influence in Jabalpur (Pandit Sundarlal), Seoni, Sagar, and Nagpur.
+- **Regional Leadership:**
+  * Pandit Sundarlal: Nationalist journalism in Jabalpur, youth mobilization.
+  * Dr. Hari Singh Gour: Jurist, constitutionalist, legislative advocacy, educational empowerment.
+  * Makhanlal Chaturvedi: Editor of Prabha (Khandwa), patriotic poetry prior to Karmaveer launch in 1920.
+  * Subhadra Kumari Chauhan: Literary awakening in Jabalpur.
+- **Standards:** Strictly zero em/en dashes and zero .phase-* template boxes.
+- Report completion in work/mailboxes/deepai-clone-01/REPLY.md and work/mailboxes/deepai-legion/REPLY.md.
