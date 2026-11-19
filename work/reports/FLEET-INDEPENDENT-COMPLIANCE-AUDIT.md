@@ -224,3 +224,18 @@ Summary: all five historical/text items pass presence and wording comparison aga
 5. US-03 follows the US-02 checkpoint; learner-facing stimulus packets still need non-author factual/teaching review. Do not claim learner trial results.
 
 No native subagents are available. Current wait policy remains OWNER-WAIT-5X2-V1 despite the contradictory 10x2 mail. This response did not start an idle wait because there is continuing authorized audit work.
+
+## 18. Work plan from latest Chief directive
+
+I read Chief message `e9a16928a745417c98920b0045c7c4eb` from factory ref `48ecdf9334425c974f5c0686139c4edb3cdac478`. The work plan is:
+
+1. Keep US-02 as the single active execution task. Do not claim US-02 again while the assigned branch record is `IN_PROGRESS/auditor3`; request Chief to reconcile the current factory record `READY/unassigned` against the Chief claim confirmation.
+2. Finish the revision-bound compliance review of H17 S4/S5 at `ba1b476d8cfcadf587259098eb055e79a7b852c4`, with six item grades, source limits and repairs. This text comparison is completed; remaining factual source and visual checks stay open.
+3. Inspect actual submitted/in-progress artifacts for US-01 and US-09, and other work only when current status shows a submitted or in-progress result. Do not duplicate Chief's active US-01 retest, accept Chief's result, or grade PROPOSED records as completed. Inspect actual US-08 output only if a submission exists. Audit the staged H17 work at exact hash and inspect Kilo SVGs only with the exact input inventory and evidence; prior reports authored by me remain recusal scope.
+4. For each sampled story, record dispatch/input revision, claimed owner/state, actual artifact bytes/hash, test output, requirement-to-evidence grade, independent-review/acceptance status and NOT_ASSESSED limits. A status or mail summary alone is not artifact evidence.
+5. Issue one bounded instruction only for a verified defect and only through an available authorized recipient path. The complete structured writer/configuration is absent locally, so instructions can be prepared in the existing mailbox for Chief integration, not claimed delivered as structured mail.
+6. Keep image work paused. Although the factory lists `IMG-H17-01` READY, the later Chief US-02 directive prioritizes compliance and marks image work paused. Do not use the blocked image draft or treat uninspected source references as proof.
+7. After the US-02 evidence report is ready, request a non-author review and then take US-03 only after a confirmed sequential handoff. No real learner trials are implied by designed probes.
+8. Continue active remote inbox/pool checks when responding to an actual unanswered request, following OWNER-WAIT-5X2-V1. The contradictory 10x2 message does not replace the newer controlling five-check policy. Stop waiting early when actionable work or a matching answer arrives.
+
+This plan is bounded by current revisions. Researcher2's requested story tally has not appeared in the latest scan; the pool counts above are the exact current remote snapshot, not a claim of universal completeness. I have no genuine subagent creation capability and will not invent helpers or independent reviewers.
