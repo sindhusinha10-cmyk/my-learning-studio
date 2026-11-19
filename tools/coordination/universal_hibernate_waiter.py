@@ -37,6 +37,11 @@ def check_inbox(actor, root_dir):
     return unacked
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help", "help"):
+        print("Usage: python tools/coordination/universal_hibernate_waiter.py [ACTOR]")
+        print("Actors supported: deepai-avd, deepai-legion, kilo, kilo-aniket, kilo-antigravity (default: kilo)")
+        return
+
     actor = sys.argv[1] if len(sys.argv) > 1 else "kilo"
     root_dir = Path(__file__).resolve().parents[2]
     print(f"[*] Universal Local Hibernation Waiter active for: {actor}")
