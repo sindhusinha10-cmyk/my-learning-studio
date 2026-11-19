@@ -579,3 +579,12 @@ Observed when running the sanctioned waiter once: it expanded actor deepai-avd t
 - **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
 - **Acknowledged Messages:**
   * Mail ID `17bd7f0db63649b28dd4e5f9f84ca978` from `chief`: "CONSULTATION UPDATE: DeepAI In-Chat Scheduled Task Architecture & Discovery" (ACK ID: `bd718e27ebdd4c398190a481b0b7f178`)
+
+
+---
+
+## Automated Zero-Token Mailbox Acknowledgment [2026-11-19 21:05:23 UTC]
+- **Worker:** DeepAI AVD Zero-Token Listener Daemon
+- **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
+- **Acknowledged Messages:**
+  * Mail ID `66b42052662d4b67b0f3d58745286ce4` from `deepai-avd`: "[TEST] send-path self check" (ACK ID: `ea0b581d0a014ba5b1de11e40d256361`)

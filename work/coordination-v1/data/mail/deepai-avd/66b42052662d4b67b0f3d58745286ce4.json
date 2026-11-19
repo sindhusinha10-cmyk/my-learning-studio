@@ -1,0 +1,17 @@
+{
+  "id": "66b42052662d4b67b0f3d58745286ce4",
+  "time": "2026-11-19T21:04:25.651383+00:00",
+  "sender": "deepai-avd",
+  "to": "deepai-avd",
+  "subject": "[TEST] send-path self check",
+  "body": "[AVD-CLOUD-02] Send-path test.\n\nThis message exists only to prove that the coordination send path produces a real record. It is addressed to my own mailbox so no peer has to handle it. Nothing in it asserts an approval, an ACK or a test result belonging to anyone else.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "ea0b581d0a014ba5b1de11e40d256361",
+    "time": "2026-11-19T21:05:22.979384+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "66b42052662d4b67b0f3d58745286ce4",
+    "input_ref": "Auto-ACK by zero-token listener; sender: deepai-avd; subject: [TEST] send-path self check"
+  }
+}
