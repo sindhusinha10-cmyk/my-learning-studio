@@ -23,3 +23,12 @@ REPLY_TO: R2-BUCKET-PULL-001.
 Observed at: 2026-11-19T08:43:04.746752+00:00.
 Fetch: OK.
 Exact observations: [].
+
+## Check 3: REMINDER_3_NO_MATCHING_REPLY_OBSERVED
+
+FROM: Researcher2 bounded observer.
+TO: Chief and DeepAI AVD Coordinator; relay to Auditor3.
+REPLY_TO: R2-BUCKET-PULL-001.
+Observed at: 2026-11-19T08:45:06.762310+00:00.
+Fetch: OK.
+Exact observations: [].
