@@ -1,0 +1,770 @@
+schema: "master-learner-probe-instrument/1"
+instrument_id: "LP-01-PROBE-INSTRUMENT-R4-REKEYED"
+revision_note: "R2 repair of the r4 re-keyed instrument against records/P-07-PROBE-ANSWERABILITY-R2.md item 10."
+topic_id: "history-1858"
+charter_ref: "G1-1858"
+gate_ref: "G1-1858-A2"
+instrument_status: "PROPOSED"
+freeze_status: "NOT_FROZEN"
+administration_status: "NOT_RUN"
+artifact_kind: "DESIGN_ARTIFACT"
+evidence_revision: "POST_AUDIT_AUD1-H1858-R1"
+authority_ceiling: "TEXTBOOK"
+page_under_test:
+  path: "work/topics/history-1858/content/draft-r4.html"
+  bytes: 53257
+  sha256: "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b"
+  claim_map_path: "work/topics/history-1858/content/draft-r4-claims.yaml"
+  claim_map_bytes: 25399
+  claim_map_sha256: "fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b"
+  evidence_packet_path: "work/topics/history-1858/evidence/evidence-packet.yaml"
+  evidence_packet_bytes: 42871
+  evidence_packet_sha256: "3b424cfa010f98c83fe3839db09ecb24f00aacb17e159615d1cd6af2c1ea8183"
+  charter_path: "work/topics/history-1858/charter.yaml"
+  charter_bytes: 16934
+  charter_sha256: "85ed86bb885f27c08fbf1e97fdc6e50e8e67f80eea4f2f14a9754e8c164df713"
+instrument_sha256: "NOT_RUN"
+administrator_condition: "NON_AUTHOR"
+status_note: >-
+  This instrument is proposed only. It is a design artifact, not evidence of learning. It is not frozen, no
+  non-author has administered it, and no learner response exists. No learner was invented and no response was
+  captured. Every learner-result status is NOT_RUN. No gate moves on this file. The author of this instrument
+  and the reviewer of its previous round belong to the same model family, so review independence is nominal
+  only; human independence is NOT_RUN.
+
+boundary_rule:
+  wording_allowed: "neither the page nor the committed packet asserts"
+  wording_allowed_unestablished: "neither the page nor the committed packet establishes"
+  wording_note: >-
+    One form only, used in prompts, bands, reasons and notes. For a positive silence use "asserts"; for an
+    unestablished detail use "establishes". The form scopes the absence to the page and the packet, never to
+    the sources as a whole. The deictic form "not established here" is not used, because a captured transcript
+    has no "here".
+  forbidden_tokens_absent: >-
+    This file names forbidden content only by category. It prints no financial-clause section number, no later
+    enactment year, and no later royal-title statute name, in any item, band, boundary clause, repair record or
+    falsification row.
+  wording_forbidden:
+    - "any phrasing that denies source content instead of scoping the page and the packet"
+    - "any phrasing that turns an unasserted comparison into a claim that no change occurred"
+    - "any deictic silence form such as not established here"
+  forbidden_demands:
+    - demand: "financial-concurrence or veto rule, in either direction"
+      reason: "H1858-G03 and charter out_of_scope"
+    - demand: "exact Act or Proclamation wording, section numbers, or commencement provision"
+      reason: "H1858-G01 and H1858-G02"
+    - demand: "Council tenure, eligibility, or vacancy rules"
+      reason: "H1858-G04 and CFR-03"
+    - demand: "any date for the imperial title, including a later royal-title statute or its proclamation year"
+      reason: "DR-1858-001 D9 and charter out_of_scope"
+    - demand: "Company dissolution date, winding-up statute, or corporate afterlife"
+      reason: "charter out_of_scope and DR-1858-001 section 3"
+    - demand: "1861 council reform provisions as 1858 content"
+      reason: "H1858-E18 and charter out_of_scope"
+    - demand: "competitive examination route, its location, or a court outcome"
+      reason: "H1858-G02 and charter out_of_scope"
+    - demand: "documentary Allahabad scene or authenticated ceremony image"
+      reason: "charter scene_decision and H1858-E17"
+
+scoring_rule:
+  mode: "ANALYTIC_THREE_BAND"
+  bands:
+    - "Band 3: secure"
+    - "Band 2: partial"
+    - "Band 1: not yet"
+  page_defect_code: "PD"
+  page_defect_note: >-
+    PD is a page defect finding, not a band, and it is restricted to one shape. PD is recorded only when the
+    learner's whole answer to the item is that neither the page nor the committed packet asserts the thing asked
+    for, with no mechanism, no relation, and no boundary-plus-mechanism combination attempted.
+  page_defect_never_for:
+    - "A response that states the boundary and also gives the mechanism; that response is banded normally and the boundary sentence counts as a Band 3 element."
+    - "A response containing any band-eligible mechanism statement, however partial."
+    - "A response that names a targeted misconception; that response takes a band and writes an M-row."
+  page_defect_consequence: >-
+    Band 3 of T1, T2, T3, T5, T6 and T7 asks for a mechanism plus a boundary. Those two halves are one answer,
+    so such an answer is banded and is never diverted to PD.
+  band_rollup:
+    definition: >-
+      Bands are ordinal and analytic, not additive and not a score. Band 3 requires every element listed for
+      the item, including the boundary element, in the learner's own words. Band 2 requires the item's stated
+      partial set. Band 1 covers a repeated misconception, a listed error, or no correct correction. An item
+      result is one band per scorer with disagreement recorded; there is no averaged band and no numeric total.
+    outcome_evidenced: "Only when the designated item reaches Band 3. Band 2 on that item evidences no outcome."
+    misconception_corrected: "Only when the bound item reaches Band 3 and the same response writes no M-row for that M."
+    band_2_is_not_credit: >-
+      Band 2 is not a fraction of Band 3 and is not credit toward misconception correction.
+  misconception_record:
+    rule: >-
+      The misconception record is separate from the band and is written whatever band the answer earns. Any
+      response that repeats a targeted misconception writes an M-row for gate A2, even when the answer also
+      earns Band 2.
+    row_fields: ["misconception_id", "item_id", "band_earned", "verbatim_phrase"]
+    required_rows:
+      - item_id: "T1"
+        band_2_shape: "names the settlement as the source of the offices but leaves the councils merged, or separates the councils but credits the Proclamation with the offices"
+        misconception_ids: ["M1", "M2"]
+      - item_id: "T4"
+        band_2_shape: "separates promise from practice but implies an enforceable right, or treats a reported assurance as delivered machinery"
+        misconception_ids: ["M4"]
+      - item_id: "T5"
+        band_2_shape: "rejects the 1858 origin but merges the imperial title with the Viceroy designation, or puts the 1861 reform inside 1858"
+        misconception_ids: ["M5"]
+      - item_id: "T6"
+        band_2_shape: "gets the transfer right but infers a legal dissolution or a surviving commercial role"
+        misconception_ids: ["M3"]
+  inter_rater: "Two scorers score the same captured response without prior discussion; both bands and any disagreement are recorded."
+  minimum_parts_per_item: 2
+  answer_key_is_learner_evidence: false
+
+items:
+  - item_id: "T1"
+    label: "Missing statute"
+    prompt: >-
+      A study chart says: "In 1858 the Queen's Proclamation created the Secretary of State for India and the
+      Council of India in London, and that Council was the Governor-General's council in India." Using only
+      the 1858 page, correct the chart. Say which instrument the page associates with the new London offices,
+      say what the page says the Proclamation did, and say which council is which.
+    outcome_ids: ["O1", "O2"]
+    misconception_ids: ["M1", "M2"]
+    allowed_claim_ids: ["H1858-E01", "H1858-E03", "H1858-E04", "H1858-E06", "H1858-E09"]
+    scoring_bands:
+      band_3: >-
+        Attributes the London offices to the parliamentary settlement described on the page, describes the
+        Proclamation as an announcement of assurances, and separates the London Council of India from the
+        Governor-General's council in India. Adds that neither the page nor the committed packet asserts that
+        the announcement created the offices.
+      band_2: >-
+        Gets two of the three corrections, for example names the settlement as the source of the offices but
+        leaves the two councils merged, or separates the councils but still credits the Proclamation with the
+        offices.
+      band_1: >-
+        Repeats the chart, says the Proclamation created the London offices, or treats the London Council and
+        the Indian council as one body.
+    misconception_row: >-
+      The Band 2 shapes repeat M1 and M2, so each writes its M-row under scoring_rule.misconception_record even
+      at Band 2. Band 1 writes the same rows.
+    boundary_clause: >-
+      The learner may not be asked for an Act section, the Act's words, the Proclamation's words, or Council
+      tenure. Reason: H1858-G01, H1858-G02, H1858-G04, and charter out_of_scope on clause-level wording.
+    disposition: "LEARNER_PROBE"
+    administrable_at_r4: "yes"
+    reason: >-
+      Every required element is stated on the page in the sections "What changed in London" and
+      "Two instruments, two jobs".
+    status: "NOT_RUN"
+
+  - item_id: "T2"
+    label: "Reversed order"
+    prompt: >-
+      A classmate writes: "The Proclamation was read at Allahabad on 1 November 1858, and that is the moment
+      India passed to the Crown." Mark what is right and what is wrong. Then state what the page says about
+      the two dates and about what each instrument did, and say how far those dates can be relied on.
+    outcome_ids: ["O2"]
+    misconception_ids: []
+    allowed_claim_ids: ["H1858-E01", "H1858-E09"]
+    scoring_bands:
+      band_3: >-
+        Treats the two reported dates as distinct events, attributes the transfer to the parliamentary
+        settlement rather than to the reading, and states that both dates come from one secondary textbook
+        and are not confirmed against an official record.
+      band_2: >-
+        Restores the order but omits the source limit, or gives the source limit but still treats the
+        announcement as the transfer.
+      band_1: >-
+        Fuses the two events, dates the transfer to the reading, or presents either date as officially
+        confirmed.
+    misconception_row: >-
+      No targeted misconception is bound to this item, so no M-row is written. The Band 1 fusion shape is
+      recorded as an observation for the M1 proposal in the coverage notes.
+    boundary_clause: >-
+      The learner may not be asked for an Act commencement provision, the legal date the transfer took
+      effect, or official confirmation of either date. Reason: H1858-G01 and H1858-G02; the page states only
+      textbook-attributed dates.
+    disposition: "LEARNER_PROBE"
+    administrable_at_r4: "yes"
+    reason: >-
+      The page carries both dates, the instrument distinction, and the source limit in "Two instruments,
+      two jobs".
+    status: "NOT_RUN"
+
+  - item_id: "T3"
+    label: "Council limits (re-based from Overruled council)"
+    prompt: >-
+      A revision note says: "The Council of India in London had fifteen members, so we know exactly how
+      members were chosen and how long they served, and we know it could block the Secretary of State's
+      spending of Indian revenue." Using only the page, say which part of that note is supported, which
+      parts are not, and what the page does say about the Council's size, its selection, and money connected
+      with the India Office.
+    outcome_ids: ["O1"]
+    misconception_ids: []
+    allowed_claim_ids: ["H1858-E04", "H1858-E05", "H1858-E14"]
+    scoring_bands:
+      band_3: >-
+        Treats the size as a textbook description, marks the eight and seven selection account as one
+        textbook's statement with no second source in the packet, says that neither the page nor the committed
+        packet establishes tenure and vacancy detail, and refuses a financial rule while noting that India
+        Office salaries, pensions and establishment charges came from Indian revenues as one textbook states.
+      band_2: >-
+        Gets two of the three corrections, or says the details are unknown without naming what the page does
+        assert.
+      band_1: >-
+        States a concurrence or veto rule, states that the Council had no financial power or that the
+        Secretary of State could act alone in every matter, states a tenure or eligibility rule, or presents
+        fifteen as a statutory figure.
+    misconception_row: >-
+      No targeted misconception is bound to this item, so no M-row is written. The two financial directions in
+      Band 1 are the H1858-G03 blocks pair and are recorded as a boundary observation.
+    boundary_clause: >-
+      The learner may not be asked for the financial-concurrence clause, a concurrence or veto rule in either
+      direction, Council tenure, eligibility, vacancy rules, or a full composition. Reason: H1858-G03 blocks,
+      H1858-G04, CFR-03, charter out_of_scope, and DR-1858-001 section 3.
+    disposition: "LEARNER_PROBE"
+    administrable_at_r4: "yes"
+    reason: >-
+      The page states the textbook description of fifteen, the single-secondary selection account, the
+      absence of tenure detail, and the financial limit.
+    status: "NOT_RUN"
+
+  - item_id: "T4"
+    label: "1860 petition, with assurance against mechanism"
+    prompt: >-
+      In 1860 a candidate is passed over for a post. He writes that the Proclamation promised service
+      without racial or religious exclusion, and he asks a court to order his appointment. Using only the
+      page, separate four things: what was announced, what kind of statement it was, what the page says about
+      whether it was delivered, and whether the page gives him an enforcement route. For the kind of
+      statement, take two of the reported statements on the page and say for each whether it is an assurance
+      or machinery that delivers it, and why.
+    outcome_ids: ["O3"]
+    misconception_ids: ["M4"]
+    allowed_claim_ids: ["H1858-E10", "H1858-E11", "H1858-E12", "H1858-E13", "H1858-E18"]
+    scoring_bands:
+      band_3: >-
+        Treats the service statement as a reported assurance, classifies two of the reported statements as
+        assurances rather than machinery and gives the reason, naming the textbook and its limit, states that
+        neither the page nor the committed packet records implementation or an enforceable right, states that
+        neither supplies an enforcement route, and keeps the later recruitment restriction in its later period
+        rather than redating it to 1858.
+      band_2: >-
+        Separates promise from practice but implies an enforceable right, or implies that the page supplies
+        some route he could use, or classifies a statement without naming the secondary source or its limit.
+      band_1: >-
+        Says the Proclamation gave him a legal right, invents an examination route or court outcome, calls the
+        promise false because delivery is not shown, or treats a reported assurance as machinery that delivered
+        the service.
+    misconception_row: >-
+      The Band 2 shapes that imply an enforceable right repeat M4, so each writes the M4 row even at Band 2.
+    boundary_clause: >-
+      The learner may not be asked for a competitive examination route or its location, a court result, a
+      legal remedy, the content of the 1861 council reform, or the Proclamation's exact wording or complete set
+      of exceptions. Reason: H1858-G02 does_not_block permits the assurance-or-mechanism classification;
+      H1858-G02 blocks bars exact wording and a complete exception set; charter out_of_scope on enforceable
+      individual rights; DR-1858-001 D8.
+    disposition: "LEARNER_PROBE"
+    administrable_at_r4: "yes"
+    reason: >-
+      The page classifies the reported statements in its own table, states the promise, the implementation
+      limit, the rights limit, and the later-period limit.
+    status: "NOT_RUN"
+
+  - item_id: "T5"
+    label: "Later imperial title claim and later council reform"
+    prompt: >-
+      A newspaper from a later decade says: "The Queen took India in 1858 by statute, and the imperial title
+      created then has now been proclaimed." A reader says the paper is describing one 1858 event, and also
+      asks whether the council reform of 1861 belongs to this settlement. Using only the page, say what 1858
+      can and cannot supply about the imperial title, say whether the paper's 1858 origin for the title is
+      supported, and say where the 1861 reform belongs without describing what it contained.
+    outcome_ids: ["O5"]
+    misconception_ids: ["M5"]
+    allowed_claim_ids: ["H1858-E07", "H1858-E08", "H1858-E18"]
+    scoring_bands:
+      band_3: >-
+        Rejects an 1858 origin for the imperial title, states that neither the page nor the committed packet
+        dates the title, keeps the Viceroy designation separate as a customary Crown representation, treats
+        the later proclamation as outside the slice without supplying a date, and places the 1861 council
+        reform as a later development outside the 1858 settlement without giving its provisions.
+      band_2: >-
+        Rejects the 1858 origin but supplies a later year the page does not carry, or merges the imperial
+        title with the Viceroy designation, or puts the 1861 reform inside 1858 while giving no content for it.
+      band_1: >-
+        Treats the 1858 origin as correct, claims that no title of any kind existed, or treats the 1861
+        council reform as part of the 1858 settlement or as its content.
+    misconception_row: >-
+      The Band 2 shapes that merge the title with the designation, or that give a later year, repeat the M5
+      family, so each writes an M5 row even at Band 2.
+    boundary_clause: >-
+      The learner may not be asked for the later royal-title statute, any later title year, or a date for the
+      title, and may not be asked for the provisions of the 1861 council reform. Reason: DR-1858-001 D9,
+      charter out_of_scope on the imperial title, charter depth_boundary on naming 1861 only as a later event,
+      H1858-E07 limits, H1858-E18 limits.
+    disposition: "LEARNER_PROBE"
+    administrable_at_r4: "yes"
+    reason: >-
+      The page states the non-date, the customary designation, the later-event rule, and the 1861 placement,
+      and no later year is required.
+    status: "NOT_RUN"
+
+  - item_id: "T6"
+    label: "Company in 1862"
+    prompt: >-
+      A merchant in 1862 says: "The East India Company was abolished in 1858, so its stock is worthless and
+      it cannot still be trading." Using only the page, say what the page establishes about the Company's
+      governing role after 1858, and say what the page does not establish about the Company as a commercial
+      corporation.
+    outcome_ids: ["O1"]
+    misconception_ids: ["M3"]
+    allowed_claim_ids: ["H1858-E01", "H1858-E06", "H1858-E18"]
+    scoring_bands:
+      band_3: >-
+        States that governing authority transferred from the Company to the Crown, states that neither the
+        page nor the committed packet asserts a legal dissolution of the Company as a commercial corporation,
+        refuses both "it still governs" and "it kept trading", and says the legal form of the transfer would
+        need the Act.
+      band_2: >-
+        Gets the transfer right but infers either a legal dissolution or a surviving commercial role from
+        the page.
+      band_1: >-
+        Says the Company still governed after 1858, says the settlement legally dissolved the Company, or
+        asserts that the Company had already ceased trading as a commercial body.
+    misconception_row: >-
+      The Band 2 shape that infers a legal dissolution repeats M3, so it writes the M3 row even at Band 2.
+    boundary_clause: >-
+      The learner may not be asked for a dissolution date, a winding-up statute, a later enactment year,
+      shareholder compensation, or whether the Company kept trading. Reason: charter out_of_scope,
+      DR-1858-001 section 3, H1858-G01.
+    disposition: "LEARNER_PROBE"
+    administrable_at_r4: "yes"
+    reason: >-
+      The page carries the transfer, the dissolution negation, and the Act-text limit.
+    status: "NOT_RUN"
+
+  - item_id: "T7"
+    label: "Governor-General title"
+    prompt: >-
+      A document from 1860 calls the head of government in India "Governor-General in Council". A student
+      concludes that India therefore had no Viceroy in 1860. Using only the page, say whether that
+      conclusion is safe, say what the page says the Viceroy designation expressed, and say what the page
+      leaves open about the title's legal status.
+    outcome_ids: ["O1", "O5"]
+    misconception_ids: []
+    allowed_claim_ids: ["H1858-E07", "H1858-E08"]
+    scoring_bands:
+      band_3: >-
+        Says the conclusion is unsafe because the office continued while the designation expressed Crown
+        representation, distinguishes a customary designation from a statutory title, and states that neither
+        the page nor the committed packet establishes later statutory force, without inventing an appointment
+        date.
+      band_2: >-
+        Says the office continued but treats the designation as statutory, or adds a date the page does not
+        carry.
+      band_1: >-
+        Concludes that no Viceroy existed, or invents a separately staffed second office.
+    misconception_row: >-
+      No targeted misconception is bound to this item, so no M-row is written. The over-denial shape in
+      Band 1 is the mirror of the M5 family and is recorded as a boundary observation.
+    boundary_clause: >-
+      The learner may not be asked for a statutory title history, the exact legal title at any date, or an
+      appointment date. Reason: H1858-E07 and H1858-E08 limits, H1858-G01.
+    disposition: "LEARNER_PROBE"
+    administrable_at_r4: "yes"
+    reason: >-
+      The page states the continuity, the representation wording, the customary distinction, and the open
+      legal-status limit.
+    status: "NOT_RUN"
+
+  - item_id: "T8"
+    label: "Continuity audit"
+    prompt: >-
+      A summary says: "1858 changed only the name at the top; the way India was governed stayed the same."
+      Using only the page, correct it in both directions. Name what changed in who held governing authority,
+      name one documented continuity in India and say which source on the page carries it, and say why the
+      summary is wrong.
+    outcome_ids: ["O4"]
+    misconception_ids: []
+    allowed_claim_ids: ["H1858-E01", "H1858-E06", "H1858-E07"]
+    scoring_bands:
+      band_3: >-
+        States that governing authority moved from the Company to the Crown, names the continuing
+        Governor-General's office as the documented continuity, attributes that continuity to a source the page
+        names rather than to the summary, and says the summary fails in both directions because authority moved
+        while an office carried over. Does not need the cross-source inference.
+      band_2: >-
+        Supplies only one direction, for example the authority change with no continuity, or a continuity with
+        no authority change, or a continuity with no source attribution.
+      band_1: >-
+        Treats the summary as correct, says colonial rule ended or began in 1858, which is the F1 error, or
+        invents continuities the page does not carry.
+    misconception_row: >-
+      No targeted misconception is bound to this item, so no M-row is written. The F1 error in Band 1 is
+      recorded against the F1 binding.
+    falsification_binding: "F1"
+    boundary_clause: >-
+      The learner may not be asked for three continuities, for civil and military service continuity as a
+      required fact, or for a clause-by-clause account of what the Act left alone. Reason: the service
+      continuity is the H1858-E15 inference, which the recap excludes; charter recap_obligation, H1858-E15
+      limits.
+    disposition: "LEARNER_PROBE"
+    administrable_at_r4: "yes"
+    reason: >-
+      The page states the authority change, the continuing office and its source, and the non-cosmetic limit.
+    status: "NOT_RUN"
+
+repairs:
+  note: >-
+    Each removed demand is recorded in paraphrase. The inherited wording is not reproduced, because it names
+    forbidden content. The paraphrase keeps the audit trail and keeps the token out of every file a learner or
+    an administrator might see.
+  records:
+    - defect_id: "A2-D1"
+      item: "T3"
+      inherited_defect: "Expected a council spending rule, the financial-clause type rule the charter forbids."
+      repair: >-
+        Removed the spending majority, the blocking objection, the Secretary's power to overrule with reasons
+        recorded, and the instruction to verify in the statute. The item now asks only what the page asserts
+        about size, selection, tenure, and money, and the bands punish a financial rule in either direction.
+      removed_demand_paraphrase: >-
+        A council majority requirement on spending of Indian revenue, a blocking objection, a Secretary who
+        overrules the council with reasons recorded, and an instruction to verify the rule in the statute.
+      governing_reference: "H1858-G03, charter out_of_scope, prohibited_inference, DR-1858-001 section 3"
+    - defect_id: "A2-D2"
+      item: "T4"
+      inherited_defect: "Expected a London competitive examination route absent from the page and the claims."
+      repair: >-
+        Removed the examination, its London location, the route into the service, and the court-outcome
+        expectation. The item now separates announced promise, statement type, delivery, and enforcement route,
+        all of which the page carries.
+      removed_demand_paraphrase: >-
+        The practical route into the service was described as a competitive examination held in London, and the
+        learner was asked which instrument carried that route.
+      governing_reference: "H1858-G02, charter out_of_scope"
+    - defect_id: "A2-D3"
+      item: "T5"
+      inherited_defect: "Expected later title dates that DR-001 D9 forbids requiring."
+      repair: >-
+        Removed the later royal-title statute, its later proclamation in India, the three-event count, and every
+        later year. The item now tests rejection of the 1858 origin, the page's own non-date, and the placement
+        of the 1861 reform as later.
+      removed_demand_paraphrase: >-
+        A named later royal statute as the source of the title, a later proclamation in India, a demand for at
+        least three events, and a count of separate years.
+      governing_reference: "DR-1858-001 D9, charter out_of_scope"
+    - defect_id: "A2-D4"
+      item: "T6"
+      inherited_defect: "Expected a legal end date that the page does not establish."
+      repair: >-
+        Removed continued legal existence until winding up, shareholder payment from Indian revenues, and two
+        named later enactment years. The item now asks only about the governing role and what the page does not
+        establish about the commercial corporation.
+      removed_demand_paraphrase: >-
+        Legal existence continuing until winding up, shareholders paid from Indian revenues, and two named later
+        enactment years for the winding up.
+      governing_reference: "charter out_of_scope, DR-1858-001 section 3, H1858-G01"
+    - defect_id: "A2-D5"
+      item: "T2"
+      inherited_defect: "Expected an Act commencement provision that the page does not establish."
+      repair: >-
+        Removed the commencement provision and the demand to date the legal transfer. The item now uses the
+        two textbook-attributed dates, the instrument distinction, and the one-secondary-source limit.
+      removed_demand_paraphrase: "The date was said to come from the Act's commencement provision."
+      governing_reference: "H1858-G01, H1858-G02"
+    - defect_id: "A2-D6"
+      item: "T1"
+      inherited_defect: >-
+        Inherited key answered a counterfactual about who would have governed and asserted that the
+        Proclamation moves no revenues, neither of which the page carries.
+      repair: >-
+        Removed the counterfactual and the revenue assertion. The item now corrects a chart about instrument
+        attribution and council identity.
+      removed_demand_paraphrase: >-
+        That the Company and its London bodies would have continued, and that the Proclamation declares intent
+        and moves no offices or revenues.
+      governing_reference: "H1858-G01, H1858-G02"
+    - defect_id: "A2-D7"
+      item: "T7"
+      inherited_defect: >-
+        Key asserted that the statute continued to use Governor-General, a statutory usage the page does not
+        establish.
+      repair: >-
+        Removed the statutory usage claim. The item now uses the continued office, the representation wording,
+        the customary versus statutory distinction, and the open legal-status limit.
+      removed_demand_paraphrase: "The statute continued to use the older office name, and the learner had to confirm it."
+      governing_reference: "H1858-E07 limits, H1858-G01"
+    - defect_id: "A2-D8"
+      item: "T8"
+      inherited_defect: >-
+        Required three changed offices and three the Act left alone, and drew on civil and military service
+        continuity, which is the excluded inference.
+      repair: >-
+        Reduced the demand to one authority change and one documented, source-attributed continuity, and removed
+        the clause-by-clause account of what the Act left alone.
+      removed_demand_paraphrase: >-
+        A list of three offices or arrangements expected to change and three the Act left alone, with civil and
+        military service continuity as a required element.
+      governing_reference: "H1858-E15 limits, charter recap_obligation"
+
+falsification_dispositions:
+  column_heading: "Proposed disposition at r4, owner decision OPEN"
+  column_note: >-
+    For the rows the pilot leaves to the owner, this column records a proposal and not a decision. Every row
+    carries owner_decision OPEN, and no row is a gate verdict.
+  shared_binding_note: >-
+    F3 and F6 share one binding on T3, and T3 is scored once, so one captured T3 response cannot evidence two
+    separate dispositions. Read them as one observation of the T3 boundary, or move F6 to another boundary item
+    by owner decision. Until then a single T3 score is not counted twice in any coverage statement.
+  rows:
+    - id: "F1"
+      statement: "Company government ended, therefore British rule ended."
+      disposition: "LEARNER_PROBE"
+      disposition_state: "PROPOSED"
+      owner_decision: "OPEN"
+      binding: "T8"
+      administrable_at_r4: "yes"
+      reason: >-
+        Bound to T8, which is the item that scores this error at Band 1. T8 serves O4, and the earlier note
+        that cited O1 was wrong. The page teaches the correction in "What 1858 did not do", and T8 tests
+        whether the learner can state it.
+    - id: "F2"
+      statement: "The new London Council was identical to the council in India."
+      disposition: "LEARNER_PROBE"
+      disposition_state: "PROPOSED"
+      owner_decision: "OPEN"
+      binding: "T1"
+      administrable_at_r4: "yes"
+      reason: "Administered only as part of T1, not as a separate score."
+    - id: "F3"
+      statement: "Fifteen members proves that all appointment and vacancy rules are known."
+      disposition: "RE-BASED learner probe"
+      disposition_state: "PROPOSED"
+      owner_decision: "OPEN"
+      binding: "T3"
+      administrable_at_r4: "yes"
+      reason: "Re-based from primary verification to the page's own limit. Shares the T3 binding with F6."
+    - id: "F4"
+      statement: "The amnesty account has no exception."
+      disposition: "REASSIGNED_SOURCE_LANE"
+      disposition_state: "PROPOSED"
+      owner_decision: "OPEN"
+      binding: null
+      administrable_at_r4: "no"
+      reason: "Exact exception scope needs the Proclamation text."
+    - id: "F5"
+      statement: "A promise of impartial service access proves immediate equal recruitment."
+      disposition: "INSPECTION_ONLY"
+      disposition_state: "PROPOSED"
+      owner_decision: "OPEN"
+      binding: null
+      administrable_at_r4: "no"
+      reason: "Kept as a page and copy inspection check against H1858-E12 wording."
+    - id: "F6"
+      statement: "The inspected NCERT pages establish the financial-concurrence clause of the Act."
+      disposition: "RE-BASED learner probe"
+      disposition_state: "PROPOSED"
+      owner_decision: "OPEN"
+      binding: "T3"
+      administrable_at_r4: "yes"
+      reason: "Re-based to the page question about a financial concurrence rule. Shares the T3 binding with F3."
+    - id: "F7"
+      statement: "The Spectrum file is the same edition as the separate later-named file."
+      disposition: "REVIEW_ONLY"
+      disposition_state: "PROPOSED"
+      owner_decision: "OPEN"
+      binding: null
+      administrable_at_r4: "no"
+      reason: "Source identity question, not a learner question."
+    - id: "F8"
+      statement: "Successful lexical retrieval makes a claim historically true."
+      disposition: "AT_TEST"
+      disposition_state: "PROPOSED"
+      owner_decision: "OPEN"
+      binding: null
+      administrable_at_r4: "no"
+      reason: "Reserved for the eventual assessment bank, not this instrument."
+
+status_vocabulary:
+  removed_tokens_note: >-
+    Two non-result tokens from round 1 are gone and are not reprinted here. The capture-record closed state is
+    now plain prose, record the participant record as complete, and the placeholder for an unrecorded hash is
+    NOT_RUN rather than a made-up freeze token.
+  declared_tokens:
+    - {token: "NOT_RUN", source: "lane status vocabulary", use: "items, coverage, capture fields, gate cell"}
+    - {token: "PROPOSED", source: "lane status vocabulary", use: "instrument status and falsification proposals"}
+    - {token: "OPEN", source: "lane status vocabulary", use: "owner decisions not made"}
+    - {token: "UNVERIFIED", source: "lane status vocabulary", use: "H1858-E15 only, as the packet records it"}
+    - {token: "LEARNER_PROBE", source: "03-TEACHING-CONTRACT 6.5", use: "falsification dispositions"}
+    - {token: "INSPECTION_ONLY", source: "03-TEACHING-CONTRACT 6.5", use: "falsification dispositions"}
+    - {token: "REVIEW_ONLY", source: "03-TEACHING-CONTRACT 6.5", use: "falsification dispositions"}
+    - {token: "REASSIGNED_SOURCE_LANE", source: "03-TEACHING-CONTRACT 6.5", use: "falsification dispositions"}
+    - {token: "AT_TEST", source: "03-TEACHING-CONTRACT 6.5", use: "falsification dispositions"}
+    - {token: "RE-BASED learner probe", source: "pilot gate review wording", use: "F3 and F6"}
+    - {token: "MAPPED_NOT_ADMINISTERED", source: "charter misconception_targets", use: "misconception rows"}
+    - {token: "PD", source: "this instrument, restricted rule", use: "page-defect code"}
+    - {token: "READ_ONCE_NO_NOTES", source: "this instrument", use: "participant condition value"}
+
+coverage:
+  status_note: "Every row is NOT_RUN. A mapping is a design statement, not a result."
+  outcomes:
+    - outcome_id: "O1"
+      items: ["T1", "T3", "T6", "T7", "T8"]
+      basis_check: "T1 and T3 carry the composition qualifier; T6 carries the authority transfer with the legal-form limit; T7 the office continuity; T8 the change-and-continuity structure."
+      status: "NOT_RUN"
+    - outcome_id: "O2"
+      items: ["T1", "T2"]
+      basis_check: "Both items assign statements to the correct instrument."
+      status: "NOT_RUN"
+    - outcome_id: "O3"
+      items: ["T4"]
+      basis_check: "T4 requires an assurance-or-mechanism classification with the secondary source and its limit named, using E10 to E13."
+      status: "NOT_RUN"
+    - outcome_id: "O4"
+      items: ["T8"]
+      basis_check: "T8 requires a named continuity attributed to a source the page names, matching the outcome evidence wording."
+      status: "NOT_RUN"
+    - outcome_id: "O5"
+      items: ["T5", "T7"]
+      basis_check: "T5 carries both halves of D9, the undated imperial title and the 1861 reform as later; T7 carries the customary-versus-statutory title limit."
+      status: "NOT_RUN"
+  corrections_from_round_1:
+    - "T6 no longer claims O4 or O5; it claims O1 only, which its allowed claims E01 and E06 support."
+    - "O4 is served by T8 alone, and T8 Band 3 now requires the source attribution the outcome evidence wording asks for."
+    - "O5's 1861 half is tested by T5, so the O5 row no longer claims a basis the instrument does not test."
+    - "O3 is served by T4 with an added classification part, so E10 and E13 are no longer unused."
+  misconceptions:
+    - misconception_id: "M1"
+      items: ["T1"]
+      mapping_status: "MAPPED_NOT_ADMINISTERED"
+      status: "NOT_RUN"
+    - misconception_id: "M2"
+      items: ["T1"]
+      mapping_status: "MAPPED_NOT_ADMINISTERED"
+      status: "NOT_RUN"
+    - misconception_id: "M3"
+      items: ["T6"]
+      mapping_status: "MAPPED_NOT_ADMINISTERED"
+      status: "NOT_RUN"
+    - misconception_id: "M4"
+      items: ["T4"]
+      mapping_status: "MAPPED_NOT_ADMINISTERED"
+      status: "NOT_RUN"
+    - misconception_id: "M5"
+      items: ["T5"]
+      mapping_status: "MAPPED_NOT_ADMINISTERED"
+      status: "NOT_RUN"
+  open_design_notes:
+    - "04-TEST-MATRIX.md T-LP2 reads exactly one outcome or one misconception; T1 maps to two of each and T6, T7 and T8 map to two or none. The matrix needs rewording or the mappings need pruning; this instrument changes neither."
+    - "M4's self-government half has no probe. T4 tests the enforceable-rights half and the assurance-or-mechanism skill."
+    - "E17 is used by no item, which is consistent with the ceremony prohibition; recorded as an acknowledged sub-requirement with no probe."
+    - "If the owner binds M1 to T2 as a second observation, the T2 misconception row changes and nothing else does."
+
+administration_protocol:
+  participant_condition: "Has read the frozen page once, in one sitting, without notes, and has not seen this instrument or any answer key."
+  author_presence: "Absent from the room, call, and chat for the whole run; an author present voids the run and the status stays NOT_RUN."
+  instrument_condition: "Frozen instrument SHA, page SHA, packet SHA and claim-map SHA recorded before the first item; an unfrozen instrument is not administered."
+  prompt_delivery: "Read once in the written words, in item order; no paraphrase, hint, claim ID, or emphasis; neutral continuers only."
+  learner_visible_card: >-
+    The learner-visible card carries only the Prompt row of the item. Scoring bands, allowed claim IDs, boundary
+    clauses, misconception rows, repair history, falsification rows and reason lines are not on the card and are
+    not read aloud. A card carrying any other row is a sealing failure and the run is void.
+  timing: "Six minutes of writing per transfer item, prompt visible, no notes; time used recorded; no extension."
+  capture: "Verbatim by audio transcript or participant handwriting; spelling may be fixed, nothing summarised or completed."
+  sealing: >-
+    Bands, allowed claim IDs, boundary clauses, repair quotations, misconception rows and the falsification table
+    stay sealed until capture closes; never displayed, read aloud, or left on screen. Sealing covers boundary
+    clauses and repair quotations as well as bands and claim IDs, because those blocks name forbidden content.
+  materials: "Only the frozen page the participant already read and the written prompt; no textbook, internet, coaching handle, exam compilation, or model output."
+  scoring: "Capture closed first, then two scorers score independently; both bands and disagreement recorded; PD only under the restricted rule."
+  invalid_run: "A response captured under a different page or instrument SHA is not evidence for this revision."
+
+capture_table:
+  fields:
+    - "response_id"
+    - "participant_code"
+    - "participant_condition"
+    - "page_sha256"
+    - "instrument_sha256"
+    - "packet_sha256"
+    - "claim_map_sha256"
+    - "evidence_revision"
+    - "item_id"
+    - "date_ist"
+    - "setting"
+    - "time_allowed"
+    - "time_used"
+    - "verbatim_response"
+    - "claims_named_by_learner"
+    - "scorer_a_band"
+    - "scorer_b_band"
+    - "disagreement_note"
+    - "misconception_rows_written"
+    - "page_defect_flag"
+    - "status"
+  default_status: "NOT_RUN"
+  template_row:
+    response_id: "H1858-P00-T00"
+    participant_code: "P00"
+    participant_condition: "NOT_RUN"
+    page_sha256: "NOT_RUN"
+    instrument_sha256: "NOT_RUN"
+    packet_sha256: "NOT_RUN"
+    claim_map_sha256: "NOT_RUN"
+    evidence_revision: "POST_AUDIT_AUD1-H1858-R1"
+    item_id: "T0"
+    date_ist: "NOT_RUN"
+    setting: "NOT_RUN"
+    time_allowed: "NOT_RUN"
+    time_used: "NOT_RUN"
+    verbatim_response: "NOT_RUN"
+    claims_named_by_learner: "NOT_RUN"
+    scorer_a_band: "NOT_RUN"
+    scorer_b_band: "NOT_RUN"
+    disagreement_note: "NOT_RUN"
+    misconception_rows_written: "NONE"
+    page_defect_flag: "N"
+    status: "NOT_RUN"
+
+transfer_item_design_rule:
+  - "The new case must be answerable by applying a relation the page teaches: instrument attribution, body identity, assurance versus mechanism, reported date versus official record, customary versus statutory, authority change with continuity, or packet boundary."
+  - "The new case may not require a fact the page does not carry; otherwise re-base the item or move it to REVIEW_ONLY and name the missing evidence."
+  - "The new case may not be a memorised page sentence with one word changed."
+  - "The scenario may import a later date, statute, route, or institution only as an explicitly wrong claim the learner is asked to reject."
+  - "Scenario facts are labelled as scenario facts and never enter the page, the recap, or the claim map."
+  - "Every item has at least two parts, the mechanism and the boundary."
+
+open_blockers:
+  gap_ids:
+    - id: "H1858-G01"
+      effect: "No exact Act wording, section number, or commencement provision may be required."
+    - id: "H1858-G02"
+      effect: "No exact Proclamation text, enforcement route, or court outcome may be required. Classifying a reported statement as assurance or mechanism is permitted when the secondary source and its limit are named."
+    - id: "H1858-G03"
+      effect: "No concurrence or veto rule may be taught or required in either direction."
+    - id: "H1858-G04"
+      effect: "No tenure, eligibility, or vacancy rule may be required; composition stays qualified."
+    - id: "H1858-G05"
+      effect: "Rights unresolved, so the instrument paraphrases only and quotes nothing."
+    - id: "H1858-G08"
+      effect: "No non-author administration, learner response, or misconception record exists."
+    - id: "H1858-G12"
+      effect: "Charter not accepted; no owner approval of this instrument or of a non-author administrator."
+  owner_decisions:
+    - decision: "Disposition of F1, F4, F5, F7, and F8"
+      status: "OPEN"
+    - decision: "Approval of this re-keyed instrument and its settled boundary wording"
+      status: "OPEN"
+    - decision: "Nomination of a non-author administrator and the participant condition"
+      status: "OPEN"
+    - decision: "Freeze the instrument by hash"
+      status: "OPEN"
+    - decision: "Whether F6 stays bound to T3 alongside F3 or moves to another boundary item"
+      status: "OPEN"
+  gate_state:
+    gate_id: "G1-1858-A2"
+    status: "NOT_RUN"
+    reason: >-
+      No outcome and no misconception has an administered probe. The instrument is proposed, not frozen,
+      and no learner response exists.
+  independence:
+    review_independence: "SAME_MODEL_FAMILY"
+    human_independence: "NOT_RUN"
+
+status_line: "PROPOSED, NOT FROZEN, NOT ADMINISTERED, NO LEARNER TESTED, HUMAN INDEPENDENCE NOT_RUN"

@@ -1,0 +1,52 @@
+# Structural validator sweep, history 1858 drafts r1 to r4
+# Captured: 2026-11-18 (IST). Read only.
+# Command per line: python tools/validate_static_topic.py <file> --packet work/topics/history-1858/evidence/evidence-packet.yaml
+
+## draft-r1.html
+STRUCTURAL_RESULT: PASS
+PASS dash invariant: PASS (0, 0)
+PASS claim IDs: PASS (18 known IDs)
+PASS valid HTML structure and doctype
+PASS no script, handler, JS URL, link or external asset
+PASS @media print present
+PASS SVG count 1; twin count 1; sr-only count 1
+PASS claim references 18 of 18 packet IDs
+LIMITS machine checks only; facts, teaching, screen reader, visual meaning and print proof are not tested
+exit=0
+
+## draft-r2.html
+STRUCTURAL_RESULT: PASS
+PASS dash invariant: PASS (0, 0)
+PASS claim IDs: PASS (18 known IDs)
+PASS valid HTML structure and doctype
+PASS no script, handler, JS URL, link or external asset
+PASS @media print present
+PASS SVG count 1; twin count 1; sr-only count 1
+PASS claim references 18 of 18 packet IDs
+LIMITS machine checks only; facts, teaching, screen reader, visual meaning and print proof are not tested
+exit=0
+
+## draft-r3.html
+STRUCTURAL_RESULT: PASS
+PASS dash invariant: PASS (0, 0)
+PASS claim IDs: PASS (18 known IDs)
+PASS valid HTML structure and doctype
+PASS no script, handler, JS URL, link or external asset
+PASS @media print present
+PASS SVG count 1; twin count 1; sr-only count 1
+PASS claim references 18 of 18 packet IDs
+LIMITS machine checks only; facts, teaching, screen reader, visual meaning and print proof are not tested
+exit=0
+
+## draft-r4.html
+STRUCTURAL_RESULT: PASS
+PASS dash invariant: PASS (0, 0)
+PASS claim IDs: PASS (18 known IDs)
+PASS valid HTML structure and doctype
+PASS no script, handler, JS URL, link or external asset
+PASS @media print present
+PASS SVG count 1; twin count 1; sr-only count 1
+PASS claim references 18 of 18 packet IDs
+LIMITS machine checks only; facts, teaching, screen reader, visual meaning and print proof are not tested
+exit=0
+

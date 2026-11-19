@@ -1,0 +1,22 @@
+# Validator rejection harness run
+# Captured: 2026-11-18 (IST).
+# Command: python work/factory/subarchitect-engineering/validate-topic-test.py
+
+VALIDATOR_REJECTION_TEST
+validator: tools/validate_static_topic.py
+packet:    work/factory/subarchitect-engineering/fixtures/packet.yaml
+
+case                  expect  actual  verdict
+baseline-valid             0       0  OK
+case-calculated-page       1       0  MISMATCH
+case-missing-twin          1       1  OK
+case-script-tag            1       1  OK
+case-em-dash               1       1  OK
+
+--- case-calculated-page: expected exit 1, got 0
+    required behaviour: a page marked data-page-kind=calculated must be rejected
+    validator first line: STRUCTURAL_RESULT: PASS
+
+REJECTION_TEST_RESULT: FAIL (1 of 5 cases)
+LIMITS harness checks exit codes only; it does not test facts, teaching, screen reader, print rendering or release acceptance
+exit=1

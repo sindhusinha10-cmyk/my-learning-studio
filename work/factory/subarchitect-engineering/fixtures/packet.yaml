@@ -1,0 +1,10 @@
+packet_id: "ENG-TEST-FIXTURE-PACKET"
+topic: "history-fixture"
+note: "Synthetic claim pack used only by validate-topic-test.py. It is not evidence."
+packets:
+  - claim_id: "C-01"
+    statement: "Fixture claim one."
+    status: "FIXTURE_ONLY"
+  - claim_id: "C-02"
+    statement: "Fixture claim two."
+    status: "FIXTURE_ONLY"

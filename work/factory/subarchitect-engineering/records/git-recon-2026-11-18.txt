@@ -1,0 +1,202 @@
+# Read-only git reconnaissance
+# Captured: 2026-11-18 (IST). Method: git plumbing only. No checkout, reset, merge, commit, push, or ref write.
+
+## 1. Tip identity
+$ git rev-parse HEAD
+0ffc7bf3f2a118628b56f22e9a2dc50c2347442d
+$ git rev-parse origin/arena/deepai-master-factory
+6f9aedad1808b218cd609968e646167db520bd7d
+$ git rev-parse origin/arena/f3417d95-mp
+f3cb4d1670b7e4712c52562050f98fbf9b832a23
+$ git rev-parse 305fb84 524885b f3cb4d16 6e1e8977
+305fb84b075960902e86f411d8e36d63281a8b36
+524885b460b9e9987c81adc083f530c2ea3626b7
+f3cb4d1670b7e4712c52562050f98fbf9b832a23
+6e1e89773f09faff7bffe54d0dfec0a03f17eac6
+
+## 2. Divergence
+$ git rev-list --left-right --count HEAD...origin/arena/deepai-master-factory
+4	19
+$ git merge-base HEAD origin/arena/deepai-master-factory
+6e1e89773f09faff7bffe54d0dfec0a03f17eac6
+$ git merge-base 305fb84 6f9aeda
+6e1e89773f09faff7bffe54d0dfec0a03f17eac6
+$ git merge-base 524885b 0ffc7bf3
+6e1e89773f09faff7bffe54d0dfec0a03f17eac6
+$ git merge-base --is-ancestor HEAD origin/arena/deepai-master-factory
+exit 1: HEAD is NOT ancestor
+$ git merge-base --is-ancestor origin/arena/deepai-master-factory HEAD
+exit 1: remote is NOT ancestor
+
+## 3. Commit dates along both lines
+6e1e8977 2026-11-18 03:11:54 +0530 docs(architecture): add canonical Master Unified Architecture and DeepAI project copy (1411 lines, zero-dash)
+350bdf3b 2026-11-18 04:12:02 +0530 chore: initialize DeepAI factory reference ignores
+305fb84b 2026-11-18 06:04:08 +0530 feat(factory): close 1858 r4 teaching and technical review
+0ffc7bf3 2026-11-18 06:07:58 +0530 chore(queue): record Article 136 source hold
+cbea5963 2026-11-18 11:03:43 +0530 feat(polity): provide canonical official bare text and Laxmikanth citations for Article 136
+524885b4 2026-11-18 11:39:29 +0530 feat(factory): integrate DeepAI r4 reviewed lesson, decision records, and audit proofs
+a01a46cf 2026-11-18 13:10:52 +0530 feat(factory): add multi-provider free model integration architecture (OpenRouter, Cline, Cloudflare, Gemini)
+f3cb4d16 2026-11-18 13:11:37 +0530 fix(factory): preserve exact reviewed CRLF byte hashes for draft-r4 via .gitattributes -text
+6f9aedad 2026-11-18 13:45:09 +0530 fix(factory): commit exact CRLF blobs for draft-r4 and draft-r4-claims matching frozen SHA-256
+
+## 4. Frozen blob survival
+ref                                      file                     bytes  crlf  sha256
+350bdf3b                                 draft-r4.html            ABSENT
+350bdf3b                                 draft-r4-claims.yaml     ABSENT
+305fb84                                  draft-r4.html             53257   937 dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b
+305fb84                                  draft-r4-claims.yaml      25399   634 fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b
+0ffc7bf3                                 draft-r4.html             53257   937 dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b
+0ffc7bf3                                 draft-r4-claims.yaml      25399   634 fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b
+524885b                                  draft-r4.html             52320     0 0fc3ec7de0d276d27ccad52a43eb4e1372cfa576ea6e5ba84ff9eb33ba756c76
+524885b                                  draft-r4-claims.yaml      24765     0 a2b13a325c21640319f1ecda04f250471c24f284cb72c24ba54254e21e4455f8
+f3cb4d16                                 draft-r4.html             52320     0 0fc3ec7de0d276d27ccad52a43eb4e1372cfa576ea6e5ba84ff9eb33ba756c76
+f3cb4d16                                 draft-r4-claims.yaml      24765     0 a2b13a325c21640319f1ecda04f250471c24f284cb72c24ba54254e21e4455f8
+6f9aeda                                  draft-r4.html             53257   937 dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b
+6f9aeda                                  draft-r4-claims.yaml      25399   634 fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b
+origin/arena/deepai-master-factory       draft-r4.html             53257   937 dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b
+origin/arena/deepai-master-factory       draft-r4-claims.yaml      25399   634 fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b
+
+## 5. Governance blob identity across the two lines
+path                                                   305fb84  0ffc7bf3  6f9aeda
+decisions/DR-1858-002-PROGRESSION-R4.md                69676337 f3c37a6c f3c37a6c
+work/topics/history-1858/checkpoint.json               bae41405 26a4b8d5 26a4b8d5
+work/topics/history-1858/studio-record.json            c034e95b 4ccc2cf9 4ccc2cf9
+speckit/history/module-17b-crown-rule/03-TASKS.md      b73354a7 69453cd5 69453cd5
+work/factory/PRODUCTION-QUEUE.md                       9b975186 6147179a 6147179a
+
+## 6. Content identity: are the two lines content-equal?
+file                          local   remote  lf_normalised_equal
+draft-r1.html                 51849    50927  True
+draft-r1-claims.yaml          24899    24271  True
+draft-r2.html                 52954    52026  True
+draft-r2-claims.yaml          25166    24534  True
+draft-r3.html                 53264    52327  True
+draft-r3-claims.yaml          25390    24756  True
+draft-r4.html                 53257    53257  True
+draft-r4-claims.yaml          25399    25399  True
+
+## 7. Tree difference
+$ git diff --name-status 0ffc7bf3 6f9aeda
+M	.gitattributes
+M	.gitignore
+A	architecture/svg representation/svg image representations part 1.txt
+A	check_subtopics.py
+A	fix_dashes.py
+A	polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md
+A	prompts/consultation/JOINT-CONSULTATION-RESEARCHER1-AND-RESEARCHER2-DEEP-VISION.md
+A	prompts/consultation/MASTER-DEEPAI-320K-CONTEXT-AND-SWARM-STRATEGY.md
+A	prompts/consultation/MASTER-DEEPAI-OPERATIONAL-FRAMEWORK-AND-STUDIO-UI.md
+A	prompts/consultation/MASTER-END-TO-END-BOOK-FACTORY-CONSULTATION.md
+A	prompts/consultation/MASTER-FULL-BOOK-AUTONOMOUS-FACTORY-BLUEPRINT.md
+A	prompts/consultation/MASTER-SCRUM-SWARM-AND-SPECKIT-FACTORY-DIRECTIVE.md
+A	prompts/deepai/OVERNIGHT-AUTONOMOUS-PIPELINE-P0-TO-P16-EXECUTION.md
+A	run_backend.bat
+A	test_backend.py
+A	work/FACTORY-LANDSCAPE-AND-LESSONS-LEARNED.md
+D	work/factory/COLD-START-CHECK.md
+A	work/factory/FREE-PROVIDER-INTEGRATION-ARCHITECTURE.md
+A	work/rag-claude-reply-prompt.md
+A	work/researcher-1/decision_studio_reference.py
+A	work/researcher-2/knowledge-base/deepai-prompt-design/FINAL-DEEPAI-MASTER-PROMPT.md
+A	work/section10_verbatim.txt
+M	work/topics/history-1858/content/draft-r1-claims.yaml
+M	work/topics/history-1858/content/draft-r1.html
+M	work/topics/history-1858/content/draft-r2-claims.yaml
+M	work/topics/history-1858/content/draft-r2.html
+M	work/topics/history-1858/content/draft-r3-claims.yaml
+M	work/topics/history-1858/content/draft-r3.html
+D	work/topics/polity-art136/charter.yaml
+D	work/topics/polity-art136/evidence/README.md
+D	work/topics/polity-art136/evidence/gaps.yaml
+D	work/topics/polity-art136/evidence/source-register.yaml
+
+## 8. Merge conflict preview (read only, no ref written)
+$ git merge-tree 6e1e8977 0ffc7bf3 6f9aeda
+added in both
+  our    100644 d652d59a4c7f2f6ea8fbd2cd629f232f654e82ad .gitattributes
+  their  100644 6d0b7213f51e4dfd4e2538d5b276859a40bd56fb .gitattributes
+changed in both
+  base   100644 05ad24d427807115607b199ffeeaad8a89e788ae .gitignore
+  our    100644 3fec1b8b5f10d9ac874eed015f73d76bee2f4955 .gitignore
+  their  100644 0fc063f81b8ac9692728ce9c368b4a62bb4f9cdb .gitignore
+added in remote
+  their  100644 af6788c0b2802e52415a27af49ea1dbff58af8e0 architecture/svg representation/svg image representations part 1.txt
+added in remote
+  their  100644 193f10c81b4012bdebfd19e277747917365dd48b check_subtopics.py
+added in remote
+  their  100644 dbcc7e2148985d57105989d6932e46d1a3fd0eaf fix_dashes.py
+added in remote
+  their  100644 4541ab924afd300f5159a28ed38ef31ee1a5c602 polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md
+added in remote
+  their  100644 974e0725316b09d89ac3e0e1d277b880c4118995 prompts/consultation/JOINT-CONSULTATION-RESEARCHER1-AND-RESEARCHER2-DEEP-VISION.md
+added in remote
+  their  100644 11b4443a4b7357739ae033fe9f44b799158ff027 prompts/consultation/MASTER-DEEPAI-320K-CONTEXT-AND-SWARM-STRATEGY.md
+added in remote
+  their  100644 558071e601a7cc9335596259ee1951433d485c9f prompts/consultation/MASTER-DEEPAI-OPERATIONAL-FRAMEWORK-AND-STUDIO-UI.md
+added in remote
+  their  100644 37b9c8078db0c9b2dd91576df2e575dae947a85e prompts/consultation/MASTER-END-TO-END-BOOK-FACTORY-CONSULTATION.md
+added in remote
+  their  100644 136e645bf6758fb92a26277889628c2b79be05a0 prompts/consultation/MASTER-FULL-BOOK-AUTONOMOUS-FACTORY-BLUEPRINT.md
+added in remote
+  their  100644 a528cb9abecb39affb9f69004dc5a745e3812a27 prompts/consultation/MASTER-SCRUM-SWARM-AND-SPECKIT-FACTORY-DIRECTIVE.md
+added in remote
+  their  100644 c5f7634844ac73ecb03a946c78180db97741ba79 prompts/deepai/OVERNIGHT-AUTONOMOUS-PIPELINE-P0-TO-P16-EXECUTION.md
+added in remote
+  their  100644 0264231d72b20841093b11b1d1b9d28e390f2f0c run_backend.bat
+added in remote
+  their  100644 452f903e5162bc32cfb1e28e589bfd3c9eebe2c6 test_backend.py
+added in remote
+  their  100644 c2af3e130503068b5f5121778210b3580090c1a9 work/FACTORY-LANDSCAPE-AND-LESSONS-LEARNED.md
+added in remote
+  their  100644 b0db52041b88c0ea76193494fccfdf5a1180bd20 work/factory/FREE-PROVIDER-INTEGRATION-ARCHITECTURE.md
+added in remote
+  their  100644 4d4ee2f7413d54fedca28cab2aabde613a9f89f7 work/rag-claude-reply-prompt.md
+added in remote
+  their  100644 103b5039817349535456f7fff3e13860c163f620 work/researcher-1/decision_studio_reference.py
+added in remote
+  their  100644 03af4dcbca35e3c5d9ced793270c71e0200fda19 work/researcher-2/knowledge-base/deepai-prompt-design/FINAL-DEEPAI-MASTER-PROMPT.md
+added in remote
+  their  100644 0b8e980e652419d8385bd15c327bd684c2408ab4 work/section10_verbatim.txt
+added in both
+  our    100644 d279f42a7e60c8352594b3b46f740673b5b29ccd work/topics/history-1858/content/draft-r1-claims.yaml
+  their  100644 8dab143fc17466e90b9740a8573b5e127faa20e1 work/topics/history-1858/content/draft-r1-claims.yaml
+added in both
+  our    100644 ea27a59ce2c19598e2bfce03a01d4d9ee386ea7f work/topics/history-1858/content/draft-r1.html
+  their  100644 fdace17c933554a239e4ab546538fac8c0a1420f work/topics/history-1858/content/draft-r1.html
+added in both
+  our    100644 f9b20637bde2550285e9bda65a12bc9ec167f11c work/topics/history-1858/content/draft-r2-claims.yaml
+  their  100644 7b076abe15e86ad06185be654108b44a035cc5ee work/topics/history-1858/content/draft-r2-claims.yaml
+added in both
+  our    100644 582e8c38d51d84018728a350bb9b6b7c2cd91523 work/topics/history-1858/content/draft-r2.html
+  their  100644 c0f21b5433085ed95c11e6d7ad2d45775fc787bc work/topics/history-1858/content/draft-r2.html
+added in both
+  our    100644 12832b06cb077567463926532df0b1828de8e798 work/topics/history-1858/content/draft-r3-claims.yaml
+  their  100644 cb2ac2f760985d10ac8d04cadf1a23dc4ef22639 work/topics/history-1858/content/draft-r3-claims.yaml
+added in both
+  our    100644 72978bbacec7a4b339d47b63391488f7e915b784 work/topics/history-1858/content/draft-r3.html
+  their  100644 63247a055d97c8355e5095c9863129c6678e220f work/topics/history-1858/content/draft-r3.html
+
+## 9. Working tree state at capture
+$ git status --porcelain
+ M work/factory/FREE-MODEL-ADMISSION-MATRIX.md
+?? _temp/
+?? work/_val_out.txt
+?? work/factory/BLUEPRINT-RECONCILED-FIRST-THREE-2026-11-18.md
+?? work/factory/BRANCH-INVENTORY-2026-11-18.md
+?? work/factory/FROZEN-ARTIFACT-REGISTER.md
+?? work/factory/KNOWLEDGE-BASE-AUDIT-2026-11-18.md
+?? work/factory/KNOWLEDGE-TRANSFER-MASTER-2026-11-18.md
+?? work/factory/MASTER-FACTORY-STATUS-2026-11-18.md
+?? work/factory/OPENCODE-FREE-MODEL-REGISTER.md
+?? work/factory/OPENROUTER-FREE-MODEL-REGISTER.md
+?? work/factory/PILOT-GATE-REVIEW-2026-11-18.md
+?? work/factory/RESEARCHER-2-HANDOFF-2026-11-18.md
+?? work/factory/SUB-ARCHITECT-DEPLOYMENT-2026-11-18.md
+?? work/factory/SUBAGENT-DEPLOYMENT-PLAN-2026-11-18.md
+?? work/factory/VISUAL-AND-TEACHING-POD-PLAN-2026-11-18.md
+?? work/factory/WAVE3-COVERAGE-AUDITOR-BRIEF.md
+?? work/factory/subarchitect-coverage/
+?? work/factory/subarchitect-engineering/
+?? work/factory/subarchitect-visual/
+?? work/topics/history-1858/visuals/visual-plan-r5-proposal.md
+?? work/topics/history-1858/visuals/visual-plan-r5-proposal.yaml

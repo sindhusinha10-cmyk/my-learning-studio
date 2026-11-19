@@ -1,0 +1,269 @@
+schema: "visual-coverage-matrix/1"
+record_id: "COV-H1858-R4-A-2026-11-18"
+lane: "subarchitect-visual"
+role: "R-SVG-COVER"
+topic_id: "history-1858"
+charter_ref: "G1-1858"
+gate_ref: "G1-1858-A3"
+verdict: "COVERAGE_PARTIAL"
+gate_status_after_this_audit: "BLOCKED"
+release_approval: "NOT_GRANTED_NOT_IN_SCOPE"
+plan_basis: "work/topics/history-1858/visuals/visual-plan-r5-proposal.yaml (status PROPOSED)"
+audited_artifact: "work/topics/history-1858/content/draft-r4.html"
+frozen_bytes_observed:
+  - path: "work/topics/history-1858/content/draft-r4.html"
+    bytes: 53257
+    crlf: 937
+    sha256: "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b"
+    register_match: "MATCH"
+  - path: "work/topics/history-1858/content/draft-r4-claims.yaml"
+    bytes: 25399
+    crlf: 634
+    sha256: "fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b"
+    register_match: "MATCH"
+measurement_method:
+  - "Python 3 string and regex counts over draft-r4.html at the frozen hash"
+  - "Region split on the svg element, the div.sr-only visual-twin block, and the Table 4 block"
+  - "Relative luminance and contrast ratios computed for #f2f0e8, #ffffff, #333333, #111111"
+structure_measured:
+  independent_remeasurement: "records/P-03-COVERAGE-R4-INDEPENDENT.md, verdict COVERAGE_PARTIAL, AGREE on all seven rows, plus one added measured defect: 9 text lines across 4 hatched body boxes sit directly on the 1.6 px hatch lines with no clear backing panel (the r5 planner claim that r4 text sits on clear sub-panels is false at the frozen bytes)."
+  svg_elements: 1
+  viewBox: "0 0 960 726"
+  svg_role: "img"
+  aria-labelledby: "fig-1858-matrix-title fig-1858-matrix-desc"
+  title_id: "fig-1858-matrix-title"
+  desc_id: "fig-1858-matrix-desc"
+  id_total: 20
+  id_unique: 20
+  id_duplicates: []
+  svg_row_groups: 5
+  twin_blocks: 1
+  twin_columns: 6
+  twin_body_rows: 5
+  boundary_table_rows: 3
+  claim_ids_in_svg: ["H1858-E01", "H1858-E03", "H1858-E04", "H1858-E05", "H1858-E06", "H1858-E07", "H1858-E08", "H1858-E14"]
+  claim_ids_in_twin: ["H1858-E03", "H1858-E04", "H1858-E05", "H1858-E06", "H1858-E07", "H1858-E08", "H1858-E14"]
+  smallest_svg_font_px: 9.5
+  section_41_string_count: 0
+  concurrence_string_count: 3
+  concurrence_all_negated: true
+  script_tags: 0
+  external_urls: 0
+  em_dash_count: 0
+  en_dash_count: 0
+  light_panel_vs_white_contrast: 1.14
+
+rows:
+  - row_id: "R1-territories"
+    row_label: "territories"
+    charter_requirement: "A row of the one required static matrix, listed in required_twin_rows."
+    svg_present: false
+    twin_present: false
+    boundary_table_present: true
+    claim_ids: []
+    nearest_account_only: "H1858-E01"
+    source_status: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW"
+    coverage_status: "UNSUPPORTED"
+    defect: >-
+      A charter-required row is absent from the required artifact. The figure neither shows the row
+      nor admits the gap, so a reader of the image alone cannot learn that territories was ever asked.
+      The relationship exists only in Table 4.
+    required_repair: >-
+      Draw a full-width boundary panel in row position 1 using the shared boundary border grammar,
+      with no state box, no marker, the label UNSUPPORTED - no committed packet assertion, the
+      nearest account named as nearest only, and the twin Source IDs cell carrying the literal
+      NO_COMMITTED_PACKET_ASSERTS_THIS_ROW token. Alternative route: owner charter amendment.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Non-author reviewer confirms the band draws no body box and no marker, the panel label matches
+        the packet-scoped wording, no territory is named, H1858-E01 is not widened, and the twin cell
+        carries the literal token.
+
+  - row_id: "R2-london-policy-authority"
+    row_label: "London policy authority"
+    charter_requirement: "Row of the required static matrix; drawn as a change."
+    svg_present: true
+    svg_group: "row-metropolitan"
+    twin_present: true
+    twin_row: 1
+    boundary_table_present: false
+    claim_ids: ["H1858-E03", "H1858-E06"]
+    source_status: "SOURCE_VERIFIED at TEXTBOOK authority (AUD1-H1858-R1)"
+    coverage_status: "COVERED"
+    defect: >-
+      None for coverage. Minor legibility item: the marker label "changed" is 10.5 px.
+    required_repair: >-
+      Keep as drawn in r5. Raise marker microtext to at least 11 px and re-proof at print size.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Non-author reviewer confirms both boxes carry the hatch, the triangle appears on this band
+        only, and the row data-claim carries exactly H1858-E03 and H1858-E06.
+
+  - row_id: "R3-checking-council"
+    row_label: "checking council"
+    charter_requirement: "Row of the required static matrix; H1858-E05 must be marked single secondary; London council kept distinct from the Indian council."
+    svg_present: true
+    svg_group: "row-checking-council"
+    twin_present: true
+    twin_row: 2
+    boundary_table_present: false
+    claim_ids: ["H1858-E04", "H1858-E05"]
+    source_status: "SOURCE_VERIFIED at TEXTBOOK authority; H1858-E05 single-secondary"
+    coverage_status: "COVERED"
+    qualifier_status: "COVERED_QUALIFIED"
+    defect: >-
+      The single-secondary qualifier for H1858-E05 travels in the SVG note line and the twin
+      qualifier cell, not at the box that carries the eight-and-seven content. A reader of the image
+      alone can take the fifteen-member box as settled statute.
+    required_repair: >-
+      Keep the row. Place the single-secondary wording where the E05 content sits, preserve "fifteen
+      is a textbook description, not a clause" verbatim, preserve the London-versus-India distinction,
+      and keep the no-conurrence-rule negation.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Non-author reviewer confirms the before cell reads Not established in this packet, the after
+        box names a London body, the single-secondary qualifier is present with the E05 content, and
+        no Section 41 text or edge exists anywhere in the figure.
+
+  - row_id: "R4-parliamentary-accountability"
+    row_label: "parliamentary accountability"
+    charter_requirement: "Row of the required static matrix."
+    svg_present: true
+    svg_group: "row-parliament"
+    twin_present: true
+    twin_row: 3
+    boundary_table_present: false
+    claim_ids: ["H1858-E03"]
+    source_status: "SOURCE_VERIFIED at TEXTBOOK authority, after-state only"
+    coverage_status: "COVERED"
+    qualifier_status: "AFTER_STATE_ONLY"
+    defect: >-
+      Marker microtext at 9.5 px, the smallest text in the figure, so the after-state-only meaning is
+      carried by the least legible element.
+    required_repair: >-
+      Keep the row and the packet-scoped before wording. Raise microtext to at least 11 px and re-run
+      the A4 proof.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Non-author reviewer confirms only H1858-E03 on the row, packet non-establishment wording
+        rather than source silence, and no date, section number, or quotation drawn.
+
+  - row_id: "R5-european-troops"
+    row_label: "European troops"
+    charter_requirement: "A row of the one required static matrix, listed in required_twin_rows."
+    svg_present: false
+    twin_present: false
+    boundary_table_present: true
+    claim_ids: []
+    nearest_account_only: "H1858-E16"
+    source_status: "NO_COMMITTED_PACKET_ASSERTS_THIS_ROW"
+    coverage_status: "UNSUPPORTED"
+    defect: >-
+      Second charter row missing from the required artifact. As with R1, the figure cannot be read as
+      honest about European troops because it never shows the question.
+    required_repair: >-
+      Draw a boundary panel identical in shape and border to R1 so readers learn one boundary grammar,
+      with the sub-line naming H1858-E16 as the nearest account and no figure, ratio, or composition.
+      Alternative route: owner charter amendment.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Non-author reviewer confirms no numeral or ratio readable as a troop figure, the panel label
+        reads UNSUPPORTED - no committed packet assertion, and no claim ID is widened to cover the row.
+
+  - row_id: "R6-governor-general-in-council"
+    row_label: "Governor-General in Council"
+    charter_requirement: "Row of the required static matrix, naming both the office and the council."
+    svg_present: true
+    svg_group: "row-india"
+    svg_scope: "office only, labelled Government in India"
+    twin_present: true
+    twin_row: 4
+    twin_scope: "office only"
+    boundary_table_present: true
+    boundary_table_scope: "council composition"
+    claim_ids: ["H1858-E07", "H1858-E08"]
+    composition_claim_ids: []
+    source_status: "PARTIAL_OFFICE_ONLY. Office continuity SOURCE_VERIFIED at TEXTBOOK authority; composition NO_COMMITTED_PACKET_ASSERTS_THIS_ROW."
+    coverage_status: "PARTIAL"
+    defect: >-
+      The charter row names a council. The figure labels the band "Government in India" and draws the
+      office only, so half the charter row lives outside the required artifact. The row also does not
+      use the charter label wording, so a coverage check by label alone would miss it.
+    required_repair: >-
+      Keep the dashed office boxes with the two bars, then add inside the same band a narrow
+      composition sub-panel using the R1 and R5 boundary border, labelled UNSUPPORTED - composition
+      not asserted, repeating "in India" so it cannot merge with the London row. No member count, no
+      names, no seats.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Non-author reviewer confirms the office boxes carry only H1858-E07 and H1858-E08, the
+        composition sub-panel carries the literal token and no numeral, the Indian council is never
+        called the Council of India, and no date attaches to Canning or the Viceroy designation.
+
+  - row_id: "R7-payment-from-indian-revenues"
+    row_label: "payment from Indian revenues"
+    charter_requirement: "Row of the required static matrix; must not imply a financial concurrence rule."
+    svg_present: true
+    svg_group: "row-financing"
+    twin_present: true
+    twin_row: 5
+    boundary_table_present: false
+    claim_ids: ["H1858-E14"]
+    source_status: "SOURCE_VERIFIED at TEXTBOOK authority, after-state only, single-secondary"
+    coverage_status: "COVERED"
+    qualifier_status: "AFTER_STATE_ONLY_SINGLE_SECONDARY"
+    defect: >-
+      The single-secondary qualifier appears only in the twin qualifier cell, not beside the financing
+      box in the image. The before cell depends on a light fill of contrast 1.14 against white, saved
+      only because the cell also carries literal text.
+    required_repair: >-
+      Keep the plain after box and the negation wording. Carry the single-secondary qualifier visibly
+      with the box, and give the light-panel distinction a text or pattern signal rather than tone.
+    acceptance_test:
+      status: "NOT_RUN"
+      test: >-
+        Non-author reviewer confirms the after box is plain, carries only H1858-E14, no edge connects
+        this row to a council row, and Section 41 appears only inside an explicit negation.
+
+summary:
+  charter_rows_required: 7  rows_in_svg_bands: 5
+  rows_covered_in_figure: 4
+  rows_partial_in_figure: 1
+  rows_absent_from_figure: 2
+  relationships_represented_somewhere_on_page: 7
+  relationships_represented_in_the_required_form: 5
+  deviation_ref: "decisions/DR-1858-001-AUTHORITY-AND-DEVIATIONS.md D4"
+  deviation_reading: >-
+    Five verified matrix rows plus a separate three-row evidence-boundary table is a recorded
+    deviation. It is not compliance with ONE_REQUIRED_STATIC_MATRIX with seven rows, and this audit
+    does not redefine the requirement.
+
+acceptance_tests_executed: 0
+acceptance_tests_not_run: 7
+figure_level_tests_executed: 0
+figure_level_tests_not_run: 7
+
+not_run_checks:
+  - "Greyscale human review at print size for a seven-band figure"
+  - "Legibility in greyscale of the 9 text lines that sit directly on hatch fills in r4 (added by independent review)"
+  - "A4 print proof and page-break and orphan behaviour for a seven-band figure"
+  - "Screen-reader reading order and twin announcement behaviour"
+  - "Microtext legibility at 9.5 and 10.5 px in print"
+  - "Twin-to-SVG string parity for a seven-row twin"
+  - "Boundary-panel recognisability by a reader who skips the prose"
+
+blocking_refs: ["H1858-G13", "H1858-G09", "H1858-G01", "H1858-G02", "H1858-G03", "H1858-G04", "H1858-G05", "H1858-G12"]
+owner_decision_required: "OD-V1: comply with the seven-row matrix at a new evidence revision, or amend the charter to omit or requalify R1, R5, and the R6 composition half."
+out_of_scope_of_this_record:
+  - "Release approval"
+  - "Claim promotion or demotion"
+  - "Gate closure"
+  - "Editing the frozen r4 pair"
+  - "Any build of an SVG"
+  - "Any image generation"

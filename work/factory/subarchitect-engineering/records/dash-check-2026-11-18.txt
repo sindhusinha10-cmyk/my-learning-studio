@@ -1,0 +1,9 @@
+# Zero dash compliance of work/factory/subarchitect-engineering
+# Captured: 2026-11-18 (IST). Codepoint scan in Python, not grep.
+
+files_scanned: 14
+dash_hits: 0
+
+# Repo wide scan of work/** for comparison (reported, not fixed)
+repo_dash_hits: 1
+DASH work/next-phase/cline/browser-verification.md

@@ -1,0 +1,10 @@
+STRUCTURAL_RESULT: PASS
+PASS dash invariant: PASS (0, 0)
+PASS claim IDs: PASS (18 known IDs)
+PASS valid HTML structure and doctype
+PASS no script, handler, JS URL, link or external asset
+PASS @media print present
+PASS SVG count 1; twin count 1; sr-only count 1
+PASS claim references 18 of 18 packet IDs
+LIMITS machine checks only; facts, teaching, screen reader, visual meaning and print proof are not tested
+EXIT=0

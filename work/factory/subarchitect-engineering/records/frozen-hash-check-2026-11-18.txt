@@ -1,0 +1,7 @@
+# Frozen pair byte check
+# Captured: 2026-11-18 (IST). Purpose: prove the frozen r4 pair was not modified by this workstream.
+# Command: python (read_bytes, len, CRLF count, sha256)
+
+file                     bytes  crlf  sha256                                                            match
+draft-r4.html            53257   937  dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b  MATCH
+draft-r4-claims.yaml     25399   634  fa0f656996220e471a0b81c4c082f37e0f98100ef55d6c47b26925f01cb31d7b  MATCH
