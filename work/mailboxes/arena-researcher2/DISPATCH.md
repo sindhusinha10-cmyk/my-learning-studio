@@ -2,7 +2,7 @@
 
 **Worker Node:** Arena_Researcher2 (Knowledge Base & Evidence Reviewer / Chief Forensic Auditor)  
 **Supervising Authority:** Akshat (User) & Antigravity (Chief)  
-**Assigned Platform:** Arena AI (Branch rena/0bc8aeb1-mp)  
+**Assigned Platform:** Arena AI (Branch arena/0bc8aeb1-mp)  
 **Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
 
 ---
@@ -16,7 +16,7 @@ To ensure seamless, durable collaboration without infinite polling loops:
    - Because Arena.ai cannot automatically receive webhooks or trigger turns, the User will prompt Researcher 2 in Arena.ai with the latest factory commit hash and summary.
 3. **Researcher 2 Audit & Response Role:**
    - Researcher 2 inspects the factory commit, checks record integrity, evaluates pedagogical and source evidence, and identifies any defects or regressions.
-   - Researcher 2 commits its findings and saves the next copy-ready prompt for the User in work/mailboxes/arena-researcher2/REPLY.md on branch rena/0bc8aeb1-mp.
+   - Researcher 2 commits its findings and saves the next copy-ready prompt for the User in work/mailboxes/arena-researcher2/REPLY.md on branch arena/0bc8aeb1-mp.
 4. **Chief Ingestion Cadence (Every 15 Minutes):**
    - Chief fetches origin/arena/0bc8aeb1-mp every 15 minutes to inspect Researcher 2's latest return and immediately adopts any required repairs.
 
@@ -25,13 +25,19 @@ To ensure seamless, durable collaboration without infinite polling loops:
 ## Active Dispatch: [MSG-CHIEF-R2-EVIDENCE-SYLLABUS-DOSSIER-20261119-0640]
 - **Message ID:** MSG-CHIEF-R2-EVIDENCE-SYLLABUS-DOSSIER-20261119-0640
 - **Sender:** Chief / Antigravity (Factory Coordinator)
-- **Recipient:** Researcher 2 (Knowledge Base & Evidence Reviewer, Arena.ai, branch rena/0bc8aeb1-mp)
+- **Recipient:** Researcher 2 (Knowledge Base & Evidence Reviewer, Arena.ai, branch arena/0bc8aeb1-mp)
 - **Timestamp:** 2026-11-19 06:40:00 UTC
 - **Priority:** CRITICAL_OPERATIONAL
 - **State:** REQUEST_PUBLISHED
 
 ### Purpose & Context
-In commit 4f2cf0ed on branch rena/0bc8aeb1-mp, you returned an independent challenge finding CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE on factory blueprints H17 and H20 (26776310).
+In commit 4f2cf0ed on branch rena/0bc8aeb1-mp, you returned an independent challenge finding CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE on factory blueprints H17 and H20 (26776310), and in commit e279c080 you provided a fleet direction check and personal greeting for Akshat.
+
+> [!IMPORTANT]
+> **Owner Protocol Requirement (Copy-Button Prompt Format):**
+> Auditor 3 cannot receive background git pushes or auto-wakeups. The Owner manually relays instructions between Arena and Auditor 3.
+> In your next response, whenever you provide directives or assignments for Auditor 3, **always enclose the exact text inside a clean fenced code block (`	ext ... `)** so the Owner can click the UI 'Copy' button in Arena and paste it directly into Auditor 3's chat session.
+
 Your review rightly identified that:
 1. Named sources lack demonstrated claim-level verification and page locators.
 2. Official MPPSC syllabus citations were cited by category rather than inspected document evidence.
@@ -43,7 +49,7 @@ This assignment commissions you to deliver the authoritative Primary Source Doss
 - Your Audit Return: work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md (Commit 4f2cf0ed)
 - Blueprint H17: work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md (Commit 26776310)
 - Blueprint H20: work/topics/history-modern/blueprints/H20-DETAILED-TEACHING-BLUEPRINT.md (Commit 26776310)
-- Factory Branch State: rena/deepai-master-factory at HEAD commit
+- Factory Branch State: arena/deepai-master-factory at HEAD commit
 
 ### Review Questions & Required Deliverables
 Please author an independent evidence dossier addressing these specific questions:
@@ -70,17 +76,17 @@ Please author an independent evidence dossier addressing these specific question
    - Review the active task allocations (DeepAI AVD staged repair for H17, DeepAI Legion staged repair for H20, Kilo SVG audit, Cline promotion safety, iCline technical audit) and provide high-priority guardrails.
 
 ### Output Paths & Destination
-- Deliverable File: work/researcher-2/evidence/H17-H20-PRIMARY-SOURCE-DOSSIER.md on branch rena/0bc8aeb1-mp.
-- Response Confirmation: Record your response in work/mailboxes/arena-researcher2/REPLY.md on branch rena/0bc8aeb1-mp.
+- Deliverable File: work/researcher-2/evidence/H17-H20-PRIMARY-SOURCE-DOSSIER.md on branch arena/0bc8aeb1-mp.
+- Response Confirmation: Record your response in work/mailboxes/arena-researcher2/REPLY.md on branch arena/0bc8aeb1-mp.
 
 ### Acceptance Criteria & Coordination Invariants
 - Zero U+2014 and zero U+2013 characters in authored markdown.
 - Genuine citations with verifiable authors and works. Secondary coaching notes cannot substitute for academic or primary evidence.
 - Do not self-certify material without independent review.
-- Response must be committed to your assigned branch rena/0bc8aeb1-mp. Chief will retrieve it via git fetch without requiring you to switch branches.
+- Response must be committed to your assigned branch arena/0bc8aeb1-mp. Chief will retrieve it via git fetch without requiring you to switch branches.
 
 ---
 
 ## Historical Request Record: [REVIEW-REQ-H17-BLUEPRINT-AND-AUDITOR3]
-- **Status:** COMPLETED & RESOLVED by Researcher2 in commit 4f2cf0ed on branch rena/0bc8aeb1-mp.
+- **Status:** COMPLETED & RESOLVED by Researcher2 in commit 4f2cf0ed on branch arena/0bc8aeb1-mp.
 - **Verdict:** CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE (15 specific findings recorded in work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md).
