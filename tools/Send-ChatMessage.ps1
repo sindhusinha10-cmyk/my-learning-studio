@@ -1,8 +1,10 @@
 <#
 .SYNOPSIS
-    Interactive Desktop Chat Sender & Automation Inspector
-    Allows sending messages to Kilo or DeepAI (Mak / Aniket) without opening windows on screen.
-    Shows active threads and scheduled automation status.
+    Interactive Multi-Agent Desktop Chat Inspector & Dispatcher
+    - Lists active desktop targets (Kilo, DeepAI Mak, DeepAI Aniket)
+    - Lists all individual conversation threads inside DeepAI with clear [ACTIVE AUTOMATION] badges
+    - Allows sending or drafting messages to specific windows or specific threads
+    - Operates silently in the background without stealing user focus
 #>
 
 param(
@@ -22,12 +24,10 @@ function Show-Header {
     Write-Host ""
 }
 
-# 1. Discover Active Desktop Targets
 Show-Header
 Write-Host "[1/3] Discovering active desktop windows..." -ForegroundColor Green
-$targetsJson = python "$RepoRoot\tools\chat_message.py" list-targets
 
-# Parse targets via Python helper
+# 1. Discover desktop windows via Python helper
 $pyHelper = @"
 import json
 import tools.chat_message as cm
@@ -42,17 +42,15 @@ if ($targets.Count -eq 0) {
     return
 }
 
-# 2. Present Target Selection
-Write-Host ""
-Write-Host "Active Desktop Chat Targets:" -ForegroundColor Cyan
+Write-Host "`nActive Desktop Windows:" -ForegroundColor Cyan
 for ($i = 0; $i -lt $targets.Count; $i++) {
     $t = $targets[$i]
-    $roleStr = if ($t.role) { " [Role: $($t.role)]" } else { "" }
+    $roleStr = if ($t.role) { " [Role: $($t.role.ToUpper())]" } else { "" }
     Write-Host "  [$i] $($t.tag.ToUpper())$roleStr - HWND: $($t.hwnd) (Title: '$($t.title)')" -ForegroundColor White
 }
 Write-Host ""
 
-$selection = Read-Host "Select target index [0-$($targets.Count - 1)]"
+$selection = Read-Host "Select window index [0-$($targets.Count - 1)]"
 $idx = [int]$selection
 if ($idx -lt 0 -or $idx -ge $targets.Count) {
     Write-Host "Invalid selection." -ForegroundColor Red
@@ -60,47 +58,73 @@ if ($idx -lt 0 -or $idx -ge $targets.Count) {
 }
 
 $chosen = $targets[$idx]
-Write-Host ""
-Write-Host "Selected: $($chosen.tag) (HWND: $($chosen.hwnd))" -ForegroundColor Green
+Write-Host "`nSelected: $($chosen.tag) (HWND: $($chosen.hwnd))" -ForegroundColor Green
 
-# 3. If DeepAI, inspect Profile & Active Automation Tasks
+# 2. If DeepAI window, list individual chats and automation states
 if ($chosen.tag -eq "deepai") {
-    Write-Host "`n[2/3] Checking profile database & scheduled automations..." -ForegroundColor Cyan
-    
-    $pyDbCheck = @"
-import sqlite3, os
-pid = $($chosen.hwnd)
-# Check both main and clone profile statev2.sqlite
-profiles = [
-    ('Main (Mak)', r'C:\Users\AkshatSinha\.deepai-code\userdata\statev2.sqlite'),
-    ('Clone01 (Aniket)', r'C:\Users\AkshatSinha\.deepai-code-clone01\userdata\statev2.sqlite')
-]
-for name, db in profiles:
-    if os.path.exists(db):
-        con = sqlite3.connect(db)
-        cur = con.cursor()
-        cur.execute("SELECT task_id, title, enabled, schedule_json, thread_id FROM scheduled_tasks")
-        tasks = cur.fetchall()
-        print(f'=== {name} ===')
-        if not tasks:
-            print('  No scheduled automation tasks.')
-        for t in tasks:
-            st = 'ENABLED' if t[2] == 1 else 'DISABLED'
-            print(f'  [{st}] Task: {t[1]} (ID: {t[0][:20]}...)')
-            # Check thread title
-            cur.execute("SELECT title FROM orchestration_v2_projection_threads WHERE thread_id = ?", (t[4],))
-            tr = cur.fetchone()
-            thread_title = tr[0][:50] if tr else 'Unknown Thread'
-            print(f'         Bound Chat: \"{thread_title}\"')
-        con.close()
+    $profileName = if ($chosen.role -eq "aniket" -or $chosen.hwnd -eq 984850) { "Clone01 (Aniket)" } else { "Main (Mak)" }
+    $dbPath = if ($chosen.role -eq "aniket" -or $chosen.hwnd -eq 984850) {
+        "C:\Users\AkshatSinha\.deepai-code-clone01\userdata\statev2.sqlite"
+    } else {
+        "C:\Users\AkshatSinha\.deepai-code\userdata\statev2.sqlite"
+    }
+
+    Write-Host "`n[2/3] Conversation Threads & Automation Status ($profileName):" -ForegroundColor Cyan
+
+    $pyListThreads = @"
+import sqlite3, os, json
+db = r'$dbPath'
+con = sqlite3.connect(db)
+cur = con.cursor()
+
+# Get scheduled tasks
+cur.execute("SELECT task_id, title, enabled, schedule_json, thread_id FROM scheduled_tasks")
+tasks = {r[4]: r for r in cur.fetchall()}
+
+# Get threads
+cur.execute("SELECT thread_id, title, updated_at FROM orchestration_v2_projection_threads ORDER BY updated_at DESC LIMIT 12")
+threads = cur.fetchall()
+
+result = []
+for idx, (tid, title, uat) in enumerate(threads):
+    has_auto = False
+    auto_desc = ""
+    if tid in tasks:
+        t = tasks[tid]
+        if t[2] == 1:
+            has_auto = True
+            auto_desc = t[1]
+    result.append({
+        "index": idx + 1,
+        "thread_id": tid,
+        "title": title[:65],
+        "has_auto": has_auto,
+        "auto_desc": auto_desc
+    })
+print(json.dumps(result))
+con.close()
 "@
-    python -c $pyDbCheck
+    $threadsRaw = python -c $pyListThreads
+    $threads = $threadsRaw | ConvertFrom-Json
+
+    for ($j = 0; $j -lt $threads.Count; $j++) {
+        $th = $threads[$j]
+        if ($th.has_auto) {
+            Write-Host "  [$($th.index)] " -NoNewline -ForegroundColor White
+            Write-Host "[ACTIVE AUTOMATION: $($th.auto_desc)] " -NoNewline -ForegroundColor Green
+            Write-Host "$($th.title)" -ForegroundColor Yellow
+        } else {
+            Write-Host "  [$($th.index)] " -NoNewline -ForegroundColor White
+            Write-Host "[NO AUTOMATION] " -NoNewline -ForegroundColor DarkGray
+            Write-Host "$($th.title)" -ForegroundColor White
+        }
+    }
 }
 
-# 4. Message Input & Dispatch
+# 3. Message Input & Silent Background Dispatch
 Write-Host "`n[3/3] Message Dispatch" -ForegroundColor Cyan
 Write-Host "Options:" -ForegroundColor Yellow
-Write-Host "  [1] Send Message (Pastes & Submits with Enter silently)" -ForegroundColor White
+Write-Host "  [1] Send Message (Pastes & Submits with Enter silently in background)" -ForegroundColor White
 Write-Host "  [2] Draft Only (Pastes text into composer without submitting)" -ForegroundColor White
 Write-Host "  [3] Send from File" -ForegroundColor White
 $mode = Read-Host "Select mode [1/2/3] (Default: 1)"
@@ -140,4 +164,4 @@ if ($mode -eq "2") {
     }
 }
 
-Write-Host "`n[SUCCESS] Operation completed. Target window remains minimized in background." -ForegroundColor Green
+Write-Host "`n[SUCCESS] Message dispatched. Window was restored, focused, pasted, and returned to minimized state." -ForegroundColor Green

@@ -1,47 +1,31 @@
 import sqlite3
-import json
+import os
 
-db_paths = [
-    (r"C:\Users\AkshatSinha\.deepai-code\userdata\statev2.sqlite", "DeepAI Mak (Primary)"),
-    (r"C:\Users\AkshatSinha\.deepai-code-clone01\userdata\statev2.sqlite", "DeepAI Aniket / Clone 01")
+profiles = [
+    ('Main (Mak)', r'C:\Users\AkshatSinha\.deepai-code\userdata\statev2.sqlite'),
+    ('Clone01 (Aniket)', r'C:\Users\AkshatSinha\.deepai-code-clone01\userdata\statev2.sqlite')
 ]
 
-for db, label in db_paths:
-    print(f"\n=======================================================")
-    print(f" PROFILE: {label}")
-    print(f"=======================================================")
-    try:
-        conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
-        cur = conn.cursor()
-        
-        # Get all threads
-        cur.execute("SELECT thread_id, title, created_at, updated_at FROM projection_threads ORDER BY updated_at DESC")
-        threads = cur.fetchall()
-        print(f"Total Chat Threads: {len(threads)}")
-        for t in threads:
-            tid, title, cat, uat = t
-            
-            # Check message count
-            cur.execute("SELECT count(*) FROM projection_thread_messages WHERE thread_id=?", (tid,))
-            msg_count = cur.fetchone()[0]
-            
-            # Check automation / scheduled status
-            # Check last message snippet
-            cur.execute("SELECT body, sender_kind, created_at FROM projection_thread_messages WHERE thread_id=? ORDER BY created_at DESC LIMIT 1", (tid,))
-            last_msg = cur.fetchone()
-            last_snippet = ""
-            if last_msg:
-                body, sender, mt = last_msg
-                try:
-                    bdata = json.loads(body) if body.startswith("{") else body
-                    last_snippet = str(bdata)[:120].replace("\n", " ")
-                except:
-                    last_snippet = str(body)[:120].replace("\n", " ")
-            
-            print(f"\n  [*] Thread ID: {tid}")
-            print(f"      Title: {title}")
-            print(f"      Messages: {msg_count} | Updated: {uat}")
-            print(f"      Last Message [{sender if last_msg else 'none'}]: {last_snippet}")
-        conn.close()
-    except Exception as e:
-        print("Error reading db:", e)
+for name, db in profiles:
+    print(f"\n==================== {name} ====================")
+    if not os.path.exists(db):
+        continue
+    con = sqlite3.connect(db)
+    cur = con.cursor()
+    # List all threads
+    cur.execute("SELECT thread_id, title, created_at, updated_at FROM orchestration_v2_projection_threads ORDER BY updated_at DESC LIMIT 15")
+    threads = cur.fetchall()
+    
+    # Get all scheduled tasks
+    cur.execute("SELECT task_id, title, enabled, schedule_json, thread_id FROM scheduled_tasks")
+    tasks = {r[4]: r for r in cur.fetchall()}
+    
+    for idx, (tid, title, cat, uat) in enumerate(threads):
+        auto_info = "[NO AUTOMATION]"
+        if tid in tasks:
+            t = tasks[tid]
+            st = "ACTIVE AUTOMATION" if t[2] == 1 else "PAUSED AUTOMATION"
+            auto_info = f"[{st}: {t[1]}]"
+        print(f"[{idx+1:02d}] {auto_info} {title[:60]}")
+        print(f"     ID: {tid}")
+    con.close()
