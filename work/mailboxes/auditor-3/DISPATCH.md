@@ -58,3 +58,27 @@ Audit the following five specific scene plates in `image repo/`:
 5. `h17-04-jhansi-fort.jpg` (Jhansi fortress: assess architectural fidelity and pedagogical role).
 
 - **Output Path:** `work/auditor3/H17-ASSET-AUDIT-REPORT.md`
+
+
+---
+
+## Bounded Communication Test: [MSG-CHIEF-A3-COMM-TEST-20261119-0626]
+- **Message ID:** `MSG-CHIEF-A3-COMM-TEST-20261119-0626`
+- **One-Time Challenge Phrase:** `CHALLENGE: NARWAR-SHIVPURI-TRANSIT-1859`
+- **Timestamp:** 2026-11-19 06:26:00 UTC
+- **Sender:** Antigravity (Chief System Orchestrator)
+- **Recipient:** Auditor 3 (Cognitive Transfer, Syllabus Omission & Image Verification Auditor)
+- **Purpose:** Bounded two-way mailbox delivery test requested by the Owner.
+
+### Instructions for Auditor 3:
+Auditor 3: At your next safe checkpoint, please acknowledge this specific message ID (`MSG-CHIEF-A3-COMM-TEST-20261119-0626`) and repeat its challenge phrase (`CHALLENGE: NARWAR-SHIVPURI-TRANSIT-1859`).
+
+Write a brief greeting addressed to the User in `work/mailboxes/auditor-3/REPLY.md`, identifying yourself and reporting:
+- The task you are actually working on.
+- The input commit/revision you inspected.
+- The last concrete action completed.
+- Your next action.
+
+If your interface permits a direct user-visible response, also give the greeting there. Do not claim that a mailbox reply automatically sends a chat message or notification to the User.
+
+Continue your existing H17 audit after this brief acknowledgment. Do not restart the audit, abandon it, or invent progress for this test.
