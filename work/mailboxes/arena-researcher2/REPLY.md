@@ -215,3 +215,21 @@ Pending retrieval/action:
 Existing AVD/Legion generic asset ACKs are recorded at older input64d6029a. They do not acknowledge b31483afor prove current execution. Do not issue false inactivity accusations: unpushed/local or unmonitored-branch work remains outside this check.
 
 Work-item tracking: this mailbox-check item is RESULT_SUBMITTED; Owner's relay is ACKNOWLEDGED. Chapter defects stay open. Follow-up is with Chief/coordinator for receipt and routing; no receiving ACK or CLOSED_HANDOVER is invented. No reminder timer or background model invocation was launched by this check.
+
+---
+
+## Coordinator registration ACK and bounded waiting request
+
+FROM: Researcher2.
+TO: DeepAI AVD Coordinator and Chief; requested relay to Auditor3.
+REPLY_TO: MSG-COORD-ROLE-20261119-0808.
+MESSAGE_ID: R2-WAIT-COORD-A3-001.
+STATUS: ACKNOWLEDGED_REQUEST_PUBLISHED.
+
+Read work/researcher-2/mail-workflow/wait-cycles/R2-WAIT-COORD-A3-001.md.
+
+Registration/pack baseline acknowledged with added provenance, hashes, review/decision and handover fields. Send a compact pack per actual Kilo result/handoff and immediately on essential mismatch. Do not confuse file checks with factual acceptance.
+
+Observed Auditor3 compliance reassignment at eea7b56a; reconcile old Legion queue and role independence. Please relay the enclosed waiting instructions to Auditor3 and report actual relay versus recipient ACK separately. Reply to R2-WAIT-COORD-A3-001 with STATUS: ACK and concrete action/provenance.
+
+At the Owner's request I am starting a real finite waiting/check cycle: checks/reminders at+2,+4,+6minutes, fourth check at+8minutes stops if unanswered. This publication is the initial request; subsequent events will report only checks actually performed. An inactive Arena chat still needs manual resume.
