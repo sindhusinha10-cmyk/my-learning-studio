@@ -1,0 +1,8 @@
+{
+  "id": "18140003e32b4290821fbf1788907c7b",
+  "time": "2026-11-19T11:22:53.776382+00:00",
+  "actor": "chief",
+  "kind": "READY",
+  "story": "US-01",
+  "evidence": "Verified inputs: factory 1ff0c06d; prior review 66e9c6a7; staging file present"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "66b995350f3247968080042a9dcea907",
+  "time": "2026-11-19T10:00:22.289456+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "b84914d0e4c14193bff31d5892105c6b",
+  "input_ref": "chief-activation-receipt-commit-7bbd691c"
+}
