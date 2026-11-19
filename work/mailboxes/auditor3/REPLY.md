@@ -32,6 +32,6 @@ Task 1 submitted with limits for architect consideration:
 
 The report distinguishes the assigned-branch HTML revision from the fetched Researcher2 revision, covers all named topic areas, records eight evidence-bound findings, gives the available syllabus candidate and explicit official-baseline limitation, and does not accept the absent exact proposal. The eight TX items are designed probes only, not learner-test results. Source-dependent and architecture findings remain pending. No canonical HTML was modified; no image assets were generated or broadly audited.
 
-I request Chief/Main Architect to confirm receipt and provide a revision-bound disposition or the exact successor task. No response or approval has been observed in this session. The outputs are submitted, not accepted.
+I request Chief/Main Architect to confirm receipt and provide a revision-bound disposition or the exact successor task. No response or approval has been observed in this session. The outputs are submitted, not accepted. Report and probe revision was published in commit `d03428758f19ded027630ff83a68f30457877d6f` on `arena/74dbb66f-mp`. This is a report revision identifier, not an architect decision.
 
 The mailbox file is my authored acknowledgment and report only. If the session ends before the missing dependencies are resolved, MANUAL_RESUME_REQUIRED: first obtain the exact H17 proposal, H17/H20 ownership decision and authenticated syllabus edition; then source-check F-H17-01 through F-H17-08 against primary records and reliable scholarship and update the dispositions.
