@@ -2,8 +2,9 @@
 
 Blueprint ID: H21-B3-001. Author: Blueprint Architect B3, DeepAI Legion Stream B.
 Status: DRAFT_FOR_INDEPENDENT_REVIEW. Governing inputs: `P0-CHARTER.md` (H21-P0-001),
-`dossiers/E1-REVOLUTIONARY-NARRATIVE.md` (149 claims, H21-N-001 to H21-N-149),
-`H21-CLAIM-COVERAGE.tsv` (149 rows: 102 HIGH, 42 MED, 5 LOW), `staging-h20/H20-BLUEPRINT-R2.md`
+`dossiers/E1-REVOLUTIONARY-NARRATIVE.md` (149 national claims, H21-N-001 to H21-N-149),
+`H21-CLAIM-COVERAGE.tsv` (161 rows at final read: 149 national with 102 HIGH, 42 MED and 5 LOW,
+plus 12 Madhya Pradesh rows H21-M-001 to H21-M-012), `staging-h20/H20-BLUEPRINT-R2.md`
 (rules inherited), `staging-h20/CONTROLLER-DECISIONS.md` (CD-01 to CD-06),
 `staging-h20/H20-CHAPTER-REVIEW-R2.md`, `staging-h20/H20-REPAIR-LOG-R2.md`,
 `staging-h20/H20-REPAIR-LOG-R3.md`, and the live draft
@@ -36,7 +37,7 @@ Files written by this lane: this file only. Nothing else was created, edited or 
 | Recorded no-visual decisions | 7 (NV-01 to NV-07) | section 8.4 |
 | Claim rows in the ledger at final read | 161 (149 national, 12 Madhya Pradesh) | `H21-CLAIM-COVERAGE.tsv` |
 | Claim rows owned by sections | 161 of 161 | Appendix A |
-| Open gates | 3 (G-LAW-01, G-MP-03, G-MP-04) | sections 7, 6, 9.4 |
+| Open gates | 4 (G-LAW-01, G-MP-02, G-MP-03, G-MP-04) | sections 7, 6, 9.4 |
 | Closed gates | 2 (G-MP-01 by E2's return; G-KAKORI-01 by M-002) | sections 7.1, 9.4 |
 | LOW and split-LOW rows barred clause by clause | 5 national plus 4 Madhya Pradesh | section 10.2 |
 | Body word range | roughly 3,850 to 4,750 | section 3.3 |
@@ -229,17 +230,18 @@ the live draft breaks it: its section 1 is headed 1902 to 1917 and its content s
 2. Siblings H16 and H17 carry about 3,480 and about 3,637 words each, per the H20 measurement
    carried in `H20-BLUEPRINT-R2.md` 3.4.
 3. H21 spans 37 years against H20's 27 and needs twelve sections against the draft's six, because
-   it must carry a repression mechanism section, an argument section and a method section that the
-   draft has no home for at all.
-4. 2,622 plus 43 per cent is 3,750. 2,622 plus 77 per cent is 4,640.
+   it must carry a repression mechanism section, an argument section, a method section and a real
+   Madhya Pradesh section, none of which the draft has a home for.
+4. 2,622 plus 43 per cent is 3,750. 2,622 plus 82 per cent is 4,770.
 5. The twelve ranges sum to 3,860 to 4,760, stated in round terms as roughly 3,850 to 4,750. That
    is above the siblings, which the extra sections justify, and below the 3.5-times blowout that
    H20 rejected.
 
 A section that exceeds its range records why in the lane's claims footer. A section that cannot
 reach its range records the reason, and thinness is a review defect, not a rounding error. The
-section 11 range is provisional because it is gated: if E2 returns rows the range becomes 300 to
-380 and the chapter total is restated once, in the handoff manifest, not silently.
+section 11 range was 200 to 260 while E2 was pending and is now 300 to 390, because four moves with
+a confidence-bearing table need the room. The chapter total above already carries that change; it is
+not restated anywhere else without a note in the handoff manifest.
 
 ### 3.4 Legacy anchor register
 
@@ -255,7 +257,7 @@ else. No anchor beyond the six is created.
 | `h21-s3` | HRA and Kakori | section 7, H21-HRA | Same content. |
 | `h21-s4` | HSRA and Bhagat Singh | section 8, H21-HSRA | Same content. |
 | `h21-s5` | Surya Sen and Chittagong | section 10, H21-CHITTAGONG | Same content. |
-| `h21-s6` | Central India and Azad | section 11, H21-MP | Same content, now gated. The anchor is emitted even while the gate is closed, so an old link lands on the boundary statement rather than on a 404. |
+| `h21-s6` | Central India and Azad | section 11, H21-MP | Same content, now corrected and narrowed. The anchor is emitted so that an old link lands on the section that carries the name. |
 
 ---------------------------------------------------------------------------
 
@@ -588,9 +590,11 @@ is written by the author to 1.2 and is not specified here.
      organisation [N-093]; method, an organised and armed revolution, which is a rejection of the
      solitary deed, datable to 1925, four years before the Assembly bomb.
   8. Kakori: the 8-Down train at Kakori near Lucknow, official railway cash, the motive as inference
-     and the robbery as verified [N-094, MED]; the crackdown and its arithmetic, four hanged, four
-     transported, seventeen jailed, with the four names as the row gives them and the contested
-     clauses withheld [N-095, LOW, Rule D]; the day under div-H21-01 [N-096, MED].
+     and the robbery as verified [N-094, MED]; the day from the row that carries it, 9 August 1925,
+     closed under div-H21-01 [M-002, HIGH]; the crackdown and its arithmetic, four hanged, four
+     transported, seventeen jailed, with the four names printed from the same row [M-002]; and the
+     two elements that survive from the older low-confidence row and still do not print, the
+     passenger death and the sum taken [N-095].
   9. The continuity of finance: 1908 and 1925 used the same method, which is why the HRA inherits the
      first phase's problem and not only its courage [N-042].
   10. The audience change: youth, peasants and workers organised in unions and sabhas, not only the
@@ -598,7 +602,8 @@ is written by the author to 1.2 and is not specified here.
   11. The organisational innovation stated plainly: the HRA and then the HSRA were the first bodies
       in this chapter to build an open organisation alongside the secret one [N-098, MED].
 - **Claims owned:** N-042, N-086, N-087, N-088, N-089, N-090, N-091, N-092, N-093, N-094, N-095,
-  N-096, N-097, N-098, N-149.
+  N-096, N-097, N-098, N-149. Corroboration only, under the Appendix A.2 permission: M-001 for the
+  founding and the manifesto title, M-002 for the Kakori day and the arithmetic.
 - **Conditional or interpretive:** N-088, N-090, N-091, N-092, N-094, N-096, N-098 MED. N-095 LOW
   under Rule D, with every contested clause withheld. N-149 is a boundary row, one clause.
 - **Unresolved items to write around:** the Kakori day and totals; the sum taken; the passenger
@@ -629,9 +634,10 @@ is written by the author to 1.2 and is not specified here.
   3. The reorganisation: Ferozshah Kotla, September 1928, the six named participants, collective
      leadership, socialism as the official goal [N-099].
   4. Lajpat Rai: the lathi charge in October 1928 and the death on 17 November 1928 [N-103].
-  5. Saunders: the killing by Bhagat Singh, Azad and Rajguru, in Lahore in December 1928 [N-104],
-     the printed justification [N-105], and the contradiction named by the source itself [N-106].
-     The day under div-H21-02 [N-107, MED].
+  5. Saunders: the killing in Lahore in December 1928 [N-104], handled under div-H21-13 because the
+     corpus conflicts on who fired: the events print and no shooter role is attached to Azad; the
+     printed justification [N-105], the contradiction named by the source itself [N-106], and the
+     day under div-H21-02 [N-107, MED], which stays at month level in the table.
   6. The Assembly bomb of 8 April 1929: the Public Safety and Trade Disputes Bills as occasion
      [N-108], harmless bombs, the aim of making the deaf hear, and the object of arrest and a trial
      as a forum [N-109], with the legal setting from section 6 in one clause [N-137, MED]. This is
@@ -647,7 +653,9 @@ is written by the author to 1.2 and is not specified here.
      Both are consequences of the movement on politics, and the second clause depends on H20's
      verified timeline [N-111].
 - **Claims owned:** N-099, N-100, N-101, N-102, N-103, N-104, N-105, N-106, N-107, N-108, N-109,
-  N-110, N-111, N-112, N-113, N-114, N-137.
+  N-110, N-111, N-112, N-113, N-114, N-137. Corroboration only, under the Appendix A.2 permission:
+  M-004 for the leadership of the reorganisation, M-005 for the open wing and the secular rules, and
+  M-006 for the events of December 1928 and April 1929 and for the shooter conflict.
 - **Conditional or interpretive:** N-100, N-107, N-110, N-111, N-137 MED. N-111's second clause is
   interpretive and attributed.
 - **Unresolved items to write around:** the Saunders day; the fast day count; the two case names as
@@ -943,17 +951,17 @@ may not be softened into a suggestion.
 | C-10 | "A Japanese steamship chartered by Gurdit Singh carrying 376 Indian passengers" and "killing 20 passengers" | Passenger count and deaths are contested: 370 or 376, and 22 or 20 with the source giving 22. The charterer's name is in no row. Print an approximate count with the source's figure attributed, print the deaths as a range with Spectrum's 22 named, and drop the charterer. | N-063, N-064, N-066 |
 | C-11 | "triggering widespread armed revolts organized by Rash Behari Bose and Sachin Sanyal" | The 1915 plan was foiled at the last moment; there was no rising. Function rule: the plan is not an occurrence. Recast as "converted into a plan for February 1915", and state the plan's failure with the 45 hanged. | N-073, N-075, N-076, N-077 |
 | C-12 | "The abrupt withdrawal of the Non-Cooperation Movement in February 1922" as the section's trigger | H20 owns the withdrawal and narrates it once. Reduce to one back-reference clause, then teach the revolutionaries' choice set from the 1920s rows. | N-147, N-086, N-087 |
-| C-13 | "On 9 August 1925, ten revolutionaries ..." and "four leaders were hanged in December 1927: Bismil (Gorakhpur Jail), Ashfaqulla (Faizabad Jail), Roshan Singh (Naini Jail, Allahabad), Rajendra Lahiri (Gonda Jail)" | The source prints August 1925 and no day; the day is standard chronology. The number ten is in no row. The four names are the row's, but the December 1927 date and all four jail names are not. Print August 1925 with the standard day named in the same sentence, drop the count, keep the four names, drop the jails and the execution date. | N-094, N-095, N-096 |
+| C-13 | "On 9 August 1925, ten revolutionaries ..." and "four leaders were hanged in December 1927: Bismil (Gorakhpur Jail), Ashfaqulla (Faizabad Jail), Roshan Singh (Naini Jail, Allahabad), and Rajendra Lahiri (Gonda Jail)" | M-002 gives the day, the four names and the totals from two independent editions, so the day now prints. The number ten, the December 1927 date and the four jail names are in no row. Keep the day from M-002, drop the count, keep the four names, drop the jails and the execution date. | M-002, N-094, N-096 |
 | C-14 | "Ashfaqulla Khan was the first Muslim revolutionary to be hanged for conspiracy against British rule" | A superlative with no row, in the exact class the H20 review struck down. Delete. If a defensible first is available it must come from a row, and none is. | none, delete |
 | C-15 | "lathi-charge in Lahore on 30 October 1928 led by British Police Superintendent J.A. Scott" | The row carries the lathi charge in October 1928 and Lajpat Rai's death on 17 November 1928. The day and the officer's name are unrowed. Month only, no officer. | N-103 |
-| C-16 | "Chandrashekhar Azad covered their escape, shooting Head Constable Chanan Singh" | The row says Bhagat Singh, Azad and Rajguru shot dead Saunders. The constable, his rank and the covering story are unrowed, and the sentence competes with the row's own attribution. Use the row. | N-104 |
+| C-16 | "Chandrashekhar Azad covered their escape, shooting Head Constable Chanan Singh" | The constable, his rank and the covering story are unrowed. But the row's own attribution is also contested: Spectrum names Bhagat Singh, Azad and Rajguru, while E2 records an intra-corpus conflict and rules that Azad must not print as a shooter on that wording alone. Use div-H21-13: print the killing and the month, name Azad as a participant only inside a sentence that carries both readings, and print no constable. | N-104, M-006, div-H21-13 |
 | C-17 | "two low-intensity, non-lethal smoke bombs into the empty benches", "quoting French anarchist Valliant", "raised the historic slogan Inquilab Zindabad" | The row carries bombs deliberately made harmless, the aim of making the deaf hear, and the object of arrest and a trial as a forum. Smoke, empty benches, the Valliant attribution, the leaflet detail and the slogan are all unrowed. Keep the row's three elements and delete the rest. | N-109 |
 | C-18 | "Jatin Das attained martyrdom on 13 September 1929 after an epic 63-day hunger strike" | The source prints the 64th day; standard chronology gives 13 September 1929 and counts the 63rd. The instruction is to print the date and drop the count. The draft prints both and picks one silently. | N-111, div-H21-04 |
 | C-19 | "secretly hanged on the evening of 23 March 1931 ... bodies surreptitiously cremated on the banks of the Sutlej at Hussainiwala" | The row carries the date 23 March 1931 and nothing about the hour, the secrecy or the cremation. Print the date; put the rest in the gap register. | N-114 |
 | C-20 | "derailed the railway line", "Jalalabad Hills ... 22 April 1930 ... 12 revolutionaries attained martyrdom" | The row carries occupying two armouries, destroying telephone and telegraph lines and dislocating the railway link, and says the raid was successful and then dispersed. The derailment, the hills, the battle date and the twelve dead are unrowed. Use the row; the twelve go to BUILD-NOTES.md as a lead. | N-125, N-126 |
 | C-21 | "Pritilata Waddedar led an armed attack on the European Club at Pahartali on 23 September 1932; wounded, she consumed potassium cyanide" | The row carries Pritilata Waddedar killed on a raid, with no date, no club, no cause of death. Row level only. | N-130 |
 | C-22 | "shot dead Comilla District Magistrate C.G.B. Stevens", "Bengal Governor Stanley Jackson", "hanged on 12 January 1934", "subjected to brutal torture", "betrayed" | The rows carry the Comilla magistrate in December 1931, the governor at a convocation in February 1932, the arrest in February 1933 and the hanging in January 1934. No officer's name, no day, no torture and no betrayal is rowed. Strip to row level, month and year only. | N-130, N-129 |
-| C-23 | Section 6 in full: birth on 23 July 1906 at Bhavra, Alirajpur district, the Satar river camp near Orchha, the alias, the Bhopal Gwalior Jabalpur contacts, 27 February 1931, Superintendent Nott-Bower, thirty minutes, three policemen killed, the self-inflicted temple wound | No row in this ledger carries any of it. The Madhya Pradesh record is E2's and H26's. The entire section is withdrawn and replaced by the gated boundary paragraph of 7.3. Every listed item goes to BUILD-NOTES.md as an E2 question. | N-146, G-MP-01 |
+| C-23 | Section 6 in full: birth on 23 July 1906 at Bhavra, Alirajpur district, the Satar river camp near Orchha, the alias, the Bhopal Gwalior Jabalpur contacts, 27 February 1931, Superintendent Nott-Bower, thirty minutes, three policemen killed, the self-inflicted temple wound | Now that E2 has returned rows, this is corrected rather than withdrawn, item by item. **Keep**, at the confidence the rows allow: the birth at Bhavra in Alirajpur as received convention with its corpus-gap flag [M-007]; the death at Alfred Park on 27 February 1931 as the consensus core with a disclosure of what varies [M-008]; "formerly Jhabua district" only if the 2003 reorganisation is rowed, which it is not. **Cut outright**: the Satar river camp and the alias [M-010, memory only, H26]; the Bhopal Gwalior Jabalpur contacts [M-009, inflation with no basis]; Nott-Bower by name; the thirty minutes; the three policemen; the right temple [M-008, detail cluster]; and the framing of the section as a biography. **Correct**: the district is Alirajpur in the Central India Agency and not a Central Provinces district, so the phrase "Central Provinces connection" does not print and the heading changes to an agency birth and a United Provinces career [M-009]. | M-007, M-008, M-009, M-010, G-MP-02, G-MP-04 |
 | C-24 | The answer block: "Russian Narodniks, Italian Carbonari, and Irish Sinn Fein", "Kali oaths", "Durga Bhabhi", "Purna Swaraj (1929) and Karachi Economic Resolutions (1931)", and the claim that the revolutionaries radicalised the Congress toward them | The whole block is a refused answer band. Its content is also largely unrowed: the row names Russian and Irish models only, oath and religious ritual generally, and the political vocabulary of the left as an effect. Delete the block. Any surviving sentence must be rebuilt from rows in sections 3, 9 and 12. | N-020, N-121, N-143 |
 
 ### 6.2 Content the draft omits and the chapter must carry
@@ -1128,7 +1136,7 @@ figures.
 | NV-03 | 7, H21-HRA | no bar chart of Kakori's cost | A chart would put a cash box and four lives on one scale. The totals are also LOW. The arithmetic is a sentence, and it is a better sentence than a chart. |
 | NV-04 | 9, H21-IDEA | no grid, quadrant or table of the three disagreements | The positions are attributed interpretation. A grid converts an argument into cell values and then into marks, which is exactly what the H20 review struck down when an interpretive row rode inside a numbers table. Prose with named positions is the honest carrier. |
 | NV-05 | 10, H21-CHITTAGONG | no radar or five-axis comparison against 1908 | A five-axis graphic invents magnitudes for qualitative differences. The five differences are a numbered list in prose. |
-| NV-06 | 11, H21-MP | no map of Madhya Pradesh, no district list, no portrait plate, no regional timeline | The gate is closed. Any visual would place unrowed geography in print, and a map is the most persuasive possible form of an unsourced claim. |
+| NV-06 | 11, H21-MP | no map of Madhya Pradesh, no district list, no portrait plate, no regional timeline | The rows carry one anchor, one death frame and one geography correction, not a geography. A map would imply a district coverage the chapter does not have, and it would put the cut-list cluster (the hideout, the ravines, the Khandwa line) into the one form a reader trusts most. A four-row table is the honest instrument. |
 | NV-07 | whole chapter | no phase wheel, no three-form summary card repeating FIG H21.1, no second copy of the loop in section 12 | The rejected template returning through the visual door, and duplication of what sections 1 and 6 already carry. Section 12 cites the loop; it does not draw it again. |
 
 ---------------------------------------------------------------------------
@@ -1161,6 +1169,10 @@ figures.
 | T-04 | 6, H21-LAW | Statute | Year | Capability it answered | What it licensed | Statute and year: N-134 for the five, N-079 for 1915, N-136 for the 1924 ordinance at "ordinance, 1924" because the name is not printed. Capability: N-134 read one instrument per capability. What it licensed: N-079 for detention, special courts and courts martial, N-136 for arrests, N-128 for the count reaching twenty. | While G-LAW-01 is closed, no cell carries a provincial Act name or a Regulation number. The 1924 cell reads "a new ordinance, 1924". |
 | T-05 | 8, H21-HSRA | Action | Date | Declared purpose | What it produced | Action and date: N-103, N-104, N-107, N-108, N-109, N-114. Declared purpose: N-105, N-109, N-108. Product: N-110, N-111, N-112, N-114. | Dates at month level in the cell. No day. The Assembly row's purpose cell reads "publicity and a trial", not "protest". The Kakori arithmetic does not appear here; section 7 owns it. |
 | T-06 | 12, H21-METHOD | Item | Reading A, named | Reading B, named | What this chapter prints | Both readings: the twelve divergences of 2.2, restricted to those that touch a number or a date the chapter prints. This table is the only reader-facing surface on which a contested value appears twice, and it appears twice on purpose. | No cell carries a single contested value. Every row states a print rule, never an answer. No item appears here that is not also disclosed in prose at first mention. |
+
+T-07 is the seventh LIVE table and is defined in 9.4 rather than in this table, because its columns
+are confidence-bearing and its claim basis is the Madhya Pradesh allow-list rather than a national
+row set.
 
 ### 9.3 Section-to-table map
 
@@ -1296,7 +1308,7 @@ that works from a range alone would either miss those three or take a row it doe
 |---|---|---|---|---|---|
 | L1 | `staging-h21/drafts/lane-1-founding-and-bengal.md` | 1 H21-FORM, 2 H21-OPEN, 3 H21-BENGAL | N-001 to N-009, N-012 to N-041, N-043 to N-045 (N-010, N-011 and N-042 are not L1's) | FIG H21.1, T-01 | no Bengal material after December 1912; no approver analysis outside section 3; no Madhya Pradesh name; no re-teaching of the doctrine that section 1 owns |
 | L2 | `staging-h21/drafts/lane-2-abroad-ghadar-and-law.md` | 4 H21-ABROAD, 5 H21-GHADAR, 6 H21-LAW | N-010, N-011, N-046 to N-085, N-134 to N-136, N-138, N-139, N-148 | T-02, T-03, T-04, FIG H21.2 | no provincial statute name while G-LAW-01 is closed; no Rowlatt narrative; no Assam or Bengal aftermath; no trial narrative that section 8 owns |
-| L3 | `staging-h21/drafts/lane-3-party-and-doctrine.md` | 7 H21-HRA, 8 H21-HSRA, 9 H21-IDEA | N-042, N-086 to N-122, N-137, N-149 | T-05 | no 1922 narrative beyond one back-reference clause; no Bhagat Singh biography; no Kakori chart; no re-teaching of the loop that section 6 owns |
+| L3 | `staging-h21/drafts/lane-3-party-and-doctrine.md` | 7 H21-HRA, 8 H21-HSRA, 9 H21-IDEA | N-042, N-086 to N-122, N-137, N-149; plus the narrow corroboration permission on M-001, M-002, M-004, M-005 and M-006 stated in Appendix A.2, which permits no new fact | T-05 | no 1922 narrative beyond one back-reference clause; no Bhagat Singh biography; no Kakori chart; no re-teaching of the loop that section 6 owns; no shooter role for Azad in the Saunders sentence |
 | L4 | `staging-h21/drafts/lane-4-chittagong-mp-and-method.md` | 10 H21-CHITTAGONG, 11 H21-MP, 12 H21-METHOD | N-123 to N-133, N-140 to N-147, and M-001 to M-012 subject to the allow-list of 7.4; plus the citation-only permission of MP-AL-05 | T-06, T-07 | no Madhya Pradesh row outside the 7.4 allow-list; no LOW or LEAD clause in reader copy; no shooter role for Azad; no Madhya Pradesh place name from the MP-AL-07 cut list; no new fact in section 12; no portrait or biography material that H26 owns; no quotation of a passage E1 flags for punctuation re-check without re-checking it |
 
 ### 11.3 Why the partition is shaped this way
@@ -1333,7 +1345,7 @@ its confidence in the same sentence or table row.
 | R-03 | A MED row used in an assertive sentence | 42 MED rows, concentrated in sections 4, 5, 7 and 8. The live draft already does this in at least six places (C-06, C-10, C-13, C-18, C-21, C-22). | Rule D applies to every MED row: basis and confidence in the same sentence. The validator reads every MED print and checks the sentence, not the marker. |
 | R-04 | A LOW row printed as an assertion | Five LOW rows, and one of them, N-095, carries the most examinable fact in the chapter. | The quarantine of 10.2 is exhaustive. N-095 prints under Rule D with every contested clause withheld. The other four are barred from assertion. |
 | R-05 | Contested casualty figures | The Komagata Maru deaths (22 or 20), the Singapore sentences (37 and 41, single source), the Kakori totals, the Alipore accused count, the Chittagong group size, and the Jatin Das day count all appear in the material a student wants to quote. | Print ranges or attributed figures only. No comparison graphic (NV-03, NV-05). Every casualty set carries its event name in the same sentence. |
-| R-06 | Contested death narratives | Azad's death is the worst case, and it is gated. Khudiram's day and age, Chapekar's execution, Dhingra's execution, Jatin Das's day count and Surya Sen's day are barred or month-level. | BAR-01 to BAR-08 plus G-MP-01. Nothing reopens without a row. The reviewer's grep list in 10.4 covers the distinctive strings. |
+| R-06 | Contested death narratives | Azad's death is the worst case: the consensus core is rowed and the detail cluster is not, and the cluster is what popular tellings repeat. Khudiram's day and age, Chapekar's execution, Dhingra's execution, Jatin Das's day count and Surya Sen's day are barred or month-level. | BAR-01 to BAR-08 plus G-MP-02. Nothing reopens without a row. The reviewer's grep list in 10.4 covers the distinctive strings. |
 | R-07 | The Cama Stuttgart claim returns | It is the most attractive unverified fact in the subject, it is in the live draft, and it will be re-suggested by any author who has seen a school book. | Grep for Stuttgart. The claim is barred (BAR-04). If a row is ever opened, it prints with its locator and its named attribution, and the chapter's assessment of the Paris channel does not depend on it. |
 | R-08 | The Bengal statute names return | The law section cannot do its job without naming the instruments, and the names are LOW. Authors will fill the gap from memory. | G-LAW-01. The section states in one clause that its verified ledger does not carry the short titles. A new row request is recorded. |
 | R-09 | OCR defects copied into print | Nine defects, four of which would produce a false exam fact: Muzaffarnagar, Kennedy, Deccan Anushilan, and the Singapore departure port. The live draft avoids the first three by luck and inherits the fourth's cousin by printing no port at all. | Each defect is named in BUILD-NOTES.md as a defect of the copy read. The reviewer checks the four false-fact forms by name. No correction is called a printing error without a print check. |
@@ -1345,7 +1357,12 @@ its confidence in the same sentence or table row.
 | R-15 | Print failure | Six tables at 739px, one table with four text columns, two SVGs with 11px labels and hatch fills, and a `.station` card style that fights page breaks. | A4 proof pass: every table on one page or with a repeated header, every figure with its caption and twin, hatch fills legible at 300dpi, `th` fill preserved, no heading orphaned at a page foot. |
 | R-16 | A heading promises a range its content does not teach | The draft's section 1 says 1902 to 1917 and teaches to 1909. The H20 repair log records the same defect twice. | Every h2 carries a range that matches its own claim set. The validator checks the last date taught per section against the heading. |
 | R-17 | Duplication between section 1 and the later sections | A spine section that teaches the argument can pre-empt the sections that have to earn it. | The named-ownership rule: section 1 cites the transition rows in citation-only mode and owns only N-020 and N-021. A second full statement of any transition in section 1 is a defect. |
-| R-18 | Provenance counts that do not reconcile | The ledger shows 141 rows naming SRC-01 and 134 sole; E1 section 13 item 11 says 142 of 149. One of the two is wrong. | Recompute from the TSV before the source note prints, and record the corrected count with its method. The chapter does not print a count it cannot reproduce. |
+| R-18 | Provenance counts that do not reconcile | The national rows show 141 naming SRC-01 and 134 sole; E1 section 13 item 11 says 142 of 149. One of the two is wrong, and the arrival of twelve M rows from a different source stream makes a blended count meaningless. | Recompute from the TSV before the source note prints, state the national count and the Madhya Pradesh count separately, and record the method. The chapter does not print a count it cannot reproduce. |
+| R-19 | The token Azad is a false friend | E2's survey records that bare Azad hits are overwhelmingly Maulana Abul Kalam Azad or Azad Hind, that full-name searches return two pages per Spectrum edition, and that Udaan's nine bare hits are all the Maulana or Bose's sphere. | No lane works from a bare-token hit. Any future row on Azad must name the full person in the row text. The conflation is recorded in BUILD-NOTES.md as a search caution, and a disambiguation row is requested under G-08. |
+| R-20 | Three Spectrum printings, one citation habit | E1 read a 287-page external copy, E2 read the 805-page Ahir edition, and the 2020 edition runs to 879 pages. M-002 cites two editions that agree, which works only because each was read separately. | No printed page is transferred between printings. Every locator names its edition. M-002's two-edition agreement is recorded as the method, not as a single citation. |
+| R-21 | The handout corpus verifies nothing | E2 found the four relevant handout files image-only, so the repository has no searchable handout coverage of the revolutionary movements at all. | No claim is sourced to a handout until OCR. The chapter's source note names printed works only, and the handout gap is stated in BUILD-NOTES.md. |
+| R-22 | A split-confidence row is used as one rating | Nine of the twelve Madhya Pradesh rows carry composite confidence strings, and two national rows were already merged from several ledger entries. A lane reading only the first word of the string will print a LOW clause as if it were HIGH. | Clause-by-clause use under G-MP-02 and MP-AL-02. The reviewer checks each split row in section 11 and in the Saunders sentence against the clause it licenses. |
+| R-23 | The geography correction is lost in revision | The chapter's most defensible Madhya Pradesh sentence is a correction, and a later editor who wants a smoother paragraph may delete it as a technicality, restoring the earlier draft's error by default. | The correction is the section's opening sentence and its heading anchor. A section 11 that does not open with the agency birth and the United Provinces career is returned. |
 
 ### 12.1 What must be re-verified against print before any canonical write
 
@@ -1354,7 +1371,9 @@ its confidence in the same sentence or table row.
 3. The provincial statute set, N-135, against a printed locator, before G-LAW-01 closes.
 4. The Kakori day, the Khudiram hanging day and age, the Jatin Das day count, and the Saunders day.
 5. The Anushilan founder contest, and the four naming defects D1, D2, D3 and D4.
-6. The whole Madhya Pradesh record, through E2, before G-MP-01 closes.
+6. The whole Madhya Pradesh record, item by item, because E2's rows are new to the ledger and four of
+   them carry composite confidence: M-006, M-007, M-008 and M-009 are each verified or narrowed
+   before print, and M-010, M-011 and M-012 are confirmed as not-for-H21.
 7. The nine defect records D1 to D9 against print, so that no OCR fault is published as a printing
    error.
 8. The NCERT theme list behind N-124.
@@ -1465,6 +1484,32 @@ the ledger records it. A row marked `G` is gated and appears through a gate, not
 Rows by confidence in this matrix: 102 H, 42 M, 5 L, which matches the ledger exactly.
 Every row from N-001 to N-149 appears once. No row is unassigned, and no row is assigned twice.
 
+### Appendix A.2: The twelve Madhya Pradesh rows (H21-M-001 to H21-M-012)
+
+These rows arrived after the national matrix was drafted. They are assigned to section 11 and lane
+L4, with one narrow exception: L3 may cite M-001, M-002, M-004, M-005 and M-006 in sections 7 and 8
+as second-source corroboration of facts those sections already teach, and may add no fact from them.
+The exception is stated here, in one place, and is not a general permission to cross lanes.
+
+| Claim | Confidence as the ledger states it | Decomposed use | S | L |
+|---|---|---|---|---|
+| M-001 | MED-HIGH | the HRA founding and the manifesto title, as corroboration in section 7 and citation in section 11 | 11 | L4 (L3 may cite) |
+| M-002 | HIGH | the Kakori day and the 17, 4 and 4 arithmetic, taught in section 7 from this row; citation in section 11 | 11 | L4 (L3 may cite) |
+| M-003 | HIGH | Azad as an HRA member who evaded conviction at Kakori, taught in section 11 | 11 | L4 |
+| M-004 | HIGH | the Kotla reorganisation and Azad's leadership of it, corrobated in section 8; citation in section 11 | 11 | L4 (L3 may cite) |
+| M-005 | HIGH | the open wing and the secular rules, corroborated in section 8; citation in section 11 | 11 | L4 (L3 may cite) |
+| M-006 | HIGH for the events, LOW for the firing roles | the events print in section 8 under div-H21-13; the roles do not; citation in section 11 | 11 | L4 (L3 may cite) |
+| M-007 | MED-HIGH as received convention, corpus gap | one anchor line in section 11 with the gap flag and the variant disclosure | 11 | L4 |
+| M-008 | MED-HIGH for date, place and confrontation, LOW for the detail cluster | the core prints in section 11; the cluster does not | 11 | L4 |
+| M-009 | HIGH for the geography correction, LEAD for any contact network | the correction is section 11's opening; the network is cut | 11 | L4 |
+| M-010 | HIGH as memory, LEAD as history | not used in H21; H26 owns it | 11 | L4, recorded as not used |
+| M-011 | LEAD | not used in H21; H26 owns the case and its three names | 11 | L4, recorded as not used |
+| M-012 | LEAD-MED | one clause in section 11 with no meeting name and no page claim | 11 | L4 |
+
+Totals for the Madhya Pradesh set: 4 rows are HIGH as stated (M-002, M-003, M-004, M-005), and 8
+are composite. Every composite row is decomposed clause by clause above, and the decomposition,
+not the row's first word, governs what prints.
+
 ---------------------------------------------------------------------------
 
 ## Appendix B: Verification performed on this blueprint
@@ -1473,11 +1518,11 @@ Every row from N-001 to N-149 appears once. No row is unassigned, and no row is 
 |---|---|---|
 | Zero em-dash and en-dash | python scan for U+2014, U+2013, U+2012, U+2015, U+2212, U+2010, U+2011, U+00AD | 0 hits |
 | ASCII in this document | full non-ASCII inventory | see the scan recorded with the handoff |
-| Claim matrix completeness | python comparison of Appendix A against `H21-CLAIM-COVERAGE.tsv` | 149 of 149 rows present exactly once |
-| Confidence totals | python count of the C column in Appendix A | 102 H, 42 M, 5 L, matching the ledger |
-| Lane partition totals | python count of Appendix A's L column | L1 42, L2 48, L3 40, L4 19, total 149 |
-| World word ranges | arithmetic sum of the twelve ranges in 3.1 | 3,760 to 4,630 |
-| Table and figure IDs | scan for duplicate or undefined IDs | 6 LIVE tables, 1 GATED table, 2 figures, 7 no-visual decisions, no duplicate ID |
+| Claim matrix completeness | python comparison of Appendix A against `H21-CLAIM-COVERAGE.tsv` | 161 of 161 rows present exactly once: 149 national and 12 Madhya Pradesh |
+| Confidence totals | python count of the C column in Appendix A and of Appendix A.2 | national 102 H, 42 M, 5 L; Madhya Pradesh 4 HIGH as stated and 8 composite, each decomposed clause by clause |
+| Lane partition totals | python count of Appendix A's L column | L1 42, L2 48, L3 40, L4 31, total 161 |
+| World word ranges | arithmetic sum of the twelve ranges in 3.1 | 3,860 to 4,760 |
+| Table and figure IDs | scan for duplicate or undefined IDs | 7 LIVE tables, 0 gated tables, 2 figures, 7 no-visual decisions, no duplicate ID |
 | Third-party attribution | grep for channel, handle and coaching strings | 0 hits; local coaching material is described as a local compilation only |
 | Files touched | directory comparison before and after | this file only |
 | No fact invented | every sentence in sections 4, 5 and 6 either cites a row, gates a fact, or is a format or assembly instruction | no historical fact was introduced outside the ledger; the three blockers are gated rather than closed by inference |
