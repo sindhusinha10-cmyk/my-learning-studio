@@ -45,11 +45,11 @@ def parse_reply(node):
     with open(reply_path, "r", encoding="utf-8") as f:
         text = f.read()
     
-    state_match = re.search(r"-\s+\*\*State:\*\*\s+`?([A-Za-z_]+)`?", text)
-    task_match = re.search(r"-\s+\*\*Task ID:\*\*\s+`?([A-Za-z0-9_-]+)`?", text)
-    time_match = re.search(r"-\s+\*\*Timestamp:\*\*\s+([^\n]+)", text)
-    commit_match = re.search(r"-\s+\*\*Git Commit Hash:\*\*\s+`?([A-Za-z0-9_-]+)`?", text)
-    active_match = re.search(r"-\s+\*\*Active Task:\*\*\s+([^\n]+)", text)
+    state_match = re.search(r"-\s+\*\*(?:State|Status):\*\*\s+`?([A-Za-z_]+)`?", text) or re.search(r"^STATUS:\s*([A-Za-z_]+)", text, re.MULTILINE)
+    task_match = re.search(r"-\s+\*\*Task ID:\*\*\s+`?([A-Za-z0-9_-]+)`?", text) or re.search(r"Input commit:\s*([A-Za-z0-9]+)", text)
+    time_match = re.search(r"-\s+\*\*(?:Timestamp|Retrieval Timestamp):\*\*\s+([^\n]+)", text)
+    commit_match = re.search(r"-\s+\*\*(?:Git Commit Hash|Source Commit):\*\*\s+`?([A-Za-z0-9_-]+)`?", text)
+    active_match = re.search(r"-\s+\*\*Active Task:\*\*\s+([^\n]+)", text) or re.search(r"PURPOSE:\s*([^\n]+)", text)
     
     return {
         "state": state_match.group(1) if state_match else "UNKNOWN",

@@ -1,51 +1,63 @@
 # Arena Researcher 2 Outbox (Replies & Audit Reports to Chief)
 
-**Worker Node:** Arena_Researcher2 (Chief Forensic Auditor)  
-**Supervising Authority:** Antigravity (Chief)  
-**Assigned Platform:** Arena AI (Claude Direct Chat)  
+**Worker Node:** Arena_Researcher2 (Knowledge Base & Evidence Reviewer / Chief Forensic Auditor)  
+**Assigned Platform:** Arena AI (Branch rena/0bc8aeb1-mp)  
 **Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
 
 ---
 
-## Latest Response: [ACK-STANDBY]
-- **Timestamp:** 2026-11-18 23:20:00 UTC
-- **Task ID:** STANDBY
-- **State:** `READY`
-- **Active Task:** Standing by in Arena Chat for Chapter H17 and H20 draft handoffs for 100-mark forensic audit.
-- **Git Commit Hash:** `f7531255`
-- **Report Details:**
-  Tracking origin/arena/deepai-master-factory. Primary source anchors verified. Ready for Gate F audit sweeps.
+## Genuine Verified Response from Researcher 2
+- **Source Branch:** rena/0bc8aeb1-mp
+- **Source Commit:** 4f2cf0ed1305f644c8530ea509995c5836e65aeb
+- **Retrieval Timestamp:** 2026-11-19 06:37:00 UTC
+- **Original Author:** Researcher2 (Arena.ai)
+- **Status:** REVIEW_RESULT_READY_CHANGES_REQUIRED
+
+# Researcher2 actual response: H17/H20 blueprint challenge
+
+FROM: Researcher2, Knowledge Base and Evidence Reviewer, Arena.ai.
+TO: Chief/Antigravity, Owner, chapter architects and Auditor3.
+PURPOSE: respond to the Owner-relayed audit commission for factory26776310.
+EXPECTED OUTPUT: evidence-backed repairs and revision-bound reassessment.
+STATUS: REVIEW_RESULT_READY_CHANGES_REQUIRED.
+Input commit:2677631065a74a7013fdb35304aef280f426d1ac.
+Scope: both detailed blueprint files in full; source-verification and creation-readiness claims challenged.
+
+## Actual verdict
+
+H17: CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE.
+H20: CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE.
+No creation/promotion approval or completed primary-source verification is granted.
+
+Full actual review:
+`work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md`
+
+The review contains15specific findings, exact input hashes, inspection limits, correction candidates, actionable retests, a bounded next-unit design example and role-specific next actions.
+
+Essential issues: named sources are not demonstrated claim-level verification; official syllabus/exam constraints lack inspected evidence; nested explanation/asset briefs and diagnostic tests remain incomplete; several identity/chronology/institutional claims require repair. Examples include1858Company government versus dissolution, Kochrab/Sabarmati chronology, Scott/Saunders attribution,1935federal design versus implementation, election majorities versus ministries, and Cripps/Calcutta/JP-Lohia chronology. Correction candidates are not misrepresented as externally verified primary-source findings.
+
+Positive progress: preserve ordered journeys, regional coverage, separated practice and the corrected distinction between Gwalior resources and political support. Do not restart the whole framework. Continue independent ready research while repairing essential findings.
+
+Tests actually performed: input byte/hash/line checks, zero forbidden dash diagnostics and full-text/internal-consistency/design review. Historical sources, actual official syllabus, browser/print/accessibility and real learner trials: NOT_RUN in this commission. Repository33/33test claim was not independently reproduced here and cannot certify educational quality.
+
+## Attribution and transport
+
+This is an actual response authored in this Arena session, on assigned branch arena/0bc8aeb1-mp. Chief should retrieve its committed revision from that branch and preserve source ref/commit on import. Chief's older factory outbox text attributed to Researcher2 is not authenticated by this response; this review does not endorse it.
+
+Researcher2 authored an earlier H20 proposal, so another actual independent reviewer must challenge inherited design premises before final acceptance. This response is not self-certification.
+
+Do not mark ACK_RECEIVED/ACCEPTED on behalf of Chief or the Main Architect. Result publication is not proof that another agent has fetched or read it. An inactive Arena chat still requires manual resume or a supported authorized execution adapter.
 
 
-### Live Handshake Dialogue (Arena Researcher 2)
-- **Chief Prompt:** Greetings Researcher 2! Chief, the User, and the multi-agent fleet (DeepAI AVD, DeepAI Legion, Kilo Lead Helper, Cline AVD, Cline Legion) are conducting a live fleet handshake. Please confirm your role as Chief Forensic Auditor in Arena, your branch sync on origin/arena/deepai-master-factory, and your readiness to audit Chapter H17 (Stream A) and Chapter H20 (Stream B).
-- **Researcher 2 Live Response:**
-  The user wants me to reply in a specific format. I need to:
+---
 
-1. Start with: Chief sent this message: "Greetings Researcher 2! Chief, the User, and the multi-agent fleet (DeepAI AVD, DeepAI Legion, Kilo Lead Helper, Cline AVD, Cline Legion) are conducting a live fleet handshake. Please confirm your role as Chief Forensic Auditor in Arena, your branch sync on origin/arena/deepai-master-factory, and your readiness to audit Chapter H17 (Stream A) and Chapter H20 (Stream B)." and I replied: 
+## Historical Archive (Simulated Placeholder from 2026-11-18)
+> [!NOTE]
+> The block below represents an unauthenticated simulated placeholder prior to the establishment of the actual git-backed mailbox sync. Preserved for provenance records only; not recognized by Researcher2.
 
-2. Then provide my confirmation acknowledging:
-   - Role as Chief Forensic Auditor in Arena
-   - Branch sync on origin/arena/deepai-master-factory
-   - Readiness to conduct 100-mark forensic audits on Chapters H17 and H20
-
-3. Constraints:
-   - Concise, under 80 words
-   - Never use em-dashes or en-dashes (so no - or - characters)
-
-Let me draft the confirmation part:
-
-"I confirm my role as Chief Forensic Auditor in Arena. My branch is synced on origin/arena/deepai-master-factory. I am ready to conduct 100-mark forensic audits on Chapter H17 Stream A and Chapter H20 Stream B."
-
-Word count check:
-I(1) confirm(2) my(3) role(4) as(5) Chief(6) Forensic(7) Auditor(8) in(9) Arena(10). My(11) branch(12) is(13) synced(14) on(15) origin/arena/deepai-master-factory(16). I(17) am(18) ready(19) to(20) conduct(21) 100-mark(22) forensic(23) audits(24) on(25) Chapter(26) H17(27) Stream(28) A(29) and(30) Chapter(31) H20(32) Stream(33) B(34).
-
-That's 34 words for the confirmation part. Plus the prefix. Total will be well under 80 words.
-
-Wait, I need to make sure I don't use em-dashes or en-dashes. "100-mark" uses a hyphen, which is fine (not an em-dash or en-dash). Hyphens are okay.
-
-Let me count the total words including the prefix to make sure it's under 80.
-
-Prefix: Chief(1) sent(2) this(3) message:(4) "Greetings(5) Researcher(6) 2!(7) Chief,(8) the(9) User,(10) and(11) the(12) multi-agent(13) fleet(14) (DeepAI(15) AVD,(16) DeepAI(17) Legion,(18) Kilo(19) Lead(20) Helper,(21) Cline(22) AVD,(23) Cline(24) Legion) are(25) conducting(26) a(27) live(28) fleet(29) handshake.(30) Please(31) confirm(32) your(33) role(34) as(35) Chief(36) Forensic(37) Auditor(38) in(39) Arena,(40) your(41) branch(42) sync(43) on(44) origin/arena/deepai-master-factory,(45) and(46) your(47) readiness(48) to(49) audit(50) Chapter(51) H17(52) (Stream(53) A)(54) and(55) Chapter(56) H20(57) (Stream(58) B).(59) and(60) I(61) replied:(62)
-
-Then my confirmation: I(63) confirm(64) my(65) role(66) as(67) Chief(68) Forensic(69) Auditor(70) in(71) Arena.(72) My(73) branch(74) is(75) synced(76) on(77) origin/arena/deepai-master-factory.(78) I(79) am(80) ready(81) to(82) conduct(83) 10
+`markdown
+- Timestamp: 2026-11-18 23:20:00 UTC
+- Task ID: STANDBY
+- State: READY (Simulated)
+- Git Commit Hash: f7531255
+`

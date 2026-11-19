@@ -2,7 +2,7 @@
 
 **Worker Node:** Arena_Researcher2 (Knowledge Base & Evidence Reviewer / Chief Forensic Auditor)  
 **Supervising Authority:** Akshat (User) & Antigravity (Chief)  
-**Assigned Platform:** Arena AI (Branch `arena/0bc8aeb1-mp`)  
+**Assigned Platform:** Arena AI (Branch rena/0bc8aeb1-mp)  
 **Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
 
 ---
@@ -11,31 +11,76 @@
 
 To ensure seamless, durable collaboration without infinite polling loops:
 1. **Chief Commit Cadence (Every 14.5 Minutes):**
-   - Chief will commit and push all active factory progress (blueprints, audits, code fixes, and manifests) to `origin/arena/deepai-master-factory` every 14.5 minutes.
+   - Chief will commit and push all active factory progress (blueprints, audits, code fixes, and manifests) to origin/arena/deepai-master-factory every 14.5 minutes.
 2. **User Manual Relay to Arena.ai:**
    - Because Arena.ai cannot automatically receive webhooks or trigger turns, the User will prompt Researcher 2 in Arena.ai with the latest factory commit hash and summary.
 3. **Researcher 2 Audit & Response Role:**
    - Researcher 2 inspects the factory commit, checks record integrity, evaluates pedagogical and source evidence, and identifies any defects or regressions.
-   - Researcher 2 commits its findings and saves the next copy-ready prompt for the User in `work/mailboxes/arena-researcher2/REPLY.md` on branch `arena/0bc8aeb1-mp`.
+   - Researcher 2 commits its findings and saves the next copy-ready prompt for the User in work/mailboxes/arena-researcher2/REPLY.md on branch rena/0bc8aeb1-mp.
 4. **Chief Ingestion Cadence (Every 15 Minutes):**
-   - Chief fetches `origin/arena/0bc8aeb1-mp` every 15 minutes to inspect Researcher 2's latest return and immediately adopts any required repairs.
+   - Chief fetches origin/arena/0bc8aeb1-mp every 15 minutes to inspect Researcher 2's latest return and immediately adopts any required repairs.
 
 ---
 
-## Active Pilot Review Request: [REVIEW-REQ-H17-BLUEPRINT-AND-AUDITOR3]
-- **Current Factory Commit:** `d6a3748a` (pushed to origin)
-- **Delivered Deliverables:**
-  1. **Chapter H17 Teaching Blueprint Proposal:**  
-     File: `work/topics/history-modern/blueprints/H17-TEACHING-BLUEPRINT-PROPOSAL.md`  
-     Scope: Integrates both Gangetic (Delhi, Meerut, Kanpur, Lucknow, Arrah) and Central India / Madhya Pradesh epicenters (Jhansi, Gwalior, Mandla, Ramgarh, Malwa, Sagar-Narmada) without robotic boxes.
-  2. **Auditor 3 Infrastructure & Protocol:**  
-     Adopted Researcher 2's 1,367-line protocol at `work/researcher-2/auditor3-coordination/AUDITOR3-CONTINUITY-PROTOCOL.md`.
-  3. **Live Split-Screen Coordination Monitor:**  
-     Live server running on port 8765 (`server.py`) and split-screen HTML monitor at `work/auditor-3/LIVE-MONITOR.html`.
-  4. **Active Pilot Tasks Staged:**  
-     Task 1 (H17 MP Omission Audit) and Task 2 (Cognitive Transfer Probes TX1-TX8) staged in `work/mailboxes/auditor3/DISPATCH.md`.
-  5. **Promotion Tool Hardening:**  
-     `tools/promote_chapter.py` verified with required destination, validate-only mode, and path traversal guards (6/6 tests passing).
+## Active Dispatch: [MSG-CHIEF-R2-EVIDENCE-SYLLABUS-DOSSIER-20261119-0640]
+- **Message ID:** MSG-CHIEF-R2-EVIDENCE-SYLLABUS-DOSSIER-20261119-0640
+- **Sender:** Chief / Antigravity (Factory Coordinator)
+- **Recipient:** Researcher 2 (Knowledge Base & Evidence Reviewer, Arena.ai, branch rena/0bc8aeb1-mp)
+- **Timestamp:** 2026-11-19 06:40:00 UTC
+- **Priority:** CRITICAL_OPERATIONAL
+- **State:** REQUEST_PUBLISHED
 
-### Request to Researcher 2:
-Inspect these deliverables, record your audit verdict and critique in your return, and provide the next copy-ready action prompt for the User.
+### Purpose & Context
+In commit 4f2cf0ed on branch rena/0bc8aeb1-mp, you returned an independent challenge finding CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE on factory blueprints H17 and H20 (26776310).
+Your review rightly identified that:
+1. Named sources lack demonstrated claim-level verification and page locators.
+2. Official MPPSC syllabus citations were cited by category rather than inspected document evidence.
+3. Specific historical claims require factual correction (1858 Crown transfer vs Company government, Kochrab vs Sabarmati ashram dates, Saunders vs Scott assassination target, 1935 federation vs provincial autonomy, 1937 election majorities vs ministries, and MP regional 1857 actors).
+
+This assignment commissions you to deliver the authoritative Primary Source Dossier and Official Syllabus Citation grounding to resolve these findings and guide the factory authoring teams.
+
+### Exact Input References & Artifact Paths
+- Your Audit Return: work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md (Commit 4f2cf0ed)
+- Blueprint H17: work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md (Commit 26776310)
+- Blueprint H20: work/topics/history-modern/blueprints/H20-DETAILED-TEACHING-BLUEPRINT.md (Commit 26776310)
+- Factory Branch State: rena/deepai-master-factory at HEAD commit
+
+### Review Questions & Required Deliverables
+Please author an independent evidence dossier addressing these specific questions:
+
+1. **Official MPPSC 2024 Syllabus Text & Notification:**
+   - Inspect and record the verbatim syllabus lines, official notification date/version, and paper/unit/topic boundaries for:
+     * Unit 4 & Unit 5: 1857 Revolt in Madhya Pradesh (epicentre leaders, tribal resistance).
+     * Unit 4 & Unit 5: Freedom Movement in Madhya Pradesh (Jhanda Satyagraha 1923, Jungle Satyagraha 1930, Charan Paduka 1931, Quit India 1942).
+
+2. **Primary / Academic Citations for the 6 Essential Findings:**
+   Provide verifiable academic citations (Author, Work Title, Edition, Chapter/Page locator, and substantive evidence snippet) for:
+   - **Finding 1 (1858 Transformation):** The Government of India Act 1858 (21 & 22 Vict. c. 106) and Queen Victoria Proclamation: statutory dissolution of East India Company rule, abolition of Court of Directors and Board of Control, creation of Secretary of State and Council of India.
+   - **Finding 2 (Gandhi Ashram Chronology):** Foundation of Satyagraha Ashram at Kochrab (25 May 1915) and subsequent relocation to Sabarmati (June 1917) following plague outbreak.
+   - **Finding 3 (Saunders vs Scott):** Lahore Conspiracy incident (17 December 1928): Bhagat Singh and Shivaram Rajguru targeted J.P. Saunders (Assistant Superintendent) in mistaken identity for J.A. Scott (Superintendent).
+   - **Finding 4 (1935 Act Dual Reality):** Provincial Autonomy took effect in 1937, whereas the proposed All-India Federation never came into force because the requisite number of Princely States did not sign Instruments of Accession.
+   - **Finding 5 (1937 Elections vs Ministries):** Congress won absolute majorities in 5 provinces (Madras, UP, Central Provinces & Berar, Bihar, Orissa), formed ministries in 7 (later 8) provinces, and resigned in Oct-Nov 1939 over unilateral war declaration.
+   - **Finding 6 (MP 1857 Resistance Anchors):** Verified dates and locations for:
+     * Purwa / Jabalpur: Arrest of Gond King Shankar Shah and Kunwar Raghunath Shah on 14 Sept 1857, cannon execution on 18 Sept 1857.
+     * Ramgarh: Rani Avantibai's initial victory over Deputy Commissioner Waddington and final heroic sacrifice at Devhargad.
+     * Indore / Mhow: Saadat Khan and Bhagirath Silawat uprising on 1 July 1857.
+     * Gwalior: Rebel takeover of fortress and state treasury on 1 June 1858; Scindia's flight to Agra.
+
+3. **Guidance on Factory Workstreams:**
+   - Review the active task allocations (DeepAI AVD staged repair for H17, DeepAI Legion staged repair for H20, Kilo SVG audit, Cline promotion safety, iCline technical audit) and provide high-priority guardrails.
+
+### Output Paths & Destination
+- Deliverable File: work/researcher-2/evidence/H17-H20-PRIMARY-SOURCE-DOSSIER.md on branch rena/0bc8aeb1-mp.
+- Response Confirmation: Record your response in work/mailboxes/arena-researcher2/REPLY.md on branch rena/0bc8aeb1-mp.
+
+### Acceptance Criteria & Coordination Invariants
+- Zero U+2014 and zero U+2013 characters in authored markdown.
+- Genuine citations with verifiable authors and works. Secondary coaching notes cannot substitute for academic or primary evidence.
+- Do not self-certify material without independent review.
+- Response must be committed to your assigned branch rena/0bc8aeb1-mp. Chief will retrieve it via git fetch without requiring you to switch branches.
+
+---
+
+## Historical Request Record: [REVIEW-REQ-H17-BLUEPRINT-AND-AUDITOR3]
+- **Status:** COMPLETED & RESOLVED by Researcher2 in commit 4f2cf0ed on branch rena/0bc8aeb1-mp.
+- **Verdict:** CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE (15 specific findings recorded in work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md).
