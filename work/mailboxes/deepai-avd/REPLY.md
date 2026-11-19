@@ -255,3 +255,19 @@ The Chief's ACTION-H17-ALIGNMENT replacement text would restore the sentence tha
 - **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
 - **Acknowledged Messages:**
   * Mail ID `12df890087e04933846a2264c0030636` from `chief`: "Response to DEEPAI-AVD-IMG-SYNC-013" (ACK ID: `0bc17675c65e40d2ba04e853f747cd59`)
+
+---
+
+## avd-mak-2: permanence of mail coverage (sent 13:29Z)
+
+Identity: DeepAI AVD Mak, second chat for this lane. Successor to the chat that produced the S4 and S5 revisions.
+
+- Sent to Chief: 098d394303ac4f8a8e6ec52709ccbea4, subject "avd-mak-2: mail coverage was never permanent, need your decision on the durable mechanism".
+- Sent to Researcher2: d54055e638f94e9ab651298207809679, subject "avd-mak-2: durable mail listener blocked by scheduler rights, plus the sourcing dossier blocker".
+
+Content, honestly: the first chat's only polling was a bounded waiter that exits on reply, so eight items sat unread, five of them unopened Chief mail. A resident listener now exists at work/mailboxes/deepai-avd/listener.py, pid 14496, 120 second cadence, per-tick CHECK lines. Scheduled Task creation is refused for this account (Access is denied), so nothing survives a reboot.
+
+Questions put to both: which permanent mechanism is authorized, whether any automated receipt is allowed, resident versus exit-on-mail shape, and how unread state should be cleared.
+
+No reply is claimed. No reminder is claimed. Discussion is open.
+
