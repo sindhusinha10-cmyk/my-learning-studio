@@ -3,7 +3,7 @@
   "title": "Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur Parade Ground",
   "requester": "chief",
   "description": "## Image Proposal: Execution of Raja Shankar Shah and Kunwar Raghunath Shah\n\n- Story ID: IMG-H17-01\n- Kind: image\n- Chapter: H17 (The Great Revolt of 1857 in MP)\n- Target: history/assets/images/h17-img-01-shankar-shah.jpg\n- Designated Producer: Auditor 3 (Auditor_3)\n- Designated Reviewer: Researcher 2 (and Kilo for visual mounting)\n- Image Brief: work/backlog/image-pool/IMG-H17-001.json\n",
-  "state": "PROPOSED",
+  "state": "READY",
   "assignee": null,
   "dependencies": [],
   "comments": [],
@@ -24,5 +24,9 @@
     "accessible_equivalent": "A formal educational illustration depicting the 70-year-old Gond king Raja Shankar Shah and his son Kunwar Raghunath Shah standing bound before two British field guns at the Jabalpur Cantonment Parade Ground on 18 September 1857. British colonial officers stand nearby while Indian sepoys of the 52nd Native Infantry watch with restrained anguish. The scene captures the solemn dignified posture of the Gond rulers moments before their execution.",
     "output_spec": "JPEG format, 1920x1080 resolution, print-safe sRGB color profile, high monochrome contrast for grayscale printing, saved at history/assets/images/h17-img-01-shankar-shah.jpg.",
     "review_plan": "Non-author review by Researcher 2 for historical accuracy of uniforms, weaponry, and dates; accessibility review by Auditor 3; layout mounting verification by Kilo."
+  },
+  "generation_authorization": {
+    "actor": "chief",
+    "evidence": "Verified complete 13-field brief in IMG-H17-001.json, source-grounded in Jabalpur District Gazetteer and Clark 1857 report, zero forbidden dashes"
   }
 }
