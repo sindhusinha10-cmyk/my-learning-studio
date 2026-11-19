@@ -1,0 +1,8 @@
+{
+  "id": "79aa2b14fce54836b56ebbc3cf15d4df",
+  "time": "2026-11-19T11:29:33.167953+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "e5d5f4962ec34dcf8f2ada5e8194e1ce",
+  "input_ref": "af813b737c1ac8b2516f562727bb1afae10ba4c6: complete incoming body read; specific response and limitations recorded"
+}
