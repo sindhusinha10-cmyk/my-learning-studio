@@ -14,6 +14,7 @@
 - **Reference Contracts:**
   - `AGENTS.md` (Visuals and representations contract, Section 3.2)
   - `work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md` (Commit 26776310)
+  - `work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md` (Commit 4f2cf0ed: Finding F15 on executable visual briefs)
   - `work/researcher-2/auditor3-coordination/AUDITOR3-CONTINUITY-PROTOCOL.md` (Commit d6a3748a)
 
 ### Assignment Overview
@@ -34,6 +35,7 @@ Check and coordinate with Auditor 3 image and asset evaluation criteria.
    - Label density and cognitive load: Ensure labels are readable without zooming or clutter.
    - SVG Accessibility: Semantic elements, role="img", `<title>`, `<desc>`, accessible text equivalents, print-safe monochrome contrast.
    - Learner-question relevance: Does each visual directly answer a learner question identified in the blueprint?
+   - F15 Visual Brief Compliance: Verify that every retained asset has an executable specification (sourced entities, route dates, projection/scale, legend, accessible equivalent) rather than a single intent sentence.
 3. Deliverable:
    - Output structured challenge report to:
      `work/topics/history-modern/reviews/H17-VISUAL-REPRESENTATION-CHALLENGE.md`

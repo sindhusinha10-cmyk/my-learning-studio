@@ -7,30 +7,40 @@
 ---
 
 ## Active Dispatch: [TASK-DEEPAI-LEGION-H20-DESIGN-LEAD-20261119]
-- **Timestamp:** 2026-11-19 06:35:00 UTC
+- **Timestamp:** 2026-11-19 06:45:00 UTC
 - **Priority:** CRITICAL_OPERATIONAL
 - **State:** REQUEST_PUBLISHED
 - **Task ID:** TASK-DEEPAI-LEGION-H20-DESIGN-LEAD-20261119
-- **Reference Contracts:**
+- **Reference Contracts & Peer Reviews:**
   - AGENTS.md (Reader-first contract, commit e7e621fe)
   - work/topics/history-modern/blueprints/H20-DETAILED-TEACHING-BLUEPRINT.md (Commit 26776310)
-  - work/researcher-2/design/H20-TEACHING-BLUEPRINT-PROPOSAL.md
+  - work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md (Commit 4f2cf0ed on branch arena/0bc8aeb1-mp)
 
-### Assignment Overview
-You are assigned as H20 Parallel Design Lead. Execute H20 in parallel, following the same blueprint and staging discipline.
-Incorporate the full 9-topic/subtopic mapping and regional chronology from the accepted proposal, preserving the separate 1915-1939 movement developments from later wartime mobilization and 1942 Quit India.
+### Binding Audit Findings to Repair in H20 (from Researcher 2 Review)
+Researcher 2 has issued verdict CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE. You must address the following specific findings before any creation or promotion:
 
-### Scope & Specific Directives
-1. Chronological & Regional Placement Integrity:
-   - Ensure Charan Paduka Massacre is placed under Topic H20-T07 (14 January 1931, Civil Disobedience Movement, Makar Sankranti on the banks of Urmil river near Chhatarpur), NEVER under 1942 Quit India.
-   - Separate 1915-1939 mass mobilization (T01-T07: Champaran to Civil Disobedience and 1937 provincial elections) from wartime 1939-1945 developments and 1942 Quit India (T08-T09).
-2. Deliverable Deliverables:
-   - Synchronize with work/topics/history-modern/blueprints/H20-DETAILED-TEACHING-BLUEPRINT.md.
-   - Maintain and update existing staging files in:
-     work/topics/history-modern/legion/staging-h20/ (including h20-staging.html and supporting dossiers).
-   - Follow strict reader-first style: zero template boxes (phase-trigger, phase-mech, phase-outcome, phase-trap), zero em-dashes, zero en-dashes.
-3. Exam & Practice Decoders:
-   - Provide MPPSC 3-marker, 5-marker, and 11-marker practice questions mapped directly to official MPPSC 2024 syllabus requirements for Freedom Movement in Madhya Pradesh.
+1. **F10 (Ashram Chronology & Saunders Target):**
+   - Correct ashram chronology: Satyagraha Ashram was founded at Kochrab on 25 May 1915; it was relocated to Sabarmati in June 1917 following a plague outbreak. Do not equate Kochrab with Sabarmati.
+   - Correct Lahore Conspiracy target: Bhagat Singh and Rajguru targeted Assistant Superintendent of Police John P. Saunders on 17 Dec 1928, mistaking him for Superintendent James A. Scott who ordered the lathi charge on Lala Lajpat Rai.
+2. **F11 (1935 Act & 1937 Elections vs Ministries):**
+   - Distinguish statutory design from what actually commenced: Provincial Autonomy took effect in 1937, while the proposed All-India Federation never came into existence because princely states did not accede.
+   - Separate election results from ministry formations: Congress won absolute majorities in 5 provinces (Madras, UP, Central Provinces & Berar, Bihar, Orissa), formed ministries in 7 (later 8) provinces, and resigned in Oct-Nov 1939 over unilateral British entry into World War II.
+3. **F12 (Cripps & Underground Chronology):**
+   - Do not place Calcutta bombing as a condition preceding the March-April 1942 Cripps Mission.
+   - Distinguish underground network roles: Jayaprakash Narayan escaped from Hazaribagh Central Jail on 9 Nov 1942 (Diwali night); Ram Manohar Lohia broadcast from the secret Congress Radio with Usha Mehta in Bombay before arrest.
+4. **F13 (Regional Movement & 1942 Chronology):**
+   - Charan Paduka Massacre belongs strictly under Topic 7 (14 January 1931, Civil Disobedience Movement, on the banks of Urmil river near Chhatarpur), NEVER under 1942 Quit India.
+   - Distinguish historical administrative boundaries (Central Provinces and Berar, Central India Agency princely states) from post-1956 Madhya Pradesh.
+5. **F05 & F14 (Avoid Teleology & Compressed Labels):**
+   - Explicitly reject inevitability of British withdrawal: analyze contingent economic, military, and international pressures.
+   - Do not claim Khilafat Committee merged with Congress; it formed an alliance with Congress while retaining distinct organizational identity.
+6. **F15 (Visual & Story Briefs):** Complete visual specifications with clear source anchors, accessible text equivalents, and monochrome print contrast.
+
+### Staging Rules (STRICT)
+- DO NOT edit canonical files directly.
+- Maintain and update staging files in work/topics/history-modern/legion/staging-h20/ (including h20-staging.html).
+- Strictly zero em-dashes and en-dashes.
+- Absolutely zero template boxes (no phase-trigger, phase-mech, phase-outcome, phase-trap).
 
 ### Acknowledgment & Reporting Requirement
 Acknowledge receipt in your REPLY.md with exact status, timestamp, and target delivery milestone.
