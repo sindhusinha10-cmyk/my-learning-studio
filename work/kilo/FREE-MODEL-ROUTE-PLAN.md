@@ -118,9 +118,9 @@
 ### Current Pipeline State (8 Images)
 | Image | Topic | Status | Assigned To |
 |-------|-------|--------|-------------|
-| H17-IMG-01 | Shankar Shah at Jabalpur | **IN PROGRESS** | Auditor3 |
-| H17-IMG-02 | Rani Avantibai of Ramgarh | PENDING | - |
-| H17-IMG-03 | Saadat Khan Storming Indore | PENDING | - |
+| H17-IMG-01 | Shankar Shah at Jabalpur | **SVG COMPLETE** | Kilo (SVG) / Auditor3 (JPEG) |
+| H17-IMG-02 | Rani Avantibai of Ramgarh | PROMPT READY | Image Prompt Architect |
+| H17-IMG-03 | Saadat Khan Storming Indore | PROMPT READY | Image Prompt Architect |
 | H17-IMG-04 | Tatya Tope Narmada Crossing | PENDING | - |
 | H17-IMG-05 | Gwalior Fort Entry | PENDING | - |
 | H20-IMG-01 | Jabalpur Jhanda Satyagraha | PENDING | - |
@@ -164,6 +164,9 @@
 | Timestamp | Provider | Model | Requests | Status | Notes |
 |-----------|----------|-------|----------|--------|-------|
 | 2026-11-19 07:55 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 0 | ✅ OK | Starting |
+| 2026-11-19 07:56 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 3 | ✅ OK | Image Prompt Architect x3 (IMG-01, 02, 03) |
+| 2026-11-19 07:57 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 1 | ✅ OK | SVG Builder (IMG-01 SVG) |
+| 2026-11-19 07:58 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 1 | ✅ OK | SVG Fix (IMG-01 SVG) |
 
 *Update this log after each batch of subagent calls*
 

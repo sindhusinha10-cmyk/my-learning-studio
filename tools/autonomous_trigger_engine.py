@@ -97,7 +97,7 @@ def run_overnight_cycle(max_iterations=240, sleep_seconds=15):
                     with open(reply_path, "r", encoding="utf-8") as f:
                         content = f.read()
                     
-                    state_match = re.search(r"-\s+\*\*State:\*\*\s+`?([A-Za-z_]+)`?", content)
+                    state_match = re.search(r"(?:-\s+\*\*(?:State|STATUS):\*\*\s+`?|^\s*STATUS:\s*)([A-Za-z_]+)`?", content, re.M)
                     state = state_match.group(1) if state_match else "UNKNOWN"
                     log_event(f"    State recorded: [{state}]")
                     
