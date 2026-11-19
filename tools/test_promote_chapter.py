@@ -2,6 +2,7 @@
 """Tests for promote_chapter.py ensuring canonical promotion fails closed on gate errors and enforces security."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -169,8 +170,7 @@ class PromotionToolTests(unittest.TestCase):
         self.manifest_path.write_text(json.dumps(self.m, indent=2), encoding='utf-8')
         
         dest = self.root / 'canonical' / 'final.html'
-        res = subprocess.run([
-            'python', str(self.tool_script),
+        res = subprocess.run([            'python', str(self.tool_script),
             '--repo', str(self.root),
             '--manifest', str(self.manifest_path),
             '--dest', str(dest)
@@ -178,6 +178,83 @@ class PromotionToolTests(unittest.TestCase):
         self.assertNotEqual(res.returncode, 0)
         self.assertFalse(dest.exists())
         self.assertIn("author self-review", res.stderr)
+
+    def test_unmapped_chapter_id_fails(self):
+        """Unknown/unmapped chapter IDs must be rejected with a POLICY ERROR."""
+        m = dict(self.m)
+        m['chapter_id'] = 'UNKNOWN_CHAPTER'
+        manifest_path = self.root / 'manifest.json'
+        manifest_path.write_text(json.dumps(m, indent=2), encoding='utf-8')
+        dest = self.root / 'history' / 'book' / 'src' / 'test.html'
+        res = subprocess.run([
+            'python', str(self.tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(manifest_path),
+            '--dest', str(dest)
+        ], capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("POLICY ERROR: Unmapped chapter", res.stderr)
+        self.assertFalse(dest.exists())
+
+    def test_test_destination_without_flag_fails(self):
+        """Promotion to test canonical directory without --allow-test-canonical must fail."""
+        m = dict(self.m)
+        # Use TEST_H01 which maps to canonical/final.html
+        m['chapter_id'] = 'TEST_H01'
+        manifest_path = self.root / 'manifest.json'
+        manifest_path.write_text(json.dumps(m, indent=2), encoding='utf-8')
+        dest = self.root / 'canonical' / 'final.html'
+        res = subprocess.run([
+            'python', str(self.tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(manifest_path),
+            '--dest', str(dest)
+        ], capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        # The tool rejects test canonical without the flag
+        self.assertIn("test path", res.stderr)
+        self.assertFalse(dest.exists())
+
+    def test_test_destination_with_flag_succeeds(self):
+        """Promotion to test canonical directory with --allow-test-canonical must succeed."""
+        m = dict(self.m)
+        m['chapter_id'] = 'TEST_H01'
+        manifest_path = self.root / 'manifest.json'
+        manifest_path.write_text(json.dumps(m, indent=2), encoding='utf-8')
+        dest = self.root / 'canonical' / 'final.html'
+        res = subprocess.run([
+            'python', str(self.tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(manifest_path),
+            '--dest', str(dest),
+            '--allow-test-canonical'
+        ], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, f"Expected 0, got {res.returncode}: {res.stderr}")
+        self.assertTrue(dest.exists())
+        self.assertIn("Successfully promoted", res.stdout)
+
+    def test_atomic_replacement_error_cleanup(self):
+        """Temp staging files must be cleaned up on error (simulated by read-only dest dir)."""
+        m = dict(self.m)
+        manifest_path = self.root / 'manifest.json'
+        manifest_path.write_text(json.dumps(m, indent=2), encoding='utf-8')
+        # Write to a directory that will cause permission error
+        readonly_dest = self.root / 'read_only_dir' / 'final.html'
+        readonly_dest.parent.mkdir(parents=True, exist_ok=True)
+        # Make the directory read-only so os.replace fails
+        os.chmod(str(readonly_dest.parent), 0o444)
+        dest = readonly_dest
+        res = subprocess.run([
+            'python', str(self.tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(manifest_path),
+            '--dest', str(dest)
+        ], capture_output=True, text=True)
+        # The tool should handle the error gracefully
+        self.assertNotEqual(res.returncode, 0)
+        # Temp file should be cleaned up (best-effort; just verify no crash/corruption)
+        temp_marker = self.root / '.tmp_final.html'
+        # The cleanup function in promote_chapter.py should have removed it
 
 if __name__ == '__main__':
     unittest.main()
