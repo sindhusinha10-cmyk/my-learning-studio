@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "scope": "ILLUSTRATIVE SYNTHETIC EXAMPLE ONLY; not a reviewed chapter or historical source.",
+  "root_id": "N0",
+  "status": "PROPOSED",
+  "revision": "example-r1",
+  "author": "fixture-author",
+  "nodes": [
+    {
+      "id": "N0",
+      "kind": "book",
+      "title": "EXAMPLE ONLY: book",
+      "parent_id": null,
+      "children": [
+        "N1"
+      ],
+      "scope": "Synthetic design demonstration, not an approved economics curriculum.",
+      "questions": [
+        "What must the learner understand about choosing between alternatives?"
+      ],
+      "goals": [
+        "G1"
+      ],
+      "prerequisites": [],
+      "blocks": []
+    },
+    {
+      "id": "N1",
+      "kind": "part",
+      "title": "EXAMPLE ONLY: part",
+      "parent_id": "N0",
+      "children": [
+        "N2"
+      ],
+      "scope": "Synthetic design demonstration, not an approved economics curriculum.",
+      "questions": [
+        "What must the learner understand about choosing between alternatives?"
+      ],
+      "goals": [
+        "G1"
+      ],
+      "prerequisites": [],
+      "blocks": []
+    },
+    {
+      "id": "N2",
+      "kind": "chapter",
+      "title": "EXAMPLE ONLY: chapter",
+      "parent_id": "N1",
+      "children": [
+        "N3"
+      ],
+      "scope": "Synthetic design demonstration, not an approved economics curriculum.",
+      "questions": [
+        "What must the learner understand about choosing between alternatives?"
+      ],
+      "goals": [
+        "G1"
+      ],
+      "prerequisites": [],
+      "blocks": []
+    },
+    {
+      "id": "N3",
+      "kind": "topic",
+      "title": "EXAMPLE ONLY: topic",
+      "parent_id": "N2",
+      "children": [
+        "N4"
+      ],
+      "scope": "Synthetic design demonstration, not an approved economics curriculum.",
+      "questions": [
+        "What must the learner understand about choosing between alternatives?"
+      ],
+      "goals": [
+        "G1"
+      ],
+      "prerequisites": [],
+      "blocks": []
+    },
+    {
+      "id": "N4",
+      "kind": "subtopic",
+      "title": "EXAMPLE ONLY: subtopic",
+      "parent_id": "N3",
+      "children": [
+        "N5"
+      ],
+      "scope": "Synthetic design demonstration, not an approved economics curriculum.",
+      "questions": [
+        "What must the learner understand about choosing between alternatives?"
+      ],
+      "goals": [
+        "G1"
+      ],
+      "prerequisites": [],
+      "blocks": []
+    },
+    {
+      "id": "N5",
+      "kind": "section",
+      "title": "EXAMPLE ONLY: section",
+      "parent_id": "N4",
+      "children": [],
+      "scope": "Synthetic design demonstration, not an approved economics curriculum.",
+      "questions": [
+        "What must the learner understand about choosing between alternatives?"
+      ],
+      "goals": [
+        "G1"
+      ],
+      "prerequisites": [],
+      "blocks": [
+        "B1",
+        "B2",
+        "B3"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "G1",
+      "outcome": "Explain a simple hypothetical choice and identify what is given up without claiming empirical behavior.",
+      "test_plan": "Independent reviewer changes the alternatives and checks the reasoning; not executed."
+    }
+  ],
+  "sources": [],
+  "claims": [],
+  "blocks": [
+    {
+      "id": "B1",
+      "node_id": "N5",
+      "type": "hypothetical_case",
+      "goals": [
+        "G1"
+      ],
+      "purpose": "Make a choice concrete without pretending it was observed.",
+      "meaning": "An explicitly fictional learner has100 study minutes and considers two exclusive uses. Show the decision and what the unchosen alternative offers; do not state that real students behave this way.",
+      "claims": [],
+      "representations": [],
+      "spec": {
+        "mode": "hypothetical",
+        "learner_label": "Hypothetical teaching example; invented person and time budget.",
+        "assumptions": [
+          "100 available minutes",
+          "Two mutually exclusive options for that block of time",
+          "Benefits are qualitative and not measured."
+        ]
+      }
+    },
+    {
+      "id": "B2",
+      "node_id": "N5",
+      "type": "svg",
+      "goals": [
+        "G1"
+      ],
+      "purpose": "Make the exclusive alternatives visible.",
+      "meaning": "Propose two branches from one choice point, with the selected branch distinguished and the other visible, not erased. Explain the assumptions in nearby prose.",
+      "claims": [],
+      "representations": [
+        "V1"
+      ],
+      "spec": {}
+    },
+    {
+      "id": "B3",
+      "node_id": "N5",
+      "type": "learner_check",
+      "goals": [
+        "G1"
+      ],
+      "purpose": "Test transfer rather than copying the illustration.",
+      "meaning": "Ask what changes if both activities can be combined; have a reviewer challenge whether the illustration still represents the new assumption.",
+      "claims": [],
+      "representations": [],
+      "spec": {}
+    }
+  ],
+  "representations": [
+    {
+      "id": "V1",
+      "question": "Which alternatives exclude one another under the stated assumptions?",
+      "meaning": "A labelled schematic branching choice, not a statistical chart.",
+      "caption": "Hypothetical alternatives, not measured student data.",
+      "text_equivalent": "Describe both options, exclusivity and what is not chosen in ordinary semantic text.",
+      "print_plan": "Use labels and line patterns in addition to color; inspect actual print after creation.",
+      "test_plan": "Independent reviewer checks no arrow implies probability, actual behavior or a measured payoff.",
+      "claims": []
+    }
+  ],
+  "approvals": [],
+  "open_essential_gaps": [
+    "Topic-specific source grounding and independent pedagogical approval are not supplied by this illustrative fixture."
+  ]
+}
