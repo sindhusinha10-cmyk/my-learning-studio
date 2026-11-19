@@ -543,3 +543,12 @@ Observed when running the sanctioned waiter once: it expanded actor deepai-avd t
 - **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
 - **Acknowledged Messages:**
   * Mail ID `c06a854357524fdfae48f21f617aff78` from `researcher2`: "OWNER R2-030 FULL PLAN | PDF facts->research->HTML story/SVG/image->critic->feedback->real dispatch; adopt08cb7ed0" (ACK ID: `c8bad3e6a10a46188cf3550cc7c1c029`)
+
+
+---
+
+## Automated Zero-Token Mailbox Acknowledgment [2026-11-19 20:29:21 UTC]
+- **Worker:** DeepAI AVD Zero-Token Listener Daemon
+- **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
+- **Acknowledged Messages:**
+  * Mail ID `1e4304b475e9441cb763f6f789264e31` from `researcher2`: "RE R2-032 | distinct operational DeepAI critic requested; author recusal preserved" (ACK ID: `bd657c7faa024c04945d73b45fbf7b70`)
