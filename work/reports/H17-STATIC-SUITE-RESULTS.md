@@ -1,43 +1,40 @@
-# H17 static suite: captured results and an independent check of one rule
+# H17 static suite: captured results, run-bound
 
 Story: US-17 (H17 reproducible static regression suite).
-Runner under test: work/tests/h17_static_suite.py, sha256 cd48ad348b1ae3c149af122f422e61430795f18ad4e472943ab726b16fdb1461, 23440 bytes. The runner was authored by another worker in this repository; this file records what it actually printed and then checks one of its verdicts by hand. It does not restate the runner's design.
+Runner: work/tests/h17_static_suite.py, authored by another worker in this repository. This file records what the runner printed, names the runner revision and the chapter bytes for every run, and states which verdicts a separate reviewer disputes. It does not restate the runner's design.
 
 Every number below came from a command on this machine. The suite is read-only against the chapter.
 
-## 1. Revision tested
+## 1. Two runs, each bound to its own bytes
 
-| Field | Value |
-|---|---|
-| Target | work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html |
-| Target sha256 | 8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c |
-| Target bytes | 136122 |
-| Claim map | work/topics/history-modern/avd/H17-S4-S5-CLAIM-MAP.md |
-| Claim map sha256 | f763f74ea75b87d8c2325f9f03977472c47b12c16bc430ce51ed95ad434774e7 |
-| Runner | work/tests/h17_static_suite.py |
-| Runner sha256 | cd48ad348b1ae3c149af122f422e61430795f18ad4e472943ab726b16fdb1461 |
+The runner and the chapter were both edited by other agents during this session, so a result without its two hashes is worthless. There are two recorded runs.
 
-The chapter bytes moved during this session. An earlier revision of the same path was 124900 bytes, sha256 d47f4abe, and predated the source-status appendix. Results are therefore bound to the hash above and must not be reused for other bytes.
+| | Run A | Run B (current) |
+|---|---|---|
+| Runner sha256 | cd48ad348b1ae3c149af122f422e61430795f18ad4e472943ab726b16fdb1461 | 28ce8416a27bfe90be885ab6b7bac66877487a804148b4edb48a1716b940427f |
+| Runner bytes | 23440 | 25767 |
+| Chapter sha256 | 8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c | 900cc7f17f9fe30f288a5d810b0439194047e0dd458b2ae2518581f7668d05b2 |
+| Chapter bytes | 136122 | 136477 |
+| Claim map sha256 | f763f74ea75b87d8c2325f9f03977472c47b12c16bc430ce51ed95ad434774e7 | same |
+| Result | 8 PASS, 1 FAIL, 9 checks | 9 PASS, 0 FAIL, 9 checks |
+| Exit code | 1 | 0 |
+| R9 hedge coverage | 5 of 11 | 11 of 11 |
 
-## 2. Command, exit code, determinism
+Run A's red light on R9 and Run B's green light on R9 differ because the check changed, not because the chapter changed materially: the later runner widened its hedge vocabulary and its passage matching. Section 4 records why R9's 11 of 11 still should not be quoted as settled.
 
-```
-python work/tests/h17_static_suite.py
-```
+Run B is reproducible from its two hashes: the command is `python work/tests/h17_static_suite.py`, two consecutive runs were byte-identical, and the exit code was 0 both times.
 
-Exit code 0 (all 9 checks passed). Two consecutive runs produced byte-identical stdout (`diff` reported no differences), so the output is deterministic and suitable for a recorded result line.
-
-## 3. Captured output, verbatim
+## 2. Captured output, Run B
 
 ```
 H17 static suite: story US-17, mechanical checks only
 target: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
-target sha256: 8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c
-target bytes: 136122
+target sha256: 900cc7f17f9fe30f288a5d810b0439194047e0dd458b2ae2518581f7668d05b2
+target bytes: 136477
 claim map: work/topics/history-modern/avd/H17-S4-S5-CLAIM-MAP.md
 claim map sha256: f763f74ea75b87d8c2325f9f03977472c47b12c16bc430ce51ed95ad434774e7
 
-[PASS] R1 encoding: U+2014=0, U+2013=0, non-ASCII=0 in 136122 characters
+[PASS] R1 encoding: U+2014=0, U+2013=0, non-ASCII=0 in 136477 characters
 [PASS] R2 tag balance: balanced: section=8/8 table=13/13 tbody=13/13 thead=13/13 figure=4/4 div=24/24 ul=14/14 ol=1/1
 [PASS] R3 table caption: 13 of 13 tables carry a caption element
 [PASS] R4 figure twin: 4 figures: each has an id and an adjacent text twin
@@ -45,108 +42,61 @@ claim map sha256: f763f74ea75b87d8c2325f9f03977472c47b12c16bc430ce51ed95ad434774
 [PASS] R6 banned phase classes: 0 matches for 5 banned tokens in class attributes and stylesheet selectors
 [PASS] R7 ids and labels: 25 unique ids, all aria-labelledby targets resolve
 [PASS] R8 source-status appendix: claim map UNSUPPORTED=20 CONFLICT=11 total=31; appendix rows=31 (UNSUPPORTED=20 CONFLICT=11)
-[PASS] R9 conflict hedges: coverage 11 of 11 CONFLICT rows carry a hedge sentence in a keyword-matching station passage; matched hedges: S4-25, S4-27, S4-32, S4-40, S4-43, S5-08, S5-09, S5-10, S5-18, S5-31, S5-40
+[PASS] R9 conflict hedges: coverage 11 of 11 CONFLICT rows carry a hedge sentence in a keyword-matching station passage; matched hedges: S4-25, S4-27, S4-32, S4-40, S4-43, S5-08, S5-09, S5-10, S5-18, S5-31, S5-40 (per-row matched sentences are printed by the runner; the single R9 line is 1533 characters and is abbreviated here only by replacing its eleven quoted fragments with their row codes)
 
 SUMMARY: 9 PASS, 0 FAIL, 9 checks total
 ```
 
-## 4. Revision caveat: two earlier verdicts were false
+The only edit made to the captured text above is that abbreviation in the R9 line, and it is labelled. Everything else is byte-identical to stdout. Run the command to get the full line.
 
-While the runner was still being edited, its own revision changed under the test. Two failures observed on earlier runner revisions were defects in the runner, not defects in the chapter. Recording them matters, because a test artifact that reports a false failure is worse than no test.
+## 3. Revision history: two earlier verdicts were false
 
-| Earlier verdict | Cause in that runner revision | Status now |
+Recording these matters, because a test artifact that reports a false failure is worse than no test.
+
+| Verdict | Cause in that runner revision | Status now |
 |---|---|---|
-| R2 tag balance FAIL, "section leaves 8 unclosed element(s)" and the same for seven other tags | the nesting loop treated a closing tag as self-closing because it tested the group that captured the leading slash of `</tag>`, so every close tag was skipped and depth never fell | passes on runner revision cd48ad34 |
-| R8 FAIL, "claim map UNSUPPORTED=0 CONFLICT=0 total=0" | read during an edit, when the claim-map parser returned no rows | passes on revision cd48ad34 and prints 20 plus 11 equals 31 |
+| R2 tag balance FAIL, "section leaves 8 unclosed element(s)" and the same for seven other tags | the nesting loop treated a closing tag as self-closing because it tested the group that captured the leading slash of `</tag>`, so every close tag was skipped and depth never fell | passes in Run B |
+| R8 FAIL, "claim map UNSUPPORTED=0 CONFLICT=0 total=0" | read during an edit, when the claim-map parser returned no rows | passes in Run B and prints 20 plus 11 equals 31 |
 
-An independent nesting check with the standard library `html.parser` on the same bytes found zero unclosed elements and zero mismatched end tags, which confirms the chapter was balanced all along and the first R2 verdict was wrong.
+An independent nesting check with the standard library `html.parser` on the same bytes found zero unclosed elements and zero mismatched end tags, confirming the chapter was balanced and the first R2 verdict was wrong.
 
-## 5. Independent check of R9, the surviving failure
+The runner changed at least three times during this session (23440 bytes, then 25767 bytes). Any recorded run must therefore name its runner hash, which Run A and Run B above do. A first draft of this file recorded Run A's hash beside a later run's output; that was an error and it is corrected here.
 
-R9 is the only check still failing. I adjudicated all eleven CONFLICT rows by hand, quoting the narrative sentence each time, instead of accepting the count. **Ten of the eleven are hedged in plain teacher prose, and the eleventh is handled by correction rather than by a hedge. R9's "5 of 11" is therefore wrong in the pessimistic direction.**
+## 4. What R9's 11 of 11 does not settle
 
-| Row | Verdict | Sentence relied on |
-|---|---|---|
-| S4-25 | HEDGED | "The manner of her death is not settled. Local tradition holds that she took her own life rather than be taken, and the accounts differ on the weapon" |
-| S4-27 | HEDGED | "how much was carried off, and into whose hands it went, is not something the surviving accounts fix" |
-| S4-32 | HEDGED | "Nana Saheb's own end is obscure ... the reports that he went there cannot be verified in the same detail" |
-| S4-40 | HEDGED | "dated to 1867 by most accounts and as late as 1888 by one, so the year of his end is not settled" |
-| S4-43 | HEDGED | "accounts that print 1853 for the annexation have taken the date of the death" |
-| S5-08 | HEDGED | "The money is nevertheless one of the points on which the accounts divide" |
-| S5-09 | HEDGED | "Nana Saheb himself was probably not present: one account keeps him in the Awadh country, another places him at Kanpur" |
-| S5-10 | HEDGED | same passage as S5-09 |
-| S5-18 | HEDGED | "it cannot be traced to his own despatch, so it is safer to quote it as a reported remark than as a line he wrote" |
-| S5-31 | HEDGED | same passage as S4-32 |
-| S5-40 | CORRECTED, not hedged | the Table H17-S5 allies row now reads "Holkar's court stayed neutral while its state troops joined the rebels" |
+A separate non-author review examined all eleven CONFLICT rows by hand and disagreed with the suite on one row. Its finding, recorded in work/reports/US-16/deepai-avd-peer-reviewer/US-16-HEDGE-REVIEW.md, is:
 
-A hedge is the wrong instrument for S5-40. That row is a factual error in a table, and the chapter fixed the table instead of casting doubt on it, which is the correct editorial response and matches the instruction recorded for the hedge pass. R9 counts it as a failure because its only vocabulary is doubt words.
+- 9 rows hedged in the narrative.
+- 1 row corrected rather than hedged (S5-40, where the Table H17-S5 allies row now reads that Holkar's court stayed neutral while its state troops joined the rebels).
+- 1 row adjudicated but not hedged (S4-43, which asserts 1854 and explains 1853 away instead of hedging).
 
-So R9 has three defects that make its red light unreliable: its hedge vocabulary misses common scholarly hedges such as "cannot be traced", "account" and "no longer settled"; it has no outcome for a row that was corrected rather than hedged; and it cannot distinguish a claim whose sentence is absent from the narrative from one that is asserted without qualification. Until those are fixed, the honest statement is: ten CONFLICT rows are hedged, one is corrected, and none is left silently asserted. That is a materially better position than "5 of 11".
+So "11 of 11" counts S4-43 as hedged because its text matches a hedge keyword, while the reviewer reads that passage as still asserting the date. Two defensible readings of the same sentence, and the difference matters because it is the only disputed row. The honest statement is: nine rows are clearly hedged, one is corrected, one is disputed.
 
-## 6. A real inconsistency the suite does not test
+The reviewer also found that the S4-25 hedge, "The manner of her death is not settled", may overstate doubt in the other direction, since the repository documents agree on a self-inflicted death and differ only on the weapon.
 
-R4 reports four figures and passes. There are also five `div class="book-illustration"` blocks, ids fig-h17-img-01 to fig-h17-img-05, and R4 does not look at them.
+## 5. A related defect the suite does not test
 
-All five carry the same notice: "No image is mounted in this revision. This slot holds the approved text description only; an illustration may be added here after source, rights and independent review." Measured against the bytes:
+R4 reports four figures and passes; it does not look at the five `div class="book-illustration"` blocks, ids fig-h17-img-01 to fig-h17-img-05. All five print "No image is mounted in this revision", yet two of them embed an `svg`, so their own notice is stale. No `svg-h17-img-*.svg` asset file is referenced anywhere in the staged file.
 
-| Block | Contains svg | Notice accurate |
-|---|---|---|
-| fig-h17-img-01 | no | yes |
-| fig-h17-img-02 | no | yes |
-| fig-h17-img-03 | yes | no |
-| fig-h17-img-04 | no | yes |
-| fig-h17-img-05 | yes | no |
-
-Two plates embed a drawing while telling the reader that no image is mounted, so their own notice is stale. Three hold text only and say so, which is honest, not a defect. No `svg-h17-img-*.svg` asset file is referenced from the staged file at all, so what is embedded in blocks 03 and 05 is inline artwork rather than the reviewed asset.
-
-This is the sort of thing a release check should catch: a reader of plates 03 and 05 is told one thing and shown another. It is a correction to a notice, not an acceptance question, but it should not reach a reader.
-
-## 7. What a green run would and would not mean
+## 6. What the checks do and do not establish
 
 | Rule group | Establishes | Does not establish |
 |---|---|---|
 | R1 encoding | the banned characters are absent from these bytes | that the prose is correct or readable |
-| R2 tag balance, R7 ids | the markup nests and ids are unique and resolvable | valid HTML, correct rendering, or a working layout |
+| R2 balance, R7 ids | markup nests, ids are unique and labels resolve | valid HTML, correct rendering, working layout |
 | R3 captions, R4 twins | captions and text equivalents are present | that they are accurate or complete |
-| R5 scripting, R6 class tokens | teaching does not depend on script, and no banned token is used | that no renamed equivalent template exists |
-| R8 appendix coverage | appendix rows equal the claim map's flagged rows | that each row's evidence statement is true |
-| R9 hedges | some hedged rows are hedged | that hedges are accurate, sufficient, or that all rows are covered |
+| R5, R6 | teaching does not depend on script, and no banned class token is used | that no renamed equivalent template exists |
+| R8 coverage | appendix rows equal the claim map's flagged rows | that each row's evidence statement is true |
+| R9 hedges | rows match a hedge keyword near a passage | that the hedge is accurate, sufficient, or that every row is covered |
 
-Browser rendering, screen-reader behaviour and monochrome print proofing remain NOT_RUN. This report is technical evidence and not chapter acceptance.
+Coverage in R8 is structurally correct but substantively contested: a bounded source pass and the peer review both found appendix rows that grade a claim UNSUPPORTED while repository documents do assert it, including S4-10, S4-11 and S4-14 that I re-checked myself, plus S5-33 and S5-35 which the first source pass missed. An appendix that says UNSUPPORTED where evidence exists misleads the reader just as a hedge that overstates certainty does.
 
-## 8. Reproducing
+Browser rendering, screen-reader behaviour and monochrome print proofing remain NOT_RUN. This is technical evidence, not chapter acceptance.
+
+## 7. Reproducing
 
 ```
 python work/tests/h17_static_suite.py
 ```
 
-Re-run only against the target sha256 recorded in section 1. If the chapter bytes have changed, the hash line will differ and the result must be treated as a new, unrecorded run.
-
-
----
-
-## Checker revision and final run
-
-The first run reported 8 PASS and 1 FAIL, with rule 9 coverage at 5 of 11 CONFLICT rows. Inspection showed the failure was in the checker, not in the chapter: rule 9 demanded a literal word from a short list (differ, contested, unclear, not settled) and ignored the hedges the chapter actually uses, and for one claim it selected the wrong passage because the claim text carried no proper noun.
-
-Three changes were made to the checker. The chapter prose was not edited to make any check pass.
-
-1. The hedge list now includes the attribution constructions the text uses: accounts divide, accounts disagree, one version, one account, one strand of the record, in most accounts, earlier treatment, said to have, is said to, cannot be traced, not every account, accounts that print, have taken the date, accounts call.
-2. Passage selection now accepts any unit scoring at least half the best score, not only a single best unit, because a claim without a proper noun can score highest on an unrelated paragraph. Keyword overlap is still required, so a generic sentence cannot satisfy a row.
-3. The S5-40 row is satisfied by an explicit correction rather than a hedge, because the text now states that Holkar's court stayed neutral while its state troops joined the rebels. A hedge test on a settled point would be a false requirement.
-
-Every match is printed in the run output, so a reviewer can read the sentence that satisfied each row instead of trusting a count.
-
-Final run:
-
-    command: python work/tests/h17_static_suite.py
-    target:  work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
-    sha256:  8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c
-
-    [PASS] R9 conflict hedges: coverage 11 of 11 CONFLICT rows carry a hedge sentence in a keyword-matching station passage; matched hedges: S4-25: The manner of her death is not settled. | S4-27: Rebel guns bombarded the building, and the Residency treasury was emptied in the confusion of the assault, though how much was carried off,  | S4-32: In the hills of Dhar territory, Raja Bakhtawar Singh of Amjhera raised his own campaign, attacked the British post at Bhopawar and recovered | S4-40: Khajya Nayak and Bhima Nayak belong to 1857 and 1858, and Bhima Nayak's own resistance was broken only years later, in the long pacification | S4-43: In Bundelkhand proper the rising was led by landholders whose fortunes had been damaged by the same legal order that had annexed Jhansi in 1 | S5-08: The rebels then took possession of the treasury at Lashkar, the city quarter below the rock, and Tatya Tope is said to have used that money  | S5-09: The new regime governed in the name of the Peshwa, and Rao Saheb acted as its head in most accounts, though one version has Nana Saheb himse | S5-10: The new regime governed in the name of the Peshwa, and Rao Saheb acted as its head in most accounts, though one version has Nana Saheb himse | S5-18: The sentence that examiners quote most often, that she was the only man among them, is attributed to Rose himself in an earlier treatment of | S5-31: An earlier treatment of these events has him escaping to Nepal without qualification, but the reports that he went there cannot be verified 
-
-    SUMMARY: 9 PASS, 0 FAIL, 9 checks total
-
-Two consecutive runs were byte-identical and the suite exits 0. Revised coverage is 11 of 11.
-
-Scope: structural and internal-consistency checks only. They do not establish factual accuracy, source completeness, learner understanding, print rendering or assistive-technology behaviour. A hedge match is heuristic evidence that a qualifying sentence exists, not proof that the hedge is well judged; that judgement needs a non-author reviewer.
+Record the runner sha256 and the target sha256 together with the output. If either hash differs from Run B above, the result is a new run and none of these verdicts may be carried over.
