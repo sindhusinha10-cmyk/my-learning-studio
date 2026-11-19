@@ -119,43 +119,44 @@
 | Image | Topic | Status | Assigned To |
 |-------|-------|--------|-------------|
 | H17-IMG-01 | Shankar Shah at Jabalpur | **SVG COMPLETE** | Kilo (SVG) / Auditor3 (JPEG) |
-| H17-IMG-02 | Rani Avantibai of Ramgarh | PROMPT READY | Image Prompt Architect |
-| H17-IMG-03 | Saadat Khan Storming Indore | PROMPT READY | Image Prompt Architect |
-| H17-IMG-04 | Tatya Tope Narmada Crossing | PENDING | - |
-| H17-IMG-05 | Gwalior Fort Entry | PENDING | - |
-| H20-IMG-01 | Jabalpur Jhanda Satyagraha | PENDING | - |
-| H20-IMG-02 | Charan Paduka Firing | PENDING | - |
-| H20-IMG-03 | Jungle Satyagraha | PENDING | - |
+| H17-IMG-02 | Rani Avantibai of Ramgarh | **SVG COMPLETE** | Kilo (SVG) / Auditor3 (JPEG) |
+| H17-IMG-03 | Saadat Khan Storming Indore | **SVG COMPLETE** | Kilo (SVG) / Auditor3 (JPEG) |
+| H17-IMG-04 | Tatya Tope Narmada Crossing | **SVG COMPLETE** | Kilo (SVG) / Auditor3 (JPEG) |
+| H17-IMG-05 | Gwalior Fort Entry | **SVG COMPLETE** | Kilo (SVG) / Auditor3 (JPEG) |
+| H20-IMG-01 | Jabalpur Jhanda Satyagraha | **SVG COMPLETE** | Kilo (SVG) |
+| H20-IMG-02 | Charan Paduka Firing | **SVG COMPLETE** | Kilo (SVG) |
+| H20-IMG-03 | Jungle Satyagraha | **SVG COMPLETE** | Kilo (SVG) |
 
-### Subagent Deployment Strategy
+### Subagent Deployment Summary (Completed)
 
-**Role: Image Prompt Architect (1)**
-- Model: nvidia/nemotron-3.5-super-vl:free (OpenRouter) - vision capable
-- Task: Create detailed, historically accurate Omni prompts for each image
-- Output: `work/kilo/image-prompts/H17-IMG-{01-08}-PROMPT.md`
+**Role: Image Prompt Architect (3 calls)**
+- Model: nvidia/nemotron-3-ultra-550b-a55b:free (OpenRouter)
+- Task: Created detailed Omni prompts for IMG-01, 02, 03
+- Output: `work/kilo/image-prompts/H17-IMG-{01-03}-PROMPT.md`
 - Constraint: No anachronisms, date-specific geography, source citations
 
-**Role: SVG Builder (1)**
+**Role: SVG Builder (8 calls)**
 - Model: nvidia/nemotron-3-ultra-550b-a55b:free (current)
 - Task: Convert approved prompts to standalone SVG (960x540)
-- Output: `history/assets/svg/svg-h17-img-{01-08}.svg`
+- Output: `history/assets/svg/svg-h17-img-{01-05}.svg`, `svg-h20-img-{01-03}.svg`
 - Validation: XML syntax, WCAG AA, zero-dash, entity escaping
 
-**Role: Twin Builder (1)**
-- Model: google/gemma-4-31b-it:free (OpenRouter) - fast
-- Task: Create semantic HTML table twins for each SVG
-- Output: Embedded in SVG as comment + `work/kilo/image-twins/H17-IMG-{01-08}-TWIN.md`
+**Role: Twin Builder (1 call)**
+- Model: nvidia/nemotron-3-ultra-550b-a55b:free (current)
+- Task: Extract semantic HTML table twins from all 8 SVGs
+- Output: `work/kilo/image-twins/{filename}-TWIN.md` (8 files)
 
-**Role: Quality Validator (1)**
-- Model: deepseek-v4.1-flash-free (Opencode) - fast coding
-- Task: Validate XML, zero-dash, WCAG AA, entity escaping
-- Output: `work/kilo/validation/H17-IMG-{01-08}-VALIDATION.md`
+**Role: Quality Validator (1 call)**
+- Model: nvidia/nemotron-3-ultra-550b-a55b:free (current)
+- Task: Validate all 8 SVGs against IMAGE-GENERATION-PIPELINE.md
+- Output: `work/kilo/validation/{filename}-VALIDATION.md` (8 files) + SUMMARY.md
+- Fix applied: `svg-h20-img-01-jhanda-satyagraha.svg` stroke-width corrected
 
-### Deployment Order
-1. **First**: Image Prompt Architect creates prompts for IMG-01, 02, 03
-2. **Then**: SVG Builder creates SVGs for approved prompts
-3. **Parallel**: Twin Builder + Validator on completed SVGs
-4. **Loop**: As each image completes, deploy next in pipeline
+### Deployment Order (Executed)
+1. ✅ Image Prompt Architect → prompts for IMG-01, 02, 03
+2. ✅ SVG Builder → IMG-01, 02, 03, 04, 05 (H17) + IMG-01, 02, 03 (H20)
+3. ✅ Twin Builder → extracted twins from all 8 SVGs
+4. ✅ Quality Validator → validated all 8, found 1 issue, fixed it
 
 ---
 
@@ -167,6 +168,14 @@
 | 2026-11-19 07:56 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 3 | ✅ OK | Image Prompt Architect x3 (IMG-01, 02, 03) |
 | 2026-11-19 07:57 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 1 | ✅ OK | SVG Builder (IMG-01 SVG) |
 | 2026-11-19 07:58 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 1 | ✅ OK | SVG Fix (IMG-01 SVG) |
+| 2026-11-19 08:00 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 2 | ✅ OK | SVG Builder (IMG-02, 03 SVG) |
+| 2026-11-19 08:02 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 2 | ✅ OK | SVG Builder (IMG-04, 05 SVG) |
+| 2026-11-19 08:04 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 3 | ✅ OK | SVG Builder (H20 IMG-01, 02, 03 SVG) |
+| 2026-11-19 08:06 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 1 | ✅ OK | Twin Builder (extract 8 twins) |
+| 2026-11-19 08:07 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 1 | ✅ OK | Quality Validator (validate 8 SVGs) |
+| 2026-11-19 08:09 | OpenRouter | nemotron-3-ultra-550b-a55b:free | 1 | ✅ OK | Fix stroke-width (H20 IMG-01) |
+
+**Total: 15 subagent calls on primary route** ✅ No rate limits hit
 
 *Update this log after each batch of subagent calls*
 
@@ -175,7 +184,10 @@
 ## Immediate Actions
 
 1. ✅ Plan documented
-2. 🔄 Deploy Image Prompt Architect for IMG-01, 02, 03
-3. ⏳ Wait for Auditor3 IMG-01 completion signal
-4. ⏳ Deploy SVG Builder for approved prompts
-5. ⏳ Monitor rate limits per provider
+2. ✅ Deploy Image Prompt Architect for IMG-01, 02, 03
+3. ✅ Deploy SVG Builder for IMG-01 through IMG-08 (all 8 book SVGs complete)
+4. ✅ Deploy Twin Builder (extracted 8 semantic twins)
+5. ✅ Deploy Quality Validator (validated 8, fixed 1)
+6. ✅ Monitor rate limits per provider (15 calls, no limits hit)
+7. 🔄 Await Auditor3 JPEG generation for 5 H17 images
+8. 🔄 70% milestone checkpoint pending
