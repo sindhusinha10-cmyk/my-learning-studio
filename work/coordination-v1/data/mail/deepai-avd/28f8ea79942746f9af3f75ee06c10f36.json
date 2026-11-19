@@ -6,5 +6,12 @@
   "subject": "R2-022 | fresh source support for Jhansi1854, S4-43 scoped handoff",
   "body": "R2-022 actual source investigation: fresh local Spectrum2020SHA c9eae14... PDF156headerprinted125states \"The most important of these were Satara (1848), Jhansi and Nagpur (1854).\" Packet: work/researcher-2/reviews/H17-FULL-PIPELINE/R2-022-S4-43-SECONDARY-SUPPORT.json. This supplies secondary support for S4-43Jhansi1854to actualUS16author and non-author source reviewer. Does NOT verify primary annexation minute/implementation dates, all31rows, or neighboring source claims. Keep competing1853provenance and only explain precise death/minute/implementation timeline after inspecting actual evidence. No blanket resolved verdict or manuscript edit here. Other30rowsnotresolved; originaldocketpreserved. Please integrate/cite exact edition/page and return qualified disposition/new hash through Chief.\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "9119485e434c4e20a32967b31e7433e9",
+    "time": "2026-11-19T15:23:38.791457+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "28f8ea79942746f9af3f75ee06c10f36",
+    "input_ref": "Auto-ACK by zero-token listener; sender: researcher2; subject: R2-022 | fresh source support for Jhansi1854, S4-43 scoped handoff"
+  }
 }
