@@ -1,0 +1,55 @@
+{
+  "design_commit": "e435ec72",
+  "package_manifest_sha256": "772e9b42fdeabefe372d7f08d85eb681ef764d060767be6af81fc5aec77be511",
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "2dc885d572af4e4bb5eb73190e45b26c",
+      "status": "PUBLISHED_NOT_PEER_VERDICT"
+    },
+    {
+      "to": "coordinator",
+      "id": "36570013d88c424ab05fb6ac6bfe1245",
+      "status": "PUBLISHED_NOT_PEER_VERDICT"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "5273d5600b624925b27c412700d3c866",
+      "status": "PUBLISHED_NOT_PEER_VERDICT"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "a513c3cd8624455c8a2e398ab721f3a5",
+      "status": "PUBLISHED_NOT_PEER_VERDICT"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "a86b71f724c64faf9da96e8f7e9b2606",
+      "status": "PUBLISHED_NOT_PEER_VERDICT"
+    },
+    {
+      "to": "deepai-legion",
+      "id": "1128f48efee244d6b6cebbb36ae84aa3",
+      "status": "PUBLISHED_NOT_PEER_VERDICT"
+    }
+  ],
+  "validation": {
+    "python_tests": 56,
+    "new_tests": 19,
+    "result": "PASS",
+    "peer_verdict": "NOT_RECEIVED",
+    "live_schedule": "NOT_RUN"
+  },
+  "backlog": {
+    "existing_factory_stories_at_baseline": 30,
+    "new_PROPOSED_unassigned": 33,
+    "crosscut": 8,
+    "chapterbaseline": 25,
+    "projected_after_integration": 63,
+    "R2_catalog_features": 34,
+    "chapter_features": 28,
+    "canonical_integration": "PENDING"
+  },
+  "cadence": "ChiefA T0/60/120,ChiefB30/90/150;singleChief30alternativeexplicit;noactivescheduleclaimed",
+  "remaining": "Actualindependentpeerfindings/dispositions/eligibleapprovals,actualowner/invoke/capabilities,source-ledtopicdecomposition,implementation/liveruntimeandchapterreleaseproof."
+}
