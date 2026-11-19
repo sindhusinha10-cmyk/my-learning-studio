@@ -33,10 +33,10 @@
     {
       "id": "T5",
       "name": "svg_semantic_twins",
-      "result": "NOT_RUN",
-      "note": "no figure built yet",
-      "svg_count": 0,
-      "twins_or_captions": 0
+      "result": "PASS",
+      "note": "",
+      "svg_count": 3,
+      "twins_or_captions": 3
     },
     {
       "id": "T6",
@@ -46,5 +46,5 @@
       "crossrefs": 13
     }
   ],
-  "target_sha256": "9db2a7d4c583b1d4dd666b50ca2b326326108096a281101bdb87068faa2fa760"
+  "target_sha256": "0e77d9d548f9ecfe09a55e84a1800ccd88a6c64062e082f51e6e9ee0b0188915"
 }

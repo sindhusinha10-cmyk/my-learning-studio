@@ -142,7 +142,28 @@ def convert_table(lines, used, section_id):
     return "\n".join(out)
 
 
-def convert_section(section_id, heading, body_lines, used):
+def load_figures():
+    """Return {figure id: full <figure> block} from figures/figures.html."""
+    path = os.path.join(STAGING, "figures", "figures.html")
+    if not os.path.exists(path):
+        return {}
+    text = open(path, encoding="utf-8").read()
+    found = {}
+    for m in re.finditer(r'<figure class="figure" id="(fig-h20-\d+)">.*?</figure>', text, re.S):
+        found[m.group(1)] = m.group(0)
+    return found
+
+
+# draft twin subsection heading to figure id it is replaced by
+FIG_BY_TWIN = {
+    "H20.1": "fig-h20-1",
+    "H20.2": "fig-h20-2",
+    "H20.3": "fig-h20-3",
+}
+
+
+def convert_section(section_id, heading, body_lines, used, figures=None):
+    figures = figures or {}
     out = ['<section class="section" id="%s">' % section_id.lower()]
     out.append('<span class="section-id">%s</span>' % section_id)
     out.append("<h2>%s</h2>" % inline(strip_markers(heading, used, section_id)))
@@ -174,7 +195,19 @@ def convert_section(section_id, heading, body_lines, used):
             continue
         if s.startswith("#### "):
             flush()
-            out.append("<h4>%s</h4>" % inline(strip_markers(s[5:], used, section_id)))
+            title = strip_markers(s[5:], used, section_id)
+            m_fig = re.match(r"^Figure\s+(H20\.\d)", title, re.I)
+            if m_fig:
+                fid = FIG_BY_TWIN.get(m_fig.group(1))
+                if fid and fid in figures:
+                    # the figure block carries its own richer text twin, so the
+                    # draft twin subsection is replaced rather than duplicated
+                    out.append(figures[fid])
+                    i += 1
+                    while i < len(body_lines) and not re.match(r"^#{3,4}\s", body_lines[i]):
+                        i += 1
+                    continue
+            out.append("<h4>%s</h4>" % inline(title))
             i += 1
             continue
         if s.startswith("### "):
@@ -182,6 +215,17 @@ def convert_section(section_id, heading, body_lines, used):
             out.append("<h3>%s</h3>" % inline(strip_markers(s[4:], used, section_id)))
             i += 1
             continue
+        m_figpara = re.match(r"^\*\*Figure\s+(H20\.\d)", s)
+        if m_figpara:
+            flush()
+            fid = FIG_BY_TWIN.get(m_figpara.group(1))
+            if fid and fid in figures:
+                out.append(figures[fid])
+                i += 1
+                # skip the draft's own twin copy: the figure block carries a richer twin
+                while i < len(body_lines) and not re.match(r"^#{3,4}\s", body_lines[i]):
+                    i += 1
+                continue
         m = re.match(r"^#+\s+(.*)$", s)
         if m:
             flush()
@@ -221,6 +265,7 @@ def convert_section(section_id, heading, body_lines, used):
 
 def main():
     used = {}
+    figures = load_figures()
     sections = []
     missing = []
     for name in LANE_ORDER:
@@ -245,7 +290,16 @@ def main():
         if cur_id:
             sections.append((cur_id, cur_head, buf))
 
-    body = "\n".join(convert_section(sid, head, buf, used) for sid, head, buf in sections)
+    body = "\n".join(convert_section(sid, head, buf, used, figures) for sid, head, buf in sections)
+
+    # FIG H20.3 is owned by the Madhya Pradesh section (lane D supplied a build spec, not prose)
+    if "fig-h20-3" in figures and 'id="h20-mp"' in body:
+        fig3 = figures["fig-h20-3"]
+        marker = '<section class="section" id="h20-mp">'
+        start = body.find(marker)
+        if start != -1:
+            anchor = body.find("</section>", start)
+            body = body[:anchor] + "\n" + fig3 + "\n" + body[anchor:]
     ledger = load_ledger()
     unknown = sorted(k for k in used if ledger and k not in ledger)
 
@@ -282,6 +336,7 @@ def main():
         "claimsUsed": {k: sorted(v) for k, v in sorted(used.items())},
         "claimsUsedCount": len(used),
         "claimsUnknownToLedger": unknown,
+        "figuresSpliced": sorted(figures.keys()),
         "ledgerRows": len(ledger),
     }
     json.dump(audit, open(AUDIT, "w", encoding="utf-8"), indent=2)
