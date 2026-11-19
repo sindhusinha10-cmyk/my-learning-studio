@@ -1,11 +1,11 @@
 {
   "output": "h20-staging.html",
-  "bytes": 168534,
+  "bytes": 169282,
   "sections": [
     {
       "id": "H20-BRIDGE",
-      "heading": "1. The Bridge Years, 1907-1915: Repression, Home Rule and the Lucknow Turn",
-      "lines": 55
+      "heading": "1. The Bridge Behind 1915: Repression, Home Rule and the Constitutional Answer, 1907-1919",
+      "lines": 54
     },
     {
       "id": "H20-LAB",
@@ -15,12 +15,12 @@
     {
       "id": "H20-1919",
       "heading": "3. The Black Act and the Bagh: Rowlatt, Jallianwala and the Failure of Inquiry, 1919",
-      "lines": 86
+      "lines": 85
     },
     {
       "id": "H20-KHILAFAT",
       "heading": "4. Two Movements, One Programme: Khilafat and Non-Cooperation, 1919-1922",
-      "lines": 58
+      "lines": 57
     },
     {
       "id": "H20-SWARAJISTS",
@@ -35,17 +35,17 @@
     {
       "id": "H20-CDM",
       "heading": "7. Salt as Leverage: Civil Disobedience, Bargaining and the Poona Pact, 1930-1934",
-      "lines": 97
+      "lines": 96
     },
     {
       "id": "H20-ACT1935",
       "heading": "8. A Constitution Without Power: The 1935 Act, the 1937 Ministries and the 1939 Break",
-      "lines": 45
+      "lines": 44
     },
     {
       "id": "H20-QUIT",
       "heading": "9. Do or Die: Quit India and Its Aftermath, 1942-1944 [N-155]",
-      "lines": 80
+      "lines": 82
     },
     {
       "id": "H20-MP",
@@ -60,7 +60,7 @@
     {
       "id": "H20-COMPANION",
       "heading": "12. Revision Companion: The Chapter in One Sitting",
-      "lines": 141
+      "lines": 142
     }
   ],
   "lanesMissing": [],
@@ -160,9 +160,6 @@
       "H20-BRIDGE"
     ],
     "N-016": [
-      "H20-BRIDGE"
-    ],
-    "N-017": [
       "H20-BRIDGE"
     ],
     "N-018": [
@@ -531,6 +528,7 @@
       "H20-SYNTHESIS"
     ],
     "N-114": [
+      "H20-CDM",
       "H20-SYNTHESIS"
     ],
     "N-115": [
@@ -555,7 +553,8 @@
       "H20-CDM"
     ],
     "N-121": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-QUIT"
     ],
     "N-122": [
       "H20-CDM"
@@ -566,7 +565,8 @@
       "H20-SYNTHESIS"
     ],
     "N-124": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-QUIT"
     ],
     "N-125": [
       "H20-ACT1935"
@@ -688,7 +688,7 @@
       "H20-QUIT"
     ]
   },
-  "claimsUsedCount": 167,
+  "claimsUsedCount": 166,
   "claimsUnknownToLedger": [],
   "figuresSpliced": [
     "fig-h20-1",

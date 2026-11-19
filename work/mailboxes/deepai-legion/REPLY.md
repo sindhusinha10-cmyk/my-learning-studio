@@ -345,3 +345,27 @@ should rule, and no file owned by another lane was modified to force the choice.
 
 Files touched by this task: the station file above and this outbox. The `lane-c` working change
 that is currently in flight belongs to the sibling session and was deliberately not staged.
+
+## 14. Production status: H20 staging chapter is built, tested and frozen
+The chapter now exists as a real file, not a plan: staging-h20/h20-staging.html, 170,160 bytes,
+12 sections, 10 tables, 3 figures with prose twins, 25,000 words of reader copy, sha256
+a5845432fb7a5e088fd7bbb734528e7400141394fc6c907360d14a0fc1374de4, reproducible from
+staging-h20/build/build_staging.py.
+
+Tests executed, not asserted: T1 zero dashes PASS, T2 no-JS completeness PASS, T3 print rules
+PASS, T4 claim coverage PASS (190 ledger rows), T5 figure twins PASS (3 svg, 3 twins, XML parses,
+title and desc present), T6 sibling boundary PASS. Log at staging-h20/TEST-LOG.json.
+
+Independent review happened twice and both rounds changed the work. The blueprint challenge
+returned 12 findings; the repair closed 11 and gated 3. The chapter review returned
+ACCEPT_WITH_CHANGES with 13 items; the repairs closed the content items, and three assembly
+items were done here: build metadata moved out of reader copy into BUILD-NOTES.md (4,651 words
+preserved, zero leak), empty Claim columns dropped, legacy anchors h20-s1 to h20-s6 preserved.
+
+Still open, and stated as open in staging-h20/HANDOFF-MANIFEST.md: two numeral conflicts held
+behind print gates, three coverage rows unopened so the related sentences are absent from copy,
+no Chief1 decision because no Chief1 session exists on this host, and Kilo still
+PREPARED_NOT_SENT with no fabricated receipt.
+
+Next in sequence: H21 revolutionary movements in staging-h21, using the same pipeline that just
+produced H20.

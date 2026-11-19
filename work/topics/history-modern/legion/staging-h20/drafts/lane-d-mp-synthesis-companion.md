@@ -6,7 +6,7 @@ The national narratives on which this chapter rests carry no district-level acco
 
 ### December 1920: a national decision taken at Nagpur
 
-The Congress session of December 1920 was held at Nagpur, and it did two things that belong to one decision: it endorsed the non-cooperation programme, and it changed the party's creed to the attainment of swaraj by peaceful and legitimate means. The second is the larger change, because a creed is a rule a party imposes on itself rather than a demand it makes of a government. Section 4 carries what that did to the party's own machinery. [M-001]
+The Congress session of December 1920 was held at Nagpur, and it did two things that belong to one decision: it endorsed the non-cooperation programme, and it changed the party's creed to the attainment of swaraj by peaceful and legitimate means. Section 4 carries both, and carries what the creed change did to the party's own machinery. [M-001]
 
 The geography is where marks are lost. Nagpur was then the capital of the Central Provinces and Berar; it later became a capital of Madhya Pradesh, went to Bombay state under the States Reorganisation Act of 1956, and is in Maharashtra today, so December 1920 is a Central Provinces session and not an MP one. The region's politics from that month had a decision to implement rather than a resolution to discuss. [M-001][M-006]
 
@@ -16,7 +16,7 @@ The first regional evidence printable at high confidence is a period report insi
 
 ### The programme item that reached the forests
 
-The decisive regional fact of the era is a national decision that named a province. After Gandhi's arrest in May 1930 the Congress Working Committee sanctioned three forms of no-tax and no-law action: non-payment of revenue in ryotwari areas, refusal of the chowkidara tax in zamindari areas, and violation of forest laws in the Central Provinces. One of the three named the Central Provinces, which are the region this section is about. [M-002]
+The decisive regional fact of the era is a national decision that named a province. After Gandhi's arrest in May 1930 the Congress Working Committee sanctioned violation of forest laws in the Central Provinces as an all-India programme item. Section 7 carries the wider programme of no-tax and no-law action; what belongs here is the execution, and the province the item named is the region this section is about. [M-002]
 
 Read what the third item asked. The laws in question were the grazing and timber restrictions that governed how a forest household used the forest, and the defiance the sources record included the public sale of illegally acquired produce. A restriction on grazing and on timber is a restriction on two inputs of a forest household's year, so the law being broken was a law about livelihood rather than about a distant constitutional argument. The programme did not have to create the grievance; it had to give the grievance a political form, which is what made the item executable locally. [M-002][M-003]
 
@@ -30,7 +30,7 @@ The second Congress session held inside the region is the one at Tripuri, near J
 
 The local record is thin and not canonical, so it is used one way only: a statement prints with the compilation named as its basis and the confidence stated in the same sentence, and nothing is built on top of it. The most usable item is the 1942 one. On a single local compilation, the movement in the region is reported to have begun in Vidisha district with the burning of foreign cloth, and that is the only district-level statement about 1942 this chapter makes. [M-007]
 
-Two meetings in Jabalpur in April 1930 come from the same compilation at medium to low confidence: a large meeting early in the month, and one at the end of it at which a group offered arrest. This chapter prints April 1930 and not the days, because the days are exactly the part the compilation's reliability does not carry. Its questions also turn on which phase a leader belongs to rather than on how prominent he was, so the examinable idea is that the phases differ, not the men. One further item is carried only for the precision it shows. A local MP compilation records a firing on 14 January 1931, on Makar Sankranti, on the bank of the Urmil river in Chhatarpur district, at medium confidence; the event, its figures and its detail belong to H26. A jungle satyagraha in the Umariya region in 1930 completes the list in one clause, detail again left to H26. [M-008][M-009][M-011][M-010]
+Two meetings in Jabalpur in April 1930 come from the same compilation at medium to low confidence: a large meeting early in the month, and one at the end of it at which a group offered arrest. This chapter prints April 1930 and not the days, because the days are exactly the part the compilation's reliability does not carry. Its questions also turn on which phase a leader belongs to rather than on how prominent he was, so the examinable idea is that the phases differ, not the men. One further item is carried only for the precision it shows. A local MP compilation records a firing on 14 January 1931, on Makar Sankranti, on the bank of the Urmil river in Chhatarpur district, at medium confidence; the event, its figures and its detail belong to H26. A local MP compilation records, at medium confidence, a jungle satyagraha in the Umariya region in 1930, and its detail belongs to H26. [M-008][M-009][M-011][M-010]
 
 ### What the sources examined do not settle
 
@@ -84,7 +84,7 @@ One sentence names what each movement withdrew or broke, and one names how each 
 
 A longer answer is not a longer list. The question is whether the withdrawal of the Non-Cooperation Movement in February 1922 was a retreat from a movement that had not failed. This is again a worked example of the reasoning, not a rubric and not a band description.
 
-"Three explanations of Bardoli exist, and they are not versions of one. Subhas Chandra Bose called the retreat a national calamity ordered at the height of enthusiasm, and a Marxist reading holds that a revolutionary wave was called off just as the masses began to act; both treat the order as a decision against the movement's momentum. The leadership's own account argues from method: the people had not yet learned non-violence, a violent movement would have invited armed suppression, and the movement was tiring. The third is structural: the Khilafat question collapsed on its own in November 1922, which explains why the movement was never resumed and not why it was suspended." [N-066][N-064][N-067]
+"Three explanations of Bardoli exist in the record, and section 4 sets them out without harmonising them: Bose's contemporary criticism, the Marxist reading, and the leadership's own method-based account. The third explanation is structural and dated after the order, since the Khilafat question collapsed on its own in November 1922, which explains why the movement was never resumed and not why it was suspended." [N-066][N-064][N-067]
 
 "The word that decides the answer is failed, and it must be defined before it is judged. Judge the movement by what it transferred rather than obtained: by 1922 it had left a cadre, national institutions, a halved foreign cloth import, a crore of rupees in the Tilak Swaraj Fund, and a creed changed in December 1920 and never changed back. On that reading the resolution was a decision about method taken by a body that still existed." [N-062][N-059]
 
@@ -100,6 +100,7 @@ This is a retrieval surface, not a summary, and it adds no claim the sections be
 
 ### The phases, with dates carrying their functions
 
+| Table T-08. The phase ladder: ten phases, each date carrying its function. |
 | Phase | Dates and their functions | The one thing to hold |
 |---|---|---|
 | Return and laboratory | January 1915 arrival; 1917 and 1918, three campaigns | a method tested three times before any national demand [N-026][N-029] |
@@ -157,7 +158,7 @@ In 1919 a party petitioned a government and lost a vote in a council it had been
 
 ### What this chapter does not claim
 
-It does not claim a district-level narrative of the region from the national sources, and it does not claim the reverse: absence in the files searched is not absence in the region. It makes no claim about a parallel government in a princely state of the region in 1942, in either direction. It supplies no district itinerary for the 1920 and 1921 tours, no names behind the Satpura forest satyagrahas, no peasant leadership for the Nimar tracts, and no account of Bhil participation in the western tracts. It carries nothing after 1944 except the ledger's items; the region's own fighters belong to H26. [M-030]
+It does not claim a district-level narrative of the region from the national sources, and it does not claim the reverse: absence in the files searched is not absence in the region. It makes no claim about a parallel government in a princely state of the region in 1942, in either direction. It supplies no district itinerary for the 1920 and 1921 tours, no names behind the Satpura forest satyagrahas, no peasant leadership for the Nimar tracts, and no account of Bhil participation in the western tracts. Nothing after 1944 is narrated, and the three rows that carry a date past the window print their own range and nothing more, as section 9 states. The region's own fighters belong to H26. [M-030]
 
 ## Claims footer (build time, never assembled, never printed)
 

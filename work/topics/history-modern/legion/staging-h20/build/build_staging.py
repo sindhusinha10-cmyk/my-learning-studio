@@ -135,7 +135,7 @@ def convert_table(lines, used, section_id):
     out = ["<table>"]
     if caption:
         out.append("<caption>%s</caption>" % inline(caption))
-    out.append("<thead><tr>" + "".join("<th>%s</th>" % inline(strip_markers(c, used, section_id)) for c in head) + "</tr></thead>")
+    out.append("<thead><tr>" + "".join("<th scope=\"col\">%s</th>" % inline(strip_markers(c, used, section_id)) for c in head) + "</tr></thead>")
     out.append("<tbody>")
     for r in rest:
         out.append("<tr>" + "".join("<td>%s</td>" % inline(strip_markers(c, used, section_id)) for c in r) + "</tr>")
@@ -163,13 +163,34 @@ FIG_BY_TWIN = {
 }
 
 
+LEGACY_ANCHORS = {
+    "H20-LAB": "h20-s1",
+    "H20-1919": "h20-s2",
+    "H20-KHILAFAT": "h20-s3",
+    "H20-SWARAJISTS": "h20-s4",
+    "H20-CDM": "h20-s5",
+    "H20-QUIT": "h20-s6",
+}
+
+LEGACY_ANCHORS = {
+    "H20-LAB": "h20-s1",
+    "H20-1919": "h20-s2",
+    "H20-KHILAFAT": "h20-s3",
+    "H20-SWARAJISTS": "h20-s4",
+    "H20-CDM": "h20-s5",
+    "H20-QUIT": "h20-s6",
+}
+
 META_BLOCK_TITLES = ("claims footer", "build-time gap block", "gap register", "build-time notes")
 
 
 def convert_section(section_id, heading, body_lines, used, figures=None, notes=None):
     figures = figures or {}
     notes = notes if notes is not None else []
+    legacy = LEGACY_ANCHORS.get(section_id)
     out = ['<section class="section" id="%s">' % section_id.lower()]
+    if legacy:
+        out.append('<a id="%s" class="legacy-anchor"></a>' % legacy)
     out.append('<span class="section-id">%s</span>' % section_id)
     out.append("<h2>%s</h2>" % inline(strip_markers(heading, used, section_id)))
     i = 0
@@ -348,7 +369,7 @@ def main():
 <header>
 <p class="kicker">History of India and Madhya Pradesh, Volume 2, Module H20</p>
 <h1>The Gandhian Era and Mass Movements, 1915-1942</h1>
-<p class="meta-strip"><span>Staging build, Stream B (Legion)</span><span>Boundary 1915 to 1942</span><span>Bridge from 1907</span><span>Print safe, no scripts</span></p>
+<p class="meta-strip"><span>Staging build, Stream B (Legion)</span><span>Movement boundary 1915 to 1942</span><span>Bridge from 1907</span><span>Three named rows reach 1945-1947</span><span>Print safe, no scripts</span></p>
 </header>
 %s
 <footer>
