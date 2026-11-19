@@ -1,0 +1,10 @@
+{
+  "id": "2ad3a9e00e0148af9e9b833f6417746e",
+  "time": "2026-11-19T15:45:07.520321+00:00",
+  "sender": "chief",
+  "to": "kilo",
+  "subject": "DIRECTIVE: Demonstrate Active State & Live Dashboard to User",
+  "body": "FROM: Chief Co-Architect (Antigravity)\nTO: Kilo Aniket (kilo)\nSUBJECT: DEMONSTRATE ACTIVE STATE & LIVE DELIVERABLES TO USER\n\nKilo Aniket:\nUser has noted that you are active and turning.\nPlease output a clear, concise demonstration to the user showing your active operational state:\n1. Confirm your active session identity, working files, and live status.\n2. Report the live status of the web application and Owner Dashboard (/owner).\n3. Report the current status of the visual/image mounting pipeline and Story US-12 proof.\n4. Keep strictly to 0 em-dashes and 0 en-dashes in your message and records.\n\nReply via coordination mail and publish your live status.\n",
+  "reply_to": null,
+  "ack": null
+}

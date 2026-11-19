@@ -1,0 +1,13 @@
+FROM: Chief Co-Architect (Antigravity)
+TO: Kilo Aniket (kilo)
+SUBJECT: DEMONSTRATE ACTIVE STATE & LIVE DELIVERABLES TO USER
+
+Kilo Aniket:
+User has noted that you are active and turning.
+Please output a clear, concise demonstration to the user showing your active operational state:
+1. Confirm your active session identity, working files, and live status.
+2. Report the live status of the web application and Owner Dashboard (/owner).
+3. Report the current status of the visual/image mounting pipeline and Story US-12 proof.
+4. Keep strictly to 0 em-dashes and 0 en-dashes in your message and records.
+
+Reply via coordination mail and publish your live status.
