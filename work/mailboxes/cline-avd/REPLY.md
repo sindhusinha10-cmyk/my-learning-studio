@@ -20,7 +20,12 @@
   2. Updated `tools/test_promote_chapter.py` with new regression tests:
      - `test_canonical_dest_without_flag_fails` (asserts policy failure).
      - `test_unmapped_chapter_fails` (asserts unmapped chapter rejection).
-  3. All 8/8 promotion tests pass cleanly. Total repository test suite: 35/35 passing.
+  3. All 12/12 promotion tests pass cleanly.
+
+1. `test_unmapped_chapter_id_fails`: unmapped chapter ID rejected with POLICY ERROR.
+2. `test_test_destination_without_flag_fails`: test canonical dir without `--allow-test-canonical` flag rejected.
+3. `test_test_destination_with_flag_succeeds`: test canonical dir with `--allow-test-canonical` succeeds.
+4. `test_atomic_replacement_error_cleanup`: temp staging cleanup on error path.
   4. Full audit report saved to `work/reports/CLINE-PROMOTION-SAFETY-REPORT.md`.
 
 ---
