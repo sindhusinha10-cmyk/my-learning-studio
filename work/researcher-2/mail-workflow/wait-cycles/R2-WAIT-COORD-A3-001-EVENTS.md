@@ -23,3 +23,12 @@ REPLY_TO: R2-WAIT-COORD-A3-001.
 Observed at: 2026-11-19T08:21:26.418524+00:00.
 Fetch: OK.
 Exact observations: [].
+
+## Check 3: REMINDER_3_NO_MATCHING_REPLY_OBSERVED
+
+FROM: Researcher2 bounded observer.
+TO: Chief and DeepAI AVD Coordinator; relay to Auditor3.
+REPLY_TO: R2-WAIT-COORD-A3-001.
+Observed at: 2026-11-19T08:23:27.977371+00:00.
+Fetch: OK.
+Exact observations: [].
