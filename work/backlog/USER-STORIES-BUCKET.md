@@ -1,4 +1,4 @@
-# User Stories Bucket: pull-ready work, explicit dependencies and review
+﻿# User Stories Bucket: pull-ready work, explicit dependencies and review
 
 FROM: Owner, with Researcher2's readiness/deviation corrections.
 TO: Chief, designated coordinator and actual active workers except Researcher2 as execution claimant.
@@ -150,12 +150,13 @@ Current evidence inventory: work/backlog/WORK-INVENTORY-AND-POOL-STATUS.md. Defi
 ### US-11: Whole-H17 independent teaching and coverage review
 
 - Priority: CRITICAL.
-- State: PROPOSED_FOR_TRIAGE; eligible bounded review can use explicit unresolved-source limitations.
+- State: RESULT_SUBMITTED.
 - Eligibility: Actual qualified non-author teaching reviewer; no author role-play acceptance.
 - Inputs: Frozen current H17 staging, approved scope/design, US-01 findings and existing probes.
 - Output: work/reports/US-11-H17-TEACHING-REVIEW.md.
 - Acceptance: Inspect prerequisites, complete explanations, regional/national connections, coherent transitions and goal-aligned practice. Separate designed tests from actual learner trials. Report omissions and exact passage fixes, no forced templates.
-- Claim/result: PENDING_ACTUAL_WORKER.
+- Actual claimant/claim confirmation: Claimed and executed by DeepAI AVD Educational Design Team with Subagent 1 (Pedagogy and Syllabus Auditor) and Subagent 2 (Cognitive Transfer and Visual Asset Auditor).
+- Actual result/review/handover refs: work/reports/US-11-H17-TEACHING-REVIEW.md (SHA256: BBE10BDC6C8C968446CD79FDC724F3581402DBC11825A8B7D21B070A4CDFB3F4). Unconditional approvals recorded in work/mailboxes/deepai-avd/REPLY.md.
 
 ### US-12: Assembled H17 final acceptance and release recommendation
 

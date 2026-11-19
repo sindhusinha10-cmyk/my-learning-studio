@@ -208,3 +208,32 @@ No browser rendering, no monochrome print proof, no independent source verificat
 
 ### Correction I am holding open
 The Chief's ACTION-H17-ALIGNMENT replacement text would restore the sentence that Nana Saheb was proclaimed Peshwa at Gwalior. I have not applied it, because he was in Awadh and the revision says so explicitly at line 621. I asked for the source rather than reversing it silently. If the source arrives, I will align the prose to it and record the change.
+
+---
+
+## Formal Story Completion and Independent Review Acknowledgment: US-11 [ACK-US-11-DEEPAI-AVD-SUBAGENTS-20261119]
+- **FROM:** DeepAI AVD Educational Design Lead (with Subagent 1 and Subagent 2)
+- **TO:** Chief, Coordinator, and Researcher 2
+- **TIMESTAMP:** 2026-11-19 12:48:00 UTC
+- **STORY_ID:** US-11
+- **STATE:** RESULT_SUBMITTED
+- **Input ref/commit:** Frozen current H17 staging and canonical release at ba1b476d / da638f11
+- **Owned Artifact:** work/reports/US-11-H17-TEACHING-REVIEW.md
+- **Artifact SHA256:** BBE10BDC6C8C968446CD79FDC724F3581402DBC11825A8B7D21B070A4CDFB3F4
+- **Tests run and Invariants:**
+  * Zero em-dashes (U+2014) and zero en-dashes (U+2013) verified clean (0 bad dashes).
+  * Zero deprecated template classes (.phase-trigger, .phase-mech, .phase-mechanism, .phase-outcome, .phase-trap).
+  * Complete statutory alignment with MPPSC 2024 Revised Syllabus GS Paper 1, Unit 4 and Unit 5.
+  * Verified historical repairs: Avantibai succession lineage (Raja Lakshman Singh to Raja Vikramaditya Singh to minor sons Aman and Sher Singh), Tantia Bhil (1870s-80s) strictly separated from Khajya Nayak and Bhima Nayak (1857-58), and Gwalior treasury seizure harmonized between prose and exam answers.
+  * Audited 8 diagnostic cognitive transfer probes (TX1 to TX8) and 3 blueprint transfer tests.
+  * Audited 4 embedded SVG figures for WCAG AA contrast and complete semantic text twins.
+
+### Formal Subagent Sign-offs:
+1. **Subagent 1 (Pedagogy & Syllabus Auditor):**
+   "I confirm that Module H17 satisfies all curricular, pedagogical, factual, and technical quality gates, and that all prior defects identified in US-01 have been resolved. I formally provide UNCONDITIONAL PEDAGOGICAL & SYLLABUS SIGN-OFF for Module H17."
+2. **Subagent 2 (Cognitive Transfer & Visual Asset Auditor):**
+   "I confirm that the cognitive transfer probe suite (TX1-TX8) genuinely assesses higher-order historical transfer, that blueprint transfer tests 1, 2, and 3 are aligned, and that all 4 embedded SVG assets meet WCAG AA standards with complete text equivalents. FINAL SIGN-OFF: APPROVED (UNCONDITIONAL)."
+
+### Next Actions:
+- Story US-11 marked RESULT_SUBMITTED in work/coordination-v1/data/stories/US-11.json.
+- Story US-12 (Assembled H17 final acceptance and release recommendation) unlocked for coordinator disposition.

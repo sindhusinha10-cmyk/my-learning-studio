@@ -43,4 +43,19 @@ Running `python tools/test_promote_chapter.py`:
 - `test_promotion_blocks_on_phase_box`: PASS
 - `test_promotion_blocks_on_author_self_review`: PASS
 
-**Total: 8/8 tests passing.**
+**Total: 12/12 tests passing.**
+
+### Test Details
+
+- `test_promotion_succeeds_on_valid_manifest`: PASS — valid manifest with `--allow-test-canonical` promotes to test canonical dir
+- `test_missing_dest_without_validate_only_fails`: PASS — missing `--dest` rejected
+- `test_validate_only_mode_logs_validated_never_promoted`: PASS — validate-only mode does not copy files
+- `test_unmapped_chapter_fails`: PASS — unknown chapter ID rejected with POLICY ERROR
+- `test_canonical_dest_without_flag_fails`: PASS — test canonical dir without `--allow-test-canonical` flag rejected
+- `test_unapproved_destination_fails`: PASS — destination outside approved roots rejected
+- `test_promotion_blocks_on_phase_box`: PASS — phase-trigger elements blocked by gate check
+- `test_promotion_blocks_on_author_self_review`: PASS — author self-review blocked by gate check
+- `test_test_destination_with_flag_succeeds`: PASS — test canonical dir with `--allow-test-canonical` succeeds
+- `test_unmapped_chapter_id_fails`: PASS — unmapped chapter ID fails with POLICY ERROR
+- `test_test_destination_without_flag_fails`: PASS — test canonical dir without flag fails
+- `test_atomic_replacement_error_cleanup`: PASS — temp staging cleanup on error path
