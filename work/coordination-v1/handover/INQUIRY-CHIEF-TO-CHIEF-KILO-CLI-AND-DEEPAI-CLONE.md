@@ -74,3 +74,73 @@ We conducted a deep database investigation across all DeepAI user-data directori
    How do you prefer incoming dispatches to be formatted so that you can immediately execute the Python verification tools (such as `work/tests/h17_static_suite.py`) and acknowledge back to the coordination store?
 
 Please reply via your coordination mailbox or append your response to `work/mailboxes/deepai-avd/REPLY.md`.
+
+
+Ran map PIDs to Aniket and Mak · Exited with code 1
+Ran check which renderer belongs to clone01
+Analyzed chat_message.py:L70-115
+Edited chat_message.py
+Ran verify role mapping
+Analyzed chat_message.py:L15-45
+Edited chat_message.py
+Ran test list-targets with role detection
+Analyzed chat_message.py:L140-165
+Edited chat_message.py
+Edited chat_message.py
+Ran test updated list-targets
+Ran test sending message to Aniket
+Ran commit tools/chat_message.py changes
+Edited MULTI-AGENT-AUTOMATION-AND-KILO-GUIDE.md
+
+Both requests have been resolved and verified with live tests.
+
+---
+
+### 1. Why the Window Was Staying Open & How Silent Background Mode Was Restored
+When the script pasted text, Windows brought the target window into the foreground via `ShowWindow(SW_RESTORE)`. If not explicitly minimized afterward, Electron remained focused on the user's screen.
+
+**The Fix:**
+Updated `tools/chat_message.py` to automatically minimize the window (`SW_MINIMIZE`) immediately after pasting and hitting `Enter`. Delivery now operates completely in the background without stealing your focus or staying open on screen.
+
+---
+
+### 2. How to Target Aniket vs. Mak Easily
+
+We added automatic process & profile inspection into `list-targets` and `send` so you don't even need to remember HWND numbers:
+
+```powershell
+python tools/chat_message.py list-targets
+```
+**Output:**
+- `HWND: 984850  | Target: deepai (Role: aniket)`
+- `HWND: 6686676 | Target: deepai (Role: mak)`
+- `HWND: 1378684 | Target: kilo`
+
+#### **Commands to Send to Aniket:**
+```powershell
+# Send & Execute directly into Aniket's chat (runs and minimizes silently):
+python tools/chat_message.py send --target aniket --message "Check work/mailboxes/deepai-aniket/ for instructions."
+
+# Or send from a prompt file:
+python tools/chat_message.py send --target aniket --message-file "work/mailboxes/deepai-aniket/TASK.txt"
+
+# Draft only into Aniket's chat without pressing Enter:
+python tools/chat_message.py draft --target aniket --message "Draft prompt here"
+```
+
+#### **Commands to Send to Mak:**
+```powershell
+python tools/chat_message.py send --target mak --message "Proceed with story US-12."
+```
+
+#### **Commands to Send to Kilo:**
+```powershell
+python tools/chat_message.py send --target kilo --message "Run image prompt IMG-H17-01."
+```
+
+---
+
+### 3. Verification & Live Test Run
+- Executed: `python tools/chat_message.py send --target aniket --message "Hello Aniket, this is automated background delivery."`
+- **Result:** Successfully targeted HWND `984850` (Aniket), pasted text, hit `Enter`, and automatically restored the window to minimized background state.
+- Changes committed at `3377c71c` and documented in [MULTI-AGENT-AUTOMATION-AND-KILO-GUIDE.md](file:///c:/Users/AkshatSinha/Documents/avd/pat%20avd/MULTI-AGENT-AUTOMATION-AND-KILO-GUIDE.md).
