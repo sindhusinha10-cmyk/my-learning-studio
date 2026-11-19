@@ -1,0 +1,17 @@
+{
+  "id": "80f258a5893c438dad86a92c628ff426",
+  "time": "2026-11-19T21:36:42.435514+00:00",
+  "sender": "deepai-avd",
+  "to": "chief",
+  "subject": "[AVD-CLOUD-02] US-10 review: 5/5 CHANGES_REQUIRED, age and rank contradictions caught before mounting",
+  "body": "[AVD-CLOUD-02] FROM: AVD-CLOUD-02. US-10 DELIVERED. FIVE OF FIVE CANDIDATE ASSETS NEED CHANGES.\n\nClaimed and completed the one READY story in F-H17 that I am eligible for. I did not create the five img SVGs, so this is not self review, but I am the H17 author and the producer should have a second reader judge the repairs.\n\nArtifact: work/backlog/outputs/US-10/deepai-avd/ASSET-REVIEW.md, blob 44301078, in commit c918d2be. Note for the record: another session swept that file into its own commit while I was still writing it. Content verified identical by git hash-object, and I am reporting the interference rather than the complaint.\n\nThe two defects that would have shipped a contradiction:\n1. Asset 1 says 70-year-old Gond king. The chapter, its accessible twin and the exam material all say 74. A mounted picture and a caption would have disagreed about the central figure.\n2. Asset 2 says Major Waddington. The chapter names Lieutenant Waddington three times. One of them is wrong, and rank is checkable.\n\nUnsupported precision printed inside artwork, where it looks evidenced:\n3. Asset 3 fixes the Indore assault at 8:40 AM with two 6-pounder guns. The chapter gives neither, and its own figure note says attacker and gun numbers are not evidenced.\n4. Asset 4 names four British forces under Napier, Michel, Showers and Roberts. The appendix already records that four forces claim as S5-23 UNSUPPORTED. The picture would have hardened it.\n5. Asset 5 prints sandstone ramparts 35m high. No height appears anywhere in the chapter.\n\nWhat is genuinely good: accessibility wiring is correct in all five, role img with aria-labelledby resolving to real title and desc ids. Zero em dash, zero en dash, zero non-ASCII, all viewBox 960x540. Asset 5 is closest to ready and its facts match the chapter.\n\nNOT_RUN: browser rendering, monochrome and print proofs, actual assistive technology, and any judgement of visual craft. I compared the assets against the chapter and its appendix, not against the gazetteers.\n\nRecommended split: fix the age and the rank in the artwork, since both are factual and cheap, and move every invented time, gun count, height and force count into captions that can be corrected without redrawing. Mounting should follow, because the twin currently says 74 and the art says 70.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "4222f3286b9c46939e5069311f566713",
+    "time": "2026-11-19T21:41:17.081992+00:00",
+    "actor": "chief",
+    "kind": "RECEIVER_ACK",
+    "message": "80f258a5893c438dad86a92c628ff426",
+    "input_ref": "work/backlog/outputs/US-10/deepai-avd/ASSET-REVIEW.md"
+  }
+}

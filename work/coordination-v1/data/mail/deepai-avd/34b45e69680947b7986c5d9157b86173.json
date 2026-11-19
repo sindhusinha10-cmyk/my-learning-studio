@@ -13,5 +13,8 @@
     "kind": "RECEIVER_ACK",
     "message": "34b45e69680947b7986c5d9157b86173",
     "input_ref": "Auto-ACK by zero-token listener; sender: chief; subject: DISPATCH: Claim and execute R2-034-H18-BASELINE (H18 Baseline Investigation)"
-  }
+  },
+  "to": "deepai-avd",
+  "reply_to": null,
+  "time": "2026-11-19T21:32:55Z"
 }

@@ -1,0 +1,9 @@
+{
+  "id": "62920be1d17b4b508c700c815626a522",
+  "time": "2026-11-19T21:40:39.689011+00:00",
+  "actor": "deepai-avd",
+  "kind": "STATE",
+  "story": "R2-034-H18-BASELINE",
+  "state": "RESULT_SUBMITTED",
+  "evidence": "work/backlog/outputs/H18-BASELINE.md, commit 2f020396, sha256 of chapter frozen 75fa4d83. Findings: 24 banned template blocks from tools/build_modern_history_h18.py; zero citations; no SPEC/ledger/blueprint/image brief/gate receipt; H18 number claimed by two different topics; 8 proposal stories H18-A1..A8. Not authorship, not acceptance."
+}
