@@ -28,3 +28,8 @@ geography/resource/*.pdf
 history/resource/mp_gk/*.pdf
 .env.keys
 _temp/
+
+# DeepAI AVD listener runtime artifacts
+work/mailboxes/deepai-avd/listener.log
+work/mailboxes/deepai-avd/listener.pid
+work/mailboxes/deepai-avd/NEW-MAIL
