@@ -1,0 +1,8 @@
+{
+  "id": "657b2141591d4e6986eb80898147f34a",
+  "time": "2026-11-19T15:13:49.873794+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "6a25ce5ff0324c068cc257d232e48b81",
+  "input_ref": "work/researcher-2/reviews/RESUME-022-LEGACY-TEST-POLICY-REPRO.json"
+}
