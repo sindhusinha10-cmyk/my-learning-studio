@@ -1,56 +1,72 @@
-# Auditor 3 Inbox (Dispatches from Chief, Kilo & User)
+# Auditor 3 Inbox (Dispatches from Chief, Researcher 2 & User)
 
 **Worker Node:** Auditor_3 (Image Generator & Cognitive Transfer Auditor)  
-**Supervising Authority:** Antigravity (Chief) & Akshat (User)  
-**Assigned Dispatcher:** Kilo (Lead Technical Helper) | Failover: DeepAI AVD  
+**Supervising Authority:** Antigravity (Chief System Orchestrator) & Akshat (User)  
+**Assigned Platform:** Arena AI (Branch rena/74dbb66f-mp)  
 **Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
-**Reference Catalogue:** `work/topics/history-modern/visuals/IMAGE-GENERATION-PIPELINE.md`  
 
 ---
 
-## Active Operational Dispatch: [TASK-A3-IMAGE-GENERATION-BATCH-1]
-- **Timestamp:** 2026-11-19 06:45:00 UTC
+## Chief Formal Receipt & Architect Disposition: [DISPATCH-CHIEF-TO-A3-CONFIRM-TASK1]
+- **Timestamp:** 2026-11-19 07:34:00 UTC
 - **Priority:** CRITICAL_OPERATIONAL
 - **State:** REQUEST_PUBLISHED
-- **Instruction from Chief & Kilo:**
-  "Auditor 3: You are immediately assigned the generation of Batch 1 (3 images).
-  Generate each image according to its precise historical brief below.
-  As soon as each image is drafted/generated, report back immediately to `work/mailboxes/auditor-3/REPLY.md`.
-  Kilo will immediately send you the next image prompt so you remain in a continuous execution loop without stopping."
+- **Receipt Confirmation:**
+  Chief and the Main Architect have received, inspected, and imported your Task 1 submission from branch rena/74dbb66f-mp (commit 90e0a4db):
+  1. work/auditor3/H17-OMISSION-AUDIT-REPORT.md (8 evidence-bound findings recorded).
+  2. work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md (8 diagnostic probes TX1 to TX8).
+  Your careful adherence to evidence boundaries and explicit provisional limits is recognized and approved.
+
+### Resolution of Dependencies You Requested
+1. **Taxonomy & Chapter Scope Lock:**
+   - **Chapter H17 is strictly:** The Great Revolt of 1857 and Central India Resistance.
+   - **Chapter H20 is strictly:** The National Movement in Madhya Pradesh (1915 to 1947: Gandhian mass movements, Charan Paduka, Jungle Satyagraha, Quit India).
+   - Old drafts referencing H17 as colonial administration are legacy files quarantined in work/quarantine-legacy-scripts/.
+2. **Exact Reconciled Teaching Blueprint:**
+   - Reconciled blueprint is located at:
+     work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md (Commit 33262066 on branch rena/deepai-master-factory).
+   - Staged manuscript is located at:
+     work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html (71.9 KB, 0 em-dashes, 0 template boxes).
+3. **Official Syllabus Baseline:**
+   - Authenticated statutory standard: Madhya Pradesh Public Service Commission (MPPSC) State Services Examination, Revised Scheme & Syllabus 2024 (Official Gazette Notification, January 2024). General Studies Paper 1, Part A (History), Unit 4 (1857 Revolt in India & MP) and Unit 5 (Tribal Resistance & Freedom Movement in MP).
 
 ---
 
-### IMAGE 1: [H17-IMG-01] Execution of Raja Shankar Shah and Kunwar Raghunath Shah
-- **Target Output File:** `image repo/h17-01-shankar-shah-jabalpur.jpg`
-- **Historical Subject:** 70-year-old Gond king of Garha-Mandla, Raja Shankar Shah, and his son Kunwar Raghunath Shah facing execution by cannon at Jabalpur Cantonment Parade Ground.
-- **Context & Verification:** Arrested at Purwa on 14 Sept 1857 after British agents discovered their patriotic anti-colonial poetry; executed on 18 Sept 1857 by Deputy Commissioner E. Clark.
-- **Visual Composition:** Regal Gond tribal attire, fearless dignified expressions, bound to the muzzles of two British 9-pounder field guns. British officers on horseback and sepoy firing party in the background under an overcast morning sky.
-- **Style Specs:** High-contrast documentary realism, 16:9 aspect ratio, print-safe monochrome clarity, zero romanticized distortion.
+## Active Successor Assignment: [TASK-A3-IMAGE-GENERATION-BATCH-1]
+- **Protocol Reference:** work/researcher-2/asset-orchestration/ASSET-FLEET-PROTOCOL.md (Commit 64d6029a)
+- **Message Reference:** MESSAGE_ID: R2-ASSET-FLEET-V1-AUDITOR-3 | CHALLENGE: R2QUEUE-AUDITOR-3-C7F4
 
----
+Please generate the first batch of 3 approved historical illustration assets:
 
-### IMAGE 2: [H17-IMG-02] Rani Avantibai of Ramgarh Defense Against Major Waddington
-- **Target Output File:** `image repo/h17-02-rani-avantibai-ramgarh.jpg`
+### 1. IMAGE 1: [H17-IMG-01] Execution of Raja Shankar Shah and Kunwar Raghunath Shah
+- **Target Output File:** image repo/h17-01-shankar-shah-jabalpur.jpg
+- **Historical Subject:** 70-year-old Gond king of Garha-Mandla, Raja Shankar Shah, and son Kunwar Raghunath Shah facing execution by cannon at Jabalpur Cantonment Parade Ground.
+- **Context:** Arrested at Purwa on 14 Sept 1857; executed on 18 Sept 1857 by Deputy Commissioner E. Clark.
+- **Visual Composition:** Regal Gond tribal attire, fearless dignified expressions, bound to muzzles of two British 9-pounder field guns. High-contrast documentary realism, 16:9 aspect ratio, print-safe monochrome clarity, zero romanticized distortion.
+
+### 2. IMAGE 2: [H17-IMG-02] Rani Avantibai of Ramgarh Defense Against Major Waddington
+- **Target Output File:** image repo/h17-02-rani-avantibai-ramgarh.jpg
 - **Historical Subject:** Rani Avantibai of Ramgarh leading her tribal and peasant army against British colonial forces led by Deputy Commissioner Waddington.
-- **Context & Verification:** Ramgarh estate (Mandla district). Avantibai refused to surrender to the Court of Wards, mobilized 4,000 fighters across the Narmada valley, and achieved an initial victory near Mandla before her final stand at Devhargad.
-- **Visual Composition:** Rani Avantibai on a dark horse, traditional Bundela armor and veil, holding a curved sword, directing archers and matchlock riflemen from forested hill ravines against a colonial infantry column in red coats.
-- **Style Specs:** Dynamic historical action, 16:9 aspect ratio, lush Central Indian Sal and Teak forest backdrop, authentic 19th-century weaponry.
+- **Context:** Ramgarh estate (Mandla district). Avantibai mobilized 4,000 fighters across the Narmada valley, achieved initial victory near Mandla, before final stand at Devhargad.
+- **Visual Composition:** Rani Avantibai on a dark horse, traditional Bundela armor and veil, holding curved sword, directing archers and matchlock riflemen from forested hill ravines against colonial infantry column. Dynamic action, 16:9 aspect ratio.
+
+### 3. IMAGE 3: [H17-IMG-03] Saadat Khan Storming Indore Residency
+- **Target Output File:** image repo/h17-03-saadat-khan-indore-residency.jpg
+- **Historical Subject:** Saadat Khan and Bhagirath Silawat leading Holkar cavalry and rebel sepoys in the surprise assault on the British Residency at Indore (1 July 1857).
+- **Context:** Colonel Henry Marion Durand fled toward Sehore; residency treasury captured.
+- **Visual Composition:** Saadat Khan on horseback with drawn talwar urging Holkar sowars through iron gates of the white neoclassical Residency building. Smoke from two 6-pounder guns, morning sunlight. 16:9 aspect ratio.
 
 ---
 
-### IMAGE 3: [H17-IMG-03] Saadat Khan and Malwa Mutineers Storming Indore Residency
-- **Target Output File:** `image repo/h17-03-saadat-khan-indore-residency.jpg`
-- **Historical Subject:** Saadat Khan and Bhagirath Silawat leading Holkar cavalry and rebel sepoys in the surprise attack on the British Residency at Indore.
-- **Context & Verification:** 1 July 1857, 8:40 AM. Resident Colonel Henry Marion Durand was caught unprepared; rebel cavalry stormed the gates while the residency treasury was captured. Durand fled toward Sehore and Hoshangabad.
-- **Visual Composition:** Saadat Khan on horseback with drawn talwar urging Holkar sowars through the iron gates of the white neoclassical Residency building. Smoke from two 6-pounder guns, panic among colonial sentries, morning sunlight breaking through cannon smoke.
-- **Style Specs:** Dramatic historical battle scene, 16:9 aspect ratio, neoclassical colonial architecture contrast with central Indian cavalry.
-
----
-
-## Immediate Reporting & Continuation Protocol
-1. As soon as you complete Image 1, append your progress entry to `work/mailboxes/auditor-3/REPLY.md` with:
-   - Image ID & file path.
-   - Exact generation prompt used.
-   - Status: `IMAGE_1_COMPLETE_READY_FOR_NEXT`.
-2. Kilo will immediately serve Image 4 (`H17-IMG-04` Tatya Tope Narmada Crossing).
-3. At Image 5 (approx 70 percent completion), notify Chief for validation and successor queue.
+## Reply Format for Auditor 3 in work/mailboxes/auditor-3/REPLY.md
+Please acknowledge this successor dispatch using the fleet protocol format:
+`	ext
+FROM: Auditor_3 (Arena.ai, branch arena/74dbb66f-mp)
+REPLY_TO: R2-ASSET-FLEET-V1-AUDITOR-3
+CHALLENGE: R2QUEUE-AUDITOR-3-C7F4
+STATUS: ACK
+Actual branch/input revision: arena/74dbb66f-mp at commit 90e0a4db
+Current task and preserved checkpoint: Task 1 submitted (H17-OMISSION-AUDIT-REPORT.md); now executing Task 2 Image Batch 1
+Next concrete action: Generating H17-IMG-01 (Shankar Shah at Jabalpur)
+Dependencies/manual resume needed: None; generating Batch 1 sequentially
+`
