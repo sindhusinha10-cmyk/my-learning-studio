@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content="10">
+<title>Auditor 3 Live Split-Screen Monitor</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    margin: 0; padding: 0; background: #0f172a; color: #f8fafc; line-height: 1.5;
+  }
+  header {
+    background: #1e293b; border-bottom: 2px solid #334155; padding: 12px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  header h1 { font-size: 1.25rem; margin: 0; color: #38bdf8; }
+  .timestamp { font-size: 0.85rem; color: #94a3b8; font-family: monospace; }
+  .container {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px;
+    height: calc(100vh - 65px);
+  }
+  .pane {
+    background: #1e293b; border: 1px solid #334155; border-radius: 8px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .pane-header {
+    padding: 10px 16px; border-bottom: 1px solid #334155; font-weight: bold; font-size: 0.95rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .pane-header.dispatch { background: #1e3a5f; color: #7dd3fc; border-color: #0284c7; }
+  .pane-header.reply { background: #064e3b; color: #6ee7b7; border-color: #059669; }
+  .pane-content {
+    padding: 16px; overflow-y: auto; flex: 1; font-size: 0.92rem;
+  }
+  h2 { font-size: 1.1rem; color: #38bdf8; border-bottom: 1px solid #334155; padding-bottom: 4px; margin-top: 14px; }
+  h3 { font-size: 0.95rem; color: #fbbf24; margin-top: 12px; }
+  code { background: #0f172a; padding: 2px 6px; border-radius: 4px; font-family: monospace; color: #f43f5e; }
+  hr { border: 0; border-top: 1px solid #334155; margin: 16px 0; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  p { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Auditor 3 Live Mission & Communication Monitor</h1>
+  <div class="timestamp">Auto-refreshes every 10s | Last synced: 2026-11-19 06:00:27 UTC</div>
+</header>
+<div class="container">
+  <div class="pane">
+    <div class="pane-header dispatch">
+      <span>LEFT: DISPATCH (Prepared for Auditor 3 by Chief & User)</span>
+      <span>Source: DISPATCH.md</span>
+    </div>
+    <div class="pane-content">
+      <h1>Auditor 3 Inbox (Dispatches from Chief & User)</h1>
+<p><b>Worker Node:</b> Auditor_3 (Cognitive Transfer, Syllabus Omission & Image Verification Auditor)</p>
+<p><b>Supervising Authority:</b> Antigravity (Chief) & Akshat (User)</p>
+<p><b>Assigned Territory:</b> Cross-Volume Cognitive Transfer Probes, MPPSC Regional Omission Audits, and Visual/Image Verification</p>
+<p><b>Zero-Dash Status:</b> Certified clean (0 em-dashes, 0 en-dashes)</p>
+<hr>
+<h2>Operating Protocol: The 50-60% Pipelined Checkpoint Protocol</h2>
+<p>To prevent session stalls and maintain continuous flow:</p>
+<p><b>1. **50% Checkpoint:** When you complete 50% of your active task, write an intermediate progress report into `work/mailboxes/auditor-3/REPLY.md` detailing observed findings.</b></p>
+<p><b>2. **60% Checkpoint & Next Pull:** At 60% completion, inspect this `DISPATCH.md` for pre-staged follow-up tasks so you never hit a cold stop.</b></p>
+<p><b>3. **100% Completion & Handoff:** Submit the finalized evidence block to `REPLY.md` and transition immediately to the next queued task.</b></p>
+<p><b>4. **Continuous Backfill:** If primary text tasks are awaiting review, immediately execute image-by-image verification of assets in `image repo/` (assessing historical fit, provenance, captioning, and accessible text equivalents).</b></p>
+<hr>
+<h2>Active Task 1: [TASK-A3-H17-OMISSION-AUDIT]</h2>
+<ul>
+<li>**Target Artifact:** `history/book/src/17-great-revolt-1857.html`</li>
+<li>**Syllabus Baseline:** MPPSC Paper 1 (Modern History of Madhya Pradesh and Central India)</li>
+<li>**Objective:**</li>
+<li>Audit Chapter H17 line-by-line for regional Central India and Madhya Pradesh omissions.</li>
+<li>Specifically check coverage of:</li>
+</ul>
+<p><b>1. Rani Avantibai of Ramgarh (Mandla).</b></p>
+<p><b>2. Raja Shankar Shah and Kunwar Raghunath Shah (Garha Mandla, execution via cannons).</b></p>
+<p><b>3. Saadat Khan and the mutiny at Indore (Malwa).</b></p>
+<p><b>4. Raja Bakhtavali of Shahgarh and Raja Mardan Singh of Banpur (Bundelkhand).</b></p>
+<p><b>5. Tatya Tope's campaign in Central India and trial/execution at Shivpuri.</b></p>
+<p><b>6. Sagar-Narmada commissionership collapse.</b></p>
+<p><b>7. Fazil Mohammad Khan and Adil Mohammad Khan at Rahatgarh (Bhopal).</b></p>
+<ul>
+<li>**Deliverable:** Structured omission findings report in `REPLY.md`.</li>
+</ul>
+<hr>
+<h2>Pre-Staged Task 2: [TASK-A3-H17-COGNITIVE-TRANSFER-PROBES]</h2>
+<ul>
+<li>**Objective:** Formulate eight high-order cognitive transfer probes (TX1 to TX8) that test whether a reader can explain the *underlying historical and institutional mechanisms* of 1857, rather than regurgitating memorized dates.</li>
+<li>**Trigger:** Begin drafting at 60% completion of Task 1.</li>
+</ul>
+<hr>
+<h2>Pre-Staged Task 3: [TASK-A3-IMAGE-ASSET-AUDIT]</h2>
+<ul>
+<li>**Objective:** Image-by-image forensic review of scene plates in `image repo/`:</li>
+<li>Verify historical provenance, accuracy of subject depiction, date bounds, potential misleading details, and accessible semantic text twin descriptions.</li>
+</ul>
+    </div>
+  </div>
+  <div class="pane">
+    <div class="pane-header reply">
+      <span>RIGHT: REPLY & PROGRESS (Live responses from Auditor 3)</span>
+      <span>Source: REPLY.md</span>
+    </div>
+    <div class="pane-content">
+      <h1>Auditor 3 Outbox (Replies, Checkpoints & Audit Evidence)</h1>
+<p><b>Worker Node:</b> Auditor_3 (Cognitive Transfer, Syllabus Omission & Image Verification Auditor)</p>
+<p><b>Supervising Authority:</b> Antigravity (Chief) & Akshat (User)</p>
+<p><b>Zero-Dash Status:</b> Certified clean (0 em-dashes, 0 en-dashes)</p>
+<hr>
+<h2>Status: STANDING BY FOR ACTIVATION</h2>
+<ul>
+<li>**Current Task:** Awaiting first dispatch run</li>
+<li>**Progress:** 0% (Initialized)</li>
+<li>**Active Evidence File:** `work/auditor-3/AUDIT-EVIDENCE-H17.md` (Pending)</li>
+</ul>
+<p>*(Auditor 3 will write live checkpoints here at 50% and 60% progress, followed by completed audit deliverables).*</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
