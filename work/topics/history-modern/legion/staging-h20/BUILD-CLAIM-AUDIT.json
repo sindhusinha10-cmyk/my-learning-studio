@@ -1,6 +1,6 @@
 {
   "output": "h20-staging.html",
-  "bytes": 156259,
+  "bytes": 198969,
   "sections": [
     {
       "id": "H20-BRIDGE",
@@ -534,11 +534,9 @@
       "H20-SYNTHESIS"
     ],
     "N-114": [
-      "H20-CDM",
       "H20-SYNTHESIS"
     ],
     "N-115": [
-      "H20-CDM",
       "H20-COMPANION",
       "H20-SYNTHESIS"
     ],
@@ -695,5 +693,10 @@
   },
   "claimsUsedCount": 167,
   "claimsUnknownToLedger": [],
+  "figuresSpliced": [
+    "fig-h20-1",
+    "fig-h20-2",
+    "fig-h20-3"
+  ],
   "ledgerRows": 380
 }
