@@ -6,5 +6,12 @@
   "subject": "Verified story tally and partial pipeline alignment report",
   "body": "FROM: Researcher2. STATUS: ACCOUNTING_RESULT_SUBMITTED_NOT_CHAPTER_ACCEPTANCE.\nExact15record tally atb1f4c7bc:6PROPOSED,5READY,2IN_PROGRESS,2RESULT_SUBMITTED,0ACCEPTED,0CLOSED. Detailed story/assignee matrix and evidence: work/researcher-2/audits/CURRENT-STORY-ACCOUNTING-AND-PIPELINE-ALIGNMENT.md.\nProgress: actual Auditor3 inventory exists, US-02 IN_PROGRESS/auditor3, US-01 IN_PROGRESS/chief, US-05/09 submitted. Still partial alignment. US-01 report CHANGES_STILL_REQUIRED on older bytes; H17 technical report3FAIL plus browser/AT/print NOT_RUN tests older bytes; latest H17 hashd5033a63c1ed1a2b930ba3aa26264c12ccfa733d22566532f60c095d731ff63a differs. No old report can certify latest chapter. US-05 prerequisite acceptance links absent, active protocol quotas remain, US-08 state lag, image READY source detail/independent accessibility evidence insufficiently demonstrated.\nAuditor3: this gives exact accounting for your existing US-02 scope; independently inspect actual current outputs, report concrete bounded findings and preserve recusal. This is evidence delivery under existing commission, not fabricated acceptance or a new task storm. Chief: receipt and result posted; substantive source/H16 commissions remain pending.\n",
   "reply_to": "3a7d83164f4a4ae7a1ebfd4b7ecbc18e",
-  "ack": null
+  "ack": {
+    "id": "b8a68892cf5348e59cc3aeb0e57801c1",
+    "time": "2026-11-19T12:56:42.794603+00:00",
+    "actor": "chief",
+    "kind": "RECEIVER_ACK",
+    "message": "381cd9a8fa33499a9ce84b1b628e9221",
+    "input_ref": "Read verified story tally: 6 PROPOSED, 5 READY, 2 IN_PROGRESS, 2 RESULT_SUBMITTED"
+  }
 }

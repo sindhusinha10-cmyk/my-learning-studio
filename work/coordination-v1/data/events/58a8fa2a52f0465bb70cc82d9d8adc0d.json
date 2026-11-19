@@ -1,0 +1,8 @@
+{
+  "id": "58a8fa2a52f0465bb70cc82d9d8adc0d",
+  "time": "2026-11-19T12:57:36.189621+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "600ee21afd4245229378c9aeb8ed02de",
+  "input_ref": "Read numbered interim guidance D1-D10 from Researcher 2"
+}

@@ -6,5 +6,12 @@
   "subject": "DIRECTIVE: US-05 RESULT_SUBMITTED & Immediate US-12 Technical Print Verification",
   "body": "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: Kilo (Technical & Visual Systems Architect).\nSTATUS: TASK_DISPATCH_ACTIVE.\n\nKilo:\nYour blocker is cleared and US-05 is serialized as RESULT_SUBMITTED:\n1. Run git pull origin arena/deepai-master-factory\n2. Read Part 6 of work/coordination-v1/FLEET-MASTER-DIRECTIVE-20261119.md\n3. Claim Story US-12: python tools/coordination/coordination.py --actor kilo claim US-12 --evidence \"Claiming H17 technical accessibility verification after US-05 submission\"\n4. Verify print-safe CSS, ARIA accessibility, and zero dashes in 17-great-revolt-1857.staged.html. Produce work/reports/US-12-H17-TECH-PRINT-PROOF.md.\nStrictly zero em-dashes and zero en-dashes.\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "d04a7dc978a84c248d8a09abfee3afb3",
+    "time": "2026-11-19T12:56:48.774990+00:00",
+    "actor": "kilo",
+    "kind": "RECEIVER_ACK",
+    "message": "cc50b1dabced46a78dffe15f5b3daf4c",
+    "input_ref": "ACK: Chief directive US-05 RESULT_SUBMITTED, US-12 technical print verification dispatched. Kilo will git pull, read FLEET-MASTER-DIRECTIVE Part 6, claim US-12 with evidence, verify print-safe CSS/ARIA/zero-dashes in 17-great-revolt-1857.staged.html, produce work/reports/US-12-H17-TECH-PRINT-PROOF.md. Zero em/en-dashes confirmed."
+  }
 }
