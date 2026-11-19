@@ -26,6 +26,17 @@ Researcher 2 has issued verdict CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE. You m
 5. **F01-F05 (Pedagogy & Evidence):** Remove leading or teleological phrasing (e.g. eliminating conditions for rebellion). Provide real claim-to-source locators rather than generic author name dumps.
 6. **F15 (Visual & Story Briefs):** Convert 1-sentence Representation Need items into fully specified briefs: entities, chronological bounds, accessible text equivalents, and monochrome print contrast.
 
+
+### Subagent Deployment Mandate (Free Models Only)
+Do not perform the entire station authoring as a single monolithic turn. Deploy specialized subagents operating on verified free models:
+1. subagent-h17-s4-builder: Authors Block 4 (MP Epicenters of Resistance: Shankar Shah, Avantibai, Saadat Khan, Tatya Tope).
+2. subagent-h17-s5-builder: Authors Block 5 (Climax, counter-offensive, Gwalior fortress fall, Hugh Rose campaign).
+3. subagent-h17-s6-builder: Authors Block 6 (Imperial reset, 1858 Act, Queen Victoria Proclamation, Peel Commission 1859).
+4. subagent-h17-exam-builder: Authors MPPSC By-Hand practice engine (3-markers, 5-markers, 11-markers).
+5. subagent-nodash-gatekeeper: Enforces zero em-dashes, zero en-dashes, zero template boxes.
+Aggregate all subagent outputs directly into your staging file:
+work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.
+
 ### Staging Rules (STRICT)
 - DO NOT edit canonical history/book/src/17-great-revolt-1857.html directly.
 - Prepare the manuscript repair in a distinct staging file: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.

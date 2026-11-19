@@ -36,6 +36,18 @@ Researcher 2 has issued verdict CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE. You m
    - Do not claim Khilafat Committee merged with Congress; it formed an alliance with Congress while retaining distinct organizational identity.
 6. **F15 (Visual & Story Briefs):** Complete visual specifications with clear source anchors, accessible text equivalents, and monochrome print contrast.
 
+
+### Subagent Deployment Mandate (Free Models Only)
+Do not perform the entire chapter authoring as a single monolithic turn. Deploy specialized subagents operating on verified free models:
+1. subagent-h20-t01-t03-builder: Authors Topics 1 to 3 (Early Gandhian foundations, Champaran to Non-Cooperation in MP).
+2. subagent-h20-t04-t06-builder: Authors Topics 4 to 6 (Jhanda Satyagraha 1923, Simon boycott, Civil Disobedience).
+3. subagent-h20-t07-builder: Authors Topic 7 (Charan Paduka Massacre 14 Jan 1931 & Jungle Satyagraha Betul/Seoni).
+4. subagent-h20-t08-t09-builder: Authors Topics 8 to 9 (1937 elections/ministries and 1942 Quit India in MP).
+5. subagent-h20-exam-builder: Authors MPPSC By-Hand practice engine (3-markers, 5-markers, 11-markers).
+6. subagent-nodash-gatekeeper: Enforces zero em-dashes, zero en-dashes, zero template boxes.
+Aggregate all subagent outputs directly into your staging file:
+work/topics/history-modern/legion/staging-h20/h20-staging.html.
+
 ### Staging Rules (STRICT)
 - DO NOT edit canonical files directly.
 - Maintain and update staging files in work/topics/history-modern/legion/staging-h20/ (including h20-staging.html).
