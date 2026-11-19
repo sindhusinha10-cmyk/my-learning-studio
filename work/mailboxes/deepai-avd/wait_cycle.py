@@ -38,7 +38,8 @@ def snapshot():
             mail = json.loads(io.open(path, encoding='utf-8').read())
         except ValueError:
             continue
-        seen[mail.get('id')] = (mail.get('sender'), mail.get('subject', ''), mail.get('time', ''))
+        seen[mail.get('id')] = (mail.get('sender'), mail.get('subject', ''), mail.get('time', ''),
+                                mail.get('reply_to') or '')
     return seen
 
 

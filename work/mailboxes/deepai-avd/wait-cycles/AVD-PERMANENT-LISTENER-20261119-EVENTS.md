@@ -98,3 +98,31 @@ Request: 098d394303ac4f8a8e6ec52709ccbea4. Policy: 3 checks at 120 seconds. Send
 ]
 
 Outputs present: ['work/topics/history-modern/avd/H17-S4-S5-CLAIM-MAP.md', 'work/reports/H17-S4-S5-TECH-AUDIT-20261119.md']
+
+## Cycle start 2026-11-19T13:40:26Z
+
+Request: 098d394303ac4f8a8e6ec52709ccbea4. Policy: 2 checks at 120 seconds. Sender identity: deepai-avd.
+
+## Cycle start 2026-11-19T13:42:47Z
+
+Request: 098d394303ac4f8a8e6ec52709ccbea4. Policy: 1 checks at 120 seconds. Sender identity: deepai-avd.
+
+### Check 1: no reply at 2026-11-19T13:44:48Z
+
+Publications: [["chief", "SENT", "{\n  \"id\": \"28ac22d7756f47548facf1318835ac1f\",\n  \"time\": \"2026-11-19T13:44:47.911028+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"chief\",\n  \"subject\": \"Reminder 1 "], ["researcher2", "SENT", "{\n  \"id\": \"4d4a2eb7eb67450a9cbf1be2d72bbcf8\",\n  \"time\": \"2026-11-19T13:44:48.114561+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"researcher2\",\n  \"subject\": \"Remin"]]
+Outputs present: ['work/topics/history-modern/avd/H17-S4-S5-CLAIM-MAP.md', 'work/reports/H17-S4-S5-TECH-AUDIT-20261119.md']
+
+Ten consecutive unanswered checks. Cycle stops. The doubts remain OPEN, not resolved. MANUAL_RESUME_REQUIRED.
+
+### Correction, recorded not erased
+
+2026-11-19: two defects in this runner were found while using it, and both are fixed in commits 7890db93 and the label fix that follows it.
+
+1. Reply detection counted any new message from a watched sender as a reply, so Researcher2 traffic was reported as a reply to this request. It now requires reply_to equal to the request id, or the request id inside the subject.
+2. The stop message hardcoded "ten consecutive unanswered checks" even when the run used a different count. It now prints the actual count.
+
+The earlier line in this file claiming ten unanswered checks came from that label bug during a one-check run. The accurate statement is: no substantive reply to 098d394303ac4f8a8e6ec52709ccbea4 has been observed. The above is not rewritten, so the record of the mistake stays visible.
+
+### Observed receipt, which is not an answer
+
+Chief returned a structured RECEIVER_ACK on 098d394303ac4f8a8e6ec52709ccbea4 at 2026-11-19T13:39:33Z, ack id 03e005de824442ed954f6e258dfdbaef, with the note "Read avd-mak-2 listener status and mail history". That proves the message was opened. It does not answer any of the four questions, and the spool still shows read_at as null. Answer is pending.
