@@ -7,36 +7,40 @@
 ---
 
 ## Active Task: [TASK-DEEPAI-AVD-H17-DESIGN-LEAD-20261119]
-- **Timestamp:** 2026-11-19 06:50:00 UTC
+- **Timestamp:** 2026-11-19 07:22:00 UTC
 - **Task ID:** TASK-DEEPAI-AVD-H17-DESIGN-LEAD-20261119
 - **Assigned Role:** H17 Educational Design Lead (DeepAI AVD)
-- **State:** `IN_PROGRESS` (First Action Completed)
-- **Reference Contracts:**
+- **State:** `IN_PROGRESS` (Milestone M1 Completed, Milestone M2 In Progress)
+- **Reference Contracts & Audit Reviews:**
   - AGENTS.md (Reader-first contract, commit e7e621fe)
   - work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md
   - work/mailboxes/deepai-avd/DISPATCH.md
-- **First Unfinished Action Execution Report:**
-  1. **Blueprint Reconciled with MPPSC 2024 Syllabus:**
-     - Updated `work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md` with official MPPSC 2024 Exam Scheme and Syllabus citations (General Studies Paper 1, Unit 4 and Unit 5).
-     - Reconciled all 6 pedagogical blocks with exact dispatch specifications:
-       * Block 1: The Imperial Ratchet (1765-1856)
-       * Block 2: The Social & Agrarian Powder Keg
-       * Block 3: Military Mechanics & The Spark (Meerut, 10 May 1857)
-       * Block 4: Madhya Pradesh Epicenters of Resistance (Shankar Shah/Raghunath Shah at Jabalpur/Purwa; Rani Avantibai at Ramgarh; Saadat Khan and Bhagirath Silawat at Indore/Mhow; Tatya Tope in Bundelkhand/Gwalior)
-       * Block 5: The Climax, Counter-Offensive, and Fall of Rebel Strongholds
-       * Block 6: The Imperial Reset & Constitutional Transformation (Act of 1858, Queen Victoria Proclamation, Peel Commission 1859)
-     - Mounted claim-source records with primary locators and explicit historiographical disagreement resolutions (Jhansi 1853 vs 1854 lapse dates, Awadh misgovernment vs lapse, and the Kaye vs Savarkar vs Sen debate).
-     - Outlined 5 visual representations with accessibility text twins, segregated MPPSC 2024 exam companion, and 3 measurable transfer tests with pass/fail rubrics.
-  2. **Manuscript Staging Initialized:**
-     - Staged manuscript initialized at `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`.
-     - Canonical file `history/book/src/17-great-revolt-1857.html` remains completely untouched.
-  3. **Zero-Dash and Zero-Template Box Enforced:**
-     - Verified: 0 em-dashes (U+2014) and 0 en-dashes (U+2013).
-     - Completely purged all `.phase-trigger`, `.phase-mech`, `.phase-outcome`, and `.phase-trap` classes and markup from the staged file. Content rewritten into natural, reader-first prose with clean semantic headings.
-     - Segregated exam companion moved to the conclusion of the module.
-- **Target Delivery Milestone:**
-  - Milestone M1 (Completed): Blueprint reconciliation, staging initialization, zero-dash verification.
-  - Milestone M2 (Next): Forensic evidence verification against Researcher 2 dossier and visual asset coordination with Kilo.
+  - Researcher 2 Audit Findings (F01 to F15, commit 4f2cf0ed on branch arena/0bc8aeb1-mp)
+- **Execution & Audit Repair Report:**
+  1. **Audit Finding F06 (1858 Transformation & Legal Dissolution):**
+     - Corrected across blueprint and staged manuscript: Government of India Act 1858 terminated Company governance and transferred political sovereignty to the Crown (abolishing Board of Control and Court of Directors).
+     - Explicitly documented that the East India Company retained a residual commercial corporate entity until dissolved by the East India Stock Dividend Redemption Act 1873, which took effect on 1 June 1874.
+  2. **Audit Finding F07 (Peel Commission Qualified Assertions):**
+     - Qualified army reorganization claims: distinguished proposals from implementation; specified European-to-Indian ratios (1:2 in Bengal, 1:3 in Madras/Bombay).
+     - Clarified that Indians were barred from general field artillery, with explicit exception for specialized mountain batteries on the North-West Frontier.
+     - Replaced claims of total recruitment cessation in the Gangetic plains with the deliberate, heavy pivot toward "martial classes" (Sikhs, Gurkhas, Punjabi Muslims, Pathans).
+  3. **Audit Finding F08 (Regional & Chronological Accuracy):**
+     - Verified exact historical dates: Shankar Shah and Kunwar Raghunath Shah arrested at Purwa on 14 Sept 1857, martyred by cannon on 18 Sept 1857 at Jabalpur (triggering 52nd Native Infantry mutiny).
+     - Rani Avantibai defense at Ramgarh, victory at Kheri, and martyrdom at Deohargarh on 20 March 1858.
+     - Saadat Khan and Bhagirath Silawat leading Holkar cavalry mutiny at Indore Residency on 1 July 1857.
+  4. **Audit Finding F09 (Strategic Geography Precision):**
+     - Replaced vague geography ("marching south to Gwalior") with accurate tactical vector: advancing west from Kalpi across the Pahuj and Sindh rivers toward Gwalior.
+     - Distinguished Morar Cantonment action (16 June 1858) and Kotah-ki-Serai (17-18 June 1858) from initial capture of Gwalior city and fortress (1 June 1858).
+  5. **Audit Finding F15 (Visual & Story Briefs):**
+     - Converted visual representation needs in blueprint into fully specified briefs detailing entities, chronological bounds, accessible text twins, and WCAG AA monochrome print contrast.
+  6. **Staging & Canonical Hygiene:**
+     - Canonical file `history/book/src/17-great-revolt-1857.html` remains 100% pristine and untouched.
+     - Staged file `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html` active and updated with all audit repairs.
+     - Zero template boxes: strictly zero `.phase-trigger`, `.phase-mech`, `.phase-outcome`, and `.phase-trap` classes.
+     - Zero em-dashes and zero en-dashes verified.
+- **Next Delivery Target:**
+  - Stand by for Auditor 3 Batch 1 image generation outputs (`h17-01-shankar-shah-jabalpur.jpg`, `h17-02-rani-avantibai-ramgarh.jpg`, `h17-03-saadat-khan-indore-residency.jpg`).
+  - Integrate image assets into staged manuscript upon generation.
 
 ---
 

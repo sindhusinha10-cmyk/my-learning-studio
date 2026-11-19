@@ -3,7 +3,7 @@
 FROM: Chapter Authoring Team & Educational Design Lead (DeepAI AVD)  
 TO: Main Architect, Researcher 2 (Forensic Auditor), and Auditor 3  
 DATE: 2026-11-19  
-STATUS: RECONCILED_TEACHING_BLUEPRINT_MPPSC_2024_LOCK  
+STATUS: AUDIT_REPAIRED_BLUEPRINT_RESEARCHER2_ALIGNED  
 CANONICAL TARGET: `history/book/src/17-great-revolt-1857.html`  
 STAGING TARGET: `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`  
 SYLLABUS ANCHOR: MPPSC 2024 Revised Syllabus, General Studies Paper 1 (Code 01), Part A (History), Unit 4 and Unit 5  
@@ -14,7 +14,7 @@ INVARIANTS: STRICT ZERO EM-DASHES, ZERO EN-DASHES (HYPHENS, COLONS, OR PARENTHES
 ## 1. Chapter Identity, Scope, Prerequisites, and Learner Problem
 
 ### Scope Boundary
-- Temporal Bounds: 1765 (Diwani foundation and early subsidiary treaties) through 1856 (Awadh annexation), the 1857-1858 military and civil war, up to the 1858-1859 suppression, trial of Tatya Tope at Shivpuri (April 1859), and the Peel Commission military reorganization (1859).
+- Temporal Bounds: 1765 (Diwani foundation and early subsidiary treaties) through 1856 (Awadh annexation), the 1857-1858 military and civil war, up to the 1858-1859 suppression, trial of Tatya Tope at Shivpuri (April 1859), Peel Commission military reorganization (1859), and the formal legal closure of the East India Company under the Act of 1873 (effective 1874).
 - Spatial Bounds: Integrated focus connecting the Gangetic heartlands (Delhi, Meerut, Awadh, Rohilkhand, Western Bihar) with the Central India and Madhya Pradesh theatre (Bundelkhand, Mahakoshal, Malwa, Nimar, Gwalior).
 - Curriculum Position: Bridges the territorial conquest and administrative expansion of the East India Company (H16) with the rise of modern socio-religious reform and early nationalist consciousness (H18).
 
@@ -27,7 +27,7 @@ INVARIANTS: STRICT ZERO EM-DASHES, ZERO EN-DASHES (HYPHENS, COLONS, OR PARENTHES
 The student must resolve a major historical puzzle:
 *Why did an uprising that engaged hundreds of thousands of armed combatants, united Muslim and Hindu sepoys, rallied dispossessed dynasties, and paralyzed British rule across Northern and Central India ultimately collapse into defeat within eighteen months?*
 
-The explanation must show that the revolt was neither an accidental spark over animal fat nor a centrally planned modern nationalist war of independence. It was an explosive convergence of structural grievances where separate social groups fought with great courage against a common conqueror, but within regional and dynastic boundaries that colonial forces systematically exploited using interior communications, superior logistics, and diplomatic alliances.
+The explanation must demonstrate that the revolt was neither an accidental spark over animal fat nor a centrally planned modern nationalist war of independence. It was an explosive convergence of structural grievances where separate social groups fought with great courage against a common conqueror, but within regional and dynastic boundaries that colonial forces systematically exploited using interior communications, superior logistics, and diplomatic alliances.
 
 ---
 
@@ -64,23 +64,29 @@ This blueprint anchors every historical assertion to verifiable documentation ac
 |---|---|---|---|
 | **Awadh Annexation & Lapse** | Lord Dalhousie's Minute on Annexation of Oudh (Feb 1856); Parliamentary Papers (1856, Vol. 45) | S.N. Sen, *Eighteen Fifty-Seven* (1957); Eric Stokes, *The Peasant Armed* (1986) | Awadh annexed on 7 Feb 1856 for alleged misgovernment under Resident Outram's report; 60,000 sepoys affected. Jhansi annexed under Lapse in 1854 following death of Gangadhar Rao. |
 | **Meerut Outbreak Chronology** | Court-Martial Proceedings of 3rd Bengal Light Cavalry (Meerut, 9 May 1857); Telegrams of Col. Carmichael-Smyth | J.W. Kaye, *A History of the Sepoy War in India* (1864, Vol. 1) | 24 April 1857: 85 of 90 troopers refuse greased cartridges. 9 May 1857: Troops sentenced to 10 years hard labor, shackled on parade ground. 10 May 1857 (sunset): 11th and 20th Native Infantry break jail, kill Col. Finnis, march to Delhi. |
-| **Garha-Mandla Uprising** | Letter from Lt. Clerk, Deputy Commissioner Jabalpur, to Commissioner C. Erskine (Sept 1857); *Madhya Pradesh District Gazetteers: Jabalpur* (1968) | K.K. Datta, *Unrest Against British Rule in Bihar and MP* (1957); H.L. Gupta, *Revolt of 1857 in Central India* | Raja Shankar Shah (74 years old) and son Kunwar Raghunath Shah arrested on 14 Sept 1857 for composing anti-British devotional verses; blown from cannons at Jabalpur Cantonment Parade Ground on 18 Sept 1857. Triggered mutiny of 52nd Native Infantry. |
+| **Garha-Mandla Uprising** | Letter from Lt. Clarke, Deputy Commissioner Jabalpur, to Commissioner C. Erskine (Sept 1857); *Madhya Pradesh District Gazetteers: Jabalpur* (1968) | K.K. Datta, *Unrest Against British Rule in Bihar and MP* (1957); H.L. Gupta, *Revolt of 1857 in Central India* | Raja Shankar Shah (74 years old) and son Kunwar Raghunath Shah arrested at Purwa on 14 Sept 1857 for composing anti-British devotional verses; blown from cannons at Jabalpur Cantonment Parade Ground on 18 Sept 1857. Triggered mutiny of 52nd Native Infantry. |
 | **Ramgarh (Mandla)** | Report of Capt. Waddington on Central Provinces Insurrection (1858); *Mandla District Gazetteer* | P.N. Shrivastav, *MP District Gazetteers: Mandla* (1974) | Rani Avantibai of Ramgarh raised 4,000 troops; defeated British detachment led by Lt. Waddington at Kheri; martyred herself with a dagger in Deohargarh forest on 20 March 1858 when surrounded. |
-| **Malwa & Indore** | Indore Residency War Diary by Officiating Resident H.M. Durand (July 1857); *Holkar State Records* | R.C. Majumdar, *The Sepoy Mutiny and Revolt of 1857* (1957) | 1 July 1857: Saadat Khan (officer of Holkar army) leads cavalry assault on Indore Residency; Resident Durand flees to Sehore; Maharaja Tukojirao Holkar II remains ambivalent while regular troops support rebels. |
+| **Malwa & Indore** | Indore Residency War Diary by Officiating Resident H.M. Durand (July 1857); *Holkar State Records* | R.C. Majumdar, *The Sepoy Mutiny and Revolt of 1857* (1957) | 1 July 1857: Saadat Khan (officer of Holkar cavalry) and Bhagirath Silawat lead armed assault on Indore Residency; Resident Durand flees to Sehore; Maharaja Tukojirao Holkar II maintains ambiguous diplomatic stance while regular troops support rebels. |
 | **Rahatgarh & Bhopal Border** | Dispatch of Major-General Sir Hugh Rose to Chief of Staff (Feb 1858); Central India Field Force Records | C.E. Luard, *Bhopal State Gazetteer* (1908) | Fazil Mohammad Khan and Adil Mohammad Khan of Garhi Ambapani fortify Rahatgarh Fort; besieged by Sir Hugh Rose 24-28 Jan 1858; Fazil hanged over Rahatgarh fort gateway on 29 Jan 1858; Adil escapes to continue guerrilla warfare in Panna forests. |
-| **Gwalior Climax & Scindia Stance** | Sir Robert Hamilton's Political Report on Central India (June 1858); Hugh Rose's Dispatch on Kotah-ki-Serai | Surendra Nath Sen, *Eighteen Fifty-Seven* (1957), pp. 290-296 | 1 June 1858: Rani Lakshmibai and Tatya Tope occupy Gwalior; Scindia's contingent defects; Maharaja Jayajirao Scindia and minister Dinkar Rao flee to Agra British garrison. Rebels seize Gwalior treasury and artillery, but Scindia's absence deprives them of institutional backing. Rani Lakshmibai killed in action at Kotah-ki-Serai on 17-18 June 1858. |
+| **Gwalior Climax & Scindia Stance** | Sir Robert Hamilton's Political Report on Central India (June 1858); Hugh Rose's Dispatch on Kotah-ki-Serai | Surendra Nath Sen, *Eighteen Fifty-Seven* (1957), pp. 290-296 | 1 June 1858: Rani Lakshmibai and Tatya Tope advance west from Kalpi and occupy Gwalior city/fort; Scindia's contingent defects; Maharaja Jayajirao Scindia and minister Dinkar Rao flee to Agra British garrison. Battle of Morar Cantonment (16 June 1858) and Battle of Kotah-ki-Serai (17-18 June 1858) where Rani Lakshmibai is killed in action. |
 | **Shivpuri Trial of Tatya Tope** | Proceedings of the General Court-Martial on Tatya Tope (Shivpuri, 15-16 April 1859); Presiding Officer Major R. Meade | Malleson, *History of the Indian Mutiny* (1880, Vol. 3) | Tatya Tope waged 10-month mobile guerrilla campaign across Malwa, Rajasthan, and Bundelkhand; betrayed by feudatory Raja Man Singh of Narwar in Paron forests on 7 April 1859; court-martialed at Shivpuri; hanged on 18 April 1859. |
-| **Post-1858 Settlement** | Government of India Act 1858 (21 & 22 Vict. c. 106); Queen Victoria's Proclamation (1 Nov 1858); Report of the Commissioners on the Organization of the Indian Army (Peel Commission, 1859) | B.B. Misra, *The Administrative History of India 1834-1947* (1970) | East India Company dissolved; direct Crown rule established under Secretary of State; European-to-Indian ratio fixed at 1:2 in Bengal and 1:3 in Madras/Bombay; native artillery abolished; recruitment shifted to "martial classes" of Punjab, Nepal, and NWFP. |
+| **Post-1858 Settlement & Legal Dissolution** | Government of India Act 1858 (21 & 22 Vict. c. 106); Queen Victoria's Proclamation (1 Nov 1858); Report of the Commissioners on the Organization of the Indian Army (Peel Commission, 1859); East India Stock Dividend Redemption Act 1873 (36 & 37 Vict. c. 17) | B.B. Misra, *The Administrative History of India 1834-1947* (1970) | East India Company political sovereignty transferred to Crown in 1858 (Board of Control and Court of Directors abolished); residual commercial corporate entity dissolved on 1 June 1874 under the Act of 1873; European-to-Indian ratio fixed at 1:2 in Bengal and 1:3 in Madras/Bombay; native artillery predominantly transferred to Europeans with mountain battery exceptions; recruitment pivoted toward martial classes of Punjab, Nepal, and NWFP. |
 
-### Explicit Historiographical and Factual Disagreements
-1. **Annexation Date of Jhansi (1853 vs 1854):**
-   - *Conflict:* Standard coaching guides often cite 1853, while official administrative records and Spectrum cite 1854.
-   - *Resolution:* Raja Gangadhar Rao died in November 1853. Dalhousie issued his formal minute rejecting the adoption of Damodar Rao in February 1854, and the annexation was executed in March 1854. The blueprint and staged text explicitly note: "Gangadhar Rao died in November 1853; the state was annexed by Dalhousie's proclamation in early 1854."
-2. **Pretext for Awadh Annexation vs Doctrine of Lapse:**
+### Explicit Historiographical and Factual Disagreements (Auditor-2 Findings F06-F09)
+1. **Transfer of Sovereignty (1858) vs Legal Dissolution of the Company (1874) [Finding F06]:**
+   - *Conflict:* Coaching materials frequently state that the Government of India Act 1858 dissolved the East India Company.
+   - *Correction:* The Act of 1858 transferred the governance of India and armed forces to the Crown and abolished the Court of Directors and Board of Control. The Company retained a residual formal corporate existence until formally dissolved by the East India Stock Dividend Redemption Act 1873, which took effect on 1 June 1874.
+2. **Peel Commission: Proposals vs Actual Implementation [Finding F07]:**
+   - *Conflict:* Texts often claim the Peel Commission totally ceased recruitment across the entire Gangetic plains and abolished all native artillery.
+   - *Correction:* The Peel Commission (1859) established European-to-Indian ratios (1:2 in Bengal, 1:3 in Madras and Bombay). Native soldiers were barred from general field artillery, but specific exceptions were retained (notably Indian mountain batteries on the North-West Frontier). Gangetic recruitment was drastically curtailed and deprioritized in favor of a deliberate pivot toward northern martial classes (Sikhs, Gurkhas, Pathans, Punjabi Muslims), rather than an absolute total cessation across every single unit.
+3. **Annexation Date of Jhansi (1853 vs 1854):**
+   - *Conflict:* Standard coaching guides cite 1853, while official administrative records and Spectrum cite 1854.
+   - *Resolution:* Raja Gangadhar Rao died in November 1853. Dalhousie issued his formal minute rejecting the adoption of Damodar Rao in February 1854, and the annexation was executed in March 1854.
+4. **Pretext for Awadh Annexation vs Doctrine of Lapse:**
    - *Conflict:* Students frequently confuse Awadh with the Doctrine of Lapse.
-   - *Resolution:* Awadh was annexed on 7 February 1856 on the ground of "chronic misgovernment" under Resident James Outram's report, despite Wajid Ali Shah having natural heirs. It was not a case of Lapse. This distinction is flagged as a core exam trap.
-3. **Debate on the Nature of the Revolt (Mutiny vs First War of Independence vs Peasant War):**
-   - *Colonial View (John Kaye, Charles Ball):* Pure military mutiny caused by religious fanaticism over greased cartridges; denied popular political roots.
+   - *Resolution:* Awadh was annexed on 7 February 1856 on the ground of chronic misgovernment under Resident James Outram's report, despite Wajid Ali Shah having natural heirs. It was not a case of Lapse.
+5. **Debate on the Nature of the Revolt (Mutiny vs First War of Independence vs Peasant War):**
+   - *Colonial View (John Kaye, Charles Ball):* Pure military mutiny caused by religious panic over greased cartridges; denied popular political roots.
    - *Early Nationalist View (V.D. Savarkar):* First War of Indian Independence with a conscious national purpose.
    - *Marxist View (S.B. Chaudhuri, Eric Stokes):* Agrarian uprising where peasants and dispossessed taluqdars used the mutiny of their kinsmen in the army to overthrow the colonial tax apparatus.
    - *Modern Academic Consensus (S.N. Sen, R.C. Majumdar):* S.N. Sen concludes that what began as a fight for religion ended as a war of independence, though lacking pan-Indian national unity. R.C. Majumdar notes it was neither first, nor national, nor a war of independence in the modern sense, but a massive regional anti-colonial upheaval.
@@ -132,7 +138,7 @@ The module unfolds across six pedagogical blocks arranged in causal mechanism or
 - **Parent-Concept Link:** Directly fulfills MPPSC Paper 1, Unit 5. Central India was not an auxiliary theater; it was the primary theater of protracted armed struggle.
 - **Content Journey:**
   1. *Mahakoshal / Gondwana (Garha-Mandla):*
-     - Raja Shankar Shah (74-year-old direct descendant of the Gond dynasty) and his son Kunwar Raghunath Shah composed anti-British devotional verses inciting sepoys of the 52nd Native Infantry.
+     - Raja Shankar Shah (74-year-old direct descendant of the Gond dynasty) and his son Kunwar Raghunath Shah at Purwa composed patriotic verses inciting sepoys of the 52nd Native Infantry.
      - Arrested on 14 September 1857; executed by being tied to cannon mouths at Jabalpur on 18 September 1857. Their martyrdom triggered immediate mutiny across the Narmada valley.
   2. *Ramgarh (Mandla):*
      - Rani Avantibai took over Ramgarh state administration after British appointed a tehsildar under the Court of Wards.
@@ -151,23 +157,23 @@ The module unfolds across six pedagogical blocks arranged in causal mechanism or
 - **Learner Question:** Why was the capture of Gwalior fortress in June 1858 the strategic climax of the war, and why did the uprising ultimately fail?
 - **Parent-Concept Link:** Demonstrates the strategic asymmetry between fragmented regional rebel objectives and unified British imperial communications.
 - **Content Journey:**
-  1. *The Seizure of Gwalior (1 June 1858):* Rani Lakshmibai and Tatya Tope captured Gwalior fortress after Scindia's army defected to their side. Nana Saheb was proclaimed Peshwa.
+  1. *The Seizure of Gwalior (1 June 1858):* Rani Lakshmibai and Tatya Tope advanced west from Kalpi toward Gwalior. Scindia's army defected to their side at Morar. Nana Saheb was proclaimed Peshwa at Phool Bagh.
   2. *The Decisive Absence:* Maharaja Jayajirao Scindia and prime minister Dinkar Rao fled to the British at Agra. The rebels possessed guns and the fortress, but lacked state legitimacy, diplomatic recognition, and access to the locked state treasury.
-  3. *Battle of Kotah-ki-Serai and Death of the Rani (17-18 June 1858):* British counter-offensive under Hugh Rose and Robert Napier. Rani Lakshmibai fought in cavalry uniform and was killed in action. Hugh Rose noted she was "the bravest and best military leader of the rebels."
+  3. *Battle of Kotah-ki-Serai and Death of the Rani (17-18 June 1858):* British counter-offensive under Hugh Rose and Robert Napier. Rani Lakshmibai fought in cavalry uniform and was killed in action near Phool Bagh canal. Hugh Rose noted she was "the bravest and best military leader of the rebels."
   4. *Tatya Tope's 10-Month Guerrilla Warfare:* Evaded British pursuit across the Chambal, Narmada, and Betwa rivers throughout Malwa and Rajasthan. Betrayed by Raja Man Singh of Narwar in the Paron forest (7 April 1859); tried by court-martial at Shivpuri and executed on 18 April 1859.
   5. *Structural Causes of Failure:*
      - Lack of central all-India coordination and common ideology.
      - Non-participation of Southern India, Western India, and modern educated classes.
      - Princes acting as "breakwaters against the storm" (Scindia, Holkar, Nizam, Nepal, Sikh rulers of Patiala and Jind).
      - Superior British military technology (Enfield rifle, electric telegraph, interior river and rail transport).
-- **Transition to Block 6:** The near-collapse of colonial rule forced the British Crown to abolish the East India Company and reconstruct the Indian empire from its foundations.
+- **Transition to Block 6:** The near-collapse of colonial rule forced the British Crown to terminate Company governance and reconstruct the Indian empire from its foundations.
 
 ### Block 6: The Imperial Reset & Constitutional Transformation
 - **Learner Question:** How did the British Crown reorganize Indian governance, the princely states, and the military after 1857 to prevent another rebellion?
 - **Parent-Concept Link:** Bridges to constitutional development and Module H18. Establishes the direct autocratic Crown machinery that lasted until 1947.
 - **Content Journey:**
   1. *Government of India Act 1858 (2 August 1858):*
-     - Abolished East India Company rule; sovereignty transferred directly to the British Crown.
+     - Terminated East India Company governance; political sovereignty transferred directly to the British Crown (residual commercial entity formally dissolved on 1 June 1874 under the Act of 1873).
      - Abolished the dual control of Court of Directors and Board of Control.
      - Created the office of the Secretary of State for India (a British Cabinet minister) assisted by a 15-member Council of India.
      - Governor-General redesignated as Viceroy (Crown representative) when dealing with princely states.
@@ -180,36 +186,42 @@ The module unfolds across six pedagogical blocks arranged in causal mechanism or
   3. *The Peel Commission Army Reorganization (1859):*
      - Enforced the doctrine of "balance and counterpoise" and "divide and rule" within the military.
      - European to Indian soldier ratio fixed at 1:2 in Bengal and 1:3 in Madras and Bombay.
-     - European monopoly established over artillery, technical branches, and senior officer commissions.
+     - European monopoly established over general field artillery (with specific exceptions such as frontier mountain batteries).
      - Shift in recruitment away from high-caste Awadh and Bihar soldiers toward non-rebel "martial races" of Punjab, Nepal, and the North-West Frontier (Sikhs, Gurkhas, Pathans, Dogras).
      - Army regiments organized on communal and regional lines to prevent future cross-ethnic mutinies.
 
 ---
 
-## 5. Required Visual and Tabular Representations Blueprint
+## 5. Required Visual and Tabular Representations Blueprint (Auditor-2 Finding F15)
 
 ### Visual 1: The Imperial Ratchet Flowchart (SVG / Semantic Twin)
-- **Focus:** Block 1 causal progression from external frontier buffer to subsidiary debt, paramountcy, and lapse.
-- **Constraints:** Left-to-right flow with feedback loop showing how each administrative instrument leaves a legal gap that necessitates tighter control.
-- **Accessibility Text Twin:** An ordered semantic breakdown detailing: Stage 1 (Buffer/Ring Fence), Stage 2 (Subsidiary Alliance), Stage 3 (Paramountcy), Stage 4 (Doctrine of Lapse & Awadh).
+- **Entities & Boundaries:** 4 distinct stages arranged left-to-right from 1765 Diwani to 1856 Awadh Annexation, with an explicit return loop from Future Gap to subsequent Demand.
+- **Chronological Span:** 1765 to 1857.
+- **Accessibility Text Twin:** An ordered semantic list detailing:
+  - Stage 1 (Demand): Frontier exposure and corporate fiscal insolvency.
+  - Stage 2 (Instrument): Ring Fence, Regulating Act, Subsidiary Alliance, Paramountcy, and Lapse.
+  - Stage 3 (Outcome): Buffers, statutory leash, subsidiary garrisons, and territorial annexations.
+  - Stage 4 (Future Gap): Unresolved succession, fiscal arrears, and legal disenfranchisement without appeal.
+- **Print Contrast Note:** Background #F8FAFC with high-contrast text #1E293B (minimum 7:1 contrast ratio) and WCAG AA compliance.
 
 ### Visual 2: Comparative Matrix of Northern Epicenters (Table)
 - **Focus:** Block 3 & 4 comparative analysis of rebel centers.
-- **Columns:** Epicenter | Traditional Leader | Operational Commander | Core Social Base | British Opposing Commander | Fate / Outcome.
+- **Entities & Columns:** Epicenter | Traditional Leader | Operational Commander | Core Social Base | British Opposing Commander | Tactical Outcome.
 - **Rows:** Delhi, Kanpur, Lucknow, Bareilly, Jagdishpur (Arrah), Jhansi, Garha-Mandla, Indore.
+- **Accessibility & Contrast:** Clear alternating rows with solid borders (#CBD5E1) and header fill #854D0E.
 
 ### Visual 3: Spatial Map of Madhya Pradesh 1857 Resistance
 - **Focus:** Block 4 geographical clusters across Madhya Pradesh.
-- **Geographic Constraints:**
-  - Cluster A (Bundelkhand): Jhansi, Sagar, Rahatgarh, Shahgarh, Banpur.
-  - Cluster B (Mahakoshal): Jabalpur, Garha, Purwa, Ramgarh, Mandla.
-  - Cluster C (Malwa & Nimar): Indore, Mhow, Dhar, Amjhera.
-  - Cluster D (Gwalior & North): Gwalior fortress, Kotah-ki-Serai, Shivpuri.
+- **Geographic & Chronological Constraints:**
+  - Cluster A (Bundelkhand): Jhansi, Sagar, Rahatgarh (Jan 1858), Shahgarh, Banpur.
+  - Cluster B (Mahakoshal): Jabalpur (Sept 1857), Purwa, Ramgarh (March 1858), Mandla.
+  - Cluster C (Malwa & Nimar): Indore (July 1857), Mhow, Dhar, Amjhera, Narmada/Satpura forests.
+  - Cluster D (Gwalior & North): Gwalior fortress (1 June 1858), Morar (16 June 1858), Kotah-ki-Serai (17-18 June 1858), Shivpuri (April 1859).
 - **Accessibility Twin:** Hierarchical text outline linking each geographic region to its leaders, key clashes, and outcomes.
 
 ### Visual 4: Tatya Tope 10-Month Guerrilla Trail (Timeline Strip)
-- **Focus:** Block 5 chronological tracking from the fall of Gwalior (June 1858) to trial at Shivpuri (April 1859).
-- **Constraints:** Explicit date-location-crossing milestones (Chambal, Betwa, Narmada crossings, Paron betrayal, Shivpuri execution).
+- **Entities & Timeline:** 1 June 1858 (Gwalior fall) to 18 April 1859 (Shivpuri hanging).
+- **River Crossings & Milestones:** Betwa, Chambal, and Narmada crossings across Malwa, Rajasthan, and Bundelkhand; Paron forest betrayal by Raja Man Singh of Narwar (7 April 1859); court-martial at Shivpuri (15-16 April 1859); execution (18 April 1859).
 
 ### Visual 5: Pre-1858 vs Post-1858 Governance & Military Architecture (Table)
 - **Focus:** Block 6 structural comparison.
@@ -225,7 +237,7 @@ Positioned strictly at the conclusion of the chapter manuscript so as not to int
 ### Very Short Answer Questions (3-Marker, Word Limit: 15 to 20 Words)
 
 1. **Raja Shankar Shah:**
-   Gond ruler of Garha-Mandla who organized the 1857 uprising in Mahakoshal; arrested for patriotic verses and blown from cannons at Jabalpur on 18 September 1857.
+   Gond ruler of Garha-Mandla who organized the 1857 uprising in Mahakoshal; arrested at Purwa and blown from cannons at Jabalpur on 18 September 1857.
 2. **Rani Avantibai:**
    Queen of Ramgarh (Mandla) who routed British forces under Waddington at Kheri in 1857; attained martyrdom with her own sword at Deohargarh forest on 20 March 1858.
 3. **Saadat Khan:**
@@ -233,7 +245,7 @@ Positioned strictly at the conclusion of the chapter manuscript so as not to int
 4. **Bhagirath Silawat:**
    Key revolutionary commander who allied with Saadat Khan at Indore and Mhow, mobilizing Holkar state troops against British cantonments in Malwa.
 5. **Peel Commission (1859):**
-   Royal military commission that reorganized the Indian army after 1857; fixed European-Indian ratio at 1:2 in Bengal, excluded Indians from artillery, and introduced martial race recruitment.
+   Royal military commission that reorganized the Indian army after 1857; fixed European-Indian ratio at 1:2 in Bengal, excluded Indians from general artillery, and introduced martial race recruitment.
 6. **Kunwar Singh:**
    Octogenarian Rajput zamindar of Jagdishpur (Bihar) who waged undefeated mobile guerrilla warfare across Bihar and eastern UP, defeating British forces until his death in April 1858.
 7. **Fazil Mohammad Khan:**
@@ -290,10 +302,10 @@ Positioned strictly at the conclusion of the chapter manuscript so as not to int
    - *Conclusion:* The struggle in MP was distinguished by cross-caste, princely, and tribal solidarity, earning an indelible place in India's anti-colonial heritage.
 
 3. **Analyze the constitutional, administrative, and military changes introduced by the British Crown after 1857 to secure its imperial hegemony.**
-   - *Introduction:* The crisis of 1857 dissolved the 258-year-old East India Company and inaugurated the direct autocratic rule of the British Crown.
+   - *Introduction:* The crisis of 1857 terminated Company governance and inaugurated the direct autocratic rule of the British Crown (the Company being formally dissolved later under the Act of 1873, effective 1874).
    - *Constitutional transition (1858 Act):* Abolished Company rule and the dual system of Court of Directors and Board of Control. Created the Secretary of State for India in London, advised by a 15-member Council of India. The Governor-General acquired the title of Viceroy as direct representative of Queen Victoria.
    - *Policy toward princely states:* Queen Victoria's Proclamation (1858) abandoned the Doctrine of Lapse and guaranteed the integrity of princely dynasties. Princes were co-opted as "breakwaters against future storms," cementing their role as subordinate vassals.
-   - *Military reorganization (Peel Commission 1859):* Systematic enforcement of "divide and rule" and "counterpoise of natives." European-to-Indian ratio fixed at 1:2 in Bengal and 1:3 in Bombay/Madras. Indians barred from artillery and senior commissions. Recruitment deliberately shifted to non-rebel "martial races" (Sikhs, Gurkhas, Pathans).
+   - *Military reorganization (Peel Commission 1859):* Systematic enforcement of "divide and rule" and "counterpoise of natives." European-to-Indian ratio fixed at 1:2 in Bengal and 1:3 in Bombay/Madras. Indians barred from general field artillery (retaining select frontier mountain batteries). Recruitment deliberately shifted to non-rebel "martial races" (Sikhs, Gurkhas, Pathans).
    - *Administrative centralization:* Reorganized police under the Indian Police Act of 1861, institutionalized legal codes (IPC 1860, CrPC 1861), and created the Indian Councils Act 1861 to incorporate non-official Indians in token legislative bodies.
    - *Conclusion:* The post-1857 settlement replaced mercantile expansion with a hardened, racialized bureaucratic state designed to preempt armed rebellion.
 

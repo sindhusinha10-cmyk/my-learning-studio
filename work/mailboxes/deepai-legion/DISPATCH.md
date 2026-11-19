@@ -1,58 +1,58 @@
-# DeepAI Legion Inbox (Dispatches from Chief & Architect)
+# DeepAI Legion Inbox (Direct Session Dispatches from Chief)
 
-**Worker Node:** DeepAI_Legion (Stream B Educational Design Lead: Chapters H20 to H24)  
-**Supervising Authority:** Antigravity (Chief) & Architect  
+**Worker Node:** DeepAI_Legion (Stream B: Chapters H20 to H24)  
+**Supervising Authority:** Antigravity (Chief System Orchestrator) & User  
+**Active Fleet Configuration:** 2 Concurrent Sessions Active in DeepAI Legion  
+**Subagent Execution Policy:** Deploy subagents on verified free models (0-cost routes). Do NOT do work alone in a single monolithic thread.  
 **Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
 
 ---
 
-## Active Dispatch: [TASK-DEEPAI-LEGION-H20-DESIGN-LEAD-20261119]
-- **Timestamp:** 2026-11-19 06:45:00 UTC
-- **Priority:** CRITICAL_OPERATIONAL
-- **State:** REQUEST_PUBLISHED
-- **Task ID:** TASK-DEEPAI-LEGION-H20-DESIGN-LEAD-20261119
-- **Reference Contracts & Peer Reviews:**
-  - AGENTS.md (Reader-first contract, commit e7e621fe)
-  - work/topics/history-modern/blueprints/H20-DETAILED-TEACHING-BLUEPRINT.md (Commit 26776310)
-  - work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md (Commit 4f2cf0ed on branch arena/0bc8aeb1-mp)
+## Direct Instructions for DeepAI Legion Session 1: [EARLY MASS MOVEMENTS & MP SATYAGRAHA LEAD]
+- **Session ID:** DeepAI_Legion_Session_1
+- **Assigned Territory:** Chapter H20 (Topics 1 to 6: 1915 to 1930)
+- **Primary Staging Target:** work/topics/history-modern/legion/staging-h20/h20-staging.html
+- **Subagent Deployment Mandate (Free Models Only):**
+  Deploy specialized subagents to author Topics 1 to 6 in parallel:
+  1. subagent-h20-t01-t03-builder (Free Route): Drafts Topics 1 to 3 (Gandhian Foundations & Non-Cooperation).
+     - Ashram Chronology: Satyagraha Ashram founded at Kochrab on 25 May 1915; relocated to Sabarmati in June 1917 following plague outbreak. Never conflate Kochrab with Sabarmati.
+     - Champaran (1917), Kheda (1918), Ahmedabad (1918), Rowlatt Satyagraha (1919), Jallianwala Bagh (13 April 1919).
+     - Non-Cooperation Movement (1920-1922): Chauri Chaura withdrawal (Feb 1922).
+     - Khilafat Committee: Strategic anti-colonial alliance with Congress, NOT an institutional merger.
+  2. subagent-h20-t04-t06-builder (Free Route): Drafts Topics 4 to 6 (MP Jhanda Satyagraha & Simon Boycott).
+     - Jabalpur Jhanda Satyagraha (18 March 1923): Sunderlal, Nathuram Modi, Subhadra Kumari Chauhan unfurl Tricolour on Town Hall; movement spread to Nagpur.
+     - Lahore Conspiracy (17 Dec 1928): Bhagat Singh & Rajguru targeted ASP John P. Saunders in mistake for SP James A. Scott who ordered lathi charge on Lala Lajpat Rai.
+     - Lahore Congress (Dec 1929): Purna Swaraj declaration, 26 Jan 1930 Independence pledge.
+     - Salt Satyagraha & Civil Disobedience Movement (1930): Dandi March (12 March to 6 April 1930).
+- **Execution Rules:**
+  - Zero em-dashes and zero en-dashes.
+  - Zero template boxes (no phase-trigger, phase-mech, phase-outcome, phase-trap).
+  - Write directly into staging file work/topics/history-modern/legion/staging-h20/h20-staging.html.
+  - Log progress in work/mailboxes/deepai-legion/REPLY.md.
 
-### Binding Audit Findings to Repair in H20 (from Researcher 2 Review)
-Researcher 2 has issued verdict CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE. You must address the following specific findings before any creation or promotion:
+---
 
-1. **F10 (Ashram Chronology & Saunders Target):**
-   - Correct ashram chronology: Satyagraha Ashram was founded at Kochrab on 25 May 1915; it was relocated to Sabarmati in June 1917 following a plague outbreak. Do not equate Kochrab with Sabarmati.
-   - Correct Lahore Conspiracy target: Bhagat Singh and Rajguru targeted Assistant Superintendent of Police John P. Saunders on 17 Dec 1928, mistaking him for Superintendent James A. Scott who ordered the lathi charge on Lala Lajpat Rai.
-2. **F11 (1935 Act & 1937 Elections vs Ministries):**
-   - Distinguish statutory design from what actually commenced: Provincial Autonomy took effect in 1937, while the proposed All-India Federation never came into existence because princely states did not accede.
-   - Separate election results from ministry formations: Congress won absolute majorities in 5 provinces (Madras, UP, Central Provinces & Berar, Bihar, Orissa), formed ministries in 7 (later 8) provinces, and resigned in Oct-Nov 1939 over unilateral British entry into World War II.
-3. **F12 (Cripps & Underground Chronology):**
-   - Do not place Calcutta bombing as a condition preceding the March-April 1942 Cripps Mission.
-   - Distinguish underground network roles: Jayaprakash Narayan escaped from Hazaribagh Central Jail on 9 Nov 1942 (Diwali night); Ram Manohar Lohia broadcast from the secret Congress Radio with Usha Mehta in Bombay before arrest.
-4. **F13 (Regional Movement & 1942 Chronology):**
-   - Charan Paduka Massacre belongs strictly under Topic 7 (14 January 1931, Civil Disobedience Movement, on the banks of Urmil river near Chhatarpur), NEVER under 1942 Quit India.
-   - Distinguish historical administrative boundaries (Central Provinces and Berar, Central India Agency princely states) from post-1956 Madhya Pradesh.
-5. **F05 & F14 (Avoid Teleology & Compressed Labels):**
-   - Explicitly reject inevitability of British withdrawal: analyze contingent economic, military, and international pressures.
-   - Do not claim Khilafat Committee merged with Congress; it formed an alliance with Congress while retaining distinct organizational identity.
-6. **F15 (Visual & Story Briefs):** Complete visual specifications with clear source anchors, accessible text equivalents, and monochrome print contrast.
-
-
-### Subagent Deployment Mandate (Free Models Only)
-Do not perform the entire chapter authoring as a single monolithic turn. Deploy specialized subagents operating on verified free models:
-1. subagent-h20-t01-t03-builder: Authors Topics 1 to 3 (Early Gandhian foundations, Champaran to Non-Cooperation in MP).
-2. subagent-h20-t04-t06-builder: Authors Topics 4 to 6 (Jhanda Satyagraha 1923, Simon boycott, Civil Disobedience).
-3. subagent-h20-t07-builder: Authors Topic 7 (Charan Paduka Massacre 14 Jan 1931 & Jungle Satyagraha Betul/Seoni).
-4. subagent-h20-t08-t09-builder: Authors Topics 8 to 9 (1937 elections/ministries and 1942 Quit India in MP).
-5. subagent-h20-exam-builder: Authors MPPSC By-Hand practice engine (3-markers, 5-markers, 11-markers).
-6. subagent-nodash-gatekeeper: Enforces zero em-dashes, zero en-dashes, zero template boxes.
-Aggregate all subagent outputs directly into your staging file:
-work/topics/history-modern/legion/staging-h20/h20-staging.html.
-
-### Staging Rules (STRICT)
-- DO NOT edit canonical files directly.
-- Maintain and update staging files in work/topics/history-modern/legion/staging-h20/ (including h20-staging.html).
-- Strictly zero em-dashes and en-dashes.
-- Absolutely zero template boxes (no phase-trigger, phase-mech, phase-outcome, phase-trap).
-
-### Acknowledgment & Reporting Requirement
-Acknowledge receipt in your REPLY.md with exact status, timestamp, and target delivery milestone.
+## Direct Instructions for DeepAI Legion Session 2: [REGIONAL MASSACRES, 1942 QUIT INDIA & EXAM LEAD]
+- **Session ID:** DeepAI_Legion_Session_2
+- **Assigned Territory:** Chapter H20 (Topics 7 to 9: 1931 to 1942, MPPSC Exam Engine, Quality Gate)
+- **Primary Staging Target:** work/topics/history-modern/legion/staging-h20/h20-staging.html
+- **Subagent Deployment Mandate (Free Models Only):**
+  Deploy specialized subagents to author Topics 7 to 9 and the Exam Engine in parallel:
+  1. subagent-h20-t07-builder (Free Route): Drafts Topic 7 (MP Civil Disobedience & Forest Resistance).
+     - Charan Paduka Massacre: Stated strictly under Topic 7 on 14 January 1931 (Makar Sankranti) on the banks of Urmil river near Chhatarpur. NEVER under 1942 Quit India. Political Agent Colonel Fisher ordered firing on peaceful assembly. Known as the Jallianwala Bagh of MP.
+     - Jungle Satyagraha (Aug-Oct 1930): Turia (Seoni) under Muka Gond and Boma Gond; Ghoda Dongri (Betul) under Ganjan Singh Korku. Defiance of colonial forest laws by cutting grass with sickles.
+  2. subagent-h20-t08-t09-builder (Free Route): Drafts Topics 8 & 9 (1935 Act, 1937 Elections & 1942 Quit India in MP).
+     - Government of India Act 1935: Distinguish enacted Provincial Autonomy (operational 1937) from the never-implemented All-India Federation.
+     - 1937 Elections: Congress won absolute majorities in 5 provinces (Madras, UP, CP & Berar, Bihar, Orissa), formed ministries in 7 (later 8), resigned Oct-Nov 1939 over unilateral war entry.
+     - Quit India Movement (August 1942): Bombay Gowalia Tank AICC; Aruna Asaf Ali hoisting flag. MP events: Mandleshwar armed jailbreak (August 1942), Saraf Bazaar firing at Indore (Sept 1942), Jabalpur administrative strike.
+     - Differentiate underground actors: JP escaped from Hazaribagh Jail on Diwali night (9 Nov 1942); Lohia broadcast from underground Congress Radio with Usha Mehta in Bombay.
+  3. subagent-h20-exam-builder (Free Route): Drafts segregated MPPSC 2024 Exam Decoder.
+     - 3-Markers: Jhanda Satyagraha, Charan Paduka, Turia Jungle Satyagraha, Ganjan Singh Korku, 1937 CP & Berar ministry.
+     - 5-Markers: Nature and spread of Civil Disobedience in MP, 1942 Quit India uprising in Malwa/Mahakoshal.
+     - 11-Markers: Comprehensive role of Madhya Pradesh in the Indian National Movement (1915-1947).
+  4. subagent-nodash-gatekeeper (Free Route): Automated audit scanner.
+     - Verify zero U+2014, zero U+2013.
+     - Verify zero .phase-trigger, .phase-mech, .phase-outcome, .phase-trap classes.
+- **Execution Rules:**
+  - Mount findings directly into staging file work/topics/history-modern/legion/staging-h20/h20-staging.html.
+  - Log progress in work/mailboxes/deepai-legion/REPLY.md.
