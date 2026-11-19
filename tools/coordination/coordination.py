@@ -11,6 +11,16 @@ import re
 import uuid
 
 AGENTS = ('chief', 'researcher2', 'auditor3', 'coordinator', 'kilo', 'deepai-avd', 'deepai-legion')
+IMAGE_FIELDS = ('learning_goal', 'placement', 'source_refs', 'supported_facts', 'uncertainties', 'prompt', 'negative_prompt', 'illustration_label', 'rights', 'caption', 'accessible_equivalent', 'output_spec', 'review_plan')
+
+def validate_image(brief):
+    if not isinstance(brief, dict):
+        raise ValueError('Image brief must be an object')
+    missing = [key for key in IMAGE_FIELDS if not isinstance(brief.get(key), str) or not brief[key].strip() or brief[key].strip().startswith('REPLACE:')]
+    if missing:
+        raise ValueError('Incomplete image brief: ' + ', '.join(missing))
+    return brief
+
 TRANSITIONS = {'READY': ['IN_PROGRESS'], 'IN_PROGRESS': ['BLOCKED', 'RESULT_SUBMITTED'], 'BLOCKED': ['IN_PROGRESS', 'READY'], 'RESULT_SUBMITTED': ['CHANGES_REQUIRED', 'ACCEPTED'], 'CHANGES_REQUIRED': ['IN_PROGRESS'], 'ACCEPTED': ['CLOSED'], 'CLOSED': []}
 
 def load(path):
@@ -96,6 +106,9 @@ def run(a):
             if p.exists():
                 raise ValueError('Story already exists')
             s = dict(id=sid, title=a.title, requester=a.actor, description=Path(a.body_file).read_text(encoding='utf-8'), state='PROPOSED', assignee=None, dependencies=a.depends, comments=[], review=None, handover_ack=None)
+            if a.image_brief:
+                s['kind'] = 'image'
+                s['image_brief'] = validate_image(load(Path(a.image_brief)))
             save(p, s)
             return event(root, a.actor, 'PROPOSED', dict(story=sid))
         p = root / 'stories' / (valid(a.id) + '.json')
@@ -105,11 +118,18 @@ def run(a):
         elif a.command == 'ready':
             if a.actor not in config['authority'] or s['state'] != 'PROPOSED':
                 raise ValueError('Only triage authority can ready a proposal')
+            if s.get('kind') == 'image':
+                validate_image(s['image_brief'])
+                s['generation_authorization'] = dict(actor=a.actor, evidence=a.evidence)
             s['state'] = 'READY'
             event(root, a.actor, 'READY', dict(story=a.id, evidence=a.evidence))
         elif a.command == 'claim':
             if a.actor in ('researcher2', 'coordinator') or s['state'] != 'READY' or s['assignee']:
                 raise ValueError('Ineligible actor, state or duplicate claim')
+            if s.get('kind') == 'image':
+                validate_image(s['image_brief'])
+                if a.actor != 'auditor3' or not s.get('generation_authorization'):
+                    raise ValueError('Image generation reserved for Auditor3 with authorized brief')
             for existing in (root / 'stories').glob('*.json'):
                 other = load(existing)
                 if other['assignee'] == a.actor and other['state'] in ('IN_PROGRESS', 'CHANGES_REQUIRED'):
@@ -150,10 +170,10 @@ def parser():
     sub.add_parser('init')
     for cmd in ['status', 'check']: sub.add_parser(cmd)
     q = sub.add_parser('inbox'); q.add_argument('--all', action='store_true')
-    q = sub.add_parser('overdue'); q.add_argument('--minutes', type=int, default=8)
+    q = sub.add_parser('overdue'); q.add_argument('--minutes', type=int, default=10)
     q = sub.add_parser('send'); q.add_argument('--to', required=True, choices=AGENTS); q.add_argument('--subject', required=True); q.add_argument('--body-file', required=True); q.add_argument('--reply-to')
     q = sub.add_parser('ack'); q.add_argument('id'); q.add_argument('--evidence', required=True)
-    q = sub.add_parser('propose'); q.add_argument('id'); q.add_argument('--title', required=True); q.add_argument('--body-file', required=True); q.add_argument('--depends', nargs='*', default=[])
+    q = sub.add_parser('propose'); q.add_argument('id'); q.add_argument('--title', required=True); q.add_argument('--body-file', required=True); q.add_argument('--depends', nargs='*', default=[]); q.add_argument('--image-brief', help='Complete image brief JSON; creates an image story')
     for cmd in ['ready', 'claim', 'state', 'comment']:
         q = sub.add_parser(cmd); q.add_argument('id')
         if cmd == 'comment': q.add_argument('--text', required=True)
