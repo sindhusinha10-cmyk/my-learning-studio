@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Canonical promotion tool. Enforces fail-closed gate check via check_gate.py before promotion."""
+"""Canonical promotion tool. Enforces fail-closed gate check and atomic safe file promotion."""
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
-import shutil
 import sys
 
 spec_path = Path(__file__).resolve().parent.parent / 'work' / 'researcher-2' / 'governance' / 'check_gate.py'
@@ -24,6 +24,14 @@ APPROVED_DEST_ROOTS = [
     Path('english/book/src'),
     Path('canonical')  # allowed for testing
 ]
+
+# Canonical chapter mapping rules
+CHAPTER_DEST_MAP = {
+    'TEST_H01': Path('canonical/final.html'),
+    'H16': Path('history/book/src/16-advent-europeans-expansion-v2.html'),
+    'H17': Path('history/book/src/17-great-revolt-1857.html'),
+    'H20': Path('history/book/src/20-gandhian-era-mass-movements.html'),
+}
 
 def promote(root: Path, manifest_path: Path, dest_path: Path = None, validate_only: bool = False) -> bool:
     root = root.resolve()
@@ -54,11 +62,13 @@ def promote(root: Path, manifest_path: Path, dest_path: Path = None, validate_on
     
     log_file = root / 'work' / 'canonical-promotions.log'
     log_file.parent.mkdir(parents=True, exist_ok=True)
+    chapter_id = manifest.get('chapter_id')
+    expected_hash = manifest.get('artifact', {}).get('sha256')
     
     if validate_only:
-        print(f"VALIDATE-ONLY: Gate check passed for chapter {manifest.get('chapter_id')}. No files copied.")
+        print(f"VALIDATE-ONLY: Gate check passed for chapter {chapter_id}. No files copied.")
         with open(log_file, 'a', encoding='utf-8') as f:
-            f.write(f"VALIDATED: chapter={manifest.get('chapter_id')} manifest={manifest_path.name} sha256={manifest.get('artifact', {}).get('sha256')}\n")
+            f.write(f"VALIDATED: chapter={chapter_id} manifest={manifest_path.name} sha256={expected_hash}\n")
         return True
         
     if not dest_path:
@@ -73,11 +83,18 @@ def promote(root: Path, manifest_path: Path, dest_path: Path = None, validate_on
         return False
         
     rel_dest = dest_path.relative_to(root)
-    allowed = any(rel_dest.is_relative_to(approved) for approved in APPROVED_DEST_ROOTS)
-    if not allowed:
-        print(f"POLICY ERROR: Destination {rel_dest} is not in approved canonical directories: {[str(d) for d in APPROVED_DEST_ROOTS]}", file=sys.stderr)
+    allowed_root = any(rel_dest.is_relative_to(approved) for approved in APPROVED_DEST_ROOTS)
+    if not allowed_root:
+        print(f"POLICY ERROR: Destination {rel_dest} is not in approved canonical directories.", file=sys.stderr)
         return False
         
+    # Chapter-to-target mapping check
+    if chapter_id in CHAPTER_DEST_MAP:
+        expected_dest = root / CHAPTER_DEST_MAP[chapter_id]
+        if dest_path != expected_dest:
+            print(f"POLICY ERROR: Destination {rel_dest} does not match canonical mapping for {chapter_id} ({CHAPTER_DEST_MAP[chapter_id]}).", file=sys.stderr)
+            return False
+            
     source_rel = manifest.get('artifact', {}).get('path')
     if not source_rel:
         print("ERROR: Manifest missing artifact path.", file=sys.stderr)
@@ -87,26 +104,35 @@ def promote(root: Path, manifest_path: Path, dest_path: Path = None, validate_on
         print(f"ERROR: Source artifact not found: {source_path}", file=sys.stderr)
         return False
         
-    # Re-verify source hash immediately before copying
-    current_source_hash = hashlib.sha256(source_path.read_bytes()).hexdigest()
-    expected_hash = manifest.get('artifact', {}).get('sha256')
+    # Read source data once into memory to eliminate check/copy race
+    source_bytes = source_path.read_bytes()
+    current_source_hash = hashlib.sha256(source_bytes).hexdigest()
     if current_source_hash != expected_hash:
-        print(f"INTEGRITY ERROR: Source file changed on disk between check and copy! Expected {expected_hash}, got {current_source_hash}", file=sys.stderr)
+        print(f"INTEGRITY ERROR: Source file changed on disk! Expected {expected_hash}, got {current_source_hash}", file=sys.stderr)
         return False
         
+    # Atomic promotion via staging file in the target directory
     dest_path.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(source_path, dest_path)
+    temp_stage = dest_path.parent / f".tmp_{dest_path.name}_{os.getpid()}"
     
-    # Verify written destination hash
-    dest_hash = hashlib.sha256(dest_path.read_bytes()).hexdigest()
-    if dest_hash != expected_hash:
-        print(f"INTEGRITY ERROR: Written destination hash mismatch! Expected {expected_hash}, got {dest_hash}", file=sys.stderr)
-        dest_path.unlink(missing_ok=True)
+    try:
+        temp_stage.write_bytes(source_bytes)
+        staged_hash = hashlib.sha256(temp_stage.read_bytes()).hexdigest()
+        if staged_hash != expected_hash:
+            print(f"INTEGRITY ERROR: Staged byte hash mismatch! Expected {expected_hash}, got {staged_hash}", file=sys.stderr)
+            temp_stage.unlink(missing_ok=True)
+            return False
+            
+        # Atomic replacement: replaces dest_path without ever deleting it first
+        os.replace(temp_stage, dest_path)
+    except Exception as exc:
+        temp_stage.unlink(missing_ok=True)
+        print(f"ERROR during atomic file replacement: {exc}", file=sys.stderr)
         return False
         
-    print(f"Successfully promoted {source_rel} to {rel_dest} (SHA256: {dest_hash[:16]}...)")
+    print(f"Successfully promoted {source_rel} to {rel_dest} (SHA256: {expected_hash[:16]}...)")
     with open(log_file, 'a', encoding='utf-8') as f:
-        f.write(f"PROMOTED: chapter={manifest.get('chapter_id')} manifest={manifest_path.name} sha256={dest_hash} dest={rel_dest}\n")
+        f.write(f"PROMOTED: chapter={chapter_id} manifest={manifest_path.name} sha256={expected_hash} dest={rel_dest}\n")
         
     return True
 

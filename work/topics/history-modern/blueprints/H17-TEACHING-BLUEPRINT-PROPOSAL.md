@@ -3,9 +3,9 @@
 FROM: Antigravity / Chief System Orchestrator  
 TO: Researcher 2 (Forensic Auditor & Evidence Reviewer), DeepAI AVD Chapter Architect, and Main Architect  
 DATE: 2026-11-19  
-STATUS: PROPOSED, EVIDENCE-GATHERED, SUBMITTED FOR INDEPENDENT PEER CHALLENGE  
+STATUS: PROPOSED_BLUEPRINT_PENDING_CITATION_LOCK
 TARGET CANONICAL ARTIFACT: `history/book/src/17-great-revolt-1857.html`  
-SYLLABUS GROUNDING: MPPSC Paper 1 (Modern Indian History & Modern History of Madhya Pradesh)  
+SYLLABUS GROUNDING: MPPSC 2024 Revised Syllabus, Paper 1, General Studies 1, Part A, Unit 4 & Unit 5 (Modern History of India and Freedom Movement in Madhya Pradesh)  
 INVARIANTS: STRICT ZERO EM-DASHES, ZERO EN-DASHES (HYPHENS, COLONS, OR PARENTHESES ONLY)  
 
 ---
@@ -121,19 +121,20 @@ Unlike generic national textbooks that ignore Central India, this blueprint inte
 
 In accordance with root `AGENTS.md` Section 3.3, all exam practice, worked answers, and revision aids are strictly segregated to the end of the module. They do not interrupt the teaching prose.
 
-### Part A: Compact Revision Companion (2 Pages)
+### Part A: Compact Revision Companion
 - Chronological anchor dates (1765 Diwani to 1859 Shivpuri).
 - Core statutory and proclamation landmarks (1856 Act, 1858 Act, 1858 Proclamation).
 - Regional leaders and British opponents summary ledger.
 
-### Part B: MPPSC Exam Practice Decoders
-- **3-Marker Precision Drills (Under 20-25 words):**
+### Part B: MPPSC Exam Practice Decoders (Aligned with MPPSC 2024 Exam Scheme)
+Official examination pattern: MPPSC State Services Examination (Revised 2024 Pattern), Paper 1, General Studies 1, Part A:
+- **Very Short Answer Questions (Word limit ~15-20 words as prescribed by MPPSC):**
   - Kunwar Singh, Rani Avantibai, Saadat Khan, Shankar Shah, Peel Commission.
-- **5-Marker Analytical Bullets (50-60 words with hand-drawn visual sketch):**
+- **Short Answer Questions (Word limit ~50 words as prescribed by MPPSC):**
   - Discuss the socio-religious causes of the Revolt of 1857.
   - Explain the contribution of Madhya Pradesh leaders in the 1857 uprising.
   - What were the main provisions of Queen Victoria's Proclamation of 1858?
-- **11-Marker Comprehensive Blueprints (200 words with multi-pillar evaluation):**
+- **Long Answer Questions (Word limit ~200 words as prescribed by MPPSC):**
   - "The Revolt of 1857 was feudal in its leadership, sepoy in its fighting core, and agrarian in its popular base." Critically evaluate this statement.
   - Analyze the strategic and political reasons for the failure of the 1857 uprising.
 

@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 REF = 'refs/remotes/origin/arena/deepai-master-factory'
-MAILBOXES = ('auditor3', 'deepai-avd', 'deepai-legion', 'arena-researcher2')
+MAILBOXES = ('auditor-3', 'auditor3', 'deepai-avd', 'deepai-legion', 'arena-researcher2')
 
 def git_text(*args):
     result = subprocess.run(['git', '-C', str(ROOT), *args], capture_output=True, text=True, timeout=10)
