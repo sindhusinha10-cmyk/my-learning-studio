@@ -65,6 +65,28 @@ class CoordinationTests(unittest.TestCase):
         self.assertFalse((self.root / 'stories/IMG-X.json').exists())
     def test_template_not_ready(self):
         with self.assertRaises(ValueError): c.validate_image({key: 'REPLACE: placeholder' for key in c.IMAGE_FIELDS})
+    def test_subtask_progress_does_not_accept_story(self):
+        self.story(); self.call('kilo', 'claim', 'US-X', '--evidence', 'ref')
+        result = self.call('kilo', 'comment', 'US-X', '--text', 'Actual output ref', '--subtask', 'source-check', '--progress', 'DONE')
+        self.assertEqual(result['subtasks']['source-check']['state'], 'DONE')
+        self.assertEqual(result['state'], 'IN_PROGRESS')
+        with self.assertRaises(ValueError): self.call('auditor3', 'comment', 'US-X', '--text', 'override', '--subtask', 'source-check', '--progress', 'DONE')
+    def test_review_reservation(self):
+        self.story(); self.call('kilo', 'claim', 'US-X', '--evidence', 'ref')
+        self.call('kilo', 'state', 'US-X', '--state', 'RESULT_SUBMITTED', '--evidence', 'result')
+        self.call('auditor3', 'review-claim', 'US-X', '--evidence', 'non-author declaration')
+        with self.assertRaises(ValueError): self.call('chief', 'review-claim', 'US-X', '--evidence', 'duplicate')
+        with self.assertRaises(ValueError): self.call('chief', 'state', 'US-X', '--state', 'ACCEPTED', '--evidence', 'interference')
+        self.call('auditor3', 'state', 'US-X', '--state', 'CHANGES_REQUIRED', '--evidence', 'findings')
+        self.call('kilo', 'state', 'US-X', '--state', 'IN_PROGRESS', '--evidence', 'repair')
+        result = self.call('kilo', 'state', 'US-X', '--state', 'RESULT_SUBMITTED', '--evidence', 'new bytes')
+        self.assertNotIn('review_claim', result)
+    def test_features_missing_records_are_not_done(self):
+        catalog = Path(self.t.name) / 'catalog.json'
+        catalog.write_text(json.dumps({'features':[{'id':'F-X','stories':['US-MISSING']}], 'subtasks':{}}))
+        result = self.call('chief', 'features', '--catalog', str(catalog))
+        self.assertEqual(result[0]['accepted'], 0)
+        self.assertEqual(result[0]['stories'][0]['state'], 'NOT_INTEGRATED')
     def test_lock(self):
         with c.locked(self.root):
             with self.assertRaises(ValueError): self.call('chief', 'init')

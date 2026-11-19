@@ -58,6 +58,17 @@ def event(root, actor, kind, data):
 
 def run(a):
     root = Path(a.root).resolve()
+    if a.command == 'features':
+        catalog = load(Path(a.catalog))
+        output = []
+        for feature in catalog['features']:
+            rows = []
+            for sid in feature['stories']:
+                path = root / 'stories' / (valid(sid) + '.json')
+                story = load(path) if path.exists() else {}
+                rows.append(dict(id=sid, state=story.get('state', 'NOT_INTEGRATED'), assignee=story.get('assignee'), subtasks={key: story.get('subtasks', {}).get(key, {'state': 'NOT_REPORTED'}) for key in catalog['subtasks'].get(sid, [])}))
+            output.append(dict(feature=feature, stories=rows, accepted=sum(row['state'] in ('ACCEPTED','CLOSED') for row in rows), total=len(rows)))
+        return output
     if a.command in ('status', 'check', 'inbox', 'overdue'):
         messages = [load(p) for p in sorted((root / 'mail').glob('*/*.json'))]
         stories = [load(p) for p in sorted((root / 'stories').glob('*.json'))]
@@ -114,7 +125,23 @@ def run(a):
         p = root / 'stories' / (valid(a.id) + '.json')
         s = load(p)
         if a.command == 'comment':
-            s['comments'].append(event(root, a.actor, 'COMMENT', dict(story=a.id, text=a.text)))
+            if bool(a.subtask) != bool(a.progress):
+                raise ValueError('Use --subtask and --progress together')
+            if a.subtask:
+                valid(a.subtask)
+                if a.actor != s.get('assignee') and a.actor not in config['authority']:
+                    raise ValueError('Only assignee or triage authority updates execution subtask progress')
+            entry = event(root, a.actor, 'COMMENT', dict(story=a.id, text=a.text, subtask=a.subtask, progress=a.progress))
+            s['comments'].append(entry)
+            if a.subtask:
+                s.setdefault('subtasks', {})[a.subtask] = dict(state=a.progress, actor=a.actor, evidence=a.text, event=entry['id'])
+        elif a.command == 'review-claim':
+            if s['state'] != 'RESULT_SUBMITTED' or a.actor == s.get('assignee') or a.actor not in config['reviewers']:
+                raise ValueError('Eligible non-author reviewer and submitted result required')
+            if s.get('review_claim'):
+                raise ValueError('Reviewer already reserved; do not duplicate')
+            s['review_claim'] = dict(actor=a.actor, evidence=a.evidence)
+            event(root, a.actor, 'REVIEW_RESERVED', dict(story=a.id, evidence=a.evidence))
         elif a.command == 'ready':
             if a.actor not in config['authority'] or s['state'] != 'PROPOSED':
                 raise ValueError('Only triage authority can ready a proposal')
@@ -146,6 +173,8 @@ def run(a):
             if target in ('ACCEPTED', 'CHANGES_REQUIRED'):
                 if a.actor == s['assignee'] or a.actor not in config['reviewers']:
                     raise ValueError('Independent designated reviewer required')
+                if s.get('review_claim') and s['review_claim']['actor'] != a.actor:
+                    raise ValueError('Another reviewer owns this review round')
                 s['review'] = dict(actor=a.actor, evidence=a.evidence)
             elif target == 'CLOSED':
                 # Receiver must acknowledge the handover, not the submitting worker.
@@ -157,6 +186,9 @@ def run(a):
                 raise ValueError('Only assignee changes execution state')
             if target == 'READY':
                 s['assignee'] = None
+            if target == 'RESULT_SUBMITTED':
+                s.pop('review_claim', None)
+                s['review'] = None
             s['state'] = target
             event(root, a.actor, 'STATE', dict(story=a.id, state=target, evidence=a.evidence))
         save(p, s)
@@ -168,15 +200,17 @@ def parser():
     p.add_argument('--actor', required=True, choices=AGENTS)
     sub = p.add_subparsers(dest='command', required=True)
     sub.add_parser('init')
+    q = sub.add_parser('features'); q.add_argument('--catalog', default='work/backlog/features/catalog.json')
     for cmd in ['status', 'check']: sub.add_parser(cmd)
     q = sub.add_parser('inbox'); q.add_argument('--all', action='store_true')
     q = sub.add_parser('overdue'); q.add_argument('--minutes', type=int, default=10)
     q = sub.add_parser('send'); q.add_argument('--to', required=True, choices=AGENTS); q.add_argument('--subject', required=True); q.add_argument('--body-file', required=True); q.add_argument('--reply-to')
     q = sub.add_parser('ack'); q.add_argument('id'); q.add_argument('--evidence', required=True)
     q = sub.add_parser('propose'); q.add_argument('id'); q.add_argument('--title', required=True); q.add_argument('--body-file', required=True); q.add_argument('--depends', nargs='*', default=[]); q.add_argument('--image-brief', help='Complete image brief JSON; creates an image story')
-    for cmd in ['ready', 'claim', 'state', 'comment']:
+    for cmd in ['ready', 'claim', 'state', 'comment', 'review-claim']:
         q = sub.add_parser(cmd); q.add_argument('id')
-        if cmd == 'comment': q.add_argument('--text', required=True)
+        if cmd == 'comment':
+            q.add_argument('--text', required=True); q.add_argument('--subtask'); q.add_argument('--progress', choices=['PENDING','IN_PROGRESS','BLOCKED','SUBMITTED','DONE'])
         else: q.add_argument('--evidence', required=True)
         if cmd == 'state':
             q.add_argument('--state', required=True, choices=list(TRANSITIONS)); q.add_argument('--handover')

@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "features": [
+    {
+      "id": "F-H17",
+      "title": "H17 full acceptance",
+      "stories": [
+        "US-01",
+        "US-05",
+        "US-10",
+        "US-11",
+        "US-12"
+      ],
+      "policy": "ACTIVE_CHAPTER_PRIORITY"
+    },
+    {
+      "id": "F-H20",
+      "title": "H20 evidence and design",
+      "stories": [
+        "US-04",
+        "US-06",
+        "US-09"
+      ],
+      "policy": "BOUNDED_RESEARCH_DESIGN_NOT_PARALLEL_RELEASE"
+    },
+    {
+      "id": "F-EVIDENCE",
+      "title": "Cross-chapter source and syllabus evidence",
+      "stories": [
+        "US-07"
+      ],
+      "policy": "COORDINATE_CLAIM_SUBSETS"
+    },
+    {
+      "id": "F-COMPLIANCE",
+      "title": "Independent compliance and probe quality",
+      "stories": [
+        "US-02",
+        "US-03"
+      ],
+      "policy": "AUDITOR3_EXISTING_ASSIGNMENT_AWAITING_ACK"
+    },
+    {
+      "id": "F-OPERATIONS",
+      "title": "Existing instruction and pool reconciliation",
+      "stories": [
+        "US-08",
+        "US-13"
+      ],
+      "policy": "BOUNDED_SUPPORT_NOT_NEW_INFRASTRUCTURE"
+    }
+  ],
+  "subtasks": {
+    "US-01": [
+      "freeze-input",
+      "retest-findings",
+      "source-disposition"
+    ],
+    "US-02": [
+      "rule-inventory",
+      "requirement-matrix",
+      "execution-sample",
+      "authority-check",
+      "source-visual-check",
+      "transport-check",
+      "safety-check",
+      "finding-report"
+    ],
+    "US-03": [
+      "classify-goals",
+      "write-stimuli",
+      "reasoning-failure-criteria",
+      "submit-independent-review"
+    ],
+    "US-04": [
+      "reconcile-existing-assets",
+      "source-design-briefs",
+      "submit-visual-evidence"
+    ],
+    "US-05": [
+      "verify-accepted-hashes",
+      "place-in-owned-staging",
+      "render-print-check"
+    ],
+    "US-06": [
+      "reconcile-existing-design",
+      "claim-source-placement",
+      "bounded-design-submission"
+    ],
+    "US-07": [
+      "select-unresolved-subset",
+      "inspect-sources-syllabus",
+      "publish-locators-limits"
+    ],
+    "US-08": [
+      "inventory-active-conflicts",
+      "review-clause-patch",
+      "owner-applies",
+      "independent-retest"
+    ],
+    "US-09": [
+      "bind-bytes-environment",
+      "rerun-harness",
+      "explain-failures",
+      "independent-review"
+    ],
+    "US-10": [
+      "inspect-candidate-briefs",
+      "source-meaning-rights-review",
+      "accessibility-print-review",
+      "per-asset-decision"
+    ],
+    "US-11": [
+      "freeze-scope",
+      "review-explanations-prerequisites",
+      "review-coverage-practice",
+      "publish-repairs"
+    ],
+    "US-12": [
+      "assemble-reviewed-inputs",
+      "source-teaching-review",
+      "browser-accessibility-print",
+      "repair-retest",
+      "architect-decision",
+      "owner-url-feedback"
+    ],
+    "US-13": [
+      "reconcile-real-states",
+      "pilot-claim-progress-review",
+      "verify-receiver-adoption",
+      "legacy-retirement-gates"
+    ]
+  }
+}
