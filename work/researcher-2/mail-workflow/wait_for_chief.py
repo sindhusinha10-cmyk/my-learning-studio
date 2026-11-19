@@ -32,6 +32,19 @@ def inspect(message):
         if not code:
             for block in matching(text, message):
                 result['matches'].append({'commit': commit.strip(), 'path': 'work/mailboxes/arena-researcher2/DISPATCH.md', 'text': block})
+        code, files = transport.run('ls-tree', '-r', '--name-only', ref, 'work/coordination-v1/data/mail/researcher2')
+        if not code:
+            for path in files.splitlines():
+                if not path.endswith('.json'): continue
+                code, raw = transport.run('show', ref + ':' + path)
+                if code: continue
+                try:
+                    mail = json.loads(raw)
+                except ValueError:
+                    result['errors'].append(path + ': invalid JSON'); continue
+                # A receipt must still be read; match only Chief incoming mail linked to request.
+                if mail.get('sender') == 'chief' and (mail.get('reply_to') == message or re.search(r'(?<![A-Za-z0-9_-])' + re.escape(message) + r'(?![A-Za-z0-9_-])', mail.get('subject', ''))):
+                    result['matches'].append({'commit': commit.strip(), 'path': path, 'mail': mail})
     return result
 
 def main():
