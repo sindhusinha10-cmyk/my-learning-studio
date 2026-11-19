@@ -1,87 +1,61 @@
 {
   "registryId": "STAGING-H20-TASK-REGISTRY-001",
-  "updatedAt": "wave-1-dispatch",
+  "updatedAt": "post-lane-D, figures and chapter review in flight",
   "lane": "Stream B / H20",
-  "controller": "DeepAI Legion Stream B Chapter Architect (DeepAI Code thread d6953b5c-d460-44c0-a3fb-dfd255afc863)",
-  "branch": "arena/deepai-master-factory (no branch switch performed)",
+  "controller": "DeepAI Legion Stream B Chapter Architect (DeepAI Code thread d6953b5c)",
+  "branch": "arena/deepai-master-factory",
   "launchPack": {
     "source": "origin/arena/0bc8aeb1-mp",
     "commit": "0cbf9274",
-    "files": [
-      "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-STREAM-B-LAUNCH.md",
-      "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-RECONCILIATION-REVIEW.md",
-      "work/researcher-2/knowledge-base/deepai-prompt-design/H20-KILO-FIRST-TASK.md",
-      "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-CHIEF1-BRIEF.md"
-    ],
-    "note": "Architect baseline ef6862eb not present in any local or remote ref inspected; mapping accepted per approved mapping in launch pack as directed. Do not ask owner again."
+    "note": "Architect baseline ef6862eb absent from every local and remote ref inspected; mapping accepted per the approved mapping in the launch pack as directed."
   },
   "freeRoutePolicy": {
-    "admitted": ["deepai/deepseek-v4.1-flash (tough authoring/research, per FREE-MODEL-ADMISSION-MATRIX)", "deepai/qwen-3.8-flash (independent review, per matrix)"],
-    "ownerDirective": "Owner directed 2026-11-18 (this thread): use multiple free specialist subagents, no single-agent overload; DeepSeek for the tough work. Additional deepai-provider free flash routes (minimax-m3.1-flash, glm-5.3-flash) admitted as specialist/technical lanes under this owner directive; recorded here as the owner exception. Metered Cline routes remain NOT admitted.",
-    "concurrency": "Orchestrator enforces max 2 concurrent DeepAI subagents; dispatch queue below."
+    "admitted": ["deepai/deepseek-v4.1-flash", "deepai/qwen-3.8-flash"],
+    "ownerDirective": "Use multiple free specialist subagents, DeepSeek for the tough work, no single-agent overload. Additional deepai-provider flash routes (minimax-m3.1-flash, glm-5.3-flash) used as specialist lanes under this owner directive. No metered route called.",
+    "concurrency": "Runtime hard cap: 2 concurrent DeepAI subagents. Queued dispatch used throughout; no worker was interrupted."
   },
-  "tasks": [
-    {
-      "id": "H20-D1-NATIONAL",
-      "model": "deepai/deepseek-v4.1-flash",
-      "role": "research: national narrative 1915-1942",
-      "output": "staging-h20/dossiers/D1-NATIONAL-NARRATIVE.md",
-      "status": "RUNNING",
-      "taskId": "node:delegated-task:...adf0e605-c2ed-475b-ac69-7ac67022f689"
-    },
-    {
-      "id": "H20-S3-SOURCE-INTAKE",
-      "model": "deepai/qwen-3.8-flash",
-      "role": "library verification: editions, hashes, locators, mp_gk searches",
-      "output": "staging-h20/P1-SOURCE-INTAKE.md",
-      "status": "RUNNING",
-      "taskId": "node:delegated-task:...a6533b12-3ec5-431f-a8bd-e578fbd6ba88"
-    },
-    {
-      "id": "H20-S3-SOURCE-INTAKE",
-      "model": "deepai/qwen-3.8-flash",
-      "role": "library verification: editions, hashes, locators, mp_gk searches",
-      "output": "staging-h20/P1-SOURCE-INTAKE.md",
-      "status": "COMPLETED",
-      "resultDigest": "Spectrum_Brief verified as 2017 23rd ed (matches Researcher2); file named 2020 actually 2019 print; per-edition locators observed for NCM ch16 / CDM ch19 / Quit India ch23 in both editions (no cross-edition page transfer); NCERT Part3 Theme Eleven at print p288 = PDF p34; Grover, supM 8-11 and 15.tribal are image-only (edition unverifiable, pending OCR); mp_gk PDFs have NO text layer so Charan Paduka/Korku/Betul searches are NOT_FOUND-IN-TEXT-LAYER (not proof of absence); rights: short-locator citation only, Telegram watermark strings barred. Peer message with verified locators sent to D1."
-    },
-    {
-      "id": "H20-D2-MP",
-      "model": "deepai/deepseek-v4.1-flash",
-      "role": "research: MP participation leads verification",
-      "output": "staging-h20/dossiers/D2-MP-PARTICIPATION.md",
-      "status": "RUNNING",
-      "taskId": "node:delegated-task:...566c10de-99e9-496e-abfb-86bace9a6db6",
-      "note": "Task updated with S3 findings: local mp_gk/modern supM PDFs are image-only; D2 instructed to treat them as PENDING_OCR and attribute from canonical literature memory instead."
-    },
-    {
-      "id": "H20-S4-CHAPTER-AUDIT",
-      "model": "deepai/minimax-m3.1-flash",
-      "role": "technical audit of existing draft and sibling conventions",
-      "output": "staging-h20/S4-CHAPTER-AUDIT.md",
-      "status": "QUEUED_SLOT_LIMIT"
-    },
-    {
-      "id": "H20-S5-KILO-RUNTIME",
-      "model": "deepai/glm-5.3-flash",
-      "role": "Kilo listener/runtime audit and honest dispatch record",
-      "output": "staging-h20/kilo/S5-RUNTIME-AUDIT.md",
-      "status": "QUEUED_SLOT_LIMIT"
-    }
+  "completedWorkers": [
+    {"id": "H20-D1-NATIONAL", "model": "deepai/deepseek-v4.1-flash", "output": "dossiers/D1-NATIONAL-NARRATIVE.md", "result": "160 claims, 731 lines, zero dashes"},
+    {"id": "H20-S3-SOURCE-INTAKE", "model": "deepai/qwen-3.8-flash", "output": "P1-SOURCE-INTAKE.md + source-intake-notes.md", "result": "9 modern sources hashed; Spectrum 2017 vs 2019 prints separated; image-only files identified; mp_gk text-layer absence recorded as file-specific, not library-wide"},
+    {"id": "H20-D2-MP", "model": "deepai/deepseek-v4.1-flash", "output": "dossiers/D2-MP-PARTICIPATION.md", "result": "30 claims; Charan Paduka corrected to 14 Jan 1931 Urmil river Chhatarpur; princely-state Quit India list refuted; Jalgaon geography error refuted"},
+    {"id": "H20-S4-CHAPTER-AUDIT", "model": "deepai/minimax-m3.1-flash", "output": "S4-CHAPTER-AUDIT.md", "result": "found two live draft defects: Hunter whitewash wording, Matangini Hazra age 73 vs about 49; CSS and skeleton conventions extracted"},
+    {"id": "H20-S5-KILO-RUNTIME", "model": "deepai/glm-5.3-flash", "output": "kilo/S5-RUNTIME-AUDIT.md + kilo/KILO-DISPATCH-RECORD.md", "result": "listener absent from all 19 refs; FILE_OBSERVER_ONLY inherited from code review; dispatch status PREPARED_NOT_SENT, no receipt invented"},
+    {"id": "H20-B1-BLUEPRINT", "model": "deepai/deepseek-v4.1-flash", "output": "H20-BLUEPRINT.md + H20-BLUEPRINT-STRUCTURE.json", "result": "12 sections, 4 lanes, 5 visuals, 8 tables, 8 corrections, 6 divergences"},
+    {"id": "H20-R1-CHALLENGE", "model": "deepai/qwen-3.8-flash", "output": "H20-BLUEPRINT-CHALLENGE-R1.md", "result": "CHANGES_REQUESTED, 12 findings including ledger numeral conflicts and a template re-smuggle"},
+    {"id": "H20-B2-REPAIR", "model": "deepai/deepseek-v4.1-flash", "output": "H20-BLUEPRINT-R2.md + H20-REPAIR-LOG-R2.md", "result": "11 REPAIRED, 3 ESCALATED behind print gates rather than invented answers"},
+    {"id": "H20-LA", "model": "deepai/deepseek-v4.1-flash", "output": "drafts/lane-a-bridge-to-1919.md", "result": "3,910 words, 111 markers, C-01/C-03/C-04/C-05/C-06 applied"},
+    {"id": "H20-LB", "model": "deepai/deepseek-v4.1-flash", "output": "drafts/lane-b-khilafat-to-purna.md", "result": "3,997 words, 38 claims, three launch dates separated, three withdrawal explanations disclosed"},
+    {"id": "H20-LC", "model": "deepai/qwen-3.8-flash", "output": "drafts/lane-c-cdm-to-quit-india.md", "result": "5,247 words, 63 claims, div-03 to div-08 disclosed, Matangini Hazra omitted pending a row"},
+    {"id": "H20-LD", "model": "deepai/deepseek-v4.1-flash", "output": "drafts/lane-d-mp-synthesis-companion.md", "result": "MP 1,398 words inside allow-list, synthesis 1,390, companion 1,198, gap register, T-06/T-07/FIG-H20.3 build specs"}
   ],
-  "charterConflicts": [
-    {
-      "id": "R-L03-CLARIF-001",
-      "issue": "Launch pack reintroduces mandatory Trigger/Mechanism/Outcome/ExamTrap modules, word caps, answer bands, fixed visual quotas; owner rejected compulsory lesson boxes and quotas.",
-      "resolution": "Use the four-phase reasoning as drafting discipline; reader surface stays free-form; no fixed counts. Record in P0-CHARTER.md section 8; escalate as focused architect clarification, not a blocker."
-    }
+  "inFlight": [
+    {"id": "H20-R2-CHAPTER-REVIEW", "model": "deepai/qwen-3.8-flash", "output": "H20-CHAPTER-REVIEW-R2.md"},
+    {"id": "H20-F1-FIGURES", "model": "deepai/minimax-m3.1-flash", "output": "figures/figures.html"}
+  ],
+  "buildState": {
+    "builder": "build/build_staging.py",
+    "output": "h20-staging.html",
+    "sections": 12,
+    "tables": 10,
+    "words": 25488,
+    "claimsResolved": 167,
+    "ledgerRows": 190,
+    "tests": {"T1": "PASS", "T2": "PASS", "T3": "PASS", "T4": "PASS", "T5": "NOT_RUN", "T6": "PASS"}
+  },
+  "openGates": [
+    "div-07: the 42-of-141 versus 42-of-101 denominator needs one page re-read before print",
+    "div-08: Award seats 78 versus 71 need one page re-read; both currently ship only in disclosure form",
+    "NR-01 to NR-03: coverage rows for the 1940-42 sequence (August Offer, individual satyagraha, Cripps) are unopened, so the Quit India section opens at Wardha and names the gap",
+    "T5 stays NOT_RUN until figures/figures.html is spliced in and re-tested",
+    "Chief1 reserved gate: packet staged, no Chief1 session exists on this host, no decision claimed"
   ],
   "chief1Channel": {
-    "attempted": "mcp broadcast_message to discoverable peers on this host/account (actual available channel)",
-    "result": "No Legion Chief1 session exists on this host; no reply. Decision packet staged in staging-h20/CHIEF1-DECISION-PACKET.md for reserved gates. Honest limitation recorded, no fabricated Chief1 response."
+    "attempted": "broadcast_message on the local peer channel",
+    "result": "No Legion Chief1 session on this host; no reply. Packet staged at CHIEF1-DECISION-PACKET.md. No response fabricated."
   },
   "kiloHandoff": {
     "task": "LEGION-H20-KILO-001",
-    "status": "PREPARED_NOT_SENT pending S5 runtime audit; listener classified FILE_OBSERVER_ONLY by Researcher2 (code-inspected); no real Kilo session available; no self-generated acknowledgment will be recorded."
+    "status": "PREPARED_NOT_SENT",
+    "reason": "listener absent from this repository on all 19 refs and FILE_OBSERVER_ONLY by code review; no verified adapter; no Kilo session contacted"
   }
 }
