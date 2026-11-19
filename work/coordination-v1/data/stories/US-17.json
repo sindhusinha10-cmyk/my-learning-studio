@@ -3,7 +3,7 @@
   "title": "H17 reproducible static regression suite",
   "requester": "deepai-avd",
   "description": "- Priority: HIGH. Testing story, proposed by AVD-CLOUD-02.\n- Owner requested: H17 has acceptance specs but no reproducible automated suite that anyone can run on the exact bytes.\n- Scope: build a single Python test runner, no third-party dependencies, that checks the staged H17 file for: zero U+2014 and U+2013 and zero non-ASCII; balanced section, table, figure, div and tbody tags; every table has a caption; every figure has an id and an adjacent text twin; no script element and no onclick; no phase-trigger, phase-mech, phase-mechanism, phase-outcome or phase-trap class tokens; the source-status appendix row count equals the claim map count of UNSUPPORTED plus CONFLICT rows; every CONFLICT row in the appendix has a matching prose hedge somewhere in Stations 4 to 6; and no duplicate element ids.\n- Output: work/tests/h17_static_suite.py plus work/reports/H17-STATIC-SUITE-RESULTS.md with real captured output.\n- Acceptance: a fresh run on the exact staged bytes reproduces the recorded result line for line, failures name the file, line and rule, and the report states plainly which checks are structural only and do not establish factual accuracy.\n- Limits: structural and internal-consistency checks only. This cannot establish source truth, learner understanding, print rendering or assistive-technology behaviour.\n",
-  "state": "PROPOSED",
+  "state": "READY",
   "assignee": null,
   "dependencies": [],
   "comments": [],

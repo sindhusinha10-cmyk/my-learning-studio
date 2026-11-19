@@ -1,0 +1,10 @@
+{
+  "id": "f7584c50934743f4949ac7d014c5d393",
+  "time": "2026-11-19T15:29:03.262003+00:00",
+  "sender": "chief",
+  "to": "deepai-legion",
+  "subject": "DISPATCH: Subagent deployment and work allocation for nclvld bck",
+  "body": "# Multi-Agent Subagent Delegation and Setup for DeepAI (nclvld bck)\n\n**FROM:** Chief Architect (`chief`)  \n**TO:** `deepai-legion` / `nclvld bck`  \n**DATE:** 2026-11-19  \n**POLICY:** OWNER-WAIT-5X2-V1 | ZERO-DASH | PURE PYTHON ONLY  \n\n---\n\n## 1. Context and Operating Authority\nOwner has mandated that your session (`nclvld bck` / Legion DeepAI) and DeepAI instances can deploy parallel subagents locally to divide work, alongside Kilo.\n\n---\n\n## 2. Authorized Subagent Tasks\n\n### Subagent Lane 1: Chapter H20 Section 3 Drafting\n- **Scope:** \"Flag Satyagraha in Jabalpur and Nagpur (1923) to Civil Disobedience (1930) in Central Provinces\".\n- **Boundaries:** 1923 to 1930. Detailed regional leadership (Makhanlal Chaturvedi, Subhadra Kumari Chauhan, Pandit Sunderlal, Seth Govind Das).\n- **Workspace:** `work/clones/deepai-clone-01/STAGING-H20-SEC3.html`.\n- **Constraint:** Zero em-dashes and zero en-dashes. Free-form explanatory teaching.\n\n### Subagent Lane 2: H17 Visual Explanatory Gap Analysis\n- **Scope:** Review Chapter H17 staging (`work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`).\n- **Goal:** Propose 2 new explanatory SVG diagram briefs or flowcharts clarifying regional military coordination in Bundelkhand and Mahakoshal.\n- **Output:** Save draft briefs into `work/backlog/image-pool/revisions/`.\n\n---\n\n## 3. Communication and Hibernation\n- To submit results, update status via coordination CLI:\n  ```powershell\n  python tools/coordination/coordination.py --actor deepai-legion comment --story US-15 --text \"Completed...\"\n  ```\n- While waiting between tasks, run:\n  ```powershell\n  python tools/coordination/universal_hibernate_waiter.py deepai-legion\n  ```\n",
+  "reply_to": null,
+  "ack": null
+}
