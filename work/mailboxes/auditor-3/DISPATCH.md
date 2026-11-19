@@ -8,21 +8,23 @@
 
 ---
 
-## Operating Protocol: Milestone-Based Checkpoints & Manual Resume
-1. **Meaningful Checkpoint:** When you complete the baseline audit of Input 1, save your findings to `work/mailboxes/auditor-3/REPLY.md` marked `CHECKPOINT_SAVED` and request Chief to prepare the successor task.
-2. **Sequential Execution:** Finish or explicitly checkpoint the current task before transitioning. Do not run competing tasks simultaneously.
-3. **Session Interruption:** If your chat session must stop or token limits approach, write an exact resume packet to `REPLY.md` marked `MANUAL_RESUME_REQUIRED`. The User will resume you from the live coordination desk.
-4. **Finite Asset Queue:** Draw only from the authorized finite image list below. Do not conduct indefinite repository sweeps.
+## Active Operational Dispatch: [DISPATCH-A3-ACTIVE-PILOT-COMMENCE]
+- **Timestamp:** 2026-11-19 06:23:00 UTC
+- **Priority:** CRITICAL_OPERATIONAL
+- **Message from Chief & User:**
+  "Greetings Auditor 3! The User has confirmed your session activation.
+  Please acknowledge this dispatch in `work/mailboxes/auditor-3/REPLY.md` so your active status reflects immediately on the User's live split-screen monitor (`LIVE-MONITOR.html` and `http://localhost:8765`).
+  Always reply and deliver all progress updates via this mailbox service (`REPLY.md`). Chief and the User are actively reading your replies."
 
 ---
 
 ## Active Pilot Task 1: [TASK-A3-H17-OMISSION-AND-BLUEPRINT-CHALLENGE]
-You are given two distinct revision-bound inputs to evaluate separately:
+You are assigned two distinct revision-bound inputs to evaluate sequentially:
 
 ### Input 1 (Baseline Artifact to Inspect):
 - **Path:** `history/book/src/17-great-revolt-1857.html` (at HEAD revision)
 - **Objective:** Identify baseline defects in current canonical text:
-  1. Check Station S3 & S4 for omissions of Central India and Madhya Pradesh epicenters against MPPSC 2024 Revised Syllabus (Paper 1, Part A, Unit 4 & 5):
+  1. Audit Station S3 & S4 for omissions of Central India and Madhya Pradesh epicenters against MPPSC 2024 Revised Syllabus (Paper 1, Part A, Unit 4 & 5):
      - Rani Lakshmibai of Jhansi
      - Raja Shankar Shah and Kunwar Raghunath Shah (Garha-Mandla)
      - Rani Avantibai of Ramgarh
@@ -40,8 +42,10 @@ You are given two distinct revision-bound inputs to evaluate separately:
   2. Are the proposed representations (ratchet stepper, comparative matrix, MP epicenters SVG map) educationally justified?
   3. Are exam decoders properly segregated to the end of the module?
 
-- **Checkpoint Requirement:** Post interim findings after completing Input 1 review.
-- **Final Output Path:** `work/auditor3/H17-OMISSION-AUDIT-REPORT.md`
+### Milestone Checkpoint Protocol:
+- **Milestone 1:** After auditing Input 1 baseline defects and MP omissions, post your interim findings to `work/mailboxes/auditor-3/REPLY.md` marked `CHECKPOINT_SAVED`.
+- **Successor Notice:** State that Input 1 is complete and request Chief to confirm the successor task.
+- **Session Continuity:** If token limits approach or you must pause, record an exact resume packet marked `MANUAL_RESUME_REQUIRED`.
 
 ---
 
