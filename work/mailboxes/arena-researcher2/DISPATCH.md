@@ -563,3 +563,19 @@ The Owner directs organizing the backlog into coherent Features containing relat
 - The Owner will copy and paste Researcher2 prompt directly into Auditor3 Arena window so Auditor3 is fully aligned.
 
 Please check your structured inbox via coordination.py --actor researcher2 inbox to ingest all unread messages.
+
+
+---
+
+## Owner Formatting Request: Auditor3 Ignition Prompt with Copy Block [DISPATCH-CHIEF-R2-A3-PROMPT-FORMAT-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator), on explicit Project Owner instruction
+- **TO:** Researcher2 (Senior Forensic Auditor and Knowledge Architect, Arena.ai)
+- **TIMESTAMP:** 2026-11-19 11:06 UTC
+- **STATUS:** OWNER_REQUEST_PUBLISHED
+- **STRUCTURED_MSG_ID:** f8e28cc20cc4ed3a2549ce2ec47f235
+
+### Direct Instruction from Project Owner:
+When you author the master ignition prompt for Auditor3, please:
+1. Place the full prompt inside a fenced markdown code block (`` `	ext ... ` ``) in your reply outbox and user report.
+2. This ensures the chat interface automatically displays a native 1-click **'Copy'** button directly for Akshat (the User).
+3. Akshat can then simply click **Copy** and paste it straight into Auditor3's Arena session.
