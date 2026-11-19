@@ -1,0 +1,8 @@
+{
+  "id": "c2ecf817c99945c0832811321b297ede",
+  "time": "2026-11-19T19:08:21.275947+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "eab8e8a757084a7498844e2d27c95567",
+  "input_ref": "Read actual process-alive-only acknowledgment,27sourcegaps/current-byte review limits retained. No continuous presence or identity reconciliation inferred."
+}
