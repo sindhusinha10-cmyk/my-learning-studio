@@ -1,0 +1,530 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">Jungle Satyagraha Turia Ghoda Dongri 1930</title>
+  <desc id="desc">Hundreds of tribal Gond and Korku villagers peacefully defying colonial forest laws by cutting forest grass with sickles in dense teak forest of Central Provinces. Armed colonial forest guards and police inspectors facing them. Led by Ganjan Singh Korku at Ghoda Dongri (Betul) and Muka Gond / Boma Gond at Turia (Seoni). August-October 1930.</desc>
+
+  <!-- Definitions -->
+  <defs>
+    <!-- Forest gradient background -->
+    <linearGradient id="forestBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a3a1a"/>
+      <stop offset="40%" stop-color="#0d2b0d"/>
+      <stop offset="100%" stop-color="#061a06"/>
+    </linearGradient>
+
+    <!-- Teak trunk gradient -->
+    <linearGradient id="teakTrunk" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4a3728"/>
+      <stop offset="50%" stop-color="#3d2f1f"/>
+      <stop offset="100%" stop-color="#2a1f14"/>
+    </linearGradient>
+
+    <!-- Grass gradient -->
+    <linearGradient id="grassGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4a6b2e"/>
+      <stop offset="50%" stop-color="#3a5522"/>
+      <stop offset="100%" stop-color="#2d441a"/>
+    </linearGradient>
+
+    <!-- Khaki uniform gradient -->
+    <linearGradient id="khakiUniform" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c2b280"/>
+      <stop offset="100%" stop-color="#8a7a5a"/>
+    </linearGradient>
+
+    <!-- Tribal clothing gradient -->
+    <linearGradient id="tribalCloth" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b8860b"/>
+      <stop offset="100%" stop-color="#8b6914"/>
+    </linearGradient>
+
+    <!-- White cloth gradient -->
+    <linearGradient id="whiteCloth" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5f5f0"/>
+      <stop offset="100%" stop-color="#d0d0c8"/>
+    </linearGradient>
+
+    <!-- Metal/sickle gradient -->
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b0b0b0"/>
+      <stop offset="50%" stop-color="#888888"/>
+      <stop offset="100%" stop-color="#555555"/>
+    </linearGradient>
+
+    <!-- Rifle gradient -->
+    <linearGradient id="rifleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3d2f1f"/>
+      <stop offset="50%" stop-color="#2a1f14"/>
+      <stop offset="100%" stop-color="#1a120a"/>
+    </linearGradient>
+
+    <!-- Skin tones -->
+    <linearGradient id="skinDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8d6e63"/>
+      <stop offset="100%" stop-color="#6d4c41"/>
+    </linearGradient>
+
+    <linearGradient id="skinMedium" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a1887f"/>
+      <stop offset="100%" stop-color="#8d6e63"/>
+    </linearGradient>
+
+    <linearGradient id="skinLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d7ccc8"/>
+      <stop offset="100%" stop-color="#bcaaa4"/>
+    </linearGradient>
+
+    <!-- Shadow filter -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="2" dy="3" stdDeviation="2" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+
+    <!-- Texture pattern for forest floor -->
+    <pattern id="forestFloor" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.5" fill="#2d441a" opacity="0.3"/>
+      <circle cx="12" cy="8" r="1" fill="#3a5522" opacity="0.2"/>
+      <circle cx="17" cy="15" r="1.2" fill="#4a6b2e" opacity="0.25"/>
+    </pattern>
+
+    <!-- Bark texture -->
+    <pattern id="barkTex" x="0" y="0" width="15" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0,0 Q7,-2 15,0 Q10,10 0,15 Q-5,5 0,0" fill="none" stroke="#2a1f14" stroke-width="0.5" opacity="0.4"/>
+    </pattern>
+
+    <!-- Leaf pattern -->
+    <pattern id="leafPattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <ellipse cx="10" cy="10" rx="6" ry="3" fill="#3a5522" transform="rotate(-30 10 10)" opacity="0.6"/>
+      <ellipse cx="30" cy="30" rx="5" ry="2.5" fill="#4a6b2e" transform="rotate(15 30 30)" opacity="0.5"/>
+      <ellipse cx="35" cy="8" rx="4" ry="2" fill="#2d441a" transform="rotate(45 35 8)" opacity="0.4"/>
+    </pattern>
+  </defs>
+
+  <!-- Background forest -->
+  <rect width="960" height="540" fill="url(#forestBg)"/>
+
+  <!-- Distant canopy layer -->
+  <g opacity="0.4" filter="url(#shadow)">
+    <path d="M-50,300 Q100,180 250,300 Q400,160 550,300 Q700,170 850,300 Q1000,150 1050,300 L1050,540 L-50,540 Z" fill="url(#leafPattern)"/>
+    <path d="M-50,350 Q120,250 280,350 Q440,230 600,350 Q760,240 920,350 Q1080,220 1100,350 L1100,540 L-50,540 Z" fill="url(#leafPattern)" opacity="0.5"/>
+  </g>
+
+  <!-- Mid-ground teak trunks -->
+  <g filter="url(#shadow)">
+    <!-- Left cluster -->
+    <path d="M80,280 L70,540 L110,540 L100,280 Z" fill="url(#teakTrunk)"/>
+    <rect x="72" y="280" width="26" height="260" fill="url(#barkTex)"/>
+    <path d="M200,260 L190,540 L235,540 L225,260 Z" fill="url(#teakTrunk)"/>
+    <rect x="192" y="260" width="31" height="280" fill="url(#barkTex)"/>
+    <path d="M330,300 L320,540 L370,540 L360,300 Z" fill="url(#teakTrunk)"/>
+    <rect x="322" y="300" width="36" height="240" fill="url(#barkTex)"/>
+
+    <!-- Center cluster -->
+    <path d="M420,250 L408,540 L458,540 L448,250 Z" fill="url(#teakTrunk)"/>
+    <rect x="410" y="250" width="36" height="290" fill="url(#barkTex)"/>
+    <path d="M520,270 L510,540 L560,540 L550,270 Z" fill="url(#teakTrunk)"/>
+    <rect x="512" y="270" width="36" height="270" fill="url(#barkTex)"/>
+    <path d="M610,290 L600,540 L650,540 L640,290 Z" fill="url(#teakTrunk)"/>
+    <rect x="602" y="290" width="36" height="250" fill="url(#barkTex)"/>
+
+    <!-- Right cluster -->
+    <path d="M720,260 L710,540 L760,540 L750,260 Z" fill="url(#teakTrunk)"/>
+    <rect x="712" y="260" width="36" height="280" fill="url(#barkTex)"/>
+    <path d="M840,280 L830,540 L880,540 L870,280 Z" fill="url(#teakTrunk)"/>
+    <rect x="832" y="280" width="36" height="260" fill="url(#barkTex)"/>
+  </g>
+
+  <!-- Forest floor -->
+  <rect x="0" y="420" width="960" height="120" fill="url(#forestFloor)"/>
+
+  <!-- Grass patches being cut -->
+  <g fill="url(#grassGrad)">
+    <ellipse cx="120" cy="460" rx="40" ry="15"/>
+    <ellipse cx="200" cy="470" rx="35" ry="12"/>
+    <ellipse cx="280" cy="455" rx="30" ry="10"/>
+    <ellipse cx="360" cy="465" rx="38" ry="14"/>
+    <ellipse cx="440" cy="450" rx="32" ry="11"/>
+    <ellipse cx="520" cy="470" rx="36" ry="13"/>
+    <ellipse cx="600" cy="455" rx="34" ry="12"/>
+    <ellipse cx="680" cy="465" rx="30" ry="10"/>
+    <ellipse cx="760" cy="460" rx="35" ry="11"/>
+    <ellipse cx="840" cy="470" rx="28" ry="10"/>
+  </g>
+
+  <!-- Cut grass bundles -->
+  <g fill="#5d7a33" filter="url(#shadow)">
+    <path d="M100,480 Q110,450 120,480 Q130,450 140,480 L135,500 L105,500 Z"/>
+    <path d="M180,485 Q190,455 200,485 Q210,455 220,485 L215,505 L185,505 Z"/>
+    <path d="M340,480 Q350,450 360,480 Q370,450 380,480 L375,500 L345,500 Z"/>
+    <path d="M500,485 Q510,455 520,485 Q530,455 540,485 L535,505 L505,505 Z"/>
+    <path d="M660,480 Q670,450 680,480 Q690,450 700,480 L695,500 L665,500 Z"/>
+    <path d="M820,485 Q830,455 840,485 Q850,455 860,485 L855,505 L825,505 Z"/>
+  </g>
+
+  <!-- Tribal villagers - LEFT GROUP (Ghoda Dongri side led by Ganjan Singh Korku) -->
+  <g id="villagersLeft">
+    <!-- Ganjan Singh Korku (leader, prominent) -->
+    <g filter="url(#shadow)" transform="translate(150, 340)">
+      <!-- Body -->
+      <path d="M0,0 Q-15,40 -10,100 Q-5,120 0,120 Q5,120 10,100 Q15,40 0,0 Z" fill="url(#tribalCloth)"/>
+      <path d="M-10,100 Q-25,140 -20,180 L-10,180 L-10,100 Z" fill="url(#tribalCloth)"/>
+      <path d="M10,100 Q25,140 20,180 L10,180 L10,100 Z" fill="url(#tribalCloth)"/>
+      <!-- Head -->
+      <circle cx="0" cy="-15" r="18" fill="url(#skinDark)"/>
+      <!-- Turban -->
+      <path d="M-18,-25 Q-22,-45 0,-50 Q22,-45 18,-25 Q15,-10 -15,-10 Q-18,-25 -18,-25 Z" fill="#ff9900"/>
+      <!-- Face details -->
+      <circle cx="-6" cy="-18" r="2" fill="#4a3728"/>
+      <circle cx="6" cy="-18" r="2" fill="#4a3728"/>
+      <path d="M-6,-8 Q0,-4 6,-8" stroke="#4a3728" stroke-width="1.5" fill="none"/>
+      <!-- Sickle in raised hand -->
+      <path d="M25,-5 Q40,-20 55,-10 Q60,-5 55,5 Q45,0 25,-5 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1.5"/>
+      <path d="M25,0 L15,15" stroke="#3d2f1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Woman villager 1 -->
+    <g filter="url(#shadow)" transform="translate(100, 380)">
+      <path d="M0,0 Q-12,35 -8,90 Q-3,110 0,110 Q3,110 8,90 Q12,35 0,0 Z" fill="url(#tribalCloth)"/>
+      <path d="M-8,90 Q-20,120 -15,150 L-3,150 L-3,90 Z" fill="url(#tribalCloth)"/>
+      <path d="M8,90 Q20,120 15,150 L3,150 L3,90 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-12" r="15" fill="url(#skinMedium)"/>
+      <path d="M-15,-20 Q-18,-35 0,-40 Q18,-35 15,-20 Q12,-8 -12,-8 Q-15,-20 -15,-20 Z" fill="#dc143c"/>
+      <circle cx="-4" cy="-14" r="1.5" fill="#4a3728"/>
+      <circle cx="4" cy="-14" r="1.5" fill="#4a3728"/>
+      <path d="M-4,-9 Q0,-6 4,-9" stroke="#4a3728" stroke-width="1" fill="none"/>
+      <path d="M18,10 Q28,5 35,15 Q38,10 33,20 Q25,12 18,10 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1.5"/>
+      <path d="M18,15 L12,30" stroke="#3d2f1f" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Male villager 2 -->
+    <g filter="url(#shadow)" transform="translate(200, 360)">
+      <path d="M0,0 Q-14,38 -10,95 Q-5,115 0,115 Q5,115 10,95 Q14,38 0,0 Z" fill="url(#tribalCloth)"/>
+      <path d="M-10,95 Q-22,130 -18,170 L-6,170 L-6,95 Z" fill="url(#tribalCloth)"/>
+      <path d="M10,95 Q22,130 18,170 L6,170 L6,95 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-14" r="17" fill="url(#skinDark)"/>
+      <path d="M-17,-22 Q-20,-40 0,-45 Q20,-40 17,-22 Q14,-8 -14,-8 Q-17,-22 -17,-22 Z" fill="#b8860b"/>
+      <circle cx="-5" cy="-16" r="2" fill="#4a3728"/>
+      <circle cx="5" cy="-16" r="2" fill="#4a3728"/>
+      <path d="M-5,-10 Q0,-6 5,-10" stroke="#4a3728" stroke-width="1.5" fill="none"/>
+      <path d="M20,5 Q32,-8 42,2 Q45,8 38,15 Q28,7 20,5 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1.5"/>
+      <path d="M20,10 L14,25" stroke="#3d2f1f" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Woman villager 3 -->
+    <g filter="url(#shadow)" transform="translate(280, 390)">
+      <path d="M0,0 Q-10,30 -6,80 Q-2,100 0,100 Q2,100 6,80 Q10,30 0,0 Z" fill="url(#tribalCloth)"/>
+      <path d="M-6,80 Q-15,110 -12,140 L-2,140 L-2,80 Z" fill="url(#tribalCloth)"/>
+      <path d="M6,80 Q15,110 12,140 L2,140 L2,80 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-10" r="14" fill="url(#skinMedium)"/>
+      <path d="M-14,-18 Q-16,-30 0,-35 Q16,-30 14,-18 Q11,-6 -11,-6 Q-14,-18 -14,-18 Z" fill="#8b0000"/>
+      <circle cx="-3" cy="-11" r="1.5" fill="#4a3728"/>
+      <circle cx="3" cy="-11" r="1.5" fill="#4a3728"/>
+      <path d="M-3,-7 Q0,-4 3,-7" stroke="#4a3728" stroke-width="1" fill="none"/>
+      <path d="M15,15 Q22,10 28,18 Q30,14 26,22 Q20,16 15,15 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1.5"/>
+      <path d="M15,18 L10,32" stroke="#3d2f1f" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Additional villagers suggested by smaller silhouettes -->
+    <g opacity="0.7" transform="translate(340, 400)">
+      <path d="M0,0 Q-8,25 -5,70 Q-1,90 0,90 Q1,90 5,70 Q8,25 0,0 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-8" r="12" fill="url(#skinDark)"/>
+      <path d="M12,10 Q18,5 22,12 Q23,9 20,16 Q16,10 12,10 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1"/>
+    </g>
+    <g opacity="0.6" transform="translate(380, 410)">
+      <path d="M0,0 Q-7,22 -4,65 Q0,85 0,85 Q0,85 4,65 Q7,22 0,0 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-6" r="11" fill="url(#skinMedium)"/>
+    </g>
+  </g>
+
+  <!-- Tribal villagers - RIGHT GROUP (Turia side led by Muka Gond / Boma Gond) -->
+  <g id="villagersRight">
+    <!-- Muka Gond (leader) -->
+    <g filter="url(#shadow)" transform="translate(750, 350)">
+      <path d="M0,0 Q-15,40 -10,100 Q-5,120 0,120 Q5,120 10,100 Q15,40 0,0 Z" fill="url(#tribalCloth)"/>
+      <path d="M-10,100 Q-25,140 -20,180 L-10,180 L-10,100 Z" fill="url(#tribalCloth)"/>
+      <path d="M10,100 Q25,140 20,180 L10,180 L10,100 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-15" r="18" fill="url(#skinDark)"/>
+      <path d="M-18,-25 Q-22,-45 0,-50 Q22,-45 18,-25 Q15,-10 -15,-10 Q-18,-25 -18,-25 Z" fill="#ff6600"/>
+      <circle cx="-6" cy="-18" r="2" fill="#4a3728"/>
+      <circle cx="6" cy="-18" r="2" fill="#4a3728"/>
+      <path d="M-6,-8 Q0,-4 6,-8" stroke="#4a3728" stroke-width="1.5" fill="none"/>
+      <path d="M-35,-5 Q-50,-20 -60,-10 Q-65,-5 -60,5 Q-50,0 -35,-5 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1.5"/>
+      <path d="M-35,0 L-45,15" stroke="#3d2f1f" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Boma Gond (co-leader) -->
+    <g filter="url(#shadow)" transform="translate(670, 365)">
+      <path d="M0,0 Q-14,38 -10,95 Q-5,115 0,115 Q5,115 10,95 Q14,38 0,0 Z" fill="url(#tribalCloth)"/>
+      <path d="M-10,95 Q-22,130 -18,170 L-6,170 L-6,95 Z" fill="url(#tribalCloth)"/>
+      <path d="M10,95 Q22,130 18,170 L6,170 L6,95 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-14" r="17" fill="url(#skinMedium)"/>
+      <path d="M-17,-22 Q-20,-40 0,-45 Q20,-40 17,-22 Q14,-8 -14,-8 Q-17,-22 -17,-22 Z" fill="#cc7700"/>
+      <circle cx="-5" cy="-16" r="2" fill="#4a3728"/>
+      <circle cx="5" cy="-16" r="2" fill="#4a3728"/>
+      <path d="M-5,-10 Q0,-6 5,-10" stroke="#4a3728" stroke-width="1.5" fill="none"/>
+      <path d="M-32,5 Q-44,-8 -52,2 Q-55,8 -48,15 Q-38,7 -32,5 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1.5"/>
+      <path d="M-32,10 L-38,25" stroke="#3d2f1f" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Woman villager 4 -->
+    <g filter="url(#shadow)" transform="translate(600, 385)">
+      <path d="M0,0 Q-12,35 -8,90 Q-3,110 0,110 Q3,110 8,90 Q12,35 0,0 Z" fill="url(#tribalCloth)"/>
+      <path d="M-8,90 Q-20,120 -15,150 L-3,150 L-3,90 Z" fill="url(#tribalCloth)"/>
+      <path d="M8,90 Q20,120 15,150 L3,150 L3,90 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-12" r="15" fill="url(#skinMedium)"/>
+      <path d="M-15,-20 Q-18,-35 0,-40 Q18,-35 15,-20 Q12,-8 -12,-8 Q-15,-20 -15,-20 Z" fill="#b22222"/>
+      <circle cx="-4" cy="-14" r="1.5" fill="#4a3728"/>
+      <circle cx="4" cy="-14" r="1.5" fill="#4a3728"/>
+      <path d="M-4,-9 Q0,-6 4,-9" stroke="#4a3728" stroke-width="1" fill="none"/>
+      <path d="M-25,10 Q-35,5 -42,15 Q-45,10 -40,20 Q-30,12 -25,10 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1.5"/>
+      <path d="M-25,15 L-30,30" stroke="#3d2f1f" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Male villager 5 -->
+    <g filter="url(#shadow)" transform="translate(530, 375)">
+      <path d="M0,0 Q-14,38 -10,95 Q-5,115 0,115 Q5,115 10,95 Q14,38 0,0 Z" fill="url(#tribalCloth)"/>
+      <path d="M-10,95 Q-22,130 -18,170 L-6,170 L-6,95 Z" fill="url(#tribalCloth)"/>
+      <path d="M10,95 Q22,130 18,170 L6,170 L6,95 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-14" r="17" fill="url(#skinDark)"/>
+      <path d="M-17,-22 Q-20,-40 0,-45 Q20,-40 17,-22 Q14,-8 -14,-8 Q-17,-22 -17,-22 Z" fill="#daa520"/>
+      <circle cx="-5" cy="-16" r="2" fill="#4a3728"/>
+      <circle cx="5" cy="-16" r="2" fill="#4a3728"/>
+      <path d="M-5,-10 Q0,-6 5,-10" stroke="#4a3728" stroke-width="1.5" fill="none"/>
+      <path d="M20,5 Q32,-8 42,2 Q45,8 38,15 Q28,7 20,5 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1.5"/>
+      <path d="M20,10 L14,25" stroke="#3d2f1f" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Additional silhouettes -->
+    <g opacity="0.7" transform="translate(480, 395)">
+      <path d="M0,0 Q-8,25 -5,70 Q-1,90 0,90 Q1,90 5,70 Q8,25 0,0 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-8" r="12" fill="url(#skinMedium)"/>
+      <path d="M-20,10 Q-28,5 -35,12 Q-38,9 -33,18 Q-24,11 -20,10 Z" fill="url(#metalGrad)" stroke="#555555" stroke-width="1"/>
+    </g>
+    <g opacity="0.6" transform="translate(440, 405)">
+      <path d="M0,0 Q-7,22 -4,65 Q0,85 0,85 Q0,85 4,65 Q7,22 0,0 Z" fill="url(#tribalCloth)"/>
+      <circle cx="0" cy="-6" r="11" fill="url(#skinDark)"/>
+    </g>
+  </g>
+
+  <!-- Colonial Forest Guards and Police Inspectors - CENTER/RIGHT FACING VILLAGERS -->
+  <g id="colonialGuards">
+    <!-- Forest Guard Inspector (senior officer) -->
+    <g filter="url(#shadow)" transform="translate(480, 320)">
+      <!-- Body - khaki uniform -->
+      <path d="M0,0 Q-18,40 -12,110 Q-6,135 0,135 Q6,135 12,110 Q18,40 0,0 Z" fill="url(#khakiUniform)"/>
+      <path d="M-12,110 Q-30,150 -22,190 L-8,190 L-8,110 Z" fill="url(#khakiUniform)"/>
+      <path d="M12,110 Q30,150 22,190 L8,190 L8,110 Z" fill="url(#khakiUniform)"/>
+      <!-- Belt -->
+      <rect x="-18" y="100" width="36" height="6" fill="#3d2f1f"/>
+      <!-- Head -->
+      <circle cx="0" cy="-18" r="20" fill="url(#skinLight)"/>
+      <!-- Pith helmet -->
+      <path d="M-22,-28 Q-26,-55 0,-62 Q26,-55 22,-28 Q18,-18 -18,-18 Q-22,-28 -22,-28 Z" fill="#e8d5b7"/>
+      <path d="M-24,-26 Q-27,-50 0,-56 Q27,-50 24,-26" fill="#d4be9a"/>
+      <!-- Face -->
+      <circle cx="-7" cy="-20" r="2.5" fill="#4a3728"/>
+      <circle cx="7" cy="-20" r="2.5" fill="#4a3728"/>
+      <path d="M-7,-12 Q0,-8 7,-12" stroke="#4a3728" stroke-width="2" fill="none"/>
+      <!-- Mustache -->
+      <path d="M-10,-8 Q0,-4 10,-8 Q8,-10 -8,-10 Z" fill="#3d2f1f"/>
+      <!-- Arms crossed -->
+      <path d="M-30,60 Q-50,40 -55,70 Q-50,85 -30,80 L-25,80 Q-40,65 -25,55 Z" fill="url(#khakiUniform)"/>
+      <path d="M30,60 Q50,40 55,70 Q50,85 30,80 L25,80 Q40,65 25,55 Z" fill="url(#khakiUniform)"/>
+      <!-- Hands -->
+      <circle cx="-56" cy="72" r="6" fill="url(#skinLight)"/>
+      <circle cx="56" cy="72" r="6" fill="url(#skinLight)"/>
+      <!-- Rank badges on shoulders -->
+      <rect x="-22" y="45" width="10" height="4" fill="#c0c0c0" stroke="#555" stroke-width="0.5"/>
+      <rect x="12" y="45" width="10" height="4" fill="#c0c0c0" stroke="#555" stroke-width="0.5"/>
+      <rect x="-22" y="51" width="10" height="4" fill="#c0c0c0" stroke="#555" stroke-width="0.5"/>
+      <rect x="12" y="51" width="10" height="4" fill="#c0c0c0" stroke="#555" stroke-width="0.5"/>
+    </g>
+
+    <!-- Forest Guard 1 (left of inspector) -->
+    <g filter="url(#shadow)" transform="translate(400, 340)">
+      <path d="M0,0 Q-15,38 -10,100 Q-5,120 0,120 Q5,120 10,100 Q15,38 0,0 Z" fill="url(#khakiUniform)"/>
+      <path d="M-10,100 Q-22,140 -18,175 L-6,175 L-6,100 Z" fill="url(#khakiUniform)"/>
+      <path d="M10,100 Q22,140 18,175 L6,175 L6,100 Z" fill="url(#khakiUniform)"/>
+      <circle cx="0" cy="-16" r="18" fill="url(#skinLight)"/>
+      <path d="M-18,-24 Q-21,-48 0,-54 Q21,-48 18,-24 Q15,-14 -15,-14 Q-18,-24 -18,-24 Z" fill="#e8d5b7"/>
+      <circle cx="-5" cy="-18" r="2" fill="#4a3728"/>
+      <circle cx="5" cy="-18" r="2" fill="#4a3728"/>
+      <path d="M-5,-11 Q0,-7 5,-11" stroke="#4a3728" stroke-width="1.5" fill="none"/>
+      <!-- Rifle at attention -->
+      <path d="M30,20 L40,-80" stroke="url(#rifleGrad)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M38,-82 L42,-78" stroke="url(#metalGrad)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M35,-50 L45,-50" stroke="url(#metalGrad)" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Forest Guard 2 (right of inspector) -->
+    <g filter="url(#shadow)" transform="translate(560, 340)">
+      <path d="M0,0 Q-15,38 -10,100 Q-5,120 0,120 Q5,120 10,100 Q15,38 0,0 Z" fill="url(#khakiUniform)"/>
+      <path d="M-10,100 Q-22,140 -18,175 L-6,175 L-6,100 Z" fill="url(#khakiUniform)"/>
+      <path d="M10,100 Q22,140 18,175 L6,175 L6,100 Z" fill="url(#khakiUniform)"/>
+      <circle cx="0" cy="-16" r="18" fill="url(#skinMedium)"/>
+      <path d="M-18,-24 Q-21,-48 0,-54 Q21,-48 18,-24 Q15,-14 -15,-14 Q-18,-24 -18,-24 Z" fill="#e8d5b7"/>
+      <circle cx="-5" cy="-18" r="2" fill="#4a3728"/>
+      <circle cx="5" cy="-18" r="2" fill="#4a3728"/>
+      <path d="M-5,-11 Q0,-7 5,-11" stroke="#4a3728" stroke-width="1.5" fill="none"/>
+      <!-- Rifle at attention -->
+      <path d="M-30,20 L-40,-80" stroke="url(#rifleGrad)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-38,-82 L-42,-78" stroke="url(#metalGrad)" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-35,-50 L-45,-50" stroke="url(#metalGrad)" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Police Inspector (behind, slightly elevated) -->
+    <g filter="url(#shadow)" transform="translate(480, 290)">
+      <path d="M0,0 Q-16,35 -11,95 Q-4,115 0,115 Q4,115 11,95 Q16,35 0,0 Z" fill="url(#khakiUniform)"/>
+      <path d="M-11,95 Q-25,130 -20,165 L-7,165 L-7,95 Z" fill="url(#khakiUniform)"/>
+      <path d="M11,95 Q25,130 20,165 L7,165 L7,95 Z" fill="url(#khakiUniform)"/>
+      <circle cx="0" cy="-14" r="17" fill="url(#skinLight)"/>
+      <path d="M-17,-22 Q-20,-45 0,-50 Q20,-45 17,-22 Q14,-8 -14,-8 Q-17,-22 -17,-22 Z" fill="#1a1a2e"/>
+      <path d="M-15,-20 Q-17,-40 0,-45 Q17,-40 15,-20" fill="#c0c0c0" opacity="0.3"/>
+      <circle cx="-5" cy="-16" r="2" fill="#4a3728"/>
+      <circle cx="5" cy="-16" r="2" fill="#4a3728"/>
+      <path d="M-5,-10 Q0,-6 5,-10" stroke="#4a3728" stroke-width="1.5" fill="none"/>
+      <path d="M-8,-8 Q0,-4 8,-8 Q6,-10 -6,-10 Z" fill="#3d2f1f"/>
+      <!-- Arms folded -->
+      <path d="M-28,50 Q-42,35 -48,55 Q-42,70 -28,65 L-24,65 Q-38,50 -24,45 Z" fill="url(#khakiUniform)"/>
+      <path d="M28,50 Q42,35 48,55 Q42,70 28,65 L24,65 Q38,50 24,45 Z" fill="url(#khakiUniform)"/>
+      <circle cx="-50" cy="58" r="5" fill="url(#skinLight)"/>
+      <circle cx="50" cy="58" r="5" fill="url(#skinLight)"/>
+    </g>
+
+    <!-- Additional guards in background -->
+    <g opacity="0.5" transform="translate(330, 350)">
+      <path d="M0,0 Q-10,25 -7,70 Q-2,85 0,85 Q2,85 7,70 Q10,25 0,0 Z" fill="url(#khakiUniform)"/>
+      <circle cx="0" cy="-10" r="12" fill="url(#skinLight)"/>
+      <path d="M-12,-16 Q-14,-28 0,-32 Q14,-28 12,-16" fill="#e8d5b7"/>
+      <path d="M20,15 L28,-30" stroke="url(#rifleGrad)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g opacity="0.5" transform="translate(630, 350)">
+      <path d="M0,0 Q-10,25 -7,70 Q-2,85 0,85 Q2,85 7,70 Q10,25 0,0 Z" fill="url(#khakiUniform)"/>
+      <circle cx="0" cy="-10" r="12" fill="url(#skinMedium)"/>
+      <path d="M-12,-16 Q-14,-28 0,-32 Q14,-28 12,-16" fill="#e8d5b7"/>
+      <path d="M-20,15 L-28,-30" stroke="url(#rifleGrad)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Foreground grass blades for depth -->
+  <g stroke="#3a5522" stroke-width="1.5" fill="none" opacity="0.6">
+    <path d="M50,500 Q55,480 52,470"/>
+    <path d="M80,505 Q85,485 82,475"/>
+    <path d="M150,500 Q155,475 152,465"/>
+    <path d="M220,505 Q225,480 222,470"/>
+    <path d="M300,500 Q305,478 302,468"/>
+    <path d="M380,505 Q385,482 382,472"/>
+    <path d="M460,500 Q465,476 462,466"/>
+    <path d="M540,505 Q545,483 542,473"/>
+    <path d="M620,500 Q625,479 622,469"/>
+    <path d="M700,505 Q705,484 702,474"/>
+    <path d="M780,500 Q785,477 782,467"/>
+    <path d="M860,505 Q865,481 862,471"/>
+    <path d="M920,500 Q925,475 922,465"/>
+  </g>
+
+  <!-- Fallen leaves on ground -->
+  <g fill="#3d2f1f" opacity="0.4">
+    <ellipse cx="60" cy="490" rx="4" ry="2" transform="rotate(15 60 490)"/>
+    <ellipse cx="140" cy="500" rx="3" ry="1.5" transform="rotate(-30 140 500)"/>
+    <ellipse cx="230" cy="485" rx="3.5" ry="2" transform="rotate(45 230 485)"/>
+    <ellipse cx="310" cy="495" rx="3" ry="1.5" transform="rotate(-20 310 495)"/>
+    <ellipse cx="390" cy="505" rx="4" ry="2" transform="rotate(60 390 505)"/>
+    <ellipse cx="470" cy="490" rx="3.5" ry="1.8" transform="rotate(-40 470 490)"/>
+    <ellipse cx="550" cy="500" rx="3" ry="1.5" transform="rotate(25 550 500)"/>
+    <ellipse cx="630" cy="485" rx="3.5" ry="2" transform="rotate(-55 630 485)"/>
+    <ellipse cx="710" cy="495" rx="3" ry="1.5" transform="rotate(35 710 495)"/>
+    <ellipse cx="790" cy="505" rx="4" ry="2" transform="rotate(-15 790 505)"/>
+    <ellipse cx="870" cy="490" rx="3.5" ry="1.8" transform="rotate(50 870 490)"/>
+    <ellipse cx="930" cy="500" rx="3" ry="1.5" transform="rotate(-25 930 500)"/>
+  </g>
+
+  <!-- Light rays filtering through canopy -->
+  <g opacity="0.08" stroke="#ffffff" stroke-width="2" fill="none">
+    <path d="M100,0 L120,540"/>
+    <path d="M300,0 L330,540"/>
+    <path d="M550,0 L590,540"/>
+    <path d="M780,0 L830,540"/>
+  </g>
+
+  <!-- Semantic text twin as HTML table in comment -->
+  <!--
+  <div class="sr-only visual-twin">
+    <table>
+      <thead>
+        <tr>
+          <th>Element</th>
+          <th>Description</th>
+          <th>Historical Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Forest Background</td>
+          <td>Dense teak forest of Central Provinces with layered canopy and trunks</td>
+          <td>Teak (Tectona grandis) dominant in Betul and Seoni forest divisions; Colonial forest laws restricted tribal access</td>
+        </tr>
+        <tr>
+          <td>Ganjan Singh Korku</td>
+          <td>Prominent male figure at left wearing orange turban, holding raised sickle</td>
+          <td>Leader of Jungle Satyagraha at Ghoda Dongri (Betul district); Korku tribal leader</td>
+        </tr>
+        <tr>
+          <td>Muka Gond / Boma Gond</td>
+          <td>Two male leaders at right, one with orange-red turban, one with gold turban, both with sickles</td>
+          <td>Co-leaders at Turia (Seoni district); Gond tribal leaders organizing grass-cutting defiance</td>
+        </tr>
+        <tr>
+          <td>Tribal Women Villagers</td>
+          <td>Women in traditional drapes (red/maroon tones) holding sickles and grass bundles</td>
+          <td>Gond and Korku women participated equally; wore traditional lugda/sari style drapes</td>
+        </tr>
+        <tr>
+          <td>Tribal Men Villagers</td>
+          <td>Men in dhotis/loincloths with turbans, carrying sickles, cutting grass</td>
+          <td>Hundreds of villagers from surrounding hamlets joined; peaceful civil disobedience</td>
+        </tr>
+        <tr>
+          <td>Cut Grass Bundles</td>
+          <td>Tied bundles of harvested forest grass at feet of villagers</td>
+          <td>Grass (including tendu, thatch varieties) cutting prohibited under Indian Forest Act 1878</td>
+        </tr>
+        <tr>
+          <td>Standing Grass Patches</td>
+          <td>Green grass clumps in foreground being actively cut</td>
+          <td>Symbol of defiance: villagers harvesting what colonial law reserved for state revenue</td>
+        </tr>
+        <tr>
+          <td>Colonial Forest Inspector</td>
+          <td>Central figure in khaki uniform with pith helmet, arms crossed, rank badges on shoulders</td>
+          <td>Forest Department officer enforcing Indian Forest Act; superior rank indicated by double stars</td>
+        </tr>
+        <tr>
+          <td>Forest Guards (2 flanking)</td>
+          <td>Two guards in khaki with pith helmets, rifles at attention position</td>
+          <td>Armed guards accompanying inspector; .303 Lee-Enfield or similar service rifles</td>
+        </tr>
+        <tr>
+          <td>Police Inspector</td>
+          <td>Figure behind forest inspector in darker headgear, arms folded</td>
+          <td>Colonial police presence; Political Agent Fisher's forces coordinated with Forest Dept</td>
+        </tr>
+        <tr>
+          <td>Background Guards</td>
+          <td>Two partially visible guards with rifles in mid-ground</td>
+          <td>Additional enforcement contingent; punitive firings occurred at both sites</td>
+        </tr>
+        <tr>
+          <td>Forest Floor Detail</td>
+          <td>Scattered leaves, grass blades, dappled light rays</td>
+          <td>August-October 1930 monsoon/post-monsoon undergrowth; teak leaf litter</td>
+        </tr>
+        <tr>
+          <td>Light Rays</td>
+          <td>Subtle diagonal beams penetrating canopy</td>
+          <td>Documentary realism lighting; mid-morning sun through dense teak canopy</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  -->
+</svg>

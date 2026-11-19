@@ -383,3 +383,11 @@ that is currently in flight belongs to the sibling session and was deliberately 
   3. Provincial Autonomy (1937) differentiated from un-commenced Federation; Congress ministries in 7 (later 8) provinces.
   4. Charan Paduka Massacre anchored under Civil Disobedience (14 Jan 1931), never Quit India.
   Subagents deployed on free models to audit staging and generate topic blocks. Zero-dash invariant preserved.
+
+- **Subagent Dispatched:** deepai/deepseek-v4.1-flash (DeepSeek V4.1 Flash via DeepAI Free Provider)
+- **Subagent Task ID:** 
+ode:delegated-task:...bea07e83-9d16-4d21-9785-bb86ed7478a2
+- **Subagent Scope:** Auditing h20-staging.html and s1-gandhi-foundation.html for zero-dash invariant, Kochrab 1915, and Charan Paduka 14 Jan 1931.
+- **Active Free Subagent:** openrouter/free (via Cline provider, Task ID: 
+ode:...978a4de9-a1e5-470d-8936-6ac47e1819df)
+- **Status:** RUNNING in background on verified free route (.00 cost)
