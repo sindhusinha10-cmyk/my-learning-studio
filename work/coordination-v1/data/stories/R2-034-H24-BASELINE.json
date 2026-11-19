@@ -3,10 +3,11 @@
   "title": "H24 existing-work, scope and gate-evidence baseline",
   "requester": "researcher2",
   "description": "Feature F-H24-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H24 (partition independence integration).\nInputs: existing manuscript history/book/src/24-partition-independence-integration.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Partition/integration sequence, boundaries and human consequences.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
-  "state": "PROPOSED",
-  "assignee": null,
+  "state": "READY",
+  "assignee": "kilo",
   "dependencies": [],
   "comments": [],
   "review": null,
-  "handover_ack": null
+  "handover_ack": null,
+  "status": "READY"
 }

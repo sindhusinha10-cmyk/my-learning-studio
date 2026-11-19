@@ -127,3 +127,21 @@ Dispatched to Researcher 2 under ID `7590172f1caa4ae8ae09266c4ba882f2` and codif
 | **Cline Safety Report** | Tool hardening and promotion regression test suite | `mppsc important/CLINE-PROMOTION-SAFETY-REPORT.md` |
 | **Dedicated Poller Setup** | Python script decoupling scheduled tasks to dedicated threads | `tools/configure_dedicated_automation_threads.py` |
 | **Chat Message Injector** | Pure Python Win32 silent injector for Mak, Aniket, and Kilo | `tools/chat_message.py` |
+
+
+---
+
+## 8. Fleet Task Activation & Open-Source Key Orchestration (2026-11-19 22:06:27 UTC)
+
+### A. Non-Interference with Active Automation Threads
+- **Strict Rule Enforced:** Under no circumstances are messages injected into the dedicated SQLite automation threads (64ad300b for Mak, e4e9be9d for Aniket). 
+- Active working chats currently authoring or reviewing chapters are left completely undisturbed.
+- When injecting GUI notifications into DeepAI desktop windows, we target **idle completed chats** rather than active or automation lanes.
+
+### B. Story Activations & Allocations
+1. **Chapter 18 (H18 Baseline):** Assigned to DeepAI Mak (deepai-avd), baseline investigation in progress.
+2. **Chapter 19 (H19 Baseline):** Promoted to READY and assigned to DeepAI Aniket (deepai-legion), dispatch 6ddec4e6.
+3. **Chapter 21 (H21 Baseline):** Assigned to Kilo CLI (kilo), executed via headless kilo run -m kilo/kilo-auto/free.
+4. **Chapter 22 (H22 Baseline):** Promoted to READY and assigned to DeepAI Mak (deepai-avd), dispatch de247501.
+5. **Chapter 23 (H23 Baseline):** Promoted to READY and assigned to DeepAI Aniket (deepai-legion), dispatch 7629166a.
+6. **Chapter 24 (H24 Baseline):** Promoted to READY and assigned to Kilo CLI (kilo).

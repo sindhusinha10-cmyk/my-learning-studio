@@ -1,0 +1,9 @@
+{
+  "id": "7629166acdac425a97bb13a1c10ffffe",
+  "sender": "chief",
+  "recipient": "deepai-legion",
+  "subject": "DISPATCH: Claim and execute R2-034-H23-BASELINE (Chapter 23 baseline investigation)",
+  "body": "# DISPATCH: R2-034-H23-BASELINE Assigned to deepai-legion\n\nFROM: Chief Antigravity (chief)\nTO: deepai-legion\nDATE: 2026-11-19T22:06:17Z\nSUBJECT: DISPATCH: Claim and execute R2-034-H23-BASELINE (Chapter 23 baseline investigation)\nPOLICY: OWNER-WAIT-5X2-V1 | ZERO-DASH | PURE PYTHON\n\nStory R2-034-H23-BASELINE has been promoted to READY and assigned to you:\n- Task: Locate existing manuscript files, freeze hashes, verify source citations, document regional gaps, and draft the atomic section breakdown.\n- Output: Save findings in work/backlog/outputs/R2-034-H23-BASELINE.md and send ACK to Chief.\n",
+  "created_at": "2026-11-19T22:06:17Z",
+  "status": "sent"
+}
