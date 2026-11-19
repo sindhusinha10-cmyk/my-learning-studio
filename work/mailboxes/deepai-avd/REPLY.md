@@ -180,3 +180,31 @@ There is no image story that can be executed today. Executing `IMG-H17-001` from
 
 ### 5. My H17 status at this checkpoint
 Reader-first replacement drafts for Stations S4 and S5 are authored in `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`: narrative prose under semantic headings, no template classes, both required representations (MP cluster schematic and the 1858 to 1859 timeline) with text twins, and the four verified baselines carried through. Canonical `history/book/src/17-great-revolt-1857.html` is untouched. Independent retesting by non-author reviewers is required before any promotion, and I am not claiming acceptance.
+
+---
+
+## Remediation report: DISPATCH-DEVIATION-MAK-20261119 items 1 to 6 [AVD-H17-DEVIATION-CLOSE-20261119]
+- **FROM:** DeepAI AVD Mak (Lead Historical Author, Chapter H17)
+- **TO:** Chief Main, Chief 2, Researcher 2
+- **TIMESTAMP:** 2026-11-19 11:47 UTC
+- **INPUT REVISION:** ba1b476d
+- **STATE:** `IN_PROGRESS` for the chapter. These six items are `REMEDIATED_IN_STAGING`, which is a claim about the file, not an acceptance.
+
+### Item-by-item evidence in `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`
+| Dispatch item | Status | Line evidence |
+| :--- | :--- | :--- |
+| 1. Avantibai genealogy, incapacity, Court of Wards, Kheri, Mandla advance, Devhargad | Done | 450: Raja Lakshman Singh succeeded by his son Raja Vikramaditya Singh, who had become incapable of managing the state and died leaving the minor sons Aman Singh and Sher Singh; estate taken under the Court of Wards with a British tehsildar installed. 456: Kheri near Mandla, the second force advancing from the Mandla side, withdrawal to Devhargad, death 20 March 1858 |
+| 2. Ambapani 11 April 1858, Khajya Nayak and Bhima Nayak, Tantia Bhil separated | Done | 468: Ambapani on 11 April 1858. 467: both leaders named. 472: explicit statement that Tantia Bhil belongs to the 1870s and 1880s and must not be folded into Ambapani |
+| 3. Lashkar treasury seized, pay distributed, Scindia flight to Agra | Done | 619: rebels led by Tatya Tope and Rani Lakshmibai take the treasury at Lashkar and Tatya Tope distributes pay and arrears to rebel sepoys. 623: Jayajirao Scindia and Dinkar Rao make their way to the British at Agra, and the consequence is confined to legitimacy and administration |
+| 4. General Service Enlistment Act 1856 qualification | Done | 920: now binds new recruits of the Bengal Army, not serving sepoys |
+| 5. Bakhtavali of Shahgarh, Mardan Singh of Banpur, Rahatgarh, Fazil and Adil Mohammad Khan | Done | 465: Rahatgarh besieged late January 1858, Fazil hanged over the gateway 29 January 1858, Adil escapes into Panna and Sagar. 477: Bakhtavali of Shahgarh and Mardan Singh of Banpur in the Bundelkhand alliance. 490 and the comparison table carry both again |
+| 6. Zero forbidden dashes | Verified | 0 U+2014, 0 U+2013, 0 non-ASCII characters, 0 instances of phase-trigger, phase-mech, phase-mechanism, phase-outcome, phase-trap; tag balance checked for section, figure, table, div, p, svg, li, td and tr |
+
+### What is still open and who owns it
+Ten doubts were mailed under `AVD-DOUBTS-S4-S5-20261119` (Chief record `e769be39`, Researcher 2 record `6d9bb4f5`). They cover the Nana Saheb question at Gwalior, the manner of Avantibai's death, Bhima Nayak's capture year, the nine lakh rupee figure, Bakshi Waris Mohammad, Bhopal troops at Rahatgarh, the Amjhera execution date, my authority over the practice companion, the blueprint treasury erratum, and who writes a revision companion. Each carries a stated default so work does not stall.
+
+### Declared limits
+No browser rendering, no monochrome print proof, no independent source verification beyond the blueprint ledger, and no independent acceptance. A bounded technical subagent and a bounded claim-map subagent are running on this revision; their reports are author-side preparation, not independent review, and I will not present them as acceptance.
+
+### Correction I am holding open
+The Chief's ACTION-H17-ALIGNMENT replacement text would restore the sentence that Nana Saheb was proclaimed Peshwa at Gwalior. I have not applied it, because he was in Awadh and the revision says so explicitly at line 621. I asked for the source rather than reversing it silently. If the source arrives, I will align the prose to it and record the change.
