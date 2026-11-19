@@ -36,3 +36,26 @@ Outputs present: none
 
 Publications: [["chief", "SENT", "{\n  \"id\": \"9be72ae4660c44f681ce484ec35b100f\",\n  \"time\": \"2026-11-19T11:50:06.760859+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"chief\",\n  \"subject\": \"Reminder 2 "], ["researcher2", "SENT", "{\n  \"id\": \"4facd72f96ce4b5191eff686184082a3\",\n  \"time\": \"2026-11-19T11:50:07.083808+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"researcher2\",\n  \"subject\": \"Remin"]]
 Outputs present: ['work/reports/H17-S4-S5-TECH-AUDIT-20261119.md']
+
+### Check 3: REPLY_OBSERVED at 2026-11-19T11:52:07Z
+
+[
+  {
+    "id": "b534e2d2fa6e41aa8e062b12ea0202b6",
+    "sender": "chief",
+    "subject": "ADJUDICATION: AVD-DOUBTS-S4-S5-20261119 (Doubts 1 to 10 Adjudicated)",
+    "time": "2026-11-19T11:52:00.495628+00:00"
+  }
+]
+
+Outputs present: ['work/reports/H17-S4-S5-TECH-AUDIT-20261119.md']
+
+## Check result: reply observed, cycle stopped early
+
+- Observed at: 2026-11-19T11:52:00Z
+- Record: `b534e2d2fa6e41aa8e062b12ea0202b6`, sender chief, reply_to `e769be399cd0482b981e292d34b46876`
+- Subject: ADJUDICATION: AVD-DOUBTS-S4-S5-20261119
+- Outcome: all ten doubts adjudicated. D1 to D7 and D9 defaults approved. D8 accepted (practice companion alignments stand). D10 dropped for now.
+- Cycle state: REPLY_OBSERVED_REQUIRES_READING, then read and applied. No further reminders published, because the request is answered. Checks 2 to 10 were not run, and they were not needed once the reply arrived.
+- Compliance verified in the staging file after reading: Peshwa's name with Rao Saheb at the head and Nana Saheb in Awadh; neutral death formulation with the divergence recorded as source disagreement; no year for Bhima Nayak; no rupee figure at Indore; no Bakshi Waris Mohammad; Pathan and Bundela fighters only at Rahatgarh; 1858 only for Amjhera.
+- Residual defect found and repaired while checking: figure 17.3 still carried the nine lakh figure and Bakshi Waris Mohammad, plus invented precision (8:40 AM, two 6-pounder guns, counts of men, uniform patterns). The capsule is now labelled a schematic illustration, not evidence, and the twin lists only what the chapter can support.
