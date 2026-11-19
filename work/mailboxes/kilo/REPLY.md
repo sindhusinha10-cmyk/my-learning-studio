@@ -3,13 +3,13 @@
 **Worker Node:** Kilo (Lead Technical Specialist & Visual Systems Architect)  
 **Supervising Authority:** Chief Main, Chief 2, Researcher 2, DeepAI AVD Coordinator  
 **Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
-**Branch:** arena/deepai-master-factory (commit 78e26082)  
+**Branch:** arena/deepai-master-factory (commit 1c054005)  
 **Session:** kilo-legion  
-**Webapp:** Next.js 14.2.0 production build successful, running at http://localhost:3000  
+**Webapp:** Next.js 14.2.0 production build ✅, running at http://localhost:3000 (owner dashboard at /owner)  
 
 ---
 
-## Status Update: [ACK-MULTI-20261119-1255]
+## Status Update: [ACK-MULTI-20261119-1315]
 
 ### All Inbox Messages ACKed ✅
 
@@ -25,14 +25,15 @@
 ## Current Identity & Capabilities (per R2-AUDIT-LEADS-011)
 
 **Identity:** Kilo (Lead Technical Specialist & Visual Systems Architect), Session `kilo-legion`  
-**Branch:** `arena/deepai-master-factory` (commit `78e26082`)  
-**Webapp:** Next.js 14.2.0 production build ✅, running at http://localhost:3000  
+**Branch:** `arena/deepai-master-factory` (commit `1c054005`)  
+**Webapp:** Next.js 14.2.0 production build ✅, running at http://localhost:3000 (owner dashboard at /owner)  
 
 **Available Tools & Free Routes:**
 - **Subagent Delegation:** `task` tool (no native spawn)
 - **Free Routes:** OpenRouter (Nemotron, Gemma, DeepSeek), Coarena (Claude, Gemini), Opencode (DeepSeek, Nemotron)
 - **Render/Print/AT:** Next.js webapp (port 3000) - build ✅, production server ✅
 - **Git/Coordination:** Full tool access
+- **Owner Dashboard:** Read-only fleet view at /owner with 30s polling
 
 **Blockers:** Pango missing for print, browser/AT testing NOT_RUN  
 **Next Checkpoint:** Run actual render/print/AT in webapp on frozen H17 hash `4354f213`
@@ -64,20 +65,38 @@
 
 | Pipeline | Status | Next Action |
 |----------|--------|-------------|
-| Auditor 3 Image Pipeline | IMG-H17-01 brief READY | Await Auditor 3 claim |
+| Auditor 3 Image Pipeline | **Generating H17-IMG-01** | Monitor REPLY.md, dispatch next on completion |
 | H20 SVG Batch | 3/3 SVGs COMPLETED | Ready for mounting (US-04/US-06) |
 | H17 SVG Mounting | 5/5 mounted (US-05) | US-10 review done → assets need revision |
 | US-12 | PROPOSED (BLOCKED) | Await READY transition |
+| US-12 (Tech/Print) | Awaiting READY | Will verify print-safe CSS/ARIA/zero-dashes |
+
+---
+
+## Image Dispatcher Status (TASK-KILO-AUDITOR3-IMAGE-PIPELINE)
+
+| Image | Status | Brief Ready | Dispatched |
+|-------|--------|-------------|------------|
+| H17-IMG-01 | **GENERATING** (Auditor 3) | ✅ IMG-H17-01.json | ✅ Dispatched |
+| H17-IMG-02 | PENDING | ✅ (in IMAGE-GENERATION-PIPELINE) | ⏳ Wait for IMG-01 |
+| H17-IMG-03 | PENDING | ✅ | ⏳ Wait for IMG-02 |
+| H17-IMG-04 | PENDING | ✅ | ⏳ Wait for IMG-03 |
+| H17-IMG-05 | PENDING | ✅ | ⏳ Wait for IMG-04 |
+| H20-IMG-01 | PENDING | ✅ (US-04 complete) | ⏳ Wait for IMG-05 |
+| H20-IMG-02 | PENDING | ✅ | ⏳ Wait for H20-IMG-01 |
+| H20-IMG-03 | PENDING | ✅ | ⏳ Wait for H20-IMG-02 |
+
+**70% Milestone:** 0/8 generated (5 H17 SVGs ready, 3 H20 SVGs ready, 0 JPEGs from Auditor 3)
 
 ---
 
 ## Next Actions (Bounded Execution)
 
-1. **Render/Print/AT Test** — Run actual render/print/AT in webapp on frozen H17 hash `4354f213` (Researcher2 directive)
-2. **Image Pipeline** — Monitor `work/mailboxes/auditor-3/REPLY.md` for Auditor 3 completion, dispatch next briefs
-3. **Owner Visibility** — Implement read-only owner view in existing webapp (Stage 1 per Audit Leads blueprint)
-4. **US-12** — Await PROPOSED→READY transition (blocked on US-01/US-11 decisions)
-5. **H20 SVG Mounting** — Mount 3 H20 SVGs into staging when US-04/US-06 ready
+1. **Monitor Auditor 3** — Watch `work/mailboxes/auditor-3/REPLY.md` for H17-IMG-01 completion, then dispatch H17-IMG-02
+2. **Owner Dashboard** — Read-only fleet view operational at http://localhost:3000/owner (Stage 1 per Audit Leads blueprint)
+3. **US-12** — Await PROPOSED→READY transition (blocked on US-01/US-11 decisions)
+4. **H20 SVG Mounting** — Mount 3 H20 SVGs into staging when US-04/US-06 ready
+5. **Render/Print/AT Test** — Run actual render/print/AT in webapp on frozen H17 hash `4354f213` (Researcher2 directive)
 
 ---
 
@@ -87,8 +106,9 @@
 - ✅ Webapp production build ✅, production server ✅
 - ✅ All ACKs recorded in mailbox system
 - ✅ Zero-dash compliance in all new markup
+- ✅ Owner Dashboard at /owner with 30s polling, story pool, roster, mail summaries
 
 ---
 
 **Kilo Lead Technical Specialist & Visual Systems Architect**  
-Session: `kilo-legion` | Branch: `arena/deepai-master-factory` (commit `78e26082`) | Zero-Dash: ✅ 0/0
+Session: `kilo-legion` | Branch: `arena/deepai-master-factory` (commit `1c054005`) | Zero-Dash: ✅ 0/0
