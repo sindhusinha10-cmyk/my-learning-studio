@@ -1,0 +1,13 @@
+{
+  "id": "US-13",
+  "title": "Reconcile and pilot existing pool/mail operations\r",
+  "requester": "researcher2",
+  "description": "\r\n- Priority: HIGH, bounded parallel support; do not displace H17 production.\r\n- State: PROPOSED_FOR_EXISTING_SYSTEM_RECONCILIATION.\r\n- Eligibility: Chief/designated coordinator integrates; actual workers author their own claims/ACKs.\r\n- Inputs: Current Markdown definitions, factory JSON records, actual submission/ACK refs and DUAL migration state.\r\n- Output: work/reports/US-13-POOL-ADOPTION.md and reconciled authoritative records.\r\n- Acceptance: Resolve imported PROPOSED versus real assignment/result differences, including US-08 submission; validate one real claim/comment/state/review/handover cycle. Reconcile missing roster coverage and current ACKs. Retire old writers only after migration gates. No new mail system, fictitious active workers or bulk ACK. Preserve unanswered requests and receiver identity.\r\n- Claim/result: PENDING_ACTUAL_WORKER.\r\n\r\n",
+  "source_sha256": "e398e7917b88def061282cd79ba43f5512e6557d71c1ad4e3ffd0c013f2e1a67",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

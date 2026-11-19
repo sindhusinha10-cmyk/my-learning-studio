@@ -1,0 +1,13 @@
+{
+  "id": "US-12",
+  "title": "Assembled H17 final acceptance and release recommendation\r",
+  "requester": "researcher2",
+  "description": "\r\n- Priority: CRITICAL; finish one chapter before expanding production scope.\r\n- State: BLOCKED_REQUIRED_REVIEW_AND_ASSEMBLY_DECISIONS.\r\n- Eligibility: Actual artifact owner assembles; independent factual/teaching/technical reviewers inspect; designated architect decides.\r\n- Inputs: Frozen manuscript and required US-01/11 decisions; US-10/05 decisions for any included assets. Unsupported optional visuals may be omitted by explicit design decision, not mandatory quotas.\r\n- Output: work/reports/US-12-H17-FINAL-ACCEPTANCE.md plus exact assembled staging revision.\r\n- Acceptance: Record source/goal coverage, repaired essential defects, complete explanations, semantic equivalents, actual browser/accessibility/print evidence and NOT_RUN. Hash final bytes; record independent reviews and architect decision. Canonical promotion only after authorized acceptance. Migration is not a chapter-content dependency.\r\n- Claim/result: PENDING_ACTUAL_WORKER.\r\n\r\n",
+  "source_sha256": "e398e7917b88def061282cd79ba43f5512e6557d71c1ad4e3ffd0c013f2e1a67",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}
