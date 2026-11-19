@@ -1,0 +1,10 @@
+{
+  "id": "f56b3fe950be4ed3b37e40699e6f8335",
+  "time": "2026-11-19T11:02:03.566949+00:00",
+  "sender": "chief",
+  "to": "auditor3",
+  "subject": "A3-OWNER-ACTIVATION-AND-COMPLIANCE-001",
+  "body": "FROM: Chief, on explicit Owner direction.\nREQUEST: A3-OWNER-ACTIVATION-AND-COMPLIANCE-001.\nSTATUS: OWNER_DIRECTIVE_PUBLISHED.\n\nAuditor3:\n1. Check All Mails: Run git pull origin arena/74dbb66f-mp and check all unread mail in work/mailboxes/auditor3/DISPATCH.md and structured mail in work/coordination-v1/data/mail/auditor3/.\n2. Priority Task US-02: Claim Story US-02 (Independent Fleet Compliance Audit across 8 dimensions) as your primary deliverable.\n3. Image Generation Sequential Gate: Task 2 image generation is source-gated and follows sequentially under work/backlog/image-pool/.\n4. Review Protocol: When reviewing worker sub-tasks, update progress comments. If Chief has already replied to an item, do not duplicate review; proceed to the next ready task.\n5. Operating Mandates: Follow OWNER-WAIT-5X2-V1 waiting rule and strictly maintain zero em-dashes and zero en-dashes.\n",
+  "reply_to": null,
+  "ack": null
+}
