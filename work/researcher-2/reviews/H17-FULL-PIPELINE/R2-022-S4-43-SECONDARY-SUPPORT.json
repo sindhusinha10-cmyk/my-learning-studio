@@ -1,0 +1,17 @@
+{
+  "claim_id": "S4-43",
+  "target_claim": "Jhansi annexation year1854versus1853",
+  "source": {
+    "repository_edition_label": "Spectrum A Brief History of Modern India2020",
+    "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+    "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+    "pdf_page_1_based": 156,
+    "printed_page": 125,
+    "section": "Expansion and Consolidation of British Power"
+  },
+  "excerpt": "The most important of these were Satara (1848), Jhansi and Nagpur (1854).",
+  "method": "Fresh pypdf bounded text search PDF120..215, page156header explicitly125; no calculated pagination/visualrender claim. Excerpt deliberately excludes unrelated assertions from adjacent sentence.",
+  "finding": "Secondary-source support for1854. Does not independently establish primary annexation minute/implementation dates, source infallibility or full-chapter factual closure.",
+  "proposed_disposition": "Chief/US16author may cite edition/page for1854, retain competing1853source provenance and explain event/date distinction only if primary evidence verified. Qualified independent reviewer decides closure, R2doesnotselfacceptsourceproposal.",
+  "remaining": "Other30open docket rows not resolved by this extraction; original31rowdocket preserved as raw historical evidence."
+}
