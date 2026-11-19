@@ -1,0 +1,350 @@
+{
+  "revision": "c5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c",
+  "story_summary": {
+    "total": 21,
+    "states": {
+      "IN_PROGRESS": 3,
+      "PROPOSED": 9,
+      "READY": 4,
+      "RESULT_SUBMITTED": 5
+    },
+    "accepted_or_closed": 0,
+    "not_accepted": 21,
+    "awaiting_review": 5,
+    "executable_ready": 4,
+    "note": "Submitted is not accepted; READY still needs eligibility and actual claim. Count covers this structured pool only, not every historical task file."
+  },
+  "stories": [
+    {
+      "id": "IMG-H17-01",
+      "title": "Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur Parade Ground",
+      "state": "READY",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "R2-015-OMISSION-REVIEW",
+      "title": "Independent factual and explanatory omission review",
+      "state": "PROPOSED",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "R2-015-SESSION-ROUTES",
+      "title": "Distinct actual specialist mail routes and runtime integration",
+      "state": "PROPOSED",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "R2-015-SOURCE-DOCKET",
+      "title": "Resolve H17 S4/S5 open source-row dossier",
+      "state": "PROPOSED",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "R2-015-VISUAL-PLAN",
+      "title": "Explainable image and SVG topic-level blueprint",
+      "state": "PROPOSED",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "US-01",
+      "title": "H17 repaired manuscript independent retest\r",
+      "state": "IN_PROGRESS",
+      "assignee": "chief",
+      "review_present": false
+    },
+    {
+      "id": "US-02",
+      "title": "Independent fleet compliance audit\r",
+      "state": "IN_PROGRESS",
+      "assignee": "auditor3",
+      "review_present": false
+    },
+    {
+      "id": "US-03",
+      "title": "Complete learner-facing transfer stimuli\r",
+      "state": "READY",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "US-04",
+      "title": "H20 representation briefs and approved SVG implementation\r",
+      "state": "PROPOSED",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "US-05",
+      "title": "Mount accepted H17 assets in staging\r",
+      "state": "RESULT_SUBMITTED",
+      "assignee": "kilo",
+      "review_present": false
+    },
+    {
+      "id": "US-06",
+      "title": "H20 evidence-grounded nested teaching repair\r",
+      "state": "RESULT_SUBMITTED",
+      "assignee": "deepai-legion",
+      "review_present": false
+    },
+    {
+      "id": "US-07",
+      "title": "Current source and syllabus evidence acquisition\r",
+      "state": "PROPOSED",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "US-08",
+      "title": "Remove conflicting active template and branch instructions\r",
+      "state": "PROPOSED",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "US-09",
+      "title": "H20 reproducible tests and byte-normalization diagnosis\r",
+      "state": "RESULT_SUBMITTED",
+      "assignee": "chief",
+      "review_present": false
+    },
+    {
+      "id": "US-10",
+      "title": "Independent H17 candidate asset review\r",
+      "state": "READY",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "US-11",
+      "title": "Whole-H17 independent teaching and coverage review\r",
+      "state": "RESULT_SUBMITTED",
+      "assignee": "deepai-avd",
+      "review_present": false
+    },
+    {
+      "id": "US-12",
+      "title": "Assembled H17 final acceptance and release recommendation\r",
+      "state": "PROPOSED",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "US-13",
+      "title": "Reconcile and pilot existing pool/mail operations\r",
+      "state": "PROPOSED",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "US-14",
+      "title": "Auditor3 cross-fleet deviation audit and bounded worker instruction",
+      "state": "READY",
+      "assignee": null,
+      "review_present": false
+    },
+    {
+      "id": "US-15",
+      "title": "Authoring H20 Section 2 (Non-Cooperation Movement in MP 1920-1922)",
+      "state": "RESULT_SUBMITTED",
+      "assignee": "deepai-legion",
+      "review_present": false
+    },
+    {
+      "id": "US-16",
+      "title": "H17 S4/S5 contested-claim labelling and per-claim source-status appendix",
+      "state": "IN_PROGRESS",
+      "assignee": "deepai-avd",
+      "review_present": false
+    }
+  ],
+  "features": 6,
+  "unbundled_story_ids": [
+    "IMG-H17-01",
+    "US-14",
+    "US-15",
+    "US-16"
+  ],
+  "catalog_missing_story_ids": [],
+  "history": {
+    "primary_named_chapter_files": 28,
+    "fully_accepted_chapters_verified_by_this_check": 0,
+    "meaning": "No full current-hash source/teaching/technical/human/release package established by this scoped inventory; this is NOT proof every chapter is defective. File existence and unrelated-volume reports are not History acceptance. Full book-wide substantive review remains pending.",
+    "alternate_h16_present": true,
+    "chapters": [
+      {
+        "path": "history/book/src/01-ancient-sources-stone-age.html",
+        "sha256": "02c61a2d9dfb4ac6259a7594062257c916f5f50c04ad619b2d4b591b8e29a796",
+        "bytes": 16002,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/02-indus-valley-civilization.html",
+        "sha256": "2104099f7e49d2870c916d44dc4de01a0171ce5b9751031d63944c3752204531",
+        "bytes": 8735,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/03-vedic-age-philosophy.html",
+        "sha256": "3e125aba3677c504707aa80126e37bb1410c64b7e832ce0342f022a49f6bcfa9",
+        "bytes": 8614,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/04-mahajanapadas-buddhism-jainism.html",
+        "sha256": "e6a580c67c23fb2f2bb2da5aa982e873884675a93a2d5fc5a784b46514803923",
+        "bytes": 9041,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+        "sha256": "df61e54eca369910cbfb3ab702ba1f4d8a399b1d8c33f9eea3b1308cbbaf3293",
+        "bytes": 39094,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/06-post-mauryan-dynasties-art.html",
+        "sha256": "d338066e96861f997b63bfd0816c47158fbbf6bd1c78c30475f01810f63d7c82",
+        "bytes": 8825,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/07-gupta-empire-classical-age.html",
+        "sha256": "53f5685a6e2eee5dd8b55786e4c288032efdbc349f63a5c2c13a92cd86a01586",
+        "bytes": 25471,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/08-post-gupta-harsha-kannauj.html",
+        "sha256": "9b89aef83b0bdbcc318d1f345ec549a6d9c0d848ce67ac69524fef298e46c24f",
+        "bytes": 9388,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/09-delhi-sultanate.html",
+        "sha256": "8d44c7b8a5fe912606a564717ae4c003376222bed95afc746ad7cb3968524c90",
+        "bytes": 20587,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/10-vijayanagara-bahmani.html",
+        "sha256": "eed7fc75211dc089698c93d87db169f4a9ba0fe42ded946966396dc14d05ea3a",
+        "bytes": 18364,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/11-mughal-empire.html",
+        "sha256": "d686fd1419e9251a57768184b9c15fd36c52f51f376f9becf7f5325b6698f848",
+        "bytes": 25056,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/12-bhakti-sufi.html",
+        "sha256": "da02e07e78f27538a7038054507fd67c8be4a26a7b595fe7119aa264d5bab892",
+        "bytes": 10094,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/13-maratha-empire.html",
+        "sha256": "a7b0906c1ed8d0acc690d030a1e5b763d754bf93c285021cf3a21f07aacb6e55",
+        "bytes": 25114,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/14-late-mughal.html",
+        "sha256": "59109ca129a770e2bc0b8f4e99bce10f630f96aba790cca52c44b4a8e174ecab",
+        "bytes": 10164,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/15-sikh-empire.html",
+        "sha256": "4c4819faef295176a3f5e13916971f4a44d9368abcb68e90299c707ac6a283e0",
+        "bytes": 10363,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/16-advent-europeans-expansion.html",
+        "sha256": "1b0233e0a36221188ccdcca225336b88ee994d52a376f2a2001e6faf56c813f1",
+        "bytes": 55944,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/17-great-revolt-1857.html",
+        "sha256": "3167994e2bf45c57da3f2bfb651fa1d84040da7535b78ade6676239032fb9aca",
+        "bytes": 124623,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/18-socio-religious-reform-movements.html",
+        "sha256": "e42d514260cf99d7c65bcb7e94953eb676f3ef42d855521b72934f57878873c9",
+        "bytes": 27636,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/19-early-nationalism-inc.html",
+        "sha256": "50e1c546e44c596b77194d2540ee454d3892a969e57b2cd9750a8f9ce530eb16",
+        "bytes": 27896,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/20-gandhian-era-mass-movements.html",
+        "sha256": "fd868c0e9fc89bc83cbabe8d470387476f3eec742401486d861337f9d560a437",
+        "bytes": 30302,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/21-revolutionary-movements.html",
+        "sha256": "dcced0768d19b604fac1a04cc192618a3acb5d44891ad5ca465d524a287339ca",
+        "bytes": 28453,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/22-peasant-tribal-trade-union.html",
+        "sha256": "ae8d04548fb30c322fd16610a2f7006fcb73558dab803442e1525d5cb5b3aad0",
+        "bytes": 27978,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/23-subhas-bose-ina-final-surge.html",
+        "sha256": "ba9e93204ca5ff95a43da7dead55ee952225cfe3865a72cd16d4b28127b76a43",
+        "bytes": 27713,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/24-partition-independence-integration.html",
+        "sha256": "25529aa8f39ffc1e2f089554da184bc25a9dfeb6dfd6201e5acd074592e04349",
+        "bytes": 29707,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/25-major-dynasties-of-madhya-pradesh.html",
+        "sha256": "f0c0b6a4888d059208c148199bd9752f22cec828d8e0a1683fc059023537cf3f",
+        "bytes": 61750,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/26-tribal-and-regional-freedom-fighters-of-mp.html",
+        "sha256": "99ab18fa947020428163ef0a269dbbad516a7806032c8883a2d3fd206d3ce97d",
+        "bytes": 50158,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/27-world-heritage-and-historic-monuments-of-mp.html",
+        "sha256": "b0cd33d8b2571f90ac7d06045b14d3298d066aec45c6e2cdc76afbb1431c9a12",
+        "bytes": 47848,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      },
+      {
+        "path": "history/book/src/28-art-architecture-festivals-literature-mp.html",
+        "sha256": "8148f09446a647f59dfe84ac00fa1d608d9ad9262cfc272823da0f1853d5936b",
+        "bytes": 54772,
+        "acceptance_status": "NOT_ESTABLISHED_BY_THIS_INVENTORY"
+      }
+    ]
+  }
+}
