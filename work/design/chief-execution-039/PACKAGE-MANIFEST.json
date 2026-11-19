@@ -1,0 +1,68 @@
+{
+  "package": "R2-039Chiefexecution/sourcecoveragehandbook",
+  "parent_R2_034_commit": "e435ec72",
+  "parent_manifest_sha256": "772e9b42fdeabefe372d7f08d85eb681ef764d060767be6af81fc5aec77be511",
+  "canonical_snapshot_inspected": "bb41751bc62f459836097d4993b0552d3b627cee",
+  "status": "AUTHORED_PENDING_ACTUAL_INDEPENDENT_REVIEW_AND_ADOPTION",
+  "files": [
+    {
+      "path": "work/design/chief-execution-039/CHIEF-COMPREHENSIVE-INSTRUCTIONS.md",
+      "sha256": "9c10e68920d7453ae28d88e73932b9fc41d707b038544f77bc1972f079e11a2b"
+    },
+    {
+      "path": "work/design/chief-execution-039/CLI-AND-LIVE-ACCEPTANCE.md",
+      "sha256": "5101b132d49730d4435c996d05aa6c4ccab0bd0458a24af51189b7e8c8a83eac"
+    },
+    {
+      "path": "work/design/chief-execution-039/DATA-AND-ASSIGNMENT-CONTRACTS.json",
+      "sha256": "492d0dc87f53413b1bd3dfe22c033a9c4a59979a6bcd673b300249d9f8138118"
+    },
+    {
+      "path": "work/design/chief-execution-039/OPEN-DECISIONS.md",
+      "sha256": "d3c731b5bbdc6fe11251046613f01858377a7c1bf1deb8e34323bad1bf782e07"
+    },
+    {
+      "path": "work/design/chief-execution-039/OPERATING-CONTRACT.md",
+      "sha256": "c72b5d1b785e23e72d2d7fd96d57676b5da0d1f8108678c43ccdac6362aed1ba"
+    },
+    {
+      "path": "work/design/chief-execution-039/README.md",
+      "sha256": "7ab0d10f265e18f5c0a23329b2ed3bfea76032c1ddc7c739ee387b2c02dd5fec"
+    },
+    {
+      "path": "work/design/chief-execution-039/TOPIC-REGISTER.json",
+      "sha256": "f3f495cdb6b77bd26f12f288d7e75afd7f4e0f76ead876dbb7a082cdc729a7d9"
+    },
+    {
+      "path": "work/design/chief-execution-039/TRACEABILITY.json",
+      "sha256": "bc0d60f9eb96b41b1bbd834ed7aaadfb96bc9b7c3898823303756e0eef5a625f"
+    },
+    {
+      "path": "tools/coordination/build_chief_handbook_039.py",
+      "sha256": "f165d545cb52bb8a90a8e2050fc2392b2e66e15b19f17f2bff82e076e515e944"
+    },
+    {
+      "path": "tests/coordination/test_chief_handbook_039.py",
+      "sha256": "74f65938c18a921cea98f5241b69cfc490c7ff7a4f296d853482ee37ca971134"
+    },
+    {
+      "path": "work/coordination-v1/prompts/MAK-BOOK-BY-BOOK-TOPIC-COVERAGE-039.md",
+      "sha256": "aff1b06b24d241a3b2174154c233755f37006c2dca4e137557dea46098216921"
+    }
+  ],
+  "validation": {
+    "coordination_unit_tests": 81,
+    "new_handbook_mechanical_tests": 10,
+    "result": "PASS",
+    "handbook_lines": 2925,
+    "chapters": 28,
+    "actual_local_heading_occurrences": 190,
+    "deterministic_rebuild": "PASS",
+    "authored_zero_en_em_dashes": "PASS",
+    "actual_child": "NOT_VERIFIED",
+    "live_source_comparison": "NOT_RUN_BY_R2",
+    "historical_curriculum_accuracy": "NOT_ESTABLISHED_BY_MECHANICAL_TESTS",
+    "actual_cadence_or_drift_intervention": "NOT_RUN_BY_R2"
+  },
+  "limits": "Actualindependentreviews,sourcefindings,runtime/humanproof/open-decisionsremain. Nocanonicalstateoverwrites,noassignedpersona,noallchapterscompleteclaim."
+}
