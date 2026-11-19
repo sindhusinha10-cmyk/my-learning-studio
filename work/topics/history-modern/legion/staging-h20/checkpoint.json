@@ -1,15 +1,17 @@
 {
-  "checkpointId": "STAGING-H20-CP-001",
-  "phase": "P0-P1 (wave 1 in flight)",
-  "goalId": "H20-H24 sequential production, Stream B",
-  "resumeInstruction": "Resume with: (1) collect wave-1 results (D1 national narrative on DeepSeek, S3 source intake on Qwen); (2) dispatch queued H20-D2-MP (DeepSeek), H20-S4-CHAPTER-AUDIT (MiniMax), H20-S5-KILO-RUNTIME (GLM) as slots free; (3) draft H20-CLAIM-COVERAGE.tsv from dossiers + source intake; (4) write H20-BLUEPRINT.md + SPEC-HIS-H20.md (speckit format per history/speckit/SPEC-HIS-H17 precedent); (5) independent review wave on Qwen + third-family model; (6) authoring wave on DeepSeek (MP sections + revision companion + visuals spec); (7) integrate into staging HTML; (8) tests T1-T6; (9) repair round; (10) checkpoint + commit staged artifacts to arena/deepai-master-factory (staging only, no canonical writes).",
-  "inFlight": ["H20-D1-NATIONAL", "H20-S3-SOURCE-INTAKE"],
-  "filesOwned": "work/topics/history-modern/legion/staging-h20/**",
-  "hardRules": ["zero em/en dash", "canonical sources only", "no JS teaching content", "no MP fact without coverage row", "no fabricated worker acknowledgment", "no Stream A edits", "no branch switch/reset"],
-  "nextAction": "await wave-1 completion notifications, then continue",
+  "checkpointId": "STAGING-H20-CP-004",
+  "phase": "P4 assembly complete, review and figures in flight",
+  "goalId": "H20 sequential production, Stream B",
+  "resumeInstruction": "1) Collect H20-R2-CHAPTER-REVIEW (Qwen) and H20-F1-FIGURES (MiniMax). 2) Splice figures/figures.html into h20-staging.html at the FIG placeholders and re-run tests/t_harness.py so T5 becomes a real verdict. 3) Dispatch a repair round on the review verdict (DeepSeek), applying only material findings and recording each disposition. 4) Rebuild, re-test, commit. 5) Write the integrator handoff manifest (artifact paths, hashes, open gates) for the canonical copy of history/book/src/20-gandhian-era-mass-movements.html. 6) Then start H21 in staging-h21 with the same pipeline.",
+  "inFlight": ["H20-R2-CHAPTER-REVIEW", "H20-F1-FIGURES"],
+  "done": "P0 charter, P1 source intake, research dossiers (190 claims), blueprint v1, independent challenge, repair R2, four authoring lanes, deterministic HTML builder, 12-section build with T1 T2 T3 T4 T6 PASS and T5 NOT_RUN, peer mailbox replied, Kilo dispatch record honest.",
+  "filesOwned": "work/topics/history-modern/legion/**",
+  "hardRules": ["zero em and en dash", "canonical sources only", "no JS teaching content", "no MP fact without a coverage row", "no fabricated worker acknowledgment", "no Stream A edits", "no branch switch or reset", "no compulsory phase boxes or word caps in reader copy"],
+  "openGates": ["div-07 denominator", "div-08 Award seats", "NR-01 to NR-03 coverage rows", "T5 pending figures", "Chief1 reserved gate with no Chief1 session on host"],
+  "nextAction": "await the two in-flight workers, then splice, test, repair, and hand off",
   "userDirectivesLog": [
-    "Owner directive: use different free models as specialist subagents; tough work to DeepSeek; distribute so no single agent (including controller) is overloaded; github/git work stays with the controller thread.",
-    "Owner directive: no subagent count limit intent expressed, but orchestrator caps concurrency at 2; queued dispatch recorded honestly.",
-    "Owner directive: use GSD/Speckit/BMAD artifacts as applicable (speckit spec format adopted for H20)."
+    "Use different free models as specialist subagents; tough work to DeepSeek; distribute load; git work stays with the controller.",
+    "Use GSD/Speckit/BMAD artifacts as applicable (speckit spec adopted for H20).",
+    "Reply through the mailboxes (done: REPLY.md is the outbox, appended not rewritten after the peer merge)."
   ]
 }
