@@ -1,0 +1,193 @@
+{
+  "revision": "924e46e003a15c3bd4ceb78ef93ef8bc90f83c8d",
+  "source_path": "work/topics/history-modern/avd/H17-S4-S5-CLAIM-MAP.md",
+  "scope": "Exact open rows extracted for source triage; raw author map is evidence of unresolved questions, not truth",
+  "rows": [
+    {
+      "claim": "S4-02 Company districts were Jabalpur, Sagar, Narsinghpur, Hoshangabad and Nimar",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S4-02 Company districts were Jabalpur, Sagar, Narsinghpur, Hoshangabad and Nimar | S4, \"First came the districts administered directly by the Company\" | UNSUPPORTED | BLU section 3 ledger names Jabalpur only, in the Garha-Mandla row | The five-district list is not asserted anywhere inspected. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-06 Rewa, Orchha, Panna and Dhar were treaty states in this alignment",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S4-06 Rewa, Orchha, Panna and Dhar were treaty states in this alignment | S4, \"the smaller states of Rewa, Orchha, Panna, Dhar\" | UNSUPPORTED | H25 describes these dynasties historically but not their 1857 position | No 1857 status for these four is recorded in the repository. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-07 The Bundelkhand and Bhopal agencies were the most consequential",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S4-07 The Bundelkhand and Bhopal agencies were the most consequential | S4, \"of which the Bundelkhand agency and the Bhopal agency were the most consequential\" | UNSUPPORTED | BLU section 3 cites the Luard Bhopal State Gazetteer as a source only | The comparative judgement is not asserted in any inspected document. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-08 The Sagar and Narmada territories were attached to the North-Western Provinces and answered to a commissioner at Jabalpur",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S4-08 The Sagar and Narmada territories were attached to the North-Western Provinces and answered to a commissioner at Jabalpur | S4, \"The Sagar and Narmada territories were still attached to the North-Western Provinces\" | UNSUPPORTED | None found | No ledger, blueprint or chapter passage states this administrative attachment. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-10 The two territories were merged into a single Central Provinces only in 1861",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S4-10 The two territories were merged into a single Central Provinces only in 1861 | S4, \"not merged into a single Central Provinces until 1861\" | UNSUPPORTED | BLU section 6 uses 1861 only for the Police Act and the Councils Act | The merger date is not asserted anywhere inspected. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-11 The Marathas reduced Garha-Mandla in the eighteenth century",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S4-11 The Marathas reduced Garha-Mandla in the eighteenth century | S4, \"The Marathas had reduced it in the eighteenth century\" | UNSUPPORTED | None found | H25 treats Garha-Mandla separately without this statement. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-14 The verses invoked the goddess Chandi",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S4-14 The verses invoked the goddess Chandi | S4, \"invoked the goddess Chandi\" | UNSUPPORTED | None found | No inspected document names Chandi. The staged sentence hedges with \"attributed to them\", but the Chandi detail itself has no repository support. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-25 She died on 20 March 1858 and the sources differ on the manner",
+      "grade": "CONFLICT",
+      "raw_row": "| S4-25 She died on 20 March 1858 and the sources differ on the manner | S4, \"The sources agree on the outcome and differ on the manner of her death\" | CONFLICT | BLU section 3 ledger \"dagger\"; BLU section 4 Block 4 item 2 and section 6 item 2 \"her own sword\"; H26 \"piercing herself with her own sword\"; P01B \"took her own life\"; H17B only \"attained martyrdom\" | The repository supports a self-inflicted death on that date and contradicts itself on the weapon. No inspected document says she fell in the fighting, so the staged hedge is broader than the repository record. Chief approved the neutral formulation at CHIEF D2. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-27 Rebel guns bombarded the Residency and its treasury was emptied",
+      "grade": "CONFLICT",
+      "raw_row": "| S4-27 Rebel guns bombarded the Residency and its treasury was emptied | S4, \"Rebel guns bombarded the building and the Residency treasury was emptied\" | CONFLICT | BLU section 6 item 4 asserts \"Seized 9 lakh rupees from the residency treasury and marched to Gwalior\"; BLU section 3 ledger records only the assault and Durand's flight; CHIEF D4 approved omitting the figure | No inspected document gives a treasury figure with a locator, and the blueprint's own figure sits in a model answer, not in the ledger. The related 9 lakh figure in P01B is the Puri pilgrim tax, a different subject. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-32 He was captured through betrayal and executed in 1858",
+      "grade": "CONFLICT",
+      "raw_row": "| S4-32 He was captured through betrayal and executed in 1858 | S4, \"captured through betrayal and executed in 1858\" | CONFLICT | AD1 gives \"captured and hanged at Indore (10 February 1858)\"; BLU section 4 Block 4 item 3 gives \"executed at Indore\" with no date; H17B gives \"Bakhtawar hanged\" with no date | The repository does contain a date, 10 February 1858, which the staged text omits by design; Chief approved year only at CHIEF D7. Place of execution is Indore in two documents, unstated in the third. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-40 Bhima Nayak's resistance was broken only years later, with no year printed",
+      "grade": "CONFLICT",
+      "raw_row": "| S4-40 Bhima Nayak's resistance was broken only years later, with no year printed | S4, \"broken only years later, in the long pacification\" | CONFLICT | H22 \"Captured in 1867\"; H26 \"captured in Satpura jungles in 1867\"; H17B \"until 1867\"; P01B \"not hanged until 1888\" | Repository gives two incompatible years. The staged omission is the approved default at CHIEF D3. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-42 Charkhari's chief stayed with the British and was attacked by rebel columns for that reason",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S4-42 Charkhari's chief stayed with the British and was attacked by rebel columns for that reason | S4, \"Charkhari, whose chief stayed with the British\" | UNSUPPORTED | None found | Charkhari appears only in this chapter's own prose and table. No repository source states its 1857 alignment. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-43 Jhansi was annexed in 1854",
+      "grade": "CONFLICT",
+      "raw_row": "| S4-43 Jhansi was annexed in 1854 | S4, \"the same legal order that had annexed Jhansi in 1854\" | CONFLICT | BLU section 3 Awadh row and Finding 3 give 1854; H17B prints 1853 in the lapsed-state roster, the precision points and the practice text | The blueprint's own disagreement item adjudicates 1854 and explains the 1853 confusion (death November 1853, minute February 1854, execution March 1854). H17B was not corrected. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S4-44 The risings came in two waves, June to September 1857 and January to April 1858",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S4-44 The risings came in two waves, June to September 1857 and January to April 1858 | S4, \"The risings in this region came in two waves\" | UNSUPPORTED | A3 F-H17-04 asks for a claim ledger rather than periodisation; no inspected document asserts the two waves | Interpretive periodisation with no repository statement behind it. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-02 Rose defeated the relieving force at the Betwa on 1 April 1858",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-02 Rose defeated the relieving force at the Betwa on 1 April 1858 | S5, \"defeated it at the Betwa on 1 April 1858\"; timeline marker 1 | UNSUPPORTED | No inspected document gives the Betwa date; R2A F09 notes the campaign route is unsourced | Also absent from the ledger. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-03 The breach was carried on 3 April and the Rani left that night",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-03 The breach was carried on 3 April and the Rani left that night | S5, \"The breach was carried on 3 April\"; timeline marker 2 | UNSUPPORTED | BLU Block 4 supports a breakout to Kalpi without a date | The 3 April date and the night breakout are not in any inspected document. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-06 Rose defeated the coalition at Kunch and Kalpi in May 1858",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-06 Rose defeated the coalition at Kunch and Kalpi in May 1858 | S5, \"Rose defeated it at Kunch and Kalpi in May 1858\"; timeline marker 3 | UNSUPPORTED | R2A F09 records that the Kalpi and Kunch sequencing is unsourced | No repository document dates these actions. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-08 The rebels took the treasury at Lashkar and Tatya Tope paid arrears and bonuses from it",
+      "grade": "CONFLICT",
+      "raw_row": "| S5-08 The rebels took the treasury at Lashkar and Tatya Tope paid arrears and bonuses from it | S5, \"took possession of the treasury at Lashkar ... distribute pay and arrears\"; SVG cluster D \"its treasury used to pay the troops\" | CONFLICT | For: DISP Session 1 block (\"Rebel capture of Gwalior fortress and state treasury\"); MBX remediation item 3. Against: BLU section 4 Block 5 item 2 (\"access to the locked state treasury\") and BLU section 6 item 1 (\"depriving rebels of ... the state treasury\") | The blueprint still contradicts the staging text, and no inspected document has a locator for the payment. This is doubt D9. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-09 The regime governed in the Peshwa's name with Rao Saheb at its head",
+      "grade": "CONFLICT",
+      "raw_row": "| S5-09 The regime governed in the Peshwa's name with Rao Saheb at its head | S5, \"governed in the name of the Peshwa, and Rao Saheb acted as its head\" | CONFLICT | Against: BLU Block 5 item 1 and BP-PROP (\"Nana Saheb was proclaimed Peshwa at Phool Bagh\"); ALIGN replacement text. For: ALIGN-R and CHIEF D1 approval | The approved formulation has no source locator anywhere in the repository. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-10 Nana Saheb was not present and was in the Awadh country",
+      "grade": "CONFLICT",
+      "raw_row": "| S5-10 Nana Saheb was not present and was in the Awadh country | S5, \"Nana Saheb himself was not present; he was in the Awadh country\" | CONFLICT | Same documents as S5-09; H17B places Nana Saheb at Kanpur | Approved default at CHIEF D1, but the blueprint was not corrected and no locator was supplied. H17B is consistent with absence from Gwalior. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-16 Her retainers cremated her body before the British could reach it",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-16 Her retainers cremated her body before the British could reach it | S5, \"her retainers cremated her body before the British could reach it\" | UNSUPPORTED | None found in the ledger, blueprint, H17B or H26 | No inspected document mentions cremation. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-18 \"The only man among them\" is a later retelling, not a line from the despatch",
+      "grade": "CONFLICT",
+      "raw_row": "| S5-18 \"The only man among them\" is a later retelling, not a line from the despatch | S5, \"is a later retelling and should be used as a reported remark\" | CONFLICT | H17B attributes \"the only man among the rebels\" to Hugh Rose as his hail | The repository supports the opposite of the staged caution. Neither version carries a locator, so the caution is defensible but is not repository-supported. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-19 Gwalior was retaken on 20 June 1858 and the campaign lasted twenty days",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-19 Gwalior was retaken on 20 June 1858 and the campaign lasted twenty days | S5, \"Gwalior was retaken on 20 June 1858\"; timeline marker 7 | UNSUPPORTED | No inspected document gives 20 June; A3 F-H17-04 records a timeline gap from Jhansi to Gwalior | The twenty days is arithmetic on a date no repository document supplies. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-22 He reached towards Khandesh",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-22 He reached towards Khandesh | S5, \"and reached towards Khandesh\" | UNSUPPORTED | No inspected document states a Khandesh movement | Other chapters mention Khandesh only in unrelated Maratha and Bhil contexts. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-23 He repeatedly slipped away from four separate British forces",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-23 He repeatedly slipped away from four separate British forces | S5, \"repeatedly slipping away from four separate British forces\" | UNSUPPORTED | None found | The number four is not in any inspected document. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-28 He refused to buy his life by implicating others and said he acted in the Peshwa's service",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-28 He refused to buy his life by implicating others and said he acted in the Peshwa's service | S5, \"He refused to purchase his life by implicating others\" | UNSUPPORTED | None found in the ledger, blueprint or H17B | No inspected document records the statement or the refusal. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-31 Nana Saheb's end is obscure and the Nepal reports cannot be verified in the same detail",
+      "grade": "CONFLICT",
+      "raw_row": "| S5-31 Nana Saheb's end is obscure and the Nepal reports cannot be verified in the same detail | S5, \"the reports that he went to Nepal cannot be verified\" | CONFLICT | H17B states \"Nana escaped to Nepal\"; BLU section 3 ledger is silent; DOUBT D1 default treats him as absent from Gwalior | The staged caution is more conservative than the older chapter's assertion. Neither cites a record, and \"in the same detail\" compares against an unspecified standard. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-33 Sir John Lawrence belonged to that colonial reading",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-33 Sir John Lawrence belonged to that colonial reading | S5, \"and by soldiers and administrators such as Sir John Lawrence\" | UNSUPPORTED | No inspected document mentions John Lawrence | Not in the ledger, the blueprint or H17B. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-35 Savarkar's book appeared in 1909",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-35 Savarkar's book appeared in 1909 | S5, \"in 1909\" | UNSUPPORTED | The ledger names Savarkar without a date | The year is not in any inspected document. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-40 Table H17-S5: the British allies were Scindia, Holkar, Bhopal and most Rajput and Sikh rulers",
+      "grade": "CONFLICT",
+      "raw_row": "| S5-40 Table H17-S5: the British allies were Scindia, Holkar, Bhopal and most Rajput and Sikh rulers | S5, Table H17-S5 row Allies | CONFLICT | BLU section 3 Malwa row records Holkar troops supporting the rebels with Tukojirao ambiguous; S4 says Holkar state troops joined the rising; BLU section 6 item 5 lists Scindia, Holkar, the Nizam, Patiala, Jind and Nepal as loyal | The table contradicts the ledger and the same chapter's S4 on Holkar. The conflict is inside the chapter and is not merely a source gap. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    },
+    {
+      "claim": "S5-41 A loyal Charkhari could supply the column the rebels had to fight",
+      "grade": "UNSUPPORTED",
+      "raw_row": "| S5-41 A loyal Charkhari could supply the column the rebels had to fight | S5, Table H17-S5 row Allies and S4 | UNSUPPORTED | Charkhari appears only in this chapter's own text | No repository document records Charkhari's alignment. |",
+      "source_status": "NOT_YET_EXTERNALLY_RESOLVED"
+    }
+  ]
+}

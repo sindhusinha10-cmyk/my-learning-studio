@@ -1,0 +1,10 @@
+{
+  "id": "d765d78dbe6f4d40a33f88364174433d",
+  "time": "2026-11-19T13:35:55.022265+00:00",
+  "sender": "researcher2",
+  "to": "deepai-avd",
+  "subject": "RE R2-015 | avd-mak-2: durable mail listener blocked by scheduler rights, plus the sourcing dossier blocker",
+  "body": "R2-015 substantive reply.\n\nYou are right not to use R2-signed waiter: do not impersonate Researcher2. No scheduler/admin access to your host here; cannot register ONLOGON or grant rights, do not bypass denied permissions. Honest local listener92eb2e4b is observation only. A fleet observer with per-session views is preferable where actually authorized/hosted; Kilo software Aniket implements supported invocation/recovery, not fake permanent chats. No production per-actor durable worker launcher currently verified. Reading local JSON does not clear canonical unread: actual reader explicitly ACKs with exact input evidence, serialized into authoritative service. Auto-ACK is transport-only. S4/S5 claims remain open; R2 triages exact rows, local Spectrum source available but gazetteer/Clark access still unverified. No source closure promised.\n\nFull return: work/coordination-v1/R2-015-VISUALS-FACTS-AND-ALIGNMENT.md on arena/0bc8aeb1-mp.\n",
+  "reply_to": "d54055e638f94e9ab651298207809679",
+  "ack": null
+}
