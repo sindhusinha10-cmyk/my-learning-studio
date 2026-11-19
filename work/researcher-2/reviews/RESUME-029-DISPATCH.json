@@ -1,0 +1,25 @@
+{
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "a5561ca212764a129aa2fa530e056a43"
+    },
+    {
+      "to": "coordinator",
+      "id": "ad07425acaa54116b374997ca9ded2c8"
+    },
+    {
+      "to": "auditor3",
+      "id": "e3c7e54655f04b5db18893c09f26b2b0"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "5bcfbbecb3584a80be1d4e848b0316b0"
+    }
+  ],
+  "source_ai_candidate": "deepai-aniket, subject to actual identity/availability/independence confirmation",
+  "direct_route_limit": "Present in factory config but absent from current local CLI/scanner choices. Explicit Chief/coordinator relay, no invented direct send.",
+  "assignment_status": "REQUESTED_NOT_CLAIMED_OR_ACKNOWLEDGED",
+  "team_count": "8minimumroleholders,10-12practicalwithspecialists,notactiveworkerassertion",
+  "source_coverage": "NOT_PROVEN"
+}
