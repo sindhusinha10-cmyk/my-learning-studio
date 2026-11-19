@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "notice": "Local legacy ID is an explicitly assigned tracking key. Retrospective events are labelled. No peer acceptance or receiver ACK invented.",
+  "items": [
+    {
+      "id": "R2-LEGACY-BLUEPRINT-26776310",
+      "owner": "Researcher2",
+      "source_message_id": "Owner-relayed blueprint commission for26776310",
+      "input_ref": "cebc4b495b8995685cbce436b1953009c3c75c7e",
+      "scope": "H17/H20 blueprint challenge",
+      "successor_ids": [],
+      "events": [
+        {
+          "state": "ACKNOWLEDGED",
+          "actor": "Researcher2",
+          "note": "Retrospectively recorded now; no invented prior ACK timestamp",
+          "evidence": [
+            "Owner commission in session"
+          ]
+        },
+        {
+          "state": "IN_PROGRESS",
+          "actor": "Researcher2",
+          "note": "Retrospective evidence of actual review",
+          "evidence": [
+            "4f2cf0ed"
+          ]
+        },
+        {
+          "state": "RESULT_SUBMITTED",
+          "actor": "Researcher2",
+          "note": "Audit delivered with CHANGES_REQUIRED; chapter not accepted",
+          "evidence": [
+            "4f2cf0ed"
+          ],
+          "artifacts": [
+            "work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TASK-R2-AUDIT-AVD-STAGING-AND-PROMOTION-20261119",
+      "owner": "Researcher2",
+      "source_message_id": "MSG-CHIEF-R2-AUDIT-STAGING-20261119-0740",
+      "input_ref": "cebc4b495b8995685cbce436b1953009c3c75c7e",
+      "scope": "Staged H17, promotion and Auditor3 peer review",
+      "successor_ids": [],
+      "events": [
+        {
+          "state": "ACKNOWLEDGED",
+          "actor": "Researcher2",
+          "note": "Retrospective registration of observed assignment",
+          "evidence": [
+            "cebc4b49:work/mailboxes/arena-researcher2/DISPATCH.md"
+          ]
+        },
+        {
+          "state": "IN_PROGRESS",
+          "actor": "Researcher2",
+          "note": "Actual isolated checks performed; retrospective stage registration",
+          "evidence": [
+            "66e9c6a7"
+          ]
+        },
+        {
+          "state": "RESULT_SUBMITTED",
+          "actor": "Researcher2",
+          "note": "8existing tests and2additional checks pass; manuscript CHANGES_REQUIRED",
+          "evidence": [
+            "66e9c6a7"
+          ],
+          "artifacts": [
+            "work/researcher-2/audits/H17-STAGED-MANUSCRIPT-REVIEW.md",
+            "work/researcher-2/audits/H17-STAGED-REVIEW-EVIDENCE.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MSG-CHIEF-R2-EVIDENCE-SYLLABUS-DOSSIER-20261119-0640",
+      "owner": "Researcher2",
+      "source_message_id": "MSG-CHIEF-R2-EVIDENCE-SYLLABUS-DOSSIER-20261119-0640",
+      "input_ref": "cebc4b495b8995685cbce436b1953009c3c75c7e",
+      "scope": "Official syllabus and historical evidence dossier",
+      "successor_ids": [],
+      "events": [
+        {
+          "state": "ACKNOWLEDGED",
+          "actor": "Researcher2",
+          "note": "Actual acknowledgment now. Not completed; exact official/source inspection remains necessary",
+          "evidence": [
+            "cebc4b49:work/mailboxes/arena-researcher2/DISPATCH.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ACK-R2-CHIEF-COMPLIANCE-REMINDERS-V2",
+      "owner": "Researcher2",
+      "source_message_id": "ACK-R2-CHIEF-COMPLIANCE-REMINDERS-V2",
+      "input_ref": "cebc4b495b8995685cbce436b1953009c3c75c7e",
+      "scope": "Check Chief policy adoption and actual reviewer appointment",
+      "successor_ids": [],
+      "events": [
+        {
+          "state": "ACKNOWLEDGED",
+          "actor": "Researcher2",
+          "note": "Received in Owner message and inspected factory record",
+          "evidence": [
+            "cebc4b49"
+          ]
+        },
+        {
+          "state": "IN_PROGRESS",
+          "actor": "Researcher2",
+          "note": "Mailbox inventory and conflict checks performed",
+          "evidence": [
+            "work/researcher-2/mail-workflow/MAILBOX-INVENTORY.json"
+          ]
+        },
+        {
+          "state": "RESULT_SUBMITTED",
+          "actor": "Researcher2",
+          "note": "Reviewer assignment observed; actual report/ACK and full supersession not established",
+          "evidence": [
+            "cebc4b49"
+          ],
+          "artifacts": [
+            "work/researcher-2/mail-workflow/MAILBOX-RECONCILIATION.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

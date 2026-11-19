@@ -8,26 +8,27 @@
 
 ---
 
-## Direct Instructions for DeepAI Legion Session 1: [EARLY MASS MOVEMENTS & MP SATYAGRAHA LEAD]
+## Direct Instructions for DeepAI Legion Session 1: [INDEPENDENT PIPELINE-COMPLIANCE REVIEWER]
 - **Session ID:** DeepAI_Legion_Session_1
-- **Assigned Territory:** Chapter H20 (Topics 1 to 6: 1915 to 1930)
-- **Primary Staging Target:** work/topics/history-modern/legion/staging-h20/h20-staging.html
-- **Subagent Deployment Mandate (Free Models Only):**
-  Deploy specialized subagents to author Topics 1 to 6 in parallel:
-  1. subagent-h20-t01-t03-builder (Free Route): Drafts Topics 1 to 3 (Gandhian Foundations & Non-Cooperation).
-     - Ashram Chronology: Satyagraha Ashram founded at Kochrab on 25 May 1915; relocated to Sabarmati in June 1917 following plague outbreak. Never conflate Kochrab with Sabarmati.
-     - Champaran (1917), Kheda (1918), Ahmedabad (1918), Rowlatt Satyagraha (1919), Jallianwala Bagh (13 April 1919).
-     - Non-Cooperation Movement (1920-1922): Chauri Chaura withdrawal (Feb 1922).
-     - Khilafat Committee: Strategic anti-colonial alliance with Congress, NOT an institutional merger.
-  2. subagent-h20-t04-t06-builder (Free Route): Drafts Topics 4 to 6 (MP Jhanda Satyagraha & Simon Boycott).
-     - Jabalpur Jhanda Satyagraha (18 March 1923): Sunderlal, Nathuram Modi, Subhadra Kumari Chauhan unfurl Tricolour on Town Hall; movement spread to Nagpur.
-     - Lahore Conspiracy (17 Dec 1928): Bhagat Singh & Rajguru targeted ASP John P. Saunders in mistake for SP James A. Scott who ordered lathi charge on Lala Lajpat Rai.
-     - Lahore Congress (Dec 1929): Purna Swaraj declaration, 26 Jan 1930 Independence pledge.
-     - Salt Satyagraha & Civil Disobedience Movement (1930): Dandi March (12 March to 6 April 1930).
+- **Assigned Primary Task:** TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01
+- **Supervising Authority:** Chief & Researcher 2 (Dual Reporting)
+- **Primary Deliverable Target:** `work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md`
+- **Independence & Scope Boundaries:**
+  * You are appointed as the Independent Compliance Reviewer because you did not author H17 content, H17 blueprints, or asset fleet orchestration tools.
+  * SCOPE EXCLUSION: You must explicitly mark your own lane's H20 authored sections as `NOT_ASSESSED / EXCLUDED_FOR_INDEPENDENCE` to prevent self-audit conflict of interest. Another independent reviewer will audit H20.
+- **Audit Mandate (The 8 Deliverables):**
+  1. RULE-INVENTORY: Catalogue active vs archived rules across repo.
+  2. REQUIREMENT-MATRIX: Map Owner requirement to controlling instruction and output evidence.
+  3. EXECUTION-SAMPLE: Trace real tasks across authoring and helpers (source inspection, review gates).
+  4. AUTHORITY-CHECK: Verify 21 phase identifiers, TrackA, GateF, and zero template boxes.
+  5. SOURCE-AND-VISUAL-CHECK: Verify source locators, rights, accessibility text twins, WCAG AA contrast.
+  6. TRANSPORT-CHECK: Separation of publication, ACK, execution, and acceptance records.
+  7. SAFETY-CHECK: Verify zero credential access, verified zero-cost routes, no paid fallback, canonical protection.
+  8. FINDING-REPORT: Categorize findings by severity, file/line/commit, targeted repair; mark uninspected as NOT_ASSESSED.
+- **Secondary Role:** When compliance audit is submitted, assist Session 2 on H20 staging under serialized coordination.
 - **Execution Rules:**
   - Zero em-dashes and zero en-dashes.
   - Zero template boxes (no phase-trigger, phase-mech, phase-outcome, phase-trap).
-  - Write directly into staging file work/topics/history-modern/legion/staging-h20/h20-staging.html.
   - Log progress in work/mailboxes/deepai-legion/REPLY.md.
 
 ---

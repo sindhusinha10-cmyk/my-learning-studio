@@ -40,5 +40,6 @@
 - STATUS: ACK
 - **Actual branch/input revision:** arena/deepai-master-factory at commit 64d6029a
 - **Current task and preserved checkpoint:** TASK-CLINE-PROMOTION-SAFETY-20261119 completed by Chief (8/8 tests pass).
+- **Authorship Transparency:** Authored by Chief acting as surrogate due to Cline client quota limit; not executed directly by Cline CLI. Independent compliance review must account for Chief authorship.
 - **Next concrete action:** Stand by for client quota reset.
 - **Dependencies/manual resume needed:** Rate limit reset on Cline client.

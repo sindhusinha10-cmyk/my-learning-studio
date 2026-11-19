@@ -143,7 +143,7 @@ Perform an independent audit and review of:
 ---
 
 ## Historical Request Record: [REVIEW-REQ-H17-BLUEPRINT-AND-AUDITOR3]
-- **Status:** COMPLETED & RESOLVED by Researcher2 in commit 4f2cf0ed on branch arena/0bc8aeb1-mp.
+- **Status:** AUDIT_COMMISSION_DELIVERED by Researcher2 in commit 4f2cf0ed on branch arena/0bc8aeb1-mp (15 findings recorded; substantive repairs undergoing retest, not accepted as resolved until verified).
 - **Verdict:** CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE (15 specific findings recorded in work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md).
 
 ---

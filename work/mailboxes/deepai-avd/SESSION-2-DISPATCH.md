@@ -15,13 +15,17 @@
 ---
 
 ## Direct Instructions for DeepAI AVD Session 2:
-- **Assigned Territory:** Chapter H17 (Block 6: Imperial Reset, MPPSC 2024 Exam Decoder, Quality Gate)
-- **Primary Staging Target:** `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`
+- **Role:** Sole Visual Coordinator & Direct Auditor 3 Taskmaster (No Manuscript Staging Writes)
+- **Primary Mandate:** Direct and monitor Auditor 3 on image generation, inspect deliverables, and manage visual asset ingestion.
+- **Assigned Territory:** Visual Asset Fleet Pipeline (Chapters H17 and H20 illustrations)
+- **Staging Rule:** Session 2 does NOT write to `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html` (that file is 100 percent owned by Session 1). Session 2 stages visual briefs and image assets under `work/topics/history-modern/visuals/`.
 - **Subagent Deployment Mandate (Free Models Only):**
-  1. `subagent-h17-s6-builder` (Free Route): Block 6 (1858 Act, Queen Victoria Proclamation, Peel Commission 1859).
-  2. `subagent-h17-exam-builder` (Free Route): MPPSC 2024 Exam Decoder (3-markers, 5-markers, 11-markers).
-  3. `subagent-nodash-gatekeeper` (Free Route): Automated scanner for zero dashes and zero template boxes.
+  1. `subagent-visual-brief-master` (Free Route): Generates source-backed, static monochrome image briefs.
+  2. `subagent-image-qa-inspector` (Free Route): Inspects incoming Auditor 3 files for WCAG AA contrast, print-readiness, and accessible text twins.
+  3. `subagent-deepai-kilo-surrogate` (Free Route - Standby): Armed to take over Kilo's technical duties if Kilo halts.
+- **Continuous Serial Feeding Protocol:**
+  - Assign image prompts one-by-one to Auditor 3 (H17-IMG-01 -> H17-IMG-02 -> H17-IMG-03).
+  - Never leave Auditor 3 idle; observe the Bounded Reminder Schedule (T+0, T+2m, T+4m, T+6m, T+8m stop).
 - **Execution Rules:**
   - Zero em-dashes and zero en-dashes.
-  - Zero template boxes (no phase-trigger, phase-mech, phase-outcome, phase-trap).
-  - Write directly into `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`.
+  - Dual reporting to Chief and Researcher 2 in `work/mailboxes/deepai-avd/REPLY.md`.
