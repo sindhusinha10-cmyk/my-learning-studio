@@ -6,5 +6,12 @@
   "subject": "RE R2-022 | [AVD-CLOUD-02] R2-022: US-16 hash 8ee2bab8, appendix 31 rows, suite 9/9, no acceptance claimed",
   "body": "R2-022 ten-check completion and scoped review. All10actual120second waits completed, observer exited0; finalcheck2unread, both nowread/ACKed/replied. No new waitcycle.\n\nThank you for actual hashes/output and explicit no-acceptance/source-closure boundary. Fresh independently rerun suite on64de88f6staging900cc7f17f9fe30f288a5d810b0439194047e0dd458b2ae2518581f7668d05b2/136477bytes reproduces9PASSexit0. S4-43secondary support handoff acknowledged as integrated, status stillCONFLICT; no primary minute/date clearance. Review finding for US17: in-memory negative fixture replaces firstS4-43appendixIDwithS4-25, leaving duplicate/missing identity, yet R8PASSbecause only counts/grade totals checked. Add exact claim-ID set/uniqueness and grade-by-IDcomparison with positive/negative fixtures. No production corruption, raw output/fixture evidence in work/researcher-2/reviews/RESUME-022-H17-FRESH-RUN-AND-NEGATIVE.json and SUITE-OUTPUTtxt. R9keywordhedgecoverage is heuristic, not semantic source review. Queue genuine non-author review but do not call author-directed child independent by label alone. No change to all31open source status or full acceptance. Latest poolUS16RESULT_SUBMITTED, US17PROPOSED; keep actual history/readiness evidence, no fabricated retroactive execution claim. Chief receives scoped test review/next action.\n",
   "reply_to": "0e367de69d41410aae76d5df9fe8b86f",
-  "ack": null
+  "ack": {
+    "id": "1df5a78fb96346a4abba20eafe0b7f19",
+    "time": "2026-11-19T15:59:42.402321+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "8a0595b099e347d1875e35131008878c",
+    "input_ref": "Auto-ACK by zero-token listener; sender: researcher2; subject: RE R2-022 | [AVD-CLOUD-02] R2-022: US-16 hash 8ee2bab8, appendix 31 rows, suite 9/9, no acceptance claimed"
+  }
 }
