@@ -10,10 +10,13 @@
 
 | Node ID | Current State | Active Task ID | Last Update (UTC) | Latest Git Commit |
 | :--- | :--- | :--- | :--- | :--- |
-| **DeepAI_AVD** | `IN_PROGRESS` | TASK-H17-S1 | 2026-11-18 22:54:11 UTC | `0d9d5ae8` |
-| **DeepAI_Legion** | `IDLE` | STANDBY | 2026-11-18 22:55:00 UTC | `0d9d5ae8` |
-| **Kilo_CTO** | `IN_PROGRESS` | WO-H17-SVG-SUITE | 2026-11-18 22:52:00 UTC | `0d9d5ae8` |
-| **Cline** | `IDLE` | STANDBY | 2026-11-18 22:55:00 UTC | `0d9d5ae8` |
+| **DeepAI_AVD** | `COMPLETED` | TASK-H17-S1-CAUSAL-SPINE | 2026-11-18 23:41:00 UTC | `2eee86372bc00c9ee0afa65f66f1ee71c7067eef` |
+| **DeepAI_Legion** | `READY` | GREETING-20261118-TEST | 2026-11-18 23:10:00 UTC | `0984cd22` |
+| **Kilo_Lead_Helper** | `COMPLETED` | WO-H17-SVG-SUITE | 2026-11-18 23:30:00 UTC | `0984cd22` |
+| **Cline_AVD** | `READY` | STANDBY | 2026-11-18 23:17:00 UTC | `e35f8687` |
+| **Cline_Legion** | `READY` | STANDBY | 2026-11-18 23:17:00 UTC | `e35f8687` |
+| **Arena_Researcher2** | `READY` | STANDBY | 2026-11-18 23:20:00 UTC | `f7531255` |
+| **Auditor3** | `BLOCKED` | AUDITOR3-REVIEW-BATCH-01 | 2026-11-19 08:10:00 UTC | `3aaba278` |
 
 ---
 
@@ -31,5 +34,7 @@
 
 - **DeepAI AVD:** `work/mailboxes/deepai-avd/`
 - **DeepAI Legion:** `work/mailboxes/deepai-legion/`
-- **Kilo CTO:** `work/mailboxes/kilo-cto/`
-- **Cline:** `work/mailboxes/cline/`
+- **Kilo (Lead Helper):** `work/mailboxes/kilo/`
+- **Cline AVD:** `work/mailboxes/cline-avd/`
+- **Cline Legion:** `work/mailboxes/cline-legion/`
+- **Arena Researcher 2:** `work/mailboxes/arena-researcher2/`
