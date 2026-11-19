@@ -1,0 +1,781 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">Saadat Khan and Malwa Mutineers Storming Indore Residency 1 July 1857</title>
+  <desc id="desc">Saadat Khan on horseback with drawn talwar urging Holkar sowars through iron gates of white neoclassical Residency building at Indore. Smoke from two 6-pounder guns, panic among colonial sentries, morning sunlight breaking through cannon smoke. 1 July 1857, 8:40 AM.</desc>
+  
+  <!-- Definitions -->
+  <defs>
+    <!-- Morning light gradient -->
+    <linearGradient id="morningSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5e6cc"/>
+      <stop offset="40%" stop-color="#ffe8c8"/>
+      <stop offset="100%" stop-color="#fff8e8"/>
+    </linearGradient>
+    
+    <!-- Smoke gradient -->
+    <radialGradient id="cannonSmoke" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b8b0a8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#989088" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#787068" stop-opacity="0.1"/>
+    </radialGradient>
+    
+    <!-- Building shadow gradient -->
+    <linearGradient id="buildingShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8e0d8"/>
+      <stop offset="100%" stop-color="#c8c0b8"/>
+    </linearGradient>
+    
+    <!-- Gate metal gradient -->
+    <linearGradient id="ironGate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a4540"/>
+      <stop offset="50%" stop-color="#3a3530"/>
+      <stop offset="100%" stop-color="#2a2520"/>
+    </linearGradient>
+    
+    <!-- Horse coat gradient -->
+    <linearGradient id="horseCoat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5d4e3d"/>
+      <stop offset="50%" stop-color="#4a3d2e"/>
+      <stop offset="100%" stop-color="#3d3022"/>
+    </linearGradient>
+    
+    <!-- Uniform red gradient -->
+    <linearGradient id="uniformRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b83020"/>
+      <stop offset="100%" stop-color="#802018"/>
+    </linearGradient>
+    
+    <!-- Turban gradient -->
+    <linearGradient id="turbanCloth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8d0a8"/>
+      <stop offset="50%" stop-color="#d8b888"/>
+      <stop offset="100%" stop-color="#c8a078"/>
+    </linearGradient>
+    
+    <!-- Sword metal -->
+    <linearGradient id="swordMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d0d0d8"/>
+      <stop offset="50%" stop-color="#e8e8f0"/>
+      <stop offset="100%" stop-color="#c0c0c8"/>
+    </linearGradient>
+    
+    <!-- Cannon metal -->
+    <linearGradient id="cannonMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a5550"/>
+      <stop offset="50%" stop-color="#3a3530"/>
+      <stop offset="100%" stop-color="#2a2520"/>
+    </linearGradient>
+    
+    <!-- Wood carriage -->
+    <linearGradient id="woodCarriage" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6d5840"/>
+      <stop offset="100%" stop-color="#4a3828"/>
+    </linearGradient>
+    
+    <!-- Treasury chest -->
+    <linearGradient id="chestWood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8b6d45"/>
+      <stop offset="100%" stop-color="#5d4528"/>
+    </linearGradient>
+    
+    <!-- Gold coins -->
+    <radialGradient id="goldCoin" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#ffd700"/>
+      <stop offset="100%" stop-color="#b8860b"/>
+    </radialGradient>
+    
+    <!-- Sunlight rays -->
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8e0" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ffe8a0" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Muzzle flash -->
+    <radialGradient id="muzzleFlash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffff80" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#ffcc00" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ff8800" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Text shadow filter -->
+    <filter id="textShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="1" dy="1" stdDeviation="1" flood-color="#1a1510" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+  
+  <!-- Background sky -->
+  <rect x="0" y="0" width="960" height="540" fill="url(#morningSky)"/>
+  
+  <!-- Sun glow breaking through smoke -->
+  <ellipse cx="820" cy="80" rx="120" ry="80" fill="url(#sunGlow)"/>
+  
+  <!-- Distant landscape -->
+  <path d="M0,380 Q200,360 400,370 Q600,380 800,365 Q960,350 960,380 L960,540 L0,540 Z" fill="#d8d0c8" opacity="0.6"/>
+  
+  <!-- Cannon smoke clouds - left gun -->
+  <g opacity="0.7">
+    <ellipse cx="180" cy="280" rx="80" ry="50" fill="url(#cannonSmoke)"/>
+    <ellipse cx="230" cy="260" rx="60" ry="40" fill="url(#cannonSmoke)"/>
+    <ellipse cx="150" cy="250" rx="50" ry="35" fill="url(#cannonSmoke)"/>
+  </g>
+  
+  <!-- Cannon smoke clouds - right gun -->
+  <g opacity="0.65">
+    <ellipse cx="780" cy="290" rx="75" ry="45" fill="url(#cannonSmoke)"/>
+    <ellipse cx="830" cy="270" rx="55" ry="35" fill="url(#cannonSmoke)"/>
+    <ellipse cx="750" cy="260" rx="45" ry="30" fill="url(#cannonSmoke)"/>
+  </g>
+  
+  <!-- Residency building - main structure (white neoclassical) -->
+  <g id="residency">
+    <!-- Main building body -->
+    <rect x="280" y="120" width="400" height="220" fill="#f8f4f0" stroke="#c8c0b8" stroke-width="2"/>
+    
+    <!-- Building shadow side -->
+    <rect x="680" y="120" width="15" height="220" fill="url(#buildingShadow)"/>
+    
+    <!-- Pediment -->
+    <path d="M260,120 L480,40 L700,120 Z" fill="#f8f4f0" stroke="#c8c0b8" stroke-width="2"/>
+    <path d="M280,120 L480,55 L680,120 Z" fill="#f0ece8"/>
+    
+    <!-- Pediment tympanum decoration -->
+    <ellipse cx="480" cy="85" rx="60" ry="25" fill="none" stroke="#c8c0b8" stroke-width="1.5"/>
+    <path d="M420,85 Q480,70 540,85" fill="none" stroke="#c8c0b8" stroke-width="1.5"/>
+    
+    <!-- Columns - 6 columns -->
+    <g stroke="#c8c0b8" stroke-width="2" fill="#f8f4f0">
+      <rect x="290" y="160" width="28" height="180"/>
+      <rect x="360" y="160" width="28" height="180"/>
+      <rect x="432" y="160" width="28" height="180"/>
+      <rect x="520" y="160" width="28" height="180"/>
+      <rect x="592" y="160" width="28" height="180"/>
+      <rect x="660" y="160" width="28" height="180"/>
+    </g>
+    
+    <!-- Column capitals -->
+    <g fill="#f0ece8" stroke="#c8c0b8" stroke-width="1.5">
+      <path d="M285,155 L323,155 L320,160 L288,160 Z"/>
+      <path d="M355,155 L393,155 L390,160 L358,160 Z"/>
+      <path d="M427,155 L465,155 L462,160 L430,160 Z"/>
+      <path d="M515,155 L553,155 L550,160 L518,160 Z"/>
+      <path d="M587,155 L625,155 L622,160 L590,160 Z"/>
+      <path d="M655,155 L693,155 L690,160 L658,160 Z"/>
+    </g>
+    
+    <!-- Column bases -->
+    <g fill="#e8e0d8" stroke="#c8c0b8" stroke-width="1.5">
+      <rect x="286" y="335" width="36" height="10" rx="2"/>
+      <rect x="356" y="335" width="36" height="10" rx="2"/>
+      <rect x="428" y="335" width="36" height="10" rx="2"/>
+      <rect x="516" y="335" width="36" height="10" rx="2"/>
+      <rect x="588" y="335" width="36" height="10" rx="2"/>
+      <rect x="656" y="335" width="36" height="10" rx="2"/>
+    </g>
+    
+    <!-- Entablature -->
+    <rect x="270" y="150" width="460" height="12" fill="#f0ece8" stroke="#c8c0b8" stroke-width="1.5"/>
+    <rect x="270" y="345" width="460" height="10" fill="#e8e0d8" stroke="#c8c0b8" stroke-width="1.5"/>
+    
+    <!-- Windows between columns -->
+    <g fill="#2a2520" stroke="#4a4540" stroke-width="1">
+      <rect x="320" y="180" width="38" height="70" rx="3"/>
+      <rect x="392" y="180" width="38" height="70" rx="3"/>
+      <rect x="464" y="180" width="38" height="70" rx="3"/>
+      <rect x="552" y="180" width="38" height="70" rx="3"/>
+      <rect x="624" y="180" width="38" height="70" rx="3"/>
+    </g>
+    
+    <!-- Lower windows -->
+    <g fill="#2a2520" stroke="#4a4540" stroke-width="1">
+      <rect x="320" y="270" width="38" height="60" rx="2"/>
+      <rect x="392" y="270" width="38" height="60" rx="2"/>
+      <rect x="464" y="270" width="38" height="60" rx="2"/>
+      <rect x="552" y="270" width="38" height="60" rx="2"/>
+      <rect x="624" y="270" width="38" height="60" rx="2"/>
+    </g>
+    
+    <!-- Central doorway -->
+    <path d="M460,300 L460,345 Q480,355 500,345 L500,300 Z" fill="#1a1510" stroke="#4a4540" stroke-width="2"/>
+    <line x1="480" y1="300" x2="480" y2="345" stroke="#3a3530" stroke-width="3"/>
+    
+    <!-- Iron gates in front of doorway -->
+    <g stroke="url(#ironGate)" stroke-width="3" fill="none">
+      <!-- Left gate -->
+      <path d="M455,300 L455,345"/>
+      <path d="M465,300 L465,345"/>
+      <path d="M455,310 L475,310"/>
+      <path d="M455,322 L475,322"/>
+      <path d="M455,334 L475,334"/>
+      <!-- Right gate -->
+      <path d="M485,300 L485,345"/>
+      <path d="M495,300 L495,345"/>
+      <path d="M485,310 L505,310"/>
+      <path d="M485,322 L505,322"/>
+      <path d="M485,334 L505,334"/>
+    </g>
+    
+    <!-- Gate hinges and spikes -->
+    <g fill="#2a2520">
+      <circle cx="455" cy="300" r="4"/>
+      <circle cx="455" cy="345" r="4"/>
+      <circle cx="495" cy="300" r="4"/>
+      <circle cx="495" cy="345" r="4"/>
+      <path d="M455,295 L455,290 L460,292 Z"/>
+      <path d="M495,295 L495,290 L490,292 Z"/>
+    </g>
+  </g>
+  
+  <!-- Left 6-pounder cannon -->
+  <g id="leftCannon" transform="translate(140,320)">
+    <!-- Carriage wheels -->
+    <g fill="url(#woodCarriage)" stroke="#2a2520" stroke-width="2">
+      <circle cx="-45" cy="25" r="28"/>
+      <circle cx="45" cy="25" r="28"/>
+      <!-- Wheel spokes -->
+      <g stroke="#2a2520" stroke-width="2">
+        <line x1="-45" y1="25" x2="-45" y2="-3"/>
+        <line x1="-45" y1="25" x2="-15" y2="10"/>
+        <line x1="-45" y1="25" x2="-75" y2="10"/>
+        <line x1="45" y1="25" x2="45" y2="-3"/>
+        <line x1="45" y1="25" x2="75" y2="10"/>
+        <line x1="45" y1="25" x2="15" y2="10"/>
+      </g>
+      <!-- Hub -->
+      <circle cx="-45" cy="25" r="6" fill="#3a3530"/>
+      <circle cx="45" cy="25" r="6" fill="#3a3530"/>
+    </g>
+    
+    <!-- Carriage body -->
+    <path d="M-55,0 L-55,-10 L55,-10 L55,0 L40,0 L40,25 L-40,25 L-40,0 Z" fill="url(#woodCarriage)" stroke="#2a2520" stroke-width="2"/>
+    
+    <!-- Cannon barrel -->
+    <path d="M-50,-10 Q-55,-25 -50,-50 L50,-50 Q55,-25 50,-10 Z" fill="url(#cannonMetal)" stroke="#1a1510" stroke-width="2"/>
+    <!-- Barrel reinforce rings -->
+    <g stroke="#1a1510" stroke-width="1.5" fill="none">
+      <ellipse cx="0" cy="-15" rx="48" ry="4"/>
+      <ellipse cx="0" cy="-30" rx="45" ry="4"/>
+      <ellipse cx="0" cy="-45" rx="42" ry="4"/>
+    </g>
+    <!-- Touch hole -->
+    <circle cx="0" cy="-42" r="3" fill="#0a0806"/>
+    
+    <!-- Muzzle flash -->
+    <ellipse cx="0" cy="-55" rx="25" ry="15" fill="url(#muzzleFlash)"/>
+    
+    <!-- Gun crew - two figures -->
+    <g stroke="#3a3028" stroke-width="2" fill="none">
+      <!-- Crewman 1 ramming -->
+      <path d="M-80,10 Q-90,-10 -100,-5" stroke-width="2.5"/>
+      <circle cx="-100" cy="-10" r="6" fill="#d8c8b8"/>
+      <path d="M-100,-4 L-100,10" stroke-width="2"/>
+      <path d="M-100,10 L-110,25 L-90,25" stroke-width="2"/>
+      <path d="M-100,10 L-95,5 Q-85,0 -80,10" stroke-width="2"/>
+      <!-- Crewman 2 with linstock -->
+      <path d="M80,10 Q90,-5 100,0" stroke-width="2.5"/>
+      <circle cx="100" cy="-5" r="6" fill="#d8c8b8"/>
+      <path d="M100,1 L100,15" stroke-width="2"/>
+      <path d="M100,15 L110,30 L90,30" stroke-width="2"/>
+      <path d="M100,1 L105,-5 Q110,-15 115,-20" stroke="#ff8800" stroke-width="3"/>
+    </g>
+  </g>
+  
+  <!-- Right 6-pounder cannon -->
+  <g id="rightCannon" transform="translate(820,330)">
+    <!-- Carriage wheels -->
+    <g fill="url(#woodCarriage)" stroke="#2a2520" stroke-width="2">
+      <circle cx="-45" cy="25" r="28"/>
+      <circle cx="45" cy="25" r="28"/>
+      <g stroke="#2a2520" stroke-width="2">
+        <line x1="-45" y1="25" x2="-45" y2="-3"/>
+        <line x1="-45" y1="25" x2="-15" y2="10"/>
+        <line x1="-45" y1="25" x2="-75" y2="10"/>
+        <line x1="45" y1="25" x2="45" y2="-3"/>
+        <line x1="45" y1="25" x2="75" y2="10"/>
+        <line x1="45" y1="25" x2="15" y2="10"/>
+      </g>
+      <circle cx="-45" cy="25" r="6" fill="#3a3530"/>
+      <circle cx="45" cy="25" r="6" fill="#3a3530"/>
+    </g>
+    
+    <!-- Carriage body -->
+    <path d="M-55,0 L-55,-10 L55,-10 L55,0 L40,0 L40,25 L-40,25 L-40,0 Z" fill="url(#woodCarriage)" stroke="#2a2520" stroke-width="2"/>
+    
+    <!-- Cannon barrel -->
+    <path d="M-50,-10 Q-55,-25 -50,-50 L50,-50 Q55,-25 50,-10 Z" fill="url(#cannonMetal)" stroke="#1a1510" stroke-width="2"/>
+    <g stroke="#1a1510" stroke-width="1.5" fill="none">
+      <ellipse cx="0" cy="-15" rx="48" ry="4"/>
+      <ellipse cx="0" cy="-30" rx="45" ry="4"/>
+      <ellipse cx="0" cy="-45" rx="42" ry="4"/>
+    </g>
+    <circle cx="0" cy="-42" r="3" fill="#0a0806"/>
+    
+    <!-- Muzzle flash -->
+    <ellipse cx="0" cy="-55" rx="25" ry="15" fill="url(#muzzleFlash)"/>
+    
+    <!-- Gun crew -->
+    <g stroke="#3a3028" stroke-width="2" fill="none">
+      <path d="M-80,10 Q-90,-10 -100,-5" stroke-width="2.5"/>
+      <circle cx="-100" cy="-10" r="6" fill="#d8c8b8"/>
+      <path d="M-100,-4 L-100,10" stroke-width="2"/>
+      <path d="M-100,10 L-110,25 L-90,25" stroke-width="2"/>
+      <path d="M-100,10 L-95,5 Q-85,0 -80,10" stroke-width="2"/>
+      <path d="M80,10 Q90,-5 100,0" stroke-width="2.5"/>
+      <circle cx="100" cy="-5" r="6" fill="#d8c8b8"/>
+      <path d="M100,1 L100,15" stroke-width="2"/>
+      <path d="M100,15 L110,30 L90,30" stroke-width="2"/>
+      <path d="M100,1 L105,-5 Q110,-15 115,-20" stroke="#ff8800" stroke-width="3"/>
+    </g>
+  </g>
+  
+  <!-- Foreground elements - Treasury chests -->
+  <g id="treasury">
+    <!-- Open chest 1 -->
+    <g transform="translate(80,420)">
+      <path d="M0,0 L60,0 L55,10 L5,10 Z" fill="url(#chestWood)" stroke="#3a2818" stroke-width="2"/>
+      <path d="M5,10 L55,10 L50,40 L0,40 Z" fill="#4a3520" stroke="#3a2818" stroke-width="2"/>
+      <path d="M0,0 L0,40" stroke="#3a2818" stroke-width="2"/>
+      <path d="M60,0 L55,10" stroke="#3a2818" stroke-width="2"/>
+      <!-- Lid open -->
+      <path d="M-5,-5 L65,-5 L60,0 L0,0 Z" fill="url(#chestWood)" stroke="#3a2818" stroke-width="2"/>
+      <!-- Metal bands -->
+      <g stroke="#2a2520" stroke-width="2" fill="none">
+        <path d="M5,0 L5,40"/>
+        <path d="M55,0 L50,10 L50,40 L55,40"/>
+        <path d="M15,0 L15,40"/>
+        <path d="M45,0 L40,10 L40,40 M45,40"/>
+      </g>
+      <!-- Lock -->
+      <rect x="27" y="15" width="6" height="8" fill="#2a2520" stroke="#1a1510" stroke-width="1"/>
+      <!-- Coins spilling out -->
+      <g fill="url(#goldCoin)">
+        <ellipse cx="30" cy="35" rx="4" ry="2"/>
+        <ellipse cx="38" cy="38" rx="3.5" ry="1.8"/>
+        <ellipse cx="22" cy="37" rx="3" ry="1.5"/>
+        <ellipse cx="45" cy="33" rx="3" ry="1.5"/>
+        <ellipse cx="18" cy="42" rx="2.5" ry="1.2"/>
+      </g>
+    </g>
+    
+    <!-- Chest 2 closed -->
+    <g transform="translate(160,430)">
+      <path d="M0,0 L50,0 L45,8 L5,8 Z" fill="url(#chestWood)" stroke="#3a2818" stroke-width="2"/>
+      <path d="M5,8 L45,8 L40,30 L0,30 Z" fill="url(#chestWood)" stroke="#3a2818" stroke-width="2"/>
+      <path d="M0,0 L0,30" stroke="#3a2818" stroke-width="2"/>
+      <path d="M50,0 L45,8" stroke="#3a2818" stroke-width="2"/>
+      <g stroke="#2a2520" stroke-width="2" fill="none">
+        <path d="M5,0 L5,30"/>
+        <path d="M45,0 L40,8 L40,30 M45,30"/>
+        <path d="M15,0 L15,30"/>
+        <path d="M35,0 L30,8 L30,30 M35,30"/>
+      </g>
+      <rect x="20" y="12" width="10" height="8" fill="#2a2520" stroke="#1a1510" stroke-width="1"/>
+    </g>
+    
+    <!-- Chest 3 on side -->
+    <g transform="translate(240,440)">
+      <path d="M0,0 L40,0 L35,6 L5,6 Z" fill="url(#chestWood)" stroke="#3a2818" stroke-width="1.5"/>
+      <path d="M5,6 L35,6 L30,25 L0,25 Z" fill="#4a3520" stroke="#3a2818" stroke-width="1.5"/>
+    </g>
+  </g>
+  
+  <!-- Colonial sentries in panic -->
+  <g id="sentries" stroke="#1a1510" stroke-width="1.5" fill="none">
+    <!-- Sentry 1 falling back -->
+    <g transform="translate(380,350)" fill="#f0e8e0">
+      <ellipse cx="0" cy="-40" rx="10" ry="12" fill="#e8d8c8" stroke="#c8b8a8" stroke-width="1.5"/>
+      <!-- 1857 shako hat -->
+      <path d="M-10,-50 L-10,-60 L10,-60 L10,-50 Q12,-52 0,-55 Q-12,-52 -10,-50" fill="#1a1510"/>
+      <path d="M-10,-50 L10,-50" stroke="#c83020" stroke-width="2"/>
+      <!-- Red coat -->
+      <path d="M-15,-40 Q-25,-20 -20,10 Q-15,5 -5,10 Q5,5 15,10 Q20,10 15,-10 Q25,-20 15,-40 Z" fill="url(#uniformRed)" stroke="#802018" stroke-width="1.5"/>
+      <!-- Cross belts -->
+      <path d="M-15,-35 Q-5,-25 5,-35" stroke="#f8f0e0" stroke-width="2"/>
+      <path d="M15,-35 Q5,-25 -5,-35" stroke="#f8f0e0" stroke-width="2"/>
+      <!-- Arms flailing -->
+      <path d="M-20,-30 L-40,-10" stroke-width="3" stroke-linecap="round"/>
+      <path d="M20,-30 L40,-20" stroke-width="3" stroke-linecap="round"/>
+      <!-- Legs -->
+      <path d="M-8,10 L-10,35" stroke-width="4" stroke-linecap="round"/>
+      <path d="M8,10 L15,30" stroke-width="4" stroke-linecap="round"/>
+      <!-- Musket falling -->
+      <path d="M-40,-10 L-50,10" stroke="#4a3828" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Sentry 2 scrambling for cover -->
+    <g transform="translate(480,355)" fill="#f0e8e0">
+      <ellipse cx="0" cy="-35" rx="9" ry="11" fill="#e8d8c8" stroke="#c8b8a8" stroke-width="1.5"/>
+      <path d="M-9,-45 L-9,-55 L9,-55 L9,-45 Q11,-47 0,-50 Q-11,-47 -9,-45" fill="#1a1510"/>
+      <path d="M-12,-30 Q-20,-10 -15,15 Q-10,8 0,15 Q10,8 15,15 Q20,-10 12,-30 Z" fill="url(#uniformRed)" stroke="#802018" stroke-width="1.5"/>
+      <path d="M-12,-25 Q0,-15 12,-25" stroke="#f8f0e0" stroke-width="2"/>
+      <path d="M12,-25 Q0,-15 -12,-25" stroke="#f8f0e0" stroke-width="2"/>
+      <path d="M-18,-20 L-35,-5" stroke-width="3" stroke-linecap="round"/>
+      <path d="M18,-20 L5,-10" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-6,15 L-8,35" stroke-width="4" stroke-linecap="round"/>
+      <path d="M6,15 L10,30" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Sentry 3 firing blindly -->
+    <g transform="translate(580,350)" fill="#f0e8e0">
+      <ellipse cx="0" cy="-38" rx="10" ry="12" fill="#e8d8c8" stroke="#c8b8a8" stroke-width="1.5"/>
+      <path d="M-10,-48 L-10,-58 L10,-58 L10,-48 Q12,-50 0,-53 Q-12,-50 -10,-48" fill="#1a1510"/>
+      <path d="M-14,-32 Q-22,-12 -18,12 Q-12,6 -2,12 Q8,6 18,12 Q22,-12 14,-32 Z" fill="url(#uniformRed)" stroke="#802018" stroke-width="1.5"/>
+      <path d="M-14,-27 Q0,-17 14,-27" stroke="#f8f0e0" stroke-width="2"/>
+      <path d="M14,-27 Q0,-17 -14,-27" stroke="#f8f0e0" stroke-width="2"/>
+      <path d="M-20,-25 L-45,-30" stroke-width="3" stroke-linecap="round"/>
+      <path d="M20,-25 L30,-15 L40,-20" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-6,12 L-8,35" stroke-width="4" stroke-linecap="round"/>
+      <path d="M6,12 L10,30" stroke-width="4" stroke-linecap="round"/>
+      <!-- Musket flash -->
+      <ellipse cx="40" cy="-20" rx="12" ry="6" fill="url(#muzzleFlash)" opacity="0.8"/>
+    </g>
+    
+    <!-- Sentry 4 fleeing toward rear -->
+    <g transform="translate(680,360)" fill="#f0e8e0">
+      <ellipse cx="0" cy="-35" rx="9" ry="11" fill="#e8d8c8" stroke="#c8b8a8" stroke-width="1.5"/>
+      <path d="M-9,-45 L-9,-55 L9,-55 L9,-45 Q11,-47 0,-50 Q-11,-47 -9,-45" fill="#1a1510"/>
+      <path d="M-12,-30 Q-20,-10 -15,15 Q-10,8 0,15 Q10,8 15,15 Q20,-10 12,-30 Z" fill="url(#uniformRed)" stroke="#802018" stroke-width="1.5"/>
+      <path d="M-12,-25 Q0,-15 12,-25" stroke="#f8f0e0" stroke-width="2"/>
+      <path d="M18,-20 L35,-5" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-18,-20 L-30,-10" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-6,15 L-2,35" stroke-width="4" stroke-linecap="round"/>
+      <path d="M6,15 L15,30" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+  
+  <!-- Saadat Khan on horseback - central figure -->
+  <g id="saadatKhan" transform="translate(480,300)">
+    <!-- Horse -->
+    <g fill="url(#horseCoat)" stroke="#2a2018" stroke-width="2">
+      <!-- Horse body -->
+      <path d="M-40,30 Q-60,10 -55,-10 Q-50,-30 -20,-40 Q10,-40 30,-30 Q55,-20 55,10 Q55,35 30,50 Q-10,55 -40,30 Z"/>
+      <!-- Neck and head -->
+      <path d="M-55,-10 Q-70,-35 -65,-55 Q-60,-65 -40,-65 Q-20,-65 -10,-50 Q-5,-40 -10,-20 Q-20,-10 -55,-10 Z"/>
+      <!-- Ear -->
+      <path d="M-50,-55 Q-55,-65 -45,-62 Q-40,-58 -45,-55 Z"/>
+      <!-- Mane -->
+      <path d="M-50,-15 Q-55,-10 -52,0 Q-58,5 -50,15 Q-60,20 -45,25 Q-55,30 -35,30" fill="#2a2018" stroke="none"/>
+      <!-- Tail -->
+      <path d="M30,30 Q45,45 40,60 Q35,70 25,65 Q20,55 30,30" fill="#2a2018" stroke="none"/>
+      <!-- Legs -->
+      <path d="M-30,30 L-35,65 L-25,65" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M-10,35 L-15,70 L-5,70" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M10,30 L5,65 L15,65" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M30,30 L25,65 L35,65" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <!-- Hooves -->
+      <g fill="#1a1510">
+        <ellipse cx="-30" cy="68" rx="7" ry="4"/>
+        <ellipse cx="-10" cy="73" rx="7" ry="4"/>
+        <ellipse cx="10" cy="68" rx="7" ry="4"/>
+        <ellipse cx="30" cy="68" rx="7" ry="4"/>
+      </g>
+      <!-- Saddle -->
+      <path d="M-35,0 Q-40,-10 -20,-15 Q15,-15 30,-10 Q35,0 30,10 Q15,15 -20,15 Q-40,10 -35,0 Z" fill="#3a2518" stroke="#2a1810" stroke-width="2"/>
+      <!-- Saddle blankets -->
+      <path d="M-38,5 Q-42,-5 -20,-10 Q15,-10 32,-5 Q38,5 30,15 Q15,20 -20,20 Q-42,15 -38,5 Z" fill="#802018" stroke="#5a1510" stroke-width="1.5"/>
+      <!-- Reins -->
+      <path d="M-50,-40 Q-40,-30 -20,-20" stroke="#3a2518" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M-50,-40 Q-45,-30 -15,-20" stroke="#3a2518" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Saadat Khan figure -->
+    <g fill="#d8c8b8" stroke="#3a3028" stroke-width="1.5">
+      <!-- Body torso -->
+      <path d="M-18,-20 Q-25,-5 -15,20 Q-5,30 10,20 Q25,5 18,-20 Z" fill="#e8d0a8"/>
+      <!-- Angarkha coat -->
+      <path d="M-20,-15 Q-30,10 -20,35 Q-10,45 0,35 Q15,45 25,35 Q35,10 20,-15 Z" fill="#c8a878" stroke="#a88858" stroke-width="1.5"/>
+      <!-- Sash -->
+      <path d="M-18,5 Q-5,15 15,5 Q5,10 -5,10 Q-15,5 -18,5 Z" fill="#ffcc00" stroke="#cc9900" stroke-width="1"/>
+      <!-- Head -->
+      <ellipse cx="0" cy="-35" rx="10" ry="12" fill="#d8c8b8"/>
+      <!-- Turban -->
+      <path d="M-12,-45 Q-15,-55 -5,-62 Q5,-68 15,-62 Q25,-55 22,-45 Q18,-40 0,-38 Q-18,-40 -12,-45 Z" fill="url(#turbanCloth)" stroke="#b89868" stroke-width="1.5"/>
+      <!-- Turban ornament -->
+      <ellipse cx="0" cy="-58" rx="4" ry="3" fill="#ffd700" stroke="#b8860b" stroke-width="1"/>
+      <path d="M0,-58 L0,-65" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/>
+      <!-- Face details -->
+      <ellipse cx="-4" cy="-37" rx="1.5" ry="1" fill="#2a2520"/>
+      <ellipse cx="4" cy="-37" rx="1.5" ry="1" fill="#2a2520"/>
+      <path d="M-3,-32 Q0,-30 3,-32" stroke="#3a3028" stroke-width="1.5" fill="none"/>
+      <!-- Beard -->
+      <path d="M-5,-28 Q0,-25 5,-28 Q5,-22 0,-20 Q-5,-22 -5,-28" fill="#a89070" stroke="none"/>
+      <!-- Arms -->
+      <!-- Right arm raised with talwar -->
+      <path d="M15,-15 L35,-50" stroke="#d8c8b8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M35,-50 L40,-55" stroke="#d8c8b8" stroke-width="5" stroke-linecap="round"/>
+      <!-- Talwar -->
+      <path d="M40,-55 Q45,-80 40,-100 Q38,-105 35,-105 Q30,-105 30,-100 Q28,-90 35,-60" fill="url(#swordMetal)" stroke="#a8a098" stroke-width="1.5"/>
+      <path d="M35,-60 L35,-105" stroke="#c8c0b8" stroke-width="0.5"/>
+      <!-- Hilt -->
+      <rect x="33" y="-62" width="4" height="8" fill="#3a2518" stroke="#2a1810" stroke-width="1"/>
+      <circle cx="35" cy="-66" r="3" fill="#ffd700" stroke="#b8860b" stroke-width="1"/>
+      <!-- Left hand on reins -->
+      <path d="M-15,-15 L-30,-30" stroke="#d8c8b8" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-30" cy="-32" r="4" fill="#d8c8b8"/>
+      <!-- Legs in stirrups -->
+      <path d="M-8,20 L-10,45" stroke="#c8a878" stroke-width="5" stroke-linecap="round"/>
+      <path d="M8,20 L10,45" stroke="#c8a878" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="-10" cy="48" rx="5" ry="3" fill="#3a2518"/>
+      <ellipse cx="10" cy="48" rx="5" ry="3" fill="#3a2518"/>
+    </g>
+  </g>
+  
+  <!-- Bhagirath Silawat on horseback - to the right of Saadat Khan -->
+  <g id="bhagirathSilawat" transform="translate(580,310)">
+    <!-- Horse -->
+    <g fill="#6d5840" stroke="#2a2018" stroke-width="2">
+      <path d="M-35,25 Q-50,10 -45,-10 Q-40,-28 -15,-38 Q10,-38 25,-28 Q45,-15 45,10 Q45,30 25,45 Q-10,50 -35,25 Z"/>
+      <path d="M-45,-10 Q-55,-30 -50,-48 Q-45,-55 -30,-55 Q-15,-55 -10,-42 Q-5,-32 -10,-18 Q-18,-10 -45,-10 Z"/>
+      <path d="M-40,-50 Q-42,-58 -35,-56 Q-30,-52 -35,-50 Z" fill="#2a2018"/>
+      <path d="M-30,25 Q-35,15 -25,20 Q-40,25 -30,35 Q-40,40 -25,40 Q-35,45 -20,40" fill="#2a2018"/>
+      <path d="M25,25 Q35,40 30,55 Q25,65 20,60 Q15,50 25,25" fill="#2a2018"/>
+      <path d="M-25,25 L-28,58 L-18,58" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M-8,30 L-10,62 L-2,62" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M8,25 L6,58 L14,58" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M25,25 L22,58 L30,58" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <g fill="#1a1510">
+        <ellipse cx="-23" cy="61" rx="6" ry="3"/>
+        <ellipse cx="-6" cy="65" rx="6" ry="3"/>
+        <ellipse cx="10" cy="61" rx="6" ry="3"/>
+        <ellipse cx="26" cy="61" rx="6" ry="3"/>
+      </g>
+      <path d="M-30,0 Q-35,-8 -15,-12 Q10,-12 25,-8 Q30,0 25,8 Q10,12 -15,12 Q-35,8 -30,0 Z" fill="#3a2518" stroke="#2a1810" stroke-width="2"/>
+      <path d="M-33,5 Q-37,-3 -15,-5 Q10,-5 27,-3 Q33,5 25,13 Q10,15 -15,15 Q-37,10 -33,5 Z" fill="#802018" stroke="#5a1510" stroke-width="1.5"/>
+    </g>
+    
+    <!-- Bhagirath figure -->
+    <g fill="#d0b898" stroke="#3a3028" stroke-width="1.5">
+      <path d="M-15,-18 Q-20,0 -10,18 Q0,28 8,18 Q20,5 15,-18 Z" fill="#e0c8a8"/>
+      <path d="M-18,-12 Q-25,10 -15,30 Q-8,38 0,30 Q12,38 20,30 Q30,10 18,-12 Z" fill="#b88858" stroke="#986838" stroke-width="1.5"/>
+      <path d="M-15,2 Q-5,10 10,2 Q0,8 -8,8 Q-15,2 -15,2 Z" fill="#cc9900" stroke="#aa7700" stroke-width="1"/>
+      <ellipse cx="0" cy="-32" rx="9" ry="11" fill="#d0b898"/>
+      <path d="M-10,-40 Q-12,-48 -4,-55 Q2,-60 10,-55 Q18,-48 16,-40 Q12,-36 0,-34 Q-12,-36 -10,-40 Z" fill="url(#turbanCloth)" stroke="#b89868" stroke-width="1.5"/>
+      <ellipse cx="0" cy="-50" rx="3" ry="2" fill="#ffd700" stroke="#b8860b" stroke-width="1"/>
+      <ellipse cx="-3" cy="-34" rx="1.2" ry="0.8" fill="#2a2520"/>
+      <ellipse cx="3" cy="-34" rx="1.2" ry="0.8" fill="#2a2520"/>
+      <path d="M-2,-30 Q0,-28 2,-30" stroke="#3a3028" stroke-width="1" fill="none"/>
+      <path d="M-4,-26 Q0,-24 4,-26" fill="#a08058" stroke="none"/>
+      <path d="M12,-12 L28,-35" stroke="#d0b898" stroke-width="5" stroke-linecap="round"/>
+      <path d="M28,-35 L32,-40" stroke="#d0b898" stroke-width="4" stroke-linecap="round"/>
+      <!-- Lance -->
+      <path d="M32,-40 L50,-80" stroke="#4a3828" stroke-width="3" stroke-linecap="round"/>
+      <path d="M50,-80 L45,-85 L55,-85 Z" fill="#d0d0d8" stroke="#a8a098" stroke-width="1.5"/>
+      <path d="M-12,-12 L-25,-25" stroke="#d0b898" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="-25" cy="-27" r="3.5" fill="#d0b898"/>
+      <path d="M-5,18 L-5,40" stroke="#b88858" stroke-width="4" stroke-linecap="round"/>
+      <path d="M5,18 L8,38" stroke="#b88858" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="-5" cy="43" rx="4" ry="2.5" fill="#3a2518"/>
+      <ellipse cx="8" cy="41" rx="4" ry="2.5" fill="#3a2518"/>
+    </g>
+  </g>
+  
+  <!-- Holkar sowars charging through gates -->
+  <g id="holkarSowars">
+    <!-- Sowar 1 - leading charge through gate -->
+    <g transform="translate(480,280)" fill="#c8b090" stroke="#3a3028" stroke-width="1.5">
+      <!-- Horse -->
+      <path d="M-25,15 Q-35,5 -30,-10 Q-25,-22 -5,-28 Q15,-28 20,-20 Q35,-10 30,0 Q30,15 15,20 Q-5,22 -25,15 Z" fill="#5d4e3d" stroke="#2a2018" stroke-width="1.5"/>
+      <path d="M-30,-10 Q-38,-25 -35,-40 Q-30,-48 -15,-48 Q-5,-48 0,-38 Q5,-30 0,-15 Q-5,-8 -15,-8 Q-25,-8 -30,-10 Z" fill="#5d4e3d" stroke="#2a2018" stroke-width="1.5"/>
+      <path d="M-28,-45 Q-30,-52 -25,-50 Q-20,-48 -25,-45 Z" fill="#2a2018"/>
+      <path d="M-20,15 Q-22,10 -15,12 Q-25,15 -20,18 Q-25,20 -15,18" fill="#2a2018"/>
+      <path d="M-15,15 L-17,35 L-10,35" stroke-width="3" stroke-linecap="round" fill="none" stroke="#5d4e3d"/>
+      <path d="M-5,18 L-7,38 L-2,38" stroke-width="3" stroke-linecap="round" fill="none" stroke="#5d4e3d"/>
+      <path d="M5,15 L3,35 L8,35" stroke-width="3" stroke-linecap="round" fill="none" stroke="#5d4e3d"/>
+      <path d="M15,15 L12,35 L18,35" stroke-width="3" stroke-linecap="round" fill="none" stroke="#5d4e3d"/>
+      <g fill="#1a1510">
+        <ellipse cx="-14" cy="38" rx="5" ry="2.5"/>
+        <ellipse cx="-5" cy="41" rx="5" ry="2.5"/>
+        <ellipse cx="6" cy="38" rx="5" ry="2.5"/>
+        <ellipse cx="15" cy="38" rx="5" ry="2.5"/>
+      </g>
+      <!-- Saddle -->
+      <path d="M-20,0 Q-22,-6 -10,-8 Q8,-8 15,-6 Q18,0 15,6 Q8,10 -10,10 Q-22,6 -20,0 Z" fill="#3a2518" stroke="#2a1810" stroke-width="1.5"/>
+      <path d="M-22,3 Q-25,-3 -10,-5 Q8,-5 20,-3 Q23,3 15,8 Q8,12 -10,12 Q-25,8 -22,3 Z" fill="#802018" stroke="#5a1510" stroke-width="1"/>
+      <!-- Rider -->
+      <ellipse cx="-2" cy="-22" rx="7" ry="9" fill="#c8b090"/>
+      <path d="M-8,-30 Q-10,-38 -2,-45 Q4,-50 10,-45 Q18,-38 12,-30 Q8,-26 0,-24 Q-8,-26 -8,-30 Z" fill="url(#turbanCloth)" stroke="#b89868" stroke-width="1"/>
+      <ellipse cx="0" cy="-42" rx="2.5" ry="1.5" fill="#ffd700" stroke="#b8860b" stroke-width="0.5"/>
+      <path d="M-10,-18 Q-18,0 -12,15 Q-5,20 0,15 Q8,20 15,15 Q22,0 10,-18 Z" fill="#b89060" stroke="#987040" stroke-width="1"/>
+      <path d="M-8,-15 Q0,-5 8,-15 Q0,-8 -4,-8 Q-8,-5 -8,-15 Z" fill="#cc9900" stroke="#aa7700" stroke-width="0.5"/>
+      <!-- Lance -->
+      <path d="M15,-15 L35,-45" stroke="#4a3828" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M35,-45 L30,-50 L40,-50 Z" fill="#d0d0d8" stroke="#a8a098" stroke-width="1"/>
+      <path d="M-8,-15 L-18,-22" stroke="#c8b090" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="-18" cy="-24" r="2.5" fill="#c8b090"/>
+      <path d="M-2,15 L-2,30" stroke="#987040" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2,15 L5,28" stroke="#987040" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="-2" cy="33" rx="3.5" ry="2" fill="#3a2518"/>
+      <ellipse cx="5" cy="31" rx="3.5" ry="2" fill="#3a2518"/>
+    </g>
+    
+    <!-- Sowar 2 - behind first -->
+    <g transform="translate(460,300)" fill="#c0a888" stroke="#3a3028" stroke-width="1.5">
+      <path d="M-22,12 Q-30,5 -25,-8 Q-20,-18 -2,-22 Q12,-22 18,-15 Q28,-8 25,0 Q25,12 12,15 Q-5,16 -22,12 Z" fill="#6d5840" stroke="#2a2018" stroke-width="1.5"/>
+      <path d="M-25,-8 Q-32,-20 -28,-32 Q-22,-38 -10,-38 Q0,-38 5,-30 Q8,-22 2,-10 Q-5,-5 -12,-5 Q-20,-5 -25,-8 Z" fill="#6d5840" stroke="#2a2018" stroke-width="1.5"/>
+      <path d="M-23,-35 Q-25,-40 -20,-38 Q-18,-36 -20,-35 Z" fill="#2a2018"/>
+      <path d="M-12,12 L-14,28 L-8,28" stroke-width="2.5" stroke-linecap="round" fill="none" stroke="#6d583d"/>
+      <path d="M-2,15 L-4,30 L0,30" stroke-width="2.5" stroke-linecap="round" fill="none" stroke="#6d583d"/>
+      <path d="M4,12 L2,28 L8,28" stroke-width="2.5" stroke-linecap="round" fill="none" stroke="#6d583d"/>
+      <path d="M12,12 L10,28 L15,28" stroke-width="2.5" stroke-linecap="round" fill="none" stroke="#6d583d"/>
+      <g fill="#1a1510">
+        <ellipse cx="-11" cy="31" rx="4" ry="2"/>
+        <ellipse cx="-2" cy="33" rx="4" ry="2"/>
+        <ellipse cx="5" cy="31" rx="4" ry="2"/>
+        <ellipse cx="13" cy="31" rx="4" ry="2"/>
+      </g>
+      <path d="M-15,0 Q-18,-5 -8,-7 Q5,-7 12,-5 Q15,0 12,5 Q5,8 -8,8 Q-18,5 -15,0 Z" fill="#3a2518" stroke="#2a1810" stroke-width="1"/>
+      <path d="M-17,3 Q-19,-2 -8,-3 Q5,-3 14,-2 Q17,3 12,6 Q5,9 -8,9 Q-19,6 -17,3 Z" fill="#802018" stroke="#5a1510" stroke-width="0.5"/>
+      <ellipse cx="0" cy="-25" rx="6" ry="8" fill="#c0a888"/>
+      <path d="M-7,-32 Q-9,-38 -1,-43 Q3,-47 7,-43 Q13,-38 9,-32 Q5,-28 0,-26 Q-5,-28 -7,-32 Z" fill="url(#turbanCloth)" stroke="#b89868" stroke-width="1"/>
+      <ellipse cx="0" cy="-40" rx="2" ry="1.2" fill="#ffd700" stroke="#b8860b" stroke-width="0.5"/>
+      <path d="M-8,-20 Q-14,0 -8,12 Q-2,15 2,12 Q10,0 6,-20 Z" fill="#b08858" stroke="#906838" stroke-width="1"/>
+      <path d="M12,-18 L28,-40" stroke="#4a3828" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M28,-40 L24,-44 L32,-44 Z" fill="#d0d0d8" stroke="#a8a098" stroke-width="1"/>
+    </g>
+    
+    <!-- Sowar 3 - further back -->
+    <g transform="translate(440,320)" fill="#b8a080" stroke="#3a3028" stroke-width="1.5" opacity="0.9">
+      <path d="M-20,10 Q-28,3 -23,-10 Q-18,-18 0,-20 Q15,-20 15,-12 Q25,-5 20,3 Q20,10 10,12 Q-5,12 -20,10 Z" fill="#5d4e3d" stroke="#2a2018" stroke-width="1"/>
+      <path d="M-23,-10 Q-28,-20 -25,-28 Q-18,-32 -8,-32 Q2,-32 5,-26 Q8,-18 3,-8 Q-5,-3 -10,-3 Q-18,-3 -23,-10 Z" fill="#5d4e3d" stroke="#2a2018" stroke-width="1"/>
+      <path d="M-10,10 L-11,22 L-6,22" stroke-width="2" stroke-linecap="round" fill="none" stroke="#5d4e3d"/>
+      <path d="M0,12 L-1,24 L3,24" stroke-width="2" stroke-linecap="round" fill="none" stroke="#5d4e3d"/>
+      <path d="M6,10 L5,22 L9,22" stroke-width="2" stroke-linecap="round" fill="none" stroke="#5d4e3d"/>
+      <path d="M10,10 L8,22 L13,22" stroke-width="2" stroke-linecap="round" fill="none" stroke="#5d4e3d"/>
+      <g fill="#1a1510">
+        <ellipse cx="-9" cy="25" rx="3.5" ry="1.8"/>
+        <ellipse cx="2" cy="27" rx="3.5" ry="1.8"/>
+        <ellipse cx="7" cy="25" rx="3.5" ry="1.8"/>
+        <ellipse cx="11" cy="25" rx="3.5" ry="1.8"/>
+      </g>
+      <ellipse cx="0" cy="-28" rx="5" ry="7" fill="#b8a080"/>
+      <path d="M-6,-34 Q-8,-38 -1,-42 Q2,-45 5,-42 Q10,-38 6,-34 Q2,-30 0,-28 Q-2,-30 -6,-34 Z" fill="url(#turbanCloth)" stroke="#b89868" stroke-width="0.5"/>
+      <path d="M10,-15 L22,-30" stroke="#4a3828" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22,-30 L19,-33 L25,-33 Z" fill="#d0d0d8" stroke="#a8a098" stroke-width="0.5"/>
+    </g>
+    
+    <!-- Sowar 4 - entering gate -->
+    <g transform="translate(490,260)" fill="#c8b090" stroke="#3a3028" stroke-width="1.5" opacity="0.85">
+      <path d="M-18,8 Q-25,2 -20,-8 Q-15,-15 2,-18 Q12,-18 12,-10 Q20,-4 15,2 Q15,8 8,10 Q-5,10 -18,8 Z" fill="#5d4e3d" stroke="#2a2018" stroke-width="1"/>
+      <path d="M-20,-8 Q-26,-16 -22,-22 Q-14,-26 -4,-26 Q4,-26 5,-20 Q8,-12 2,-4 Q-5,0 -10,0 Q-17,0 -20,-8 Z" fill="#5d4e3d" stroke="#2a2018" stroke-width="1"/>
+      <ellipse cx="0" cy="-24" rx="5" ry="6" fill="#c8b090"/>
+      <path d="M-5,-30 Q-7,-34 -1,-37 Q2,-39 4,-37 Q8,-34 4,-30 Q0,-26 -5,-30 Z" fill="url(#turbanCloth)" stroke="#b89868" stroke-width="0.5"/>
+      <path d="M8,-12 L18,-22" stroke="#4a3828" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18,-22 L15,-25 L21,-25 Z" fill="#d0d0d8" stroke="#a8a098" stroke-width="0.5"/>
+    </g>
+  </g>
+  
+  <!-- Rebel sepoys following cavalry -->
+  <g id="rebelSepoys" stroke="#2a2520" stroke-width="1.5" fill="none">
+    <!-- Sepoy 1 -->
+    <g transform="translate(420,340)" fill="#d0b898">
+      <ellipse cx="0" cy="-30" rx="7" ry="9" fill="#d0b898" stroke="#b09878" stroke-width="1"/>
+      <path d="M-7,-38 L-7,-46 L7,-46 L7,-38 Q9,-40 0,-43 Q-9,-40 -7,-38" fill="#3a2518"/>
+      <path d="M-10,-25 Q-15,0 -10,15 Q-5,8 0,15 Q5,8 10,15 Q15,0 10,-25 Z" fill="#b88858" stroke="#986838" stroke-width="1"/>
+      <path d="M-12,-20 L-25,-10" stroke-width="2.5" stroke-linecap="round" stroke="#d0b898"/>
+      <path d="M12,-20 L20,-15" stroke-width="2.5" stroke-linecap="round" stroke="#d0b898"/>
+      <path d="M-5,15 L-6,30" stroke-width="3" stroke-linecap="round" stroke="#986838"/>
+      <path d="M5,15 L8,28" stroke-width="3" stroke-linecap="round" stroke="#986838"/>
+      <!-- Musket -->
+      <path d="M-25,-10 L-35,-20" stroke="#4a3828" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Sepoy 2 -->
+    <g transform="translate(440,350)" fill="#c8b090">
+      <ellipse cx="0" cy="-28" rx="6.5" ry="8.5" fill="#c8b090" stroke="#a89070" stroke-width="1"/>
+      <path d="M-6.5,-36 L-6.5,-44 L6.5,-44 L6.5,-36 Q8.5,-38 0,-41 Q-8.5,-38 -6.5,-36" fill="#3a2518"/>
+      <path d="M-9,-22 Q-13,2 -8,12 Q-3,8 0,12 Q3,8 8,12 Q13,2 9,-22 Z" fill="#b08050" stroke="#906030" stroke-width="1"/>
+      <path d="M-10,-18 L-22,-8" stroke-width="2.5" stroke-linecap="round" stroke="#c8b090"/>
+      <path d="M10,-18 L5,-10" stroke-width="2.5" stroke-linecap="round" stroke="#c8b090"/>
+      <path d="M-4,12 L-5,25" stroke-width="3" stroke-linecap="round" stroke="#906030"/>
+      <path d="M4,12 L7,24" stroke-width="3" stroke-linecap="round" stroke="#906030"/>
+      <path d="M-22,-8 L-30,-15" stroke="#4a3828" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    
+    <!-- Sepoy 3 -->
+    <g transform="translate(460,355)" fill="#c0a888">
+      <ellipse cx="0" cy="-26" rx="6" ry="8" fill="#c0a888" stroke="#a08868" stroke-width="1"/>
+      <path d="M-6,-34 L-6,-42 L6,-42 L6,-34 Q8,-36 0,-39 Q-8,-36 -6,-34" fill="#3a2518"/>
+      <path d="M-8,-20 Q-12,2 -7,10 Q-2,7 0,10 Q2,7 7,10 Q12,2 8,-20 Z" fill="#a87848" stroke="#885828" stroke-width="1"/>
+      <path d="M-9,-16 L-18,-6" stroke-width="2.5" stroke-linecap="round" stroke="#c0a888"/>
+      <path d="M9,-16 L15,-10" stroke-width="2.5" stroke-linecap="round" stroke="#c0a888"/>
+      <path d="M-3,10 L-4,22" stroke-width="3" stroke-linecap="round" stroke="#885828"/>
+      <path d="M3,10 L6,21" stroke-width="3" stroke-linecap="round" stroke="#885828"/>
+    </g>
+  </g>
+  
+  <!-- Colonel Durand fleeing toward rear -->
+  <g id="durand" transform="translate(620,290)" fill="#f0e8e0" stroke="#1a1510" stroke-width="1.5">
+    <ellipse cx="0" cy="-35" rx="8" ry="10" fill="#e8d8c8" stroke="#c8b8a8" stroke-width="1"/>
+    <!-- Civilian coat/top hat -->
+    <path d="M-8,-43 L-8,-52 L8,-52 L8,-43 Q10,-45 0,-48 Q-10,-45 -8,-43" fill="#1a1510"/>
+    <path d="M-15,-30 Q-22,-5 -18,15 Q-12,8 0,15 Q12,8 18,15 Q22,-5 15,-30 Z" fill="#2a2520" stroke="#1a1510" stroke-width="1.5"/>
+    <path d="M-15,-25 Q0,-15 15,-25" stroke="#f8f0e0" stroke-width="1.5"/>
+    <path d="M15,-25 Q0,-15 -15,-25" stroke="#f8f0e0" stroke-width="1.5"/>
+    <path d="M-18,-20 L-35,0" stroke-width="3" stroke-linecap="round" stroke="#f0e8e0"/>
+    <path d="M18,-20 L30,-10" stroke-width="3" stroke-linecap="round" stroke="#f0e8e0"/>
+    <path d="M-6,15 L-8,35" stroke-width="3.5" stroke-linecap="round" stroke="#2a2520"/>
+    <path d="M6,15 L15,30" stroke-width="3.5" stroke-linecap="round" stroke="#2a2520"/>
+    <!-- Motion lines -->
+    <g stroke="#5a5048" stroke-width="1.5" opacity="0.6">
+      <path d="M-35,0 L-45,-5"/>
+      <path d="M-35,5 L-45,0"/>
+      <path d="M-35,10 L-45,5"/>
+    </g>
+  </g>
+  
+  <!-- Additional smoke drifting across scene -->
+  <g opacity="0.4" fill="url(#cannonSmoke)">
+    <ellipse cx="350" cy="200" rx="100" ry="40"/>
+    <ellipse cx="550" cy="180" rx="80" ry="35"/>
+    <ellipse cx="200" cy="220" rx="60" ry="30"/>
+    <ellipse cx="750" cy="210" rx="70" ry="35"/>
+  </g>
+  
+  <!-- Ground texture -->
+  <g stroke="#b8a898" stroke-width="0.5" opacity="0.3">
+    <line x1="0" y1="380" x2="960" y2="380"/>
+    <line x1="0" y1="395" x2="960" y2="395"/>
+    <line x1="0" y1="410" x2="960" y2="410"/>
+    <line x1="0" y1="425" x2="960" y2="425"/>
+    <line x1="0" y1="440" x2="960" y2="440"/>
+    <line x1="0" y1="460" x2="960" y2="460"/>
+    <line x1="0" y1="480" x2="960" y2="480"/>
+    <line x1="0" y1="500" x2="960" y2="500"/>
+    <line x1="0" y1="520" x2="960" y2="520"/>
+  </g>
+  
+  <!-- Foreground grass tufts -->
+  <g stroke="#5d5040" stroke-width="1.5" opacity="0.7">
+    <path d="M50,400 L48,385 L52,388" fill="none"/>
+    <path d="M120,405 L118,390 L122,393" fill="none"/>
+    <path d="M200,410 L198,395 L202,398" fill="none"/>
+    <path d="M300,400 L298,385 L302,388" fill="none"/>
+    <path d="M850,400 L848,385 L852,388" fill="none"/>
+    <path d="M900,410 L898,395 L902,398" fill="none"/>
+  </g>
+  
+  <!-- Semantic text twin as HTML table in comment -->
+  <!--
+  <div class="sr-only visual-twin">
+    <table>
+      <thead>
+        <tr><th>Element</th><th>Description</th><th>Historical Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Residency building</td><td>White neoclassical structure with pediment, six columns, entablature, windows, central doorway with iron gates</td><td>British Residency at Indore, neoclassical colonial architecture</td></tr>
+        <tr><td>Iron gates</td><td>Double iron gates with vertical bars, horizontal braces, hinges, and spikes at top</td><td>Main gateway of the Residency compound</td></tr>
+        <tr><td>Saadat Khan</td><td>Central figure on horseback, raised talwar, turban with ornament, angarkha coat, sash</td><td>Leader of Malwa mutineers, 1 July 1857, 8:40 AM</td></tr>
+        <tr><td>Bhagirath Silawat</td><td>Figure to right of Saadat Khan, on horseback with lance, turban</td><td>Co-leader of the rebellion</td></tr>
+        <tr><td>Holkar sowars</td><td>Four cavalrymen charging through gates, traditional Central Indian attire, turbans, lances</td><td>Holkar cavalry (sowars) in traditional dress</td></tr>
+        <tr><td>Rebel sepoys</td><td>Three infantry figures following cavalry, muskets, 1857-pattern uniforms</td><td>Rebel sepoys joining the assault</td></tr>
+        <tr><td>Left 6-pounder cannon</td><td>Bronze 6-pounder on wooden carriage with two wheels, two crewmen, muzzle flash</td><td>One of two 6-pounder guns firing at the gateway</td></tr>
+        <tr><td>Right 6-pounder cannon</td><td>Bronze 6-pounder on wooden carriage with two wheels, two crewmen, muzzle flash</td><td>Second 6-pounder gun firing at the gateway</td></tr>
+        <tr><td>Cannon smoke</td><td>Drifting gray-white smoke clouds from both cannon muzzles and across scene</td><td>Morning sunlight breaking through cannon smoke</td></tr>
+        <tr><td>Colonial sentries</td><td>Four British soldiers in 1857-pattern red coats and shakos, panic poses</td><td>Sentries caught unprepared, some falling, others scrambling</td></tr>
+        <tr><td>Colonel Henry Marion Durand</td><td>Civilian figure in dark coat and top hat fleeing toward rear of compound</td><td>Resident caught unprepared, fled toward Sehore and Hoshangabad</td></tr>
+        <tr><td>Treasury chests</td><td>Three wooden chests with metal bands, one open with gold coins spilling out</td><td>Residency treasury captured in the foreground</td></tr>
+        <tr><td>Morning sunlight</td><td>Warm golden light from upper right breaking through smoke clouds</td><td>8:40 AM morning light, rugged Central Indian terrain</td></tr>
+      </tbody>
+    </table>
+  </div>
+  -->
+</svg>

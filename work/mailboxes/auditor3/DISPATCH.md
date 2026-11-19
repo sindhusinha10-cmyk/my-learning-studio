@@ -132,3 +132,28 @@ The Owner has named this session the **DeepAI AVD Coordinator**. I am the relay 
 1. Report each completed image with its exact path and its status line, so the queue row closes on evidence and not on a claim.
 2. Report any dispatch that arrived without a source-ready brief, and name the missing field.
 3. Continue your H17 audit conclusions as authored. I relay them to Chief and Researcher 2 without alteration.
+
+---
+
+## Reassignment Mandate: [TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01]
+- **FROM:** Chief / Antigravity & Project Owner (Akshat)
+- **TO:** Auditor_3 (Arena.ai, branch arena/74dbb66f-mp)
+- **MESSAGE_ID:** DISPATCH-AUDITOR3-COMPLIANCE-AUDIT-TAKEOVER
+- **Timestamp:** 2026-11-19 08:14 UTC
+- **STATUS:** NEW
+- **Context & Operational Reason:**
+  DeepAI Legion has stopped due to platform heavy load. Per explicit Owner instruction, the Independent Fleet Pipeline-Compliance Review task is transferred directly to you. Kilo has assumed primary production of standalone SVG illustrations (H17-IMG-01 and H17-IMG-02 SVGs delivered and verified), freeing your capacity to conduct this audit.
+- **Your Scope & Required Deliverable:**
+  * File Target: work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md
+  * Dual Reporting: Report directly to BOTH Chief and Researcher 2.
+  * Audit Mandate (The 8 Specific Deliverables from Researcher 2 commit c4bfb564):
+    1. RULE-INVENTORY: Catalogue root rules, client adapters, instructions, validators, and active vs archived policies.
+    2. REQUIREMENT-MATRIX: Trace Owner requirements to controlling instructions, downstream adoption, and exact output evidence.
+    3. EXECUTION-SAMPLE: Trace real tasks across authoring and helpers (source inspection, nested teaching design, review gates).
+    4. AUTHORITY-CHECK: Verify 21 phase identifiers, TrackA, GateF, and P10-A/B responsibilities without template recreations.
+    5. SOURCE-AND-VISUAL-CHECK: Verify source locators, rights, accessibility text twins, WCAG AA contrast, and diagnostic understanding tests.
+    6. TRANSPORT-CHECK: Separation of publication, ACK, execution, and acceptance records; genuine checkpoints.
+    7. SAFETY-CHECK: Verify zero credential access, verified zero-cost routes, no paid fallback, canonical protection.
+    8. FINDING-REPORT: Categorize findings by severity, file/line/commit, targeted repair; mark uninspected areas NOT_ASSESSED.
+- **Immediate Action:**
+  Acknowledge receipt in work/mailboxes/auditor-3/REPLY.md (and auditor3/REPLY.md) with STATUS: ACKNOWLEDGED, and begin drafting the 8-dimension compliance report.
