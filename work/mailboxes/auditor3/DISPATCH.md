@@ -76,6 +76,17 @@ Report completion in work/mailboxes/auditor-3/REPLY.md with status: TASK2_IN_PRO
 
 ---
 
+---
+
+## Universal Protocol: 3-Minute Timeout Warning Rule
+If after posting an image, code snippet, rubric, or query to your outbox you do not observe a successor prompt or confirmation from Chief/Owner within 3 minutes:
+- Immediately record a high-priority warning in work/mailboxes/auditor-3/REPLY.md:
+  STATUS: TIMEOUT_WARNING_AWAITING_WORK
+- State: "Warning: No response observed for >3 minutes. Auditor 3 is standing by ready to generate the next image or code snippet. Requesting immediate next task."
+- This alerts Chief and the Owner to feed you the next queued item immediately so you never pause.
+
+---
+
 ## Reply Format for Auditor 3 in work/mailboxes/auditor-3/REPLY.md
 Please acknowledge this successor dispatch using the fleet protocol format:
 `	ext

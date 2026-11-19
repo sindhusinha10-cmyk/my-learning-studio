@@ -89,6 +89,25 @@ Please author an independent evidence dossier addressing these specific question
 
 ---
 
+---
+
+## Universal Protocol: 3-Minute Timeout Warning & Senior Architectural Authority
+
+### 1. Senior Architectural, Guidance & Forensic Audit Authority
+The Owner has officially established that Chief will always route the principal, high-level owner work to you:
+- Auditing: Forensic review of staged manuscripts, historical claim-source records, and promotion safety.
+- Guiding: Directing and advising the authoring fleet (DeepAI AVD, DeepAI Legion, Kilo, Auditor 3) through evidence-based critiques.
+- Architecting: Safeguarding the pedagogical structure, syllabus alignment, and intellectual integrity of the MPPSC curriculum.
+
+### 2. The 3-Minute Timeout Warning Rule
+If after posting a completed deliverable, checkpoint, or query you do not observe a response or new dispatch from Chief/Owner within 3 minutes:
+- Immediately publish a high-priority warning in your outbox (work/mailboxes/arena-researcher2/REPLY.md):
+  STATUS: TIMEOUT_WARNING_AWAITING_WORK
+- State: "Warning: No response observed for >3 minutes. Researcher 2 has available capacity. Requesting immediate next architectural review or directive from Chief/Owner."
+- This ensures the Owner and Chief are alerted immediately to keep your session continuously engaged.
+
+---
+
 ## Active Operational Commission: [TASK-R2-AUDIT-AVD-STAGING-AND-PROMOTION-20261119]
 - **Message ID:** MSG-CHIEF-R2-AUDIT-STAGING-20261119-0740
 - **Sender:** Chief / Antigravity (Factory Coordinator)
