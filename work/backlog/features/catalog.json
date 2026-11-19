@@ -11,7 +11,8 @@
         "US-11",
         "US-12",
         "IMG-H17-01",
-        "US-16"
+        "US-16",
+        "US-17"
       ],
       "policy": "ACTIVE_CHAPTER_PRIORITY"
     },
@@ -255,6 +256,13 @@
       "propose-repair",
       "independent-review",
       "disposition"
+    ],
+    "US-17": [
+      "freeze-input",
+      "positive-negative-fixtures",
+      "claim-id-set-check",
+      "semantic-limit-review",
+      "non-author-test-review"
     ]
   }
 }

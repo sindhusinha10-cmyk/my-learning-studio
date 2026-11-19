@@ -1,0 +1,18 @@
+H17 static suite: story US-17, mechanical checks only
+target: .cache/r2-022-current/staged.html
+target sha256: 900cc7f17f9fe30f288a5d810b0439194047e0dd458b2ae2518581f7668d05b2
+target bytes: 136477
+claim map: .cache/r2-022-current/claim-map.md
+claim map sha256: f763f74ea75b87d8c2325f9f03977472c47b12c16bc430ce51ed95ad434774e7
+
+[PASS] R1 encoding: U+2014=0, U+2013=0, non-ASCII=0 in 136477 characters
+[PASS] R2 tag balance: balanced: section=8/8 table=13/13 tbody=13/13 thead=13/13 figure=4/4 div=24/24 ul=14/14 ol=1/1
+[PASS] R3 table caption: 13 of 13 tables carry a caption element
+[PASS] R4 figure twin: 4 figures: each has an id and an adjacent text twin
+[PASS] R5 no scripting: 0 script elements, 0 onclick, 0 onload
+[PASS] R6 banned phase classes: 0 matches for 5 banned tokens in class attributes and stylesheet selectors
+[PASS] R7 ids and labels: 25 unique ids, all aria-labelledby targets resolve
+[PASS] R8 source-status appendix: claim map UNSUPPORTED=20 CONFLICT=11 total=31; appendix rows=31 (UNSUPPORTED=20 CONFLICT=11)
+[PASS] R9 conflict hedges: coverage 11 of 11 CONFLICT rows carry a hedge sentence in a keyword-matching station passage; matched hedges: S4-25: The manner of her death is not settled. | S4-27: Rebel guns bombarded the building, and the Residency treasury was emptied in the confusion of the assault, though how much was carried off,  | S4-32: In the hills of Dhar territory, Raja Bakhtawar Singh of Amjhera raised his own campaign, attacked the British post at Bhopawar and recovered | S4-40: Khajya Nayak and Bhima Nayak belong to 1857 and 1858, and Bhima Nayak's own resistance was broken only years later, in the long pacification | S4-43: In Bundelkhand proper the rising was led by landholders whose fortunes had been damaged by the same legal order that had annexed Jhansi in 1 | S5-08: The rebels then took possession of the treasury at Lashkar, the city quarter below the rock, and Tatya Tope is said to have used that money  | S5-09: The new regime governed in the name of the Peshwa, and Rao Saheb acted as its head in most accounts, though one version has Nana Saheb himse | S5-10: The new regime governed in the name of the Peshwa, and Rao Saheb acted as its head in most accounts, though one version has Nana Saheb himse | S5-18: The sentence that examiners quote most often, that she was the only man among them, is attributed to Rose himself in an earlier treatment of | S5-31: An earlier treatment of these events has him escaping to Nepal without qualification, but the reports that he went there cannot be verified 
+
+SUMMARY: 9 PASS, 0 FAIL, 9 checks total

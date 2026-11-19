@@ -1,0 +1,33 @@
+{
+  "sent": [
+    {
+      "to": "auditor3",
+      "id": "f48a10bffac94932919a4dfb52b9df7a",
+      "status": "PUBLISHED_NOT_ACKNOWLEDGED"
+    },
+    {
+      "to": "chief",
+      "id": "6822eb818443474f9052ef14a285f9cf",
+      "status": "PUBLISHED_NOT_ACKNOWLEDGED"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "29ad6c7850f34b7fb379ccd8d60259b9",
+      "status": "PUBLISHED_NOT_ACKNOWLEDGED"
+    },
+    {
+      "to": "coordinator",
+      "id": "07327145d0b244cf82357f4222a77805",
+      "status": "PUBLISHED_NOT_ACKNOWLEDGED"
+    }
+  ],
+  "checks": {
+    "distinct_phase_ids": 21,
+    "chapters": 28,
+    "unverified_cells": 588,
+    "h2_candidates": 128,
+    "h3_candidates": 124,
+    "not_syllabus_validated": true
+  },
+  "delivery_note": "First attempt failed for missing disposable config, no message sent then. Retried with existing registered config; these are actual resulting mail IDs. Actual receiver ACK and audit execution pending."
+}
