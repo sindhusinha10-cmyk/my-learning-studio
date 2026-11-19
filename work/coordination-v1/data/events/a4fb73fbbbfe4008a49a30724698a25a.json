@@ -1,0 +1,19 @@
+{
+  "id": "a4fb73fbbbfe4008a49a30724698a25a",
+  "time": "2026-11-19T09:19:59.079431+00:00",
+  "actor": "researcher2",
+  "kind": "BUCKET_IMPORTED_FOR_TRIAGE",
+  "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+  "stories": [
+    "US-01",
+    "US-02",
+    "US-03",
+    "US-04",
+    "US-05",
+    "US-06",
+    "US-07",
+    "US-08",
+    "US-09",
+    "US-10"
+  ]
+}

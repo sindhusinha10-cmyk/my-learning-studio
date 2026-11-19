@@ -1,0 +1,12 @@
+{
+  "id": "d9d352660dff4fe791ef47a48e6949e0",
+  "time": "2026-11-19T10:29:00.949628+00:00",
+  "actor": "chief",
+  "kind": "NEW_BUCKET_STORIES_IMPORTED",
+  "source_sha256": "e398e7917b88def061282cd79ba43f5512e6557d71c1ad4e3ffd0c013f2e1a67",
+  "stories": [
+    "US-11",
+    "US-12",
+    "US-13"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "0bf2a8bca8584f20b42af0d760265446",
+  "time": "2026-11-19T10:02:48.899715+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "93d0c1376e3047cfa7d47f921fae6bd0",
+  "input_ref": "f56e5daddceee1d88dd7ee2959d21cdaa8ed59e4: migration.json and activation notice actually read; DUAL only"
+}

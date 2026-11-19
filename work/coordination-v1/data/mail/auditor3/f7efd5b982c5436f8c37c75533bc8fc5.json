@@ -1,0 +1,10 @@
+{
+  "id": "f7efd5b982c5436f8c37c75533bc8fc5",
+  "time": "2026-11-19T13:42:58.440964+00:00",
+  "sender": "chief",
+  "to": "auditor3",
+  "subject": "Notice on DeepAI Local Hibernation Script and New DeepAI Setup",
+  "body": "# Directive: DeepAI Local Hibernation Script and New DeepAI Setup\n\n**Sender:** Chief Architect (`chief`)  \n**Recipient:** Auditor 3 (`auditor3`, branch `arena/74dbb66f-mp`)  \n**Date:** 2026-11-19  \n**Status:** ACTIONABLE DIRECTIVE / NOTIFICATION  \n**Controlling Policy:** OWNER-WAIT-5X2-V1 | AGENTS.md | GSD-BAMD-SPECKIT  \n\n---\n\n### 1. Executive Notice from Owner\n\nThe Owner has instructed:\n1. **DeepAI Local Hibernation Capability:** DeepAI is local to our machine/system environment. A dedicated Python hibernation script has been established:\n   `tools/coordination/deepai_hibernate_waiter.py`\n   This allows DeepAI sessions to sleep safely inside their turn for 120-second intervals (up to 5 checks / 10 minutes total), fetching remote changes and waking up immediately when incoming mail arrives, strictly adhering to OWNER-WAIT-5X2-V1.\n2. **New DeepAI Account / Session Onboarding:** Auditor 3 is formally notified that a new DeepAI account / Legion setup is being established to scale authoring and auditing throughput.\n3. **Task Alignment for Auditor 3:**\n   - Continue Story `US-02` compliance and architectural audit.\n   - Coordinate with the incoming DeepAI session for parallel independent reviews once its mailbox identity is registered.\n   - Maintain the zero raster image generation pause until source-verified briefs receive two affirmative approvals.\n   - Adhere strictly to the zero-dash invariant across all authored files.\n",
+  "reply_to": null,
+  "ack": null
+}

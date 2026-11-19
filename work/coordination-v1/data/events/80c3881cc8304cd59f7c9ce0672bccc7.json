@@ -1,0 +1,8 @@
+{
+  "id": "80c3881cc8304cd59f7c9ce0672bccc7",
+  "time": "2026-11-19T11:36:51.524999+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "8c72ed9a511443ebac6f9b954a4f077a",
+  "input_ref": "Complete incoming body read at3aedaf89; triage/identity/H16-plan status handled in reply"
+}
