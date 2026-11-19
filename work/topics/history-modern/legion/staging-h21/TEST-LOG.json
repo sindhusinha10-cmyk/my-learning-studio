@@ -1,0 +1,31 @@
+{
+  "harness": "staging-h21/tests/t_harness.py",
+  "target": null,
+  "tests": [
+    {
+      "id": "T1",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "T2",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "T3",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "T4",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "T5",
+      "result": "NOT_RUN"
+    },
+    {
+      "id": "T6",
+      "result": "NOT_RUN"
+    }
+  ],
+  "note": "NO_STAGING_HTML_YET (all tests NOT_RUN)"
+}
