@@ -1,0 +1,15 @@
+{
+  "id": "R2-034-PHASE-VIEW",
+  "title": "Evidence-backed chapter/phase/source progress and Chief checkpoint view",
+  "requester": "researcher2",
+  "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Evidence-backed chapter/phase/source progress and Chief checkpoint view.\nScope: Integrate actual28chapter/topic evidence,21phase receipts, inspectedsourcepages,criticfindings,due/overdue/peerstate and links into existingStudio. DistinguishUNVERIFIED/NOT_RUN/blocked and candidateheadingcounts.\nAcceptance: No percentagefromunknowns; sourceextractionnotread; currenthashstaleness; actualreceiptsnotmocklogs; keyboard/mobile/browsertests and NOT_RUN for unavailableAT/print.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [
+    "R2-034-CHIEF-CADENCE",
+    "R2-034-FEEDBACK-OUTBOX"
+  ],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

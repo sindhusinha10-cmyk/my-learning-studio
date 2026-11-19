@@ -79,6 +79,280 @@
         "R2-022-H16-EXACT-RETEST"
       ],
       "policy": "PROPOSED_ONLY: reconcile existing work, author ownership and required peer/two-distinct-package approvals before readiness"
+    },
+    {
+      "id": "F-CHIEF-PEER-LOOP",
+      "title": "Staggered Chief evidence reviews and actual peer handoffs",
+      "stories": [
+        "R2-034-CHIEF-CADENCE",
+        "R2-034-PEER-RECEIPTS",
+        "R2-034-LIVE-PILOT"
+      ],
+      "policy": "PROPOSED_REQUIRES_PEER_REVIEW_AND_ACTUAL_OWNER",
+      "design": "work/design/modern-history-034/README.md"
+    },
+    {
+      "id": "F-STUDIO-REVIEW",
+      "title": "Persistent block review and source-to-worker Studio slice",
+      "stories": [
+        "R2-034-BLOCK-FEEDBACK",
+        "R2-034-ENHANCE-NOTE",
+        "R2-034-FEEDBACK-OUTBOX",
+        "R2-034-PHASE-VIEW",
+        "R2-034-CONTENT-EXPORT"
+      ],
+      "policy": "PROPOSED_REQUIRES_PEER_REVIEW_AND_ACTUAL_OWNER",
+      "design": "work/design/modern-history-034/README.md"
+    },
+    {
+      "id": "F-H01-CHAPTER",
+      "title": "H01 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H01-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Source methods, chronology and archaeological uncertainty"
+    },
+    {
+      "id": "F-H02-CHAPTER",
+      "title": "H02 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H02-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Site/map accuracy, material evidence and disputed interpretation"
+    },
+    {
+      "id": "F-H03-CHAPTER",
+      "title": "H03 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H03-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Vedic chronology, concepts and prerequisite explanation"
+    },
+    {
+      "id": "F-H04-CHAPTER",
+      "title": "H04 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H04-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Political geography and distinctions among doctrines"
+    },
+    {
+      "id": "F-H05-CHAPTER",
+      "title": "H05 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H05-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Imperial administration, inscriptions and Dhamma"
+    },
+    {
+      "id": "F-H06-CHAPTER",
+      "title": "H06 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H06-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Dynastic chronology, exchange and art evidence"
+    },
+    {
+      "id": "F-H07-CHAPTER",
+      "title": "H07 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H07-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Administration, cultural developments and qualified period labels"
+    },
+    {
+      "id": "F-H08-CHAPTER",
+      "title": "H08 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H08-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Regional succession, Harsha and Kannauj chronology"
+    },
+    {
+      "id": "F-H09-CHAPTER",
+      "title": "H09 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H09-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Sultanate chronology, institutions and regional relationships"
+    },
+    {
+      "id": "F-H10-CHAPTER",
+      "title": "H10 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H10-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Deccan states, geography, administration and architecture"
+    },
+    {
+      "id": "F-H11-CHAPTER",
+      "title": "H11 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H11-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Mughal chronology, revenue, institutions and regional context"
+    },
+    {
+      "id": "F-H12-CHAPTER",
+      "title": "H12 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H12-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Traditions, texts, figures and nonuniform regional developments"
+    },
+    {
+      "id": "F-H13-CHAPTER",
+      "title": "H13 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H13-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Maratha polity, campaigns, logistics and institutions"
+    },
+    {
+      "id": "F-H14-CHAPTER",
+      "title": "H14 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H14-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Successor states, causal explanation and cross-chapter boundaries"
+    },
+    {
+      "id": "F-H15-CHAPTER",
+      "title": "H15 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H15-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Sikh political development, institutions and chronology"
+    },
+    {
+      "id": "F-H18-CHAPTER",
+      "title": "H18 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H18-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Reform ideas, organizations, social context and qualified impacts"
+    },
+    {
+      "id": "F-H19-CHAPTER",
+      "title": "H19 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H19-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Associations, INC development, demands and outcomes"
+    },
+    {
+      "id": "F-H21-CHAPTER",
+      "title": "H21 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H21-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Evidence-bound revolutionary narratives, chronology and consequences"
+    },
+    {
+      "id": "F-H22-CHAPTER",
+      "title": "H22 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H22-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Regional peasant/tribal/labour movements and source distinctions"
+    },
+    {
+      "id": "F-H23-CHAPTER",
+      "title": "H23 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H23-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Bose/INA chronology, strategy, evidence and consequences"
+    },
+    {
+      "id": "F-H24-CHAPTER",
+      "title": "H24 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H24-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Partition/integration sequence, boundaries and human consequences"
+    },
+    {
+      "id": "F-H25-CHAPTER",
+      "title": "H25 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H25-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "MP dynasties, chronology, sites and regional sources"
+    },
+    {
+      "id": "F-H26-CHAPTER",
+      "title": "H26 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H26-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "MP regional biographies, oral-tradition distinctions and evidence"
+    },
+    {
+      "id": "F-H27-CHAPTER",
+      "title": "H27 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H27-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "Monument geography, provenance/rights and dated heritage status"
+    },
+    {
+      "id": "F-H28-CHAPTER",
+      "title": "H28 scope and evidence-backed chapter completion",
+      "stories": [
+        "R2-034-H28-BASELINE"
+      ],
+      "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
+      "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
+      "review_focus": "MP arts, traditions, regional diversity and dated present-day claims"
     }
   ],
   "subtasks": {
@@ -263,6 +537,278 @@
       "claim-id-set-check",
       "semantic-limit-review",
       "non-author-test-review"
+    ],
+    "R2-034-CHIEF-CADENCE": [
+      "freeze-reviewed-input",
+      "confirm-owner-and-recusal",
+      "implement-bounded-scope",
+      "positive-negative-tests",
+      "actual-capability-or-NOT_RUN",
+      "independent-review",
+      "durable-checkpoint-and-handoff"
+    ],
+    "R2-034-PEER-RECEIPTS": [
+      "freeze-reviewed-input",
+      "confirm-owner-and-recusal",
+      "implement-bounded-scope",
+      "positive-negative-tests",
+      "actual-capability-or-NOT_RUN",
+      "independent-review",
+      "durable-checkpoint-and-handoff"
+    ],
+    "R2-034-BLOCK-FEEDBACK": [
+      "freeze-reviewed-input",
+      "confirm-owner-and-recusal",
+      "implement-bounded-scope",
+      "positive-negative-tests",
+      "actual-capability-or-NOT_RUN",
+      "independent-review",
+      "durable-checkpoint-and-handoff"
+    ],
+    "R2-034-ENHANCE-NOTE": [
+      "freeze-reviewed-input",
+      "confirm-owner-and-recusal",
+      "implement-bounded-scope",
+      "positive-negative-tests",
+      "actual-capability-or-NOT_RUN",
+      "independent-review",
+      "durable-checkpoint-and-handoff"
+    ],
+    "R2-034-FEEDBACK-OUTBOX": [
+      "freeze-reviewed-input",
+      "confirm-owner-and-recusal",
+      "implement-bounded-scope",
+      "positive-negative-tests",
+      "actual-capability-or-NOT_RUN",
+      "independent-review",
+      "durable-checkpoint-and-handoff"
+    ],
+    "R2-034-PHASE-VIEW": [
+      "freeze-reviewed-input",
+      "confirm-owner-and-recusal",
+      "implement-bounded-scope",
+      "positive-negative-tests",
+      "actual-capability-or-NOT_RUN",
+      "independent-review",
+      "durable-checkpoint-and-handoff"
+    ],
+    "R2-034-CONTENT-EXPORT": [
+      "freeze-reviewed-input",
+      "confirm-owner-and-recusal",
+      "implement-bounded-scope",
+      "positive-negative-tests",
+      "actual-capability-or-NOT_RUN",
+      "independent-review",
+      "durable-checkpoint-and-handoff"
+    ],
+    "R2-034-LIVE-PILOT": [
+      "freeze-reviewed-input",
+      "confirm-owner-and-recusal",
+      "implement-bounded-scope",
+      "positive-negative-tests",
+      "actual-capability-or-NOT_RUN",
+      "independent-review",
+      "durable-checkpoint-and-handoff"
+    ],
+    "R2-034-H01-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H02-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H03-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H04-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H05-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H06-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H07-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H08-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H09-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H10-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H11-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H12-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H13-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H14-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H15-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H18-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H19-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H21-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H22-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H23-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H24-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H25-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H26-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H27-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
+    ],
+    "R2-034-H28-BASELINE": [
+      "confirm-actual-owner",
+      "freeze-existing-artifacts",
+      "map-approved-scope-and-source-gaps",
+      "reconcile-all-eight-work-families",
+      "independent-baseline-review",
+      "propose-atomic-next-stories"
     ]
   }
 }

@@ -1,0 +1,200 @@
+{
+  "package": "R2-034",
+  "status": "PROPOSED_FOR_ACTUAL_INDEPENDENT_PEER_REVIEW",
+  "baseline_factory": "182ae7d5938b76304e368a44dda6b1423de8e9af",
+  "files": [
+    {
+      "path": "work/design/modern-history-034/ADR-001-CHIEF-CADENCE-AND-PEER-HANDOFF.md",
+      "sha256": "b4c0dde4242e552cc7090a70c96e7e78fc71528b9afb5a9b5acddd0963e99055"
+    },
+    {
+      "path": "work/design/modern-history-034/BMAD-PEER-REVIEW.md",
+      "sha256": "9a20b7e0a8cd17a34793fa6aba576ffb75a1c0cb1228e95463ff76a2045e4e6e"
+    },
+    {
+      "path": "work/design/modern-history-034/GSD-ROADMAP.md",
+      "sha256": "6c51026a7781490a78c3cad7d524588d8e2d643fd317f9d5807bddaca50cda58"
+    },
+    {
+      "path": "work/design/modern-history-034/README.md",
+      "sha256": "543b4f10a64108a9281338e821764823acbee5a4f753cceb082ccf97cddc5f99"
+    },
+    {
+      "path": "work/design/modern-history-034/RISKS-AND-OPEN-DECISIONS.md",
+      "sha256": "9baf20730f93dd1b8ba3184c3151391f3830f48cdc13e1cda06c09edc4531072"
+    },
+    {
+      "path": "work/design/modern-history-034/SPECKIT-SYSTEM-SPEC.md",
+      "sha256": "5ad437722d832627b5033435fe7e85067680c35f3f4ff21e40b6452a2fbff9c1"
+    },
+    {
+      "path": "work/design/modern-history-034/TRACEABILITY.json",
+      "sha256": "0d2a5c3a5ad9db87bf7be767893301c026775485405efe2ffdcb77c795aea97c"
+    },
+    {
+      "path": "tools/coordination/plan_chief_review_slot.py",
+      "sha256": "1a67430b0ff37577a706127b7cda4df6bd8c161c04b78575bbf5ed2a497a1933"
+    },
+    {
+      "path": "tests/coordination/test_chief_review_slot.py",
+      "sha256": "79bdf47d5972b8caa705fcda677fd7a908a2f2ca2ffb2b5955438cbeabeccabc"
+    },
+    {
+      "path": "tests/coordination/test_design_traceability.py",
+      "sha256": "db79e838467c716ed3c681669b10e89347d22260b41c748168435cf04a0789d2"
+    },
+    {
+      "path": "work/backlog/features/catalog.json",
+      "sha256": "cd1e31686d39e54d1247d5e918efcf98bdefcd9611be2ce9d45e8208b7e915b7"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-CHIEF-CADENCE.json",
+      "sha256": "65a017cddab3a0eb6cfc5bb270a747eaf3850e8700f27e36da2cf574baf10ac9"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-PEER-RECEIPTS.json",
+      "sha256": "55d0ff45a4278cd4c2ea75a27146f9e42d4b470bb319b773a5b67278076c16dc"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-BLOCK-FEEDBACK.json",
+      "sha256": "07338cec6611435f27c762af44ef615a8a603fa4aff14bb0e115103359ef745a"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-ENHANCE-NOTE.json",
+      "sha256": "37c8d12f36879b875c99c304ecabb38049220928b37ad3169740e466bf113e91"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-FEEDBACK-OUTBOX.json",
+      "sha256": "fe4e70ada06e8452faa76727ca9e2612eacac828af77634170fb949e848540f8"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-PHASE-VIEW.json",
+      "sha256": "cbb75edda2a0705b9075e371a136f9eca55f0e6bcab4fa727770c763597869e7"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-CONTENT-EXPORT.json",
+      "sha256": "774f7dc83be803fc31bdc2ae6942740eb9c361b5549a44d5103bb85badd41f70"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-LIVE-PILOT.json",
+      "sha256": "954a899ab2ee40971acfa281ebcf4eabb4b8af5d29073d09e188f6f7cdf02c0c"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H01-BASELINE.json",
+      "sha256": "56d41df1344b0ffcb26b026e431bdb571acf24719459f332f6c533dd7923c682"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H02-BASELINE.json",
+      "sha256": "a6f5287ca929622adc64612940c76e141667fbcc76a794bf5a942e4a934d61af"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H03-BASELINE.json",
+      "sha256": "4175ec437657b826b6dcea99da15931482d16be552a6351ae34d4aada4ba50e8"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H04-BASELINE.json",
+      "sha256": "8141fd6238d3b6e4342531e43cf1286e4a160ad211076f4f19f6365529d2d34d"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H05-BASELINE.json",
+      "sha256": "81235781f130626fa5feeff1c89c93acf16460b35d25e5a6d696b2780679646b"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H06-BASELINE.json",
+      "sha256": "54c4933f77049c348faa60c39c2425d6a34a46b5c548a1635dbf45ed8c5b3670"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H07-BASELINE.json",
+      "sha256": "45cf03e0fb3e926ba889554341af10640df85ce7f7f6faf384b959b95bcc4c97"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H08-BASELINE.json",
+      "sha256": "f233d42b2efe9ef5efe43c12e6a9b5d8aac7e1eff9a4dd5acd3e259aa1f95c77"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H09-BASELINE.json",
+      "sha256": "a995b8346474c68c9f709d0901d65f340cf34c25b366f68bdfc86580612f7977"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H10-BASELINE.json",
+      "sha256": "fb8efd30d207cbd93f155bde1d92e6a8a46ac06d0eac12920c36326330afff55"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H11-BASELINE.json",
+      "sha256": "04f869bb834b5662bdc836edeab10ccdd2a39cb9b2f7cf58bcd086ffc06587aa"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H12-BASELINE.json",
+      "sha256": "e6dc7541ea01cd0cc2391452a6685a8843c960d7648e198440a10787525e6855"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H13-BASELINE.json",
+      "sha256": "7a94a5e53b7adbb3e8d584f52df168d7f9dae1e44f1e2c454dc2b685662d3121"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H14-BASELINE.json",
+      "sha256": "3dde6f4661c8ba284403cf27df2f511e636adfd56570d3265c6714fc7a60c8df"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H15-BASELINE.json",
+      "sha256": "9bc50e51e7200590da83cbd5ef4068e23a37b3e797d919a099c8202d24cb80c3"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H18-BASELINE.json",
+      "sha256": "4eef66a20b912a2e94d8d1cec7f45f84931daff99e383cd0713fd2ebc64aae68"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H19-BASELINE.json",
+      "sha256": "9c361e3e7829a6e5d3501a3f3e822abec05eeeb67c1379836c8280f59b4821b9"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H21-BASELINE.json",
+      "sha256": "cb837b1aadcc6603921e26e145beae0a2da3c29c2702f9f5fc8169be649ae50b"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H22-BASELINE.json",
+      "sha256": "98620191c87f0028b183a2de493563cf36eecd41f6ebc71e711072e2b0266773"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H23-BASELINE.json",
+      "sha256": "3407fc72be4bc3a7c53286908dc5554deda9fda049d1d49ea5a7bb5326bdfe09"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H24-BASELINE.json",
+      "sha256": "6938b6aa97696b1da8e51df142a7421f83ef18d57e444b2a1028397824e879b5"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H25-BASELINE.json",
+      "sha256": "31a832afad97432bfa82f148483d7282c06adc3fef072dcb17e2482d1a05e055"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H26-BASELINE.json",
+      "sha256": "c4cb79250a93b930bf1a293179035e0040ed7d9afd6d01549993e0f3d8abd03c"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H27-BASELINE.json",
+      "sha256": "d26139efcd5cc921153bcb9b07f7531da649d540ae20a743f295426f01d381fe"
+    },
+    {
+      "path": "work/coordination-v1/data/stories/R2-034-H28-BASELINE.json",
+      "sha256": "5ea4abff259c3aa2fce1641ff049e6c69ed1af500eb99a9a13b5567b87db165b"
+    }
+  ],
+  "validation": {
+    "python_coordination_tests": 56,
+    "result": "PASS",
+    "new_tests": 19,
+    "actual_agents_invoked_by_tests": 0,
+    "live_90minute_cadence": "NOT_RUN",
+    "independent_peer_verdict": "NOT_RECEIVED",
+    "new_PROPOSED_stories": 33,
+    "new_crosscut_stories": 8,
+    "new_chapter_baseline_stories": 25,
+    "existing_chapter_anchors": 3,
+    "chapter_features_mapped": 28,
+    "total_catalog_features_on_R2_branch": 34,
+    "new_execution_claims": 0
+  },
+  "story_counts": "Baseline30plus33newPROPOSED=projected63onlyafterChiefintegration;notclaimcurrentfactory63.",
+  "eligibility": "Actual peer challenge/requiredeligibleapprovals,ownership,source/capabilityanddependenciesmustbeconfirmedbeforeREADY/execution."
+}
