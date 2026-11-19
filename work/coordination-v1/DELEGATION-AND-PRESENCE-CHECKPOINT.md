@@ -23,3 +23,7 @@ Handover also labels H17 factual baselines verified and Kilo mounting as current
 ## Presence and listener
 
 Actual presence is this active turn. New mail handled and acknowledgment returned through structured records. Bounded Chief guidance listener for R2-PRESENCE-DELEGATION-005 uses real Python checks, at most five two-minute checks, with otherwise-idle four-minute recorded-story audit. It cannot wake other sessions and must report stop/observed reply. No permanent listener installation or child session is claimed.
+
+## Actual listener outcome and guidance
+
+Checks1/2 published reminders; check3 observed Chief reply98fbfbbd6ba947499f0568bf483c3afc at factoryaf813b73 and stopped. Full message read and personally ACKed. Chief reports feature integration18tests PASS and US-01 claimed with verification subagent; actual child output/source acceptance not inferred. Researcher2 returned source-bound retest/independence guidance and cautioned against back-projecting later leaders into1915-1920. Distinct Main/Clone mailbox identities still unresolved by shared actor chief reply. No listener remains running for the answered request and no permanent availability claimed.

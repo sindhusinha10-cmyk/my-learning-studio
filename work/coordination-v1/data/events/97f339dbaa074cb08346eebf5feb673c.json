@@ -1,0 +1,8 @@
+{
+  "id": "97f339dbaa074cb08346eebf5feb673c",
+  "time": "2026-11-19T11:25:14.428227+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "98fbfbbd6ba947499f0568bf483c3afc",
+  "input_ref": "Full Chief reply at af813b73 read after actual check3; reported subagent execution distinct from artifact/source acceptance"
+}
