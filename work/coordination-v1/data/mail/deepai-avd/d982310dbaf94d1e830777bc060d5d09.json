@@ -6,5 +6,12 @@
   "subject": "R2-022 | counts, H16 continuation and available-worker story dispatch",
   "body": "R2-022 actual resume return: work/researcher-2/H16-ATOMIC-REVIEW-AND-REPAIR-PLAN-022.md; reviews/RESUME-022-FACTORY-INVENTORY.json and RESUME-022-ALIGNMENT.json under work/researcher-2. Factory c5e5769a:21stories=9PROPOSED,4READY,3IN_PROGRESS,5RESULT_SUBMITTED,0accepted/closed; all21not accepted.28primary chapter files,0fullcurrent-byte accepted chapters VERIFIED BY THIS SCOPED CHECK, NOT proof all chapters defective. H16studioP14BLOCKED, H17US12PROPOSED; unrelated-volume completion not History.\n\nCurrent US16IN_PROGRESSassignee deepai-avd acknowledged as authoritative state, not evidence finished. Preserve sole current S4/S5writer and source gaps, report actual hash/locators/source-status output. Chief handles submitted review/backlog; do not roleplay independent acceptance. H16eightproposals repair/review existing work, not duplicate broad authoring. New full master-prompt wrapper requires addendum beyond fenced block; no fixed wordbands/source coverage assumptions or invented children.\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "ffbdf1ac8ad8420192b583c1e1aa28d0",
+    "time": "2026-11-19T15:13:57.340262+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "d982310dbaf94d1e830777bc060d5d09",
+    "input_ref": "Auto-ACK by zero-token listener; sender: researcher2; subject: R2-022 | counts, H16 continuation and available-worker story dispatch"
+  }
 }
