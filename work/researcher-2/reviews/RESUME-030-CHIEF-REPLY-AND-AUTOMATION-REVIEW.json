@@ -1,0 +1,52 @@
+{
+  "chief_reply": "4426a2f22ac34594a28464aa7bb6af55",
+  "inspected_revision": "66bd41d741d7d3d4040c9c0120d3cc66571a61e2",
+  "programs": [
+    {
+      "path": "tools/chat_message.py",
+      "sha256": "a72d13f8ac5aab66d82c383761e1e5126040d7de711884dfdbe6765d6d969c36"
+    },
+    {
+      "path": "tools/session_supervisor_daemon.py",
+      "sha256": "72e6cdd1c1b6379958ec8371e5fe635cd72c4a643314c35a7013e97793d1882d"
+    }
+  ],
+  "execution_readiness": "CHANGES_REQUIRED_NO_AUTOMATED_CHAT_SEND_LAUNCHED",
+  "PowerShell": "Preparation-only helper created; no pwsh/Windows live execution verified",
+  "review_scope": "Static source inspection, not localWindowslivepilot",
+  "studyforge": {
+    "repository": "AkshatShibuProgrammer/Studyforge",
+    "tree": "c7dd3b1d67454341ce591a05001716efe417eda8",
+    "path": "real working code/skeleton/sindhu/sindhuskeleton.html",
+    "blob": "d897b6acc5d0b3cd04c1ff8075c8ff604fab91a1",
+    "observed": "Approval/blueprint/refineUIreference. Somebuttonsarenotificationstubs;generationusesMath.random/setTimeoutsimulation. No actual AI/backend delivery proof from these controls."
+  },
+  "branch_constraint": "OnlyassignedR2branchwritten; otherbranchesneedactualowneradoptionandreceipts.",
+  "findings": [
+    {
+      "id": "WIN01",
+      "severity": "HIGH",
+      "finding": "Windowtitle/tagandestimatedcoordinates,nouniqueconversation/composerverification;multi-matchloop/allcanposttounintendedchats."
+    },
+    {
+      "id": "WIN02",
+      "severity": "HIGH",
+      "finding": "Clipboardemptiedbeforetargetverification;noexistingdraft/busy/approval/auth/focus/useractivityguard."
+    },
+    {
+      "id": "WIN03",
+      "severity": "HIGH",
+      "finding": "delivery-idonlyprinted,notpersisted/deduplicated;noatomicintentorcrashrecovery;SUBMITTED/DELIVEREDnotchat-echoconfirmed."
+    },
+    {
+      "id": "WIN04",
+      "severity": "HIGH",
+      "finding": "LoopbackHTTPPOSTcontrolendpointunauthenticated,firstmatchedwindowpicked;automaticonboardingroutepostswithoutregisteredrecipientidentity. Localhostbindingdoesnotmakearbitrarydesktopcontrolsafe."
+    },
+    {
+      "id": "WIN05",
+      "severity": "MEDIUM",
+      "finding": "SupervisorisHTTPservernotactualpolling/scheduling/progressverificationloopdespitebroaderheaderclaims. No durablequeue/lease/freecapacity/revieworheartbeatproof."
+    }
+  ]
+}
