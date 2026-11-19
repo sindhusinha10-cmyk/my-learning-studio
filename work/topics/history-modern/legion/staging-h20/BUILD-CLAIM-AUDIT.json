@@ -1,6 +1,6 @@
 {
   "output": "h20-staging.html",
-  "bytes": 125142,
+  "bytes": 166852,
   "sections": [
     {
       "id": "H20-BRIDGE",
@@ -35,25 +35,85 @@
     {
       "id": "H20-CDM",
       "heading": "7. Salt as Leverage: Civil Disobedience, Bargaining and the Poona Pact, 1930-1934",
-      "lines": 126
+      "lines": 97
     },
     {
       "id": "H20-ACT1935",
       "heading": "8. A Constitution Without Power: The 1935 Act, the 1937 Ministries and the 1939 Break",
-      "lines": 58
+      "lines": 48
     },
     {
       "id": "H20-QUIT",
       "heading": "9. Do or Die: Quit India and Its Aftermath, 1942-1944 [N-155]",
-      "lines": 84
+      "lines": 79
+    },
+    {
+      "id": "H20-MP",
+      "heading": "10. Madhya Pradesh in the Gandhian Era: What the Sources Establish",
+      "lines": 59
+    },
+    {
+      "id": "H20-SYNTHESIS",
+      "heading": "11. Reading the Record: How to Reason Across Phases, Dates and Divergence",
+      "lines": 65
+    },
+    {
+      "id": "H20-COMPANION",
+      "heading": "12. Revision Companion: The Chapter in One Sitting",
+      "lines": 141
     }
   ],
-  "lanesMissing": [
-    "lane-d-mp-synthesis-companion.md"
-  ],
+  "lanesMissing": [],
   "claimsUsed": {
+    "M-001": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
+    "M-002": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
+    "M-003": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
+    "M-004": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
+    "M-005": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
+    "M-006": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
+    "M-007": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
+    "M-008": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
+    "M-009": [
+      "H20-MP"
+    ],
+    "M-010": [
+      "H20-MP"
+    ],
+    "M-011": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
+    "M-030": [
+      "H20-COMPANION",
+      "H20-MP"
+    ],
     "N-001": [
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-COMPANION"
     ],
     "N-002": [
       "H20-BRIDGE"
@@ -68,7 +128,8 @@
       "H20-BRIDGE"
     ],
     "N-006": [
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-COMPANION"
     ],
     "N-007": [
       "H20-BRIDGE"
@@ -77,19 +138,23 @@
       "H20-BRIDGE"
     ],
     "N-009": [
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-COMPANION"
     ],
     "N-010": [
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-COMPANION"
     ],
     "N-011": [
       "H20-BRIDGE"
     ],
     "N-012": [
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-COMPANION"
     ],
     "N-013": [
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-COMPANION"
     ],
     "N-014": [
       "H20-BRIDGE"
@@ -104,7 +169,8 @@
       "H20-BRIDGE"
     ],
     "N-018": [
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-COMPANION"
     ],
     "N-019": [
       "H20-BRIDGE"
@@ -113,7 +179,8 @@
       "H20-BRIDGE"
     ],
     "N-021": [
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-COMPANION"
     ],
     "N-022": [
       "H20-BRIDGE"
@@ -123,13 +190,18 @@
     ],
     "N-024": [
       "H20-1919",
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-025": [
-      "H20-BRIDGE"
+      "H20-BRIDGE",
+      "H20-SYNTHESIS"
     ],
     "N-026": [
-      "H20-LAB"
+      "H20-COMPANION",
+      "H20-LAB",
+      "H20-SYNTHESIS"
     ],
     "N-027": [
       "H20-LAB"
@@ -138,7 +210,9 @@
       "H20-LAB"
     ],
     "N-029": [
-      "H20-LAB"
+      "H20-COMPANION",
+      "H20-LAB",
+      "H20-SYNTHESIS"
     ],
     "N-030": [
       "H20-1919",
@@ -172,7 +246,8 @@
       "H20-LAB"
     ],
     "N-040": [
-      "H20-1919"
+      "H20-1919",
+      "H20-COMPANION"
     ],
     "N-041": [
       "H20-1919"
@@ -181,10 +256,13 @@
       "H20-1919"
     ],
     "N-043": [
-      "H20-1919"
+      "H20-1919",
+      "H20-COMPANION"
     ],
     "N-044": [
-      "H20-1919"
+      "H20-1919",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-045": [
       "H20-1919"
@@ -193,111 +271,149 @@
       "H20-1919"
     ],
     "N-047": [
-      "H20-1919"
+      "H20-1919",
+      "H20-COMPANION"
     ],
     "N-048": [
       "H20-1919"
     ],
     "N-049": [
-      "H20-1919"
+      "H20-1919",
+      "H20-COMPANION"
     ],
     "N-050": [
-      "H20-1919"
+      "H20-1919",
+      "H20-COMPANION"
     ],
     "N-051": [
-      "H20-1919"
+      "H20-1919",
+      "H20-COMPANION"
     ],
     "N-052": [
-      "H20-1919"
+      "H20-1919",
+      "H20-COMPANION"
     ],
     "N-053": [
       "H20-1919"
     ],
     "N-054": [
-      "H20-1919"
+      "H20-1919",
+      "H20-COMPANION"
     ],
     "N-055": [
+      "H20-COMPANION",
       "H20-KHILAFAT"
     ],
     "N-056": [
+      "H20-COMPANION",
       "H20-KHILAFAT"
     ],
     "N-057": [
-      "H20-KHILAFAT"
+      "H20-COMPANION",
+      "H20-KHILAFAT",
+      "H20-SYNTHESIS"
     ],
     "N-058": [
-      "H20-KHILAFAT"
+      "H20-COMPANION",
+      "H20-KHILAFAT",
+      "H20-SYNTHESIS"
     ],
     "N-059": [
-      "H20-KHILAFAT"
+      "H20-COMPANION",
+      "H20-KHILAFAT",
+      "H20-SYNTHESIS"
     ],
     "N-060": [
       "H20-KHILAFAT"
     ],
     "N-061": [
       "H20-KHILAFAT",
-      "H20-SWARAJISTS"
+      "H20-SWARAJISTS",
+      "H20-SYNTHESIS"
     ],
     "N-062": [
       "H20-KHILAFAT",
-      "H20-SWARAJISTS"
+      "H20-SWARAJISTS",
+      "H20-SYNTHESIS"
     ],
     "N-063": [
-      "H20-KHILAFAT"
+      "H20-COMPANION",
+      "H20-KHILAFAT",
+      "H20-SYNTHESIS"
     ],
     "N-064": [
-      "H20-KHILAFAT"
+      "H20-COMPANION",
+      "H20-KHILAFAT",
+      "H20-SYNTHESIS"
     ],
     "N-065": [
+      "H20-COMPANION",
       "H20-KHILAFAT"
     ],
     "N-066": [
-      "H20-KHILAFAT"
+      "H20-KHILAFAT",
+      "H20-SYNTHESIS"
     ],
     "N-067": [
-      "H20-KHILAFAT"
+      "H20-COMPANION",
+      "H20-KHILAFAT",
+      "H20-SYNTHESIS"
     ],
     "N-068": [
       "H20-KHILAFAT"
     ],
     "N-069": [
+      "H20-COMPANION",
       "H20-SWARAJISTS"
     ],
     "N-070": [
+      "H20-COMPANION",
       "H20-SWARAJISTS"
     ],
     "N-071": [
-      "H20-SWARAJISTS"
+      "H20-COMPANION",
+      "H20-SWARAJISTS",
+      "H20-SYNTHESIS"
     ],
     "N-072": [
-      "H20-SWARAJISTS"
+      "H20-COMPANION",
+      "H20-SWARAJISTS",
+      "H20-SYNTHESIS"
     ],
     "N-073": [
+      "H20-COMPANION",
       "H20-SWARAJISTS"
     ],
     "N-074": [
       "H20-SWARAJISTS"
     ],
     "N-075": [
+      "H20-COMPANION",
       "H20-SIMON",
       "H20-SWARAJISTS"
     ],
     "N-076": [
-      "H20-SIMON"
+      "H20-COMPANION",
+      "H20-SIMON",
+      "H20-SYNTHESIS"
     ],
     "N-077": [
+      "H20-COMPANION",
       "H20-SIMON"
     ],
     "N-078": [
+      "H20-COMPANION",
       "H20-SIMON"
     ],
     "N-079": [
       "H20-SIMON"
     ],
     "N-080": [
+      "H20-COMPANION",
       "H20-SIMON"
     ],
     "N-081": [
+      "H20-COMPANION",
       "H20-SIMON"
     ],
     "N-082": [
@@ -316,6 +432,7 @@
       "H20-SIMON"
     ],
     "N-087": [
+      "H20-COMPANION",
       "H20-SIMON"
     ],
     "N-088": [
@@ -325,33 +442,44 @@
       "H20-SIMON"
     ],
     "N-090": [
+      "H20-COMPANION",
       "H20-KHILAFAT",
-      "H20-SIMON"
+      "H20-SIMON",
+      "H20-SYNTHESIS"
     ],
     "N-091": [
       "H20-SIMON"
     ],
     "N-092": [
-      "H20-SIMON"
+      "H20-COMPANION",
+      "H20-SIMON",
+      "H20-SYNTHESIS"
     ],
     "N-093": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION"
     ],
     "N-094": [
       "H20-CDM",
-      "H20-QUIT"
+      "H20-SYNTHESIS"
     ],
     "N-095": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION"
     ],
     "N-096": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-097": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-098": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-SYNTHESIS"
     ],
     "N-099": [
       "H20-CDM"
@@ -369,54 +497,67 @@
       "H20-CDM"
     ],
     "N-104": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION"
     ],
     "N-105": [
       "H20-CDM",
-      "H20-QUIT"
+      "H20-SYNTHESIS"
     ],
     "N-106": [
       "H20-CDM"
     ],
     "N-107": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-108": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-109": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION"
     ],
     "N-110": [
       "H20-CDM"
     ],
     "N-111": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION"
     ],
     "N-112": [
       "H20-CDM"
     ],
     "N-113": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-SYNTHESIS"
     ],
     "N-114": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-SYNTHESIS"
     ],
     "N-115": [
       "H20-CDM",
-      "H20-QUIT"
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-116": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION"
     ],
     "N-117": [
       "H20-CDM"
     ],
     "N-118": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION"
     ],
     "N-119": [
-      "H20-CDM"
+      "H20-CDM",
+      "H20-COMPANION"
     ],
     "N-120": [
       "H20-CDM"
@@ -428,20 +569,24 @@
       "H20-CDM"
     ],
     "N-123": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-124": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION"
     ],
     "N-125": [
       "H20-ACT1935"
     ],
     "N-126": [
       "H20-ACT1935",
-      "H20-QUIT"
+      "H20-SYNTHESIS"
     ],
     "N-127": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION"
     ],
     "N-128": [
       "H20-ACT1935"
@@ -450,16 +595,22 @@
       "H20-ACT1935"
     ],
     "N-130": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-131": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION"
     ],
     "N-132": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION"
     ],
     "N-133": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-134": [
       "H20-ACT1935"
@@ -477,49 +628,67 @@
       "H20-ACT1935"
     ],
     "N-139": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION",
+      "H20-SYNTHESIS"
     ],
     "N-140": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION"
     ],
     "N-141": [
-      "H20-ACT1935"
+      "H20-ACT1935",
+      "H20-COMPANION"
     ],
     "N-142": [
       "H20-ACT1935",
-      "H20-QUIT"
+      "H20-COMPANION",
+      "H20-QUIT",
+      "H20-SYNTHESIS"
     ],
     "N-143": [
-      "H20-QUIT"
+      "H20-COMPANION",
+      "H20-QUIT",
+      "H20-SYNTHESIS"
     ],
     "N-144": [
       "H20-QUIT"
     ],
     "N-145": [
-      "H20-QUIT"
+      "H20-QUIT",
+      "H20-SYNTHESIS"
     ],
     "N-146": [
-      "H20-QUIT"
+      "H20-COMPANION",
+      "H20-QUIT",
+      "H20-SYNTHESIS"
     ],
     "N-147": [
       "H20-QUIT"
     ],
     "N-148": [
+      "H20-COMPANION",
       "H20-QUIT"
     ],
     "N-149": [
+      "H20-COMPANION",
       "H20-QUIT"
     ],
     "N-150": [
-      "H20-QUIT"
+      "H20-COMPANION",
+      "H20-QUIT",
+      "H20-SYNTHESIS"
     ],
     "N-151": [
+      "H20-COMPANION",
       "H20-QUIT"
     ],
     "N-152": [
+      "H20-COMPANION",
       "H20-QUIT"
     ],
     "N-153": [
+      "H20-COMPANION",
       "H20-QUIT"
     ],
     "N-154": [
@@ -527,12 +696,9 @@
     ],
     "N-155": [
       "H20-QUIT"
-    ],
-    "N-156": [
-      "H20-ACT1935"
     ]
   },
-  "claimsUsedCount": 156,
+  "claimsUsedCount": 167,
   "claimsUnknownToLedger": [],
   "ledgerRows": 380
 }
