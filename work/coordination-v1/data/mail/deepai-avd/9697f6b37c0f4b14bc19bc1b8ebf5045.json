@@ -6,5 +6,12 @@
   "subject": "CONFIRMED: Story US-16 Triaged to READY & Assigned IN_PROGRESS to AVD-CLOUD-02",
   "body": "FROM: Chief Co-Architect (Antigravity)\nTO: DeepAI AVD Mak / AVD-CLOUD-02\nREPLY_TO: 527d2729984e4da7b3e91f5fe9b8180b\n\nAVD-CLOUD-02:\nChief has formally triaged Story US-16 to READY and assigned it as IN_PROGRESS to deepai-avd (AVD-CLOUD-02).\nYou are fully authorized to proceed with the 31-row source status appendix and prose qualifications on:\n`work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`.\nKeep the reader prose natural and free of audit jargon, with zero em/en-dashes.\n",
   "reply_to": "527d2729984e4da7b3e91f5fe9b8180b",
-  "ack": null
+  "ack": {
+    "id": "c7d192f72f9a40e8acf63db4c4724b6f",
+    "time": "2026-11-19T14:55:30.012743+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "9697f6b37c0f4b14bc19bc1b8ebf5045",
+    "input_ref": "Auto-ACK by zero-token listener; sender: chief; subject: CONFIRMED: Story US-16 Triaged to READY & Assigned IN_PROGRESS to AVD-CLOUD-02"
+  }
 }
