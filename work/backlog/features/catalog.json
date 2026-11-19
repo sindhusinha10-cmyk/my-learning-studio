@@ -27,7 +27,8 @@
       "id": "F-EVIDENCE",
       "title": "Cross-chapter source and syllabus evidence",
       "stories": [
-        "US-07"
+        "US-07",
+        "R2-015-SOURCE-DOCKET"
       ],
       "policy": "COORDINATE_CLAIM_SUBSETS"
     },
@@ -45,9 +46,19 @@
       "title": "Existing instruction and pool reconciliation",
       "stories": [
         "US-08",
-        "US-13"
+        "US-13",
+        "R2-015-SESSION-ROUTES"
       ],
       "policy": "BOUNDED_SUPPORT_NOT_NEW_INFRASTRUCTURE"
+    },
+    {
+      "id": "F-VISUAL-EXPLAINABILITY",
+      "title": "Explainable visuals and independent fact coverage",
+      "stories": [
+        "R2-015-VISUAL-PLAN",
+        "R2-015-OMISSION-REVIEW"
+      ],
+      "policy": "PROPOSED_ONLY_PENDING_PEER_REVIEW_AND_DISTINCT_SAME_HASH_APPROVALS"
     }
   ],
   "subtasks": {
@@ -129,6 +140,38 @@
       "pilot-claim-progress-review",
       "verify-receiver-adoption",
       "legacy-retirement-gates"
+    ],
+    "R2-015-VISUAL-PLAN": [
+      "freeze-input",
+      "confirm-owner-independence",
+      "evidence-matrix",
+      "peer-challenge",
+      "disposition",
+      "submit-package"
+    ],
+    "R2-015-OMISSION-REVIEW": [
+      "freeze-input",
+      "confirm-owner-independence",
+      "evidence-matrix",
+      "peer-challenge",
+      "disposition",
+      "submit-package"
+    ],
+    "R2-015-SOURCE-DOCKET": [
+      "freeze-input",
+      "confirm-owner-independence",
+      "evidence-matrix",
+      "peer-challenge",
+      "disposition",
+      "submit-package"
+    ],
+    "R2-015-SESSION-ROUTES": [
+      "freeze-input",
+      "confirm-owner-independence",
+      "evidence-matrix",
+      "peer-challenge",
+      "disposition",
+      "submit-package"
     ]
   }
 }

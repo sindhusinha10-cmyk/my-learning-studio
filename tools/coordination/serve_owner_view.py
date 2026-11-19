@@ -68,9 +68,18 @@ class Store:
     def get(self):
         with self.lock: return self.value
 
+def receipt_kind(mail):
+    """Interpret receipt provenance without rewriting historical evidence or authenticating actors."""
+    ack = mail.get('ack')
+    if not ack:
+        return 'NO_ACK_RECORDED'
+    if str(ack.get('input_ref', '')).startswith('Auto-ACK by zero-token listener'):
+        return 'AUTOMATED_TRANSPORT_ONLY'
+    return 'ACK_RECORDED_NOT_ACCEPTANCE'
+
 def public_state(value):
     state = {k:v for k,v in value.items() if k != 'messages'}
-    state['messages'] = [{**r, 'data': {k:v for k,v in r['data'].items() if k != 'body'}} for r in value['messages'][:100]]
+    state['messages'] = [{**r, 'receipt_kind': receipt_kind(r['data']), 'data': {k:v for k,v in r['data'].items() if k != 'body'}} for r in value['messages'][:100]]
     state['total_messages'] = len(value['messages'])
     state['message_limit'] = 100
     return state

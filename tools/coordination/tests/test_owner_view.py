@@ -26,4 +26,18 @@ class OwnerViewTests(unittest.TestCase):
         self.assertEqual(state['runtime_presence'],'UNKNOWN')
         self.assertEqual(state['health'],'LOADING')
 
+class ReceiptProvenanceTests(unittest.TestCase):
+    def test_no_receipt(self):
+        self.assertEqual(m.receipt_kind({'ack': None}), 'NO_ACK_RECORDED')
+
+    def test_daemon_receipt_is_not_worker_acceptance(self):
+        mail = {'ack': {'actor': 'deepai-avd', 'input_ref': 'Auto-ACK by zero-token listener; sender: chief'}}
+        self.assertEqual(m.receipt_kind(mail), 'AUTOMATED_TRANSPORT_ONLY')
+        self.assertEqual(mail['ack']['actor'], 'deepai-avd')
+        public = m.public_state({'messages': [{'data': mail}]})
+        self.assertEqual(public['messages'][0]['receipt_kind'], 'AUTOMATED_TRANSPORT_ONLY')
+
+    def test_other_receipt_does_not_prove_acceptance(self):
+        self.assertEqual(m.receipt_kind({'ack': {'input_ref': 'Read pinned mail'}}), 'ACK_RECORDED_NOT_ACCEPTANCE')
+
 if __name__ == '__main__': unittest.main()

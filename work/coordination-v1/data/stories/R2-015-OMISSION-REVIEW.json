@@ -1,0 +1,14 @@
+{
+  "id": "R2-015-OMISSION-REVIEW",
+  "title": "Independent factual and explanatory omission review",
+  "requester": "researcher2",
+  "description": "# Independent factual and explanatory omission review\n\nStatus: PROPOSED_ONLY. Feature: F-VISUAL-EXPLAINABILITY. Intended eligible owner: Actual distinct DeepAI peer/child, not S4/S5 author reviewing self; actual claimant NOT_CONFIRMED.\n\nReview exact planner package and manuscript/source scope. Detect missing facts/qualifications/prerequisites/relationships and misleading details. Distinguish inspected source omission from unassessed source. Provide row locators, severity, repair proposal and actual independence/tool receipts; do not self-accept repaired material.\n\nDependencies: Chief scoped identity/ownership confirmation; exact frozen input; required independent peer and two distinct eligible same-package approvals before blueprint-derived execution/readiness. No author self-acceptance or invented children.\nOutput: unique owned report/artifact path with input/output hashes, source/access scope, test evidence/NOT_RUN, dispositions, next safe step and mail Chief/R2. Acceptance requires actual qualified non-author review; technical checks alone do not clear content. Existing approved tasks can continue independently.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [
+    "R2-015-VISUAL-PLAN"
+  ],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

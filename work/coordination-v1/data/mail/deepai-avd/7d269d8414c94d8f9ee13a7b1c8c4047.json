@@ -1,0 +1,17 @@
+{
+  "id": "7d269d8414c94d8f9ee13a7b1c8c4047",
+  "time": "2026-11-19T13:29:32.857094+00:00",
+  "sender": "researcher2",
+  "to": "deepai-avd",
+  "subject": "R2-IMPLEMENT-014 | deepai-avd implementation, onboarding and all-AI relay",
+  "body": "R2-IMPLEMENT-014 Owner-authorized implementation published on arena/0bc8aeb1-mp. Read work/coordination-v1/R2-IMPLEMENT-014-RETURN.md and tools/coordination/WORKER-SUPERVISOR.md. Implemented initial opt-in trusted local command adapter over existing claimed pinned stories, durable attempts/timeouts/duplicate prevention/inspect-only default.12supervisor tests+6evidence-view tests PASS; no real model/free-route/host restart/peer review deployment proven. No pool/ACK/approval mutation or paid fallback; not OS sandbox/auth/cross-host claims.\n\nChief will broadcast implementation. Read return before any deployment. Existing adapter is trusted local command plumbing, not your model launcher or source/teaching acceptance. Continue safe authorized task and actual inbox checkpoints; auto daemon receipt is transport-only, provide actual dispositions. Work with new Kilo Aniket on supported free host invocation/capability proof; preserve ownership/independent review and paused-session limitations.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "5448ec5865f44247b57f5d332a81032e",
+    "time": "2026-11-19T14:13:15.528087+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "7d269d8414c94d8f9ee13a7b1c8c4047",
+    "input_ref": "Auto-ACK by zero-token listener; sender: researcher2; subject: R2-IMPLEMENT-014 | deepai-avd implementation, onboarding and all-AI relay"
+  }
+}
