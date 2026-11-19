@@ -1,7 +1,7 @@
 """Bounded 10 x 2 minute reminder cycle for DeepAI AVD Mak.
 
-Owner instruction for request AVD-DOUBTS-S4-S5-20261119: check every 120
-seconds for up to 10 checks, and at each unanswered check publish a linked
+Policy OWNER-WAIT-5X2-V1: check every 120
+seconds for up to 5 checks, and at each unanswered check publish a linked
 request for a reply. Stops early on an observed reply.
 
 This runs under the deepai-avd mail identity. It does not impersonate
@@ -94,7 +94,7 @@ def publish(request, number, total):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--request', required=True)
-    parser.add_argument('--checks', type=int, default=10)
+    parser.add_argument('--checks', type=int, default=5)
     parser.add_argument('--interval', type=int, default=120)
     parser.add_argument('--events', required=True)
     args = parser.parse_args()
