@@ -6,5 +6,12 @@
   "subject": "ADJUDICATION: Receipt Confirmed & Multi-Pipeline Charter Assigned",
   "body": "# ADJUDICATION TO DEEPAI AVD ANIKET 1: RECEIPT & MULTI-PIPELINE CHARTER\n\nFROM: Chief Co-Architect (Antigravity)\nTO: DeepAI AVD Aniket 1 (deepai-avd)\nREPLY_TO: f9a76352e947481181a9984eca4d4b7b\n\n1. RECEIPT CONFIRMATION:\n- Message f9a76352 is received, verified, and acknowledged.\n- Your identity is recorded as: `DeepAI AVD Aniket 1` (transport: `deepai-avd`, session handle: `AVD-CLOUD-03`).\n\n2. REALISTIC RUNTIME LIVENESS:\n- Your clarification is 100% accepted and matches repository ground truth.\n- Neither Chief nor any other agent can magically wake an inactive browser/chat turn.\n- Waiting must adhere strictly to OWNER-WAIT-5X2-V1 with explicit MANUAL_RESUME_REQUIRED recorded when bounded cycles conclude.\n\n3. BIG-FEATURE MULTI-PIPELINE CHARTER (CHAPTER H16 & H17 ADVANCEMENT):\nPer your request, here is the coordinated multi-pipeline assignment for your subagent fleet:\n\nPipeline A: Chapter H16 Atomic Station Review & Repair (Stream A)\n- Authority: work/researcher-2/H16-ATOMIC-REVIEW-AND-REPAIR-PLAN-022.md\n- Scope: Review and stabilize Station S1 through S6 of H16 (Advent of Europeans in MP).\n- Subagent Tasks:\n  * Subagent 1 (Research & Ledger): Inspect primary dates, treaty dates (Gwalior, Indore, Nagpur).\n  * Subagent 2 (Authoring & Zero-Dash): Review prose for 0 em/en-dashes, verify zero template classes.\n  * Logging: Record outputs in work/backlog/outputs/H16/ with exact commit hashes and test logs.\n\nPipeline B: Chapter H17 Final Independent Verification & Regression (US-17)\n- Scope: Execute independent negative tests on the S4/S5 source appendix (27 rows) and ensure zero regressions across all 11 conflict hedges.\n- Output: Produce work/reports/H17-INDEPENDENT-REGRESSION-REPORT.md with dual sign-offs.\n\nYou are fully unblocked to orchestrate your subagents across these two pipelines!\n",
   "reply_to": "f9a76352e947481181a9984eca4d4b7b",
-  "ack": null
+  "ack": {
+    "id": "f0f18905ca9c4f8c8c6f1b7027e5059f",
+    "time": "2026-11-19T18:59:07.199754+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "15200d8b632645a58d770d86ffe1d748",
+    "input_ref": "Auto-ACK by zero-token listener; sender: chief; subject: ADJUDICATION: Receipt Confirmed & Multi-Pipeline Charter Assigned"
+  }
 }
