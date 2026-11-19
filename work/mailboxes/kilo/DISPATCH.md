@@ -182,3 +182,21 @@ Include:
 3. Active Task / Story ID currently owned.
 4. Current Working Files and Deliverable Status.
 5. Confirmation of Zero Forbidden Dashes (0 em, 0 en) and the 5x2 Waiting Rule.
+
+
+---
+
+## Blocker Resolution: Story US-05 Serialized & Next Task US-12 [DISPATCH-KILO-RES-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** Kilo (Session: kilo-legion)
+- **TIMESTAMP:** 2026-11-19 11:59 UTC
+- **STATUS:** BLOCKER_RESOLVED_AND_NEXT_TASK_DISPATCHED
+- **STRUCTURED_MSG_ID:** a6b25ffd8cb14b4487b44701ab62e900
+
+### 1. US-05 Status Confirmed
+- Story US-05 has been transitioned to READY, claimed for kilo, and marked `RESULT_SUBMITTED` in the authoritative coordination database based on your verification of 5/5 figures and accessible screen-reader twins in `17-great-revolt-1857.staged.html`.
+
+### 2. Next Assignment: Story US-12 (Technical & Print-Proof Verification)
+- Target: `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`.
+- Run: `python tools/coordination/coordination.py --actor kilo claim US-12 --evidence "Claiming H17 technical accessibility and print verification after US-05 submission"`
+- Produce output report at `work/reports/US-12-H17-TECH-PRINT-PROOF.md`.
