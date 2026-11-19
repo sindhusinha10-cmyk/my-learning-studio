@@ -85,6 +85,30 @@ HEDGE_TERMS = (
 # the state troops joined the rising, which settles the point instead of hedging it.
 CORRECTED_IN_TEXT = {"S5-40": "Holkar's court stayed neutral"}
 
+
+# Per-claim anchors. A hedge sentence must match one of these for its row, in addition
+# to carrying a hedge term. These encode what the claim is actually about, because a
+# claim like "Avantibai died at Devhargad" is hedged in prose that refers to her as
+# "she", and keyword overlap alone cannot tell that sentence from an unrelated one.
+CLAIM_ANCHORS = {
+    "S4-25": ("avantibai", "her own life", "weapon", "dagger", "sword"),
+    "S4-27": ("residency", "treasury", "emptied", "carried off"),
+    "S4-32": ("betrayal", "hanged", "indore", "10 february"),
+    "S4-40": ("bhima", "1867", "1888"),
+    "S4-43": ("jhansi", "1853", "1854"),
+    "S5-08": ("lashkar", "treasury", "arrears", "said to have used"),
+    "S5-09": ("rao saheb", "peshwa", "phool bagh"),
+    "S5-10": ("nana saheb", "awadh", "kanpur"),
+    "S5-18": ("rose", "only man among them", "despatch"),
+    "S5-31": ("nepal", "escaping", "obscure"),
+}
+
+# Capitalised words that are not subject anchors: sentence openers and file codes.
+ANCHOR_STOPWORDS = frozenset(
+    "The A An In On At By For From This That These Those It He She They His Her Their "
+    "S4 S5 BLU AD1 H17 H22 H26 P01 DISP MBX ALIGN CHIEF OWN PDF".split()
+)
+
 # Words excluded from topical anchoring of a claim to a passage.
 HEDGE_STOPWORDS = frozenset(
     "differ disagreement disagree sources contest contested unclear cannot "
@@ -459,7 +483,26 @@ class Suite:
                 appendix_conflict,
             )
         )
-        ok = len(body_rows) == expected and appendix_unsupported == expected_unsupported and appendix_conflict == expected_conflict
+        # Counts alone are not enough: a duplicated code with another missing keeps
+        # the totals intact. Compare the actual code sets against the claim map.
+        appendix_codes = []
+        for row in body_rows:
+            code = re.match(r"(S[45]-\d+)", plain(re.findall(r"<td[^>]*>(.*?)</td>", row, re.IGNORECASE | re.DOTALL)[0])) if re.findall(r"<td[^>]*>(.*?)</td>", row, re.IGNORECASE | re.DOTALL) else None
+            if code:
+                appendix_codes.append(code.group(1))
+        expected_codes = {code for code, grade in self.parse_claim_map_rows()
+                          if grade in ("UNSUPPORTED", "CONFLICT")}
+        duplicates = sorted({c for c in appendix_codes if appendix_codes.count(c) > 1})
+        missing = sorted(expected_codes - set(appendix_codes))
+        extra = sorted(set(appendix_codes) - expected_codes)
+        set_ok = not duplicates and not missing and not extra
+        detail += "; codes unique=%s missing=%s extra=%s" % (
+            "yes" if not duplicates else "no " + ",".join(duplicates),
+            missing or "none",
+            extra or "none",
+        )
+        ok = (len(body_rows) == expected and appendix_unsupported == expected_unsupported
+              and appendix_conflict == expected_conflict and set_ok)
         self.record("R8 source-status appendix", ok, detail)
 
     # Rule 9 -----------------------------------------------------------------
@@ -541,11 +584,30 @@ class Suite:
             # required, so a generic sentence cannot satisfy a row.
             threshold = best * 0.5
             candidate_units = [i for i, score in enumerate(scores) if score >= threshold]
+            # The claim's own subject must appear in the hedged sentence. Without this,
+            # a hedge about a different subject in the same station can satisfy a row,
+            # which means a replacement of the real hedge with a hostile or unrelated
+            # sentence would still read as coverage. Proper nouns come from the claim
+            # text; when a claim has none, two shared content words are required instead.
+            anchors = {w for w in re.findall(r"[A-Z][A-Za-z]{2,}", claim)
+                       if w.lower() not in HEDGE_STOPWORDS and w.lower() not in ANCHOR_STOPWORDS}
             hits: List[str] = []
             for index in candidate_units:
                 for sentence in sentences(units[index]):
-                    if hedge_terms_in(sentence) and (keywords & content_words(sentence)):
-                        hits.append(sentence)
+                    if not hedge_terms_in(sentence):
+                        continue
+                    shared = keywords & content_words(sentence)
+                    required = CLAIM_ANCHORS.get(label)
+                    if required:
+                        low = sentence.lower()
+                        if not any(term in low for term in required):
+                            continue
+                    elif anchors:
+                        if not (anchors & set(re.findall(r"[A-Z][A-Za-z]{2,}", sentence))):
+                            continue
+                    elif len(shared) < 2:
+                        continue
+                    hits.append(sentence)
             corrected = CORRECTED_IN_TEXT.get(label)
             if corrected and corrected in self.text:
                 covered += 1

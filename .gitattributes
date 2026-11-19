@@ -1,3 +1,6 @@
 # Preserve exact reviewed bytes for the frozen teaching artifacts.
 work/topics/history-1858/content/*.html -text
 work/topics/history-1858/content/*.yaml -text
+
+# Reviewable teaching HTML: keep committed bytes stable, no CRLF rewriting.
+work/topics/history-modern/avd/staging-h17/*.html -text
