@@ -1,0 +1,29 @@
+{
+  "input_commit": "2677631065a74a7013fdb35304aef280f426d1ac",
+  "verdict": "CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE",
+  "method": "full-text review, internal consistency and source-evidence sufficiency; not external source verification",
+  "inputs": [
+    {
+      "chapter": "H17",
+      "sha256": "544fa3e8ca081c1ec1a0dec183b265b0b19e2b67bc25ca72ff9b08f114a0a25f"
+    },
+    {
+      "chapter": "H20",
+      "sha256": "4e1aa9d4eabe11d57f72b91afdf5b5f30bd3dc439ea00749a6f2b1e2ab7a2efe"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md",
+      "sha256": "ed6ca8bd8c0c7498150af41d1b6546ac08191c04ae5d55a52e73abc247eba22c"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/REPLY.md",
+      "sha256": "caa0d36014eafacfe9130ec7e7eeace34f773b604e423da93c00102a2999898b"
+    }
+  ],
+  "findings": 15,
+  "historical_source_verification": "NOT_RUN",
+  "official_syllabus_verification": "NOT_RUN",
+  "numeric_score": "NOT_ASSIGNED"
+}
