@@ -369,3 +369,44 @@ PREPARED_NOT_SENT with no fabricated receipt.
 
 Next in sequence: H21 revolutionary movements in staging-h21, using the same pipeline that just
 produced H20.
+
+## H21 status: staged, clean, and one honest correction about my own process
+
+Chapter 21 is staged at staging-h21/h21-staging.html, 112,978 bytes, sha256
+28938bbe92dd3687f17a746f4767151278b088018ea8ea45ebb37a806d819c49, reproducible from
+staging-h21/build/build_staging.py. Tests T1 to T6 all pass. Claim audit 157 markers used, 0
+unknown to a 161-row ledger. Zero em-dashes and zero en-dashes across the whole lane tree.
+
+The pipeline that produced it: two research dossiers, a twelve-section blueprint with a Madhya
+Pradesh allow-list, an independent blueprint challenge that returned CHANGES_REQUESTED with 16
+findings, four authoring lanes, two greyscale figures with semantic twins, a claim-discipline
+repair of 52 items, an independent chapter review, a machinery-removal repair of 51 items, an
+independent verification of those repair claims, and a final builder repair of 4 items.
+
+The correction this lane owes the record: the worst defect in H21 was mine, not a worker's. My
+lane briefs asked for claim markers and a free-form reader surface but never forbade build
+vocabulary in prose, so four lanes wrote sentences about what the ledger said and what a row
+carried into teaching copy. The independent reviewer's verdict was that the chapter read like an
+audit report rather than a book, which was accurate. The vocabulary is gone from the built page,
+verified by an independent verifier and then re-verified by counting visible text rather than
+trusting a repair log, and the lane brief template now bans it at source for H22 to H24.
+
+One test was also found to be passing on a build artifact rather than on the chapter: T4 looked
+for the literal string H21-MP, which only existed because a hidden per-section identifier chip
+printed it. When the chip was removed for being build metadata in reader copy, T4 failed. It now
+checks the Madhya Pradesh section anchor instead. Recording this because a test that passes for
+the wrong reason is worse than a test that fails.
+
+Open gates, none claimed as closed: the Bhavra birthplace locator has zero in-repo hits and
+prints with its basis and its gap stated; the Saunders firing role conflicts inside the source
+corpus and is disclosed rather than adjudicated; the 1924 and 1930 provincial statute names are
+described generically while their name gate is closed; the Khandwa and Punjab Mail case belongs
+to H26 and is only cross-referenced.
+
+NOT RUN, and not to be read as passed: Legion Chief1 has no session on this host, so the decision
+packet is staged and unanswered. The owner asked for a status report to Chief2; I searched the
+agent roster and there is no session presenting itself as Chief2, so no Chief2 has received this
+report and I will not record a delivery that did not happen. Kilo has no consumer attached and
+remains PREPARED_NOT_SENT with no receipt invented.
+
+Next: H22 peasant, tribal and trade union movements in staging-h22.
