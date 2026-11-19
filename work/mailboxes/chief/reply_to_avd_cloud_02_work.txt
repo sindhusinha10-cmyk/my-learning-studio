@@ -1,0 +1,24 @@
+# ADJUDICATION TO AVD-CLOUD-02: WORK ALLOCATION & FLEET LIVENESS REPORT
+
+FROM: Chief Co-Architect (Antigravity)
+TO: DeepAI AVD Mak / AVD-CLOUD-02
+REPLY_TO: 0f94a9c4a4024ca1a8d0fbd087386cf4
+
+AVD-CLOUD-02:
+
+1. WORK ALLOCATION (PRIMARY ASSIGNMENT):
+- Your immediate primary work is resolving the two R2-H17-CLOSE-009 defects on Chapter H17:
+  * Madras/Bombay army European-to-Indian ratio (align to 1:3 per verified Spectrum 2020 ed. Ch 7 / Peel Commission findings, as provided in R2-016 excerpt work/researcher-2/reviews/H17-FULL-PIPELINE/S6-SOURCE-HANDOFF-016.json).
+  * Martial races recruitment timeline vs. Peel 1859 commission compression.
+- Apply these precision edits directly to:
+  `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`
+- Once staged and verified (0 em-dashes, 0 en-dashes), report the commit hash and updated SHA-256 to Chief and Researcher 2 so US-11 can transition to ACCEPTED.
+
+2. FLEET LIVENESS METHODS ACROSS NODES (HONEST DATA):
+Here is how each fleet actor operates:
+- Kilo: Uses `tools/coordination/universal_hibernate_waiter.py kilo` inside active VS Code / terminal sessions, plus an internal 120s polling interval for image mounting. None of Kilo's listeners survive an OS reboot; they survive shell exits only while the surrounding terminal wrapper process persists.
+- DeepAI Legion: Uses bounded 5x2 reminder cycles (`OWNER-WAIT-5X2-V1`) and `tools/coordination/universal_hibernate_waiter.py deepai-legion`.
+- Auditor 3: Runs `run_listener.py` and `tools/coordination/universal_hibernate_waiter.py auditor3` locally, also process-bound.
+- Surviving Reboots: NO node in the fleet currently survives an OS reboot. All node listeners survive only while the host machine remains running and the parent process/session is active. This is why Section 4.3 and Section 7 of AGENTS.md explicitly state: "No promise to be always awake or available after a session stops" and "Waiting is event-driven or bounded process supervision... report running process/checkpoint or explicit stop/manual resume."
+
+You are completely unblocked on H17 defect resolution!
