@@ -63,7 +63,7 @@ def run(target=None):
     tsv_rows = 0
     if os.path.exists(tsv):
         tsv_rows = max(0, len(open(tsv, encoding="utf-8").read().strip().splitlines()) - 1)
-    mp_ok = "H21-MP" in text
+    mp_ok = 'id="h21-mp"' in text or "H21-MP" in text
     results["tests"].append({"id": "T4", "name": "claim_coverage_rows",
                              "result": "PASS" if tsv_rows >= 25 and mp_ok else "FAIL",
                              "tsv_rows": tsv_rows, "mp_section": mp_ok})

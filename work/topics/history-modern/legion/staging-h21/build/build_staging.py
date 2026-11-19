@@ -194,7 +194,6 @@ def convert_section(section_id, heading, body_lines, used, figures=None, notes=N
     out = ['<section class="section" id="%s">' % section_id.lower()]
     if legacy:
         out.append('<a id="%s" class="legacy-anchor"></a>' % legacy)
-    out.append('<span class="section-id">%s</span>' % section_id)
     out.append("<h2>%s</h2>" % inline(strip_markers(heading, used, section_id)))
     i = 0
     para = []
@@ -364,7 +363,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>H21 Revolutionary Movements and Their Ideas (staging)</title>
+<title>Revolutionary Movements and Their Ideas, 1897-1934</title>
 <style>%s</style>
 </head>
 <body>
@@ -372,11 +371,11 @@ def main():
 <header>
 <p class="kicker">History of India and Madhya Pradesh, Volume 2, Module H21</p>
 <h1>Revolutionary Movements and Their Ideas, 1897-1934</h1>
-<p class="meta-strip"><span>Staging build, Stream B (Legion)</span><span>Movement boundary 1897 to 1934</span><span>Aftermath to 1947 in named rows</span><span>Print safe, no scripts</span></p>
+<p class="meta-strip"><span>History of India and Madhya Pradesh</span><span>Movement boundary 1897 to 1934</span><span>Hand-offs to H22, H23 and H24</span><span>Print safe, no scripts</span></p>
 </header>
 %s
 <footer>
-<p>Staged chapter for review. Sources, locators and confidence flags are held in the claim ledger, not in reader copy. Coverage lines and unverified leads are recorded in the gap register. This build carries no scripts and no interaction.</p>
+<p>This chapter is complete in print and needs no script to be read. Names, dates and figures are stated where the evidence supports them, and left open where it does not.</p>
 </footer>
 </div>
 </body>

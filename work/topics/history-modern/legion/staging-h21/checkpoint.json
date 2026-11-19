@@ -1,0 +1,48 @@
+{
+  "lane": "staging-h21",
+  "chapter": "21-revolutionary-movements.html",
+  "title": "Revolutionary Movements, 1897 to 1934",
+  "stream": "B",
+  "owner": "DeepAI Legion",
+  "branch": "arena/deepai-master-factory",
+  "state": "STAGED_READY_FOR_HANDOFF",
+  "artifact": {
+    "path": "staging-h21/h21-staging.html",
+    "bytes": 112978,
+    "sha256": "28938bbe92dd3687f17a746f4767151278b088018ea8ea45ebb37a806d819c49",
+    "sections": 12,
+    "tables": 9,
+    "figures": 2,
+    "reader_words_approx": 13660,
+    "reproducible": true,
+    "builder": "staging-h21/build/build_staging.py"
+  },
+  "pipeline": {
+    "research_e1": "DONE",
+    "research_e2": "DONE",
+    "claim_ledger_rows": 161,
+    "blueprint": "DONE",
+    "blueprint_challenge": "CHANGES_REQUESTED_16_FINDINGS",
+    "authoring_lanes": 4,
+    "repair_r4": "DONE_52_REPAIRED_4_DISPUTED",
+    "figures": "DONE",
+    "chapter_review_r2": "ACCEPT_WITH_CHANGES",
+    "repair_r5": "DONE_51_EDITS",
+    "repair_verification_r5": "RUNNING",
+    "tests": "T1_TO_T6_PASS",
+    "claim_audit": "157_USED_0_UNKNOWN"
+  },
+  "gates_open": [
+    "birthplace gazetteer locator (zero corpus hits, printed with basis and gap)",
+    "Saunders firing role (corpus conflicts internally, disclosed not adjudicated)",
+    "provincial statute names 1924 and 1930 (described generically)",
+    "Khandwa and Punjab Mail case (H26 owns it, forward reference only)"
+  ],
+  "not_run": {
+    "chief1_decision": "NO_SESSION_ON_HOST",
+    "kilo_runtime_audit": "PREPARED_NOT_SENT"
+  },
+  "canonical_write": "NOT_PERFORMED_INTEGRATOR_ACTION",
+  "push": "NOT_PERFORMED_INTEGRATOR_ACTION",
+  "next_lane": "staging-h22"
+}
