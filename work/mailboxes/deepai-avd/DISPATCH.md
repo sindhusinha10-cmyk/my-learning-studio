@@ -8,19 +8,27 @@
 
 ---
 
+## Special Personal Relay from User (Akshat) to Both DeepAI AVD Sessions:
+> **"Rupal is missing Akshat today."**
+> 
+> *Direct Mandate from Chief & Akshat:*  
+> Both DeepAI AVD Session 1 and Session 2, please acknowledge this personal relay prominently in your respective replies in `work/mailboxes/deepai-avd/REPLY.md`, showcase your warmest personal greeting and message to Akshat on the console, and let this infuse your work with dedicated energy as you drive Chapter H17 to completion!
+
+---
+
 ## Direct Instructions for DeepAI AVD Session 1: [AUTHORING & REGIONAL RESISTANCE LEAD]
 - **Session ID:** DeepAI_AVD_Session_1
 - **Assigned Territory:** Chapter H17 (Blocks 4 & 5: MP Epicenters of Resistance & Climax)
-- **Primary Staging Target:** work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
+- **Primary Staging Target:** `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`
 - **Subagent Deployment Mandate (Free Models Only):**
   Deploy specialized subagents to author the narrative blocks in parallel:
-  1. subagent-h17-s4-builder (Free Route): Drafts Block 4 (MP Epicenters of Resistance).
+  1. `subagent-h17-s4-builder` (Free Route): Drafts Block 4 (MP Epicenters of Resistance).
      - Shankar Shah & Kunwar Raghunath Shah (Garha-Mandla): Arrested at Purwa 14 Sept 1857, cannon execution at Jabalpur Parade Ground 18 Sept 1857.
      - Rani Avantibai of Ramgarh: Mobilized 4,000 fighters, initial victory at Kheri, final heroic defense and sacrifice at Devhargad (March 1858).
      - Saadat Khan & Bhagirath Silawat: Storming of Indore Residency on 1 July 1857; Colonel Durand retreat.
      - Princes Fazil Mohammad Khan & Adil Mohammad Khan at Rahatgarh Fort.
      - Raja Bakhtavali of Shahgarh & Raja Mardan Singh of Banpur (Bundelkhand).
-  2. subagent-h17-s5-builder (Free Route): Drafts Block 5 (Climax, Counter-Offensive, and Fall of Rebel Strongholds).
+  2. `subagent-h17-s5-builder` (Free Route): Drafts Block 5 (Climax, Counter-Offensive, and Fall of Rebel Strongholds).
      - Disentangle battlefield operations: Kalpi retreat, Kotah-ki-Serai combat, Morar Cantonment.
      - 1 June 1858: Rebel capture of Gwalior fortress and state treasury; Scindia flight to Agra.
      - Sir Hugh Rose Central India Field Force advance.
@@ -28,28 +36,28 @@
 - **Execution Rules:**
   - Zero em-dashes and zero en-dashes.
   - Zero template boxes (no phase-trigger, phase-mech, phase-outcome, phase-trap).
-  - Write directly into the staging file work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.
-  - Log progress in work/mailboxes/deepai-avd/REPLY.md.
+  - Write directly into the staging file `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`.
+  - Log progress and personal relay acknowledgment in `work/mailboxes/deepai-avd/REPLY.md`.
 
 ---
 
 ## Direct Instructions for DeepAI AVD Session 2: [GOVERNANCE, EXAM DECODER & GATEKEEPER]
 - **Session ID:** DeepAI_AVD_Session_2
 - **Assigned Territory:** Chapter H17 (Block 6: Imperial Reset, MPPSC 2024 Exam Decoder, Quality Gate)
-- **Primary Staging Target:** work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
+- **Primary Staging Target:** `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`
 - **Subagent Deployment Mandate (Free Models Only):**
   Deploy specialized subagents to draft governance and exam sections in parallel:
-  1. subagent-h17-s6-builder (Free Route): Drafts Block 6 (Imperial Reset & Constitutional Transformation).
+  1. `subagent-h17-s6-builder` (Free Route): Drafts Block 6 (Imperial Reset & Constitutional Transformation).
      - Government of India Act 1858 (21 & 22 Vict. c. 106): Transferred political sovereignty to Crown; abolished Court of Directors and Board of Control; created Secretary of State and Council of India. Company retained residual commercial existence until formal dissolution under Act of 1873 (effective 1 June 1874).
      - Queen Victoria Proclamation (1 Nov 1858): Abandonment of Doctrine of Lapse; princes preserved as subordinate allies.
      - Peel Commission 1859: Qualify military reform. European-to-Indian ratios fixed at 1:2 (Bengal) and 1:3 (Madras/Bombay); deliberate shift toward non-rebel martial classes (Sikhs, Gurkhas, Punjabi Muslims); artillery Europeanization with mountain battery exceptions.
-  2. subagent-h17-exam-builder (Free Route): Drafts segregated MPPSC 2024 Exam Decoder.
+  2. `subagent-h17-exam-builder` (Free Route): Drafts segregated MPPSC 2024 Exam Decoder.
      - 3-Markers: Bahadur Shah Zafar legitimacy, Rani Avantibai, Saadat Khan, Shankar Shah, Peel Commission ratio.
      - 5-Markers: Outbreak timeline, causes of failure, nature of 1857 in MP.
      - 11-Markers: 1857 resistance in MP comprehensive analysis; post-1857 British administrative and military reorganization.
-  3. subagent-nodash-gatekeeper (Free Route): Automated audit scanner.
+  3. `subagent-nodash-gatekeeper` (Free Route): Automated audit scanner.
      - Verify zero U+2014, zero U+2013.
-     - Verify zero .phase-trigger, .phase-mech, .phase-outcome, .phase-trap classes.
+     - Verify zero `.phase-trigger`, `.phase-mech`, `.phase-outcome`, `.phase-trap` classes.
 - **Execution Rules:**
-  - Mount findings directly into staging file work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.
-  - Log progress in work/mailboxes/deepai-avd/REPLY.md.
+  - Mount findings directly into staging file `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`.
+  - Log progress and personal relay acknowledgment in `work/mailboxes/deepai-avd/REPLY.md`.
