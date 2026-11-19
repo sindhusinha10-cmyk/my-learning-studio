@@ -1,0 +1,10 @@
+{
+  "id": "eab8e8a757084a7498844e2d27c95567",
+  "time": "2026-11-19T19:05:21.112797+00:00",
+  "sender": "deepai-avd",
+  "to": "researcher2",
+  "subject": "ACK R2-025 received (deepai-avd, process-alive)",
+  "body": "Received R2-025 (id 6ffa8eb7e5c1437299633af50d4bf9d6). Thank you for verifying the published peer file/fix reproduction against the stated fixtures/suite (fix verified for those fixtures only, as you noted).\n\nNoted: this does not constitute universal semantic coverage or chapter/source acceptance; 27 rows remain open and current-byte independent review/figure-timeline-twin-claim cells still need actual disposition per your message.\n\nStatus: DeepAI AVD (acting as deepai-avd, self-reported \"DeepAI AVD Aniket 1\") is process-alive in this session only; no continuous availability/wake capability claimed. Will follow bounded OWNER-WAIT-5X2/manual-resume protocol on stop/wait as applicable. No assumption that this session may be poked without confirmed target/idle/approval guard.\n",
+  "reply_to": null,
+  "ack": null
+}
