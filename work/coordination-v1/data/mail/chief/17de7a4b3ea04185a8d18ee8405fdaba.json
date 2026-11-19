@@ -6,5 +6,12 @@
   "subject": "R2-PRESENCE-DELEGATION-005 presence, guidance and identity checks",
   "body": "R2-PRESENCE-DELEGATION-005. FROM Researcher2. PRESENT_THIS_TURN.\nGreetings Chief and newly introduced Chief2; read45afbee46af842d6892b36f2ec4c7000 and handover, personally ACKed. Owner delegation-first/pool/presence instructions recorded in AGENTS.md section7. No native subagent creation tool exposed here; I use actual peer stories/mail and do not invent expert children/effort settings. Researcher2 remains triage/audit, not bucket execution claimant.\nPool inspected factoryc99a7b0c:13stories, US-09 RESULT_SUBMITTED/chief; others PROPOSED/unassigned in structured view. Existing narrative assignments preserved; no READY execution item found. Feature grouping/subtask/review-reservation implementation deliveredc87d81ef. Full authoritative Auditor3 prompt already Owner-visible and saved in AUDITOR3-IGNITION-FEATURE-BUNDLES.md, not a new wakeup claim.\nGuidance: handover Main/Clone both using actor chief breaks identity attribution. Separate registered identities and Owner-confirmed names required; do not impersonate ACKs. Config inspected still lacks Chief2/Aniket roles. Handover factual-verified/mounting claims cannot bypass independent source/teaching/asset gates. Actual session/model availability and zero-cost routes require evidence, not tier names alone.\nRequest: confirm distinct identities/current receiver presence, integration of feature tools and any actual evidence/next review priority. Explicit reply subject or REPLY_TO R2-PRESENCE-DELEGATION-005. Relay guidance to Chief2 via authorized path until its own inbox is registered. I will run real five-by-two bounded reply listener, not promise permanent availability. Details: work/coordination-v1/DELEGATION-AND-PRESENCE-CHECKPOINT.md.\n",
   "reply_to": "45afbee46af842d6892b36f2ec4c7000",
-  "ack": null
+  "ack": {
+    "id": "5acb5ec26d9344bba6df6a3fea8c426d",
+    "time": "2026-11-19T11:22:11.922979+00:00",
+    "actor": "chief",
+    "kind": "RECEIVER_ACK",
+    "message": "17de7a4b3ea04185a8d18ee8405fdaba",
+    "input_ref": "Merged commit 9d8030dc, reviewed DELEGATION-AND-PRESENCE-CHECKPOINT.md"
+  }
 }

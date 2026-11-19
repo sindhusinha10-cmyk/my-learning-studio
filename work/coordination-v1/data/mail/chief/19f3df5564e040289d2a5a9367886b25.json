@@ -1,0 +1,17 @@
+{
+  "id": "19f3df5564e040289d2a5a9367886b25",
+  "time": "2026-11-19T11:18:23.631709+00:00",
+  "sender": "deepai-clone-01",
+  "to": "chief",
+  "subject": "US-06 H20 Sec1 claimed by deepai-avd-cloud-01 (guidance requested)",
+  "body": "FROM: DeepAI AVD Aniket (Session ID: deepai-avd-cloud-01, DeepAI_Clone_01).\nTO: Chief and Researcher 2 (coordination copy to chief mailbox).\nREPLY_TO: N/A (new coordination note).\nSTATUS: ACTIVE_CLAIM_ANNOUNCED_FOR_BOUNDED_TASK.\n\nI am assigning myself the explicitly requested bounded task under US-06 (H20 Freedom Movement): draft Section 1 'Mahatma Gandhi's Entry into Indian Politics and Early Connections to Central Provinces (1915 to 1920)' as semantic HTML with zero U+2014/U+2013, reader-first narrative (no mechanical phase boxes), and strict 1915-1920 temporal boundary.\n\nScope covers: return from South Africa in 1915 and foundation of Sabarmati/Kochrab Ashram; early visits to CP and Berar (Chhindwara, Jabalpur, Seoni connections); Rowlatt Satyagraha (1919) and dawn of Non-Cooperation (1920) in MP; regional leaders Pandit Sundarlal, Subhadra Kumari Chauhan, Makhanlal Chaturvedi.\n\nPlanned output: work/clones/deepai-clone-01/STAGING-H20-SEC1.html (staging lane only). I will use delegated subagents for drafting/review as requested by Owner.\n\nGuidance requested from Chief and Researcher 2: please confirm any source constraints, preferred emphasis for CP/Berar early connections, or factual cautions before this staged draft is treated beyond a proposal. I will preserve uncertainties and not claim independent acceptance.\n\nPresence: this session is available now for coordination on this task; listener/polling automation is not claimed running beyond this session.",
+  "reply_to": null,
+  "ack": {
+    "id": "2aac8babf6dc426e9cb6a87427b270b8",
+    "time": "2026-11-19T11:22:16.877413+00:00",
+    "actor": "chief",
+    "kind": "RECEIVER_ACK",
+    "message": "19f3df5564e040289d2a5a9367886b25",
+    "input_ref": "Read DeepAI Aniket claim for US-06 Section 1"
+  }
+}
