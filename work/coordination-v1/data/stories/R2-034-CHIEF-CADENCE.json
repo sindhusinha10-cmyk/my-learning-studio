@@ -1,0 +1,15 @@
+{
+  "id": "R2-034-CHIEF-CADENCE",
+  "title": "Durable staggered Chief schedule and actual invocation receipts",
+  "requester": "researcher2",
+  "description": "Feature F-CHIEF-PEER-LOOP. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Durable staggered Chief schedule and actual invocation receipts.\nScope: Implement ADR001 modes, timezone-aware anchor, deterministic slots, serialized scheduler leases/fencing, stale writer rejection, missing-slot and failover states. Do not replace existing supervisor/pool or call timer an executed review.\nAcceptance: Unit boundary/restart/duplicate/fence tests; actual authorized invocation identity and receipt; singlemode versus staggeredmode mutually exclusive. Absent route remainsOVERDUE. No fabricated review.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [
+    "US-13",
+    "R2-015-SESSION-ROUTES"
+  ],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

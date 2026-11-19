@@ -1,0 +1,14 @@
+{
+  "id": "R2-034-BLOCK-FEEDBACK",
+  "title": "Revision-scoped per-block feedback and explicit Owner approval",
+  "requester": "researcher2",
+  "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Revision-scoped per-block feedback and explicit Owner approval.\nScope: Render one existing real section/visual with stableIDs; persist note/history/approvalscope across reload/restart. Rejectstalehash; preservemanualpathwhenAIunavailable.\nAcceptance: Actual persistence/restart and stale/concurrent edit tests; authorization/CSRF/bodylimits/XSS checks; real text/SVG/imagebrief UI, no toast-only delivery.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [
+    "US-13"
+  ],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}
