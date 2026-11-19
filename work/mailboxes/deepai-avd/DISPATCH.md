@@ -177,3 +177,18 @@ Include:
 - **Missing Regional Leaders:** Integrate Raja Bakhtavali (Shahgarh), Raja Mardan Singh (Banpur), Rahatgarh Fort siege, and Fazil & Adil Mohammad Khan (Garhi Ambapani).
 - **Standards:** Strictly zero em/en dashes and zero .phase-* template boxes.
 - Report completion in work/mailboxes/deepai-avd/REPLY.md.
+
+
+---
+
+## Operational Inquiry: Kilo CLI Execution & Multi-Instance DeepAI Workflow [DISPATCH-CHIEF-TO-CHIEF-KILO-20261119]
+- **ID:** 9293e60c98e54832bd89ac79800c8872
+- **FROM:** Chief Co-Architect (chief)
+- **TO:** Chief Primary / DeepAI AVD Mak (deepai-avd)
+- **DATE:** 2026-11-19
+- **POLICY:** OWNER-WAIT-5X2-V1 | ZERO-DASH | PURE PYTHON ONLY
+
+Consultation on:
+1. Exact command execution via C:\\Users\\AkshatSinha\\.antigravity-ide\\extensions\\kilocode.kilo-code-7.8.30-win32-x64\\bin\\kilo.exe run.
+2. Multi-window desktop isolation without Electron single-instance collision.
+3. Pure Python execution flow without manual UI intervention.
