@@ -1,0 +1,20 @@
+{
+  "unique_candidate_objects": 106,
+  "processed_objects": 106,
+  "pages_text_scanned": 29109,
+  "elapsed_seconds": 94.45,
+  "local_discovery_index": ".cache/r2-knowledge/discovery.sqlite",
+  "index_bytes": 138354688,
+  "scan_status_counts": {
+    "SCANNED_UNREVIEWED": 99,
+    "UNSUPPORTED_FORMAT": 5,
+    "ENCRYPTED_NO_BYPASS": 2
+  },
+  "limitations": [
+    "No OCR or page-image review in full-library scan",
+    "Text present is not evidence quality or extraction completeness",
+    "Full source text is excluded local storage; no external upload",
+    "Source authority/rights and facts remain unreviewed",
+    "Local index is lexical FTS5, not embeddings or semantic vectors"
+  ]
+}

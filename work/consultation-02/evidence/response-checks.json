@@ -1,0 +1,9 @@
+{
+  "timestamp_utc": "2026-11-16T19:53:49.357792+00:00",
+  "command": "python work/consultation-02/validate_response.py",
+  "tests_run": 10,
+  "failures": 0,
+  "errors": 0,
+  "result": "PASS",
+  "scope": "Pinned-input hashes, unchanged POC, local trace/reference integrity, disclosed limitations, punctuation and reproducibility of observed old-code defects only. NOT academic, independent-review, real-browser or learner acceptance."
+}

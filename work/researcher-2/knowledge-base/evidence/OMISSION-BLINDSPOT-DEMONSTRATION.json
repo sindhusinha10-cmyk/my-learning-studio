@@ -1,0 +1,19 @@
+{
+  "baseline": {
+    "structural": "PASS",
+    "errors": []
+  },
+  "removed_forward_mapping": {
+    "structural": "FAIL_EXPECTED",
+    "errors": [
+      "missing forward coverage R2-PILOT-E011"
+    ]
+  },
+  "removed_unit_and_all_its_links": {
+    "structural": "PASS_DESPITE_SEMANTIC_OMISSION",
+    "errors": [],
+    "removed_fact": "Son-to-Ganga evidence unit",
+    "meaning": "A self-consistent corpus can omit source facts. Independent source-forward page inspection is required. This is a documented tool limit, not acceptance of the altered corpus."
+  },
+  "test_storage": "Deep copies only; original batch unchanged"
+}

@@ -1,0 +1,44 @@
+{
+  "input_ref": "origin/arena/deepai-master-factory",
+  "input_commit": "e8bef43339c0a64da37e865af048f5b1151477e0",
+  "inputs": [
+    {
+      "path": "work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html",
+      "sha256": "f9ba6b424b07c56489a43a2b8c43664704005c3dfbbf7a6592eaf7727409ae0e"
+    },
+    {
+      "path": "tools/promote_chapter.py",
+      "sha256": "185f279656a7cd31739da3996d53867c956c5341c7b161f1d67d0517d3fe6457"
+    },
+    {
+      "path": "tools/test_promote_chapter.py",
+      "sha256": "573ab06d6545d67a1402c0b476825e9d910e5cc12fd9b314f7778e44f0dfa8fb"
+    },
+    {
+      "path": "work/auditor3/H17-OMISSION-AUDIT-REPORT.md",
+      "sha256": "d2733a9ffcac1692dca120e534f5b04977677c3672de06a3f4138018b1457636"
+    },
+    {
+      "path": "work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md",
+      "sha256": "8d60870c46437bdd685f90d785cf275bc244196e30c52cc186f9fce7a34079e6"
+    }
+  ],
+  "tests": {
+    "producer_authored_promotion_suite_independently_rerun": "8/8PASS",
+    "independent_checks": [
+      "injected_replace_failure_preserves_old_destination_and_cleans_temp:PASS",
+      "known_chapter_wrong_target_rejected:PASS"
+    ]
+  },
+  "staged_structural_scan": {
+    "bytes": 72458,
+    "prohibited_phase_elements": 0,
+    "inline_svg": 2,
+    "img": 0,
+    "anchors": 0,
+    "forbidden_dashes": 0
+  },
+  "source_verification": "NOT_RUN",
+  "browser_accessibility_print": "NOT_RUN",
+  "verdict": "MANUSCRIPT_CHANGES_REQUIRED"
+}

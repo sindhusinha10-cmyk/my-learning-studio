@@ -1,0 +1,10 @@
+{
+  "retrieved_utc": "2026-11-16T19:31:46.172400+00:00",
+  "repository": "Agni98/constitution-for-exams",
+  "commit": "ae57a1d16e1f6c3496e433210264cf690de6e6b9",
+  "path": "source/coi-en-jul2024.pdf",
+  "blob_sha": "6cd75a02a1eaa8d2fd40dc5fcd8c1d37fbf91aec",
+  "sha256": "819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+  "bytes": 2413611,
+  "provenance_limit": "Third-party GitHub mirror; inspect internal publication identity; not independently authenticated against official-host bytes. Not current-through-2026 certification."
+}

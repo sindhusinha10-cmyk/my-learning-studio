@@ -1,0 +1,17 @@
+{
+  "inventory_ref": "7ba4fb7c89a52bfe431450b0dd57e30bca175f65",
+  "scope": "Tracked PDF, EPUB and DOCX paths visible in current checkout. Not all source formats, all branches or official-source completeness.",
+  "total_paths": 237,
+  "source_candidate_paths": 118,
+  "unique_present_byte_objects": 215,
+  "availability": {
+    "PRESENT": 237
+  },
+  "metadata_status": {
+    "PDF_METADATA_READ": 228,
+    "NOT_OPENED": 7,
+    "PDF_METADATA_LIMITED": 2
+  },
+  "source_reading": "NOT PERFORMED; page count is not extracted-page coverage",
+  "next": "Implementor1 triages candidates; Auditor1 validates identity/authority/edition/rights; preserve aliases of duplicate byte objects."
+}

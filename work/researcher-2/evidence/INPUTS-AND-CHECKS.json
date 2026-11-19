@@ -1,0 +1,101 @@
+{
+  "timestamp_utc": "2026-11-17T05:57:59.595044+00:00",
+  "starting_head": "6ab79a8ae406c65c370210faa81df8b564e8aa01",
+  "shared_source_commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+  "inputs": [
+    {
+      "path": "history/work/CHIEF-ARCHITECT-HISTORY-RECONCILIATION-AND-MODERN-PLAN-01.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "2279013190dc0f70b78dca0b062e41f5dbeb21d358cd8bba0d18f0f4f1c69557",
+      "last_change": "728d9608b95b4e350495434f45f03533c216d857 docs(prompts): add dedicated launch directives for Squad 1, Squad 2, Squad 3, and Researcher",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    },
+    {
+      "path": "history/work/HISTORY-RESEARCH-PROGRESS-01.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "579709f5264895f677ae643aa108662b4b5204f69c29beaec31f2cbd512f0a5d",
+      "last_change": "728d9608b95b4e350495434f45f03533c216d857 docs(prompts): add dedicated launch directives for Squad 1, Squad 2, Squad 3, and Researcher",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    },
+    {
+      "path": "history/speckit/SPEC-HIS-H16-advent-europeans.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "a4e819f910423b1a3f0139aa7f0cf21ce20ba91ddeebbd1ac9bcf289413a87fe",
+      "last_change": "728d9608b95b4e350495434f45f03533c216d857 docs(prompts): add dedicated launch directives for Squad 1, Squad 2, Squad 3, and Researcher",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    },
+    {
+      "path": "history/speckit/SPEC-HIS-H17-colonial-expansion-machinery.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "20f5a86d85eb0a0c1201423a8451f2566b5c4743d5da9e7b0b059a90e22aa230",
+      "last_change": "728d9608b95b4e350495434f45f03533c216d857 docs(prompts): add dedicated launch directives for Squad 1, Squad 2, Squad 3, and Researcher",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    },
+    {
+      "path": "history/prompts/MASTER-HISTORY-DYNASTIES-ADMINISTRATION-SVG-SPEC-1000LOC.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "dcb96b1a7f5b75b69f2090cb7e8db9cb9b98b62a7d5220bdd4cd163c7e3f6323",
+      "last_change": "728d9608b95b4e350495434f45f03533c216d857 docs(prompts): add dedicated launch directives for Squad 1, Squad 2, Squad 3, and Researcher",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    },
+    {
+      "path": "subjects/webapp-planning/AUTOMATIC-AI-FALLBACK-AND-BOOK-SOFTWARE-BENCHMARK.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "f64124a0664137721ed00c335ceb7eeb8015d2b22f1041098b42ecf9f1d32d97",
+      "last_change": "e819ad0a38859d6ed1fb82185ef12605917364f2 docs(architecture): deploy automatic AI fallback router specification and book software benchmark",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    },
+    {
+      "path": "subjects/webapp-planning/END-TO-END-KILO-ARENA-KICKOFF-PROMPT.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "223ec4868ed5e142bf6126f0154e0039e8862c16e7cf258ece5ad363387eb37d",
+      "last_change": "2fc76961181d8d64588bda4289faf1e79c012525 docs(kickoff): deploy Chief End-to-End Execution Directive and Python runtime manifest",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    },
+    {
+      "path": "book/audit/SHARED-TASK-REGISTER-F3417D95-01.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "e85fe5e0106c7f3dd06757fee00888ddb79adf4eb459fbb8cb0e98492813355e",
+      "last_change": "291101cd21797584f084c8a9e225f1e3002dbfc3 Record TR-04 trigger and owner ratification",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    },
+    {
+      "path": "subjects/polity/03-handoffs/CONTINUOUS-EXECUTION-MANDATE-RESEARCHER-IMPLEMENTOR.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "fdc1d16244ec0c715c6111ed5e0f24a95b08ecbcf531825847c5e10ddf8dcf61",
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-01/ch-01a/subtopics/subtopic-01A.3.md",
+      "commit": "e819ad0a38859d6ed1fb82185ef12605917364f2",
+      "sha256": "ef932e9df7ea555b0d8cadfeed35badec00b2a353f8f39341520931fa816b4a9",
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773",
+      "inspection_scope": "Selected sections and source identity; not full factual acceptance"
+    }
+  ],
+  "missing_researcher1_deliverable": {
+    "path": "subjects/webapp-planning/WEBAPP-FINAL-ARCHITECTURE-AND-INTEGRATION-PLAN.md",
+    "absent_at_shared_pin": true
+  },
+  "checks": {
+    "fixed_branch": true,
+    "zero_em_en_dash": true,
+    "four_role_directives_present": true,
+    "five_work_phases_present": true,
+    "28_history_path_stem_routes": true,
+    "34_prior_polity_routes_available": true,
+    "canonical_inputs_unchanged_since_prior_review": true,
+    "no_claim_of_independent_signoff": true
+  },
+  "result": "PASS",
+  "scope": "Executed source identity, route/section presence and authored punctuation checks only. Section counts do not establish semantic completeness; no chapter, app, browser or independent acceptance.",
+  "not_run": [
+    "new squad execution",
+    "primary-page verification for all claims",
+    "learner study",
+    "produced-media review",
+    "app build/runtime/browser/print/full regression",
+    "independent Auditor signoffs"
+  ]
+}

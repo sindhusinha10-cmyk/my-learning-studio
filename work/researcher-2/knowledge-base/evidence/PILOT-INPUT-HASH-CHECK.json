@@ -1,0 +1,12 @@
+[
+  {
+    "path": ".cache/coi-en-jul2024.pdf",
+    "status": "HASH_MATCH",
+    "limit": "Third-party GitHub mirror; inspect internal publication identity; not independently authenticated against official-host bytes. Not current-through-2026 certification."
+  },
+  {
+    "path": ".cache/showcase/ncert-india-environment.pdf",
+    "status": "HASH_MATCH",
+    "limit": "Third-party NCERT mirror; local hash identity only, not official-host authentication or permission to redistribute full PDF."
+  }
+]

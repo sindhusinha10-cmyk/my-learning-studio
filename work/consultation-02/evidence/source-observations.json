@@ -1,0 +1,57 @@
+{
+  "constitutional_source": "See constitution-mirror.json; government text read through unauthenticated third-party mirror, not current official-host verification.",
+  "article136": {
+    "pdf_page": 94,
+    "printed_page": 63,
+    "text": "136. Special leave to appeal by the Supreme Court. - (1) \nNotwithstanding anything in this Chapter, the Supreme Court may, in its \ndiscretion, grant special leave to appeal from any judgment, decree, \ndetermination, sentence or order in any cause or matter passed or made by any \ncourt or tribunal in the territory of India.\n(2) Nothing in clause (1) shall apply to any judgment, determination, \nsentence or order passed or made by any court or tribunal constituted by or \nunder any law relating to the Armed Forces.\n",
+    "transcription_note": "Line wrapping retained; em/en dash typography normalised to ASCII hyphens in this small evidence excerpt. Original file hash retained separately."
+  },
+  "other_opened_locators": {
+    "Articles132_133_134": [
+      92,
+      93
+    ],
+    "Article134A_137": [
+      94
+    ],
+    "Article141_145": [
+      96,
+      97
+    ],
+    "Article32": [
+      50
+    ],
+    "Articles226_227": [
+      135,
+      136
+    ],
+    "Article55_2_b_c": [
+      58
+    ]
+  },
+  "secondary_reference": {
+    "path": "polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "sha256": "b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+    "identity": "Indian Polity, 8e; opened copyright page, PDF 2; ISBN print 978-93-6444-767-6; 2026.",
+    "chapter": "26: Supreme Court",
+    "pdf_pages_read": [
+      2,
+      420,
+      421,
+      422,
+      424,
+      427,
+      428,
+      429
+    ],
+    "short_supporting_quote": "It is a discretionary power and hence, cannot be claimed as a matter of right.",
+    "quote_locator": "PDF page 421, Appeal by Special Leave, item (i)",
+    "limits": "No full pages reproduced; paraphrased analysis only. No human/source authenticity or current-law certification."
+  },
+  "old_example_correction": {
+    "file": "blueprint example.txt at 069750c782fae1ec6140cf79d5c0b3dfc36d1f4d",
+    "issue": "MP vote formula attributed to Article 55(2)(b); opened constitutional text places it in (c), while (b) concerns MLA remainder rounding.",
+    "arithmetic_as_written": 219.45693300248138,
+    "not_proven": "Official 2022 vote values are not determined by this calculation or consultation."
+  }
+}

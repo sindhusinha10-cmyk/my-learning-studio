@@ -1,0 +1,303 @@
+{
+  "test_designer": "Researcher2 producer; independent evaluation pending",
+  "k": 5,
+  "queries": [
+    {
+      "query": "Democratic AND Republic",
+      "topic": "polity",
+      "expected": [
+        "R2-PILOT-E001",
+        "R2-PILOT-E002"
+      ],
+      "observed": [
+        "R2-PILOT-E001",
+        "R2-PILOT-E002"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "Democratic AND Republic"
+    },
+    {
+      "query": "adopted AND Jhansi",
+      "topic": "history",
+      "expected": [
+        "R2-PILOT-E004"
+      ],
+      "observed": [
+        "R2-PILOT-E004"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "adopted AND Jhansi"
+    },
+    {
+      "query": "Gwalior",
+      "topic": "history",
+      "expected": [
+        "R2-PILOT-E005"
+      ],
+      "observed": [
+        "R2-PILOT-E005"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "Gwalior"
+    },
+    {
+      "query": "WPI AND CPI",
+      "topic": "economy",
+      "expected": [
+        "R2-PILOT-E008"
+      ],
+      "observed": [
+        "R2-PILOT-E008"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "WPI AND CPI"
+    },
+    {
+      "query": "Standing AND Deposit",
+      "topic": "economy",
+      "expected": [
+        "R2-PILOT-E009"
+      ],
+      "observed": [
+        "R2-PILOT-E009"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "Standing AND Deposit"
+    },
+    {
+      "query": "Son AND Ganga",
+      "topic": "geography",
+      "expected": [
+        "R2-PILOT-E011"
+      ],
+      "observed": [
+        "R2-PILOT-E011"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "Son AND Ganga"
+    },
+    {
+      "query": "rift",
+      "topic": "geography",
+      "expected": [
+        "R2-PILOT-E012"
+      ],
+      "observed": [
+        "R2-PILOT-E012"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "rift"
+    },
+    {
+      "query": "transitive",
+      "topic": "language",
+      "expected": [
+        "R2-PILOT-E013"
+      ],
+      "observed": [
+        "R2-PILOT-E013"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "transitive"
+    },
+    {
+      "query": "participle",
+      "topic": "language",
+      "expected": [
+        "R2-PILOT-E014"
+      ],
+      "observed": [
+        "R2-PILOT-E014"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "participle"
+    },
+    {
+      "query": "unknown AND official",
+      "topic": "language",
+      "expected": [
+        "R2-PILOT-E015"
+      ],
+      "observed": [
+        "R2-PILOT-E015"
+      ],
+      "kind": "calibration",
+      "result": "PASS",
+      "expanded_query": "unknown AND official"
+    },
+    {
+      "query": "Tatya",
+      "topic": "history",
+      "expected": [
+        "R2-PILOT-E005"
+      ],
+      "observed": [
+        "R2-PILOT-E005"
+      ],
+      "kind": "alias_probe",
+      "result": "PASS",
+      "expanded_query": "Tantia"
+    },
+    {
+      "query": "\"Tantia Bhil\"",
+      "topic": "history",
+      "expected": [],
+      "observed": [],
+      "kind": "negative_entity",
+      "result": "PASS",
+      "expanded_query": "\"Tantia Bhil\""
+    },
+    {
+      "query": "quasar",
+      "topic": "economy",
+      "expected": [],
+      "observed": [],
+      "kind": "negative_no_evidence",
+      "result": "PASS",
+      "expanded_query": "quasar"
+    },
+    {
+      "query": "Gwalior",
+      "topic": "language",
+      "expected": [],
+      "observed": [],
+      "kind": "negative_filter",
+      "result": "PASS",
+      "expanded_query": "Gwalior"
+    },
+    {
+      "query": "who inherited the throne after the king died",
+      "topic": "history",
+      "expected": [
+        "R2-PILOT-E004"
+      ],
+      "observed": [],
+      "kind": "paraphrase_holdout_not_tuned",
+      "result": "MISS",
+      "expanded_query": "who inherited the throne after the king died"
+    }
+  ],
+  "passes": 14,
+  "misses": 1,
+  "discovery_probes": [
+    {
+      "query": "Narmada",
+      "expanded_query": "Narmada",
+      "method": "LOCAL_LEXICAL_FTS5_WITH_OPTIONAL_EXPLICIT_ALIAS",
+      "scope": "unreviewed candidate page discovery",
+      "hits": [
+        {
+          "page_id": "SRC-3f35ba37977cb3009517a1c6130b897d4fa71f81e44bd0699eed6c1d735c367a:PDF:109",
+          "source_id": "SRC-3f35ba37977cb3009517a1c6130b897d4fa71f81e44bd0699eed6c1d735c367a",
+          "path": "economy/resource/exam/26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers 1  2 (1995 - 2020) 11th Edition (Mrunal Patel) (Z-Library).pdf",
+          "subject": "economy",
+          "pdf_page": 109,
+          "scan_status": "TEXT_PRESENT_UNREVIEWED",
+          "rank": -8.253273324547203
+        },
+        {
+          "page_id": "SRC-3f35ba37977cb3009517a1c6130b897d4fa71f81e44bd0699eed6c1d735c367a:PDF:125",
+          "source_id": "SRC-3f35ba37977cb3009517a1c6130b897d4fa71f81e44bd0699eed6c1d735c367a",
+          "path": "economy/resource/exam/26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers 1  2 (1995 - 2020) 11th Edition (Mrunal Patel) (Z-Library).pdf",
+          "subject": "economy",
+          "pdf_page": 125,
+          "scan_status": "TEXT_PRESENT_UNREVIEWED",
+          "rank": -7.578225539034187
+        },
+        {
+          "page_id": "SRC-3f35ba37977cb3009517a1c6130b897d4fa71f81e44bd0699eed6c1d735c367a:PDF:114",
+          "source_id": "SRC-3f35ba37977cb3009517a1c6130b897d4fa71f81e44bd0699eed6c1d735c367a",
+          "path": "economy/resource/exam/26 Years UPSC IAS IPS Prelims Topic-wise Solved Papers 1  2 (1995 - 2020) 11th Edition (Mrunal Patel) (Z-Library).pdf",
+          "subject": "economy",
+          "pdf_page": 114,
+          "scan_status": "TEXT_PRESENT_UNREVIEWED",
+          "rank": -7.022351478024863
+        }
+      ],
+      "limits": "No semantic-vector retrieval, no factual confidence from rank, no exhaustive source coverage."
+    },
+    {
+      "query": "Preamble",
+      "expanded_query": "Preamble",
+      "method": "LOCAL_LEXICAL_FTS5_WITH_OPTIONAL_EXPLICIT_ALIAS",
+      "scope": "unreviewed candidate page discovery",
+      "hits": [
+        {
+          "page_id": "SRC-91c6bf98371531d487c0b2b00c49fb7770af6cfcad4acf46eceef0b5b5eb3ece:PDF:85",
+          "source_id": "SRC-91c6bf98371531d487c0b2b00c49fb7770af6cfcad4acf46eceef0b5b5eb3ece",
+          "path": "polity/resource/22.)  Polity Part-1  (Vision-2021).pdf",
+          "subject": "polity",
+          "pdf_page": 85,
+          "scan_status": "TEXT_PRESENT_UNREVIEWED",
+          "rank": -8.592436744717629
+        },
+        {
+          "page_id": "SRC-4d4560658cc664c31d52ea4a74c3ec4193a0e93517521631bdb4282818e159cd:PDF:20",
+          "source_id": "SRC-4d4560658cc664c31d52ea4a74c3ec4193a0e93517521631bdb4282818e159cd",
+          "path": "polity/resource/Polity (Ufaber, UPSC Pathshala) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+          "subject": "polity",
+          "pdf_page": 20,
+          "scan_status": "TEXT_PRESENT_UNREVIEWED",
+          "rank": -8.576750991510544
+        },
+        {
+          "page_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510:PDF:90",
+          "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+          "path": "polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+          "subject": "polity",
+          "pdf_page": 90,
+          "scan_status": "TEXT_PRESENT_UNREVIEWED",
+          "rank": -8.49315391899726
+        }
+      ],
+      "limits": "No semantic-vector retrieval, no factual confidence from rank, no exhaustive source coverage."
+    },
+    {
+      "query": "passive",
+      "expanded_query": "passive",
+      "method": "LOCAL_LEXICAL_FTS5_WITH_OPTIONAL_EXPLICIT_ALIAS",
+      "scope": "unreviewed candidate page discovery",
+      "hits": [
+        {
+          "page_id": "SRC-0a112700ca09143a2333ee2b2059e576b6f56fc09366ffa0c855f2246a417a1d:PDF:345",
+          "source_id": "SRC-0a112700ca09143a2333ee2b2059e576b6f56fc09366ffa0c855f2246a417a1d",
+          "path": "language/english/resource/Kiran's_SSC_English_Language_.pdf",
+          "subject": "language",
+          "pdf_page": 345,
+          "scan_status": "TEXT_PRESENT_UNREVIEWED",
+          "rank": -9.359714211903073
+        },
+        {
+          "page_id": "SRC-0a112700ca09143a2333ee2b2059e576b6f56fc09366ffa0c855f2246a417a1d:PDF:329",
+          "source_id": "SRC-0a112700ca09143a2333ee2b2059e576b6f56fc09366ffa0c855f2246a417a1d",
+          "path": "language/english/resource/Kiran's_SSC_English_Language_.pdf",
+          "subject": "language",
+          "pdf_page": 329,
+          "scan_status": "TEXT_PRESENT_UNREVIEWED",
+          "rank": -9.176168844917663
+        },
+        {
+          "page_id": "SRC-13501c3433d7c7799c234cfb6598834f6d00a3d12bc27e173becd61c09c3e15a:PDF:334",
+          "source_id": "SRC-13501c3433d7c7799c234cfb6598834f6d00a3d12bc27e173becd61c09c3e15a",
+          "path": "language/english/resource/sc gupta english.pdf",
+          "subject": "language",
+          "pdf_page": 334,
+          "scan_status": "TEXT_PRESENT_UNREVIEWED",
+          "rank": -9.169198134416916
+        }
+      ],
+      "limits": "No semantic-vector retrieval, no factual confidence from rank, no exhaustive source coverage."
+    }
+  ],
+  "vectors": "NOT_BUILT",
+  "interpretation": "A passing calibration query demonstrates selected lexical retrieval, not source completeness. Holdout failure remains visible."
+}

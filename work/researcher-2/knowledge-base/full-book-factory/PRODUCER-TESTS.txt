@@ -1,0 +1,11 @@
+test_authored_zero_dashes (__main__.FactoryChecks.test_authored_zero_dashes) ... ok
+test_explicit_page_limits (__main__.FactoryChecks.test_explicit_page_limits) ... ok
+test_hash_page_and_char_failures (__main__.FactoryChecks.test_hash_page_and_char_failures) ... ok
+test_local_authorization_paths_and_immutability (__main__.FactoryChecks.test_local_authorization_paths_and_immutability) ... ok
+test_quality_gate_and_no_token_claim (__main__.FactoryChecks.test_quality_gate_and_no_token_claim) ... ok
+test_roadmap_coverage_and_dag (__main__.FactoryChecks.test_roadmap_coverage_and_dag) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.022s
+
+OK

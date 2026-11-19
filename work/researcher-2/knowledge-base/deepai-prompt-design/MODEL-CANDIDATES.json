@@ -1,0 +1,164 @@
+{
+  "status": "PROPOSED_NOT_LIVE_APPROVED",
+  "research_date": "2026-11-16",
+  "registry_commit": "e55f4b9fb271ca84031920de389eae88dbf7fd86",
+  "all_live_admission_disabled": true,
+  "models": [
+    {
+      "provider": "openrouter",
+      "model_id": "cohere/north-mini-code:free",
+      "catalog_input_price": 0,
+      "catalog_output_price": 0,
+      "catalog_context": null,
+      "catalog_output_limit": null,
+      "catalog_tools": true,
+      "catalog_description": "Cohere coding model for practical software engineering and agentic edits",
+      "github_manifest_url": "https://github.com/anomalyco/models.dev/blob/e55f4b9fb271ca84031920de389eae88dbf7fd86/providers/openrouter/models/cohere/north-mini-code:free.toml",
+      "manifest_sha256": "49799e9dfb4784025907bf6ce43db22a56107c60b5379818e280e9cfb5889acc",
+      "live_account_checked": false,
+      "admitted": false,
+      "state": "CANDIDATE_ZERO_TEXT_PRICES_IN_THIRD_PARTY_REGISTRY_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "provider": "openrouter",
+      "model_id": "google/gemma-4-31b-it:free",
+      "catalog_input_price": 0,
+      "catalog_output_price": 0,
+      "catalog_context": null,
+      "catalog_output_limit": null,
+      "catalog_tools": true,
+      "catalog_description": null,
+      "github_manifest_url": "https://github.com/anomalyco/models.dev/blob/e55f4b9fb271ca84031920de389eae88dbf7fd86/providers/openrouter/models/google/gemma-4-31b-it:free.toml",
+      "manifest_sha256": "72961bb7720517375691fd6f3d71d158614defae54743b8eafe88e9c4aa2e7ce",
+      "live_account_checked": false,
+      "admitted": false,
+      "state": "CANDIDATE_ZERO_TEXT_PRICES_IN_THIRD_PARTY_REGISTRY_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "catalog_input_price": 0,
+      "catalog_output_price": 0,
+      "catalog_context": null,
+      "catalog_output_limit": 65536,
+      "catalog_tools": true,
+      "catalog_description": null,
+      "github_manifest_url": "https://github.com/anomalyco/models.dev/blob/e55f4b9fb271ca84031920de389eae88dbf7fd86/providers/openrouter/models/nvidia/nemotron-3-ultra-550b-a55b:free.toml",
+      "manifest_sha256": "66fb993d7db9efc3ad3e428caabf6db102cab50a7751c37fa5fe729a596bed57",
+      "live_account_checked": false,
+      "admitted": false,
+      "state": "CANDIDATE_ZERO_TEXT_PRICES_IN_THIRD_PARTY_REGISTRY_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-super-vl:free",
+      "catalog_input_price": 0,
+      "catalog_output_price": 0,
+      "catalog_context": 1000000,
+      "catalog_output_limit": 131072,
+      "catalog_tools": true,
+      "catalog_description": "Nemotron multimodal model for visual reasoning and agentic AI workflows",
+      "github_manifest_url": "https://github.com/anomalyco/models.dev/blob/e55f4b9fb271ca84031920de389eae88dbf7fd86/providers/openrouter/models/nvidia/nemotron-3.5-super-vl:free.toml",
+      "manifest_sha256": "9ab365daa039e7eacca0a35c96cc631e6b5abec6444b9c3c34cd8fc0097e2424",
+      "live_account_checked": false,
+      "admitted": false,
+      "state": "CANDIDATE_ZERO_TEXT_PRICES_IN_THIRD_PARTY_REGISTRY_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "provider": "openrouter",
+      "model_id": "nvidia/nemotron-3.5-lightning:free",
+      "catalog_input_price": 0,
+      "catalog_output_price": 0,
+      "catalog_context": 1000000,
+      "catalog_output_limit": 65536,
+      "catalog_tools": true,
+      "catalog_description": "Nemotron model for efficient reasoning, coding, and specialized AI agents",
+      "github_manifest_url": "https://github.com/anomalyco/models.dev/blob/e55f4b9fb271ca84031920de389eae88dbf7fd86/providers/openrouter/models/nvidia/nemotron-3.5-lightning:free.toml",
+      "manifest_sha256": "541e14eed9c6e7177115555e4fdb94f2a98dcbd59203cec4b77bbd80dee2cf39",
+      "live_account_checked": false,
+      "admitted": false,
+      "state": "CANDIDATE_ZERO_TEXT_PRICES_IN_THIRD_PARTY_REGISTRY_NOT_RUNTIME_VERIFIED"
+    },
+    {
+      "provider": "openrouter",
+      "model_id": "openrouter/free",
+      "catalog_input_price": 0,
+      "catalog_output_price": 0,
+      "catalog_context": 200000,
+      "catalog_output_limit": 8000,
+      "catalog_tools": true,
+      "catalog_description": "Multimodal reasoning model for visual analysis, planning, and tool use",
+      "github_manifest_url": "https://github.com/anomalyco/models.dev/blob/e55f4b9fb271ca84031920de389eae88dbf7fd86/providers/openrouter/models/openrouter/free.toml",
+      "manifest_sha256": "20c7f1569dc66c5d46a624f303f3819ddd3ef57800a04b2ee7c684bc206e7178",
+      "live_account_checked": false,
+      "admitted": false,
+      "state": "CANDIDATE_ZERO_TEXT_PRICES_IN_THIRD_PARTY_REGISTRY_NOT_RUNTIME_VERIFIED"
+    }
+  ],
+  "role_preferences": {
+    "master_orchestrator": {
+      "primary": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "fallbacks": [
+        "nvidia/nemotron-3.5-lightning:free",
+        "google/gemma-4-31b-it:free"
+      ],
+      "rationale": "Reasoning/tool-capable catalog candidates; select for goal decomposition, contradiction detection and safe task routing using calibration, not size/name alone."
+    },
+    "sub_architect_and_planner": {
+      "primary": "nvidia/nemotron-3.5-lightning:free",
+      "fallbacks": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "google/gemma-4-31b-it:free"
+      ],
+      "rationale": "Catalog describes efficient reasoning/coding; test ability to derive goals and architecture from questions without adding quotas."
+    },
+    "implementor_and_web_integrator": {
+      "primary": "cohere/north-mini-code:free",
+      "fallbacks": [
+        "nvidia/nemotron-3.5-lightning:free",
+        "nvidia/nemotron-3-ultra-550b-a55b:free"
+      ],
+      "rationale": "Catalog explicitly identifies a coding/agentic editing specialization; require actual diff/build/tool-protocol probes."
+    },
+    "source_visual_inspection": {
+      "primary": "nvidia/nemotron-3.5-super-vl:free",
+      "fallbacks": [
+        "google/gemma-4-31b-it:free"
+      ],
+      "rationale": "Catalog describes visual reasoning for primary candidate; Gemma manifest declares image input. Both need actual vision/locator calibration and zero-price image request checks."
+    },
+    "pedagogical_peer": {
+      "primary": "google/gemma-4-31b-it:free",
+      "fallbacks": [
+        "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "nvidia/nemotron-3.5-lightning:free"
+      ],
+      "rationale": "Different model family for challenge where possible; no empirical pedagogy superiority claimed. Must pass unseen learner/confusion probes."
+    },
+    "source_fidelity_auditor": {
+      "primary": "google/gemma-4-31b-it:free",
+      "fallbacks": [
+        "nvidia/nemotron-3.5-super-vl:free"
+      ],
+      "rationale": "Source-page access and independent review, not model prestige. Must identify unsupported qualifiers, corrupt extraction and wrong editions in calibration."
+    },
+    "visual_architect": {
+      "primary": "nvidia/nemotron-3.5-super-vl:free",
+      "fallbacks": [
+        "cohere/north-mini-code:free",
+        "google/gemma-4-31b-it:free"
+      ],
+      "rationale": "Visual reasoning candidate plus coding fallback. Text-only fallback can author SVG but cannot claim visual inspection without image capability."
+    },
+    "integrity_auditor": {
+      "primary": "cohere/north-mini-code:free",
+      "fallbacks": [
+        "google/gemma-4-31b-it:free",
+        "nvidia/nemotron-3.5-lightning:free"
+      ],
+      "rationale": "Use executable tests as evidence. Never assign the author session as its own independent acceptor; reroute on conflict."
+    }
+  },
+  "hidden_router_policy": "openrouter/free is emergency capability-checked fallback only; record resolved model. Unknown identity cannot be credited as independent review.",
+  "provider_separation": "A zero-priced OpenRouter ID does not prove free access through Cline or DeepAI. Each provider/model/account route needs its own admission."
+}

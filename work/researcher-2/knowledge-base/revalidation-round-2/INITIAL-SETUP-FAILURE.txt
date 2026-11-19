@@ -1,0 +1,25 @@
+{
+  "structural_passes": 6,
+  "structural_total": 6,
+  "retrieval_counts": {
+    "PASS": 8,
+    "NOISY": 0,
+    "MISS": 8,
+    "ERROR": 0
+  },
+  "pilot_only": {
+    "pilot_index_present": true,
+    "pilot_index_rows": 0,
+    "discovery_index_present": false,
+    "harness_exit_code": 1,
+    "stdout": "Queries 15 passes 3 misses 12\n",
+    "stderr": "",
+    "pilot_queries": 15,
+    "discovery_statuses": [
+      "NOT_RUN_INDEX_ABSENT",
+      "NOT_RUN_INDEX_ABSENT",
+      "NOT_RUN_INDEX_ABSENT"
+    ],
+    "all_discovery_not_run": true
+  }
+}

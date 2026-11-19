@@ -1,0 +1,19 @@
+{
+  "topic": "history",
+  "evidence_ids": [
+    "R2-PILOT-E004",
+    "R2-PILOT-E005",
+    "R2-PILOT-E006"
+  ],
+  "source_ids": [
+    "SRC-c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416"
+  ],
+  "page_scope": [
+    206,
+    207,
+    213,
+    214
+  ],
+  "state": "PRODUCER_DRAFT_PARTIAL_PAGES",
+  "independent_review": "PENDING"
+}

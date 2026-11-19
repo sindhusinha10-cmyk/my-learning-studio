@@ -1,0 +1,46 @@
+[
+  {
+    "role": "implementor-1",
+    "input_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+    "files": 59,
+    "snapshot": "work/knowledge-base/implementor-1/inputs/r2-821d7542ff0e",
+    "run_root": "work/knowledge-base/implementor-1/runs/baseline-821d7542ff0e",
+    "cache_root": ".cache/knowledge-base/implementor-1/821d7542ff0e",
+    "state": "DRY_RUN_NO_FILES_WRITTEN",
+    "acknowledgment": "NOT INFERRED",
+    "source_producer": "Researcher2; copied records are not the receiving agents original research"
+  },
+  {
+    "role": "auditor-1",
+    "input_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+    "files": 59,
+    "snapshot": "work/knowledge-base/auditor-1/inputs/r2-821d7542ff0e",
+    "run_root": "work/knowledge-base/auditor-1/runs/baseline-821d7542ff0e",
+    "cache_root": ".cache/knowledge-base/auditor-1/821d7542ff0e",
+    "state": "DRY_RUN_NO_FILES_WRITTEN",
+    "acknowledgment": "NOT INFERRED",
+    "source_producer": "Researcher2; copied records are not the receiving agents original research"
+  },
+  {
+    "role": "auditor-2",
+    "input_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+    "files": 59,
+    "snapshot": "work/knowledge-base/auditor-2/inputs/r2-821d7542ff0e",
+    "run_root": "work/knowledge-base/auditor-2/runs/baseline-821d7542ff0e",
+    "cache_root": ".cache/knowledge-base/auditor-2/821d7542ff0e",
+    "state": "DRY_RUN_NO_FILES_WRITTEN",
+    "acknowledgment": "NOT INFERRED",
+    "source_producer": "Researcher2; copied records are not the receiving agents original research"
+  },
+  {
+    "role": "auditor-3",
+    "input_commit": "821d7542ff0e1ae9460553bbadeca6a51d9945d5",
+    "files": 59,
+    "snapshot": "work/knowledge-base/auditor-3/inputs/r2-821d7542ff0e",
+    "run_root": "work/knowledge-base/auditor-3/runs/baseline-821d7542ff0e",
+    "cache_root": ".cache/knowledge-base/auditor-3/821d7542ff0e",
+    "state": "DRY_RUN_NO_FILES_WRITTEN",
+    "acknowledgment": "NOT INFERRED",
+    "source_producer": "Researcher2; copied records are not the receiving agents original research"
+  }
+]

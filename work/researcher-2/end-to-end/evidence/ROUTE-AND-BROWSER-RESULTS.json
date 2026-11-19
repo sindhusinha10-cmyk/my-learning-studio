@@ -1,0 +1,186 @@
+{
+  "environment": "Disposable archive of actual shared webapp plus additive Researcher2 binding. Not canonical integration.",
+  "browser": "Chromium from npm @sparticuz/chromium 153.0.0, driven by Python Playwright",
+  "http": [
+    {
+      "path": "/researcher-2",
+      "status": 200,
+      "body_sha256": "cb05b2fd902e5ada9180929ccd3f0a6772e3d40e3ced21daa905e03612d75001"
+    },
+    {
+      "path": "/researcher-2/polity",
+      "status": 200,
+      "body_sha256": "588309b490239e19abb6c2a406aa2177699a2d756af506ef0a03e75b6135231f"
+    },
+    {
+      "path": "/researcher-2/history",
+      "status": 200,
+      "body_sha256": "8e016eaa5fb20d1ed46f06f8d2109f64433ec0169db2c74556edd9c12b1a4ade"
+    },
+    {
+      "path": "/researcher-2/economy",
+      "status": 200,
+      "body_sha256": "3f54f870873f2e7d8957fdc3759c1255b75a51952ea7c8a47f8bf76bd376d3f7"
+    },
+    {
+      "path": "/researcher-2/geography",
+      "status": 200,
+      "body_sha256": "68dfd7cad365417e327fa507abbd8a785a5098e3418d992aada56ee3805ca6e8"
+    },
+    {
+      "path": "/researcher-2/language",
+      "status": 200,
+      "body_sha256": "25139abcf6a2355777a3743dc468a3728d04e73437377a9b12738a3a67cb72e4"
+    },
+    {
+      "path": "/researcher-2/invalid",
+      "status": 404,
+      "body_sha256": "fd27a0c0caf306bbecb0d76288c23bb250dee62d75ae8a327d25c8beb7ca3732"
+    },
+    {
+      "path": "/subject/polity",
+      "status": 200,
+      "body_sha256": "52241d6b37642b50d99b8c34a0bd97c29cdf0d6bd12c66c3588995bcf181bcc4"
+    },
+    {
+      "path": "/subject/history",
+      "status": 200,
+      "body_sha256": "de2912dcbeb38fc21802f56cc2f82aaa491e38d62af0f1b8bcdfad2461b24069"
+    },
+    {
+      "path": "/subject/economy",
+      "status": 200,
+      "body_sha256": "79dcc692f6ed6cc561a6d318bbbe687e014e99a42446634c439a429a2ef7030a"
+    },
+    {
+      "path": "/subject/geography",
+      "status": 200,
+      "body_sha256": "eb767037ff8cce6f524032c6ffd2b7369bb0cc31fa59bc7cf798dc31fecba7dd"
+    },
+    {
+      "path": "/subject/english",
+      "status": 200,
+      "body_sha256": "a71ebabbbeaeb77e61cbcb9258ad3e876868971ac1cabb4b26980e770e81bf74"
+    },
+    {
+      "path": "/subject/language",
+      "status": 404,
+      "body_sha256": "0c9b08a3b8a555867380b3aa49762f9ba2eee05d38a66a5e134fb7dedd604dd3"
+    }
+  ],
+  "browser_checks": [
+    {
+      "slug": "polity",
+      "width": 1280,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    },
+    {
+      "slug": "history",
+      "width": 1280,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    },
+    {
+      "slug": "economy",
+      "width": 1280,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    },
+    {
+      "slug": "geography",
+      "width": 1280,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    },
+    {
+      "slug": "language",
+      "width": 1280,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    },
+    {
+      "slug": "polity",
+      "width": 375,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    },
+    {
+      "slug": "history",
+      "width": 375,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    },
+    {
+      "slug": "economy",
+      "width": 375,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    },
+    {
+      "slug": "geography",
+      "width": 375,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    },
+    {
+      "slug": "language",
+      "width": 375,
+      "javascript_enabled": false,
+      "status": 200,
+      "keyboard_feedback_opened": true,
+      "page_overflow": false,
+      "lesson_text_present": true,
+      "svg_title_present": true,
+      "page_errors": []
+    }
+  ],
+  "index_navigation": "PASS with JavaScript enabled",
+  "print": "Language A4 PDF emitted; visual proof requires review of actual PDF",
+  "runtime": "Next production build served with next start; standalone recommendation warning observed"
+}

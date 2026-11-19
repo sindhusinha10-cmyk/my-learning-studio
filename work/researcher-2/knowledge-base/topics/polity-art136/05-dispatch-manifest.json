@@ -1,0 +1,94 @@
+{
+  "topic": "polity-art136",
+  "producer": "Researcher 2",
+  "state": "BOUNDED_PACK_READY_FOR_DRAFTING_AND_INDEPENDENT_REVIEW",
+  "input_git_commit": "ef0c20826039009ec496b7c8dc43320467c9b00b",
+  "source_objects_used": 3,
+  "mislabelled_input_objects_excluded": 1,
+  "evidence_units": 15,
+  "selected_pages": 5,
+  "page_state": "ALL_PARTIAL_TOPIC_SELECTION",
+  "whole_books_completed": 0,
+  "raw_source_export": false,
+  "semantic_embeddings": "NOT_BUILT",
+  "retrieval": "REBUILDABLE_LEXICAL_AUTHORED_PARAPHRASE_INDEX",
+  "checks": {
+    "suite": "test_pack.py",
+    "test_methods": 8,
+    "result": "PASS_8_OF_8",
+    "limits": "No current-law, official-host, rights, independent source, browser or screen-reader acceptance"
+  },
+  "reviews": {
+    "implementor-1": "PENDING_EXACT_INPUT_RETURN_NO_DISPATCH_INFERRED",
+    "auditor-1": "PENDING_EXACT_INPUT_RETURN_NO_DISPATCH_INFERRED",
+    "auditor-2": "PENDING_EXACT_INPUT_RETURN_NO_DISPATCH_INFERRED",
+    "auditor-3": "PENDING_EXACT_INPUT_RETURN_NO_DISPATCH_INFERRED"
+  },
+  "recipient_actions": {
+    "implementor-1": "Draft supported explanation without adding unverified dismissal/merger/procedure doctrine",
+    "auditor-1": "Verify source/edition identity, excluded Pandey file, exact pages, qualifiers and source-forward omissions",
+    "auditor-2": "Assess scope/discretion/outcome distinctions using new transfer questions",
+    "auditor-3": "Verify links/hashes/rebuild/query negatives, XML and actual rendering/accessibility"
+  },
+  "unresolved": [
+    "Current official Constitution text authentication",
+    "Direct judgments on formal stages, dismissal effects, merger and further remedies",
+    "Current Rules, limitation and particular tribunal procedural routes",
+    "Rights/storage/export permission",
+    "Independent review and owner release"
+  ],
+  "files": [
+    {
+      "path": "01-evidence-register.md",
+      "sha256": "a0326b8e70ebf73b6ada70f4a187d397a2a836da9ecaa9c1ee07ec5aa147be53"
+    },
+    {
+      "path": "02-fact-sheet.md",
+      "sha256": "6d6d4c37da95ec0e670094e8347f4e9c3183649f3d94262fa8fdf5d1b937549c"
+    },
+    {
+      "path": "03-visual-spec.md",
+      "sha256": "00cce670b61be0124a2b8ef10e61568b6332962617f500a9ed8e5aff3509b34f"
+    },
+    {
+      "path": "04-audit-probes.md",
+      "sha256": "b5b7dda3762a56e745a9f6fbb21a8f9198d6b0f226da45020575fc1217b4859a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "75a043b502283ea0928e0f4c98fdb011311c3e65fdaf4a2aa9407df4269acf72"
+    },
+    {
+      "path": "coverage.json",
+      "sha256": "414c96d45371ee544f45906520bfeee286835fc14e0ef46713abf58d182a9410"
+    },
+    {
+      "path": "evidence.json",
+      "sha256": "9bc1d051e00ef0038799387d73368484a25efd98f5282bf2a6db90755c1f2c96"
+    },
+    {
+      "path": "excluded-inputs.json",
+      "sha256": "0bee6af0683bf622ff7181d0194a63b653d6c9c078e09f1d19774fd9108ee232"
+    },
+    {
+      "path": "leave-route.svg",
+      "sha256": "842b039490ba5fab277d7884fba048d4bba3627de855d01057164f85465c737b"
+    },
+    {
+      "path": "sources.json",
+      "sha256": "ed15e21ff52af0051af3df4912a91f6044f0b5dcdfce827fba1e789e17e9092f"
+    },
+    {
+      "path": "test_pack.py",
+      "sha256": "c2a155bb207b6bad20fa07af0076955a99145892b2881357d881531d30768d7e"
+    },
+    {
+      "path": "use_pack.py",
+      "sha256": "f871cde3e6def18fb6c645892a1207b4fd1e4a418208bc9c0acd75b08ec1d599"
+    }
+  ],
+  "hash_exclusions": {
+    "05-dispatch-manifest.json": "No self-referential hash",
+    "PRODUCER-TESTS.txt": "Reproducible test log changes on rerun; Git commit binds actual retained evidence"
+  }
+}

@@ -1,0 +1,13 @@
+test_all_three_used_sources_and_excluded_input (__main__.Article136Pack.test_all_three_used_sources_and_excluded_input) ... ok
+test_authored_files_zero_dashes (__main__.Article136Pack.test_authored_files_zero_dashes) ... ok
+test_deliberate_bad_source_hash_rejected (__main__.Article136Pack.test_deliberate_bad_source_hash_rejected) ... ok
+test_keyword_rebuild_positive_negative_and_punctuation (__main__.Article136Pack.test_keyword_rebuild_positive_negative_and_punctuation) ... ok
+test_manifest_hashes_when_present (__main__.Article136Pack.test_manifest_hashes_when_present) ... ok
+test_no_whole_source_or_official_host_approval (__main__.Article136Pack.test_no_whole_source_or_official_host_approval) ... ok
+test_source_hashes_and_bidirectional_page_links (__main__.Article136Pack.test_source_hashes_and_bidirectional_page_links) ... ok
+test_xml_accessibility_no_script (__main__.Article136Pack.test_xml_accessibility_no_script) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.334s
+
+OK

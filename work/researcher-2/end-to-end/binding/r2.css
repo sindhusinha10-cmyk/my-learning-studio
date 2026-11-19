@@ -1,0 +1,21 @@
+.r2-lesson { max-width: 76ch; margin: 2rem auto; padding: 1rem; color: #172d3b; background: white; font: 1.1rem/1.75 system-ui, sans-serif; overflow-wrap: anywhere; }
+.r2-lesson h1 { font-size: 2rem; line-height: 1.25; margin: 1.5rem 0; }
+.r2-lesson h2 { font-size: 1.6rem; line-height: 1.35; margin: 2rem 0 1rem; }
+.r2-lesson h3 { font-size: 1.25rem; margin: 1.5rem 0 .7rem; }
+.r2-lesson p, .r2-lesson ul, .r2-lesson figure { margin: 1rem 0; }
+.r2-lesson a { color: #064f91; text-decoration: underline; }
+.r2-lesson li { margin: .7rem 0 .7rem 1.5rem; list-style: disc; }
+.r2-lesson table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .95rem; }
+.r2-lesson th, .r2-lesson td { border: 1px solid #91a5af; padding: .6rem; min-width: 10rem; vertical-align: top; }
+.r2-lesson svg { width: 100%; height: auto; }
+.r2-lesson details, .r2-lesson .notice { border: 1px solid #8da9b8; padding: .8rem; margin: 1rem 0; }
+.r2-lesson summary { cursor: pointer; font-weight: bold; }
+.r2-lesson :focus-visible { outline: 3px solid #a34d00; outline-offset: 4px; }
+@media print { body { background: white !important; } body > nav, body > header { display: none; } .r2-lesson { max-width: none; margin: 0; padding: 0; color: black; font-size: 11pt; } .r2-lesson table { display: table; width: 100%; font-size: 9pt; } .r2-lesson td, .r2-lesson th { min-width: 0; } .r2-lesson figure { break-inside: avoid; } .r2-lesson details > * { display: block !important; } }
+/* Existing global navigation overflows narrow screens. Constrain its own scroll
+   region only on these additive POC routes, without clipping lesson content. */
+@media screen and (max-width: 760px) { body:has(.r2-lesson) > header { max-width: 100vw; overflow-x: auto; } }
+
+.r2-lesson figure { overflow-x: auto; }
+.r2-lesson figure svg { min-width: 680px; }
+@media print { .r2-lesson figure svg { min-width: 0; } }

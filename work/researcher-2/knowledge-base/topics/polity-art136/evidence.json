@@ -1,0 +1,328 @@
+[
+  {
+    "evidence_id": "A136-E01",
+    "title": "The decision belongs to the Supreme Court",
+    "statement": "Article 136(1) places the power to grant special leave with the Supreme Court and expressly describes its exercise as discretionary.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      },
+      {
+        "source_key": "LAX",
+        "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+        "pdf_page": 421,
+        "printed_page": "421",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "Constitutional power is not an entitlement to a favourable exercise of discretion.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E02",
+    "title": "Leave is permission to appeal",
+    "statement": "The object of the discretion is special leave to appeal. Asking for that permission and obtaining a favourable decision in the eventual appeal are conceptually different outcomes.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      },
+      {
+        "source_key": "LAX",
+        "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+        "pdf_page": 421,
+        "printed_page": "421",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "Teaching distinction inferred from the permission wording, not a complete procedural or merger doctrine. Detailed two-stage case law remains unverified.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E03",
+    "title": "No automatic appeal as of right",
+    "statement": "Laxmikanth expressly distinguishes the discretionary special-leave power from an appeal claimable as of right.",
+    "locators": [
+      {
+        "source_key": "LAX",
+        "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+        "pdf_page": 421,
+        "printed_page": "421",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "TEXT_AND_VISUAL"
+      },
+      {
+        "source_key": "BASU",
+        "source_id": "SRC-625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+        "pdf_page": 316,
+        "printed_page": "309",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Do not infer that all other Supreme Court appeals are unconditional; each route has its own conditions.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E04",
+    "title": "The non-obstante opening is bounded",
+    "statement": "Clause (1) begins notwithstanding anything in this Chapter. That chapter-bounded phrase must not be paraphrased as notwithstanding the entire Constitution.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "Textual reading only; no claim that the power overrides clause (2) or other constitutional limits.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E05",
+    "title": "Kinds of decisions",
+    "statement": "Clause (1) identifies judgment, decree, determination, sentence or order as potential decision forms from which leave to appeal may be granted.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "The list is not a promise that every challenged act qualifies; whether an institution is a court/tribunal may require case law.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E06",
+    "title": "Breadth of subject matter",
+    "statement": "The text refers to any cause or matter. Laxmikanth illustrates subject-matter breadth with constitutional, civil, criminal, tax, labour and other matters.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      },
+      {
+        "source_key": "LAX",
+        "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+        "pdf_page": 421,
+        "printed_page": "421",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "Illustrations are not separate guaranteed appeal rights or a current procedural checklist.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E07",
+    "title": "Not confined to High Court decisions",
+    "statement": "Clause (1) extends to courts or tribunals in the territory of India; Laxmikanth explicitly says the impugned decision need not necessarily be from a High Court.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      },
+      {
+        "source_key": "LAX",
+        "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+        "pdf_page": 421,
+        "printed_page": "421",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "Not a recommendation to bypass ordinary remedies; practice and exhaustion questions need judicial/procedural sources.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E08",
+    "title": "Interlocutory orders",
+    "statement": "Laxmikanth describes special leave as potentially available against final or interlocutory judgments.",
+    "locators": [
+      {
+        "source_key": "LAX",
+        "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+        "pdf_page": 421,
+        "printed_page": "421",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "Potential scope is not routine intervention in every interlocutory matter; verify applicable practice before legal use.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E09",
+    "title": "The exclusion is part of the Article",
+    "statement": "Clause (2) makes clause (1) inapplicable to the specified decisions of courts or tribunals constituted by or under law relating to the Armed Forces.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      },
+      {
+        "source_key": "BASU",
+        "source_id": "SRC-625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+        "pdf_page": 316,
+        "printed_page": "309",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Use the institutional/law-based test in the text, not a party-identity shortcut.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E10",
+    "title": "Party identity is not the textual exclusion test",
+    "statement": "The wording of clause (2) concerns how the court or tribunal is constituted, not simply whether a litigant is a soldier.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "A civilian-court case involving service personnel is not excluded merely by their occupation; do not decide actual maintainability without the full legal setting.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E11",
+    "title": "Residual jurisdiction",
+    "statement": "Basu explains Article 136 as a residuary power outside ordinary appeal routes where justice may require intervention.",
+    "locators": [
+      {
+        "source_key": "BASU",
+        "source_id": "SRC-625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+        "pdf_page": 316,
+        "printed_page": "309",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Historical secondary explanation, not an independent declaration of the current law or a guaranteed substitute for every unavailable appeal.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E12",
+    "title": "Breadth is not routine re-hearing",
+    "statement": "Laxmikanth describes the power as exceptional and to be exercised sparingly; Basu similarly emphasizes exceptional circumstances.",
+    "locators": [
+      {
+        "source_key": "LAX",
+        "source_id": "SRC-b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+        "pdf_page": 422,
+        "printed_page": "422",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "TEXT_AND_VISUAL"
+      },
+      {
+        "source_key": "BASU",
+        "source_id": "SRC-625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+        "pdf_page": 316,
+        "printed_page": "309",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Judicial quotation in the textbook is not independently case-verified here; do not attach a guessed case name.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E13",
+    "title": "Tribunal error and injustice",
+    "statement": "Basu discusses exceptional intervention where a tribunal exceeds jurisdiction, risks injustice, or departs from established natural justice, rather than routine substitution of its decision.",
+    "locators": [
+      {
+        "source_key": "BASU",
+        "source_id": "SRC-625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+        "pdf_page": 317,
+        "printed_page": "310",
+        "section": "Supreme Court: Appeal by Special Leave",
+        "method": "VISUAL"
+      }
+    ],
+    "qualification": "Illustrative historical account, not an exhaustive necessary-and-sufficient test or a promise that alleging unfairness wins leave.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E14",
+    "title": "Neighbouring routes are different powers",
+    "statement": "On the inspected bare-text page, Article 134A concerns High Court certification and Article 137 concerns review of the Supreme Court's own judgments or orders. These are not interchangeable names for Article 136 special leave.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "A limited contrast, not full teaching of certificate appeals or review procedure.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  },
+  {
+    "evidence_id": "A136-E15",
+    "title": "Refusal does not supply a full merits account",
+    "statement": "The grant-of-leave wording does not itself tell the reader every consequence of a refusal order, including merger, precedent or availability of later remedies.",
+    "locators": [
+      {
+        "source_key": "COI",
+        "source_id": "SRC-819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+        "pdf_page": 94,
+        "printed_page": "63",
+        "section": "Article136(1)-(2), with adjacent134A/137 for contrast",
+        "method": "TEXT_AND_VISUAL"
+      }
+    ],
+    "qualification": "This unit records a limit of the inspected evidence; no doctrine about a particular dismissal is asserted. Obtain exact judgments and order wording.",
+    "status": "PRODUCER_SUPPORTED_PENDING_INDEPENDENT_REVIEW",
+    "raw_export": false
+  }
+]

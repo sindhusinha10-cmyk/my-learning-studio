@@ -1,0 +1,40 @@
+{
+  "inspection_ref": "f87d584f0f924b4e294d2959d533c0578796473a",
+  "remote_refs_searched": 17,
+  "independent_subagents": "NOT_AVAILABLE_NOT_DISPATCHED",
+  "antigravity_windows_plan": "INACCESSIBLE",
+  "legion_kilo_listener": "NOT_FOUND_NOT_RUN",
+  "source_sample": {
+    "path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+    "sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+    "edition_identity_method": "title and copyright text extraction",
+    "pdf_page_1based": 146,
+    "printed_page_visually_observed": "116",
+    "page_render_visually_inspected": true,
+    "supported_scope": [
+      "Holkar defeated at Mahidpur",
+      "Treaty of Mandasor with Holkar January1818"
+    ],
+    "not_verified": [
+      "exact Mahidpur day/year from this page alone",
+      "Mandasor clauses",
+      "Asirgarh1819"
+    ]
+  },
+  "files": [
+    {
+      "path": "work/RESEARCHER2-PLAN.md",
+      "sha256": "8cfa1634280d5ff24c25c5f9313418aa9dcdb6d4f0bc226fa2f74224c3654229"
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-STREAM-B-LAUNCH.md",
+      "sha256": "f17c28f2bb7b92f31daad746819f8bd496097e762a960dca8b0a9bd43ed779a3"
+    }
+  ],
+  "checks": [
+    "zero authored em/en dashes",
+    "balanced code fences",
+    "H16-H24 roadmap entries present"
+  ],
+  "limits": "No source acceptance, live inference, dispatch, listener, browser or print test claimed."
+}

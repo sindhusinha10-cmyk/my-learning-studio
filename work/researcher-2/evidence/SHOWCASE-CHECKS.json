@@ -1,0 +1,57 @@
+{
+  "artifact": "work/researcher-2/MASTER-FIVE-SUBJECT-POC-SHOWCASE.md",
+  "artifact_sha256": "c7c672e31bcc252dd94060b88b4978d0519b6d88dffbd9b9f6ca5635933f61fb",
+  "sources": [
+    {
+      "working_path": ".cache/showcase/cad-v1.epub",
+      "sha256": "d3ea1f457da4f26bf4b40242371d84dde48b89985e6c8983e476fdbd43757ab7",
+      "opened_locators": "13 December 1946, 1.5.10"
+    },
+    {
+      "working_path": ".cache/showcase/cad-v7.epub",
+      "sha256": "3fefef26ae91bf7e0ab934a2546228497093098dbf914490784b8398dd86f8d9",
+      "opened_locators": "15 November 1948, 7.53.24-45"
+    },
+    {
+      "working_path": ".cache/showcase/ncert-india-environment.pdf",
+      "sha256": "533fa32423008b93a0afd10981fdd4e3ce5c53d5921cc85ec6414ae3092af033",
+      "opened_locators": "Rendered PDF 18,19,28,29 visually inspected"
+    },
+    {
+      "working_path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "opened_locators": "PDF 206-209,213-217"
+    },
+    {
+      "working_path": "economy/resource/Indian Economy for Civil Services, Universities and Other Examinations by Ramesh Singh (z-lib.org).pdf",
+      "sha256": "b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32",
+      "opened_locators": "PDF 181,182,189,193,194,355-357"
+    },
+    {
+      "working_path": ".cache/coi-en-jul2024.pdf",
+      "sha256": "819ba7adc5e5ae4063f26c82472283ba682ddb662e5a7f864cf26984d99b26ed",
+      "opened_locators": "PDF32 and prior source manifest"
+    }
+  ],
+  "automated_checks": {
+    "five_subject_sections": "PASS",
+    "zero_U2013_U2014": "PASS",
+    "synthetic_arithmetic_8_percent_4_percent_500_units": "PASS"
+  },
+  "manual_checks": [
+    "CAD proposal belongs to draft Article1, 7.53.45 motion negatived inspected",
+    "Geography rendered source: Son joins Ganga; Narmada rift valley inspected",
+    "Selected secondary history sequence and formal transfer/proclamation distinction inspected",
+    "Current corridor/rates not certified from dated textbook",
+    "English examples reviewed by author for preserved actor/modality/conditions, not independently reviewed"
+  ],
+  "not_run": [
+    "independent scholarly source audit",
+    "independent pedagogical review",
+    "learner transfer testing",
+    "browser rendering",
+    "SVG construction and accessibility testing"
+  ],
+  "release_status": "PENDING_OWNER_REVIEW; DOWNSTREAM_DISPATCH_HOLD",
+  "deferred": "Chapter02"
+}

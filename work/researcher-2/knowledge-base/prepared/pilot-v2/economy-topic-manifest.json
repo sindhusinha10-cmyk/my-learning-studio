@@ -1,0 +1,18 @@
+{
+  "topic": "economy",
+  "evidence_ids": [
+    "R2-PILOT-E007",
+    "R2-PILOT-E008",
+    "R2-PILOT-E009"
+  ],
+  "source_ids": [
+    "SRC-b54b7e76decd629db8773cde9beff09c638d355aaaddbf9971a0cf322acc8f32"
+  ],
+  "page_scope": [
+    181,
+    189,
+    357
+  ],
+  "state": "PRODUCER_DRAFT_PARTIAL_PAGES",
+  "independent_review": "PENDING"
+}

@@ -1,0 +1,1015 @@
+{
+  "observed_utc": "2026-11-17T05:44:52.127438+00:00",
+  "source_commit": "291101cd21797584f084c8a9e225f1e3002dbfc3",
+  "scope": "34 canonical Polity chapter masters and ten current cross-subject POC files. Unconfirmed Researcher 1 authorship. Metrics are triage signals, not semantic/source acceptance.",
+  "files": [
+    {
+      "path": "subjects/economy/poc/rbi-repo-crr-slr-tools.md",
+      "kind": "poc",
+      "sha256": "74a49c922642e6a8659b5b87cfd6ca60d9f136401fdb75ee071b3a287299ce3a",
+      "title": "# RBI Monetary Policy Tools: Repo, Reverse Repo, CRR, and SLR",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 1,
+      "tail": "redit in the economy. - The RBI also uses *qualitative tools* (moral suasion, margin requirements, credit rationing, etc.) to direct credit quality and sectoral",
+      "citation_probe_matches": []
+    },
+    {
+      "path": "subjects/economy/poc/wpi-vs-cpi-inflation-types.md",
+      "kind": "poc",
+      "sha256": "aaa55592374ba8c4e0998ac0da019fdb76ca1e2069a2afa4fdc81ae6af5e07b5",
+      "title": "# WPI vs CPI: Types of Inflation",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 1,
+      "tail": "ys move in the same direction. They often diverge - for example, a spike in crude oil prices may increase WPI (manufactured products) more immediately than CPI,",
+      "citation_probe_matches": []
+    },
+    {
+      "path": "subjects/geography/poc/malwa-bundelkhand-physiography.md",
+      "kind": "poc",
+      "sha256": "b423386cb0855a7fe079f8b4d3e38e68ab9f778a2d0fa5d19a3fc0a3fe5c8beb",
+      "title": "# MP Physiography: Malwa and Bundelkhand",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 1,
+      "tail": "ted plateau with better agricultural potential and moderate industrial development, while Bundelkhand is an older, rocky, mineral-rich region with scarcer water",
+      "citation_probe_matches": []
+    },
+    {
+      "path": "subjects/geography/poc/narmada-son-satpura-physiography.md",
+      "kind": "poc",
+      "sha256": "7ac60bbfb238506be35db8be3104ac29fe0bcc6034157376f3f6dc9fb7a9daeb",
+      "title": "# MP Physiography: Narmada-Son Valley and Satpura-Maikal Range",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 1,
+      "tail": "sin (also west-flowing, but further south). Rivers originating in the Satpura and Maikal hills, including the Tawa, Denwa, and Wardha (in part), create a radial",
+      "citation_probe_matches": []
+    },
+    {
+      "path": "subjects/history/poc/1857-revolt-mp-key-leaders.md",
+      "kind": "poc",
+      "sha256": "b094415e5f8fc477b5c2dea6c0b0e37319b8c973d81f44c82a9ebba2b34ec567",
+      "title": "# 1857 Revolt in MP: Key Leaders",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 1,
+      "tail": "ifically. While iconic, she was primarily associated with Jhansi (UP), and her connection to MP is through the Gwalior region and her alliance with Tantia Tope.",
+      "citation_probe_matches": []
+    },
+    {
+      "path": "subjects/history/poc/1858-proclamation-impact.md",
+      "kind": "poc",
+      "sha256": "8563cd4e4d14bd1c46f8bf44888ece888f0f4f8d93d8f8b5f4381c88dd248084",
+      "title": "# 1858 Proclamation Impact: Queen Victoria's Proclamation",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 1,
+      "tail": "ct 1858, which formally established the British Raj's constitutional framework. The Proclamation was the policy statement; the Act was the legal implementation.",
+      "citation_probe_matches": []
+    },
+    {
+      "path": "subjects/language/poc/active-passive-voice.md",
+      "kind": "poc",
+      "sha256": "2c8027daf00ec14247c76469b7351ec8a4aef388d858c684958f0ca001dbc803",
+      "title": "# Active & Passive Voice in Official Correspondence",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 1,
+      "tail": " the original tense and meaning. The ability to identify the correct transformation pattern is a high-yield skill for scoring well in the general English paper.",
+      "citation_probe_matches": []
+    },
+    {
+      "path": "subjects/language/poc/precise-rules.md",
+      "kind": "poc",
+      "sha256": "f64c504d15a50e972d4bec2ec80b21fd9cf95dbc073645b0825d791fff6a5558",
+      "title": "# Official Voice & Pr\u00e9cis Rules: Conciseness and Clarity in Governance",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 1,
+      "tail": " interpretation, or comments. - **Changing the meaning**: The pr\u00e9cis must faithfully represent the original passage's intended meaning. Omitting a key qualifier",
+      "citation_probe_matches": []
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-01/ch-01a/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "be7e843ff368b49f23c89c2ffdbef32eb3f9e1c8e452c21343b383aa7aa3dfda",
+      "title": "# Master Chapter Blueprint: Chapter 01A : The Trading Company (1600 to 1757)",
+      "words": 313,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "01A",
+      "atoms": [
+        [
+          "01A.1",
+          "The Royal Charter of 1600 and The Surat Mercantile Foothold (1600-1615)"
+        ],
+        [
+          "01A.2",
+          "The Farrukhsiyar Farman of 1717 and The Dastak Friction (1717-1757)"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-01/ch-01b/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "6fcf69a093e8a05af07d221b1645a76149bdda2b7f57335e81c639e7d36e4cca",
+      "title": "# Master Chapter Blueprint: Chapter 01B : Company Rule and Parliamentary Control (1765 to 1853)",
+      "words": 406,
+      "physical_lines": 27,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 8,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "01B",
+      "atoms": [
+        [
+          "01B.1",
+          "The 1765 Treaty of Allahabad, Diwani Settlement and Dual Government"
+        ],
+        [
+          "01B.2",
+          "The Regulating Act of 1773 and The Crisis of 1774 to 1781"
+        ],
+        [
+          "01B.3",
+          "Pitt's India Act of 1784 to Charter Act of 1853: Progressive Centralization"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-01/ch-01c/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "7174a82bbf86961d127fb83b7e94fa411dd0bffd829659af8cef9fd690233477",
+      "title": "# Master Chapter Blueprint: Chapter 01C : Crown Rule and Constitutional Devolution (1858 to 1947)",
+      "words": 376,
+      "physical_lines": 27,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 8,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "01C",
+      "atoms": [
+        [
+          "01C.1",
+          "The Government of India Act 1858 and The Indian Councils Acts of 1861 and 1892"
+        ],
+        [
+          "01C.2",
+          "Morley-Minto Reforms 1909 to Montagu-Chelmsford Reforms 1919 (Dyarchy)"
+        ],
+        [
+          "01C.3",
+          "The Government of India Act 1935 and Indian Independence Act 1947"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-02/ch-02/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "7f7dcdb0cf2a0c31c767bf36330493f2285a6c641427640e681e60097e6a0ac4",
+      "title": "# Master Chapter Blueprint: Chapter 02 : Making of the Constitution (1946 to 1949)",
+      "words": 307,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "02",
+      "atoms": [
+        [
+          "02.1",
+          "Cabinet Mission Plan to Assembly Elections: Representation Mathematics"
+        ],
+        [
+          "02.2",
+          "The Drafting Process, Committees and Enactment (1947-1949)"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-02/ch-03a/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "ce1bfb7ab2640724fb2f9f44d6361109dd167d8aa5c79342c81548bda09fa1a6",
+      "title": "# Master Chapter Blueprint: Chapter 03A : The Assembly Architecture and Debates",
+      "words": 283,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "03A",
+      "atoms": [
+        [
+          "03A.1",
+          "Key Personalities, Philosophical Anchors and Major Committees"
+        ],
+        [
+          "03A.2",
+          "Debates on National Language, Secularism and Uniform Civil Code"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-02/ch-03b/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "ca567638c9e916ff3e630aebcf176ecffd6f207abfe845efb4c2bae563297fe8",
+      "title": "# Master Chapter Blueprint: Chapter 03B : Charges, Criticisms and Forensic Defense",
+      "words": 215,
+      "physical_lines": 21,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 6,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "03B",
+      "atoms": [
+        [
+          "03B.1",
+          "Churchill Charges and The Forensic Assembly Defense"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-02/ch-03c/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "fb412b1ad60a3d3b9cc49f729172046d49b144df7bc23b76e374690b27580cc8",
+      "title": "# Master Chapter Blueprint: Chapter 03C : The Constitutional Legacy and Living Document",
+      "words": 214,
+      "physical_lines": 21,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 6,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "03C",
+      "atoms": [
+        [
+          "03C.1",
+          "The Living Constitution and Transformative Constitutionalism"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-02/ch-05/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "32b3ba49bb3d236430e6b79c71f75032d117949225392dd179a52454b476153e",
+      "title": "# Master Chapter Blueprint: Chapter 05 : The Preamble",
+      "words": 293,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "05",
+      "atoms": [
+        [
+          "05.1",
+          "Textual Architecture, Sovereign Values and 42nd Amendment"
+        ],
+        [
+          "05.2",
+          "The Legal Status of the Preamble: Berubari to Kesavananda and Beyond"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-03/ch-06/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "065b215722c286dacf8aa835cb2f69587c49129d08d0b620f86849cd2e365d7c",
+      "title": "# Master Chapter Blueprint: Chapter 06 : Citizenship (Articles 5 to 11)",
+      "words": 302,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "06",
+      "atoms": [
+        [
+          "06.1",
+          "Constitutional Provisions at Commencement (Articles 5 to 11)"
+        ],
+        [
+          "06.2",
+          "Citizenship Act 1955, CAA 2019 and The 2024 Rules Implementation"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-03/ch-07/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "fd278d0d6721ca1fa958f07790d528431e9cc988857b8ba2cccfbb699028806f",
+      "title": "# Master Chapter Blueprint: Chapter 07 : Union and its Territory (Articles 1 to 4)",
+      "words": 364,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "07",
+      "atoms": [
+        [
+          "07.1",
+          "Territorial Organization, Cession and Article 3 Safeguards"
+        ],
+        [
+          "07.2",
+          "State Reorganization: 1956 to J&K Reorganization and 2023 SC Verdict"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-04/ch-08a/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "9ad2af28936a1ff3ec095da484c2b7f1575a8fc7a672750d67d33c8eab9b96fa",
+      "title": "# Master Chapter Blueprint: Chapter 08A : Architecture of Rights (Articles 12 and 13)",
+      "words": 322,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "08A",
+      "atoms": [
+        [
+          "08A.1",
+          "Definition of State under Article 12 and Judicial Expansion"
+        ],
+        [
+          "08A.2",
+          "Judicial Review, Doctrine of Eclipse and Severability under Article 13"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-04/ch-08b/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "86c5c3cf6582b7cedb6710e2818b1bd48f933742452bf3193965edeb7092667d",
+      "title": "# Master Chapter Blueprint: Chapter 08B : Equality and Freedom (Articles 14 to 22)",
+      "words": 515,
+      "physical_lines": 27,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 8,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "08B",
+      "atoms": [
+        [
+          "08B.1",
+          "Right to Equality (Articles 14 to 18) and Affirmative Action"
+        ],
+        [
+          "08B.2",
+          "Six Fundamental Freedoms (Article 19) and Reasonable Restrictions"
+        ],
+        [
+          "08B.3",
+          "Protection of Life, Liberty and Due Process (Articles 20, 21, 22)"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-04/ch-08c/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "7b7e21c5d0913c1792cd9e8cd920769fc0951c572625d383040deaa992364867",
+      "title": "# Master Chapter Blueprint: Chapter 08C : Exploitation, Religion, Culture and Remedies (Articles 23 to 35)",
+      "words": 372,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "08C",
+      "atoms": [
+        [
+          "08C.1",
+          "Anti-Exploitation and Freedom of Religion (Articles 23 to 28)"
+        ],
+        [
+          "08C.2",
+          "Cultural Rights, Minority Rights and Constitutional Remedies (Articles 29 to 32)"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-04/ch-09/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "9c801c1074a9c677fede697f48e973478b69fd5cdb7d5a2db372534742fc0fa1",
+      "title": "# Master Chapter Blueprint: Chapter 09 : Directive Principles of State Policy (Part IV)",
+      "words": 347,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "09",
+      "atoms": [
+        [
+          "09.1",
+          "Classification, Philosophical Triad and Non-Justiciable Primacy"
+        ],
+        [
+          "09.2",
+          "Fundamental Rights vs DPSP: Harmonious Construction Odyssey"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-04/ch-10/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "8272ddb1f02e8b2526b07941bbc52f6b497e38799581f7ecd2b83a1df36b727b",
+      "title": "# Master Chapter Blueprint: Chapter 10 : Amendment of the Constitution and Basic Structure (Article 368)",
+      "words": 365,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "10",
+      "atoms": [
+        [
+          "10.1",
+          "Article 368 Procedure, Special Majorities and Federal Ratification"
+        ],
+        [
+          "10.2",
+          "The Basic Structure Odyssey: Shankari Prasad to Kesavananda and 2024 Benches"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-05/ch-11/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "bdc918f413bddd7be8260eceb29c233dd3e13ef1114af5967b95b5252200800c",
+      "title": "# Master Chapter Blueprint: Chapter 11 : System of Government (Westminster vs Presidential)",
+      "words": 325,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "11",
+      "atoms": [
+        [
+          "11.1",
+          "Parliamentary vs Presidential Architecture (Westminster Adaptation)"
+        ],
+        [
+          "11.2",
+          "Federal vs Unitary Dynamics (Quasi-Federal Matrix and Cooperative Federalism)"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-05/ch-12/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "4322b3407f4e6bccc082bfff045debf8dce79f20e3dd241aafc070c551babe23",
+      "title": "# Master Chapter Blueprint: Chapter 12 : Union Executive (President, VP, PM and Council)",
+      "words": 362,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "12",
+      "atoms": [
+        [
+          "12.1",
+          "The President of India: Election Mathematics, Pardoning and Ordinance Powers"
+        ],
+        [
+          "12.2",
+          "Prime Minister, Council of Ministers and Real Executive Authority"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-05/ch-13/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "260592e33b3e2d705c606c12f2ef69ff3c4eba1eae39bc7ac9bc1a8d1db28638",
+      "title": "# Master Chapter Blueprint: Chapter 13 : Union Legislature (Two Houses, Lawmaking and Committees)",
+      "words": 503,
+      "physical_lines": 27,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 8,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "13",
+      "atoms": [
+        [
+          "13.1",
+          "Two Houses of Parliament: Composition, Representation and Federal Balance"
+        ],
+        [
+          "13.2",
+          "Parliamentary Lawmaking, Money Bills and Budgetary Procedure"
+        ],
+        [
+          "13.3",
+          "Parliamentary Committees and Tenth Schedule Anti-Defection Machinery"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-05/ch-14/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "9256be683d815ea0f9b13bd2383b97af6404224a9d74cf8852fef43cd8899ec6",
+      "title": "# Master Chapter Blueprint: Chapter 14 : State Executive (Governor, CM and Advocate General)",
+      "words": 346,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "14",
+      "atoms": [
+        [
+          "14.1",
+          "The Governor: Constitutional Role, Discretionary Powers and Bill Assent Stand-offs"
+        ],
+        [
+          "14.2",
+          "Chief Minister, State Council of Ministers and Advocate General"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-05/ch-15/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "cf3165e3f34ebe1635de820bfedabcf09a19b6fad557e39c350d5590e05f3dfb",
+      "title": "# Master Chapter Blueprint: Chapter 15 : State Legislature (Vidhan Sabha and Vidhan Parishad)",
+      "words": 280,
+      "physical_lines": 21,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 6,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "15",
+      "atoms": [
+        [
+          "15.1",
+          "Vidhan Sabha vs Vidhan Parishad: Creation, Abolition and Power Imbalance"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-06/ch-16/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "679756d9aa5a3bb8afe60dcda8e555ab634aa99268c243cb59a693eca92e4e44",
+      "title": "# Master Chapter Blueprint: Chapter 16 : The Supreme Court of India",
+      "words": 368,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "16",
+      "atoms": [
+        [
+          "16.1",
+          "Composition, Appointment (Collegium vs NJAC) and Removal of Judges"
+        ],
+        [
+          "16.2",
+          "Jurisdictional Matrix: Original, Appellate, Advisory and Curative Jurisdiction"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-06/ch-17/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "00d3372871ee2e9b7a361d455245cfd6a294ac5ab661fe941b1c02aea77e4e69",
+      "title": "# Master Chapter Blueprint: Chapter 17 : High Courts and Subordinate Courts",
+      "words": 269,
+      "physical_lines": 21,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 6,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "17",
+      "atoms": [
+        [
+          "17.1",
+          "High Courts: Writ Jurisdiction (Art 226 vs Art 32) and Supervisory Control"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-07/ch-18/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "4abe035801c55528b06179047c34bc6baa2705918a791c509c3331bf0a2c5c2d",
+      "title": "# Master Chapter Blueprint: Chapter 18 : Emergency Provisions (Articles 352, 356 and 360)",
+      "words": 395,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "18",
+      "atoms": [
+        [
+          "18.1",
+          "National Emergency (Article 352) and The 44th Amendment Firewall"
+        ],
+        [
+          "18.2",
+          "President's Rule (Article 356) and The S.R. Bommai Landmark Shield"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-07/ch-19/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "b84f6eaf8d60f1231045ade8349abc49183f2d5732f5cc74746d2290ddaaa046",
+      "title": "# Master Chapter Blueprint: Chapter 19 : Centre-State Relations (Legislative, Administrative and Financial)",
+      "words": 348,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "19",
+      "atoms": [
+        [
+          "19.1",
+          "Legislative Relations and Seventh Schedule Subject Distribution"
+        ],
+        [
+          "19.2",
+          "Financial Relations: GST Council and 16th Finance Commission Dynamics"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-07/ch-20/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "874bd2d22ad1b1425a537ef3743db8fa0f79ab20da627daef5cdff5d880fa543",
+      "title": "# Master Chapter Blueprint: Chapter 20 : Inter-State Relations and Zonal Councils",
+      "words": 248,
+      "physical_lines": 21,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 6,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "20",
+      "atoms": [
+        [
+          "20.1",
+          "Inter-State Water Disputes and Zonal Councils"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-08/ch-21/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "b9ea2231de4dd69fcd67f8d6612e5d6acce9452e17b079f3a33ec25f796ab60d",
+      "title": "# Master Chapter Blueprint: Chapter 21 : Local Government (Panchayats, Municipalities and PESA)",
+      "words": 383,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "21",
+      "atoms": [
+        [
+          "21.1",
+          "The 73rd Amendment Act 1992: Three-Tier Panchayati Raj Architecture"
+        ],
+        [
+          "21.2",
+          "74th Amendment Act Municipalities and PESA Act 1996 (MP PESA Rules 2022)"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-08/ch-22/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "ed5deef39cdf6baade6596259e6961d367d8fe0ef686cc31c4337b9c02767ece",
+      "title": "# Master Chapter Blueprint: Chapter 22 : Union Territories and Scheduled/Tribal Areas",
+      "words": 265,
+      "physical_lines": 21,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 6,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "22",
+      "atoms": [
+        [
+          "22.1",
+          "Fifth and Sixth Schedules: Tribal Advisory Councils vs Autonomous District Councils"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-09/ch-23/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "128ef8abc1b1e87d8279c1efdaa643dbdec63b9426d83aa8be56b4732f2f1642",
+      "title": "# Master Chapter Blueprint: Chapter 23 : Constitutional Bodies (ECI, CAG, UPSC, Finance Commission, SPSC)",
+      "words": 513,
+      "physical_lines": 27,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 8,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "23",
+      "atoms": [
+        [
+          "23.1",
+          "Election Commission of India (Article 324) and The 2023 Appointment Act"
+        ],
+        [
+          "23.2",
+          "Comptroller and Auditor General of India (Articles 148 to 151)"
+        ],
+        [
+          "23.3",
+          "UPSC, MP SPSC (Articles 315 to 323) and National Commissions (SC, ST, BC)"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-09/ch-24/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "09d2fe6080fa4228d2d7c089647d096d82b9256e1382e5ef35e92dcaf26b73a5",
+      "title": "# Master Chapter Blueprint: Chapter 24 : Non-Constitutional and Statutory Bodies (NITI, NHRC, CIC, CVC, Lokpal)",
+      "words": 367,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "24",
+      "atoms": [
+        [
+          "24.1",
+          "NITI Aayog: Cooperative Federalism, Team India and Think Tank Architecture"
+        ],
+        [
+          "24.2",
+          "Anti-Corruption and Rights Machinery: Lokpal, CVC, CIC and NHRC"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-09/ch-25/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "7303ae4415a7d5bc2cb202be73c524d5a70e7bc0a65baad96e5f76cfbfaa7234",
+      "title": "# Master Chapter Blueprint: Chapter 25 : Regulatory and Quasi-Judicial Bodies (CCI, NGT, TRAI, SEBI)",
+      "words": 255,
+      "physical_lines": 21,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 6,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "25",
+      "atoms": [
+        [
+          "25.1",
+          "Regulatory Authorities: CCI, SEBI, TRAI and The National Green Tribunal (NGT)"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-10/ch-26/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "8c833ea0181eef873244ddd1cb864edf054979125da0422befbe633ddaf63cdb",
+      "title": "# Master Chapter Blueprint: Chapter 26 : Elections, RPA and Electoral Reforms",
+      "words": 380,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "26",
+      "atoms": [
+        [
+          "26.1",
+          "Representation of the People Acts (RPA 1950 vs RPA 1951) and Disqualifications"
+        ],
+        [
+          "26.2",
+          "Electoral Reforms, Simultaneous Elections (Kovind Committee) and Electoral Bonds"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-10/ch-27/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "1b3469e2d196ba643a89699e8c48f673467a3e21a52c5b867201acf14da15957",
+      "title": "# Master Chapter Blueprint: Chapter 27 : Public Administration, Good Governance and DPI",
+      "words": 410,
+      "physical_lines": 24,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 7,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "27",
+      "atoms": [
+        [
+          "27.1",
+          "Citizen's Charter, Sevottam Model and Digital Public Infrastructure (DPI)"
+        ],
+        [
+          "27.2",
+          "Right to Information (RTI Act 2005) and The DPDP Act 2023 Interface"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-10/ch-28/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "cec2d2e93d3d0deeb02a286a83d4c84aa85cf49513ac14cdf49a87e2bca22c06",
+      "title": "# Master Chapter Blueprint: Chapter 28 : Prelims Exam Laboratory (Methodology and PYQ Trends)",
+      "words": 261,
+      "physical_lines": 21,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 6,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "28",
+      "atoms": [
+        [
+          "28.1",
+          "Prelims Elimination Architecture and MPPSC Past 15-Year Trend Matrix"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/01-blueprints/canonical/part-10/ch-29/00-chapter-master-blueprint.md",
+      "kind": "chapter",
+      "sha256": "0fd80659599d1508e820d83188aab2d81543d48e7df3ff101c76b84aa7928fa2",
+      "title": "# Master Chapter Blueprint: Chapter 29 : Mains Answer Writing Laboratory (3, 5 and 11 Markers)",
+      "words": 276,
+      "physical_lines": 21,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 6,
+      "inline_mechanism_count": 0,
+      "tail": "iagrams.\n- Canonical Sources: Exclusively Bare Acts, CAD Debates (Vols 1 to 12), Granville Austin, D.D. Basu, Dr. B.R. Ambedkar, and M. Laxmikanth 8th Edition.\n",
+      "citation_probe_matches": [],
+      "chapter_id": "29",
+      "atoms": [
+        [
+          "29.1",
+          "3-Marker, 5-Marker and 11-Marker Execution Frameworks with Strict Word Limits"
+        ]
+      ],
+      "last_change": "cec381bedef6e3b9b4643bf97009e248a64ee539 feat(kilo): update 01A.4 and 01A.5 per Chief directives - 01A.4: Dastak abuse revenue with Dutt & Majumdar estimates; 01A.5: Diwani bridge dual-government mechanism retained to Regulating Act 1773"
+    },
+    {
+      "path": "subjects/polity/poc/justice-liberty-equality-42nd-amendment.md",
+      "kind": "poc",
+      "sha256": "4aa0df56af66d17c33036de18816be1bf1512cd8d7ac7e1e6aa97032d5254f50",
+      "title": "# Justice, Liberty, Equality & the 42nd Amendment",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 1,
+      "tail": "blic\" - the amendment added \"Socialist\" and \"Secular\" but did not remove \"Democratic.\" - **Trap 2**: Confusing Fundamental Rights with Directive Principles. FRs",
+      "citation_probe_matches": []
+    },
+    {
+      "path": "subjects/polity/poc/preamble-core-keywords.md",
+      "kind": "poc",
+      "sha256": "810c5f923f167f17aff5116ce32e4e4c4e7dbe34ca7a80abaa084dfa239ade63",
+      "title": "# Preamble Core Keywords: Sovereign, Socialist, Secular, Democratic, Republic",
+      "words": 550,
+      "physical_lines": 1,
+      "em_dash_count": 0,
+      "en_dash_count": 0,
+      "block_headings": 1,
+      "inline_mechanism_count": 2,
+      "tail": "ts territory and externally, it holds supreme authority. - Socialist: Democratic socialism aims to achieve economic and social equality through democratic means",
+      "citation_probe_matches": []
+    }
+  ]
+}

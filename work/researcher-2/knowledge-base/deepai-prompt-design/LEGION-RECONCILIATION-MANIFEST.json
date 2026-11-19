@@ -1,0 +1,36 @@
+{
+  "status": "MAPPING_BOUND_H20_P0_P1_READY_LOCAL_EXECUTION_NOT_DISPATCHED",
+  "factory_input_commit": "ef6862eb",
+  "supersedes": "e8aceafd supply manifest only for updated input/mapping/listener status; previous source sample retained",
+  "routing_admission": "NOT_RUN",
+  "independent_subagents": "NOT_AVAILABLE_NOT_DISPATCHED",
+  "factory_mailbox_modified": false,
+  "listener_test": "unchanged --verify executed twice in isolated temporary mailbox; no Kilo/model calls",
+  "format_conflicts": "owner anti-template direction preserved; targeted architect clarification requested",
+  "files": [
+    {
+      "path": "work/RESEARCHER2-PLAN.md",
+      "sha256": "0b8eef8634579d65ff6bd50a29b6ffd666d6c94bf4d19181b97e086efafb7ce3"
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-STREAM-B-LAUNCH.md",
+      "sha256": "5156aeeb8d610a86572dfae98801c72550148c96791fb21053525f262f7285a8"
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-RECONCILIATION-REVIEW.md",
+      "sha256": "2805265c011ac496650aec79249835897e51b27b1502d8aab2faf1d36657d7ee"
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-CHIEF1-BRIEF.md",
+      "sha256": "d7816bdad71a49553556bc6df59c25abf02e2658aee35ad91d06281a058df34d"
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/deepai-prompt-design/H20-KILO-FIRST-TASK.md",
+      "sha256": "9db5130baef2920a389ae4b642fc4a3659d94eaca0ddd545c542a11686a5a48e"
+    },
+    {
+      "path": "work/researcher-2/knowledge-base/deepai-prompt-design/LEGION-LISTENER-REVIEW-TESTS.json",
+      "sha256": "b3c0928c34ef5c18a7aabc62dc209e7abaabfe1f451f733726fe4b672af58c3b"
+    }
+  ]
+}

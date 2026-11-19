@@ -1,0 +1,25 @@
+[
+  {
+    "path": "polity/resource/Indian Polity  8e (M Laxmikanth) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "sha256": "b399e02193b787c06125c66f81a9498bb3c32d9c3f787351b00b40efa948a510",
+    "pdf_pages": 1198,
+    "candidate_pages": [
+      203,
+      428,
+      433,
+      987
+    ]
+  },
+  {
+    "path": "polity/resource/Introduction To The Constitution Of India (Dr. Durga Das Basu) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "sha256": "625dee01354bff17d21bc222ed388fd5a1757bcbda8d20013a31ee1e5c8de302",
+    "pdf_pages": 513,
+    "candidate_pages": []
+  },
+  {
+    "path": "polity/resource/JN Pandey - constitution (JN Pandey) (Z-Library).pdf",
+    "sha256": "25d86f1f3c7f9723771fbe396cab1682506bbadf2281226ec2861cd1995c95d1",
+    "pdf_pages": 550,
+    "candidate_pages": []
+  }
+]
