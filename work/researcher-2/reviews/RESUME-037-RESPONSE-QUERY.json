@@ -1,0 +1,18 @@
+{
+  "sent": [
+    {
+      "to": "chief",
+      "id": "6c3cdc9ac7e1473d97dc227f7db35573"
+    },
+    {
+      "to": "coordinator",
+      "id": "9a0ca0d1496a4d8887b9d20d9eb821a8"
+    }
+  ],
+  "r2_scan_unread": 0,
+  "scan_errors": [],
+  "cause": "UNKNOWN_REQUESTED_ACTUAL_DIAGNOSIS",
+  "reply_status": "PENDING",
+  "original_overnight_request": "e8461fbcff484f6b93ba73b862c27e5d",
+  "limits": "PublishedfollowupdoesnotwakeChiefchat;noChiefACKwrittenbyR2."
+}
