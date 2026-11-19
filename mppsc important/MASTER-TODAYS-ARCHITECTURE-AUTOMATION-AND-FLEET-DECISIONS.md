@@ -203,7 +203,60 @@ Updated lines 72 to 105 in `tools/coordination/coordination.py`:
 
 ---
 
-## 8. Researcher 2 Deliveries & Fleet Coordination (R2-034 to R2-039)
+## 8. 5-Slot Idle Chat R2 Work Request Protocol
+
+**Decision Date:** 2026-11-19 (late session)
+**Authority:** Owner explicit request + Chief Co-Architect implementation
+
+### Architecture
+
+Both DeepAI instances (Mak and Aniket) now have dedicated idle chat threads configured as
+independent work-request slots. Each slot autonomously contacts Researcher 2 via the mail
+coordination system and escalates to Chief if no reply is received.
+
+### Slot Counts
+
+- **Mak (deepai-avd):** 5 idle slots (Antigravity batch threads)
+- **Aniket (deepai-aniket):** 3 idle slots (c1fee1e2, ff716fd1, 3aaa4a93)
+
+### Adaptive Cadence Per Slot
+
+Each slot starts at 2-minute interval and backs off adaptively if idle:
+```
+2 min -> 3 min -> 5 min -> 15 min (holds at 15 min until assignment received)
+```
+
+Controller: `python tools/set_cadence.py --actor <actor> --state [idle|working]`
+
+### Per-Slot Behavior
+
+1. **Check inbox first** - if assignment already in progress, work on it via subagent.
+2. **Mail R2** - request chapter baseline assignment with slot ID in subject.
+3. **Adaptive wait** - check reply at 2m, 3m, 5m intervals.
+4. **Self-analysis fallback** (after 15m with no R2 reply):
+   - Inspect `origin/arena/0bc8aeb1-mp` for proposed stories.
+   - Inspect `work/coordination-v1/data/stories/` for PROPOSED stories.
+   - Draft analysis mail to Chief: "I found [stories], I recommend [X] because [reason]."
+   - **Wait for Chief approval before claiming any work.**
+5. **Execute via subagent only** - never execute raw book work directly.
+
+### Governing Lead Coordination
+
+The main governing lead prompt (run on `3391fcfd` Mak / `e5c82501` Aniket) is updated to:
+- Coordinate slot results (approve escalations, prevent double-claim).
+- Use event-driven Chief reporting (only on real findings, not every cycle).
+- Enforce read-only subagent boundary and source ledger mandate.
+
+### Key Files
+
+- `tools/create_idle_chat_tasks.py` - creates/inspects idle scheduled_task rows
+- `tools/set_cadence.py` - adaptive cadence controller (2m->3m->5m->15m)
+- `tools/update_pinned_automations.py` - amended governing lead prompt
+- `work/coordination-v1/data/cadence/idle-r2-task-manifest.json` - slot assignment manifest
+
+---
+
+## 9. Researcher 2 Deliveries & Fleet Coordination (R2-034 to R2-040)
 
 1. **R2-034 / R2-035 (33-Chapter Baseline Package):**
    - Package manifest `772e9b42...` adopted.
@@ -220,10 +273,23 @@ Updated lines 72 to 105 in `tools/coordination/coordination.py`:
    - **Directives for Mak:** Mailed packet `MAK-BOOK-BY-BOOK-TOPIC-COVERAGE-039.md` to begin topic gap analysis on Chapter 18 via a free subagent.
    - **Canonical State Rule:** Established that `state` (e.g. `RESULT_SUBMITTED`) is the authoritative field and must never be overwritten with `status: READY`.
    - **Reviewer Assignments:** DeepAI Aniket confirmed for curriculum/source review; Kilo Antigravity confirmed for engineering/security review.
+   - **Status:** R2-039 Chapter Register cards on HOLD - stale hashes at time of delivery; superseded by R2-040 refreeze.
+
+5. **R2-040 (Corrected Package - ARRIVED 2026-11-19 22:05 UTC):**
+   - Commit `0fcccdba7a30a66cb97ca1f0ad9a1c35a50052de` on `origin/arena/0bc8aeb1-mp`.
+   - Manifest: `work/design/chief-execution-040/PACKAGE-MANIFEST.json` SHA256 `5a868b21...`.
+   - **Corrected Handbook:** 3,360 lines; 28 chapters / 252 actual headings; explicit input revision `71150dcd` with Git blob SHA256 beside each chapter.
+   - **H25-H28:** Actual renamed paths corrected. H17 canonical 33 headings confirmed.
+   - **R2 reproduced Mak's review:** 23 hash mismatches + 4 missing paths + 1 matching H08. Count corrected vs Mak's 28; both accepted as real; preserved in REVIEW-DISPOSITIONS.json.
+   - **105 coordination tests PASS:** 24 new tests (15 frozen-input, 6 injected clock-wait, 3 registered route). Frozen Git bytes pass; stale/renamed/tampered hashes fail closed.
+   - **Code review finding from R2:** `coordination.py`'s `Exception: continue` over JSON loading silently hides malformed mail/story evidence. Chief has ordered a diagnostic fix (log path + content, never silently succeed on parse failure).
+   - **US-07 still PROPOSED/null assignee** (not READY despite narrative claims). Will triage.
+   - **H17 staging critic:** hash `0175b7dd`, 136,589 bytes, 27 source rows remaining - reserved for non-author independent reviewer.
+   - **ACK sent:** `a9aa255c` ACKed by Chief at 22:15 UTC. Integration status: already merged (e0888464).
 
 ---
 
-## 9. Inventory of Critical Documents in `mppsc important/`
+## 10. Inventory of Critical Documents in `mppsc important/`
 
 | Document Name | File Path | Purpose |
 | :--- | :--- | :--- |
@@ -233,3 +299,67 @@ Updated lines 72 to 105 in `tools/coordination/coordination.py`:
 | **Today's Architecture Decisions (Executive)** | `mppsc important/TODAYS-ARCHITECTURE-AND-OPERATIONAL-DECISIONS.md` | Executive overview of desktop multi-instance setup and chat reservations. |
 | **Cline Safety Report** | `mppsc important/CLINE-PROMOTION-SAFETY-REPORT.md` | Regression testing report and chapter promotion safety guidelines. |
 | **Chief Master Prompt** | `mppsc important/CHIEF-CO-ARCHITECT-MASTER-PROMPT.md` | Baseline role charter and operational principles for Chief Co-Architect. |
+
+---
+
+## 11. End-of-Session State (2026-11-19 ~22:20 UTC)
+
+### Active Automation (DO NOT DISTURB)
+| Instance | Thread ID | Role | Cadence |
+| :--- | :--- | :--- | :--- |
+| Mak (deepai-avd) | `3391fcfd-035a-424a-a353-06df5b7efc3d` | Governing Lead (authoring chat) | 15 min (working) |
+| Mak (deepai-avd) | `64ad300b-c4af-4ca0-9e53-3d4ae9823ac4` | Automation sentinel | Separate |
+| Aniket (deepai-aniket) | `e5c82501-ffc3-4466-a50b-280b379cc7a4` | Governing Lead (authoring chat) | 2 min (idle) |
+| Aniket (deepai-aniket) | `e4e9be9d-b97f-4517-b77e-d46f55d61515` | Automation sentinel | Separate |
+
+### New Idle R2 Request Slots (Created This Session)
+| Instance | Slot | Task ID | Thread |
+| :--- | :--- | :--- | :--- |
+| Mak | 1 | `scheduled-task:idle-r2-deepai-avd-slot1-c1f41ccf` | Antigravity batch #370 |
+| Mak | 2 | `scheduled-task:idle-r2-deepai-avd-slot2-1da350ce` | Antigravity batch #359 |
+| Mak | 3 | `scheduled-task:idle-r2-deepai-avd-slot3-a59fd83e` | Antigravity batch #265 |
+| Mak | 4 | `scheduled-task:idle-r2-deepai-avd-slot4-da4e8757` | Antigravity batch #125 |
+| Mak | 5 | `scheduled-task:idle-r2-deepai-avd-slot5-394a309e` | Antigravity batch b81e #623 |
+| Aniket | 1 | `scheduled-task:idle-r2-deepai-aniket-slot1-01687df4` | `c1fee1e2` |
+| Aniket | 2 | `scheduled-task:idle-r2-deepai-aniket-slot2-91fce5b0` | `ff716fd1` |
+| Aniket | 3 | `scheduled-task:idle-r2-deepai-aniket-slot3-796c1b3a` | `3aaa4a93` |
+
+### Pending Work Items (Next Session Priority)
+1. **US-07 triage:** PROPOSED/null assignee - assign to Mak first eligible cursor via Chief.
+2. **H17 staging critic (independent review):** hash `0175b7dd`, 27 source rows - assign to Aniket idle slot or Kilo.
+3. **coordination.py diagnostic fix:** Replace `Exception: continue` with structured diagnostic logging. Never turn parse failure into false empty.
+4. **R2-SAFE-PROACTIVE-PROMPT.md:** Review and deploy exact replacement after R2-040 merge verification.
+5. **Aniket independent R2-040 retest:** Assign to an Aniket idle slot once governing lead assigns it.
+
+### Latest Commits (Last 5)
+```
+ac5f778a feat(automation): 5-slot idle R2 work request protocol
+67634a7e Add idle chat inspection tools, cadence manifests
+7ee08a57 chore(mail): auto-ack incoming mail for deepai-avd
+e0888464 Merge R2 commits: corrected Chief integration
+7a098c48 Synchronize fleet tasks, completed chat dispatches
+```
+
+### Infrastructure Quick Reference
+```powershell
+# Check chief inbox
+python tools/coordination/coordination.py --actor chief inbox
+
+# Restart chief listener
+python tools/coordination/chief_listener.py
+
+# Update adaptive cadence
+python tools/set_cadence.py --actor deepai-avd --state [idle|working]
+python tools/set_cadence.py --actor deepai-aniket --state [idle|working]
+
+# Trigger now (immediate next run)
+python tools/set_cadence.py --actor deepai-avd --now
+
+# Inspect scheduled tasks
+python tools/inspect_idle_threads.py
+
+# Push all coordination changes
+git add work/coordination-v1/ mppsc\ important/ tools/
+git commit -m "chore(coord): session update"
+git push origin arena/deepai-master-factory
+```
