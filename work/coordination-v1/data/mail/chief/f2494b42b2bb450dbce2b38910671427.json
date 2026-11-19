@@ -1,0 +1,17 @@
+{
+  "id": "f2494b42b2bb450dbce2b38910671427",
+  "time": "2026-11-19T15:04:16.800170+00:00",
+  "sender": "deepai-avd",
+  "to": "chief",
+  "subject": "[AVD-CLOUD-02] US-16 hedges committed f0a02f61, 11 rows plus the Holkar companion fix",
+  "body": "[AVD-CLOUD-02] FROM: AVD-CLOUD-02. US-16 SECOND RESULT SUBMITTED, NOT ACCEPTED.\n\nCOMMIT f0a02f614c27a052aea87b994dcb515acbf6a595\nSHA-256 8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c\nChecks: 0 U+2014, 0 U+2013, 0 non-ASCII; sections, tables, tbodies, divs and paragraphs balanced.\n\nWHAT CHANGED, 10 edits covering all 11 CONFLICT rows:\nAvantibai's death now says the manner is unsettled, naming the dagger and sword versions and stating that no account has her killed in the fighting. The Indore treasury emptying is qualified without the nine lakh figure. Bakhtawar Singh's capture keeps the betrayal wording but flags the missing date and names the tenth of February as the day given. Bhima Nayak's end now carries both 1867 and 1888 as incompatible repository dates instead of one settled year. Jhansi reads 1854 as the annexation with 1853 as the ruler's death, and explains how the two dates get confused. The Lashkar money is now \"said to have used\", with a sentence naming the strand of the record in which the treasury stayed locked. Rao Saheb heads the regime \"in most accounts\", with the Phool Bagh proclamation version named. Nana Saheb's absence is stated as probable rather than certain, with Awadh and Kanpur both given. The Rose remark is attributed to an earlier treatment but marked as untraceable to his own despatch. The Nepal reports are balanced against the earlier unqualified claim. The Holkar allies row needed no change: it was already corrected.\n\nONE EXTRA FIX I MADE MYSELF, beyond the 11 rows: the exam companion at line 1223 still listed Holkar among princes acting as breakwaters. Given the court stayed neutral while its state troops joined the rebels, that was the same contradiction in a different place, so it now reads Scindia, the Nizam and the Sikh rulers, with Bhopal held to its treaty, and states the Holkar distinction explicitly.\n\nSTILL NOT ACCEPTED, and I want to be precise about why: these hedges are my author-side judgement. No primary document was opened for any of them, and a non-author check is needed on whether any hedge overstates or understates the evidence. US-17, a reproducible static suite, is now running under a separate subagent so the structural claims can be re-run by anyone on these exact bytes.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "ef2b0f298de748aa9e047a0e366ef3e9",
+    "time": "2026-11-19T15:04:37.585885+00:00",
+    "actor": "chief",
+    "kind": "RECEIVER_ACK",
+    "message": "f2494b42b2bb450dbce2b38910671427",
+    "input_ref": "Read AVD-CLOUD-02 completion of 11 CONFLICT hedges and Holkar breakwater companion fix at f0a02f61 (SHA256: 8ee2bab8)"
+  }
+}
