@@ -26,8 +26,8 @@ def get_desktop_windows():
             w = rect[2] - rect[0]
             h = rect[3] - rect[1]
             if w > 200 and h > 200:
-                if title in ["DeepAI Code", "Kilo"] or "DeepSeek" in title or "Claude" in title:
-                    tag = "deepai" if "DeepAI" in title else ("kilo" if "Kilo" in title else ("claude" if "Claude" in title else "deepseek"))
+                if title in ["DeepAI Code", "Kilo"] or "Antigravity" in title or "Claude" in title:
+                    tag = "deepai" if "DeepAI" in title else ("kilo" if "Kilo" in title else ("antigravity" if "Antigravity" in title else "claude"))
                     windows.append({
                         "hwnd": hwnd,
                         "title": title,
@@ -47,7 +47,7 @@ def paste_to_window(hwnd, text, send=False):
     width = right - left
     height = bottom - top
 
-    # Set clipboard
+    # Set text to clipboard
     win32clipboard.OpenClipboard()
     win32clipboard.EmptyClipboard()
     win32clipboard.SetClipboardText(text, win32clipboard.CF_UNICODETEXT)
@@ -59,7 +59,6 @@ def paste_to_window(hwnd, text, send=False):
     user32.AttachThreadInput(cur_tid, target_tid, True)
     user32.ShowWindow(hwnd, win32con.SW_RESTORE)
     user32.BringWindowToTop(hwnd)
-    # Use user32 directly with try/except to avoid throwing on Windows focus restriction
     try:
         user32.SetForegroundWindow(hwnd)
     except:
@@ -70,21 +69,31 @@ def paste_to_window(hwnd, text, send=False):
         pass
     user32.AttachThreadInput(cur_tid, target_tid, False)
 
-    time.sleep(0.4)
+    time.sleep(0.5)
 
-    # Click inside the composer area (bottom center)
-    target_x = left + int(width * 0.55)
-    target_y = bottom - 75
+    # In DeepAI Code and Kilo:
+    # Top-level window rect (e.g. left=83, top=0, right=1204, bottom=758)
+    # The composer is in the right pane bottom center.
+    # The left sidebar is roughly 250px.
+    # Main chat pane runs from left+250 to right.
+    # So the composer center is left + 250 + (width - 250)*0.5 = left + width*0.6
+    # Composer height is around bottom - 60px.
+    target_x = left + int(width * 0.60)
+    target_y = bottom - 65
 
+    # Move cursor and click twice to firmly focus the editor
     user32.SetCursorPos(target_x, target_y)
     time.sleep(0.1)
 
     MOUSEEVENTF_LEFTDOWN = 0x0002
     MOUSEEVENTF_LEFTUP = 0x0004
-    user32.mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0)
-    time.sleep(0.05)
-    user32.mouse_event(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
-    time.sleep(0.3)
+    for _ in range(2):
+        user32.mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, 0)
+        time.sleep(0.05)
+        user32.mouse_event(MOUSEEVENTF_LEFTUP, 0, 0, 0, 0)
+        time.sleep(0.1)
+
+    time.sleep(0.2)
 
     # Paste via Ctrl+V
     VK_CONTROL = 0x11
@@ -98,7 +107,7 @@ def paste_to_window(hwnd, text, send=False):
     user32.keybd_event(VK_CONTROL, 0, KEYEVENTF_KEYUP, 0)
 
     if send:
-        time.sleep(0.3)
+        time.sleep(0.4)
         VK_RETURN = 0x0D
         user32.keybd_event(VK_RETURN, 0, 0, 0)
         time.sleep(0.05)
@@ -111,13 +120,13 @@ def main():
     sub.add_parser("list-targets")
     
     draft_p = sub.add_parser("draft")
-    draft_p.add_argument("--target", required=True, choices=["deepai", "kilo", "deepseek", "all"])
+    draft_p.add_argument("--target", required=True, choices=["deepai", "kilo", "antigravity", "all"])
     draft_p.add_argument("--hwnd", type=int, help="Specific window HWND")
     draft_p.add_argument("--message", help="Message text")
     draft_p.add_argument("--message-file", help="Path to text file containing message")
     
     send_p = sub.add_parser("send")
-    send_p.add_argument("--target", required=True, choices=["deepai", "kilo", "deepseek", "all"])
+    send_p.add_argument("--target", required=True, choices=["deepai", "kilo", "antigravity", "all"])
     send_p.add_argument("--hwnd", type=int, help="Specific window HWND")
     send_p.add_argument("--message", help="Message text")
     send_p.add_argument("--message-file", help="Path to text file containing message")
