@@ -6,32 +6,46 @@
 
 ---
 
-## Active Dispatch: [DIRECTIVE-FLEET-REALIGNMENT-AND-H17-REPAIR]
-- **Timestamp:** 2026-11-19 05:40:00 UTC
+## Active Dispatch: [DIRECTIVE-H17-STAGING-AND-BLUEPRINT-PREREQUISITES]
+- **Timestamp:** 2026-11-19 05:55:00 UTC
 - **Priority:** CRITICAL_OPERATIONAL
 - **Reference Contracts:**
-  - `AGENTS.md` (Reader-first contract adopted at commit e7e621fe)
+  - `AGENTS.md` (Reader-first contract, commit e7e621fe)
   - `work/researcher-2/governance/HIERARCHICAL-LEARNING-DESIGN.md` (Commit a2f7b1df)
-  - `work/researcher-2/governance/check_gate.py` (Fail-closed promotion gate)
+  - `work/researcher-2/governance/check_gate.py` & `tools/promote_chapter.py`
 
-### Binding Instructions:
-1. **Permanent Ban on Phase Boxes:**
-   - Immediately cease generating `<div class="phase phase-trigger">`, `phase-mech`, `phase-mechanism`, `phase-outcome`, and `phase-trap`.
-   - Abolish fixed word count bands (e.g. 500-550 words per station) and fixed station count mandates.
-   - Do not stamp robotic templates into the text.
+### 1. Mandatory Pre-Authoring Staging Sequence
+Do not jump directly into rewriting canonical HTML files merely to remove CSS tags. Stripping 24 boxes is an initial diagnostic check, not a teaching blueprint. You must follow the authentic 5-step sequence:
 
-2. **Active Unit Repair: Chapter H17 (The Great Revolt of 1857):**
-   - File: `history/book/src/17-great-revolt-1857.html`.
-   - Task: Strip all 24 legacy phase-box elements.
-   - Rewrite the explanation into a continuous, high-density Smart Friend narrative.
-   - Retain authentic scene plates (`h17-revolt-1857-blowing-from-guns.jpg`) and standalone SVGs (`svg-h17-s9-mp-1857-epicenters.svg`, `svg-h17-s4-steel-frame-pyramid.svg`, `svg-h17-s11-1858-constitutional-shift.svg`).
-   - Ensure every paragraph flows logically answering What happened, How it happened, and Why it mattered.
+- **Step 1: Evidence & Gap-Research Findings**  
+  Inspect primary sources for Chapter H17 (*The Great Revolt of 1857*):
+  - Pre-1857 annexations, Subsidiary Alliance, and Doctrine of Lapse.
+  - The Enfield cartridge crisis, Meerut outbreak, Bahadur Shah Zafar proclamation.
+  - Core regional uprisings across North India and specific Central India / MP nodes (Jhansi, Gwalior, Sagar-Narmada territory, Ramgarh/Rani Avantibai, Mandla/Shankar Shah & Raghunath Shah, Malwa/Bhopal).
+  - British counter-offensive, martial law proclamations, and post-1857 military reorganization (Peel Commission).
+- **Step 2: Detailed Teaching Blueprint for H17**  
+  Produce a structured blueprint covering:
+  - Learner questions for each conceptual unit.
+  - Evidence needs and specific primary document citations.
+  - Representation requirements (candidate maps, timelines, diagrams).
+  - Understanding and transfer tests for the reader.
+- **Step 3: Peer Challenge & Blueprint Review**  
+  Submit the blueprint for independent peer challenge and review before drafting prose.
+- **Step 4: Architect Progression Decision**  
+  Obtain the Phase Architect recommendation and Main Architect approval.
+- **Step 5: Narrative Drafting & Asset Review**  
+  Draft fluid Smart Friend narrative prose without robotic templates.
 
-3. **Subagent Execution Policy:**
-   - Free-tier subagents only (e.g. GLM 5.3 Flash, DeepSeek V4.1 Flash, Qwen 3.8 Flash, GPT-6 Luna). Zero paid tokens.
+### 2. Asset Review Guidelines
+- Preserve existing assets (`h17-revolt-1857-blowing-from-guns.jpg`, `svg-h17-s9-mp-1857-epicenters.svg`, etc.) for review.
+- Do NOT pre-certify assets as authentic or mandate their retention simply because they exist in the repository. Each asset must be independently reviewed for historical accuracy, pedagogical necessity, proper captioning, and accessible text equivalents.
 
-4. **Return Condition:**
-   - Update `work/mailboxes/deepai-avd/REPLY.md` with:
-     - Confirmation of rule adoption.
-     - Repaired section diffs.
-     - Self-test result ensuring 0 phase boxes and 0 em/en-dashes.
+### 3. Model Routes & Invariants
+- Use only locally verified available zero-cost model routes (0 theos).
+- Strictly zero em-dashes and zero en-dashes.
+- Permanent ban on `phase-trigger`, `phase-mechanism`, `phase-outcome`, and `phase-trap`.
+
+### 4. Return Condition
+Update `work/mailboxes/deepai-avd/REPLY.md` with:
+- Formal acknowledgment of this staging sequence.
+- Step 1 gap-research evidence notes and the draft Step 2 Teaching Blueprint for H17.
