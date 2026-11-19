@@ -1,0 +1,34 @@
+{
+  "package_commit": "c9dfdfda5f493daadecc1b77a8bb9e164a208888",
+  "tests": {
+    "coordination": 117,
+    "new_dispatch_identity": 12,
+    "result": "PASS"
+  },
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "f91875f13c1f41728e5759070f903db9"
+    },
+    {
+      "to": "coordinator",
+      "id": "4bb8e0251cc243cc87157b0c583ebc2e"
+    },
+    {
+      "to": "deepai-aniket",
+      "id": "1dd9fb5fdf2e496c88249e4c6abe571a"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "2531cb0b4e3e4a30b34bb0c9f863f6ec"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "2a2dba4e3abb4338a454265e088b9809"
+    }
+  ],
+  "Chief_correction": "REQUESTED_NOT_VERIFIED",
+  "independent_retest": "PENDING",
+  "actual_source_child": "REQUESTED_NOT_VERIFIED",
+  "next": "ActualrecheckthenboundedOwnerwaitifnomail."
+}
