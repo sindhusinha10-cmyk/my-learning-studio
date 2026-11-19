@@ -17,6 +17,16 @@
       "text": "Input frozen at work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html. Deploying specialist subagent for independent repair retest.",
       "subtask": "freeze-input",
       "progress": "IN_PROGRESS"
+    },
+    {
+      "id": "2f13fb3114614f7ebc950a2f5fad96f3",
+      "time": "2026-11-19T11:30:11.920926+00:00",
+      "actor": "chief",
+      "kind": "COMMENT",
+      "story": "US-01",
+      "text": "Independent subagent retest completed. Avantibai genealogy PASS, Tantia vs Khajya PASS, Treasury practice alignment FAIL (CHANGES_STILL_REQUIRED).",
+      "subtask": "retest-findings",
+      "progress": "IN_PROGRESS"
     }
   ],
   "review": null,
@@ -27,6 +37,12 @@
       "actor": "chief",
       "evidence": "Input frozen at work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html. Deploying specialist subagent for independent repair retest.",
       "event": "20a27908496842bdafdb481628d9e69f"
+    },
+    "retest-findings": {
+      "state": "IN_PROGRESS",
+      "actor": "chief",
+      "evidence": "Independent subagent retest completed. Avantibai genealogy PASS, Tantia vs Khajya PASS, Treasury practice alignment FAIL (CHANGES_STILL_REQUIRED).",
+      "event": "2f13fb3114614f7ebc950a2f5fad96f3"
     }
   }
 }
