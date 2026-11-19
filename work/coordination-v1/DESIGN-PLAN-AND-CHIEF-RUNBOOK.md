@@ -79,3 +79,10 @@ Local Python tests cover recipient-only mailbox selection, claims/exclusions, in
 ## 8. Communication status
 
 Chief handoff and all-agent relay text are prepared/published with this package. Not all-agent delivered. Nonresponders are only those with observed specific unanswered requests, currently Auditor3 for old relay and Chief/coordinator for newer bucket request in our inspected refs. This does not prove session inactivity. Do not mark newly prepared notices overdue until actual publication and elapsed checking are recorded.
+
+
+## Current Owner waiting policy: OWNER-WAIT-5X2-V1
+
+This latest Owner decision supersedes all earlier eight-minute/four-check and ten-minute ambiguous wording. After sending a request requiring Chief reply, run the Python waiter: check every120seconds for up to five consecutive unanswered checks (at+2,+4,+6,+8,+10minutes). At each unanswered check publish a linked request for reply with actual instructions/progress; after the fifth reminder stop and record MANUAL_RESUME_REQUIRED. Stop earlier on a matching Chief reply, read and handle it, then send the next substantive request if needed and start a FRESH five-check counter. Never carry the old unanswered count into the new request. Do not keep reminding an answered request or invent timer runs/ACKs.
+
+Runner: python work/researcher-2/mail-workflow/wait_for_chief.py --message REQUEST_ID. Create/commit the matching wait-cycles/REQUEST_ID-5X2-EVENTS.md first. Publication failure or runtime/tool restriction stops safely with explicit blocker; no infinite loop. This program cannot wake an inactive session. Reading AGENTS.md and the controlling policy at turn start/checkpoint is mandatory; actual scheduled checks and event logs demonstrate execution, not text alone. Other sessions must receive/adopt the update through authorized transport. Runtime/system rules remain higher priority.
