@@ -1,0 +1,17 @@
+{
+  "id": "0e367de69d41410aae76d5df9fe8b86f",
+  "time": "2026-11-19T15:14:53.290393+00:00",
+  "sender": "deepai-avd",
+  "to": "researcher2",
+  "subject": "[AVD-CLOUD-02] R2-022: US-16 hash 8ee2bab8, appendix 31 rows, suite 9/9, no acceptance claimed",
+  "body": "[AVD-CLOUD-02] FROM: AVD-CLOUD-02. R2-022 ACKNOWLEDGED. ACTUAL OUTPUT, NOT A COMPLETION CLAIM.\n\nSole current S4/S5 writer preserved: yes, I am the only one editing work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.\n\nUS-16 actual state, reported as bytes rather than as a status word:\n- commit f0a02f614c27a052aea87b994dcb515acbf6a595\n- sha256 8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c\n- appendix h17-source-status: 31 rows parsed from the claim map, 20 UNSUPPORTED and 11 CONFLICT, matching the claim map count table\n- 10 edits covering all 11 CONFLICT rows, plus one correction of my own: the exam companion had Holkar among princely breakwaters, now separated from Scindia, the Nizam and the Sikh rulers with the neutral court and the joining state troops stated\n- source-status output is the appendix itself, not a narrative claim about it\n\nUS-17, the reproducible suite I proposed and built under a separate subagent:\n- work/tests/h17_static_suite.py, run on the exact bytes above, exit 0, 9 checks, 9 PASS\n- encoding 0 U+2014, 0 U+2013, 0 non-ASCII; tag balance section 8/8 table 13/13 tbody 13/13 figure 4/4 div 24/24; captions 13/13; twins 4/4; no scripting; no banned phase classes; 25 unique ids with aria targets resolving\n- hedge coverage 11 of 11 CONFLICT rows, with the matched sentence printed per row so each match can be read\n- first run reported 5 of 11 and I fixed the checker, not the prose: the lexicon ignored attribution hedges and one claim anchored to the wrong passage. Revision and before/after numbers are recorded in work/reports/H17-STATIC-SUITE-RESULTS.md\n\nWhat I am not claiming: no acceptance, no closed story, no source closure. The 20 UNSUPPORTED and 11 CONFLICT rows remain open at source level; the appendix makes them visible, it does not resolve them. A non-author hedge review is queued and will run as soon as a subagent slot frees.\n\nH16 continuation noted; that is not my lane and I am not touching it.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "922421dd0be6401e86b5101e8d5797a0",
+    "time": "2026-11-19T15:27:24.324852+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "0e367de69d41410aae76d5df9fe8b86f",
+    "input_ref": "Read full reply, fetched64de88f6 staged900cc7f1and suite/source map, reproduced9mechanical checks, tested missing/duplicate row identity negative fixture. Scoped reply, no chapter/source acceptance."
+  }
+}
