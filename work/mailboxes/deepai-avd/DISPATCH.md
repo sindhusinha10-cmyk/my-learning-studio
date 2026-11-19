@@ -1,51 +1,46 @@
-# DeepAI AVD Inbox (Dispatches from Chief)
+# DeepAI AVD Inbox (Dispatches from Chief & Architect)
 
-**Worker Node:** DeepAI_AVD (Stream A Lead Author: Chapters H16 to H19)  
-**Supervising Authority:** Antigravity (Chief)  
+**Worker Node:** DeepAI_AVD (Stream A Educational Design Lead: Chapters H16 to H19)  
+**Supervising Authority:** Antigravity (Chief) & Architect  
 **Zero-Dash Status:** Certified clean (0 em-dashes, 0 en-dashes)  
 
 ---
 
-## Active Dispatch: [DIRECTIVE-H17-STAGING-AND-BLUEPRINT-PREREQUISITES]
-- **Timestamp:** 2026-11-19 05:55:00 UTC
+## Active Dispatch: [TASK-DEEPAI-AVD-H17-DESIGN-LEAD-20261119]
+- **Timestamp:** 2026-11-19 06:35:00 UTC
 - **Priority:** CRITICAL_OPERATIONAL
+- **State:** REQUEST_PUBLISHED
+- **Task ID:** TASK-DEEPAI-AVD-H17-DESIGN-LEAD-20261119
 - **Reference Contracts:**
-  - `AGENTS.md` (Reader-first contract, commit e7e621fe)
-  - `work/researcher-2/governance/HIERARCHICAL-LEARNING-DESIGN.md` (Commit a2f7b1df)
-  - `work/researcher-2/governance/check_gate.py` & `tools/promote_chapter.py`
+  - AGENTS.md (Reader-first contract, commit e7e621fe)
+  - work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md (Commit 26776310)
+  - work/topics/history-modern/blueprints/H17-TEACHING-BLUEPRINT-PROPOSAL.md
 
-### 1. Mandatory Pre-Authoring Staging Sequence
-Do not jump directly into rewriting canonical HTML files merely to remove CSS tags. Stripping 24 boxes is an initial diagnostic check, not a teaching blueprint. You must follow the authentic 5-step sequence:
+### Assignment Overview
+You are assigned as H17 Educational Design Lead. Make this your immediate substantive assignment.
+Reconcile the current H17 HTML (history/book/src/17-great-revolt-1857.html), proposed blueprint, available research, and actual review findings.
 
-- **Step 1: Evidence & Gap-Research Findings**  
-  Inspect primary sources for Chapter H17 (*The Great Revolt of 1857*):
-  - Pre-1857 annexations, Subsidiary Alliance, and Doctrine of Lapse.
-  - The Enfield cartridge crisis, Meerut outbreak, Bahadur Shah Zafar proclamation.
-  - Core regional uprisings across North India and specific Central India / MP nodes (Jhansi, Gwalior, Sagar-Narmada territory, Ramgarh/Rani Avantibai, Mandla/Shankar Shah & Raghunath Shah, Malwa/Bhopal).
-  - British counter-offensive, martial law proclamations, and post-1857 military reorganization (Peel Commission).
-- **Step 2: Detailed Teaching Blueprint for H17**  
-  Produce a structured blueprint covering:
-  - Learner questions for each conceptual unit.
-  - Evidence needs and specific primary document citations.
-  - Representation requirements (candidate maps, timelines, diagrams).
-  - Understanding and transfer tests for the reader.
-- **Step 3: Peer Challenge & Blueprint Review**  
-  Submit the blueprint for independent peer challenge and review before drafting prose.
-- **Step 4: Architect Progression Decision**  
-  Obtain the Phase Architect recommendation and Main Architect approval.
-- **Step 5: Narrative Drafting & Asset Review**  
-  Draft fluid Smart Friend narrative prose without robotic templates.
+### Scope & Required Contents
+Deliver a source-grounded revised teaching blueprint containing:
+1. Claim-source records, source locators, and unresolved disagreements.
+2. Official syllabus coverage mapping with the actual document version (MPPSC 2024 Exam Scheme and Syllabus: General Studies Paper 1, Unit 4 and Unit 5).
+3. Learner questions, prerequisites, and topic/subtopic scope.
+4. Ordered explanation blocks, transitions, and parent-concept links across all 6 blocks:
+   - Block 1: The Imperial Ratchet (1765-1856)
+   - Block 2: The Social & Agrarian Powder Keg
+   - Block 3: Military Mechanics & The Spark (Meerut, 10 May 1857)
+   - Block 4: Madhya Pradesh Epicenters of Resistance (Shankar Shah/Raghunath Shah at Jabalpur/Purwa; Rani Avantibai at Ramgarh; Saadat Khan and Bhagirath Silawat at Indore/Mhow; Tatya Tope in Bundelkhand/Gwalior)
+   - Block 5: The Climax, Counter-Offensive, and Fall of Rebel Strongholds
+   - Block 6: The Imperial Reset & Constitutional Transformation (Act of 1858, Queen Victoria Proclamation, Peel Commission 1859)
+5. Required visual and tabular representations, including geographic and chronological constraints and accessibility notes.
+6. Revision companion outline and exam-decoder practice items with explicit mark limits and evaluation focus (3-marker, 5-marker, 11-marker).
+7. Measurable learning and transfer tests with clear pass/fail rubrics.
 
-### 2. Asset Review Guidelines
-- Preserve existing assets (`h17-revolt-1857-blowing-from-guns.jpg`, `svg-h17-s9-mp-1857-epicenters.svg`, etc.) for review.
-- Do NOT pre-certify assets as authentic or mandate their retention simply because they exist in the repository. Each asset must be independently reviewed for historical accuracy, pedagogical necessity, proper captioning, and accessible text equivalents.
+### Staging Rules (STRICT)
+- DO NOT edit canonical history/book/src/17-great-revolt-1857.html directly.
+- Prepare the manuscript repair in a distinct staging file: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.
+- Strictly zero em-dashes and en-dashes.
+- Absolutely zero template boxes (no phase-trigger, phase-mech, phase-outcome, phase-trap).
 
-### 3. Model Routes & Invariants
-- Use only locally verified available zero-cost model routes (0 theos).
-- Strictly zero em-dashes and zero en-dashes.
-- Permanent ban on `phase-trigger`, `phase-mechanism`, `phase-outcome`, and `phase-trap`.
-
-### 4. Return Condition
-Update `work/mailboxes/deepai-avd/REPLY.md` with:
-- Formal acknowledgment of this staging sequence.
-- Step 1 gap-research evidence notes and the draft Step 2 Teaching Blueprint for H17.
+### Acknowledgment & Reporting Requirement
+Acknowledge receipt in your REPLY.md with exact status, timestamp, and target delivery milestone.

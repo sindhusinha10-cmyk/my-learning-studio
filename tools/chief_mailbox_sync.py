@@ -17,13 +17,14 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 MAILBOX_DIR = os.path.join(ROOT_DIR, "work", "mailboxes")
 MASTER_STATUS_FILE = os.path.join(MAILBOX_DIR, "MASTER-ROSTER-STATUS.md")
 
-NODES = ["deepai-avd", "deepai-legion", "kilo", "cline-avd", "cline-legion", "arena-researcher2"]
+NODES = ["deepai-avd", "deepai-legion", "kilo", "cline-avd", "icline", "auditor-3", "arena-researcher2"]
 NODE_NAMES = {
     "deepai-avd": "DeepAI_AVD",
     "deepai-legion": "DeepAI_Legion",
     "kilo": "Kilo_Lead_Helper",
     "cline-avd": "Cline_AVD",
-    "cline-legion": "Cline_Legion",
+    "icline": "iCline_AVD",
+    "auditor-3": "Auditor_3",
     "arena-researcher2": "Arena_Researcher2"
 }
 
