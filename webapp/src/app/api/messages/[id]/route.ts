@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -8,7 +9,7 @@ export async function GET(
 ) {
   const { id } = await params;
   
-  const mailDir = path.join(process.cwd(), '..', '..', '..', 'work', 'coordination-v1', 'data', 'mail', 'kilo');
+  const mailDir = path.join(process.cwd(), '..', 'work', 'coordination-v1', 'data', 'mail', 'kilo');
   
   try {
     const filePath = path.join(mailDir, `${id}.json`);

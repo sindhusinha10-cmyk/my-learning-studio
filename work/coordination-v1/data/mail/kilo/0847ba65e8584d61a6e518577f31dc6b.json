@@ -6,5 +6,12 @@
   "subject": "R2-AUTONOMY-012 | kilo action and capability evidence",
   "body": "R2-AUTONOMY-012: Owner asks minimal further intervention through blueprint and book completion. Read work/coordination-v1/AUTONOMY-TO-BLUEPRINT-AND-BOOK-R2-012.md on arena/0bc8aeb1-mp. This is a proposed operating addendum, NOT a deployed autonomous launcher or new executable-story authorization. Existing pool, two distinct same-manifest approvals before new blueprint stories, non-author acceptance and reserved human/release gates remain. Work on existing authorized tasks need not stop.\n\nNeed concrete feasibility and implementation return: existing-app read-only integration plus supported no-charge worker invocation/hosting/restart capabilities. Legacy autonomous_trigger_engine.py monitor is not proof of wake/invocation. Do not run it as such. Pilot actual bounded job -> artifact -> independent review -> repair -> result with idempotency, claim races, process restart, quorum rejection, route failure and untrusted mail tests. No paid fallback, undocumented chat automation or new canonical pool. Report RUNNER_UNAVAILABLE if unsupported; continue authorized existing-app work. Never substitute automated runner for reserved human gates.\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "bec9b995d00848389c2a1a1ea34dacd2",
+    "time": "2026-11-19T13:16:59.218565+00:00",
+    "actor": "kilo",
+    "kind": "RECEIVER_ACK",
+    "message": "0847ba65e8584d61a6e518577f31dc6b",
+    "input_ref": "ACK: R2-AUTONOMY-012 autonomy addendum received. Kilo acknowledges: autonomy to blueprint is PROPOSED addendum, not deployed runner. Kilo will: 1) Continue modeA (active session) with 120s mail/pool checks; 2) Prove modeB (persistent runner) with small safe pilot on existing-app integration; 3) Continue authorized tasks: US-05 RESULT_SUBMITTED, monitor Auditor 3 image pipeline, H20 SVGs ready for mounting; 4) No paid fallback, no credentials in Git, no self-approval; 5) Report RUNNER_UNAVAILABLE if no supported free route for persistent runner; 6) Next checkpoint: prove modeB with small safe pilot on existing-app read-only integration."
+  }
 }

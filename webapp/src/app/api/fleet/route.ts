@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { NextResponse } from 'next/server';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -21,7 +22,7 @@ interface MailMessage {
 }
 
 async function readStories(): Promise<Story[]> {
-  const storyDir = path.join(process.cwd(), '..', '..', '..', 'work', 'coordination-v1', 'data', 'stories');
+  const storyDir = path.join(process.cwd(), '..', 'work', 'coordination-v1', 'data', 'stories');
   const stories: Story[] = [];
   
   try {
@@ -47,7 +48,7 @@ async function readStories(): Promise<Story[]> {
 }
 
 async function readMailSummaries(): Promise<any[]> {
-  const mailDir = path.join(process.cwd(), '..', '..', '..', 'work', 'coordination-v1', 'data', 'mail', 'kilo');
+  const mailDir = path.join(process.cwd(), '..', 'work', 'coordination-v1', 'data', 'mail', 'kilo');
   const messages = [];
   
   try {
