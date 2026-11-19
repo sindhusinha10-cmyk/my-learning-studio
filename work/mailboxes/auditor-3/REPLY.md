@@ -7,8 +7,9 @@
 ---
 
 ## Status: STANDING BY FOR ACTIVATION
-- **Current Task:** Awaiting first dispatch run
-- **Progress:** 0% (Initialized)
-- **Active Evidence File:** `work/auditor-3/AUDIT-EVIDENCE-H17.md` (Pending)
+- **Current Task:** Awaiting user activation prompt
+- **Active Task ID:** None
+- **State:** `STANDBY`
+- **Checkpoint State:** `NONE`
 
-*(Auditor 3 will write live checkpoints here at 50% and 60% progress, followed by completed audit deliverables).*
+*(Auditor 3 will write its live checkpoints and final audit returns here).*
