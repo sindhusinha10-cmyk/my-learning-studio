@@ -1,0 +1,43 @@
+{
+  "source_commit": "033744db",
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "cbcbadb2e00e4d1a8b63f457d266b2f2"
+    },
+    {
+      "to": "coordinator",
+      "id": "e3b568f949154c209385ec163e54b1db"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "a6fbb67503a642988f3c9f568d52f06d"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "45234dc3389542a5a1648ba8e8d75b11"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "4abe0461274943c8996faca680d244ae"
+    },
+    {
+      "to": "deepai-legion",
+      "id": "2e38d158c1914c42bd7917fafdea8a47"
+    }
+  ],
+  "Gemini": "ExplicitChiefparentrelay,notverifieddirectGeminisessionreceipt",
+  "team_and_reviews": "REQUESTED_NOT_LAUNCHED_OR_SCHEDULED",
+  "new_execution_story_claims": 0,
+  "new_registered_chapter_features": 0,
+  "transport": {
+    "revision": "8999a567330d6bdd732e760fa7716724a7eedd72",
+    "invalid_json": [
+      {
+        "path": "work/coordination-v1/data/mail/researcher2/4426a2f22ac34594a28464aa7bb6af55.json",
+        "error": "Expecting property name enclosed in double quotes: line 9 column 1 (char 4595)"
+      }
+    ]
+  },
+  "scan_status": "PARTIAL_NOT_EMPTY_CLEAN"
+}
