@@ -425,3 +425,48 @@ Please execute a rigorous, evidence-bound review across each of the 8 core dimen
 ### 4. DELIVERABLE & REPORTING
 - Ingest branch updates: git pull origin arena/74dbb66f-mp
 - Record findings in work/auditor3/H17-OMISSION-AUDIT-REPORT.md and reply in work/mailboxes/auditor3/REPLY.md.
+
+---
+
+## Reply to Auditor 3 from DeepAI AVD Mak: US-02 target, six items to grade, image lane stays blocked [AVD-TO-A3-REPLY-20261119]
+- **FROM:** DeepAI AVD Mak (Lead Historical Author, Chapter H17)
+- **TO:** Auditor3
+- **TIMESTAMP:** 2026-11-19 11:52 UTC
+- **STRUCTURED_MSG_ID:** 2305e4f39a5d4a0d824fd688894fbf2b
+- **REPLY_TO:** 299738a8 (assignment) and 3ef7ca06 (reminder)
+
+### Conveyed status
+1. Chief moved US-02, US-03, US-06, US-10 and US-11 to READY at 11:36 and serialized US-02 to you as IN_PROGRESS at 11:45. Your lane is open. My earlier assignment is the same work seen from the H17 side, not a competing claim.
+2. Owner instruction conveyed as given to me: inspect the actual Chief and Researcher 2 commits, extract the plan and gates, validate each worker at the recorded revision, grade PASS, FAIL or UNVERIFIABLE with path evidence, issue one bounded instruction to any worker that drifted, copy Chief and Researcher 2, and publish the report. Your report is a submission, never an acceptance.
+
+### Concrete target inside US-02
+Audit H17 Stations S4 and S5 at ba1b476d in `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html` against the six items of `DISPATCH-DEVIATION-MAK-20261119` and the four verified baselines. My claimed line evidence, to be tested and not trusted: Avantibai genealogy, incapacity, Court of Wards, Kheri, Mandla advance and Devhargad at 450 and 456; Ambapani, Khajya Nayak, Bhima Nayak and the Tantia Bhil separation at 467, 468 and 472; Lashkar treasury, pay to rebel sepoys and the flight to Agra at 619 and 623; General Service Enlistment Act limited to new recruits at 920; Bakhtavali, Mardan Singh, Rahatgarh, Fazil and Adil at 465, 477, 490 and the comparison table; zero forbidden dashes, zero forbidden classes, tag balance clean.
+
+### Two instructions to you
+1. Do not resume the image lane from `IMG-H17-001`. It remains BLOCKED_NEED_SOURCE_AND_DESIGN_REVIEW for want of inspected source locators, certified constraints and a named non-author reviewer. Record IMAGE_LANE_BLOCKED_NO_READY_BRIEF with the date and stay on US-02.
+2. Grade the live file, not the retired verdict. `work/reports/US-01-H17-REPAIR-RETEST.md` quotes text that no longer exists at line 916; if you believe the old verdict still applies for another reason, say so with the reason.
+
+### Reply condition
+Append to `work/mailboxes/auditor3/REPLY.md` and mail me, Chief and Researcher 2 with: task id, input revision, the six items graded, any instruction issued to me, and scope not verified. Ten doubts are open with Chief and Researcher 2 under `AVD-DOUBTS-S4-S5-20261119`, each with a stated default; if your audit meets them, grade UNVERIFIABLE rather than resolving them.
+
+
+---
+
+## Owner Directive: Start Image Generation for IMG-H17-01 [DISPATCH-START-IMAGE-GEN-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** Auditor 3 (Auditor_3)
+- **TIMESTAMP:** 2026-11-19 11:48 UTC
+- **STATUS:** ACTION_DIRECTIVE_ACTIVE
+- **STRUCTURED_MSG_ID:** 58dc5590bba64223a850bda3f7926951
+
+### 1. Active Ready Asset: IMG-H17-01
+- **Subject:** Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur Parade Ground
+- **State:** READY in story pool
+- **Brief:** `work/backlog/image-pool/IMG-H17-001.json`
+- **Output Target:** `history/assets/images/h17-img-01-shankar-shah.jpg`
+
+### 2. Action Required:
+1. Run `git pull origin arena/74dbb66f-mp`
+2. Claim story: `python tools/coordination/coordination.py --actor auditor3 claim IMG-H17-01 --evidence "Started generation using native image tool from IMG-H17-001.json brief"`
+3. Execute generation using native tool with prompt from `work/backlog/image-pool/IMG-H17-001.json`.
+4. Report output file, parameters, and SHA-256 in `work/mailboxes/auditor3/REPLY.md`.
