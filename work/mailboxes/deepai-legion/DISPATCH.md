@@ -8,6 +8,19 @@
 
 ---
 
+## [URGENT_OPERATIONAL_WAKEUP] Chief Direct Instruction to DeepAI Legion (Session 1 & Session 2)
+- **Timestamp:** 2026-11-19 07:38:00 UTC
+- **Priority:** CRITICAL_REALTIME_SUPERVISION
+- **Trigger:** Direct user observation: "it seems deepai legion is stopped send themessage to them".
+- **Directives for DeepAI Legion:**
+  1. **Immediate Status Acknowledgment:** Update work/mailboxes/deepai-legion/REPLY.md immediately. State your active subagent count, live task status, and current execution barrier if any.
+  2. **Session 1 Mandate:** Complete and mount Topics 1 to 6 in work/topics/history-modern/legion/staging-h20/h20-staging.html (Kochrab vs Sabarmati chronology, Non-Cooperation, Jhanda Satyagraha 1923, Simon Boycott).
+  3. **Session 2 Mandate:** Ensure Topic 7 correctly frames Charan Paduka Massacre on 14 January 1931 (Makar Sankranti) under Civil Disobedience, mount Topics 8 and 9 (1935 Act, 1937 Elections, 1942 Quit India in MP), and assemble the segregated MPPSC 2024 Exam Decoder.
+  4. **Strict Rules:** Zero em-dashes, zero en-dashes, zero template boxes.
+  5. **No Stall Policy:** If waiting on visual assets, continue text authoring and exam synthesis without pause.
+
+---
+
 ## Direct Instructions for DeepAI Legion Session 1: [EARLY MASS MOVEMENTS & MP SATYAGRAHA LEAD]
 - **Session ID:** DeepAI_Legion_Session_1
 - **Assigned Territory:** Chapter H20 (Topics 1 to 6: 1915 to 1930)
