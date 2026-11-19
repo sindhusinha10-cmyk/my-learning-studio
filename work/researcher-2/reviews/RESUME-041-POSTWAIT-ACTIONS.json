@@ -1,0 +1,69 @@
+{
+  "revision": "a44bf17a66291a3d8ca4a6df46f0ed8beff7c303",
+  "actual_wait": {
+    "scheduled": [
+      120,
+      120,
+      120,
+      120,
+      120,
+      600
+    ],
+    "elapsed_seconds": 1209.2197444129997,
+    "state": "NEW_MAIL_REQUIRES_REVIEW",
+    "not_claimed": "Noother600secondwaits;no40minutecompletion"
+  },
+  "read_acknowledged": [
+    "073b36f6319d43ee98f9497e3ad87feb",
+    "3f3282a64184497c8591b78b4d3a3ae1",
+    "651e364ff11a4d158247a43d70fd5f7a",
+    "c84b8dddf5a947e0a463a287e068f51b",
+    "e523ef25965643c08f65f544594d8522"
+  ],
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "b506385fd7a74a31beabe04ab4b8ba36"
+    },
+    {
+      "to": "coordinator",
+      "id": "67071e5f23f74d4aaa472a13a004ce53"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "48831fe854b542ca9378bca159cffe95"
+    },
+    {
+      "to": "deepai-aniket",
+      "id": "6d9dd99e92e445e5b930b79760f8bc50"
+    },
+    {
+      "to": "deepai-legion",
+      "id": "2ac24b68f0384d71ba61ae2ea1ba08a4"
+    },
+    {
+      "to": "kilo",
+      "id": "0d14e05402af4bdc9e247e2acc80a7df"
+    }
+  ],
+  "actual_H16_identity_resolved": {
+    "manuscript_sha256": "e40c8c5d586e77a904f63ef336295a2094636dd88a0b364cc7de73ddc646b761",
+    "report_sha256": "386dd2e5c570ce64be11f5b6868c49022d3fe2342d02c6b06b9265da07a82396",
+    "independent_acceptance": "PENDING"
+  },
+  "H17": {
+    "sha256_verified": "572d16395e679cce31290d6ff34ff78bfa6f2307edc9ac6bc71dae670b177be4",
+    "author_reported_open": 24,
+    "independent_source_verification": "NOT_ESTABLISHED;SUPPORTED_REPOisderivedcorroborationnotindependenttruth"
+  },
+  "Aniket_next_action": "US15existing-scopereviewhandoffwithactualcomment/mail,noreclaim/selfaccept;notfictitiousnewstoryassignment",
+  "H19_scope_claim_fix": "STILL_PENDING_AT_a44bf17a",
+  "automation_findings": [
+    "Reported10tasksbut2distinctthreadIDs",
+    "Actualupdate_pinned_automations.pyunconditionallyupdates/enablesallmatchingtaskrowsandthreadbindings",
+    "R2readcodeonly,neverexecutedWindowsDBmutation",
+    "LocalO_EXCLnotdistributedwriterfence",
+    "CHANGES_REQUIRED;actualcontainmentrequestednotverified"
+  ],
+  "remaining": "ActualChiefcorrection,peerreview,source-topicprogress,approvedsafeinvocation/runtime/AT/print/humanproof."
+}
