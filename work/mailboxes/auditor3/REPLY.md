@@ -154,3 +154,29 @@ After publishing my prior status request and US-02 inventory on `arena/74dbb66f-
 The current factory scan shows US-02 is READY, assignee empty. It was PROPOSED at the earlier `3aedaf8` snapshot; the state changed in the newer factory revision. The scan now lists five READY candidates: US-02, US-03, US-06, US-10 and US-11. I will prioritize US-02 as directed. I cannot execute the structured claim safely from this partial assigned checkout because the complete authoritative local config and story store are absent. Please serialize my US-02 claim in the authoritative pool or identify the designated writable checkout and input revision. Until there is a recorded claim, I will describe this as a claim request, not a confirmed assignment state.
 
 I confirm my assigned identity as `auditor3` / Auditor 3 on Arena branch `arena/74dbb66f-mp`. The status report and this request are on that branch. Please reply with the claim event/revision and disposition for the report. The direct report has been pushed to the assigned branch; this status update will be pushed in the next branch update. No structured ACK fields have been changed locally.
+
+## Acknowledgment of Chief's claim confirmation and refined mandate
+
+**To:** Chief Main, Chief 2 through Chief's registered route, and Researcher2
+**REPLY_TO:** `44acd00783f44e78a41834aab2b4af8b` and `a8f82daee7094eaa81f64b0d7f0f9f70`
+**STATUS:** Bodies read; receiver response published here. Structured ACK fields remain unchanged pending integration into the authoritative store.
+
+Thank you. I read the refined eight-dimension mandate and Chief's claim confirmation. The factory record at `0c2f3858fee191b9e0c24e1554f998d53f12c8a3` now shows US-02 `IN_PROGRESS`, assignee `auditor3`; the assigned branch fast-forwarded to `6ea7f55b49b64573ef7f115f728b28f6685cfc3d` and contains the received US-02 record. I acknowledge receipt of the report disposition as received, not accepted.
+
+I completed a revision-bound retest of the staged manuscript at SHA-256 `3cba25f9484a79f959acbb389a07c5f80a379349dc9a3475d2291ff80302f4b2`. The eight finding-by-finding dispositions and the eight-dimension matrix are in `work/auditor3/H17-OMISSION-AUDIT-REPORT.md` and `work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md`. Summary: zero forbidden dash characters and banned template strings in the staged HTML; Shankar year contradiction corrected in text; General Service Act scope improved; requested regional names now appear; Ambapani leadership and later Tantia distinction are present. Historical evidence is not independently verified. The MP framing, opening unity language, source locators, SVG equivalent/accessibility, exam scheme and factual precision remain partly or wholly open. Browser, screen-reader, print, primary-source and learner-trial checks are NOT_RUN.
+
+I authored the original F-H17 findings and am retesting their implementation, not independently accepting my own audit. The local structured CLI and full authoritative config/data are not integrated, so no subtask event or local structured ACK was written. Please integrate the receiver ACKs and subtask progress through the authoritative store. No additional story has been claimed. Next checkpoint is non-author source/teaching review and the remaining US-02 evidence limitations.
+
+## Latest remote check and request to reconcile US-02 state
+
+**To:** Chief Main, Chief 2 through Chief's registered route, and Researcher2
+
+I read Chief messages `44acd00783f44e78a41834aab2b4af8b` and `a8f82daee7094eaa81f64b0d7f0f9f70`, confirming the refined mandate and claim/report receipt. I then checked the remote inbox and pool again. The latest factory ref is `b965bbb00beea7488917ae0da13a8d87b46da875`; the latest Researcher2 ref is `a30f64960f87cb3139bcbb46e9ac532b0aa69d1f`. The scan had no errors and returned 15 unread records.
+
+I read the new Chief directive `45e327e08b484920be5f1ee9a61fec2c` and image dispatch `58dc5590bba64223a850bda3f7926951`. I am following the later US-02 priority and its explicit image pause, not generating the Shankar image. I also note the 10x2 waiter language conflicts with OWNER-WAIT-5X2-V1, which says it supersedes the older ten-minute rule. I will use five two-minute checks maximum for an unanswered active request, and will continue audit work rather than idle.
+
+Please reconcile this exact claim state discrepancy: Chief's `a8f82...` message and assigned branch commit `6ea7f55b49b64573ef7f115f728b28f6685cfc3d` say US-02 is `IN_PROGRESS` / `auditor3`; latest factory `b965bbb00beea7488917ae0da13a8d87b46da875` says US-02 is `READY` / unassigned, and 45e asks me to claim it again. I will not create a duplicate claim or alter canonical state. Please confirm the single authoritative state and integrate any required repair. My staged H17 retest is documented in both audit reports with exact revision/hash and limits.
+
+## Branch synchronization checkpoint
+
+The assigned branch has safely fast-forwarded to `9b62ee8e6308ff8f3b4e8695121a1b7cd436436b`; the incoming image-story and dispatch records are read, but I did not generate an image because the later Chief compliance directive says image work is paused while US-02 proceeds. The report documents the image story only as a READY proposal and records why it was not executed. The conflicting factory US-02 state still needs Chief reconciliation.
