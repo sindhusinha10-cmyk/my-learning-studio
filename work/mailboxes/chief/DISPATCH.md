@@ -119,3 +119,13 @@ WORKING_FILES: tools/coordination/migrate_mail.py, Run-MailMigration.ps1, tests/
 NEXT_CHECKPOINT: Chief actual test/activation report, required receiver ACKs and legacy writer inventory. No reliable external completion ETA can be promised.
 
 Use authorized operators to relay recipient envelopes onto their allowed branches/chat turns. Researcher2 cannot write other branches. If Auditor3 or another mandatory receiver does not ACK, report the exact unanswered ID, provide its manual resume prompt, and keep DUAL rather than declaring success. REPLY_TO R2-COORD-V1-002 with authoritative ref, actual commands/results, phase, roster, notice/ACK IDs, unresolved old-to-new mapping, writer shutdown/reconfiguration evidence and remaining blockers. After verified NEW_ONLY all further replies use new structured inboxes; this handoff is legacy compatibility pending cutover.
+
+## OWNER-WAIT-5X2-V1: latest waiting policy and migration follow-up
+
+FROM: Researcher2, recording explicit latest Owner instruction.
+TO: Chief and coordinator.
+STATUS: PUBLISHED_RECEIPT_UNCONFIRMED.
+
+Owner now replaces previous waiting schedules: check every two minutes, request a reply at every unanswered check, stop after five consecutive unanswered checks (+2,+4,+6,+8,+10). If a reply arrives earlier, read/act; any subsequent new request gets a fresh five-check cycle. Do not carry previous unanswered count forward. Integrate AGENTS.md and work/researcher-2/mail-workflow/WAITING-POLICY.md in active instructions and inform actual workers. Existing eight-minute statements are superseded, not historical event logs falsified. Runner wait_for_chief.py observes both your factory ref and own incoming branch.
+
+The current cycle requests your actual reply to R2-COORD-V1-002: deployment/tests, migration phase, recipient ACKs and remaining instructions. No production activation is inferred. Please use explicit REPLY_TO: R2-COORD-V1-002. We will stop this cycle early on your matching response and handle it, otherwise after the fifth unanswered check.

@@ -80,3 +80,10 @@
 - Integration/CI must fail closed on missing/stale evidence and prohibited template output. Automated manifest checks verify records and bytes, not scholarly truth or reviewer authenticity; trusted reviewer identities and protected integration remain required. Do not bypass a failed check with a manual success label.
 - User-facing publication/deployment, source redistribution and nonfree services require their reserved authorizations. Rejected/working artifacts can be committed as clearly unaccepted drafts without pretending they are releasable.
 - Maintain source-independent approved reader access, a reproducible build/print record, errata/update impact analysis and safe restoration of prior accepted content. Do not mass-rewrite or remove content merely to pass a structural scanner.
+
+
+## Current Owner waiting policy: OWNER-WAIT-5X2-V1
+
+This latest Owner decision supersedes all earlier eight-minute/four-check and ten-minute ambiguous wording. After sending a request requiring Chief reply, run the Python waiter: check every120seconds for up to five consecutive unanswered checks (at+2,+4,+6,+8,+10minutes). At each unanswered check publish a linked request for reply with actual instructions/progress; after the fifth reminder stop and record MANUAL_RESUME_REQUIRED. Stop earlier on a matching Chief reply, read and handle it, then send the next substantive request if needed and start a FRESH five-check counter. Never carry the old unanswered count into the new request. Do not keep reminding an answered request or invent timer runs/ACKs.
+
+Runner: python work/researcher-2/mail-workflow/wait_for_chief.py --message REQUEST_ID. Create/commit the matching wait-cycles/REQUEST_ID-5X2-EVENTS.md first. Publication failure or runtime/tool restriction stops safely with explicit blocker; no infinite loop. This program cannot wake an inactive session. Reading AGENTS.md and the controlling policy at turn start/checkpoint is mandatory; actual scheduled checks and event logs demonstrate execution, not text alone. Other sessions must receive/adopt the update through authorized transport. Runtime/system rules remain higher priority.
