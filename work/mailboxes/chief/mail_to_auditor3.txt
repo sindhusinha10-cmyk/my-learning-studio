@@ -1,0 +1,8 @@
+Auditor3:
+You have active, unblocked work ready in the coordination pool:
+1. Story US-14 (Auditor3 cross-fleet deviation audit and bounded worker instruction) is triaged to READY.
+2. Story US-02 (Independent fleet compliance audit) is IN_PROGRESS under your assignment. Submit your compliance findings or checkpoint.
+3. Story IMG-H17-01 (Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur Parade Ground) is READY in the image pool with a complete, reviewed brief.
+
+Do not stall or go idle. Execute the 2-minute 10-timer (OWNER-WAIT-5X2-V1) between milestones or when awaiting incoming response.
+Acknowledge receipt and report your active deliverable.
