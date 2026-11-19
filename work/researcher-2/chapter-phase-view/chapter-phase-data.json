@@ -1,0 +1,5002 @@
+{
+  "revision": "4532c8722e86a689694bbeddec01291ed4618e1e",
+  "scope": "History primary-named manuscript census, NOT syllabus coverage or phase acceptance. H2/H3 are structural candidates including exercises/appendices. Canonical H16 v2 and served routes require auditor reconciliation. No phase artifacts audited by this generator.",
+  "phase_ids": [
+    "P0",
+    "P1",
+    "P1.5",
+    "P2",
+    "P2.5",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P7.5",
+    "P8",
+    "P9",
+    "P10",
+    "P10.5",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "P15",
+    "P16"
+  ],
+  "separate_gates": [
+    "Track A continuous claim KB",
+    "P10-A/B lane responsibilities within P10, verify protocol",
+    "Gate F final release"
+  ],
+  "chapters": [
+    {
+      "id": "H01",
+      "path": "history/book/src/01-ancient-sources-stone-age.html",
+      "sha256": "02c61a2d9dfb4ac6259a7594062257c916f5f50c04ad619b2d4b591b8e29a796",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Ancient Indian History: Sources and the Stone Age Sequence"
+        },
+        {
+          "level": 2,
+          "text": "1. Epigraphy, Numismatics, and Archaeological Stratigraphy"
+        },
+        {
+          "level": 2,
+          "text": "2. Indian Stone Age Cultures and Madhya Pradesh Sites"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Heliodorus Pillar (Garuda Dhwaja)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Differentiate between Paleolithic and Mesolithic tool technologies"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Discuss the importance of archaeological and epigraphic sources in reconstructing ancient Indian history"
+        }
+      ],
+      "h2_topic_candidates": 2,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H02",
+      "path": "history/book/src/02-indus-valley-civilization.html",
+      "sha256": "2104099f7e49d2870c916d44dc4de01a0171ce5b9751031d63944c3752204531",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Indus Valley Civilization: Urban Culture and Decline"
+        },
+        {
+          "level": 2,
+          "text": "1. Urban Planning and City Layout"
+        },
+        {
+          "level": 2,
+          "text": "2. Trade Networks and Material Culture"
+        },
+        {
+          "level": 2,
+          "text": "3. Decline and Post-Urban Transformations"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Town planning features of Harappan cities"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Discuss the trade contacts of the Indus Valley people"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Evaluate the causes and nature of the Indus Valley Civilization decline"
+        }
+      ],
+      "h2_topic_candidates": 3,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H03",
+      "path": "history/book/src/03-vedic-age-philosophy.html",
+      "sha256": "3e125aba3677c504707aa80126e37bb1410c64b7e832ce0342f022a49f6bcfa9",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Vedic Age Philosophy: From Pastoralism to Upanishadic Thought"
+        },
+        {
+          "level": 2,
+          "text": "1. Rigvedic Pastoralism and Early Society"
+        },
+        {
+          "level": 2,
+          "text": "2. Later Vedic Stratification and Mahajanapada Foundations"
+        },
+        {
+          "level": 2,
+          "text": "3. Upanishadic Philosophy and Spiritual Revolution"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Rigvedic varna vs later caste system"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Transition from tribal to state society"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Evaluate the spiritual revolution of the Upanishads"
+        }
+      ],
+      "h2_topic_candidates": 3,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H04",
+      "path": "history/book/src/04-mahajanapadas-buddhism-jainism.html",
+      "sha256": "e6a580c67c23fb2f2bb2da5aa982e873884675a93a2d5fc5a784b46514803923",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Mahajanapadas, Buddhism and Jainism: The Quest for Liberation"
+        },
+        {
+          "level": 2,
+          "text": "1. Sixteen Mahajanapadas and the Rise of Magadha"
+        },
+        {
+          "level": 2,
+          "text": "2. Four Noble Truths and the Tri-Ratna of Buddhism"
+        },
+        {
+          "level": 2,
+          "text": "3. Jainism: Non-Violence and Eternal Truth"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Features of Mahajanapadas"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Comparison of Buddhist and Jain teachings"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Role of mahajanapadas in shaping early Indian statehood"
+        }
+      ],
+      "h2_topic_candidates": 3,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "path": "history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+      "sha256": "df61e54eca369910cbfb3ab702ba1f4d8a399b1d8c33f9eea3b1308cbbaf3293",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Mauryan Empire and Ashoka's Dhamma"
+        },
+        {
+          "level": 2,
+          "text": "1. Decisive Military Campaigns and Expansion"
+        },
+        {
+          "level": 2,
+          "text": "2. Administrative Machinery and Statecraft"
+        },
+        {
+          "level": 2,
+          "text": "3. Cross-Empire Currency and Administrative Rosetta Stone"
+        },
+        {
+          "level": 3,
+          "text": "A. Institutional Post Nomenclature Across Major Empires"
+        },
+        {
+          "level": 3,
+          "text": "B. Monetary and Currency Systems Across Eras"
+        },
+        {
+          "level": 2,
+          "text": "4. Historiography, Literary and Epigraphic Corpus"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Saptanga Theory of State"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Ashokan Inscriptions in Madhya Pradesh"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Contrast the Mauryan Administrative Machinery with the Gupta Imperial System"
+        }
+      ],
+      "h2_topic_candidates": 4,
+      "h3_subtopic_candidates": 6,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H06",
+      "path": "history/book/src/06-post-mauryan-dynasties-art.html",
+      "sha256": "d338066e96861f997b63bfd0816c47158fbbf6bd1c78c30475f01810f63d7c82",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Post-Mauryan Dynasties and Art Traditions"
+        },
+        {
+          "level": 2,
+          "text": "1. Shunga Empire and Cultural Resurgence"
+        },
+        {
+          "level": 2,
+          "text": "2. Satavahana Dynasty and Deccan Satavahana State"
+        },
+        {
+          "level": 2,
+          "text": "3. Kushan Art: Gandhara vs Mathura Traditions"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Shunga patronage of art"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Satavahana contribution to Deccan art"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Kushan art synthesis and its significance"
+        }
+      ],
+      "h2_topic_candidates": 3,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "path": "history/book/src/07-gupta-empire-classical-age.html",
+      "sha256": "53f5685a6e2eee5dd8b55786e4c288032efdbc349f63a5c2c13a92cd86a01586",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Gupta Empire and Classical Age"
+        },
+        {
+          "level": 2,
+          "text": "1. Gupta Imperial Expansion, Decentralized Administration and Land Grants"
+        },
+        {
+          "level": 2,
+          "text": "2. Science, Astronomy, Metallurgy and Structural Temple Prototypes"
+        },
+        {
+          "level": 2,
+          "text": "3. Society, Faxian's Account and the 'Golden Age' Historiography"
+        },
+        {
+          "level": 2,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Navratnas of Chandragupta II (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Eran Pillar Inscription of 510 CE (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Highlight the architectural and epigraphic footprint of the Gupta Empire in Madhya Pradesh (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Critically examine whether the Gupta period truly merits the designation of a 'Golden Age' of ancient Indian history (200 Words)"
+        }
+      ],
+      "h2_topic_candidates": 4,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H08",
+      "path": "history/book/src/08-post-gupta-harsha-kannauj.html",
+      "sha256": "9b89aef83b0bdbcc318d1f345ec549a6d9c0d848ce67ac69524fef298e46c24f",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Post-Gupta Era and Harsha's Kannauj"
+        },
+        {
+          "level": 2,
+          "text": "1. Harshavardhana and the Kannauj Empire"
+        },
+        {
+          "level": 2,
+          "text": "2. Xuanzang Account and Tripartite Struggle Prelude"
+        },
+        {
+          "level": 2,
+          "text": "3. Transition to Regional Kingdoms"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Harsha's religious policy"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Xuanzang's account of 7th century India"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Transition from Gupta-period unity to early medieval regionalization"
+        }
+      ],
+      "h2_topic_candidates": 3,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H09",
+      "path": "history/book/src/09-delhi-sultanate.html",
+      "sha256": "8d44c7b8a5fe912606a564717ae4c003376222bed95afc746ad7cb3968524c90",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Delhi Sultanate: Early Turkish Invasions and Consolidation"
+        },
+        {
+          "level": 2,
+          "text": "1. Early Turkish Invasions and the Slave Dynasty"
+        },
+        {
+          "level": 2,
+          "text": "2. Consolidation under the Khalji and Tughlaq Dynasties"
+        },
+        {
+          "level": 2,
+          "text": "3. Cultural and Architectural Synthesis"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Delhi Sultanate's early rulers"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Alauddin Khalji's administrative reforms"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Evaluate the Delhi Sultanate's legacy and historical assessment"
+        }
+      ],
+      "h2_topic_candidates": 3,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H10",
+      "path": "history/book/src/10-vijayanagara-bahmani.html",
+      "sha256": "eed7fc75211dc089698c93d87db169f4a9ba0fe42ded946966396dc14d05ea3a",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Vijayanagara and Bahmani Sultanates: Deccan Kingdoms and Dynastic Rivalry"
+        },
+        {
+          "level": 2,
+          "text": "1. Bahmani Sultanate: Formation and Early Rule"
+        },
+        {
+          "level": 2,
+          "text": "2. Vijayanagara Empire: Origin and Expansion"
+        },
+        {
+          "level": 2,
+          "text": "3. Cultural Rivalry and Architectural Innovation"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Bahmani Sultanate's provincial system"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Vijayanagara's military adaptation against Sultanate forces"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Compare Bahmani and Vijayanagara state structures and their regional impact"
+        }
+      ],
+      "h2_topic_candidates": 3,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H11",
+      "path": "history/book/src/11-mughal-empire.html",
+      "sha256": "d686fd1419e9251a57768184b9c15fd36c52f51f376f9becf7f5325b6698f848",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Mughal Empire: From Babur to Aurangzeb"
+        },
+        {
+          "level": 2,
+          "text": "1. Babur: Panipat, Khanwa, Chanderi and Imperial Foundation (1526-1530)"
+        },
+        {
+          "level": 2,
+          "text": "2. Humayun's Exile and Sher Shah Suri's Fiscal-Administrative Blueprint (1530-1556)"
+        },
+        {
+          "level": 2,
+          "text": "3. Akbar to Aurangzeb: Mansabdari, Ain-i-Dahsala and Madhya Pradesh Subahs"
+        },
+        {
+          "level": 2,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Zat and Sawar in Mansabdari (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Capture of Asirgarh Fort, 1601 (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Explain the mechanism of Raja Todar Mal's Ain-i-Dahsala system (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Analyze Akbar's policy of Sulh-i-Kul and Rajput integration as instruments of imperial state-building (200 Words)"
+        }
+      ],
+      "h2_topic_candidates": 4,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H12",
+      "path": "history/book/src/12-bhakti-sufi.html",
+      "sha256": "da02e07e78f27538a7038054507fd67c8be4a26a7b595fe7119aa264d5bab892",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Bhakti and Sufi Traditions: Devotional Paths to the Divine"
+        },
+        {
+          "level": 2,
+          "text": "1. Bhakti Movement: Origins and Early Forms"
+        },
+        {
+          "level": 2,
+          "text": "2. Sufi Tradition: Principles and Practices"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Bhakti vs Vedic ritualism"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Sufi silsilahs and their regional spread"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Evaluate the social and religious impact of Bhakti and Sufi movements"
+        }
+      ],
+      "h2_topic_candidates": 2,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H13",
+      "path": "history/book/src/13-maratha-empire.html",
+      "sha256": "a7b0906c1ed8d0acc690d030a1e5b763d754bf93c285021cf3a21f07aacb6e55",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Maratha Empire: Chhatrapati Shivaji, Ashtapradhan and Confederacy"
+        },
+        {
+          "level": 2,
+          "text": "1. Chhatrapati Shivaji: Swarajya, Ashtapradhan and Fort-Based Statecraft"
+        },
+        {
+          "level": 2,
+          "text": "2. Peshwa Era, Fiscal Levies and the Madhya Pradesh Confederacy"
+        },
+        {
+          "level": 2,
+          "text": "3. Third Battle of Panipat (1761) and the Three Anglo-Maratha Wars"
+        },
+        {
+          "level": 2,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Chauth and Sardeshmukhi (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Treaty of Mandsaur, 1818 (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Examine the structure and governance principles of Shivaji's Ashtapradhan Mandal (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Account for the transformation of the centralized Maratha Swarajya under Shivaji into a decentralized Confederacy under the Peshwas, and assess its impact on Madhya Pradesh (200 Words)"
+        }
+      ],
+      "h2_topic_candidates": 4,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H14",
+      "path": "history/book/src/14-late-mughal.html",
+      "sha256": "59109ca129a770e2bc0b8f4e99bce10f630f96aba790cca52c44b4a8e174ecab",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Later Mughal Empire and Composite Culture"
+        },
+        {
+          "level": 2,
+          "text": "1. Muhammad Shah and Empire's Decline"
+        },
+        {
+          "level": 2,
+          "text": "2. Nadir Shah's Invasion and Its Aftermath"
+        },
+        {
+          "level": 2,
+          "text": "3. Cultural Synthesis and Urdu Language"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Muhammad Shah's reign"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Impact of Nadir Shah's invasion"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Evaluate the legacy of the later Mughal period"
+        }
+      ],
+      "h2_topic_candidates": 3,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H15",
+      "path": "history/book/src/15-sikh-empire.html",
+      "sha256": "4c4819faef295176a3f5e13916971f4a44d9368abcb68e90299c707ac6a283e0",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Sikh Empire and Early Modern Transition"
+        },
+        {
+          "level": 2,
+          "text": "1. Ranjit Singh and the Sikh Empire"
+        },
+        {
+          "level": 2,
+          "text": "2. Anglo-Sikh Wars and Empire's Fall"
+        },
+        {
+          "level": 2,
+          "text": "3. Legacy and Historical Assessment"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Ranjit Singh's administration"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Causes and consequences of Anglo-Sikh Wars"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Evaluate the Sikh Empire's significance in Indian history"
+        }
+      ],
+      "h2_topic_candidates": 3,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H16",
+      "path": "history/book/src/16-advent-europeans-expansion.html",
+      "sha256": "1b0233e0a36221188ccdcca225336b88ee994d52a376f2a2001e6faf56c813f1",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Advent of Europeans and British Territorial Expansion (1498-1857)"
+        },
+        {
+          "level": 2,
+          "text": "1. Oceanic Catalyst and the Five European Mercantile Entrants (1498-1740)"
+        },
+        {
+          "level": 2,
+          "text": "2. Anglo-French Duel and the Three Carnatic Wars (1746-1763)"
+        },
+        {
+          "level": 2,
+          "text": "3. Conquest of Bengal: From Plassey Conspiracy to the Dual Government of 1765"
+        },
+        {
+          "level": 2,
+          "text": "4. Subjugation of Southern and Central Powers: Mysore (1767-1799) and Marathas (1775-1818)"
+        },
+        {
+          "level": 2,
+          "text": "5. Frontier Consolidation: Sindh (1843) and the Two Anglo-Sikh Wars (1845-1849)"
+        },
+        {
+          "level": 2,
+          "text": "6. Madhya Pradesh Flashpoints (1817-1819), Master Treaty Matrix & Mains Engineering"
+        },
+        {
+          "level": 2,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Treaty of Allahabad, 1765 (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Battle of Mahidpur, 1817 (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Differentiate between the Battle of Plassey (1757) and the Battle of Buxar (1764) (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Evaluate the circumstances leading to the Dual Government of Bengal (1765-1772) and explain its catastrophic administrative and economic outcomes (200 Words)"
+        }
+      ],
+      "h2_topic_candidates": 7,
+      "h3_subtopic_candidates": 4,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H17",
+      "path": "history/book/src/17-great-revolt-1857.html",
+      "sha256": "3167994e2bf45c57da3f2bfb651fa1d84040da7535b78ade6676239032fb9aca",
+      "headings": [
+        {
+          "level": 1,
+          "text": "The Great Revolt of 1857 and the Central India Resistance"
+        },
+        {
+          "level": 2,
+          "text": "1. The Imperial Ratchet: How Company Expansion Built the Structural Crisis"
+        },
+        {
+          "level": 3,
+          "text": "The Frontier Policy and the Dual Leash"
+        },
+        {
+          "level": 3,
+          "text": "The 6-Column Causal Spine: The Administrative-Expansionist Ratchet (1765 to 1857)"
+        },
+        {
+          "level": 2,
+          "text": "2. The Social and Agrarian Powder Keg: Taluqdars, Peasants, and Insecurity"
+        },
+        {
+          "level": 3,
+          "text": "Dispossession of the Landed Magnates: Awadh and Inam Confiscations"
+        },
+        {
+          "level": 3,
+          "text": "Peasant Ruin and the Moneylender's Ledger"
+        },
+        {
+          "level": 3,
+          "text": "Socio-Religious Anxieties and Statutory Interventions"
+        },
+        {
+          "level": 2,
+          "text": "3. Military Mechanics and the Spark: From Barrackpore to the Fall of Delhi"
+        },
+        {
+          "level": 3,
+          "text": "The Social Composition and Service Grievances of the Bengal Army"
+        },
+        {
+          "level": 3,
+          "text": "The Cartridge Trigger and the Chain of Outbreak"
+        },
+        {
+          "level": 3,
+          "text": "The Major Northern Epicenters"
+        },
+        {
+          "level": 2,
+          "text": "4. Madhya Pradesh Epicenters of Resistance: Mahakoshal, Ramgarh, Malwa, Nimar, and Bundelkhand"
+        },
+        {
+          "level": 3,
+          "text": "Before the fighting: what \"Madhya Pradesh\" meant in 1857"
+        },
+        {
+          "level": 3,
+          "text": "Mahakoshal: Garha-Mandla, the verses, and the guns at Jabalpur"
+        },
+        {
+          "level": 3,
+          "text": "Ramgarh: Rani Avantibai and the Court of Wards"
+        },
+        {
+          "level": 3,
+          "text": "Malwa: the Indore Residency and the Holkar army"
+        },
+        {
+          "level": 3,
+          "text": "Nimar and the Satpura forests: Khajya Nayak, Bhima Nayak, and the limits of colonial reach"
+        },
+        {
+          "level": 3,
+          "text": "Sagar, Rahatgarh, and the Bundelkhand frontier"
+        },
+        {
+          "level": 3,
+          "text": "What the Central Indian pattern shows"
+        },
+        {
+          "level": 2,
+          "text": "5. The Climax: Kalpi, Gwalior, Kotah-ki-Serai, and the End of Armed Resistance"
+        },
+        {
+          "level": 3,
+          "text": "After Jhansi: the problem the rebel leaders now faced"
+        },
+        {
+          "level": 3,
+          "text": "Why Gwalior: a fortress, a treasury, and an army that could change sides"
+        },
+        {
+          "level": 3,
+          "text": "1 June 1858: the seizure, the treasury, and the payment of the troops"
+        },
+        {
+          "level": 3,
+          "text": "The counter-offensive: Morar, Kotah-ki-Serai, and the death of the Rani"
+        },
+        {
+          "level": 3,
+          "text": "Tatya Tope's ten months"
+        },
+        {
+          "level": 3,
+          "text": "Why the revolt failed"
+        },
+        {
+          "level": 3,
+          "text": "How historians have read 1857, and how to use the debate"
+        },
+        {
+          "level": 3,
+          "text": "From revolt to imperial reset"
+        },
+        {
+          "level": 2,
+          "text": "6. The Imperial Reset: Government of India Act 1858, Queen's Proclamation, and Peel Commission"
+        },
+        {
+          "level": 3,
+          "text": "The Government of India Act 1858 (2 August 1858)"
+        },
+        {
+          "level": 3,
+          "text": "Queen Victoria's Proclamation (1 November 1858)"
+        },
+        {
+          "level": 3,
+          "text": "The Peel Commission and Army Reorganization (1859)"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC By Hand: Segregated Exam Practice Companion"
+        },
+        {
+          "level": 4,
+          "text": "Part 1: Very Short Answer Questions (3-Marker, Word Limit: 15 to 20 Words)"
+        },
+        {
+          "level": 4,
+          "text": "Part 2: Short Answer Questions (5-Marker, Word Limit: 50 to 60 Words)"
+        },
+        {
+          "level": 4,
+          "text": "Part 3: Long Answer Questions (11-Marker, Word Limit: Approximately 200 Words)"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 27,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H18",
+      "path": "history/book/src/18-socio-religious-reform-movements.html",
+      "sha256": "e42d514260cf99d7c65bcb7e94953eb676f3ef42d855521b72934f57878873c9",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Socio-Religious Reform Movements"
+        },
+        {
+          "level": 2,
+          "text": "1. Bengal Renaissance and Raja Ram Mohan Roy (Brahmo Samaj)"
+        },
+        {
+          "level": 2,
+          "text": "2. Dayananda Saraswati and the Arya Samaj Movement"
+        },
+        {
+          "level": 2,
+          "text": "3. Ramakrishna Paramahamsa and Swami Vivekananda"
+        },
+        {
+          "level": 2,
+          "text": "4. Western India and Subaltern Reforms: Jyotirao Phule"
+        },
+        {
+          "level": 2,
+          "text": "5. Islamic Reform Movements: Aligarh Movement"
+        },
+        {
+          "level": 2,
+          "text": "6. Social Reform Legislation and Women's Emancipation Matrix"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Engineering: Socio-Religious Reform Movements"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 1,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H19",
+      "path": "history/book/src/19-early-nationalism-inc.html",
+      "sha256": "50e1c546e44c596b77194d2540ee454d3892a969e57b2cd9750a8f9ce530eb16",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Early Nationalism and the Indian National Congress (1885-1907)"
+        },
+        {
+          "level": 2,
+          "text": "1. Pre-Congress Political Associations and Safety Valve Controversy"
+        },
+        {
+          "level": 2,
+          "text": "2. The Moderate Phase (1885-1905): Constitutionalism and 3Ps"
+        },
+        {
+          "level": 2,
+          "text": "3. Economic Critique of Colonialism: Drain of Wealth"
+        },
+        {
+          "level": 2,
+          "text": "4. Rise of Militant Nationalism: Lal-Bal-Pal and Aurobindo"
+        },
+        {
+          "level": 2,
+          "text": "5. Partition of Bengal (1905) and the Swadeshi Movement"
+        },
+        {
+          "level": 2,
+          "text": "6. Surat Split (1907) and Colonial Repression"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Engineering: Early Nationalism and INC (1885-1907)"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 1,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H20",
+      "path": "history/book/src/20-gandhian-era-mass-movements.html",
+      "sha256": "fd868c0e9fc89bc83cbabe8d470387476f3eec742401486d861337f9d560a437",
+      "headings": [
+        {
+          "level": 1,
+          "text": "The Gandhian Era and Mass Movements (1915-1942)"
+        },
+        {
+          "level": 2,
+          "text": "1. Gandhi's Arrival and Early Local Satyagrahas"
+        },
+        {
+          "level": 2,
+          "text": "2. Rowlatt Satyagraha, Jallianwala Bagh, and Hunter Committee"
+        },
+        {
+          "level": 2,
+          "text": "3. Non-Cooperation Movement and Khilafat Agitation (1920-1922)"
+        },
+        {
+          "level": 2,
+          "text": "4. Chauri Chaura Incident and the Swarajist Interlude"
+        },
+        {
+          "level": 2,
+          "text": "5. Civil Disobedience Movement, Dandi March, and RTCs"
+        },
+        {
+          "level": 2,
+          "text": "6. Quit India Movement (1942) and 'Do or Die' Mandate"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Engineering: Gandhian Era and Mass Movements"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 1,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H21",
+      "path": "history/book/src/21-revolutionary-movements.html",
+      "sha256": "dcced0768d19b604fac1a04cc192618a3acb5d44891ad5ca465d524a287339ca",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Revolutionary Movements for Indian Independence"
+        },
+        {
+          "level": 2,
+          "text": "1. First Phase in Bengal and Maharashtra (1902-1917)"
+        },
+        {
+          "level": 2,
+          "text": "2. Revolutionary Activities Abroad: Ghadar and Komagata Maru"
+        },
+        {
+          "level": 2,
+          "text": "3. Inter-War Transformation: HRA and Kakori Action (1925)"
+        },
+        {
+          "level": 2,
+          "text": "4. HSRA and Bhagat Singh: Ideological Evolution to Socialism"
+        },
+        {
+          "level": 2,
+          "text": "5. Surya Sen and the Chittagong Armoury Raid (1930)"
+        },
+        {
+          "level": 2,
+          "text": "6. Central India and Chandrashekhar Azad (Bhavra, MP)"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Engineering: Revolutionary Movements for Independence"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 1,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H22",
+      "path": "history/book/src/22-peasant-tribal-trade-union.html",
+      "sha256": "ae8d04548fb30c322fd16610a2f7006fcb73558dab803442e1525d5cb5b3aad0",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Peasant, Tribal and Working Class Movements"
+        },
+        {
+          "level": 2,
+          "text": "1. Early Agrarian Revolts: Indigo, Pabna, and Deccan Riots"
+        },
+        {
+          "level": 2,
+          "text": "2. Twentieth-Century Peasant Agitations: Kisan Sabhas to Tebhaga"
+        },
+        {
+          "level": 2,
+          "text": "3. Tribal Resistance in Eastern India: Santhal Hul and Munda Ulgulan"
+        },
+        {
+          "level": 2,
+          "text": "4. Tribal Resistance in Central India & MP: Bhil and Gond Revolts"
+        },
+        {
+          "level": 2,
+          "text": "5. Forest Satyagrahas of Madhya Pradesh: Turia and Ghoda-Dongri (1930)"
+        },
+        {
+          "level": 2,
+          "text": "6. Rise of the Working Class and Trade Unionism (AITUC)"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Engineering: Peasant, Tribal & Labor Movements"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 1,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H23",
+      "path": "history/book/src/23-subhas-bose-ina-final-surge.html",
+      "sha256": "ba9e93204ca5ff95a43da7dead55ee952225cfe3865a72cd16d4b28127b76a43",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Subhas Chandra Bose, the INA and the Final Surge"
+        },
+        {
+          "level": 2,
+          "text": "1. Ideological Rift: Tripuri Crisis (1939, MP) and Forward Bloc"
+        },
+        {
+          "level": 2,
+          "text": "2. The Great Escape and Bose in Europe (1941-1943)"
+        },
+        {
+          "level": 2,
+          "text": "3. Indian National Army and Arzi Hukumat-e-Azad Hind"
+        },
+        {
+          "level": 2,
+          "text": "4. Imphal-Kohima Campaigns and the Retreat"
+        },
+        {
+          "level": 2,
+          "text": "5. INA Trials at Red Fort and Popular Mass Explosion (1945-1946)"
+        },
+        {
+          "level": 2,
+          "text": "6. The Royal Indian Navy (RIN) Mutiny of February 1946"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Engineering: Bose, INA & The Final Surge"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 1,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H24",
+      "path": "history/book/src/24-partition-independence-integration.html",
+      "sha256": "25529aa8f39ffc1e2f089554da184bc25a9dfeb6dfd6201e5acd074592e04349",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Partition, Independence and Integration of Princely States"
+        },
+        {
+          "level": 2,
+          "text": "1. Post-War Constitutional Missions (1945-1946)"
+        },
+        {
+          "level": 2,
+          "text": "2. Communal Holocaust: Direct Action Day (1946)"
+        },
+        {
+          "level": 2,
+          "text": "3. Mountbatten Plan and the Indian Independence Act 1947"
+        },
+        {
+          "level": 2,
+          "text": "4. Partition Trauma and the Radcliffe Boundary Commission"
+        },
+        {
+          "level": 2,
+          "text": "5. Integration of Princely States: Patel and V.P. Menon"
+        },
+        {
+          "level": 2,
+          "text": "6. Integration and Evolution of Madhya Pradesh Princely States (1947-1956)"
+        },
+        {
+          "level": 3,
+          "text": "MPPSC Mains Answer Engineering: Partition, Independence & State Integration"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 1,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H25",
+      "path": "history/book/src/25-major-dynasties-of-madhya-pradesh.html",
+      "sha256": "f0c0b6a4888d059208c148199bd9752f22cec828d8e0a1683fc059023537cf3f",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Major Dynasties of Madhya Pradesh"
+        },
+        {
+          "level": 2,
+          "text": "1. Classical Medieval Foundations: Dhar, Jejakabhukti, Tripuri and Gopachal"
+        },
+        {
+          "level": 2,
+          "text": "2. Gondwana Kingdom of Garha-Mandla: Sangram Shah and Rani Durgavati"
+        },
+        {
+          "level": 2,
+          "text": "3. Bundelas of Orchha and Panna, and the Baghelas of Bandhavgarh-Rewa"
+        },
+        {
+          "level": 2,
+          "text": "4. Holkar Dynasty: Malhar Rao, Punyashlok Ahilyabai and Yashwant Rao Holkar"
+        },
+        {
+          "level": 2,
+          "text": "5. Scindia Dynasty: Ranoji, Mahadji, Daulat Rao and Modern Gwalior"
+        },
+        {
+          "level": 2,
+          "text": "6. Bhopal Princely State: Dost Mohammad Khan and the Four Begums (1819-1926)"
+        },
+        {
+          "level": 2,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Battle of Narrai Nala, 1564 (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Khasgi Fund under Holkar Rule (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Dost Mohammad Khan (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Evaluate the political and cultural achievements of Maharaja Chhatrasal Bundela (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Outline the administrative reforms and heritage contributions of the Begums of Bhopal (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Critically examine the administrative architecture of Devi Ahilyabai Holkar at Maheshwar and compare her statecraft priorities with Mahadji Scindia of Gwalior (200 Words)"
+        }
+      ],
+      "h2_topic_candidates": 7,
+      "h3_subtopic_candidates": 6,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H26",
+      "path": "history/book/src/26-tribal-and-regional-freedom-fighters-of-mp.html",
+      "sha256": "99ab18fa947020428163ef0a269dbbad516a7806032c8883a2d3fd206d3ce97d",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Tribal and Regional Freedom Fighters of Madhya Pradesh"
+        },
+        {
+          "level": 2,
+          "text": "1. Gondwana and Bundelkhand Martyrdoms: Shankar Shah, Avantibai, Jhalkari Bai and Girdhari Bai"
+        },
+        {
+          "level": 2,
+          "text": "2. Bhima Nayak and Khajya Nayak: Masters of the Sendhwa Ghat Corridor"
+        },
+        {
+          "level": 2,
+          "text": "3. Tantia Bhil (Tantia Mama): Subaltern Resistance in Nimar and Satpura"
+        },
+        {
+          "level": 2,
+          "text": "4. Badal Bhoi (Chhindwara) and the Satpura Jungle Satyagrahas (1923-1940)"
+        },
+        {
+          "level": 2,
+          "text": "5. Jhanda Satyagraha (1923), Charan Paduka Massacre (1931) and Praja Mandals"
+        },
+        {
+          "level": 2,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Charan Paduka Massacre, 1931 (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Jananayak Badal Bhoi (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Tantia Bhil (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Examine the genesis and significance of the Jhanda Satyagraha of 1923 in Madhya Pradesh (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Assess the role of Rani Avantibai, Jhalkari Bai, and Girdhari Bai during the Revolt of 1857-1858 (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: 'Tribal resistance in Madhya Pradesh evolved from armed defense of customary sovereignty in 1857-1889 to mass non-violent Forest Satyagrahas in the 1920s-1930s.' Elucidate with examples (200 Words)"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 6,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H27",
+      "path": "history/book/src/27-world-heritage-and-historic-monuments-of-mp.html",
+      "sha256": "b0cd33d8b2571f90ac7d06045b14d3298d066aec45c6e2cdc76afbb1431c9a12",
+      "headings": [
+        {
+          "level": 1,
+          "text": "World Heritage and Historic Monuments of Madhya Pradesh"
+        },
+        {
+          "level": 2,
+          "text": "1. Khajuraho Group of Monuments: Zenith of Chandela Nagara Architecture"
+        },
+        {
+          "level": 2,
+          "text": "2. Buddhist Monuments at Sanchi: Mauryan-Satavahana-Gupta Continuum"
+        },
+        {
+          "level": 2,
+          "text": "3. Rock Shelters of Bhimbetka & Prehistoric Vindhyan Heritage"
+        },
+        {
+          "level": 2,
+          "text": "4. Orchha: Fortified Bundela Capital on the Betwa (UNESCO Tentative List)"
+        },
+        {
+          "level": 2,
+          "text": "5. Gwalior Fort (Gopachal) and Strategic Fortresses of Madhya Pradesh"
+        },
+        {
+          "level": 2,
+          "text": "6. Mandu (Shadiabad) and Classical Monuments (Udayagiri, Bagh & Bhojpur)"
+        },
+        {
+          "level": 2,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Teli ka Mandir, Gwalior (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Hoshang Shah's Tomb (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Dr. Vishnu Shridhar Wakankar (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Describe the architectural components and dynastic evolution of the Great Stupa (Stupa No. 1) at Sanchi (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Highlight the distinctive features of Indo-Islamic architecture at Mandu ('City of Joy') (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Analyze the architectural layout, sculptural philosophy, and zonal classification of the Khajuraho Group of Monuments (200 Words)"
+        }
+      ],
+      "h2_topic_candidates": 7,
+      "h3_subtopic_candidates": 6,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    },
+    {
+      "id": "H28",
+      "path": "history/book/src/28-art-architecture-festivals-literature-mp.html",
+      "sha256": "8148f09446a647f59dfe84ac00fa1d608d9ad9262cfc272823da0f1853d5936b",
+      "headings": [
+        {
+          "level": 1,
+          "text": "Art, Architecture, Festivals and Literature of Madhya Pradesh"
+        },
+        {
+          "level": 2,
+          "text": "1. Tribal and Folk Paintings: Pithora, Gond Jangarh Kalam, Baiga and Regional Murals"
+        },
+        {
+          "level": 2,
+          "text": "2. Traditional Crafts: Dhokra Bell Metal, Chanderi, Maheshwari and Bagh Prints"
+        },
+        {
+          "level": 2,
+          "text": "3. Performing Arts & Festivals: Maach, Rai, Matki, Karma, Saila & Bhagoria"
+        },
+        {
+          "level": 2,
+          "text": "4. Literary Heritage I: Kalidasa, Bhavabhuti, Banabhatta, Keshavdas and Padmakar"
+        },
+        {
+          "level": 2,
+          "text": "5. Literary Heritage II: Makhanlal Chaturvedi, Subhadra Kumari Chauhan and Harishankar Parsai"
+        },
+        {
+          "level": 2,
+          "text": "MPPSC Mains Answer Writing Practice"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Pithora Painting (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Maach Folk Theatre (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "3-Marker: Bhagoria Haat (15-20 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Differentiate between Chanderi and Maheshwari handloom weaves of Madhya Pradesh (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "5-Marker: Evaluate the literary contribution of Harishankar Parsai to modern Hindi prose (50 Words)"
+        },
+        {
+          "level": 3,
+          "text": "11-Marker: Trace the evolution of Madhya Pradesh's literary tradition from Classical Sanskrit (Kalidasa, Banabhatta, Bhavabhuti) through Ritikal (Keshavdas, Padmakar) to Nationalist Hindi poetry (200 Words)"
+        }
+      ],
+      "h2_topic_candidates": 6,
+      "h3_subtopic_candidates": 6,
+      "phases": {
+        "P0": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P1.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P2.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P3": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P4": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P6": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P7.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P8": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P9": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P10.5": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P11": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P12": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P13": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P14": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P15": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        },
+        "P16": {
+          "status": "UNVERIFIED",
+          "evidence": null,
+          "reviewer": null,
+          "verdict": null
+        }
+      }
+    }
+  ]
+}
