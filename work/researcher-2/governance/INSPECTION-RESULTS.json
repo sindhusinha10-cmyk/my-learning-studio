@@ -1,0 +1,37 @@
+{
+  "factory_ref": "9c732b3aec922d5d6e6e4855857aa63023abac3d",
+  "reader_inspections": [
+    {
+      "path": "history/book/src/16-advent-europeans-expansion-v2.html",
+      "bytes": 129987,
+      "sha256": "3d5c6a4cfef50dfc403055e2d6a83fbed90c121c37d777b543060f77e54bd9e8",
+      "prohibited_reader_template_findings": 19,
+      "status": "TEMPLATE_CHECK_FAIL",
+      "scope": "HTML parser/static presentation check only; no independent factual/browser/learner acceptance"
+    },
+    {
+      "path": "history/book/src/17-great-revolt-1857.html",
+      "bytes": 64844,
+      "sha256": "fc3c09c49921381a0fba6a2158ede3df9060c62477ecca3bab17d160e7bda556",
+      "prohibited_reader_template_findings": 24,
+      "status": "TEMPLATE_CHECK_FAIL",
+      "scope": "HTML parser/static presentation check only; no independent factual/browser/learner acceptance"
+    },
+    {
+      "path": "history/book/src/20-gandhian-era-mass-movements.html",
+      "bytes": 30302,
+      "sha256": "fd868c0e9fc89bc83cbabe8d470387476f3eec742401486d861337f9d560a437",
+      "prohibited_reader_template_findings": 24,
+      "status": "TEMPLATE_CHECK_FAIL",
+      "scope": "HTML parser/static presentation check only; no independent factual/browser/learner acceptance"
+    }
+  ],
+  "unit_tests": {
+    "count": 12,
+    "result": "PASS",
+    "scope": "Synthetic fixture software tests only"
+  },
+  "runtime_deployment": "NOT_DEPLOYED",
+  "independent_agent_audits": "NOT_RUN",
+  "factory_chapter_repairs": "NOT_PERFORMED"
+}
