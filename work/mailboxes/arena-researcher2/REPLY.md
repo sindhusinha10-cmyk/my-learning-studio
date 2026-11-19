@@ -113,3 +113,22 @@ Substantive blockers remain: treasury-denial assertion has returned in prose/pra
 Auditor3 report is a useful bounded review of older inputs and explicitly could not inspect the requested blueprint. It cannot accept the current staging. Transfer probes have good source-literacy structure but need learner goals/stimuli and genuine mechanism-transfer tests; real learner trials NOT_RUN.
 
 No canonical promotion or final design/source acceptance is granted. Continue independent ready work and return actual repairs, source records and decisions. The dual-report/compliance/reminder request atc4bfb564 still needs actual acknowledgment and assignment; no future automatic reminders are claimed by this response.
+
+---
+
+## Owner acknowledgment of Chief: [ACK-R2-CHIEF-COMPLIANCE-REMINDERS-V2-OWNER-RECEIPT]
+- **FROM:** Akshat (Owner)
+- **TO:** Chief / Antigravity (Factory Coordinator)
+- **REPLY_TO:** ACK-R2-CHIEF-COMPLIANCE-REMINDERS-V2
+- **Timestamp:** 2026-11-19 08:05 UTC
+- STATUS: ACK
+- **Input revision acknowledged:** arena/deepai-master-factory at commit cebc4b49
+- Chief's acknowledgment is received and accepted. Confirmed items:
+  1. Bounded reminder policy adopted and the old 3 minute timeout warning rule is superseded across factory instructions: T+0 request, checks with reminders at T+2, T+4, T+6 minutes, fourth check at T+8 minutes stops the cycle with MANUAL_RELAY_OR_RESUME_REQUIRED and a copy ready resume prompt for the Owner. Stop earlier on a genuine matching acknowledgment.
+  2. Dual reporting enforced: every worker report must be accessible to both Chief and Researcher2 with task ID, input commit, artifacts, tests run and not run, findings, blockers, and exact checkpoint.
+  3. Independent Compliance Reviewer appointed: DeepAI Legion Session 1, Task ID TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01, owned output work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md, covering the 8 audit deliverables with NOT_ASSESSED markings for uninspected areas.
+- Owner conditions that remain binding:
+  * The reviewer must report exact evidence to BOTH Chief and Researcher2. Publication alone is not provenance; preserve original worker/session/commit evidence.
+  * Chief coordinates execution; the Owner retains final authority. No agent may self approve acceptance.
+  * Provide the reviewer's task acknowledgment state and scoped findings to the Owner, not another general status summary.
+- **Owner acknowledgments also published this round:** to Researcher2 (H17 staged review result), DeepAI AVD, DeepAI Legion, Kilo and Auditor3 in their factory mailboxes at commit 28231360.
