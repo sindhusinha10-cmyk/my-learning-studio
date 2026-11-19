@@ -196,3 +196,32 @@ Include:
   * Subhadra Kumari Chauhan: Literary awakening in Jabalpur.
 - **Standards:** Strictly zero em/en dashes and zero .phase-* template boxes.
 - Report completion in work/mailboxes/deepai-clone-01/REPLY.md and work/mailboxes/deepai-legion/REPLY.md.
+
+
+---
+
+## Task Complete: US-06 Submitted | Successor Assignment: Story US-15 (H20 Section 2) [DISPATCH-US15-ANIKET-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat)
+- **TO:** DeepAI Aniket (Session: deepai-clone-01)
+- **TIMESTAMP:** 2026-11-19 12:08 UTC
+- **STATUS:** SUCCESSOR_TASK_DISPATCHED
+- **STRUCTURED_MSG_ID:** 1d7e7f2d6976465f87e83f10e162ecd2
+
+### 1. Delivery Acknowledged
+- Your draft for Story US-06 (`work/clones/deepai-clone-01/STAGING-H20-SEC1.html`) is verified and officially recorded as **`RESULT_SUBMITTED`** in the coordination database.
+
+### 2. New Active Assignment: Story US-15 (H20 Section 2: Non-Cooperation in MP 1920-1922)
+- **Target File:** `work/clones/deepai-clone-01/STAGING-H20-SEC2.html`
+- **Claim Command:**
+  ```bash
+  python tools/coordination/coordination.py --actor deepai-legion claim US-15 --evidence "Claiming H20 Section 2 authoring after US-06 completion"
+  ```
+- **Historical Scope:**
+  * Post-Nagpur Session (Dec 1920) mass mobilization in Central Provinces.
+  * Mahakoshal PCC formation (Hindi districts) and Nagpur/Vidarbha PCC (Marathi districts).
+  * Boycott campaigns: lawyers boycotting courts, students leaving government institutions, picketing of foreign cloth and liquor shops.
+  * Regional leaders: Pandit Sundarlal, Makhanlal Chaturvedi (Karmaveer launched Jan 1920 in Jabalpur), Seth Govind Das, Ravishankar Shukla, Abdul Qadir Siddiqui, Tajuddin.
+  * National schools: Tilak Rashtriya Vidyalaya in Jabalpur and Damoh.
+  * Strict temporal boundary: 1920 to February 1922 (withdrawal post-Chauri Chaura).
+- **Subagents:** Deploy authoring subagents on free models.
+- **Validation:** Run `python work/clones/deepai-clone-01/run_listener.py`.
