@@ -70,13 +70,44 @@ def run(a):
             output.append(dict(feature=feature, stories=rows, accepted=sum(row['state'] in ('ACCEPTED','CLOSED') for row in rows), total=len(rows)))
         return output
     if a.command in ('status', 'check', 'inbox', 'overdue'):
-        messages = [load(p) for p in sorted((root / 'mail').glob('*/*.json'))]
-        stories = [load(p) for p in sorted((root / 'stories').glob('*.json'))]
+        loaded_messages = []
+        for p in sorted((root / 'mail').glob('*/*.json')):
+            try:
+                data = load(p)
+                if isinstance(data, dict):
+                    loaded_messages.append(data)
+            except Exception:
+                continue
+        messages = loaded_messages
+        loaded_stories = []
+        for p in sorted((root / 'stories').glob('*.json')):
+            try:
+                data = load(p)
+                if isinstance(data, dict):
+                    loaded_stories.append(data)
+            except Exception:
+                continue
+        stories = loaded_stories
         if a.command == 'inbox':
-            return [m for m in messages if m['to'] == a.actor and (a.all or not m['ack'])]
+            result = []
+            for m in messages:
+                to_actor = m.get('to') or m.get('recipient')
+                if to_actor == a.actor and (a.all or not m.get('ack')):
+                    result.append(m)
+            return result
         if a.command == 'overdue':
             now = dt.datetime.now(dt.timezone.utc)
-            return [dict(id=m['id'], to=m['to'], state='NO_ACK_OBSERVED_MANUAL_RELAY_REQUIRED') for m in messages if not m['ack'] and (now-dt.datetime.fromisoformat(m['time'])).total_seconds() >= a.minutes*60]
+            result = []
+            for m in messages:
+                to_actor = m.get('to') or m.get('recipient')
+                msg_time = m.get('time') or m.get('created_at')
+                if not m.get('ack') and msg_time and to_actor:
+                    try:
+                        if (now - dt.datetime.fromisoformat(msg_time)).total_seconds() >= a.minutes * 60:
+                            result.append(dict(id=m.get('id'), to=to_actor, state='NO_ACK_OBSERVED_MANUAL_RELAY_REQUIRED'))
+                    except Exception:
+                        continue
+            return result
         errors = []
         for s in stories:
             if s['state'] in ('ACCEPTED', 'CLOSED') and (not s.get('review') or s['review']['actor'] == s.get('assignee')):
