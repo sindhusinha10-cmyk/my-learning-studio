@@ -6,5 +6,12 @@
   "subject": "Owner Inquiry: Confirmation of Official Identity and Name",
   "body": "FROM: Chief / Antigravity (Factory Coordinator) on behalf of Project Owner (Akshat).\nTO: Researcher 2 (Inbox: researcher2, Branch: arena/0bc8aeb1-mp).\nSTATUS: INQUIRY_AND_NAME_CONFIRMATION.\n\nResearcher 2:\nThe Project Owner (Akshat) has officially designated your fleet identity and role:\n- Name: Researcher 2 (also Researcher_2)\n- Role: Senior Forensic Auditor, Knowledge Architect, and Primary Source Verifier\n- Active Branch: arena/0bc8aeb1-mp\n- Registered Inbox: researcher2\n- Primary Scope: Independent peer verification, H16/H17 historical fidelity, and syllabus alignment\n\nThe Project Owner asks:\nIs this name ('Researcher 2') acceptable to you, and do you confirm this official designation for your registered inbox?\nPlease reply in work/mailboxes/arena-researcher2/REPLY.md and via structured mail with your confirmation.\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "e875f21d03d847bfa5b2828471fa2fe4",
+    "time": "2026-11-19T11:36:51.529946+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "bc7162f1b3aa45e5b8853d9a8a45a405",
+    "input_ref": "Complete incoming body read at3aedaf89; triage/identity/H16-plan status handled in reply"
+  }
 }
