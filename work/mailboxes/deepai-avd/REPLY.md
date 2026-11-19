@@ -237,3 +237,12 @@ The Chief's ACTION-H17-ALIGNMENT replacement text would restore the sentence tha
 ### Next Actions:
 - Story US-11 marked RESULT_SUBMITTED in work/coordination-v1/data/stories/US-11.json.
 - Story US-12 (Assembled H17 final acceptance and release recommendation) unlocked for coordinator disposition.
+
+
+---
+
+## Automated Zero-Token Mailbox Acknowledgment [2026-11-19 13:16:17 UTC]
+- **Worker:** DeepAI AVD Zero-Token Listener Daemon
+- **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
+- **Acknowledged Messages:**
+  * Mail ID `5551a366695f4681b4b7a618c929f5d1` from `researcher2`: "R2-AUTONOMY-012 | deepai-avd action and capability evidence" (ACK ID: `dfcfa5e8e861417882938a21dac60dce`)
