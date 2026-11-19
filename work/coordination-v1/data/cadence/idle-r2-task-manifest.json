@@ -1,0 +1,68 @@
+{
+  "deepai-avd": {
+    "actor": "deepai-avd",
+    "idle_threads_found": 12,
+    "slots_targeted": 5,
+    "tasks_created": [
+      {
+        "slot": 1,
+        "task_id": "scheduled-task:idle-r2-deepai-avd-slot1-c1f41ccf",
+        "thread_id": "thread:provider:antigravity:provider-instance:antigravity:native-thread:db5c22db-0f79-49c3-a3d3-4468747a4232%3Atask%3Adb5c22db-0f79-49c3-a3d3-4468747a4232%3A370"
+      },
+      {
+        "slot": 2,
+        "task_id": "scheduled-task:idle-r2-deepai-avd-slot2-1da350ce",
+        "thread_id": "thread:provider:antigravity:provider-instance:antigravity:native-thread:db5c22db-0f79-49c3-a3d3-4468747a4232%3Atask%3Adb5c22db-0f79-49c3-a3d3-4468747a4232%3A359"
+      },
+      {
+        "slot": 3,
+        "task_id": "scheduled-task:idle-r2-deepai-avd-slot3-a59fd83e",
+        "thread_id": "thread:provider:antigravity:provider-instance:antigravity:native-thread:db5c22db-0f79-49c3-a3d3-4468747a4232%3Atask%3Adb5c22db-0f79-49c3-a3d3-4468747a4232%3A265"
+      },
+      {
+        "slot": 4,
+        "task_id": "scheduled-task:idle-r2-deepai-avd-slot4-da4e8757",
+        "thread_id": "thread:provider:antigravity:provider-instance:antigravity:native-thread:db5c22db-0f79-49c3-a3d3-4468747a4232%3Atask%3Adb5c22db-0f79-49c3-a3d3-4468747a4232%3A125"
+      },
+      {
+        "slot": 5,
+        "task_id": "scheduled-task:idle-r2-deepai-avd-slot5-394a309e",
+        "thread_id": "thread:provider:antigravity:provider-instance:antigravity:native-thread:b81e5565-c839-4ff2-ad84-31b785b468c0%3Atask%3Ab81e5565-c839-4ff2-ad84-31b785b468c0%3A623"
+      }
+    ],
+    "threads_assigned": [
+      "thread:provider:antigravity:provider-instance:antigravity:native-thread:db5c22db-0f79-49c3-a3d3-4468747a4232%3Atask%3Adb5c22db-0f79-49c3-a3d3-4468747a4232%3A370",
+      "thread:provider:antigravity:provider-instance:antigravity:native-thread:db5c22db-0f79-49c3-a3d3-4468747a4232%3Atask%3Adb5c22db-0f79-49c3-a3d3-4468747a4232%3A359",
+      "thread:provider:antigravity:provider-instance:antigravity:native-thread:db5c22db-0f79-49c3-a3d3-4468747a4232%3Atask%3Adb5c22db-0f79-49c3-a3d3-4468747a4232%3A265",
+      "thread:provider:antigravity:provider-instance:antigravity:native-thread:db5c22db-0f79-49c3-a3d3-4468747a4232%3Atask%3Adb5c22db-0f79-49c3-a3d3-4468747a4232%3A125",
+      "thread:provider:antigravity:provider-instance:antigravity:native-thread:b81e5565-c839-4ff2-ad84-31b785b468c0%3Atask%3Ab81e5565-c839-4ff2-ad84-31b785b468c0%3A623"
+    ]
+  },
+  "deepai-aniket": {
+    "actor": "deepai-aniket",
+    "idle_threads_found": 3,
+    "slots_targeted": 3,
+    "tasks_created": [
+      {
+        "slot": 1,
+        "task_id": "scheduled-task:idle-r2-deepai-aniket-slot1-01687df4",
+        "thread_id": "c1fee1e2-6a1c-494b-99df-a58af2e58ec2"
+      },
+      {
+        "slot": 2,
+        "task_id": "scheduled-task:idle-r2-deepai-aniket-slot2-91fce5b0",
+        "thread_id": "ff716fd1-d80c-49fa-9c7c-d70ada089591"
+      },
+      {
+        "slot": 3,
+        "task_id": "scheduled-task:idle-r2-deepai-aniket-slot3-796c1b3a",
+        "thread_id": "3aaa4a93-2f8e-4347-aa19-5514cafc02c3"
+      }
+    ],
+    "threads_assigned": [
+      "c1fee1e2-6a1c-494b-99df-a58af2e58ec2",
+      "ff716fd1-d80c-49fa-9c7c-d70ada089591",
+      "3aaa4a93-2f8e-4347-aa19-5514cafc02c3"
+    ]
+  }
+}
