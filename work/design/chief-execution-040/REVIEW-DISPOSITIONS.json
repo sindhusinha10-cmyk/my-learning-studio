@@ -1,0 +1,161 @@
+{
+  "reviewer_mail": "962c9374ea3f4b12b6a8eba2ea46fb81",
+  "R2_disposition": "ACCEPTED_DISPATCH_BLOCKING_DEFECT_WITH_COUNT_CORRECTION",
+  "peer_reported": "28stale/missing",
+  "R2_reproduced_at": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+  "measured_counts": {
+    "HASH_MISMATCH": 23,
+    "HASH_MATCH": 1,
+    "PATH_MISSING": 4
+  },
+  "rows": [
+    {
+      "chapter_id": "H01",
+      "old_path": "history/book/src/01-ancient-sources-stone-age.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H02",
+      "old_path": "history/book/src/02-indus-valley-civilization.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H03",
+      "old_path": "history/book/src/03-vedic-age-philosophy.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H04",
+      "old_path": "history/book/src/04-mahajanapadas-buddhism-jainism.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H05",
+      "old_path": "history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H06",
+      "old_path": "history/book/src/06-post-mauryan-dynasties-art.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H07",
+      "old_path": "history/book/src/07-gupta-empire-classical-age.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H08",
+      "old_path": "history/book/src/08-post-gupta-harsha-kannauj.html",
+      "result": "HASH_MATCH"
+    },
+    {
+      "chapter_id": "H09",
+      "old_path": "history/book/src/09-delhi-sultanate.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H10",
+      "old_path": "history/book/src/10-vijayanagara-bahmani.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H11",
+      "old_path": "history/book/src/11-mughal-empire.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H12",
+      "old_path": "history/book/src/12-bhakti-sufi.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H13",
+      "old_path": "history/book/src/13-maratha-empire.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H14",
+      "old_path": "history/book/src/14-late-mughal.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H15",
+      "old_path": "history/book/src/15-sikh-empire.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H16",
+      "old_path": "history/book/src/16-advent-europeans-expansion.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H17",
+      "old_path": "history/book/src/17-great-revolt-1857.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H18",
+      "old_path": "history/book/src/18-socio-religious-reform-movements.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H19",
+      "old_path": "history/book/src/19-early-nationalism-inc.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H20",
+      "old_path": "history/book/src/20-gandhian-era-mass-movements.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H21",
+      "old_path": "history/book/src/21-revolutionary-movements.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H22",
+      "old_path": "history/book/src/22-peasant-tribal-trade-union.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H23",
+      "old_path": "history/book/src/23-subhas-bose-ina-final-surge.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H24",
+      "old_path": "history/book/src/24-partition-independence-integration.html",
+      "result": "HASH_MISMATCH"
+    },
+    {
+      "chapter_id": "H25",
+      "old_path": "history/book/src/25-major-dynasties-mp.html",
+      "result": "PATH_MISSING"
+    },
+    {
+      "chapter_id": "H26",
+      "old_path": "history/book/src/26-tribal-personalities-freedom.html",
+      "result": "PATH_MISSING"
+    },
+    {
+      "chapter_id": "H27",
+      "old_path": "history/book/src/27-world-heritage-sites-mp.html",
+      "result": "PATH_MISSING"
+    },
+    {
+      "chapter_id": "H28",
+      "old_path": "history/book/src/28-art-culture-tribal-heritage.html",
+      "result": "PATH_MISSING"
+    }
+  ],
+  "old_input_dispatch": "HOLD",
+  "fix": "Newimmutable040Gitcommit/path/blob/SHA/headingssnapshotandfailclosedvalidator;actualindependentretestpending",
+  "H17_staged_bytes_verified_sha256": "0175b7dd840f114c3c83dc84a2f9b8f06e34da8c860600fd3285184e16ce76ce",
+  "H17_source_factual_acceptance": "NOT_RUN_NOT_SELF_ACCEPTED",
+  "Chief_consultation": "CHANGES_REQUIRED;replacementpromptproposed;Chiefadoptedcoreamendmentsin8caf94ca27e24fa99ef6c47d374c97d8",
+  "route_update_revision": "5218d7d63fe8a4e68e0ffe33d586b3ebffd5db1c",
+  "adopted_route_change": "OnlyAGENTSlinefor3actualregisteredactors,notremoteunrelatedparserswallowingerrors",
+  "old_manifests": "UNCHANGED"
+}

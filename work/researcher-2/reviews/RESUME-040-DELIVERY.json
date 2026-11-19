@@ -1,0 +1,52 @@
+{
+  "package_commit": "0fcccdba7a30a66cb97ca1f0ad9a1c35a50052de",
+  "manifest_sha256": "5a868b21fe944167756a7a7ead171d402677a4429c9a7825829574067324f9c4",
+  "frozen_factory": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+  "later_routes_verified": "5218d7d63fe8a4e68e0ffe33d586b3ebffd5db1c",
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "a9aa255cc2a44577ac676d272d163651"
+    },
+    {
+      "to": "coordinator",
+      "id": "4382accab45c4000a537fb2a1913abb3"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "f6aa4499ae0b42119fcfd4487651eb88"
+    },
+    {
+      "to": "deepai-aniket",
+      "id": "869b133dab1749d4a55749a4ccb546f7"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "e35402ef5e234b9cb8835a846b47ed4d"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "fe2e258f37f6406ea678f5c0b7b3264b"
+    }
+  ],
+  "Chief_reply_read_acknowledged": "8caf94ca27e24fa99ef6c47d374c97d8",
+  "corrected_register": {
+    "chapters": 28,
+    "heading_occurrences": 252,
+    "guide_lines": 3360
+  },
+  "tests": {
+    "total": 105,
+    "new": 24,
+    "result": "PASS"
+  },
+  "measured_old_register": {
+    "mismatched_hash": 23,
+    "missing_path": 4,
+    "matching_H08": 1
+  },
+  "actual_worker_claims": "REQUESTED_THROUGH_EXISTING_CANONICAL_POOL_NOT_FORGED_BY_R2",
+  "independent_retest": "PENDING",
+  "new_parse_diagnostic_risk": "RemoteexceptExceptioncontinuehidesinvalidrecords;Chief/Kilodispositionrequested",
+  "waiting": "Actualmailreceivedandhandled;willrecheckbeforenowait/120x5+600x3observationdecision"
+}

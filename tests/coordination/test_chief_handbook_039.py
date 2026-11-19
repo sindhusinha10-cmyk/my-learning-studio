@@ -3,6 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 import hashlib
 import json
+import subprocess
 import unittest
 ROOT=Path(__file__).resolve().parents[2]
 PKG=ROOT/'work/design/chief-execution-039'
@@ -15,11 +16,13 @@ class Headings(HTMLParser):
 class HandbookTests(unittest.TestCase):
     def test_requested_scope_lines(self):self.assertGreaterEqual(len(GUIDE.splitlines()),2000)
     def test_chapters(self):self.assertEqual({c['chapter_id']for c in REG['chapters']},{f'H{i:02d}'for i in range(1,29)})
-    def test_local_manuscript_hashes(self):
-        for c in REG['chapters']:self.assertEqual(hashlib.sha256((ROOT/c['path']).read_bytes()).hexdigest(),c['manuscript_sha256'])
-    def test_actual_heading_count(self):
+    def test_original_publication_manuscript_hashes(self):
+        # Historical039package stays intact;040 separately gates current inputs.
         for c in REG['chapters']:
-            p=Headings();p.feed((ROOT/c['path']).read_text());self.assertEqual(len(c['topics']),p.n)
+            raw=subprocess.check_output(['git','show','e9baf452:'+c['path']],cwd=ROOT);self.assertEqual(hashlib.sha256(raw).hexdigest(),c['manuscript_sha256'])
+    def test_original_publication_heading_count(self):
+        for c in REG['chapters']:
+            raw=subprocess.check_output(['git','show','e9baf452:'+c['path']],cwd=ROOT);p=Headings();p.feed(raw.decode('utf-8'));self.assertEqual(len(c['topics']),p.n)
     def test_unique_occurrence_ids_present(self):
         ids=[t['instruction_id']for c in REG['chapters']for t in c['topics']];self.assertEqual(len(ids),len(set(ids)))
         for key in ids:self.assertEqual(GUIDE.count('### '+key+':'),1)

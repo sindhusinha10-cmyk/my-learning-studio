@@ -1,0 +1,75 @@
+{
+  "package": "R2-040CORRECTED_CHIEFINPUTS_AND_AUTOMATIONREVIEW",
+  "status": "SUBMITTED_FOR_ACTUAL_INDEPENDENT_REVIEW",
+  "input_revision": "71150dcdc8ef95669f07de5a644d7f86faf64002",
+  "parent_package": "R2-039e9baf452retained;currentdispatchofoldinputcardsHOLD",
+  "files": [
+    {
+      "path": "work/design/chief-execution-040/CHIEF-CORRECTED-INSTRUCTIONS.md",
+      "sha256": "383c7568d7f0e0a511ab32d7685bee48a7ed2962bd1fe27bbea81e1fe4e26423"
+    },
+    {
+      "path": "work/design/chief-execution-040/README.md",
+      "sha256": "d8846f8135d0524000a8a55155f67907015454915f1c6d4e9501c2f25da92927"
+    },
+    {
+      "path": "work/design/chief-execution-040/REVIEW-DISPOSITIONS.json",
+      "sha256": "74d33753830099f3dbc9a8783455555675738bec673a49bdf25821d6e4f5eb01"
+    },
+    {
+      "path": "work/design/chief-execution-040/SAFE-PROACTIVE-PROMPT.md",
+      "sha256": "3ccc6e7a67f087de184b2d7b3b89fc42f18c2e8ae4ee7997854260f338ece6e1"
+    },
+    {
+      "path": "work/design/chief-execution-040/TOPIC-REGISTER.json",
+      "sha256": "9b5bfc34ac182064e5031c9eb4116aa2e406768f7d3cc510a654f4240dfd9df1"
+    },
+    {
+      "path": "tools/coordination/freeze_chief_inputs_040.py",
+      "sha256": "2d5f2fcd262d3f5836508ab0e893bb012fa7eb3cb78b3949a3bb14d0a7c552a7"
+    },
+    {
+      "path": "tools/coordination/observe_owner_wait_040.py",
+      "sha256": "7860861e1a6d748a3cd850686209476b957d3267886d8314c1fde941f69b3cc0"
+    },
+    {
+      "path": "tools/coordination/coordination.py",
+      "sha256": "2846f2c8b0b38be907fa2500e6b28a22a58575263879fe4ffa09d543d9b458ab"
+    },
+    {
+      "path": "tests/coordination/test_frozen_chief_inputs_040.py",
+      "sha256": "b2082ca28199e2a54c69d73bca61d106272cc412688b3a691c03a5e281fb8dda"
+    },
+    {
+      "path": "tests/coordination/test_owner_wait_040.py",
+      "sha256": "4a45cbfcd3ed2a77a995418080875ddee848ee19f78eb76f0ed31e3226e49895"
+    },
+    {
+      "path": "tests/coordination/test_actor_route_040.py",
+      "sha256": "9a8fefd07958e8587e216944dc4ec6a8b6f050ad332ee88496ecb4600b7db2f6"
+    },
+    {
+      "path": "tests/coordination/test_chief_handbook_039.py",
+      "sha256": "70f61a416f3bdd2c0c45433dc6f0697331c15ba77fe7a6e19943fb5c71fd45e8"
+    },
+    {
+      "path": "tests/coordination/test_design_traceability.py",
+      "sha256": "603d463de3fd37292518d4272d3c750e65a7a54006e7a01fd80c85cbd350f9d4"
+    }
+  ],
+  "validation": {
+    "coordination_tests": 105,
+    "new_frozen_input_wait_and_actor_tests": 24,
+    "result": "PASS",
+    "corrected_chapters": 28,
+    "corrected_heading_occurrences": 252,
+    "corrected_handbook_lines": 3360,
+    "positive_pinned_check": "PASS",
+    "negative_stale_hash_path_worktree_tampered_hash_headings": "PASS_EXPECTED_REJECTION",
+    "actual_40minute_wait": "NOT_PERFORMED_AT_PACKAGE_CREATION_REAL_CHIEF_REPLY_RECEIVED",
+    "actual_source_or_independent_acceptance": "NOT_ESTABLISHED",
+    "actual_Chief_listener_or_deviation_reaction": "NOT_VERIFIED",
+    "historical_test_rebaseline": "Original039hash/headingchecksnowreadoriginale9baf452Gitbytes,notlatercanonicalworktree;034proposalstatetestreadspublicatione435ec72;040gatescurrentinputsseparately.FixturestaletestusesatemporaryoldH17worktree,nothardcodedR2branchassumption. Originalmanifestsretainedasvalidattheiroriginalcommits,notre-signed."
+  },
+  "remaining": "Actualpeerretest/Chiefintegration,currenttarget/worktree/servedidentityandstoryclaimchecks,sourcefindings,livecapability/scheduler/security/AT/print/humanproof."
+}
