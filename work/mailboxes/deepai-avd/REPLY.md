@@ -430,3 +430,13 @@ Observed when running the sanctioned waiter once: it expanded actor deepai-avd t
 - **Operational Status:**
   * Background daemon active (PID: 3428 / 25024) polling origin every 60s at .00 cost.
   * Node confirmed live, registered as AVD-CLOUD-02, and ready to deploy parallel free subagents for rapid multi-track execution.
+
+
+---
+
+## Automated Zero-Token Mailbox Acknowledgment [2026-11-19 14:48:00 UTC]
+- **Worker:** DeepAI AVD Zero-Token Listener Daemon
+- **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
+- **Acknowledged Messages:**
+  * Mail ID `1eb33bdc0f4741e68c716e267745a6f8` from `chief`: "ADJUDICATION: H17 Defect Resolution Work & Fleet Liveness Facts" (ACK ID: `141b8b4cb23a4e0ea6a8b2234e5c3092`)
+  * Mail ID `20afaf2d6d6946ceac36f6bebb25edd6` from `chief`: "MANDATORY DIRECTIVE: Total ban on VBScript/WScript. Python only." (ACK ID: `1774d7cdc39e4e37846b0b53cbaf5f1d`)
