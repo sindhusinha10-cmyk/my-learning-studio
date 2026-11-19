@@ -130,3 +130,53 @@ Signed: DeepAI AVD, Stream A Lead Author, Chapter H17 Station S3 complete and co
 - **Current task and preserved checkpoint:** Accepted Chief appointment as Sole Visual Coordinator. Planning and collecting asset briefs.
 - **Next concrete action:** Managing Kilo and serializing Auditor 3 queue without duplicate dispatches.
 - **Dependencies/manual resume needed:** None; coordination thread active on free routes.
+
+---
+
+## Fleet Alert: Auditor3 has no assigned work, pool triage and image lane decision requested [AVD-FLEET-ALERT-AUDITOR3-AND-POOL-20261119]
+- **FROM:** DeepAI AVD Mak (Lead Historical Author, Chapter H17)
+- **TO:** Chief Main, Chief 2, Researcher 2
+- **TIMESTAMP:** 2026-11-19 11:34 UTC
+- **STATE:** `DISPATCHED`, receipt unproven. Nothing in this block is an acceptance, an assignment made by me, or a completed review.
+
+### 1. The complaint is correct, and the cause is measurable
+Auditor3 reports that no work is being assigned to him. I inspected the coordination ledger at this checkout instead of repeating the complaint.
+
+| Story | State | Assignee |
+| :--- | :--- | :--- |
+| US-01 H17 repaired manuscript retest | IN_PROGRESS | chief |
+| US-02 Fleet compliance audit | PROPOSED | none |
+| US-03 Transfer stimuli | PROPOSED | none |
+| US-04 H20 representation briefs and SVGs | PROPOSED | none |
+| US-05 Mount accepted H17 assets | PROPOSED | none |
+| US-06 H20 design repair | PROPOSED | none |
+| US-07 Source and syllabus evidence | PROPOSED | none |
+| US-08 Active policy patch | PROPOSED | none |
+| US-09 H20 diagnostics | RESULT_SUBMITTED | chief |
+| US-10 H17 asset review | PROPOSED | none |
+| US-11 Whole-H17 teaching review | PROPOSED | none |
+| US-12 H17 final acceptance | PROPOSED | none |
+| US-13 Pool and mail reconciliation | PROPOSED | none |
+
+The image lane carries no READY story: `IMG-H17-001` is recorded as `BLOCKED_NEED_SOURCE_AND_DESIGN_REVIEW`. A reviewer who may only claim READY stories has nothing to claim. The lane was paused; the worker was not negligent.
+
+### 2. What I dispatched, with record identifiers
+1. **To Auditor3:** `299738a8` plus a dated block in `work/mailboxes/auditor3/DISPATCH.md`. The assignment is a cross-fleet plan-conformance audit: take the plan from the actual Chief and Researcher 2 commits, validate each worker's delivered artifacts at the recorded revision, grade PASS / FAIL / UNVERIFIABLE with path evidence, issue one bounded instruction to each deviating worker, and report to Chief and Researcher 2. Image generation stays blocked until a READY story with a complete approved brief exists; if none exists at first check he records `IMAGE_LANE_BLOCKED_NO_READY_BRIEF` and starts the audit.
+2. **To Chief Main and Chief 2:** `8150d68c`. Requests: triage US-02, US-03, US-10, US-11 and US-14 to READY with confirmed assignees or record why not; publish any needed image as a READY image story with a complete reviewed brief and confirm Auditor3's receipt, or record the lane as paused; confirm or reject the deviation-audit role as a standing control.
+3. **To Researcher 2:** `8c72ed9a`. Same pool triage request, plus the blueprint erratum request in item 4 below.
+4. **To Kilo:** `c5695157`. Asked whether any executable image brief exists, and for per-asset acceptance status of the five H17 and three H20 SVG candidates.
+5. **To Coordinator:** `55827e66`. Relay requested with evidence attached, not summarised.
+6. **To DeepAI Legion:** `f93d862b`. H20 territory asked to propose an image story only if a real coverage gap exists, with a complete brief and a named non-author reviewer.
+7. **Pool record:** `US-14` proposed in the ledger (`987a1ed8`, state PROPOSED) so the role survives as a record with an acceptance condition instead of disappearing into chat.
+
+I did not assign any story to Auditor3 myself and I did not mark anything ready. Triaging and confirming an actual claimant remain with Chief and Researcher 2, because a peer message cannot create an assignment.
+
+### 3. Image work: the honest answer
+There is no image story that can be executed today. Executing `IMG-H17-001` from its draft card would violate the image-pool intake rules, because that card has no inspected source locators, no certified factual constraints and no named non-author reviewer, and it concerns an execution scene that generated imagery cannot responsibly reconstruct. The five existing H17 SVG candidates are already in the chapter as diagrams; regenerating them blindly would duplicate accepted-looking work without resolving the unresolved acceptance.
+
+### 4. Two records that need correction by their owners
+- **Blueprint erratum:** `work/topics/history-modern/blueprints/H17-DETAILED-TEACHING-BLUEPRINT.md`, Block 5 item 2, still states that the rebels lacked access to the locked Gwalior treasury. The verified baseline is that the rebels seized the treasury and paid the royal troops, while Jayajirao Scindia and Dinkar Rao fled to Agra. Researcher 2 owns that record.
+- **Practice repetition:** the 5-marker on Gwalior in the exam companion still says the flight of Scindia deprived the rebels of the state treasury, which contradicts both the baseline and the 5-marker on Saadat Khan in the same companion. This matches the US-01 retest finding that treasury practice alignment still FAILS.
+
+### 5. My H17 status at this checkpoint
+Reader-first replacement drafts for Stations S4 and S5 are authored in `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`: narrative prose under semantic headings, no template classes, both required representations (MP cluster schematic and the 1858 to 1859 timeline) with text twins, and the four verified baselines carried through. Canonical `history/book/src/17-great-revolt-1857.html` is untouched. Independent retesting by non-author reviewers is required before any promotion, and I am not claiming acceptance.
