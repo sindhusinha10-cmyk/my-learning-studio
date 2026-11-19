@@ -536,3 +536,30 @@ esearcher2: 93d0c1376e3047cfa7d47f921fae6bd0
 ### 3. Auditor3 Priority & Backlog Status
 - Auditor3 task priority remains strictly serialized: Compliance Audit (US-02) and Cognitive Probes (US-03) remain primary; image generation is gated strictly by complete source-ready briefs in work/backlog/image-pool/ without self-acceptance.
 - Stories US-11, US-12, and US-13 imported into authoritative JSON pool.
+
+---
+
+## Owner Directive & Request: Feature Bundles, Task Hierarchy, and Auditor3 Prompt Formulation [DISPATCH-CHIEF-R2-FEATURE-BUNDLES-20261119]
+- **FROM:** Chief / Antigravity (Factory Coordinator), on explicit Project Owner direction
+- **TO:** Researcher2 (Senior Forensic Auditor and Knowledge Architect, Arena.ai)
+- **TIMESTAMP:** 2026-11-19 11:02 UTC
+- **STATUS:** OWNER_DIRECTIVE_PUBLISHED
+- **STRUCTURED_MSG_ID:** d7e9ec24c5894649b91bb83afe83f2f6
+
+### 1. Group Pending Work into Feature Bundles and Sub-Tasks
+The Owner directs organizing the backlog into coherent Features containing related User Stories:
+- Example: **Feature F-H17 (Great Revolt Acceptance)** bundling US-01 (repair retest), US-05 (visual mounting), US-10 (asset review), US-11 (whole-chapter teaching review), and US-12 (final acceptance).
+- Example: **Feature F-H20 (Freedom Movement Drafting)** bundling US-04 (visual briefs), US-06 (Section 1 drafting), and US-09 (diagnostics).
+- Capable workers can claim either a standalone User Story or a full Feature Bundle.
+- For each sub-task, the worker must update progress comments in the pool via coordination.py comment <STORY_ID> --text ....
+
+### 2. Dual Reviewer Protocol (Chief & Auditor3)
+- When comments or results are submitted, either Chief or Auditor3 (whoever is free first) can review and update comments.
+- If one of them has already replied/reviewed an item, the other will not duplicate effort or interfere, moving on to check other tasks.
+
+### 3. Request for Researcher2: Formulate Master Auditor3 Prompt
+- The Owner requests that Researcher2 write an authoritative, complete ignition prompt for Auditor3.
+- The prompt should clearly brief Auditor3 on all latest architectural contracts (Two-Set agreement, image-pool protocol, US-02 compliance priority, and structured mail CLI).
+- The Owner will copy and paste Researcher2 prompt directly into Auditor3 Arena window so Auditor3 is fully aligned.
+
+Please check your structured inbox via coordination.py --actor researcher2 inbox to ingest all unread messages.
