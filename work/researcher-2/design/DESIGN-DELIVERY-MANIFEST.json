@@ -1,0 +1,52 @@
+{
+  "status": "SYSTEM_DESIGN_AND_H20_PROPOSAL_DELIVERED_NOT_INDEPENDENTLY_ACCEPTED",
+  "factory_reference": "9c732b3aec922d5d6e6e4855857aa63023abac3d",
+  "phase_count": {
+    "P0_through_P16": 17,
+    "intermediate_ids": 4,
+    "total_identifiers": 21,
+    "TrackA": "continuous",
+    "GateF": "separate",
+    "P10_Betterment": "explicit responsibility preserved"
+  },
+  "tests": {
+    "design_checker": {
+      "count": 12,
+      "result": "PASS"
+    },
+    "publication_record_gate_regression": {
+      "count": 12,
+      "result": "PASS"
+    },
+    "scope": "Synthetic software fixtures, not pedagogical, historical or browser acceptance"
+  },
+  "external_subagent_reviews": "NOT_RUN",
+  "all_books_curriculum_designs": "NOT_CLAIMED",
+  "h20_design": "PROPOSED_REQUIRES_EVIDENCE_AND_REVIEW",
+  "files": [
+    {
+      "path": "work/researcher-2/governance/HIERARCHICAL-LEARNING-DESIGN.md",
+      "sha256": "240e402d3afc3ced0f195bf0893cb696da16461ee5d43cb5851ec0da9c8463fb"
+    },
+    {
+      "path": "work/researcher-2/design/EXAMPLE-DESIGN.json",
+      "sha256": "c477e9b8b8443defc11da48ad9a306ea1f034da51ac337d81a44356d546c0a83"
+    },
+    {
+      "path": "work/researcher-2/design/H20-TEACHING-BLUEPRINT-PROPOSAL.md",
+      "sha256": "469c3c4f66e5cb2a2be96c105d3d1df7c769c397edca529455e6a54db77d8586"
+    },
+    {
+      "path": "work/researcher-2/design/README.md",
+      "sha256": "8fe01d78cf3729e32f4dc9d9f44a9aaef4efe1bc18b14d24b036df6a3644a6e8"
+    },
+    {
+      "path": "work/researcher-2/design/check_design.py",
+      "sha256": "e73a94689e3d9ab773513d3c4d993a39414bc17d5ce370f1be5ea4acd2a4792e"
+    },
+    {
+      "path": "work/researcher-2/design/test_check_design.py",
+      "sha256": "820608e1cc18495c23919122d7a40f7a1f39e62099404f709c61642e55792515"
+    }
+  ]
+}
