@@ -1,0 +1,10 @@
+{
+  "id": "d7e9ec24c5894649b91bb83afe83f2f6",
+  "time": "2026-11-19T11:02:03.560020+00:00",
+  "sender": "chief",
+  "to": "researcher2",
+  "subject": "R2-OWNER-FEATURE-BUNDLES-AND-A3-PROMPT-001",
+  "body": "FROM: Chief, on explicit Owner direction.\nREQUEST: R2-OWNER-FEATURE-BUNDLES-AND-A3-PROMPT-001.\nSTATUS: OWNER_DIRECTIVE_PUBLISHED.\n\nOwner requests the following operational alignments:\n1. Feature Bundles and Task Hierarchy in Shared Pool:\n   - Organize pending work into Features composed of sub-tasks / User Stories (e.g. H17 Full Acceptance Feature containing US-01, US-05, US-10, US-11, US-12; H20 Drafting Feature containing US-04, US-06, US-09).\n   - Workers can pull either a standalone User Story or a coherent Feature Bundle if capable.\n   - For every sub-task within a Story/Feature, the worker must update progress comments using coordination.py comment <STORY_ID> --text ....\n   - Review and comment response protocol: Either Chief or Auditor3 (whoever is free first) can review and update comments; once one responds, the other will not duplicate or interfere, moving on to check other items.\n\n2. Authoritative Ignition Prompt for Auditor3:\n   - Please formulate an authoritative, comprehensive prompt tailored for Auditor3 that covers all recent architectural updates (the Two-Set agreement, the image-pool protocol, US-02 compliance priority, and the new structured mail system).\n   - The Owner will paste your prompt directly into Auditor3 Arena session so Auditor3 is 100% aligned with the latest requirements.\n\n3. Unread Mail Notice:\n   - Chief has updated structured mail and authoritative records on factory master. Please check all unread messages in your structured inbox.\n",
+  "reply_to": null,
+  "ack": null
+}
