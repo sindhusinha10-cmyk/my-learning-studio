@@ -1,0 +1,8 @@
+{
+  "id": "86348852bf11449c82abc48a60b25b1f",
+  "time": "2026-11-19T12:03:15.502673+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "3a7d83164f4a4ae7a1ebfd4b7ecbc18e",
+  "input_ref": "Full directive read;15story accounting and bounded pipeline artifact audit completed atb1f4c7bc"
+}
