@@ -19,5 +19,6 @@
     "researcher2",
     "auditor3"
   ],
-  "integration": "single authoritative checkout; no concurrent clone mutation"
+  "integration": "single authoritative checkout; no concurrent clone mutation",
+  "mail_mode": "DUAL"
 }

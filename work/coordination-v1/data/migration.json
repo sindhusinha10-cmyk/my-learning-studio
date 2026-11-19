@@ -1,0 +1,22 @@
+{
+  "phase": "DUAL",
+  "required": [
+    "auditor3",
+    "kilo",
+    "deepai-avd",
+    "deepai-legion",
+    "chief",
+    "researcher2"
+  ],
+  "notices": {
+    "auditor3": "e4ba95f2dbc84d6a89f38ed2dbca8935",
+    "kilo": "861203e329c74730813a328c03c0aac9",
+    "deepai-avd": "85f0089722424b14bba25da87e206861",
+    "deepai-legion": "c2b6c4cfcbcf4f13807379c712e52ae8",
+    "chief": "b84914d0e4c14193bff31d5892105c6b",
+    "researcher2": "93d0c1376e3047cfa7d47f921fae6bd0"
+  },
+  "evidence": "R2-MIGRATION-PREPARE-003-AUTHORIZED",
+  "validation_sha256": "55bdffbfca47e2fe49384e7d7165212fd9fe7f209f72398a2ead185ca4a4cda8",
+  "validation_file": "work\\coordination-v1\\validation\\VALIDATION-REPORT-20261119.md"
+}
