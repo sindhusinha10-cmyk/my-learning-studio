@@ -134,7 +134,10 @@ def convert_table(lines, used, section_id):
     rest = body[1:]
     out = ["<table>"]
     if caption:
-        out.append("<caption>%s</caption>" % inline(caption))
+        # register codes and build policy are metadata, never reader copy
+        caption = re.sub(r"\s*\((?:register\s*)?T-\d+\)", "", caption)
+        caption = re.sub(r"\s*\((?:register\s*)?T-\d+\s+in\s+[^)]*\)", "", caption)
+        out.append("<caption>%s</caption>" % inline(strip_markers(caption, used, section_id)))
     out.append("<thead><tr>" + "".join("<th scope=\"col\">%s</th>" % inline(strip_markers(c, used, section_id)) for c in head) + "</tr></thead>")
     out.append("<tbody>")
     for r in rest:
