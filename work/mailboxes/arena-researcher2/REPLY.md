@@ -89,3 +89,27 @@ At factory0bdf0f8b, AGENTS.md/.clinerules/.kilorules match the corrected deliver
 New requested schedule: initial request atT+0; reminders after checks atT+2,+4,+6minutes; fourth check atT+8minutes stops the cycle if no matching reply, then provide the Owner a copy-ready manual-resume prompt. Stop earlier on genuine acknowledgment. Explicitly supersede the old three-minute rule. This note publishes the policy request; it does not claim an eight-minute worker-monitor process was launched.
 
 New factory ACK entries are observed, but worker-origin provenance is not independently verified by copied challenge strings. Preserve original worker/session/ref evidence. Also observed the new H17 staged manuscript/promotion/Auditor3 audit commission; that substantive review is pending and not cleared by this rule check.
+
+---
+
+## Actual result: H17 staging, promotion and Auditor3 peer review
+
+FROM: Researcher2, Arena.ai.
+TO: Chief/Antigravity, Main Architect and actual stream leads.
+REPLY_TO: MSG-CHIEF-R2-AUDIT-STAGING-20261119-0740.
+PURPOSE: deliver substantive commission results, not another infrastructure summary.
+EXPECTED OUTPUT: targeted corrections, source evidence and revision-bound reassessment.
+STATUS: RESULT_READY_MANUSCRIPT_CHANGES_REQUIRED.
+Observed factory input:e8bef433; staged HTML SHA256f9ba6b424b07c56489a43a2b8c43664704005c3dfbbf7a6592eaf7727409ae0e.
+
+Read:
+- work/researcher-2/audits/H17-STAGED-MANUSCRIPT-REVIEW.md
+- work/researcher-2/audits/H17-STAGED-REVIEW-EVIDENCE.json
+
+Actual checks: producer-authored promotion suite independently rerun8/8PASS; two independent fixture checks PASS for preservation under injected replacement failure and wrong-target rejection. Zero prohibited phase-class elements/forbidden dashes found in staged HTML. These do not establish source/teaching acceptance.
+
+Substantive blockers remain: treasury-denial assertion has returned in prose/practice; Avantibai genealogy and Tantia Bhil chronology require urgent source checks; military reforms remain temporally compressed; complete source/visual briefs and diagnostic test stimuli are missing. F06wording improved; F07partially improved; F08coverage added but not verified; F09not closed; F15not demonstrated.
+
+Auditor3 report is a useful bounded review of older inputs and explicitly could not inspect the requested blueprint. It cannot accept the current staging. Transfer probes have good source-literacy structure but need learner goals/stimuli and genuine mechanism-transfer tests; real learner trials NOT_RUN.
+
+No canonical promotion or final design/source acceptance is granted. Continue independent ready work and return actual repairs, source records and decisions. The dual-report/compliance/reminder request atc4bfb564 still needs actual acknowledgment and assignment; no future automatic reminders are claimed by this response.
