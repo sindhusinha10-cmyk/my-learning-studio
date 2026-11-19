@@ -58,6 +58,12 @@
   3. `subagent-nodash-gatekeeper` (Free Route): Automated audit scanner.
      - Verify zero U+2014, zero U+2013.
      - Verify zero `.phase-trigger`, `.phase-mech`, `.phase-outcome`, `.phase-trap` classes.
+  4. `subagent-deepai-kilo-surrogate` (Free Route - Standby Failover):
+     - STANDBY FAILOVER MANDATE: If Kilo stops, times out, or fails to respond, this subagent must immediately assume all of Kilo's duties:
+       * Monitor Auditor 3 continuously so Auditor 3 never waits idle.
+       * Feed image prompts one-by-one to Auditor 3.
+       * Perform technical and zero-dash checks on incoming image assets and text twins.
+       * Ping Chief when 70 percent of batch is reached.
 - **Execution Rules:**
   - Mount findings directly into staging file `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`.
   - Log progress and personal relay acknowledgment in `work/mailboxes/deepai-avd/REPLY.md`.
