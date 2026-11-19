@@ -55,7 +55,7 @@ def scan(actor, branches=BRANCHES):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--actor', required=True, choices=['researcher2','auditor3','chief','coordinator','kilo','deepai-avd','deepai-legion'])
+    p.add_argument('--actor', required=True, choices=['researcher2','auditor3','chief','coordinator','kilo','deepai-avd','deepai-legion','kilo-aniket','kilo-antigravity'])
     p.add_argument('--watch', action='store_true', help='Baseline then at most five two-minute checks; stop when actionable records exist')
     a = p.parse_args()
     # Resolve Git root from cwd: script can be fetched into .cache without installation.
