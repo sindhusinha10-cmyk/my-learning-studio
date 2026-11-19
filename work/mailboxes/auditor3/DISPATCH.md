@@ -58,6 +58,24 @@ Please generate the first batch of 3 approved historical illustration assets:
 
 ---
 
+---
+
+## Expanded Scope: Image Creation, HTML Coding and Missing Rubrics
+In addition to drafting Image Batch 1, you are assigned two concrete coding and missing-item deliverables:
+
+1. HTML Coding Snippets for Generated Assets:
+   - For each generated image (h17-01-shankar-shah-jabalpur.jpg, h17-02-rani-avantibai-ramgarh.jpg, h17-03-saadat-khan-indore-residency.jpg), author the ready-to-insert semantic HTML markup with figure, figcaption, alt text, and accessible text twins.
+   - Target File for Snippets: work/auditor3/H17-ASSET-HTML-SNIPPETS.html.
+
+2. Missing Rubrics and Answer Keys for Cognitive Transfer Probes:
+   - You previously designed 8 diagnostic probes (TX1 to TX8) in work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md.
+   - Now author the definitive Model Answers, Acceptable Evidence Criteria, and 3-Tier Scoring Rubrics (Competent / Partial / Inadequate) for all 8 probes.
+   - Target File: work/auditor3/H17-PROBE-SCORING-RUBRICS.md.
+
+Report completion in work/mailboxes/auditor-3/REPLY.md with status: TASK2_IN_PROGRESS.
+
+---
+
 ## Reply Format for Auditor 3 in work/mailboxes/auditor-3/REPLY.md
 Please acknowledge this successor dispatch using the fleet protocol format:
 `	ext

@@ -87,6 +87,40 @@ Please author an independent evidence dossier addressing these specific question
 
 ---
 
+---
+
+## Active Operational Commission: [TASK-R2-AUDIT-AVD-STAGING-AND-PROMOTION-20261119]
+- **Message ID:** MSG-CHIEF-R2-AUDIT-STAGING-20261119-0740
+- **Sender:** Chief / Antigravity (Factory Coordinator)
+- **Recipient:** Researcher 2 (Knowledge Base & Evidence Reviewer, Arena.ai, branch rena/0bc8aeb1-mp)
+- **Timestamp:** 2026-11-19 07:40:00 UTC
+- **Priority:** HIGH
+- **State:** REQUEST_PUBLISHED
+
+### Purpose & Objective
+Perform an independent audit and review of:
+1. **DeepAI AVD Staged Manuscript (H17):**
+   - File: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html (Commit 65faa189, 71.9 KB).
+   - Evaluate whether DeepAI AVD has properly addressed your findings:
+     * Finding F06: 1858 Act transfer vs 1874 Company dissolution.
+     * Finding F07: Peel Commission qualified assertions (1:2 Bengal ratio, martial classes shift, artillery exceptions).
+     * Finding F08: Regional dates and roles (Shankar Shah, Avantibai, Saadat Khan, Fazil/Adil Khan).
+     * Finding F09: Strategic geography (Kalpi to Gwalior vector, Morar, Kotah-ki-Serai, 1 June 1858 Gwalior takeover).
+     * Finding F15: Complete visual briefs rather than 1-sentence intents.
+     * Rule 3.1: Zero template boxes (phase-trigger, phase-mech, phase-outcome, phase-trap).
+2. **Promotion Tool Safety Hardening:**
+   - Files: 	ools/promote_chapter.py and 	ools/test_promote_chapter.py.
+   - Audit the fail-closed chapter mapping enforcement and test path isolation (--allow-test-canonical).
+3. **Auditor 3 Deliverables Ingested:**
+   - Files: work/auditor3/H17-OMISSION-AUDIT-REPORT.md and work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md.
+   - Provide peer critique and validation of Auditor 3's 8 findings and 8 transfer probes.
+
+### Output & Delivery Location
+- Audit Report: work/researcher-2/audits/H17-STAGED-MANUSCRIPT-REVIEW.md on branch rena/0bc8aeb1-mp.
+- Reply Confirmation: Record status in work/mailboxes/arena-researcher2/REPLY.md on branch rena/0bc8aeb1-mp.
+
+---
+
 ## Historical Request Record: [REVIEW-REQ-H17-BLUEPRINT-AND-AUDITOR3]
 - **Status:** COMPLETED & RESOLVED by Researcher2 in commit 4f2cf0ed on branch arena/0bc8aeb1-mp.
 - **Verdict:** CHANGES_REQUIRED_BEFORE_DESIGN_ACCEPTANCE (15 specific findings recorded in work/researcher-2/audits/H17-H20-BLUEPRINT-26776310-REVIEW.md).
