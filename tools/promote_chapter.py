@@ -22,7 +22,7 @@ APPROVED_DEST_ROOTS = [
     Path('polity/book/src'),
     Path('economy/book/src'),
     Path('english/book/src'),
-    Path('canonical')  # allowed for testing
+    Path('canonical')  # test root, guarded by --allow-test-canonical
 ]
 
 # Canonical chapter mapping rules
@@ -33,7 +33,7 @@ CHAPTER_DEST_MAP = {
     'H20': Path('history/book/src/20-gandhian-era-mass-movements.html'),
 }
 
-def promote(root: Path, manifest_path: Path, dest_path: Path = None, validate_only: bool = False) -> bool:
+def promote(root: Path, manifest_path: Path, dest_path: Path = None, validate_only: bool = False, allow_test_canonical: bool = False) -> bool:
     root = root.resolve()
     manifest_path = manifest_path.resolve()
     
@@ -87,13 +87,21 @@ def promote(root: Path, manifest_path: Path, dest_path: Path = None, validate_on
     if not allowed_root:
         print(f"POLICY ERROR: Destination {rel_dest} is not in approved canonical directories.", file=sys.stderr)
         return False
+
+    # Guard test root against accidental production promotion
+    if rel_dest.is_relative_to(Path('canonical')) and not allow_test_canonical:
+        print(f"POLICY ERROR: Promotion to test path {rel_dest} requires --allow-test-canonical flag.", file=sys.stderr)
+        return False
         
-    # Chapter-to-target mapping check
-    if chapter_id in CHAPTER_DEST_MAP:
-        expected_dest = root / CHAPTER_DEST_MAP[chapter_id]
-        if dest_path != expected_dest:
-            print(f"POLICY ERROR: Destination {rel_dest} does not match canonical mapping for {chapter_id} ({CHAPTER_DEST_MAP[chapter_id]}).", file=sys.stderr)
-            return False
+    # Chapter-to-target mapping check (fail closed on unmapped chapters)
+    if chapter_id not in CHAPTER_DEST_MAP:
+        print(f"POLICY ERROR: Unmapped chapter {chapter_id}. Canonical destination mapping is strictly required.", file=sys.stderr)
+        return False
+
+    expected_dest = root / CHAPTER_DEST_MAP[chapter_id]
+    if dest_path != expected_dest:
+        print(f"POLICY ERROR: Destination {rel_dest} does not match canonical mapping for {chapter_id} ({CHAPTER_DEST_MAP[chapter_id]}).", file=sys.stderr)
+        return False
             
     source_rel = manifest.get('artifact', {}).get('path')
     if not source_rel:
@@ -142,9 +150,10 @@ def main():
     p.add_argument('--repo', type=Path, default=Path.cwd(), help="Path to repository root")
     p.add_argument('--dest', type=Path, default=None, help="Approved canonical target destination")
     p.add_argument('--validate-only', action='store_true', help="Validate manifest through gate without copying")
+    p.add_argument('--allow-test-canonical', action='store_true', help="Allow promotion into test canonical/ directory")
     args = p.parse_args()
     
-    success = promote(args.repo, args.manifest, args.dest, args.validate_only)
+    success = promote(args.repo, args.manifest, args.dest, args.validate_only, args.allow_test_canonical)
     sys.exit(0 if success else 1)
 
 if __name__ == '__main__':

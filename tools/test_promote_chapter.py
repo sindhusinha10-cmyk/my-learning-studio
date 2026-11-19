@@ -73,13 +73,41 @@ class PromotionToolTests(unittest.TestCase):
             'python', str(self.tool_script),
             '--repo', str(self.root),
             '--manifest', str(self.manifest_path),
-            '--dest', str(dest)
+            '--dest', str(dest),
+            '--allow-test-canonical'
         ], capture_output=True, text=True)
         self.assertEqual(res.returncode, 0, f"Expected 0, got {res.returncode}: {res.stderr}")
         self.assertTrue(dest.exists())
         self.assertIn("Gate validation PASSED", res.stdout)
         log_text = (self.root / 'work' / 'canonical-promotions.log').read_text(encoding='utf-8')
         self.assertIn("PROMOTED: chapter=TEST_H01", log_text)
+
+    def test_canonical_dest_without_flag_fails(self):
+        dest = self.root / 'canonical' / 'final.html'
+        res = subprocess.run([
+            'python', str(self.tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(self.manifest_path),
+            '--dest', str(dest)
+        ], capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("POLICY ERROR: Promotion to test path", res.stderr)
+        self.assertFalse(dest.exists())
+
+    def test_unmapped_chapter_fails(self):
+        self.m['chapter_id'] = 'UNKNOWN_CHAPTER'
+        self.manifest_path.write_text(json.dumps(self.m, indent=2), encoding='utf-8')
+        dest = self.root / 'canonical' / 'final.html'
+        res = subprocess.run([
+            'python', str(self.tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(self.manifest_path),
+            '--dest', str(dest),
+            '--allow-test-canonical'
+        ], capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("POLICY ERROR: Unmapped chapter UNKNOWN_CHAPTER", res.stderr)
+        self.assertFalse(dest.exists())
 
     def test_missing_dest_without_validate_only_fails(self):
         res = subprocess.run([
