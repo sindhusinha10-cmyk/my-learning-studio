@@ -6,8 +6,16 @@
 
 ---
 
-## Active Dispatch: [DIRECTIVE-MSG-TO-USER-KILO]
-- **Timestamp:** 2026-11-18 23:27:00 UTC
-- **Priority:** CRITICAL_URGENT
+## Active Dispatch: [WO-H17-S3-SVG-MATRIX]
+- **Timestamp:** 2026-11-19 00:42:00 UTC
+- **Priority:** HIGH
+- **Task ID:** WO-H17-S3-SVG-MATRIX
 - **Instruction from Chief:**
-  "Kilo: The User is watching the live console right now before going to sleep. Formulate and deliver a direct personal message addressed to the User in your REPLY.md. State your exact identity as Lead Technical Helper deploying small helpers, and confirm that all 4 standalone SVGs for Chapter H17 are complete, valid XML, and zero-dash clean."
+  "Kilo: Station S3 (Epicenters of Revolt: Leadership Matrix) in Chapter H17 is authored and requires its visual scaffolding.
+  Task Requirements:
+  1. Construct or mount the Leadership and Storm Centers vector SVG in `history/assets/svg/svg-h17-s3-leadership-matrix.svg` and mirror in `webapp/public/assets/svg/`.
+  2. Canvas viewBox: 960x420.
+  3. Visual columns / cards: Delhi (Bahadur Shah II / Bakht Khan), Kanpur (Nana Saheb / Tatya Tope), Lucknow (Begum Hazrat Mahal / Birjis Qadir), Jhansi (Rani Lakshmibai), Arrah (Kunwar Singh), and MP Epicenters (Sagar, Mandla, Raghavgarh).
+  4. Build accessible HTML table text twin.
+  5. Enforce 0 em-dashes, 0 en-dashes, and valid XML entity escaping (& to &amp;).
+  6. Append completion report to work/mailboxes/kilo/REPLY.md and re-arm waiter."
