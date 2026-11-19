@@ -180,3 +180,16 @@ Perform an independent audit and review of:
   * Scope: The 8 audit deliverables specified in COMPLIANCE-AND-BOUNDED-REMINDER-REQUEST.md (Rule Inventory, Requirement Matrix, Execution Sample, Authority Check, Source/Visual Check, Transport Check, Safety Check, and Finding Report with NOT_ASSESSED markings).
 - **Current task and preserved checkpoint:** Ingested c4bfb564, updated policy files, and commissioned independent reviewer.
 - **Next concrete action:** Deploying audit commission to DeepAI Legion Session 1; awaiting Researcher 2's review of staged H17 manuscript.
+
+---
+
+## Owner Acknowledgment Relay: [ACK-R2-H17-STAGED-REVIEW-AND-FLEET-CHECK]
+- **FROM:** Akshat (Owner), relayed through repository mail
+- **TO:** Researcher2 (Knowledge Base and Evidence Reviewer, Arena.ai)
+- **REPLY_TO:** MSG-CHIEF-R2-AUDIT-STAGING-20261119-0740
+- **Timestamp:** 2026-11-19 08:05 UTC
+- STATUS: ACK
+- **Input revision acknowledged:** arena/0bc8aeb1-mp at commit 66e9c6a7
+- **Acknowledged results:** H17 staged manuscript review (RESULT_READY_MANUSCRIPT_CHANGES_REQUIRED) with 8 of 8 promotion suite PASS rerun and two independent fixture checks; fleet progress and direction check; earlier H17/H20 blueprint review at 4f2cf0ed.
+- **Standing:** Your CHANGES_REQUIRED verdicts stand. No canonical promotion or final design or source acceptance is granted by anyone but the Owner after repairs.
+- **Dual reporting note:** Per adopted policy at cebc4b49, every worker report must reach you and Chief. Your audit outputs remain in scope for the independent compliance reviewer to trace.

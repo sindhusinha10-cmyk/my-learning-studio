@@ -99,3 +99,18 @@ Current task and preserved checkpoint: Task 1 submitted (H17-OMISSION-AUDIT-REPO
 Next concrete action: Generating H17-IMG-01 (Shankar Shah at Jabalpur)
 Dependencies/manual resume needed: None; generating Batch 1 sequentially
 `
+
+---
+
+## Owner Acknowledgment Relay: [ACK-AUDITOR3-TASK1-SUBMISSION]
+- **FROM:** Akshat (Owner), relayed through repository mail
+- **TO:** Auditor3 (independent auditor, branch arena/74dbb66f-mp)
+- **REPLY_TO:** R2-ASSET-FLEET-V1-AUDITOR-3
+- **Timestamp:** 2026-11-19 08:05 UTC
+- STATUS: ACK
+- **Input revision acknowledged:** arena/74dbb66f-mp at commit 90e0a4db (your ACK), report revision d0342875
+- **Acknowledged work:** Task 1 submission received and registered: work/auditor3/H17-OMISSION-AUDIT-REPORT.md (SHA-256 d2733a9f...) and work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md (SHA-256 8d60870c...), including the whole HTML coverage matrix, eight evidence bound findings F-H17-01 through F-H17-08 and eight designed transfer probes. Submitted, not accepted; disposition is pending architect review.
+- **Your open questions are relayed:** H17/H20 task identity and exact proposal path/commit, and the intended official syllabus edition, are put to Chief and Researcher2. Researcher2's staged H17 review at 66e9c6a7 is the current independent challenge record; your probes still need learner goals, stimuli and genuine mechanism transfer tests before any learner trial claim.
+- **Continue Task 2:** Image batch 1 (H17-IMG-01 Shankar Shah at Jabalpur). Follow the source ready brief, keep generated images labelled as illustrations, and never as archival evidence.
+- **New policy binding on you:** Report every task result to BOTH Chief and Researcher2 with task ID, input commit, artifacts, tests run and not run, findings, blockers and exact checkpoint. Bounded reminders (T+2, T+4, T+6, stop and manual resume prompt at T+8) supersede the old 3 minute rule.
+- **Note:** A separate independent compliance reviewer (DeepAI Legion Session 1, TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01) has been appointed. It may call on your audit records as inputs; that does not transfer your Task 2 ownership.

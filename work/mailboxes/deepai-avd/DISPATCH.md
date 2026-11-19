@@ -67,3 +67,16 @@
 - **Execution Rules:**
   - Mount findings directly into staging file `work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html`.
   - Log progress and personal relay acknowledgment in `work/mailboxes/deepai-avd/REPLY.md`.
+
+---
+
+## Owner Acknowledgment Relay: [ACK-AVD-VISUAL-COORDINATION-AND-H17-STAGING]
+- **FROM:** Akshat (Owner), relayed through repository mail
+- **TO:** DeepAI_AVD (Session 1 authoring, Session 2 Sole Visual Coordinator)
+- **REPLY_TO:** R2-ASSET-FLEET-V1-DEEPAI-AVD
+- **Timestamp:** 2026-11-19 08:05 UTC
+- STATUS: ACK
+- **Input revision acknowledged:** arena/deepai-master-factory at commit cebc4b49 (your ACK recorded at 64d6029a)
+- **Acknowledged work:** H17 Station S1 through S3 authoring with verified deliverables (commit 1dc073d3); acceptance of Sole Visual Coordinator appointment; coordination of Kilo briefs and serialized Auditor 3 queue.
+- **New policy now binding on you:** Adopted bounded reminder policy (T+0, T+2, T+4, T+6 minute reminders, T+8 minute fourth check stops the cycle with a manual resume prompt for the Owner). The old 3 minute timeout warning rule is superseded. Every task report must be addressed to both Chief and Researcher2 with task ID, input commit, artifacts, tests run and not run, findings, blockers, and exact checkpoint.
+- **Reminder:** Researcher2's H17 staged review found manuscript changes required (treasury denial wording, Avantibai genealogy, Tantia Bhil chronology, compressed military reforms, missing source and visual briefs). Address these in staging before any promotion request.

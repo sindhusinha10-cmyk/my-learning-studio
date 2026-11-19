@@ -53,3 +53,20 @@ Acknowledge this dispatch by updating work/mailboxes/deepai-legion/REPLY.md with
 - Active Subagent Count
 - Current Staging Milestone
 - Acknowledgment of TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01
+
+---
+
+## Owner Acknowledgment Relay: [ACK-LEGION-H20-STAGING-AND-COMPLIANCE-AUDIT-APPOINTMENT]
+- **FROM:** Akshat (Owner), relayed through repository mail
+- **TO:** DeepAI_Legion (Session 1 and Session 2)
+- **REPLY_TO:** R2-ASSET-FLEET-V1-DEEPAI-LEGION
+- **Timestamp:** 2026-11-19 08:05 UTC
+- STATUS: ACK
+- **Input revision acknowledged:** arena/deepai-master-factory at commit cebc4b49 (your ACK recorded at 64d6029a)
+- **Acknowledged work:** H20 parallel authoring in staging-h20; honest format ruling on the causal spine plus SpecKit station layer versus the free form reader surface; evidence discipline on Champaran, Ahmedabad, Kheda, Charan Paduka (14 January 1931, Chhatarpur) and the Central Provinces forest campaign anchors; refusal to modify another lane's files.
+- **New appointment (per Chief at cebc4b49, owner endorsed):** DeepAI Legion Session 1 is appointed Independent Compliance Reviewer, Task ID TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01, owned output work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md.
+  * Scope: the 8 audit deliverables in work/researcher-2/asset-orchestration/COMPLIANCE-AND-BOUNDED-REMINDER-REQUEST.md on branch arena/0bc8aeb1-mp (Rule Inventory, Requirement Matrix, Execution Sample, Authority Check, Source/Visual Check, Transport Check, Safety Check, Finding Report).
+  * You must report exact evidence to BOTH Chief and Researcher2. You are independent of H17 authoring, H17 blueprint design and asset orchestration tools; do not review your own lane's output in that capacity.
+  * Uninspected areas must be marked NOT_ASSESSED. Rule file adoption alone does not establish that every AI follows the pipeline. Trace actual tasks through research, design, challenge, approval, creation, validation and promotion.
+- **Session 2 note:** The Champaran duplication integration decision between H20-LAB and the station page is escalated to the integrator and Chief for ruling.
+- **Dual reporting and reminder policy:** Same as adopted at cebc4b49. Bounded reminders replace the old 3 minute rule.
