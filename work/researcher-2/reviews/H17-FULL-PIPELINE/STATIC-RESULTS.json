@@ -1,0 +1,54 @@
+{
+  "sha256": "4354f213083a59b7e28a7b87e5b3fcc9c7b4f8ac9ccac689ec716566d3a11d5a",
+  "bytes": 124352,
+  "scope": "Static structure only; not historical/teaching/accessibility or release acceptance",
+  "dashes": 0,
+  "script_elements": 0,
+  "banned_tokens": {
+    "phase-trigger": 0,
+    "phase-mech": 0,
+    "phase-mechanism": 0,
+    "phase-outcome": 0,
+    "phase-trap": 0
+  },
+  "h1_count": 1,
+  "duplicate_ids": [],
+  "broken_internal_links": [],
+  "external_resources": [],
+  "inline_svg_count": 4,
+  "tables": 12,
+  "tables_without_caption": 0,
+  "figures": [
+    {
+      "id": "fig-h17-s1-ratchet",
+      "figcaption": false,
+      "svg_title": true,
+      "svg_desc": true
+    },
+    {
+      "id": "fig-h17-s3-matrix",
+      "figcaption": false,
+      "svg_title": true,
+      "svg_desc": true
+    },
+    {
+      "id": "fig-h17-s4-clusters",
+      "figcaption": false,
+      "svg_title": true,
+      "svg_desc": true
+    },
+    {
+      "id": "fig-h17-s5-timeline",
+      "figcaption": false,
+      "svg_title": true,
+      "svg_desc": true
+    }
+  ],
+  "NOT_RUN": [
+    "Browser rendering",
+    "Screen-reader/keyboard trial",
+    "Monochrome print proof",
+    "Full source verification",
+    "Actual learner transfer trial"
+  ]
+}
