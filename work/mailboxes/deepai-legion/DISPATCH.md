@@ -30,11 +30,11 @@ Do not compress or drop learning content. Your teaching design must explicitly a
 6. **H20-T06: Who defines constitutional change and political objectives?**  
    Simon Commission all-white boycott, Nehru Report 1928, Jinnah's 14 Points, Lahore Congress 1929, Poorna Swaraj pledge, and flag hoisting on Ravi.
 7. **H20-T07: Civil disobedience as action, participation and negotiation**  
-   Dandi March, 11 Demands, Salt Satyagraha, regional manifestations (including MP Forest Satyagrahas at Seoni and Betul), RTCs, and Gandhi-Irwin Pact.
+   Dandi March, 11 Demands, Salt Satyagraha, regional manifestations across Central India and MP (including 1930 Forest Satyagrahas at Turia/Seoni and Ghoda Dongri/Betul, and the Charan Paduka firing on 14 January 1931 near Chhatarpur on the Urmil river), RTCs, and Gandhi-Irwin Pact.
 8. **H20-T08: Representation, social justice and constitutional institutions**  
    Communal Award 1932, Poona Pact, Gandhi-Ambedkar debate on separate electorates vs reserved seats, anti-untouchability campaign, Government of India Act 1935, and 1937 provincial ministries.
 9. **H20-T09: War, political choice and Quit India**  
-   Outbreak of WWII, resignation of Congress ministries 1939, August Offer 1940, Individual Satyagraha, Cripps Mission 1942, Quit India resolution ("Do or Die"), underground networks, parallel governments, and MP regional participation (e.g. Charan Paduka investigation, Jabalpur movements).
+   Outbreak of WWII, resignation of Congress ministries 1939, August Offer 1940, Individual Satyagraha, Cripps Mission 1942, Quit India resolution ("Do or Die"), underground networks, parallel governments, and MP regional participation (e.g. Mandleshwar jailbreak, Indore Saraf Bazaar agitations, Jabalpur movements).
 
 ### 2. Mandatory Staging Sequence
 Do not jump straight to drafting HTML:
