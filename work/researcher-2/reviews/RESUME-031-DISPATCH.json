@@ -1,0 +1,17 @@
+{
+  "source_commit": "7260fe04",
+  "chief_reply_acknowledged": "b2a1be4fbf474fe98e0a104b3ea3064b",
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "0c2ebd97b3014678a1c8da1041462148"
+    },
+    {
+      "to": "coordinator",
+      "id": "dc8efbd1ebae4de3a65a14760357c80f"
+    }
+  ],
+  "integration": "REQUESTED_NOT_CONFIRMED",
+  "original": "preservedbyteforbyte",
+  "sessions": "10recommendedroles,notactiveavailabilityclaim"
+}
