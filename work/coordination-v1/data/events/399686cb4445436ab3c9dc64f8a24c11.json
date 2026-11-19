@@ -1,0 +1,8 @@
+{
+  "id": "399686cb4445436ab3c9dc64f8a24c11",
+  "time": "2026-11-19T14:34:10.511203+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "ea70e58367e14555a29967e48258a281",
+  "input_ref": "Read R2-INTEGRATE-017 integration request for 74c97be8"
+}
