@@ -131,6 +131,49 @@
           ]
         }
       ]
+    },
+    {
+      "id": "R2-MAILBOX-CHECK-28231360-001",
+      "owner": "Researcher2",
+      "source_message_id": "ACK-R2-H17-STAGED-REVIEW-AND-FLEET-CHECK",
+      "input_ref": "origin/arena/deepai-master-factory@28231360",
+      "scope": "Acknowledge actual Owner relay and report current mailbox state",
+      "successor_ids": [],
+      "related_message_ids": [
+        "R2-ALIGNMENT-CLAUDE-KIMI-001",
+        "MSG-CHIEF-R2-AUDIT-STAGING-20261119-0740"
+      ],
+      "events": [
+        {
+          "state": "ACKNOWLEDGED",
+          "actor": "Researcher2",
+          "evidence": [
+            "28231360:work/mailboxes/arena-researcher2/DISPATCH.md"
+          ],
+          "note": "Actual Owner receipt relay inspected; chapter not accepted."
+        },
+        {
+          "state": "IN_PROGRESS",
+          "actor": "Researcher2",
+          "evidence": [
+            "git fetch origin",
+            "28231360:work/mailboxes/deepai-avd/REPLY.md",
+            "28231360:work/mailboxes/deepai-legion/REPLY.md"
+          ],
+          "note": "Checked current factory dispatch/replies and report/coordination paths."
+        },
+        {
+          "state": "RESULT_SUBMITTED",
+          "actor": "Researcher2",
+          "evidence": [
+            "work/mailboxes/arena-researcher2/REPLY.md#actual-mailbox-check-and-acknowledgment-of-owner-relay"
+          ],
+          "artifacts": [
+            "work/mailboxes/arena-researcher2/REPLY.md"
+          ],
+          "note": "Pending warnings/report paths reconciled. No fabricated receiver acknowledgment or closure."
+        }
+      ]
     }
   ]
 }
