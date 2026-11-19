@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc" width="960" height="540">
+  <title id="title">Rani Avantibai of Ramgarh Defense Against Major Waddington 1857</title>
+  <desc id="desc">Rani Avantibai on dark horse in traditional Bundela armor and veil, holding curved talwar sword, directing tribal archers and matchlock riflemen from forested hill ravines against British colonial infantry column in red coats. Central Indian Sal and Teak forest backdrop, 19th century weaponry.</desc>
+
+  <!-- Semantic text twin for accessibility -->
+  <!--
+  <div class="sr-only visual-twin">
+    <table>
+      <thead>
+        <tr><th>Element</th><th>Description</th><th>Historical Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Rani Avantibai</td><td>Central figure on dark horse, wearing Bundela armor with chainmail and draped veil, holding curved talwar sword aloft</td><td>Rani of Ramgarh, Mandla district, refused Court of Wards surrender, mobilized 4000 fighters across Narmada valley 1857</td></tr>
+        <tr><td>Dark horse mount</td><td>Dark brown horse with period-correct tack, no modern saddle</td><td>Traditional Indian cavalry mount, 1857 period tack</td></tr>
+        <tr><td>Bundela armor</td><td>Chainmail elements with draped veil, authentic period armor</td><td>Traditional Bundela warrior attire, not romanticized fantasy</td></tr>
+        <tr><td>Curved talwar sword</td><td>Distinctive curved Indian sword held aloft in right hand</td><td>Authentic 19th century talwar, primary weapon of Indian cavalry</td></tr>
+        <tr><td>Tribal archers</td><td>Gond and peasant fighters crouched in ravine, drawing composite bows</td><td>Tribal levies mobilized by Rani, traditional forest warfare tactics</td></tr>
+        <tr><td>Matchlock riflemen</td><td>Fighters priming and aiming Brown Bess pattern matchlocks</td><td>1857 period matchlock firearms, asymmetric warfare</td></tr>
+        <tr><td>Forested hill ravines</td><td>Steep wooded slopes with dense Sal and teak canopy, dappled light</td><td>Narmada valley terrain, Central Indian forest landscape</td></tr>
+        <tr><td>Sal and teak forest</td><td>Dense canopy of Shorea robusta and Tectona grandis trees</td><td>Authentic Central Indian forest species, Mandla district ecology</td></tr>
+        <tr><td>British infantry column</td><td>Red coats with white crossbelts, 1857 pattern uniforms, advancing in column formation</td><td>Deputy Commissioner Waddington command, standard 1857 British Indian Army dress</td></tr>
+        <tr><td>British officers</td><td>Mounted officers including Waddington visible among infantry</td><td>Deputy Commissioner Waddington led British response to Ramgarh rebellion</td></tr>
+        <tr><td>Enfield rifles</td><td>British Pattern 1853 Enfield rifles carried by infantry</td><td>Standard issue 1857, .577 caliber rifled musket</td></tr>
+        <tr><td>Dappled forest light</td><td>Natural light filtering through canopy, documentary realism</td><td>No dramatic sunset or golden hour, authentic forest lighting</td></tr>
+      </tbody>
+    </table>
+  </div>
+  -->
+
+  <!-- Background: Deep forest canopy -->
+  <rect x="0" y="0" width="960" height="540" fill="#1a2e1a"/>
+
+  <!-- Distant forest layers -->
+  <g fill="#152515" opacity="0.8">
+    <path d="M0,320 Q200,280 400,300 T800,310 T960,305 L960,540 L0,540 Z" stroke="none"/>
+    <path d="M0,360 Q180,340 360,350 T720,355 T960,350 L960,540 L0,540 Z" stroke="none"/>
+  </g>
+
+  <!-- Mid-ground forest: Sal and teak trunks -->
+  <g stroke="#2d4a2d" stroke-width="2.5" fill="none">
+    <line x1="60" y1="280" x2="60" y2="540"/>
+    <line x1="140" y1="290" x2="140" y2="540"/>
+    <line x1="230" y1="270" x2="230" y2="540"/>
+    <line x1="330" y1="300" x2="330" y2="540"/>
+    <line x1="420" y1="260" x2="420" y2="540"/>
+    <line x1="520" y1="290" x2="520" y2="540"/>
+    <line x1="610" y1="270" x2="610" y2="540"/>
+    <line x1="710" y1="300" x2="710" y2="540"/>
+    <line x1="800" y1="280" x2="800" y2="540"/>
+    <line x1="890" y1="260" x2="890" y2="540"/>
+  </g>
+
+  <!-- Ravine slopes -->
+  <g fill="#1e351e" stroke="#2d4a2d" stroke-width="1.5">
+    <path d="M0,420 Q150,380 300,400 L300,540 L0,540 Z"/>
+    <path d="M660,400 Q750,370 880,390 L880,540 L660,540 Z"/>
+  </g>
+
+  <!-- Rani Avantibai on dark horse (center-left) -->
+  <g transform="translate(200, 220)">
+    <!-- Horse body - dark brown -->
+    <ellipse cx="0" cy="0" rx="55" ry="40" fill="#2d1b12" stroke="#1a0f08" stroke-width="2"/>
+    <!-- Horse neck and head -->
+    <path d="M40,-25 Q70,-45 80,-55 Q85,-60 75,-65 Q60,-60 40,-35 Z" fill="#2d1b12" stroke="#1a0f08" stroke-width="2"/>
+    <!-- Horse ears -->
+    <polygon points="70,-55 75,-70 80,-55" fill="#2d1b12" stroke="#1a0f08" stroke-width="1.5"/>
+    <!-- Horse legs -->
+    <rect x="-40" y="25" width="12" height="55" fill="#2d1b12" stroke="#1a0f08" stroke-width="1.5"/>
+    <rect x="-15" y="25" width="12" height="55" fill="#2d1b12" stroke="#1a0f08" stroke-width="1.5"/>
+    <rect x="30" y="25" width="12" height="55" fill="#2d1b12" stroke="#1a0f08" stroke-width="1.5"/>
+    <rect x="55" y="25" width="12" height="55" fill="#2d1b12" stroke="#1a0f08" stroke-width="1.5"/>
+    <!-- Horse mane -->
+    <path d="M-30,-20 Q-40,-10 -35,10 Q-25,5 -20,-5 Q-15,0 -10,-10" fill="#1a0f08" stroke="#0d0805" stroke-width="1.5"/>
+    <!-- Horse tail -->
+    <path d="M-45,10 Q-60,20 -55,40 Q-50,35 -40,20" fill="#1a0f08" stroke="#0d0805" stroke-width="1.5"/>
+
+    <!-- Period saddle and tack (no modern design) -->
+    <ellipse cx="0" cy="-15" rx="40" ry="12" fill="#3d2518" stroke="#2a1810" stroke-width="2"/>
+    <rect x="-35" y="-22" width="70" height="4" fill="#2a1810"/>
+    <!-- Bridle -->
+    <path d="M50,-45 Q55,-50 60,-55" stroke="#2a1810" stroke-width="2" fill="none"/>
+    <path d="M55,-40 Q60,-45 65,-50" stroke="#2a1810" stroke-width="1.5" fill="none"/>
+
+    <!-- Rani Avantibai figure -->
+    <!-- Torso in Bundela armor with chainmail suggestion -->
+    <path d="M-5,-35 Q-15,-60 -5,-85 Q5,-60 15,-35 Z" fill="#2d3a2d" stroke="#1a251a" stroke-width="2"/>
+    <!-- Chainmail texture suggestion -->
+    <g stroke="#3a4d3a" stroke-width="0.8" fill="none" opacity="0.6">
+      <line x1="-12" y1="-55" x2="10" y2="-55"/>
+      <line x1="-12" y1="-60" x2="10" y2="-60"/>
+      <line x1="-12" y1="-65" x2="10" y2="-65"/>
+      <line x1="-12" y1="-70" x2="10" y2="-70"/>
+      <line x1="-12" y1="-75" x2="10" y2="-75"/>
+    </g>
+    <!-- Draped veil -->
+    <path d="M-18,-40 Q-30,-55 -20,-80 Q-10,-85 5,-75 Q15,-65 10,-45 Z" fill="#4a4035" stroke="#352d22" stroke-width="1.5" opacity="0.9"/>
+    <path d="M-5,-45 Q-15,-70 -5,-88 Q5,-70 15,-45" fill="#5a4d3d" stroke="#403528" stroke-width="1" opacity="0.7"/>
+
+    <!-- Head (simplified, veil covering) -->
+    <ellipse cx="0" cy="-92" rx="14" ry="16" fill="#3d3028" stroke="#2a2018" stroke-width="1.5"/>
+    <!-- Veil over face -->
+    <path d="M-14,-85 Q-20,-100 -10,-115 Q0,-110 10,-85" fill="#4a4035" stroke="#352d22" stroke-width="1" opacity="0.8"/>
+
+    <!-- Right arm raised holding talwar -->
+    <path d="M15,-55 Q25,-80 30,-110 Q35,-115 25,-120 Q20,-115 15,-85" fill="#3d3028" stroke="#2a2018" stroke-width="2"/>
+    <!-- Hand -->
+    <ellipse cx="27" cy="-118" rx="7" ry="5" fill="#3d3028" stroke="#2a2018" stroke-width="1.5"/>
+
+    <!-- Curved talwar sword -->
+    <path d="M30,-118 Q50,-150 80,-170 Q85,-175 75,-180 Q50,-160 30,-130" fill="#b8b8c0" stroke="#8a8a90" stroke-width="3"/>
+    <!-- Fuller/groove on blade -->
+    <path d="M35,-125 Q55,-155 75,-172" stroke="#9a9aa0" stroke-width="1.5" fill="none"/>
+    <!-- Hilt -->
+    <rect x="25" y="-122" width="12" height="8" fill="#3d2a1a" stroke="#2a1d12" stroke-width="1.5"/>
+    <!-- Pommel -->
+    <ellipse cx="31" y="-126" rx="6" ry="4" fill="#b89040" stroke="#906820" stroke-width="1.5"/>
+
+    <!-- Left arm on reins -->
+    <path d="M-5,-55 Q-20,-65 -25,-75" stroke="#3d3028" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M-20,-65 Q-30,-72 -32,-78" stroke="#2a1810" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tribal archers in left ravine -->
+  <g fill="#2d2820" stroke="#1a1510" stroke-width="1.5">
+    <!-- Archer 1 -->
+    <g transform="translate(80, 380)">
+      <path d="M0,0 Q-8,-25 -5,-50 Q0,-55 5,-50 Q12,-25 0,0" fill="#3d3028" stroke="#251d15" stroke-width="2"/> <!-- Body -->
+      <ellipse cx="0" cy="-60" rx="10" ry="12" fill="#3d3028" stroke="#251d15" stroke-width="1.5"/> <!-- Head -->
+      <path d="M-10,-55 Q-25,-70 -20,-90" stroke="#3d3028" stroke-width="6" fill="none" stroke-linecap="round"/> <!-- Left arm bow hand -->
+      <path d="M5,-55 Q15,-70 30,-75 Q35,-78 30,-85 Q20,-78 5,-58" stroke="#4a3d2a" stroke-width="5" fill="none" stroke-linecap="round"/> <!-- Right arm drawing bow -->
+      <!-- Composite bow -->
+      <path d="M-20,-90 Q-35,-100 -30,-115 Q-25,-120 -15,-125 Q-5,-120 5,-115 Q10,-105 5,-95" fill="none" stroke="#5a4528" stroke-width="3" stroke-linecap="round"/>
+      <!-- Bowstring -->
+      <path d="M-20,-90 Q-5,-100 5,-95" fill="none" stroke="#e8d8c0" stroke-width="1.5" stroke-dasharray="3,2"/>
+    </g>
+
+    <!-- Archer 2 -->
+    <g transform="translate(150, 400)">
+      <path d="M0,0 Q-8,-25 -5,-50 Q0,-55 5,-50 Q12,-25 0,0" fill="#3d3028" stroke="#251d15" stroke-width="2"/>
+      <ellipse cx="0" cy="-60" rx="10" ry="12" fill="#3d3028" stroke="#251d15" stroke-width="1.5"/>
+      <path d="M-10,-55 Q-25,-70 -20,-90" stroke="#3d3028" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M5,-55 Q15,-70 30,-75 Q35,-78 30,-85 Q20,-78 5,-58" stroke="#4a3d2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-20,-90 Q-35,-100 -30,-115 Q-25,-120 -15,-125 Q-5,-120 5,-115 Q10,-105 5,-95" fill="none" stroke="#5a4528" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-20,-90 Q-5,-100 5,-95" fill="none" stroke="#e8d8c0" stroke-width="1.5" stroke-dasharray="3,2"/>
+    </g>
+
+    <!-- Matchlock rifleman 1 -->
+    <g transform="translate(40, 420)">
+      <path d="M0,0 Q-8,-25 -5,-50 Q0,-55 5,-50 Q12,-25 0,0" fill="#3d3028" stroke="#251d15" stroke-width="2"/>
+      <ellipse cx="0" cy="-60" rx="10" ry="12" fill="#3d3028" stroke="#251d15" stroke-width="1.5"/>
+      <!-- Matchlock rifle -->
+      <path d="M10,-55 Q15,-50 80,-55 Q85,-58 80,-65 Q15,-60 10,-58" fill="#3a2d1a" stroke="#251d10" stroke-width="2.5"/>
+      <!-- Match cord -->
+      <path d="M25,-55 Q30,-45 35,-50" stroke="#c8a040" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <!-- Pan -->
+      <rect x="55" y="-62" width="8" height="6" fill="#3a2d1a" stroke="#251d10" stroke-width="1"/>
+    </g>
+
+    <!-- Matchlock rifleman 2 -->
+    <g transform="translate(120, 430)">
+      <path d="M0,0 Q-8,-25 -5,-50 Q0,-55 5,-50 Q12,-25 0,0" fill="#3d3028" stroke="#251d15" stroke-width="2"/>
+      <ellipse cx="0" cy="-60" rx="10" ry="12" fill="#3d3028" stroke="#251d15" stroke-width="1.5"/>
+      <path d="M10,-55 Q15,-50 80,-55 Q85,-58 80,-65 Q15,-60 10,-58" fill="#3a2d1a" stroke="#251d10" stroke-width="2.5"/>
+      <path d="M25,-55 Q30,-45 35,-50" stroke="#c8a040" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <rect x="55" y="-62" width="8" height="6" fill="#3a2d1a" stroke="#251d10" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- British infantry column advancing from right ravine -->
+  <g fill="#8b1a1a" stroke="#5a0f0f" stroke-width="1.5">
+    <!-- Front rank -->
+    <g transform="translate(720, 350)">
+      <rect x="0" y="0" width="18" height="55" fill="#8b1a1a" stroke="#5a0f0f" stroke-width="1.5"/> <!-- Red coat -->
+      <ellipse cx="9" cy="-10" rx="10" ry="12" fill="#c8b8a0" stroke="#a09078" stroke-width="1.5"/> <!-- Head -->
+      <rect x="-3" y="-5" width="24" height="8" fill="#2d2d35" stroke="#1a1a20" stroke-width="1"/> <!-- Shako hat -->
+      <!-- White crossbelts -->
+      <path d="M0,5 Q9,-5 18,5" fill="none" stroke="#e8e8e0" stroke-width="2"/>
+      <path d="M18,5 Q9,-5 0,5" fill="none" stroke="#e8e8e0" stroke-width="2"/>
+      <!-- Enfield rifle -->
+      <path d="M22,5 Q30,0 70,-10 Q75,-12 70,-18 Q30,-8 22,0" fill="#3a2d1a" stroke="#251d10" stroke-width="2.5"/>
+      <!-- Bayonet -->
+      <path d="M70,-12 L80,-20 L70,-16 Z" fill="#9a9ab0" stroke="#7a7a90" stroke-width="1.5"/>
+    </g>
+
+    <g transform="translate(750, 355)">
+      <rect x="0" y="0" width="18" height="55" fill="#8b1a1a" stroke="#5a0f0f" stroke-width="1.5"/>
+      <ellipse cx="9" cy="-10" rx="10" ry="12" fill="#c8b8a0" stroke="#a09078" stroke-width="1.5"/>
+      <rect x="-3" y="-5" width="24" height="8" fill="#2d2d35" stroke="#1a1a20" stroke-width="1"/>
+      <path d="M0,5 Q9,-5 18,5" fill="none" stroke="#e8e8e0" stroke-width="2"/>
+      <path d="M18,5 Q9,-5 0,5" fill="none" stroke="#e8e8e0" stroke-width="2"/>
+      <path d="M22,5 Q30,0 70,-10 Q75,-12 70,-18 Q30,-8 22,0" fill="#3a2d1a" stroke="#251d10" stroke-width="2.5"/>
+      <path d="M70,-12 L80,-20 L70,-16 Z" fill="#9a9ab0" stroke="#7a7a90" stroke-width="1.5"/>
+    </g>
+
+    <g transform="translate(780, 360)">
+      <rect x="0" y="0" width="18" height="55" fill="#8b1a1a" stroke="#5a0f0f" stroke-width="1.5"/>
+      <ellipse cx="9" cy="-10" rx="10" ry="12" fill="#c8b8a0" stroke="#a09078" stroke-width="1.5"/>
+      <rect x="-3" y="-5" width="24" height="8" fill="#2d2d35" stroke="#1a1a20" stroke-width="1"/>
+      <path d="M0,5 Q9,-5 18,5" fill="none" stroke="#e8e8e0" stroke-width="2"/>
+      <path d="M18,5 Q9,-5 0,5" fill="none" stroke="#e8e8e0" stroke-width="2"/>
+      <path d="M22,5 Q30,0 70,-10 Q75,-12 70,-18 Q30,-8 22,0" fill="#3a2d1a" stroke="#251d10" stroke-width="2.5"/>
+      <path d="M70,-12 L80,-20 L70,-16 Z" fill="#9a9ab0" stroke="#7a7a90" stroke-width="1.5"/>
+    </g>
+
+    <!-- Second rank -->
+    <g transform="translate(735, 390)" opacity="0.8">
+      <rect x="0" y="0" width="16" height="50" fill="#8b1a1a" stroke="#5a0f0f" stroke-width="1.5"/>
+      <ellipse cx="8" cy="-8" rx="9" ry="10" fill="#c8b8a0" stroke="#a09078" stroke-width="1.5"/>
+      <rect x="-2" y="-4" width="20" height="7" fill="#2d2d35" stroke="#1a1a20" stroke-width="1"/>
+      <path d="M0,4 Q8,-4 16,4" fill="none" stroke="#e8e8e0" stroke-width="1.5"/>
+      <path d="M16,4 Q8,-4 0,4" fill="none" stroke="#e8e8e0" stroke-width="1.5"/>
+      <path d="M20,4 Q28,-2 60,-8 Q65,-10 60,-16 Q28,-6 20,0" fill="#3a2d1a" stroke="#251d10" stroke-width="2"/>
+      <path d="M60,-8 L68,-14 L60,-12 Z" fill="#9a9ab0" stroke="#7a7a90" stroke-width="1"/>
+    </g>
+
+    <g transform="translate(765, 395)" opacity="0.8">
+      <rect x="0" y="0" width="16" height="50" fill="#8b1a1a" stroke="#5a0f0f" stroke-width="1.5"/>
+      <ellipse cx="8" cy="-8" rx="9" ry="10" fill="#c8b8a0" stroke="#a09078" stroke-width="1.5"/>
+      <rect x="-2" y="-4" width="20" height="7" fill="#2d2d35" stroke="#1a1a20" stroke-width="1"/>
+      <path d="M0,4 Q8,-4 16,4" fill="none" stroke="#e8e8e0" stroke-width="1.5"/>
+      <path d="M16,4 Q8,-4 0,4" fill="none" stroke="#e8e8e0" stroke-width="1.5"/>
+      <path d="M20,4 Q28,-2 60,-8 Q65,-10 60,-16 Q28,-6 20,0" fill="#3a2d1a" stroke="#251d10" stroke-width="2"/>
+      <path d="M60,-8 L68,-14 L60,-12 Z" fill="#9a9ab0" stroke="#7a7a90" stroke-width="1"/>
+    </g>
+
+    <!-- Deputy Commissioner Waddington on horseback (mounted officer) -->
+    <g transform="translate(820, 330)">
+      <!-- Horse -->
+      <ellipse cx="0" cy="0" rx="45" ry="35" fill="#3d2d20" stroke="#2a1d12" stroke-width="2"/>
+      <path d="M35,-20 Q55,-35 65,-45 Q70,-50 60,-55 Q45,-50 35,-30 Z" fill="#3d2d20" stroke="#2a1d12" stroke-width="2"/>
+      <polygon points="55,-45 60,-58 65,-45" fill="#3d2d20" stroke="#2a1d12" stroke-width="1.5"/>
+      <rect x="-30" y="20" width="10" height="50" fill="#3d2d20" stroke="#2a1d12" stroke-width="1.5"/>
+      <rect x="-10" y="20" width="10" height="50" fill="#3d2d20" stroke="#2a1d12" stroke-width="1.5"/>
+      <rect x="25" y="20" width="10" height="50" fill="#3d2d20" stroke="#2a1d12" stroke-width="1.5"/>
+      <rect x="45" y="20" width="10" height="50" fill="#3d2d20" stroke="#2a1d12" stroke-width="1.5"/>
+      <!-- Officer figure -->
+      <path d="M-5,-30 Q-12,-50 -3,-70 Q5,-50 12,-30 Z" fill="#1a1a25" stroke="#0d0d15" stroke-width="2"/> <!-- Dark blue coat -->
+      <ellipse cx="0" cy="-78" rx="9" ry="11" fill="#c8b8a0" stroke="#a09078" stroke-width="1.5"/>
+      <rect x="-10" y="-85" width="20" height="6" fill="#1a1a25" stroke="#0d0d15" stroke-width="1"/> <!-- Cap -->
+      <!-- Sword -->
+      <path d="M15,-45 Q25,-60 30,-80 Q35,-85 28,-90 Q22,-85 15,-60" fill="#b8b8c0" stroke="#8a8a90" stroke-width="2.5"/>
+      <rect x="24" y="-50" width="10" height="6" fill="#3d2a1a" stroke="#2a1d12" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- Foreground forest detail: ferns and undergrowth -->
+  <g fill="#254025" stroke="#1d301d" stroke-width="1.5" opacity="0.7">
+    <path d="M20,480 Q30,450 25,430 Q20,440 15,430 Q10,450 20,480"/>
+    <path d="M60,490 Q75,460 65,440 Q55,450 50,450 Q45,460 60,490"/>
+    <path d="M880,480 Q895,450 885,430 Q875,440 870,430 Q865,450 880,480"/>
+    <path d="M820,490 Q835,460 825,440 Q815,450 810,450 Q805,460 820,490"/>
+    <path d="M450,500 Q460,470 455,450 Q445,460 440,460 Q435,470 450,500"/>
+    <path d="M520,505 Q530,475 525,455 Q515,465 510,465 Q505,475 520,505"/>
+  </g>
+
+  <!-- Dappled light rays through canopy -->
+  <g stroke="#3d5a3d" stroke-width="1.5" fill="none" opacity="0.15" stroke-linecap="round">
+    <line x1="100" y1="0" x2="120" y2="200"/>
+    <line x1="250" y1="0" x2="280" y2="180"/>
+    <line x1="400" y1="0" x2="420" y2="220"/>
+    <line x1="550" y1="0" x2="580" y2="190"/>
+    <line x1="700" y1="0" x2="730" y2="210"/>
+    <line x1="850" y1="0" x2="870" y2="170"/>
+  </g>
+
+  <!-- Fallen leaves and forest floor texture -->
+  <g fill="#2a3d2a" opacity="0.5">
+    <ellipse cx="50" cy="520" rx="8" ry="3"/>
+    <ellipse cx="120" cy="525" rx="6" ry="2"/>
+    <ellipse cx="200" cy="515" rx="7" ry="3"/>
+    <ellipse cx="300" cy="520" rx="5" ry="2"/>
+    <ellipse cx="400" cy="525" rx="8" ry="3"/>
+    <ellipse cx="500" cy="515" rx="6" ry="2"/>
+    <ellipse cx="600" cy="520" rx="7" ry="3"/>
+    <ellipse cx="700" cy="525" rx="5" ry="2"/>
+    <ellipse cx="800" cy="515" rx="8" ry="3"/>
+    <ellipse cx="900" cy="520" rx="6" ry="2"/>
+  </g>
+</svg>
