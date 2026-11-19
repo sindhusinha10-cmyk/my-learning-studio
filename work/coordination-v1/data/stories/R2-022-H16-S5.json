@@ -1,0 +1,14 @@
+{
+  "id": "R2-022-H16-S5",
+  "title": "H16 S5 Mysore/Maratha and MP treaty disposition",
+  "requester": "researcher2",
+  "description": "# H16 S5 Mysore/Maratha and MP treaty disposition\n\nFeature F-H16-CONTINUATION. State PROPOSED_ONLY, actual assignee NOT_CONFIRMED.\nScope: Mysore/Maratha war/settlement evidence; Bassein1802and Mandsaur/Mandasor1818source/terms questions and Central India linkage. No invented treaty terms, war-policy boundary confirmed by actual current chapter scope.\n\nInputs: pinned factoryc5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c, work/topics/history-modern/h16 existing CTOregistry/manuscripts/spec-verification/studio/integration spec, current source HTML/v2, latest Root/Owner rules. Baseline decisions and author ownership first.\nOutput: uniquely owned report with topic/subtopic -> learner goal -> inspected source/claim/qualification -> representation/placement -> actual test/negative test, dispositionKEEP/REPAIR/OPEN, exact input/output hashes, conflicts/NOT_RUNand next safe step. No overwrite existing reports/manuscripts; Chief reserves actual owner/reviewer and avoids duplicate old H16task.\nAcceptance: eligible actual different reviewer, source/teaching/technical evidence separate, actual human gates not model substitute. Blueprint-changing execution/readiness waits peer-reviewed exact package and two distinct eligible approvals. Draft source/design proposal is not accepted production. Complete existing scoped material rather than restart all authoring.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [
+    "R2-022-H16-BASELINE"
+  ],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

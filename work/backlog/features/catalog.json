@@ -9,7 +9,9 @@
         "US-05",
         "US-10",
         "US-11",
-        "US-12"
+        "US-12",
+        "IMG-H17-01",
+        "US-16"
       ],
       "policy": "ACTIVE_CHAPTER_PRIORITY"
     },
@@ -19,7 +21,8 @@
       "stories": [
         "US-04",
         "US-06",
-        "US-09"
+        "US-09",
+        "US-15"
       ],
       "policy": "BOUNDED_RESEARCH_DESIGN_NOT_PARALLEL_RELEASE"
     },
@@ -37,7 +40,8 @@
       "title": "Independent compliance and probe quality",
       "stories": [
         "US-02",
-        "US-03"
+        "US-03",
+        "US-14"
       ],
       "policy": "AUDITOR3_EXISTING_ASSIGNMENT_AWAITING_ACK"
     },
@@ -59,6 +63,21 @@
         "R2-015-OMISSION-REVIEW"
       ],
       "policy": "PROPOSED_ONLY_PENDING_PEER_REVIEW_AND_DISTINCT_SAME_HASH_APPROVALS"
+    },
+    {
+      "id": "F-H16-CONTINUATION",
+      "title": "H16 current-evidence atomic continuation and exact-byte review",
+      "stories": [
+        "R2-022-H16-BASELINE",
+        "R2-022-H16-S1",
+        "R2-022-H16-S2",
+        "R2-022-H16-S3",
+        "R2-022-H16-S4",
+        "R2-022-H16-S5",
+        "R2-022-H16-S6",
+        "R2-022-H16-EXACT-RETEST"
+      ],
+      "policy": "PROPOSED_ONLY: reconcile existing work, author ownership and required peer/two-distinct-package approvals before readiness"
     }
   ],
   "subtasks": {
@@ -172,6 +191,70 @@
       "peer-challenge",
       "disposition",
       "submit-package"
+    ],
+    "R2-022-H16-BASELINE": [
+      "freeze-input",
+      "inspect-existing-evidence",
+      "identify-gap-or-keep",
+      "propose-repair",
+      "independent-review",
+      "disposition"
+    ],
+    "R2-022-H16-S1": [
+      "freeze-input",
+      "inspect-existing-evidence",
+      "identify-gap-or-keep",
+      "propose-repair",
+      "independent-review",
+      "disposition"
+    ],
+    "R2-022-H16-S2": [
+      "freeze-input",
+      "inspect-existing-evidence",
+      "identify-gap-or-keep",
+      "propose-repair",
+      "independent-review",
+      "disposition"
+    ],
+    "R2-022-H16-S3": [
+      "freeze-input",
+      "inspect-existing-evidence",
+      "identify-gap-or-keep",
+      "propose-repair",
+      "independent-review",
+      "disposition"
+    ],
+    "R2-022-H16-S4": [
+      "freeze-input",
+      "inspect-existing-evidence",
+      "identify-gap-or-keep",
+      "propose-repair",
+      "independent-review",
+      "disposition"
+    ],
+    "R2-022-H16-S5": [
+      "freeze-input",
+      "inspect-existing-evidence",
+      "identify-gap-or-keep",
+      "propose-repair",
+      "independent-review",
+      "disposition"
+    ],
+    "R2-022-H16-S6": [
+      "freeze-input",
+      "inspect-existing-evidence",
+      "identify-gap-or-keep",
+      "propose-repair",
+      "independent-review",
+      "disposition"
+    ],
+    "R2-022-H16-EXACT-RETEST": [
+      "freeze-input",
+      "inspect-existing-evidence",
+      "identify-gap-or-keep",
+      "propose-repair",
+      "independent-review",
+      "disposition"
     ]
   }
 }

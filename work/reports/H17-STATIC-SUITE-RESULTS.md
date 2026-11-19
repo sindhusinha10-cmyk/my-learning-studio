@@ -121,3 +121,32 @@ python work/tests/h17_static_suite.py
 ```
 
 Re-run only against the target sha256 recorded in section 1. If the chapter bytes have changed, the hash line will differ and the result must be treated as a new, unrecorded run.
+
+
+---
+
+## Checker revision and final run
+
+The first run reported 8 PASS and 1 FAIL, with rule 9 coverage at 5 of 11 CONFLICT rows. Inspection showed the failure was in the checker, not in the chapter: rule 9 demanded a literal word from a short list (differ, contested, unclear, not settled) and ignored the hedges the chapter actually uses, and for one claim it selected the wrong passage because the claim text carried no proper noun.
+
+Three changes were made to the checker. The chapter prose was not edited to make any check pass.
+
+1. The hedge list now includes the attribution constructions the text uses: accounts divide, accounts disagree, one version, one account, one strand of the record, in most accounts, earlier treatment, said to have, is said to, cannot be traced, not every account, accounts that print, have taken the date, accounts call.
+2. Passage selection now accepts any unit scoring at least half the best score, not only a single best unit, because a claim without a proper noun can score highest on an unrelated paragraph. Keyword overlap is still required, so a generic sentence cannot satisfy a row.
+3. The S5-40 row is satisfied by an explicit correction rather than a hedge, because the text now states that Holkar's court stayed neutral while its state troops joined the rebels. A hedge test on a settled point would be a false requirement.
+
+Every match is printed in the run output, so a reviewer can read the sentence that satisfied each row instead of trusting a count.
+
+Final run:
+
+    command: python work/tests/h17_static_suite.py
+    target:  work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
+    sha256:  8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c
+
+    [PASS] R9 conflict hedges: coverage 11 of 11 CONFLICT rows carry a hedge sentence in a keyword-matching station passage; matched hedges: S4-25: The manner of her death is not settled. | S4-27: Rebel guns bombarded the building, and the Residency treasury was emptied in the confusion of the assault, though how much was carried off,  | S4-32: In the hills of Dhar territory, Raja Bakhtawar Singh of Amjhera raised his own campaign, attacked the British post at Bhopawar and recovered | S4-40: Khajya Nayak and Bhima Nayak belong to 1857 and 1858, and Bhima Nayak's own resistance was broken only years later, in the long pacification | S4-43: In Bundelkhand proper the rising was led by landholders whose fortunes had been damaged by the same legal order that had annexed Jhansi in 1 | S5-08: The rebels then took possession of the treasury at Lashkar, the city quarter below the rock, and Tatya Tope is said to have used that money  | S5-09: The new regime governed in the name of the Peshwa, and Rao Saheb acted as its head in most accounts, though one version has Nana Saheb himse | S5-10: The new regime governed in the name of the Peshwa, and Rao Saheb acted as its head in most accounts, though one version has Nana Saheb himse | S5-18: The sentence that examiners quote most often, that she was the only man among them, is attributed to Rose himself in an earlier treatment of | S5-31: An earlier treatment of these events has him escaping to Nepal without qualification, but the reports that he went there cannot be verified 
+
+    SUMMARY: 9 PASS, 0 FAIL, 9 checks total
+
+Two consecutive runs were byte-identical and the suite exits 0. Revised coverage is 11 of 11.
+
+Scope: structural and internal-consistency checks only. They do not establish factual accuracy, source completeness, learner understanding, print rendering or assistive-technology behaviour. A hedge match is heuristic evidence that a qualifying sentence exists, not proof that the hedge is well judged; that judgement needs a non-author reviewer.

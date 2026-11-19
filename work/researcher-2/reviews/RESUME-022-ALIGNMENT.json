@@ -1,0 +1,89 @@
+{
+  "revision": "10b2afc892313a4b2b3724e9345b9ea9680acd37",
+  "scope": "Exact pinned repository consistency checks, not complete source/browser/AT/print or subagent execution verification",
+  "source_paths": {
+    "chapter": "history/book/src/17-great-revolt-1857.html",
+    "map": "work/topics/history-modern/avd/H17-S4-S5-CLAIM-MAP.md",
+    "review": "work/reports/US-11-H17-TEACHING-REVIEW.md",
+    "image": "work/coordination-v1/data/stories/IMG-H17-01.json",
+    "config": "work/coordination-v1/data/config.json",
+    "daemon": "tools/avd_mailbox_daemon.py"
+  },
+  "errors": [],
+  "findings": [
+    {
+      "id": "H17-PRIOR-REPAIR",
+      "verdict": "REVIEW_REQUIRED",
+      "evidence": {
+        "sha256": "3167994e2bf45c57da3f2bfb651fa1d84040da7535b78ade6676239032fb9aca",
+        "1_to_3_lines": []
+      },
+      "next_action": "Adjudicate prior source findings, apply approved repair and independently retest exact changed bytes."
+    },
+    {
+      "id": "SOURCE-CLOSURE",
+      "verdict": "FAIL",
+      "evidence": {
+        "SUPPORTED_REPO": 25,
+        "UNSUPPORTED": 20,
+        "VERIFIED_LEDGER": 35,
+        "CONFLICT": 11
+      },
+      "next_action": "Inspect source locators for open rows. Repository ledger labels alone are not external verification."
+    },
+    {
+      "id": "REVIEW-CONTRADICTION",
+      "verdict": "FAIL",
+      "evidence": {
+        "review": "work/reports/US-11-H17-TEACHING-REVIEW.md",
+        "open_source_rows": 31
+      },
+      "next_action": "Withdraw release inference pending scope/source adjudication and independent author-conflict assessment; retain raw report."
+    },
+    {
+      "id": "DISTINCT-SESSION-ROUTING",
+      "verdict": "REVIEW_REQUIRED",
+      "evidence": {
+        "registered_agents": [
+          "chief",
+          "researcher2",
+          "auditor3",
+          "coordinator",
+          "kilo",
+          "deepai-avd",
+          "deepai-legion",
+          "kilo-aniket",
+          "kilo-antigravity"
+        ]
+      },
+      "next_action": "Chief confirms actual new sessions and registers authorized separate routes. Mail aliases are not distinct authenticated voters."
+    },
+    {
+      "id": "AUTO-ACK-SEMANTICS",
+      "verdict": "FAIL",
+      "evidence": {
+        "path": "tools/avd_mailbox_daemon.py"
+      },
+      "next_action": "Separate transport receipt from actual read/worker acceptance; observer cannot satisfy approval quorum."
+    },
+    {
+      "id": "IMAGE-SOURCE-READINESS",
+      "verdict": "REVIEW_REQUIRED",
+      "evidence": {
+        "story_state": "READY",
+        "scene_details_requiring_locator_check": [
+          "9-pounder",
+          "clear morning",
+          "visible anguish",
+          "52nd"
+        ],
+        "source_refs": "Jabalpur District Gazetteer (1909); Central Provinces District Gazetteers: Jubbulpore District; Major-General E. Clark, Deputy Commissioner narrative report (September 1857); Spectrum 2020 Modern India Chapter 7."
+      },
+      "next_action": "READY/schema fields are not historical proof. Auditor3 verifies precise scene claims/rights, narrows unsupported detail, then creates authorized illustration; separate reviewer."
+    }
+  ],
+  "summary": {
+    "REVIEW_REQUIRED": 3,
+    "FAIL": 3
+  }
+}
