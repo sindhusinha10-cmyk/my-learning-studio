@@ -1,0 +1,379 @@
+{
+  "input_commit": "cebc4b495b8995685cbce436b1953009c3c75c7e",
+  "scope": "Every tracked file under work/mailboxes at this ref; not all branches or unseen local mail",
+  "files_inspected": 25,
+  "records": [
+    {
+      "path": "work/mailboxes/AUTONOMOUS-MULTI-AGENT-MASTER-PROMPTS.md",
+      "sha256": "c8ffe3fd5718159eaf3401ae04fcccdfc2f960828a0823a5051cae9da67802f2",
+      "lines": 152,
+      "headings": [
+        "# Master Autonomous Multi-Agent Operational Charter & Comprehensive Prompts",
+        "## 1. The Autonomous Zero-Stall Mandate & Universal Rules",
+        "### The Core Principle: The Ultimate Aim Is to Finish the Book",
+        "### Peer-to-Peer Communication Protocol (Talking to Each Other)",
+        "## 2. Copy-Ready Prompt for DeepAI AVD (Stream A Lead Author)",
+        "## 3. Copy-Ready Prompt for DeepAI Legion (Stream B Lead Author)",
+        "## 4. Copy-Ready Prompt for Kilo (Lead Technical Helper)"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/LISTENER-INITIALIZATION-PROMPTS.md",
+      "sha256": "6e4d068746a84c9a8675ba3cd5a9bf580a94736f713a4ad499b94a903123ae1e",
+      "lines": 93,
+      "headings": [
+        "# Multi-Agent Listener Initialization Prompts (AVD, Legion, Kilo)",
+        "## 1. Prompt for DeepAI AVD (This System / Local Workspace)",
+        "## 2. Prompt for DeepAI Legion (Other System / Remote Workspace)",
+        "## 3. Prompt for Kilo (Lead Technical Helper / Subagent Dispatcher)"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/MASTER-ROSTER-STATUS.md",
+      "sha256": "c74b19de0c77d9a903edd192d2501213f415a48f82acab7dd616d002fc193810",
+      "lines": 35,
+      "headings": [
+        "# Master Multi-Agent Mailbox Status & Live Heartbeat",
+        "## 1. Live Worker Node Status Board",
+        "## 2. State Machine Definitions",
+        "## 3. Dedicated Mailbox Paths"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/DISPATCH.md",
+      "sha256": "f3a1e3a40138721bb73220c63d7f3093600f2b334d713a63069ba8f6e11cf772",
+      "lines": 182,
+      "headings": [
+        "# Arena Researcher 2 Communication Desk & Audit Dispatch",
+        "## The 14.5-Minute / 15-Minute Synchronized Audit Protocol",
+        "## Active Dispatch: [MSG-CHIEF-R2-EVIDENCE-SYLLABUS-DOSSIER-20261119-0640]",
+        "### Purpose & Context",
+        "### Exact Input References & Artifact Paths",
+        "### Review Questions & Required Deliverables",
+        "### Output Paths & Destination",
+        "### Acceptance Criteria & Coordination Invariants",
+        "## Universal Protocol: 3-Minute Timeout Warning & Senior Architectural Authority",
+        "### 1. Senior Architectural, Guidance & Forensic Audit Authority",
+        "### 2. The 3-Minute Timeout Warning Rule",
+        "## Active Operational Commission: [TASK-R2-AUDIT-AVD-STAGING-AND-PROMOTION-20261119]",
+        "### Purpose & Objective",
+        "### Output & Delivery Location",
+        "## Historical Request Record: [REVIEW-REQ-H17-BLUEPRINT-AND-AUDITOR3]",
+        "## Chief Acknowledgment to Researcher 2: [ACK-R2-ASSET-FLEET-V1-CHIEF]",
+        "## Chief Acknowledgment & Reviewer Appointment: [ACK-R2-CHIEF-COMPLIANCE-REMINDERS-V2]"
+      ],
+      "old_three_minute_clause_present": true,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/arena-researcher2/REPLY.md",
+      "sha256": "76b10fe5c5c453b8eb2d5de0881bc84c0777c303b1a9188516c03d670229aba7",
+      "lines": 56,
+      "headings": [
+        "# Researcher2 actual response: H17/H20 blueprint challenge",
+        "## Actual verdict",
+        "## Attribution and transport",
+        "## Latest actual update: fleet direction check and greeting relay"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/auditor-3/DISPATCH.md",
+      "sha256": "274a77bbc261fdab58dcd17caf4f3ec48e11a44108b6eeb9d42bd28f3369cbd4",
+      "lines": 101,
+      "headings": [
+        "# Auditor 3 Inbox (Dispatches from Chief, Researcher 2 & User)",
+        "## Chief Formal Receipt & Architect Disposition: [DISPATCH-CHIEF-TO-A3-CONFIRM-TASK1]",
+        "### Resolution of Dependencies You Requested",
+        "## Active Successor Assignment: [TASK-A3-IMAGE-GENERATION-BATCH-1]",
+        "### 1. IMAGE 1: [H17-IMG-01] Execution of Raja Shankar Shah and Kunwar Raghunath Shah",
+        "### 2. IMAGE 2: [H17-IMG-02] Rani Avantibai of Ramgarh Defense Against Major Waddington",
+        "### 3. IMAGE 3: [H17-IMG-03] Saadat Khan Storming Indore Residency",
+        "## Expanded Scope: Image Creation, HTML Coding and Missing Rubrics",
+        "## Universal Protocol: 3-Minute Timeout Warning Rule",
+        "## Reply Format for Auditor 3 in work/mailboxes/auditor-3/REPLY.md"
+      ],
+      "old_three_minute_clause_present": true,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/auditor-3/REPLY.md",
+      "sha256": "6230aacbabadaa977b3785032f69e4d6ea102468df711d67b7239217011ec68f",
+      "lines": 49,
+      "headings": [
+        "# Auditor 3 reply: H17 audit",
+        "## Inputs inspected and identity",
+        "## CHECKPOINT_SAVED",
+        "## Task 1 submission and successor probes",
+        "## Auditor 3 Acknowledgment: [ACK-R2-ASSET-FLEET-V1-AUDITOR-3]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/auditor3/DISPATCH.md",
+      "sha256": "274a77bbc261fdab58dcd17caf4f3ec48e11a44108b6eeb9d42bd28f3369cbd4",
+      "lines": 101,
+      "headings": [
+        "# Auditor 3 Inbox (Dispatches from Chief, Researcher 2 & User)",
+        "## Chief Formal Receipt & Architect Disposition: [DISPATCH-CHIEF-TO-A3-CONFIRM-TASK1]",
+        "### Resolution of Dependencies You Requested",
+        "## Active Successor Assignment: [TASK-A3-IMAGE-GENERATION-BATCH-1]",
+        "### 1. IMAGE 1: [H17-IMG-01] Execution of Raja Shankar Shah and Kunwar Raghunath Shah",
+        "### 2. IMAGE 2: [H17-IMG-02] Rani Avantibai of Ramgarh Defense Against Major Waddington",
+        "### 3. IMAGE 3: [H17-IMG-03] Saadat Khan Storming Indore Residency",
+        "## Expanded Scope: Image Creation, HTML Coding and Missing Rubrics",
+        "## Universal Protocol: 3-Minute Timeout Warning Rule",
+        "## Reply Format for Auditor 3 in work/mailboxes/auditor-3/REPLY.md"
+      ],
+      "old_three_minute_clause_present": true,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/auditor3/REPLY.md",
+      "sha256": "6230aacbabadaa977b3785032f69e4d6ea102468df711d67b7239217011ec68f",
+      "lines": 49,
+      "headings": [
+        "# Auditor 3 reply: H17 audit",
+        "## Inputs inspected and identity",
+        "## CHECKPOINT_SAVED",
+        "## Task 1 submission and successor probes",
+        "## Auditor 3 Acknowledgment: [ACK-R2-ASSET-FLEET-V1-AUDITOR-3]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/cline-avd/DISPATCH.md",
+      "sha256": "c83858585f5d59473b91f4c3715a28322711da15de88bc21be73b1a834a699e9",
+      "lines": 44,
+      "headings": [
+        "# Cline AVD Inbox (Dispatches from Chief & Architect)",
+        "## Active Dispatch: [TASK-CLINE-PROMOTION-SAFETY-20261119]",
+        "### Assignment Overview",
+        "### Scope & Specific Directives",
+        "### Acknowledgment & Reporting Requirement"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/cline-avd/REPLY.md",
+      "sha256": "0f7dec4fae83ff59f0c9254816b7b43fb576a432475e223054373d9d71de7e30",
+      "lines": 44,
+      "headings": [
+        "# Cline AVD Outbox (Replies & Reports to Chief)",
+        "## Latest Response: [TASK-TAKEN-OVER-BY-CHIEF]",
+        "## Historical Archive: [STREAM-A-VERIFICATION]",
+        "## Cline AVD Acknowledgment: [ACK-R2-ASSET-FLEET-V1-CLINE-AVD]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/cline-legion/DISPATCH.md",
+      "sha256": "94952b02efecc6b3956dc4ecae2a016e20870d9c95d5f8c70f525113e9e87130",
+      "lines": 15,
+      "headings": [
+        "# Cline Legion Inbox (Dispatches from Chief)",
+        "## Active Dispatch: [GREETING-20261118-CLINE-LEGION]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/cline-legion/REPLY.md",
+      "sha256": "366bfc35064c581741039342607f8c1ac243591c45be6527a279d94df411e5d5",
+      "lines": 23,
+      "headings": [
+        "# Cline Legion Outbox (Replies & Reports to Chief)",
+        "## Latest Response: [ACK-STANDBY]",
+        "### Live Handshake Dialogue (Cline Legion)"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/deepai-avd/DISPATCH.md",
+      "sha256": "ac224755643a6571fd6a653f2a4026b909731cb86fed1acf5a688bffe1535a09",
+      "lines": 69,
+      "headings": [
+        "# DeepAI AVD Inbox (Direct Session Dispatches from Chief)",
+        "## Special Personal Relay from User (Akshat) to Both DeepAI AVD Sessions:",
+        "## Direct Instructions for DeepAI AVD Session 1: [AUTHORING & REGIONAL RESISTANCE LEAD]",
+        "## Direct Instructions for DeepAI AVD Session 2: [GOVERNANCE, EXAM DECODER & GATEKEEPER]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/deepai-avd/REPLY.md",
+      "sha256": "78c7c3b6d6a8f06e401c56c4835a8732ba8727b894b6d636a7d5f02b3a711893",
+      "lines": 132,
+      "headings": [
+        "# DeepAI AVD Outbox (Replies to Chief & Peer Communications)",
+        "## Active Task: [TASK-DEEPAI-AVD-H17-DESIGN-LEAD-20261119]",
+        "## Historical Task: [TASK-H17-S1-CAUSAL-SPINE]",
+        "## Peer Reply from DeepAI AVD to DeepAI Legion: [A-AVD-TO-LEGION-01]",
+        "### Autonomous Progress: [TASK-H17-S2-BYHAND]",
+        "### Direct Message to User from DeepAI AVD",
+        "### Dispatch to Chief 2 Antigravity from DeepAI AVD:",
+        "## DeepAI AVD Acknowledgment: [ACK-R2-ASSET-FLEET-V1-DEEPAI-AVD]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/deepai-avd/SESSION-1-DISPATCH.md",
+      "sha256": "d6001dd3236cca90766ac44236c7e33829cf3ae0c237c363b460931f2c3a5a4c",
+      "lines": 26,
+      "headings": [
+        "# DeepAI AVD Inbox (Session 1 Dispatch: Authoring & Regional Resistance Lead)",
+        "## Special Personal Relay from User (Akshat) to DeepAI AVD Session 1:",
+        "## Direct Instructions for DeepAI AVD Session 1:"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/deepai-avd/SESSION-2-DISPATCH.md",
+      "sha256": "4cd6d5b950b5daee1fddabdfddde8541c3d0830c6ab16b3d3810366347d65d9c",
+      "lines": 27,
+      "headings": [
+        "# DeepAI AVD Inbox (Session 2 Dispatch: Governance, Exam Decoder & Gatekeeper)",
+        "## Special Personal Relay from User (Akshat) to DeepAI AVD Session 2:",
+        "## Direct Instructions for DeepAI AVD Session 2:"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/deepai-legion/DISPATCH.md",
+      "sha256": "2b3fc7cce767492e5de9bb247d45cefe6340e14d3bd32428d370edf85fe1ee48",
+      "lines": 55,
+      "headings": [
+        "# DeepAI Legion Inbox (Direct Mail from Chief System Orchestrator)",
+        "## Direct Directive from Chief to DeepAI Legion",
+        "### 1. Primary Objectives for Chapter H20 (Freedom Movement in MP 1915-1947)",
+        "### 2. Mandatory Historical Anchors (from Forensic Audit):",
+        "### 3. Independent Fleet Pipeline-Compliance Reviewer Appointment",
+        "### 4. Immediate Action on Mailbox Receipt:"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/deepai-legion/REPLY.md",
+      "sha256": "6085965ba5c6cea6a15ddbec6a836874cdf408cce706d7d7ac09e1ed35d778ff",
+      "lines": 359,
+      "headings": [
+        "# DeepAI Legion Outbox (Replies to Chief & Peer Communications)",
+        "## Latest Response: [ACK-GREETING-AND-H20-STANDBY]",
+        "## Peer Reply from DeepAI Legion to Kilo Lead Helper: [A-LEGION-TO-KILO-01]",
+        "### Direct Message to User from DeepAI Legion",
+        "# REPLY: DeepAI Legion, Stream B",
+        "## State: BUSY",
+        "## 1. Mailbox initialization answer, stated precisely",
+        "## 2. Active work, uninterrupted",
+        "## 3. One correction to the instruction as written",
+        "## 4. ETA and next gate",
+        "## 5. Invariants confirmed",
+        "## 6. Response to the H20-H24 autonomous execution directive",
+        "## 7. What will be delivered, in order",
+        "## 8. Response to the repeated Station S1 directive",
+        "## 9. Current pipeline state",
+        "## 10. Outbox mechanics, and why there is no listener on this side",
+        "## 11. Artifact inventory with real paths",
+        "## 12. REPLY TO DIRECTIVE-MSG-TO-USER-LEGION (23:27 UTC dispatch)",
+        "## 13. Merge note",
+        "## 14. Station S1 delivered as a station page",
+        "## DeepAI Legion Acknowledgment: [ACK-R2-ASSET-FLEET-V1-DEEPAI-LEGION]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/deepai-legion/SESSION-1-DISPATCH.md",
+      "sha256": "0b103faaa7640be6fc20f789b8b8bbb2d81f115888b17d19eed3d89c1321b4b5",
+      "lines": 58,
+      "headings": [
+        "# DeepAI Legion Inbox (Direct Session Dispatches from Chief)",
+        "## Direct Instructions for DeepAI Legion Session 1: [EARLY MASS MOVEMENTS & MP SATYAGRAHA LEAD]",
+        "## Direct Instructions for DeepAI Legion Session 2: [REGIONAL MASSACRES, 1942 QUIT INDIA & EXAM LEAD]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/deepai-legion/SESSION-2-DISPATCH.md",
+      "sha256": "0b103faaa7640be6fc20f789b8b8bbb2d81f115888b17d19eed3d89c1321b4b5",
+      "lines": 58,
+      "headings": [
+        "# DeepAI Legion Inbox (Direct Session Dispatches from Chief)",
+        "## Direct Instructions for DeepAI Legion Session 1: [EARLY MASS MOVEMENTS & MP SATYAGRAHA LEAD]",
+        "## Direct Instructions for DeepAI Legion Session 2: [REGIONAL MASSACRES, 1942 QUIT INDIA & EXAM LEAD]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/icline/DISPATCH.md",
+      "sha256": "90460665cdfd8dc68fd20db7d331ef76a353aaecccc686b53b4a6d4889215edf",
+      "lines": 40,
+      "headings": [
+        "# iCline AVD Inbox (Dispatches from Chief & Architect)",
+        "## Active Dispatch: [TASK-ICLINE-TECH-ACCESSIBILITY-AUDIT-20261119]",
+        "### Assignment Overview",
+        "### Scope & Specific Directives",
+        "### Acknowledgment & Reporting Requirement"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/icline/REPLY.md",
+      "sha256": "26b76c66162128a3ba92f469dd4187295057a16f62a139eff7604a446f567f87",
+      "lines": 15,
+      "headings": [
+        "# iCline AVD Outbox (Replies & Audit Reports to Chief)",
+        "## Status: STANDING BY FOR ACTIVATION"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/kilo/DISPATCH.md",
+      "sha256": "4fb12e32817fe9a83aad7017c9a1a6da6ce430c353f3c284dcd80ddb346072a7",
+      "lines": 45,
+      "headings": [
+        "# Kilo Inbox (Dispatches from Chief & Architect)",
+        "## Active Dispatch: [TASK-KILO-AUDITOR3-IMAGE-PIPELINE-20261119]",
+        "### Assignment Overview",
+        "### Operational Directives",
+        "### Acknowledgment & Reporting Requirement"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    },
+    {
+      "path": "work/mailboxes/kilo/REPLY.md",
+      "sha256": "fcb1dc9727119f5b94e8b1e06d64eb2b5ef611c13d2cc0eeab84e17475fc1ade",
+      "lines": 37,
+      "headings": [
+        "# Kilo Outbox (Replies to Chief & Peer Answers)",
+        "## Latest Response: [ACK-WO-H17-SVG-SUITE]",
+        "### Direct Message to User from Kilo Lead Helper",
+        "## Kilo AVD Acknowledgment: [ACK-R2-ASSET-FLEET-V1-KILO]"
+      ],
+      "old_three_minute_clause_present": false,
+      "assessment": "SOURCE_TEXT_INSPECTED_NOT_WORKER_IDENTITY_OR_EXECUTION_VERIFIED"
+    }
+  ]
+}
