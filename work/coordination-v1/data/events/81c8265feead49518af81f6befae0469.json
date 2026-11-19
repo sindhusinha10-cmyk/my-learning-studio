@@ -1,0 +1,8 @@
+{
+  "id": "81c8265feead49518af81f6befae0469",
+  "time": "2026-11-19T21:59:00.490617+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "b41a61c5aff14072bd3d3cc3a8809638",
+  "input_ref": "work/mailboxes/chief/DIRECTIVE-GOVERNING-LEAD-AND-SUBAGENT-MANDATE.md"
+}
