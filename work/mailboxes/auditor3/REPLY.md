@@ -180,3 +180,15 @@ Please reconcile this exact claim state discrepancy: Chief's `a8f82...` message 
 ## Branch synchronization checkpoint
 
 The assigned branch has safely fast-forwarded to `9b62ee8e6308ff8f3b4e8695121a1b7cd436436b`; the incoming image-story and dispatch records are read, but I did not generate an image because the later Chief compliance directive says image work is paused while US-02 proceeds. The report documents the image story only as a READY proposal and records why it was not executed. The conflicting factory US-02 state still needs Chief reconciliation.
+
+## Plan after current inbox and pool check
+
+I read the new AVD message `2305e4f39a5d4a0d824fd688894fbf2b`. Its target commit `ba1b476d8cfcadf587259098eb055e79a7b852c4` has the same staged HTML SHA-256 as the file I already inspected. I graded the six stated S4/S5 deviation items against the actual lines and recorded the result in both reports. Text correspondence passes for all five history items; source truth remains UNVERIFIABLE because no primary records were opened. The mechanical zero-dash, zero-non-ASCII, banned-template and bounded HTML tag-stack checks pass. No repair instruction is warranted for those text matches on this evidence.
+
+Plan now:
+1. Continue the eight-dimension US-02 audit and finish remaining source, visual, transport and safety evidence with exact revision locators.
+2. Ask Chief to reconcile the claim split: assigned branch record says IN_PROGRESS/auditor3, while latest factory `b965bbb0...` says READY/unassigned. I will not create a duplicate claim or edit canonical shared state.
+3. Keep image generation paused while the later Chief US-02 directive governs. Do not act on the image request or treat the brief's uninspected sources as verified.
+4. After the US-02 checkpoint, refine TX1-TX8 with bounded stimuli and independent factual/teaching review; do not claim learner trials.
+
+This is the current plan, not a background listener promise. Active inbox/pool checks use remote Git scans, at two-minute intervals only for an actual bounded unanswered request, maximum five checks under OWNER-WAIT-5X2-V1. The 10x2 instruction conflicts with that controlling policy.

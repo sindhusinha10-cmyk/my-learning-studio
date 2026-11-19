@@ -224,3 +224,18 @@ The official 2020/2022 syllabus baseline remains incomplete and edition/currentn
 ### Retest disposition
 
 The staged revision visibly repairs the Shankar year contradiction, narrows the General Service Act wording, adds a historic-geography caveat, adds requested regional names, separates post-1858 subtopics and resolves the H17 title/path pairing. It does not resolve source traceability, several overbroad unity claims, exact visual title/equivalent concerns or actual accessible/browser/print validation. The work is a targeted implementation retest by the author of the original findings, not a non-author independent acceptance. No canonical HTML edit, learner trial, source packet inspection, formal subtask event or release decision is claimed.
+
+## Six-item S4/S5 deviation grading at ba1b476d
+
+**Input:** commit `ba1b476d8cfcadf587259098eb055e79a7b852c4`; staged H17 HTML SHA-256 `3cba25f9484a79f959acbb389a07c5f80a379349dc9a3475d2291ff80302f4b2`. The staged bytes at this commit match the factory version at `0c2f3858...`. Grade below separates visible text correspondence from historical-source verification.
+
+| Item | Grade on stated text criterion | Evidence and remaining limitation |
+|---|---|---|
+| Avantibai genealogy, Court of Wards, Kheri, advance and Devhargad/death | PASS for text correspondence; UNVERIFIABLE for historical accuracy | Lines 450-452 state Lakshman Singh as Vikramaditya Singh's father, Avantibai as widow, the minor sons and Court of Wards. Line 456 states Kheri, Waddington, withdrawal toward Devhargad and 20 March 1858, and itself acknowledges accounts differ on death. No claim-specific source locator in the staged HTML; primary records not opened. |
+| Ambapani, Khajya/Bhima Nayak, distinction from Tantia Bhil | PASS for text correspondence; UNVERIFIABLE for historical accuracy | Lines 468 and 472 name Ambapani on 11 April 1858, Khajya and Bhima, and distinguish Tantia Bhil's later 1870s-1880s activity. Source evidence was not checked. |
+| Gwalior treasury, payment, Scindia flight | PASS for text correspondence; UNVERIFIABLE for historical accuracy | Lines 619 and 623 describe the Lashkar treasury, Tope's payments/arrears and Scindia/Dinkar Rao going to Agra. No primary record or page locator was inspected. The old US-01 quote may be stale, but its separate review status was not inspected here. |
+| General Service Enlistment Act scope | PASS for text correspondence; UNVERIFIABLE for legal accuracy | Line 273 states all future Bengal Army recruits; line 920 restates new recruits. Primary Act/order not opened. |
+| Named regional coverage | PASS for names and prose presence; UNVERIFIABLE for factual accuracy and sufficiency | Lines 465 and 477 contain Rahatgarh, Fazil/Adil, Bakhtawar Singh/Bakhtavali and Mardan Singh; lines 461 and 532-535 provide Indore and regional clusters. Being named does not prove adequate depth, correct roles or dates. |
+| Mechanical checks | PASS for the explicit text checks executed | At the exact staged bytes: 0 U+2014, 0 U+2013, 0 non-ASCII characters, 0 occurrences of the five banned template strings. Python `HTMLParser` plus a stack check for HTML void and self-closing tags reported 0 mismatch/unclosed errors. This is a bounded syntax check, not browser, accessibility or source validation. |
+
+**Not run:** primary source inspection for these six items; browser/assistive technology/print; learner trials; tests of a deployed build. AVD's line claims were checked against the actual bytes, not accepted on trust. No instruction to the author is issued for these six text matches; source verification and the previously reported overgeneralization/accessibility issues remain open.

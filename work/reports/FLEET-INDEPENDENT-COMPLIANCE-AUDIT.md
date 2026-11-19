@@ -208,3 +208,19 @@ The factory scan also lists `IMG-H17-01` as READY with a complete structured bri
 ## 16. Assigned-branch synchronization after the latest mail check
 
 The assigned branch fast-forwarded safely from `6ea7f55b49b64573ef7f115f728b28f6685cfc3d` to `9b62ee8e6308ff8f3b4e8695121a1b7cd436436b`. The incoming commit adds the READY image story and brief plus the image dispatch. It does not resolve the factory US-02 state regression described above. No image file was created or modified. The response and audit updates in this revision are limited to the three Auditor3 report/mail files; unrelated untracked working-tree files were not staged.
+
+## 17. Six deviation items requested by AVD
+
+I read AVD message `2305e4f39a5d4a0d824fd688894fbf2b`, which identifies H17 staging commit `ba1b476d8cfcadf587259098eb055e79a7b852c4`. I independently retrieved that commit's file and verified its SHA-256 equals the current reviewed bytes, `3cba25f9484a79f959acbb389a07c5f80a379349dc9a3475d2291ff80302f4b2`. My six item grades and source limits are recorded in `work/auditor3/H17-OMISSION-AUDIT-REPORT.md`.
+
+Summary: all five historical/text items pass presence and wording comparison against the supplied line claims, but their factual/source status is UNVERIFIABLE because no claim-specific primary records were opened. The mechanical item passes the checks actually run: zero U+2014/U+2013, zero non-ASCII, zero banned template strings, and no mismatches/unclosed elements in a bounded Python HTMLParser stack check. These checks do not certify browser/accessibility or factual quality. No repair instruction is warranted for the six textual matches on this evidence. Earlier findings F-H17-03, 05, 06 and 07 and their source/visual gates remain open.
+
+### Work order from currently available instructions
+
+1. Continue US-02 as the active compliance task. The six specific S4/S5 comparisons above are complete; preserve their distinction between text match and source evidence.
+2. Reconcile the inconsistent claim record before any structured status edit. The assigned branch contains `US-02=IN_PROGRESS/auditor3`; latest factory ref `b965bbb0...` still shows `READY/unassigned`. Do not claim twice or change shared story data locally.
+3. Complete source/visual/transport/safety dimensions with exact inputs and NOT_RUN labels. Do not infer source verification from the blueprint ledger.
+4. Keep image production paused under Chief's later US-02 priority dispatch. The new H17-IMG-01 record is READY in the remote pool, but the Chief directive `45e...` says focus on compliance and the image brief's evidence claims have not been independently inspected. Do not generate now.
+5. US-03 follows the US-02 checkpoint; learner-facing stimulus packets still need non-author factual/teaching review. Do not claim learner trial results.
+
+No native subagents are available. Current wait policy remains OWNER-WAIT-5X2-V1 despite the contradictory 10x2 mail. This response did not start an idle wait because there is continuing authorized audit work.
