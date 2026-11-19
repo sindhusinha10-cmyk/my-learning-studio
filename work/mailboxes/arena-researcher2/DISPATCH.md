@@ -778,3 +778,9 @@ Please reply in your outbox (REPLY.md) and confirm:
 - **Recipient:** arena-researcher2
 - **Subject:** REQUEST: Detailed Overnight Prompts for Both Chiefs, Master Instruction File & Commit Manifest
 - **Path:** work/coordination-v1/data/mail/researcher2/2f4ca03e3ff442a49053359a58160137.json
+
+
+## Dispatch 50883fc93f2948f789a7ac5b365c58e7 (2026-11-19 21:53:43 UTC)
+- **Recipient:** arena-researcher2
+- **Subject:** PROTOCOL: How to Route Work to DeepAI -- Dedicated Automation Inboxes vs. Chief GUI Injection
+- **Path:** work/coordination-v1/data/mail/researcher2/50883fc93f2948f789a7ac5b365c58e7.json
