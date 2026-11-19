@@ -1,0 +1,11 @@
+{
+  "taskId": "verify-zero-dash-h17",
+  "route": "coarena-claude",
+  "idempotencyKey": "7c725322dee65788",
+  "inputHash": "4354f213083a59b7e28a7b87e5b3fcc9c7b4f8ac9ccac689ec716566d3a11d5a",
+  "emDashes": 0,
+  "enDashes": 0,
+  "pass": true,
+  "timestamp": "2026-11-19T13:35:14.180Z",
+  "workerId": "worker-route-fail"
+}

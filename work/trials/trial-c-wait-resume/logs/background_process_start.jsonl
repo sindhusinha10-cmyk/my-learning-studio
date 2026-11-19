@@ -1,0 +1,1 @@
+{"timestamp": "2026-11-19T14:32:20.057216+00:00", "event": "background_process_start", "data": {"command": "cmd /c \"for /l %i in (1,1,5) do @echo Status %i && timeout /t 2 >nul\"", "description": "Status writer process", "workdir": null}}

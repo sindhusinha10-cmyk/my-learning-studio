@@ -1,0 +1,31 @@
+H17 static regression suite (US-17)
+target: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
+target sha256: 8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c
+target bytes: 136122
+claim map: work/topics/history-modern/avd/H17-S4-S5-CLAIM-MAP.md
+claim map sha256: f763f74ea75b87d8c2325f9f03977472c47b12c16bc430ce51ed95ad434774e7
+
+PASS typography.U+2014                      0 occurrences
+PASS typography.U+2013                      0 occurrences
+PASS typography.ascii                       0 non-ASCII characters
+PASS structure.balance.section              opens 8, closes 8, properly nested
+PASS structure.balance.table                opens 13, closes 13, properly nested
+PASS structure.balance.figure               opens 4, closes 4, properly nested
+PASS structure.balance.div                  opens 24, closes 24, properly nested
+PASS structure.balance.tbody                opens 13, closes 13, properly nested
+PASS structure.table_caption                every table carries a caption
+PASS structure.figure_id                    all 9 figure and illustration blocks carry an id
+PASS structure.figure_twin                  all 9 figure and illustration blocks have a semantic equivalent (5 by accessible twin element, 4 by svg title and desc referenced by aria-labelledby)
+FAIL content.illustration_artwork_present   line 461: 3 book-illustration block(s) contain no svg or img element, so the plate has a caption, description and text twin but no artwork: lines 461, 491, 815
+PASS static.no_script                       0 script elements
+PASS static.no_inline_handler               0 inline event handlers
+PASS static.forbidden_template_classes      no forbidden phase-* class tokens
+PASS structure.unique_ids                   25 unique ids
+PASS appendix.coverage                      appendix has 31 graded rows, claim map has 31 flagged rows
+PASS appendix.claim_rows_present            every flagged claim code appears in the appendix
+PASS appendix.conflict_hedges               4 of 11 CONFLICT rows were locatable and each has a hedge term near the flagged sentence
+UNVERIFIED appendix.conflict_hedge_locators       line 1047: 7 CONFLICT row(s) whose quoted sentence could not be located in the narrative, so the hedge rule could not be evaluated for them: S4-25 She died on 20 March 1858 and the ; S4-32 He was captured through betrayal a; S5-08 The rebels took the treasury at La; S5-10 Nana Saheb was not present and was; S5-18 "The only man among them" is a lat; S5-31 Nana Saheb's end is obscure and th
+
+RESULT: 18 passed, 1 failed, 1 unverified, 0 skipped
+Scope: structural and internal consistency only. This does not establish factual accuracy,
+source truth, learner understanding, print rendering or assistive technology behaviour.

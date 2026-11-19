@@ -1,0 +1,11 @@
+{
+  "observed_at": "2026-11-19T14:32:21.241298+00:00",
+  "mode": "INSPECTION_ONLY",
+  "worker_presence": "UNKNOWN_OUTSIDE_RECORDED_ATTEMPTS",
+  "results": [
+    {
+      "state": "BLOCKED",
+      "reason": "Executable must be absolute; no shell or PATH discovery"
+    }
+  ]
+}

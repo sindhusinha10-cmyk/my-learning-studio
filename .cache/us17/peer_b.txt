@@ -1,0 +1,18 @@
+H17 static suite: story US-17, mechanical checks only
+target: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
+target sha256: 8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c
+target bytes: 136122
+claim map: work/topics/history-modern/avd/H17-S4-S5-CLAIM-MAP.md
+claim map sha256: f763f74ea75b87d8c2325f9f03977472c47b12c16bc430ce51ed95ad434774e7
+
+[PASS] R1 encoding: U+2014=0, U+2013=0, non-ASCII=0 in 136122 characters
+[FAIL] R2 tag balance: section leaves 8 unclosed element(s); table leaves 13 unclosed element(s); tbody leaves 13 unclosed element(s); thead leaves 13 unclosed element(s); figure leaves 4 unclosed element(s); div leaves 24 unclosed element(s); ul leaves 14 unclosed element(s); ol leaves 1 unclosed element(s)
+[PASS] R3 table caption: 13 of 13 tables carry a caption element
+[PASS] R4 figure twin: 4 figures: each has an id and an adjacent text twin
+[PASS] R5 no scripting: 0 script elements, 0 onclick, 0 onload
+[PASS] R6 banned phase classes: 0 matches for 5 banned tokens in class attributes and stylesheet selectors
+[PASS] R7 ids and labels: 25 unique ids, all aria-labelledby targets resolve
+[FAIL] R8 source-status appendix: claim map UNSUPPORTED=0 CONFLICT=0 total=0; appendix rows=31 (UNSUPPORTED=20 CONFLICT=11)
+[FAIL] R9 conflict hedges: coverage 5 of 11 CONFLICT rows carry a narrow hedge sentence in their best-matching station passage; rows lacking a hedge: S4-27 (best passage score 21.34); S4-32 (best passage score 11.22); S4-43 (best passage score 11.02); S5-08 (best passage score 28.72); S5-18 (best passage score 13.73); S5-40 (best passage score 28.42)
+
+SUMMARY: 6 PASS, 3 FAIL, 9 checks total

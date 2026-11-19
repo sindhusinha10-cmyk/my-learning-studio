@@ -1,0 +1,5 @@
+{"timestamp": "2026-11-19T14:32:20.029272+00:00", "event": "test_start", "data": {"test": "schedule_wakeup_30s"}}
+{"timestamp": "2026-11-19T14:32:20.038941+00:00", "event": "test_start", "data": {"test": "cron_create_2min"}}
+{"timestamp": "2026-11-19T14:32:20.055976+00:00", "event": "test_start", "data": {"test": "background_process"}}
+{"timestamp": "2026-11-19T14:32:20.989280+00:00", "event": "test_start", "data": {"test": "worker_supervisor_watch"}}
+{"timestamp": "2026-11-19T14:32:21.274673+00:00", "event": "test_start", "data": {"test": "paused_chat_resume"}}

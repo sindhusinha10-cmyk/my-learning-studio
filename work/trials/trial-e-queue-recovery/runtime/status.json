@@ -1,0 +1,34 @@
+{
+  "observed_at": "2026-11-19T14:41:03.900215+00:00",
+  "mode": "TRUSTED_LOCAL_COMMAND_EXECUTION",
+  "worker_presence": "UNKNOWN_OUTSIDE_RECORDED_ATTEMPTS",
+  "results": [
+    {
+      "attempt_id": "f3c450a3a3e78803a07da59b6b592d600ee4ddf170a7777374984b78e29d53e4",
+      "story_id": "US-01",
+      "actor": "chief",
+      "session_id": "trial-e-fenced-session",
+      "state": "RESULT_READY",
+      "started_at": "2026-11-19T14:41:03.779959+00:00",
+      "input_revision": "0c0b61a9a491f35bc284548894c8ca9a6b44f6a5",
+      "story_sha256": "a985bd0e2fe466af2531ae8c047914fc016ca65cd20e4b6991773eeb264e0b32",
+      "capability_receipt": "trial-e-fenced-receipt",
+      "admitted_free": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+      "config_sha256": "97841bc85fe66718876020c0d0f1185f7ba029aafd9a420a018ac78e6ef46b23",
+      "independent_acceptance": "PENDING",
+      "pid": 22892,
+      "exit_code": 0,
+      "finished_at": "2026-11-19T14:41:03.895110+00:00",
+      "logs": {
+        "stdout.log": {
+          "sha256": "ba298138f3ad2cbec2e0fce2eac2db7f3cb5adb8d02fbf307edd2ed30b245f9a",
+          "bytes": 13
+        },
+        "stderr.log": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      }
+    }
+  ]
+}

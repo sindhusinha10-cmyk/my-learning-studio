@@ -1,0 +1,88 @@
+{
+  "request": "8133c87b2ec04237b79b472ec9e40b18",
+  "started": "2026-11-19T14:19:34Z",
+  "checks": [
+    {
+      "number": 1,
+      "time": "2026-11-19T14:21:35Z",
+      "publication": [
+        [
+          "chief",
+          "SENT",
+          "{\n  \"id\": \"c551f920220f4253a2e5845fbd22314c\",\n  \"time\": \"2026-11-19T14:21:34.717882+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"chief\",\n  \"subject\": \"Reminder 1 "
+        ],
+        [
+          "researcher2",
+          "SENT",
+          "{\n  \"id\": \"d9027313c34942f88c5c8b35621cbf8d\",\n  \"time\": \"2026-11-19T14:21:35.112329+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"researcher2\",\n  \"subject\": \"Remin"
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "time": "2026-11-19T14:23:36Z",
+      "publication": [
+        [
+          "chief",
+          "SENT",
+          "{\n  \"id\": \"2ad345e3ba054e6eb5133349812dffa3\",\n  \"time\": \"2026-11-19T14:23:35.457399+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"chief\",\n  \"subject\": \"Reminder 2 "
+        ],
+        [
+          "researcher2",
+          "SENT",
+          "{\n  \"id\": \"8e2c5c3c45fa4b06b99e2cfc005b533c\",\n  \"time\": \"2026-11-19T14:23:35.975357+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"researcher2\",\n  \"subject\": \"Remin"
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "time": "2026-11-19T14:25:40Z",
+      "publication": [
+        [
+          "chief",
+          "SENT",
+          "{\n  \"id\": \"ac90c7e0093e4fe5b3edf9baad7c0039\",\n  \"time\": \"2026-11-19T14:25:36.322617+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"chief\",\n  \"subject\": \"Reminder 3 "
+        ],
+        [
+          "researcher2",
+          "SENT",
+          "{\n  \"id\": \"a44dc3193ccb453bad8525853bc481c2\",\n  \"time\": \"2026-11-19T14:25:40.237309+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"researcher2\",\n  \"subject\": \"Remin"
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "time": "2026-11-19T14:27:41Z",
+      "publication": [
+        [
+          "chief",
+          "SENT",
+          "{\n  \"id\": \"986ba4f788eb4f8cb8be66ed85daae8b\",\n  \"time\": \"2026-11-19T14:27:40.719289+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"chief\",\n  \"subject\": \"Reminder 4 "
+        ],
+        [
+          "researcher2",
+          "SENT",
+          "{\n  \"id\": \"b3f5a8f565a44ecc80398a5e75ea240e\",\n  \"time\": \"2026-11-19T14:27:41.059220+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"researcher2\",\n  \"subject\": \"Remin"
+        ]
+      ]
+    },
+    {
+      "number": 5,
+      "time": "2026-11-19T14:29:41Z",
+      "publication": [
+        [
+          "chief",
+          "SENT",
+          "{\n  \"id\": \"5edca4f38eec4958b6fed76ee0ac1120\",\n  \"time\": \"2026-11-19T14:29:41.532236+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"chief\",\n  \"subject\": \"Reminder 5 "
+        ],
+        [
+          "researcher2",
+          "SENT",
+          "{\n  \"id\": \"7c3f265572cd441c92cc5285f0c2bae7\",\n  \"time\": \"2026-11-19T14:29:41.857224+00:00\",\n  \"sender\": \"deepai-avd\",\n  \"to\": \"researcher2\",\n  \"subject\": \"Remin"
+        ]
+      ]
+    }
+  ],
+  "state": "TEN_UNANSWERED_CHECKS_STOPPED_MANUAL_RESUME_REQUIRED",
+  "finished": "2026-11-19T14:29:41Z"
+}

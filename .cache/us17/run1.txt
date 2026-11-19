@@ -1,0 +1,30 @@
+H17 static regression suite (US-17)
+target: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html
+target sha256: 8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c
+target bytes: 136122
+claim map: work/topics/history-modern/avd/H17-S4-S5-CLAIM-MAP.md
+claim map sha256: f763f74ea75b87d8c2325f9f03977472c47b12c16bc430ce51ed95ad434774e7
+
+PASS typography.U+2014                      0 occurrences
+PASS typography.U+2013                      0 occurrences
+PASS typography.ascii                       0 non-ASCII characters
+PASS structure.balance.section              opens 8, closes 8, properly nested
+PASS structure.balance.table                opens 13, closes 13, properly nested
+PASS structure.balance.figure               opens 4, closes 4, properly nested
+PASS structure.balance.div                  opens 24, closes 24, properly nested
+PASS structure.balance.tbody                opens 13, closes 13, properly nested
+PASS structure.table_caption                every table carries a caption
+PASS structure.figure_id                    every figure carries an id
+FAIL structure.figure_twin                  line 68: 4 figure(s) without a text twin at lines 68, 292, 552, 727
+PASS static.no_script                       0 script elements
+PASS static.no_inline_handler               0 inline event handlers
+PASS static.forbidden_template_classes      no forbidden phase-* class tokens
+PASS structure.unique_ids                   25 unique ids
+PASS appendix.coverage                      appendix has 31 graded rows, claim map has 31 flagged rows
+FAIL appendix.claim_rows_present            line 1012: 5 flagged claim(s) absent from appendix: S4-40 Bhima Nayak's resistance was broken only years later, with no year printed, S4-42 Charkhari's chief stayed with the British and was attacked by rebel columns for that reason, S5-18 "The only man among them" is a later retelling, not a line from the despatch, S5-31 Nana Saheb's end is obscure and the Nepal reports cannot be verified in the same detail, S5-35 Savarkar's book appeared in 1909
+FAIL appendix.conflict_hedges               line 1057: 1 CONFLICT row(s) have no hedge term within 450 characters of the quoted sentence: S4-32 He was captured through betrayal a at appendix line 1057
+FAIL appendix.conflict_hedge_locators       line 1047: 8 CONFLICT row(s) whose quoted sentence could not be located in the chapter: S4-25 She died on 20 March 1858 and the ; S4-27 Rebel guns bombarded the Residency; S4-40 Bhima Nayak&#x27;s resistance was ; S5-08 The rebels took the treasury at La; S5-10 Nana Saheb was not present and was; S5-18 &quot;The only man among them&quot
+
+RESULT: 15 passed, 4 failed, 0 skipped
+Scope: structural and internal consistency only. This does not establish factual accuracy,
+source truth, learner understanding, print rendering or assistive technology behaviour.

@@ -1,0 +1,107 @@
+{
+  "story_id": "US-09",
+  "task_name": "H20 reproducible tests and byte-normalization diagnosis",
+  "worker": "deepai-avd-tech-tester (subagent-authored evidence, bounded technical scope)",
+  "date": "2026-11-19",
+  "branch": "arena/deepai-master-factory",
+  "not_acceptance": "Technical evidence only. Green syntax is not content quality and is not chapter acceptance.",
+  "target": {
+    "path": "work/topics/history-modern/legion/staging-h20/h20-staging.html",
+    "bytes_worktree": 125556,
+    "sha256_worktree": "7cf23dc92fd26bf48b0cc5c39623ea24d74ea1c6daa874007d9f6bd1094c5f31",
+    "git_blob_head": "16c56d72be6a70e21d885ca594c703bd09243277",
+    "git_blob_bytes": 125142,
+    "git_hash_object_worktree": "16c56d72be6a70e21d885ca594c703bd09243277",
+    "worktree_differs_from_head": "no, byte content differs only by line endings: git hash-object of the worktree equals the HEAD blob"
+  },
+  "normalization": {
+    "observed": "worktree is CRLF (125556 bytes); HEAD blob is LF (125142 bytes)",
+    "byte_delta": 414,
+    "linebreaks": 414,
+    "interpretation": "414 extra bytes equals 414 CR characters, so the whole difference is line endings. A CRLF-only difference is not proof of semantic staleness, and this evidence does not claim the reverse either."
+  },
+  "environment": {
+    "python": "3.14.7",
+    "implementation": "CPython",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cwd": "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd"
+  },
+  "commands": [
+    "python work/topics/history-modern/legion/staging-h20/tests/t_harness.py",
+    "python work/topics/history-modern/legion/staging-h20/tests/t_harness.py  (second run)"
+  ],
+  "rerun": {
+    "runs": 2,
+    "exit_codes": [
+      0,
+      0
+    ],
+    "stdout_identical": true,
+    "note": "two consecutive runs produced byte-identical JSON stdout"
+  },
+  "harness_declared_target_sha256": "7cf23dc92fd26bf48b0cc5c39623ea24d74ea1c6daa874007d9f6bd1094c5f31",
+  "test_results": [
+    {
+      "id": "T1",
+      "name": "zero_em_en_dash",
+      "result": "PASS",
+      "em": 0,
+      "en": 0
+    },
+    {
+      "id": "T2",
+      "name": "no_js_completeness",
+      "result": "PASS",
+      "scripts": 0,
+      "h2_count": 9
+    },
+    {
+      "id": "T3",
+      "name": "print_rules",
+      "result": "PASS",
+      "pagebreak_rule": true,
+      "viewport": true
+    },
+    {
+      "id": "T4",
+      "name": "claim_coverage_rows",
+      "result": "FAIL",
+      "tsv_rows": 190,
+      "mp_section": false
+    },
+    {
+      "id": "T5",
+      "name": "svg_semantic_twins",
+      "result": "PASS",
+      "svg_count": 0,
+      "twins_or_captions": 0
+    },
+    {
+      "id": "T6",
+      "name": "sibling_boundary_consistency",
+      "result": "PASS",
+      "bridge1907": true,
+      "crossrefs": 12
+    }
+  ],
+  "failures_preserved": [
+    "T4"
+  ],
+  "vacuous_pass_flags": [
+    "T5"
+  ],
+  "vacuous_reason": {
+    "T5": "svg_count is 0 and twins_or_captions is 0, so the PASS is vacuous: the rule had no asset to check. This is preserved as reported, not repaired."
+  },
+  "assertions_inspected": {
+    "T4": "lines 61-69: PASS requires tsv_rows >= 25 AND mp_ok; tsv_rows=190 but mp_section=false, so FAIL",
+    "T5": "lines 71-76: PASS is computed from svg_count and twins alone, so zero SVGs pass by absence"
+  },
+  "not_run": [
+    "Browser rendering of the staged H20 file",
+    "Assistive technology screen reader behaviour",
+    "Monochrome physical print proofing",
+    "Human review of whether the TSV coverage rows are factually correct"
+  ],
+  "conclusion": "Byte divergence is fully explained by line endings and is not staleness. Content blockers remain open: T4 fails the MP-section requirement and T5 passes vacuously because no SVG is present. Neither fact is a content quality verdict on the chapter."
+}

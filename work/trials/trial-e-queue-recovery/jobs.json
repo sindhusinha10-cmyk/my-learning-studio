@@ -1,0 +1,15 @@
+{
+  "jobs": [
+    {
+      "story_id": "US-01",
+      "actor": "chief",
+      "session_id": "trial-e-session-001",
+      "story_sha256": "a985bd0e2fe466af2531ae8c047914fc016ca65cd20e4b6991773eeb264e0b32",
+      "capability_receipt": "trial-e-capability-receipt",
+      "argv": ["C:\\Users\\AkshatSinha\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe", "-c", "print('hello')"],
+      "timeout_seconds": 10,
+      "enabled": true,
+      "admitted_free": true
+    }
+  ]
+}

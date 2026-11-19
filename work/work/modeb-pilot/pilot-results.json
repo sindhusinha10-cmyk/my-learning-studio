@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-19T13:33:48.815Z",
+  "pilot": "modeb-persistent-runner",
+  "tests": {
+    "main": {
+      "success": true,
+      "idempotent": false,
+      "result": {
+        "taskId": "verify-zero-dash-h17",
+        "route": "openrouter-gemma",
+        "idempotencyKey": "7c725322dee65788",
+        "inputHash": "4354f213083a59b7e28a7b87e5b3fcc9c7b4f8ac9ccac689ec716566d3a11d5a",
+        "emDashes": 0,
+        "enDashes": 0,
+        "pass": true,
+        "timestamp": "2026-11-19T13:33:48.828Z",
+        "workerId": "worker-20360"
+      }
+    },
+    "restartRecovery": true,
+    "claimRace": false,
+    "routeFailure": true
+  }
+}

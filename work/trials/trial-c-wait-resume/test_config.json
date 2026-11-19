@@ -1,0 +1,1 @@
+{"jobs": [{"story_id": "test-story", "actor": "test-actor", "session_id": "test-session", "story_sha256": "0000000000000000000000000000000000000000000000000000000000000000", "capability_receipt": "test-receipt", "argv": ["cmd", "/c", "echo hello"], "timeout_seconds": 30, "enabled": true, "admitted_free": true}]}

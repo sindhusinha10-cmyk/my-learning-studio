@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-19T13:35:14.024Z",
+  "pilot": "modeb-persistent-runner",
+  "tests": {
+    "claimRace": true,
+    "mainPilot": true,
+    "restartRecovery": true,
+    "routeFailure": true
+  },
+  "overall": "RUNNER_AVAILABLE"
+}
