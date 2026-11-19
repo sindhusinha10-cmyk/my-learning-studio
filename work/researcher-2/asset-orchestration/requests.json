@@ -1,0 +1,63 @@
+[
+  {
+    "recipient": "chief",
+    "request_id": "R2-ASSET-FLEET-V1-CHIEF",
+    "challenge": "R2QUEUE-CHIEF-C7F4",
+    "reply_paths": [
+      "work/mailboxes/arena-researcher2/DISPATCH.md"
+    ],
+    "prompt_path": "work/researcher-2/asset-orchestration/outgoing/chief.md",
+    "transport": "CHIEF_RELAY_REQUIRED"
+  },
+  {
+    "recipient": "deepai-avd",
+    "request_id": "R2-ASSET-FLEET-V1-DEEPAI-AVD",
+    "challenge": "R2QUEUE-DEEPAI-AVD-C7F4",
+    "reply_paths": [
+      "work/mailboxes/deepai-avd/REPLY.md"
+    ],
+    "prompt_path": "work/researcher-2/asset-orchestration/outgoing/deepai-avd.md",
+    "transport": "PUBLISHED_PACKET_REQUIRES_MAILBOX_RETRIEVAL_OR_RELAY"
+  },
+  {
+    "recipient": "deepai-legion",
+    "request_id": "R2-ASSET-FLEET-V1-DEEPAI-LEGION",
+    "challenge": "R2QUEUE-DEEPAI-LEGION-C7F4",
+    "reply_paths": [
+      "work/mailboxes/deepai-legion/REPLY.md"
+    ],
+    "prompt_path": "work/researcher-2/asset-orchestration/outgoing/deepai-legion.md",
+    "transport": "PUBLISHED_PACKET_REQUIRES_MAILBOX_RETRIEVAL_OR_RELAY"
+  },
+  {
+    "recipient": "kilo",
+    "request_id": "R2-ASSET-FLEET-V1-KILO",
+    "challenge": "R2QUEUE-KILO-C7F4",
+    "reply_paths": [
+      "work/mailboxes/kilo/REPLY.md"
+    ],
+    "prompt_path": "work/researcher-2/asset-orchestration/outgoing/kilo.md",
+    "transport": "PUBLISHED_PACKET_REQUIRES_MAILBOX_RETRIEVAL_OR_RELAY"
+  },
+  {
+    "recipient": "auditor-3",
+    "request_id": "R2-ASSET-FLEET-V1-AUDITOR-3",
+    "challenge": "R2QUEUE-AUDITOR-3-C7F4",
+    "reply_paths": [
+      "work/mailboxes/auditor-3/REPLY.md",
+      "work/mailboxes/auditor3/REPLY.md"
+    ],
+    "prompt_path": "work/researcher-2/asset-orchestration/outgoing/auditor-3.md",
+    "transport": "PUBLISHED_PACKET_REQUIRES_MAILBOX_RETRIEVAL_OR_RELAY"
+  },
+  {
+    "recipient": "cline-avd",
+    "request_id": "R2-ASSET-FLEET-V1-CLINE-AVD",
+    "challenge": "R2QUEUE-CLINE-AVD-C7F4",
+    "reply_paths": [
+      "work/mailboxes/cline-avd/REPLY.md"
+    ],
+    "prompt_path": "work/researcher-2/asset-orchestration/outgoing/cline-avd.md",
+    "transport": "PUBLISHED_PACKET_REQUIRES_MAILBOX_RETRIEVAL_OR_RELAY"
+  }
+]

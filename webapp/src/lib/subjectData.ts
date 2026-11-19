@@ -272,6 +272,41 @@ export function getSubjectChapters(slug: string): Chapter[] {
 }
 
 export function getChapter(slug: string, chapterId: string): Chapter | null {
+  if (!slug || !chapterId) return null;
   const chapters = getSubjectChapters(slug);
-  return chapters.find(c => c.id === chapterId) || null;
+  if (!chapters || chapters.length === 0) return null;
+
+  const cleanId = String(chapterId).trim().toLowerCase();
+
+  // 1. Exact match on id (case-insensitive)
+  const exact = chapters.find(c => c.id.toLowerCase() === cleanId);
+  if (exact) return exact;
+
+  // 2. Exact match on chapterNumber (case-insensitive)
+  const numMatch = chapters.find(c => c.chapterNumber.toLowerCase() === cleanId);
+  if (numMatch) return numMatch;
+
+  // 3. Match without leading zeros (e.g. '1' matches '01' or '01a')
+  const unpadded = cleanId.replace(/^0+/, '');
+  const unpaddedMatch = chapters.find(c => {
+    const cUnpadded = c.id.toLowerCase().replace(/^0+/, '');
+    const cNumUnpadded = c.chapterNumber.toLowerCase().replace(/^0+/, '');
+    return cUnpadded === unpadded || cNumUnpadded === unpadded;
+  });
+  if (unpaddedMatch) return unpaddedMatch;
+
+  // 4. Prefix match (e.g. '01' matches '01a', '03' matches '03a')
+  const prefixMatch = chapters.find(c => 
+    c.id.toLowerCase().startsWith(cleanId) || 
+    c.chapterNumber.toLowerCase().startsWith(cleanId)
+  );
+  if (prefixMatch) return prefixMatch;
+
+  // 5. Fallback: if numeric index
+  const index = parseInt(cleanId, 10);
+  if (!isNaN(index) && index >= 1 && index <= chapters.length) {
+    return chapters[index - 1];
+  }
+
+  return null;
 }
