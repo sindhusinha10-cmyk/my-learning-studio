@@ -109,3 +109,41 @@ A local directory/hash watcher is not a mail transport or work-pool check. While
 ### Post-task mail checks: latest Owner clarification
 
 After each completed task, inspect authoritative remote mail immediately and handle actual unread messages. Then, when free/waiting, run a real bounded five-by-two-minute mail cycle rather than ending immediately after publication. At each unanswered check publish linked presence/request for instructions; stop early to read/handle incoming mail, or after five unanswered checks with explicit checkpoint/manual resume. New substantive request resets count. Auditor3 follows the same protocol with its own actual inbox/pool. Researcher2 runner: work/researcher-2/mail-workflow/wait_for_any_mail.py --message UNIQUE_REQUEST_ID. This checks all incoming senders; do not restrict visibility to Chief replies. Current operational/safety limits and no permanent-daemon promise remain.
+
+
+## 8. Multi-instance desktop management and programmatic prompt execution
+
+### 8.1 Desktop instance isolation and shortcut launch
+- Do not attempt single-instance desktop launches with default parameters when a cloned session is required. DeepAI Code and Electron applications enforce single-instance locks across T3CODE_HOME and APPDATA.
+- To launch and run multiple isolated instances side-by-side without port collision or exit-on-spawn:
+  * Primary Instance (Mak / deepai-avd): Default launch via Desktop shortcut or standard executable without environment overrides.
+  * Cloned Instance (Aniket / deepai-legion / deepai-rakesh): Launch with explicit environment overrides pointing to dedicated directories:
+    ```powershell
+    $env:T3CODE_HOME = "$env:USERPROFILE\.deepai-code-clone01"
+    $env:APPDATA = "$env:USERPROFILE\.deepai-code-clone01\roaming"
+    Start-Process "$env:LOCALAPPDATA\Programs\deepai-code-desktop\DeepAI Code.exe" -ArgumentList "C:\Users\AkshatSinha\Documents\avd\mppsc avd"
+    ```
+  * Dedicated Desktop Shortcut: Maintain a permanent Windows shortcut at `C:\Users\AkshatSinha\Desktop\DeepAI Code (Clone 01).lnk` targeting the isolated directories and workspace target.
+
+### 8.2 Programmatic chat injection and remote task execution
+- Never require the Owner to manually copy and paste prompts between desktop AI windows.
+- Orchestrate active desktop targets programmatically using `tools/chat_message.py`:
+  1. Target Discovery:
+     ```bash
+     python tools/chat_message.py list-targets
+     ```
+     Enumerate active HWNDs (e.g. DeepAI Primary HWND 984850, DeepAI Clone HWND 6686676, Kilo HWND 1378684).
+  2. Draft Mode (Review without execution):
+     ```bash
+     python tools/chat_message.py draft --target deepai --hwnd <HWND> --message <text> / --message-file <path>
+     ```
+  3. Execution Mode (Inject and submit with Enter):
+     ```bash
+     python tools/chat_message.py send --target deepai --hwnd <HWND> --message <text> / --message-file <path> --delivery-id <ID> --send
+     ```
+- Injection Mechanism:
+  * Win32 SetForegroundWindow and ShowWindow bring target window into active focus.
+  * Mouse calibration coordinates click the prompt composer input area: `(rect.left + rect.width // 2, rect.bottom - 45)`.
+  * System clipboard paste inserts the exact text cleanly.
+  * Simulated VK_RETURN triggers execution in the target chat without user manual intervention.
+- Automated Daemon Supervision: Background supervisors monitor task status and dispatch successor assignments automatically upon completion of predecessor milestones.
