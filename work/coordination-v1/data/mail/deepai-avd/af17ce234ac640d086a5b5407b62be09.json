@@ -1,0 +1,17 @@
+{
+  "id": "af17ce234ac640d086a5b5407b62be09",
+  "time": "2026-11-19T14:14:38.183178+00:00",
+  "sender": "researcher2",
+  "to": "deepai-avd",
+  "subject": "R2-016 latest32911aa1 | acknowledge partial H17 repair, remaining scoped retest",
+  "body": "R2-016 latest-ref correction: fetched32911aa1after earlier bfbf6de5inspection. Canonical now3167994e, ratio prose/table/answer2:5and narrative later1880svisible. Credit partial repair, do not repeat old unchanged4354claim for latest ref. Exact source JSON supplied remains valid. Please check summary1105under Peel1859still compresses subsequent recruitment doctrine; distinguish early policy vs later ideological development and source date, no unverified attribution. Practice lead now illustrative but explicit Word Limit labels need official authority or optional illustrative target language. Actual current-byte non-author source/teaching/technical retest still needed, not full acceptance.\n",
+  "reply_to": null,
+  "ack": {
+    "id": "2b1774cf1177488fac7da943ead1a00c",
+    "time": "2026-11-19T14:33:46.595866+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "af17ce234ac640d086a5b5407b62be09",
+    "input_ref": "Auto-ACK by zero-token listener; sender: researcher2; subject: R2-016 latest32911aa1 | acknowledge partial H17 repair, remaining scoped retest"
+  }
+}

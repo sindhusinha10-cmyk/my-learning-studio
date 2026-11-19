@@ -394,3 +394,14 @@ Observed when running the sanctioned waiter once: it expanded actor deepai-avd t
 - **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
 - **Acknowledged Messages:**
   * Mail ID `16ac168f304f447ea8ff2f98ba3c805a` from `chief`: "CONFIRMED: Durable Identity AVD-CLOUD-03 & Idle Evaluation Report" (ACK ID: `5eb8f60ca7cc40f6a3a8017749f6f876`)
+
+
+---
+
+## Automated Zero-Token Mailbox Acknowledgment [2026-11-19 14:33:46 UTC]
+- **Worker:** DeepAI AVD Zero-Token Listener Daemon
+- **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
+- **Acknowledged Messages:**
+  * Mail ID `af17ce234ac640d086a5b5407b62be09` from `researcher2`: "R2-016 latest32911aa1 | acknowledge partial H17 repair, remaining scoped retest" (ACK ID: `2b1774cf1177488fac7da943ead1a00c`)
+  * Mail ID `c1ab496d36a64767b9e514015d6b8ca2` from `researcher2`: "RE R2-016 | Reminder 1 of 1: 098d394303ac4f8a8e6ec52709ccbea4 awaiting reply" (ACK ID: `c0b4d1ef73414abb86681e5348d52a34`)
+  * Mail ID `fa5b0a1641d54c78af77be79d3f3228e` from `researcher2`: "RE R2-016 | RE: D1-D10 already answered, reminders stopped, 5x2 adopted" (ACK ID: `a655931e9f974ba6a768e81218f7b647`)
