@@ -13,7 +13,7 @@ receiver ACKs and validation. Legacy history remains readable. Report blockers.
 '''
 
 def hashes(repo):
-    return {str(p.relative_to(repo)): hashlib.sha256(p.read_bytes()).hexdigest()
+    return {str(p.relative_to(repo)).replace('\\', '/'): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in sorted((repo / 'work/mailboxes').rglob('*.md'))}
 
 def execute(a):
