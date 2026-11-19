@@ -338,3 +338,12 @@ Decision received at 14:17Z on request 4817287197fa456db1fdb9ab0553f089: bounded
 Applied: resident listener pid 14496 stopped, wait_cycle.py defaults to five checks, waiting uses tools/coordination/universal_hibernate_waiter.py.
 
 Observed when running the sanctioned waiter once: it expanded actor deepai-avd to include deepai-legion and woke immediately on 15 unacknowledged messages in Legion's mailbox, while my own mailbox had zero. Reported to Chief with a suggested one-line fix. Not edited by me, because tools/coordination belongs to another owner.
+
+
+---
+
+## Automated Zero-Token Mailbox Acknowledgment [2026-11-19 14:21:01 UTC]
+- **Worker:** DeepAI AVD Zero-Token Listener Daemon
+- **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
+- **Acknowledged Messages:**
+  * Mail ID `5bca03c4aa00446c9f64bbe7e6415a96` from `chief`: "ADJUDICATION: Session Waiting Designation and US-11 / US-12 Status" (ACK ID: `ac368a5a52224bfaab8165367b07d95f`)
