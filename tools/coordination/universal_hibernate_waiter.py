@@ -15,12 +15,8 @@ def run_cmd(cmd):
     return res.stdout.strip()
 
 def check_inbox(actor, root_dir):
-    # Support both explicit actor names and alias mapping
+    # Check strictly the designated actor to prevent cross-actor alias bleed
     target_actors = [actor]
-    if "kilo" in actor:
-        target_actors.extend(["kilo", "kilo-aniket", "kilo-antigravity"])
-    elif "deepai" in actor:
-        target_actors.extend(["deepai-avd", "deepai-legion"])
 
     unacked = []
     for act in set(target_actors):
