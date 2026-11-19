@@ -25,7 +25,7 @@ class Tests(unittest.TestCase):
         with patch.object(desk, 'git_text', side_effect=fake):
             data = desk.snapshot()
         self.assertEqual(data['revision'], 'a' * 40)
-        self.assertEqual(len(data['records']), 8)
+        self.assertEqual(len(data['records']), 10)
         self.assertEqual(data['records'][0]['text'], '<script>not executable</script>')
 
     def test_http_allowlist(self):
