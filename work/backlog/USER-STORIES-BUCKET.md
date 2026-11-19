@@ -143,6 +143,40 @@ Basis: existing bucket29840c99 and observed factory1ff0c06d. Prior bucket wordin
 - Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.
 - Actual result/review/handover refs: PENDING.
 
+## Completion and operational gaps added after reconciliation
+
+Current evidence inventory: work/backlog/WORK-INVENTORY-AND-POOL-STATUS.md. Definition and JSON execution views must be reconciled; proposed additions below are not already integrated claims.
+
+### US-11: Whole-H17 independent teaching and coverage review
+
+- Priority: CRITICAL.
+- State: PROPOSED_FOR_TRIAGE; eligible bounded review can use explicit unresolved-source limitations.
+- Eligibility: Actual qualified non-author teaching reviewer; no author role-play acceptance.
+- Inputs: Frozen current H17 staging, approved scope/design, US-01 findings and existing probes.
+- Output: work/reports/US-11-H17-TEACHING-REVIEW.md.
+- Acceptance: Inspect prerequisites, complete explanations, regional/national connections, coherent transitions and goal-aligned practice. Separate designed tests from actual learner trials. Report omissions and exact passage fixes, no forced templates.
+- Claim/result: PENDING_ACTUAL_WORKER.
+
+### US-12: Assembled H17 final acceptance and release recommendation
+
+- Priority: CRITICAL; finish one chapter before expanding production scope.
+- State: BLOCKED_REQUIRED_REVIEW_AND_ASSEMBLY_DECISIONS.
+- Eligibility: Actual artifact owner assembles; independent factual/teaching/technical reviewers inspect; designated architect decides.
+- Inputs: Frozen manuscript and required US-01/11 decisions; US-10/05 decisions for any included assets. Unsupported optional visuals may be omitted by explicit design decision, not mandatory quotas.
+- Output: work/reports/US-12-H17-FINAL-ACCEPTANCE.md plus exact assembled staging revision.
+- Acceptance: Record source/goal coverage, repaired essential defects, complete explanations, semantic equivalents, actual browser/accessibility/print evidence and NOT_RUN. Hash final bytes; record independent reviews and architect decision. Canonical promotion only after authorized acceptance. Migration is not a chapter-content dependency.
+- Claim/result: PENDING_ACTUAL_WORKER.
+
+### US-13: Reconcile and pilot existing pool/mail operations
+
+- Priority: HIGH, bounded parallel support; do not displace H17 production.
+- State: PROPOSED_FOR_EXISTING_SYSTEM_RECONCILIATION.
+- Eligibility: Chief/designated coordinator integrates; actual workers author their own claims/ACKs.
+- Inputs: Current Markdown definitions, factory JSON records, actual submission/ACK refs and DUAL migration state.
+- Output: work/reports/US-13-POOL-ADOPTION.md and reconciled authoritative records.
+- Acceptance: Resolve imported PROPOSED versus real assignment/result differences, including US-08 submission; validate one real claim/comment/state/review/handover cycle. Reconcile missing roster coverage and current ACKs. Retire old writers only after migration gates. No new mail system, fictitious active workers or bulk ACK. Preserve unanswered requests and receiver identity.
+- Claim/result: PENDING_ACTUAL_WORKER.
+
 ## Claim/result event template
 
 ```text
