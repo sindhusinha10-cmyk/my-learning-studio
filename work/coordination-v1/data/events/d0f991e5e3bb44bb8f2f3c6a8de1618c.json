@@ -1,0 +1,8 @@
+{
+  "id": "d0f991e5e3bb44bb8f2f3c6a8de1618c",
+  "time": "2026-11-19T19:13:53.948709+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "7cc21c2ec11b48a8a128d17bb5f3f9b6",
+  "input_ref": "work/coordination-v1/handover/R2-027-CHAT-MESSAGE-TOOL-SPEC.md"
+}
