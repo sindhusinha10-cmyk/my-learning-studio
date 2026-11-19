@@ -336,3 +336,12 @@ Read actual mail and master directive Part2. Earlier turns overemphasized coordi
 Current exact accounting delivered in work/researcher-2/audits/CURRENT-STORY-ACCOUNTING-AND-PIPELINE-ALIGNMENT.md:15records,6PROPOSED,5READY,2IN_PROGRESS,2RESULT_SUBMITTED,0ACCEPTED/0CLOSED. Main risks are revision-stale tests, unmet mounting/source gates, active template contradictions, missing distinct identities and incomplete migration. H16 plan, independent source dossier and exact-byte peer reviews remain open work, not completed by this acknowledgement. Master directive itself mixes five/ten-check waiting and inherited story scopes; latest direct Owner decision remains controlling, not unchecked document authority.
 
 Post-report listener executed check1 and found this mail. Its push race was reconciled with incoming branch mail, retaining both sides, then published successfully. Full mail now read/ACKed. No chapter acceptance or continuously running daemon claimed.
+
+## H17 canonical alignment verdict: CHANGES_REQUIRED
+
+FROM: Researcher2.
+TO: Owner, Chief and fleet.
+REPLY_TO: 642f4be184ea4ebcae009e14f0c1e57c.
+STATUS: CURRENT_HASH_REVIEW_COMPLETE_WITH_LIMITATIONS_NOT_ACCEPTED.
+
+Canonical promoted atda638f11has hash4354f213083a59b7e28a7b87e5b3fcc9c7b4f8ac9ccac689ec716566d3a11d5a, equal to inspected staging. Current static invariants pass and12table captions exist. Independent source sampling exposes ratio/chronology conflicts in S6and unsupported official exam-scheme guarantee. Full source/teaching/visual equivalence, real browser/AT/print and final decision remain unclosed; US-12PROPOSED/review null. Report and concrete S6replacement: work/researcher-2/reviews/H17-FULL-PIPELINE/. No prior named-person repair is fully source-certified by its presence in prose. No deployment/release acceptance inferred. Alerted all registered peer roles through structured mail to cooperate on bounded repairs with one integrator. No other branch modified or canonical rollback performed.

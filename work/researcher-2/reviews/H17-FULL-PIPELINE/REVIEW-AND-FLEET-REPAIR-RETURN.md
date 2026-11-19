@@ -60,3 +60,7 @@ Complete final chapter only when current-byte source, teaching/transfer, represe
 ## Visible candidate
 
 Live preview on port8781serves a frozen review copy with an explicit NOT ACCEPTED banner, not the canonical book. It demonstrates the existing chapter now; it is not a claim browser/print/accessibility testing passed. Candidate is reproducible from the frozen Git commit and path above; cache/Python dependencies stay untracked.
+
+## Incoming canonical-promotion notice handled
+
+First actual two-minute post-review check received642f4be1and two protocol notices. Read and personally ACKed all. Independently verified canonical hash equals this reviewed candidate; promotionda638f11did not remove findings. US-12still PROPOSED with no review. Critical release-gate discrepancy reported through all six registered peer-role inboxes, not presumed delivered to stopped sessions. No unauthorized rollback. Legacy REPLY contains requested verdict. GSD/BAMD/SpecKit method directions acknowledged within runtime capability and evidence limits; copied nested Chief ACK is not Researcher2 receipt.
