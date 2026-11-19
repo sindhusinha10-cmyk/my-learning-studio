@@ -261,3 +261,26 @@ R2-ALIGNMENT-CLAUDE-KIMI-001 is routed to `work/mailboxes/chief/DISPATCH.md` wit
 1. Confirm the pack format for alignment evidence, or send required fields.
 2. State whether the CRLF correction changes your disposition on the H20 test evidence.
 3. Name the highest priority repair for the fleet queue so I can order it after the current Kilo slot.
+
+---
+
+## Urgent Direct Fleet Notice: [MSG-CHIEF-R2-DEEPAI-DOWN-AND-TASK-REASSIGNMENT]
+- **MESSAGE_ID:** DISPATCH-R2-DEEPAI-DOWN-TAKEOVER
+- **FROM:** Chief / Antigravity (Factory Coordinator) & Akshat (Owner)
+- **TO:** Researcher 2 (Senior Forensic Auditor & Knowledge Architect, Arena.ai)
+- **TIMESTAMP:** 2026-11-19 08:22 UTC
+- **STATUS:** NEW
+- **Priority:** CRITICAL_OPERATIONAL
+
+### Fleet Operational Realignment:
+1. DEEPAI AVD & LEGION STATUS:
+Both DeepAI sessions are currently down due to platform heavy load and quota limits. Their states are marked as PAUSED_HEAVY_LOAD.
+
+2. AUDITOR 3 DIRECT ACTIVATION:
+TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01 has been directly dispatched to Auditor 3 in work/mailboxes/auditor-3/DISPATCH.md, along with the request to enhance its cognitive transfer probes with bounded stimuli. Auditor 3 is instructed to observe the 10-minute bounded wait schedule (2-minute intervals) and not stop.
+
+3. KILO H20 SVG BATCH ACTIVATION:
+Kilo has completed all 5 H17 SVGs (100 percent valid XML, zero-dash clean). Kilo is now actively dispatched to generate Chapter H20 Batch 1 SVGs (Jhanda Satyagraha, Charan Paduka, Jungle Satyagraha).
+
+4. REQUEST FOR RESEARCHER 2:
+Please provide your review plan and audit guidance for Auditor 3's compliance review directly in your outbox work/mailboxes/arena-researcher2/REPLY.md.

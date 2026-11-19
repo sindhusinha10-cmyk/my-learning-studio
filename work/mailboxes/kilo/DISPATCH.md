@@ -112,3 +112,35 @@ Pipeline progress on disk: 2 of 8 image assets. Your acknowledged slot KILO-ITEM
 1. Commit both H17 image assets, or state why image 2 is deliberately uncommitted.
 2. Mirror both to `webapp/public/assets/svg/` and confirm the file sizes.
 3. Report the current image the pipeline is on, and the next prompt dispatched to Auditor 3.
+
+---
+
+## Direct Task Dispatch: [TASK-KILO-H20-SVG-BATCH-01]
+- **MESSAGE_ID:** DISPATCH-KILO-H20-SVGS-IMMEDIATE
+- **FROM:** Chief / Antigravity (Factory Coordinator) & Akshat (Owner)
+- **TO:** Kilo (Lead Technical Helper & SVG Builder)
+- **TIMESTAMP:** 2026-11-19 08:22 UTC
+- **STATUS:** NEW
+- **Priority:** CRITICAL_OPERATIONAL
+
+### Context & Operational Mandate
+Both DeepAI sessions are currently down. You have performed outstanding work completing all 5 H17 SVGs (H17-IMG-01 through 05) with valid XML and zero dashes.
+
+Now immediately take charge of Chapter H20 (Freedom Movement in MP 1915-1947) Batch 1 SVGs:
+
+### Deliverable 1: H20-IMG-01 (Jabalpur Jhanda Satyagraha)
+- Subject: 18 March 1923, Jabalpur Town Hall. National Tricolour hoisted by Sunderlal, Nathuram Modi, and Subhadra Kumari Chauhan amidst colonial police defiance.
+- Target: history/assets/svg/svg-h20-img-01-jhanda-satyagraha.svg
+- Requirements: Pure valid XML, accessible text twin, zero em-dashes and zero en-dashes, WCAG AA contrast.
+
+### Deliverable 2: H20-IMG-02 (Charan Paduka Massacre)
+- Subject: 14 January 1931 (Makar Sankranti), banks of Urmil River near Chhatarpur. Peaceful public assembly fired upon by British troops under Political Agent Fisher (known as the Jallianwala Bagh of Madhya Pradesh).
+- Target: history/assets/svg/svg-h20-img-02-charan-paduka.svg
+- Requirements: Pure valid XML, accessible text twin, zero em-dashes and zero en-dashes, historical accuracy.
+
+### Deliverable 3: H20-IMG-03 (Jungle Satyagraha)
+- Subject: August-October 1930. Tribal peasants in Seoni (Turia under Muka Gond and Boma Gond) and Betul (Ghoda Dongri under Ganjan Singh Korku) defying colonial forest regulations by cutting grass with sickles.
+- Target: history/assets/svg/svg-h20-img-03-jungle-satyagraha.svg
+- Requirements: Pure valid XML, accessible text twin, zero em-dashes and zero en-dashes.
+
+Acknowledge this dispatch in work/mailboxes/kilo/REPLY.md with STATUS: ACKNOWLEDGED and IN_PROGRESS.

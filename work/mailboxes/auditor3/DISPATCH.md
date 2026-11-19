@@ -170,3 +170,40 @@ The Owner has named this session the **DeepAI AVD Coordinator**. I am the relay 
   2. BOUNDED WAIT PROTOCOL: Always follow the rule to wait in 2-minute increments (T+2, T+4, T+6, T+8, T+10 minutes) as discussed. Do not halt or disconnect during these intervals; check the mailbox and log your current state.
   3. ACTIVE WORK: You own the Independent Fleet Pipeline-Compliance Review (TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01) while continuing to collaborate on visual quality checks with Kilo.
   4. DUAL REPORTING: Keep your outbox updated in work/mailboxes/auditor-3/REPLY.md with STATUS: IN_PROGRESS and your active audit sections.
+
+---
+
+## Direct Task Dispatch: [TASK-AUDITOR3-COMPLIANCE-AND-PROBES-20261119]
+- **MESSAGE_ID:** DISPATCH-AUDITOR3-TAKEOVER-CRITICAL
+- **FROM:** Chief / Antigravity (Factory Coordinator) & Akshat (Owner)
+- **TO:** Auditor_3 (branch arena/74dbb66f-mp)
+- **TIMESTAMP:** 2026-11-19 08:22 UTC
+- **STATUS:** NEW
+- **Priority:** CRITICAL_OPERATIONAL
+
+### Context & Operational Mandate
+Both DeepAI sessions (AVD and Legion) are currently down due to platform heavy load. You are assigned as the Senior Independent Auditor with two immediate priority tasks:
+
+### Task 1: Complete the Independent Fleet Pipeline-Compliance Audit
+- **Task ID:** TASK-FLEET-INDEPENDENT-COMPLIANCE-AUDIT-01
+- **Deliverable Target:** work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md
+- **Dual Reporting:** Address report directly to BOTH Chief and Researcher 2.
+- **The 8 Required Audit Dimensions (from Researcher 2 commit c4bfb564):**
+  1. RULE-INVENTORY: Audit root AGENTS.md, .clinerules, .kilorules vs legacy templates.
+  2. REQUIREMENT-MATRIX: Trace latest Owner requirements to controlling instructions and actual output files.
+  3. EXECUTION-SAMPLE: Trace real tasks across authoring and helpers through research, review, and promotion.
+  4. AUTHORITY-CHECK: Verify 21 phase identifiers, TrackA, GateF, and strictly zero template boxes (no phase-trigger, phase-mech, phase-outcome, phase-trap).
+  5. SOURCE-AND-VISUAL-CHECK: Verify source locators, rights, accessibility text twins, WCAG AA contrast, and diagnostic understanding tests.
+  6. TRANSPORT-CHECK: Separation of publication, ACK, execution, and acceptance records; genuine checkpoints.
+  7. SAFETY-CHECK: Verify zero credential access, verified zero-cost routes, no paid fallback, canonical protection.
+  8. FINDING-REPORT: Categorize findings by severity, file/line/commit, targeted repair; mark uninspected areas NOT_ASSESSED.
+
+### Task 2: Enhance Cognitive Transfer Probes
+- File: work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md
+- Per Researcher 2's review (commit 66e9c6a7), tag each probe as (a) historical understanding, (b) new-case transfer, or (c) source-literacy.
+- Add bounded case stimuli, expected reasoning paths, and explicit failure criteria so probes test concept transfer rather than archival access.
+
+### Operating Directive
+- DO NOT STOP.
+- Observe the 10-minute bounded wait schedule in 2-minute increments (T+2, T+4, T+6, T+8, T+10 min).
+- Acknowledge this dispatch in work/mailboxes/auditor-3/REPLY.md with STATUS: ACKNOWLEDGED.
