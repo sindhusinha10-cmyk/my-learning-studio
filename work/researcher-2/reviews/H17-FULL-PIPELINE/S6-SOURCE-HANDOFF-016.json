@@ -1,0 +1,40 @@
+{
+  "source": {
+    "title": "A Brief History of Modern India",
+    "publisher_series": "Spectrum",
+    "repository_edition_label": "2020",
+    "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+    "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+    "pdf_pages": 879,
+    "extraction": "pypdf, fresh bounded extraction of PDF550/551; fontTools missing warning, no fresh visual page render"
+  },
+  "extracts": [
+    {
+      "pdf_page_1_based": 550,
+      "printed_page": 519,
+      "section": "Military Under the British",
+      "excerpt": "Finally, the proportion of Europeans to Indians was carefully fixed at one to two in the Bengal Army and two to five in the Madras and Bombay Armies."
+    },
+    {
+      "pdf_page_1_based": 551,
+      "printed_page": 520,
+      "section": "Military Under the British",
+      "excerpt": "An ideology of \u2018martial races\u2019 and \u2018non-martial races\u2019, which assumed that good soldiers could come only from some specific communities, developed particularly from the late 1880s, under Lord Roberts, the commander-in-chief from 1887 to 1892."
+    }
+  ],
+  "scope": "Secondary-source evidence for two specific disputes; not primary adjudication, no transfer of whole PDF and no claim resolving all31regional rows. Do not copy later-period tanks/officer details into1859. Preserve scope of eventual ratios, two commissions1859/1879 and late1880sdevelopment.",
+  "current_content": {
+    "revision": "bfbf6de5d9294087092df95bb480bfb46272ab63",
+    "path": "history/book/src/17-great-revolt-1857.html",
+    "sha256": "3167994e2bf45c57da3f2bfb651fa1d84040da7535b78ade6676239032fb9aca",
+    "bytes": 124623
+  },
+  "prior_retest": {
+    "path": "work/reports/US-01-H17-REPAIR-RETEST.md",
+    "report_sha256": "95c0536852623a67e4db69d90bc9d007c8bac68402c17f9c3c3b96d4eb09efa2",
+    "reported_input_commit": "90dca13b89fe878099ae6a2d39960c852b2a0cd0",
+    "reported_input_sha256": "46df4a86b49b7aaaadcc6d0b0068f927bf3acbda9b31b6e6bf94b4a91b4c1d6e",
+    "reported_verdict": "CHANGES_STILL_REQUIRED",
+    "matches_current_input": false
+  }
+}
