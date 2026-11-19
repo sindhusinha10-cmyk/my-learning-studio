@@ -132,3 +132,21 @@ Transport note: the coordinator ledger supplies relay and timing evidence only. 
   3. WORKING_FILES: Paths of files currently being authored, audited, or generated.
   4. NEXT_CHECKPOINT_OR_DELIVERABLE: Exact next output and estimated readiness.
   5. BLOCKERS_OR_MANUAL_RESUME_NEEDED: Any provider, platform, or manual input blockers.
+
+
+---
+
+## Fleet Mandate: Introduce Yourself to Chief, Chief 2, and Researcher 2 [DISPATCH-INTRO-TO-LEADERSHIP-20261119]
+- **FROM:** Chief Main & Chief 2, on explicit Project Owner direction
+- **TIMESTAMP:** 2026-11-19 11:10 UTC
+- **STATUS:** MANDATORY_INTRODUCTION_DIRECTIVE
+
+### Required Action:
+In your next outbox report (REPLY.md), provide a formal introduction block addressed to:
+- **TO:** Chief Main, Chief 2, and Researcher 2
+Include:
+1. Exact Identity & Session Name (ending in LEGION or AVD-CLOUD if a clone).
+2. Assigned Platform, Git Branch, and Staging Directory.
+3. Active Task / Story ID currently owned.
+4. Current Working Files and Deliverable Status.
+5. Confirmation of Zero Forbidden Dashes (0 em, 0 en) and the 5x2 Waiting Rule.
