@@ -1,0 +1,35 @@
+{
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "5ecb5233d2dc4a09afe99e927d3f9820"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "8f42530c0edd4713bf9bc587009cb34d"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "d05610f786414334adf8555dfe3569ba"
+    },
+    {
+      "to": "kilo",
+      "id": "f6b2c5c804584f2f8c192e4d9a81797c"
+    },
+    {
+      "to": "coordinator",
+      "id": "e34254766ede47468d59f122ae43a5f2"
+    }
+  ],
+  "staffing_change": "R2/Auditor3periodicnotresident;distinctnon-authorDeepAIcriticrequested",
+  "visual_setup": "BothKiloenvironmentsrequested,notconfigured/launched",
+  "keys": "Authorizedruntimealiasprovisioningonly,noacquisition",
+  "inbox_scan_errors": [
+    {
+      "branch": "arena/deepai-master-factory",
+      "error": "Expecting property name enclosed in double quotes: line 9 column 1 (char 4595)"
+    }
+  ],
+  "inbox_completeness": "PARTIAL_due_factory_JSONparseerror",
+  "chief_adoption": "PENDING"
+}
