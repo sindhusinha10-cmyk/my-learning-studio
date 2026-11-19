@@ -1,0 +1,164 @@
+{
+  "manifest_id": "H20-R3-PATCH-MANIFEST-001",
+  "author": "H20 authoring and design lead, DeepAI Legion Stream B",
+  "status": "DRAFT_FOR_INDEPENDENT_CHALLENGE",
+  "branch": "arena/deepai-master-factory",
+  "base_inputs": {
+    "governing_design": {
+      "path": "work/topics/history-modern/legion/staging-h20/H20-BLUEPRINT-R2.md",
+      "sha256": "564f8a7b6e3d8ca1aa3955cdbd6fd47d364def0e3861509857c9f1945f088ee9"
+    },
+    "frozen_build": {
+      "path": "work/topics/history-modern/legion/staging-h20/h20-staging.html",
+      "sha256": "a5845432fb7a5e088fd7bbb734527e7400141394fc6c907360d14a0fc1374de4"
+    },
+    "frozen_ledger": {
+      "path": "work/topics/history-modern/legion/staging-h20/H20-CLAIM-COVERAGE.tsv",
+      "sha256": "8c619031b89ec3334add7237e4218a2a338ea55a15e8ab7d29299d72dca17a82",
+      "rows": 190
+    }
+  },
+  "revision_inputs": {
+    "design": "work/topics/history-modern/legion/staging-h20/H20-BLUEPRINT-R3.md",
+    "evidence": "work/topics/history-modern/legion/staging-h20/H20-SOURCE-PACKET-R3.md",
+    "disposition": "work/topics/history-modern/legion/staging-h20/H20-FINDINGS-DISPOSITION-R3.md",
+    "ledger_additions": "work/topics/history-modern/legion/staging-h20/H20-CLAIM-COVERAGE-R3-ADDITIONS.tsv"
+  },
+  "invariants": [
+    "No edit to the frozen build, the frozen ledger, H20-BLUEPRINT-R2.md or any file owned by another session.",
+    "The ledger addition is a separate file; the 190-row ledger is not modified.",
+    "No asset generation. Representation briefs are factual specifications only.",
+    "Zero em-dash and zero en-dash in all patch text.",
+    "No unsupported MP name, casualty figure or 1942 prison story enters reader copy."
+  ],
+  "patch_units": [
+    {
+      "id": "P-01",
+      "target_section": "Section 1, the return and the method",
+      "operation": "conditional_insert",
+      "anchor_hint": "the January 1915 return paragraph",
+      "patch": "If NR-09 opens, replace any single-ashram sentence with two foundations: Kochrab in 1915 and Sabarmati in 1917, with the row cited in the same paragraph. If NR-09 does not open, keep the current return-only sentence and print no ashram founding.",
+      "claims": ["H20-N-026", "NR-09"],
+      "forbidden_if_unopened": ["Sabarmati Ashram (1915)", "established Sabarmati in 1915"],
+      "source_packet": ["R3-01", "R3-01-D"],
+      "status": "GATED_ON_NR-09"
+    },
+    {
+      "id": "P-02",
+      "target_section": "Section 1 and section 4, Lajpat Rai",
+      "operation": "no_change_plus_guard",
+      "anchor_hint": "the October and November 1928 sentences",
+      "patch": "Keep the existing two events. Add no officer name. Record in the lane notes that H21 owns the retaliation and the officer question.",
+      "claims": ["NR-10"],
+      "forbidden": ["assaulted by Saunders", "ordered by Saunders"],
+      "source_packet": ["R3-02"],
+      "status": "APPLY_AS_GUARD"
+    },
+    {
+      "id": "P-03",
+      "target_section": "Section 8, T-05 and the 1935 prose",
+      "operation": "confirm_and_harden",
+      "anchor_hint": "T-05 status column and the federal design paragraph",
+      "patch": "Keep the four-row status table. Ensure every mention of federal dyarchy carries never operated in the same sentence. Never print enforced July 1935 for the commencement. Passage August 1935 and commencement 1937 stay separate.",
+      "claims": ["H20-N-123", "H20-N-124", "H20-N-125", "H20-N-126", "H20-N-127", "H20-N-128"],
+      "forbidden": ["dyarchy at the centre operated", "enforced July 1935", "federation was formed"],
+      "source_packet": ["R3-03"],
+      "status": "READY"
+    },
+    {
+      "id": "P-04",
+      "target_section": "Section 8, the 1937 result and the ministries",
+      "operation": "replace_and_confirm",
+      "anchor_hint": "the result paragraph and the ministry paragraph",
+      "patch": "Replace any majorities in 8 provinces sentence with the three denominators: 716 of 1,161 contested, 1,585 seats in eleven provinces, six absolute majorities. Keep eight ministries, with the NWFP and Assam later. Add nothing about a Central Provinces premier.",
+      "claims": ["H20-N-131", "H20-N-132", "H20-N-133", "H20-N-134", "H20-N-135", "H20-N-136", "H20-N-137", "H20-N-138"],
+      "forbidden": ["majorities in 8 provinces", "N.B. Khare", "Ravi Shankar Shukla"],
+      "source_packet": ["R3-04"],
+      "status": "READY"
+    },
+    {
+      "id": "P-05",
+      "target_section": "Section 9, opening of the 1940 to 1942 sequence",
+      "operation": "insert",
+      "anchor_hint": "the current Wardha gap note at the head of section 9",
+      "patch": "Replace the gap note with three blocks: the 1939 resignation, the August Offer of 1940 (NR-01), individual satyagraha of October 1940 with about 25,000 convictions by May 1941 (NR-02), and the Cripps Mission of March 1942 with its proposals and failure (NR-03). State that the 25,000 is a conviction total. Quote only a post-dated cheque. Keep the December 1942 Calcutta bombing out of the sequence.",
+      "claims": ["H20-N-139", "NR-01", "NR-02", "NR-03"],
+      "forbidden": ["bombing of Calcutta before Cripps", "post-dated cheque on a crashing bank"],
+      "source_packet": ["R3-06", "R3-07", "R3-08", "R3-09"],
+      "status": "READY"
+    },
+    {
+      "id": "P-06",
+      "target_section": "Section 9, why 1942",
+      "operation": "insert",
+      "anchor_hint": "after the Cripps failure, before Wardha",
+      "patch": "Add a pressure paragraph at category level only: prices, rice and salt shortages, boat commandeering in Bengal and Orissa, reverses in South-East Asia, the racist evacuation, and the leadership wish to prepare for invasion. Name these as conditions, not a single cause. Print no invented quantities.",
+      "claims": ["NR-04", "NR-05"],
+      "forbidden": ["Calcutta was bombed in 1942 to press Cripps", "the only cause"],
+      "source_packet": ["R3-09"],
+      "status": "READY"
+    },
+    {
+      "id": "P-07",
+      "target_section": "Section 9, the underground",
+      "operation": "confirm_and_guard",
+      "anchor_hint": "the underground list and the Usha Mehta radio sentence",
+      "patch": "Keep the list of underground leaders and the radio. Add no prison and no escape. If a prison detail is added later, it needs one record for JP and a separate record for Lohia.",
+      "claims": ["H20-N-148", "NR-11"],
+      "forbidden": ["escaped together from Hazaribagh", "joint escape"],
+      "source_packet": ["R3-10"],
+      "status": "APPLY_AS_GUARD"
+    },
+    {
+      "id": "P-08",
+      "target_section": "Section 10, the Madhya Pradesh record",
+      "operation": "tier_and_guard",
+      "anchor_hint": "the local record table and the pending note",
+      "patch": "Keep the national programme item and the region-level execution. Keep one attributed Charan Paduka cross-reference sentence with date, place, river, basis and confidence in the same sentence. Keep one attributed Vidisha 1942 sentence and one attributed Ghunghuti line. Print no Turia, Ghoda Dongri, Ganjan Singh Korku, women martyr names, Mandleshwar, Saraf Bazaar or complete shutdown.",
+      "claims": ["H20-M-002", "H20-M-003", "H20-M-007", "H20-M-008", "H20-M-009", "H20-M-010", "H20-M-011", "NR-12", "NR-13"],
+      "forbidden": ["Turia", "Ghoda Dongri", "Ganjan Singh Korku", "Mandleshwar", "Saraf Bazaar", "complete administrative shutdown"],
+      "source_packet": ["R3-11", "R3-12", "R3-13", "R3-14", "R3-15"],
+      "status": "READY"
+    },
+    {
+      "id": "P-09",
+      "target_section": "Section 10 and section 11, concept distinctions",
+      "operation": "insert",
+      "anchor_hint": "the Khilafat paragraph and the Poona Pact sentence",
+      "patch": "State five distinctions where each is used: alliance is not merger with separate bodies and launch dates; satyagraha is not passive resistance; majority is not unanimity with named 1920 departures; negotiation is not signature with Ambedkar signing on 24 September 1932; a first claim names its domain.",
+      "claims": ["H20-N-047", "H20-N-048", "H20-N-049", "H20-N-080", "H20-N-081"],
+      "forbidden": ["Khilafat merged with Congress", "unanimous boycott", "Gandhi-Ambedkar agreement"],
+      "source_packet": ["R3-16", "R3-17", "R3-18"],
+      "status": "READY"
+    },
+    {
+      "id": "P-10",
+      "target_section": "Chapter meta strip and practice section",
+      "operation": "replace_anchor",
+      "anchor_hint": "the syllabus label in the meta strip and the practice preamble",
+      "patch": "Replace any Unit 4 and Unit 5 or 2024 Revised Syllabus label with the official 2026 clause and its document, date and page. State once that the 1915-1942 boundary is the project editorial scope, not an official unit boundary. Keep the practice section free of word caps and mark allocation.",
+      "claims": ["NR-16"],
+      "forbidden": ["MPPSC 2024 Revised Syllabus", "15-20 word answers are official"],
+      "source_packet": ["R3-19", "R3-20"],
+      "status": "READY"
+    }
+  ],
+  "verification": {
+    "checks": [
+      "python tests/t_harness.py T1..T6 on the rebuilt staging page",
+      "zero_dash_scan on every touched file",
+      "forbidden_phrase_scan per patch unit",
+      "ledger_addition_parse and count equals 15 data rows",
+      "hash_manifest_update after rebuild"
+    ],
+    "not_performed": [
+      "full 190-row ledger re-verification",
+      "OCR of image-only MP files",
+      "archive visit",
+      "learner trial",
+      "independent challenge",
+      "architect decision",
+      "asset generation or visual validation"
+    ]
+  }
+}
