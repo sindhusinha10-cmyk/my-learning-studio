@@ -1,6 +1,7 @@
 """Run the existing guarded eight-minute observer for the bucket notice."""
 import run_wait_cycle as cycle
 cycle.MESSAGE = 'R2-BUCKET-PULL-001'
+cycle.STATE_DIR = cycle.ROOT / '.cache/r2-bucket-pull-001'
 cycle.RECORD = 'work/backlog/notices/R2-BUCKET-PULL-001-EVENTS.md'
 cycle.PATHS = cycle.PATHS + ('work/mailboxes/deepai-avd/coordinator/COORDINATOR-STATUS.md',)
 # Also inspect Auditor3's own known branch; a factory import may lag its real outbox.

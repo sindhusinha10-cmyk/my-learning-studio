@@ -47,7 +47,7 @@ def publish(text):
     return 'PUBLISHED'
 
 def main():
-    state = ROOT / '.cache/r2-wait-coord-a3-001'; state.mkdir(parents=True, exist_ok=True)
+    state = globals().get('STATE_DIR', ROOT / '.cache/r2-wait-coord-a3-001'); state.mkdir(parents=True, exist_ok=True)
     result = {'message_id': MESSAGE, 'baseline': inspect(), 'checks': []}
     def save():
         p = state / 'result.tmp'; p.write_text(json.dumps(result, indent=2)+'\n'); p.replace(state/'result.json')
