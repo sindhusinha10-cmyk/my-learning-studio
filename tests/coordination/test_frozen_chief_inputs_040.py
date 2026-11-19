@@ -16,7 +16,10 @@ class FrozenInputTests(unittest.TestCase):
     def test_byte_match_is_not_execution_approval(self):
         self.assertEqual(m.verify(REG,REV)['status'],'INPUT_BYTES_MATCH_NOT_EXECUTION_APPROVAL')
     def test_older_r2_worktree_fails_closed(self):
-        r=m.verify(REG,REV,'H17',ROOT);self.assertEqual(r['status'],'STOP_AFFECTED_DISPATCH');self.assertTrue(any(f['reason']=='WORKTREE_MISSING_OR_DIRTY_INPUT'for f in r['failures']))
+        c=next(c for c in REG['chapters']if c['chapter_id']=='H17')
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/c['path'];path.parent.mkdir(parents=True);path.write_bytes(m.git('show','e9baf452:'+c['path']))
+            r=m.verify(REG,REV,'H17',Path(d));self.assertEqual(r['status'],'STOP_AFFECTED_DISPATCH');self.assertTrue(any(f['reason']=='WORKTREE_MISSING_OR_DIRTY_INPUT'for f in r['failures']))
     def test_old_revision_hash_fails_closed(self):
         r=m.verify(REG,'e9baf452','H17');self.assertEqual(r['status'],'STOP_AFFECTED_DISPATCH');self.assertEqual(r['failures'][0]['reason'],'TARGET_HASH_MISMATCH')
     def test_renamed_paths_fail_on_old_revision(self):

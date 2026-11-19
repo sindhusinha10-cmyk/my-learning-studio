@@ -12,10 +12,10 @@ class TraceabilityTests(unittest.TestCase):
     def test_chapters_all_present(self):
         self.assertEqual({c['chapter_id']for c in TRACE['chapters']},{f'H{i:02d}'for i in range(1,29)})
         ids={f['id']for f in CAT['features']};self.assertTrue(all(c['catalog_feature_id']in ids for c in TRACE['chapters']))
-    def test_new_stories_proposed_unassigned(self):
+    def test_new_stories_proposed_unassigned_at_publication(self):
         self.assertEqual(len(TRACE['new_proposed_stories']),33);self.assertEqual(len(TRACE['new_crosscut_stories']),8);self.assertEqual(len(TRACE['new_chapter_baseline_stories']),25)
         for sid in TRACE['new_proposed_stories']:
-            s=json.loads((ROOT/f'work/coordination-v1/data/stories/{sid}.json').read_text());self.assertEqual(s['state'],'PROPOSED');self.assertIsNone(s['assignee']);self.assertIsNone(s['review'])
+            s=json.loads(subprocess.check_output(['git','show',f'e435ec72:work/coordination-v1/data/stories/{sid}.json'],cwd=ROOT));self.assertEqual(s['state'],'PROPOSED');self.assertIsNone(s['assignee']);self.assertIsNone(s['review'])
     def test_no_orphan_new_story(self):
         linked={s for f in CAT['features']for s in f['stories']};self.assertTrue(set(TRACE['new_proposed_stories'])<=linked)
     def test_existing_catalog_preserved(self):

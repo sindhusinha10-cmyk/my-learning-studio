@@ -38,7 +38,7 @@
     },
     {
       "path": "tests/coordination/test_frozen_chief_inputs_040.py",
-      "sha256": "928b2e65d1a0ce8b23d0554034921260f87b07e6e68f91863ba32a4ef38f029f"
+      "sha256": "b2082ca28199e2a54c69d73bca61d106272cc412688b3a691c03a5e281fb8dda"
     },
     {
       "path": "tests/coordination/test_owner_wait_040.py",
@@ -47,6 +47,14 @@
     {
       "path": "tests/coordination/test_actor_route_040.py",
       "sha256": "9a8fefd07958e8587e216944dc4ec6a8b6f050ad332ee88496ecb4600b7db2f6"
+    },
+    {
+      "path": "tests/coordination/test_chief_handbook_039.py",
+      "sha256": "70f61a416f3bdd2c0c45433dc6f0697331c15ba77fe7a6e19943fb5c71fd45e8"
+    },
+    {
+      "path": "tests/coordination/test_design_traceability.py",
+      "sha256": "603d463de3fd37292518d4272d3c750e65a7a54006e7a01fd80c85cbd350f9d4"
     }
   ],
   "validation": {
@@ -60,7 +68,8 @@
     "negative_stale_hash_path_worktree_tampered_hash_headings": "PASS_EXPECTED_REJECTION",
     "actual_40minute_wait": "NOT_PERFORMED_AT_PACKAGE_CREATION_REAL_CHIEF_REPLY_RECEIVED",
     "actual_source_or_independent_acceptance": "NOT_ESTABLISHED",
-    "actual_Chief_listener_or_deviation_reaction": "NOT_VERIFIED"
+    "actual_Chief_listener_or_deviation_reaction": "NOT_VERIFIED",
+    "historical_test_rebaseline": "Original039hash/headingchecksnowreadoriginale9baf452Gitbytes,notlatercanonicalworktree;034proposalstatetestreadspublicatione435ec72;040gatescurrentinputsseparately.FixturestaletestusesatemporaryoldH17worktree,nothardcodedR2branchassumption. Originalmanifestsretainedasvalidattheiroriginalcommits,notre-signed."
   },
   "remaining": "Actualpeerretest/Chiefintegration,currenttarget/worktree/servedidentityandstoryclaimchecks,sourcefindings,livecapability/scheduler/security/AT/print/humanproof."
 }
