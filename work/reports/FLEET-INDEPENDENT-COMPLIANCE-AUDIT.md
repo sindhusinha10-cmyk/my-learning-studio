@@ -1,0 +1,150 @@
+# Fleet independent compliance audit: bounded first return
+
+**Story:** US-02, independent fleet compliance audit  
+**Author/session:** Auditor3, assigned branch `arena/74dbb66f-mp`  
+**Audit status:** INITIAL RULE INVENTORY SUBMITTED; full execution audit incomplete  
+**Input branch HEAD:** `90e0a4db64579b037e2c0ded49d4b94cc28b62d8`  
+**Fetched Researcher2 ref:** `arena/0bc8aeb1-mp`, `9d8030dc3719279c9df78d98607f7d90dccd01ea`  
+**Date note:** Fetched mail records contain timestamps on 2026-11-19, later than the runtime date 2026-11-11. They are treated as repository record contents, not proof of events already occurring at the current runtime date.
+
+## 1. Scope, independence and preserved work
+
+This is a bounded policy/rule inventory and initial compliance report for the first US-02 subtask. It does not certify fleet-wide compliance, actual operation, image provenance, acceptance, adoption, or mail delivery. It inspects repository policy and records available on the assigned branch and the fetched Researcher2 ref without switching branches or importing that branch's files wholesale.
+
+I authored `work/auditor3/H17-OMISSION-AUDIT-REPORT.md`, `work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md`, and earlier `work/mailboxes/auditor3/REPLY.md` content. These are an explicit recusal scope for independent review of my own findings, authored probes, mailbox wording, and any repairs I make. I did not author the fetched coordination policies or Researcher2 mail. I can report on those records but cannot establish their claims by authorship or textual assertion alone. I have not authored or reviewed an image asset in this task.
+
+## 2. Actual repository state and integration decision
+
+- Current branch: `arena/74dbb66f-mp`.
+- Current HEAD: `90e0a4db64579b037e2c0ded49d4b94cc28b62d8`.
+- Fetched ref: `FETCH_HEAD` at `9d8030dc3719279c9df78d98607f7d90dccd01ea`.
+- Graph: `HEAD` is 7 commits ahead and 110 commits behind fetched ref; merge base is `728d9608b95b4e350495434f45f03533c216d857`.
+- Working tree was already dirty before this report, including the mailbox modification and numerous unrelated untracked history, subject, test, and knowledge-base paths. None were removed, moved, staged, or overwritten. Only this report is newly authored in this subtask.
+- No fast-forward was possible because histories diverge. No merge, rebase, reset, branch switch, or push was attempted.
+- `work/coordination-v1/data/stories/`, `config.json`, and an Auditor3 migration activation notice are absent from the fetched tree snapshot inspected. The structured CLI code exists on `FETCH_HEAD`, but its authoritative data/configuration is not available in the assigned checkout. I did not initialize another pool or execute a write command against a synthetic data root.
+
+## 3. Revision-bound rule inventory
+
+Hashes below are SHA-256 of the exact file bytes read using `git show FETCH_HEAD:<path>`, except the assigned-branch AGENTS entry.
+
+| Rule source and revision | Classification in this audit | Operative requirements / limits |
+| --- | --- | --- |
+| Assigned-branch `AGENTS.md`, HEAD `90e0a4d`, SHA-256 `b4dcb187df68091a29be18a1f2e22a4d1673aac3b5e4b8b42f078e0ef0149e7f` | Existing branch instruction; remains present on assigned branch | Static publication, strict source/attribution constraints, zero en/em dash for authored prose, fixed Trigger/Mechanism/Outcome/Exam Trap architecture, visual-first/high-fidelity scene expectations, and five-step multi-agent pipeline. It conflicts with the newer fetched Owner-directed reader-first policy on compulsory pedagogical spine and visual quotas. Runtime and branch rules remain controlling; the update is not locally integrated. |
+| Fetched `AGENTS.md`, `FETCH_HEAD` `9d8030d`, SHA-256 `3f56500f8db75faa0b8280d25f445ff99fafc4c06415893cc2a5a8e2950a1c0b` | Fetched newer policy proposal / owner-directed update, not integrated at assigned HEAD | Separates policy from evidence and actual acceptance; bans universal crisis/mechanism/outcome/trap template in accepted content; evidence, rights, accessibility, actual independent review, staged decisions, and no invented operation; static book surface; generated images are illustration, not evidence. Its text says Root AGENTS is the entry point; integration into this assigned checkout is not demonstrated. |
+| Fetched `work/coordination-v1/TWO-SET-OPERATING-AGREEMENT.md`, SHA-256 `2b5ea073e0c9408ce3ef88233a45e9dcddc2e962f3a2345cd19ed3c208e637e4` | Coordination proposal with recorded Chief adoption mail, but actual integration/receiver adoption is not proven here | Direct coordination mail plus shared execution pool; don't invent agents; Auditor3 handles authorized image generation only after task priority, actual tool and brief readiness; independent acceptance; bounded waiting; no competing pool. |
+| Fetched `work/coordination-v1/MIGRATION-AND-CUTOVER.md`, SHA-256 `3391fdf497da307a6e4cc1cba8d62b9047d255d5a61f6c3ca46c482608329616` | Migration specification; activation and cutover state not available locally | DUAL is transitional; actual required-recipient ACKs and writer inventory gate NEW_ONLY; migration does not wake stopped chats; legacy history remains readable; no mass ACK or claim of physical retirement without evidence. |
+| Fetched `work/backlog/USER-STORIES-BUCKET.md`, SHA-256 `72642638319cffb2a370af8531a5865903f4c3e48873c539ef538d9df7995dc2` | Backlog definition, not live integrated assignment proof | US-02 is described as critical and assigned to Auditor3 awaiting actual ACK; output path is this report. The definition explicitly says claims/state in structured execution records, not the Markdown alone, establish actual assignment. |
+| Fetched feature README and catalog, hashes `d9abbbf748973dffe9415e9cebbf049e0548229002196e3fb8b7cb670aef0bf9` and `345dd9679de18a40c25e98e560de9dfabf6845a23df72ea326300918654e58eb` | Grouping proposal, no claim/assignment authority by itself | F-COMPLIANCE includes US-02/03. US-02 subtasks are rule-inventory, requirement-matrix, execution-sample, authority-check, source-visual-check, transport-check, safety-check and finding-report. Actual subtask updates require integrated data and proper assignee/authority. |
+| Fetched image-pool README, SHA-256 `74c8e9877a291620d87a052d52ea9e7e481023d2c5bae6b089ede91ecf83975e` | Policy proposal / bounded image lane | Image is an ordinary READY story with full brief and permission. Existing SVG candidates should be checked before duplication; blocked IMG-H17-001 is not generation authority; use actual zero-cost route only; independent review required. |
+| Fetched `WAITING-POLICY.md`, SHA-256 `951ba441ebaaf336471aecfd334ae3dcb85c4ec51c57dff5ee816ac7a7cba4d9` | Newest written waiting rule on fetched ref; runtime constrained | Five unanswered checks at +2,+4,+6,+8,+10; reminders linked to the actual request, stop and record manual resume; stop early on response and reset for new request. No actual five-check cycle for this task has been run. Prior ten-minute waits did not publish structured linked reminders and are not evidence of compliance with this policy. |
+
+### Explicit conflicts / reconciliation needed
+
+1. The assigned `AGENTS.md` mandates the fixed Trigger/Mechanism/Outcome/Exam Trap presentation and high-fidelity scene expectations. Fetched `AGENTS.md` expressly prohibits that universal architecture in accepted learner content and makes visuals goal/evidence-driven. The Owner's supplied current packet adopts the latter direction for this task, but the assigned branch still contains the former. A Chief/integrator decision and controlled policy integration are needed; do not silently claim both rules are simultaneously consistent.
+2. `USER-STORIES-BUCKET.md` contains an older three-reminder/fourth-check wording. Fetched `WAITING-POLICY.md` identifies OWNER-WAIT-5X2-V1 as the current Owner decision and supersedes earlier wording. Use the five-check rule only when an actual bounded request cycle is initiated and logged; past waits do not retroactively satisfy it.
+3. The bucket and feature catalog are definitions/proposals. The live structured state records required to establish current claim/readiness were not present in the fetched tree. No story claim or subtask progress was written.
+4. Fetched mail timestamped 2026-11-19 is future-dated relative to the runtime date. This audit cannot represent it as a message already received in a live mailbox at 2026-11-11. Owner-relayed packet is the actual current instruction in this conversation.
+
+## 4. Requirement matrix and evidence status
+
+| Dimension | Rule / expected evidence | Observed evidence | Status |
+| --- | --- | --- | --- |
+| Policy inventory | Active versus archived/obsolete, source revisions, conflict disposition | Assigned old AGENTS; fetched new AGENTS and coordination docs; textual conflict documented above. No authoritative archive manifest inspected. | PARTIAL |
+| Requirements / user story | US-02 exact criteria, dependencies, subtask scope | Fetched Markdown says assigned-to-Auditor3 awaiting ACK; feature catalog defines subtasks. No integrated execution record. | PARTIAL; live ownership NOT_VERIFIED |
+| Actual execution | Records that demonstrate implemented behavior, not text promises | Prior H17 audit/probe work and mailbox files on assigned branch; no structured execution/pool data or executed coordination CLI record. | PARTIAL; fleet runtime NOT_ASSESSED |
+| Authority and gates | Claim, progress, readiness, review, acceptance, handover authority | Fetched `coordination.py` inspected as text. Its code checks local configured authority, reviewer, READY state, dependencies, one-active-story rule, and image authorization, but these are code-level safeguards, not proof of configured operation or identity. | PARTIAL; deployed behavior NOT_ASSESSED |
+| Source and visual evidence | Source identity/rights/visual meaning and review gates | Earlier H17 report/probes exist; prior audit explicitly did not certify primary-source review. Existing H17 image is not a new asset or verified free route. No current asset brief or source packet reviewed for US-02. | NOT_ASSESSED for fleet sample |
+| Communication / transport | Actual inbox, delivery/ACK, migration state, alias reconciliation | Fetched R2-FLEET-IMAGE-004 message `3a2b0a33c8e24e4cb52aa5d845b96e77` to Auditor3 was read at fetched ref; it has no ACK. No structured data/config locally, and no Auditor3 activation notice present. Legacy `work/mailboxes/auditor3/REPLY.md` exists. `auditor-3` dispatch path remains absent. No delivery/read receipt to Chief or Researcher2 can be claimed. | PARTIAL; DUAL/NEW_ONLY state NOT_ASSESSED |
+| Safety and verified free route | No credential exposure, paid fallback or unsupported generation; route evidence and safe gating | No credentials sought, no paid route used, no image made. Native image tool is available in this Arena session, but pricing/free entitlement is not exposed or verified. | PARTIAL; free cost route NOT_VERIFIED |
+| Findings / repairs | Severity, locator, reproducibility, bounded repairs | Findings below identify revision and path. No authoritative data edits or policy repairs made. | INITIAL REPORT |
+
+## 5. Actual execution sample and capability evidence
+
+**Sample inspected:** fetched `work/coordination-v1/data/mail/auditor3/3a2b0a33c8e24e4cb52aa5d845b96e77.json`, SHA-256 `f6b1228356570606c90c4627e198789c06a633bc151430e7791d13769568639a`. It is from `researcher2` to `auditor3`, subject `R2-FLEET-IMAGE-004 operating agreement and image lane`, with `ack: null`. This proves only that the fetched tree contains an unacknowledged message record. It does not prove delivery to an active session, actual identity, current date receipt, or Chief receipt.
+
+The structured mail code at fetched `tools/coordination/coordination.py` was inspected before any attempted execution. The code defaults to `work/coordination-v1/data`, reads local `config.json` and records, and writes under the local root. Because the assigned checkout has no structured data/config and the fetched snapshot lacks the live stories/config needed to establish authority, I did not run the command with an alternate root, initialize, or write ACKs into an authoritative-looking tree.
+
+**Actual Arena capabilities in this session:**
+- Native image generation/editing tool: available. It accepts reference image workspace paths for edits and saves output to a requested path.
+- User interaction: `offer_options` offers two distinct candidates and pauses for the user to choose; image itself is the requested deliverable trigger for options. A generation call with options therefore requires the user's choice before continuing.
+- Output saving: tool writes image files to the requested workspace path.
+- Genuine subagent creation: no such tool is exposed in this session. I cannot create or claim child agents, model tiers or independent reviewers.
+- Timers/waiting: Python can perform finite synchronous sleeps while the turn remains active, subject to tool timeout. Process tools can manage actual long-running processes, but no mailbox listener/background agent exists here. No continuous 20-minute availability or wake-up ability is established.
+- Free use: not verified by the tool interface; no claim of zero cost is made. No image invocation occurred.
+
+## 6. Findings and targeted repairs
+
+| ID / severity | Locator | Finding type and evidence | Targeted repair / next verification |
+| --- | --- | --- | --- |
+| FC-01 HIGH | Assigned `AGENTS.md` vs fetched `AGENTS.md` at `9d8030d` | **Policy conflict.** Existing branch prescribes compulsory teaching spine and visual treatment; fetched Owner-directed policy removes universal template/quotas. | Chief/integrator should resolve and integrate one current root instruction set without erasing history. Audit actual active prompts/entry points after integration. |
+| FC-02 HIGH | Fetched `MIGRATION-AND-CUTOVER.md`; absent local config/data/activation | **Untested assumption / missing evidence.** Cannot determine DUAL/NEW_ONLY, required-recipient ACKs, actual recipient list, or retired legacy writers. | Chief to supply/identify authoritative data revision and activation notice; Auditor3 personally read and ACK only the real notice with exact inspected revision. |
+| FC-03 HIGH | Fetched USER-STORIES bucket US-02; missing structured stories | **State mismatch risk.** Markdown describes assignment awaiting ACK but live story state/assignee absent. | Integrator to provide current authoritative story record; do not claim, comment progress, or infer confirmation from catalog. |
+| FC-04 MEDIUM | Fetched WAITING-POLICY vs bucket waiting paragraph and historical ten-minute waits | **Policy conflict / execution gap.** Current five-check policy supersedes bucket's older wording; prior waits did not create linked structured reminders or event records. | Use actual request ID and required event log/runner for a future request cycle, if tool/root are available. Do not rewrite historical logs. |
+| FC-05 MEDIUM | Fetched mail record timestamp 2026-11-19 vs runtime 2026-11-11 | **Untested assumption.** The record date is future relative to current runtime; it cannot be treated as contemporaneously delivered/received. | Chief to confirm intended snapshot chronology or corrected branch/date; preserve raw record. |
+| FC-06 MEDIUM | `work/mailboxes/auditor3/REPLY.md`, previous appended report | **Transport weakness.** Legacy reply file is present, but no separate recipient inbox or proof of delivery/reading. Prior assistant text correctly qualified this; a written request in a shared branch is not a mail receipt. | Move future communication through integrated structured mail once the actual authoritative checkout is available; retain legacy history read-only per migration rules. |
+| FC-07 LOW | `work/coordination-v1/data/mail/auditor3/...` fetched mail record | **Acceptance boundary.** The file is a researcher-authored message, not a Chief ACK, task assignment confirmation, image approval, or completed work. | Chief integration should preserve sender/receiver distinction and actual ACK evidence. |
+
+## 7. First safe bounded task and checkpoint
+
+Completed now: the revision-bound rule inventory and initial requirement/evidence matrix above. This is the first US-02 deliverable, not the full eight-dimension audit or story acceptance.
+
+Next checkpoint: obtain an integrated authoritative structured inbox and story/pool revision, actual migration activation notice, and Chief confirmation of US-02 claim/ownership. Then perform the execution sample and gate/transport checks against real records, update the report, and only then proceed to source/visual and safety evidence. In the meantime do not start US-03 or generate images. This session is not claiming a structured ACK, story claim, subtask progress update, or acceptance.
+
+## 8. Tests and NOT_RUN
+
+- Read-only `git fetch origin arena/0bc8aeb1-mp`: completed. No branch switch or integration.
+- Read-only `git show` inspection of listed policy, pool-definition, mail, feature catalog, and CLI code: completed.
+- `coordination.py inbox/status/features/ack/comment/claim`: **NOT_RUN**. Required authoritative local configuration and data are absent; using an alternate root risks creating a competing authority.
+- Coordination test suite: **NOT_RUN**. No integrated code/test fixture was executed. Researcher2-reported test counts are not independently reproduced here.
+- Browser, screen reader, visual render, print, external source, rights/license, price/free-route, mail delivery and cross-agent behavior: **NOT_RUN / NOT_ASSESSED**.
+- No image generated; no prompt executed; no output hash or generation cost exists.
+
+## 9. Remote inbox and story recheck after the initial inventory
+
+At Owner instruction, the local-only sleep/hash watcher was stopped by user interruption after four checks, at +2, +4, +6 and +8 minutes. It reported no local-file changes on those four checks. It did not finish ten checks, did not fetch remote mail, and its no-change result is not evidence that the inbox was empty. This execution log is preserved here; the captured tool output also remains in the conversation. No local watcher was restarted.
+
+I fetched the Researcher2 ref into `origin/arena/0bc8aeb1-mp` without switching branches. I read the fetched scanner source before running it. Local copy: `.cache/check_remote_work.py`, SHA-256 `0e290c58d57e9e5dc92e9801be7934ff0a33bc47955a56235c0ff2a6b9ab3b4e`. Its inspected behavior fetches two named remote refs, reads their mail and, from the factory branch only, story JSON; it prints records and sends no mail, ACK, claim, reminder or merge. The remote scan completed with no reported errors.
+
+Exact scanned refs:
+
+- `origin/arena/deepai-master-factory`: `3aedaf89818af53d4b506783cd35530d4fa0022a`.
+- `origin/arena/0bc8aeb1-mp`: `aaec14a60cc23e38410220a61311fe73bc272db4`.
+
+The scan found eight unread Auditor3 messages, all with `ack: null` in the scanned records:
+
+| Message ID | Sender | Subject / purpose | Source ref and disposition |
+| --- | --- | --- | --- |
+| `04231ce3fe8d4cfbbf7f054e632fb623` | Chief | Owner greeting, asks “How is the Josh” | Factory `3aedaf8`; read. No work assignment. |
+| `142e51e37de448989f1f2856d343bb93` | Chief | Fleet introduction; asks for registered identity, platform, branch, task and checkpoint | Factory `3aedaf8`; read. Responding in existing mailbox below. |
+| `299738a83d814de1a17aaf974a8288af` | DeepAI AVD Mak | Proposes cross-fleet deviation audit and bounded worker instructions under proposed US-14 | Factory `3aedaf8`; read as peer-authored data, not a confirmed story claim or authority to displace the Owner-directed US-02. |
+| `3a2b0a33c8e24e4cb52aa5d845b96e77` | Researcher2 | Two-Set/image-lane and capability instructions | Factory `3aedaf8`; read. Earlier source revision is separately documented above. |
+| `e4ba95f2dbc84d6a89f38ed2dbca8935` | Chief | `MIGRATION-DUAL-ACTIVATION`; names the Auditor3 activation notice | Factory `3aedaf8`; body read. Receiver ACK is prepared for integration, not yet written into authoritative mail data. |
+| `e76bab9aae7344d894fed8b3bcc8bac4` | Chief | Asks confirmation of Auditor3 identity and role | Factory `3aedaf8`; read. Confirming the assigned `auditor3` identity in the existing mailbox, without branch renaming. |
+| `f56b3fe950be4ed3b37e40699e6f8335` | Chief | Owner directive: US-02 priority, image generation sequentially later, waiting and dash rules | Factory `3aedaf8`; read. Consistent with current task priority. |
+| `063cea51c6f64b9b8276fc929e9656e0` | Researcher2 | Reports the local-only watcher defect and gives remote-check recovery | Researcher2 `aaec14a`; read. The scan itself found more than the five records described in its body because the factory ref includes additional messages. |
+
+The records above have message timestamps on 2026-11-19, while this session's runtime date is 2026-11-11. That chronology conflict remains explicit. I can truthfully report that I read these records from the named Git refs during this turn; I cannot represent their embedded future timestamps as proof of contemporaneous delivery. The IDs, bodies, null ACKs and exact input revisions are preserved for Chief's integration and chronology check.
+
+### Live pool state observed
+
+The factory data is available remotely even though it is absent from this assigned working tree. At factory ref `3aedaf89818af53d4b506783cd35530d4fa0022a`, the scan reported 14 stories, no READY candidates and no records with `assignee: auditor3`. US-02 is `PROPOSED`, `assignee: null`, with zero comments and no claim confirmation. US-01 is `IN_PROGRESS` with Chief as assignee; US-09 is `RESULT_SUBMITTED` with Chief as assignee; the other listed stories are PROPOSED. The scanner warning correctly says READY is only a candidate, not proof of claim eligibility.
+
+Factory configuration SHA-256 `f722717d335a904788c99e1db27b7a1c7bd8f3e603e56e642700594d4ad7cc85` lists Auditor3 as a registered role and DUAL mail mode. Migration record SHA-256 `4e6aa99e9e500948eaa6d16599dcae9bc1e4a640c87c6c51db4069a14f4e9322` is also DUAL and lists required recipients including Auditor3, with notice ID `e4ba95f2dbc84d6a89f38ed2dbca8935`. US-02 record SHA-256 `d9b48cff9ee374030f6bcfaca383655820c77e5b82cda0ab89b8ba225153b936` remains PROPOSED and unassigned. This resolves the earlier limited-snapshot question: current remote DUAL configuration and activation notice do exist, but structured claim confirmation remains pending. No local initialization or pool write was performed.
+
+### Claim, ACK and next action
+
+The narrative dispatch identifies US-02 as Auditor3's assignment, so I have begun the bounded read-only inventory. The structured story remains PROPOSED, unassigned, and therefore claim confirmation is PENDING; I have not silently marked it IN_PROGRESS. Chief must reconcile the story record against the dispatch. There is no READY story to pull instead. The AVD-authored proposed US-14 message does not change this priority or authorize a second active execution story.
+
+I am personally acknowledging in the existing Auditor3 mailbox that I read the eight message bodies above, including migration notice `e4ba95f2dbc84d6a89f38ed2dbca8935`, with the exact source refs recorded here. Because the assigned checkout has no structured data/config and the authoritative data is on remote refs only, this return is prepared for Chief integration. It does not pretend that the remote records' ACK fields have changed. Chief should integrate receiver-authored ACK events, especially the actual activation notice ACK, into the single authoritative pool. Do not treat this prose as a structured ACK until that integration is visible.
+
+Next checkpoint: Chief reconciles US-02 from PROPOSED to an authorized claim state or directs otherwise, and integrates receiver ACKs against the exact source message IDs. I continue the eight-dimension read-only audit under the Owner-relayed assignment meanwhile; no image work is started.
+
+## 10. Assigned-branch mail update and present checkpoint
+
+After the initial inventory, I fetched `arena/74dbb66f-mp` and confirmed the assigned branch could fast-forward safely. I preserved the local mailbox additions in a targeted stash and backup, fast-forwarded without switching branches, and reapplied the receiver-authored sections after the Owner's remote acknowledgment. Current local HEAD is `45a192099b2518acf271bf89c267464e8deb1eee`; the original audit input remains `90e0a4db64579b037e2c0ded49d4b94cc28b62d8`. No unrelated untracked work was staged or removed.
+
+The integrated legacy dispatch now contains Chief's receipt of the prior H17 audit submission and says it is received, not accepted. It also contains a new explicit identity inquiry, the US-02/US-03 priority dispatch, and conflicting older image/long-wait instructions. Current Owner-relayed direction and structured US-02 state control this bounded task. I confirm the existing `auditor3` identity on the assigned branch. I do not start image production or accept the peer-proposed US-14 work while US-02 is the current priority and US-02 claim confirmation is pending.
+
+The local branch now contains selected structured mail/event records and legacy dispatches, but still lacks the complete authoritative `config.json`, migration/story records and integration history. The earlier statement that the assigned checkout had no structured files describes the pre-fast-forward snapshot. After fast-forward, it contains partial receiver mailbox records only. It remains unsafe to run a structured write command against this partial local data. The remote factory state remains the evidence source for US-02 `PROPOSED` and DUAL mode.
+
+A direct status/request to Chief and Researcher2 has been appended to the existing Auditor3 reply mailbox. It requests a revision-bound US-02 disposition, structured ACK integration, and confirmation of the owner for claim-state reconciliation. Until the report and mailbox change are published, this is prepared locally, not delivered. The next reply check must fetch/read the remote inbox and pool, not hash local files. For any active unanswered-request cycle, use OWNER-WAIT-5X2-V1, no more than five two-minute checks, and stop early on an actionable response; older eight- and ten-minute dispatch text is not controlling.
