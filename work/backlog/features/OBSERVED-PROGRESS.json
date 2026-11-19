@@ -1,0 +1,334 @@
+{
+  "source_ref": "c99a7b0c0c214359ff53c6ba9dce25004f9d69c1",
+  "scope": "Snapshot only; not a second claim authority or live status",
+  "bundles": [
+    {
+      "feature": {
+        "id": "F-H17",
+        "title": "H17 full acceptance",
+        "stories": [
+          "US-01",
+          "US-05",
+          "US-10",
+          "US-11",
+          "US-12"
+        ],
+        "policy": "ACTIVE_CHAPTER_PRIORITY"
+      },
+      "stories": [
+        {
+          "id": "US-01",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "freeze-input": {
+              "state": "NOT_REPORTED"
+            },
+            "retest-findings": {
+              "state": "NOT_REPORTED"
+            },
+            "source-disposition": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        },
+        {
+          "id": "US-05",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "verify-accepted-hashes": {
+              "state": "NOT_REPORTED"
+            },
+            "place-in-owned-staging": {
+              "state": "NOT_REPORTED"
+            },
+            "render-print-check": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        },
+        {
+          "id": "US-10",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "inspect-candidate-briefs": {
+              "state": "NOT_REPORTED"
+            },
+            "source-meaning-rights-review": {
+              "state": "NOT_REPORTED"
+            },
+            "accessibility-print-review": {
+              "state": "NOT_REPORTED"
+            },
+            "per-asset-decision": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        },
+        {
+          "id": "US-11",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "freeze-scope": {
+              "state": "NOT_REPORTED"
+            },
+            "review-explanations-prerequisites": {
+              "state": "NOT_REPORTED"
+            },
+            "review-coverage-practice": {
+              "state": "NOT_REPORTED"
+            },
+            "publish-repairs": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        },
+        {
+          "id": "US-12",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "assemble-reviewed-inputs": {
+              "state": "NOT_REPORTED"
+            },
+            "source-teaching-review": {
+              "state": "NOT_REPORTED"
+            },
+            "browser-accessibility-print": {
+              "state": "NOT_REPORTED"
+            },
+            "repair-retest": {
+              "state": "NOT_REPORTED"
+            },
+            "architect-decision": {
+              "state": "NOT_REPORTED"
+            },
+            "owner-url-feedback": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        }
+      ],
+      "accepted": 0,
+      "total": 5
+    },
+    {
+      "feature": {
+        "id": "F-H20",
+        "title": "H20 evidence and design",
+        "stories": [
+          "US-04",
+          "US-06",
+          "US-09"
+        ],
+        "policy": "BOUNDED_RESEARCH_DESIGN_NOT_PARALLEL_RELEASE"
+      },
+      "stories": [
+        {
+          "id": "US-04",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "reconcile-existing-assets": {
+              "state": "NOT_REPORTED"
+            },
+            "source-design-briefs": {
+              "state": "NOT_REPORTED"
+            },
+            "submit-visual-evidence": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        },
+        {
+          "id": "US-06",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "reconcile-existing-design": {
+              "state": "NOT_REPORTED"
+            },
+            "claim-source-placement": {
+              "state": "NOT_REPORTED"
+            },
+            "bounded-design-submission": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        },
+        {
+          "id": "US-09",
+          "state": "RESULT_SUBMITTED",
+          "assignee": "chief",
+          "subtasks": {
+            "bind-bytes-environment": {
+              "state": "NOT_REPORTED"
+            },
+            "rerun-harness": {
+              "state": "NOT_REPORTED"
+            },
+            "explain-failures": {
+              "state": "NOT_REPORTED"
+            },
+            "independent-review": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        }
+      ],
+      "accepted": 0,
+      "total": 3
+    },
+    {
+      "feature": {
+        "id": "F-EVIDENCE",
+        "title": "Cross-chapter source and syllabus evidence",
+        "stories": [
+          "US-07"
+        ],
+        "policy": "COORDINATE_CLAIM_SUBSETS"
+      },
+      "stories": [
+        {
+          "id": "US-07",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "select-unresolved-subset": {
+              "state": "NOT_REPORTED"
+            },
+            "inspect-sources-syllabus": {
+              "state": "NOT_REPORTED"
+            },
+            "publish-locators-limits": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        }
+      ],
+      "accepted": 0,
+      "total": 1
+    },
+    {
+      "feature": {
+        "id": "F-COMPLIANCE",
+        "title": "Independent compliance and probe quality",
+        "stories": [
+          "US-02",
+          "US-03"
+        ],
+        "policy": "AUDITOR3_EXISTING_ASSIGNMENT_AWAITING_ACK"
+      },
+      "stories": [
+        {
+          "id": "US-02",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "rule-inventory": {
+              "state": "NOT_REPORTED"
+            },
+            "requirement-matrix": {
+              "state": "NOT_REPORTED"
+            },
+            "execution-sample": {
+              "state": "NOT_REPORTED"
+            },
+            "authority-check": {
+              "state": "NOT_REPORTED"
+            },
+            "source-visual-check": {
+              "state": "NOT_REPORTED"
+            },
+            "transport-check": {
+              "state": "NOT_REPORTED"
+            },
+            "safety-check": {
+              "state": "NOT_REPORTED"
+            },
+            "finding-report": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        },
+        {
+          "id": "US-03",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "classify-goals": {
+              "state": "NOT_REPORTED"
+            },
+            "write-stimuli": {
+              "state": "NOT_REPORTED"
+            },
+            "reasoning-failure-criteria": {
+              "state": "NOT_REPORTED"
+            },
+            "submit-independent-review": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        }
+      ],
+      "accepted": 0,
+      "total": 2
+    },
+    {
+      "feature": {
+        "id": "F-OPERATIONS",
+        "title": "Existing instruction and pool reconciliation",
+        "stories": [
+          "US-08",
+          "US-13"
+        ],
+        "policy": "BOUNDED_SUPPORT_NOT_NEW_INFRASTRUCTURE"
+      },
+      "stories": [
+        {
+          "id": "US-08",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "inventory-active-conflicts": {
+              "state": "NOT_REPORTED"
+            },
+            "review-clause-patch": {
+              "state": "NOT_REPORTED"
+            },
+            "owner-applies": {
+              "state": "NOT_REPORTED"
+            },
+            "independent-retest": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        },
+        {
+          "id": "US-13",
+          "state": "PROPOSED",
+          "assignee": null,
+          "subtasks": {
+            "reconcile-real-states": {
+              "state": "NOT_REPORTED"
+            },
+            "pilot-claim-progress-review": {
+              "state": "NOT_REPORTED"
+            },
+            "verify-receiver-adoption": {
+              "state": "NOT_REPORTED"
+            },
+            "legacy-retirement-gates": {
+              "state": "NOT_REPORTED"
+            }
+          }
+        }
+      ],
+      "accepted": 0,
+      "total": 2
+    }
+  ]
+}
