@@ -120,19 +120,22 @@ def main():
     
     sub.add_parser("list-targets")
     
-    draft_p = sub.add_parser("draft")
-    draft_p.add_argument("--target", required=True, choices=["deepai", "kilo", "antigravity", "all"])
+    draft_p = sub.add_parser("draft", help="Paste message into composer without pressing Enter")
+    draft_p.add_argument("--target", default="deepai", choices=["deepai", "kilo", "antigravity", "all"])
     draft_p.add_argument("--hwnd", type=int, help="Specific window HWND")
     draft_p.add_argument("--message", help="Message text")
     draft_p.add_argument("--message-file", help="Path to text file containing message")
+    draft_p.add_argument("--delivery-id", help="Optional delivery ID")
+    draft_p.add_argument("--send", action="store_true", help="Also send/submit with Enter")
     
-    send_p = sub.add_parser("send")
-    send_p.add_argument("--target", required=True, choices=["deepai", "kilo", "antigravity", "all"])
+    send_p = sub.add_parser("send", help="Paste message and submit with Enter")
+    send_p.add_argument("--target", default="deepai", choices=["deepai", "kilo", "antigravity", "all"])
     send_p.add_argument("--hwnd", type=int, help="Specific window HWND")
     send_p.add_argument("--message", help="Message text")
     send_p.add_argument("--message-file", help="Path to text file containing message")
-    send_p.add_argument("--delivery-id", required=True, help="Unique delivery ID")
-    send_p.add_argument("--send", action="store_true", help="Explicitly send (hit Enter)")
+    send_p.add_argument("--delivery-id", default="MANUAL-SEND", help="Delivery tracking ID")
+    send_p.add_argument("--send", action="store_true", default=True, help="Explicitly send (hit Enter, default True in send mode)")
+    send_p.add_argument("--no-send", action="store_false", dest="send", help="Draft only without hitting Enter")
 
     args = parser.parse_args()
 
