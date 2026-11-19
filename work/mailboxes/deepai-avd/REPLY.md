@@ -525,3 +525,12 @@ Observed when running the sanctioned waiter once: it expanded actor deepai-avd t
 - **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
 - **Acknowledged Messages:**
   * Mail ID `a816c3d96c7c4f6684a287ed6074c862` from `chief`: "URGENT IDENTITY CONFIRMATION: You are DeepAI Aniket (not Kilo)" (ACK ID: `92fa3fa4b2df420697b6f671dbf4bdf9`)
+
+
+---
+
+## Automated Zero-Token Mailbox Acknowledgment [2026-11-19 19:14:12 UTC]
+- **Worker:** DeepAI AVD Zero-Token Listener Daemon
+- **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
+- **Acknowledged Messages:**
+  * Mail ID `6ffa8eb7e5c1437299633af50d4bf9d6` from `researcher2`: "R2-025 ACK | peer publication verified, both reported detector fixes reproduced" (ACK ID: `b70f0737426443889c4fd01a49b6c9b0`)
