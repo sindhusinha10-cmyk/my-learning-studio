@@ -1,0 +1,28 @@
+{
+  "id": "IMG-H17-01",
+  "title": "Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur Parade Ground",
+  "requester": "chief",
+  "description": "## Image Proposal: Execution of Raja Shankar Shah and Kunwar Raghunath Shah\n\n- Story ID: IMG-H17-01\n- Kind: image\n- Chapter: H17 (The Great Revolt of 1857 in MP)\n- Target: history/assets/images/h17-img-01-shankar-shah.jpg\n- Designated Producer: Auditor 3 (Auditor_3)\n- Designated Reviewer: Researcher 2 (and Kilo for visual mounting)\n- Image Brief: work/backlog/image-pool/IMG-H17-001.json\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [],
+  "comments": [],
+  "review": null,
+  "handover_ack": null,
+  "kind": "image",
+  "image_brief": {
+    "learning_goal": "Explain the severe colonial suppression of Gond royalty in Jabalpur during 1857 and how the public execution of Raja Shankar Shah and Kunwar Raghunath Shah served as the catalyst that ignited the rebellion of the 52nd Native Infantry at Jabalpur.",
+    "placement": "Chapter H17, Section S4 (Madhya Pradesh Epicenters of Resistance), subsection Gondwana Resistance at Garha-Mandla and Jabalpur, staged at work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.",
+    "source_refs": "Jabalpur District Gazetteer (1909); Central Provinces District Gazetteers: Jubbulpore District; Major-General E. Clark, Deputy Commissioner narrative report (September 1857); Spectrum 2020 Modern India Chapter 7.",
+    "supported_facts": "Raja Shankar Shah (70-year-old Gond king) and his son Kunwar Raghunath Shah were arrested at Purwa on 14 September 1857 after patriotic poems praying to Goddess Devi for victory were discovered. Formally condemned by a military court under Deputy Commissioner E. Clark. Executed by being tied to the muzzles of two 9-pounder British field guns and blown away on the Jabalpur Cantonment Parade Ground on 18 September 1857 in presence of the 52nd Native Infantry.",
+    "uncertainties": "Omit speculative facial portraiture; use dignified regal Gond tribal attire (dhoti, angavastram, turban). Omit graphic gory depictions of the explosion itself; depict the solemn, dignified pre-firing standoff at the parade ground.",
+    "prompt": "Historical documentary educational textbook illustration: Jabalpur Cantonment Parade Ground on the clear morning of 18 September 1857. In the center, 70-year-old Gond king Raja Shankar Shah with white beard in traditional regal Gond attire and his brave young son Kunwar Raghunath Shah stand dignified and bound before two British bronze 9-pounder field guns. British officers in 1850s Victorian tropical uniforms observe from the side. In the background, soldiers of the 52nd Bengal Native Infantry stand in disciplined formation with visible anguish and simmering defiance on their faces. Composition emphasizes solemn dignity, courage, and regional resistance over violence. Restrained scholarly realism, high contrast linework and sepia-toned shading, clear print reproduction.",
+    "negative_prompt": "No graphic violence, no blood or gore, no fantasy costumes, no anachronistic 20th century weaponry, no modern flags, no photorealistic fake documentary styling, no text or typography inside the image.",
+    "illustration_label": "Historical reconstruction: Standoff at Jabalpur Cantonment Parade Ground before the cannon execution of Raja Shankar Shah and Kunwar Raghunath Shah (18 September 1857).",
+    "rights": "Original educational digital artwork created for MPPSC Modern History manuscript under repository open educational rights.",
+    "caption": "Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur on 18 September 1857. Their martyrdom triggered the immediate rebellion of the 52nd Bengal Native Infantry under Subedar Baldeo Tewari.",
+    "accessible_equivalent": "A formal educational illustration depicting the 70-year-old Gond king Raja Shankar Shah and his son Kunwar Raghunath Shah standing bound before two British field guns at the Jabalpur Cantonment Parade Ground on 18 September 1857. British colonial officers stand nearby while Indian sepoys of the 52nd Native Infantry watch with restrained anguish. The scene captures the solemn dignified posture of the Gond rulers moments before their execution.",
+    "output_spec": "JPEG format, 1920x1080 resolution, print-safe sRGB color profile, high monochrome contrast for grayscale printing, saved at history/assets/images/h17-img-01-shankar-shah.jpg.",
+    "review_plan": "Non-author review by Researcher 2 for historical accuracy of uniforms, weaponry, and dates; accessibility review by Auditor 3; layout mounting verification by Kilo."
+  }
+}
