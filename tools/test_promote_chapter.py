@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests for promote_chapter.py ensuring canonical promotion fails closed on gate errors."""
+"""Tests for promote_chapter.py ensuring canonical promotion fails closed on gate errors and enforces security."""
 import hashlib
 import json
 from pathlib import Path
@@ -65,12 +65,12 @@ class PromotionToolTests(unittest.TestCase):
         }
         self.manifest_path = self.root / 'manifest.json'
         self.manifest_path.write_text(json.dumps(self.m, indent=2), encoding='utf-8')
+        self.tool_script = Path(__file__).resolve().parent / 'promote_chapter.py'
 
     def test_promotion_succeeds_on_valid_manifest(self):
         dest = self.root / 'canonical' / 'final.html'
-        tool_script = Path(__file__).resolve().parent / 'promote_chapter.py'
         res = subprocess.run([
-            'python', str(tool_script),
+            'python', str(self.tool_script),
             '--repo', str(self.root),
             '--manifest', str(self.manifest_path),
             '--dest', str(dest)
@@ -78,6 +78,45 @@ class PromotionToolTests(unittest.TestCase):
         self.assertEqual(res.returncode, 0, f"Expected 0, got {res.returncode}: {res.stderr}")
         self.assertTrue(dest.exists())
         self.assertIn("Gate validation PASSED", res.stdout)
+        log_text = (self.root / 'work' / 'canonical-promotions.log').read_text(encoding='utf-8')
+        self.assertIn("PROMOTED: chapter=TEST_H01", log_text)
+
+    def test_missing_dest_without_validate_only_fails(self):
+        res = subprocess.run([
+            'python', str(self.tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(self.manifest_path)
+        ], capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("--dest is required", res.stderr)
+        log_file = self.root / 'work' / 'canonical-promotions.log'
+        if log_file.exists():
+            self.assertNotIn("PROMOTED", log_file.read_text(encoding='utf-8'))
+
+    def test_validate_only_mode_logs_validated_never_promoted(self):
+        res = subprocess.run([
+            'python', str(self.tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(self.manifest_path),
+            '--validate-only'
+        ], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0)
+        self.assertIn("VALIDATE-ONLY: Gate check passed", res.stdout)
+        log_text = (self.root / 'work' / 'canonical-promotions.log').read_text(encoding='utf-8')
+        self.assertIn("VALIDATED: chapter=TEST_H01", log_text)
+        self.assertNotIn("PROMOTED", log_text)
+
+    def test_unapproved_destination_fails(self):
+        unapproved_dest = self.root / 'unauthorized' / 'final.html'
+        res = subprocess.run([
+            'python', str(self.tool_script),
+            '--repo', str(self.root),
+            '--manifest', str(self.manifest_path),
+            '--dest', str(unapproved_dest)
+        ], capture_output=True, text=True)
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("POLICY ERROR", res.stderr)
+        self.assertFalse(unapproved_dest.exists())
 
     def test_promotion_blocks_on_phase_box(self):
         bad_art = self.root / 'reader.html'
@@ -87,9 +126,8 @@ class PromotionToolTests(unittest.TestCase):
         self.manifest_path.write_text(json.dumps(self.m, indent=2), encoding='utf-8')
         
         dest = self.root / 'canonical' / 'final.html'
-        tool_script = Path(__file__).resolve().parent / 'promote_chapter.py'
         res = subprocess.run([
-            'python', str(tool_script),
+            'python', str(self.tool_script),
             '--repo', str(self.root),
             '--manifest', str(self.manifest_path),
             '--dest', str(dest)
@@ -103,9 +141,8 @@ class PromotionToolTests(unittest.TestCase):
         self.manifest_path.write_text(json.dumps(self.m, indent=2), encoding='utf-8')
         
         dest = self.root / 'canonical' / 'final.html'
-        tool_script = Path(__file__).resolve().parent / 'promote_chapter.py'
         res = subprocess.run([
-            'python', str(tool_script),
+            'python', str(self.tool_script),
             '--repo', str(self.root),
             '--manifest', str(self.manifest_path),
             '--dest', str(dest)
