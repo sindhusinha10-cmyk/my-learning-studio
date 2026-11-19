@@ -1,0 +1,8 @@
+{
+  "id": "a85deff62a0349b281376b3635f2f69a",
+  "time": "2026-11-19T19:28:55.914525+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "a5561ca212764a129aa2fa530e056a43",
+  "input_ref": "work/researcher-2/reviews/RESUME-029-DISPATCH.json"
+}
