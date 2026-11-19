@@ -1,0 +1,97 @@
+{
+  "source_branch": "arena/0bc8aeb1-mp",
+  "plan_sha256": "6dc4f8eab0fdb60f02540c0de8eb01b288d3b43b0f471f29a8a0d7d7b88291cc",
+  "files": [
+    {
+      "path": "work/coordination-v1/prompts/MODERN-HISTORY-END-TO-END-SOURCE-TO-REVIEWABLE-BOOK-030.md",
+      "sha256": "6dc4f8eab0fdb60f02540c0de8eb01b288d3b43b0f471f29a8a0d7d7b88291cc"
+    },
+    {
+      "path": "work/researcher-2/MODERN-HISTORY-FACTORY-030-READ-ME-FIRST.md",
+      "sha256": "7d354532b1bf8ba5d27925e169e1c68f035de192c8d779bddadcf9dbc710ff87"
+    },
+    {
+      "path": "work/researcher-2/MODERN-HISTORY-COVERAGE-WORKER-PROMPT-030.txt",
+      "sha256": "502b31954a1c2921a80ffd3b1f8dea8c379b267d9570fd33a6cae05ab006b18c"
+    },
+    {
+      "path": "tools/coordination/Prepare-ModernHistoryCoverage.ps1",
+      "sha256": "0d646d612d0e8cea7cc8063ee7395a7904c4c8363c49d99c270dd2eab55f2e68"
+    }
+  ],
+  "observed_remote_ref_adoption": [
+    {
+      "ref": "origin/arena/0bc8aeb1-mp",
+      "status": "SOURCE_BRANCH_ONLY"
+    },
+    {
+      "ref": "origin/arena/457a4487-mp",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/arena/74dbb66f-mp",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/arena/861081c9-mp",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/arena/deepai-master-factory",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/arena/edcf8c4f-mp",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/arena/f3417d95-mp",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/arena/fee-master",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/arena/fee670f7-mp",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/feature/01-historical-background-research",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/feature/ch02-making-audit",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/feature/ch03-preamble",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/feature/history-modern",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/feature/history-mp",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/implementor1",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    },
+    {
+      "ref": "origin/main",
+      "status": "ADOPTION_NOT_CONFIRMED"
+    }
+  ],
+  "constraint": "Nootherbranchwritten/pushed;ChiefandactualownersmustadoptandreturnACK/integrationcommits. Localremote-refinventorynotproofallbranchownersactive.",
+  "validation": {
+    "zero_forbidden_dashes": "PASS",
+    "powershell_static_preparation_only_assertions": "PASS",
+    "powershell_runtime": "NOT_RUN:pwshnotinstalled/Linuxhost",
+    "windows_adapter_live_pilot": "NOT_RUN",
+    "observation": "2actual120secondchecks;stoppedearlyonChiefreply,not5completed"
+  },
+  "architecture_approval": "PROPOSED_PEER_CHALLENGE_AND_REQUIRED_APPROVALS_PENDING"
+}
