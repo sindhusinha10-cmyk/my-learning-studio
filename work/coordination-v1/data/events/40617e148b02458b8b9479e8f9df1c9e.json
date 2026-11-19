@@ -1,0 +1,8 @@
+{
+  "id": "40617e148b02458b8b9479e8f9df1c9e",
+  "time": "2026-11-19T22:01:48.776811+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "766a72691c79435ab92cf18a841dc6b4",
+  "input_ref": "work/coordination-v1/data/mail/chief/766a72691c79435ab92cf18a841dc6b4.json"
+}
