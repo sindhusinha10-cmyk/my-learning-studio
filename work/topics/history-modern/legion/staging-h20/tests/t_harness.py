@@ -71,8 +71,12 @@ def run(target=None):
     # T5 SVG semantic twins: every svg followed/preceded by a text twin marker
     svgs = len(re.findall(r"<svg", text))
     twins = len(re.findall(r"class=\"svg-twin\"|<figcaption", text))
-    results["tests"].append({"id": "T5", "name": "svg_semantic_twins",
-                             "result": "PASS" if svgs == 0 or twins >= svgs else "FAIL",
+    if svgs == 0:
+        t5 = "NOT_RUN"
+    else:
+        t5 = "PASS" if twins >= svgs else "FAIL"
+    results["tests"].append({"id": "T5", "name": "svg_semantic_twins", "result": t5,
+                             "note": "no figure built yet" if svgs == 0 else "",
                              "svg_count": svgs, "twins_or_captions": twins})
 
     # T6 sibling consistency: boundary sentences
