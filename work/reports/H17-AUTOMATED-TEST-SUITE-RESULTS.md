@@ -2,11 +2,11 @@
 
 - **Test Suite:** `tools/tests/test_h17_staging_verification.py`
 - **Target File:** `work\topics\history-modern\avd\staging-h17\17-great-revolt-1857.staged.html`
-- **File SHA256:** `8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c`
-- **File Size:** 136,122 characters (1,300 lines)
-- **Execution Timestamp:** 2026-11-19 15:17:48 UTC
+- **File SHA256:** `56695a729cd0b09a3f2c3e3964cf9cb8eac73cc7f42039aaa92da60697fb3fcb`
+- **File Size:** 136,363 characters (1,166 lines)
+- **Execution Timestamp:** 2026-11-19 16:13:47 UTC
 - **Test Runner:** Python `unittest` standard suite
-- **Overall Verdict:** **100% PASS (21/21 Tests Passed in 0.0275s)**
+- **Overall Verdict:** **100% PASS (21/21 Tests Passed in 0.0238s)**
 
 ---
 
@@ -55,12 +55,12 @@
 ## 3. Cryptographic Verification & Audit Integrity
 
 - **Candidate File:** `work\topics\history-modern\avd\staging-h17\17-great-revolt-1857.staged.html`
-- **Candidate SHA256:** `8ee2bab803bf4005646151c7e205d1e56be2b6619616c827e3460123139fb74c`
+- **Candidate SHA256:** `56695a729cd0b09a3f2c3e3964cf9cb8eac73cc7f42039aaa92da60697fb3fcb`
 - **Total Tests Executed:** 21
 - **Pass Rate:** 100.0%
 - **Total Failures:** 0
 - **Total Errors:** 0
-- **Execution Duration:** 0.0275 seconds
+- **Execution Duration:** 0.0238 seconds
 
 ### Key Evidence Audited:
 1. **Punctuation:** Zero em-dashes and zero en-dashes confirmed across all 134,835 characters.
