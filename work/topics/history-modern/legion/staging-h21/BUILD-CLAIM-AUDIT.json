@@ -1,6 +1,6 @@
 {
   "output": "h21-staging.html",
-  "bytes": 74769,
+  "bytes": 111723,
   "sections": [
     {
       "id": "H21-FORM",
@@ -15,7 +15,7 @@
     {
       "id": "H21-BENGAL",
       "heading": "3. Partition as Supply and the Secret Society as Buyer: Bengal, 1902 to 1912",
-      "lines": 69
+      "lines": 72
     },
     {
       "id": "H21-ABROAD",
@@ -30,7 +30,7 @@
     {
       "id": "H21-LAW",
       "heading": "6. The Answer Is Always a Statute: Repression as the Mechanism, 1907 to 1934",
-      "lines": 84
+      "lines": 87
     },
     {
       "id": "H21-HRA",
@@ -44,8 +44,8 @@
     },
     {
       "id": "H21-IDEA",
-      "heading": "9. What They Argued About: Violence, Religion and Socialism",
-      "lines": 55
+      "heading": "9. What They Argued About: Violence, Religion and Class",
+      "lines": 60
     },
     {
       "id": "H21-CHITTAGONG",
@@ -106,7 +106,6 @@
       "H21-OPEN"
     ],
     "N-003": [
-      "H21-FORM",
       "H21-OPEN"
     ],
     "N-004": [
@@ -146,8 +145,7 @@
       "H21-BENGAL"
     ],
     "N-017": [
-      "H21-BENGAL",
-      "H21-FORM"
+      "H21-BENGAL"
     ],
     "N-018": [
       "H21-OPEN"
@@ -195,15 +193,13 @@
       "H21-BENGAL"
     ],
     "N-033": [
-      "H21-BENGAL",
-      "H21-FORM"
+      "H21-BENGAL"
     ],
     "N-034": [
       "H21-BENGAL"
     ],
     "N-035": [
-      "H21-BENGAL",
-      "H21-FORM"
+      "H21-BENGAL"
     ],
     "N-036": [
       "H21-BENGAL"
@@ -230,12 +226,10 @@
       "H21-BENGAL"
     ],
     "N-044": [
-      "H21-BENGAL",
-      "H21-FORM"
+      "H21-BENGAL"
     ],
     "N-045": [
-      "H21-BENGAL",
-      "H21-FORM"
+      "H21-BENGAL"
     ],
     "N-046": [
       "H21-ABROAD"
@@ -557,7 +551,10 @@
   },
   "claimsUsedCount": 157,
   "claimsUnknownToLedger": [],
-  "figuresSpliced": [],
+  "figuresSpliced": [
+    "fig-h21-1",
+    "fig-h21-2"
+  ],
   "buildNotesBlocks": 8,
   "buildNotesFile": "BUILD-NOTES.md",
   "ledgerRows": 322

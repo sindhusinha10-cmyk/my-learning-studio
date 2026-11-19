@@ -33,18 +33,18 @@
     {
       "id": "T5",
       "name": "svg_semantic_twins",
-      "result": "NOT_RUN",
-      "note": "no figure built yet",
-      "svg_count": 0,
-      "twins_or_captions": 0
+      "result": "PASS",
+      "note": "",
+      "svg_count": 2,
+      "twins_or_captions": 4
     },
     {
       "id": "T6",
       "name": "sibling_boundary_consistency",
       "result": "PASS",
       "bridge1907": true,
-      "crossrefs": 27
+      "crossrefs": 71
     }
   ],
-  "target_sha256": "4c9ef630d62b9bd37ec5ca3d810c3c36fa16a42965d2c79da8a4cace4fc603cd"
+  "target_sha256": "5da7bdc8facf9a2a4fe3ae545d865bc7467f2d0be358b02539e2e3111980c255"
 }

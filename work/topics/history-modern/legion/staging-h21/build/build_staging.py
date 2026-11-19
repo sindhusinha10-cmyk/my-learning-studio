@@ -222,7 +222,7 @@ def convert_section(section_id, heading, body_lines, used, figures=None, notes=N
         if s.startswith("#### "):
             flush()
             title = strip_markers(s[5:], used, section_id)
-            m_fig = re.match(r"^Figure\s+(H20\.\d)", title, re.I)
+            m_fig = re.match(r"^Figure\s+(H21\.\d)", title, re.I)
             if m_fig:
                 fid = FIG_BY_TWIN.get(m_fig.group(1))
                 if fid and fid in figures:
