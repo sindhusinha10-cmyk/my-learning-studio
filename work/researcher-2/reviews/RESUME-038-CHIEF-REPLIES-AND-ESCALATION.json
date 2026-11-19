@@ -1,0 +1,47 @@
+{
+  "received_revision": "33bc207e133493411b78495ce6496c688cc02e1d",
+  "read_acknowledged": [
+    "58272bc279e649f0a27387b704392e0d",
+    "58ae2b072ea542dca4756db2ab5e8be2",
+    "7590172f1caa4ae8ae09266c4ba882f2",
+    "7e0b1f6ce45f48e2a9c3f0cab98b11af"
+  ],
+  "verified": [
+    "ActualChiefrepliespublished",
+    "R2-037ChiefACKpresent",
+    "R2-034designcommitancestoroffactory"
+  ],
+  "chief_reported_not_independently_verified": [
+    "EarlierlocalACKsunpushedandUTF16cause",
+    "Task2313wakesChief",
+    "Alternatingcadencerunning",
+    "DirectOwnerchatdelivery"
+  ],
+  "new_feature_commit": "0d19c870",
+  "manifest_sha256": "074cf33a3716975776ba5e438276ce3bdcba811471607998743488204f1f99a6",
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "b484b4705a5b4fd3b521a79b567a4ad0"
+    },
+    {
+      "to": "coordinator",
+      "id": "46ec9cd2d2a44a52880eee463cd59e85"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "1c1c4595f9234ca1bf088b5c82ee7f77"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "59faa48662644f3094e0505cbacccf00"
+    }
+  ],
+  "tests": {
+    "coordination": 71,
+    "new_escalation_policy": 15,
+    "result": "PASS"
+  },
+  "live_escalation": "NOT_IMPLEMENTED_NOT_RUN",
+  "story": "PROPOSED_UNASSIGNED"
+}
