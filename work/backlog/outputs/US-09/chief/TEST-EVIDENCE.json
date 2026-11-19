@@ -1,0 +1,71 @@
+{
+  "story_id": "US-09",
+  "task_name": "H20 reproducible tests and byte-normalization diagnosis",
+  "executor": "chief",
+  "timestamp": "2026-11-19T09:57:00Z",
+  "target_file": "work/topics/history-modern/legion/staging-h20/h20-staging.html",
+  "normalization_analysis": {
+    "crlf_byte_size": 125556,
+    "crlf_sha256": "7cf23dc92fd26bf48b0cc5c39623ea24d74ea1c6daa874007d9f6bd1094c5f31",
+    "lf_byte_size": 125142,
+    "lf_sha256": "8fc8367425694319c899659a0527a3ea908181643bfc94e9dc03eb40d79dd7e9",
+    "divergence_cause": "Windows CRLF (\\r\\n, 2 bytes) vs Linux LF (\\n, 1 byte) across 414 linebreaks. Exactly 414 bytes delta. No semantic text tampering occurred."
+  },
+  "harness_execution": {
+    "harness_script": "work/topics/history-modern/legion/staging-h20/tests/t_harness.py",
+    "execution_exit_code": 0,
+    "target_sha256_tested": "7cf23dc92fd26bf48b0cc5c39623ea24d74ea1c6daa874007d9f6bd1094c5f31",
+    "test_results": [
+      {
+        "id": "T1",
+        "name": "zero_em_en_dash",
+        "result": "PASS",
+        "em": 0,
+        "en": 0
+      },
+      {
+        "id": "T2",
+        "name": "no_js_completeness",
+        "result": "PASS",
+        "scripts": 0,
+        "h2_count": 9
+      },
+      {
+        "id": "T3",
+        "name": "print_rules",
+        "result": "PASS",
+        "pagebreak_rule": true,
+        "viewport": true
+      },
+      {
+        "id": "T4",
+        "name": "claim_coverage_rows",
+        "result": "FAIL",
+        "tsv_rows": 190,
+        "mp_section": false,
+        "notes": "Legion staging claims TSV has 190 rows but fails mp_section requirement; requires dedicated content repair."
+      },
+      {
+        "id": "T5",
+        "name": "svg_semantic_twins",
+        "result": "PASS",
+        "svg_count": 0,
+        "twins_or_captions": 0,
+        "notes": "Vacuous pass due to zero embedded SVGs in current staging file."
+      },
+      {
+        "id": "T6",
+        "name": "sibling_boundary_consistency",
+        "result": "PASS",
+        "bridge1907": true,
+        "crossrefs": 12
+      }
+    ]
+  },
+  "untested_areas_honestly_reported": [
+    "Real learner cognitive trials: NOT_RUN",
+    "Assistive technology screen reader audio output: NOT_RUN",
+    "Monochrome print physical proofing: NOT_RUN"
+  ],
+  "conclusion": "Byte hash discrepancy is conclusively diagnosed as line-ending normalization. Quality blockers remain T4 failure and T5 vacuous asset mounting."
+}

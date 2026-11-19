@@ -1,6 +1,6 @@
 {
   "harness": "staging-h20/tests/t_harness.py",
-  "target": "F:\\Code by Akshat\\mppsc deepai\\work\\topics\\history-modern\\legion\\staging-h20\\h20-staging.html",
+  "target": "C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\\work\\topics\\history-modern\\legion\\staging-h20\\h20-staging.html",
   "tests": [
     {
       "id": "T1",
