@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "status": "PROPOSED_CONTRACT_NOT_A_NEW_RUNTIME_DATABASE",
+  "integration_rule": "Map to existing canonical source ledger/pool; coordinator serializes mutations. Do not create competing source/story truth. Fields below are required semantics, not a falsely deployed API.",
+  "source_topic_cell": {
+    "key": ["source_sha256", "edition", "chapter_id", "stable_topic_id", "span_version"],
+    "source": ["source_id", "provenance", "edition", "language", "rights_status", "file_sha256", "pdf_page_range_1based", "printed_page_labels", "extract_sha256", "actual_read_receipt"],
+    "topic": ["chapter_id", "stable_topic_id", "syllabus_objective_ref", "question_refs", "prerequisites", "manuscript_input_hash", "block_ids"],
+    "claim": ["claim_id", "normalized_paraphrase", "source_locator", "date_region_scope", "interpretation_or_factual", "uncertainty", "current_block_refs", "current_visual_answer_twin_refs"],
+    "disposition_enum": ["UNREAD", "SUPPORTED_PRESENT", "MISSING_RELEVANT_FACT", "PRESENT_BUT_UNSUPPORTED", "CONFLICT", "MISLEADING_SIMPLIFICATION", "PREREQUISITE_GAP", "VISUAL_TWIN_MISMATCH", "NOT_RELEVANT_WITH_REASON"],
+    "delta": ["teaching_value", "proposed_change_or_KEEP", "target_block", "patch_ref_or_none", "authorization_scope", "required_review"],
+    "audit": ["actual_worker_identity", "actual_child_run_ref_or_CHILD_UNAVAILABLE", "checkpoint_ref", "inspected_input_hashes", "actual_time", "independent_reviewer_ref_or_PENDING", "next_source_topic_cursor", "known_limits"],
+    "invariants": ["UNREAD cannot imply no missing facts", "A source search-only result cannot imply full page coverage", "SUPPORTED_PRESENT requires actual locator and current block", "CONFLICT remains unresolved until reasoned disposition", "NOT_RELEVANT requires reason not blanket omission", "Coverage row is not permission to modify manuscript", "Reviewer independence and actual page inspection cannot be inferred from JSON"]
+  },
+  "assignment_packet": {
+    "identity": ["story_id", "feature_id", "chapter_topic_block_scope", "actual_assigning_authority", "actual_owner", "actual_different_reviewer"],
+    "frozen_inputs": ["canonical_story_revision_and_state", "manuscript_and_source_hashes", "approved_blueprint_hash_and_actual_approval_refs", "current_artifact_owner", "dependencies_and_accepted_receipts"],
+    "task": ["learner_value", "bounded_scope", "non_goals", "expected_artifacts", "capability_and_free_route_receipt", "positive_acceptance_cases", "negative_failure_cases", "required_live_checks_or_NOT_RUN", "checkpoint_and_next_cursor"],
+    "claim": ["existing_pool_claim_ref", "serialized_writer_or_CAS_fence", "actual_receiver_ACK", "actual_start_ref_or_PENDING"],
+    "return": ["actual_output_hashes", "claim_delta_refs", "raw_test_evidence_or_NOT_RUN", "review_findings_and_dispositions", "blocker_and_owner", "successor_and_handover"],
+    "invariants": ["PROPOSED is not READY", "READY is not assigned", "Assignment message is not a winning canonical claim", "status field cannot override authoritative state", "RESULT_SUBMITTED is not independent acceptance", "Original R2 proposed story cannot overwrite later canonical worker state", "R2/Coordinator execution exclusions from existing CLI remain", "No author may accept own source/visual/teaching repair"]
+  },
+  "deviation_record": {
+    "required": ["deviation_id", "actual_detector", "observed_time", "expected_plan_hash", "observed_artifact_hash", "evidence_refs", "affected_scope", "severity_and_reason", "writer_release_fence", "notification_refs", "real_corrective_owner", "alternatives_and_recommendation", "actual_approval_or_existing_repair_scope", "corrective_artifact_hash", "independent_retest_or_PENDING", "resume_decision_or_BLOCKED"],
+    "immediacy": "Act immediately on actual detection using available authorized routes. If monitor/chat is not invoked, mark overdue; do not promise continuous detection from a written policy.",
+    "affected_scope_only": true,
+    "raw_evidence_preserved": true
+  },
+  "chapter_acceptance": {
+    "required": ["chapter_and_served_revision", "declared_syllabus_scope", "topic_and_source_sufficiency_dispositions", "cross_chapter_consistency", "actual_source_specialist_review", "actual_teaching_review", "actual_visual_and_rights_review", "actual_technical_browser_review", "actual_AT_evidence_or_NOT_RUN", "actual_print_evidence_or_NOT_RUN", "human_release_receipt_or_PENDING", "unresolved_issues_and_blockers"],
+    "no_acceptance_by": ["file_presence", "line_count", "heading_count", "book_inventory_count", "schema_or_build_PASS", "timer_or_PID", "mail_ACK", "self_authored_verdict"]
+  }
+}

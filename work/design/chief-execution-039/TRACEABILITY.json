@@ -1,0 +1,46 @@
+{
+  "status": "MAPPED_NOT_ACCEPTED",
+  "requirements": [
+    {
+      "id": "EXEC039-ASSIGN",
+      "scope": "Actual Chief assignment through existing pool, current authoritative state, dependencies, eligibility, real owner/non-author reviewer and canonical claim",
+      "artifacts": [
+        "OPERATING-CONTRACT.md",
+        "DATA-AND-ASSIGNMENT-CONTRACTS.json",
+        "CLI-AND-LIVE-ACCEPTANCE.md"
+      ],
+      "parent": "R2-034REQ01-14executioncontract;noautomaticnewapproval"
+    },
+    {
+      "id": "EXEC039-SOURCE",
+      "scope": "Book/topic claim comparison, supported-present reuse, missing/conflicting facts, bounded extracts and actual checkpoints",
+      "artifacts": [
+        "OPERATING-CONTRACT.md",
+        "TOPIC-REGISTER.json",
+        "DATA-AND-ASSIGNMENT-CONTRACTS.json"
+      ],
+      "dispatch": "3f09e3966cfe4345afb0313e6257ca93"
+    },
+    {
+      "id": "EXEC039-CHIEF",
+      "scope": "Own analysis, counterpart discussion, material drift containment, real correction/review and honest missed invocation",
+      "artifacts": [
+        "CHIEF-COMPREHENSIVE-INSTRUCTIONS.md",
+        "OPEN-DECISIONS.md"
+      ],
+      "parent": "R2-034cadenceandR2-038alert"
+    }
+  ],
+  "inventory": {
+    "chapters": 28,
+    "local_heading_occurrences": 190,
+    "accepted_topics": "NOT_ESTABLISHED"
+  },
+  "tests": {
+    "unit_mechanical": "tests/coordination/test_chief_handbook_039.py",
+    "live_acceptance": "CLI-AND-LIVE-ACCEPTANCE.md",
+    "live_status": "NOT_RUN"
+  },
+  "no_new_fixed_task_quota": true,
+  "no_runtime_or_child_start_claim": true
+}
