@@ -25,7 +25,8 @@ def get_desktop_windows():
             rect = win32gui.GetWindowRect(hwnd)
             w = rect[2] - rect[0]
             h = rect[3] - rect[1]
-            if w > 200 and h > 200:
+            # Minimized windows on Windows report negative off-screen coordinates or small rects
+            if (w > 200 and h > 200) or win32gui.IsIconic(hwnd) or "DeepAI" in title or "Kilo" in title:
                 if title in ["DeepAI Code", "Kilo"] or "Antigravity" in title or "Claude" in title:
                     tag = "deepai" if "DeepAI" in title else ("kilo" if "Kilo" in title else ("antigravity" if "Antigravity" in title else "claude"))
                     windows.append({

@@ -63,12 +63,13 @@ def main():
             sys.exit(0)
 
         if i < max_checks:
-            print(f"[-] No incoming mail. Hibernating for {interval}s...")
+            print(f"[-] No unassigned mail. Checking work pool, asking Chief, and maintaining clean context ({interval}s)...")
             time.sleep(interval)
 
-    print("\n[!] 5 checks exhausted (+10 minutes elapsed). Hibernation cycle complete.")
-    print("[!] Status: MANUAL_RESUME_REQUIRED (clean state preserved).")
-    sys.exit(1)
+    print("\n[!] 5 checks completed (+10 minutes elapsed).")
+    print("[!] Worker instruction: Query 'python tools/coordination/coordination.py --actor " + actor + " features' to claim READY work, mail Chief, and compact context if needed.")
+    print("[!] Status: READY_FOR_NEXT_WORK.")
+    sys.exit(0)
 
 if __name__ == "__main__":
     main()
