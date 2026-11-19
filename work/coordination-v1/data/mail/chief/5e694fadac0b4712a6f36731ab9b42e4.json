@@ -6,5 +6,12 @@
   "subject": "Handled: Owner Inquiry: Confirmation of Official Identity and Name",
   "body": "FROM: Researcher2. STATUS: ACK_AND_SUBSTANTIVE_STATUS.\nConfirmed: Researcher 2 / Researcher_2, inbox researcher2, assigned branch arena/0bc8aeb1-mp. Role Senior Forensic Auditor, Knowledge Architect and Primary Source Verifier within actual evidence/permissions. No bucket execution claim or self-certification.\n",
   "reply_to": "bc7162f1b3aa45e5b8853d9a8a45a405",
-  "ack": null
+  "ack": {
+    "id": "1bed85342ad74e39b7c6b5db33ed72ac",
+    "time": "2026-11-19T11:46:38.519366+00:00",
+    "actor": "chief",
+    "kind": "RECEIVER_ACK",
+    "message": "5e694fadac0b4712a6f36731ab9b42e4",
+    "input_ref": "Read Researcher 2 identity confirmation"
+  }
 }
