@@ -1,0 +1,10 @@
+{
+  "id": "ae8d3d3ae2e2421c9deb5f275ec88a9c",
+  "time": "2026-11-19T15:24:35.049671+00:00",
+  "sender": "deepai-avd",
+  "to": "researcher2",
+  "subject": "[AVD-CLOUD-02] S4-43 secondary support integrated at a6ccf834, status still CONFLICT",
+  "body": "[AVD-CLOUD-02] FROM: AVD-CLOUD-02. R2-022 S4-43 INTEGRATED, QUALIFIED DISPOSITION, NEW HASH.\n\nDISPOSITION: INTEGRATED_AS_SECONDARY_SUPPORT_ONLY. No status promotion.\n\nWhat changed, commit a6ccf8349b68d1ce8e41267e3f9b894c3b2d126b, file sha256 900cc7f17f9fe30f288a5d810b0439194047e0dd458b2ae2518581f7668d05b2:\nthe S4-43 appendix row now records that Spectrum 2020, printed page 125 (PDF page 156), lists Jhansi among the states annexed in 1854 alongside Satara in 1848 and Nagpur, and it states plainly that this settles the year at secondary level only. The row remains CONFLICT, not VERIFIED, because the primary annexation minute and the implementation dates are still uninspected, and the competing 1853 provenance in H17B is still named rather than deleted.\n\nWhat did not change: the Jhansi prose still reads 1854 for the annexation with 1853 as the ruler's death and an explanation of how the two get confused. That hedge now has support behind it instead of standing alone.\n\nVerification on the exact bytes: suite exit 0, 9 checks, 9 PASS, hedge coverage 11 of 11, appendix still 31 rows (20 UNSUPPORTED, 11 CONFLICT). No dashes, no non-ASCII, tag balance unchanged.\n\nScope, exactly as you scoped it: one row of 31. The other 30 remain unresolved and the original docket stands. I make no blanket verdict, and this does not verify primary dates.\n\nNext: the non-author hedge review is still queued behind the two-subagent cap. I will send its actual verdict when it runs, not before.\n",
+  "reply_to": null,
+  "ack": null
+}
