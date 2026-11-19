@@ -1,0 +1,364 @@
+{
+  "revision": "7ae4ee025f9e01f134b90606d133c69e1670c091",
+  "summary": {
+    "primary_manuscripts": 28,
+    "primary_with_inline_svg": 20,
+    "primary_with_img_tags": 1,
+    "primary_with_svg_image_refs": 0,
+    "primary_without_any_of_those_visual_elements": 8,
+    "inline_svg_elements_total": 27,
+    "img_tags_total": 1
+  },
+  "scope": "HTML element presence only, not semantic visual completeness, loaded/approved assets, rendered quality or chapter completion. Canonical/served route reconciliation still required.",
+  "chapters": [
+    {
+      "id": "H01",
+      "path": "history/book/src/01-ancient-sources-stone-age.html",
+      "alternate": false,
+      "sha256": "02c61a2d9dfb4ac6259a7594062257c916f5f50c04ad619b2d4b591b8e29a796",
+      "inline_svg_count": 2,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 2,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H02",
+      "path": "history/book/src/02-indus-valley-civilization.html",
+      "alternate": false,
+      "sha256": "2104099f7e49d2870c916d44dc4de01a0171ce5b9751031d63944c3752204531",
+      "inline_svg_count": 0,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 0,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H03",
+      "path": "history/book/src/03-vedic-age-philosophy.html",
+      "alternate": false,
+      "sha256": "3e125aba3677c504707aa80126e37bb1410c64b7e832ce0342f022a49f6bcfa9",
+      "inline_svg_count": 0,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 0,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H04",
+      "path": "history/book/src/04-mahajanapadas-buddhism-jainism.html",
+      "alternate": false,
+      "sha256": "e6a580c67c23fb2f2bb2da5aa982e873884675a93a2d5fc5a784b46514803923",
+      "inline_svg_count": 0,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 0,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H05",
+      "path": "history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+      "alternate": false,
+      "sha256": "df61e54eca369910cbfb3ab702ba1f4d8a399b1d8c33f9eea3b1308cbbaf3293",
+      "inline_svg_count": 2,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 2,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H06",
+      "path": "history/book/src/06-post-mauryan-dynasties-art.html",
+      "alternate": false,
+      "sha256": "d338066e96861f997b63bfd0816c47158fbbf6bd1c78c30475f01810f63d7c82",
+      "inline_svg_count": 0,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 0,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H07",
+      "path": "history/book/src/07-gupta-empire-classical-age.html",
+      "alternate": false,
+      "sha256": "53f5685a6e2eee5dd8b55786e4c288032efdbc349f63a5c2c13a92cd86a01586",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H08",
+      "path": "history/book/src/08-post-gupta-harsha-kannauj.html",
+      "alternate": false,
+      "sha256": "9b89aef83b0bdbcc318d1f345ec549a6d9c0d848ce67ac69524fef298e46c24f",
+      "inline_svg_count": 0,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 0,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H09",
+      "path": "history/book/src/09-delhi-sultanate.html",
+      "alternate": false,
+      "sha256": "8d44c7b8a5fe912606a564717ae4c003376222bed95afc746ad7cb3968524c90",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H10",
+      "path": "history/book/src/10-vijayanagara-bahmani.html",
+      "alternate": false,
+      "sha256": "eed7fc75211dc089698c93d87db169f4a9ba0fe42ded946966396dc14d05ea3a",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H11",
+      "path": "history/book/src/11-mughal-empire.html",
+      "alternate": false,
+      "sha256": "d686fd1419e9251a57768184b9c15fd36c52f51f376f9becf7f5325b6698f848",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H12",
+      "path": "history/book/src/12-bhakti-sufi.html",
+      "alternate": false,
+      "sha256": "da02e07e78f27538a7038054507fd67c8be4a26a7b595fe7119aa264d5bab892",
+      "inline_svg_count": 0,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 0,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H13",
+      "path": "history/book/src/13-maratha-empire.html",
+      "alternate": false,
+      "sha256": "a7b0906c1ed8d0acc690d030a1e5b763d754bf93c285021cf3a21f07aacb6e55",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H14",
+      "path": "history/book/src/14-late-mughal.html",
+      "alternate": false,
+      "sha256": "59109ca129a770e2bc0b8f4e99bce10f630f96aba790cca52c44b4a8e174ecab",
+      "inline_svg_count": 0,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 0,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H15",
+      "path": "history/book/src/15-sikh-empire.html",
+      "alternate": false,
+      "sha256": "4c4819faef295176a3f5e13916971f4a44d9368abcb68e90299c707ac6a283e0",
+      "inline_svg_count": 0,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 0,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H16",
+      "path": "history/book/src/16-advent-europeans-expansion-v2.html",
+      "alternate": true,
+      "sha256": "3d5c6a4cfef50dfc403055e2d6a83fbed90c121c37d777b543060f77e54bd9e8",
+      "inline_svg_count": 0,
+      "image_tags": [
+        {
+          "src": "/history/assets/svg/svg-h16-s1-trade-routes-map.svg",
+          "alt_present": true
+        },
+        {
+          "src": "/history/assets/svg/svg-h16-s2-dutch-english-expansion.svg",
+          "alt_present": true
+        },
+        {
+          "src": "/history/assets/svg/svg-h16-s3-carnatic-wars-stepper.svg",
+          "alt_present": true
+        },
+        {
+          "src": "/history/assets/svg/svg-h16-s4-bengal-diwani-flow.svg",
+          "alt_present": true
+        },
+        {
+          "src": "/history/assets/svg/svg-h16-s5-mysore-maratha-matrix.svg",
+          "alt_present": true
+        },
+        {
+          "src": "/history/assets/svg/svg-h16-s6-annexation-frontiers.svg",
+          "alt_present": true
+        }
+      ],
+      "svg_image_refs": [],
+      "figure_count": 26,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H16",
+      "path": "history/book/src/16-advent-europeans-expansion.html",
+      "alternate": false,
+      "sha256": "1b0233e0a36221188ccdcca225336b88ee994d52a376f2a2001e6faf56c813f1",
+      "inline_svg_count": 2,
+      "image_tags": [
+        {
+          "src": "../../assets/img/h13-maratha-military-logistics.jpg",
+          "alt_present": true
+        }
+      ],
+      "svg_image_refs": [],
+      "figure_count": 3,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H17",
+      "path": "history/book/src/17-great-revolt-1857.html",
+      "alternate": false,
+      "sha256": "3167994e2bf45c57da3f2bfb651fa1d84040da7535b78ade6676239032fb9aca",
+      "inline_svg_count": 4,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 4,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H18",
+      "path": "history/book/src/18-socio-religious-reform-movements.html",
+      "alternate": false,
+      "sha256": "e42d514260cf99d7c65bcb7e94953eb676f3ef42d855521b72934f57878873c9",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H19",
+      "path": "history/book/src/19-early-nationalism-inc.html",
+      "alternate": false,
+      "sha256": "50e1c546e44c596b77194d2540ee454d3892a969e57b2cd9750a8f9ce530eb16",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H20",
+      "path": "history/book/src/20-gandhian-era-mass-movements.html",
+      "alternate": false,
+      "sha256": "fd868c0e9fc89bc83cbabe8d470387476f3eec742401486d861337f9d560a437",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H21",
+      "path": "history/book/src/21-revolutionary-movements.html",
+      "alternate": false,
+      "sha256": "dcced0768d19b604fac1a04cc192618a3acb5d44891ad5ca465d524a287339ca",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H22",
+      "path": "history/book/src/22-peasant-tribal-trade-union.html",
+      "alternate": false,
+      "sha256": "ae8d04548fb30c322fd16610a2f7006fcb73558dab803442e1525d5cb5b3aad0",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H23",
+      "path": "history/book/src/23-subhas-bose-ina-final-surge.html",
+      "alternate": false,
+      "sha256": "ba9e93204ca5ff95a43da7dead55ee952225cfe3865a72cd16d4b28127b76a43",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H24",
+      "path": "history/book/src/24-partition-independence-integration.html",
+      "alternate": false,
+      "sha256": "25529aa8f39ffc1e2f089554da184bc25a9dfeb6dfd6201e5acd074592e04349",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H25",
+      "path": "history/book/src/25-major-dynasties-of-madhya-pradesh.html",
+      "alternate": false,
+      "sha256": "f0c0b6a4888d059208c148199bd9752f22cec828d8e0a1683fc059023537cf3f",
+      "inline_svg_count": 2,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 2,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H26",
+      "path": "history/book/src/26-tribal-and-regional-freedom-fighters-of-mp.html",
+      "alternate": false,
+      "sha256": "99ab18fa947020428163ef0a269dbbad516a7806032c8883a2d3fd206d3ce97d",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H27",
+      "path": "history/book/src/27-world-heritage-and-historic-monuments-of-mp.html",
+      "alternate": false,
+      "sha256": "b0cd33d8b2571f90ac7d06045b14d3298d066aec45c6e2cdc76afbb1431c9a12",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    },
+    {
+      "id": "H28",
+      "path": "history/book/src/28-art-architecture-festivals-literature-mp.html",
+      "alternate": false,
+      "sha256": "8148f09446a647f59dfe84ac00fa1d608d9ad9262cfc272823da0f1853d5936b",
+      "inline_svg_count": 1,
+      "image_tags": [],
+      "svg_image_refs": [],
+      "figure_count": 1,
+      "acceptance": "NOT_ESTABLISHED"
+    }
+  ]
+}
