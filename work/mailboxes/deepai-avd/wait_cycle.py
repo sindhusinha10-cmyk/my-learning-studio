@@ -42,13 +42,21 @@ def snapshot():
     return seen
 
 
-def new_replies(baseline):
+def new_replies(baseline, request):
+    """Only count mail that actually answers THIS request.
+
+    A new message from a watched sender is traffic, not a reply. It counts as a
+    reply only when it carries reply_to equal to the request id, or when the
+    request id appears in its subject. Anything else is logged as traffic.
+    """
     fresh = []
-    for mid, (sender, subject, stamp) in snapshot().items():
-        if mid in baseline:
+    for mid, (sender, subject, stamp, reply_to) in snapshot().items():
+        if mid in baseline or sender not in WATCH_SENDERS:
             continue
-        if sender in WATCH_SENDERS:
-            fresh.append({'id': mid, 'sender': sender, 'subject': subject, 'time': stamp})
+        answers = (reply_to == request) or (request in subject)
+        if answers:
+            fresh.append({'id': mid, 'sender': sender, 'subject': subject, 'time': stamp,
+                          'reply_to': reply_to})
     return fresh
 
 
@@ -103,7 +111,7 @@ def main():
 
     for number in range(1, args.checks + 1):
         time.sleep(args.interval)
-        replies = new_replies(baseline)
+        replies = new_replies(baseline, args.request)
         done = outputs()
         if replies:
             state['state'] = 'REPLY_OBSERVED_REQUIRES_READING'
