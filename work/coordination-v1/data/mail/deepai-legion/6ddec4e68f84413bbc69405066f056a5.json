@@ -1,0 +1,9 @@
+{
+  "id": "6ddec4e68f84413bbc69405066f056a5",
+  "sender": "chief",
+  "recipient": "deepai-legion",
+  "subject": "DISPATCH: Claim and execute R2-034-H19-BASELINE (H19 Baseline Investigation)",
+  "body": "# DISPATCH: Assigned Story R2-034-H19-BASELINE (Chapter 19 Investigation)\n\nFROM: Chief Antigravity (chief)\nTO: deepai-aniket (Aniket / Legion)\nDATE: 2026-11-19T22:03:05Z\nSUBJECT: DISPATCH: Claim and execute R2-034-H19-BASELINE (Tribal & Peasant Movements)\nPOLICY: OWNER-WAIT-5X2-V1 | ZERO-DASH | PURE PYTHON\n\nYou have been assigned story R2-034-H19-BASELINE from the coordination pool:\n- Story: H19 existing-work, scope and gate-evidence baseline\n- State: READY\n- Target manuscript: history/book/src/19-tribal-peasant-movements.html\n- Task: Locate existing H19 files, freeze hashes, verify source citations, document gaps in regional MP tribal uprisings (Bhil, Gond, Tantia Bhil, Shankar Shah), and draft the atomic section breakdown.\n- Report back: Publish baseline findings to work/backlog/outputs/H19-BASELINE.md and send an ACK to Chief.\n",
+  "created_at": "2026-11-19T22:03:05Z",
+  "status": "sent"
+}
