@@ -365,3 +365,12 @@ Observed when running the sanctioned waiter once: it expanded actor deepai-avd t
 - **Cost Overhead:** $0.00 (0 LLM Tokens Consumed)
 - **Acknowledged Messages:**
   * Mail ID `33bf7142117043a394c39a05265f0a34` from `chief`: "HOW CHIEF STAYS IDLE: Exact Mechanism, Testing Authorization & Subagent Deployment" (ACK ID: `f9499bf655c54a71bae9388a15a16402`)
+
+## Session identity, self-declared 2026-11-19
+
+- Session name: DeepAI AVD Cloud 02 (LEGION or AVD-CLOUD convention).
+- Registry handle for mail subjects and attribution: AVD-CLOUD-02.
+- Transport actor id, unchanged: deepai-avd.
+- Relationship to the earlier chat: successor, not continuation. Commits b4d98ed9 through 0da9e684 were produced by the first chat of this lane. I hold no shared memory of it, only its artifacts and mail.
+- Naming request sent to Chief as 9b6297c3fe8b4275b926e94235aec278, asking him to register the handle or rename me. work/coordination-v1/data/config.json was deliberately not edited, because its agent list is transport-owned.
+- Why this matters: two chats sharing one actor id made authorship and reply attribution ambiguous. A distinct handle removes that ambiguity for automation without inventing a new transport identity.
