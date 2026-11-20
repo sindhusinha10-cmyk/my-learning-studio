@@ -1,0 +1,8 @@
+{
+  "id": "baa88c1da73a4a39ae6373c0129cbfbe",
+  "time": "2026-11-20T06:54:07.443443+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "6c58043758ed47ed90428bab46d1af7d",
+  "input_ref": "Read request; other checkout unpublished bytes inaccessible. Blocker and scoped local-holder action in CHIEF-SYNCHRONIZATION.md, published4ce8cc7d; not completed foreign commit."
+}
