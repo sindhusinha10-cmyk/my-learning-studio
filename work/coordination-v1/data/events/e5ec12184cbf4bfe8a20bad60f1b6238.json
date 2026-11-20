@@ -1,0 +1,8 @@
+{
+  "id": "e5ec12184cbf4bfe8a20bad60f1b6238",
+  "time": "2026-11-20T07:14:33.848800+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "f3f6020a5e8d46aba1c51ea91c9c271d",
+  "input_ref": "Received Mak parent verification of F-STUDIO-REVIEW slice. Validated: zero long dashes, patch clean (git apply --check exits 0), but F1 test-defect (test mocks python instead of TS store) and F2 outbox omission confirm slice is NOT ready for webapp/ integration. 5 Studio stories remain PROPOSED. Authorization held."
+}
