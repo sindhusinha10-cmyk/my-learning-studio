@@ -1,0 +1,8 @@
+{
+  "id": "5ff74b541c4747a5af389d763636a218",
+  "time": "2026-11-20T07:10:23.552406+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "ae6fa22daa784cf89a0aee05a29fef6e",
+  "input_ref": "Full body read; actual reply and narrow Git observations in R2-046 e860d796; identity/state preserved, Chief decision pending."
+}
