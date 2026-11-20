@@ -1,0 +1,600 @@
+{
+ "polity": [
+  {
+   "path": "polity/book/01a-historical-background.html",
+   "bytes": 123607,
+   "sha256": "852cfdde2619ea6e6e8bfbbeda7cd4ef46b72e0636ce23b05fa1e74c3a8c0496"
+  },
+  {
+   "path": "polity/book/01a-trading-company.html",
+   "bytes": 26036,
+   "sha256": "2b1e29c53ed0dda09659d18ee3b85358e7e6464e9f60d332bdbc54256ecb7e53"
+  },
+  {
+   "path": "polity/book/01b-company-rule.html",
+   "bytes": 267533,
+   "sha256": "9e0d0c90dd9b9209f9df819ca6093fce69d97a989732c9c0c42868cab9a73ffd"
+  },
+  {
+   "path": "polity/book/01b-crown-rule.html",
+   "bytes": 273295,
+   "sha256": "f6dda6fe3ffe94b69fd18ce9c8ab4dea094102435f72d96cc6207f9aa44f9622"
+  },
+  {
+   "path": "polity/book/01c-crown-and-transfer.html",
+   "bytes": 499063,
+   "sha256": "9ca54a00c63bd5fe8b285ad8b5e7a288ebca5ae402bc8fa8b305cae1ecfe6280"
+  },
+  {
+   "path": "polity/book/02-making-of-constitution.html",
+   "bytes": 92515,
+   "sha256": "da7cb21ba5b20681e1ffade10b51cb3cce12f12ebfea3cb3a6d86a2154e5b5b8"
+  },
+  {
+   "path": "polity/book/03a-the-assembly.html",
+   "bytes": 64645,
+   "sha256": "6db6e05c651033de2127bd59b054905c934356b841fb3972dd416a59130ad6f7"
+  },
+  {
+   "path": "polity/book/03b-the-charges.html",
+   "bytes": 48293,
+   "sha256": "4baacd65c7a4ce657ebb74c771356d0c08b0d657cc3c6a8a03b972cca3c53e0f"
+  },
+  {
+   "path": "polity/book/03c-the-legacy.html",
+   "bytes": 32149,
+   "sha256": "ffe64a9b472bd704f180167ff0eee8ba28875e156dc2badc05046c3340d38f92"
+  },
+  {
+   "path": "polity/book/05-preamble.html",
+   "bytes": 50792,
+   "sha256": "5655d4b7c38ced702de1f49c8b7993f6da4b9f730144fdd26ddb9a04f0d55a0b"
+  },
+  {
+   "path": "polity/book/06-citizenship.html",
+   "bytes": 38783,
+   "sha256": "98bdecdb73cd4b9ffade5f2e94c1953f024551540fb351f6e5f672108289e064"
+  },
+  {
+   "path": "polity/book/07-union-and-territories.html",
+   "bytes": 33804,
+   "sha256": "19849321e4fb9e68731ffc30b6ee148d1343e13a9323aeaaa28c97ab7d683194"
+  },
+  {
+   "path": "polity/book/08a-architecture-of-rights.html",
+   "bytes": 54572,
+   "sha256": "b4b0026fc0f7e82370fa1b4f5bc3f6fb1151b61509e67ad72d4ab8146974ba33"
+  },
+  {
+   "path": "polity/book/08b-equality-and-freedom.html",
+   "bytes": 72788,
+   "sha256": "6b1ad62cd2b98799010fdc2b6e00cac2861171fb47d3bd5d33267a3aa0c00775"
+  },
+  {
+   "path": "polity/book/08c-exploitation-religion-minorities.html",
+   "bytes": 58753,
+   "sha256": "cc06ce3c45869fc23624ad2c94888d6488d61669c800dfcd06f44f7eb8b2c153"
+  },
+  {
+   "path": "polity/book/09-dpsp.html",
+   "bytes": 35839,
+   "sha256": "7fa27ec685efb9b9f4e3b6bf7496ace9fc53e32b07315087a90653753688a4b5"
+  },
+  {
+   "path": "polity/book/10-amendment-basic-structure.html",
+   "bytes": 52742,
+   "sha256": "b684e4a6ed5586d2bb247af21bd89dbd2757186c0b4663006d55f1c3501552bc"
+  },
+  {
+   "path": "polity/book/11-system-of-government.html",
+   "bytes": 46167,
+   "sha256": "8881566cd2c9f811fd2bbfe3e77f578af801bd517312c125429469eb448cbd85"
+  },
+  {
+   "path": "polity/book/12-union-executive.html",
+   "bytes": 69865,
+   "sha256": "2bbbff4f7d535c0ea1faf7746bd6194c11da229f02ac602265c8e60df922dc90"
+  },
+  {
+   "path": "polity/book/13-union-legislature.html",
+   "bytes": 112546,
+   "sha256": "1b1bef8c9063cf210b23a5bc935124bf3e36ad50d21257a94672a59a2e32b061"
+  },
+  {
+   "path": "polity/book/14-state-executive.html",
+   "bytes": 36198,
+   "sha256": "370f01a46f3abae41693bbd49fb5074bc7967d8cdb74ce9262fb40abcabe5227"
+  },
+  {
+   "path": "polity/book/15-state-legislature.html",
+   "bytes": 49222,
+   "sha256": "76f7527830bb7ef13c3a20a6bb9a6b6be799e3e867f117efe0fe43b85e8f7217"
+  },
+  {
+   "path": "polity/book/16-supreme-court.html",
+   "bytes": 92240,
+   "sha256": "341fe59d57257c97d8be89f19b13259423949ba78fa7ef744541c979adfdb7be"
+  },
+  {
+   "path": "polity/book/17-high-courts.html",
+   "bytes": 77808,
+   "sha256": "06ef5981551633ea32e8ab141dba5abee3b49c1be6e3d39b9d88e23a0671a3a4"
+  },
+  {
+   "path": "polity/book/18-emergency.html",
+   "bytes": 43621,
+   "sha256": "7f0ef3ebdf72ebc7688fd73bad92987d035e4994fcda0571bb1c56beb4d0ae68"
+  },
+  {
+   "path": "polity/book/19-centre-state-relations.html",
+   "bytes": 102932,
+   "sha256": "037d0726f18d012d1d98488eea32be489c9e2a5b15ef461c862bb095ba0608fd"
+  },
+  {
+   "path": "polity/book/20-inter-state-relations.html",
+   "bytes": 32959,
+   "sha256": "632def9e8c10b1f16071591e16952e78fca03dc89765aad614c74e695c2d376e"
+  },
+  {
+   "path": "polity/book/21-local-government.html",
+   "bytes": 40750,
+   "sha256": "a5cca8d010a24af16a80984c357557fb420804bf0b7697b97a57e6050c2abf04"
+  },
+  {
+   "path": "polity/book/22-uts-scheduled-tribal-areas.html",
+   "bytes": 40368,
+   "sha256": "bf7eb17870a091594f6937f2bed3f75a0b5f30778cee97dcd0f874bbffbd4f37"
+  },
+  {
+   "path": "polity/book/23-constitutional-bodies.html",
+   "bytes": 63730,
+   "sha256": "c7674bc50ca3ff20cd654c58c3cd1de536e47ca5ff0b023819e56f0dedf18100"
+  },
+  {
+   "path": "polity/book/24-non-constitutional-bodies.html",
+   "bytes": 90824,
+   "sha256": "2986b14ac02dac027380c98e503def3450ba367fba3c9c32ed9ff31de542de66"
+  },
+  {
+   "path": "polity/book/25-regulatory-quasi-judicial.html",
+   "bytes": 36172,
+   "sha256": "8c411cfa8e2ca690f81e298d7bf34466720008f46b1814b8d1c56ad86e144cf2"
+  },
+  {
+   "path": "polity/book/26-elections-rpa.html",
+   "bytes": 47208,
+   "sha256": "789e34db8859aea30707b67f70a731db850129ed9cc1eb1b8989d72e5f6faac0"
+  },
+  {
+   "path": "polity/book/27-administration-governance.html",
+   "bytes": 59962,
+   "sha256": "24bd4010694805e01418856e717000b3166c4ad48d93223f3c870c0711832fd6"
+  },
+  {
+   "path": "polity/book/28a-prelims-how-and-method.html",
+   "bytes": 21104,
+   "sha256": "4363176e3db614bccc148f8a32817ea231c699405797fe0b86f9086a662b9a52"
+  },
+  {
+   "path": "polity/book/28b-prelims-upsc.html",
+   "bytes": 27757,
+   "sha256": "f6d6f843c3188e835938c4a4b97744cb673efeff6c28df5503222b45c7cb34c2"
+  },
+  {
+   "path": "polity/book/28c-prelims-mppsc.html",
+   "bytes": 28753,
+   "sha256": "f67974965b036230ff2143dcda3fa576956ef51d467e2389857bd6126ee40f27"
+  },
+  {
+   "path": "polity/book/28d-prelims-mocks.html",
+   "bytes": 13973,
+   "sha256": "5a521c07457882055752104aaa1ff391e89a6a4ce62e82cdbc78a8a7b0d5f950"
+  },
+  {
+   "path": "polity/book/28e-prelims-ledger.html",
+   "bytes": 13092,
+   "sha256": "7a68aedb007eacda43f4d2f0a5949df235e4e8b283bc0202849bd48f7f4fddf2"
+  },
+  {
+   "path": "polity/book/29a-mains-method.html",
+   "bytes": 18671,
+   "sha256": "1db9d8f2d944e2a99741e14a4b08df05cc3ff4621be34947af4df951806a8a9c"
+  },
+  {
+   "path": "polity/book/29b-mains-upsc-bank.html",
+   "bytes": 16426,
+   "sha256": "fe18823bfef2422321d7afc0d85aa961da70b7253c4a7344f9656e48e28b835c"
+  },
+  {
+   "path": "polity/book/29c-mains-models.html",
+   "bytes": 91157,
+   "sha256": "df255f923bf4921732ab36a33b06eafa4b4ea316bc07f3445372ce811a4480d5"
+  },
+  {
+   "path": "polity/book/29d-mains-mppsc.html",
+   "bytes": 12186,
+   "sha256": "0d05860a2370951e06f420317bb6baf30e4dffd50e8ddd3b1f4a4efead1d9691"
+  },
+  {
+   "path": "polity/book/29e-mains-ledger.html",
+   "bytes": 22258,
+   "sha256": "38f387eb8aa5beda50cd813d3dba0db9feb2aa81ea0909e4f1f02a5ccd1156a3"
+  }
+ ],
+ "history": [
+  {
+   "path": "history/book/01-ancient-sources-stone-age.html",
+   "bytes": 16195,
+   "sha256": "74e8d8f85f239c2845e501af6fccb0719042a03099896a4a287e19af5e7c9f53"
+  },
+  {
+   "path": "history/book/02-indus-valley-civilization.html",
+   "bytes": 8883,
+   "sha256": "83cdfa4a068f16b0d3da018a47abcfa8877c707faa9827714c52b256439d090d"
+  },
+  {
+   "path": "history/book/03-vedic-age-philosophy.html",
+   "bytes": 8762,
+   "sha256": "b876ae91ffbf362a59a4d768c3309dae523fce325242420bbcc56c3f5d9906fc"
+  },
+  {
+   "path": "history/book/04-mahajanapadas-buddhism-jainism.html",
+   "bytes": 9189,
+   "sha256": "2df6d7d17a13554a1f6801a8042b071ac5e58ebb53ec28e3fd966a67c27e2365"
+  },
+  {
+   "path": "history/book/05-mauryan-empire-ashoka-dhamma.html",
+   "bytes": 39852,
+   "sha256": "4f2a5a0b5d260034998366bc403a604ae991c31e843a03d5e0b0f83aa2cbf21c"
+  },
+  {
+   "path": "history/book/06-post-mauryan-dynasties-art.html",
+   "bytes": 8972,
+   "sha256": "bd72c54ad5fed99429acf74b9210740c42faae93c2a7e729378a54d09637f539"
+  },
+  {
+   "path": "history/book/07-gupta-empire-classical-age.html",
+   "bytes": 25741,
+   "sha256": "ef782c330823802f1d46ece06167787718c4b8f0c707dc1466f7da3c104a28ef"
+  },
+  {
+   "path": "history/book/08-post-gupta-harsha-kannauj.html",
+   "bytes": 9535,
+   "sha256": "b3ed2890707c8d671353699c326d40ebe42ab456eaf1090994340cd3ef04e26d"
+  },
+  {
+   "path": "history/book/09-delhi-sultanate.html",
+   "bytes": 20907,
+   "sha256": "6b6dd5f288e6aead5d7ba3faed34e2b9e0c0715e58d7a916ac7bc41954cda89b"
+  },
+  {
+   "path": "history/book/10-vijayanagara-bahmani.html",
+   "bytes": 18639,
+   "sha256": "6c9170cea1e77ebf3d998c2ed4b83fbbbf6559fc9d0980b92fa19c754ebb01f0"
+  },
+  {
+   "path": "history/book/11-mughal-empire.html",
+   "bytes": 25328,
+   "sha256": "8e3034a9b616f6dc644e029a480c4daa05f7afe044531df565db0dae9edb788d"
+  },
+  {
+   "path": "history/book/12-bhakti-sufi.html",
+   "bytes": 10241,
+   "sha256": "34333db92741206536e7baf42dbcd40974afc204e8a8fbb81548e9ef6734d9d5"
+  },
+  {
+   "path": "history/book/13-maratha-empire.html",
+   "bytes": 25386,
+   "sha256": "3c79f7ddd83758b9731cb8bb4a062d7ca4eb5b433735e04d41f28db156dfb933"
+  },
+  {
+   "path": "history/book/14-late-mughal.html",
+   "bytes": 10311,
+   "sha256": "9f03c1fc797b6fcd14c44a0221ff30d1a2588006651943325f9200414cd006bb"
+  },
+  {
+   "path": "history/book/15-sikh-empire.html",
+   "bytes": 10512,
+   "sha256": "3b31aec76999e57c66cbe1c8a1f8ec8f52b2a9a02d2a30816a406b86b39ad2c7"
+  },
+  {
+   "path": "history/book/16-advent-europeans-expansion-v2.html",
+   "bytes": 131540,
+   "sha256": "1b761b4f8c0d34bf29d3332b1cddc02d033a1452aa76bb5d23523b597f3b5c7d"
+  },
+  {
+   "path": "history/book/16-advent-europeans-expansion.html",
+   "bytes": 56420,
+   "sha256": "0326a32c03c0fde0de902646220e86d33907a9963b789fba90f9bb8c8447c1e0"
+  },
+  {
+   "path": "history/book/17-great-revolt-1857.html",
+   "bytes": 54211,
+   "sha256": "8fdbbe0482158b48665f1ad263a1009767138bae7ec38b23610447ba4031a9e1"
+  },
+  {
+   "path": "history/book/18-socio-religious-reform-movements.html",
+   "bytes": 27959,
+   "sha256": "75fa4d83a42e34adb03e497074434faa25ec0723e999c1147ce8b2c7c095d258"
+  },
+  {
+   "path": "history/book/19-early-nationalism-inc.html",
+   "bytes": 28212,
+   "sha256": "e71a4bc565974c9ee502e18b6614b52df81479af69b9a9325bb88c5a754ce60d"
+  },
+  {
+   "path": "history/book/20-gandhian-era-mass-movements.html",
+   "bytes": 30638,
+   "sha256": "9a4e0def3f265ce8da46737bf3fbfe13be63c197bf094c32c718573ce4671b22"
+  },
+  {
+   "path": "history/book/21-revolutionary-movements.html",
+   "bytes": 28760,
+   "sha256": "19b89a85a37c2d27a6a47bfcbca13b3aa924736a55157fc1f3720eb72cb9f558"
+  },
+  {
+   "path": "history/book/22-peasant-tribal-trade-union.html",
+   "bytes": 28312,
+   "sha256": "76e841caf5e488a77f3bf749afea6e2cbc2afb9eab5bb9ac5e67607f04211ba1"
+  },
+  {
+   "path": "history/book/23-subhas-bose-ina-final-surge.html",
+   "bytes": 28039,
+   "sha256": "755f573e47d7a839ea23d45369cf5f028cde5b44a6c1f78469b0727251747bd4"
+  },
+  {
+   "path": "history/book/24-partition-independence-integration.html",
+   "bytes": 30045,
+   "sha256": "25872d0192ccf3d5d656b2d01b48b079b4510fbffc733aff3b9826992310632b"
+  },
+  {
+   "path": "history/book/25-major-dynasties-of-madhya-pradesh.html",
+   "bytes": 62295,
+   "sha256": "f490e243099c2cd41869a87c9711da6c4a17bc3524232d38c44860639535f651"
+  },
+  {
+   "path": "history/book/26-tribal-and-regional-freedom-fighters-of-mp.html",
+   "bytes": 50620,
+   "sha256": "5401a557e3ee8cda39c9dfa4b0d4d7b9d41c26f7eefe3ca78faa413a362c0078"
+  },
+  {
+   "path": "history/book/27-world-heritage-and-historic-monuments-of-mp.html",
+   "bytes": 48277,
+   "sha256": "37a26a2a4af576792c827547c212b7a2a2e0204ab7bb1d6aa5b8ada19aa133e7"
+  },
+  {
+   "path": "history/book/28-art-architecture-festivals-literature-mp.html",
+   "bytes": 55227,
+   "sha256": "869d84cc787e0acc16ed1fa8d0cc42439a1bdeabacdc43cbb9b56ed7a276fa62"
+  }
+ ],
+ "economy": [
+  {
+   "path": "economy/book/01-macro-foundations.html",
+   "bytes": 18956,
+   "sha256": "b40a2af2a05ef70816295b3680e68bad3ec7146b6b169bedecd1a3918edc3bb5"
+  },
+  {
+   "path": "economy/book/01-national-income-aggregates.html",
+   "bytes": 51013,
+   "sha256": "9563b298f67cee2e67e1f74f46d85ba87eca5df120c08d53fcc965f58ec77035"
+  },
+  {
+   "path": "economy/book/02-price-indices-and-macro-stability.html",
+   "bytes": 56401,
+   "sha256": "98756bef95aa9abc379e7d74062d42356089f62f73050a8a88894ec0a14a095a"
+  },
+  {
+   "path": "economy/book/03-growth-planning-structural-change.html",
+   "bytes": 63231,
+   "sha256": "e454e902f2788698470326a1e85275dde022a16311ae047d534c0eb7e72cc260"
+  },
+  {
+   "path": "economy/book/04-poverty-work-human-development.html",
+   "bytes": 37412,
+   "sha256": "c3cafb08c6268c6d6c9cef3efcc72b5967190569553ca584b2a0496b506dae44"
+  },
+  {
+   "path": "economy/book/05-budget-tax-expenditure.html",
+   "bytes": 29944,
+   "sha256": "00e4e41273dd65c12cc0988bd04052d3eab13b94ddb310c5767ae708c268afd9"
+  },
+  {
+   "path": "economy/book/06-deficits-debt-fiscal-federalism.html",
+   "bytes": 21219,
+   "sha256": "f5da0ec550229f89c01b7d6d17d16ed21c1bedb2300860c133edc165f65d2548"
+  },
+  {
+   "path": "economy/book/07-money-inflation-rbi.html",
+   "bytes": 35002,
+   "sha256": "38453b117199e168c4a5f7b75cfc29b64623f061364fc2c4a3559b05a5313117"
+  },
+  {
+   "path": "economy/book/08-banking-markets-inclusion.html",
+   "bytes": 21250,
+   "sha256": "126e413bf32c43a75dc0ea746215df3c66fe5deb6e2ae4b1f3c9309065316a5e"
+  },
+  {
+   "path": "economy/book/09-land-agriculture-climate.html",
+   "bytes": 29639,
+   "sha256": "98901b279ad194ae6f47f4f62c2939441f665c09dfe6c5043ff20c861f4bfa76"
+  },
+  {
+   "path": "economy/book/10-agri-inputs-institutions-innovation.html",
+   "bytes": 19780,
+   "sha256": "90e55082b67a42a5a3e7c30dcdf9ce92f0eff9522a30b6b1c2da55f77a51fb87"
+  },
+  {
+   "path": "economy/book/11-agri-markets-value-chains.html",
+   "bytes": 16738,
+   "sha256": "c7c70209f6260c6155a4c98fe47dd01cd25d809f50ab0621f41c16ba99393943"
+  },
+  {
+   "path": "economy/book/12-food-security-allied-livelihoods.html",
+   "bytes": 22080,
+   "sha256": "c1b53907c1255d12d5edbef21e37f9bd6bebb7dcf1c2db42098b6f595bc95e91"
+  },
+  {
+   "path": "economy/book/13-industrial-policy-disinvestment.html",
+   "bytes": 26665,
+   "sha256": "ce928f1985e280218bb4e73a09b63e880faf4e210efb11ad7891d42a32620da6"
+  },
+  {
+   "path": "economy/book/13-industry-msme-jobs.html",
+   "bytes": 10688,
+   "sha256": "6f7fe12b79bdcf10f3f7a8995d07e2ae5b3851485240571aa78910ddb4a95e16"
+  },
+  {
+   "path": "economy/book/14-infrastructure-energy-logistics.html",
+   "bytes": 10400,
+   "sha256": "a4d2ffc7761cf84f54a92af5d3c80ff38862723317365f4d93195f13553c953e"
+  },
+  {
+   "path": "economy/book/14-infrastructure-logistics.html",
+   "bytes": 25196,
+   "sha256": "d516dc78c3b57fbbddff78d965487db8e7faa9ca698b4b5e0896425221d71015"
+  },
+  {
+   "path": "economy/book/15-services-digital-tourism.html",
+   "bytes": 11076,
+   "sha256": "1788b3be583d940cba32525bfb7997f66958f7271e9ef151806617540f83c857"
+  },
+  {
+   "path": "economy/book/15-services-sector-gig-economy.html",
+   "bytes": 11076,
+   "sha256": "1788b3be583d940cba32525bfb7997f66958f7271e9ef151806617540f83c857"
+  },
+  {
+   "path": "economy/book/16-external-sector-bop-forex.html",
+   "bytes": 16041,
+   "sha256": "b0a2b9df129a5778b3625d1afc51748906186865045c5fc370a56311a66d4831"
+  },
+  {
+   "path": "economy/book/16-external-sector-global-order.html",
+   "bytes": 13774,
+   "sha256": "09cc25ccecd7ef909997b35cbf8864a592011de2e8a1f4f75331effc3fa46c12"
+  },
+  {
+   "path": "economy/book/17-mp-macro-profile.html",
+   "bytes": 10410,
+   "sha256": "abae61ad4fd297bf0a771d5c0111d949d9d4155302212e2222da2a3d6fd29471"
+  },
+  {
+   "path": "economy/book/17-mp-macroeconomic-profile.html",
+   "bytes": 10410,
+   "sha256": "abae61ad4fd297bf0a771d5c0111d949d9d4155302212e2222da2a3d6fd29471"
+  },
+  {
+   "path": "economy/book/18-mp-agriculture-irrigation.html",
+   "bytes": 10786,
+   "sha256": "4993ca9d2e3b97479f6f99d984770bb6f7e271afadbf8239c6c3958ad651db08"
+  },
+  {
+   "path": "economy/book/18-mp-agriculture-water-food.html",
+   "bytes": 10306,
+   "sha256": "1fc2ef4838c6f3b23e358597afff8915169afbf98f45a44b0200a2384d90b2e6"
+  },
+  {
+   "path": "economy/book/19-mp-industry-msme-investment.html",
+   "bytes": 13370,
+   "sha256": "25ea83c68c192271426fecc23624abc964520edec1f9b5508208a24691998cda"
+  },
+  {
+   "path": "economy/book/19-mp-mandi-bhavantar-scheme.html",
+   "bytes": 13370,
+   "sha256": "25ea83c68c192271426fecc23624abc964520edec1f9b5508208a24691998cda"
+  },
+  {
+   "path": "economy/book/20-mp-industrial-corridors.html",
+   "bytes": 11206,
+   "sha256": "f9b77be979f53e8c29c6b012d8834781cfad6f086fd536623f9fbf9d4dbb5087"
+  },
+  {
+   "path": "economy/book/20-mp-natural-resources.html",
+   "bytes": 11206,
+   "sha256": "f9b77be979f53e8c29c6b012d8834781cfad6f086fd536623f9fbf9d4dbb5087"
+  },
+  {
+   "path": "economy/book/21-mp-human-development-skills.html",
+   "bytes": 13303,
+   "sha256": "a1af771d04399ee05c7a16a6b90e4dc86e709041f6bd26eaf1c229c79f5fb77c"
+  },
+  {
+   "path": "economy/book/21-mp-tribal-rural-economy.html",
+   "bytes": 23630,
+   "sha256": "b8f45ccae20a82f3325a9953d30c5d1ccf812f693d5fb249c4daae01126294a1"
+  },
+  {
+   "path": "economy/book/22-mp-rural-urban-tribal-economies.html",
+   "bytes": 11411,
+   "sha256": "43bbba663564373b66a63de2c79a645390596f75fb90f2a0cb8fa439d8a74dd3"
+  },
+  {
+   "path": "economy/book/22-mp-welfare-dbt-schemes.html",
+   "bytes": 11411,
+   "sha256": "43bbba663564373b66a63de2c79a645390596f75fb90f2a0cb8fa439d8a74dd3"
+  },
+  {
+   "path": "economy/book/23-mp-public-finance-administration.html",
+   "bytes": 11598,
+   "sha256": "6c21e1f0f2e44adc2da7b166553a131d28cc4dc33c8a9fa87ed6f7429f551287"
+  },
+  {
+   "path": "economy/book/23-mp-state-finance-budget.html",
+   "bytes": 22341,
+   "sha256": "e9803d8b6b9608fa26d1a32ae3d3ef253a6c98f168248f702b23056c11ac05bf"
+  },
+  {
+   "path": "economy/book/24-statistics-evidence.html",
+   "bytes": 32560,
+   "sha256": "150636160e578b93789a69d17b02e4cb75324adfea942be748064ac520fb6894"
+  },
+  {
+   "path": "economy/book/25-schemes-delivery-systems.html",
+   "bytes": 14010,
+   "sha256": "ecb71ebb914584e660f281f55b262edfd5581dd50d768fc636b2d9b5d4c7565e"
+  },
+  {
+   "path": "economy/book/26-budgets-surveys-current-economy.html",
+   "bytes": 13985,
+   "sha256": "e33f8a981fa64ce4423f399e3f9f285d8781fef8da256d3e4c46ddd470df4d6e"
+  }
+ ],
+ "language/english": [
+  {
+   "path": "language/english/book/00-primer-sentence-anatomy.html",
+   "bytes": 15409,
+   "sha256": "04f6f065010826446884754481db5b24233d93dc7cbe4cccc7111c9cbbd0e15a"
+  },
+  {
+   "path": "language/english/book/01-grammar-foundations.html",
+   "bytes": 22165,
+   "sha256": "6a41ec5f83c2b2cf6ebbf0bd0ba3812cbe16ae67a3d16298cf31d7e67b97a41e"
+  },
+  {
+   "path": "language/english/book/06-prepositions-phrasal-verbs.html",
+   "bytes": 13518,
+   "sha256": "e6d11b69cc59f730b93f773a4ac99813d0fe7a86a66a48b11ccd0fd5858f4131"
+  },
+  {
+   "path": "language/english/book/07-articles-determiners-modifiers.html",
+   "bytes": 14118,
+   "sha256": "6157f1b16352d01db70ba54af76f2fb367d27cce457a669fe5d5d76fae1a7f9e"
+  },
+  {
+   "path": "language/english/book/08-sentence-correction.html",
+   "bytes": 16071,
+   "sha256": "89f62f28c3c5b22535be59b51c3af4e51b0f726949c2b4532d51d1ae7ff42d33"
+  },
+  {
+   "path": "language/english/book/09-vocabulary-comprehension.html",
+   "bytes": 16798,
+   "sha256": "9f3e583ab9a62b7681b3ab0587d13e328f5eab7a811f90cfee29ad2737866a90"
+  },
+  {
+   "path": "language/english/book/10-composition-translation.html",
+   "bytes": 19692,
+   "sha256": "f3e65e4ae7ac6789e0ca84c7120d59f2307a2cc182cdc8910ff50b3c6f532658"
+  }
+ ]
+}
