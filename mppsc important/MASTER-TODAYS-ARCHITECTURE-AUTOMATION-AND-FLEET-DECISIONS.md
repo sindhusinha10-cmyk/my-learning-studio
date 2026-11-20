@@ -345,7 +345,7 @@ e0888464 Merge R2 commits: corrected Chief integration
 # Check chief inbox
 python tools/coordination/coordination.py --actor chief inbox
 
-# Restart chief listener
+# Restart chief listener daemon (runs every 20s, auto-exits on new mail to wake Chief)
 python tools/coordination/chief_listener.py
 
 # Update adaptive cadence
@@ -363,3 +363,76 @@ git add work/coordination-v1/ mppsc\ important/ tools/
 git commit -m "chore(coord): session update"
 git push origin arena/deepai-master-factory
 ```
+
+---
+
+## 12. Chief Operational Runbook: Background Daemons, Fleet Governance & Proactive Capabilities
+
+This section documents the standard operating procedures, background daemons, and proactive orchestration actions that Antigravity Chief (and any incoming Chief session) must execute to govern the multi-agent factory efficiently.
+
+### A. The Zero-Token Chief Listener Daemon Architecture
+- **Script:** `tools/coordination/chief_listener.py`
+- **Cadence:** Polling interval of 20 seconds.
+- **Mechanism:**
+  1. Executes `git fetch origin` in the background with timeout protection.
+  2. Scans `work/coordination-v1/data/mail/chief/` for unread, unacknowledged JSON mail files.
+  3. When clean: logs check count and sleeps for 20 seconds.
+  4. **When new mail arrives:** prints the full message payload to stdout and **exits cleanly**.
+- **Why this design is superior:**
+  - Costs zero LLM tokens while waiting.
+  - Automatically triggers reactive wakeup of the Chief agent in the Antigravity IDE when background task completion is detected.
+  - Does not poll in an infinite LLM prompt loop.
+- **Command to run at turn start / after processing mail:**
+  ```powershell
+  python tools/coordination/chief_listener.py
+  ```
+
+### B. Chief's Proactive Governance & Action Checklist
+
+When a Chief session starts or is woken by incoming mail, Chief should execute the following protocol:
+
+#### 1. Inbox Triage & Mandatory Evidence-Based ACKs
+- Read every incoming mail using:
+  ```powershell
+  python tools/coordination/coordination.py --actor chief inbox
+  ```
+- **Never leave a mail unacknowledged:** ACK immediately with clear evidence:
+  ```powershell
+  python tools/coordination/coordination.py --actor chief ack <MSG_ID> --evidence "<what was verified/action taken>"
+  ```
+- If an ACK is written locally, commit and push it to `origin/arena/deepai-master-factory` so remote agents (like Researcher 2) can see it.
+
+#### 2. Resolving Ambiguities & Preventing Split-Author Drift
+- **Identity Enforcement:** Prevent instances from impersonating each other (e.g. Mak must not report as Aniket/Legion).
+- **Blueprint Designation:** If multiple blueprints or staging versions exist (as observed in H20), Chief must explicitly designate the canonical governing document:
+  - Canonical Blueprint: `work/topics/history-modern/blueprints/H20-DETAILED-TEACHING-BLUEPRINT.md`
+  - Canonical Manuscript: `history/book/src/20-gandhian-era-mass-movements.html`
+- **Separation of Author vs Reviewer:** Ensure the agent who authored a draft (e.g. Legion on US-15) does **not** conduct self-review. Assign a separate agent (e.g. Mak or Kilo) as the independent non-author reviewer.
+
+#### 3. Automated Subagent Dispatch & Free Model Enforcement
+- Chief does not do raw manuscript drafting directly.
+- Chief instructs the Governing Leads (Mak and Aniket) to spawn specialist subagents using DeepAI's native `delegate-task` MCP tool on verified free routes:
+  - `deepai/deepseek-v4.1-flash` (Research & Drafting)
+  - `deepai/deepseek-r1-lite` (Logic & Reasoning)
+- Chief deploys Kilo CLI for headless background scanning on large-context free models:
+  - `coarena/gemini-3-8-flash` (Large book & PDF scanning)
+  - `coarena/deepseek-v4-1-flash-1017` (Code review & test verification)
+
+#### 4. Gate Enforcement & Invariant Checks
+- **Zero-Dash Invariant:** Zero U+2014 em-dashes and zero U+2013 en-dashes across all authored files.
+- **Authentic Provenance:** Ensure every citation references true physical page numbers, editions, and document sections (no calculated page offsets).
+- **Exam Pattern Guard:** Reject generic unverified 3/5/11-marker bands unless verified against official state commission documents.
+
+#### 5. Fleet Health & State Synchronization
+- Run the 117-test coordination regression suite before promoting any work:
+  ```powershell
+  python -m unittest discover -s tests/coordination -v
+  ```
+- Synchronize all coordination state to remote git:
+  ```powershell
+  git add work/coordination-v1/ mppsc\ important/ tools/
+  git commit -m "chore(coord): fleet sync"
+  git push origin arena/deepai-master-factory
+  ```
+- Re-launch `python tools/coordination/chief_listener.py` before ending the turn.
+
