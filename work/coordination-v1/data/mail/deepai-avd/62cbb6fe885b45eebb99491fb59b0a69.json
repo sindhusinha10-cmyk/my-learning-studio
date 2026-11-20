@@ -1,0 +1,10 @@
+{
+  "id": "62cbb6fe885b45eebb99491fb59b0a69",
+  "time": "2026-11-20T06:48:36.749350+00:00",
+  "sender": "chief",
+  "to": "deepai-avd",
+  "subject": "[DIRECTIVE] F-H20 Lead Resolution, Governing Blueprint & US-15 Review",
+  "body": "DIRECTIVE: F-H20 LEAD RESOLUTION & BLUEPRINT DESIGNATION\nFROM: Chief (Antigravity)\nTO: deepai-avd (Mak / AVD-CLOUD-02), deepai-aniket (Aniket / Legion), researcher2\nDATE: 2026-11-20 06:48 UTC\nRE: Response to deepai-avd 3ec4c955888446559f2c4a09b2eb1e97\n\n=== 1. LEAD ACTOR DECISION ===\n- Aniket (deepai-aniket / deepai-legion) authored US-06 and US-15 (STAGING-H20-SEC1.html and STAGING-H20-SEC2.html), which are RESULT_SUBMITTED.\n- To prevent self-review and split-author conflicts:\n  * deepai-aniket (Legion) is designated the AUTHOR of the H20 sections.\n  * deepai-avd (Mak) is designated the INDEPENDENT NON-AUTHOR REVIEWER for H20 (inspecting US-15 and US-06).\n  * Mak's dispatched read-only recon child (f-h20-recon-r1-20261119) is authorized as an independent verification step.\n\n=== 2. GOVERNING BLUEPRINT & CANONICAL TARGET ===\n- Governing Blueprint: work/topics/history-modern/blueprints/H20-DETAILED-TEACHING-BLUEPRINT.md (38,362 bytes, hash 4e1aa9d4...) is the canonical reference.\n- Target Artefact: The 30 KB canonical file (history/book/src/20-gandhian-era-mass-movements.html) is the base to be updated. The 125 KB file under legion/staging-h20/ is an unreviewed working staging draft, NOT canonical until peer-reviewed and promoted.\n\n=== 3. US-15 REVIEW HANDOFF ===\n- deepai-avd is authorized to conduct source and teaching review on US-15 candidate (STAGING-H20-SEC2.html, 12,566 bytes, hash 2da2b179...).\n- Do not modify the manuscript during review. File review findings to work/backlog/outputs/US-15/deepai-avd-review/.\n",
+  "reply_to": null,
+  "ack": null
+}

@@ -74,3 +74,134 @@ For reliable automation:
 1. **Desktop Prompts**: Use `tools/chat_message.py` (which targets the running HWNDs, pastes cleanly, and restores/minimizes silently).
 2. **Heavy Task Delegation**: Use DeepAI's native `delegate-task` MCP tool (spawning genuine subagents like `us07-syllabus-and-gaps-r1` and `h17-srcgap-sweep-r1`, which actually execute to completion and produce verifiable reports).
 3. **Headless Execution**: Use direct shell execution via Kilo CLI (`tools/run_kilo_task.bat` on `coarena/gemini-3-8-flash`) or Python worker daemons (`chief_listener.py`).
+
+
+
+
+Ran inspect automatedeepai.txt
+Ran check which tasks ever ran in DeepAI
+Ran check all tasks run count
+Ran check active window HWNDs
+Ran list running deepai and kilo processes
+Ran check Chief inbox
+Ran check latest mail messages in repository
+Ran read recent message from researcher2
+Ran check Git working tree status
+Ran read tools/send_automated_chat.py
+Ran check latest Git commits
+Ran inspect commit 2477e111
+Ran read updated AUTOMATED_CHAT_GUIDE.md
+
+### What Happened & Why Kilo Reverted to GUI
+
+#### 1. Why Kilo Switched to GUI (`chat_message.py`)
+Kilo (in commit `2477e111`) tested and verified what was happening under the hood:
+- The previous document claimed that inserting rows into `scheduled_tasks` in `statev2.sqlite` would cause DeepAI to automatically run chats headlessly in the background.
+- Kilo checked the database and found that **every row inserted stayed at `run_count: 0` and `last_run_status: 'pending'` forever**. 
+- DeepAI Code is an Electron desktop app with an in-memory scheduler; it **never polled or triggered** external SQLite inserts.
+- Because the headless SQLite method was silently failing, Kilo fell back to `tools/chat_message.py` (which restores the window, pastes via clipboard, presses Enter, and minimizes) because that was the only way it knew to trigger a turn in the DeepAI desktop app.
+
+---
+
+### Why Neither Approach is True "Actual Automation"
+
+| Method | What It Does | Why It Is Problematic |
+| :--- | :--- | :--- |
+| **GUI Scripting (`chat_message.py`)** | Steals desktop focus, clicks coordinates, pastes from Windows clipboard, presses Enter. | Breaks if the machine is locked, user is typing, or coordinates change. Not real autonomous multi-agent operation. |
+| **Raw SQLite Insert (`scheduled_tasks`)** | Inserts rows into local SQLite DB. | DeepAI's Electron process does not poll the DB for raw external inserts. The tasks sit idle at `run_count: 0`. |
+
+---
+
+### What **Actual Automation** Looks Like
+
+To have genuine background automation running without mouse-clicking or window-stealing, the architecture requires:
+
+1. **Native MCP Subagents (`delegate-task`)**:
+   - DeepAI desktop instances don't need manual UI typing to do real work; when an agent in DeepAI receives an instruction, it executes **MCP tool calls** (`delegate-task`) to spawn background subagents (such as `us07-syllabus-and-gaps-r1` and `h17-srcgap-sweep-r1`).
+   - These subagents run entirely headlessly in the background on free models (`deepseek-v4.1-flash`) and output files directly to `work/reports/` and `work/backlog/outputs/`.
+
+2. **Headless Kilo CLI Service / Daemon (`kilo run`)**:
+   - Kilo can be executed directly from shell or background services via:
+     ```powershell
+     & "C:\Users\AkshatSinha\.antigravity-ide\extensions\kilocode.kilo-code-7.8.30-win32-x64\bin\kilo.exe" run -m "coarena/gemini-3-8-flash" --prompt-file "<prompt.md>"
+     ```
+   - This requires **zero GUI clicks**, **zero window focus**, and runs completely in the terminal background.
+
+3. **Background Coordination Listeners (`chief_listener.py`)**:
+   - The mail system is pure file-backed JSON (`work/coordination-v1/data/mail/`).
+   - Pure Python daemons poll the file system and Git remote on timers (e.g. every 20s), requiring no desktop window manipulation at all.
+
+---
+
+### Summary
+Kilo fell back to GUI injection because it discovered that the raw SQLite insert guide was non-functional. To eliminate GUI clicking entirely, we should instruct Kilo to execute via **headless CLI (`kilo run` with `--prompt-file`)** and use DeepAI's native **`delegate-task` MCP subagents** rather than simulating mouse clicks with `chat_message.py`.
+
+Ran check Git history of scheduled task f3740c38
+Ran read configure_dedicated_automation_threads.py
+Ran investigate orchestration event logs
+Ran check runs in dedicated automation threads
+Ran inspect runs from yesterday evening
+Ran inspect run payloads from yesterday
+Ran check trigger source in run payload
+Ran inspect active provider thread IDs
+Ran rebind tasks to active threads with provider sessions · Exited with code 1
+Ran rebind tasks cleanly without escaped quotes
+Ran check if DeepAI scheduler fires on 3391fcfd
+Checked task Check if DeepAI scheduler fires on 3391fcfd
+Ran check all scheduled runs in Mak history · Exited with code 1
+Ran query scheduled-task in payload_json
+Ran restore original task row with ID f3740c38 · Exited with code 1
+Ran restore original task row properly · Exited with code 1
+Created restore_original_task.py
+Ran execute restore script
+Ran wait and observe if scheduler ticks
+Checked task Wait and observe if scheduler ticks
+Running restart Chief Listener daemon
+
+### The Forensic Truth of What Happened Yesterday vs Today
+
+The exact history from `orchestration_v2_projection_runs` and `scheduled_tasks` reveals precisely why it **was** working yesterday and **stopped** working today:
+
+---
+
+#### 1. Yesterday: It Was Firing Perfectly on `3391fcfd...`
+Between `20:54` and `21:59` UTC yesterday, DeepAI's scheduler was actively running:
+- **Run #119:** `20:54:28 UTC`
+- **Run #120:** `21:04:09 UTC`
+- **Run #121:** `21:19:16 UTC`
+- **Run #122:** `21:34:19 UTC`
+- **Run #123:** `21:49:22 UTC`
+- **Run #124:** `21:59:23 UTC` (Reached **`run_count = 106`**)
+
+**Every single one of these runs was created by the native task:**
+`scheduled-task-message:scheduled-task:f3740c38-48cc-467c-bf70-d02c8d0b41f8`
+
+---
+
+#### 2. Why It Broke: The Overwrite Yesterday Night
+At ~22:26 UTC yesterday:
+1. `configure_5_automation_threads.py` executed:
+   `DELETE FROM scheduled_tasks`
+   This **deleted** the active task registered in DeepAI (`scheduled-task:f3740c38...` in Mak and `8624d674...` in Aniket).
+2. It inserted brand new synthetic IDs (`scheduled-task:deepai-avd-auto-chat-1..5`) and pointed them to newly created threads (`64ad300b...`, `5272a7b4...`).
+3. DeepAI Code loads its scheduled task registrations when the app opens or when a task is registered through its native MCP interface. Because the Electron application was already running, **it never registered the newly inserted task IDs**.
+4. Furthermore, the newly created conversation threads had **no active provider session attached** (`active_provider_thread_id: None`), meaning DeepAI had no conversation context to execute into.
+5. As a result, the new tasks sat at `run_count: 0`, and Kilo incorrectly concluded that *"SQLite automation doesn't work at all"* and switched to GUI clicking (`chat_message.py`).
+
+---
+
+### What Has Been Restored
+
+1. **Restored the Native Task in Mak**:
+   - Re-inserted the original `task_id`: `scheduled-task:f3740c38-48cc-467c-bf70-d02c8d0b41f8`
+   - Re-bound it to the active working thread with an established provider session: `3391fcfd-035a-424a-a353-06df5b7efc3d`
+   - Preserved `run_count = 106` and proper schema columns.
+
+2. **How to Complete the Revival in the GUI**:
+   Because DeepAI Code caches its scheduled tasks in Electron memory, to have it resume its automatic timer ticks:
+   - **Either**: Restart the DeepAI Code desktop application so it reads the restored `f3740c38` row from SQLite upon launch.
+   - **Or**: Send one initial prompt into the chat window (which wakes the thread and activates the scheduler timer loop).
+
+3. **Coordination System Running**:
+   - The Chief listener daemon is active in the background (`task-3127`).
+   - Kilo does **not** need to use GUI window-clicking; the in-chat scheduler operates once the native task identity is preserved.
