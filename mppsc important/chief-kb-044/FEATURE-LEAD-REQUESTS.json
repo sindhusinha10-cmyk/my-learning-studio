@@ -1,0 +1,67 @@
+{
+  "owner_direction": "FourboundedfeatureleadsbeforeChiefhandover",
+  "requests": [
+    {
+      "feature_id": "F-EVIDENCE",
+      "requested_actor": "deepai-avd",
+      "requested_identity": "Mak / actual DeepAI AVD",
+      "packet": "work/coordination-v1/prompts/feature-leads-044/01-MAK-EVIDENCE.md",
+      "status": "REQUESTED_PENDING_ACTUAL_IDENTITY_CAPABILITY_ACK_AND_CLAIM",
+      "tasks": [
+        "Reconcile US07/source docket and existing H16/H17/H18 source returns. Stage a canonical source identity/edition/rights/read-status inventory and first actual book/topic cursor, not a new whole-library bucket. Keep US07 PROPOSED/null unless legitimately changed; research-support reports are not its accepted result.",
+        "Inspect an actual official syllabus/version through permitted readable extraction, OCR or real page-image review. Separate coaching outline from official authority and printed/PDF locators. Unknown/unread stays unknown; no current marks/word limits certified from coaching.",
+        "Complete one real topic x relevant book span comparison with supported-present KEEP, missing relevant deltas, unsupported/conflict/prerequisite/visual-twin issues and current block hashes. Trace SUPPORTED_REPO back to underlying source; preserve contradictions, no circular corroboration.",
+        "Deliver current source/topic ledger, proposed scoped corrections and next cursor. Request an actual different qualified content reviewer and return factual/teaching limits. Do not accept own H16/H17 author repairs or count own child as independent approval."
+      ],
+      "reviewer": "PENDING_DIFFERENT_ELIGIBLE_ACTUAL_PEER",
+      "parallelism": "Only after real profile/context independence and capacity verified; otherwise queue."
+    },
+    {
+      "feature_id": "F-H20",
+      "requested_actor": "deepai-aniket",
+      "requested_identity": "Aniket / Legion actual single clone",
+      "packet": "work/coordination-v1/prompts/feature-leads-044/02-ANIKET-H20.md",
+      "status": "REQUESTED_PENDING_ACTUAL_IDENTITY_CAPABILITY_ACK_AND_CLAIM",
+      "tasks": [
+        "Reconcile actual Aniket/Legion alias and current US04/US06/US09/US15 states. Preserve submitted H20Sec1/Sec2 bytes/owners; do not restart US15 from an old DISPATCH.md. Revalidate exact current artifact identity.",
+        "Complete existing US15 source-backed review handoff: actual source editions/pages for regional claims, input/blueprint refs, actual child output, positive/negative checks and NOT_RUN, claim-history uncertainty and source/teaching review request. No new manuscript writes from this handoff task.",
+        "Compare actual declared H20 scope to questions/prerequisites/approved boundaries, reuse existing source/visual/teaching findings and propose only real missing atomic deltas. Do not copy H19 tribal misdispatch into INC/H20. New authoring waits for legitimate scope/claim and required blueprint gates.",
+        "Execute first genuinely authorized bounded delta or independent advisory review outside own authorship, as actual capacity permits. Assemble accepted H20 outputs only after real different reviewer acceptance; coordinate with Studio lead on stable topic/block inputs. Source/teaching/browser/AT/print/human acceptance distinct."
+      ],
+      "reviewer": "PENDING_DIFFERENT_ELIGIBLE_ACTUAL_PEER",
+      "parallelism": "Only after real profile/context independence and capacity verified; otherwise queue."
+    },
+    {
+      "feature_id": "F-OPERATIONS",
+      "requested_actor": "kilo-aniket",
+      "requested_identity": "Actual Kilo engineering session via kilo-aniket route",
+      "packet": "work/coordination-v1/prompts/feature-leads-044/03-KILO-OPERATIONS.md",
+      "status": "REQUESTED_PENDING_ACTUAL_IDENTITY_CAPABILITY_ACK_AND_CLAIM",
+      "tasks": [
+        "Reproduce canonical READY+assignee/status conflicts and H19 INC versus tribal dispatch using040/041read-onlychecks, preserving current owner/event history. Design explicit reservation/claim transition rather than blindly clearing owners.",
+        "Implement only legitimately claimed scoped canonical claim/dispatch correction and receiver-compatible migration: one serialized/fenced winner, current dependencies/identity/scope/byte checks, no reset of submissions or implicit authority. Actual actor/config compatibility verified.",
+        "Surface malformed/UTF16/missing-field/transport records as structured diagnostics; do not silently skip active stories/mail into false empty/available. Preserve raw evidence, exact local-versus-origin visibility and actual receiver/read/start/verdict distinctions.",
+        "Run positive/negative/duplicate/stale/competing-claim/restart/malformed tests and request different engineering/security review. Hand safe explicit interface to Studio lead; do not mutate Owner Windows SQLite or provider credentials as a shortcut. R2-042-SCHEDULER-SAFETY is related separate controlled scope, not blanket license."
+      ],
+      "reviewer": "PENDING_DIFFERENT_ELIGIBLE_ACTUAL_PEER",
+      "parallelism": "Only after real profile/context independence and capacity verified; otherwise queue."
+    },
+    {
+      "feature_id": "F-STUDIO-REVIEW",
+      "requested_actor": "kilo-antigravity",
+      "requested_identity": "Actual distinct Antigravity Kilo session",
+      "packet": "work/coordination-v1/prompts/feature-leads-044/04-KILO-STUDIO.md",
+      "status": "REQUESTED_PENDING_ACTUAL_IDENTITY_CAPABILITY_ACK_AND_CLAIM",
+      "tasks": [
+        "Reconcile existing Studio/Next/React/TypeScript routes and R2-034blockfeedback/outbox/phases/exportstories; name actual current scope/owner and freeze one real section/topic/asset input. No parallel feedback/story database or random generation demo.",
+        "Implement one legitimately claimed persistent block/revision feedback and note/approval view with history, stale/concurrent rejection and sanitized imported content. Preserve original Owner text; AI-enhanced suggestion requires explicit confirmation.",
+        "Wire existing coordination outbox to actual authorized worker route/claim, current artifact and different peer review; show real note -> mail -> worker -> verdict -> visible diff, not fake timed responses. Integrate operations lead contract only after current compatible version.",
+        "Validate restart/reload, duplicate retry, authorization/untrusted HTML, keyboard/browser and actual preview reachability. Bind0.0.0.0, accept actual previewhost, relative browser URLs; show chapter/topic/subtopic/21phase real evidence with unknown/overdue honest. Actual AT/print/human checks remain NOT_RUN unless performed."
+      ],
+      "reviewer": "PENDING_DIFFERENT_ELIGIBLE_ACTUAL_PEER",
+      "parallelism": "Only after real profile/context independence and capacity verified; otherwise queue."
+    }
+  ],
+  "canonical_feature_ownership": "NOT_ESTABLISHED_BY_THIS_REQUEST_REGISTRY",
+  "canonical_pool": "work/coordination-v1/data"
+}
