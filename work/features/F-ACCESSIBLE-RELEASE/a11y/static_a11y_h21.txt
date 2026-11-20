@@ -1,0 +1,43 @@
+========================================================================
+FILE: F:/Code by Akshat/mppsc deepai/work/topics/history-modern/legion/staging-h21/h21-staging.html
+SHA256: 28938bbe92dd3687f17a746f4767151278b088018ea8ea45ebb37a806d819c49
+BYTES: 113668 DECODED_WITH: utf-8
+HTML_LANG: en
+HEADING_COUNT: 65
+HEADING_LEVEL_SEQUENCE: 1,2,2,3,3,3,3,2,3,3,3,3,3,3,2,3,3,3,3,3,2,3,3,3,3,2,3,3,3,3,3,2,3,3,3,3,2,3,3,3,3,3,2,3,3,3,2,3,3,3,3,3,3,3,2,3,3,3,3,2,3,3,3,3,3
+HEADING_LEVEL_JUMPS: 0 
+FIRST_HEADING_IS_H1: True
+LANDMARKS:
+  element <main>: 0
+  element <nav>: 0
+  element <header>: 1
+  element <footer>: 1
+  element <aside>: 0
+  role attribute values seen: ['img']
+  landmark role= count: 0
+TABINDEX_TOTAL_ATTRS: 0
+TABINDEX_POSITIVE_COUNT: 0 
+FOCUSABLE_ELEMENTS_TOTAL (a[href]/button/input/select/textarea/iframe/object): 0
+IMG_TOTAL: 0  IMG_WITHOUT_ALT: 0
+SVG_TOTAL: 2
+  svg[0] role=True aria-label/labelledby=True title_near=True desc_near=True -> named
+  svg[1] role=True aria-label/labelledby=True title_near=True desc_near=True -> named
+SVG_MISSING_NAME_SIGNALS: 0
+TITLE_TAGS_TOTAL_DOCUMENT (includes head title): 3  DESC_TAGS_TOTAL: 2
+TABLE_TOTAL: 9
+TABLES_WITHOUT_CAPTION: 0 indexes: []
+TH_TOTAL: 36  TH_WITHOUT_SCOPE: 0
+THEAD_TOTAL: 9  SCOPE_ATTR_TOTAL: 36
+TWIN_CLASS_ELEMENTS (class contains 'twin'): 2 ['svg-twin']
+SR_ONLY_CLASS_ELEMENTS (class contains 'sr-only'): 0 
+SR_ONLY_DEFINED_IN_CSS: True
+SR_ONLY_CSS_BUT_NO_ELEMENT: True
+SCRIPT_TAGS: 0  INLINE_ON_HANDLERS: 0
+MEDIA_PRINT_BLOCKS: 1
+  print/ pagination prop break-after: 8
+  print/ pagination prop break-inside: 14
+  print/ pagination prop break-before: 2
+  print/ pagination prop page-break-after: 4
+  print/ pagination prop page-break-inside: 7
+  print/ pagination prop page-break-before: 1
+

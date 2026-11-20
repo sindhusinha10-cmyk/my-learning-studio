@@ -1,0 +1,44 @@
+========================================================================
+FILE: F:/Code by Akshat/mppsc deepai/work/topics/history-modern/legion/staging-h20/h20-staging.html
+SHA256: a5845432fb7a5e088fd7bbb734527e7400141394fc6c907360d14a0fc1374de4
+BYTES: 170160 DECODED_WITH: utf-8
+HTML_LANG: en
+HEADING_COUNT: 100
+HEADING_LEVEL_SEQUENCE: 1,2,3,3,3,3,3,3,2,3,3,3,3,3,2,3,3,3,3,3,3,2,3,3,3,3,3,3,3,2,3,3,3,3,3,2,3,3,3,3,3,3,2,3,3,3,3,3,3,3,3,3,3,3,2,3,3,3,3,3,3,2,3,3,3,3,3,3,3,2,3,3,3,3,3,3,3,3,2,3,3,3,3,3,3,3,3,2,3,3,3,3,3,3,3,3,3,3,3,3
+HEADING_LEVEL_JUMPS: 0 
+FIRST_HEADING_IS_H1: True
+LANDMARKS:
+  element <main>: 0
+  element <nav>: 0
+  element <header>: 1
+  element <footer>: 1
+  element <aside>: 0
+  role attribute values seen: ['img']
+  landmark role= count: 0
+TABINDEX_TOTAL_ATTRS: 0
+TABINDEX_POSITIVE_COUNT: 0 
+FOCUSABLE_ELEMENTS_TOTAL (a[href]/button/input/select/textarea/iframe/object): 0
+IMG_TOTAL: 0  IMG_WITHOUT_ALT: 0
+SVG_TOTAL: 3
+  svg[0] role=True aria-label/labelledby=True title_near=True desc_near=True -> named
+  svg[1] role=True aria-label/labelledby=True title_near=True desc_near=True -> named
+  svg[2] role=True aria-label/labelledby=True title_near=True desc_near=True -> named
+SVG_MISSING_NAME_SIGNALS: 0
+TITLE_TAGS_TOTAL_DOCUMENT (includes head title): 4  DESC_TAGS_TOTAL: 3
+TABLE_TOTAL: 10
+TABLES_WITHOUT_CAPTION: 4 indexes: [6, 7, 8, 9]
+TH_TOTAL: 33  TH_WITHOUT_SCOPE: 0
+THEAD_TOTAL: 10  SCOPE_ATTR_TOTAL: 33
+TWIN_CLASS_ELEMENTS (class contains 'twin'): 6 ['twin', 'twin-label']
+SR_ONLY_CLASS_ELEMENTS (class contains 'sr-only'): 0 
+SR_ONLY_DEFINED_IN_CSS: True
+SR_ONLY_CSS_BUT_NO_ELEMENT: True
+SCRIPT_TAGS: 0  INLINE_ON_HANDLERS: 0
+MEDIA_PRINT_BLOCKS: 1
+  print/ pagination prop break-after: 8
+  print/ pagination prop break-inside: 6
+  print/ pagination prop break-before: 2
+  print/ pagination prop page-break-after: 4
+  print/ pagination prop page-break-inside: 3
+  print/ pagination prop page-break-before: 1
+

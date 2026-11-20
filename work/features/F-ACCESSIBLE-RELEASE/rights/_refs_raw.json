@@ -1,0 +1,2250 @@
+{
+ "refs": [
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h16-s1-trade-routes-map.svg",
+   "line": 170,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h16-s2-dutch-english-expansion.svg",
+   "line": 355,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h16-s3-carnatic-wars-stepper.svg",
+   "line": 580,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h16-s4-bengal-diwani-flow.svg",
+   "line": 760,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h16-s5-mysore-maratha-matrix.svg",
+   "line": 1002,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h16-s6-annexation-frontiers.svg",
+   "line": 1263,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../../assets/img/h13-maratha-military-logistics.jpg",
+   "line": 318,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h17-s1-expansion-mechanisms.svg",
+   "line": 513,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/17-great-revolt-1857.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h17-s4-steel-frame-pyramid.svg",
+   "line": 545,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/17-great-revolt-1857.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h17-s1-expansion-mechanisms.svg",
+   "line": 581,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/17-great-revolt-1857.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "/history/assets/svg/svg-h17-s1-expansion-mechanisms.svg",
+   "line": 612,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/history/book/src/17-great-revolt-1857.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p04-buxar.webp",
+   "line": 296,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p32-revenue-and-famine.webp",
+   "line": 652,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-i9-treaty-allahabad.webp",
+   "line": 687,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p10-allahabad-1765.webp",
+   "line": 704,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p13-nandakumar.webp",
+   "line": 1194,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p19-select-committee.webp",
+   "line": 1416,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p26-north-1773.webp",
+   "line": 1417,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-i11-cossijurah.webp",
+   "line": 1514,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p02-cossijurah.webp",
+   "line": 1629,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p23-house-of-lords.webp",
+   "line": 1746,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p16-cornwallis.webp",
+   "line": 1856,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p17-macaulay-penal-code.webp",
+   "line": 3088,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p20-shankar-shah.webp",
+   "line": 3564,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p12-indian-members.webp",
+   "line": 4039,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p22-indigo.webp",
+   "line": 4330,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p27-ilbert-bill.webp",
+   "line": 4473,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p01-tilka-manjhi.webp",
+   "line": 4602,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p29-bhagnadih.webp",
+   "line": 4605,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p18-birsa-munda.webp",
+   "line": 4608,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p05-troops-and-villagers.webp",
+   "line": 4615,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-i5-partition-bengal.webp",
+   "line": 4827,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p08-simla-deputation.webp",
+   "line": 4833,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-i10-simla-deputation.webp",
+   "line": 4835,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p31-jallianwala.webp",
+   "line": 5599,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p09-simon-commission.webp",
+   "line": 5858,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-i6-simon-boycott.webp",
+   "line": 6054,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-i4-round-table.webp",
+   "line": 6125,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p21-communal-award-talks.webp",
+   "line": 6231,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p25-poona-pact.webp",
+   "line": 6278,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-i7-poona-pact.webp",
+   "line": 6280,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p30-1935-bill.webp",
+   "line": 6630,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p11-hoare-committee.webp",
+   "line": 6631,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p15-cripps.webp",
+   "line": 7151,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p24-cabinet-mission.webp",
+   "line": 7261,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p03-assembly-first-sitting.webp",
+   "line": 7385,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p07-assembly-adoption.webp",
+   "line": 7446,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p14-karachi-1931.webp",
+   "line": 7830,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p28-flag-satyagraha.webp",
+   "line": 8769,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p33-betul.webp",
+   "line": 8943,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-p06-charan-paduka.webp",
+   "line": 8963,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  },
+  {
+   "kind": "img",
+   "target": "../assets/img/01-i8-jabalpur-flag.webp",
+   "line": 8999,
+   "htmlfile": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "via": "html"
+  }
+ ],
+ "figcaptions": [
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/01-ancient-sources-stone-age.html",
+   "line": 92,
+   "text": "Figure H01.1: Triad of ancient historical sources: archaeology, epigraphy, and numismatics as the primary factual anchors for dating and administrative reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/01-ancient-sources-stone-age.html",
+   "line": 150,
+   "text": "Figure H01.2: Evolution of Stone Age tool technology in India: from Lower Paleolithic Acheulean handaxes through Middle Paleolithic flake tools to Mesolithic microliths and Neolithic polished celts."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+   "line": 230,
+   "text": "Figure H05.1: Kautilyan Saptanga statecraft diagram: the seven limbs of the state, the eighteen tirthas (central executives), and the principal adhyakshas (departmental superintendents) of the Mauryan bureaucracy."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+   "line": 308,
+   "text": "Figure H05.2: Mauryan imperial realm (c. 250 BCE): five viceroyalties, the Uttarapatha and Dakshinapatha corridors, and Ashokan epigraphic centers including the Madhya Pradesh rock edict sites."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/07-gupta-empire-classical-age.html",
+   "line": 135,
+   "text": "Figure H07.1: A traditional list of nine gems associated with Vikramaditya, not a verified contemporary court. Varahamihira's sixth-century work postdates Chandragupta II. Sources: Britannica, Varahamihira; Britannica, Chandragupta II."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/09-delhi-sultanate.html",
+   "line": 215,
+   "text": "Figure H09.1: Central administrative architecture of the Delhi Sultanate: the four core pillars of imperial government and the specialized ministries from Alauddin Khalji to Firuz Shah Tughlaq."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/10-vijayanagara-bahmani.html",
+   "line": 169,
+   "text": "Figure H10.1: The Ashta Diggajas: eight pillars of Telugu literature patronised by Sri Krishnadevaraya (1509 to 1529 CE) at the Vijayanagara court in Hampi."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/11-mughal-empire.html",
+   "line": 135,
+   "text": "Figure H11.1: Popular Navratna list associated with Akbar, highlighting Tansen and Birbal. Do-Piyaza is a folklore figure whose historicity is unverified; the list should not be presented as a single documented court. See Times of India, 14 December 2014; independent primary-source review remains needed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/13-maratha-empire.html",
+   "line": 129,
+   "text": "Figure H13.1: Council Diagram of Chhatrapati Shivaji Maharaj's Ashtapradhan Mandal formalized at Raigad Fort (June 1674), replacing Persianized Bahmani/Deccani titles with Sanskrit administrative nomenclature (Rajyavyavahara Kosha). Source: Satish Chandra and Sabhasad Bakhar."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 145,
+   "text": "Scene Plate 01: Audience of Vasco da Gama before the Zamorin (Samuthiri) of Calicut, May 1498. European coarse woolen doublets and modest gifts contrasted with the Zamorin's gold-threaded Malabar silk and teak court architecture."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 165,
+   "text": "Scene Plate 02: Portuguese high-masted caravel warship intercepting an unarmed Indian Ocean Arab merchant dhow off the Malabar coast to enforce the Cartaz sailing licence, 1505."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 171,
+   "text": "Figure 16.1: Geographic Vector Map: Portuguese Oceanic Cape Route vs Venetian-Arab Choke Points (1498-1515). The direct sea route bypassed Ottoman-Venetian transit duties, while naval fortified locks at Ormuz, Aden, Goa, and Malacca sealed the Indian Ocean into a Portuguese mare clausum."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 229,
+   "text": "Scene Plate 03: Afonso de Albuquerque leading Portuguese matchlock infantry storming the riverside fortress of Old Goa along the Mandovi River, defeating the Bijapur Sultanate garrison, November 1510."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 330,
+   "text": "Scene Plate 04: Captain William Hawkins in Jacobean attire bowing before Mughal Emperor Jahangir in the marble Diwan-i-Khas at Agra Fort, conversing fluently in Turkish, 1609."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 350,
+   "text": "Scene Plate 05: Naval engagement of Swally off Surat, November 1612: English galleons Red Dragon and Hosiander firing broadsides into a larger Portuguese fleet in the shallow tidal roads of the Gulf of Cambay."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 356,
+   "text": "Figure 16.2: Chronological Stepper: Dutch VOC Spice Islands Focus vs English Coastal Factory Consolidation (1600-1760). The Dutch pivoted toward Batavia after the 1623 Amboyna Massacre, leaving the English to build the institutional triangle of Bombay, Madras, and Calcutta."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 441,
+   "text": "Scene Plate 06: Founding of Fort St. George on the surf-beaten coast of Madraspatnam, 1639; English factors and Tamil masons constructing the first white-lime stone ramparts beside the Bay of Bengal."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 449,
+   "text": "Scene Plate 07: Job Charnock stepping off a wooden river barge onto the muddy, rain-swept banks of Sutanuti on the Hooghly River under a monsoon sky, founding the settlement of Calcutta, August 1690."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 555,
+   "text": "Scene Plate 08: Joseph Francois Dupleix in embroidered French velvet and powdered wig plotting political alliances with Carnatic noblemen in the Governor's Palace at Pondicherry, 1742."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 575,
+   "text": "Scene Plate 09: Battle of St. Thome on the Adyar River, 1746: Captain Paradis's disciplined detachment of 500 French and Indian sepoys breaking the 10,000-strong cavalry army of Nawab Anwar-ud-din with rapid field artillery."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 581,
+   "text": "Figure 16.3: Three-Stage Chronological Stepper: The Anglo-French Duel for South India (1746-1763). From European dynastic conflict (First War) to Indian succession kingmaking (Second War) and the total demilitarization of the French at Wandiwash (Third War)."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 642,
+   "text": "Scene Plate 10: Robert Clive, soot-stained and sword in hand, leading 200 British soldiers and 300 sepoys defending the shattered mud ramparts of Arcot against the massive army of Chanda Sahib, 1751."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 734,
+   "text": "Scene Plate 11: Nawab Siraj-ud-Daulah entering captured Fort William in Calcutta in a silver palanquin amidst burning warehouses and defeated English factors, June 1756."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 755,
+   "text": "Scene Plate 12: The mango grove of Plassey under a sudden monsoon downpour, 23 June 1757; Clive's covered artillery battery firing into the disorganized lines of Siraj while Mir Jafar's cavalry stands idle in the mud."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 761,
+   "text": "Figure 16.4: Institutional Flowchart: The Dual System of Bengal and the Diwani Revenue Pipe (1765-1772). The Treaty of Allahabad institutionalized power without responsibility for the Company and responsibility without resources for the puppet Nawab, ending in the 1770 Bengal famine."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 859,
+   "text": "Scene Plate 13: Major Hector Munro's British and sepoy infantry formed into unbreakable defensive squares on the plains of Buxar, repelling heavy cavalry charges of the combined Mughal-Awadh confederacy, 22 October 1764."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 867,
+   "text": "Scene Plate 14: Exiled Mughal Emperor Shah Alam II seated in an imperial tent at Allahabad, presenting the golden scroll of the Diwani Farman (Bengal, Bihar, Orissa) to Lord Robert Clive, August 1765."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 969,
+   "text": "Scene Plate 15: Battle of Pollilur, September 1780: Haidar Ali's Mysore forces unleashing iron-cased Mysorean rockets with fiery trails, detonating British ammunition tumbrils on the rocky Deccan plain."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 997,
+   "text": "Scene Plate 16: The final storming of the island fortress of Seringapatam, 4 May 1799; British troops scaling the breach as Tipu Sultan fights sword in hand at the inner water-gate ramparts."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 1003,
+   "text": "Figure 16.5: Strategic Matrix: The Subjugation of Mysore (1767-1799) and the Maratha Confederacy (1775-1819). Sequential diplomatic encirclement and the Subsidiary Alliance ratchet, culminating in the Central Indian campaigns at Mahidpur, Mandasor, and Asirgarh."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 1112,
+   "text": "Scene Plate 17: Peshwa Baji Rao II signing the Subsidiary Alliance Treaty of Bassein inside a stone villa near Bombay under the watchful gaze of British officials, 31 December 1802."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 1120,
+   "text": "Scene Plate 18: Battle of Mahidpur in Malwa, 21 December 1817: British infantry charging through the Kshipra river shallows under intense grape-shot fire from Holkar's massive park of 63 brass cannons."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 1238,
+   "text": "Scene Plate 19: Battle of Miani, 17 February 1843: Sir Charles Napier leading the 22nd Cheshire Regiment in fierce hand-to-hand combat against the Baluch warriors of the Talpur Amirs in the dry riverbed of the Fuleli."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 1258,
+   "text": "Scene Plate 20: The Lahore Durbar in the Palace of Mirrors (Shish Mahal), March 1849: child Maharaja Duleep Singh abdicating sovereignty and surrendering the Koh-i-Noor diamond to British officials."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion-v2.html",
+   "line": 1264,
+   "text": "Figure 16.6: Strategic Vector Map: The Northwest Frontier Annexations (1843-1849). The closing of the subcontinental territorial expansion: from Napier's conquest of Sindh along the lower Indus to Gough and Dalhousie's annexation of Punjab up to the Khyber Pass."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion.html",
+   "line": 189,
+   "text": "Figure H16.1: Horizontal Chronological Stepper of the Three Carnatic Wars (1746-1763), contrasting European diplomatic triggers, Indian battlefield turning points, and concluding treaties."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion.html",
+   "line": 278,
+   "text": "Figure H16.2: Structural Matrix of Clive's Dual System in Bengal (1765-1772), illustrating the divorce of Company revenue extraction (Diwani) from Nawab administrative accountability (Nizamat)."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/16-advent-europeans-expansion.html",
+   "line": 319,
+   "text": "Plate H16.3: Terrain Logistics in the Anglo-Maratha and Central Indian Campaigns (1775-1819) - rugged Vindhya-Satpura and Western Ghat ravines enabled Maratha light troops and allied Bhil-Ramosi hill marksmen to harass British pack-mule supply convoys until Wellesley and Hastings secured the mountain passes."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/17-great-revolt-1857.html",
+   "line": 514,
+   "text": "Figure H17-S3: Epicenters of Revolt - Leadership Matrix"
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/17-great-revolt-1857.html",
+   "line": 546,
+   "text": "Figure H17-S4: Steel Frame Pyramid - Administrative Structure of British Raj"
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/17-great-revolt-1857.html",
+   "line": 582,
+   "text": "Figure H17-S5: Suppression of the Revolt and British Response"
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/17-great-revolt-1857.html",
+   "line": 613,
+   "text": "Figure H17-S6: Government of India Act 1858 - Transfer of Sovereignty"
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/18-socio-religious-reform-movements.html",
+   "line": 195,
+   "text": "Figure H18.1: Nineteenth-century Indian socio-religious reform currents: Reformist (Brahmo Samaj, Prarthana Samaj), Revivalist (Arya Samaj, Ramakrishna Mission), and Subaltern anti-caste (Phule, Periyar, Ambedkar) streams across British India."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/19-early-nationalism-inc.html",
+   "line": 181,
+   "text": "Figure H19.1: Evolution of early Indian nationalism (1885 to 1907): comparative architecture of Moderate and Extremist ideological paradigms, Swadeshi methods, and the Surat Split of 1907."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/20-gandhian-era-mass-movements.html",
+   "line": 194,
+   "text": "Figure H20.1: Architecture of the three nationwide Gandhian mass movements: comparative multi-column timeline of Non-Cooperation (1920 to 1922), Civil Disobedience (1930 to 1934), and Quit India (1942)."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/21-revolutionary-movements.html",
+   "line": 172,
+   "text": "Figure H21.1: Two waves of Indian revolutionary movements (1902 to 1935): Phase I militant underground networks and Phase II socialist ideological transformation under the HSRA and the Chittagong group."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/22-peasant-tribal-trade-union.html",
+   "line": 200,
+   "text": "Figure H22.1: Subaltern resonances: comparative matrix of agrarian uprisings, tribal rebellions including Madhya Pradesh forest satyagrahas, and trade union formations."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/23-subhas-bose-ina-final-surge.html",
+   "line": 195,
+   "text": "Figure H23.1: Subhas Chandra Bose and the INA freedom epic (1939 to 1946): Tripuri crisis, escape to East Asia, Arzi Hukumat-e-Azad Hind, Imphal campaign, Red Fort trials, and the 1946 Royal Indian Navy mutiny."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/24-partition-independence-integration.html",
+   "line": 197,
+   "text": "Figure H24.1: Partition, independence and national integration (1946 to 1956): constitutional negotiations, boundary partition, Patel's princely integration, and Madhya Pradesh state reorganization."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/25-major-dynasties-of-madhya-pradesh.html",
+   "line": 198,
+   "text": "Figure H25.1: Comparative Statecraft Matrix of the Five Major Early Modern and Princely Dynasties of Madhya Pradesh, showing capitals, sovereign lineages, administrative machinery, and post-1947 constitutional integration."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/25-major-dynasties-of-madhya-pradesh.html",
+   "line": 375,
+   "text": "Figure H25.2: Institutional Architecture of Holkar Governance under Devi Ahilyabai Holkar (1767-1795 CE), depicting the civil-military division with Subedar Tukoji Rao Holkar I and the separation between private Khasgi endowments and state Daulat revenues."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/26-tribal-and-regional-freedom-fighters-of-mp.html",
+   "line": 226,
+   "text": "Figure H26.1: Six-Corridor Resistance Architecture of Madhya Pradesh spanning tribal guerilla uprisings, 1857-1858 royal martyrdoms, Gandhian flag and forest satyagrahas, and princely state Praja Mandal integration struggles. The execution year is contested: PIB 2021 says 1857; PIB 2025 says 1858. Further historical verification is needed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/27-world-heritage-and-historic-monuments-of-mp.html",
+   "line": 168,
+   "text": "Figure H27.1: Two-Tier Architectural Stratigraphy of Madhya Pradesh covering the three permanent UNESCO World Heritage Sites (Khajuraho, Sanchi, Bhimbetka) and three flagship fortified urban ensembles (Orchha, Gwalior Fort, Mandu)."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/history/book/src/28-art-architecture-festivals-literature-mp.html",
+   "line": 220,
+   "text": "Figure H28.1: Regional Cultural Matrix of Madhya Pradesh across Malwa, Nimar, Bundelkhand, Baghelkhand, and Tribal belts alongside the four-stage Sanskrit-to-Modern-Hindi literary lineage."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/work/topics/history-modern/legion/staging-h20/h20-staging.html",
+   "line": 232,
+   "text": "Figure H20.1. Three campaigns, three added instruments. The learner question this figure answers: which one instrument did each campaign add, and what stayed the same across all three? Champaran, 1917, added mass peasant mobilisation; Ahmedabad, 1918, added the political fast; Kheda, 1918, added disciplined revenue withholding with social sanctions. Beneath the three columns runs one constant procedure, set by the return of January 1915 and the South African rules. None of the three asked for independence, which is why the method could be tested safely and why it was not yet aimed at the system itself."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/work/topics/history-modern/legion/staging-h20/h20-staging.html",
+   "line": 504,
+   "text": "Figure H20.2. Five waves, five typed exits and one labelled return. The learner question this figure answers: how do decisions, negotiations, withdrawals and re-mobilisations relate without implying that any phase had to follow another? Each wave leaves by its own typed exit: a withdrawal by the leader in 1919, a suspension by resolution in 1922, a negotiated suspension in 1931, an imposed award converted by the fast in 1932, and a final withdrawal in 1934. The one return arrow is labelled by the body that decided it, the Working Committee of 29 December 1931. To say \"civil disobedience ended\" without naming 1931, 1932 or 1934 answers no question."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/work/topics/history-modern/legion/staging-h20/h20-staging.html",
+   "line": 755,
+   "text": "Figure H20.3. Two lanes: the national record and the Madhya Pradesh record, 1915 to 1942. The learner question this figure answers: how far do the national and Madhya Pradesh chronologies actually correspond, and where do the sources simply run out? Two connectors are genuine and sourced, the December 1920 session held at Nagpur and the forest-law item taken up nationally and executed in the region. Four stretches of the Madhya Pradesh lane are drawn as visible spans marked \"not sourced\": 1915 to 1918, 1921 to 1929, 1931 to 1938 and 1940 to 1942. Nagpur is in Maharashtra today, and the finding drawn under the lanes is scoped to the files searched, not to the region's record."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/work/topics/history-modern/legion/staging-h21/h21-staging.html",
+   "line": 251,
+   "text": "Figure H21.1. Three forms, three prices. The learner question this figure answers: what did each form buy, and what did each cost? The band reads left to right: the single deed from 1897 to 1909, the party with a written programme from 1924 to 1925, and the open front with mass appeal from 1928 to 1930. The two arrows carry the price of each transition, and the prices are different in kind: trust narrows to the smallest cell, and legal visibility. The strip beneath the band carries the counterweight, so the reader does not read the band as a ladder of victories: no group in this record mobilised a mass base, the base was narrow, and it could not withstand repression. The three nodes are distinguished by fill pattern and stroke weight rather than by colour, so the figure survives a greyscale print."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/work/topics/history-modern/legion/staging-h21/h21-staging.html",
+   "line": 522,
+   "text": "Figure H21.2. The repression loop: four steps, a dashed return edge and one solid exit arrow. The learner question this figure answers: how did the state's reply shape the next organisational form? A small group acts, a general statute follows, the statute catches the wider political public, and the group changes form, and the dashed edge returns the fourth step to the first, so each phase of small-group violence becomes the prehistory of the next phase of the law. The solid arrow leaves the cycle for the exit, which is the limit of the drawing: repression did not destroy the tradition, the organisations were broken again and again, and the idea was not. One attribution governs the whole figure: the loop as a single mechanism is this chapter's interpretation rather than a documented fact, and each step rests on the source material printed in sections 2 to 6, 8 and 10."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/01b-company-rule.html",
+   "line": 557,
+   "text": "Spread 3 of 29: the Regulating Act of 1773, and the four votes against it. The route from a Commons committee to the statute, five waits with their length in years, the six pillars with the trade row left alone, the three defects in six fields each, and the five sentences the Act is remembered by."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/01b-company-rule.html",
+   "line": 832,
+   "text": "Spread 4 of 29: the Amending Act of 1781, the Act of Settlement. The inquiry and the war that produced the statute, the road from the gallows at Calcutta to Westminster Hall, eleven lines across six pillars, and the three things the settlement left with each party."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/01b-company-rule.html",
+   "line": 1085,
+   "text": "Spread 5 of 29: Pitt's India Act, 1784. The road from Fox's bill to the Charter Act, thirteen lines across the six pillars, the three parties the Act separated, what it left running, and the arithmetic that turned a majority of five into a majority of four."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/01b-company-rule.html",
+   "line": 1340,
+   "text": "Spread 6 of 29: the Charter Act of 1793. The charter clock at twenty years a turn, the dates that made the Act, thirteen lines across the six pillars, the three parties who were paid, and the revenue court whose abolition outlasted every other clause."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/01b-company-rule.html",
+   "line": 1354,
+   "text": "Margin sketch, 1793: two masters and one servant with a veto. Dual control made permanent, and the emergency power of 1786 written into the office. Two masters above and one servant below is the whole settlement of 1793, and the red word is the part that 1786 had lent to one man only."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/01b-company-rule.html",
+   "line": 2076,
+   "text": "Spread 7 of 29: the Charter Act of 1813. The pressures that forced the renewal, three waits with their years, twelve lines of clauses, and the three clauses that changed India drawn as cards of six fields each."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/01c-crown-and-transfer.html",
+   "line": 2848,
+   "text": "Spread 2 of 29: the Award of 1932 and the Pact, as a page of panels. The Pact as signed drawn by province, the numbers the question turns on, the swap from 71 to 148, the two ways of protecting a minority side by side, and the twenty four days from the Award to the end of the fast."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/01c-crown-and-transfer.html",
+   "line": 3212,
+   "text": "Spread 1 of 29: the Act of 1935, as a page of panels. Six pillars against their 1919 baselines, the numbers the question turns on, the federation that never met, dyarchy moving up to the centre, eight dates from 1919 to 1950, and what the Act left out. Read in a Z."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/02-making-of-constitution.html",
+   "line": 110,
+   "text": "The demand, rung by rung. Twelve steps from the first Indian draft constitution in 1895 to the plan that fixed the Assembly in 1946, with the British answer to each."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/02-making-of-constitution.html",
+   "line": 359,
+   "text": "The officers of the first sitting. Six tiles, each carrying the date the office was filled, and the two counts the first day is examined on."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/02-making-of-constitution.html",
+   "line": 548,
+   "text": "Seven on the warrant, nine in the room. The Drafting Committee as appointed on 29 August 1947, with the two replacements and the reason for each."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/03a-the-assembly.html",
+   "line": 401,
+   "text": "The room on the first day: 207 members, nine of them women. Every dot is a member who signed the attendance register on 9 December 1946. Nine of the 207 were women, and fifteen women served in the Assembly in all."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/03a-the-assembly.html",
+   "line": 406,
+   "text": "Fifteen women, and where each was returned. The full list of women members with the constituency and the seat each held, from the Assembly roll."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/03a-the-assembly.html",
+   "line": 524,
+   "text": "Eleven sessions, and the beat that matters. The Spine runs 1946 to 1950. One hundred and fourteen of the 165 sitting days went on the Draft, and most of them were spent in the second reading."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/13-union-legislature.html",
+   "line": 116,
+   "text": "Two Houses, one matrix. The composition, the election, the tenure and the representation of each House, with both compositions read as sums: the Rajya Sabha as 225 + 8 + 12 = 245, the 8 union territory seats being 3 + 1 + 4, and the Lok Sabha as 524 + 19 = 543."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/13-union-legislature.html",
+   "line": 240,
+   "text": "Two presiding officers, side by side. Who holds each office, how each is removed, what happens while it is vacant, and the quorum each House needs."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/13-union-legislature.html",
+   "line": 642,
+   "text": "Privilege, and its edge. The freedom Article 105 and Article 194 give, the publication they protect, what the immunity covers, and why Parliament is not sovereign."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/13-union-legislature.html",
+   "line": 678,
+   "text": "The two bars, and where they stop. Article 122 for Parliament and Article 212 for a state legislature, what each bars, and the limit that the bar protects procedure and not a law."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/13-union-legislature.html",
+   "line": 750,
+   "text": "The state, in four lines. The 29 seats and their reservation, the 11, the 230 that fill them, the money bill the state does have under Article 199 and the Union budget stake it has as well, and the single House with the consequences that follow from it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/13-union-legislature.html",
+   "line": 789,
+   "text": "A body of the members, not of the House. What the group is, who belongs, what it does, and why the Speaker presides over it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 296,
+   "text": "Fig 1Buxar, 1764The Company's army under Major Hector Munro defeats the combined forces of Mir Qasim, Nawab of Bengal, Shuja ud Daula, Nawab of Awadh, and Shah Alam II, the Mughal emperor, at Buxar on 22 October 1764. The diwani of 1765 follows. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 417,
+   "text": "Fig 2How the British arrived, 1600 to 1765. The arrival of the Company in four beats with its five principals: the charter of 1600, the factories from Surat to Calcutta and the farman of 1717, Plassey in 1757, and Buxar with the diwani in 1765."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 504,
+   "text": "Fig 3The chapter argument in six steps. Six steps from the 1935 Act to the 1950 Constitution: what was carried over article by article, and what was struck out."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 566,
+   "text": "Fig 41600 to 1765: how a trading charter acquired a revenue. Five dated steps from the charter to the diwani, with the duty free farman of 1717 in the middle of the sequence."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 636,
+   "text": "Fig 5Patronage, 1600 to 1853: who appointed whom, and why it mattered. The chain of appointment from the Court of Directors to every office in India, and the four kinds of post it controlled."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 652,
+   "text": "Fig 6Revenue and famine, 1770A revenue officer collects in the Bengal countryside while the famine of 1769 and 1770 kills perhaps a third of the province. The Company held the diwani and had no duty to relieve, which is the case for the Regulating Act of 1773. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 684,
+   "text": "Fig 7The Company machine, 1772, and why distance was the problem. Three presidencies, each answerable only to London, six to nine months away. Every provision of 1773 follows from this single fact."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 687,
+   "text": "Fig 8The Treaty of Allahabad, 1765The settlement of 1765 at Allahabad: the emperor grants the diwani of Bengal, Bihar and Orissa to the Company, which takes the revenue and leaves the responsibility for order with the Nawab, power without accountability."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 704,
+   "text": "Fig 9The Treaty of Allahabad, 1765Shah Alam II, the Mughal emperor, seated in his camp at Allahabad, grants the diwani of Bengal, Bihar and Orissa to the East India Company by a farman of 12 August 1765. Robert Clive, Governor of Bengal, receives it, and the nizamat is retained by the Nawab for a payment. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 828,
+   "text": "Fig 10The Treaty of Allahabad: why, what, on what terms, and after. The four beats of 1765 with their glyphs, terms and numbers: Buxar, the two Allahabad agreements, the diwani and nizamat split, and the famine and statute that answered for it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 894,
+   "text": "Fig 111765: the arithmetic of the diwani. Four bars: two crore eighty seven lakh collected, fifty three lakh retained, twenty six lakh to the emperor, fifty lakh from Awadh."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1005,
+   "text": "Fig 12One frame, fifteen times: input, processing, output. Every Act is read the same way: what had failed, what the six pillars became, and what followed. The Regulating Act of 1773 is worked through the frame underneath."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1059,
+   "text": "Fig 131765 to 1773: revenue without responsibility, and the Act that followed. Five boxes from the diwani to the Regulating Act, showing the dual government and its abolition."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1123,
+   "text": "Fig 141770: the famine, the demand, and the Act that followed. Five steps from a fixed revenue demand to the Regulating Act, and the place where the famine enters the statute book."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1186,
+   "text": "Fig 15The tea clause of 1773: how a charter Act reached Boston. Five boxes from the unsold tea in London to the Coercive Acts, showing the imperial reach of a clause written for Bengal."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1194,
+   "text": "Fig 16The trial of Nandakumar, 1775Sir Elijah Impey, first Chief Justice of the Supreme Court at Calcutta, presides over the trial of Maharaja Nandakumar for forgery in 1775. The trial is the event that produced the Amending Act of 1781. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1311,
+   "text": "Fig 17The bargain of 1773: the loan, the two committees, and what each party obtained. A corporation that cannot audit itself asks Parliament for money, and pays for it with sovereignty. Every card names one of the seven parties to that exchange."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1388,
+   "text": "Fig 18Who wrote the Regulating Act, and what each of them would not give. Five parties in 1772 and 1773, and the three instruments the Act produced: a loan, a Governor-General in council, and a Supreme Court."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1416,
+   "text": "Fig 19The Select Committee, 1772General John Burgoyne, chairman of the Select Committee of the House of Commons, examines the Company's servants on private trade and presents in 1772. The evidence produced the Regulating Act of 1773. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1417,
+   "text": "Fig 20Lord North, 1773Lord North, Prime Minister and First Lord of the Treasury, moves the Regulating Bill in the Commons on 18 May 1773. It carried the loan of 1.4 million pounds and the first statutory regulation of the Company's Indian government. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1462,
+   "text": "Fig 211773: one office, one council, one court, and two collisions built in. The Act created a centre, but it created a divided one. The lines that are missing from this picture are the ones that produced the next two Acts."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1514,
+   "text": "Fig 22Cossijurah, 1779The Cossijurah standoff, 1779: the Supreme Court issues writs against revenue collectors, and the Governor-General answers with sepoys. Parliament settles the conflict in 1781 by exempting official acts and revenue from the Court."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1565,
+   "text": "Fig 231773 before and after. BEFORE · 1772: a company that governed without a statute against AFTER · 1773: a government written into a statute"
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1612,
+   "text": "Fig 24Cossijurah, 1779: the writ that a council answered with troops. The second collision, and the immediate cause of the Amending Act of 1781."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1629,
+   "text": "Fig 25Cossijurah, 1779A sheriff's party from the Supreme Court at Calcutta, with a writ against Raja Nandakumar's estate at Cossijurah, is met by sepoys of the Company under Warren Hastings, Governor-General of Bengal. The standoff produced the Amending Act of 1781. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1746,
+   "text": "Fig 26The Lords, December 1783Peers in the House of Lords debate Fox's India Bill in December 1783. The bill, which would have transferred the Company's territories to seven Crown commissioners, was defeated on 18 December, and Pitt took office. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1856,
+   "text": "Fig 27Cornwallis and the override, 1786Lord Cornwallis, Governor-General, presides over his council. The Act of 1786 gave him the power to override that council, the first statutory override in Indian government and the ancestor of Article 356 in form if not in purpose. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1925,
+   "text": "Fig 281793: the renewal that made the governed pay for their own control. Four parties at the 1793 renewal, and the three provisions: twenty more years of monopoly, Board expenses on Indian revenue, and an override for the Governor-General."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 1991,
+   "text": "Fig 29Two bills, one king, and the Board of Control. The parliamentary fight of 1783 and 1784, and the double government it produced."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 2174,
+   "text": "Fig 30Part 1 in order: five instruments, 1773 to 1793. A five stage cascade of the instruments of part one, from the Regulating Act of 1773 to the Charter Act of 1793, with the change each one made."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 2208,
+   "text": "Fig 31Hastings, 1788 to 1795: the trial that asked who answers for India. The impeachment, the question, the acquittal, and the doctrine that outlived the verdict."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 2369,
+   "text": "Fig 32The room grows fifty times, the power does not. Four bars: twelve additional members in 1861, sixty in 1909, 205 in 1919, and 635 seats in 1935 that never met."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 2557,
+   "text": "Fig 33What moved, and what did not, in every instrument. The empty cells are the finding. Trade stops moving after 1833, the provincial house is created in 1861 and barely touched for seventy years, and the central house is rebuilt in 1833, 1858 and 1947."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 2693,
+   "text": "Fig 34The room grew before the vote did. Between 1773 and 1919 the chamber went from five seats to two hundred and five, but the shaded share, the part that was elected or Indian, appears only after 1909. Size is not power, which is why the sixty seats of 1909 matter more than they look."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 2870,
+   "text": "Fig 351813: the charter opened, and told what its territory was for. Five parties at the 1813 renewal, and three results: the India monopoly ended, one lakh for education, and Crown sovereignty asserted in terms."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 2905,
+   "text": "Fig 36The Charter Acts: one long negotiation, renewed every twenty years. Each renewal was a chance to take one more function away. The Company kept the patronage and lost the power."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3059,
+   "text": "Fig 371833: centralisation by statute, and an equality clause nobody enforced. Five parties at the 1833 renewal, and three results: one Governor-General of India, a law member and commission, and the clause opening office to Indians."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3088,
+   "text": "Fig 38Macaulay and the Penal CodeThomas Babington Macaulay, the first Law Member of the Governor-General's council, drafts the Indian Penal Code. The first Law Commission sat from 1834, the Code was submitted in 1837, and it was enacted in 1860. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3236,
+   "text": "Fig 391853: the last renewal, and the end of appointment by patronage. Four parties at the 1853 renewal, and three results: a separate legislative council, open competition, and a charter renewed without a term."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3319,
+   "text": "Fig 40The civil service, 1773 to 1950: patronage, promise, examination, statute. Every rung moves the power of appointment further from the executive. Article 311 is the last rung: a civil servant can be dismissed only after inquiry."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3391,
+   "text": "Fig 41Part 2 in order: three instruments, 1813 to 1853. A three stage cascade of the Charter Acts of 1813, 1833 and 1853 and the change each one made."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3555,
+   "text": "Fig 11858: who wrote the transfer, and why the promise had no clause. Five parties in 1858, and three results: abolition of the Company, a Secretary of State in Council, and a proclamation whose promises were not written into the statute."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3564,
+   "text": "Fig 2Shankar Shah and Raghunath Shah, 1857Shankar Shah, the Gond ruler of Jabalpur, and his son Raghunath Shah raised the standard in the Mahakoshal country in 1857 and were executed by being blown from guns. Their deaths are among the events that ended the Company's claim to govern. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3628,
+   "text": "Fig 3Why 1857 produced the Act of 1858, and not a better government. Every stage is dated and each arrow is a cause. The last card is the only one that is a law, and it is the smallest step in the picture."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3768,
+   "text": "Fig 41857: who rose, why it lost, and what the Crown did. The revolt of 1857 as a dossier with its six leaders and their offices, the reasons it spread and failed, its suppression, and the Act of 1858 and the Queen’s Proclamation that followed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3878,
+   "text": "Fig 51858 before and after. BEFORE · 1857: two masters in London, one army in India against AFTER · 1858: one master, and an unchanged machine"
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 3930,
+   "text": "Fig 61858: three promises made in a proclamation, none of them in the statute. The proclamation of 1 November 1858, its three promises, and the silence of the Act on all three."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4029,
+   "text": "Fig 71861: the room is built, and the vote is withheld. Five parties at the Indian Councils Act of 1861, and three results: councils of six to twelve, the portfolio system, and no power over the budget."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4039,
+   "text": "Fig 8The first Indian membersThe Indian Councils Act of 1861 permitted the Governor-General to nominate Indians to his legislative council. The first were nominated in 1862, the beginning of a presence with no power to refuse anything. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4171,
+   "text": "Fig 91892: representation in practice, never in the text. Four parties at the 1892 Act, and three results: recommended members, a budget open to discussion, and questions permitted without any power to refuse."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4215,
+   "text": "Fig 10What the Congress of 1885 actually produced. The 1892 Act is the first law in this chapter that exists because somebody asked for it. It gave the asking and withheld the power."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4330,
+   "text": "Fig 11The indigo refusal, 1859Ryots in Nadia and elsewhere in Bengal decline to sow indigo at the planter's price in 1859. The refusal was organised village by village, the Indigo Commission reported in 1860, and no ryot could afterwards be compelled to grow it. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4395,
+   "text": "Fig 12The pressure that never reached Westminster. None of these movements asked for a constitution. Each asked for one clause, and each got it, which is why the Crown had to legislate for a countryside it never consulted."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4443,
+   "text": "Fig 13Eight demands the statutes had to answer. Read the dates in pairs: almost every measure arrives within five years of the disturbance it answers, and never in the same year."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4473,
+   "text": "Fig 14The Ilbert Bill, 1883A protest meeting against the Ilbert Bill of 1883, which would have allowed Indian magistrates to try European offenders. The agitation against it is the first organised defence of racial privilege, and it produced the counter-mobilisation of the Congress two years later. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4565,
+   "text": "Fig 15Six strategies, and what each one moved. The methods of the Moderates, the Extremists, Gandhi, Ambedkar, Bose and the princes, set against what each one actually produced in statute."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4602,
+   "text": "Fig 16Tilka Manjhi, 1784Tilka Manjhi, a Paharia leader of the Rajmahal hills whom the records also call Jabra Paharia, kills Augustus Cleveland, the Company officer at Bhagalpur, with an arrow in 1784. He was taken and hanged at Bhagalpur in 1785. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4605,
+   "text": "Fig 17Bhagnadih, 30 June 1855Sidhu and Kanhu Murmu, with their brothers Chand and Bhairav, declare the Santhal hul at Bhagnadih in the Rajmahal hills on 30 June 1855. The rising produced Act XXXVII of 1855 and the Santhal Parganas. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4608,
+   "text": "Fig 18Birsa Munda, 1899Birsa Munda, a Munda leader of Chota Nagpur, led the Ulgulan, the rising that broke out in December 1899 and was broken at Dombari hill on 9 January 1900. He was taken in the Jamkopai forest on 3 February 1900 and died in the jail at Ranchi on 9 June 1900. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4615,
+   "text": "Fig 19The suppression of a risingCompany troops break up a village resistance in the Rajmahal country. The Santhal hul of 1855 was put down by force, and the inquiry that followed produced Act XXXVII of 1855, the first non-regulation district. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4680,
+   "text": "Fig 20From a rising to a Schedule: the statutes of 1855, 1874, 1935 and 1950. The same line runs from a non-regulation district to the Fifth Schedule: the special area survives 1950, the Governor’s discretion does not."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4813,
+   "text": "Fig 211909: the Act that divided the electorate. Five parties in 1909, and the three results: sixty members at the centre, separate electorates, and the first Indian law member of the Viceroy’s executive council."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4827,
+   "text": "Fig 22The Partition of Bengal, 1905The partition of Bengal in 1905 produced the Swadeshi and boycott movement, the first mass agitation, and the prelude to separate electorates in 1909."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4833,
+   "text": "Fig 23The Simla Deputation, 1906A delegation of thirty five Muslim notables led by Sir Aga Khan waits on Lord Minto, Viceroy, at Simla on 1 October 1906, and asks for separate electorates. The demand is written into the Indian Councils Act of 1909. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4835,
+   "text": "Fig 24The Simla Deputation, 1906The Simla deputation of 1906 asks the Viceroy for separate representation; the Act of 1909 concedes it, and representation by community enters Indian statute for the first time."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4907,
+   "text": "Fig 25The Simla deputation: who asked for what, and what it cost the Viceroy. Four parties at Simla in 1906 with their positions, and the four features of the 1909 Act that came out of the room."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 4957,
+   "text": "Fig 26Tilak, 1908: the trial that read intention out of an article. The sedition trial, the question of intention, the conviction, and the politics that followed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5092,
+   "text": "Fig 271919: the first Act to concede responsibility, and the last to halve it. Five parties in 1919, and three results: dyarchy in the provinces, a bicameral centre, and a franchise of three per cent."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5147,
+   "text": "Fig 28The shortest route from a statute to a movement. Rowlatt is the clearest case in the chapter of a law creating its own opposition. The Act survived, the argument for it did not."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5213,
+   "text": "Fig 29What was asked in 1916, and what was given in 1919. Two grants, one enlargement, one split and one refusal. Read the right-hand column downward: the Act answered the arithmetic, not the argument."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5317,
+   "text": "Fig 301917 to 1935: the declaration, the report, the Act, and the Act after it. Five steps from the declaration of August 1917 to the Act of 1935, showing each instrument as an answer to the one before."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5508,
+   "text": "Fig 31A chamber that grew without changing hands. Every square is a seat. The government's 41 are on the left, and the country's 104 are split by community, which is the whole of the 1919 settlement."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5568,
+   "text": "Fig 32Dyarchy: responsibility on one side of the fork, money on the other. The transferred list carried the credit and the reserved list carried the cash. That is why the experiment was abandoned, not the principle of responsibility."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5599,
+   "text": "Fig 33Jallianwala Bagh, 1919A crowd enclosed in the Jallianwala Bagh at Amritsar on 13 April 1919 is fired on by troops under Brigadier General R. E. H. Dyer. The massacre emptied the reforms of 1919 of their credit. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5729,
+   "text": "Fig 34Jallianwala Bagh: the statute, the firing, the inquiry, the movement. Jallianwala Bagh as a dossier with its five principals and their offices, the Rowlatt Act and the arrests behind the firing, the numbers fired and killed, the Hunter Committee, and the non cooperation movement that followed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5794,
+   "text": "Fig 351919 before and after. BEFORE · 1918: a chamber that could talk against AFTER · 1919: two chambers and a fork"
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5849,
+   "text": "Fig 36Part 3 in order: five instruments, 1858 to 1919. A five stage cascade of the Crown rule instruments from 1858 to 1919, with the change each made."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5858,
+   "text": "Fig 37The Simon Commission, 1928Sir John Simon, chairman of the Statutory Commission, arrives at a railway station in 1928 to a crowd carrying black flags. Every member of the commission was British, and no party cooperated with it. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 5975,
+   "text": "Fig 381927: the commission with no Indian in it. The seven members of the Simon Commission, and its three results: provincial autonomy recommended, the Council of India to be abolished, and a boycott in every city."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6022,
+   "text": "Fig 39Bhagat Singh, 1930: the tribunal that was the point of the case. The Lahore Conspiracy Case, its question, its sentence and the politics it produced."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6054,
+   "text": "Fig 40The Simon Commission arrives, 1928The Simon Commission of 1927 had seven members and not one Indian; the boycott gave the national movement its first constitution-drafting exercise, the Nehru Report."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6125,
+   "text": "Fig 41Round Table, 1931Three Round Table Conferences, 1930-32, follow the Simon report; their conclusions reach the 1935 Act only through a British White Paper and a Joint Select Committee."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6185,
+   "text": "Fig 42Eight meetings, one pact, and a conference that failed. The Gandhi Irwin pact of 1931, its terms, and the Round Table it led to."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6217,
+   "text": "Fig 43What the Simon Report found, sorted by where it was found. A matrix of the Simon Report across the province and the centre: dyarchy to be abolished, autonomy to be granted, the centre reserved, and a federation proposed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6231,
+   "text": "Fig 44The talks of 1932Negotiations in 1932 over the Communal Award of 16 August, which gave separate electorates to the Depressed Classes. M. K. Gandhi, in the Yerwada jail, resisted it by fast, and the result was the Poona Pact. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6278,
+   "text": "Fig 45The Poona Pact, 1932M. K. Gandhi and Dr B. R. Ambedkar negotiate the Poona Pact in September 1932, which replaced separate electorates for the Depressed Classes with reserved seats inside a joint electorate, and became the model for Articles 330 and 332. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6280,
+   "text": "Fig 46The Poona Pact, 1932The Poona Pact, 1932: separate electorates for the Depressed Classes are replaced by reserved seats inside the Hindu joint electorate, the device Articles 330 and 332 still use."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6385,
+   "text": "Fig 4771 into 148: the room at Poona. The Poona Pact of 1932: who was in the room, what each would not give, and the seats that replaced separate electorates."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6469,
+   "text": "Fig 481934: the room behind the longest statute in the chapter. Five parties at the Joint Select Committee, and three results: eleven autonomous provinces, a federation that never assembled, and the safeguards of the governors."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6539,
+   "text": "Fig 49Three lists, 1935: 59 federal, 54 provincial, 36 concurrent. The federation failed; the lists did not. They are Schedules Seven, Eight and Nine today."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6586,
+   "text": "Fig 501919 to 1935: the provinces were trusted before the Centre was. What 1919 withheld, 1935 conceded, at the level where it could be withdrawn."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6630,
+   "text": "Fig 51The bill of 1935Sir Samuel Hoare, Secretary of State for India, presents the Government of India Bill in the Commons in 1935. It became the Act that gave the provinces autonomy, three lists and a Federal Court, and the Constitution of 1950 took its machinery. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 6631,
+   "text": "Fig 52The Joint Select Committee, 1933A Joint Select Committee of both Houses sits under the chairmanship of Sir Samuel Hoare, Secretary of State for India, to consider the White Paper of 1933. Its report precedes the Government of India Act of 1935. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7023,
+   "text": "Fig 53The house that was built and never sat. One third of the Federal Assembly was reserved for princes who did not join. The empty block is why the 1935 federation is a chapter, not an event."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7062,
+   "text": "Fig 541773 to 1935 as one transfer of power. The instruments from 1773 to 1935 on one axis, each with the power it transferred."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7137,
+   "text": "Fig 551945: a conference that failed on the right to nominate. Four parties at Simla in June 1945, and three results: no council, elections announced, and the electorate counted before the constitution was written."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7151,
+   "text": "Fig 56The Cripps Mission, 1942Sir Stafford Cripps, Lord Privy Seal, meets Indian leaders in 1942 with an offer of dominion status after the war. Maulana Abul Kalam Azad, Congress president, Jawaharlal Nehru and M. K. Gandhi are at the table. The offer failed on the question of who could refuse to join. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7203,
+   "text": "Fig 57The post dated cheque: Cripps, 1942. The Cripps mission of 1942, its three parties, and why all three refused."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7254,
+   "text": "Fig 581942 to 1947: five stages, each one narrower than the last. The British did not concede in 1947 because the argument was won. They conceded because the instrument of coercion had stopped working."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7261,
+   "text": "Fig 59The Cabinet Mission, 1946The Cabinet Mission of 1946, with Lord Pethick-Lawrence, Secretary of State for India, Sir Stafford Cripps and A. V. Alexander at the table, negotiates with Indian leaders the plan that produced the Constituent Assembly. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7348,
+   "text": "Fig 601947: the room that legislated its own end. Five parties in June 1947, and three results: the 3 June plan, the Act of 18 July, and a transfer on 15 August."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7385,
+   "text": "Fig 61The Constituent Assembly, 9 December 1946The Constituent Assembly of India meets for the first time in the Constitution Hall at New Delhi on 9 December 1946. Dr Sachchidananda Sinha, the oldest member, presided; Dr Rajendra Prasad was elected chairman on 11 December. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7433,
+   "text": "Fig 62The INA trials, 1945: a court martial that lost the argument outside the court. The Red Fort trials, the question of treason, the convictions, the remissions and what they showed about the army."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7446,
+   "text": "Fig 63The Assembly, 26 November 1949The Constituent Assembly adopts the Constitution on 26 November 1949, with Dr Rajendra Prasad in the chair and Dr B. R. Ambedkar, chairman of the Drafting Committee, on the floor. It came into force on 26 January 1950. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7568,
+   "text": "Fig 64389 seats, three sections, and a plan that failed. The Cabinet Mission of 1946: the union with a weak centre, the assembly of 389, and the refusals that ended it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7599,
+   "text": "Fig 651947 before and after. BEFORE · 1946: a Crown that could still refuse against AFTER · 1947: two dominions and an empty throne"
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7645,
+   "text": "Fig 66Which category finished when, 1858 to 1950. Provincial government was settled by 1937, revenue and the currency by 1935, and sovereignty and the central legislature only in 1947. Rights arrived last of all, and not from the British statute book."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7679,
+   "text": "Fig 67The rhythm of colonial legislation. Twenty years is one charter renewal, and the chart shows it. The Acts of the Company era were written to a commercial calendar, not a political one."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7830,
+   "text": "Fig 68Karachi, 1931The Congress session at Karachi in March 1931 ratifies the Gandhi-Irwin Pact and adopts a resolution on fundamental rights, with Sardar Vallabhbhai Patel, the Congress president, and Jawaharlal Nehru on the platform. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7908,
+   "text": "Fig 69Who held power at the start, and who held it at the end. Two columns of institutions with six dated transfers of power between them."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7934,
+   "text": "Fig 70Part 4 in order: 1935, 1947 and 1950. A three stage cascade from the Act of 1935 through the transfer of power in 1947 to the Constitution of 1950."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 7964,
+   "text": "Fig 711773 to 1947 as one transfer of power, and the year after. The instruments from 1773 to 1947 and the Constitution of 1950 on one axis."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8019,
+   "text": "Fig 72The transfer of power, one function at a time. 1765 to 1919 in six moves, each with the function that moved and the part of the machinery that stayed where it was."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8171,
+   "text": "Fig 73The ordinance, 1861 to today. The ordinance power from section 48 of 1861 through section 42 of 1935 to Articles 123 and 213, and the 1987 judgment that stopped re promulgation."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8272,
+   "text": "Fig 74The power of the purse: six rungs, 1861 to 1950. A council that can talk is not a legislature. The rungs mark the point at which talking became voting."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8332,
+   "text": "Fig 75Emergency: three crises, one machinery, a new author. Sections 93 and 102 survive as Articles 356 and 352. What changed is who may pull the lever and who must ratify it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8374,
+   "text": "Fig 76Which category finished when, 1858 to 1950. Provincial government was settled by 1937, revenue and the currency by 1935, and sovereignty and the central legislature only in 1947. Rights arrived last of all, and not from the British statute book."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8446,
+   "text": "Fig 77Four ways the examiner hides an Act, and the answer to each. A matrix of four disguises, each with the move that defeats it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8672,
+   "text": "Fig 78The answer diagram: what 1935 gave and what 1950 did with it. 470.0"
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8769,
+   "text": "Fig 79The Flag Satyagraha, 1923Satyagrahis hoist the national flag over the Victoria Town Hall at Jabalpur on 18 March 1923, against the order of the district magistrate. The police pulled it down, the Congress members of the municipality resigned, and the agitation moved to Nagpur under Sardar Vallabhbhai Patel. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8846,
+   "text": "Fig 801857 in the region, place by place. Eight places in central India with the person who rose or held, and what followed, from Neemuch in June 1857 to the hanging at Shivpuri in April 1859."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8943,
+   "text": "Fig 81The jungle satyagraha, 1930Villagers of the Satpura forests resist the forest law in the jungle satyagraha of 1930, at Ghodadongri in Betul under the Korku leader Ganjan Singh Korku, and at Turia in Seoni. The demand was for fuel, fodder and produce from land the village had always used. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8963,
+   "text": "Fig 82Charan Paduka, 14 January 1931On Makar Sankranti a crowd gathers at the Charan Paduka ground of Singhpur in Chhatarpur, a princely state of Bundelkhand, against the taxes of the state. Fisher, the political agent for Bundelkhand, orders firing. The official account gives twenty one dead. Reconstruction."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8997,
+   "text": "Fig 83Madhya Pradesh: a British province and a group of princely states, 1861 to 1956. The state has two ancestries, and both are constitutional: a province of 1935 and units that acceded in 1947 to 1949."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 8999,
+   "text": "Fig 84The Flag Satyagraha, Jabalpur, 1923The Flag Satyagraha at Jabalpur, March 1923: the arrest of satyagrahis for hoisting the national flag over the Town Hall turned a municipal dispute into a provincial agitation that spread to Nagpur, Madhya Pradesh’s own entry in the national movement."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 9837,
+   "text": "Fig 85Eight rungs, each with its test and its price. A ladder of eight rungs, the test that defines each, and the crisis that bought the step up."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 9946,
+   "text": "Fig 86Fifteen instruments, and the six climbs. Every Act from 1773 to 1947, what it decided, and where the ladder changed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 10064,
+   "text": "Fig 87The defect each Act built in, and the crisis it caused. Six Acts, each with what it settled, the hole it left, and the trouble that hole produced, arrowed to the Act that answered it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 10165,
+   "text": "Fig 1Five stages, 1946 to 1949. Design, election, room, drafting, text. The first two were decided by others; the last three by the Assembly itself."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 10611,
+   "text": "Fig 2Who was entitled to sit, and who was sent. Two thirds of the House was elected, indirectly and by community; one quarter was nominated. The nominated block is the part textbooks forget."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 10641,
+   "text": "Fig 3From the roll to the seat: two filters, not one. The voter chose an assembly; the assembly chose the Constituent Assembly, by community, at one seat per million."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 10734,
+   "text": "Fig 4The promise before the machinery. Sovereignty, justice, equality, freedom, safeguards. The Preamble of 1950 is this list, polished and shortened."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 10841,
+   "text": "Fig 5Four parties, one date, and a line drawn afterwards. The 3 June 1947 plan as a negotiation: the four parties, their demands, their refusals, and the partition and boundary commission that followed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 10885,
+   "text": "Fig 6The board was redrawn in 1947. 389 planned, 299 signed. The absent ninety are the reason the federal and minority clauses read as they do."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 10947,
+   "text": "Fig 7Eight committees, four chairmen, one text. Nehru built the frame, Patel settled rights and accession, Prasad ran the House, Ambedkar wrote the draft."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11006,
+   "text": "Fig 8A draft, a committee, and a country asked to comment. Rau wrote, the Committee reworked, the public replied, and the House sat for eleven months on the reply."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11054,
+   "text": "Fig 9The three readings. General debate, clause by clause, and a final vote. The middle stage is where the Constitution was actually decided."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11145,
+   "text": "Fig 10Adopted, signed, commenced: three dates, not one. The text was finished in November, signed in January, and began to govern two days later. Only the middle date is the signature."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11378,
+   "text": "Fig 1How the Assembly came to exist, and what it left behind. The last rung is the answer to the first charge. A body chosen by one adult in six wrote Article 326, which gave the vote to every adult."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11434,
+   "text": "Fig 2The Assembly shrank by ninety members before it wrote anything. 389 planned, 296 elected, 93 nominated and never filled, 299 after Partition. The House that adopted the Constitution is not the House that was elected in 1946."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11471,
+   "text": "Fig 3Who chose whom, in 1946. A voter chose a provincial legislator, and the legislator chose a member of the Assembly. The Assembly was twice removed from the people, and communally chosen at the second step."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11715,
+   "text": "Fig 4The room on the first day: 207 members, nine of them women. Every dot is a member who signed the attendance register on 9 December 1946. Nine of the 207 were women, and fifteen women served in the Assembly in all."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11776,
+   "text": "Fig 5Who chaired what, and why it mattered. Nehru took the federation, Patel the rights and the provinces, Prasad the procedure, Ambedkar the Draft. The Drafting Committee had seven members and lost two of them to resignation and death."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11840,
+   "text": "Fig 6Eleven sessions, and the beat that matters. The Spine runs 1946 to 1950. One hundred and fourteen of the 165 sitting days went on the Draft, and most of them were spent in the second reading."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11878,
+   "text": "Fig 7The five stages every article passed through. A draft published in February 1948, eleven months of clause by clause debate, and three weeks of third reading. That is what the 165 days bought."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 11932,
+   "text": "Fig 8What the empty benches changed. Separate electorates were the League position and its price. Without the League, the Assembly wrote one general roll, and the Constitution became less communal and less legitimate in the same move."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 12022,
+   "text": "Fig 1Six charges on one board. Not elected is true; lawyers is false of the content; the other four are half true, and the halves that are true are the ones the chapter concedes first."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 12139,
+   "text": "Fig 2Seventy per cent of the elected half, and a quarter of it absent. Congress 208, League 73, others 15. The majority could not lose a vote, and it lost arguments anyway."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 12307,
+   "text": "Fig 3The year of the defeats. Six sittings between December 1948 and October 1949 at which a substantial minority moved an amendment and lost."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 12382,
+   "text": "Fig 4How large the losing side was. Forty one members voted for God in the Preamble and 68 against. The Assembly was not of one mind, and the divisions are in the Debates."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 12429,
+   "text": "Fig 5Six men, and what each of them lost. A tree naming the mover of each defeated amendment, so that the attributions can be checked one by one."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 12481,
+   "text": "Fig 6Four clauses a lawyers' document would not have written. Untouchability, the well and the tank, the child in the factory, and the duty to redistribute: four places where the text turns against the class that wrote it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 12637,
+   "text": "Fig 1What later generations did with it. Five completions and one abandonment. The document was not finished in 1949, and the later amendments are the proof of what it was for."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 12986,
+   "text": "Fig 1What the Preamble does, in five moves. Authority, description, purpose, date, interpretation. Every question on the Preamble is a question about one of the five."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13056,
+   "text": "Fig 2Eleven lines, five jobs. One sentence, five functions. The republic is the means; the four promises are the end."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13147,
+   "text": "Fig 3Where every phrase came from. The Objectives Resolution supplies the plan, America the author, France the three slogans, Russia the order of justice, Ireland the delivery mechanism."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13219,
+   "text": "Fig 4Six words, six boundaries. Each word carries a meaning and a limit. The limits are what the courts have actually decided."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13301,
+   "text": "Fig 5Why justice comes before liberty. Each promise makes the next possible. Fraternity is the outcome, and dignity is named before unity inside it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13361,
+   "text": "Fig 6The doctrine, in five cases. Berubari is overruled on status and still good on power. Both halves of the sentence have to be written."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13450,
+   "text": "Fig 7The one amendment, from cause to consequence. A court decision opened the door, an emergency pushed it, a Parliament walked through, and a later court held the door open."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13649,
+   "text": "Fig 8Eighty years of the same eleven lines. Drafted in 1946, carried in 1949, amended in 1976, translated in 1987, celebrated from 2015 and litigated until 2024."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13815,
+   "text": "Fig 1The settlement of 1950, in four steps. A date, a power and a statute. The Constitution wrote the first, Parliament wrote the other two."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13881,
+   "text": "Fig 2Part II, article by article. Four articles for 1950 and two for the future. The Constitution defines nobody; it only says who was one at the start."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13922,
+   "text": "Fig 3One citizenship, not two. India chose one status for the whole Union. The United States kept two, and the difference shows in residence rules."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 13967,
+   "text": "Fig 4Five doors into citizenship. Two automatic, two on application, one for territory. The order of the sections is the order of the boxes."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14016,
+   "text": "Fig 5The statute did all the work. Part II frozen, the Act amended five times. The dates to carry are 1955, 1987, 2003, 2015 and 2019."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14062,
+   "text": "Fig 6Renounce, terminate, be deprived. One act of the citizen, one act of another state, one order of the Government of India."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14110,
+   "text": "Fig 7What the OCI card is, and is not. Residence without the vote, work without office, property without land. The card is a visa with a long name."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14148,
+   "text": "Fig 8What the CAA changes, and what it leaves alone. A shorter wait for a named class, not a grant. The application and the certificate are still the ordinary route."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14373,
+   "text": "Fig 1What the territory of India contains. States, union territories, and whatever may be acquired. The third branch is the one that grew the country."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14415,
+   "text": "Fig 2Recommendation, consultation, statute, assent. The state is heard and not obeyed. That single fact is the whole criticism of Article 3, and the reason the power has never been struck down."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14451,
+   "text": "Fig 3Articles 1 to 4, and the clause that does the work. Describe, admit, adjust, and exempt from amendment. The last verb is why the map moves by ordinary law."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14501,
+   "text": "Fig 4Four ways to change the map. New states by statute, cession by amendment, and a boundary settlement by executive action. Only three of the four squares are ever used."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14542,
+   "text": "Fig 5One kind of state, at last. Four classes in 1950, two in 2026. The reorganisation did not just move lines; it abolished a hierarchy."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14582,
+   "text": "Fig 6From no to language, to language as one factor. Andhra broke the principle in 1953; the Act of 1956 accepted it with conditions, and the map has been negotiated ever since."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14647,
+   "text": "Fig 7Five moves that made the present map. Inheritance, classification, concession, consolidation, and one more redrawing. The map is a record of crises answered."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14829,
+   "text": "Fig 1Four limbs, and the open one. Union, States, local bodies, and any other authority. The fourth limb decides the hard cases."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14878,
+   "text": "Fig 2What Article 13 covers. Existing law, future law, the definition of law, and the amendment kept outside it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14914,
+   "text": "Fig 3What a court does with an inconsistent law. Cut it down, suspend it, refuse the waiver, or limit the judgment in time."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 14976,
+   "text": "Fig 4Four steps to the basic structure. A case, a reversal, an amendment, and a doctrine. Article 13 begins the story that Article 368 ends."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15029,
+   "text": "Fig 5The five writs. Produce, command, stop, quash, question. Each writ answers a different failure of public authority."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15087,
+   "text": "Fig 6Two writ jurisdictions. A right to the Supreme Court for fundamental rights, a discretionary power in the High Court for any legal right."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15135,
+   "text": "Fig 7The three closing articles. Armed forces, martial law, and Parliament alone. Article 35 keeps the states out of fundamental rights."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15301,
+   "text": "Fig 1Two questions decide every equality case. Differentia and nexus. Answer both and the classification stands; fail either and it falls."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15336,
+   "text": "Fig 2Four squares under Article 14. Different treatment is lawful when it is justified. The vice is not difference but difference without a reason the court can test."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15385,
+   "text": "Fig 3The prohibition and its permissions. One prohibition, five permissions. Clause 3 for women and children, 4 for backward classes, 5 for education, 6 for the economically weaker."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15497,
+   "text": "Fig 4The six freedoms and their own limits. Every freedom carries the clause that limits it. A restriction must fit its own clause, not just be reasonable."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15598,
+   "text": "Fig 5A refusal, a reading, and a reversal. The words did not change. The institution that reads them did, and the meaning followed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15631,
+   "text": "Fig 6How Article 21 grew. From procedure to substance in twenty eight years, and then to privacy in 2017. The text never changed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15680,
+   "text": "Fig 7Two regimes in one article. An arrest has rights. A suspicion has a procedure. The Constitution wrote both, and the second is why Article 22 is examined as a compromise."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15856,
+   "text": "Fig 1Exploitation, and the exception that proves the rule. Traffic and begar are forbidden outright, child labour below fourteen is forbidden, and compulsory service survives only for a public purpose."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15916,
+   "text": "Fig 2Freedom of religion, and where it stops. Conscience, profession, practice and propagation, bounded by public order, morality and health, and by the State power to reform."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 15957,
+   "text": "Fig 3The denomination and its four rights. Establish, maintain, manage, own. Article 25 protects the believer and Article 26 the body of believers."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16027,
+   "text": "Fig 4Two kinds of institution, two sets of rules. A minority institution controls its admissions and administration. The State may regulate for standards and may not take the character away."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16064,
+   "text": "Fig 5Five cases, one doubtful doctrine. A test applied for sixty years, questioned in 2018, still awaiting a larger bench."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16121,
+   "text": "Fig 6Four panels on a doubtful doctrine. Written in 1949, invented in 1954, doubted in 2018. Still the law and no longer certain."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16182,
+   "text": "Fig 7Which article for which claim. Individual or group, religion or culture. The four squares are Articles 25 to 30, and the answer follows from the claim."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16333,
+   "text": "Fig 1Three families of directive. Redistribution, the village, and the liberal State. Every answer on Part IV can be organised by these three."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16392,
+   "text": "Fig 2Not enforceable, still binding. A court cannot order a directive. It can read the Constitution in its light, and Parliament can legislate on it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16452,
+   "text": "Fig 3The balance between Parts III and IV. Article 31C protects two directives and no more. Every other directive has to live with the rights."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16523,
+   "text": "Fig 4Eleven duties, five groups. Ten duties in 1976 and an eleventh in 2002. None is enforceable, and all are cited."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16565,
+   "text": "Fig 5Five amendments to the directive part. 1971, 1976, 1978, 2002, 2011. The biggest is 1976, and the most important is 2002."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16623,
+   "text": "Fig 6Four panels on a balance. Promise without enforcement, shield two, prefer all, restore the balance. The fourth step is the doctrine."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16770,
+   "text": "Fig 1Three routes, three depths. Ordinary law, special majority, and special majority with the states. The deeper the change, the wider the consent."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16809,
+   "text": "Fig 2Four subjects, three routes. Federal provisions need the states. Rights need a special majority. The map needs a simple one."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16843,
+   "text": "Fig 3How an amendment is made. Either House, both Houses separately, the states when the subject is federal, and an assent that cannot be refused."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16918,
+   "text": "Fig 4Five moves, one doctrine. A judgment, a reply, a compromise, an emergency and a restoration. The doctrine is the compromise."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 16982,
+   "text": "Fig 5What cannot be amended away. Democracy, the rule of law, federalism, secularism and the individual. The list is open and the core is not."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17057,
+   "text": "Fig 6Six moments that made Article 368. A case, an amendment, a judgment, an overreach, a correction, and two later tests."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17222,
+   "text": "Fig 1The fusion, drawn as traffic. Four arrows between the executive and the legislature, which is the whole difference between a parliamentary and a presidential constitution."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17296,
+   "text": "Fig 2Why the Assembly chose it. Four reasons from the debate, three of them circumstances rather than theory."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17342,
+   "text": "Fig 3Five clauses, one machine. The five constitutional clauses that make the parliamentary executive work, from binding advice to collective responsibility."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17403,
+   "text": "Fig 4Five beats of a government. The making and unmaking of a government in five beats, from the result to the confidence vote."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17468,
+   "text": "Fig 5Not a replica. Six points at which the Indian parliamentary system departs from the British one."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17517,
+   "text": "Fig 6The trade, drawn. Responsibility and stability plotted against each other, with the Indian experience in two of the four quadrants."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17560,
+   "text": "Fig 7Six tests, one constitution. Six occasions on which the parliamentary system was tested, and survived, between 1979 and 2024."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17685,
+   "text": "Fig 8The proposal, in four dates. Four dates that carry the simultaneous elections proposal from committee to a bill still in committee."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17809,
+   "text": "Fig 1The college, and who is left out. Three groups of electors and the three groups that are excluded, which is the part the questions test."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17868,
+   "text": "Fig 2The value of a vote. Five states, five values, one formula, and a census that has been frozen since 1971."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 17959,
+   "text": "Fig 3The veto, as a path. A bill travels from Parliament through the President three possible ways, and a re-passed bill leaves the President with no choice but assent."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18053,
+   "text": "Fig 4The ordinance, in five beats. The rise, the abuse and the correction of the ordinance power, from 1950 to 2017."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18090,
+   "text": "Fig 5The ordinance that would not die. D. C. Wadhwa, 1986: re-promulgation as a fraud on the Constitution."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18127,
+   "text": "Fig 6Mercy, in five words. The five forms of the pardoning power, with the difference between them stated in one line each."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18161,
+   "text": "Fig 7The pardon the Court would not review. Kehar Singh, 1988: the question at the bar and the holding on review of mercy."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18208,
+   "text": "Fig 8Two colleges, compared. The presidential and vice-presidential electoral colleges side by side, which is a favourite comparison question."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18277,
+   "text": "Fig 9The satisfaction is the ministers. Shamsher Singh, 1974: the satisfaction of the head of state is the advice of the ministers."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18303,
+   "text": "Fig 10Five moments, five rules. Five occasions on which the constitutional text of the Union executive was tested in practice."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18452,
+   "text": "Fig 1Three parts, one institution. Parliament as the Constitution defines it: the President and the two Houses, with the present strength of each."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18554,
+   "text": "Fig 2The decision that is reviewable. Kihoto Hollohan, 1992: the Speaker decides defection, and the courts review the decision."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18596,
+   "text": "Fig 3Three ways a sitting ends. Adjournment, prorogation and dissolution, separated by what each one ends."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18630,
+   "text": "Fig 4What a dissolution kills. Five situations, three of which survive a dissolution of the Lok Sabha, which is a standing prelims question."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18668,
+   "text": "Fig 5Four majorities. The four majorities of parliamentary practice, from the ordinary vote to the special majority of Article 368."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18714,
+   "text": "Fig 6A bill, in five stages. The passage of an ordinary bill through the readings, the second House and assent, with the joint sitting as the escape clause."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18751,
+   "text": "Fig 7The five rules of a money bill. What makes a money bill different: one House, one certificate, fourteen days and no veto."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18817,
+   "text": "Fig 8Three committees of the purse. The three financial committees, their size, and the point in the spending cycle at which each one works."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 18952,
+   "text": "Fig 9One bill, five stages. The complete passage of a bill in five beats, using a law of 2025 as the example."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19051,
+   "text": "Fig 1Two sets of ties, one office. The Governor between the state government and the Union, which is the source of every controversy about the office."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19137,
+   "text": "Fig 2Four options, one that closes. The four courses open under Article 200, and the proviso that removes one of them on a second passage."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19184,
+   "text": "Fig 3The desk is not a veto. State of Punjab, 2023: a Governor must decide, and a bill may not be held indefinitely."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19248,
+   "text": "Fig 4Five beats, one proviso. The closing of the pocket veto in five beats, from the text of Article 200 to a deemed assent ordered by the Court."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19282,
+   "text": "Fig 5The named discretions. The four matters in which the Constitution itself lets the Governor act without advice."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19334,
+   "text": "Fig 6A portfolio the Constitution requires. The four states where a tribal welfare minister is a constitutional requirement."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19382,
+   "text": "Fig 7What the Governor cannot pardon. Three classes of case, and the two in which the Governor has no power to pardon."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19444,
+   "text": "Fig 8Five dates, one office. The making of the office, from the amendment of 1956 to the judgments of 2023 and 2025."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19595,
+   "text": "Fig 1Six with two Houses, the rest with one. The distribution of the second chamber across the states, which is a question about Article 169 rather than about the Constitution text."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19677,
+   "text": "Fig 2Five electorates. The composition of a Legislative Council, in the proportions the Constitution fixes."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19836,
+   "text": "Fig 3The four month ceiling. How an ordinary bill defeats a hostile Council in two passages, within four months."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19909,
+   "text": "Fig 4What the Council can do, and to what. The Council four powers against the Assembly, from delay to its own survival."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 19982,
+   "text": "Fig 5A chamber that comes and goes. The political history of the Legislative Council in four beats, from 1957 to 2019."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20015,
+   "text": "Fig 6Article 169, in five dates. The record of the provision for creating and abolishing Legislative Councils."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20297,
+   "text": "Fig 7The House, seat by seat. The composition of the state Assembly as a grid, so that the majority can be counted rather than read."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20423,
+   "text": "Fig 1Seven increases, no decrease. The authorised strength of the Supreme Court at each increase since 1950."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20474,
+   "text": "Fig 2What consultation came to mean. The four judicial readings of the word consultation in Article 124."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20547,
+   "text": "Fig 3The motion that has never succeeded. The procedure for removing a Supreme Court judge, with the admission of the motion as the gate."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20643,
+   "text": "Fig 4Exclusive, appellate, advisory. The jurisdictions of the Supreme Court sorted by who else may act."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20720,
+   "text": "Fig 5No shelter in the Ninth Schedule. I. R. Coelho, 2007: laws after 24 April 1973 remain open to challenge."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20780,
+   "text": "Fig 6Five locks, one of them loose. The five constitutional safeguards of the independence of the judiciary."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20842,
+   "text": "Fig 7The amendment that lasted a year. The National Judicial Appointments Commission from enactment to annulment."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20872,
+   "text": "Fig 8Five dates. The Supreme Court at five moments between 1950 and 2025."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 20945,
+   "text": "Fig 9Four matters from the state. What Madhya Pradesh has asked of the higher judiciary, and what it received."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21071,
+   "text": "Fig 1Three common, one alone. How the twenty five High Courts map onto twenty eight states and eight territories."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21147,
+   "text": "Fig 2Transfer, and who may object. The procedure for transferring a High Court judge, which the Constitution states in one sentence."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21239,
+   "text": "Fig 3The lower court has the wider writ. The writ jurisdiction of a High Court and of the Supreme Court compared point by point."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21277,
+   "text": "Fig 4The writ survives the tribunal. L. Chandra Kumar, 1997: the High Court writ power is part of the basic structure."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21326,
+   "text": "Fig 5A colonial court, continued and enlarged. The jurisdiction of the High Court before and after the commencement of the Constitution."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21375,
+   "text": "Fig 6Four tiers. The subordinate judiciary below a High Court, tier by tier."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21438,
+   "text": "Fig 7Five courts outside the Constitution. The statutory courts that sit beside the constitutional hierarchy, and the Act behind each."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21506,
+   "text": "Fig 8A court that moved, and then divided. The Madhya Pradesh High Court from 1936 to the partition of 2000."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21539,
+   "text": "Fig 9Five dates. The High Court at five moments between 1862 and 2024."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21595,
+   "text": "Fig 10Fifty three posts, thirty three judges. The sanctioned and working strength of the Madhya Pradesh High Court."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21726,
+   "text": "Fig 1Three proclamations. The three emergencies of Part XVIII, with the ground and the outer limit of each."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21786,
+   "text": "Fig 2Two sections struck down. Minerva Mills, 1980: judicial review and the balance of the Constitution."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21813,
+   "text": "Fig 3One month, then six months at a time. The approval and continuance of a national emergency, and the way out of it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21865,
+   "text": "Fig 4Federal in peace, unitary in emergency. What changes in the working of the Constitution when Article 352 is proclaimed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21919,
+   "text": "Fig 5The right and the remedy. How Articles 358 and 359 work after the 44th Amendment."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 21970,
+   "text": "Fig 6The dissent that became the law. ADM Jabalpur, 1976: the majority, the single dissent, and the amendment that followed."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22052,
+   "text": "Fig 7The proclamation on the scales. S. R. Bommai, 1994: review of Article 356, relevant material, and the Assembly that may not be dissolved early."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22152,
+   "text": "Fig 8Nineteen months, and the repair. The emergency of 1975 and the amendment that followed it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22183,
+   "text": "Fig 9Three emergencies, and one article used too often. The national emergencies, the amendment and the longest recent use of Article 356."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22217,
+   "text": "Fig 10The state that made the case. The 1992 proclamation in Madhya Pradesh and the judgment that upheld it."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22372,
+   "text": "Fig 1Three ledgers and an undivided judiciary. The three divided powers stacked against the fourth, the judicial power, which the Constitution did not divide."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22450,
+   "text": "Fig 2The three lists, by entries and by taxes. The lists by the number of entries, and the tax entries separated out, where the imbalance begins."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22537,
+   "text": "Fig 3Repugnancy, and the assent that only half saves a state law. The three outcomes of Article 254, including the branch in which an assented state law prevails within its own state."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22636,
+   "text": "Fig 4Five doors, four confusions. The five articles through which Parliament legislates on a state subject, with the key, the effect and the duration of each."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22716,
+   "text": "Fig 5The direction, and the door behind it. How a direction under Article 256 or 257 becomes, through Article 365, a ground for Article 356."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22815,
+   "text": "Fig 6The money, in two arrows. Union and state revenue sources, the divisible pool moving to the states, and the cess that does not move at all."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22912,
+   "text": "Fig 7The vertical share, 32 to 41 per cent. The states’ collective share of the divisible pool under the last four Finance Commissions."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 22965,
+   "text": "Fig 8The formula changed, and the pool did not. The six criteria of the 15th Finance Commission against the six of the 16th, with tax effort removed and contribution to GDP added."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 23082,
+   "text": "Fig 9The Council as a room: three quarters, a cess, and a recommendation. The 2016 GST bargain as a negotiation: four sets of demands, the weighted vote, the compensation cess, and the recommendation that is not binding."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 23110,
+   "text": "Fig 10The GST chain: council, legislature, notification, taxpayer. The four stages from a Council recommendation to a rate paid on a supply, with the legislature in the middle."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 23159,
+   "text": "Fig 11Mohit Minerals, 2022: a council that advises. The 2022 bench, the question of whether GST Council recommendations bind the legislatures, and the unanimous holding that legislative power stays with them."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 23203,
+   "text": "Fig 12West Bengal against the Union, 1962. The 1962 bench, the question whether Parliament may acquire state property, the majority holding that the states hold no sovereignty, and the dissent."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 23282,
+   "text": "Fig 13From maximum autonomy to a percentage. Four commissions from 1969 to 2023, and the shift from a demand to amend the Constitution to a demand about a formula."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 23346,
+   "text": "Fig 14Five dates, and two of them are thirty years late. The chapter in five dates, from the articles of 1950 to the award that begins in 2026."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 23415,
+   "text": "Fig 15Five stages, and the gap at the end. The mechanism of the fiscal gap in five stages, from a slow state tax base to the split between what a state spends and what it raises."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 23498,
+   "text": "Fig 16Madhya Pradesh: 7.85 to 7.35. The state’s devolution share under the last two Commissions, the size of the cut, and the margin by which it receives more than it contributes."
+  },
+  {
+   "file": "F:/Code by Akshat/mppsc deepai/polity/book/read.html",
+   "line": 23550,
+   "text": "Fig 17The last four years, in five beats. Five dated developments from 2022 to 2026 in the federal argument, each with the question it raises."
+  }
+ ]
+}
