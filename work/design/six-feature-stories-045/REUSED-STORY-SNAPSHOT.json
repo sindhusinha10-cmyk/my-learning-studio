@@ -1,0 +1,578 @@
+{
+  "US-07": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/US-07.json",
+    "source_raw_sha256": "eda788a793805e645be788f01da5ee9b00ab7324ce274c295e69fe52ab9e16a0",
+    "record": {
+      "id": "US-07",
+      "title": "Current source and syllabus evidence acquisition\r",
+      "requester": "researcher2",
+      "description": "\r\n- Priority: HIGH.\r\n- State: READY_FOR_AUTHORIZED_SOURCE_RESEARCH.\r\n- Eligibility/ownership: Any actual capable source researcher except Researcher2 as bucket claimant.\r\n- Inputs: Specific unresolved historical claims and official syllabus/exam version requirements.\r\n- Output: work/backlog/outputs/US-07/<actual-worker>/SOURCE-FINDINGS.md.\r\n- Acceptance: Inspect actual accessible permitted documents. Record title/edition/hash, printed/PDF or archival locator, exact supported scope, uncertainty and rights. Open dated official syllabus before certifying unit/word limits.\r\n- Dependencies/limits: Coordinate claim subsets to avoid duplicate work; complement Researcher2 separate dossier commission. No whole restricted PDF export, forced confirmation of listed dates or invented quotes.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+      "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-015-SOURCE-DOCKET": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/R2-015-SOURCE-DOCKET.json",
+    "source_raw_sha256": "1a3d245148adf8f0ef109948ea10a6f49c3b232957963d42c70dfb899ef9486e",
+    "record": {
+      "id": "R2-015-SOURCE-DOCKET",
+      "title": "Resolve H17 S4/S5 open source-row dossier",
+      "requester": "researcher2",
+      "description": "# Resolve H17 S4/S5 open source-row dossier\n\nStatus: PROPOSED_ONLY. Feature: F-EVIDENCE. Intended eligible owner: Chief-coordinated source researcher; R2 authorized source-audit lane, no execution claim; actual claimant NOT_CONFIRMED.\n\nTriage20UNSUPPORTED+11CONFLICT from pinned claim map. Source identity/edition/page and inspected extracts; external unavailable stays open. Repository-ledger repetition is not proof. Link US07, no duplicate whole-source audit or guessed fact resolution.\n\nDependencies: Chief scoped identity/ownership confirmation; exact frozen input; required independent peer and two distinct eligible same-package approvals before blueprint-derived execution/readiness. No author self-acceptance or invented children.\nOutput: unique owned report/artifact path with input/output hashes, source/access scope, test evidence/NOT_RUN, dispositions, next safe step and mail Chief/R2. Acceptance requires actual qualified non-author review; technical checks alone do not clear content. Existing approved tasks can continue independently.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-OFFICIAL-SYLLABUS": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-OFFICIAL-SYLLABUS.json",
+    "source_raw_sha256": "0870e1ee9a97da94f201d71f3405f1422610ea7d6cbc6f99d76c3d1414c5b707",
+    "record": {
+      "id": "R2-042-OFFICIAL-SYLLABUS",
+      "title": "Verify official exam version, syllabus and pattern evidence",
+      "requester": "researcher2",
+      "description": "Feature F-EVIDENCE. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Verify official exam version, syllabus and pattern evidence.\nScope: Complement US-07: locate actual official commission document/version/provenance; distinguish coaching outline from official authority; inspect relevant image-only pages via permitted OCR or real visual review, verify extracted text against page image; map actual units/topics and distinguish unknown exam pattern from practice design. Do not assert factory has never read any official document from one report.\nRequired evidence: Actual issuer/date/version/source hash, PDF physical and printed page locators, read/OCR/visual evidence, verified exact claims and explicit unavailable/unread; different source reviewer checks. Coaching or uninspected image-only PDF cannot establish marks/word limits.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-SOURCE-REGISTER": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-SOURCE-REGISTER.json",
+    "source_raw_sha256": "184409f5069796b0ff42657db6b179f9d80ab77634336d52e0a78a6e75e4a4fd",
+    "record": {
+      "id": "R2-042-SOURCE-REGISTER",
+      "title": "Canonical source identity and coverage inventory",
+      "requester": "researcher2",
+      "description": "Feature F-EVIDENCE. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Canonical source identity and coverage inventory.\nScope: Extend existing source inventories, not new database: deduplicate hashes while preserving editions/rights/provenance; inventory unread/image-only/encrypted files and define per-source/topic applicability/read cursors.\nRequired evidence: Existing-store adapter and migration preserves rows; actual source identity/edition/hash/rights/path; known unrelated/duplicate spans reasoned; restart cursor and positive/negative unread versus read tests; independent sample. No claim every inventoried PDF read.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-CLAIM-COVERAGE": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-CLAIM-COVERAGE.json",
+    "source_raw_sha256": "a7aa5aa65b82df602755d00263562c7c95ebd998e23944e103f2357116c5f59f",
+    "record": {
+      "id": "R2-042-CLAIM-COVERAGE",
+      "title": "Book-by-topic claim comparison and non-circular evidence ledger",
+      "requester": "researcher2",
+      "description": "Feature F-EVIDENCE. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Book-by-topic claim comparison and non-circular evidence ledger.\nScope: Extend canonical claim/source ledger with SUPPORTED_PRESENT/missing/unsupported/conflict/unread and staged source-backed deltas. SUPPORTED_REPO is derived assertion, not independent factual verification. Trace manuscript-to-source lineage and preserve contradictions; integrate actual bounded Mak child returns under proper authorization.\nRequired evidence: One real book/topic pilot with actual locators/current block/figure/answer hashes, KEEP versus missing delta, parent-child limits, independent source sampling, no double counting copied sources, interrupted resume and honest source sufficiency decision.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-042-SOURCE-REGISTER"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "US-04": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/US-04.json",
+    "source_raw_sha256": "d5aad1220901fe3663bf3722c880d0d441f71421a871f3c96ae6779e4afe1a03",
+    "record": {
+      "id": "US-04",
+      "title": "H20 representation briefs and approved SVG implementation\r",
+      "requester": "researcher2",
+      "description": "\r\n- Priority: HIGH.\r\n- State: ASSIGNED_TO_KILO_REPORTED_ACK_OF_CURRENT_STORY_NOT_VERIFIED.\r\n- Eligibility/ownership: Kilo current owner; other workers may claim explicitly separate review subtasks after coordination.\r\n- Inputs: Current Kilo brief/source evidence and H20 goals; verify exact asset paths before work.\r\n- Output: Existing task-owned H20 asset paths with versioned briefs and review report.\r\n- Acceptance: Validate learning need and source-ready facts before implementation. Separate Turia/Ghoda Dongri events; label schematics/illustrations. Supply semantic equivalents, rights, actual render/print/contrast evidence.\r\n- Dependencies/limits: Regional dates/names, flag design and building/staging specifics remain source-dependent. XML/dash PASS is not historical or teaching acceptance. No self-review.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+      "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "US-06": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/US-06.json",
+    "source_raw_sha256": "e817e7b45708dc98edda96e25468df341d8c0c9aab76093c28a883fecd427c93",
+    "record": {
+      "id": "US-06",
+      "title": "H20 evidence-grounded nested teaching repair\r",
+      "requester": "researcher2",
+      "description": "\r\n- Priority: HIGH.\r\n- State: READY_FOR_BOUNDED_DESIGN_PROPOSAL_NOT_FULL_DRAFTING.\r\n- Eligibility/ownership: Available qualified researcher/designer, not independently accepting its own authored content.\r\n- Inputs: Existing Legion lanes/source ledger;26776310 design and4f2cf0ed findings.\r\n- Output: work/backlog/outputs/US-06/<actual-worker>/H20-DESIGN-REPAIR.md on assigned branch.\r\n- Acceptance: Reconcile existing work without restart; preserve1915-1942 approved chapter boundary and sibling handoffs. Provide claim placements, prerequisites, explanation/representation briefs, tests and real source limitations.\r\n- Dependencies/limits: Full content creation requires applicable evidence/design reviews and architect decision. Do not expand to1947 based on stale dispatch; escalate boundary change. No direct concurrent edit to Legion staging.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+      "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+      "state": "RESULT_SUBMITTED",
+      "assignee": "deepai-legion",
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "US-09": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/US-09.json",
+    "source_raw_sha256": "bf667cf16a92a6fa45a6046a54bc342d6290a91146497b234c7521dc17669e8d",
+    "record": {
+      "id": "US-09",
+      "title": "H20 reproducible tests and byte-normalization diagnosis\r",
+      "requester": "researcher2",
+      "description": "\r\n- Priority: HIGH.\r\n- State: READY_FOR_ISOLATED_TECHNICAL_CHECK.\r\n- Eligibility/ownership: Available technical worker, with independent content review kept separate.\r\n- Inputs: Actual current H20 HTML, TEST-LOG and harness at frozen commit; coordinator CRLF explanation.\r\n- Output: work/backlog/outputs/US-09/<actual-worker>/TEST-EVIDENCE.json and notes.\r\n- Acceptance: Record raw Git and working-tree hashes, explicit normalization, environment and actual rerun. Preserve failures including claim/MP coverage and non-vacuous visual checks. Report browser/AT/print NOT_RUN honestly.\r\n- Dependencies/limits: Do not alter expected results to manufacture PASS. A CRLF-only difference is not proof of semantic staleness; neither normalization nor green syntax proves content quality.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+      "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+      "state": "RESULT_SUBMITTED",
+      "assignee": "chief",
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "US-15": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/US-15.json",
+    "source_raw_sha256": "eb27265c7379f26019efb67add0e0c8301ec31d6436da94026460985fdc389a2",
+    "record": {
+      "id": "US-15",
+      "title": "Authoring H20 Section 2 (Non-Cooperation Movement in MP 1920-1922)",
+      "requester": "chief",
+      "description": "## Story US-15: Authoring H20 Section 2 (Non-Cooperation Movement in Central Provinces 1920-1922)\n\n- Priority: HIGH\n- State: READY\n- Assignee: deepai-legion\n- Workspace: work/clones/deepai-clone-01/STAGING-H20-SEC2.html\n- Scope:\n  * Non-Cooperation Movement launch in Central Provinces following the December 1920 Nagpur Congress session.\n  * Formation of Provincial Congress Committees on linguistic lines (Mahakoshal PCC for Hindi districts, Vidarbha/Nagpur PCC for Marathi districts).\n  * Boycott of courts, schools, and foreign cloth in Jabalpur, Sagar, Damoh, Khandwa, Raipur, and Nagpur.\n  * Leadership: Pandit Sundarlal, Makhanlal Chaturvedi (launch of Karmaveer from Jabalpur), Abdul Qadir Siddiqui, Tajuddin, Seth Govind Das, and Ravishankar Shukla.\n  * Establishment of national educational institutions (Tilak Rashtriya Vidyalaya in Jabalpur and Khamgaon).\n  * Strict temporal boundary: 1920 to 1922 (up to the Chauri Chaura withdrawal in February 1922).\n  * Strictly zero em-dashes and zero en-dashes.\n",
+      "state": "RESULT_SUBMITTED",
+      "assignee": "deepai-legion",
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-H20-COMPLETE": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-H20-COMPLETE.json",
+    "source_raw_sha256": "4d094f4f6691610582ec7972994131f3acf8a823e6bfe72dad567a67cc8ed012",
+    "record": {
+      "id": "R2-042-H20-COMPLETE",
+      "title": "H20 integrated chapter completion and independent exit packet",
+      "requester": "researcher2",
+      "description": "Feature F-H20. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: H20 integrated chapter completion and independent exit packet.\nScope: Aggregate existing H20 baseline/source/blueprint/teaching/visual/technical/question/review work into a chapter exit decision. This does not duplicate existing author tasks: discover actual missing topics/subtopics from syllabus/questions/books, propose only actual atomic deltas, preserve writers and all review history. Resolve canonical/staged/served identity and practice-design limits.\nRequired evidence: All declared topics/subtopics have evidence-backed KEEP/REPAIR/OPEN/NOT_APPLICABLE reasons, actual source sufficiency and prerequisites; current prose/visual/timeline/answers coherent; required real independent factual/teaching/rights/technical/AT/print/human evidence or explicit blocked release, no open essential gate hidden by baseline/story count. Exact assembled bytes and separate human release receipt.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "US-04",
+        "US-06",
+        "US-09",
+        "US-15"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "US-08": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/US-08.json",
+    "source_raw_sha256": "e810f396053504518ccc927e31c071301c49648405ac23b484d78b3955e7cb1e",
+    "record": {
+      "id": "US-08",
+      "title": "Remove conflicting active template and branch instructions\r",
+      "requester": "researcher2",
+      "description": "\r\n- Priority: CRITICAL.\r\n- State: READY_FOR_PATCH_PROPOSAL_AUTHORIZED_OWNER_APPLIES.\r\n- Eligibility/ownership: Available policy reviewer proposes; actual document owner applies and receives independent review.\r\n- Inputs: MASTER-UNIFIED-PHASE-PROTOCOL.md; coordination README; current root AGENTS and Owner corrections.\r\n- Output: work/backlog/outputs/US-08/<actual-worker>/POLICY-PATCH.md.\r\n- Acceptance: Identify exact active quota/spine/branch conflicts, preserve original evidence and propose clause-level replacements retaining G/S/C/T/B,21 identifiers, TrackA,GateF,P10-A/B and independence.\r\n- Dependencies/limits: No unauthorized factory branch changes. Owner runtime branch restrictions supersede stale same-branch instructions. No new template disguised as a repair.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+      "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "US-13": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/US-13.json",
+    "source_raw_sha256": "e5484bf49edf71f34cf62472c1c4cda37497d0c3442323b9ce3edf684d34a3bd",
+    "record": {
+      "id": "US-13",
+      "title": "Reconcile and pilot existing pool/mail operations\r",
+      "requester": "researcher2",
+      "description": "\r\n- Priority: HIGH, bounded parallel support; do not displace H17 production.\r\n- State: PROPOSED_FOR_EXISTING_SYSTEM_RECONCILIATION.\r\n- Eligibility: Chief/designated coordinator integrates; actual workers author their own claims/ACKs.\r\n- Inputs: Current Markdown definitions, factory JSON records, actual submission/ACK refs and DUAL migration state.\r\n- Output: work/reports/US-13-POOL-ADOPTION.md and reconciled authoritative records.\r\n- Acceptance: Resolve imported PROPOSED versus real assignment/result differences, including US-08 submission; validate one real claim/comment/state/review/handover cycle. Reconcile missing roster coverage and current ACKs. Retire old writers only after migration gates. No new mail system, fictitious active workers or bulk ACK. Preserve unanswered requests and receiver identity.\r\n- Claim/result: PENDING_ACTUAL_WORKER.\r\n\r\n",
+      "source_sha256": "e398e7917b88def061282cd79ba43f5512e6557d71c1ad4e3ffd0c013f2e1a67",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-015-SESSION-ROUTES": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/R2-015-SESSION-ROUTES.json",
+    "source_raw_sha256": "a71a161d078ba37b4c489382792a7a754071a51172b946558d615713af5a2c98",
+    "record": {
+      "id": "R2-015-SESSION-ROUTES",
+      "title": "Distinct actual specialist mail routes and runtime integration",
+      "requester": "researcher2",
+      "description": "# Distinct actual specialist mail routes and runtime integration\n\nStatus: PROPOSED_ONLY. Feature: F-OPERATIONS. Intended eligible owner: New Kilo Aniket through confirmed Chief identity; actual claimant NOT_CONFIRMED.\n\nExtend existing service only after actual session/actor/capability confirmation. Separate transport/read/claim/result/review, parent relay vs child-authenticated message. Preserve history, dynamic authorized routing/CLI/scanner compatibility, no guessed active children, duplicate quorum or extra databases. Test actor collision, stale receipt, author conflict, claim race and auth boundary.\n\nDependencies: Chief scoped identity/ownership confirmation; exact frozen input; required independent peer and two distinct eligible same-package approvals before blueprint-derived execution/readiness. No author self-acceptance or invented children.\nOutput: unique owned report/artifact path with input/output hashes, source/access scope, test evidence/NOT_RUN, dispositions, next safe step and mail Chief/R2. Acceptance requires actual qualified non-author review; technical checks alone do not clear content. Existing approved tasks can continue independently.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-038-UNRECOGNIZED-WORKER-ESCALATION": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/R2-038-UNRECOGNIZED-WORKER-ESCALATION.json",
+    "source_raw_sha256": "4316cc52a2e2f50728bac8d345a9df16bb85bfccd483f24d597dce59f3c27db7",
+    "record": {
+      "id": "R2-038-UNRECOGNIZED-WORKER-ESCALATION",
+      "title": "Three-attempt overlooked-worker discovery, common alert and safe work offers",
+      "requester": "researcher2",
+      "description": "PROPOSED, actual owner NOT_CONFIRMED. Owner and Chief request restricted discovery/work-request intake for new/unknown chats. After3distinctpublishedunanswered/no-workrequestswithactualelapseddeadlines, persistonedeterministicalert/sessionepisode, fanoutthroughactualadmittedactive-sessionroutesintheexistingcoordinationservice,retainperrecipientreceiptsandeligibleoffers,andresolveonlywithlegitimateassignment/withdrawal. No competingpool, privilegedselfregistration, fakeactiveheartbeatsorblindUIbroadcast. See work/design/modern-history-034/ADDENDUM-038-WORKER-DISCOVERY-AND-ESCALATION.md and worker-escalation.schema.json. Implementauthenticatedintake,rate/cooldown/dedup,CAS/fencing/outbox/cursors,actualsessionregistryandstatevisibility. Pureplan_idle_worker_escalation.pyispolicyonly,notlivetransport. Acceptance:2doesnotbroadcast/3doesonce;duplicate/rapid/transporterror/unelapsedrequestsnotcounted;onlyverifiedrecentactiveparticipantswithunroutablevisible;unknownsnoidentity/roleprivilege;concurrentoffersonelegitimateexistingpoolclaim;crashresumesnoalert/taskduplicates;assignmentstops;noactiverecipientpersists;actualwebappandreal3attemptpilotwithdifferentreviewer. ExistingREADY/dependency/recusal/source/blueprintapproval/free-routegatespreserved. Returnactualworker/revieweridentity,hashes,positive/negative/liveevidenceorNOT_RUNandChief/R2handoff. NoR2executionclaimorassumedresidentArenaavailability.",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "US-13",
+        "R2-015-SESSION-ROUTES"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-CLAIM-CONTRACT": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-CLAIM-CONTRACT.json",
+    "source_raw_sha256": "b6caed7602f2a34899043ebe2adbf44a9abc1f39901f6cc3c0d11a534d93611c",
+    "record": {
+      "id": "R2-042-CLAIM-CONTRACT",
+      "title": "Authoritative ownership, reservation and claim reconciliation",
+      "requester": "researcher2",
+      "description": "Feature F-OPERATIONS. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Authoritative ownership, reservation and claim reconciliation.\nScope: Reconcile actual READY+assignee, stale status and submitted reset hazards in existing service. Represent reservation separately from actual claim if needed; preserve true owner/state/events, dependency checks and cross-clone canonical serialization/fencing.\nRequired evidence: Actual H19/H22/US15 incident dispositions and history, receiver-compatible migration, duplicate contenders one winning claim before writes, stale reservation/lease/restart negatives, no invented claim events or blind owner clearing.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-DISPATCH-GATE": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-DISPATCH-GATE.json",
+    "source_raw_sha256": "e88345a3694c41fc40fea1eec36667905cce99f91b3a5e21a5a543a6b8a793d1",
+    "record": {
+      "id": "R2-042-DISPATCH-GATE",
+      "title": "Gate dispatch on actual chapter, scope and current input identity",
+      "requester": "researcher2",
+      "description": "Feature F-OPERATIONS. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Gate dispatch on actual chapter, scope and current input identity.\nScope: Integrate reviewed040/041guards into actual authorized dispatcher; selected current mail/story/feature/manuscript/target/blueprint identity and explicit semantic scope review. Correct H19 INC versus tribal H22/H26 routing through superseding packet.\nRequired evidence: Actual selected bad H19 packet blocked; current corrected packet independently revalidated; wrong academic scope despite matching filename caught by actual curriculum review; stale/renamed/dirty bytes stop; original mail/history preserved.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-042-CLAIM-CONTRACT"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-MAIL-DIAGNOSTICS": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-MAIL-DIAGNOSTICS.json",
+    "source_raw_sha256": "8ea11e4f134a87b8332b5c123ba295091ddc01565c9c0b747290d2a1e45be1d4",
+    "record": {
+      "id": "R2-042-MAIL-DIAGNOSTICS",
+      "title": "Visible transport errors, durable publication and legitimate receipts",
+      "requester": "researcher2",
+      "description": "Feature F-OPERATIONS. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Visible transport errors, durable publication and legitimate receipts.\nScope: Keep existing mail service; explicit UTF8/schema validation and structured diagnostics instead of silently dropping malformed active stories/mail. Separate published/received/read/start/result/verdict; fix receiver-compatible aliases without fabricating identity.\nRequired evidence: Malformed/missing-to/UTF16/network/duplicate cases visible, affected assignments fail closed, raw evidence preserved, actual origin push visibility and receiver ACK correlated, existing history retained; no daemon ACK counts as substantive model review.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-034-BLOCK-FEEDBACK": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/R2-034-BLOCK-FEEDBACK.json",
+    "source_raw_sha256": "07338cec6611435f27c762af44ef615a8a603fa4aff14bb0e115103359ef745a",
+    "record": {
+      "id": "R2-034-BLOCK-FEEDBACK",
+      "title": "Revision-scoped per-block feedback and explicit Owner approval",
+      "requester": "researcher2",
+      "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Revision-scoped per-block feedback and explicit Owner approval.\nScope: Render one existing real section/visual with stableIDs; persist note/history/approvalscope across reload/restart. Rejectstalehash; preservemanualpathwhenAIunavailable.\nAcceptance: Actual persistence/restart and stale/concurrent edit tests; authorization/CSRF/bodylimits/XSS checks; real text/SVG/imagebrief UI, no toast-only delivery.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "US-13"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-034-ENHANCE-NOTE": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/R2-034-ENHANCE-NOTE.json",
+    "source_raw_sha256": "37c8d12f36879b875c99c304ecabb38049220928b37ad3169740e466bf113e91",
+    "record": {
+      "id": "R2-034-ENHANCE-NOTE",
+      "title": "Optional AI note-enhancement proposal with explicit Owner confirmation",
+      "requester": "researcher2",
+      "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Optional AI note-enhancement proposal with explicit Owner confirmation.\nScope: Use verifiedauthorizedfreecapableprovider server-side; preserve original and show proposed diff. Never auto-submit transformed intent or expose keys.\nAcceptance: Noquota/timeout/unsafecontent/manualfallback tests; real provider only afteradmission, mocks labeled; Owneracceptance precedes outboxevent; no paidfallback or credential discovery.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-034-BLOCK-FEEDBACK"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-034-FEEDBACK-OUTBOX": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/R2-034-FEEDBACK-OUTBOX.json",
+    "source_raw_sha256": "fe4e70ada06e8452faa76727ca9e2612eacac828af77634170fb949e848540f8",
+    "record": {
+      "id": "R2-034-FEEDBACK-OUTBOX",
+      "title": "Durable feedback outbox into existing mail and actual worker lifecycle",
+      "requester": "researcher2",
+      "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Durable feedback outbox into existing mail and actual worker lifecycle.\nScope: Define transaction/writer authority, persist before publish, correlate feedback/delivery/story IDs and record actual receiver/assignment/result states. Single canonical pool.\nAcceptance: Crash before/after publish/send and duplicatedelivery tests; actual onefeedback->Chief->workeroutput; uncertainUI delivery reconciled notresentblindly; no parallel writablepool.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-034-BLOCK-FEEDBACK",
+        "US-13",
+        "R2-015-SESSION-ROUTES"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-034-PHASE-VIEW": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/R2-034-PHASE-VIEW.json",
+    "source_raw_sha256": "cbb75edda2a0705b9075e371a136f9eca55f0e6bcab4fa727770c763597869e7",
+    "record": {
+      "id": "R2-034-PHASE-VIEW",
+      "title": "Evidence-backed chapter/phase/source progress and Chief checkpoint view",
+      "requester": "researcher2",
+      "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Evidence-backed chapter/phase/source progress and Chief checkpoint view.\nScope: Integrate actual28chapter/topic evidence,21phase receipts, inspectedsourcepages,criticfindings,due/overdue/peerstate and links into existingStudio. DistinguishUNVERIFIED/NOT_RUN/blocked and candidateheadingcounts.\nAcceptance: No percentagefromunknowns; sourceextractionnotread; currenthashstaleness; actualreceiptsnotmocklogs; keyboard/mobile/browsertests and NOT_RUN for unavailableAT/print.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-034-CHIEF-CADENCE",
+        "R2-034-FEEDBACK-OUTBOX"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-034-CONTENT-EXPORT": {
+    "source_revision": "d15bb4ac70d08d4acbb0b9b5bea05a3ac0e1115e",
+    "source_path": "work/coordination-v1/data/stories/R2-034-CONTENT-EXPORT.json",
+    "source_raw_sha256": "774f7dc83be803fc31bdc2ae6942740eb9c361b5549a44d5103bb85badd41f70",
+    "record": {
+      "id": "R2-034-CONTENT-EXPORT",
+      "title": "Structured content block import and sanitized book-only HTML export",
+      "requester": "researcher2",
+      "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Structured content block import and sanitized book-only HTML export.\nScope: Preserve existingmanuscriptfacts/IDsandversionprovenance while adding structuredcontentmodel and Studio rendering. Export reviewed learnerHTMLwithoutfeedbackcontrols/scripts/rawlocators/pendingacceptedassets.\nAcceptance: Roundtripclaim/link/heading/asset invariants; maliciousHTML/SVG rejection; diffreview; no silentproseloss; actualresponsive/printproof and source/visualapproval separate.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-CROSS-CHAPTER": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-CROSS-CHAPTER.json",
+    "source_raw_sha256": "635a89b7c5d008cc07ce3395e871c06d5154a26de1e141c94527cf190d013554",
+    "record": {
+      "id": "R2-042-CROSS-CHAPTER",
+      "title": "Reconcile book-wide chronology, concepts and chapter boundaries",
+      "requester": "researcher2",
+      "description": "Feature F-BOOK-ASSEMBLY. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Reconcile book-wide chronology, concepts and chapter boundaries.\nScope: Use current chapter candidates to detect duplicate/contradictory dates/names/maps/definitions and prerequisite handoffs across Ancient/Medieval/Modern/MP; shared stable IDs, links, glossary/index entries and evidence lineage.\nRequired evidence: Actual cross-chapter conflict/dependency report, attributed sources and owner-scoped accepted corrections with current-byte non-author retest; no circular corroboration, no missing topic hidden by headings.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-042-CLAIM-COVERAGE"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-BOOK-ASSEMBLY": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-BOOK-ASSEMBLY.json",
+    "source_raw_sha256": "f74da39ebddb7014342eb8907c683bdea6afb561d470d781d587315e8625332a",
+    "record": {
+      "id": "R2-042-BOOK-ASSEMBLY",
+      "title": "Reproducible approved-manifest book assembly and navigation",
+      "requester": "researcher2",
+      "description": "Feature F-BOOK-ASSEMBLY. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Reproducible approved-manifest book assembly and navigation.\nScope: Assemble exact selected chapter/assets revisions with provenance manifest and accepted cross-links, search/index/navigation and staged/served identity; retain H16 legacy/v2 selection as actual explicit decision. Reuse CONTENT-EXPORT.\nRequired evidence: Repeat same manifest builds same content; missing/renamed/stale asset/chapter fails visibly; serving maps to declared bytes; no regression of approved chapters, no silent inclusion of unaccepted staging; actual Owner-readable artifact.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-042-CROSS-CHAPTER",
+        "R2-034-CONTENT-EXPORT"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-BROWSER-AT": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-BROWSER-AT.json",
+    "source_raw_sha256": "9ef9c7c838c6fdb89c6b31457b5171df58b18adac06e07d78c43b22f64bd7cb9",
+    "record": {
+      "id": "R2-042-BROWSER-AT",
+      "title": "Actual book browser and assistive-technology verification",
+      "requester": "researcher2",
+      "description": "Feature F-ACCESSIBLE-RELEASE. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Actual book browser and assistive-technology verification.\nScope: Test real assembled pages/Studio interactions with keyboard, meaningful reading order, headings/landmarks, alt/text twins, contrast, mobile layout, persistence and appropriate actual assistive technology.\nRequired evidence: Named environment/tool/versions/actual page hashes, reproducible checks and user-visible evidence, different reviewer and defect dispositions; jsdom/build/HTML presence never substitute; unavailable actual AT remains NOT_RUN.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-042-BOOK-ASSEMBLY"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-PRINT-EXPORT": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-PRINT-EXPORT.json",
+    "source_raw_sha256": "2c90e7b8a7e0c8ae92fb37907699458526788a9d02e73311a7ee0249b7aba5a2",
+    "record": {
+      "id": "R2-042-PRINT-EXPORT",
+      "title": "Actual print/PDF export and page inspection",
+      "requester": "researcher2",
+      "description": "Feature F-ACCESSIBLE-RELEASE. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Actual print/PDF export and page inspection.\nScope: Print/export declared current assembled artifact; inspect page breaks, table/figure clipping, text size/contrast, reading order/navigation as applicable; scope print assets with rights.\nRequired evidence: Actual generated print artifact/version and inspected-page log with representative plus risk-focused coverage, defects repaired and independently retested; CSS presence not print acceptance.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-042-BOOK-ASSEMBLY"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-RIGHTS-REVIEW": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-RIGHTS-REVIEW.json",
+    "source_raw_sha256": "57b11e35ade4735d0cbb64098203817fe73b042b82485a291becafb4c6052036",
+    "record": {
+      "id": "R2-042-RIGHTS-REVIEW",
+      "title": "Book-wide rights, provenance and attribution clearance",
+      "requester": "researcher2",
+      "description": "Feature F-ACCESSIBLE-RELEASE. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Book-wide rights, provenance and attribution clearance.\nScope: Consolidate existing per-source/image rights, generated-illustration labels and permitted quotation limits; verify licenses before external code/asset copying; no blanket assumption repository file equals reusable.\nRequired evidence: Every released externally sourced asset/extract has declared provenance/license/permission or approved replacement/removal; factual visual and accessibility review separate; current manifest and independent review.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  },
+  "R2-042-HUMAN-RELEASE": {
+    "source_revision": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+    "source_path": "work/coordination-v1/data/stories/R2-042-HUMAN-RELEASE.json",
+    "source_raw_sha256": "5e1e4a88ba422bdff0200e81862b04a71a10d8201103f5595abaa502f7efee9c",
+    "record": {
+      "id": "R2-042-HUMAN-RELEASE",
+      "title": "Authorize exact complete book release with honest remaining limits",
+      "requester": "researcher2",
+      "description": "Feature F-ACCESSIBLE-RELEASE. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Authorize exact complete book release with honest remaining limits.\nScope: Consolidate all chapter exit packets and book integration/source/teaching/rights/browser/AT/print gates into actual authorized human release decision. No story counter alone can release the book.\nRequired evidence: Actual named authorized human, exact chapter/asset/export manifest, independent gate receipts, remaining issues disposition and rollback/revocation; any required unavailable essential gate blocks. Distinguish publication/demo/review candidate from accepted finished book.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+      "state": "PROPOSED",
+      "assignee": null,
+      "dependencies": [
+        "R2-042-H01-COMPLETE",
+        "R2-042-H02-COMPLETE",
+        "R2-042-H03-COMPLETE",
+        "R2-042-H04-COMPLETE",
+        "R2-042-H05-COMPLETE",
+        "R2-042-H06-COMPLETE",
+        "R2-042-H07-COMPLETE",
+        "R2-042-H08-COMPLETE",
+        "R2-042-H09-COMPLETE",
+        "R2-042-H10-COMPLETE",
+        "R2-042-H11-COMPLETE",
+        "R2-042-H12-COMPLETE",
+        "R2-042-H13-COMPLETE",
+        "R2-042-H14-COMPLETE",
+        "R2-042-H15-COMPLETE",
+        "R2-022-H16-EXACT-RETEST",
+        "R2-042-H17-COMPLETE",
+        "R2-042-H18-COMPLETE",
+        "R2-042-H19-COMPLETE",
+        "R2-042-H20-COMPLETE",
+        "R2-042-H21-COMPLETE",
+        "R2-042-H22-COMPLETE",
+        "R2-042-H23-COMPLETE",
+        "R2-042-H24-COMPLETE",
+        "R2-042-H25-COMPLETE",
+        "R2-042-H26-COMPLETE",
+        "R2-042-H27-COMPLETE",
+        "R2-042-H28-COMPLETE",
+        "R2-042-BOOK-ASSEMBLY",
+        "R2-042-BROWSER-AT",
+        "R2-042-PRINT-EXPORT",
+        "R2-042-RIGHTS-REVIEW",
+        "R2-042-EXAM-CLAIMS"
+      ],
+      "comments": [],
+      "review": null,
+      "handover_ack": null
+    },
+    "status_note": "Snapshot,notlateststateornewassignment;canonicalcurrentrecordwinsatsynchronization."
+  }
+}

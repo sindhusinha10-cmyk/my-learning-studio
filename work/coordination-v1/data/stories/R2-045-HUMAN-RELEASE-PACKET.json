@@ -1,0 +1,16 @@
+{
+  "id": "R2-045-HUMAN-RELEASE-PACKET",
+  "title": "Present exact book release decision and rollback to human authority",
+  "requester": "researcher2",
+  "description": "User story: As the responsible learner-facing feature team, I want present exact book release decision and rollback to human authority so that the declared feature outcome has independently reviewable evidence.\nFeature: F-ACCESSIBLE-RELEASE. Parent/reuse anchor: R2-042-HUMAN-RELEASE.\nScope: Prepare named authorized human decision packet with all28chapter exits, candidate manifest, independent source/teaching/runtime/browser/AT/print/rights/exam-claim gates and remaining limitations; preserve release versus review/demo distinction.\nInputs: Actual current parent scope, canonical story state, manuscript/source/service revisions and prior findings. Revalidate actual current target/worktree/served identity; old039cards are not current inputs.\nOutputs: actual decision packet/receipt or PENDING; promotion/rollback references\nPositive acceptance:\n- Exact candidate and real authorized human approval/rejection/conditions recorded\n- Required chapter/book gate receipts and honest remaining issues present\nNegative/failure acceptance:\n- No fabricated human signature or implicit approval by silence\n- Topic preference/KB/unit tests do not release book\nReview lane: Actual authorized human; independent release QA not implementer.\n\nAuthority and review: PROPOSED/unassigned; no automatic READY, permission, canonical ownership or acceptance. Chief reconciles actual current feature/parent/story/author state, approval refs and source/artifact identities first. Existing authorized work continues. Actual eligible owner must win current canonical serialized claim before writes; READY+assignee or stale status is not permission. Reserve actual different qualified reviewer; own child/model/alias is not independent acceptance. Required blueprint peer challenge/two eligible same-package approvals/audit and source/image/rights/AT/print/human gates remain where applicable.\nSubagents/cost: use real supported admitted-free child tools/models when available, record actual run/model/input/output and cost/capability limits; else CHILD_UNAVAILABLE and real eligible fallback. No credentials discovery/paid fallback or fictitious child/ACK/review. Parent performs own analysis.\nContinuity: existing canonical pool/source/mail/Studio only, no parallel service. Preserve original source evidence, accepted work and current writers. Scoped per-run output path, actual checkpoint/next action, raw tests or NOT_RUN, blocker/owner and Chief/R2 handover. Material detected drift stops affected writes/release until legitimate correction/approval and different current-byte retest; unrelated valid work continues.\nRollup: this is a bounded child/delta within the referenced parent, not a second competing umbrella. Chief may reuse exact existing task/receipt instead of creating duplicate work; parent/child completion reconciliation is explicit, not automatically enforced by a metadata field.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [
+    "R2-045-RELEASE-DEFECT-RETEST"
+  ],
+  "comments": [],
+  "review": null,
+  "handover_ack": null,
+  "feature_id": "F-ACCESSIBLE-RELEASE",
+  "parent_story": "R2-042-HUMAN-RELEASE"
+}

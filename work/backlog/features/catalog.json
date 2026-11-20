@@ -25,7 +25,12 @@
         "US-06",
         "US-09",
         "US-15",
-        "R2-042-H20-COMPLETE"
+        "R2-042-H20-COMPLETE",
+        "R2-045-H20-SEC1-EVIDENCE",
+        "R2-045-H20-SEC2-EVIDENCE",
+        "R2-045-H20-TOPIC-GAPS",
+        "R2-045-H20-PRACTICE-TWINS",
+        "R2-045-H20-ASSEMBLED-CANDIDATE"
       ],
       "policy": "BOUNDED_RESEARCH_DESIGN_NOT_PARALLEL_RELEASE"
     },
@@ -37,7 +42,12 @@
         "R2-015-SOURCE-DOCKET",
         "R2-042-OFFICIAL-SYLLABUS",
         "R2-042-SOURCE-REGISTER",
-        "R2-042-CLAIM-COVERAGE"
+        "R2-042-CLAIM-COVERAGE",
+        "R2-045-SOURCE-IDENTITIES",
+        "R2-045-EXTRACT-LOCATORS",
+        "R2-045-OFFICIAL-UNIT-MAP",
+        "R2-045-CLAIM-LINEAGE",
+        "R2-045-SOURCE-RESUME"
       ],
       "policy": "COORDINATE_CLAIM_SUBSETS"
     },
@@ -63,7 +73,10 @@
         "R2-038-UNRECOGNIZED-WORKER-ESCALATION",
         "R2-042-CLAIM-CONTRACT",
         "R2-042-DISPATCH-GATE",
-        "R2-042-MAIL-DIAGNOSTICS"
+        "R2-042-MAIL-DIAGNOSTICS",
+        "R2-045-RESERVATION-CUTOVER",
+        "R2-045-DISPATCH-PREFLIGHT",
+        "R2-045-MAIL-ERROR-RECOVERY"
       ],
       "policy": "BOUNDED_SUPPORT_NOT_NEW_INFRASTRUCTURE"
     },
@@ -110,7 +123,12 @@
         "R2-034-ENHANCE-NOTE",
         "R2-034-FEEDBACK-OUTBOX",
         "R2-034-PHASE-VIEW",
-        "R2-034-CONTENT-EXPORT"
+        "R2-034-CONTENT-EXPORT",
+        "R2-045-STABLE-BLOCK-IMPORT",
+        "R2-045-FEEDBACK-HISTORY",
+        "R2-045-WORKER-REVIEW-ROUNDTRIP",
+        "R2-045-PHASE-EVIDENCE-VIEW",
+        "R2-045-STUDIO-BROWSER-RECOVERY"
       ],
       "policy": "PROPOSED_REQUIRES_PEER_REVIEW_AND_ACTUAL_OWNER",
       "design": "work/design/modern-history-034/README.md"
@@ -405,7 +423,15 @@
       "title": "Cross-chapter integration and reproducible book assembly",
       "stories": [
         "R2-042-CROSS-CHAPTER",
-        "R2-042-BOOK-ASSEMBLY"
+        "R2-042-BOOK-ASSEMBLY",
+        "R2-045-ACCEPTED-INPUT-MANIFEST",
+        "R2-045-CHRONOLOGY-LINKS",
+        "R2-045-TERMS-PREREQ-INDEX",
+        "R2-045-TOC-SEARCH-LINKS",
+        "R2-045-REPRODUCIBLE-BUILD",
+        "R2-045-BOOK-RENDER-REVIEW",
+        "R2-045-VERSION-ROLLBACK",
+        "R2-045-ASSEMBLY-HANDOVER"
       ],
       "policy": "PROPOSED_SCOPE_NOT_EXECUTION_OR_RELEASE_AUTHORIZATION"
     },
@@ -416,7 +442,13 @@
         "R2-042-BROWSER-AT",
         "R2-042-PRINT-EXPORT",
         "R2-042-RIGHTS-REVIEW",
-        "R2-042-HUMAN-RELEASE"
+        "R2-042-HUMAN-RELEASE",
+        "R2-045-A11Y-SCOPE-MATRIX",
+        "R2-045-KEYBOARD-AT-RUN",
+        "R2-045-PRINT-PAGE-INSPECTION",
+        "R2-045-RIGHTS-ASSET-AUDIT",
+        "R2-045-RELEASE-DEFECT-RETEST",
+        "R2-045-HUMAN-RELEASE-PACKET"
       ],
       "policy": "PROPOSED_SCOPE_NOT_EXECUTION_OR_RELEASE_AUTHORIZATION"
     }
@@ -1191,6 +1223,230 @@
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
       "independent-review-and-handover"
+    ],
+    "R2-045-SOURCE-IDENTITIES": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-EXTRACT-LOCATORS": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-OFFICIAL-UNIT-MAP": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-CLAIM-LINEAGE": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-SOURCE-RESUME": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-H20-SEC1-EVIDENCE": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-H20-SEC2-EVIDENCE": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-H20-TOPIC-GAPS": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-H20-PRACTICE-TWINS": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-H20-ASSEMBLED-CANDIDATE": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-RESERVATION-CUTOVER": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-DISPATCH-PREFLIGHT": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-MAIL-ERROR-RECOVERY": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-STABLE-BLOCK-IMPORT": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-FEEDBACK-HISTORY": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-WORKER-REVIEW-ROUNDTRIP": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-PHASE-EVIDENCE-VIEW": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-STUDIO-BROWSER-RECOVERY": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-ACCEPTED-INPUT-MANIFEST": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-CHRONOLOGY-LINKS": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-TERMS-PREREQ-INDEX": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-TOC-SEARCH-LINKS": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-REPRODUCIBLE-BUILD": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-BOOK-RENDER-REVIEW": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-VERSION-ROLLBACK": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-ASSEMBLY-HANDOVER": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-A11Y-SCOPE-MATRIX": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-KEYBOARD-AT-RUN": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-PRINT-PAGE-INSPECTION": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-RIGHTS-ASSET-AUDIT": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-RELEASE-DEFECT-RETEST": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
+    ],
+    "R2-045-HUMAN-RELEASE-PACKET": [
+      "scope-owner-input-reconciliation",
+      "bounded-deliverable",
+      "positive-negative-recovery-evidence",
+      "independent-review-disposition",
+      "actual-handover-and-parent-rollup"
     ]
   }
 }
