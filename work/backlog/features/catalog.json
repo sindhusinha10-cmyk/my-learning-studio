@@ -13,7 +13,9 @@
         "IMG-H17-01",
         "US-16",
         "US-17",
-        "R2-042-H17-COMPLETE"
+        "R2-042-H17-COMPLETE",
+        "R2-046-H17-GAP-CLOSURE",
+        "R2-046-H17-INDEPENDENT-EXIT"
       ],
       "policy": "ACTIVE_CHAPTER_PRIORITY"
     },
@@ -30,7 +32,10 @@
         "R2-045-H20-SEC2-EVIDENCE",
         "R2-045-H20-TOPIC-GAPS",
         "R2-045-H20-PRACTICE-TWINS",
-        "R2-045-H20-ASSEMBLED-CANDIDATE"
+        "R2-045-H20-ASSEMBLED-CANDIDATE",
+        "R2-046-H20-GAP-CLOSURE",
+        "R2-046-H20-INDEPENDENT-EXIT",
+        "R2-046-H20-SUBMISSION-IDENTITY"
       ],
       "policy": "BOUNDED_RESEARCH_DESIGN_NOT_PARALLEL_RELEASE"
     },
@@ -59,7 +64,10 @@
         "US-03",
         "US-14",
         "R2-042-EXAM-CLAIMS",
-        "R2-042-ISOLATED-TESTS"
+        "R2-042-ISOLATED-TESTS",
+        "R2-046-COMPLIANCE-MATRIX",
+        "R2-046-PROBE-REPLAY",
+        "R2-046-DECISION-EXCEPTIONS"
       ],
       "policy": "AUDITOR3_EXISTING_ASSIGNMENT_AWAITING_ACK"
     },
@@ -85,7 +93,10 @@
       "title": "Explainable visuals and independent fact coverage",
       "stories": [
         "R2-015-VISUAL-PLAN",
-        "R2-015-OMISSION-REVIEW"
+        "R2-015-OMISSION-REVIEW",
+        "R2-046-VISUAL-NEEDS",
+        "R2-046-VISUAL-OUTPUT-REVIEW",
+        "R2-046-FACT-OMISSION-CHALLENGE"
       ],
       "policy": "PROPOSED_ONLY_PENDING_PEER_REVIEW_AND_DISTINCT_SAME_HASH_APPROVALS"
     },
@@ -100,7 +111,9 @@
         "R2-022-H16-S4",
         "R2-022-H16-S5",
         "R2-022-H16-S6",
-        "R2-022-H16-EXACT-RETEST"
+        "R2-022-H16-EXACT-RETEST",
+        "R2-046-H16-GAP-CLOSURE",
+        "R2-046-H16-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_ONLY: reconcile existing work, author ownership and required peer/two-distinct-package approvals before readiness"
     },
@@ -110,7 +123,10 @@
       "stories": [
         "R2-034-CHIEF-CADENCE",
         "R2-034-PEER-RECEIPTS",
-        "R2-034-LIVE-PILOT"
+        "R2-034-LIVE-PILOT",
+        "R2-046-CHIEF-IDENTITY-CUTOVER",
+        "R2-046-PEER-REVIEW-OPERATIONS",
+        "R2-046-LIVE-OWNER-PILOT"
       ],
       "policy": "PROPOSED_REQUIRES_PEER_REVIEW_AND_ACTUAL_OWNER",
       "design": "work/design/modern-history-034/README.md"
@@ -128,7 +144,8 @@
         "R2-045-FEEDBACK-HISTORY",
         "R2-045-WORKER-REVIEW-ROUNDTRIP",
         "R2-045-PHASE-EVIDENCE-VIEW",
-        "R2-045-STUDIO-BROWSER-RECOVERY"
+        "R2-045-STUDIO-BROWSER-RECOVERY",
+        "R2-046-STUDIO-IDENTITY-ACCESS"
       ],
       "policy": "PROPOSED_REQUIRES_PEER_REVIEW_AND_ACTUAL_OWNER",
       "design": "work/design/modern-history-034/README.md"
@@ -138,7 +155,9 @@
       "title": "H01 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H01-BASELINE",
-        "R2-042-H01-COMPLETE"
+        "R2-042-H01-COMPLETE",
+        "R2-046-H01-GAP-CLOSURE",
+        "R2-046-H01-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -149,7 +168,9 @@
       "title": "H02 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H02-BASELINE",
-        "R2-042-H02-COMPLETE"
+        "R2-042-H02-COMPLETE",
+        "R2-046-H02-GAP-CLOSURE",
+        "R2-046-H02-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -160,7 +181,9 @@
       "title": "H03 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H03-BASELINE",
-        "R2-042-H03-COMPLETE"
+        "R2-042-H03-COMPLETE",
+        "R2-046-H03-GAP-CLOSURE",
+        "R2-046-H03-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -171,7 +194,9 @@
       "title": "H04 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H04-BASELINE",
-        "R2-042-H04-COMPLETE"
+        "R2-042-H04-COMPLETE",
+        "R2-046-H04-GAP-CLOSURE",
+        "R2-046-H04-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -182,7 +207,9 @@
       "title": "H05 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H05-BASELINE",
-        "R2-042-H05-COMPLETE"
+        "R2-042-H05-COMPLETE",
+        "R2-046-H05-GAP-CLOSURE",
+        "R2-046-H05-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -193,7 +220,9 @@
       "title": "H06 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H06-BASELINE",
-        "R2-042-H06-COMPLETE"
+        "R2-042-H06-COMPLETE",
+        "R2-046-H06-GAP-CLOSURE",
+        "R2-046-H06-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -204,7 +233,9 @@
       "title": "H07 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H07-BASELINE",
-        "R2-042-H07-COMPLETE"
+        "R2-042-H07-COMPLETE",
+        "R2-046-H07-GAP-CLOSURE",
+        "R2-046-H07-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -215,7 +246,9 @@
       "title": "H08 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H08-BASELINE",
-        "R2-042-H08-COMPLETE"
+        "R2-042-H08-COMPLETE",
+        "R2-046-H08-GAP-CLOSURE",
+        "R2-046-H08-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -226,7 +259,9 @@
       "title": "H09 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H09-BASELINE",
-        "R2-042-H09-COMPLETE"
+        "R2-042-H09-COMPLETE",
+        "R2-046-H09-GAP-CLOSURE",
+        "R2-046-H09-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -237,7 +272,9 @@
       "title": "H10 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H10-BASELINE",
-        "R2-042-H10-COMPLETE"
+        "R2-042-H10-COMPLETE",
+        "R2-046-H10-GAP-CLOSURE",
+        "R2-046-H10-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -248,7 +285,9 @@
       "title": "H11 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H11-BASELINE",
-        "R2-042-H11-COMPLETE"
+        "R2-042-H11-COMPLETE",
+        "R2-046-H11-GAP-CLOSURE",
+        "R2-046-H11-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -259,7 +298,9 @@
       "title": "H12 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H12-BASELINE",
-        "R2-042-H12-COMPLETE"
+        "R2-042-H12-COMPLETE",
+        "R2-046-H12-GAP-CLOSURE",
+        "R2-046-H12-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -270,7 +311,9 @@
       "title": "H13 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H13-BASELINE",
-        "R2-042-H13-COMPLETE"
+        "R2-042-H13-COMPLETE",
+        "R2-046-H13-GAP-CLOSURE",
+        "R2-046-H13-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -281,7 +324,9 @@
       "title": "H14 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H14-BASELINE",
-        "R2-042-H14-COMPLETE"
+        "R2-042-H14-COMPLETE",
+        "R2-046-H14-GAP-CLOSURE",
+        "R2-046-H14-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -292,7 +337,9 @@
       "title": "H15 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H15-BASELINE",
-        "R2-042-H15-COMPLETE"
+        "R2-042-H15-COMPLETE",
+        "R2-046-H15-GAP-CLOSURE",
+        "R2-046-H15-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -303,7 +350,9 @@
       "title": "H18 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H18-BASELINE",
-        "R2-042-H18-COMPLETE"
+        "R2-042-H18-COMPLETE",
+        "R2-046-H18-GAP-CLOSURE",
+        "R2-046-H18-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -314,7 +363,9 @@
       "title": "H19 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H19-BASELINE",
-        "R2-042-H19-COMPLETE"
+        "R2-042-H19-COMPLETE",
+        "R2-046-H19-GAP-CLOSURE",
+        "R2-046-H19-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -325,7 +376,9 @@
       "title": "H21 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H21-BASELINE",
-        "R2-042-H21-COMPLETE"
+        "R2-042-H21-COMPLETE",
+        "R2-046-H21-GAP-CLOSURE",
+        "R2-046-H21-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -336,7 +389,9 @@
       "title": "H22 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H22-BASELINE",
-        "R2-042-H22-COMPLETE"
+        "R2-042-H22-COMPLETE",
+        "R2-046-H22-GAP-CLOSURE",
+        "R2-046-H22-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -347,7 +402,9 @@
       "title": "H23 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H23-BASELINE",
-        "R2-042-H23-COMPLETE"
+        "R2-042-H23-COMPLETE",
+        "R2-046-H23-GAP-CLOSURE",
+        "R2-046-H23-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -358,7 +415,9 @@
       "title": "H24 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H24-BASELINE",
-        "R2-042-H24-COMPLETE"
+        "R2-042-H24-COMPLETE",
+        "R2-046-H24-GAP-CLOSURE",
+        "R2-046-H24-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -369,7 +428,9 @@
       "title": "H25 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H25-BASELINE",
-        "R2-042-H25-COMPLETE"
+        "R2-042-H25-COMPLETE",
+        "R2-046-H25-GAP-CLOSURE",
+        "R2-046-H25-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -380,7 +441,9 @@
       "title": "H26 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H26-BASELINE",
-        "R2-042-H26-COMPLETE"
+        "R2-042-H26-COMPLETE",
+        "R2-046-H26-GAP-CLOSURE",
+        "R2-046-H26-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -391,7 +454,9 @@
       "title": "H27 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H27-BASELINE",
-        "R2-042-H27-COMPLETE"
+        "R2-042-H27-COMPLETE",
+        "R2-046-H27-GAP-CLOSURE",
+        "R2-046-H27-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -402,7 +467,9 @@
       "title": "H28 scope and evidence-backed chapter completion",
       "stories": [
         "R2-034-H28-BASELINE",
-        "R2-042-H28-COMPLETE"
+        "R2-042-H28-COMPLETE",
+        "R2-046-H28-GAP-CLOSURE",
+        "R2-046-H28-INDEPENDENT-EXIT"
       ],
       "policy": "PROPOSED_BASELINE_REVIEW_NOT_PRODUCTION_AUTHORIZATION",
       "scope_map": "work/researcher-2/reviews/RESUME-033-CHAPTER-FEATURE-MAP.json",
@@ -414,7 +481,10 @@
       "stories": [
         "R2-042-SCHEDULER-SAFETY",
         "R2-042-FREE-CAPABILITY",
-        "R2-042-SAFE-INVOCATION"
+        "R2-042-SAFE-INVOCATION",
+        "R2-046-RUNTIME-TARGET-SAFETY",
+        "R2-046-RUNTIME-SCHEDULER-LIFECYCLE",
+        "R2-046-RUNTIME-CAPABILITY-PROOF"
       ],
       "policy": "PROPOSED_SCOPE_NOT_EXECUTION_OR_RELEASE_AUTHORIZATION"
     },
@@ -539,7 +609,9 @@
       "evidence-matrix",
       "peer-challenge",
       "disposition",
-      "submit-package"
+      "submit-package",
+      "R2-046-VISUAL-NEEDS",
+      "R2-046-VISUAL-OUTPUT-REVIEW"
     ],
     "R2-015-OMISSION-REVIEW": [
       "freeze-input",
@@ -547,7 +619,8 @@
       "evidence-matrix",
       "peer-challenge",
       "disposition",
-      "submit-package"
+      "submit-package",
+      "R2-046-FACT-OMISSION-CHALLENGE"
     ],
     "R2-015-SOURCE-DOCKET": [
       "freeze-input",
@@ -627,7 +700,9 @@
       "identify-gap-or-keep",
       "propose-repair",
       "independent-review",
-      "disposition"
+      "disposition",
+      "R2-046-H16-GAP-CLOSURE",
+      "R2-046-H16-INDEPENDENT-EXIT"
     ],
     "US-17": [
       "freeze-input",
@@ -643,7 +718,8 @@
       "positive-negative-tests",
       "actual-capability-or-NOT_RUN",
       "independent-review",
-      "durable-checkpoint-and-handoff"
+      "durable-checkpoint-and-handoff",
+      "R2-046-PEER-REVIEW-OPERATIONS"
     ],
     "R2-034-PEER-RECEIPTS": [
       "freeze-reviewed-input",
@@ -652,7 +728,8 @@
       "positive-negative-tests",
       "actual-capability-or-NOT_RUN",
       "independent-review",
-      "durable-checkpoint-and-handoff"
+      "durable-checkpoint-and-handoff",
+      "R2-046-CHIEF-IDENTITY-CUTOVER"
     ],
     "R2-034-BLOCK-FEEDBACK": [
       "freeze-reviewed-input",
@@ -706,7 +783,8 @@
       "positive-negative-tests",
       "actual-capability-or-NOT_RUN",
       "independent-review",
-      "durable-checkpoint-and-handoff"
+      "durable-checkpoint-and-handoff",
+      "R2-046-LIVE-OWNER-PILOT"
     ],
     "R2-034-H01-BASELINE": [
       "confirm-actual-owner",
@@ -942,14 +1020,17 @@
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-COMPLIANCE-MATRIX",
+      "R2-046-DECISION-EXCEPTIONS"
     ],
     "R2-042-ISOLATED-TESTS": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-PROBE-REPLAY"
     ],
     "R2-042-CLAIM-CONTRACT": [
       "reconcile-current-scope-and-owner",
@@ -977,21 +1058,24 @@
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-RUNTIME-SCHEDULER-LIFECYCLE"
     ],
     "R2-042-FREE-CAPABILITY": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-RUNTIME-CAPABILITY-PROOF"
     ],
     "R2-042-SAFE-INVOCATION": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-RUNTIME-TARGET-SAFETY"
     ],
     "R2-042-CROSS-CHAPTER": [
       "reconcile-current-scope-and-owner",
@@ -1033,189 +1117,244 @@
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H01-GAP-CLOSURE",
+      "R2-046-H01-INDEPENDENT-EXIT"
     ],
     "R2-042-H02-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H02-GAP-CLOSURE",
+      "R2-046-H02-INDEPENDENT-EXIT"
     ],
     "R2-042-H03-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H03-GAP-CLOSURE",
+      "R2-046-H03-INDEPENDENT-EXIT"
     ],
     "R2-042-H04-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H04-GAP-CLOSURE",
+      "R2-046-H04-INDEPENDENT-EXIT"
     ],
     "R2-042-H05-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H05-GAP-CLOSURE",
+      "R2-046-H05-INDEPENDENT-EXIT"
     ],
     "R2-042-H06-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H06-GAP-CLOSURE",
+      "R2-046-H06-INDEPENDENT-EXIT"
     ],
     "R2-042-H07-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H07-GAP-CLOSURE",
+      "R2-046-H07-INDEPENDENT-EXIT"
     ],
     "R2-042-H08-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H08-GAP-CLOSURE",
+      "R2-046-H08-INDEPENDENT-EXIT"
     ],
     "R2-042-H09-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H09-GAP-CLOSURE",
+      "R2-046-H09-INDEPENDENT-EXIT"
     ],
     "R2-042-H10-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H10-GAP-CLOSURE",
+      "R2-046-H10-INDEPENDENT-EXIT"
     ],
     "R2-042-H11-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H11-GAP-CLOSURE",
+      "R2-046-H11-INDEPENDENT-EXIT"
     ],
     "R2-042-H12-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H12-GAP-CLOSURE",
+      "R2-046-H12-INDEPENDENT-EXIT"
     ],
     "R2-042-H13-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H13-GAP-CLOSURE",
+      "R2-046-H13-INDEPENDENT-EXIT"
     ],
     "R2-042-H14-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H14-GAP-CLOSURE",
+      "R2-046-H14-INDEPENDENT-EXIT"
     ],
     "R2-042-H15-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H15-GAP-CLOSURE",
+      "R2-046-H15-INDEPENDENT-EXIT"
     ],
     "R2-042-H17-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H17-GAP-CLOSURE",
+      "R2-046-H17-INDEPENDENT-EXIT"
     ],
     "R2-042-H18-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H18-GAP-CLOSURE",
+      "R2-046-H18-INDEPENDENT-EXIT"
     ],
     "R2-042-H19-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H19-GAP-CLOSURE",
+      "R2-046-H19-INDEPENDENT-EXIT"
     ],
     "R2-042-H20-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H20-GAP-CLOSURE",
+      "R2-046-H20-INDEPENDENT-EXIT",
+      "R2-046-H20-SUBMISSION-IDENTITY"
     ],
     "R2-042-H21-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H21-GAP-CLOSURE",
+      "R2-046-H21-INDEPENDENT-EXIT"
     ],
     "R2-042-H22-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H22-GAP-CLOSURE",
+      "R2-046-H22-INDEPENDENT-EXIT"
     ],
     "R2-042-H23-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H23-GAP-CLOSURE",
+      "R2-046-H23-INDEPENDENT-EXIT"
     ],
     "R2-042-H24-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H24-GAP-CLOSURE",
+      "R2-046-H24-INDEPENDENT-EXIT"
     ],
     "R2-042-H25-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H25-GAP-CLOSURE",
+      "R2-046-H25-INDEPENDENT-EXIT"
     ],
     "R2-042-H26-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H26-GAP-CLOSURE",
+      "R2-046-H26-INDEPENDENT-EXIT"
     ],
     "R2-042-H27-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H27-GAP-CLOSURE",
+      "R2-046-H27-INDEPENDENT-EXIT"
     ],
     "R2-042-H28-COMPLETE": [
       "reconcile-current-scope-and-owner",
       "freeze-inputs-and-gates",
       "bounded-implementation-or-evidence",
       "positive-negative-and-recovery-validation",
-      "independent-review-and-handover"
+      "independent-review-and-handover",
+      "R2-046-H28-GAP-CLOSURE",
+      "R2-046-H28-INDEPENDENT-EXIT"
     ],
     "R2-042-HUMAN-RELEASE": [
       "reconcile-current-scope-and-owner",
@@ -1320,7 +1459,8 @@
       "bounded-deliverable",
       "positive-negative-recovery-evidence",
       "independent-review-disposition",
-      "actual-handover-and-parent-rollup"
+      "actual-handover-and-parent-rollup",
+      "R2-046-STUDIO-IDENTITY-ACCESS"
     ],
     "R2-045-FEEDBACK-HISTORY": [
       "scope-owner-input-reconciliation",

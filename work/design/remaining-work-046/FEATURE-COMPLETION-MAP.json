@@ -1,0 +1,1088 @@
+{
+  "features": [
+    {
+      "feature_id": "F-H17",
+      "title": "H17 full acceptance",
+      "reused_story_ids": [
+        "US-01",
+        "US-05",
+        "US-10",
+        "US-11",
+        "US-12",
+        "IMG-H17-01",
+        "US-16",
+        "US-17",
+        "R2-042-H17-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H17-GAP-CLOSURE",
+        "R2-046-H17-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "US-01",
+        "US-05",
+        "US-10",
+        "US-11",
+        "US-12",
+        "IMG-H17-01",
+        "US-16",
+        "US-17",
+        "R2-042-H17-COMPLETE",
+        "R2-046-H17-GAP-CLOSURE",
+        "R2-046-H17-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H20",
+      "title": "H20 evidence and design",
+      "reused_story_ids": [
+        "US-04",
+        "US-06",
+        "US-09",
+        "US-15",
+        "R2-042-H20-COMPLETE",
+        "R2-045-H20-SEC1-EVIDENCE",
+        "R2-045-H20-SEC2-EVIDENCE",
+        "R2-045-H20-TOPIC-GAPS",
+        "R2-045-H20-PRACTICE-TWINS",
+        "R2-045-H20-ASSEMBLED-CANDIDATE"
+      ],
+      "new_story_ids": [
+        "R2-046-H20-GAP-CLOSURE",
+        "R2-046-H20-INDEPENDENT-EXIT",
+        "R2-046-H20-SUBMISSION-IDENTITY"
+      ],
+      "effective_required_story_ids": [
+        "US-04",
+        "US-06",
+        "US-09",
+        "US-15",
+        "R2-042-H20-COMPLETE",
+        "R2-045-H20-SEC1-EVIDENCE",
+        "R2-045-H20-SEC2-EVIDENCE",
+        "R2-045-H20-TOPIC-GAPS",
+        "R2-045-H20-PRACTICE-TWINS",
+        "R2-045-H20-ASSEMBLED-CANDIDATE",
+        "R2-046-H20-GAP-CLOSURE",
+        "R2-046-H20-INDEPENDENT-EXIT",
+        "R2-046-H20-SUBMISSION-IDENTITY"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-EVIDENCE",
+      "title": "Cross-chapter source and syllabus evidence",
+      "reused_story_ids": [
+        "US-07",
+        "R2-015-SOURCE-DOCKET",
+        "R2-042-OFFICIAL-SYLLABUS",
+        "R2-042-SOURCE-REGISTER",
+        "R2-042-CLAIM-COVERAGE",
+        "R2-045-SOURCE-IDENTITIES",
+        "R2-045-EXTRACT-LOCATORS",
+        "R2-045-OFFICIAL-UNIT-MAP",
+        "R2-045-CLAIM-LINEAGE",
+        "R2-045-SOURCE-RESUME"
+      ],
+      "new_story_ids": [],
+      "effective_required_story_ids": [
+        "US-07",
+        "R2-015-SOURCE-DOCKET",
+        "R2-042-OFFICIAL-SYLLABUS",
+        "R2-042-SOURCE-REGISTER",
+        "R2-042-CLAIM-COVERAGE",
+        "R2-045-SOURCE-IDENTITIES",
+        "R2-045-EXTRACT-LOCATORS",
+        "R2-045-OFFICIAL-UNIT-MAP",
+        "R2-045-CLAIM-LINEAGE",
+        "R2-045-SOURCE-RESUME"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-COMPLIANCE",
+      "title": "Independent compliance and probe quality",
+      "reused_story_ids": [
+        "US-02",
+        "US-03",
+        "US-14",
+        "R2-042-EXAM-CLAIMS",
+        "R2-042-ISOLATED-TESTS"
+      ],
+      "new_story_ids": [
+        "R2-046-COMPLIANCE-MATRIX",
+        "R2-046-PROBE-REPLAY",
+        "R2-046-DECISION-EXCEPTIONS"
+      ],
+      "effective_required_story_ids": [
+        "US-02",
+        "US-03",
+        "US-14",
+        "R2-042-EXAM-CLAIMS",
+        "R2-042-ISOLATED-TESTS",
+        "R2-046-COMPLIANCE-MATRIX",
+        "R2-046-PROBE-REPLAY",
+        "R2-046-DECISION-EXCEPTIONS"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-OPERATIONS",
+      "title": "Existing instruction and pool reconciliation",
+      "reused_story_ids": [
+        "US-08",
+        "US-13",
+        "R2-015-SESSION-ROUTES",
+        "R2-038-UNRECOGNIZED-WORKER-ESCALATION",
+        "R2-042-CLAIM-CONTRACT",
+        "R2-042-DISPATCH-GATE",
+        "R2-042-MAIL-DIAGNOSTICS",
+        "R2-045-RESERVATION-CUTOVER",
+        "R2-045-DISPATCH-PREFLIGHT",
+        "R2-045-MAIL-ERROR-RECOVERY"
+      ],
+      "new_story_ids": [],
+      "effective_required_story_ids": [
+        "US-08",
+        "US-13",
+        "R2-015-SESSION-ROUTES",
+        "R2-038-UNRECOGNIZED-WORKER-ESCALATION",
+        "R2-042-CLAIM-CONTRACT",
+        "R2-042-DISPATCH-GATE",
+        "R2-042-MAIL-DIAGNOSTICS",
+        "R2-045-RESERVATION-CUTOVER",
+        "R2-045-DISPATCH-PREFLIGHT",
+        "R2-045-MAIL-ERROR-RECOVERY"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-VISUAL-EXPLAINABILITY",
+      "title": "Explainable visuals and independent fact coverage",
+      "reused_story_ids": [
+        "R2-015-VISUAL-PLAN",
+        "R2-015-OMISSION-REVIEW"
+      ],
+      "new_story_ids": [
+        "R2-046-VISUAL-NEEDS",
+        "R2-046-VISUAL-OUTPUT-REVIEW",
+        "R2-046-FACT-OMISSION-CHALLENGE"
+      ],
+      "effective_required_story_ids": [
+        "R2-015-VISUAL-PLAN",
+        "R2-015-OMISSION-REVIEW",
+        "R2-046-VISUAL-NEEDS",
+        "R2-046-VISUAL-OUTPUT-REVIEW",
+        "R2-046-FACT-OMISSION-CHALLENGE"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H16-CONTINUATION",
+      "title": "H16 current-evidence atomic continuation and exact-byte review",
+      "reused_story_ids": [
+        "R2-022-H16-BASELINE",
+        "R2-022-H16-S1",
+        "R2-022-H16-S2",
+        "R2-022-H16-S3",
+        "R2-022-H16-S4",
+        "R2-022-H16-S5",
+        "R2-022-H16-S6",
+        "R2-022-H16-EXACT-RETEST"
+      ],
+      "new_story_ids": [
+        "R2-046-H16-GAP-CLOSURE",
+        "R2-046-H16-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-022-H16-BASELINE",
+        "R2-022-H16-S1",
+        "R2-022-H16-S2",
+        "R2-022-H16-S3",
+        "R2-022-H16-S4",
+        "R2-022-H16-S5",
+        "R2-022-H16-S6",
+        "R2-022-H16-EXACT-RETEST",
+        "R2-046-H16-GAP-CLOSURE",
+        "R2-046-H16-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-CHIEF-PEER-LOOP",
+      "title": "Staggered Chief evidence reviews and actual peer handoffs",
+      "reused_story_ids": [
+        "R2-034-CHIEF-CADENCE",
+        "R2-034-PEER-RECEIPTS",
+        "R2-034-LIVE-PILOT"
+      ],
+      "new_story_ids": [
+        "R2-046-CHIEF-IDENTITY-CUTOVER",
+        "R2-046-PEER-REVIEW-OPERATIONS",
+        "R2-046-LIVE-OWNER-PILOT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-CHIEF-CADENCE",
+        "R2-034-PEER-RECEIPTS",
+        "R2-034-LIVE-PILOT",
+        "R2-046-CHIEF-IDENTITY-CUTOVER",
+        "R2-046-PEER-REVIEW-OPERATIONS",
+        "R2-046-LIVE-OWNER-PILOT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-STUDIO-REVIEW",
+      "title": "Persistent block review and source-to-worker Studio slice",
+      "reused_story_ids": [
+        "R2-034-BLOCK-FEEDBACK",
+        "R2-034-ENHANCE-NOTE",
+        "R2-034-FEEDBACK-OUTBOX",
+        "R2-034-PHASE-VIEW",
+        "R2-034-CONTENT-EXPORT",
+        "R2-045-STABLE-BLOCK-IMPORT",
+        "R2-045-FEEDBACK-HISTORY",
+        "R2-045-WORKER-REVIEW-ROUNDTRIP",
+        "R2-045-PHASE-EVIDENCE-VIEW",
+        "R2-045-STUDIO-BROWSER-RECOVERY"
+      ],
+      "new_story_ids": [
+        "R2-046-STUDIO-IDENTITY-ACCESS"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-BLOCK-FEEDBACK",
+        "R2-034-ENHANCE-NOTE",
+        "R2-034-FEEDBACK-OUTBOX",
+        "R2-034-PHASE-VIEW",
+        "R2-034-CONTENT-EXPORT",
+        "R2-045-STABLE-BLOCK-IMPORT",
+        "R2-045-FEEDBACK-HISTORY",
+        "R2-045-WORKER-REVIEW-ROUNDTRIP",
+        "R2-045-PHASE-EVIDENCE-VIEW",
+        "R2-045-STUDIO-BROWSER-RECOVERY",
+        "R2-046-STUDIO-IDENTITY-ACCESS"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H01-CHAPTER",
+      "title": "H01 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H01-BASELINE",
+        "R2-042-H01-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H01-GAP-CLOSURE",
+        "R2-046-H01-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H01-BASELINE",
+        "R2-042-H01-COMPLETE",
+        "R2-046-H01-GAP-CLOSURE",
+        "R2-046-H01-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H02-CHAPTER",
+      "title": "H02 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H02-BASELINE",
+        "R2-042-H02-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H02-GAP-CLOSURE",
+        "R2-046-H02-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H02-BASELINE",
+        "R2-042-H02-COMPLETE",
+        "R2-046-H02-GAP-CLOSURE",
+        "R2-046-H02-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H03-CHAPTER",
+      "title": "H03 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H03-BASELINE",
+        "R2-042-H03-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H03-GAP-CLOSURE",
+        "R2-046-H03-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H03-BASELINE",
+        "R2-042-H03-COMPLETE",
+        "R2-046-H03-GAP-CLOSURE",
+        "R2-046-H03-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H04-CHAPTER",
+      "title": "H04 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H04-BASELINE",
+        "R2-042-H04-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H04-GAP-CLOSURE",
+        "R2-046-H04-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H04-BASELINE",
+        "R2-042-H04-COMPLETE",
+        "R2-046-H04-GAP-CLOSURE",
+        "R2-046-H04-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H05-CHAPTER",
+      "title": "H05 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H05-BASELINE",
+        "R2-042-H05-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H05-GAP-CLOSURE",
+        "R2-046-H05-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H05-BASELINE",
+        "R2-042-H05-COMPLETE",
+        "R2-046-H05-GAP-CLOSURE",
+        "R2-046-H05-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H06-CHAPTER",
+      "title": "H06 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H06-BASELINE",
+        "R2-042-H06-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H06-GAP-CLOSURE",
+        "R2-046-H06-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H06-BASELINE",
+        "R2-042-H06-COMPLETE",
+        "R2-046-H06-GAP-CLOSURE",
+        "R2-046-H06-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H07-CHAPTER",
+      "title": "H07 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H07-BASELINE",
+        "R2-042-H07-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H07-GAP-CLOSURE",
+        "R2-046-H07-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H07-BASELINE",
+        "R2-042-H07-COMPLETE",
+        "R2-046-H07-GAP-CLOSURE",
+        "R2-046-H07-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H08-CHAPTER",
+      "title": "H08 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H08-BASELINE",
+        "R2-042-H08-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H08-GAP-CLOSURE",
+        "R2-046-H08-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H08-BASELINE",
+        "R2-042-H08-COMPLETE",
+        "R2-046-H08-GAP-CLOSURE",
+        "R2-046-H08-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H09-CHAPTER",
+      "title": "H09 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H09-BASELINE",
+        "R2-042-H09-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H09-GAP-CLOSURE",
+        "R2-046-H09-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H09-BASELINE",
+        "R2-042-H09-COMPLETE",
+        "R2-046-H09-GAP-CLOSURE",
+        "R2-046-H09-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H10-CHAPTER",
+      "title": "H10 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H10-BASELINE",
+        "R2-042-H10-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H10-GAP-CLOSURE",
+        "R2-046-H10-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H10-BASELINE",
+        "R2-042-H10-COMPLETE",
+        "R2-046-H10-GAP-CLOSURE",
+        "R2-046-H10-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H11-CHAPTER",
+      "title": "H11 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H11-BASELINE",
+        "R2-042-H11-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H11-GAP-CLOSURE",
+        "R2-046-H11-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H11-BASELINE",
+        "R2-042-H11-COMPLETE",
+        "R2-046-H11-GAP-CLOSURE",
+        "R2-046-H11-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H12-CHAPTER",
+      "title": "H12 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H12-BASELINE",
+        "R2-042-H12-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H12-GAP-CLOSURE",
+        "R2-046-H12-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H12-BASELINE",
+        "R2-042-H12-COMPLETE",
+        "R2-046-H12-GAP-CLOSURE",
+        "R2-046-H12-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H13-CHAPTER",
+      "title": "H13 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H13-BASELINE",
+        "R2-042-H13-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H13-GAP-CLOSURE",
+        "R2-046-H13-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H13-BASELINE",
+        "R2-042-H13-COMPLETE",
+        "R2-046-H13-GAP-CLOSURE",
+        "R2-046-H13-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H14-CHAPTER",
+      "title": "H14 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H14-BASELINE",
+        "R2-042-H14-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H14-GAP-CLOSURE",
+        "R2-046-H14-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H14-BASELINE",
+        "R2-042-H14-COMPLETE",
+        "R2-046-H14-GAP-CLOSURE",
+        "R2-046-H14-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H15-CHAPTER",
+      "title": "H15 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H15-BASELINE",
+        "R2-042-H15-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H15-GAP-CLOSURE",
+        "R2-046-H15-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H15-BASELINE",
+        "R2-042-H15-COMPLETE",
+        "R2-046-H15-GAP-CLOSURE",
+        "R2-046-H15-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H18-CHAPTER",
+      "title": "H18 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H18-BASELINE",
+        "R2-042-H18-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H18-GAP-CLOSURE",
+        "R2-046-H18-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H18-BASELINE",
+        "R2-042-H18-COMPLETE",
+        "R2-046-H18-GAP-CLOSURE",
+        "R2-046-H18-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H19-CHAPTER",
+      "title": "H19 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H19-BASELINE",
+        "R2-042-H19-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H19-GAP-CLOSURE",
+        "R2-046-H19-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H19-BASELINE",
+        "R2-042-H19-COMPLETE",
+        "R2-046-H19-GAP-CLOSURE",
+        "R2-046-H19-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H21-CHAPTER",
+      "title": "H21 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H21-BASELINE",
+        "R2-042-H21-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H21-GAP-CLOSURE",
+        "R2-046-H21-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H21-BASELINE",
+        "R2-042-H21-COMPLETE",
+        "R2-046-H21-GAP-CLOSURE",
+        "R2-046-H21-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H22-CHAPTER",
+      "title": "H22 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H22-BASELINE",
+        "R2-042-H22-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H22-GAP-CLOSURE",
+        "R2-046-H22-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H22-BASELINE",
+        "R2-042-H22-COMPLETE",
+        "R2-046-H22-GAP-CLOSURE",
+        "R2-046-H22-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H23-CHAPTER",
+      "title": "H23 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H23-BASELINE",
+        "R2-042-H23-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H23-GAP-CLOSURE",
+        "R2-046-H23-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H23-BASELINE",
+        "R2-042-H23-COMPLETE",
+        "R2-046-H23-GAP-CLOSURE",
+        "R2-046-H23-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H24-CHAPTER",
+      "title": "H24 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H24-BASELINE",
+        "R2-042-H24-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H24-GAP-CLOSURE",
+        "R2-046-H24-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H24-BASELINE",
+        "R2-042-H24-COMPLETE",
+        "R2-046-H24-GAP-CLOSURE",
+        "R2-046-H24-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H25-CHAPTER",
+      "title": "H25 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H25-BASELINE",
+        "R2-042-H25-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H25-GAP-CLOSURE",
+        "R2-046-H25-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H25-BASELINE",
+        "R2-042-H25-COMPLETE",
+        "R2-046-H25-GAP-CLOSURE",
+        "R2-046-H25-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H26-CHAPTER",
+      "title": "H26 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H26-BASELINE",
+        "R2-042-H26-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H26-GAP-CLOSURE",
+        "R2-046-H26-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H26-BASELINE",
+        "R2-042-H26-COMPLETE",
+        "R2-046-H26-GAP-CLOSURE",
+        "R2-046-H26-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H27-CHAPTER",
+      "title": "H27 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H27-BASELINE",
+        "R2-042-H27-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H27-GAP-CLOSURE",
+        "R2-046-H27-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H27-BASELINE",
+        "R2-042-H27-COMPLETE",
+        "R2-046-H27-GAP-CLOSURE",
+        "R2-046-H27-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-H28-CHAPTER",
+      "title": "H28 scope and evidence-backed chapter completion",
+      "reused_story_ids": [
+        "R2-034-H28-BASELINE",
+        "R2-042-H28-COMPLETE"
+      ],
+      "new_story_ids": [
+        "R2-046-H28-GAP-CLOSURE",
+        "R2-046-H28-INDEPENDENT-EXIT"
+      ],
+      "effective_required_story_ids": [
+        "R2-034-H28-BASELINE",
+        "R2-042-H28-COMPLETE",
+        "R2-046-H28-GAP-CLOSURE",
+        "R2-046-H28-INDEPENDENT-EXIT"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-SAFE-WORKER-RUNTIME",
+      "title": "Safe real worker invocation and scheduler lifecycle",
+      "reused_story_ids": [
+        "R2-042-SCHEDULER-SAFETY",
+        "R2-042-FREE-CAPABILITY",
+        "R2-042-SAFE-INVOCATION"
+      ],
+      "new_story_ids": [
+        "R2-046-RUNTIME-TARGET-SAFETY",
+        "R2-046-RUNTIME-SCHEDULER-LIFECYCLE",
+        "R2-046-RUNTIME-CAPABILITY-PROOF"
+      ],
+      "effective_required_story_ids": [
+        "R2-042-SCHEDULER-SAFETY",
+        "R2-042-FREE-CAPABILITY",
+        "R2-042-SAFE-INVOCATION",
+        "R2-046-RUNTIME-TARGET-SAFETY",
+        "R2-046-RUNTIME-SCHEDULER-LIFECYCLE",
+        "R2-046-RUNTIME-CAPABILITY-PROOF"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-BOOK-ASSEMBLY",
+      "title": "Cross-chapter integration and reproducible book assembly",
+      "reused_story_ids": [
+        "R2-042-CROSS-CHAPTER",
+        "R2-042-BOOK-ASSEMBLY",
+        "R2-045-ACCEPTED-INPUT-MANIFEST",
+        "R2-045-CHRONOLOGY-LINKS",
+        "R2-045-TERMS-PREREQ-INDEX",
+        "R2-045-TOC-SEARCH-LINKS",
+        "R2-045-REPRODUCIBLE-BUILD",
+        "R2-045-BOOK-RENDER-REVIEW",
+        "R2-045-VERSION-ROLLBACK",
+        "R2-045-ASSEMBLY-HANDOVER"
+      ],
+      "new_story_ids": [],
+      "effective_required_story_ids": [
+        "R2-042-CROSS-CHAPTER",
+        "R2-042-BOOK-ASSEMBLY",
+        "R2-045-ACCEPTED-INPUT-MANIFEST",
+        "R2-045-CHRONOLOGY-LINKS",
+        "R2-045-TERMS-PREREQ-INDEX",
+        "R2-045-TOC-SEARCH-LINKS",
+        "R2-045-REPRODUCIBLE-BUILD",
+        "R2-045-BOOK-RENDER-REVIEW",
+        "R2-045-VERSION-ROLLBACK",
+        "R2-045-ASSEMBLY-HANDOVER"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    },
+    {
+      "feature_id": "F-ACCESSIBLE-RELEASE",
+      "title": "Accessible, rights-cleared and human-authorized book release",
+      "reused_story_ids": [
+        "R2-042-BROWSER-AT",
+        "R2-042-PRINT-EXPORT",
+        "R2-042-RIGHTS-REVIEW",
+        "R2-042-HUMAN-RELEASE",
+        "R2-045-A11Y-SCOPE-MATRIX",
+        "R2-045-KEYBOARD-AT-RUN",
+        "R2-045-PRINT-PAGE-INSPECTION",
+        "R2-045-RIGHTS-ASSET-AUDIT",
+        "R2-045-RELEASE-DEFECT-RETEST",
+        "R2-045-HUMAN-RELEASE-PACKET"
+      ],
+      "new_story_ids": [],
+      "effective_required_story_ids": [
+        "R2-042-BROWSER-AT",
+        "R2-042-PRINT-EXPORT",
+        "R2-042-RIGHTS-REVIEW",
+        "R2-042-HUMAN-RELEASE",
+        "R2-045-A11Y-SCOPE-MATRIX",
+        "R2-045-KEYBOARD-AT-RUN",
+        "R2-045-PRINT-PAGE-INSPECTION",
+        "R2-045-RIGHTS-ASSET-AUDIT",
+        "R2-045-RELEASE-DEFECT-RETEST",
+        "R2-045-HUMAN-RELEASE-PACKET"
+      ],
+      "status": "RECONCILE_ALL_OUTCOMES_NOT_BLINDLY_ACCEPT_ALL_CARDS",
+      "required_gate": "Chief must reconcile equivalent scopes and apply explicit parent completion gates; this map alone cannot enforce canonical acceptance.",
+      "evidence_requirements": [
+        "Every positive and negative criterion has actual current-revision evidence with path/hash, executor, environment, result and reviewer disposition, or explicitly remains blocked.",
+        "A different qualified real reviewer inspects the affected current source/artifact bytes, returns findings and independently retests repairs. Author/own-child approval cannot close the story.",
+        "Canonical history links submission, reviewer findings, repair/retest, Chief handover and any required human approval without resetting submitted work.",
+        "No required source, rights, browser, assistive technology, print or human check is marked passed from schema/tests/file presence; NOT_RUN cannot be accepted completion."
+      ]
+    }
+  ],
+  "final_release_anchor": "R2-042-HUMAN-RELEASE",
+  "final_release_rule": "All28actualchapterexits plus actual reviewed assembly, browser/AT, print, rights, corrected/retested defects and authorized human decision. UnitPASS/storycounts/proposalcreationneverrelease."
+}

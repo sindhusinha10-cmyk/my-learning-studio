@@ -16,7 +16,11 @@ class CompletionTests(unittest.TestCase):
         baseline=json.loads(subprocess.check_output(['git','show',T['baseline_factory']+':work/backlog/features/catalog.json'],cwd=ROOT));current={f['id']:f for f in CAT['features']}
         for f in baseline['features']:
             now=current[f['id']];self.assertEqual({k:v for k,v in f.items()if k!='stories'},{k:v for k,v in now.items()if k!='stories'});self.assertEqual(now['stories'][:len(f['stories'])],f['stories'])
-        for sid,parts in baseline['subtasks'].items():self.assertEqual(CAT['subtasks'][sid],parts)
+        remaining=ROOT/'work/design/remaining-work-046/TRACEABILITY.json'
+        allowed=set(json.loads(remaining.read_text())['new_story_ids']) if remaining.exists() else set()
+        for sid,parts in baseline['subtasks'].items():
+            self.assertEqual(CAT['subtasks'][sid][:len(parts)],parts)
+            self.assertTrue(set(CAT['subtasks'][sid][len(parts):])<=allowed)
     def test_new_stories_proposed_not_assigned(self):
         self.assertEqual(len(T['new_story_ids']),44)
         for sid in T['new_story_ids']:

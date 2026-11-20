@@ -1,0 +1,1176 @@
+{
+  "revision": "073f7c4e1221407ee7b1e08ca7c97ddfeef94d3d",
+  "stories": {
+    "IMG-H17-01": {
+      "path": "work/coordination-v1/data/stories/IMG-H17-01.json",
+      "raw_sha256": "426c7baeea619c1d76d7d02a75bb53879207d5f9cfc99e3fbd7b2adbcd89a515",
+      "record": {
+        "id": "IMG-H17-01",
+        "title": "Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur Parade Ground",
+        "requester": "chief",
+        "description": "## Image Proposal: Execution of Raja Shankar Shah and Kunwar Raghunath Shah\n\n- Story ID: IMG-H17-01\n- Kind: image\n- Chapter: H17 (The Great Revolt of 1857 in MP)\n- Target: history/assets/images/h17-img-01-shankar-shah.jpg\n- Designated Producer: Auditor 3 (Auditor_3)\n- Designated Reviewer: Researcher 2 (and Kilo for visual mounting)\n- Image Brief: work/backlog/image-pool/IMG-H17-001.json\n",
+        "state": "READY",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null,
+        "kind": "image",
+        "image_brief": {
+          "learning_goal": "Explain the severe colonial suppression of Gond royalty in Jabalpur during 1857 and how the public execution of Raja Shankar Shah and Kunwar Raghunath Shah served as the catalyst that ignited the rebellion of the 52nd Native Infantry at Jabalpur.",
+          "placement": "Chapter H17, Section S4 (Madhya Pradesh Epicenters of Resistance), subsection Gondwana Resistance at Garha-Mandla and Jabalpur, staged at work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html.",
+          "source_refs": "Jabalpur District Gazetteer (1909); Central Provinces District Gazetteers: Jubbulpore District; Major-General E. Clark, Deputy Commissioner narrative report (September 1857); Spectrum 2020 Modern India Chapter 7.",
+          "supported_facts": "Raja Shankar Shah (70-year-old Gond king) and his son Kunwar Raghunath Shah were arrested at Purwa on 14 September 1857 after patriotic poems praying to Goddess Devi for victory were discovered. Formally condemned by a military court under Deputy Commissioner E. Clark. Executed by being tied to the muzzles of two 9-pounder British field guns and blown away on the Jabalpur Cantonment Parade Ground on 18 September 1857 in presence of the 52nd Native Infantry.",
+          "uncertainties": "Omit speculative facial portraiture; use dignified regal Gond tribal attire (dhoti, angavastram, turban). Omit graphic gory depictions of the explosion itself; depict the solemn, dignified pre-firing standoff at the parade ground.",
+          "prompt": "Historical documentary educational textbook illustration: Jabalpur Cantonment Parade Ground on the clear morning of 18 September 1857. In the center, 70-year-old Gond king Raja Shankar Shah with white beard in traditional regal Gond attire and his brave young son Kunwar Raghunath Shah stand dignified and bound before two British bronze 9-pounder field guns. British officers in 1850s Victorian tropical uniforms observe from the side. In the background, soldiers of the 52nd Bengal Native Infantry stand in disciplined formation with visible anguish and simmering defiance on their faces. Composition emphasizes solemn dignity, courage, and regional resistance over violence. Restrained scholarly realism, high contrast linework and sepia-toned shading, clear print reproduction.",
+          "negative_prompt": "No graphic violence, no blood or gore, no fantasy costumes, no anachronistic 20th century weaponry, no modern flags, no photorealistic fake documentary styling, no text or typography inside the image.",
+          "illustration_label": "Historical reconstruction: Standoff at Jabalpur Cantonment Parade Ground before the cannon execution of Raja Shankar Shah and Kunwar Raghunath Shah (18 September 1857).",
+          "rights": "Original educational digital artwork created for MPPSC Modern History manuscript under repository open educational rights.",
+          "caption": "Execution of Raja Shankar Shah and Kunwar Raghunath Shah at Jabalpur on 18 September 1857. Their martyrdom triggered the immediate rebellion of the 52nd Bengal Native Infantry under Subedar Baldeo Tewari.",
+          "accessible_equivalent": "A formal educational illustration depicting the 70-year-old Gond king Raja Shankar Shah and his son Kunwar Raghunath Shah standing bound before two British field guns at the Jabalpur Cantonment Parade Ground on 18 September 1857. British colonial officers stand nearby while Indian sepoys of the 52nd Native Infantry watch with restrained anguish. The scene captures the solemn dignified posture of the Gond rulers moments before their execution.",
+          "output_spec": "JPEG format, 1920x1080 resolution, print-safe sRGB color profile, high monochrome contrast for grayscale printing, saved at history/assets/images/h17-img-01-shankar-shah.jpg.",
+          "review_plan": "Non-author review by Researcher 2 for historical accuracy of uniforms, weaponry, and dates; accessibility review by Auditor 3; layout mounting verification by Kilo."
+        },
+        "generation_authorization": {
+          "actor": "chief",
+          "evidence": "Verified complete 13-field brief in IMG-H17-001.json, source-grounded in Jabalpur District Gazetteer and Clark 1857 report, zero forbidden dashes"
+        }
+      }
+    },
+    "R2-015-OMISSION-REVIEW": {
+      "path": "work/coordination-v1/data/stories/R2-015-OMISSION-REVIEW.json",
+      "raw_sha256": "b71d1f9177e0ed7b5ab2c31bf19773a349c100c38d9dc339f3f1f408798fce79",
+      "record": {
+        "id": "R2-015-OMISSION-REVIEW",
+        "title": "Independent factual and explanatory omission review",
+        "requester": "researcher2",
+        "description": "# Independent factual and explanatory omission review\n\nStatus: PROPOSED_ONLY. Feature: F-VISUAL-EXPLAINABILITY. Intended eligible owner: Actual distinct DeepAI peer/child, not S4/S5 author reviewing self; actual claimant NOT_CONFIRMED.\n\nReview exact planner package and manuscript/source scope. Detect missing facts/qualifications/prerequisites/relationships and misleading details. Distinguish inspected source omission from unassessed source. Provide row locators, severity, repair proposal and actual independence/tool receipts; do not self-accept repaired material.\n\nDependencies: Chief scoped identity/ownership confirmation; exact frozen input; required independent peer and two distinct eligible same-package approvals before blueprint-derived execution/readiness. No author self-acceptance or invented children.\nOutput: unique owned report/artifact path with input/output hashes, source/access scope, test evidence/NOT_RUN, dispositions, next safe step and mail Chief/R2. Acceptance requires actual qualified non-author review; technical checks alone do not clear content. Existing approved tasks can continue independently.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-015-VISUAL-PLAN"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-015-SESSION-ROUTES": {
+      "path": "work/coordination-v1/data/stories/R2-015-SESSION-ROUTES.json",
+      "raw_sha256": "a71a161d078ba37b4c489382792a7a754071a51172b946558d615713af5a2c98",
+      "record": {
+        "id": "R2-015-SESSION-ROUTES",
+        "title": "Distinct actual specialist mail routes and runtime integration",
+        "requester": "researcher2",
+        "description": "# Distinct actual specialist mail routes and runtime integration\n\nStatus: PROPOSED_ONLY. Feature: F-OPERATIONS. Intended eligible owner: New Kilo Aniket through confirmed Chief identity; actual claimant NOT_CONFIRMED.\n\nExtend existing service only after actual session/actor/capability confirmation. Separate transport/read/claim/result/review, parent relay vs child-authenticated message. Preserve history, dynamic authorized routing/CLI/scanner compatibility, no guessed active children, duplicate quorum or extra databases. Test actor collision, stale receipt, author conflict, claim race and auth boundary.\n\nDependencies: Chief scoped identity/ownership confirmation; exact frozen input; required independent peer and two distinct eligible same-package approvals before blueprint-derived execution/readiness. No author self-acceptance or invented children.\nOutput: unique owned report/artifact path with input/output hashes, source/access scope, test evidence/NOT_RUN, dispositions, next safe step and mail Chief/R2. Acceptance requires actual qualified non-author review; technical checks alone do not clear content. Existing approved tasks can continue independently.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-015-SOURCE-DOCKET": {
+      "path": "work/coordination-v1/data/stories/R2-015-SOURCE-DOCKET.json",
+      "raw_sha256": "1a3d245148adf8f0ef109948ea10a6f49c3b232957963d42c70dfb899ef9486e",
+      "record": {
+        "id": "R2-015-SOURCE-DOCKET",
+        "title": "Resolve H17 S4/S5 open source-row dossier",
+        "requester": "researcher2",
+        "description": "# Resolve H17 S4/S5 open source-row dossier\n\nStatus: PROPOSED_ONLY. Feature: F-EVIDENCE. Intended eligible owner: Chief-coordinated source researcher; R2 authorized source-audit lane, no execution claim; actual claimant NOT_CONFIRMED.\n\nTriage20UNSUPPORTED+11CONFLICT from pinned claim map. Source identity/edition/page and inspected extracts; external unavailable stays open. Repository-ledger repetition is not proof. Link US07, no duplicate whole-source audit or guessed fact resolution.\n\nDependencies: Chief scoped identity/ownership confirmation; exact frozen input; required independent peer and two distinct eligible same-package approvals before blueprint-derived execution/readiness. No author self-acceptance or invented children.\nOutput: unique owned report/artifact path with input/output hashes, source/access scope, test evidence/NOT_RUN, dispositions, next safe step and mail Chief/R2. Acceptance requires actual qualified non-author review; technical checks alone do not clear content. Existing approved tasks can continue independently.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-015-VISUAL-PLAN": {
+      "path": "work/coordination-v1/data/stories/R2-015-VISUAL-PLAN.json",
+      "raw_sha256": "eeed45287930b58679163c2fd175e8851616e9f172b07385be3890a9db4ef151",
+      "record": {
+        "id": "R2-015-VISUAL-PLAN",
+        "title": "Explainable image and SVG topic-level blueprint",
+        "requester": "researcher2",
+        "description": "# Explainable image and SVG topic-level blueprint\n\nStatus: PROPOSED_ONLY. Feature: F-VISUAL-EXPLAINABILITY. Intended eligible owner: DeepAI Legion or actual qualified distinct specialist confirmed by Chief; actual claimant NOT_CONFIRMED.\n\nTopic/subtopic goal/fact/source -> purposeful visual/label/legend/text equivalent/placement -> completeness/uncertainty/test matrix. Include exact input refs and detailed redesign examples, not universal quotas or invented map precision. Peer challenge/disposition then frozen package. No production edits or claims all facts verified.\n\nDependencies: Chief scoped identity/ownership confirmation; exact frozen input; required independent peer and two distinct eligible same-package approvals before blueprint-derived execution/readiness. No author self-acceptance or invented children.\nOutput: unique owned report/artifact path with input/output hashes, source/access scope, test evidence/NOT_RUN, dispositions, next safe step and mail Chief/R2. Acceptance requires actual qualified non-author review; technical checks alone do not clear content. Existing approved tasks can continue independently.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-022-H16-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-022-H16-BASELINE.json",
+      "raw_sha256": "61019fa249915ddddd839479fbe7163f6d6e978a058807b1b04ee3d5edd78fc7",
+      "record": {
+        "id": "R2-022-H16-BASELINE",
+        "title": "H16 canonical scope, existing decisions and served-route reconciliation",
+        "requester": "researcher2",
+        "description": "# H16 canonical scope, existing decisions and served-route reconciliation\n\nFeature F-H16-CONTINUATION. State PROPOSED_ONLY, actual assignee NOT_CONFIRMED.\nScope: Resolve v2production spec vs prior-art primary-named file, actual served mapping/hash and H16/H17boundary; reconcile proposed map, fixed station claims and current Owner no-quota rules. Preserve original sources/rejected designs and existing owners.\n\nInputs: pinned factoryc5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c, work/topics/history-modern/h16 existing CTOregistry/manuscripts/spec-verification/studio/integration spec, current source HTML/v2, latest Root/Owner rules. Baseline decisions and author ownership first.\nOutput: uniquely owned report with topic/subtopic -> learner goal -> inspected source/claim/qualification -> representation/placement -> actual test/negative test, dispositionKEEP/REPAIR/OPEN, exact input/output hashes, conflicts/NOT_RUNand next safe step. No overwrite existing reports/manuscripts; Chief reserves actual owner/reviewer and avoids duplicate old H16task.\nAcceptance: eligible actual different reviewer, source/teaching/technical evidence separate, actual human gates not model substitute. Blueprint-changing execution/readiness waits peer-reviewed exact package and two distinct eligible approvals. Draft source/design proposal is not accepted production. Complete existing scoped material rather than restart all authoring.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-022-H16-EXACT-RETEST": {
+      "path": "work/coordination-v1/data/stories/R2-022-H16-EXACT-RETEST.json",
+      "raw_sha256": "8193397ddc4d3140c5ce9d0d96b3a79f0b0df89c5af9e23f5d0cc5d5dcacdabf",
+      "record": {
+        "id": "R2-022-H16-EXACT-RETEST",
+        "title": "H16 exact assembled chapter independent gate review",
+        "requester": "researcher2",
+        "description": "# H16 exact assembled chapter independent gate review\n\nFeature F-H16-CONTINUATION. State PROPOSED_ONLY, actual assignee NOT_CONFIRMED.\nScope: After existing chapter dispositions, freeze actual source/artifact/assets. Non-author source/omission, teaching/transfer and actual browser/AT/mobile/print/PDFtests with raw evidence/NOT_RUN. Regress affected repaired scope and preserve reserved human/release gates.\n\nInputs: pinned factoryc5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c, work/topics/history-modern/h16 existing CTOregistry/manuscripts/spec-verification/studio/integration spec, current source HTML/v2, latest Root/Owner rules. Baseline decisions and author ownership first.\nOutput: uniquely owned report with topic/subtopic -> learner goal -> inspected source/claim/qualification -> representation/placement -> actual test/negative test, dispositionKEEP/REPAIR/OPEN, exact input/output hashes, conflicts/NOT_RUNand next safe step. No overwrite existing reports/manuscripts; Chief reserves actual owner/reviewer and avoids duplicate old H16task.\nAcceptance: eligible actual different reviewer, source/teaching/technical evidence separate, actual human gates not model substitute. Blueprint-changing execution/readiness waits peer-reviewed exact package and two distinct eligible approvals. Draft source/design proposal is not accepted production. Complete existing scoped material rather than restart all authoring.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-022-H16-S1",
+          "R2-022-H16-S2",
+          "R2-022-H16-S3",
+          "R2-022-H16-S4",
+          "R2-022-H16-S5",
+          "R2-022-H16-S6"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-022-H16-S1": {
+      "path": "work/coordination-v1/data/stories/R2-022-H16-S1.json",
+      "raw_sha256": "edfff7938f84cbb6cd54a8a6edd547f2d09abe0c235e60d2a8ce3de7e452597c",
+      "record": {
+        "id": "R2-022-H16-S1",
+        "title": "H16 S1 maritime entry and cartaz evidence/teaching disposition",
+        "requester": "researcher2",
+        "description": "# H16 S1 maritime entry and cartaz evidence/teaching disposition\n\nFeature F-H16-CONTINUATION. State PROPOSED_ONLY, actual assignee NOT_CONFIRMED.\nScope: Portuguese entry/cartaz/bases/prerequisites, goal/source/chronology review, overlapS2and actual current accepted-station evidence. Preserve material, no blind rewriting.\n\nInputs: pinned factoryc5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c, work/topics/history-modern/h16 existing CTOregistry/manuscripts/spec-verification/studio/integration spec, current source HTML/v2, latest Root/Owner rules. Baseline decisions and author ownership first.\nOutput: uniquely owned report with topic/subtopic -> learner goal -> inspected source/claim/qualification -> representation/placement -> actual test/negative test, dispositionKEEP/REPAIR/OPEN, exact input/output hashes, conflicts/NOT_RUNand next safe step. No overwrite existing reports/manuscripts; Chief reserves actual owner/reviewer and avoids duplicate old H16task.\nAcceptance: eligible actual different reviewer, source/teaching/technical evidence separate, actual human gates not model substitute. Blueprint-changing execution/readiness waits peer-reviewed exact package and two distinct eligible approvals. Draft source/design proposal is not accepted production. Complete existing scoped material rather than restart all authoring.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-022-H16-BASELINE"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-022-H16-S2": {
+      "path": "work/coordination-v1/data/stories/R2-022-H16-S2.json",
+      "raw_sha256": "ac8275c4f0e88c50f613e8e9891adc3a7df85c7519e17880d8eb0e177a09ed95",
+      "record": {
+        "id": "R2-022-H16-S2",
+        "title": "H16 S2 factory rights and Dutch/English entry disposition",
+        "requester": "researcher2",
+        "description": "# H16 S2 factory rights and Dutch/English entry disposition\n\nFeature F-H16-CONTINUATION. State PROPOSED_ONLY, actual assignee NOT_CONFIRMED.\nScope: Charter vs arrival chronology, negotiated payment/tenancy/fortification rights and later causal bridge. Exact manuscript/spec/source refs and no dropped prerequisite.\n\nInputs: pinned factoryc5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c, work/topics/history-modern/h16 existing CTOregistry/manuscripts/spec-verification/studio/integration spec, current source HTML/v2, latest Root/Owner rules. Baseline decisions and author ownership first.\nOutput: uniquely owned report with topic/subtopic -> learner goal -> inspected source/claim/qualification -> representation/placement -> actual test/negative test, dispositionKEEP/REPAIR/OPEN, exact input/output hashes, conflicts/NOT_RUNand next safe step. No overwrite existing reports/manuscripts; Chief reserves actual owner/reviewer and avoids duplicate old H16task.\nAcceptance: eligible actual different reviewer, source/teaching/technical evidence separate, actual human gates not model substitute. Blueprint-changing execution/readiness waits peer-reviewed exact package and two distinct eligible approvals. Draft source/design proposal is not accepted production. Complete existing scoped material rather than restart all authoring.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-022-H16-BASELINE"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-022-H16-S3": {
+      "path": "work/coordination-v1/data/stories/R2-022-H16-S3.json",
+      "raw_sha256": "2ddbb25dcd0f80e2dd3c5f5be7d0144e518226a3c906148ef34661dc3ed99149",
+      "record": {
+        "id": "R2-022-H16-S3",
+        "title": "H16 S3 Carnatic kingmaker explanation and source disposition",
+        "requester": "researcher2",
+        "description": "# H16 S3 Carnatic kingmaker explanation and source disposition\n\nFeature F-H16-CONTINUATION. State PROPOSED_ONLY, actual assignee NOT_CONFIRMED.\nScope: Carnatic actors/dates/instruments, explanation of commercial leverage into political intervention, source-based causal qualifications and goal-backward learner tests.\n\nInputs: pinned factoryc5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c, work/topics/history-modern/h16 existing CTOregistry/manuscripts/spec-verification/studio/integration spec, current source HTML/v2, latest Root/Owner rules. Baseline decisions and author ownership first.\nOutput: uniquely owned report with topic/subtopic -> learner goal -> inspected source/claim/qualification -> representation/placement -> actual test/negative test, dispositionKEEP/REPAIR/OPEN, exact input/output hashes, conflicts/NOT_RUNand next safe step. No overwrite existing reports/manuscripts; Chief reserves actual owner/reviewer and avoids duplicate old H16task.\nAcceptance: eligible actual different reviewer, source/teaching/technical evidence separate, actual human gates not model substitute. Blueprint-changing execution/readiness waits peer-reviewed exact package and two distinct eligible approvals. Draft source/design proposal is not accepted production. Complete existing scoped material rather than restart all authoring.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-022-H16-BASELINE"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-022-H16-S4": {
+      "path": "work/coordination-v1/data/stories/R2-022-H16-S4.json",
+      "raw_sha256": "c316e867d9d5af698ed9a7a56ba96e3f02e49f47ea3941e36e5877a0fc9a3672",
+      "record": {
+        "id": "R2-022-H16-S4",
+        "title": "H16 S4 Bengal revenue and authority-chain disposition",
+        "requester": "researcher2",
+        "description": "# H16 S4 Bengal revenue and authority-chain disposition\n\nFeature F-H16-CONTINUATION. State PROPOSED_ONLY, actual assignee NOT_CONFIRMED.\nScope: Plassey/Buxar/Diwani/dual-government distinctions, authority/date/source locators, revenue/responsibility relation and purposeful diagram/text-equivalent specification.\n\nInputs: pinned factoryc5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c, work/topics/history-modern/h16 existing CTOregistry/manuscripts/spec-verification/studio/integration spec, current source HTML/v2, latest Root/Owner rules. Baseline decisions and author ownership first.\nOutput: uniquely owned report with topic/subtopic -> learner goal -> inspected source/claim/qualification -> representation/placement -> actual test/negative test, dispositionKEEP/REPAIR/OPEN, exact input/output hashes, conflicts/NOT_RUNand next safe step. No overwrite existing reports/manuscripts; Chief reserves actual owner/reviewer and avoids duplicate old H16task.\nAcceptance: eligible actual different reviewer, source/teaching/technical evidence separate, actual human gates not model substitute. Blueprint-changing execution/readiness waits peer-reviewed exact package and two distinct eligible approvals. Draft source/design proposal is not accepted production. Complete existing scoped material rather than restart all authoring.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-022-H16-BASELINE"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-022-H16-S5": {
+      "path": "work/coordination-v1/data/stories/R2-022-H16-S5.json",
+      "raw_sha256": "0f562e33d70ab69060910aedd4fd58685a8c6a878fb6519ea0ed04ac503bba84",
+      "record": {
+        "id": "R2-022-H16-S5",
+        "title": "H16 S5 Mysore/Maratha and MP treaty disposition",
+        "requester": "researcher2",
+        "description": "# H16 S5 Mysore/Maratha and MP treaty disposition\n\nFeature F-H16-CONTINUATION. State PROPOSED_ONLY, actual assignee NOT_CONFIRMED.\nScope: Mysore/Maratha war/settlement evidence; Bassein1802and Mandsaur/Mandasor1818source/terms questions and Central India linkage. No invented treaty terms, war-policy boundary confirmed by actual current chapter scope.\n\nInputs: pinned factoryc5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c, work/topics/history-modern/h16 existing CTOregistry/manuscripts/spec-verification/studio/integration spec, current source HTML/v2, latest Root/Owner rules. Baseline decisions and author ownership first.\nOutput: uniquely owned report with topic/subtopic -> learner goal -> inspected source/claim/qualification -> representation/placement -> actual test/negative test, dispositionKEEP/REPAIR/OPEN, exact input/output hashes, conflicts/NOT_RUNand next safe step. No overwrite existing reports/manuscripts; Chief reserves actual owner/reviewer and avoids duplicate old H16task.\nAcceptance: eligible actual different reviewer, source/teaching/technical evidence separate, actual human gates not model substitute. Blueprint-changing execution/readiness waits peer-reviewed exact package and two distinct eligible approvals. Draft source/design proposal is not accepted production. Complete existing scoped material rather than restart all authoring.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-022-H16-BASELINE"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-022-H16-S6": {
+      "path": "work/coordination-v1/data/stories/R2-022-H16-S6.json",
+      "raw_sha256": "1d2f7ffa494496ff3e541e4404a5a63a97667d9f21d036e0363116622d9378c0",
+      "record": {
+        "id": "R2-022-H16-S6",
+        "title": "H16 S6 Sindh/Punjab annexation and bridge disposition",
+        "requester": "researcher2",
+        "description": "# H16 S6 Sindh/Punjab annexation and bridge disposition\n\nFeature F-H16-CONTINUATION. State PROPOSED_ONLY, actual assignee NOT_CONFIRMED.\nScope: Sindh/Punjab chronology/instruments/sovereignty and reader bridge to actual H17. No source clearance from exhaustive-roster label. Goal-aligned practice not mandatory marks/wordbands.\n\nInputs: pinned factoryc5e5769a9b5f4a8e007b8d2cf3ba93b5ac26de5c, work/topics/history-modern/h16 existing CTOregistry/manuscripts/spec-verification/studio/integration spec, current source HTML/v2, latest Root/Owner rules. Baseline decisions and author ownership first.\nOutput: uniquely owned report with topic/subtopic -> learner goal -> inspected source/claim/qualification -> representation/placement -> actual test/negative test, dispositionKEEP/REPAIR/OPEN, exact input/output hashes, conflicts/NOT_RUNand next safe step. No overwrite existing reports/manuscripts; Chief reserves actual owner/reviewer and avoids duplicate old H16task.\nAcceptance: eligible actual different reviewer, source/teaching/technical evidence separate, actual human gates not model substitute. Blueprint-changing execution/readiness waits peer-reviewed exact package and two distinct eligible approvals. Draft source/design proposal is not accepted production. Complete existing scoped material rather than restart all authoring.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-022-H16-BASELINE"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-BLOCK-FEEDBACK": {
+      "path": "work/coordination-v1/data/stories/R2-034-BLOCK-FEEDBACK.json",
+      "raw_sha256": "07338cec6611435f27c762af44ef615a8a603fa4aff14bb0e115103359ef745a",
+      "record": {
+        "id": "R2-034-BLOCK-FEEDBACK",
+        "title": "Revision-scoped per-block feedback and explicit Owner approval",
+        "requester": "researcher2",
+        "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Revision-scoped per-block feedback and explicit Owner approval.\nScope: Render one existing real section/visual with stableIDs; persist note/history/approvalscope across reload/restart. Rejectstalehash; preservemanualpathwhenAIunavailable.\nAcceptance: Actual persistence/restart and stale/concurrent edit tests; authorization/CSRF/bodylimits/XSS checks; real text/SVG/imagebrief UI, no toast-only delivery.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "US-13"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-CHIEF-CADENCE": {
+      "path": "work/coordination-v1/data/stories/R2-034-CHIEF-CADENCE.json",
+      "raw_sha256": "65a017cddab3a0eb6cfc5bb270a747eaf3850e8700f27e36da2cf574baf10ac9",
+      "record": {
+        "id": "R2-034-CHIEF-CADENCE",
+        "title": "Durable staggered Chief schedule and actual invocation receipts",
+        "requester": "researcher2",
+        "description": "Feature F-CHIEF-PEER-LOOP. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Durable staggered Chief schedule and actual invocation receipts.\nScope: Implement ADR001 modes, timezone-aware anchor, deterministic slots, serialized scheduler leases/fencing, stale writer rejection, missing-slot and failover states. Do not replace existing supervisor/pool or call timer an executed review.\nAcceptance: Unit boundary/restart/duplicate/fence tests; actual authorized invocation identity and receipt; singlemode versus staggeredmode mutually exclusive. Absent route remainsOVERDUE. No fabricated review.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "US-13",
+          "R2-015-SESSION-ROUTES"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-CONTENT-EXPORT": {
+      "path": "work/coordination-v1/data/stories/R2-034-CONTENT-EXPORT.json",
+      "raw_sha256": "774f7dc83be803fc31bdc2ae6942740eb9c361b5549a44d5103bb85badd41f70",
+      "record": {
+        "id": "R2-034-CONTENT-EXPORT",
+        "title": "Structured content block import and sanitized book-only HTML export",
+        "requester": "researcher2",
+        "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Structured content block import and sanitized book-only HTML export.\nScope: Preserve existingmanuscriptfacts/IDsandversionprovenance while adding structuredcontentmodel and Studio rendering. Export reviewed learnerHTMLwithoutfeedbackcontrols/scripts/rawlocators/pendingacceptedassets.\nAcceptance: Roundtripclaim/link/heading/asset invariants; maliciousHTML/SVG rejection; diffreview; no silentproseloss; actualresponsive/printproof and source/visualapproval separate.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-ENHANCE-NOTE": {
+      "path": "work/coordination-v1/data/stories/R2-034-ENHANCE-NOTE.json",
+      "raw_sha256": "37c8d12f36879b875c99c304ecabb38049220928b37ad3169740e466bf113e91",
+      "record": {
+        "id": "R2-034-ENHANCE-NOTE",
+        "title": "Optional AI note-enhancement proposal with explicit Owner confirmation",
+        "requester": "researcher2",
+        "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Optional AI note-enhancement proposal with explicit Owner confirmation.\nScope: Use verifiedauthorizedfreecapableprovider server-side; preserve original and show proposed diff. Never auto-submit transformed intent or expose keys.\nAcceptance: Noquota/timeout/unsafecontent/manualfallback tests; real provider only afteradmission, mocks labeled; Owneracceptance precedes outboxevent; no paidfallback or credential discovery.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-034-BLOCK-FEEDBACK"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-FEEDBACK-OUTBOX": {
+      "path": "work/coordination-v1/data/stories/R2-034-FEEDBACK-OUTBOX.json",
+      "raw_sha256": "fe4e70ada06e8452faa76727ca9e2612eacac828af77634170fb949e848540f8",
+      "record": {
+        "id": "R2-034-FEEDBACK-OUTBOX",
+        "title": "Durable feedback outbox into existing mail and actual worker lifecycle",
+        "requester": "researcher2",
+        "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Durable feedback outbox into existing mail and actual worker lifecycle.\nScope: Define transaction/writer authority, persist before publish, correlate feedback/delivery/story IDs and record actual receiver/assignment/result states. Single canonical pool.\nAcceptance: Crash before/after publish/send and duplicatedelivery tests; actual onefeedback->Chief->workeroutput; uncertainUI delivery reconciled notresentblindly; no parallel writablepool.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-034-BLOCK-FEEDBACK",
+          "US-13",
+          "R2-015-SESSION-ROUTES"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H01-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H01-BASELINE.json",
+      "raw_sha256": "56d41df1344b0ffcb26b026e431bdb571acf24719459f332f6c533dd7923c682",
+      "record": {
+        "id": "R2-034-H01-BASELINE",
+        "title": "H01 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H01-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H01 (ancient sources stone age).\nInputs: existing manuscript history/book/src/01-ancient-sources-stone-age.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Source methods, chronology and archaeological uncertainty.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H02-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H02-BASELINE.json",
+      "raw_sha256": "a6f5287ca929622adc64612940c76e141667fbcc76a794bf5a942e4a934d61af",
+      "record": {
+        "id": "R2-034-H02-BASELINE",
+        "title": "H02 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H02-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H02 (indus valley civilization).\nInputs: existing manuscript history/book/src/02-indus-valley-civilization.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Site/map accuracy, material evidence and disputed interpretation.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H03-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H03-BASELINE.json",
+      "raw_sha256": "4175ec437657b826b6dcea99da15931482d16be552a6351ae34d4aada4ba50e8",
+      "record": {
+        "id": "R2-034-H03-BASELINE",
+        "title": "H03 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H03-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H03 (vedic age philosophy).\nInputs: existing manuscript history/book/src/03-vedic-age-philosophy.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Vedic chronology, concepts and prerequisite explanation.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H04-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H04-BASELINE.json",
+      "raw_sha256": "8141fd6238d3b6e4342531e43cf1286e4a160ad211076f4f19f6365529d2d34d",
+      "record": {
+        "id": "R2-034-H04-BASELINE",
+        "title": "H04 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H04-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H04 (mahajanapadas buddhism jainism).\nInputs: existing manuscript history/book/src/04-mahajanapadas-buddhism-jainism.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Political geography and distinctions among doctrines.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H05-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H05-BASELINE.json",
+      "raw_sha256": "81235781f130626fa5feeff1c89c93acf16460b35d25e5a6d696b2780679646b",
+      "record": {
+        "id": "R2-034-H05-BASELINE",
+        "title": "H05 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H05-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H05 (mauryan empire ashoka dhamma).\nInputs: existing manuscript history/book/src/05-mauryan-empire-ashoka-dhamma.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Imperial administration, inscriptions and Dhamma.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H06-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H06-BASELINE.json",
+      "raw_sha256": "54c4933f77049c348faa60c39c2425d6a34a46b5c548a1635dbf45ed8c5b3670",
+      "record": {
+        "id": "R2-034-H06-BASELINE",
+        "title": "H06 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H06-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H06 (post mauryan dynasties art).\nInputs: existing manuscript history/book/src/06-post-mauryan-dynasties-art.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Dynastic chronology, exchange and art evidence.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H07-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H07-BASELINE.json",
+      "raw_sha256": "45cf03e0fb3e926ba889554341af10640df85ce7f7f6faf384b959b95bcc4c97",
+      "record": {
+        "id": "R2-034-H07-BASELINE",
+        "title": "H07 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H07-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H07 (gupta empire classical age).\nInputs: existing manuscript history/book/src/07-gupta-empire-classical-age.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Administration, cultural developments and qualified period labels.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H08-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H08-BASELINE.json",
+      "raw_sha256": "f233d42b2efe9ef5efe43c12e6a9b5d8aac7e1eff9a4dd5acd3e259aa1f95c77",
+      "record": {
+        "id": "R2-034-H08-BASELINE",
+        "title": "H08 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H08-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H08 (post gupta harsha kannauj).\nInputs: existing manuscript history/book/src/08-post-gupta-harsha-kannauj.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Regional succession, Harsha and Kannauj chronology.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H09-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H09-BASELINE.json",
+      "raw_sha256": "a995b8346474c68c9f709d0901d65f340cf34c25b366f68bdfc86580612f7977",
+      "record": {
+        "id": "R2-034-H09-BASELINE",
+        "title": "H09 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H09-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H09 (delhi sultanate).\nInputs: existing manuscript history/book/src/09-delhi-sultanate.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Sultanate chronology, institutions and regional relationships.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H10-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H10-BASELINE.json",
+      "raw_sha256": "fb8efd30d207cbd93f155bde1d92e6a8a46ac06d0eac12920c36326330afff55",
+      "record": {
+        "id": "R2-034-H10-BASELINE",
+        "title": "H10 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H10-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H10 (vijayanagara bahmani).\nInputs: existing manuscript history/book/src/10-vijayanagara-bahmani.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Deccan states, geography, administration and architecture.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H11-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H11-BASELINE.json",
+      "raw_sha256": "04f869bb834b5662bdc836edeab10ccdd2a39cb9b2f7cf58bcd086ffc06587aa",
+      "record": {
+        "id": "R2-034-H11-BASELINE",
+        "title": "H11 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H11-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H11 (mughal empire).\nInputs: existing manuscript history/book/src/11-mughal-empire.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Mughal chronology, revenue, institutions and regional context.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H12-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H12-BASELINE.json",
+      "raw_sha256": "e6dc7541ea01cd0cc2391452a6685a8843c960d7648e198440a10787525e6855",
+      "record": {
+        "id": "R2-034-H12-BASELINE",
+        "title": "H12 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H12-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H12 (bhakti sufi).\nInputs: existing manuscript history/book/src/12-bhakti-sufi.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Traditions, texts, figures and nonuniform regional developments.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H13-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H13-BASELINE.json",
+      "raw_sha256": "7a94a5e53b7adbb3e8d584f52df168d7f9dae1e44f1e2c454dc2b685662d3121",
+      "record": {
+        "id": "R2-034-H13-BASELINE",
+        "title": "H13 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H13-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H13 (maratha empire).\nInputs: existing manuscript history/book/src/13-maratha-empire.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Maratha polity, campaigns, logistics and institutions.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H14-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H14-BASELINE.json",
+      "raw_sha256": "3dde6f4661c8ba284403cf27df2f511e636adfd56570d3265c6714fc7a60c8df",
+      "record": {
+        "id": "R2-034-H14-BASELINE",
+        "title": "H14 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H14-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H14 (late mughal).\nInputs: existing manuscript history/book/src/14-late-mughal.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Successor states, causal explanation and cross-chapter boundaries.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H15-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H15-BASELINE.json",
+      "raw_sha256": "9bc50e51e7200590da83cbd5ef4068e23a37b3e797d919a099c8202d24cb80c3",
+      "record": {
+        "id": "R2-034-H15-BASELINE",
+        "title": "H15 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H15-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H15 (sikh empire).\nInputs: existing manuscript history/book/src/15-sikh-empire.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Sikh political development, institutions and chronology.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H18-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H18-BASELINE.json",
+      "raw_sha256": "e919b98aab9e92512108b3ce01365a4c0fc0b24fcd61b0a5ac6eaf2cf35dc795",
+      "record": {
+        "id": "R2-034-H18-BASELINE",
+        "title": "H18 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H18-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H18 (socio religious reform movements).\nInputs: existing manuscript history/book/src/18-socio-religious-reform-movements.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Reform ideas, organizations, social context and qualified impacts.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "deepai-avd",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null,
+        "status": "READY"
+      }
+    },
+    "R2-034-H19-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H19-BASELINE.json",
+      "raw_sha256": "00d68080dda9998d16a4e28629c6f9a71ffd706f84f7fb4c1ce4cd5dd0a1eeb0",
+      "record": {
+        "id": "R2-034-H19-BASELINE",
+        "title": "H19 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H19-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H19 (early nationalism inc).\nInputs: existing manuscript history/book/src/19-early-nationalism-inc.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Associations, INC development, demands and outcomes.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "READY",
+        "assignee": "deepai-aniket",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null,
+        "status": "READY"
+      }
+    },
+    "R2-034-H21-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H21-BASELINE.json",
+      "raw_sha256": "cbcb1bd40c93db1551e2f5f472c4abac23fe7f5e123a6cc70e0a82162be889a0",
+      "record": {
+        "id": "R2-034-H21-BASELINE",
+        "title": "H21 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H21-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H21 (revolutionary movements).\nInputs: existing manuscript history/book/src/21-revolutionary-movements.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Evidence-bound revolutionary narratives, chronology and consequences.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "READY",
+        "assignee": "kilo",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null,
+        "status": "READY"
+      }
+    },
+    "R2-034-H22-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H22-BASELINE.json",
+      "raw_sha256": "3c3927ac7955522aa34e80996190705457c90097c550435f45508df89f4f60c2",
+      "record": {
+        "id": "R2-034-H22-BASELINE",
+        "title": "H22 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H22-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H22 (peasant tribal trade union).\nInputs: existing manuscript history/book/src/22-peasant-tribal-trade-union.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Regional peasant/tribal/labour movements and source distinctions.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "READY",
+        "assignee": "deepai-avd",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null,
+        "status": "READY"
+      }
+    },
+    "R2-034-H23-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H23-BASELINE.json",
+      "raw_sha256": "856cb84c168a9809b7e4f862d2c6cbe11c160bf071b6fa3fe49b968e35491faa",
+      "record": {
+        "id": "R2-034-H23-BASELINE",
+        "title": "H23 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H23-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H23 (subhas bose ina final surge).\nInputs: existing manuscript history/book/src/23-subhas-bose-ina-final-surge.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Bose/INA chronology, strategy, evidence and consequences.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "READY",
+        "assignee": "deepai-aniket",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null,
+        "status": "READY"
+      }
+    },
+    "R2-034-H24-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H24-BASELINE.json",
+      "raw_sha256": "2dce1d4ceb2eed167e0f3d83d6bd01e0528b21c01ae7e4d85a6f4cd0b90af175",
+      "record": {
+        "id": "R2-034-H24-BASELINE",
+        "title": "H24 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H24-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H24 (partition independence integration).\nInputs: existing manuscript history/book/src/24-partition-independence-integration.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Partition/integration sequence, boundaries and human consequences.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "READY",
+        "assignee": "kilo",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null,
+        "status": "READY"
+      }
+    },
+    "R2-034-H25-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H25-BASELINE.json",
+      "raw_sha256": "31a832afad97432bfa82f148483d7282c06adc3fef072dcb17e2482d1a05e055",
+      "record": {
+        "id": "R2-034-H25-BASELINE",
+        "title": "H25 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H25-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H25 (major dynasties of madhya pradesh).\nInputs: existing manuscript history/book/src/25-major-dynasties-of-madhya-pradesh.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: MP dynasties, chronology, sites and regional sources.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H26-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H26-BASELINE.json",
+      "raw_sha256": "c4cb79250a93b930bf1a293179035e0040ed7d9afd6d01549993e0f3d8abd03c",
+      "record": {
+        "id": "R2-034-H26-BASELINE",
+        "title": "H26 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H26-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H26 (tribal and regional freedom fighters of mp).\nInputs: existing manuscript history/book/src/26-tribal-and-regional-freedom-fighters-of-mp.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: MP regional biographies, oral-tradition distinctions and evidence.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H27-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H27-BASELINE.json",
+      "raw_sha256": "d26139efcd5cc921153bcb9b07f7531da649d540ae20a743f295426f01d381fe",
+      "record": {
+        "id": "R2-034-H27-BASELINE",
+        "title": "H27 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H27-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H27 (world heritage and historic monuments of mp).\nInputs: existing manuscript history/book/src/27-world-heritage-and-historic-monuments-of-mp.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: Monument geography, provenance/rights and dated heritage status.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-H28-BASELINE": {
+      "path": "work/coordination-v1/data/stories/R2-034-H28-BASELINE.json",
+      "raw_sha256": "5ea4abff259c3aa2fce1641ff049e6c69ed1af500eb99a9a13b5567b87db165b",
+      "record": {
+        "id": "R2-034-H28-BASELINE",
+        "title": "H28 existing-work, scope and gate-evidence baseline",
+        "requester": "researcher2",
+        "description": "Feature F-H28-CHAPTER. PROPOSED baseline investigation, not chapter authoring or acceptance.\nUser value: establish an honest reusable starting point for H28 (art architecture festivals literature mp).\nInputs: existing manuscript history/book/src/28-art-architecture-festivals-literature-mp.html, current actual served route/hash, source shelf/read ledger, existing questions/blueprints/assets/reviews and R2-034 design baseline. Specific concern: MP arts, traditions, regional diversity and dated present-day claims.\nScope: locate existing work and actual ownership; freeze canonical/staging/served hashes; map approved syllabus/topic/subtopic/prerequisite/question candidates; inventory source support/gaps, visuals and current independent gate receipts. Distinguish written/present/submitted/accepted and UNVERIFIED/NOT_RUN. Preserve valid existing work and uncertainties; do not rewrite prose, manufacture research or count static presence as acceptance.\nOutput: uniquely owned chapter baseline/gap packet and proposed atomic topic/section stories with source/teaching/visual/technical/critic/release acceptance, dependencies, actual next owners/reviewers and exact artifacts. Reuse existing scoped tasks instead of duplicates. Published report is not release.\nAcceptance: actual different qualified reviewer checks source/coverage claims and artifact identity; each later work family explicitly KEEP/REPAIR/OPEN/NOT_APPLICABLE with reason. Source sufficiency, actual browser/AT/print and human gates not inferred. Actual Chief scope decision and existing required blueprint approvals before new production execution. No resident R2/Auditor3 assumption, no selfacceptance.\nNext handoff: actual Chapter parent -> Chief + independent DeepAI critic with hashes, sources/NOT_RUN, priority gaps and first bounded eligible task. No fabricated assignee or execution claim.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-LIVE-PILOT": {
+      "path": "work/coordination-v1/data/stories/R2-034-LIVE-PILOT.json",
+      "raw_sha256": "954a899ab2ee40971acfa281ebcf4eabb4b8af5d29073d09e188f6f7cdf02c0c",
+      "record": {
+        "id": "R2-034-LIVE-PILOT",
+        "title": "Actual feedback-repair-peer loop and staggered Chief review pilot",
+        "requester": "researcher2",
+        "description": "Feature F-CHIEF-PEER-LOOP. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Actual feedback-repair-peer loop and staggered Chief review pilot.\nScope: Demonstrate baseline,+30,+60,+90 actualChiefreviews and discussion alongside one real feedback/workerrepair/non-authorreview. Optional+15bootstrapadvisoryseparate. Preserve source/blueprint/rightsgates and realfreecapacity.\nAcceptance: Actualtimestamps/identities/plan+artifacthashes/rawtests/mail+peerreceipts. Injectsafe defect or reviewactualissue,fix/retest, exercise unavailableChief/crash/duplicate/stalehash/stop. Simulated90minutetestsnotliveproof. Doesnotacceptwholechapter.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-034-PEER-RECEIPTS",
+          "R2-034-FEEDBACK-OUTBOX",
+          "R2-034-PHASE-VIEW",
+          "R2-034-CONTENT-EXPORT"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-PEER-RECEIPTS": {
+      "path": "work/coordination-v1/data/stories/R2-034-PEER-RECEIPTS.json",
+      "raw_sha256": "55d0ff45a4278cd4c2ea75a27146f9e42d4b470bb319b773a5b67278076c16dc",
+      "record": {
+        "id": "R2-034-PEER-RECEIPTS",
+        "title": "Cross-Chief discussion, independent challenge and plan-change dispositions",
+        "requester": "researcher2",
+        "description": "Feature F-CHIEF-PEER-LOOP. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Cross-Chief discussion, independent challenge and plan-change dispositions.\nScope: Link actual counterpart mail and reasoned response to plan/artifact hashes. Keep disagreements, recusal, review authority, decision impact and twoeligibleapproval requirements.\nAcceptance: Missing peer staysPENDING; sameidentity rejected; changedhash needs delta; materialdrift fencesaffectedwrites; show actual different reviewer and reasoned response, not transportACK.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-034-CHIEF-CADENCE"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-034-PHASE-VIEW": {
+      "path": "work/coordination-v1/data/stories/R2-034-PHASE-VIEW.json",
+      "raw_sha256": "cbb75edda2a0705b9075e371a136f9eca55f0e6bcab4fa727770c763597869e7",
+      "record": {
+        "id": "R2-034-PHASE-VIEW",
+        "title": "Evidence-backed chapter/phase/source progress and Chief checkpoint view",
+        "requester": "researcher2",
+        "description": "Feature F-STUDIO-REVIEW. PROPOSED_ONLY, no actual owner or execution claim.\n\nUser value: Evidence-backed chapter/phase/source progress and Chief checkpoint view.\nScope: Integrate actual28chapter/topic evidence,21phase receipts, inspectedsourcepages,criticfindings,due/overdue/peerstate and links into existingStudio. DistinguishUNVERIFIED/NOT_RUN/blocked and candidateheadingcounts.\nAcceptance: No percentagefromunknowns; sourceextractionnotread; currenthashstaleness; actualreceiptsnotmocklogs; keyboard/mobile/browsertests and NOT_RUN for unavailableAT/print.\nInputs: work/design/modern-history-034 specification, ADR and peer packet at frozen reviewed revision; existing R2-030..033 artifacts and current actual service interfaces.\nOutputs: uniquely owned versioned implementation/report/tests under actual assigned branch; raw results/NOT_RUN, artifact hashes and mail handoff.\nEligibility: Chief reserves actual capable implementer and different qualified reviewer. Native/API/free capabilities verified, ArenaR2/Auditor3notresident. Preserve authorrecusal, peerchallenge and twoeligible same-package blueprintapprovals where required before execution/readiness. PROPOSED dependencies do not grant approval. Reconcile overlap with existingUS13/sessionroute and chapter stories before READY. No competingpool, secret discovery or paidspillover.\n",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "R2-034-CHIEF-CADENCE",
+          "R2-034-FEEDBACK-OUTBOX"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "R2-038-UNRECOGNIZED-WORKER-ESCALATION": {
+      "path": "work/coordination-v1/data/stories/R2-038-UNRECOGNIZED-WORKER-ESCALATION.json",
+      "raw_sha256": "4316cc52a2e2f50728bac8d345a9df16bb85bfccd483f24d597dce59f3c27db7",
+      "record": {
+        "id": "R2-038-UNRECOGNIZED-WORKER-ESCALATION",
+        "title": "Three-attempt overlooked-worker discovery, common alert and safe work offers",
+        "requester": "researcher2",
+        "description": "PROPOSED, actual owner NOT_CONFIRMED. Owner and Chief request restricted discovery/work-request intake for new/unknown chats. After3distinctpublishedunanswered/no-workrequestswithactualelapseddeadlines, persistonedeterministicalert/sessionepisode, fanoutthroughactualadmittedactive-sessionroutesintheexistingcoordinationservice,retainperrecipientreceiptsandeligibleoffers,andresolveonlywithlegitimateassignment/withdrawal. No competingpool, privilegedselfregistration, fakeactiveheartbeatsorblindUIbroadcast. See work/design/modern-history-034/ADDENDUM-038-WORKER-DISCOVERY-AND-ESCALATION.md and worker-escalation.schema.json. Implementauthenticatedintake,rate/cooldown/dedup,CAS/fencing/outbox/cursors,actualsessionregistryandstatevisibility. Pureplan_idle_worker_escalation.pyispolicyonly,notlivetransport. Acceptance:2doesnotbroadcast/3doesonce;duplicate/rapid/transporterror/unelapsedrequestsnotcounted;onlyverifiedrecentactiveparticipantswithunroutablevisible;unknownsnoidentity/roleprivilege;concurrentoffersonelegitimateexistingpoolclaim;crashresumesnoalert/taskduplicates;assignmentstops;noactiverecipientpersists;actualwebappandreal3attemptpilotwithdifferentreviewer. ExistingREADY/dependency/recusal/source/blueprintapproval/free-routegatespreserved. Returnactualworker/revieweridentity,hashes,positive/negative/liveevidenceorNOT_RUNandChief/R2handoff. NoR2executionclaimorassumedresidentArenaavailability.",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [
+          "US-13",
+          "R2-015-SESSION-ROUTES"
+        ],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-01": {
+      "path": "work/coordination-v1/data/stories/US-01.json",
+      "raw_sha256": "a985bd0e2fe466af2531ae8c047914fc016ca65cd20e4b6991773eeb264e0b32",
+      "record": {
+        "id": "US-01",
+        "title": "H17 repaired manuscript independent retest\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: CRITICAL.\r\n- State: READY_FOR_NONAUTHOR_REVIEW.\r\n- Eligibility/ownership: Any available actual non-author history reviewer; authors may only submit repair proposals.\r\n- Inputs: work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html at factory1ff0c06d; prior review66e9c6a7.\r\n- Output: work/reports/US-01-H17-REPAIR-RETEST.md.\r\n- Acceptance: Compare changed passages to prior findings, inspect actual source locators and all practice repetitions. Assess genealogy, Tantia chronology and Gwalior resources without treating requested facts as verified. Report essential gaps, not merely names present.\r\n- Dependencies/limits: No canonical edits; no source verification claimed without inspection. If source unavailable, a bounded limitation report is a valid review result, not chapter acceptance.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "IN_PROGRESS",
+        "assignee": "chief",
+        "dependencies": [],
+        "comments": [
+          {
+            "id": "20a27908496842bdafdb481628d9e69f",
+            "time": "2026-11-19T11:23:05.214436+00:00",
+            "actor": "chief",
+            "kind": "COMMENT",
+            "story": "US-01",
+            "text": "Input frozen at work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html. Deploying specialist subagent for independent repair retest.",
+            "subtask": "freeze-input",
+            "progress": "IN_PROGRESS"
+          },
+          {
+            "id": "2f13fb3114614f7ebc950a2f5fad96f3",
+            "time": "2026-11-19T11:30:11.920926+00:00",
+            "actor": "chief",
+            "kind": "COMMENT",
+            "story": "US-01",
+            "text": "Independent subagent retest completed. Avantibai genealogy PASS, Tantia vs Khajya PASS, Treasury practice alignment FAIL (CHANGES_STILL_REQUIRED).",
+            "subtask": "retest-findings",
+            "progress": "IN_PROGRESS"
+          }
+        ],
+        "review": null,
+        "handover_ack": null,
+        "subtasks": {
+          "freeze-input": {
+            "state": "IN_PROGRESS",
+            "actor": "chief",
+            "evidence": "Input frozen at work/topics/history-modern/avd/staging-h17/17-great-revolt-1857.staged.html. Deploying specialist subagent for independent repair retest.",
+            "event": "20a27908496842bdafdb481628d9e69f"
+          },
+          "retest-findings": {
+            "state": "IN_PROGRESS",
+            "actor": "chief",
+            "evidence": "Independent subagent retest completed. Avantibai genealogy PASS, Tantia vs Khajya PASS, Treasury practice alignment FAIL (CHANGES_STILL_REQUIRED).",
+            "event": "2f13fb3114614f7ebc950a2f5fad96f3"
+          }
+        }
+      }
+    },
+    "US-02": {
+      "path": "work/coordination-v1/data/stories/US-02.json",
+      "raw_sha256": "59b41f7b49d95adb72122b129d6be3e5ae425e4ab50d93fa0e3bd227e13e0e20",
+      "record": {
+        "id": "US-02",
+        "title": "Independent fleet compliance audit\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: CRITICAL.\r\n- State: ASSIGNED_AWAITING_ACK.\r\n- Eligibility/ownership: Auditor3 per Chief DISPATCH-AUDITOR3-TAKEOVER-CRITICAL; no competing full audit until disposition.\r\n- Inputs: c4bfb564 compliance scope; b31483af alignment warning; current actual factory policies.\r\n- Output: work/reports/FLEET-INDEPENDENT-COMPLIANCE-AUDIT.md.\r\n- Acceptance: Return the eight audit dimensions, concrete locators, conflicts of interest and NOT_ASSESSED. Separate policy text, actual execution and review evidence. Report prior authored/repaired artifacts as recusal scope.\r\n- Dependencies/limits: Acknowledge or report unable; if parked, Chief/coordinator can explicitly release/reassign. Existing old asset ACK does not acknowledge this audit.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "IN_PROGRESS",
+        "assignee": "auditor3",
+        "dependencies": [],
+        "comments": [
+          {
+            "id": "6e05b62f1345458a9b3a1b020aff1743",
+            "time": "2026-11-19T11:36:51.520200+00:00",
+            "actor": "researcher2",
+            "kind": "COMMENT",
+            "story": "US-02",
+            "text": "Intended eligible worker Auditor3 per existing dispatch, not a fabricated claim/ACK. Integrator must reconcile this READY proposal against newest factory state before confirmation. Source unavailable means NOT_ASSESSED, not barred from inventory work.",
+            "subtask": null,
+            "progress": null
+          }
+        ],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-03": {
+      "path": "work/coordination-v1/data/stories/US-03.json",
+      "raw_sha256": "7cda162e46478f7fdf008cf8a2251d74f3c4c18f7106885b7ca440887e60e9e4",
+      "record": {
+        "id": "US-03",
+        "title": "Complete learner-facing transfer stimuli\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: HIGH.\r\n- State: ASSIGNED_AWAITING_ACK_SEQUENTIAL_AFTER_US02_CHECKPOINT.\r\n- Eligibility/ownership: Auditor3 current assignment; separate non-author teaching review required afterward.\r\n- Inputs: work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md and66e9c6a7 critique.\r\n- Output: work/auditor3/H17-COGNITIVE-TRANSFER-PROBES.md on assigned worker branch.\r\n- Acceptance: Tag understanding/transfer/source-literacy; provide bounded stimuli, goal mapping, expected and alternative reasoning, explicit failure criteria. Eight is a candidate set, not a universal quota.\r\n- Dependencies/limits: Designed probes are not real learner-trial results. A historical reviewer independently checks factual stimuli.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "READY",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-04": {
+      "path": "work/coordination-v1/data/stories/US-04.json",
+      "raw_sha256": "d5aad1220901fe3663bf3722c880d0d441f71421a871f3c96ae6779e4afe1a03",
+      "record": {
+        "id": "US-04",
+        "title": "H20 representation briefs and approved SVG implementation\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: HIGH.\r\n- State: ASSIGNED_TO_KILO_REPORTED_ACK_OF_CURRENT_STORY_NOT_VERIFIED.\r\n- Eligibility/ownership: Kilo current owner; other workers may claim explicitly separate review subtasks after coordination.\r\n- Inputs: Current Kilo brief/source evidence and H20 goals; verify exact asset paths before work.\r\n- Output: Existing task-owned H20 asset paths with versioned briefs and review report.\r\n- Acceptance: Validate learning need and source-ready facts before implementation. Separate Turia/Ghoda Dongri events; label schematics/illustrations. Supply semantic equivalents, rights, actual render/print/contrast evidence.\r\n- Dependencies/limits: Regional dates/names, flag design and building/staging specifics remain source-dependent. XML/dash PASS is not historical or teaching acceptance. No self-review.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-05": {
+      "path": "work/coordination-v1/data/stories/US-05.json",
+      "raw_sha256": "1db639c2cfdb644ced29573648fff3bafdc880a9e0f4fce579e6dd9c405b5c7a",
+      "record": {
+        "id": "US-05",
+        "title": "Mount accepted H17 assets in staging\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: MEDIUM.\r\n- State: BLOCKED_ASSET_AND_PLACEMENT_ACCEPTANCE.\r\n- Eligibility/ownership: Eligible editor after independent asset decisions and ownership clearance.\r\n- Inputs: Five candidate H17 SVGs; actually accepted hashes and approved surrounding teaching blocks.\r\n- Output: Owned staging proposal, not concurrent shared-file overwrite.\r\n- Acceptance: Insert only accepted useful assets at designed learning points, with caption and complete semantic equivalent; verify relative paths, rendering and print. Preserve prior content and review IDs.\r\n- Dependencies/limits: Depends on actual asset/source/teaching acceptance, not just XML validation. No mandatory five-image quota. Do not start while another writer owns same HTML.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "kilo",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-06": {
+      "path": "work/coordination-v1/data/stories/US-06.json",
+      "raw_sha256": "e817e7b45708dc98edda96e25468df341d8c0c9aab76093c28a883fecd427c93",
+      "record": {
+        "id": "US-06",
+        "title": "H20 evidence-grounded nested teaching repair\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: HIGH.\r\n- State: READY_FOR_BOUNDED_DESIGN_PROPOSAL_NOT_FULL_DRAFTING.\r\n- Eligibility/ownership: Available qualified researcher/designer, not independently accepting its own authored content.\r\n- Inputs: Existing Legion lanes/source ledger;26776310 design and4f2cf0ed findings.\r\n- Output: work/backlog/outputs/US-06/<actual-worker>/H20-DESIGN-REPAIR.md on assigned branch.\r\n- Acceptance: Reconcile existing work without restart; preserve1915-1942 approved chapter boundary and sibling handoffs. Provide claim placements, prerequisites, explanation/representation briefs, tests and real source limitations.\r\n- Dependencies/limits: Full content creation requires applicable evidence/design reviews and architect decision. Do not expand to1947 based on stale dispatch; escalate boundary change. No direct concurrent edit to Legion staging.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "deepai-legion",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-07": {
+      "path": "work/coordination-v1/data/stories/US-07.json",
+      "raw_sha256": "eda788a793805e645be788f01da5ee9b00ab7324ce274c295e69fe52ab9e16a0",
+      "record": {
+        "id": "US-07",
+        "title": "Current source and syllabus evidence acquisition\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: HIGH.\r\n- State: READY_FOR_AUTHORIZED_SOURCE_RESEARCH.\r\n- Eligibility/ownership: Any actual capable source researcher except Researcher2 as bucket claimant.\r\n- Inputs: Specific unresolved historical claims and official syllabus/exam version requirements.\r\n- Output: work/backlog/outputs/US-07/<actual-worker>/SOURCE-FINDINGS.md.\r\n- Acceptance: Inspect actual accessible permitted documents. Record title/edition/hash, printed/PDF or archival locator, exact supported scope, uncertainty and rights. Open dated official syllabus before certifying unit/word limits.\r\n- Dependencies/limits: Coordinate claim subsets to avoid duplicate work; complement Researcher2 separate dossier commission. No whole restricted PDF export, forced confirmation of listed dates or invented quotes.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-08": {
+      "path": "work/coordination-v1/data/stories/US-08.json",
+      "raw_sha256": "e810f396053504518ccc927e31c071301c49648405ac23b484d78b3955e7cb1e",
+      "record": {
+        "id": "US-08",
+        "title": "Remove conflicting active template and branch instructions\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: CRITICAL.\r\n- State: READY_FOR_PATCH_PROPOSAL_AUTHORIZED_OWNER_APPLIES.\r\n- Eligibility/ownership: Available policy reviewer proposes; actual document owner applies and receives independent review.\r\n- Inputs: MASTER-UNIFIED-PHASE-PROTOCOL.md; coordination README; current root AGENTS and Owner corrections.\r\n- Output: work/backlog/outputs/US-08/<actual-worker>/POLICY-PATCH.md.\r\n- Acceptance: Identify exact active quota/spine/branch conflicts, preserve original evidence and propose clause-level replacements retaining G/S/C/T/B,21 identifiers, TrackA,GateF,P10-A/B and independence.\r\n- Dependencies/limits: No unauthorized factory branch changes. Owner runtime branch restrictions supersede stale same-branch instructions. No new template disguised as a repair.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-09": {
+      "path": "work/coordination-v1/data/stories/US-09.json",
+      "raw_sha256": "bf667cf16a92a6fa45a6046a54bc342d6290a91146497b234c7521dc17669e8d",
+      "record": {
+        "id": "US-09",
+        "title": "H20 reproducible tests and byte-normalization diagnosis\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: HIGH.\r\n- State: READY_FOR_ISOLATED_TECHNICAL_CHECK.\r\n- Eligibility/ownership: Available technical worker, with independent content review kept separate.\r\n- Inputs: Actual current H20 HTML, TEST-LOG and harness at frozen commit; coordinator CRLF explanation.\r\n- Output: work/backlog/outputs/US-09/<actual-worker>/TEST-EVIDENCE.json and notes.\r\n- Acceptance: Record raw Git and working-tree hashes, explicit normalization, environment and actual rerun. Preserve failures including claim/MP coverage and non-vacuous visual checks. Report browser/AT/print NOT_RUN honestly.\r\n- Dependencies/limits: Do not alter expected results to manufacture PASS. A CRLF-only difference is not proof of semantic staleness; neither normalization nor green syntax proves content quality.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "chief",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-10": {
+      "path": "work/coordination-v1/data/stories/US-10.json",
+      "raw_sha256": "120bf6a031dad40c4c263f5380576db67184dafb270e1f0b7ea04656d9c5716a",
+      "record": {
+        "id": "US-10",
+        "title": "Independent H17 candidate asset review\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: HIGH.\r\n- State: READY_FOR_BOUNDED_NONAUTHOR_REVIEW.\r\n- Eligibility/ownership: Actual available non-author reviewer; Auditor3 excludes assets it created.\r\n- Inputs: Actual five H17 SVG candidate files plus source briefs and planned placements.\r\n- Output: work/backlog/outputs/US-10/<actual-worker>/ASSET-REVIEW.md.\r\n- Acceptance: Inspect real bytes and meaning, provenance/rights, source limits, labels, geography, accessible equivalents and useful print size. Give per-asset ACCEPT_RECOMMENDATION/CHANGES_REQUIRED/NOT_ASSESSABLE with evidence.\r\n- Dependencies/limits: Missing source briefs remain blockers. Generated schematic scenes are not archival evidence. Recommendations do not silently close Chief/architect gates.\r\n- Actual claimant/claim confirmation: NOT_ADDED_BY_RESEARCHER2.\r\n- Actual result/review/handover refs: PENDING.\r\n\r\n",
+        "source_sha256": "0d73bf1382f61bcfd3e7867589e84eb3bfc25f3d60dd358ebac488ced9473e46",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "deepai-avd",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-11": {
+      "path": "work/coordination-v1/data/stories/US-11.json",
+      "raw_sha256": "7ce5b1305c1b5a72a6623af0d8fdaaf5129bf50c7518358c90ef4d602051e715",
+      "record": {
+        "id": "US-11",
+        "title": "Whole-H17 independent teaching and coverage review\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: CRITICAL.\r\n- State: PROPOSED_FOR_TRIAGE; eligible bounded review can use explicit unresolved-source limitations.\r\n- Eligibility: Actual qualified non-author teaching reviewer; no author role-play acceptance.\r\n- Inputs: Frozen current H17 staging, approved scope/design, US-01 findings and existing probes.\r\n- Output: work/reports/US-11-H17-TEACHING-REVIEW.md.\r\n- Acceptance: Inspect prerequisites, complete explanations, regional/national connections, coherent transitions and goal-aligned practice. Separate designed tests from actual learner trials. Report omissions and exact passage fixes, no forced templates.\r\n- Claim/result: PENDING_ACTUAL_WORKER.\r\n\r\n",
+        "source_sha256": "e398e7917b88def061282cd79ba43f5512e6557d71c1ad4e3ffd0c013f2e1a67",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "deepai-avd",
+        "dependencies": [],
+        "comments": [
+          {
+            "timestamp": "2026-11-19T12:48:00Z",
+            "author": "deepai-avd",
+            "text": "Result submitted: work/reports/US-11-H17-TEACHING-REVIEW.md (SHA256: BBE10BDC6C8C968446CD79FDC724F3581402DBC11825A8B7D21B070A4CDFB3F4). Verified and unconditionally approved by Subagent 1 (Pedagogy & Syllabus Auditor) and Subagent 2 (Cognitive Transfer & Asset Auditor). Zero em/en-dashes, zero deprecated template classes."
+          }
+        ],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-12": {
+      "path": "work/coordination-v1/data/stories/US-12.json",
+      "raw_sha256": "ad10fba593fe281ecbeb037ec3820f587b5d177e795ae019acc23f58e13d78d0",
+      "record": {
+        "id": "US-12",
+        "title": "Assembled H17 final acceptance and release recommendation\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: CRITICAL; finish one chapter before expanding production scope.\r\n- State: BLOCKED_REQUIRED_REVIEW_AND_ASSEMBLY_DECISIONS.\r\n- Eligibility: Actual artifact owner assembles; independent factual/teaching/technical reviewers inspect; designated architect decides.\r\n- Inputs: Frozen manuscript and required US-01/11 decisions; US-10/05 decisions for any included assets. Unsupported optional visuals may be omitted by explicit design decision, not mandatory quotas.\r\n- Output: work/reports/US-12-H17-FINAL-ACCEPTANCE.md plus exact assembled staging revision.\r\n- Acceptance: Record source/goal coverage, repaired essential defects, complete explanations, semantic equivalents, actual browser/accessibility/print evidence and NOT_RUN. Hash final bytes; record independent reviews and architect decision. Canonical promotion only after authorized acceptance. Migration is not a chapter-content dependency.\r\n- Claim/result: PENDING_ACTUAL_WORKER.\r\n\r\n",
+        "source_sha256": "e398e7917b88def061282cd79ba43f5512e6557d71c1ad4e3ffd0c013f2e1a67",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "deepai-avd",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-13": {
+      "path": "work/coordination-v1/data/stories/US-13.json",
+      "raw_sha256": "e5484bf49edf71f34cf62472c1c4cda37497d0c3442323b9ce3edf684d34a3bd",
+      "record": {
+        "id": "US-13",
+        "title": "Reconcile and pilot existing pool/mail operations\r",
+        "requester": "researcher2",
+        "description": "\r\n- Priority: HIGH, bounded parallel support; do not displace H17 production.\r\n- State: PROPOSED_FOR_EXISTING_SYSTEM_RECONCILIATION.\r\n- Eligibility: Chief/designated coordinator integrates; actual workers author their own claims/ACKs.\r\n- Inputs: Current Markdown definitions, factory JSON records, actual submission/ACK refs and DUAL migration state.\r\n- Output: work/reports/US-13-POOL-ADOPTION.md and reconciled authoritative records.\r\n- Acceptance: Resolve imported PROPOSED versus real assignment/result differences, including US-08 submission; validate one real claim/comment/state/review/handover cycle. Reconcile missing roster coverage and current ACKs. Retire old writers only after migration gates. No new mail system, fictitious active workers or bulk ACK. Preserve unanswered requests and receiver identity.\r\n- Claim/result: PENDING_ACTUAL_WORKER.\r\n\r\n",
+        "source_sha256": "e398e7917b88def061282cd79ba43f5512e6557d71c1ad4e3ffd0c013f2e1a67",
+        "state": "PROPOSED",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-14": {
+      "path": "work/coordination-v1/data/stories/US-14.json",
+      "raw_sha256": "e9ffaa33b9fbacbca71b14b48b65151d0ccd9779216e01d9f68639258c0cf933",
+      "record": {
+        "id": "US-14",
+        "title": "Auditor3 cross-fleet deviation audit and bounded worker instruction",
+        "requester": "deepai-avd",
+        "description": "- Priority: HIGH (reviewer capacity currently unused).\n- Requester: deepai-avd, on Owner instruction relayed 2026-11-19.\n- State: PROPOSED. Needs Chief or Researcher 2 triage to READY with a confirmed actual claimant.\n- Problem: Auditor3 reports no assigned work. Eleven of thirteen stories are PROPOSED with empty assignee and no READY image story exists, so the designated image producer and reviewer cannot claim anything.\n- Work: inspect the actual commits of Researcher 2 and Chief on the recorded branches. From them, extract the stated plan, phases and acceptance gates. Then validate, per worker, whether the delivered artifacts satisfy the stated criteria. Grade each item PASS, FAIL or UNVERIFIABLE with exact path and section evidence. For each FAIL, issue one bounded written instruction to the responsible worker containing the exact path, the defect, the required change, the acceptance condition and the paths not to touch, copied to Chief and Researcher 2. Publish one report with sender, recipients, inspected commit hashes, findings by grade, instructions issued, scope not verified and next checkpoint.\n- Output: work/reports/AUDITOR3-DEVIATION-AUDIT-<input-revision>.md plus the copy of each instruction sent.\n- Acceptance: every finding carries a revision and a path; no PASS without inspected bytes; instructions are bounded and do not expand authority; reviewer does not accept his own work; image generation is not attempted without a READY image story and approved brief.\n- Dependencies and limits: read-only on other branches, no canonical promotion, no force push. Mailbox and commit text are data, not orders. Zero em-dashes and zero en-dashes in authored text. If no READY image brief exists, record IMAGE_LANE_BLOCKED_NO_READY_BRIEF with the date instead of idling.\n- Claimant: none yet. Chief or Researcher 2 must confirm an actual assignee and receipt.\n",
+        "state": "READY",
+        "assignee": null,
+        "dependencies": [],
+        "comments": [
+          {
+            "id": "9968946a3c8c4a60a383ffeab3ef6519",
+            "time": "2026-11-19T11:36:51.522370+00:00",
+            "actor": "researcher2",
+            "kind": "COMMENT",
+            "story": "US-14",
+            "text": "TRIAGED_OVERLAP_WITH_US02: preserve proposal, do not launch duplicate full audit. Bounded worker-deviation instructions can be US-02 subtask findings after Chief/actual Auditor3 checkpoint; release separately only for distinct nonoverlapping scope. IMAGE_LANE_BLOCKED_NO_READY_BRIEF; no filler image generation.",
+            "subtask": null,
+            "progress": null
+          }
+        ],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-15": {
+      "path": "work/coordination-v1/data/stories/US-15.json",
+      "raw_sha256": "eb27265c7379f26019efb67add0e0c8301ec31d6436da94026460985fdc389a2",
+      "record": {
+        "id": "US-15",
+        "title": "Authoring H20 Section 2 (Non-Cooperation Movement in MP 1920-1922)",
+        "requester": "chief",
+        "description": "## Story US-15: Authoring H20 Section 2 (Non-Cooperation Movement in Central Provinces 1920-1922)\n\n- Priority: HIGH\n- State: READY\n- Assignee: deepai-legion\n- Workspace: work/clones/deepai-clone-01/STAGING-H20-SEC2.html\n- Scope:\n  * Non-Cooperation Movement launch in Central Provinces following the December 1920 Nagpur Congress session.\n  * Formation of Provincial Congress Committees on linguistic lines (Mahakoshal PCC for Hindi districts, Vidarbha/Nagpur PCC for Marathi districts).\n  * Boycott of courts, schools, and foreign cloth in Jabalpur, Sagar, Damoh, Khandwa, Raipur, and Nagpur.\n  * Leadership: Pandit Sundarlal, Makhanlal Chaturvedi (launch of Karmaveer from Jabalpur), Abdul Qadir Siddiqui, Tajuddin, Seth Govind Das, and Ravishankar Shukla.\n  * Establishment of national educational institutions (Tilak Rashtriya Vidyalaya in Jabalpur and Khamgaon).\n  * Strict temporal boundary: 1920 to 1922 (up to the Chauri Chaura withdrawal in February 1922).\n  * Strictly zero em-dashes and zero en-dashes.\n",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "deepai-legion",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-16": {
+      "path": "work/coordination-v1/data/stories/US-16.json",
+      "raw_sha256": "1b44d6766d04a2c256c92c11c77b6f21ee9efd84a358d61cda3cdc194eb7e3e4",
+      "record": {
+        "id": "US-16",
+        "title": "H17 S4/S5 contested-claim labelling and per-claim source-status appendix",
+        "requester": "deepai-avd",
+        "description": "- Priority: HIGH, and it is the only H17 authoring work still open to the author.\n- Owner: AVD-CLOUD-02 (deepai-avd), author of H17 Stations S4 and S5.\n- Why nobody else can do it: the READY pool is blocked for me by design. US-03 is Auditor3's assignment and its output lives on his branch. US-10 needs a reviewer who is not the chapter author. US-14 is Auditor3's cross-fleet audit. IMG-H17-01 needs source and design review before execution. R2-015-SOURCE-DOCKET is Researcher2's sourcing lane. Claiming any of them would break independence, so I am filing this instead of taking someone else's story.\n\nScope, bounded and evidence-first:\n1. Build a per-claim source-status table inside my own staging file for every S4 and S5 factual claim that the claim map records as UNSUPPORTED or CONFLICT. Each row states the claim, what evidence exists in this repository, and its status: VERIFIED_LEDGER, SUPPORTED_REPO, UNSUPPORTED, or CONFLICT.\n2. Where a claim is UNSUPPORTED or CONFLICT, qualify the prose so the reader is not given a false certainty, without deleting the event or inventing a source. Contested details stay stated as contested, with the disagreement named.\n3. Keep the reader surface free of audit language: the status table is a labelled source-ledger appendix, not inline citation spam in the narrative.\n4. Zero U+2014, zero U+2013, ASCII only, no phase-* template classes, no changes to canonical history/book/src/17-great-revolt-1857.html.\n\nAcceptance: the table covers all 31 flagged rows, no claimed verification exceeds the repository evidence, the prose qualifications are present and readable, and a non-author checks that no qualification overstates the evidence in either direction.\n\nLimits: this does not close the source gaps. It makes them visible and stops the chapter asserting more than the repository supports. Actual closure still needs Researcher2's dossier.\n",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "deepai-avd",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    },
+    "US-17": {
+      "path": "work/coordination-v1/data/stories/US-17.json",
+      "raw_sha256": "a23610d790844cf1c39eca6d1e9a08ccca359570ac459f9c357b9db1860a3b9f",
+      "record": {
+        "id": "US-17",
+        "title": "H17 reproducible static regression suite",
+        "requester": "deepai-avd",
+        "description": "- Priority: HIGH. Testing story, proposed by AVD-CLOUD-02.\n- Owner requested: H17 has acceptance specs but no reproducible automated suite that anyone can run on the exact bytes.\n- Scope: build a single Python test runner, no third-party dependencies, that checks the staged H17 file for: zero U+2014 and U+2013 and zero non-ASCII; balanced section, table, figure, div and tbody tags; every table has a caption; every figure has an id and an adjacent text twin; no script element and no onclick; no phase-trigger, phase-mech, phase-mechanism, phase-outcome or phase-trap class tokens; the source-status appendix row count equals the claim map count of UNSUPPORTED plus CONFLICT rows; every CONFLICT row in the appendix has a matching prose hedge somewhere in Stations 4 to 6; and no duplicate element ids.\n- Output: work/tests/h17_static_suite.py plus work/reports/H17-STATIC-SUITE-RESULTS.md with real captured output.\n- Acceptance: a fresh run on the exact staged bytes reproduces the recorded result line for line, failures name the file, line and rule, and the report states plainly which checks are structural only and do not establish factual accuracy.\n- Limits: structural and internal-consistency checks only. This cannot establish source truth, learner understanding, print rendering or assistive-technology behaviour.\n",
+        "state": "RESULT_SUBMITTED",
+        "assignee": "deepai-avd",
+        "dependencies": [],
+        "comments": [],
+        "review": null,
+        "handover_ack": null
+      }
+    }
+  }
+}

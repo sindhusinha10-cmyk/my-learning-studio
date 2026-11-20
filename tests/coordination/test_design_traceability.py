@@ -26,6 +26,8 @@ class TraceabilityTests(unittest.TestCase):
         if completion.exists():allowed.update(json.loads(completion.read_text())['new_story_ids'])
         detailed=ROOT/'work/design/six-feature-stories-045/TRACEABILITY.json'
         if detailed.exists():allowed.update(json.loads(detailed.read_text())['new_story_ids'])
+        remaining=ROOT/'work/design/remaining-work-046/TRACEABILITY.json'
+        if remaining.exists():allowed.update(json.loads(remaining.read_text())['new_story_ids'])
         for f in old['features']:
             actual=new[f['id']]
             self.assertEqual({k:v for k,v in actual.items() if k!='stories'},{k:v for k,v in f.items() if k!='stories'})

@@ -8,7 +8,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 PKG = ROOT / 'work/design/six-feature-stories-045'
 T = json.loads((PKG / 'TRACEABILITY.json').read_text())
-CAT = json.loads((ROOT / 'work/backlog/features/catalog.json').read_text())
+# Historical publication contract; current catalog extensions are checked by046.
+CAT = json.loads(subprocess.check_output(['git', 'show', '4ce8cc7d:work/backlog/features/catalog.json'], cwd=ROOT))
 
 def story(sid):
     return json.loads((ROOT / f'work/coordination-v1/data/stories/{sid}.json').read_text())
@@ -36,11 +37,10 @@ class SixFeatureTests(unittest.TestCase):
             self.assertTrue((ROOT / f"work/coordination-v1/data/stories/{s['parent_story']}.json").exists() or s['parent_story'] in snapshots)
 
     def test_existing_records_untouched(self):
-        for p in (ROOT / 'work/coordination-v1/data/stories').glob('*.json'):
-            if p.stem in T['new_story_ids']:
-                continue
-            old = subprocess.check_output(['git', 'show', '1e22d7cf:' + str(p.relative_to(ROOT))], cwd=ROOT)
-            self.assertEqual(p.read_bytes(), old)
+        baseline = subprocess.check_output(['git', 'ls-tree', '-r', '--name-only', '1e22d7cf', 'work/coordination-v1/data/stories'], cwd=ROOT, text=True).splitlines()
+        for name in baseline:
+            old = subprocess.check_output(['git', 'show', '1e22d7cf:' + name], cwd=ROOT)
+            self.assertEqual((ROOT / name).read_bytes(), old)
 
     def test_catalog_only_bounded_extensions(self):
         old = json.loads(subprocess.check_output(['git', 'show', '1e22d7cf:work/backlog/features/catalog.json'], cwd=ROOT))
@@ -76,7 +76,8 @@ class SixFeatureTests(unittest.TestCase):
     def test_manifest(self):
         m = json.loads((PKG / 'PACKAGE-MANIFEST.json').read_text())
         for p, sha in m['files'].items():
-            self.assertEqual(hashlib.sha256((ROOT / p).read_bytes()).hexdigest(), sha)
+            raw = subprocess.check_output(['git', 'show', '4ce8cc7d:' + p], cwd=ROOT)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), sha)
 
 if __name__ == '__main__':
     unittest.main()

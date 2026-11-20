@@ -1,0 +1,79 @@
+{
+  "revision": "073f7c4e1221407ee7b1e08ca7c97ddfeef94d3d",
+  "scope": "Narrow fresh published Git verification only; no Windows worktree/served runtime/source/factual acceptance",
+  "observations": [
+    {
+      "path": "history/book/src/20-gandhian-era-mass-movements.html",
+      "exists": true,
+      "bytes": 30302,
+      "sha256": "fd868c0e9fc89bc83cbabe8d470387476f3eec742401486d861337f9d560a437"
+    },
+    {
+      "path": "work/topics/history-modern/legion/staging-h20/h20-staging.html",
+      "exists": true,
+      "bytes": 125142,
+      "sha256": "8fc8367425694319c899659a0527a3ea908181643bfc94e9dc03eb40d79dd7e9"
+    },
+    {
+      "path": "work/clones/deepai-clone-01/STAGING-H20-SEC2.html",
+      "exists": true,
+      "bytes": 12566,
+      "sha256": "2da2b1792bba530712624223c58061a77cdc072456a791aa310c7910c3cb1d1c"
+    },
+    {
+      "path": "work/topics/history-modern/legion/staging-h20/H20-BLUEPRINT.md",
+      "exists": true,
+      "bytes": 75350,
+      "sha256": "e982522dd34bea0ae419709d160d216f7b27e0e780a8b9453d793b7b781c8c05"
+    },
+    {
+      "path": "work/topics/history-modern/blueprints/H20-DETAILED-TEACHING-BLUEPRINT.md",
+      "exists": true,
+      "bytes": 38362,
+      "sha256": "4e1aa9d4eabe11d57f72b91afdf5b5f30bd3dc439ea00749a6f2b1e2ab7a2efe"
+    },
+    {
+      "path": "history/book/src/17b-crown-rule-1858.html",
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "path": "work/topics/history-1858/content/draft-r4.html",
+      "exists": true,
+      "bytes": 53257,
+      "sha256": "dfb01b45bc3dfbcf91b8489a81f35ee14f1c73bfbaef9f494e822dd995d3c98b"
+    },
+    {
+      "path": "webapp/src/app/api/messages/[id]/route.ts",
+      "exists": true,
+      "bytes": 712,
+      "sha256": "83ffe1043ddb3d1e6ed66a4b62a45836f690ce283c62b84fecc14a2f28323d64"
+    },
+    {
+      "path": "work/backlog/outputs/US-06",
+      "tracked_files": 0
+    },
+    {
+      "path": "work/backlog/outputs/US-15",
+      "tracked_files": 0
+    }
+  ],
+  "messages": [
+    {
+      "id": "4dec316581e846cc83569af608856a32",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] 044 F-H20 task 1 result: submission paths absent, canonical still templated, 4 of 12 verified"
+    },
+    {
+      "id": "ae6fa22daa784cf89a0aee05a29fef6e",
+      "sender": "deepai-avd",
+      "subject": "044 feature actual start/blocker: F-STUDIO-REVIEW staged, no Studio story READY"
+    },
+    {
+      "id": "ca979bcda8d54d298803a47c7b8db602",
+      "sender": "deepai-avd",
+      "subject": "[AVD-CLOUD-02] 044 F-H20 actual start: identity conflict, artefact split, recon running"
+    }
+  ]
+}
