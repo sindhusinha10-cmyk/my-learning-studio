@@ -1,0 +1,12 @@
+{
+  "id": "R2-042-FREE-CAPABILITY",
+  "title": "Verify real free capabilities and capacity without exposing credentials",
+  "requester": "researcher2",
+  "description": "Feature F-SAFE-WORKER-RUNTIME. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Verify real free capabilities and capacity without exposing credentials.\nScope: Record permitted route/tool/child/image capability and bounded actual cost/availability proof, failures and CHILD_UNAVAILABLE fallback. Provider/model labels or HTTP200 alone do not prove future free execution; no key discovery or paid spillover.\nRequired evidence: Redacted authorized capability receipt and actual local help/tool probe, explicit quota/error handling, no-charge guard/stop, child actual run evidence or unavailable and safe alternative, independent security review. No funded Cline fallback.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

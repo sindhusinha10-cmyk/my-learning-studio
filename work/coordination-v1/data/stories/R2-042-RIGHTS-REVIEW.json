@@ -1,0 +1,12 @@
+{
+  "id": "R2-042-RIGHTS-REVIEW",
+  "title": "Book-wide rights, provenance and attribution clearance",
+  "requester": "researcher2",
+  "description": "Feature F-ACCESSIBLE-RELEASE. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Book-wide rights, provenance and attribution clearance.\nScope: Consolidate existing per-source/image rights, generated-illustration labels and permitted quotation limits; verify licenses before external code/asset copying; no blanket assumption repository file equals reusable.\nRequired evidence: Every released externally sourced asset/extract has declared provenance/license/permission or approved replacement/removal; factual visual and accessibility review separate; current manifest and independent review.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

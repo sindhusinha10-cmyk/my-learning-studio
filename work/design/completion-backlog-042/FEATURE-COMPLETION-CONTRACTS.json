@@ -1,0 +1,752 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "canonical_pool": "work/coordination-v1/data",
+  "features": {
+    "F-H01-CHAPTER": {
+      "chapter_id": "H01",
+      "completion_story": "R2-042-H01-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H02-CHAPTER": {
+      "chapter_id": "H02",
+      "completion_story": "R2-042-H02-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H03-CHAPTER": {
+      "chapter_id": "H03",
+      "completion_story": "R2-042-H03-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H04-CHAPTER": {
+      "chapter_id": "H04",
+      "completion_story": "R2-042-H04-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H05-CHAPTER": {
+      "chapter_id": "H05",
+      "completion_story": "R2-042-H05-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H06-CHAPTER": {
+      "chapter_id": "H06",
+      "completion_story": "R2-042-H06-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H07-CHAPTER": {
+      "chapter_id": "H07",
+      "completion_story": "R2-042-H07-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H08-CHAPTER": {
+      "chapter_id": "H08",
+      "completion_story": "R2-042-H08-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H09-CHAPTER": {
+      "chapter_id": "H09",
+      "completion_story": "R2-042-H09-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H10-CHAPTER": {
+      "chapter_id": "H10",
+      "completion_story": "R2-042-H10-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H11-CHAPTER": {
+      "chapter_id": "H11",
+      "completion_story": "R2-042-H11-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H12-CHAPTER": {
+      "chapter_id": "H12",
+      "completion_story": "R2-042-H12-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H13-CHAPTER": {
+      "chapter_id": "H13",
+      "completion_story": "R2-042-H13-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H14-CHAPTER": {
+      "chapter_id": "H14",
+      "completion_story": "R2-042-H14-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H15-CHAPTER": {
+      "chapter_id": "H15",
+      "completion_story": "R2-042-H15-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H16-CONTINUATION": {
+      "chapter_id": "H16",
+      "completion_story": "R2-022-H16-EXACT-RETEST",
+      "reuse_existing_exit": true,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H17": {
+      "chapter_id": "H17",
+      "completion_story": "R2-042-H17-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H18-CHAPTER": {
+      "chapter_id": "H18",
+      "completion_story": "R2-042-H18-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H19-CHAPTER": {
+      "chapter_id": "H19",
+      "completion_story": "R2-042-H19-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H20": {
+      "chapter_id": "H20",
+      "completion_story": "R2-042-H20-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H21-CHAPTER": {
+      "chapter_id": "H21",
+      "completion_story": "R2-042-H21-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H22-CHAPTER": {
+      "chapter_id": "H22",
+      "completion_story": "R2-042-H22-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H23-CHAPTER": {
+      "chapter_id": "H23",
+      "completion_story": "R2-042-H23-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H24-CHAPTER": {
+      "chapter_id": "H24",
+      "completion_story": "R2-042-H24-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H25-CHAPTER": {
+      "chapter_id": "H25",
+      "completion_story": "R2-042-H25-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H26-CHAPTER": {
+      "chapter_id": "H26",
+      "completion_story": "R2-042-H26-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H27-CHAPTER": {
+      "chapter_id": "H27",
+      "completion_story": "R2-042-H27-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-H28-CHAPTER": {
+      "chapter_id": "H28",
+      "completion_story": "R2-042-H28-COMPLETE",
+      "reuse_existing_exit": false,
+      "topic_decomposition": "Actual syllabus/questions/prerequisites/book comparisons, not fixed number of tasks per heading",
+      "work_families": [
+        "source_scope",
+        "claim_evidence",
+        "approved_blueprint",
+        "teaching_and_questions",
+        "purposeful_visuals_and_text_twins",
+        "technical_and_accessibility",
+        "independent_source_teaching_review",
+        "actual_print_rights_human_exit"
+      ],
+      "gates": [
+        "current input and legitimate owner",
+        "eligible independent blueprint approvals as required",
+        "non-author actual current-byte review",
+        "chapter-specific AT/print/human evidence or BLOCKED_NOT_RELEASED"
+      ],
+      "new_authoring_permission": false
+    },
+    "F-EVIDENCE": {
+      "outcome": "Cross-chapter source and syllabus evidence",
+      "existing_stories_reused": [
+        "US-07",
+        "R2-015-SOURCE-DOCKET"
+      ],
+      "proposed_additions": [
+        "R2-042-OFFICIAL-SYLLABUS",
+        "R2-042-SOURCE-REGISTER",
+        "R2-042-CLAIM-COVERAGE"
+      ],
+      "completion_rule": "Actual independent evidence for declared feature outcomes and handover; unresolved source/runtime/human gates remain BLOCKED, not paper acceptance."
+    },
+    "F-COMPLIANCE": {
+      "outcome": "Independent compliance and probe quality",
+      "existing_stories_reused": [
+        "US-02",
+        "US-03",
+        "US-14"
+      ],
+      "proposed_additions": [
+        "R2-042-EXAM-CLAIMS",
+        "R2-042-ISOLATED-TESTS"
+      ],
+      "completion_rule": "Actual independent evidence for declared feature outcomes and handover; unresolved source/runtime/human gates remain BLOCKED, not paper acceptance."
+    },
+    "F-OPERATIONS": {
+      "outcome": "Existing instruction and pool reconciliation",
+      "existing_stories_reused": [
+        "US-08",
+        "US-13",
+        "R2-015-SESSION-ROUTES",
+        "R2-038-UNRECOGNIZED-WORKER-ESCALATION"
+      ],
+      "proposed_additions": [
+        "R2-042-CLAIM-CONTRACT",
+        "R2-042-DISPATCH-GATE",
+        "R2-042-MAIL-DIAGNOSTICS"
+      ],
+      "completion_rule": "Actual independent evidence for declared feature outcomes and handover; unresolved source/runtime/human gates remain BLOCKED, not paper acceptance."
+    },
+    "F-VISUAL-EXPLAINABILITY": {
+      "outcome": "Explainable visuals and independent fact coverage",
+      "existing_stories_reused": [
+        "R2-015-VISUAL-PLAN",
+        "R2-015-OMISSION-REVIEW"
+      ],
+      "proposed_additions": [],
+      "completion_rule": "Actual independent evidence for declared feature outcomes and handover; unresolved source/runtime/human gates remain BLOCKED, not paper acceptance."
+    },
+    "F-CHIEF-PEER-LOOP": {
+      "outcome": "Staggered Chief evidence reviews and actual peer handoffs",
+      "existing_stories_reused": [
+        "R2-034-CHIEF-CADENCE",
+        "R2-034-PEER-RECEIPTS",
+        "R2-034-LIVE-PILOT"
+      ],
+      "proposed_additions": [],
+      "completion_rule": "Actual independent evidence for declared feature outcomes and handover; unresolved source/runtime/human gates remain BLOCKED, not paper acceptance."
+    },
+    "F-STUDIO-REVIEW": {
+      "outcome": "Persistent block review and source-to-worker Studio slice",
+      "existing_stories_reused": [
+        "R2-034-BLOCK-FEEDBACK",
+        "R2-034-ENHANCE-NOTE",
+        "R2-034-FEEDBACK-OUTBOX",
+        "R2-034-PHASE-VIEW",
+        "R2-034-CONTENT-EXPORT"
+      ],
+      "proposed_additions": [],
+      "completion_rule": "Actual independent evidence for declared feature outcomes and handover; unresolved source/runtime/human gates remain BLOCKED, not paper acceptance."
+    },
+    "F-SAFE-WORKER-RUNTIME": {
+      "outcome": "Safe real worker invocation and scheduler lifecycle",
+      "existing_stories_reused": [],
+      "proposed_additions": [
+        "R2-042-SCHEDULER-SAFETY",
+        "R2-042-FREE-CAPABILITY",
+        "R2-042-SAFE-INVOCATION"
+      ],
+      "completion_rule": "Actual independent evidence for declared feature outcomes and handover; unresolved source/runtime/human gates remain BLOCKED, not paper acceptance."
+    },
+    "F-BOOK-ASSEMBLY": {
+      "outcome": "Cross-chapter integration and reproducible book assembly",
+      "existing_stories_reused": [],
+      "proposed_additions": [
+        "R2-042-CROSS-CHAPTER",
+        "R2-042-BOOK-ASSEMBLY"
+      ],
+      "completion_rule": "Actual independent evidence for declared feature outcomes and handover; unresolved source/runtime/human gates remain BLOCKED, not paper acceptance."
+    },
+    "F-ACCESSIBLE-RELEASE": {
+      "outcome": "Accessible, rights-cleared and human-authorized book release",
+      "existing_stories_reused": [],
+      "proposed_additions": [
+        "R2-042-BROWSER-AT",
+        "R2-042-PRINT-EXPORT",
+        "R2-042-RIGHTS-REVIEW",
+        "R2-042-HUMAN-RELEASE"
+      ],
+      "completion_rule": "Actual independent evidence for declared feature outcomes and handover; unresolved source/runtime/human gates remain BLOCKED, not paper acceptance."
+    }
+  }
+}

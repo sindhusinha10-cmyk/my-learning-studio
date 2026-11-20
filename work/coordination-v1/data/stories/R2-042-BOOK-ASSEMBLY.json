@@ -1,0 +1,15 @@
+{
+  "id": "R2-042-BOOK-ASSEMBLY",
+  "title": "Reproducible approved-manifest book assembly and navigation",
+  "requester": "researcher2",
+  "description": "Feature F-BOOK-ASSEMBLY. PROPOSED/unassigned; Chief must reconcile current canonical scope/ownership before READY.\nUser value: Reproducible approved-manifest book assembly and navigation.\nScope: Assemble exact selected chapter/assets revisions with provenance manifest and accepted cross-links, search/index/navigation and staged/served identity; retain H16 legacy/v2 selection as actual explicit decision. Reuse CONTENT-EXPORT.\nRequired evidence: Repeat same manifest builds same content; missing/renamed/stale asset/chapter fails visibly; serving maps to declared bytes; no regression of approved chapters, no silent inclusion of unaccepted staging; actual Owner-readable artifact.\nInputs: frozen actual source/manuscript/story/service versions, existing approved scope and work/design/completion-backlog-042/FEATURE-COMPLETION-CONTRACTS.json. Use current040/041input/dispatchchecks, not stale039cards.\nOutput: actual uniquely owned artifact/report/tests with hashes, honest NOT_RUN, blockers and next handoff. Preserve existing source/claim/story stores, authors and history; no competing pool.\nAuthority: real eligible owner and actual different reviewer reserved by Chief; current READY/dependencies/claim and required blueprint approvals before execution. No automatic actor assignment, paid fallback, secret discovery or author selfacceptance. Existing authorized research/repairs/manual operation need not wait for unrelated runtime features.\nCompletion means actual independent current-byte acceptance and required handover, not file presence, timer, schema/unit tests, parent-child labels or this proposal. Topic-level production tasks derive from real findings; no fixed task/word/visual quota.\n",
+  "state": "PROPOSED",
+  "assignee": null,
+  "dependencies": [
+    "R2-042-CROSS-CHAPTER",
+    "R2-034-CONTENT-EXPORT"
+  ],
+  "comments": [],
+  "review": null,
+  "handover_ack": null
+}

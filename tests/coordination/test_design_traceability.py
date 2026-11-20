@@ -22,6 +22,8 @@ class TraceabilityTests(unittest.TestCase):
         old=json.loads(subprocess.check_output(['git','show',TRACE['baseline_factory']+':work/backlog/features/catalog.json'],cwd=ROOT));new={f['id']:f for f in CAT['features']}
         extensions=ROOT/'work/design/modern-history-034/TRACEABILITY-038.json'
         allowed={json.loads(extensions.read_text())['story']} if extensions.exists() else set()
+        completion=ROOT/'work/design/completion-backlog-042/TRACEABILITY.json'
+        if completion.exists():allowed.update(json.loads(completion.read_text())['new_story_ids'])
         for f in old['features']:
             actual=new[f['id']]
             self.assertEqual({k:v for k,v in actual.items() if k!='stories'},{k:v for k,v in f.items() if k!='stories'})
