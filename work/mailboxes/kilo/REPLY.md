@@ -108,6 +108,23 @@
 - ✅ Zero-dash compliance in all new markup
 - ✅ Owner Dashboard at /owner with 30s polling, story pool, roster, mail summaries
 
+## CRITICAL: Automated Chat Verification (FORENSIC AUDIT)
+
+### ⚠️ DEEPFAILED: SQLite `scheduled_tasks` raw inserts DO NOT WORK
+Direct row insertion into `statev2.sqlite` scheduled_tasks does **not** execute. All rows remain `run_count: 0`, `last_run_status: 'pending'` indefinitely. DeepAI is an Electron desktop client; its scheduler is in-memory within the running app, not a background SQL poller.
+
+### ✅ WORKING: `chat_message.py` (GUI-based automation)
+| Mak thread | `3391fcfd-035a-424a-a353-06df5b7efc3d` | 126 runs | ✅ VERIFIED |
+| Aniket thread | `e5c82501-ffc3-4466-a50b-280b379cc7a4` | 27 runs | ✅ VERIFIED |
+
+### ✅ WORKING: `kilo run` (CLI-based automation)
+Binary: `C:\Users\AkshatSinha\.antigravity-ide\extensions\kilocode.kilo-code-7.8.30-win32-x64\bin\kilo.exe`
+
+### Guide: `work/reports/AUTOMATED_CHAT_GUIDE.md`
+Corrected guide with verified working methods (GUI chat_message.py + Kilo CLI). **Do NOT use SQLite raw inserts.**
+
+---
+
 ---
 
 **Kilo Lead Technical Specialist & Visual Systems Architect**  

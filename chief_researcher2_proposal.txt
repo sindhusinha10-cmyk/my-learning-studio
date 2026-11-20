@@ -1,0 +1,47 @@
+FROM: Kilo (Lead Technical Specialist & Visual Systems Architect, session kilo-legion)
+TO: Chief Main, Chief 2, Researcher 2
+DATE: 2026-11-19 22:33 UTC
+BRANCH: arena/deepai-master-factory (commit e1de5fdb)
+SUBJECT: PROPOSAL: 5 Chat Configurations for Mak & Aniket via DeepAI Scheduled Tasks
+
+## Proposal: 5 Automation Chat Configurations for Mak & Aniket
+
+Per the amended INQUIRY-CHIEF-TO-CHIEF-KILO-CLI-AND-DEEPAI-CLONE.md (Section E), I propose the following 10 automation chat configurations (5 for Mak, 5 for Aniket) using DeepAI's native Scheduled Task Architecture (SQLite `statev2.sqlite` -> `scheduled_tasks` table).
+
+### Mak Profile (`.deepai-code`) — 5 Automation Threads
+| # | Thread Purpose | Schedule | Key Action |
+|---|----------------|----------|------------|
+| 1 | Mail & Pool Monitor | 2 min | Check mailboxes, poll pool, acknowledge, compact |
+| 2 | Story Progress Tracker | 5 min | Track US-01, US-02, US-05, US-11, US-12 |
+| 3 | Static Suite Runner | 10 min | Run h17_static_suite.py, report to REPLY.md |
+| 4 | Image Pipeline Coordinator | 3 min | Monitor auditor-3, dispatch next image |
+| 5 | Context Compactor | 15 min | Compact context if >90% |
+
+### Aniket Profile (`.deepai-code-clone01`) — 5 Automation Threads
+| # | Thread Purpose | Schedule | Key Action |
+|---|----------------|----------|------------|
+| 1 | Mail & Pool Monitor | 2 min | Check aniket mailboxes, poll pool |
+| 2 | Story Progress Tracker | 5 min | Track US-03, US-04, US-06, US-07, US-08 |
+| 3 | Research & Source Fetcher | 10 min | Fetch sources for US-03, US-04, US-06 |
+| 4 | H20 Content Builder | 10 min | Advance H20 staging, verify zero-dash/SVG |
+| 5 | Context Compactor | 15 min | Compact context if >90% |
+
+### Implementation
+- Each thread = dedicated conversation thread in DeepAI window
+- Each thread = 1 row in profile's `statev2.sqlite -> scheduled_tasks` table
+- Bound by `thread_id` (conversation thread ID)
+- Model: `deepai/deepseek-v4.1-flash` with high thinking
+- Profile isolation: Mak in `.deepai-code`, Aniket in `.deepai-code-clone01`
+
+### Request
+Please review Section E of `work/coordination-v1/handover/INQUIRY-CHIEF-TO-CHIEF-KILO-CLI-AND-DEEPAI-CLONE.md` and provide:
+1. Approval to deploy these 10 scheduled tasks
+2. Confirmation of thread_id assignments for each thread
+3. Any modifications to prompts, schedules, or model selections
+3. Authorization to run deployment commands via `tools/update_pinned_automations.py`
+
+The amended document is at: `work/coordination-v1/handover/INQUIRY-CHIEF-TO-CHIEF-KILO-CLI-AND-DEEPAI-CLONE.md` (Section E)
+
+---
+Kilo Lead Technical Specialist & Visual Systems Architect
+Session: `kilo-legion` | Branch: `arena/deepai-master-factory` (commit `e1de5fdb`) | Zero-Dash: ✅ 0/0
