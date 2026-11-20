@@ -1,0 +1,52 @@
+{
+  "baseline": "5e8800b805514b3f10d3bebde85630a76ac90cb6",
+  "package_commit": "d27a2b61288dc02bbad7387183f8fe0f24f0952b",
+  "manifest_sha256": "228af768206c021c9ae6b9bf1261d218a7a47c4a569fe3d2a7539911d41eaac7",
+  "counts": {
+    "old_features_preserved": 34,
+    "new_features": 3,
+    "proposed_catalog_features": 37,
+    "chapter_contracts": 28,
+    "new_chapter_exit_stories": 27,
+    "H16_exit_reused": 1,
+    "new_crosscut": 17,
+    "new_proposed_unassigned_stories": 44,
+    "factory_pool_at_baseline": 64,
+    "projected_pool_after_integration": 108
+  },
+  "tests": {
+    "coordination": 127,
+    "new_completion": 10,
+    "result": "PASS"
+  },
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "2d5300570edc401aa54b71ef5ead01ce"
+    },
+    {
+      "to": "coordinator",
+      "id": "751814f8e47c43e5ae5c29c4e0343072"
+    },
+    {
+      "to": "deepai-avd",
+      "id": "cfe6fe4a2ec04e79bd98815a3ff4b314"
+    },
+    {
+      "to": "deepai-aniket",
+      "id": "67d82a3c129f44578b19d79b6411e5a0"
+    },
+    {
+      "to": "kilo-aniket",
+      "id": "ef9b7a1958bd4bcaac26f4ed624de275"
+    },
+    {
+      "to": "kilo-antigravity",
+      "id": "52bb0b03ec774e62ba931b781f6f5007"
+    }
+  ],
+  "source_mail_read_acknowledged": "6a1f2eee21404f1595d6626da91553db",
+  "independent_peer_review": "REQUESTED_PENDING",
+  "Chief_canonical_integration_and_claims": "REQUESTED_NOT_VERIFIED",
+  "actual_book_source_runtime_release": "NOT_ESTABLISHED_BY_PROPOSALS"
+}
