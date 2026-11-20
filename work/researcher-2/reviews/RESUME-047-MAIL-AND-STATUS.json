@@ -1,0 +1,36 @@
+{
+  "audit_commit": "1838f5fc",
+  "factory_snapshot": "802e6e99a03be6aa0c50c23cfb2fecbc75c61539",
+  "handled_mail": [
+    "ec0fa39a80b541ce84c9ecd7f1642db8"
+  ],
+  "dispatch": [
+    {
+      "to": "deepai-avd",
+      "id": "c255e2a886504082a32d5c77ae0759eb",
+      "reply_to": "ec0fa39a80b541ce84c9ecd7f1642db8"
+    },
+    {
+      "to": "chief",
+      "id": "f2c6cc87353a43ff91625d6cd1b861b3",
+      "reply_to": null
+    },
+    {
+      "to": "coordinator",
+      "id": "cc1e85f6e3244e129821ce3caf1ef926",
+      "reply_to": null
+    }
+  ],
+  "validation": {
+    "coordination_tests": 172,
+    "new_047_tests": 5,
+    "result": "PASS",
+    "046linkaudit": "PASS_NOT_ACCEPTANCE",
+    "diff_check": "PASS"
+  },
+  "shared_prompt": "work/coordination-v1/prompts/ALL-WORKERS-STATUS-AND-NEXT-WORK-047.md",
+  "distribution": "Sent Chief/coordinator for actual worker relay; no claim all workers received it",
+  "independent_Studio_patch_review": "BLOCKED_BYTES_NOT_PUBLISHED",
+  "canonical_integration": "NOT_OBSERVED_AT_SNAPSHOT",
+  "actual_runtime_browser_AT_print_source_review": "NOT_RUN"
+}
