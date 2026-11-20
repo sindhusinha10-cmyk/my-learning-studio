@@ -430,9 +430,72 @@ When a Chief session starts or is woken by incoming mail, Chief should execute t
   ```
 - Synchronize all coordination state to remote git:
   ```powershell
-  git add work/coordination-v1/ mppsc\ important/ tools/
+  git add work/coordination-v1/ "mppsc important/" tools/
   git commit -m "chore(coord): fleet sync"
   git push origin arena/deepai-master-factory
   ```
 - Re-launch `python tools/coordination/chief_listener.py` before ending the turn.
+
+---
+
+## 13. DeepAI 5-Chat In-Chat Automation Architecture & Fleet Capabilities
+
+### A. The 5 Dedicated In-Chat Automation Lanes (Mak & Aniket)
+
+To achieve maximum concurrency without token pollution or context blowups in main authoring threads, each DeepAI desktop instance (Mak primary and Aniket clone01) is provisioned with **5 specialized in-chat automation threads** bound in SQLite at a **20-second cadence (`everyMs: 20000`)**:
+
+#### 1. Mak (`.deepai-code` Profile)
+- **Chat 1 (`64ad300b-c4af-4ca0-9e53-3d4ae9823ac4`)**: `[AUTOMATION] deepai-avd (Mak) Mailbox & Pool Poller`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Checks incoming coordination inbox (`python tools/coordination/coordination.py --actor deepai-avd inbox`), issues factual ACKs, polls work pool status, and notifies Chief of READY tasks.
+- **Chat 2 (`5272a7b4-3e14-402b-959c-43887e30db09`)**: `[AUTO CHAT 2] deepai-avd Specialist Subagent Dispatcher`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Acts as lead dispatcher. Never does raw heavy extraction directly; spawns specialist subagents via MCP `delegate-task` on free route (`deepseek-v4.1-flash`), monitors task IDs, and reports child status.
+- **Chat 3 (`a17d3a1b-c23a-40f2-8b22-d20d73c50ed3`)**: `[AUTO CHAT 3] deepai-avd Peer Review & Quality Auditor`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Independent peer auditor. Scans submissions from Aniket and subagents for zero U+2014 / U+2013 dashes, citation integrity, and syllabus alignment.
+- **Chat 4 (`2969e812-434f-4594-b80d-ee402ce6dca3`)**: `[AUTO CHAT 4] deepai-avd Chapter Staging Supervisor`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Governs chapter milestones (H17 / H20), ensuring atomic section breakdowns, verified staging outputs, and print-safe static HTML compliance.
+- **Chat 5 (`713ca0d9-f8ca-4131-8b3c-ef0b6cc984bd`)**: `[AUTO CHAT 5] deepai-avd Context Hygiene & Fleet Sentry`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Sentry for conversation token usage across threads. Initiates compaction at 80% capacity and alerts Chief to desktop blockers or failed subprocesses.
+
+#### 2. Aniket (`.deepai-code-clone01` Profile)
+- **Chat 1 (`e4e9be9d-b97f-4517-b77e-d46f55d61515`)**: `[AUTOMATION] deepai-aniket (Aniket) Mailbox & Pool Poller`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Dedicated poller for Aniket's inbox and story pool claims.
+- **Chat 2 (`b8430f0a-0502-4de1-9194-3e5ff5adabea`)**: `[AUTO CHAT 2] deepai-aniket Specialist Subagent Dispatcher`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Dispatches subagents for H20 Section 1 and Section 2 drafting via `delegate-task`.
+- **Chat 3 (`d797beb6-2a6c-496e-8f28-0353fe211c63`)**: `[AUTO CHAT 3] deepai-aniket Peer Review & Quality Auditor`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Conducts peer review of Mak's H17 staged files and SVG deliverables.
+- **Chat 4 (`b4b28bc9-517e-4717-9047-c2ababb94f1d`)**: `[AUTO CHAT 4] deepai-aniket Chapter Staging Supervisor`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Supervises US-06 and US-15 staging outputs in `work/clones/deepai-clone-01/`.
+- **Chat 5 (`f209df53-41de-4887-90c5-62928e082e42`)**: `[AUTO CHAT 5] deepai-aniket Context Hygiene & Fleet Sentry`
+  - *Cadence:* 20s interval.
+  - *Prompt:* Fleet watchdog and automatic context compactor.
+
+---
+
+### B. Fleet Capabilities: What Chief and Co-Architects Can Do Next
+
+To expand autonomous throughput across the factory, Chief and peer architects can deploy several advanced operational capabilities:
+
+1. **Automated Cross-Instance Work Balancing (Chief Load Balancer):**
+   - Chief inspects the run count, message count, and status of all 10 automation threads across Mak and Aniket.
+   - If Mak is backlogged on review while Aniket is idle, Chief routes unassigned stories directly to Aniket's mailbox with pre-filtered references.
+2. **Headless Kilo Scanning Cluster:**
+   - Instead of relying on GUI window injection, Chief scripts Kilo CLI runs using `tools/run_kilo_task.bat` pointing to `coarena/gemini-3-8-flash`.
+   - Kilo ingests massive reference PDFs (such as the 350-page `ModernHistory-syllabus (1).pdf` or regional gazetteers) in one turn and writes structured claim ledgers to `work/reports/`.
+3. **Automated Zero-Dash & Typography Gatekeeper Daemon:**
+   - A background filesystem watcher script (`tools/watch_typography.py`) that monitors `history/book/src/`, `work/topics/`, and `work/backlog/`.
+   - If any agent writes a U+2014 em-dash or U+2013 en-dash, the watcher automatically converts it to an ASCII hyphen or colon and flags the offending actor via mail.
+4. **Continuous Regression Testing & Git Push Pipeline:**
+   - Whenever an actor stages an artifact or signs off on a chapter, the CI daemon automatically executes the 117-test coordination suite and pushes clean signed commits to remote `origin/arena/deepai-master-factory`.
+5. **Dynamic Subagent Fleet Recycling:**
+   - DeepAI subagents spawned via `delegate-task` are terminated cleanly once terminal state is reached (`delegatedCompletion`), preventing SQLite `orchestration_v2` database bloat.
+
 

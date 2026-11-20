@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-headless_automation.py - Headless automation daemon for DeepAI profiles.
+headless_automation.py - Headless automation daemon for DeepAI/Kilo pipeline.
 Runs EVERY 20 seconds using Kilo CLI (zero GUI, zero window focus).
 
 Architecture:
@@ -11,6 +11,9 @@ Architecture:
 
 Works completely headless - no GUI, no window focus, no mouse clicks.
 Runs on free models via Kilo CLI.
+
+WORKSPACE: C:\Users\AkshatSinha\Documents\avd\mppsc avd
+KILO_BIN: C:\Users\AkshatSinha\.antigravity-ide\extensions\kilocode.kilo-code-7.8.30-win32-x64\bin\kilo.exe
 """
 
 import json
@@ -26,7 +29,7 @@ WORKSPACE = Path(r"C:\Users\AkshatSinha\Documents\avd\mppsc avd")
 KILO_BIN = r"C:\Users\AkshatSinha\.antigravity-ide\extensions\kilocode.kilo-code-7.8.30-win32-x64\bin\kilo.exe"
 MAIL_DIR = WORKSPACE / "work" / "coordination-v1" / "data" / "mail"
 POLL_INTERVAL = 20  # seconds
-MODEL = "deepai/deepseek-v4.1-flash"  # Free model via OpenRouter
+MODEL = "deepseek/deepseek-v4-flash"  # Free model via OpenRouter via Kilo
 
 # Profile configurations: profile_name -> mailbox_dir
 PROFILES = {
