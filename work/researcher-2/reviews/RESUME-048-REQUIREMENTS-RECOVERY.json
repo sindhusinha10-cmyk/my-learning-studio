@@ -1,0 +1,18 @@
+{
+  "package_commit": "3f0c41cb",
+  "sources_pinned": 15,
+  "requirements_recovered": 20,
+  "validation": "ExactGitrawhashandselectedrangechecks;20requirementIDs;authoreddashscan;gitdiffcheckPASS.Notindependentsemanticacceptance.",
+  "dispatch": [
+    {
+      "to": "chief",
+      "id": "dec5bd438ccc4b36939a3b2329be4119"
+    },
+    {
+      "to": "coordinator",
+      "id": "c148bfc92ce44cdca03af7fe28d87c1d"
+    }
+  ],
+  "actual_Chief_R1_receipt": "PENDING_NOT_ASSUMED",
+  "implementation_currentaffairs_verification_learner_AT_print_release": "NOT_RUN"
+}
