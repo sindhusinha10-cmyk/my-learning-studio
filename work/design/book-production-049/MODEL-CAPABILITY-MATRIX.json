@@ -1,0 +1,108 @@
+{
+  "status": "UNKNOWN_PENDING_ACTUAL_CHIEF_REPLIES",
+  "requests": [
+    {
+      "to": "chief",
+      "id": "44233823e52e43ef8cf6c3506a86b214"
+    },
+    {
+      "to": "coordinator",
+      "id": "fcee6dd088cb4d43b50facd815e54ea8"
+    }
+  ],
+  "two_distinct_Chief_replies": "NOT_OBSERVED",
+  "routes": [
+    {
+      "provider": "Antigravity",
+      "candidate_not_verified": "Gemini Flash-family if actually exposed",
+      "model_id": null,
+      "api_or_native_or_UI": null,
+      "availability": "UNKNOWN",
+      "free_or_authorised_credit": "UNKNOWN",
+      "cost_cap": null,
+      "source_upload_permission": "NOT_GRANTED_BY_THIS_PLAN",
+      "proposed_role_fit": "Extraction/research aid and explanation/SVG alternatives",
+      "actual_probe_evidence": null,
+      "automatic_dispatch_allowed": false
+    },
+    {
+      "provider": "DeepAI / DeepAI.org",
+      "candidate_not_verified": "Exact currently offered capable free route requested",
+      "model_id": null,
+      "api_or_native_or_UI": null,
+      "availability": "UNKNOWN",
+      "free_or_authorised_credit": "UNKNOWN",
+      "cost_cap": null,
+      "source_upload_permission": "NOT_GRANTED_BY_THIS_PLAN",
+      "proposed_role_fit": "Reasoning/research/blueprint/coding after capability check",
+      "actual_probe_evidence": null,
+      "automatic_dispatch_allowed": false
+    },
+    {
+      "provider": "Claude",
+      "candidate_not_verified": "Actual accessible route/credit requested",
+      "model_id": null,
+      "api_or_native_or_UI": null,
+      "availability": "UNKNOWN",
+      "free_or_authorised_credit": "UNKNOWN",
+      "cost_cap": null,
+      "source_upload_permission": "NOT_GRANTED_BY_THIS_PLAN",
+      "proposed_role_fit": "Difficult reasoning and independent critique if supported",
+      "actual_probe_evidence": null,
+      "automatic_dispatch_allowed": false
+    },
+    {
+      "provider": "GPT",
+      "candidate_not_verified": "Actual accessible route/credit requested",
+      "model_id": null,
+      "api_or_native_or_UI": null,
+      "availability": "UNKNOWN",
+      "free_or_authorised_credit": "UNKNOWN",
+      "cost_cap": null,
+      "source_upload_permission": "NOT_GRANTED_BY_THIS_PLAN",
+      "proposed_role_fit": "Difficult reasoning/coding/critique if supported",
+      "actual_probe_evidence": null,
+      "automatic_dispatch_allowed": false
+    },
+    {
+      "provider": "Gemini other route",
+      "candidate_not_verified": "Actual accessible route/credit requested",
+      "model_id": null,
+      "api_or_native_or_UI": null,
+      "availability": "UNKNOWN",
+      "free_or_authorised_credit": "UNKNOWN",
+      "cost_cap": null,
+      "source_upload_permission": "NOT_GRANTED_BY_THIS_PLAN",
+      "proposed_role_fit": "Source/vision/reasoning according to observed tool support",
+      "actual_probe_evidence": null,
+      "automatic_dispatch_allowed": false
+    },
+    {
+      "provider": "Kilo native/provider tools",
+      "candidate_not_verified": "Exact available integration/delegation route requested",
+      "model_id": null,
+      "api_or_native_or_UI": null,
+      "availability": "UNKNOWN",
+      "free_or_authorised_credit": "UNKNOWN",
+      "cost_cap": null,
+      "source_upload_permission": "NOT_GRANTED_BY_THIS_PLAN",
+      "proposed_role_fit": "Approved implementation and actual adapter/asset work",
+      "actual_probe_evidence": null,
+      "automatic_dispatch_allowed": false
+    },
+    {
+      "provider": "Local model",
+      "candidate_not_verified": "No installation or availability assumed",
+      "model_id": null,
+      "api_or_native_or_UI": null,
+      "availability": "UNKNOWN",
+      "free_or_authorised_credit": "UNKNOWN",
+      "cost_cap": null,
+      "source_upload_permission": "NOT_GRANTED_BY_THIS_PLAN",
+      "proposed_role_fit": "Private offline aid only if installed and adequately tested",
+      "actual_probe_evidence": null,
+      "automatic_dispatch_allowed": false
+    }
+  ],
+  "selection_rule": "Noautomaticprovidercalluntilactualroute/cost/permission/capabilityisverified;noUIcreditassumedAPIcredit;nopaidspillover."
+}

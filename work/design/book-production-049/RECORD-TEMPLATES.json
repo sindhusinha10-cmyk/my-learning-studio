@@ -1,0 +1,208 @@
+{
+  "status": "FIELD_CONTRACTS_NOT_COMPLETED_RECORDS",
+  "templates": {
+    "source_claim": {
+      "required_fields": [
+        "claim_id",
+        "source_id",
+        "edition",
+        "source_hash",
+        "physical_page",
+        "observed_printed_page",
+        "region_locator",
+        "claim_type",
+        "faithful_content",
+        "qualifications_exceptions",
+        "units_base_period",
+        "source_origin",
+        "topic_ids",
+        "claim_status",
+        "actual_extractor",
+        "actual_source_reviewer",
+        "evidence_refs",
+        "input_revision"
+      ],
+      "values": {
+        "claim_id": null,
+        "source_id": null,
+        "edition": null,
+        "source_hash": null,
+        "physical_page": null,
+        "observed_printed_page": null,
+        "region_locator": null,
+        "claim_type": null,
+        "faithful_content": null,
+        "qualifications_exceptions": null,
+        "units_base_period": null,
+        "source_origin": null,
+        "topic_ids": null,
+        "claim_status": null,
+        "actual_extractor": null,
+        "actual_source_reviewer": null,
+        "evidence_refs": null,
+        "input_revision": null
+      }
+    },
+    "research_return": {
+      "required_fields": [
+        "canonical_task_id",
+        "actual_actor_session",
+        "actual_model_route",
+        "actual_capability_and_cost_evidence",
+        "source_refs_opened",
+        "claim_additions",
+        "conflicts_alternatives",
+        "unread_or_unsupported_limits",
+        "actual_parent_verification",
+        "output_path_hash",
+        "independent_review_status",
+        "next_action"
+      ],
+      "values": {
+        "canonical_task_id": null,
+        "actual_actor_session": null,
+        "actual_model_route": null,
+        "actual_capability_and_cost_evidence": null,
+        "source_refs_opened": null,
+        "claim_additions": null,
+        "conflicts_alternatives": null,
+        "unread_or_unsupported_limits": null,
+        "actual_parent_verification": null,
+        "output_path_hash": null,
+        "independent_review_status": null,
+        "next_action": null
+      }
+    },
+    "snapshot_manifest": {
+      "required_fields": [
+        "snapshot_id",
+        "name",
+        "predecessor",
+        "book_scope_corpus_cutoff",
+        "schema_version",
+        "included_artifact_hashes",
+        "source_identity_refs",
+        "coverage_limits",
+        "actual_storage_location",
+        "actual_creation_actor_time",
+        "actual_scratch_restore_evidence",
+        "actual_reviewer_decision"
+      ],
+      "values": {
+        "snapshot_id": null,
+        "name": null,
+        "predecessor": null,
+        "book_scope_corpus_cutoff": null,
+        "schema_version": null,
+        "included_artifact_hashes": null,
+        "source_identity_refs": null,
+        "coverage_limits": null,
+        "actual_storage_location": null,
+        "actual_creation_actor_time": null,
+        "actual_scratch_restore_evidence": null,
+        "actual_reviewer_decision": null
+      }
+    },
+    "scene_prompt": {
+      "required_fields": [
+        "scene_id",
+        "blueprint_revision",
+        "sequence_position",
+        "viewer_question",
+        "teaching_purpose",
+        "claim_ids",
+        "evidence_or_illustrative_status",
+        "subject_action_period_place",
+        "composition_callout_space",
+        "style_continuity_refs",
+        "accuracy_and_negative_constraints",
+        "output_spec",
+        "svg_overlay_and_data_sheet",
+        "caption_scene_and_sequence_twins",
+        "generation_permission",
+        "actual_model_run_output_if_any",
+        "rights_and_different_reviewer",
+        "rejection_fallback"
+      ],
+      "values": {
+        "scene_id": null,
+        "blueprint_revision": null,
+        "sequence_position": null,
+        "viewer_question": null,
+        "teaching_purpose": null,
+        "claim_ids": null,
+        "evidence_or_illustrative_status": null,
+        "subject_action_period_place": null,
+        "composition_callout_space": null,
+        "style_continuity_refs": null,
+        "accuracy_and_negative_constraints": null,
+        "output_spec": null,
+        "svg_overlay_and_data_sheet": null,
+        "caption_scene_and_sequence_twins": null,
+        "generation_permission": null,
+        "actual_model_run_output_if_any": null,
+        "rights_and_different_reviewer": null,
+        "rejection_fallback": null
+      }
+    },
+    "current_proposed_decision": {
+      "required_fields": [
+        "topic_block_id",
+        "base_revision",
+        "current_artifact_or_actual_preview",
+        "proposed_artifact_or_actual_preview",
+        "planned_vs_produced_status",
+        "problem_and_learner_benefit",
+        "fact_mapping_and_test",
+        "access_print_impact",
+        "actual_Owner_choice_or_pending",
+        "actual_independent_review",
+        "changed_revision_and_revalidation"
+      ],
+      "values": {
+        "topic_block_id": null,
+        "base_revision": null,
+        "current_artifact_or_actual_preview": null,
+        "proposed_artifact_or_actual_preview": null,
+        "planned_vs_produced_status": null,
+        "problem_and_learner_benefit": null,
+        "fact_mapping_and_test": null,
+        "access_print_impact": null,
+        "actual_Owner_choice_or_pending": null,
+        "actual_independent_review": null,
+        "changed_revision_and_revalidation": null
+      }
+    },
+    "criterion_evidence": {
+      "required_fields": [
+        "canonical_story_checkpoint_criterion",
+        "exact_candidate_path_hash",
+        "source_and_blueprint_dependencies",
+        "expected_behavior",
+        "actual_executor_session",
+        "actual_method_command_environment",
+        "raw_output_or_manual_observation",
+        "result_PASS_FAIL_BLOCKED_NOT_RUN",
+        "limitations",
+        "actual_different_reviewer",
+        "repair_retest_refs",
+        "actual_handover_and_human_decision"
+      ],
+      "values": {
+        "canonical_story_checkpoint_criterion": null,
+        "exact_candidate_path_hash": null,
+        "source_and_blueprint_dependencies": null,
+        "expected_behavior": null,
+        "actual_executor_session": null,
+        "actual_method_command_environment": null,
+        "raw_output_or_manual_observation": null,
+        "result_PASS_FAIL_BLOCKED_NOT_RUN": null,
+        "limitations": null,
+        "actual_different_reviewer": null,
+        "repair_retest_refs": null,
+        "actual_handover_and_human_decision": null
+      }
+    }
+  },
+  "storage_rule": "Mapthesecontractsintoexistingcanonicalstores;donotinitializeacompetingsource/pool/mail/reviewservice."
+}
