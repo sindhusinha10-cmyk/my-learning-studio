@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "topic_id": "H1858",
+    "topic": "history / Government of India Act 1858 (Act for the Better Government of India) and Queen's Proclamation of 1858",
+    "checkpoint": "Checkpoint 2 - Raw Extraction with physical page IDs",
+    "extracted_by": "Subagent 1, Evidence Extractor (Card 1 of MASTER-SUBAGENT-ROLE-CARDS-SPEC.md)",
+    "extraction_date": "2026-11-23T19:56:51Z",
+    "extraction_tool": "pypdf 7.1.1",
+    "repository": "F:/Code by Akshat/mppsc",
+    "repository_branch": "arena/deepai-master-factory",
+    "repository_head": "5507f5cf0219a3576cfb6ca8127f1f82941fbd9d",
+    "source_pdfs": [
+      {
+        "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+        "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+        "page_count": 879,
+        "extraction_status": "text layer present; 4 pages extracted"
+      },
+      {
+        "path": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "page_count": 616,
+        "extraction_status": "NOT EXTRACTABLE: image-only scan. Full 616-page keyword scan produced 0 hits; extract_text() on every page returns only the repeated watermark line 'Join Our Telegram Channel  https://t.me/UPSCMaterials For Instant Updates' (total extracted characters across the whole file: 45582, all watermark). No Grover page entries were written because none could be observed."
+      }
+    ],
+    "conventions": "raw_text is verbatim pypdf extract_text() output: original line breaks and glyphs kept, no rewriting, normalisation or summarising. printed_page_label is OBSERVED in the extracted header/footer line only; no page-index arithmetic is used anywhere (label offsets differ between front matter and body, so none is assumed). header_observed is false when no printed label is visible. Non-ASCII glyphs (including U+2013, U-2014 and decorative separators) are stored ASCII-escaped via ensure_ascii=True, so no file contains a literal en-dash or em-dash byte sequence.",
+    "path_note": "The role card path subjects/{subject}/resource/ does not exist in this repo; the real resource path is history/resource/modern/ at repo root. This file uses that observed path.",
+    "deviation_note": "The brief asked for 2 Spectrum pages and 2 Grover pages. The Grover PDF has no usable text layer: every one of its 616 pages extracts to only the same 74-character Telegram watermark line ('Join Our Telegram Channel ... For Instant Updates'); the full keyword scan returned 0 hits on all 616 pages, so no statutory content page could be observed or quoted from it without fabrication. Zero fake page math and zero invented content take priority: this file therefore records 4 Spectrum pages (indexes 212, 213, 537, 555) that carry the Government of India Act 1858 and Queen's Proclamation material, plus the documented Grover failure below.",
+    "grover_status": "PENDING_FILL",
+    "keyword_scan": {
+      "keywords": [
+        "Government of India Act 1858",
+        "Secretary of State",
+        "Board of Control",
+        "Court of Directors",
+        "Proclamation"
+      ],
+      "spectrum_pages_with_hits": 50,
+      "spectrum_note": "The exact string 'Government of India Act 1858' never occurs in the Spectrum text layer; the Act appears as 'Act for the Better Government of India' (index 212) and 'The Act for Better Government of India, 1858' (indexes 537 and 555, with line-wrap variants).",
+      "grover_pages_with_hits": 0
+    }
+  },
+  "pages": [
+    {
+      "source_file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "pdf_page_index": 212,
+      "printed_page_label": "182",
+      "header_observed": true,
+      "header_note": "Label read from the printed running header line at the top of the extracted text; not computed.",
+      "char_count": 1740,
+      "raw_text": "182 \u272b\u272b\u272b\u272b\u272b A Brief History of Modern India\nViews\nThe passions of the mutineers were centred on their grievances,\nnot on larger ideals.\nPercival Spear\nThe Mutiny became a Revolt and assumed a political character\nwhen the mutineers of Meerut placed themselves under the king\nof Delhi and a section of the landed aristocracy and civil\npopulation decided in his favour. What began as a fight for religion\nended as a war of independence.\nS.N. Sen\n... had a single leader of ability arisen among them (the rebels),\nwe must have been lost beyond redemption.\nJohn Lawrence\nThe revolt of 1857 was a struggle of the soldier-peasant\ndemocratic combine against foreign imperialism as well as\nindigenous landlordism.\nMarxist Interpretation\nIt was far more than a mutiny, ... yet much less than a first\nwar of independence.\nStanley Wolpert\n Consequences\nThe revolt of 1857 marks a turning point in the history of\nIndia. It led to far-reaching changes in the system of\nadministration and the policies of the British government.\nEven before the Revolt could be suppressed fully, the\nBritish Parliament, on August 2, 1858, passed an Act for the\nBetter Government of India. The Act declared Queen Victoria\nas the sovereign of British India and provided for the\nappointment of a Secretary of State for India (a member of\nthe British cabinet). The direct responsibility for the\nadministration of the country was assumed by the British\nCrown and Company rule was abolished.\nThe assumption of the Government of India by the\nsovereign of Great Britain was announced by Lord Canning\nat a durbar at Allahabad in the \u2018Queen\u2019s Proclamation\u2019 issued\non November 1, 1858. (It was by this proclamation that the\ngovernor-general acquired the additional title of \u2018Viceroy\u2019.)",
+      "verbatim_claim_samples": [
+        "It led to far-reaching changes in the system of\nadministration and the policies of the British government.",
+        "Even before the Revolt could be suppressed fully, the\nBritish Parliament, on August 2, 1858, passed an Act for the\nBetter Government of India.",
+        "The Act declared Queen Victoria\nas the sovereign of British India and provided for the\nappointment of a Secretary of State for India (a member of\nthe British cabinet).",
+        "The direct responsibility for the\nadministration of the country was assumed by the British\nCrown and Company rule was abolished."
+      ]
+    },
+    {
+      "source_file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "pdf_page_index": 213,
+      "printed_page_label": "183",
+      "header_observed": true,
+      "header_note": "Label read from the printed running header line at the top of the extracted text; not computed.",
+      "char_count": 2189,
+      "raw_text": "The Revolt of 1857 \u272b\u272b\u272b\u272b\u272b 183\nMany of the promises made in that proclamation appeared\nto be of a positive nature to the Indians.\nAs per the Queen\u2019s proclamation, the era of annexations\nand expansion had ended and the British promised to respect\nthe dignity and rights of the native princes.\nThe Indian states were henceforth to recognise the\nparamountcy of the British Crown and were to be treated as\nparts of a single charge.\nThe people of India were promised freedom of religion\nwithout interference from British officials.\nThe proclamation also promised equal and impartial\nprotection under law to all Indians, besides equal opportunities\nin government services irrespective of race or creed. It was\nalso promised that old Indian rights, customs and practices\nwould be given due regard while framing and administering\nthe law.\nThe Army, which was at the forefront of the outbreak,\nwas thoroughly reorganised and British military policy came\nto be dominated by the idea of \u201cdivision and counterpoise\u201d.\nThe British could no longer depend on Indian loyalty, so the\nnumber of Indian soldiers was drastically reduced even as\nthe number of European soldiers was increased. The concept\nof divide and rule was adopted with separate units being\ncreated on the basis of caste/community/region. Recruits\nwere to be drawn from the \u2018martial\u2019 races of Punjab, Nepal,\nand north-western frontier who had proved loyal to the British\nduring the Revolt. Effort was made to keep the army away\nfrom civilian population.\nThe Army Amalgamation Scheme, 1861 moved the\nCompany\u2019s European troops to the services of the Crown.\nFurther, the European troops in India were constantly revamped\nby periodical visits to England, sometimes termed as the\n\u2018linked-battalion\u2019 scheme. All Indian artillery units, except a\nfew mountain batteries, were made defunct. All higher posts\nin the army and the artillery departments were reserved for\nthe Europeans. Till the first decade of the twentieth century,\nno Indian was thought fit to deserve the king\u2019s commission\nand a new English recruit was considered superior to an\nIndian officer holding the viceroy\u2019s commission.\nThe earlier reformist zeal of a self-confident Victorian",
+      "verbatim_claim_samples": [
+        "As per the Queen\u2019s proclamation, the era of annexations\nand expansion had ended and the British promised to respect\nthe dignity and rights of the native princes.",
+        "The people of India were promised freedom of religion\nwithout interference from British officials.",
+        "The proclamation also promised equal and impartial\nprotection under law to all Indians, besides equal opportunities\nin government services irrespective of race or creed."
+      ]
+    },
+    {
+      "source_file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "pdf_page_index": 537,
+      "printed_page_label": "507",
+      "header_observed": true,
+      "header_note": "Label read from the printed running header line at the top of the extracted text; not computed.",
+      "char_count": 1835,
+      "raw_text": "Constitutional, Administrative and ...  \u272b\u272b\u272b\u272b\u272b 507\nlegislature. The legislative wing came to be known as the\nIndian Legislative Council. However, a law to be promulgated\nneeded the assent of the governor-general, and the governor-\ngeneral could veto any Bill of the legislative council.\n The Act for Better Government of India,\n1858\nThe 1857 revolt had exposed the Company\u2019s limitations in\nadministering under a complex situation. Till then, there had\nnot been much accountability. The 1858 Act sought to rectify\nthis anomaly\u2014\n\u25cf India was to be governed by and in the name of the\nCrown through a secretary of state and a council of 15. The\ninitiative and the final decision was to be with the secretary\nof state and the council was to be just advisory in nature.\n(Thus, the dual system introduced by the Pitt\u2019s India Act came\nto an end.)\n\u25cf Governor-general became the viceroy (his prestige,\nif not authority, increased).\nThe assumption of power by the Crown was one of\nformality rather than substance. It gave a decent burial to an\nalready dead horse\u2014the Company\u2019s administration.\nDevelopments after 1858 till\nIndependence\n Indian Councils Act, 1861\n\u25cf The 1861 Act marked an advance in that the principle\nof representatives of non-officials in legislative bodies\nbecame accepted; laws were to be made after due deliberation,\nand as pieces of legislation they could be changed only by\nthe same deliberative process. Law-making was thus no\nlonger seen as the exclusive business of the executive.\n\u25cf The portfolio system introduced by Lord Canning laid\nthe foundations of cabinet government in India, each branch\nof the administration having its official head and spokesman\nin the government, who was responsible for its administration.\n\u25cf The Act by vesting legislative powers in the\nGovernments of Bombay and Madras and by making provision",
+      "verbatim_claim_samples": [
+        "India was to be governed by and in the name of the\nCrown through a secretary of state and a council of 15. The\ninitiative and the final decision was to be with the secretary\nof state and the council was to be just advisory in nature.",
+        "Governor-general became the viceroy (his prestige,",
+        "The assumption of power by the Crown was one of\nformality rather than substance. It gave a decent burial to an\nalready dead horse\u2014the Company\u2019s administration."
+      ]
+    },
+    {
+      "source_file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "pdf_page_index": 555,
+      "printed_page_label": "525",
+      "header_observed": true,
+      "header_note": "Label read from the printed running header line at the top of the extracted text; not computed.",
+      "char_count": 1959,
+      "raw_text": "Constitutional, Administrative and ...  \u272b\u272b\u272b\u272b\u272b 525\nand policies in India were to shape the destiny of modern\nIndia in many ways.\nAdministration: Central,\nProvincial, Local\n Central Government\nThe Act for Better Government of India , 1858 transferred\nthe power to govern from the East India Company to the\nBritish Crown. The Company\u2019s limitations in administering\nthe country in complex situations had been exposed by the\nrevolt of 1857; besides, there was not much accountability.\nNow, the power to govern was to be wielded through a\nsecretary of state (earlier this power was exercised by\nDirectors of the Company and the Board of Control). The\nsecretary of state was to be a member of the British cabinet,\nand was to be assisted by a council of 15. He was answerable\nto the British Parliament. All initiatives and final decisions\nrested with the secretary and the council was only advisory\nin nature. (Thus the dual system introduced by Pitt\u2019s India\nAct, 1784 came to an end.) Also, the ultimate power over\nIndia remained with Parliament.\nThe Government in India was to be carried on, as\nbefore, by the governor-general whose prestige, if not\nauthority, increased with the new title of viceroy given to\nhim. The viceroy was to be assisted by an executive council\nwhose members were to act as the heads of various\ndepartments, as well as viceroy\u2019s official advisors.\nThe concentration of the main authority in the hands\nof the secretary of state based in London, on the one hand,\ngradually reduced the viceroy to a subordinate status and\nfurther alienated the Indian public opinion from the government\npolicy-making. On the other hand, it had the effect of\nincreasing the influence of British industrialists, merchants\nand bankers over government policy in India. This made the\nIndian administration even more reactionary than it had been\nbefore 1858.\nBy the Indian Councils Act, 1861 , a fifth member,\nwho was to be a jurist, was added to viceroy\u2019s executive",
+      "verbatim_claim_samples": [
+        "The Act for Better Government of India , 1858 transferred\nthe power to govern from the East India Company to the\nBritish Crown.",
+        "Now, the power to govern was to be wielded through a\nsecretary of state (earlier this power was exercised by\nDirectors of the Company and the Board of Control).",
+        "The\nsecretary of state was to be a member of the British cabinet,\nand was to be assisted by a council of 15. He was answerable\nto the British Parliament. All initiatives and final decisions\nrested with the secretary and the council was only advisory\nin nature.",
+        "The Government in India was to be carried on, as\nbefore, by the governor-general whose prestige, if not\nauthority, increased with the new title of viceroy given to\nhim."
+      ]
+    }
+  ]
+}
