@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1040 1150" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="h1858-shift-title h1858-shift-desc" font-family="Arial,Helvetica,sans-serif">
+  <title id="h1858-shift-title">The 1858 institutional shift in London government of India, before, break, after</title>
+  <desc id="h1858-shift-desc">A three stage institutional stepper drawn only from the draft-r4 textbook claims. Stage one, before 1858: the East India Company and the Board of Control handled Indian affairs in a shared arrangement, described as dual control, a description rather than a statutory term. Stage two, the break: the 1858 Act, a parliamentary settlement that transferred government from the Company to the Crown, with a textbook-attributed date of 2 August 1858, closes the older arrangement; a separate dashed box notes the Queen's Proclamation at Allahabad, dated 1 November 1858 by the textbook, an announcement of assurances and not machinery of government. Stage three, after 1858: the Secretary of State for India, a British Cabinet minister through whom Crown government of India was conducted, with responsibility to Parliament, assisted by a Council of India in London of fifteen members, a textbook description rather than a clause of the Act, whose first members are recorded by one textbook as eight Crown nominees and seven Court of Directors selections; below, the Governor-General continues to head government in India, the Viceroy designation expressing Crown representation, a customary designation rather than a statutory title, with Canning named as the first Viceroy. No clause-level provision and no financial concurrence rule is named or drawn, because the Act text is not in the evidence set.</desc>
+
+  <defs>
+    <pattern id="h1858-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="7" height="7" fill="#ffffff"></rect>
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#333333" stroke-width="1.6"></line>
+    </pattern>
+    <pattern id="h1858-cross" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#ffffff"></rect>
+      <path d="M0 0 L8 8 M8 0 L0 8" stroke="#333333" stroke-width="1"></path>
+    </pattern>
+    <marker id="h1858-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#222222"></path>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="1150" fill="#ffffff"></rect>
+
+  <!-- Header -->
+  <text x="30" y="40" font-size="22" font-weight="700" fill="#111111" data-claim="H1858-E01 H1858-E06 H1858-E03">The 1858 institutional shift: from the Company's old arrangement to Crown government in London</text>
+  <text x="30" y="64" font-size="13" fill="#333333" data-claim="H1858-E01">Government moved from the East India Company to the Crown. Colonial rule itself did not end at that moment.</text>
+
+  <!-- Stepper rail -->
+  <line x1="192.5" y1="104" x2="504.5" y2="104" stroke="#222222" stroke-width="1.6" marker-end="url(#h1858-arrow)"></line>
+  <line x1="534.5" y1="104" x2="846.5" y2="104" stroke="#222222" stroke-width="1.6" marker-end="url(#h1858-arrow)"></line>
+  <circle cx="177.5" cy="104" r="15" fill="#ffffff" stroke="#222222" stroke-width="1.8"></circle>
+  <text x="177.5" y="109" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">1</text>
+  <circle cx="519.5" cy="104" r="15" fill="#ffffff" stroke="#222222" stroke-width="1.8"></circle>
+  <text x="519.5" y="109" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">2</text>
+  <circle cx="861.5" cy="104" r="15" fill="#ffffff" stroke="#222222" stroke-width="1.8"></circle>
+  <text x="861.5" y="109" font-size="14" font-weight="700" fill="#111111" text-anchor="middle">3</text>
+  <text x="177.5" y="140" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">BEFORE 1858</text>
+  <text x="177.5" y="157" font-size="11.5" fill="#333333" text-anchor="middle">the shared arrangement in London</text>
+  <text x="519.5" y="140" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">THE BREAK</text>
+  <text x="519.5" y="157" font-size="11.5" fill="#333333" text-anchor="middle">the 1858 Act transfers government</text>
+  <text x="861.5" y="140" font-size="13" font-weight="700" fill="#111111" text-anchor="middle">AFTER 1858</text>
+  <text x="861.5" y="157" font-size="11.5" fill="#333333" text-anchor="middle">Crown government in London, India continues</text>
+  <line x1="30" y1="172" x2="1010" y2="172" stroke="#333333" stroke-width="1.2"></line>
+
+  <!-- Stage 1: BEFORE -->
+  <g id="stage-before">
+    <rect x="30" y="190" width="295" height="100" fill="url(#h1858-hatch)" stroke="#333333" stroke-width="1.4"></rect>
+    <text x="42" y="218" font-size="15" font-weight="700" fill="#111111" data-claim="H1858-E06">East India Company</text>
+    <text x="42" y="242" font-size="12" fill="#111111" data-claim="H1858-E06">Governing India under the older</text>
+    <text x="42" y="260" font-size="12" fill="#111111" data-claim="H1858-E06">shared arrangement for Indian affairs.</text>
+
+    <rect x="30" y="312" width="295" height="100" fill="url(#h1858-hatch)" stroke="#333333" stroke-width="1.4"></rect>
+    <text x="42" y="340" font-size="15" font-weight="700" fill="#111111" data-claim="H1858-E06">Board of Control</text>
+    <text x="42" y="364" font-size="12" fill="#111111" data-claim="H1858-E06">Handling Indian affairs together</text>
+    <text x="42" y="382" font-size="12" fill="#111111" data-claim="H1858-E06">with the Company.</text>
+
+    <rect x="30" y="434" width="295" height="106" fill="#f2f0e8" stroke="none"></rect>
+    <text x="42" y="462" font-size="12" font-weight="700" fill="#111111" data-claim="H1858-E06">Reading of this stage</text>
+    <text x="42" y="484" font-size="11.5" fill="#111111" data-claim="H1858-E06">The phrase dual control is a description,</text>
+    <text x="42" y="502" font-size="11.5" fill="#111111" data-claim="H1858-E06">not a statutory term. The accounts treat</text>
+    <text x="42" y="520" font-size="11.5" fill="#111111" data-claim="H1858-E06">this arrangement as ending in 1858.</text>
+  </g>
+
+  <!-- Connectors stage 1 to stage 2 -->
+  <line x1="325" y1="240" x2="366" y2="252" stroke="#222222" stroke-width="1.4" marker-end="url(#h1858-arrow)"></line>
+  <line x1="325" y1="362" x2="366" y2="262" stroke="#222222" stroke-width="1.4" marker-end="url(#h1858-arrow)"></line>
+
+  <!-- Stage 2: THE BREAK -->
+  <g id="stage-break">
+    <rect x="372" y="190" width="295" height="150" fill="#ffffff" stroke="#222222" stroke-width="1.8"></rect>
+    <text x="384" y="218" font-size="15" font-weight="700" fill="#111111" data-claim="H1858-E01">The 1858 Act</text>
+    <text x="384" y="242" font-size="12" fill="#111111" data-claim="H1858-E01">The parliamentary settlement that</text>
+    <text x="384" y="260" font-size="12" fill="#111111" data-claim="H1858-E01">transferred government from the</text>
+    <text x="384" y="278" font-size="12" fill="#111111" data-claim="H1858-E01">Company to the Crown.</text>
+    <text x="384" y="302" font-size="11" fill="#333333" data-claim="H1858-E09">Dated 2 August 1858 by the textbook; not</text>
+    <text x="384" y="320" font-size="11" fill="#333333" data-claim="H1858-E09">checked against an official record.</text>
+
+    <rect x="372" y="362" width="295" height="90" fill="#ffffff" stroke="#222222" stroke-width="1.4"></rect>
+    <text x="384" y="390" font-size="14" font-weight="700" fill="#111111" data-claim="H1858-E06">The older arrangement closes</text>
+    <text x="384" y="414" font-size="12" fill="#111111" data-claim="H1858-E06">The Company and Board of Control</text>
+    <text x="384" y="432" font-size="12" fill="#111111" data-claim="H1858-E06">arrangement is described as ending.</text>
+
+    <rect x="372" y="474" width="295" height="150" fill="#ffffff" stroke="#333333" stroke-width="1.4" stroke-dasharray="7 5"></rect>
+    <text x="384" y="502" font-size="15" font-weight="700" fill="#111111" data-claim="H1858-E09">The Queen's Proclamation</text>
+    <text x="497" y="502" font-size="11" fill="#333333" data-claim="H1858-E09">(distinct instrument)</text>
+    <text x="384" y="526" font-size="11.5" fill="#111111" data-claim="H1858-E09">Announced at Allahabad, dated</text>
+    <text x="384" y="544" font-size="11.5" fill="#111111" data-claim="H1858-E09">1 November 1858 by the textbook.</text>
+    <text x="384" y="566" font-size="11.5" fill="#111111" data-claim="H1858-E10 H1858-E11 H1858-E12 H1858-E13">Stated assurances on princes, religion,</text>
+    <text x="384" y="584" font-size="11.5" fill="#111111" data-claim="H1858-E10 H1858-E11 H1858-E12 H1858-E13">law, service and amnesty.</text>
+    <text x="384" y="608" font-size="11" fill="#333333" data-claim="H1858-E09 H1858-E03 H1858-E04">No account says this announcement created</text>
+    <text x="384" y="626" font-size="11" fill="#333333" data-claim="H1858-E09 H1858-E03 H1858-E04">the London offices. A promise is not a mechanism.</text>
+  </g>
+
+  <!-- Connector stage 2 to stage 3 -->
+  <line x1="667" y1="262" x2="708" y2="262" stroke="#222222" stroke-width="1.4" marker-end="url(#h1858-arrow)"></line>
+  <text x="690" y="242" font-size="9.5" fill="#111111" text-anchor="middle">Power</text>
+  <text x="690" y="254" font-size="9.5" fill="#111111" text-anchor="middle">transfers</text>
+
+  <!-- Stage 3: AFTER -->
+  <g id="stage-after">
+    <rect x="714" y="190" width="295" height="140" fill="url(#h1858-cross)" stroke="#222222" stroke-width="1.8"></rect>
+    <text x="726" y="218" font-size="15" font-weight="700" fill="#111111" data-claim="H1858-E03">Secretary of State for India</text>
+    <text x="726" y="242" font-size="12" fill="#111111" data-claim="H1858-E03">A British Cabinet minister, through</text>
+    <text x="726" y="260" font-size="12" fill="#111111" data-claim="H1858-E03">whom Crown government of India</text>
+    <text x="726" y="278" font-size="12" fill="#111111" data-claim="H1858-E03">was conducted, with a responsibility</text>
+    <text x="726" y="296" font-size="12" fill="#111111" data-claim="H1858-E03">to Parliament. This accountability ran</text>
+    <text x="726" y="314" font-size="12" fill="#111111" data-claim="H1858-E03">to British institutions, not to Indian ones.</text>
+
+    <line x1="861.5" y1="330" x2="861.5" y2="358" stroke="#222222" stroke-width="1.4" marker-end="url(#h1858-arrow)"></line>
+    <text x="875" y="348" font-size="10.5" fill="#111111" data-claim="H1858-E04">assisted by</text>
+
+    <rect x="714" y="362" width="295" height="180" fill="url(#h1858-cross)" stroke="#222222" stroke-width="1.8"></rect>
+    <text x="726" y="390" font-size="15" font-weight="700" fill="#111111" data-claim="H1858-E04">Council of India, London</text>
+    <text x="726" y="414" font-size="12" fill="#111111" data-claim="H1858-E04">Assisting the Secretary of State.</text>
+    <text x="726" y="436" font-size="12" fill="#111111" data-claim="H1858-E04">Fifteen members, as the textbooks</text>
+    <text x="726" y="454" font-size="12" fill="#111111" data-claim="H1858-E04">describe it, not a clause read from the Act.</text>
+    <text x="726" y="478" font-size="11" fill="#333333" data-claim="H1858-E05">First members, per one textbook only:</text>
+    <text x="726" y="496" font-size="11" fill="#333333" data-claim="H1858-E05">eight nominated by the Crown, seven</text>
+    <text x="726" y="514" font-size="11" fill="#333333" data-claim="H1858-E05">selected by the Court of Directors.</text>
+    <text x="726" y="534" font-size="11" fill="#333333" data-claim="H1858-E04">No second source in the set repeats the split.</text>
+
+    <rect x="714" y="554" width="295" height="88" fill="#f2f0e8" stroke="none"></rect>
+    <text x="726" y="580" font-size="11.5" font-weight="700" fill="#111111" data-claim="H1858-E04">Do not merge the two councils</text>
+    <text x="726" y="602" font-size="11.5" fill="#111111" data-claim="H1858-E04">This London council is not the</text>
+    <text x="726" y="620" font-size="11.5" fill="#111111" data-claim="H1858-E04">Governor-General's council in India.</text>
+
+    <line x1="861.5" y1="642" x2="861.5" y2="670" stroke="#222222" stroke-width="1.4" marker-end="url(#h1858-arrow)"></line>
+    <text x="875" y="660" font-size="10.5" fill="#111111" data-claim="H1858-E07">Crown representation</text>
+
+    <rect x="714" y="674" width="295" height="170" fill="#ffffff" stroke="#333333" stroke-width="1.6" stroke-dasharray="7 5"></rect>
+    <text x="726" y="702" font-size="15" font-weight="700" fill="#111111" data-claim="H1858-E07">Government in India: continued</text>
+    <text x="726" y="726" font-size="12" fill="#111111" data-claim="H1858-E07">The Governor-General continues to</text>
+    <text x="726" y="744" font-size="12" fill="#111111" data-claim="H1858-E07">head government in India. The Viceroy</text>
+    <text x="726" y="762" font-size="12" fill="#111111" data-claim="H1858-E07">designation expresses Crown</text>
+    <text x="726" y="780" font-size="12" fill="#111111" data-claim="H1858-E07">representation, a customary</text>
+    <text x="726" y="798" font-size="12" fill="#111111" data-claim="H1858-E07">designation rather than a statutory title.</text>
+    <text x="726" y="822" font-size="11" fill="#333333" data-claim="H1858-E08">Lord Canning named as first Viceroy;</text>
+    <text x="726" y="838" font-size="11" fill="#333333" data-claim="H1858-E08">no date is inferred for the designation.</text>
+  </g>
+
+  <!-- Legend -->
+  <g id="legend">
+    <line x1="30" y1="864" x2="1010" y2="864" stroke="#999999" stroke-width="1"></line>
+    <text x="30" y="890" font-size="13" font-weight="700" fill="#111111">Legend (every distinction also carries a text label, so no meaning depends on pattern or shade)</text>
+
+    <rect x="30" y="904" width="26" height="16" fill="url(#h1858-hatch)" stroke="#333333" stroke-width="1.2"></rect>
+    <text x="64" y="916" font-size="11.5" fill="#111111">Hatched box: a body replaced, the arrangement the settlement closed</text>
+
+    <rect x="500" y="904" width="26" height="16" fill="url(#h1858-cross)" stroke="#333333" stroke-width="1.2"></rect>
+    <text x="534" y="916" font-size="11.5" fill="#111111">Cross-hatched box: a body created by the settlement</text>
+
+    <rect x="30" y="932" width="26" height="16" fill="#ffffff" stroke="#333333" stroke-width="1.2" stroke-dasharray="4 3"></rect>
+    <text x="64" y="944" font-size="11.5" fill="#111111">Dashed box: what carried over, and the Proclamation as an instrument that is not machinery</text>
+
+    <rect x="500" y="932" width="26" height="16" fill="#f2f0e8"></rect>
+    <text x="534" y="944" font-size="11.5" fill="#111111">Shaded note: a reading caution taken from the same draft</text>
+
+    <text x="30" y="982" font-size="12" font-weight="700" fill="#111111">Evidence limits stated by the draft</text>
+    <text x="30" y="1004" font-size="11.5" fill="#111111" data-claim="H1858-E09">Both 1858 dates are textbook attributions, not checked against an official record.</text>
+    <text x="30" y="1024" font-size="11.5" fill="#111111" data-claim="H1858-E04 H1858-E05">The number fifteen is a textbook description, not a clause of the Act; the eight and seven initial selection is a single secondary account.</text>
+    <text x="30" y="1044" font-size="11.5" fill="#111111" data-claim="H1858-E04">No clause-level provision and no financial concurrence rule is named or drawn anywhere in this figure; the Act's own text is not in the evidence set.</text>
+    <text x="30" y="1064" font-size="11.5" fill="#111111" data-claim="H1858-E03">Responsibility to British institutions did not mean representative control by Indians.</text>
+    <text x="30" y="1084" font-size="11.5" fill="#111111" data-claim="H1858-E07 H1858-E08">The Viceroy designation is described as customary, not statutory; no legal title history is asserted.</text>
+    <text x="30" y="1104" font-size="11.5" fill="#111111" data-claim="H1858-E01">All labels trace to work/topics/history-1858/content/draft-r4.html and its claims file, at textbook authority.</text>
+    <text x="30" y="1128" font-size="11" fill="#333333">Text twin: h1858-institutional-shift.twin.html</text>
+  </g>
+</svg>
