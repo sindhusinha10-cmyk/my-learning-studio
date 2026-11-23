@@ -1,0 +1,45 @@
+so what will be plan?
+
+there will be following checkpoints
+
+
+
+All books topics coverd
+
+all books data is now arranged and now called as our data and make one copy of it our data backup
+
+initial planning of our data like is there any facts or current affaris which is required or missed and anything related to mp or anything to provide the context is needed and also how we will explain the things 
+
+Now fetched the missing data through researcher there will be multiple researcher mostly used good models for it and if any credit of claude gpt or gemini or anything is there we will use it for each topic we will do research through different models (suggest me which free models are good as per our api and we are having like deepai org antigravity etc, i think we can create one agent in antigravity gemini flash and good ai model of free deepai org one but wrt subject if any change is there or if we have any free claude gpt or any good tool we can use we need to mention this specific things to deepai org and claude to create the program to do this using the api avaialble for us) if you dont know we can ask chief 1 and chief2 for this like what is the mdoels available for them 
+
+now this is called as complete data and we will have backup as complete data backup
+
+then next checkpoint will be to arrange the data in explaination mode we will have proper categories sub categories and proper svg (maybe in different ways and will have option for user to choose which svg he wants) we already know how to create svg
+
+images will be there and we will use them to explain the things for storytelling for courtroom, for warroom for gaming room, etc etc as required as we need to make them interesting there will be multiple models once done this is called as blueprint where we will have data explained,  we will have svg in different forms , we will have plan for images and comprehensive prompts if multille images are required like for any instance whether storytelling or any room i think there will be huge number of images required, we will have one prompt containing 20 images prompts under it proper context, proper details, properly defined the things , background etc
+
+
+
+let ai be creative as possible in svg and images and let it covering as much as information and getting it explained through different workflows, flowcharts, graphs, formulas, and all facts
+
+
+
+
+
+now one agent will validatet from complete backup that in blueprint nothing is misisng 
+
+then we will create the  respective images, meanwhile one of the agent will validate again nothing is misisng and one agent to check how we can make it better and in respective place we can see suggestions with visuals for user to choose in vlaidation chefcckpoint like this is current way of representation and this is proposed way whether data, or svg or images 
+
+
+
+images always has to be inside svg so that explaination of imageswill be there through svg
+
+in this way one book willl be complete now rephrase and create the exteeme comprehensive plan using this thinking about all perspective needed for this and if we are missing anything gthen in conclusion tell me what i  missed or any suggestion tell in note that this is my suggestions 
+
+
+
+this is what i asked to researcher2
+
+
+
+and this is what he replied 
