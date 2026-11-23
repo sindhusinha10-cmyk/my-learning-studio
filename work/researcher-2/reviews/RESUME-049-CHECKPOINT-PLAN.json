@@ -1,0 +1,35 @@
+{
+  "plan_commit": "bb029116",
+  "capability_request_commit": "1e17826e",
+  "manifest_sha256": "635b4c6724c454c96be69bb183761a8fb6744bace9e36b3fae14623a0399733d",
+  "capability_requests": [
+    {
+      "to": "chief",
+      "id": "44233823e52e43ef8cf6c3506a86b214"
+    },
+    {
+      "to": "coordinator",
+      "id": "fcee6dd088cb4d43b50facd815e54ea8"
+    }
+  ],
+  "plan_dispatch": [
+    {
+      "to": "chief",
+      "id": "e68874e22487414d9c1fae3f970a9cef"
+    },
+    {
+      "to": "coordinator",
+      "id": "878eecf924ef47dea70e58743c9b13c7"
+    }
+  ],
+  "actual_Chief1_Chief2_model_replies": "PENDING_NOT_CONFIRMED",
+  "actual_R1_full_plan_review": "NOT_AVAILABLE_ONLY_OWNER_PASTED_SUMMARY",
+  "validation": {
+    "coordination_tests": 178,
+    "new_049_tests": 6,
+    "coordination_tools_tests": 28,
+    "result": "PASS",
+    "diff_check": "PASS"
+  },
+  "actual_source_backups_models_images_independent_book_release": "NOT_EXECUTED_BY_THIS_PLANNING_DELIVERY"
+}
