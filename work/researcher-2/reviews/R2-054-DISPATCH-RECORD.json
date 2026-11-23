@@ -1,0 +1,23 @@
+{
+  "status": "PUBLISHED_LOCAL_PENDING_GIT_TRANSPORT",
+  "receiver_ack": "NOT_OBSERVED",
+  "actual_worker_start": "NOT_OBSERVED",
+  "messages": [
+    {
+      "actor": "chief",
+      "id": "b11a17bc08cb4c3a869d96ede62ef33d"
+    },
+    {
+      "actor": "coordinator",
+      "id": "11ae134be9ef4024bb16b3efa201c58d"
+    },
+    {
+      "actor": "deepai-avd",
+      "id": "24e059a445514234857d35ac6af8bb9c"
+    },
+    {
+      "actor": "deepai-legion",
+      "id": "ce8903ac5239473dac7afbc8e0192a91"
+    }
+  ]
+}
