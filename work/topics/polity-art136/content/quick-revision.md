@@ -27,7 +27,7 @@ Three passes. First pass, read the clause comparison and the two gates. Second p
 | Requirement of a certificate | None. No High Court certificate of fitness is needed | Not applicable, because the power never begins |
 | Practical reading | A wide or plenary power, to be used in special extraordinary situations | A hard boundary drawn by forum, not by subject |
 
-**Trigger.** Articles 132, 133 and 134 each require a High Court certificate of fitness before an appeal reaches the Supreme Court, and each is confined to a class of case.
+**Trigger.** Articles 132 and 133 reach the Supreme Court only on a High Court certificate of fitness. Article 134 combines criminal appeals as of right in death sentence cases with a certified route for the remaining criminal appeals. Each article is confined to a class of case.
 **Mechanism.** Article 136 opens with a non obstante phrase, so it operates notwithstanding the rest of the Chapter, and it substitutes the Court's own discretion for the certificate of the High Court.
 **Outcome.** A party can reach the Supreme Court without a certificate, but only if the Court chooses to allow it.
 **Exam Trap.** Writing that Article 136 creates a right of appeal. The clause says may, in its discretion. A right is claimable as of course; this is not.
@@ -62,7 +62,7 @@ Three passes. First pass, read the clause comparison and the two gates. Second p
 | Gate 2 | Is the judgment below correct | A considered appellate judgment | The judgment below merges in it |
 
 **Trigger.** A special leave petition is filed and the Court must decide what kind of decision it is making.
-**Mechanism.** At Gate 1 the Court is choosing whether to open the second gate. If it refuses without a speaking order, there is no reasoned determination to merge and nothing to serve as precedent on the question. If it grants leave, the petition is converted into a regular appeal and the Court then sits as an appellate court.
+**Mechanism.** At Gate 1 the Court is choosing whether to open the second gate. If it refuses without a speaking order, there is no reasoned determination to merge, and the judgment below remains the operative decision in the cause. If it grants leave, the petition is converted into a regular appeal and the Court then sits as an appellate court.
 **Outcome.** The doctrine of merger attaches only to the second gate. A dismissal in limine leaves the judgment below intact and operative.
 **Exam Trap.** Saying that merger flows from the dismissal of the petition. Merger flows from the appellate decision, not from the refusal to entertain.
 
@@ -103,7 +103,7 @@ Three passes. First pass, read the clause comparison and the two gates. Second p
 ### 45 second sketch, 5 markers
 
 1. **Clause 1 is discretionary.** May, in its discretion, grant special leave, so there is no right to it.
-2. **It needs no certificate.** A non obstante opening displaces the certificate requirement of Articles 132 to 134.
+2. **It needs no certificate.** A non obstante opening displaces the certificate routes of Articles 132 and 133 and the certified route within Article 134.
 3. **It is wide.** It reaches any judgment, decree, determination, sentence or order of any court or tribunal in the territory of India.
 4. **It is used narrowly.** Exceptional and overriding power, exercised sparingly and with caution in special extraordinary situations.
 5. **Clause 2 is a forum bar.** Orders of courts and tribunals under a law relating to the Armed Forces are excluded.

@@ -1,0 +1,104 @@
+{
+  "topic_id": "polity-art136",
+  "compiled_from": [
+    "polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md",
+    "work/topics/polity-art136/evidence/ART136-EVIDENCE-PACK.md",
+    "work/topics/polity-art136/evidence/ART136-CLAIMS.yaml",
+    "work/topics/polity-art136/evidence/gaps.yaml",
+    "speckit/polity/article-136-slp/SPEC.md"
+  ],
+  "statutory_text": {
+    "clause_1": "(1) Notwithstanding anything in this Chapter, the Supreme Court may, in its discretion, grant special leave to appeal from any judgment, decree, determination, sentence or order in any cause or matter passed or made by any court or tribunal in the territory of India.",
+    "clause_2": "(2) Nothing in clause (1) shall apply to any judgment, determination, sentence or order passed or made by any court or tribunal constituted by or under any law relating to the Armed Forces."
+  },
+  "landmarks": [
+    {
+      "case": "Pritam Singh v. The State",
+      "reporter_citation_as_recorded": "1950 SCR 453",
+      "proposition_as_recorded": "A Constitution Bench held that the discretionary power under Article 136 must be exercised sparingly and only where substantial and grave injustice has been done.",
+      "status": "PENDING_SOURCE",
+      "repo_file_stating_it": "work/topics/polity-art136/evidence/ART136-CLAIMS.yaml",
+      "source_note": "The claim register says the reporter citation is reproduced from the bare-text resource only and is not verified against a law report."
+    },
+    {
+      "case": "Kunhayammed v. State of Kerala",
+      "reporter_citation_as_recorded": "(2000) 6 SCC 359",
+      "proposition_as_recorded": "The Supreme Court distinguished the leave stage from the appellate stage; dismissal of an SLP in limine without a speaking order does not attract the doctrine of merger; once leave is granted the petition converts into a regular appeal.",
+      "status": "PENDING_SOURCE",
+      "repo_file_stating_it": "work/topics/polity-art136/evidence/ART136-CLAIMS.yaml",
+      "source_note": "The claim register says the reporter citation is reproduced from the bare-text resource only and is not verified against a law report."
+    }
+  ],
+  "textbook_locators": [
+    {
+      "edition": "Laxmikanth 8e",
+      "printed_page": 421,
+      "status": "OPENED_VERIFIED",
+      "what_the_evidence_pack_records": "Under Appeal by Special Leave, the text says the power is discretionary and cannot be claimed as a matter of right, can be granted against final or interlocutory judgments, and can be granted against any court or tribunal except a military court. The pack records the extracted text and the printed page header.",
+      "repo_file": "work/topics/polity-art136/evidence/ART136-EVIDENCE-PACK.md"
+    },
+    {
+      "edition": "Laxmikanth 8e",
+      "printed_page": 422,
+      "status": "OPENED_VERIFIED",
+      "what_the_evidence_pack_records": "The text describes the provision's scope as very wide and the jurisdiction as plenary. It also prints the formulation that the exceptional and overriding power is to be exercised sparingly, with caution, and only in special extraordinary situations. The pack records the extracted text and the printed page header.",
+      "repo_file": "work/topics/polity-art136/evidence/ART136-EVIDENCE-PACK.md"
+    },
+    {
+      "edition": "Laxmikanth 8e",
+      "printed_page": 433,
+      "status": "OPENED_VERIFIED",
+      "what_the_evidence_pack_records": "Chapter summary item 9 says Article 136 authorises the Supreme Court to grant special leave to appeal from any court or tribunal except a military tribunal and court martial. The pack records the extracted text and the printed page header.",
+      "repo_file": "work/topics/polity-art136/evidence/ART136-EVIDENCE-PACK.md"
+    }
+  ],
+  "open_gaps": [
+    {
+      "gap_id": "GAP-ART136-01",
+      "status": "OPEN",
+      "gap": "gaps.yaml says an official Constitution of India file is absent and asks for the official Article 136 page, registered locator, hash, and page count. The bare-text resource labels itself canonical official bare text, but gaps.yaml does not record registration or acceptance of an official page locator."
+    },
+    {
+      "gap_id": "GAP-ART136-02",
+      "status": "OPEN",
+      "gap": "No law report volume or official court judgment copy is recorded as present or opened. The two case propositions and reporter citations remain PENDING_SOURCE."
+    },
+    {
+      "gap_id": "GAP-ART136-03",
+      "status": "OPEN",
+      "gap": "The exact clause 2 exclusion still requires confirmation from the registered official text page, according to gaps.yaml."
+    },
+    {
+      "gap_id": "GAP-ART136-04",
+      "status": "OPEN",
+      "gap": "The source for practice-based limits has not been confirmed in an official judgment. The sparingly and with caution formulation appears in textbook material, while gaps.yaml says not to present practice limits as settled law while untraced."
+    },
+    {
+      "gap_id": "GAP-ART136-06",
+      "status": "OPEN",
+      "gap": "gaps.yaml says supporting sources for the interlocutory-order and tribunal-reach claims, including their limits, remain needed; textbook statements do not close this gap."
+    },
+    {
+      "gap_id": "GAP-ART136-07",
+      "status": "OPEN",
+      "gap": "The grave injustice wording is recorded as a textbook guideline without a judgment locator. The repo says not to present it as constitutional text."
+    },
+    {
+      "gap_id": "GAP-ART136-09",
+      "status": "OPEN",
+      "gap": "The gaps register records an unresolved owner rights decision for registered sources and prohibits exporting raw source text or page images until resolved."
+    },
+    {
+      "gap_id": "GAP-ART136-10",
+      "status": "OPEN",
+      "gap": "The gaps register says an independent Auditor 1 has not reopened the pages and that independent source review remains outstanding."
+    }
+  ],
+  "citation_discipline": [
+    "Keep reporter citations for both landmark cases marked PENDING_SOURCE until an actual reporter volume or official report is opened and recorded.",
+    "Never quote or assert a page from a closed law report. The evidence pack says no law report was opened and reporter page citations must not be stated.",
+    "Never state an untraced practice limit as settled law. Keep textbook formulations distinct from propositions verified in an opened judgment.",
+    "Treat the Laxmikanth printed pages 421, 422, and 433 only as the locators recorded in the evidence pack.",
+    "Do not extend the repository record with case holdings, paragraph numbers, reporter verification, or legal propositions not stated in the listed repository sources."
+  ]
+}

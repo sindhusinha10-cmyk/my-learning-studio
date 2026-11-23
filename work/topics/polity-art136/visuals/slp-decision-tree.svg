@@ -44,8 +44,8 @@
 <rect x="20" y="398" width="330" height="98" rx="8" fill="#f4f4f4" stroke="#555555" stroke-width="2"/>
 <text x="185" y="423" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#222222">Why the distinction matters</text>
 <text x="185" y="446" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#222222">A non speaking dismissal is not a decision</text>
-<text x="185" y="465" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#222222">on the merits, so it cannot be treated</text>
-<text x="185" y="484" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#222222">as a binding precedent on the question.</text>
+<text x="185" y="465" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#222222">on the merits. Nothing is decided, and the</text>
+<text x="185" y="484" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#222222">judgment below remains the operative one.</text>
 
 <rect x="20" y="512" width="720" height="34" rx="6" fill="#ffffff" stroke="#999999" stroke-width="1"/>
 <text x="32" y="534" font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#333333">Reading the shapes: dashed border and amber fill mark a closed path. Solid border and green fill mark a path that continues. Every box carries a text label, so greyscale printing keeps every distinction.</text>

@@ -407,3 +407,25 @@ next_action: >
   Acquire the official Constitution of India text under an owner approved route,
   register its hash and physical page count, and open the page carrying Article 136.
   Do not draft clause wording before that page is registered.
+
+reconciliation_2026_11_24:
+  reconciled_by: DeepAI sync thread, acting on audit ART136-OMISSION-AUDIT-01
+  note: >
+    Since gap_date, a declared canonical transcription of the official bare text of
+    Article 136, both clauses, now exists at
+    polity/resource/OFFICIAL-BARE-TEXT-ARTICLE-136.md (sha256_short 15701bd0f5ea,
+    verified in work/topics/polity-art136/evidence/ART136-EVIDENCE-PACK.md). It
+    supplies clause wording for GAP-ART136-01 and GAP-ART136-03 at wording level.
+    It is a transcription without an observed printed page label and without page
+    images, so the official page registration step inside GAP-ART136-01 remains
+    open and the release stop rules continue to bind.
+  gap_status_updates:
+    GAP-ART136-01: PARTIALLY_CLOSED_WORDING_ONLY
+    GAP-ART136-03: PARTIALLY_CLOSED_WORDING_ONLY
+    GAP-ART136-02: UNCHANGED, no law report or official judgment copy opened, reporter citations remain PENDING_SOURCE
+  additional_evidence: >
+    The evidence pack adds verbatim printed page 421 excerpts confirming that
+    within Article 134 the death sentence routes lie as of right and only the
+    third route uses a High Court certificate. Candidate claim C-ART136-05 must
+    be read with that precision when it is next verified.
+
