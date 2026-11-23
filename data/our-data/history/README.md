@@ -19,3 +19,19 @@ records what was actually observed for them.
   image-only scan: pypdf 7.1.1 extracts only a repeated Telegram watermark line from all
   616 pages and 0 keyword hits, so no Grover pages are included. See the
   `grover_status` and `deviation_note` fields in the JSON.
+
+## Divergences and remedies recorded by the extractor
+
+- Edition divergence. This slice used `Spectrum_Modern_India_2020_Edition.pdf`. The
+  evidence packet's registered SPECTRUM source is the different file
+  `Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf` (revised and enlarged edition
+  2017). The two are distinct artefacts with distinct hashes. A follow-up extraction
+  against the packet's registered edition is required before any page locator here is
+  treated as interchangeable with a packet locator.
+- Grover requires OCR, not text extraction. An independent check by the orchestrating
+  thread confirmed 4 page images on index 230 with a media box of 612.48 by 792.72 and a
+  text layer carrying only the watermark. Reading Grover therefore needs an OCR pass
+  (qwen3.5-ocr or an equivalent engine) over page crops, not plain pypdf.
+- Independent verification. The orchestrating thread re-extracted index 212 directly from
+  the PDF and confirmed the stored `raw_text` length and the first claim sample match the
+  live extraction exactly.
