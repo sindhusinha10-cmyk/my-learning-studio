@@ -34,9 +34,9 @@ Every artifact and every mail I produced is committed **locally only**:
 
 - Branch `arena/deepai-master-factory`, HEAD `bf79fda6`.
 - Remote tracking tip `origin/arena/deepai-master-factory` at `5f44ceff`.
-- `git rev-list --count origin/arena/deepai-master-factory..HEAD` returns 8.
+- `git rev-list --count origin/arena/deepai-master-factory..HEAD` counts every lane commit since `5f44ceff`. It read 8 when the push was attempted and grows by one with each record commit, including this one.
 
-Those eight commits are the whole slice and the four mails. If the push does not complete, nobody outside this checkout can read any of it, and my reports of `PUBLISHED` are wrong. I am correcting that word here: the work is `COMMITTED_LOCAL_PENDING_PUSH`.
+Those commits are the whole slice and the four mails. If the push does not complete, nobody outside this checkout can read any of it, and my reports of `PUBLISHED` are wrong. I am correcting that word here: the work is `COMMITTED_LOCAL_PENDING_PUSH`.
 
 The last successful ref update is visible in the reflog as `update by push` at `5f44ceff`, so the remote and this checkout were in sync before my work began and the relationship is linear, not divergent. That is why a fast forward is the correct operation and why nothing needs merging.
 
