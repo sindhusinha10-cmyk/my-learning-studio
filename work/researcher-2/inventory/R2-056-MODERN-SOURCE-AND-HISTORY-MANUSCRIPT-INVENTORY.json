@@ -1,0 +1,581 @@
+{
+  "reference": "61ff1f916a925b3704291375e0e47229b329b6b4",
+  "kind": "READ_ONLY_TRACKED_FILE_INVENTORY",
+  "source_candidate_count": 25,
+  "history_manuscript_count": 56,
+  "limits": [
+    "Git blob IDs identify tracked bytes, not inspected editions or source authority.",
+    "Book manuscript paths include history outside Modern History; final scope requires reconciliation.",
+    "No PDF content, pages, image meaning or manuscript completeness verified by this inventory.",
+    "No claim that these are all sources elsewhere in repository."
+  ],
+  "files": [
+    {
+      "path": "history/book/01-ancient-sources-stone-age.html",
+      "git_blob_oid": "675e3d91a5cbe53cd08ed8669e485752d69e3102",
+      "bytes": 14426,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/02-indus-valley-civilization.html",
+      "git_blob_oid": "3510c1ffc474acd7746b9e39961c3b63efaac999",
+      "bytes": 9943,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/03-vedic-age-philosophy.html",
+      "git_blob_oid": "51fe3c901e681335814e2df4feb47e344413668f",
+      "bytes": 8590,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/04-mahajanapadas-buddhism-jainism.html",
+      "git_blob_oid": "3c069e345446250d1d7aecce8a4f560d663194aa",
+      "bytes": 9017,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/05-mauryan-empire-ashoka-dhamma.html",
+      "git_blob_oid": "4f403a2f9569b5d03040d5e1f7093eabac660cea",
+      "bytes": 37013,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/06-post-mauryan-dynasties-art.html",
+      "git_blob_oid": "ea5e817ad961dc38cbc5af6aeae7340e6bb4bc96",
+      "bytes": 8801,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/07-gupta-empire-classical-age.html",
+      "git_blob_oid": "7cd0145523a99ae6c68895317099922b69dfcb2f",
+      "bytes": 16153,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/08-post-gupta-harsha-kannauj.html",
+      "git_blob_oid": "5fc95815dd807ea8aae2d07ea311f069d34f61ea",
+      "bytes": 9388,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/09-delhi-sultanate.html",
+      "git_blob_oid": "36782f51155c6ff2cdaf5983ca80c581bd205199",
+      "bytes": 19574,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/10-vijayanagara-bahmani.html",
+      "git_blob_oid": "399e628db39fe639ba1b06f7f5acf0df3ed0e0ec",
+      "bytes": 17467,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/11-mughal-empire.html",
+      "git_blob_oid": "b38621b591f246faf470ace2c392ca47f358919b",
+      "bytes": 16822,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/12-bhakti-sufi.html",
+      "git_blob_oid": "2e3bc8fc64e95560d784bc2cba3dd20285856d03",
+      "bytes": 10065,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/13-maratha-empire.html",
+      "git_blob_oid": "cc80b9bf802fa36a16dd33d7695629d0c1d116a8",
+      "bytes": 16328,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/14-late-mughal.html",
+      "git_blob_oid": "766a9c8fc479fea40e063ee7d9eaf0854b646025",
+      "bytes": 10121,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/15-sikh-empire.html",
+      "git_blob_oid": "91088ad9c2619b30afd4df42c7c8578225d1562e",
+      "bytes": 10296,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/16-advent-europeans-expansion.html",
+      "git_blob_oid": "616b1b4bf0c2a55fdac1f164acf2198e63596e18",
+      "bytes": 22286,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/17-great-revolt-1857.html",
+      "git_blob_oid": "0a569b44f476390ba9db6cdb9db2af7fa54ef4b4",
+      "bytes": 29021,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/18-socio-religious-reform-movements.html",
+      "git_blob_oid": "7de6ec185898404fc58858ebbc4b3e988cf39fc8",
+      "bytes": 26544,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/19-early-nationalism-inc.html",
+      "git_blob_oid": "6f3609ebc25e87dfb414d7d8f256c11f5aa05c36",
+      "bytes": 26930,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/20-gandhian-era-mass-movements.html",
+      "git_blob_oid": "edc33b0708756576d9f06f783f43b2afa2cbed7e",
+      "bytes": 29307,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/21-revolutionary-movements.html",
+      "git_blob_oid": "0800e560e9c3e01779a43754c957f1c7877266b2",
+      "bytes": 27438,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/22-peasant-tribal-trade-union.html",
+      "git_blob_oid": "9114db5e82fdb007a0c6589fd165e5ec0bd88c35",
+      "bytes": 27041,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/23-subhas-bose-ina-final-surge.html",
+      "git_blob_oid": "3e74ea14c99d10c1bbd233cdb03cf0b280966321",
+      "bytes": 26733,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/24-partition-independence-integration.html",
+      "git_blob_oid": "42964ba5c8374c92cf852cd9e5003dcf4cf02ab3",
+      "bytes": 28752,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/25-major-dynasties-mp.html",
+      "git_blob_oid": "7e1a92c0ffa9e71ab4a2ebe320177f12a2e8e84f",
+      "bytes": 21096,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/26-tribal-personalities-freedom.html",
+      "git_blob_oid": "8aa3bbb22b5ae6323ed2d8c31321b320d434dbbd",
+      "bytes": 20103,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/27-world-heritage-sites-mp.html",
+      "git_blob_oid": "44e2136220ad607ad20ce2326f5fc78251eeb6ef",
+      "bytes": 16966,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/28-art-culture-tribal-heritage.html",
+      "git_blob_oid": "72f113690491d55a686919b6d23e7a060288605d",
+      "bytes": 19409,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/01-ancient-sources-stone-age.html",
+      "git_blob_oid": "675e3d91a5cbe53cd08ed8669e485752d69e3102",
+      "bytes": 14426,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/02-indus-valley-civilization.html",
+      "git_blob_oid": "3510c1ffc474acd7746b9e39961c3b63efaac999",
+      "bytes": 9943,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/03-vedic-age-philosophy.html",
+      "git_blob_oid": "51fe3c901e681335814e2df4feb47e344413668f",
+      "bytes": 8590,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/04-mahajanapadas-buddhism-jainism.html",
+      "git_blob_oid": "3c069e345446250d1d7aecce8a4f560d663194aa",
+      "bytes": 9017,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/05-mauryan-empire-ashoka-dhamma.html",
+      "git_blob_oid": "4f403a2f9569b5d03040d5e1f7093eabac660cea",
+      "bytes": 37013,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/06-post-mauryan-dynasties-art.html",
+      "git_blob_oid": "ea5e817ad961dc38cbc5af6aeae7340e6bb4bc96",
+      "bytes": 8801,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/07-gupta-empire-classical-age.html",
+      "git_blob_oid": "7cd0145523a99ae6c68895317099922b69dfcb2f",
+      "bytes": 16153,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/08-post-gupta-harsha-kannauj.html",
+      "git_blob_oid": "5fc95815dd807ea8aae2d07ea311f069d34f61ea",
+      "bytes": 9388,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/09-delhi-sultanate.html",
+      "git_blob_oid": "36782f51155c6ff2cdaf5983ca80c581bd205199",
+      "bytes": 19574,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/10-vijayanagara-bahmani.html",
+      "git_blob_oid": "399e628db39fe639ba1b06f7f5acf0df3ed0e0ec",
+      "bytes": 17467,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/11-mughal-empire.html",
+      "git_blob_oid": "b38621b591f246faf470ace2c392ca47f358919b",
+      "bytes": 16822,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/12-bhakti-sufi.html",
+      "git_blob_oid": "2e3bc8fc64e95560d784bc2cba3dd20285856d03",
+      "bytes": 10065,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/13-maratha-empire.html",
+      "git_blob_oid": "cc80b9bf802fa36a16dd33d7695629d0c1d116a8",
+      "bytes": 16328,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/14-late-mughal.html",
+      "git_blob_oid": "766a9c8fc479fea40e063ee7d9eaf0854b646025",
+      "bytes": 10121,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/15-sikh-empire.html",
+      "git_blob_oid": "91088ad9c2619b30afd4df42c7c8578225d1562e",
+      "bytes": 10296,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/16-advent-europeans-expansion.html",
+      "git_blob_oid": "616b1b4bf0c2a55fdac1f164acf2198e63596e18",
+      "bytes": 22286,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/17-great-revolt-1857.html",
+      "git_blob_oid": "0a569b44f476390ba9db6cdb9db2af7fa54ef4b4",
+      "bytes": 29021,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/18-socio-religious-reform-movements.html",
+      "git_blob_oid": "7de6ec185898404fc58858ebbc4b3e988cf39fc8",
+      "bytes": 26544,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/19-early-nationalism-inc.html",
+      "git_blob_oid": "6f3609ebc25e87dfb414d7d8f256c11f5aa05c36",
+      "bytes": 26930,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/20-gandhian-era-mass-movements.html",
+      "git_blob_oid": "edc33b0708756576d9f06f783f43b2afa2cbed7e",
+      "bytes": 29307,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/21-revolutionary-movements.html",
+      "git_blob_oid": "0800e560e9c3e01779a43754c957f1c7877266b2",
+      "bytes": 27438,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/22-peasant-tribal-trade-union.html",
+      "git_blob_oid": "9114db5e82fdb007a0c6589fd165e5ec0bd88c35",
+      "bytes": 27041,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/23-subhas-bose-ina-final-surge.html",
+      "git_blob_oid": "3e74ea14c99d10c1bbd233cdb03cf0b280966321",
+      "bytes": 26733,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/24-partition-independence-integration.html",
+      "git_blob_oid": "42964ba5c8374c92cf852cd9e5003dcf4cf02ab3",
+      "bytes": 28752,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/25-major-dynasties-mp.html",
+      "git_blob_oid": "7e1a92c0ffa9e71ab4a2ebe320177f12a2e8e84f",
+      "bytes": 21096,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/26-tribal-personalities-freedom.html",
+      "git_blob_oid": "8aa3bbb22b5ae6323ed2d8c31321b320d434dbbd",
+      "bytes": 20103,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/27-world-heritage-sites-mp.html",
+      "git_blob_oid": "44e2136220ad607ad20ce2326f5fc78251eeb6ef",
+      "bytes": 16966,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/book/src/28-art-culture-tribal-heritage.html",
+      "git_blob_oid": "72f113690491d55a686919b6d23e7a060288605d",
+      "bytes": 19409,
+      "scope": "HISTORY_MANUSCRIPT_MODERN_SCOPE_UNRECONCILED",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/1.MODERNHISTORYSlides (1).pdf",
+      "git_blob_oid": "d5c7a27098bc11ef19a88b363dbd0b6a7e1df086",
+      "bytes": 13908431,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/10.ModernHistory-1927-35supM.pdf",
+      "git_blob_oid": "b3c3fba5e9b81cb180425c07a79cc99cd40b26fb",
+      "bytes": 17491590,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+      "git_blob_oid": "7117e83b9d978806dd2f6cb642b0bf28f3b79bef",
+      "bytes": 18916523,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/12.NewspapersandJournals.pdf",
+      "git_blob_oid": "5cb37cc1789db16e943dd7a1f8ad36240f1204bd",
+      "bytes": 2403948,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/13.reformers.pdf",
+      "git_blob_oid": "72c3978cc399f5a4882db9f991aa39045cc6c771",
+      "bytes": 323139,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/14.TheRevoltof1857.pdf",
+      "git_blob_oid": "6ac569d61f75bc963477cc0af970c7012d926216",
+      "bytes": 240947,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+      "git_blob_oid": "70033144d84ae722ade66b3fbed32d8cfbe44035",
+      "bytes": 2679836,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
+      "git_blob_oid": "6e6e61de977736a66d88ea3302e1b5d0c8f46acc",
+      "bytes": 331552,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/3.Governors1773-1828infographic.pdf",
+      "git_blob_oid": "e454c8deabd06bede52778b7c4105a1898dd7d66",
+      "bytes": 8907685,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/4.GGofIndia1833-1856infographics.pdf",
+      "git_blob_oid": "876af336d22326b0bb14ae0faed40412165d3d1e",
+      "bytes": 7624897,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/5.Viceroys1856-1948infographics.pdf",
+      "git_blob_oid": "d7a28a9c1a255ee6bd5fe3e9d6e586fd73c1bdbc",
+      "bytes": 16910909,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf",
+      "git_blob_oid": "55d26015f5fb690531f2f5fe6216df2c2f001edf",
+      "bytes": 17937403,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/7.ModeratePhase1858-1905.pdf",
+      "git_blob_oid": "69fbc14775d7cff4f499f8b8c357c458ced8b7ff",
+      "bytes": 300192,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/8.ModernHistory-1905-1918supM.pdf",
+      "git_blob_oid": "eb598fca78307b8a06071d29dfa459c14179a83c",
+      "bytes": 13821050,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/9.ModernHistory-1918-27supM.pdf",
+      "git_blob_oid": "7eb0ba7f5ceb0324ac46fcc0dcd23ac885dbad60",
+      "bytes": 7705064,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "git_blob_oid": "749e9909bc4e8cf7131b9278b038f11ffb994bd6",
+      "bytes": 15055185,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "git_blob_oid": "e942f0cb468401ca9315f35e4d3e0c58ab7aca39",
+      "bytes": 13603749,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "git_blob_oid": "1e5da85a2388185c637f459275602d2cf76b3bdb",
+      "bytes": 7657050,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "git_blob_oid": "ba27c41c2b3f6366418c344f4490c13ddb16ccd2",
+      "bytes": 4827155,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "git_blob_oid": "25f7f13998e6d65996a529ee3f246f68f75bdacd",
+      "bytes": 3872588,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+      "git_blob_oid": "4c38f873131f35a5f731409c0f1583c9b4870a0a",
+      "bytes": 2283076,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/Spectrum_Short_Notes.pdf",
+      "git_blob_oid": "fd557d3dd7532eba1da58d15004461e996843bad",
+      "bytes": 1395857,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "git_blob_oid": "fff918dd9819fd4a262966efa15b721a35c8b00d",
+      "bytes": 3447271,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "git_blob_oid": "c8482e3db7e934d1bd5b575085034522c24d5979",
+      "bytes": 3507014,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    },
+    {
+      "path": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "git_blob_oid": "e5394eb62d54830d37a534593cfcefd12cc62774",
+      "bytes": 5329981,
+      "scope": "MODERN_SOURCE_CANDIDATE_NOT_CORPUS_APPROVAL",
+      "inspection": "FILE_METADATA_ONLY_NOT_CONTENT_COVERAGE"
+    }
+  ]
+}
