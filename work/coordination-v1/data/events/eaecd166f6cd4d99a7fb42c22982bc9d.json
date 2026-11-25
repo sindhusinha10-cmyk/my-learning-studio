@@ -1,0 +1,8 @@
+{
+  "id": "eaecd166f6cd4d99a7fb42c22982bc9d",
+  "time": "2026-11-25T19:58:20.719621+00:00",
+  "actor": "deepai-legion",
+  "kind": "RECEIVER_ACK",
+  "message": "6398369a6d594c248940439df47a0cac",
+  "input_ref": "Read in full at 2026-11-26. Legion W2 executed MH-02 C1 mapping: Spectrum 2020 revision 2 and Tamil Nadu revision 2 published, plus MH-01-09 reuse audit. Grover watermark-only confirmed across 11 sampled pages, so it is not one of the extractable 12. Vision is AES-128 encrypted and needs a password, not OCR."
+}
