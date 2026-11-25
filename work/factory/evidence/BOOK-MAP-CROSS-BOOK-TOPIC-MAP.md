@@ -187,6 +187,22 @@ NCERT Part III is not in that table because its text layer cannot be titled reli
 - The Udaan index tail, the NCERT theme titles and the Tamil Nadu lesson internal structure are not verified here.
 - No claim is made that a topic is adequately covered for teaching just because a chapter exists. Coverage quality is a C2 judgement.
 
-## 11. Next action
+## 11. Per-book maps this file depends on
 
-The two books without a per-book map are Spectrum 2017 and Udaan, and Banerjee-Dube's C1 map still has unverified page ranges that this file now supplies. The useful next step is to raise `BOOK-MAP-BANERJEE-DUBE-MODERN.md` to the same standard as the Tamil Nadu and Spectrum 2020 maps, then begin the C1 to C2 boundary test on one chapter rather than expanding more front matter.
+Every one of the twelve extractable books now has a per-book map, and this file is the routing layer over them:
+
+| Map | Covers |
+|---|---|
+| `BOOK-MAP-SPECTRUM-2020-MODERN.md` | Spectrum 2020, 39 chapters, printed and sheet |
+| `BOOK-MAP-SPECTRUM-2017-MODERN.md` | Spectrum 2017, 38 chapters, printed only, with the drift warning |
+| `BOOK-MAP-BANERJEE-DUBE-MODERN.md` | Banerjee-Dube, 11 chapters with printed and sheet ranges |
+| `BOOK-MAP-NCERT-CLASS12-PART3-MODERN.md` | NCERT Part III, six theme openings, garbled body |
+| `BOOK-MAP-TAMIL-NADU-CLASS12-MODERN.md` | Tamil Nadu, 35 lessons, two-up |
+| `BOOK-MAP-UDAAN-2021-MODERN.md` | Udaan, 22 chapters plus an unread tail |
+| `BOOK-MAP-SHORT-NOTES-AND-LECTURES.md` | Revision Notes, Short Notes and the three lecture booklets |
+
+## 12. Next action
+
+Mapping at chapter level is complete for the twelve. The next step is not more front matter. It is a C1 to C2 boundary test on one chapter, chosen by whoever owns the spine decision. My proposal remains Spectrum 2020 chapter 7 (Revolt of 1857) against Tamil Nadu lessons 11 and 16 and Banerjee-Dube chapter 3, because that triple exposes edition divergence, two-up pagination and interpretive difference in one test.
+
+The open blockers on the source lane are not mine to close: the Grover label, the Vision password, and the absence of any Madhya Pradesh regional source in the corpus.
