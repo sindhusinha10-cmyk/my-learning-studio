@@ -109,13 +109,48 @@ class FreeModelRouterTests(unittest.TestCase):
             self.assertIn("gemini", self.router.auth_failed_routes)
             self.assertEqual(res["parsed_json"]["citations"], ["c1"])
 
-            # Duplicate job_id returns cached checkpoint without hitting HTTP
-            res2 = self.router.call_role("research", "test", job_id="job-failover-1")
+            # Duplicate job_id with identical parameters returns cached checkpoint without hitting HTTP
+            res2 = self.router.call_role(
+                "research",
+                "test",
+                job_id="job-failover-1",
+                expect_json=True,
+                required_keys=["answer", "citations"],
+            )
             self.assertTrue(res2.get("deduplicated"))
 
     def test_structured_output_validation_rejects_missing_citations(self):
         with self.assertRaises(ValueError):
             self.router.validate_structured_output('{"answer": "ok"}', expect_json=True, required_keys=["citations"])
+
+    def test_rejects_free_substring_inside_model_name(self):
+        with self.assertRaises(ValueError):
+            self.router.call_openrouter("vendor/model:free-paid-tier", "hi")
+        with self.assertRaises(ValueError):
+            self.router.call_kilo("vendor/model:free-paid-tier", "hi")
+
+    def test_rejects_job_id_path_traversal(self):
+        with self.assertRaises(ValueError):
+            self.router.call_role("research", "hi", job_id="../escape")
+        with self.assertRaises(ValueError):
+            self.router.call_role("research", "hi", job_id="sub/dir")
+
+    def test_rejects_empty_output_and_invalidates_stale_cache_on_changed_input(self):
+        def fake_http(url, headers, payload=None, timeout=30):
+            if "generativelanguage.googleapis.com" in url:
+                return {"candidates": [{"content": {"parts": [{"text": "   "}]}}]}, {}
+            if "openrouter.ai" in url:
+                return {"choices": [{"message": {"content": "valid-answer"}}]}, {}
+            raise AssertionError(f"Unexpected url: {url}")
+
+        with patch.object(self.router, "_http_json", side_effect=fake_http):
+            res = self.router.call_role("research", "prompt-A", job_id="job-cache-1")
+            self.assertEqual(res["provider"], "openrouter")
+            self.assertEqual(res["content"], "valid-answer")
+
+            # Changed prompt must NOT return stale cached result
+            res2 = self.router.call_role("research", "prompt-B", job_id="job-cache-1")
+            self.assertFalse(res2.get("deduplicated", False))
 
 
 if __name__ == "__main__":

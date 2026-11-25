@@ -480,9 +480,9 @@ class FreeModelRouter:
         system: str | None = None,
         max_tokens: int = 1024,
     ) -> dict:
-        if ":free" not in model and model != "openrouter/free":
+        if not (model.endswith(":free") or model == "openrouter/free"):
             raise ValueError(
-                f"Blocked non-free OpenRouter model '{model}'. Must include ':free' suffix."
+                f"BLOCKED_UNKNOWN_OR_PAID_COST: OpenRouter model '{model}' must end with ':free' or be 'openrouter/free'."
             )
         if not self.openrouter_keys:
             raise RuntimeError("No OpenRouter keys found in pat avd/openrouter.txt")
@@ -719,7 +719,7 @@ class FreeModelRouter:
         system: str | None = None,
         max_tokens: int = 1024,
     ) -> dict:
-        if model not in KILO_FREE_MODELS and ":free" not in model:
+        if model not in KILO_FREE_MODELS and not model.endswith(":free"):
             raise ValueError(f"BLOCKED_UNKNOWN_OR_PAID_COST: Kilo model '{model}' not in free allowlist.")
         if "kilo" in self.auth_failed_routes:
             raise RuntimeError("AUTH_FAILED: Kilo route disabled after auth failure.")
@@ -816,6 +816,38 @@ class FreeModelRouter:
             return self.call_kilo(model, prompt, system, max_tokens)
         raise ValueError(f"Unknown or disallowed provider: {provider}")
 
+    def _resolve_checkpoint_path(self, job_id: str) -> pathlib.Path:
+        if not re.fullmatch(r"[A-Za-z0-9._-]+", job_id) or ".." in job_id:
+            raise ValueError(f"INVALID_JOB_ID: '{job_id}' contains disallowed characters or path traversal.")
+        ckpt_dir = self.checkpoint_dir.resolve()
+        target = (ckpt_dir / f"{job_id}.json").resolve()
+        if not target.is_relative_to(ckpt_dir):
+            raise ValueError(f"INVALID_JOB_ID: '{job_id}' escapes checkpoint directory.")
+        return target
+
+    def _request_fingerprint(
+        self,
+        role: str,
+        prompt: str,
+        system: str | None,
+        data_class: str,
+        expect_json: bool,
+        required_keys: list[str] | None,
+    ) -> str:
+        payload = json.dumps(
+            {
+                "role": role,
+                "prompt": prompt,
+                "system": system or "",
+                "data_class": data_class,
+                "expect_json": expect_json,
+                "required_keys": required_keys or [],
+            },
+            sort_keys=True,
+            ensure_ascii=False,
+        )
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
     def call_role(
         self,
         role: str,
@@ -830,15 +862,22 @@ class FreeModelRouter:
     ) -> dict:
         if role not in ROLE_ROUTES:
             raise ValueError(f"Unknown role '{role}'. Choose from: {sorted(ROLE_ROUTES)}")
-        if job_id and not force:
-            ckpt = self.checkpoint_dir / f"{job_id}.json"
-            if ckpt.exists():
-                cached = json.loads(ckpt.read_text(encoding="utf-8"))
-                cached["deduplicated"] = True
-                return cached
+        allowed = DATA_CLASS_ALLOWED_PROVIDERS.get(data_class, set())
+        req_fp = self._request_fingerprint(role, prompt, system, data_class, expect_json, required_keys)
+        ckpt_path = self._resolve_checkpoint_path(job_id) if job_id else None
+
+        if ckpt_path and not force and ckpt_path.exists():
+            cached = json.loads(ckpt_path.read_text(encoding="utf-8"))
+            if cached.get("request_fingerprint") == req_fp and cached.get("provider") in allowed:
+                content_str = str(cached.get("content", "")).strip()
+                if content_str:
+                    self.validate_structured_output(
+                        content_str, expect_json=expect_json, required_keys=required_keys
+                    )
+                    cached["deduplicated"] = True
+                    return cached
 
         errors = []
-        allowed = DATA_CLASS_ALLOWED_PROVIDERS.get(data_class, set())
         for provider, model in ROLE_ROUTES[role]:
             if provider not in allowed:
                 errors.append(f"{provider}/{model}: skipped by data_class={data_class}")
@@ -850,11 +889,15 @@ class FreeModelRouter:
                 res = self.call_by_provider(
                     provider, model, prompt, system, max_tokens, data_class=data_class
                 )
+                content_str = str(res.get("content", "")).strip()
+                if not content_str:
+                    raise ValueError("EMPTY_MODEL_OUTPUT: provider returned empty content")
                 parsed = self.validate_structured_output(
-                    res.get("content", ""), expect_json=expect_json, required_keys=required_keys
+                    content_str, expect_json=expect_json, required_keys=required_keys
                 )
                 if parsed is not None:
                     res["parsed_json"] = parsed
+                res["request_fingerprint"] = req_fp
                 self._log_run(
                     job_id=job_id,
                     task=role,
@@ -863,12 +906,12 @@ class FreeModelRouter:
                     attempt=res.get("attempts", 1),
                     status="OK",
                     prompt=prompt,
-                    output=res.get("content", ""),
+                    output=content_str,
                     cost_usd=res.get("cost_usd", 0.0),
                 )
-                if job_id:
+                if ckpt_path:
                     self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
-                    (self.checkpoint_dir / f"{job_id}.json").write_text(
+                    ckpt_path.write_text(
                         json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8"
                     )
                 return res
