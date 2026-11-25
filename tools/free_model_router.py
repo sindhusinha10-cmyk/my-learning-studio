@@ -249,9 +249,9 @@ class FreeModelRouter:
                 self.opencode_keys.append(s)
 
         # 5. Cline (WorkOS token from ~/.cline/data/settings/providers.json)
-        cline_cfg = pathlib.Path.home() / ".cline" / "data" / "settings" / "providers.json"
-        if cline_cfg.exists():
-            try:
+        try:
+            cline_cfg = pathlib.Path.home() / ".cline" / "data" / "settings" / "providers.json"
+            if cline_cfg.exists():
                 data = json.loads(cline_cfg.read_text(encoding="utf-8"))
                 tok = (
                     data.get("providers", {})
@@ -262,8 +262,8 @@ class FreeModelRouter:
                 )
                 if tok:
                     self.cline_token = tok
-            except Exception:
-                pass
+        except Exception:
+            pass
 
         # 6. Load approved secret references from .env.keys and environment
         env_map = self._load_env_file()
