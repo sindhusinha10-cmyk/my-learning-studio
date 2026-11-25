@@ -11,21 +11,54 @@ Workers AI, OpenRouter, Cline, and OpenCode. CometAPI is excluded (metered).
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 import pathlib
+import random
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 DEFAULT_PAT_DIR = pathlib.Path(r"C:\Users\AkshatSinha\Documents\avd\pat avd")
+DEFAULT_ENV_KEYS = REPO_ROOT / ".env.keys"
+DEFAULT_LOG_FILE = REPO_ROOT / "work" / "factory" / "logs" / "api_router_runs.jsonl"
+DEFAULT_CHECKPOINT_DIR = REPO_ROOT / "work" / "factory" / "logs" / "checkpoints"
 
 # Strict zero-cost allowlists (no paid spillover)
 COARENA_FREE_MODELS = {
     "deepseek-v4-1-flash-1017",
     "gemini-3-8-flash",
     "gpt-6-luna",
+}
+
+GEMINI_FREE_MODELS = {
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-2.0-flash-lite",
+    "gemini-1.5-flash",
+}
+
+NVIDIA_FREE_MODELS = {
+    "nvidia/llama-3.1-nemotron-70b-instruct",
+    "meta/llama-3.3-70b-instruct",
+    "qwen/qwen2.5-coder-32b-instruct",
+    "deepseek-ai/deepseek-r1",
+}
+
+KILO_FREE_MODELS = {
+    "kilo-auto/free",
+}
+
+# Data-class provider permissions: restricted_source cannot fail over to unpermitted providers
+DATA_CLASS_ALLOWED_PROVIDERS = {
+    "public": {"gemini", "openrouter", "nvidia", "cloudflare", "coarena", "cline", "opencode", "kilo"},
+    "internal": {"gemini", "openrouter", "nvidia", "cloudflare", "coarena", "cline", "opencode", "kilo"},
+    "restricted_source": {"cloudflare"},  # Only explicitly permitted zero-retention/internal routes
 }
 
 CLOUDFLARE_FREE_TEXT_MODELS = {
@@ -88,6 +121,19 @@ ROLE_ROUTES = {
         ("coarena", "deepseek-v4-1-flash-1017"),
         ("opencode", "deepseek-v4.1-flash-free"),
     ],
+    "research": [
+        ("gemini", "gemini-2.5-flash"),
+        ("openrouter", "google/gemma-4-31b-it:free"),
+        ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"),
+        ("kilo", "kilo-auto/free"),
+        ("cloudflare", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
+    ],
+    "extraction": [
+        ("gemini", "gemini-2.5-flash"),
+        ("openrouter", "baidu/ernie-5.5-flash-preview:free"),
+        ("openrouter", "google/gemma-4-26b-a4b-it:free"),
+        ("cloudflare", "@cf/qwen/qwen2.5-coder-32b-instruct"),
+    ],
 }
 
 
@@ -97,15 +143,40 @@ def mask_key(k: str) -> str:
     return f"{k[:6]}...{k[-4:]}"
 
 
+def redact_secrets(text: str) -> str:
+    """Remove any accidental API key/token patterns from error strings or logs."""
+    if not text:
+        return ""
+    text = re.sub(r"key=[A-Za-z0-9_\-]+", "key=***", text)
+    text = re.sub(r"Bearer\s+[A-Za-z0-9_\-\.]+", "Bearer ***", text)
+    text = re.sub(r"(AIza[A-Za-z0-9_\-]{10,}|sk-[A-Za-z0-9_\-]{10,}|nvapi-[A-Za-z0-9_\-]{10,}|cfat_[A-Za-z0-9]+|coa_[A-Za-z0-9]+)", "***", text)
+    return text
+
+
 class FreeModelRouter:
-    def __init__(self, pat_dir: pathlib.Path | None = None):
+    def __init__(
+        self,
+        pat_dir: pathlib.Path | None = None,
+        env_keys_path: pathlib.Path | None = None,
+        log_file: pathlib.Path | None = None,
+        checkpoint_dir: pathlib.Path | None = None,
+        max_retries: int = 2,
+    ):
         env_dir = os.environ.get("PAT_AVD_DIR")
         self.pat_dir = pathlib.Path(pat_dir or env_dir or DEFAULT_PAT_DIR)
+        self.env_keys_path = pathlib.Path(env_keys_path or DEFAULT_ENV_KEYS)
+        self.log_file = pathlib.Path(log_file or DEFAULT_LOG_FILE)
+        self.checkpoint_dir = pathlib.Path(checkpoint_dir or DEFAULT_CHECKPOINT_DIR)
+        self.max_retries = max_retries
         self.coarena_keys: list[str] = []
         self.cf_pairs: list[tuple[str, str]] = []
         self.openrouter_keys: list[str] = []
         self.opencode_keys: list[str] = []
+        self.gemini_keys: list[str] = []
+        self.nvidia_keys: list[str] = []
+        self.kilo_tokens: list[str] = []
         self.cline_token: str | None = None
+        self.auth_failed_routes: set[str] = set()
         self._load_credentials()
 
     def _read_text(self, filename: str) -> str:
@@ -113,6 +184,21 @@ class FreeModelRouter:
         if p.exists():
             return p.read_text(encoding="utf-8", errors="ignore")
         return ""
+
+    def _load_env_file(self) -> dict[str, str]:
+        env_map: dict[str, str] = {}
+        if not self.env_keys_path.exists():
+            return env_map
+        for line in self.env_keys_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            s = line.strip()
+            if not s or s.startswith("#") or "=" not in s:
+                continue
+            k, v = s.split("=", 1)
+            k = k.strip()
+            v = v.strip().strip('"').strip("'")
+            if k and v:
+                env_map[k] = v
+        return env_map
 
     def _load_credentials(self) -> None:
         # 1. Coarena
@@ -179,6 +265,34 @@ class FreeModelRouter:
             except Exception:
                 pass
 
+        # 6. Load approved secret references from .env.keys and environment
+        env_map = self._load_env_file()
+        for kname in ("GEMINI_API_KEY_1", "GEMINI_API_KEY_2", "GEMINI_API_KEY_3", "GEMINI_API_KEY", "GOOGLE_API_KEY"):
+            val = env_map.get(kname) or os.environ.get(kname, "").strip()
+            if val and val not in self.gemini_keys:
+                self.gemini_keys.append(val)
+
+        nv_val = env_map.get("NVIDIA_API_KEY") or os.environ.get("NVIDIA_API_KEY", "").strip()
+        if nv_val and nv_val not in self.nvidia_keys:
+            self.nvidia_keys.append(nv_val)
+
+        or_val = env_map.get("OPENROUTER_API_KEY")
+        if or_val and or_val not in self.openrouter_keys:
+            self.openrouter_keys.append(or_val)
+
+        kilo_val = env_map.get("KILO_TOKEN") or os.environ.get("KILO_TOKEN", "").strip()
+        if kilo_val and kilo_val not in self.kilo_tokens:
+            self.kilo_tokens.append(kilo_val)
+
+        oc_val = env_map.get("OPENCODE_TOKEN")
+        if oc_val and oc_val not in self.opencode_keys:
+            self.opencode_keys.append(oc_val)
+
+        cf_tok = env_map.get("CLOUDFLARE_API_TOKEN")
+        cf_acc = env_map.get("CLOUDFLARE_ACCOUNT_ID") or os.environ.get("CF_ACCOUNT_ID", "").strip()
+        if cf_tok and cf_acc and (cf_acc, cf_tok) not in self.cf_pairs:
+            self.cf_pairs.append((cf_acc, cf_tok))
+
     def _http_json(
         self,
         url: str,
@@ -192,6 +306,72 @@ class FreeModelRouter:
             body = json.loads(resp.read().decode("utf-8"))
             resp_headers = {k.lower(): v for k, v in resp.headers.items()}
             return body, resp_headers
+
+    def _request_with_retries(
+        self,
+        url: str,
+        headers: dict[str, str],
+        payload: dict | None = None,
+        timeout: int = 30,
+    ) -> tuple[dict, dict[str, str], int]:
+        """Execute HTTP JSON request with bounded retries/backoff and Retry-After support."""
+        attempts = 0
+        last_err: Exception | None = None
+        while attempts <= self.max_retries:
+            attempts += 1
+            try:
+                body, resp_headers = self._http_json(url, headers, payload, timeout=timeout)
+                return body, resp_headers, attempts
+            except urllib.error.HTTPError as e:
+                if e.code in (401, 403):
+                    raise
+                if e.code in (429, 502, 503, 504) and attempts <= self.max_retries:
+                    retry_after = e.headers.get("Retry-After") if e.headers else None
+                    delay = float(retry_after) if (retry_after and retry_after.isdigit()) else (0.5 * (2 ** (attempts - 1)) + random.uniform(0, 0.25))
+                    time.sleep(min(delay, 10.0))
+                    last_err = e
+                    continue
+                raise
+            except (urllib.error.URLError, TimeoutError) as e:
+                if attempts <= self.max_retries:
+                    time.sleep(0.5 * (2 ** (attempts - 1)))
+                    last_err = e
+                    continue
+                raise
+        if last_err:
+            raise last_err
+        raise RuntimeError("Request failed after retries")
+
+    def _log_run(
+        self,
+        *,
+        job_id: str | None,
+        task: str,
+        provider: str,
+        model: str,
+        attempt: int,
+        status: str,
+        prompt: str,
+        output: str = "",
+        cost_usd: float | str = 0.0,
+        error: str = "",
+    ) -> None:
+        self.log_file.parent.mkdir(parents=True, exist_ok=True)
+        record = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "job_id": job_id,
+            "task": task,
+            "provider": provider,
+            "model": model,
+            "attempt": attempt,
+            "status": status,
+            "input_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:16],
+            "output_sha256": hashlib.sha256(output.encode("utf-8")).hexdigest()[:16] if output else None,
+            "cost_usd": cost_usd,
+            "error": redact_secrets(error)[:300] if error else "",
+        }
+        with self.log_file.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
 
     def call_coarena(
         self,
@@ -428,6 +608,182 @@ class FreeModelRouter:
                 raise RuntimeError(last_err)
         raise RuntimeError(f"All OpenCode keys failed: {last_err}")
 
+    def call_gemini(
+        self,
+        model: str,
+        prompt: str,
+        system: str | None = None,
+        max_tokens: int = 1024,
+    ) -> dict:
+        if model not in GEMINI_FREE_MODELS:
+            raise ValueError(f"BLOCKED_UNKNOWN_OR_PAID_COST: Gemini model '{model}' not in free allowlist.")
+        if "gemini" in self.auth_failed_routes:
+            raise RuntimeError("AUTH_FAILED: Gemini route disabled after auth failure.")
+        if not self.gemini_keys:
+            raise RuntimeError("No Gemini API keys found in .env.keys or environment")
+
+        payload: dict = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"maxOutputTokens": max_tokens},
+        }
+        if system:
+            payload["systemInstruction"] = {"parts": [{"text": system}]}
+
+        last_err = None
+        for idx, key in enumerate(self.gemini_keys):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+            try:
+                body, _, attempts = self._request_with_retries(
+                    url,
+                    headers={"Content-Type": "application/json"},
+                    payload=payload,
+                )
+                candidates = body.get("candidates", [])
+                parts = candidates[0].get("content", {}).get("parts", []) if candidates else []
+                text = "".join(p.get("text", "") for p in parts)
+                return {
+                    "provider": "gemini",
+                    "model": model,
+                    "key_slot": idx + 1,
+                    "attempts": attempts,
+                    "content": text,
+                    "cost_usd": 0.0,
+                }
+            except urllib.error.HTTPError as e:
+                err_txt = redact_secrets(e.read().decode("utf-8", errors="ignore")[:180])
+                last_err = f"HTTP {e.code}: {err_txt}"
+                if e.code in (401, 403):
+                    continue
+                if e.code == 429:
+                    continue
+                raise RuntimeError(last_err)
+        if last_err and ("401" in last_err or "403" in last_err):
+            self.auth_failed_routes.add("gemini")
+        raise RuntimeError(f"All Gemini keys failed: {last_err}")
+
+    def call_nvidia(
+        self,
+        model: str,
+        prompt: str,
+        system: str | None = None,
+        max_tokens: int = 1024,
+    ) -> dict:
+        if model not in NVIDIA_FREE_MODELS:
+            raise ValueError(f"BLOCKED_UNKNOWN_OR_PAID_COST: NVIDIA model '{model}' not in free allowlist.")
+        if "nvidia" in self.auth_failed_routes:
+            raise RuntimeError("AUTH_FAILED: NVIDIA route disabled after auth failure.")
+        if not self.nvidia_keys:
+            raise RuntimeError("No NVIDIA_API_KEY found in .env.keys or environment")
+
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+
+        last_err = None
+        for idx, key in enumerate(self.nvidia_keys):
+            try:
+                body, _, attempts = self._request_with_retries(
+                    "https://integrate.api.nvidia.com/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {key}",
+                        "Content-Type": "application/json",
+                    },
+                    payload={"model": model, "messages": messages, "max_tokens": max_tokens},
+                )
+                msg = body["choices"][0]["message"]
+                content = msg.get("content") or msg.get("reasoning_content") or ""
+                return {
+                    "provider": "nvidia",
+                    "model": model,
+                    "key_slot": idx + 1,
+                    "attempts": attempts,
+                    "content": content,
+                    "cost_usd": 0.0,
+                }
+            except urllib.error.HTTPError as e:
+                err_txt = redact_secrets(e.read().decode("utf-8", errors="ignore")[:180])
+                last_err = f"HTTP {e.code}: {err_txt}"
+                if e.code in (401, 403):
+                    self.auth_failed_routes.add("nvidia")
+                    raise RuntimeError(f"AUTH_FAILED: {last_err}")
+                if e.code == 429:
+                    continue
+                raise RuntimeError(last_err)
+        raise RuntimeError(f"All NVIDIA keys failed: {last_err}")
+
+    def call_kilo(
+        self,
+        model: str,
+        prompt: str,
+        system: str | None = None,
+        max_tokens: int = 1024,
+    ) -> dict:
+        if model not in KILO_FREE_MODELS and ":free" not in model:
+            raise ValueError(f"BLOCKED_UNKNOWN_OR_PAID_COST: Kilo model '{model}' not in free allowlist.")
+        if "kilo" in self.auth_failed_routes:
+            raise RuntimeError("AUTH_FAILED: Kilo route disabled after auth failure.")
+        if not self.kilo_tokens:
+            raise RuntimeError("No KILO_TOKEN found in .env.keys or environment")
+
+        messages = []
+        if system:
+            messages.append({"role": "system", "content": system})
+        messages.append({"role": "user", "content": prompt})
+
+        last_err = None
+        for idx, tok in enumerate(self.kilo_tokens):
+            try:
+                body, _, attempts = self._request_with_retries(
+                    "https://api.kilo.ai/api/gateway/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {tok}",
+                        "Content-Type": "application/json",
+                    },
+                    payload={"model": model, "messages": messages, "max_tokens": max_tokens},
+                )
+                msg = body["choices"][0]["message"]
+                content = msg.get("content") or msg.get("reasoning_content") or msg.get("reasoning") or ""
+                return {
+                    "provider": "kilo",
+                    "model": model,
+                    "key_slot": idx + 1,
+                    "attempts": attempts,
+                    "content": content,
+                    "cost_usd": 0.0,
+                }
+            except urllib.error.HTTPError as e:
+                err_txt = redact_secrets(e.read().decode("utf-8", errors="ignore")[:180])
+                last_err = f"HTTP {e.code}: {err_txt}"
+                if e.code in (401, 403):
+                    self.auth_failed_routes.add("kilo")
+                    raise RuntimeError(f"AUTH_FAILED: {last_err}")
+                raise RuntimeError(last_err)
+        raise RuntimeError(f"All Kilo tokens failed: {last_err}")
+
+    def validate_structured_output(
+        self,
+        content: str,
+        expect_json: bool = False,
+        required_keys: list[str] | None = None,
+    ) -> dict | None:
+        if not expect_json and not required_keys:
+            return None
+        text = content.strip()
+        if text.startswith("```"):
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.DOTALL).strip()
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError as e:
+            raise ValueError(f"STRUCTURED_OUTPUT_INVALID_JSON: {e}")
+        if required_keys:
+            if not isinstance(parsed, dict):
+                raise ValueError("STRUCTURED_OUTPUT_NOT_OBJECT: expected JSON object")
+            missing = [k for k in required_keys if k not in parsed or parsed[k] in (None, "", [])]
+            if missing:
+                raise ValueError(f"STRUCTURED_OUTPUT_MISSING_KEYS: {missing}")
+        return parsed
+
     def call_by_provider(
         self,
         provider: str,
@@ -435,7 +791,13 @@ class FreeModelRouter:
         prompt: str,
         system: str | None = None,
         max_tokens: int = 1024,
+        data_class: str = "internal",
     ) -> dict:
+        allowed = DATA_CLASS_ALLOWED_PROVIDERS.get(data_class, set())
+        if provider not in allowed:
+            raise PermissionError(
+                f"DATA_RESTRICTION_BLOCKED: provider '{provider}' is not permitted for data_class='{data_class}'"
+            )
         if provider == "coarena":
             return self.call_coarena(model, prompt, system, max_tokens)
         if provider == "cloudflare":
@@ -446,6 +808,12 @@ class FreeModelRouter:
             return self.call_cline(model, prompt, system, max_tokens)
         if provider == "opencode":
             return self.call_opencode(model, prompt, system, max_tokens)
+        if provider == "gemini":
+            return self.call_gemini(model, prompt, system, max_tokens)
+        if provider == "nvidia":
+            return self.call_nvidia(model, prompt, system, max_tokens)
+        if provider == "kilo":
+            return self.call_kilo(model, prompt, system, max_tokens)
         raise ValueError(f"Unknown or disallowed provider: {provider}")
 
     def call_role(
@@ -454,15 +822,70 @@ class FreeModelRouter:
         prompt: str,
         system: str | None = None,
         max_tokens: int = 1024,
+        data_class: str = "internal",
+        job_id: str | None = None,
+        force: bool = False,
+        expect_json: bool = False,
+        required_keys: list[str] | None = None,
     ) -> dict:
         if role not in ROLE_ROUTES:
             raise ValueError(f"Unknown role '{role}'. Choose from: {sorted(ROLE_ROUTES)}")
+        if job_id and not force:
+            ckpt = self.checkpoint_dir / f"{job_id}.json"
+            if ckpt.exists():
+                cached = json.loads(ckpt.read_text(encoding="utf-8"))
+                cached["deduplicated"] = True
+                return cached
+
         errors = []
+        allowed = DATA_CLASS_ALLOWED_PROVIDERS.get(data_class, set())
         for provider, model in ROLE_ROUTES[role]:
+            if provider not in allowed:
+                errors.append(f"{provider}/{model}: skipped by data_class={data_class}")
+                continue
+            if provider in self.auth_failed_routes:
+                errors.append(f"{provider}/{model}: skipped (AUTH_FAILED)")
+                continue
             try:
-                return self.call_by_provider(provider, model, prompt, system, max_tokens)
+                res = self.call_by_provider(
+                    provider, model, prompt, system, max_tokens, data_class=data_class
+                )
+                parsed = self.validate_structured_output(
+                    res.get("content", ""), expect_json=expect_json, required_keys=required_keys
+                )
+                if parsed is not None:
+                    res["parsed_json"] = parsed
+                self._log_run(
+                    job_id=job_id,
+                    task=role,
+                    provider=provider,
+                    model=model,
+                    attempt=res.get("attempts", 1),
+                    status="OK",
+                    prompt=prompt,
+                    output=res.get("content", ""),
+                    cost_usd=res.get("cost_usd", 0.0),
+                )
+                if job_id:
+                    self.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+                    (self.checkpoint_dir / f"{job_id}.json").write_text(
+                        json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8"
+                    )
+                return res
             except Exception as e:
-                errors.append(f"{provider}/{model}: {e}")
+                err_msg = redact_secrets(str(e))
+                self._log_run(
+                    job_id=job_id,
+                    task=role,
+                    provider=provider,
+                    model=model,
+                    attempt=1,
+                    status="FAILED",
+                    prompt=prompt,
+                    cost_usd=0.0,
+                    error=err_msg,
+                )
+                errors.append(f"{provider}/{model}: {err_msg}")
         raise RuntimeError("FREE_CAPACITY_UNAVAILABLE: " + " | ".join(errors))
 
     def translate_hindi(
@@ -543,11 +966,15 @@ class FreeModelRouter:
     def check_limits(self) -> dict:
         report: dict = {
             "pat_dir": str(self.pat_dir),
+            "env_keys_present": self.env_keys_path.exists(),
             "loaded_counts": {
                 "coarena_keys": len(self.coarena_keys),
                 "cloudflare_accounts": len(self.cf_pairs),
                 "openrouter_keys": len(self.openrouter_keys),
                 "opencode_keys": len(self.opencode_keys),
+                "gemini_keys": len(self.gemini_keys),
+                "nvidia_keys": len(self.nvidia_keys),
+                "kilo_tokens": len(self.kilo_tokens),
                 "cline_session": bool(self.cline_token),
             },
             "coarena_limits": [],
@@ -609,7 +1036,7 @@ def main() -> int:
     p_chat.add_argument("--role", choices=sorted(ROLE_ROUTES.keys()), help="Sub-agent role chain.")
     p_chat.add_argument(
         "--provider",
-        choices=["coarena", "cloudflare", "openrouter", "cline", "opencode"],
+        choices=["coarena", "cloudflare", "openrouter", "cline", "opencode", "gemini", "nvidia", "kilo"],
         help="Explicit provider.",
     )
     p_chat.add_argument("--model", help="Explicit model ID (requires --provider).")
@@ -617,6 +1044,11 @@ def main() -> int:
     p_chat.add_argument("--prompt", help="Prompt text.")
     p_chat.add_argument("--prompt-file", help="Path to UTF-8 text file containing prompt.")
     p_chat.add_argument("--max-tokens", type=int, default=2048)
+    p_chat.add_argument("--data-class", choices=["public", "internal", "restricted_source"], default="internal")
+    p_chat.add_argument("--job-id", help="Optional idempotent job ID for checkpointing.")
+    p_chat.add_argument("--force", action="store_true", help="Bypass checkpoint cache for job-id.")
+    p_chat.add_argument("--expect-json", action="store_true", help="Validate response as JSON.")
+    p_chat.add_argument("--required-keys", nargs="*", help="Required JSON keys.")
 
     p_tr = sub.add_parser("translate", help="Translate between English and Hindi via Cloudflare IndicTrans2.")
     p_tr.add_argument("--text", required=True)
@@ -648,10 +1080,32 @@ def main() -> int:
             if not args.model:
                 raise SystemExit("--model is required when --provider is specified")
             res = router.call_by_provider(
-                args.provider, args.model, prompt_text, args.system, args.max_tokens
+                args.provider,
+                args.model,
+                prompt_text,
+                args.system,
+                args.max_tokens,
+                data_class=args.data_class,
             )
+            parsed = router.validate_structured_output(
+                res.get("content", ""),
+                expect_json=args.expect_json,
+                required_keys=args.required_keys,
+            )
+            if parsed is not None:
+                res["parsed_json"] = parsed
         elif args.role:
-            res = router.call_role(args.role, prompt_text, args.system, args.max_tokens)
+            res = router.call_role(
+                args.role,
+                prompt_text,
+                args.system,
+                args.max_tokens,
+                data_class=args.data_class,
+                job_id=args.job_id,
+                force=args.force,
+                expect_json=args.expect_json,
+                required_keys=args.required_keys,
+            )
         else:
             raise SystemExit("Provide either --role or (--provider and --model)")
         print(json.dumps(res, indent=2, ensure_ascii=False))

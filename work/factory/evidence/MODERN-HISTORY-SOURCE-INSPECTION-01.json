@@ -1,0 +1,682 @@
+{
+  "inspected_count": 25,
+  "sources": [
+    {
+      "filename": "1.MODERNHISTORYSlides (1).pdf",
+      "path": "history/resource/modern/1.MODERNHISTORYSlides (1).pdf",
+      "size_bytes": 13908431,
+      "sha256": "887c81b946ca96665aabde9d2f2f642717af14ebd2f31e7bcf759acc81ba48cb",
+      "pages": 215,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 35,
+          "preview": "MODERN  Presented By: Arti Chhawari"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 21,
+          "preview": "Aurangzeb (1658-1707)"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 6,
+          "preview": "Mysore"
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "10.ModernHistory-1927-35supM.pdf",
+      "path": "history/resource/modern/10.ModernHistory-1927-35supM.pdf",
+      "size_bytes": 17491590,
+      "sha256": "84c543dbc2c96c6fd1bcf621fe8d929be6666858df787ec13a000ae179c3cfa6",
+      "pages": 29,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 29,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "11.ModernHistory-1935-47supM.pdf",
+      "path": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+      "size_bytes": 18916523,
+      "sha256": "aa3b96685af6d26da6f8860fb431b51e904728a59ab7dee1717051ade030acca",
+      "pages": 30,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 30,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "12.NewspapersandJournals.pdf",
+      "path": "history/resource/modern/12.NewspapersandJournals.pdf",
+      "size_bytes": 2403948,
+      "sha256": "5bf5cdc7c1d843695e81e8fed8760aea4df4e49077e2c419f65be6097e967637",
+      "pages": 2,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 2,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "13.reformers.pdf",
+      "path": "history/resource/modern/13.reformers.pdf",
+      "size_bytes": 323139,
+      "sha256": "b64b21bda2d47e540f29055d2d2f22cfa33f93c32f4d043298fcb9b0019764be",
+      "pages": 8,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 2997,
+          "preview": "1    Socio- Cultural Reform Movements  1. Socio-Cultural Reform Movements and th"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 3353,
+          "preview": "The  nucleus  for  this  movement  was  provided  by  the  Dayananda  Anglo-Vedi"
+        },
+        {
+          "pdf_index_1based": 8,
+          "chars": 1695,
+          "preview": "8    In India, the movement became somewhat popular with the election of Annie  "
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "14.TheRevoltof1857.pdf",
+      "path": "history/resource/modern/14.TheRevoltof1857.pdf",
+      "size_bytes": 240947,
+      "sha256": "45200dfb63cd55d924ed6de35a578fb9306b05d4c74a0ada8ea4343fdec5cfea",
+      "pages": 7,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 2099,
+          "preview": "Arti Chhawari  The Revolt of 1857  1. Simmering Discontent-  The simmering disco"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 2043,
+          "preview": "Arti Chhawari  i. Big zamindars acted as “break-waters to storm”; even Awadh tal"
+        },
+        {
+          "pdf_index_1based": 7,
+          "chars": 1180,
+          "preview": "Arti Chhawari  creed. It was alsopromised that old Indian rights, customs and pr"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "15.tribalandpeasantsrevolt.pdf",
+      "path": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+      "size_bytes": 2679836,
+      "sha256": "f4c4243bef941c5d14d8357b406530aeabdeb2898a246352bd33760a765a50dd",
+      "pages": 2,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 2,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "2.ModernHistory-syllabus (1).pdf",
+      "path": "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
+      "size_bytes": 331552,
+      "sha256": "2c6db25fda723ca4537b5c161c7ad806e3787758ff048163131dac6eb2bdde6a",
+      "pages": 15,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 123,
+          "preview": "UPSC CSE- Modern History Arti Chhawari      Modern Indian  History  UPSC CSE  (P"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 959,
+          "preview": "UPSC CSE- Modern History Arti Chhawari    Open competitive exam for civil servic"
+        },
+        {
+          "pdf_index_1based": 15,
+          "chars": 575,
+          "preview": "UPSC CSE- Modern History Arti Chhawari       Bharat Stree Mahamandal     Women I"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "3.Governors1773-1828infographic.pdf",
+      "path": "history/resource/modern/3.Governors1773-1828infographic.pdf",
+      "size_bytes": 8907685,
+      "sha256": "3f92187a22855d797f5bf9419e4260ba73cf26fc8ff246229b71e9a0c8c7f3a5",
+      "pages": 5,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "4.GGofIndia1833-1856infographics.pdf",
+      "path": "history/resource/modern/4.GGofIndia1833-1856infographics.pdf",
+      "size_bytes": 7624897,
+      "sha256": "7dad676454d2a7b56ea2e9f34eb1ed16148b0e77307dfb51fd73fb1a6cd7ba50",
+      "pages": 4,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 4,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "5.Viceroys1856-1948infographics.pdf",
+      "path": "history/resource/modern/5.Viceroys1856-1948infographics.pdf",
+      "size_bytes": 16910909,
+      "sha256": "bc542c7c65e7f8097de2a25932935412f39d002e96df16ce220a177d50b42c9b",
+      "pages": 10,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 10,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf",
+      "path": "history/resource/modern/6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf",
+      "size_bytes": 17937403,
+      "sha256": "f1155291dac3ff1c28b9747f982ef70866f863b5d5460a1cd73c82becc5ddb0a",
+      "pages": 26,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 26,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "7.ModeratePhase1858-1905.pdf",
+      "path": "history/resource/modern/7.ModeratePhase1858-1905.pdf",
+      "size_bytes": 300192,
+      "sha256": "536737707242b48f62356a2298b26e656a81f48e62857b09b66ec25a6207becf",
+      "pages": 11,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 1913,
+          "preview": "Moderate Phase  1. Foundation of Indian National Congress     The final shape t"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 2008,
+          "preview": "  swaraj to be the goal of national movement;     direct political action requ"
+        },
+        {
+          "pdf_index_1based": 11,
+          "chars": 549,
+          "preview": "i. Lord Morley said, “If it could be said that this chapter of reforms led direc"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "8.ModernHistory-1905-1918supM.pdf",
+      "path": "history/resource/modern/8.ModernHistory-1905-1918supM.pdf",
+      "size_bytes": 13821050,
+      "sha256": "abdac08189314a1650f1c0027013ab6416d13487097059126c6c8b51dd132797",
+      "pages": 14,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 14,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "9.ModernHistory-1918-27supM.pdf",
+      "path": "history/resource/modern/9.ModernHistory-1918-27supM.pdf",
+      "size_bytes": 7705064,
+      "sha256": "14034783e437da35e121278d58b8de81f59bcd320a38937954f7de80c05fc11e",
+      "pages": 9,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 9,
+          "chars": 0,
+          "preview": ""
+        }
+      ],
+      "readability": "SCAN_OR_WATERMARK_OCR_NEEDED"
+    },
+    {
+      "filename": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "path": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "size_bytes": 15055185,
+      "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "pages": 616,
+      "pdf_title": "A New Look at Modern Indian History (From 1707 to The Modern Times), 32e",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 73,
+          "preview": "Join Our Telegram Channel  https://t.me/UPSCMaterials For Instant Updates"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 73,
+          "preview": "Join Our Telegram Channel  https://t.me/UPSCMaterials For Instant Updates"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 73,
+          "preview": "Join Our Telegram Channel  https://t.me/UPSCMaterials For Instant Updates"
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 73,
+          "preview": "Join Our Telegram Channel  https://t.me/UPSCMaterials For Instant Updates"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "path": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "size_bytes": 13603749,
+      "sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "pages": 481,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 46,
+          "preview": "Ishita Banerjee-Dube A History of Modern indiA"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 721,
+          "preview": "Contents List of Photographs, Maps and Figures  ix About the Author xi Acknowled"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 3995,
+          "preview": "A History of Modern indiA xvi focus is on the exploration and interpretation of "
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 3694,
+          "preview": "35 The Colourful World of The eighTeenTh CenTury that defied categorization.  Lu"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "NCERT_Class_12_History_Part3_Modern.pdf",
+      "path": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "size_bytes": 7657050,
+      "sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "pages": 178,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 0,
+          "preview": ""
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 3876,
+          "preview": "259 r \u0000 ✁ \u0000 ✂ ✄ \u0000 ☎ \u0000 ✆ ✝ ✂ ☎ ✞ ✟ ✠ ✡ ☛ \u0000 r\u0000 ✁ \u0000 ✂✄ \u0000 ☎ \u0000 ✆✝ ✂ ☎ ☞ ✠ ✡ ☛ \u0000 ✌ ✡ ✝"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 2578,
+          "preview": "THEMES IN INDIAN HISTORY – PART III270 ✷\u0000 ✷ ✁✂✄ ☎ ✆✝ ✞ ✂✆✟ ✠ ✡ ☛ ☞ ✌✝ ✄✄✍ ✠✄ ✞ ✞"
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 2404,
+          "preview": "305 4. Repression ■ \u0000 ✁ ✂ ✄ ☎ ✆ ✝ ✞ ✟ ✞✠ ✡ ✝ ☎ ☎ ✝ ✄ ✄ ✠☛ ☞ \u0000 ✂ \u0000 ✌✝ \u0000 ✍✆ ✌✝ ✎ ✆"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "size_bytes": 4827155,
+      "sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "pages": 805,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 317,
+          "preview": "i A Brief History of Modern India by Rajiv Ahir I.P.S. With contributions from R"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 655,
+          "preview": "Contents Unit I SOURCES AND APPROACHES 1 Chapter 1 Sources for the History of Mo"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 984,
+          "preview": "(xvi) Contents Revolutionary Activities Abroad 321 Decline 325 Summary 326 Chapt"
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 1746,
+          "preview": "20 20     A Brief History of Modern India developed mutual hatred among these gr"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "Spectrum_Modern_India_2020_Edition.pdf",
+      "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "size_bytes": 3872588,
+      "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pages": 879,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 265,
+          "preview": "A Brief History of Modern India by Rajiv Ahir I.P.S. With contributions from R. "
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 972,
+          "preview": "Contents Feminist Historiography 18 Summary 19 UNIT 2 ADVENT OF EUROPEANS AND 21"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 1262,
+          "preview": "Contents Evaluation of Khilafat Non-Cooperation Movement 338 Summary 339 Chapter"
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 735,
+          "preview": "20 20 ✫✫✫✫✫ A Brief History of Modern India Cambridge School envisages Indian na"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+      "path": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+      "size_bytes": 2283076,
+      "sha256": "65bfed8d911c5f8b8fdf852b6f0117c6dc14587cacb4fe6ab5ef41dee0cd269c",
+      "pages": 156,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 261,
+          "preview": "Page 1 of 156    www.AroraIAS.com  Telegram: https://t.me/Aroraias  Maid id care"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 630,
+          "preview": "Page 5 of 156    www.AroraIAS.com  Telegram: https://t.me/Aroraias  Maid id care"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 2823,
+          "preview": "Page 16 of 156    www.AroraIAS.com  Telegram: https://t.me/Aroraias  Maid id car"
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 3601,
+          "preview": "Page 51 of 156    www.AroraIAS.com  Telegram: https://t.me/Aroraias  Maid id car"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "Spectrum_Short_Notes.pdf",
+      "path": "history/resource/modern/Spectrum_Short_Notes.pdf",
+      "size_bytes": 1395857,
+      "sha256": "a0be2b5aa4735aa902eb504355d76f792bdf367437de1da340f2457294e99e5f",
+      "pages": 83,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 167,
+          "preview": "WWW.IASABHIYAN.COM  1   RAJESH NAYAK          SHORT NOTES FROM THE MODERN INDIAN"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 1512,
+          "preview": "WWW.IASABHIYAN.COM  5   RAJESH NAYAK    India Kisan Congress Sabha   Founded in"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 1453,
+          "preview": "WWW.IASABHIYAN.COM  9   RAJESH NAYAK    even ready to work for a self rule disco"
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 1409,
+          "preview": "WWW.IASABHIYAN.COM  3   RAJESH NAYAK    Social Evils in India  • Discrimination "
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "path": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "size_bytes": 3447271,
+      "sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "pages": 203,
+      "pdf_title": "Book.p65",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 1198,
+          "preview": "/G48/G49/G53/G54/G4F/G52/G59 Higher Secondary - Second Year Prepared as per reco"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 1411,
+          "preview": "SOME OF THE IMPORTANT GOVERNOR-GENERALS GOVERNORS-GENERAL OF FORT WILLIAM IN BEN"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 3326,
+          "preview": "Judicial Reforms In the work of judicial reorganization, Cornwallis secured the "
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 1632,
+          "preview": "● The Hindu Newspaper: How and What to study in it  ● 9 Step Strategy To Prepare"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "Udaan_Modern_History_2021.pdf",
+      "path": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "size_bytes": 3507014,
+      "sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "pages": 104,
+      "pdf_title": "",
+      "samples": [
+        {
+          "pdf_index_1based": 1,
+          "chars": 809,
+          "preview": "+91-7007-931-912/gid00086/gid00086/gid00086/gid00015/gid00078/gid00077/gid00075/"
+        },
+        {
+          "pdf_index_1based": 5,
+          "chars": 3383,
+          "preview": "“UDAAN”\t-\tQuick and Comprehensive Revision Series MODERN HISTORY  \t video.onlyia"
+        },
+        {
+          "pdf_index_1based": 16,
+          "chars": 1239,
+          "preview": "“UDAAN”\t-\tQuick and Comprehensive Revision Series MODERN HISTORY  \t video.onlyia"
+        },
+        {
+          "pdf_index_1based": 51,
+          "chars": 3639,
+          "preview": "“UDAAN”\t-\tQuick and Comprehensive Revision Series MODERN HISTORY  \t video.onlyia"
+        }
+      ],
+      "readability": "TEXT_EXTRACTABLE"
+    },
+    {
+      "filename": "Vision_2021_Modern_History.pdf",
+      "path": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "size_bytes": 5329981,
+      "sha256": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+      "readability": "UNREADABLE_ERROR",
+      "error": "File has not been decrypted"
+    }
+  ]
+}
