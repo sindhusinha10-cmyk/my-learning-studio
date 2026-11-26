@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="100%" height="auto" role="img" aria-labelledby="h26ResTitle h26ResDesc">
+  <title id="h26ResTitle">Chronological and Regional Resistance Network of Madhya Pradesh (1824-1949)</title>
+  <desc id="h26ResDesc">Six-node structural timeline charting anti-colonial uprisings in Madhya Pradesh from pre-1857 revolts and the 1857-1858 martyrs through Tantia Bhil, Jhanda Satyagraha 1923, Jungle Satyagrahas 1930, and Charan Paduka Massacre 1931.</desc>
+
+  <rect width="1000" height="540" fill="#FDFAF6" stroke="#CBD5E1" stroke-width="2" rx="10"/>
+  <rect x="20" y="16" width="960" height="50" fill="#7F1D1D" rx="6"/>
+  <text x="500" y="38" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#FFFFFF">SUBALTERN, TRIBAL &amp; REGIONAL FREEDOM STRUGGLE OF MADHYA PRADESH</text>
+  <text x="500" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#FECACA">Four Historical Waves: Pre-1857 Risings -&gt; 1857-58 War -&gt; Forest Guerrillas -&gt; Mass Satyagrahas &amp; Merger</text>
+
+  <!-- Timeline Spine -->
+  <line x1="60" y1="92" x2="940" y2="92" stroke="#B91C1C" stroke-width="3"/>
+  <circle cx="100" cy="92" r="7" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="260" cy="92" r="7" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="420" cy="92" r="7" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="580" cy="92" r="7" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="740" cy="92" r="7" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="900" cy="92" r="7" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Card 1: 1824-1858 Mahakoshal & Bundelkhand -->
+  <g transform="translate(20, 112)">
+    <rect width="152" height="385" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.6" rx="7"/>
+    <rect width="152" height="34" fill="#FEE2E2" rx="6"/>
+    <text x="76" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#991B1B">1. MAHAKOSHAL</text>
+    <text x="76" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#7F1D1D">Jabalpur &amp; Ramgarh</text>
+    <text x="8" y="52" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Shankar Shah &amp; Son</text>
+    <text x="8" y="66" font-family="Arial, sans-serif" font-size="9" fill="#334155">Gond royal line at Purwa;</text>
+    <text x="8" y="79" font-family="Arial, sans-serif" font-size="9" fill="#334155">composed patriotic verses;</text>
+    <text x="8" y="92" font-family="Arial, sans-serif" font-size="9" fill="#334155">executed by cannon at</text>
+    <text x="8" y="105" font-family="Arial, sans-serif" font-size="9" fill="#334155">Jabalpur (18 Sept, year</text>
+    <text x="8" y="116" font-family="Arial, sans-serif" font-size="9" fill="#334155">reported as 1857 or 1858).</text>
+    <text x="8" y="128" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Rani Avantibai Lodhi</text>
+    <text x="8" y="142" font-family="Arial, sans-serif" font-size="9" fill="#334155">Ramgarh (Mandla) queen;</text>
+    <text x="8" y="155" font-family="Arial, sans-serif" font-size="9" fill="#334155">won Battle of Kheri;</text>
+    <text x="8" y="168" font-family="Arial, sans-serif" font-size="9" fill="#334155">supreme sacrifice with</text>
+    <text x="8" y="181" font-family="Arial, sans-serif" font-size="9" fill="#334155">aide Girdhari Bai at</text>
+    <text x="8" y="194" font-family="Arial, sans-serif" font-size="9" fill="#334155">Devharigarh (20 Mar 1858).</text>
+    <text x="8" y="218" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Early Precursors:</text>
+    <text x="8" y="232" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Kunwar Chain Singh</text>
+    <text x="8" y="245" font-family="Arial, sans-serif" font-size="9" fill="#334155">(Sehore, 24 July 1824)</text>
+    <text x="8" y="260" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Bundela Revolt (1842):</text>
+    <text x="8" y="273" font-family="Arial, sans-serif" font-size="9" fill="#334155">Madhukar Shah, Hirde Shah</text>
+    <text x="8" y="368" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#B91C1C">3 June 1857: Neemuch start</text>
+  </g>
+
+  <!-- Card 2: Nimar & Barwani Bhil Heroes -->
+  <g transform="translate(181, 112)">
+    <rect width="152" height="385" fill="#FFFFFF" stroke="#B45309" stroke-width="1.6" rx="7"/>
+    <rect width="152" height="34" fill="#FEF3C7" rx="6"/>
+    <text x="76" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#92400E">2. NIMAR-BARWANI</text>
+    <text x="76" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#78350F">1857-1876 Bhil Uprising</text>
+    <text x="8" y="52" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Bhima Nayak</text>
+    <text x="8" y="66" font-family="Arial, sans-serif" font-size="9" fill="#334155">Panchmohali (Barwani);</text>
+    <text x="8" y="79" font-family="Arial, sans-serif" font-size="9" fill="#334155">controlled Sendhwa Ghat</text>
+    <text x="8" y="92" font-family="Arial, sans-serif" font-size="9" fill="#334155">on Bombay-Agra road;</text>
+    <text x="8" y="105" font-family="Arial, sans-serif" font-size="9" fill="#334155">aided Tatya Tope's</text>
+    <text x="8" y="118" font-family="Arial, sans-serif" font-size="9" fill="#334155">Narmada crossing; exiled</text>
+    <text x="8" y="131" font-family="Arial, sans-serif" font-size="9" fill="#334155">to Port Blair (d. 1876).</text>
+    <text x="8" y="156" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Khajya Nayak</text>
+    <text x="8" y="170" font-family="Arial, sans-serif" font-size="9" fill="#334155">Close comrade of Bhima</text>
+    <text x="8" y="183" font-family="Arial, sans-serif" font-size="9" fill="#334155">Nayak; commanded Bhil</text>
+    <text x="8" y="196" font-family="Arial, sans-serif" font-size="9" fill="#334155">bowmen at fierce</text>
+    <text x="8" y="209" font-family="Arial, sans-serif" font-size="9" fill="#334155">Battle of Ambapani</text>
+    <text x="8" y="222" font-family="Arial, sans-serif" font-size="9" fill="#334155">(11 April 1858); slain</text>
+    <text x="8" y="235" font-family="Arial, sans-serif" font-size="9" fill="#334155">through colonial deceit.</text>
+    <text x="8" y="262" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Mhow &amp; Amjhera:</text>
+    <text x="8" y="276" font-family="Arial, sans-serif" font-size="9" fill="#334155">Saadat Khan (Mhow);</text>
+    <text x="8" y="289" font-family="Arial, sans-serif" font-size="9" fill="#334155">Raja Bakhtawar Singh</text>
+    <text x="8" y="368" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#92400E">Memorial: Dhaba Bawdi</text>
+  </g>
+
+  <!-- Card 3: Guerrilla & 1858 -->
+  <g transform="translate(342, 112)">
+    <rect width="152" height="385" fill="#FFFFFF" stroke="#7C2D12" stroke-width="1.6" rx="7"/>
+    <rect width="152" height="34" fill="#FFEDD5" rx="6"/>
+    <text x="76" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#7C2D12">3. GUERRILLA &amp; 1858</text>
+    <text x="76" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#9A3412">Gwalior &amp; Patalpani</text>
+    <text x="8" y="52" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Jhalkari Bai &amp; Gwalior</text>
+    <text x="8" y="66" font-family="Arial, sans-serif" font-size="9" fill="#334155">Commander of Lakshmibai's</text>
+    <text x="8" y="79" font-family="Arial, sans-serif" font-size="9" fill="#334155">Durga Dal; disguised as</text>
+    <text x="8" y="92" font-family="Arial, sans-serif" font-size="9" fill="#334155">Rani against Hugh Rose.</text>
+    <text x="8" y="105" font-family="Arial, sans-serif" font-size="9" fill="#334155">Lakshmibai fell at Kotah-</text>
+    <text x="8" y="118" font-family="Arial, sans-serif" font-size="9" fill="#334155">ki-Sarai (18 June 1858);</text>
+    <text x="8" y="131" font-family="Arial, sans-serif" font-size="9" fill="#334155">Tatya Tope hanged at</text>
+    <text x="8" y="144" font-family="Arial, sans-serif" font-size="9" fill="#334155">Shivpuri (18 April 1859).</text>
+    <text x="8" y="170" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Tantia Bhil (Tantia Mama)</text>
+    <text x="8" y="184" font-family="Arial, sans-serif" font-size="9" fill="#334155">Active late 1870s-1889</text>
+    <text x="8" y="197" font-family="Arial, sans-serif" font-size="9" fill="#334155">in East Nimar &amp; Satpura;</text>
+    <text x="8" y="210" font-family="Arial, sans-serif" font-size="9" fill="#334155">'Robin Hood' press epithet;</text>
+    <text x="8" y="223" font-family="Arial, sans-serif" font-size="9" fill="#334155">redistributed grain to</text>
+    <text x="8" y="236" font-family="Arial, sans-serif" font-size="9" fill="#334155">indebted tribals; executed</text>
+    <text x="8" y="249" font-family="Arial, sans-serif" font-size="9" fill="#334155">4 Dec 1889 (Jabalpur).</text>
+    <text x="8" y="368" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#7C2D12">Shrine: Patalpani (Mhow)</text>
+  </g>
+
+  <!-- Card 4: Jhanda Satyagraha 1923 -->
+  <g transform="translate(503, 112)">
+    <rect width="152" height="385" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="1.6" rx="7"/>
+    <rect width="152" height="34" fill="#DBEAFE" rx="6"/>
+    <text x="76" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#1E40AF">4. JHANDA SATYAGRAHA</text>
+    <text x="76" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#1E3A8A">Jabalpur Origin (1923)</text>
+    <text x="8" y="52" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">March 1923 Catalyst:</text>
+    <text x="8" y="66" font-family="Arial, sans-serif" font-size="9" fill="#334155">British Dy Commissioner</text>
+    <text x="8" y="79" font-family="Arial, sans-serif" font-size="9" fill="#334155">Hamilton barred hoisting</text>
+    <text x="8" y="92" font-family="Arial, sans-serif" font-size="9" fill="#334155">Swaraj Tricolour on</text>
+    <text x="8" y="105" font-family="Arial, sans-serif" font-size="9" fill="#334155">Jabalpur Town Hall</text>
+    <text x="8" y="118" font-family="Arial, sans-serif" font-size="9" fill="#334155">(Victoria Hall).</text>
+    <text x="8" y="144" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Key Leaders Arrested:</text>
+    <text x="8" y="158" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Pandit Sundarlal</text>
+    <text x="8" y="172" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Subhadra Kumari Chauhan</text>
+    <text x="8" y="186" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Laxman Singh Chauhan</text>
+    <text x="8" y="200" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Nathuram Modi &amp; Premchand</text>
+    <text x="8" y="226" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">All-India Expansion:</text>
+    <text x="8" y="240" font-family="Arial, sans-serif" font-size="9" fill="#334155">Shifted to Nagpur (May 1923)</text>
+    <text x="8" y="253" font-family="Arial, sans-serif" font-size="9" fill="#334155">under Sardar Patel;</text>
+    <text x="8" y="266" font-family="Arial, sans-serif" font-size="9" fill="#334155">won right to march with</text>
+    <text x="8" y="279" font-family="Arial, sans-serif" font-size="9" fill="#334155">Tricolour (Aug 1923).</text>
+    <text x="8" y="368" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#1D4ED8">Salt 1930: Seth Govind Das</text>
+  </g>
+
+  <!-- Card 5: Jungle Satyagraha -->
+  <g transform="translate(664, 112)">
+    <rect width="152" height="385" fill="#FFFFFF" stroke="#15803D" stroke-width="1.6" rx="7"/>
+    <rect width="152" height="34" fill="#DCFCE7" rx="6"/>
+    <text x="76" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#166534">5. JUNGLE SATYAGRAHA</text>
+    <text x="76" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#14532D">Chhindwara, Betul, Seoni</text>
+    <text x="8" y="52" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Jananayak Badal Bhoi</text>
+    <text x="8" y="66" font-family="Arial, sans-serif" font-size="9" fill="#334155">1923 Chhindwara Collector</text>
+    <text x="8" y="79" font-family="Arial, sans-serif" font-size="9" fill="#334155">bungalow rally; led</text>
+    <text x="8" y="92" font-family="Arial, sans-serif" font-size="9" fill="#334155">Aug 1930 Ramakona forest</text>
+    <text x="8" y="105" font-family="Arial, sans-serif" font-size="9" fill="#334155">disobedience; died Chanda</text>
+    <text x="8" y="118" font-family="Arial, sans-serif" font-size="9" fill="#334155">Jail (1940). Museum</text>
+    <text x="8" y="131" font-family="Arial, sans-serif" font-size="9" fill="#334155">inaug. 15 Nov 2024.</text>
+    <text x="8" y="156" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Ganjan Singh Korku</text>
+    <text x="8" y="170" font-family="Arial, sans-serif" font-size="9" fill="#334155">Ghoda-Dongri (Betul, 1930)</text>
+    <text x="8" y="183" font-family="Arial, sans-serif" font-size="9" fill="#334155">axe-and-blanket forest</text>
+    <text x="8" y="196" font-family="Arial, sans-serif" font-size="9" fill="#334155">satyagraha; Banjari Dhal.</text>
+    <text x="8" y="220" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Turia (Seoni, Oct 1930):</text>
+    <text x="8" y="234" font-family="Arial, sans-serif" font-size="9" fill="#334155">Durga Shankar Mehta;</text>
+    <text x="8" y="247" font-family="Arial, sans-serif" font-size="9" fill="#334155">martyrs Muddobai, Renubai,</text>
+    <text x="8" y="260" font-family="Arial, sans-serif" font-size="9" fill="#334155">Debobai &amp; Birju Bhoi.</text>
+    <text x="8" y="368" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#15803D">Jal-Jangal-Zameen core</text>
+  </g>
+
+  <!-- Card 6: Charan Paduka & Praja Mandals -->
+  <g transform="translate(825, 112)">
+    <rect width="155" height="385" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.6" rx="7"/>
+    <rect width="155" height="34" fill="#EDE9FE" rx="6"/>
+    <text x="77" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="bold" fill="#5B21B6">6. CHARAN PADUKA</text>
+    <text x="77" y="28" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#4C1D95">&amp; Praja Mandals (1931-49)</text>
+    <text x="8" y="52" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">14 Jan 1931 Massacre:</text>
+    <text x="8" y="66" font-family="Arial, sans-serif" font-size="9" fill="#334155">Makar Sankranti assembly</text>
+    <text x="8" y="79" font-family="Arial, sans-serif" font-size="9" fill="#334155">on Urmil River bank</text>
+    <text x="8" y="92" font-family="Arial, sans-serif" font-size="9" fill="#334155">(Singhpur, Chhatarpur);</text>
+    <text x="8" y="105" font-family="Arial, sans-serif" font-size="9" fill="#334155">Agent Fisher ordered</text>
+    <text x="8" y="118" font-family="Arial, sans-serif" font-size="9" fill="#334155">Bhil Corps firing; 21</text>
+    <text x="8" y="131" font-family="Arial, sans-serif" font-size="9" fill="#334155">martyred ('Jallianwala</text>
+    <text x="8" y="144" font-family="Arial, sans-serif" font-size="9" fill="#334155">Bagh of MP').</text>
+    <text x="8" y="170" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#1E293B">Other Flashpoints:</text>
+    <text x="8" y="184" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Punjab Mail (July 1931)</text>
+    <text x="8" y="198" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Sohawal (July 1938)</text>
+    <text x="8" y="212" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Tripuri INC (1939, Bose)</text>
+    <text x="8" y="226" font-family="Arial, sans-serif" font-size="9" fill="#334155">- Bhopal Praja Mandal</text>
+    <text x="8" y="239" font-family="Arial, sans-serif" font-size="9" fill="#334155">  (1938) &amp; Boras firing</text>
+    <text x="8" y="252" font-family="Arial, sans-serif" font-size="9" fill="#334155">  (14 Jan 1949, Raisen)</text>
+    <text x="8" y="368" font-family="Arial, sans-serif" font-size="8.5" font-weight="bold" fill="#5B21B6">Azad: Bhavra (Alirajpur)</text>
+  </g>
+
+  <!-- Date conflict note -->
+  <text x="500" y="520" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#475569">*Date conflict: PIB 2021 reports 1857; PIB 2025 reports 1858. See the caption for sources.</text>
+
+  <!-- Claim IDs -->
+  <text x="20" y="530" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">Claim IDs:</text>
+  <text x="20" y="544" font-family="Arial, sans-serif" font-size="10" fill="#374151">H26-E01 (Shankar Shah), H26-E02 (Rani Avantibai), H26-E03 (Bhima Nayak), H26-E04 (Jhanda Satyagraha)</text>
+</svg>

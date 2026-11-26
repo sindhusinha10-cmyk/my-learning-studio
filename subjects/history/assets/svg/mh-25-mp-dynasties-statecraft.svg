@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="100%" height="auto" role="img" aria-labelledby="h25PanTitle h25PanDesc">
+  <title id="h25PanTitle">Geopolitical Matrix of Major Regional Dynasties of Madhya Pradesh</title>
+  <desc id="h25PanDesc">Structural overview of five flagship Madhya Pradesh dynastic polities showing capitals, founders, zenith rulers, administrative pillars, and princely merger milestones.</desc>
+
+  <rect width="1000" height="500" fill="#FCFAF5" stroke="#CBD5E1" stroke-width="2" rx="10"/>
+  <rect x="20" y="18" width="960" height="52" fill="#0C2340" rx="6"/>
+  <text x="500" y="42" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="bold" fill="#FFFFFF">MAJOR REGIONAL DYNASTIES OF MADHYA PRADESH: STATECRAFT &amp; LINEAGE SPINE</text>
+  <text x="500" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#FDE68A">Pre-Mughal Foundations (Paramara, Chandela, Kalachuri, Tomara) to Five Early Modern &amp; Princely Polities</text>
+
+  <!-- Col 1: Gondwana -->
+  <g transform="translate(20, 88)">
+    <rect width="184" height="365" fill="#FFFFFF" stroke="#166534" stroke-width="1.8" rx="8"/>
+    <rect width="184" height="38" fill="#166534" rx="6"/>
+    <text x="92" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#FFFFFF">1. GONDWANA</text>
+    <text x="92" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#DCFCE7">Garha-Mandla (Mahakoshal)</text>
+    <text x="10" y="58" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#14532D">Founder &amp; Capitals:</text>
+    <text x="10" y="73" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Yadava Rao; Garha, Singorgarh,</text>
+    <text x="10" y="86" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Chauragarh, Ramnagar, Mandla</text>
+    <text x="10" y="108" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#14532D">Zenith Sovereigns:</text>
+    <text x="10" y="123" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Sangram Shah (52 Garhs)</text>
+    <text x="10" y="137" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Dalpat Shah &amp; Rani Durgavati</text>
+    <text x="10" y="151" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Prem Narayan &amp; Hirde Shah</text>
+    <text x="10" y="175" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#14532D">Statecraft Mechanism:</text>
+    <text x="10" y="190" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Garh -&gt; Chaurasi (84 villages)</text>
+    <text x="10" y="204" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">-&gt; Barhot (12 villages);</text>
+    <text x="10" y="218" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">forest, paddy &amp; elephant wealth</text>
+    <text x="10" y="242" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#14532D">Decisive Flashpoint:</text>
+    <text x="10" y="257" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Battle of Narrai Nala (1564)</text>
+    <text x="10" y="271" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">against Mughal gen. Asaf Khan</text>
+    <text x="10" y="295" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#14532D">Monuments &amp; Texts:</text>
+    <text x="10" y="310" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Madan Mahal, Moti Mahal,</text>
+    <text x="10" y="324" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Ranital, Rasratnamala</text>
+    <text x="10" y="348" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#B91C1C">Other Gond Seat: Deogarh (Bakht Buland)</text>
+  </g>
+
+  <!-- Col 2: Bundela & Baghela -->
+  <g transform="translate(214, 88)">
+    <rect width="184" height="365" fill="#FFFFFF" stroke="#B45309" stroke-width="1.8" rx="8"/>
+    <rect width="184" height="38" fill="#B45309" rx="6"/>
+    <text x="92" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#FFFFFF">2. BUNDELA &amp; BAGHELA</text>
+    <text x="92" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#FEF3C7">Orchha, Panna &amp; Rewa</text>
+    <text x="10" y="58" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#92400E">Founder &amp; Capitals:</text>
+    <text x="10" y="73" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Rudra Pratap (Orchha, 1531);</text>
+    <text x="10" y="86" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Chhatrasal (Panna); Vyaghra Dev</text>
+    <text x="10" y="108" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#92400E">Zenith Sovereigns:</text>
+    <text x="10" y="123" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Madhukar Shah &amp; Bir Singh Deo</text>
+    <text x="10" y="137" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Maharaja Chhatrasal (1649-1731)</text>
+    <text x="10" y="151" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Ramchandra Baghela (Rewa)</text>
+    <text x="10" y="175" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#92400E">Statecraft Mechanism:</text>
+    <text x="10" y="190" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Ram Raja divine stewardship;</text>
+    <text x="10" y="204" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Jagir/Thikana &amp; Pawai estates;</text>
+    <text x="10" y="218" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Panna diamond mine royalties</text>
+    <text x="10" y="242" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#92400E">Decisive Flashpoint:</text>
+    <text x="10" y="257" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Jaitpur Relief (1729): Chhatrasal</text>
+    <text x="10" y="271" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">&amp; Peshwa Baji Rao I vs Bangash</text>
+    <text x="10" y="295" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#92400E">Monuments &amp; Patronage:</text>
+    <text x="10" y="310" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Jahangir Mahal, Datia Palace,</text>
+    <text x="10" y="324" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Keshavdas, Tansen at Rewa</text>
+    <text x="10" y="348" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#B91C1C">Merged into Vindhya Pradesh (1948)</text>
+  </g>
+
+  <!-- Col 3: Holkar -->
+  <g transform="translate(408, 88)">
+    <rect width="184" height="365" fill="#FFFFFF" stroke="#701A75" stroke-width="1.8" rx="8"/>
+    <rect width="184" height="38" fill="#701A75" rx="6"/>
+    <text x="92" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#FFFFFF">3. HOLKAR STATE</text>
+    <text x="92" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#FAE8FF">Indore &amp; Maheshwar (Malwa)</text>
+    <text x="10" y="58" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#701A75">Founder &amp; Capitals:</text>
+    <text x="10" y="73" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Malhar Rao Holkar I (1731);</text>
+    <text x="10" y="86" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Indore &amp; Maheshwar (1767-95)</text>
+    <text x="10" y="108" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#701A75">Zenith Sovereigns:</text>
+    <text x="10" y="123" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Devi Ahilyabai (1767-1795)</text>
+    <text x="10" y="137" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Subedar Tukoji Rao Holkar I</text>
+    <text x="10" y="151" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Yashwant Rao Holkar I</text>
+    <text x="10" y="175" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#701A75">Statecraft Mechanism:</text>
+    <text x="10" y="190" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Civil-military dyarchy; Khasgi</text>
+    <text x="10" y="204" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">(private charity) vs Daulat</text>
+    <text x="10" y="218" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">(state fund); Bhil-Kauri right</text>
+    <text x="10" y="242" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#701A75">Decisive Treaties:</text>
+    <text x="10" y="257" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Treaty of Rajghat (1805);</text>
+    <text x="10" y="271" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Treaty of Mandsaur (Jan 1818)</text>
+    <text x="10" y="295" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#701A75">Monuments &amp; Industry:</text>
+    <text x="10" y="310" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Rajwada, Maheshwar Fort/Ghats,</text>
+    <text x="10" y="324" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Maheshwari weaves, Kashi-Somnath</text>
+    <text x="10" y="348" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#B91C1C">Merged into Madhya Bharat (1948)</text>
+  </g>
+
+  <!-- Col 4: Scindia -->
+  <g transform="translate(602, 88)">
+    <rect width="184" height="365" fill="#FFFFFF" stroke="#1E40AF" stroke-width="1.8" rx="8"/>
+    <rect width="184" height="38" fill="#1E40AF" rx="6"/>
+    <text x="92" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#FFFFFF">4. SCINDIA STATE</text>
+    <text x="92" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#DBEAFE">Ujjain -&gt; Gwalior (1810)</text>
+    <text x="10" y="58" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E3A8A">Founder &amp; Capitals:</text>
+    <text x="10" y="73" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Ranoji Scindia (Ujjain);</text>
+    <text x="10" y="86" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Daulat Rao shifted to Lashkar 1810</text>
+    <text x="10" y="108" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E3A8A">Zenith Sovereigns:</text>
+    <text x="10" y="123" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Mahadji Scindia (1761-1794)</text>
+    <text x="10" y="137" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Daulat Rao &amp; Jayaji Rao</text>
+    <text x="10" y="151" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">- Madhav Rao I &amp; Jiwaji Rao</text>
+    <text x="10" y="175" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E3A8A">Statecraft Mechanism:</text>
+    <text x="10" y="190" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Naib Vakil-i-Mutlaq at Delhi;</text>
+    <text x="10" y="204" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Europeanized Campoo infantry</text>
+    <text x="10" y="218" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">under Benoit de Boigne</text>
+    <text x="10" y="242" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E3A8A">Decisive Treaties:</text>
+    <text x="10" y="257" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Treaty of Salbai (1782);</text>
+    <text x="10" y="271" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Surji-Anjangaon (1803); Gwalior (1817)</text>
+    <text x="10" y="295" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E3A8A">Monuments &amp; Works:</text>
+    <text x="10" y="310" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Jai Vilas Palace, Moti Mahal,</text>
+    <text x="10" y="324" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Tigra Dam, Gwalior Light Rly</text>
+    <text x="10" y="348" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#B91C1C">Rajpramukh of Madhya Bharat (1948)</text>
+  </g>
+
+  <!-- Col 5: Bhopal -->
+  <g transform="translate(796, 88)">
+    <rect width="184" height="365" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8" rx="8"/>
+    <rect width="184" height="38" fill="#0F766E" rx="6"/>
+    <text x="92" y="18" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="bold" fill="#FFFFFF">5. BHOPAL STATE</text>
+    <text x="92" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#CCFBF1">Islamnagar &amp; Bhopal</text>
+    <text x="10" y="58" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#115E59">Founder &amp; Capitals:</text>
+    <text x="10" y="73" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Dost Mohammad Khan (c. 1707-23);</text>
+    <text x="10" y="86" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Islamnagar -&gt; Fatehgarh (Bhopal)</text>
+    <text x="10" y="108" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#115E59">Four Reigning Begums:</text>
+    <text x="10" y="123" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">1. Qudsia Begum (1819-1837)</text>
+    <text x="10" y="137" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">2. Sikandar Begum (1844-1868)</text>
+    <text x="10" y="151" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">3. Shah Jahan (1868-1901)</text>
+    <text x="10" y="165" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">4. Sultan Jahan (1901-1926)</text>
+    <text x="10" y="187" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#115E59">Statecraft Mechanism:</text>
+    <text x="10" y="202" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Majlis-i-Shoora, revenue survey,</text>
+    <text x="10" y="216" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">female schooling, Sanchi funding</text>
+    <text x="10" y="242" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#115E59">Decisive Treaties:</text>
+    <text x="10" y="257" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Battle of Bhopal (1737);</text>
+    <text x="10" y="271" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Anglo-Bhopal Treaty of Raisen (1818)</text>
+    <text x="10" y="295" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#115E59">Monuments &amp; Legacy:</text>
+    <text x="10" y="310" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Gohar Mahal, Moti Masjid,</text>
+    <text x="10" y="324" font-family="Arial, sans-serif" font-size="9.5" fill="#334155">Taj-ul-Masajid, AMU Chancellorship</text>
+    <text x="10" y="348" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#B91C1C">Part C State Merger (1 June 1949)</text>
+  </g>
+
+  <!-- Note -->
+  <text x="500" y="478" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#475569">Note: Classical/Early Medieval MP dynasties (Paramaras of Dhar, Chandelas of Khajuraho-Mahoba, Kalachuris of Tripuri, Tomaras of Gwalior) precede these five regional polities.</text>
+
+  <!-- Claim IDs -->
+  <text x="20" y="490" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">Claim IDs:</text>
+  <text x="20" y="504" font-family="Arial, sans-serif" font-size="10" fill="#374151">H25-E01 (Gondwana), H25-E02 (Bundela &amp; Baghela), H25-E03 (Holkar), H25-E04 (Scindia), H25-E05 (Bhopal)</text>
+</svg>

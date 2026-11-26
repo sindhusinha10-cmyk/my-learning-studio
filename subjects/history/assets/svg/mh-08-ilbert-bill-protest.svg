@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="mh08-title mh08-desc">
+  <title id="mh08-title">Ilbert Bill Protest 1883: Racial Equality Controversy</title>
+  <desc id="mh08-desc">Historical scene plate of the protest meeting against the Ilbert Bill (1883), which proposed to allow Indian judges to try European British subjects in India. Mounts the Ilbert Bill protest plate with vector callouts identifying the bill's provisions, opposition, and aftermath. Zero em-dashes, zero en-dashes.</desc>
+
+  <!-- Left Panel: Historical Plate -->
+  <image href="../../image repo/Protest_meeting_against_Ilbert_Bill_20261025192026.jpg" x="20" y="40" width="500" height="460" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="20" y="40" width="500" height="460" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Plate label -->
+  <rect x="20" y="510" width="500" height="24" fill="#F8FAFC"/>
+  <text x="270" y="528" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Plate: Protest meeting against Ilbert Bill (1883)</text>
+
+  <!-- Right Panel: Callout Overlays -->
+  <rect x="540" y="40" width="400" height="550" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+
+  <!-- Header -->
+  <text x="740" y="72" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Ilbert Bill Callouts</text>
+
+  <!-- Callout 1: Bill provisions -->
+  <g transform="translate(550, 100)">
+    <rect width="380" height="45" fill="#FFFFFF" stroke="#B45309" stroke-width="2" rx="4"/>
+    <text x="10" y="18" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#92400E">Ilbert Bill (1883)</text>
+    <text x="10" y="34" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Proposed by Law Member Courtenay Ilbert; Indian judges could try Europeans</text>
+  </g>
+
+  <!-- Callout 2: European opposition -->
+  <g transform="translate(550, 160)">
+    <rect width="380" height="45" fill="#FFFFFF" stroke="#DC2626" stroke-width="2" rx="4"/>
+    <text x="10" y="18" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B">European community opposition</text>
+    <text x="10" y="34" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Britain's racial superiority doctrine; protests in Calcutta, Madras, Bombay, London</text>
+  </g>
+
+  <!-- Callout 3: Indian support -->
+  <g transform="translate(550, 220)">
+    <rect width="380" height="45" fill="#FFFFFF" stroke="#059669" stroke-width="2" rx="4"/>
+    <text x="10" y="18" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">Indian nationalist support</text>
+    <text x="10" y="34" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Surendranath Banerjea, Indian Association; seen as racial equality milestone</text>
+  </g>
+
+  <!-- Callout 4: Compromise -->
+  <g transform="translate(550, 280)">
+    <rect width="380" height="45" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2" rx="4"/>
+    <text x="10" y="18" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#B45309">Compromise bill (1884)</text>
+    <text x="10" y="34" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Mixed jury of Europeans and Indians required to try European defendants</text>
+  </g>
+
+  <!-- Historical context box -->
+  <g transform="translate(550, 340)">
+    <rect width="380" height="120" fill="#FEFCE8" stroke="#FEF08A" stroke-width="1" rx="4"/>
+    <text x="10" y="18" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#B45309">Historical Context</text>
+    <text x="10" y="34" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Ilbert Bill controversy exposed deep racial divisions in colonial India</text>
+    <text x="10" y="48" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Galvanized Indian political consciousness; contributed to Congress formation (1885)</text>
+    <text x="10" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Surendranath Banerjea's Indian Association organized mass meetings in support</text>
+    <text x="10" y="78" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Compromise diluted the bill but could not erase the racial lesson</text>
+    <text x="10" y="92" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Cited in MPPSC/UPSC as a turning point in Indian nationalist awakening</text>
+  </g>
+
+  <!-- Claim IDs -->
+  <text x="550" y="480" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">Claim IDs:</text>
+  <text x="550" y="494" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">H18-E05 (Ilbert Bill 1883), H18-E06 (Indian Association political activity)</text>
+
+  <!-- Bottom disclaimer -->
+  <rect x="20" y="520" width="920" height="60" fill="#FEFCE8" stroke="#FEF08A" stroke-width="1" rx="4"/>
+  <text x="30" y="542" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#B45309">Ilbert Bill 1883: racial equality controversy that galvanized Indian nationalism</text>
+  <text x="30" y="558" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6B7280">Historical reconstruction plate; zero em-dashes, zero en-dashes.</text>
+</svg>

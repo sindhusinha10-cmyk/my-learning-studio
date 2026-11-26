@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 580" width="1000" height="580" role="img" aria-labelledby="svg-gandhi-title svg-gandhi-desc">
+  <title id="svg-gandhi-title">Three Nationwide Gandhian Mass Movements Architecture</title>
+  <desc id="svg-gandhi-desc">Comparative multi-column timeline of Non-Cooperation Movement, Civil Disobedience Movement, and Quit India Movement.</desc>
+
+  <style>
+    .g-title { font: bold 20px 'Palatino Linotype', serif; fill: #1e293b; }
+    .g-sub { font: italic 12px Georgia, serif; fill: #475569; }
+    .g-hdr { font: bold 13px 'Trebuchet MS', sans-serif; text-anchor: middle; }
+    .g-lbl { font: bold 11px sans-serif; fill: #1e3a8a; }
+    .g-txt { font: 11px sans-serif; fill: #334155; }
+    .g-card { rx: 8px; stroke-width: 1.5px; }
+  </style>
+
+  <rect width="1000" height="580" fill="#f8fafc"/>
+  <rect x="25" y="15" width="950" height="50" rx="8" fill="#e0f2fe" stroke="#38bdf8"/>
+  <text x="500" y="38" class="g-title" text-anchor="middle">TRIAD OF NATIONWIDE GANDHIAN MASS MOVEMENTS (1920-1942)</text>
+  <text x="500" y="54" class="g-sub" text-anchor="middle">Comparative Evolution of Strategy, Social Base, Sanctions, and Withdrawal Triggers</text>
+
+  <!-- Column 1: Non-Cooperation -->
+  <g transform="translate(35, 80)">
+    <rect width="295" height="400" fill="#ffffff" stroke="#2563eb" class="g-card"/>
+    <rect width="295" height="35" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1"/>
+    <text x="147" y="23" class="g-hdr" fill="#1d4ed8">NON-COOPERATION (1920-22)</text>
+    <text x="15" y="60" class="g-lbl">Core Catalyst:</text>
+    <text x="15" y="78" class="g-txt">Rowlatt Act, Jallianwala Bagh massacre,</text>
+    <text x="15" y="94" class="g-txt">and Khilafat grievance (Treaty of Sevres).</text>
+    <text x="15" y="120" class="g-lbl">Operational Method:</text>
+    <text x="15" y="138" class="g-txt">Surrender of titles, boycott of civil schools,</text>
+    <text x="15" y="154" class="g-txt">courts, foreign goods; Charkha spinning.</text>
+    <text x="15" y="180" class="g-lbl">Social Base:</text>
+    <text x="15" y="198" class="g-txt">Urban middle class, students, peasantry,</text>
+    <text x="15" y="214" class="g-txt">unprecedented Hindu-Muslim mass unity.</text>
+    <text x="15" y="240" class="g-lbl">Demands / Goal:</text>
+    <text x="15" y="258" class="g-txt">Redressal of Punjab and Khilafat wrongs;</text>
+    <text x="15" y="274" class="g-txt">Swaraj within one year (moral claim).</text>
+    <text x="15" y="300" class="g-lbl">Termination Trigger:</text>
+    <text x="15" y="318" class="g-txt">Chauri Chaura incident (4 Feb 1922);</text>
+    <text x="15" y="334" class="g-txt">violence violated strict Satyagraha pledge;</text>
+    <text x="15" y="350" class="g-txt">Bardoli resolution abruptly withdrew movement.</text>
+    <text x="15" y="380" class="g-txt">Arrest: Gandhi sentenced to 6 years jail.</text>
+  </g>
+
+  <!-- Column 2: Civil Disobedience -->
+  <g transform="translate(350, 80)">
+    <rect width="295" height="400" fill="#ffffff" stroke="#059669" class="g-card"/>
+    <rect width="295" height="35" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1"/>
+    <text x="147" y="23" class="g-hdr" fill="#047857">CIVIL DISOBEDIENCE (1930-34)</text>
+    <text x="15" y="60" class="g-lbl">Core Catalyst:</text>
+    <text x="15" y="78" class="g-txt">Simon Commission insult, rejection of</text>
+    <text x="15" y="94" class="g-txt">Nehru Report; 1929 Lahore Purna Swaraj.</text>
+    <text x="15" y="120" class="g-lbl">Operational Method:</text>
+    <text x="15" y="138" class="g-txt">Direct breaking of colonial laws: Salt law</text>
+    <text x="15" y="154" class="g-txt">(Dandi March), forest laws, Chowkidari tax.</text>
+    <text x="15" y="180" class="g-lbl">Social Base:</text>
+    <text x="15" y="198" class="g-txt">Rich peasants (Patidars, Jats), business class,</text>
+    <text x="15" y="214" class="g-txt">massive unprecedented participation of women.</text>
+    <text x="15" y="240" class="g-lbl">Demands / Goal:</text>
+    <text x="15" y="258" class="g-txt">Purna Swaraj (Complete Independence);</text>
+    <text x="15" y="274" class="g-txt">Gandhi's 11 Eleven Point Demands.</text>
+    <text x="15" y="300" class="g-lbl">Termination Trigger:</text>
+    <text x="15" y="318" class="g-txt">Gandhi-Irwin Pact (March 1931); Second</text>
+    <text x="15" y="334" class="g-txt">Round Table Conference failure; resumed</text>
+    <text x="15" y="350" class="g-txt">briefly in 1932, formally withdrawn 1934.</text>
+    <text x="15" y="380" class="g-txt">Statutory Fruit: Government of India Act 1935.</text>
+  </g>
+
+  <!-- Column 3: Quit India -->
+  <g transform="translate(665, 80)">
+    <rect width="295" height="400" fill="#ffffff" stroke="#dc2626" class="g-card"/>
+    <rect width="295" height="35" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+    <text x="147" y="23" class="g-hdr" fill="#b91c1c">QUIT INDIA MOVEMENT (1942)</text>
+    <text x="15" y="60" class="g-lbl">Core Catalyst:</text>
+    <text x="15" y="78" class="g-txt">Failure of Cripps Mission, wartime inflation,</text>
+    <text x="15" y="94" class="g-txt">scorched-earth policy, Japanese threat.</text>
+    <text x="15" y="120" class="g-lbl">Operational Method:</text>
+    <text x="15" y="138" class="g-txt">'Do or Die' mantra; total disruption of</text>
+    <text x="15" y="154" class="g-txt">communications; parallel govts (Prati Sarkar).</text>
+    <text x="15" y="180" class="g-lbl">Social Base:</text>
+    <text x="15" y="198" class="g-txt">Youth, students, peasants, underground</text>
+    <text x="15" y="214" class="g-txt">cadres (Socialists, JP, Lohia, Aruna Asaf Ali).</text>
+    <text x="15" y="240" class="g-lbl">Demands / Goal:</text>
+    <text x="15" y="258" class="g-txt">Immediate, unconditional British withdrawal</text>
+    <text x="15" y="274" class="g-txt">and transfer of power to Indian people.</text>
+    <text x="15" y="300" class="g-lbl">Termination Trigger:</text>
+    <text x="15" y="318" class="g-txt">Brutal state suppression (57 battalions deployed);</text>
+    <text x="15" y="334" class="g-txt">machine-gunning from air; 100,000 arrested;</text>
+    <text x="15" y="350" class="g-txt">smoldered underground until end of World War II.</text>
+    <text x="15" y="380" class="g-txt">Result: Proved British could not govern India.</text>
+  </g>
+
+  <!-- Bottom Synthesis Banner -->
+  <rect x="35" y="495" width="925" height="65" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="55" y="520" class="g-lbl">GANDHIAN STRUGGLE-TRUCE-STRUGGLE (S-T-S) DIALECTIC:</text>
+  <text x="55" y="540" class="g-txt">Each mass movement elevated national political consciousness to a permanently higher plateau,</text>
+  <text x="55" y="555" class="g-txt">allowing constructive work during truces until the final offensive made British exit inevitable.</text>
+
+  <!-- Claim IDs -->
+  <text x="20" y="575" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">Claim IDs:</text>
+  <text x="20" y="589" font-family="Arial, sans-serif" font-size="10" fill="#374151">H20-E01 (Non-Cooperation), H20-E02 (Civil Disobedience), H20-E03 (Quit India)</text>
+
+  <!-- Bottom disclaimer -->
+  <rect x="20" y="560" width="960" height="15" fill="#FEFCE8" stroke="#FEF08A" stroke-width="1" rx="2"/>
+  <text x="30" y="572" font-family="Arial, sans-serif" font-size="9" fill="#6B7280">Historical reconstruction; zero em-dashes, zero en-dashes.</text>
+</svg>
