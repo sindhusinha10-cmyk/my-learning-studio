@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="mh03-title mh03-desc">
+  <title id="mh03-title">Pitt's India Act 1784: Board of Control and Dual Control Structure</title>
+  <desc id="mh03-desc">Organizational chart of Pitt's India Act 1784 establishing the Board of Control in London and dual control between Company directors and Crown ministers. Mounts the Pitt's India Act plate (image repo p02-1784-pitts-india-act.jpg reused as 1784 context) with vector hierarchy boxes. Zero em-dashes, zero en-dashes.</desc>
+
+  <!-- Left Panel: Pitt's India Act Plate -->
+  <image href="../../image repo/p02-1784-pitts-india-act.jpg" x="20" y="40" width="460" height="460" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="20" y="40" width="460" height="460" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Plate label -->
+  <rect x="20" y="510" width="460" height="24" fill="#F8FAFC"/>
+  <text x="250" y="528" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Plate: Pitt's India Act 1784 parliamentary context</text>
+
+  <!-- Right Panel: Dual Control Hierarchy -->
+  <rect x="500" y="40" width="440" height="550" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+
+  <!-- Header -->
+  <text x="720" y="72" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Pitt's India Act 1784: Dual Control</text>
+
+  <!-- Crown / Parliament -->
+  <g transform="translate(510, 100)">
+    <rect width="360" height="50" fill="#1E293B" rx="4"/>
+    <text x="180" y="16" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Crown and Parliament (London)</text>
+    <text x="180" y="32" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#F8FAFC" text-anchor="middle">Ultimate sovereignty over Indian affairs</text>
+  </g>
+
+  <!-- Arrow down -->
+  <line x1="690" y1="150" x2="690" y2="170" stroke="#6B7280" stroke-width="2" marker-end="url(#pc-arrow)"/>
+
+  <!-- Board of Control -->
+  <g transform="translate(510, 180)">
+    <rect width="360" height="60" fill="#FEF3C7" stroke="#D97706" stroke-width="2" rx="4"/>
+    <text x="10" y="22" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#92400E">Board of Control (6 members)</text>
+    <text x="10" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Cabinet ministers: Chancellor of Exchequer, Secretary of State, 4 privy councillors</text>
+    <text x="10" y="52" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Controls civil, military, and revenue affairs of Company</text>
+  </g>
+
+  <!-- Arrow down -->
+  <line x1="690" y1="240" x2="690" y2="260" stroke="#6B7280" stroke-width="2" marker-end="url(#bc-arrow)"/>
+
+  <!-- Court of Directors -->
+  <g transform="translate(510, 270)">
+    <rect width="360" height="60" fill="#DCFCE7" stroke="#059669" stroke-width="2" rx="4"/>
+    <text x="10" y="22" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#047857">Court of Directors (London)</text>
+    <text x="10" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Company's commercial body; 24 directors elected annually by shareholders</text>
+    <text x="10" y="52" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Retains commercial functions, appointments to civil service</text>
+  </g>
+
+  <!-- Arrow to India -->
+  <line x1="690" y1="330" x2="690" y2="350" stroke="#6B7280" stroke-width="2" marker-end="url(#cd-arrow)"/>
+
+  <!-- Governor-General in Council -->
+  <g transform="translate(510, 360)">
+    <rect width="360" height="60" fill="#EFF6FF" stroke="#2563EB" stroke-width="2" rx="4"/>
+    <text x="10" y="22" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1D4ED8">Governor-General in Council (Calcutta)</text>
+    <text x="10" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Warren Hastings as first Governor-General (1774-1785)</text>
+    <text x="10" y="52" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Executive authority over all three presidencies: Bengal, Madras, Bombay</text>
+  </g>
+
+  <!-- Key changes box -->
+  <g transform="translate(510, 440)">
+    <rect width="360" height="70" fill="#FFFFFF" stroke="#1E293B" stroke-width="1" rx="4"/>
+    <text x="10" y="20" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Key Changes from Regulating Act 1773</text>
+    <text x="10" y="36" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Board of Control subordinated Court of Directors on political matters</text>
+    <text x="10" y="50" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Governor-General given veto power over council decisions</text>
+    <text x="10" y="64" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Presidencies of Madras and Bombay subordinated to Bengal</text>
+  </g>
+
+  <!-- Claim IDs -->
+  <text x="520" y="530" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">Claim IDs:</text>
+  <text x="520" y="544" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">H16-E07 (Pitt's India Act 1784), H16-E08 (Board of Control)</text>
+
+  <!-- Bottom disclaimer -->
+  <rect x="20" y="560" width="920" height="60" fill="#FEFCE8" stroke="#FEF08A" stroke-width="1" rx="4"/>
+  <text x="30" y="582" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#B45309">Dual control: Crown ministers (Board of Control) direct Company directors on political affairs</text>
+  <text x="30" y="598" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6B7280">Historical reconstruction plate; zero em-dashes, zero en-dashes.</text>
+
+  <!-- Arrow marker definitions -->
+  <defs>
+    <marker id="pc-arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+    </marker>
+    <marker id="bc-arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+    </marker>
+    <marker id="cd-arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" role="img" aria-labelledby="svg-reform-title svg-reform-desc">
+  <title id="svg-reform-title">Nineteenth-Century Indian Socio-Religious Reform Currents</title>
+  <desc id="svg-reform-desc">Taxonomic breakdown of Reformist, Revivalist, and Subaltern Anti-Caste streams across British India.</desc>
+
+  <style>
+    .cat-title { font-family: Arial, sans-serif; font-weight: bold; font-size: 15px; fill: #FFFFFF; }
+    .box-hdr { font-family: Arial, sans-serif; font-size: 13px; font-weight: bold; fill: #0F172A; }
+    .box-body { font-family: Arial, sans-serif; font-size: 11px; fill: #334155; }
+    .main-hdr { font-family: Arial, sans-serif; font-weight: bold; font-size: 19px; fill: #854D0E; text-anchor: middle; }
+  </style>
+
+  <rect width="1000" height="520" fill="#F8FAFC" rx="10" />
+  <text x="500" y="34" class="main-hdr">19TH CENTURY SOCIO-RELIGIOUS REFORM CURRENTS &amp; STATUTORY MILESTONES</text>
+
+  <!-- Reformist Stream -->
+  <g transform="translate(30, 55)">
+    <rect width="295" height="280" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" />
+    <rect width="295" height="38" rx="8" fill="#2563EB" />
+    <text x="147" y="24" class="cat-title" text-anchor="middle">REFORMIST CURRENTS</text>
+
+    <rect x="12" y="50" width="271" height="66" rx="5" fill="#FFFFFF" stroke="#BFDBFE" />
+    <text x="20" y="68" class="box-hdr">Brahmo Samaj (1828)</text>
+    <text x="20" y="86" class="box-body">Raja Ram Mohan Roy; Debendranath Tagore</text>
+    <text x="20" y="102" class="box-body">Rational monotheism, anti-Sati, anti-idolatry</text>
+
+    <rect x="12" y="124" width="271" height="66" rx="5" fill="#FFFFFF" stroke="#BFDBFE" />
+    <text x="20" y="142" class="box-hdr">Prarthana Samaj (1867)</text>
+    <text x="20" y="160" class="box-body">Atmaram Pandurang; M.G. Ranade</text>
+    <text x="20" y="176" class="box-body">Inter-dining, inter-caste marriage, widow uplift</text>
+
+    <rect x="12" y="198" width="271" height="66" rx="5" fill="#FFFFFF" stroke="#BFDBFE" />
+    <text x="20" y="216" class="box-hdr">Aligarh Movement (1875)</text>
+    <text x="20" y="234" class="box-body">Sir Syed Ahmad Khan; MAO College</text>
+    <text x="20" y="250" class="box-body">Scientific temper, Western education for Muslims</text>
+  </g>
+
+  <!-- Revivalist Stream -->
+  <g transform="translate(352, 55)">
+    <rect width="295" height="280" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" />
+    <rect width="295" height="38" rx="8" fill="#D97706" />
+    <text x="147" y="24" class="cat-title" text-anchor="middle">REVIVALIST CURRENTS</text>
+
+    <rect x="12" y="50" width="271" height="66" rx="5" fill="#FFFFFF" stroke="#FDE68A" />
+    <text x="20" y="68" class="box-hdr">Arya Samaj (1875)</text>
+    <text x="20" y="86" class="box-body">Swami Dayananda Saraswati (Satyarth Prakash)</text>
+    <text x="20" y="102" class="box-body">Go Back to the Vedas, Shuddhi, DAV colleges</text>
+
+    <rect x="12" y="124" width="271" height="66" rx="5" fill="#FFFFFF" stroke="#FDE68A" />
+    <text x="20" y="142" class="box-hdr">Ramakrishna Mission (1897)</text>
+    <text x="20" y="160" class="box-body">Swami Vivekananda (Chicago 1893)</text>
+    <text x="20" y="176" class="box-body">Neo-Vedanta, practical service, universalism</text>
+
+    <rect x="12" y="198" width="271" height="66" rx="5" fill="#FFFFFF" stroke="#FDE68A" />
+    <text x="20" y="216" class="box-hdr">Deoband Movement (1866)</text>
+    <text x="20" y="234" class="box-body">Muhammad Qasim Nanautavi, Rashid Gangohi</text>
+    <text x="20" y="250" class="box-body">Orthodox revival, anti-British nationalist spirit</text>
+  </g>
+
+  <!-- Subaltern Anti-Caste Stream -->
+  <g transform="translate(675, 55)">
+    <rect width="295" height="280" rx="8" fill="#DCFCE7" stroke="#10B981" stroke-width="2" />
+    <rect width="295" height="38" rx="8" fill="#059669" />
+    <text x="147" y="24" class="cat-title" text-anchor="middle">SUBALTERN / ANTI-CASTE</text>
+
+    <rect x="12" y="50" width="271" height="66" rx="5" fill="#FFFFFF" stroke="#A7F3D0" />
+    <text x="20" y="68" class="box-hdr">Satyashodhak Samaj (1873)</text>
+    <text x="20" y="86" class="box-body">Jyotirao Phule (Gulamgiri, 1873)</text>
+    <text x="20" y="102" class="box-body">Anti-Brahmanical hegemony, female education</text>
+
+    <rect x="12" y="124" width="271" height="66" rx="5" fill="#FFFFFF" stroke="#A7F3D0" />
+    <text x="20" y="142" class="box-hdr">SNDP Yogam (1903)</text>
+    <text x="20" y="160" class="box-body">Sri Narayana Guru (Aruvippuram, 1888)</text>
+    <text x="20" y="176" class="box-body">One Caste, One Religion, One God for Man</text>
+
+    <rect x="12" y="198" width="271" height="66" rx="5" fill="#FFFFFF" stroke="#A7F3D0" />
+    <text x="20" y="216" class="box-hdr">Self-Respect Movement (1925)</text>
+    <text x="20" y="234" class="box-body">E.V. Ramasamy Periyar</text>
+    <text x="20" y="250" class="box-body">Rationalism, priestless weddings, Dalit dignity</text>
+  </g>
+
+  <!-- Statutory Timeline Banner -->
+  <g transform="translate(30, 355)">
+    <rect width="940" height="140" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+    <rect width="940" height="30" rx="8" fill="#475569" />
+    <text x="470" y="20" class="cat-title" text-anchor="middle">KEY COLONIAL SOCIAL REFORM STATUTES</text>
+
+    <text x="25" y="55" class="box-hdr">1829: Sati Abolition Act (Regulation XVII)</text>
+    <text x="25" y="70" class="box-body">- Lord William Bentinck with Raja Ram Mohan Roy; declared Sati illegal and punishable as culpable homicide.</text>
+
+    <text x="25" y="95" class="box-hdr">1856: Hindu Widows' Remarriage Act (Act XV)</text>
+    <text x="25" y="110" class="box-body">- Lord Canning, champion Ishwar Chandra Vidyasagar; legalized Hindu widow remarriage and legitimized offspring.</text>
+
+    <text x="500" y="55" class="box-hdr">1891: Age of Consent Act</text>
+    <text x="500" y="70" class="box-body">- Raised female consent age from 10 to 12 years; spearheaded by Behramji Malabari; opposed by B.G. Tilak.</text>
+
+    <text x="500" y="95" class="box-hdr">1929: Child Marriage Restraint Act (Sarda Act)</text>
+    <text x="500" y="110" class="box-body">- Sponsored by Harbilas Sarda; fixed minimum marriage age at 14 years for females and 18 years for males.</text>
+  </g>
+
+  <!-- Claim IDs -->
+  <text x="20" y="505" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">Claim IDs:</text>
+  <text x="20" y="519" font-family="Arial, sans-serif" font-size="10" fill="#374151">H18-E01 (Brahmo Samaj), H18-E02 (Arya Samaj), H18-E03 (Ramakrishna Mission)</text>
+
+  <!-- Bottom disclaimer -->
+  <rect x="20" y="525" width="960" height="15" fill="#FEFCE8" stroke="#FEF08A" stroke-width="1" rx="2"/>
+  <text x="30" y="537" font-family="Arial, sans-serif" font-size="9" fill="#6B7280">Historical reconstruction; zero em-dashes, zero en-dashes.</text>
+</svg>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="mh02-title mh02-desc">
+  <title id="mh02-title">Dual Government of Bengal 1765: Diwani and Nizamat Power Split</title>
+  <desc id="mh02-desc">Flow diagram of Robert Clive's Dual Government system after the Battle of Buxar (1764) and Treaty of Allahabad (1765). Mounts the Battle of Buxar plate (image repo p02-1784-pitts-india-act.jpg reused as battle context) with vector callouts showing Diwani (revenue) and Nizamat (civil administration) split. Zero em-dashes, zero en-dashes.</desc>
+
+  <!-- Left Panel: Battle of Buxar Plate -->
+  <image href="../../image repo/Battle_of_Buxar_military_engagement_20261025192054.jpg" x="20" y="40" width="460" height="460" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="20" y="40" width="460" height="460" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- Plate label -->
+  <rect x="20" y="510" width="460" height="24" fill="#F8FAFC"/>
+  <text x="250" y="528" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Plate: Battle of Buxar military engagement (October 1764)</text>
+
+  <!-- Right Panel: Dual Government Flow -->
+  <rect x="500" y="40" width="440" height="550" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+
+  <!-- Header -->
+  <text x="720" y="72" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold" fill="#1E293B">Dual Government of Bengal (1765-1772)</text>
+
+  <!-- Step 1: Battle of Buxar -->
+  <g transform="translate(510, 100)">
+    <circle cx="30" cy="30" r="28" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+    <text x="30" y="34" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#991B1B">1</text>
+    <text x="70" y="24" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Battle of Buxar (Oct 1764)</text>
+    <text x="70" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Company defeats combined forces of Mir Qasim, Shah Alam II, Shuja-ud-Daulah</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="730" y1="130" x2="730" y2="150" stroke="#6B7280" stroke-width="2" marker-end="url(#arrow1)"/>
+
+  <!-- Step 2: Treaty of Allahabad -->
+  <g transform="translate(510, 170)">
+    <circle cx="30" cy="30" r="28" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="30" y="34" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#92400E">2</text>
+    <text x="70" y="24" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Treaty of Allahabad (1765)</text>
+    <text x="70" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Shah Alam II grants Diwani of Bengal, Bihar, Orissa to Company</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="730" y1="200" x2="730" y2="220" stroke="#6B7280" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- Step 3: Diwani Split -->
+  <g transform="translate(510, 240)">
+    <circle cx="30" cy="30" r="28" fill="#DCFCE7" stroke="#059669" stroke-width="2"/>
+    <text x="30" y="34" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#047857">3</text>
+    <text x="70" y="24" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Diwani (Revenue)</text>
+    <text x="70" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Company collects revenue through Indian deputies</text>
+    <text x="70" y="50" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">No responsibility for civil administration</text>
+  </g>
+
+  <!-- Step 4: Nizamat Split -->
+  <g transform="translate(510, 320)">
+    <circle cx="30" cy="30" r="28" fill="#FEFCE8" stroke="#F59E0B" stroke-width="2"/>
+    <text x="30" y="34" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#B45309">4</text>
+    <text x="70" y="24" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Nizamat (Civil Admin)</text>
+    <text x="70" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Nawab retains police, justice, civil administration</text>
+    <text x="70" y="50" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">No money to pay for administration</text>
+  </g>
+
+  <!-- Step 5: Consequence -->
+  <g transform="translate(510, 400)">
+    <circle cx="30" cy="30" r="28" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+    <text x="30" y="34" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1D4ED8">5</text>
+    <text x="70" y="24" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Administrative Vacuum</text>
+    <text x="70" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Company has revenue but no administrative duty</text>
+    <text x="70" y="50" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Nawab has duty but no financial resources</text>
+    <text x="70" y="60" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Result: famine, corruption, breakdown of governance</text>
+  </g>
+
+  <!-- Definition box -->
+  <g transform="translate(510, 480)">
+    <rect width="380" height="50" fill="#FFFFFF" stroke="#1E293B" stroke-width="1" rx="4"/>
+    <text x="10" y="22" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E293B">Definition</text>
+    <text x="10" y="40" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">Power without responsibility: Company = revenue power; Nawab = administrative burden</text>
+  </g>
+
+  <!-- Arrow marker definition -->
+  <defs>
+    <marker id="arrow1" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+    </marker>
+    <marker id="arrow2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+    </marker>
+  </defs>
+
+  <!-- Bottom disclaimer -->
+  <rect x="20" y="550" width="920" height="60" fill="#FEFCE8" stroke="#FEF08A" stroke-width="1" rx="4"/>
+  <text x="30" y="572" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#B45309">Dual Government: power split between Company (Diwani) and Nawab (Nizamat), 1765-1772</text>
+  <text x="30" y="588" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#B45309">Claim IDs: H16-E02 (Diwani grant 1765), H16-E03 (Dual Government defects)</text>
+  <text x="30" y="604" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6B7280">Historical reconstruction plate; zero em-dashes, zero en-dashes.</text>
+</svg>

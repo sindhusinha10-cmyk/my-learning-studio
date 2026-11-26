@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-labelledby="mh04-title mh04-desc">
+  <title id="mh04-title">Charter Acts 1813-1853: Progressive Institutional Transformation</title>
+  <desc id="mh04-desc">Timeline comparison of Charter Acts 1813, 1833, and 1853 showing the Company's transition from commercial monopoly to administrative power. Mounts the Charter Act plates (image repo p03-1813-charter-act.jpg, p04-1833-charter-act.jpg, p05-1853-charter-act.jpg) with vector annotations. Zero em-dashes, zero en-dashes.</desc>
+
+  <!-- Top title strip -->
+  <rect x="20" y="20" width="920" height="40" fill="#1E293B"/>
+  <text x="480" y="42" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Charter Acts: 1813 to 1853 - Three Stages of Transformation</text>
+
+  <!-- Three plate panels -->
+  <!-- Panel 1: Charter Act 1813 -->
+  <g transform="translate(20, 70)">
+    <image href="../../image repo/p03-1813-charter-act.jpg" x="0" y="0" width="290" height="290" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="0" y="0" width="290" height="290" fill="none" stroke="#F59E0B" stroke-width="2"/>
+    <rect x="0" y="290" width="290" height="30" fill="#FEF3C7"/>
+    <text x="145" y="310" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#92400E">Charter Act 1813</text>
+    <text x="145" y="332" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Ended trade monopoly (tea/opium excepted)</text>
+  </g>
+
+  <!-- Panel 2: Charter Act 1833 -->
+  <g transform="translate(335, 70)">
+    <image href="../../image repo/p04-1833-charter-act.jpg" x="0" y="0" width="290" height="290" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="0" y="0" width="290" height="290" fill="none" stroke="#059669" stroke-width="2"/>
+    <rect x="0" y="290" width="290" height="30" fill="#DCFCE7"/>
+    <text x="145" y="310" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#047857">Charter Act 1833</text>
+    <text x="145" y="332" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Governor-General of India; ended commerce entirely</text>
+  </g>
+
+  <!-- Panel 3: Charter Act 1853 -->
+  <g transform="translate(650, 70)">
+    <image href="../../image repo/p05-1853-charter-act.jpg" x="0" y="0" width="290" height="290" preserveAspectRatio="xMidYMid slice"/>
+    <rect x="0" y="0" width="290" height="290" fill="none" stroke="#2563EB" stroke-width="2"/>
+    <rect x="0" y="290" width="290" height="30" fill="#EFF6FF"/>
+    <text x="145" y="310" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1D4ED8">Charter Act 1853</text>
+    <text x="145" y="332" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Open competitive civil service recruitment</text>
+  </g>
+
+  <!-- Arrow connections between panels -->
+  <line x1="310" y1="215" x2="335" y2="215" stroke="#6B7280" stroke-width="2" marker-end="url(#arrow-left)"/>
+  <line x1="625" y1="215" x2="650" y2="215" stroke="#6B7280" stroke-width="2" marker-end="url(#arrow-right)"/>
+
+  <!-- Bottom comparison table -->
+  <g transform="translate(20, 380)">
+    <rect width="920" height="160" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" rx="6"/>
+    <text x="10" y="22" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1E293B">Comparative Provisions</text>
+
+    <!-- Table headers -->
+    <text x="10" y="46" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#374151">Provision</text>
+    <text x="200" y="46" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#374151">Charter Act 1813</text>
+    <text x="420" y="46" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#374151">Charter Act 1833</text>
+    <text x="640" y="46" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#374151">Charter Act 1853</text>
+
+    <!-- Row 1: Trade monopoly -->
+    <text x="10" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Trade monopoly</text>
+    <text x="200" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Ended except tea and opium</text>
+    <text x="420" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Ended entirely</text>
+    <text x="640" y="66" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">N/A (commercial role over)</text>
+
+    <!-- Row 2: Governor-General -->
+    <text x="10" y="86" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Governor-General status</text>
+    <text x="200" y="86" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Governor-General of Bengal</text>
+    <text x="420" y="86" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Governor-General of India</text>
+    <text x="640" y="86" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Continued as Governor-General of India</text>
+
+    <!-- Row 3: Civil service -->
+    <text x="10" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Civil service recruitment</text>
+    <text x="200" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Company patronage system</text>
+    <text x="420" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Company patronage system</text>
+    <text x="640" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Open competitive examination</text>
+
+    <!-- Row 4: Legislative -->
+    <text x="10" y="126" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Legislative powers</text>
+    <text x="200" y="126" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Limited to Company affairs</text>
+    <text x="420" y="126" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Centralized legislative authority</text>
+    <text x="640" y="126" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Separated legislative from executive</text>
+
+    <!-- Row 5: Missionaries -->
+    <text x="10" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Christian missionaries</text>
+    <text x="200" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Sanctioned to work in India</text>
+    <text x="420" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Continued presence</text>
+    <text x="640" y="146" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#374151">Unrestricted activity</text>
+  </g>
+
+  <!-- Claim IDs -->
+  <text x="20" y="555" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="bold" fill="#1E293B">Claim IDs:</text>
+  <text x="20" y="569" font-family="DejaVu Sans, Arial, sans-serif" font-size="10" fill="#374151">H16-E04 (Charter Act 1813), H16-E05 (Charter Act 1833), H16-E06 (Charter Act 1853)</text>
+
+  <!-- Bottom disclaimer -->
+  <rect x="20" y="580" width="920" height="40" fill="#FEFCE8" stroke="#FEF08A" stroke-width="1" rx="4"/>
+  <text x="30" y="598" font-family="DejaVu Sans, Arial, sans-serif" font-size="9" fill="#6B7280">Historical reconstruction plates; zero em-dashes, zero en-dashes.</text>
+
+  <!-- Arrow marker definitions -->
+  <defs>
+    <marker id="arrow-left" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+    </marker>
+    <marker id="arrow-right" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#6B7280"/>
+    </marker>
+  </defs>
+</svg>
