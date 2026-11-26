@@ -1,0 +1,27 @@
+{
+  "attempt_id": "8919eab6bbcb49808093486ee731cb2a5244dd2c468b97e8f7cbf92f7fd16b29",
+  "story_id": "US-PROBE-SUPERVISOR-02",
+  "actor": "chief",
+  "session_id": "chief1-antigravity-legion",
+  "state": "RESULT_READY",
+  "started_at": "2026-11-26T02:22:31.789837+00:00",
+  "input_revision": "1603d5ce",
+  "story_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "capability_receipt": "tools/free_model_router.py gemini-2.5-flash",
+  "admitted_free": "OPERATOR_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+  "config_sha256": "5ee22997aa1862558afc51f34273258efab431f43bac36e80cbfb1752f71d3a8",
+  "independent_acceptance": "PENDING",
+  "pid": 22352,
+  "exit_code": 0,
+  "finished_at": "2026-11-26T02:22:35.713991+00:00",
+  "logs": {
+    "stdout.log": {
+      "sha256": "f022e49480a44792b76452596ea80e5a1ed1c639d8b5564554d54679e17b3154",
+      "bytes": 107
+    },
+    "stderr.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

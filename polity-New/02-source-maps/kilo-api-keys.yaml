@@ -1,0 +1,200 @@
+# KILO FORGE - API KEYS AND MODEL ROUTING CONFIGURATION
+# Branch: arena/f3417d95-mp
+# Maintained by: Kilo (Technical Build & Implementation Lead)
+# Zero-Dash Invariant: 0 em-dashes, 0 en-dashes across this file
+# All API keys sourced from .env.keys (gitignored). Never hardcode secrets here.
+# Provider order: Free-tier free models first, paid models as fallback only.
+
+###############################################################################
+# PROVIDERS AND API KEYS (Loaded from .env.keys at runtime)
+###########################################################################
+
+# Kilo Gateway - Free tier model router (primary provider for subagents)
+# API key: KILO_TOKEN from .env.keys
+providers:
+  kilo:
+    api_key_env: "KILO_TOKEN"
+    base_url: "https://kilo-api.sovran.ai/v1"
+    models:
+      - id: "kilo-auto/free"
+        name: "Kilo Auto Free"
+        best_for: ["content-writing", "content-authoring", "code-generation", "blueprint-authoring"]
+        rate_limit: "100 req/min"
+        cost: "free"
+        context_window: 131072
+
+  # OpenRouter - Free tier models (quality fallback)
+  openrouter:
+    api_key_env: "OPENROUTER_API_KEY"
+    base_url: "https://openrouter.ai/api/v1"
+    models:
+      - id: "deepseek/deepseek-r1:free"
+        name: "DeepSeek R1 Free"
+        best_for: ["reasoning", "deep-analysis", "complex-reasoning"]
+        rate_limit: "50 req/min"
+        cost: "free"
+        context_window: 65536
+      - id: "meta-llama/llama-3.3-70b-instruct:free"
+        name: "Llama 3.3 70B Instruct Free"
+        best_for: ["content-writing", "general-purpose", "code-generation"]
+        rate_limit: "60 req/min"
+        cost: "free"
+        context_window: 128000
+      - id: "google/gemini-1.5-flash-8b:free"
+        name: "Gemini 1.5 Flash 8B Free"
+        best_for: ["quick-lookups", "bulk-fact-check", "cheap-summarization"]
+        rate_limit: "30 req/min"
+        cost: "free"
+        context_window: 1048576
+      - id: "google/gemini-2.0-flash-exp:free"
+        name: "Gemini 2.0 Flash Exp Free"
+        best_for: ["multimodal", "current-affairs", "web-grounded-research"]
+        rate_limit: "30 req/min"
+        cost: "free"
+        context_window: 1048576
+
+  # NVIDIA NIM - Free tier models (high performance)
+  nvidia:
+    api_key_env: "NVIDIA_API_KEY"
+    base_url: "https://integrate.api.nvidia.com/v1"
+    models:
+      - id: "nvidia/nemotron-3-ultra"
+        name: "Nemotron 3 Ultra"
+        best_for: ["complex-reasoning", "legal-analysis", "deep-research"]
+        rate_limit: "20 req/min"
+        cost: "free"
+        context_window: 131072
+      - id: "nvidia/nemotron-3-nano-4b-v1"
+        name: "Nemotron 3 Nano"
+        best_for: ["quick-lookups", "simple-tasks", "bulk-processing"]
+        rate_limit: "100 req/min"
+        cost: "free"
+        context_window: 8192
+
+  # OpenAI - Paid fallback only
+  openai:
+    api_key_env: "OPENAI_API_KEY"
+    base_url: "https://api.openai.com/v1"
+    models:
+      - id: "gpt-4o"
+        name: "GPT-4o"
+        best_for: ["complex-reasoning", "legal-analysis", "code-generation"]
+        rate_limit: "60 req/min"
+        cost: "$2.50/M input, $10.00/M output"
+        cost_tier: "paid"
+      - id: "gpt-4o-mini"
+        name: "GPT-4o Mini"
+        best_for: ["quick-lookups", "bulk-processing", "cheap"]
+        rate_limit: "60 req/min"
+        cost: "$0.15/M input, $0.60/M output"
+        cost_tier: "paid"
+
+  # Anthropic - Paid fallback only
+  anthropic:
+    api_key_env: "ANTHROPIC_API_KEY"
+    base_url: "https://api.anthropic.com/v1"
+    models:
+      - id: "claude-3-5-sonnet-20241022"
+        name: "Claude 3.5 Sonnet"
+        best_for: ["content-writing", "code-generation", "analysis"]
+        rate_limit: "20 req/min"
+        cost: "$3.00/M input, $15.00/M output"
+        cost_tier: "paid"
+
+###############################################################################
+# MODEL ROUTING GUIDE - Query type to model mapping
+###############################################################################
+query_routing:
+  # Factual lookup - Fast, cheap, web-grounded
+  factual-lookup:
+    primary: "kilo-auto/free"
+    fallback: "google/gemini-1.5-flash-8b:free"
+    tertiary: "openai/gpt-4o-mini"
+
+  # Deep research / complex reasoning
+  deep-research:
+    primary: "nvidia/nemotron-3-ultra"
+    fallback: "openrouter/anthropic/claude-3-5-sonnet-20241022"
+    tertiary: "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+
+  # Content writing / blueprint authoring
+  content-writing:
+    primary: "kilo-auto/free"
+    fallback: "openrouter/anthropic/claude-3-5-sonnet-20241022"
+    tertiary: "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+
+  # Code generation / legal analysis
+  code-generation:
+    primary: "openrouter/openrouter/meta-llama/llama-3.3-70b-instruct:free"
+    fallback: "kilo-auto/free"
+    tertiary: "openrouter/anthropic/claude-3-5-sonnet-20241022"
+
+  # Current affairs / web-grounded research
+  current-affairs:
+    primary: "google/gemini-2.0-flash-exp:free"
+    fallback: "openrouter/google/gemini-1.5-flash-8b:free"
+    tertiary: "kilo-auto/free"
+
+  # Bulk fact-check (cheapest)
+  bulk-fact-check:
+    primary: "google/gemini-1.5-flash-8b:free"
+    fallback: "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+    tertiary: "kilo-auto/free"
+
+  # Source-conflict resolution (best reasoning)
+  source-conflict-resolution:
+    primary: "nvidia/nemotron-3-ultra"
+    fallback: "openrouter/anthropic/claude-3-5-sonnet-20241022"
+    tertiary: "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+
+###############################################################################
+# MODEL QUERY ROUTING MATRIX (Task type -> Provider -> Model)
+###############################################################################
+model_routing:
+  "factual-lookup":
+    primary: "kilo-auto/free"
+    fallback: "google/gemini-1.5-flash-8b:free"
+    tertiary: "openai/gpt-4o-mini"
+
+  "deep-research":
+    primary: "nvidia/nemotron-3-ultra"
+    fallback: "openrouter/anthropic/claude-3-5-sonnet-20241022"
+    tertiary: "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+
+  "content-writing":
+    primary: "kilo-auto/free"
+    fallback: "openrouter/anthropic/claude-3-5-sonnet-20241022"
+    tertiary: "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+
+  "code-generation":
+    primary: "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+    fallback: "kilo-auto/free"
+    tertiary: "openrouter/anthropic/claude-3-5-sonnet-20241022"
+
+  "current-affairs":
+    primary: "google/gemini-2.0-flash-exp:free"
+    fallback: "openrouter/google/gemini-1.5-flash-8b:free"
+    tertiary: "kilo-auto/free"
+
+  "bulk-fact-check":
+    primary: "google/gemini-1.5-flash-8b:free"
+    fallback: "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+    tertiary: "kilo-auto/free"
+
+  "source-conflict-resolution":
+    primary: "nvidia/nemotron-3-ultra"
+    fallback: "openrouter/anthropic/claude-3-5-sonnet-20241022"
+    tertiary: "openrouter/meta-llama/llama-3.3-70b-instruct:free"
+
+###############################################################################
+# NODE_ENV and runtime settings
+###############################################################################
+server:
+  port: 8095
+  host: "0.0.0.0"
+  cors_origins:
+    - "http://localhost:3000"
+    - "https://localhost:3000"
+  request_timeout_ms: 30000
+  max_retries: 3
+  retry_backoff_ms: 1000

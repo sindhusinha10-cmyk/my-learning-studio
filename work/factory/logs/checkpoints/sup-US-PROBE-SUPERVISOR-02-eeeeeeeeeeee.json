@@ -1,0 +1,15 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"summary\": \"Worker execution is enforced with finite resource or time limits, guaranteeing termination and preventing indefinite operation or resource monopolization.\",\n  \"citations\": [\n    \"Modern cloud functions and container orchestration systems routinely implement configurable runtime limits, such as AWS Lambda's maximum execution duration.\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "summary": "Worker execution is enforced with finite resource or time limits, guaranteeing termination and preventing indefinite operation or resource monopolization.",
+    "citations": [
+      "Modern cloud functions and container orchestration systems routinely implement configurable runtime limits, such as AWS Lambda's maximum execution duration."
+    ]
+  },
+  "request_fingerprint": "a6088ebb175d9bff80db94a843c6badb4c8f4440a8b2072c435f96e2659a09e6"
+}
