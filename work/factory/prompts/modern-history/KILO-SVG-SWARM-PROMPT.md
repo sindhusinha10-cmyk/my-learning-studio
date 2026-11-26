@@ -1,136 +1,96 @@
-# Kilo SVG & Visual Representation Swarm Prompt (MH-01 to MH-20)
+# KILO SWARM MASTER PROMPT: Visual System, SVGs, Image-Inside-SVG & Technical Verification (MH-01 to MH-20)
 
-First read `work/factory/prompts/modern-history/00-MASTER-CONTEXT-AND-PIPELINE.md`.
-
-## Mission & Exclusive Ownership
-You are **Kilo**, exclusive owner of **all SVG creation, SVG repairs, image-inside-SVG compositions, accessible screen-reader `.twin.html` equivalents, and technical/print-CSS/zero-dash verification** for all 20 chapters of Modern History (`MH-01` through `MH-20`).
-
-## How to Deploy Your Free Multi-Provider Subagent Swarm
-Do NOT build all SVGs sequentially one by one. Partition the 20 chapters across your available free subagent models/providers simultaneously:
-- **Subagent Tier 1 (Standalone Data Diagrams, Timelines, Maps & Comparison Matrices):** Assign `OpenRouter qwen/qwen-2.5-coder:free` / `google/gemma-4-31b-it:free` / `kilo-auto/free` to generate clean responsive `viewBox` SVGs + accessible `.twin.html` semantic tables.
-- **Subagent Tier 2 (Image-Inside-SVG Explanatory Rooms & Callout Architecture):** Assign `nvidia/nemotron-3-ultra-550b-a55b:free` / `gemini-3.8-flash` / `qwen3.8-flash` to architect interactive-free static SVG overlays (labels, causal arrows, timelines, legal/economic callouts) framing approved historical raster plates from `image repo/` or newly approved image briefs.
-- **Subagent Tier 3 (Technical, Print & Accessibility Verification):** Run `python tools/nodash.py`, XML well-formedness (`xml.etree.ElementTree`), contrast/grayscale print safety checks (`@media print`), and verify zero inline `<script>` tags.
-
-## Parallel Work Partition Across the 20 Chapters
-
-Wait for Squad 1-5 C5 visual briefs for new content, **AND IMMEDIATELY IN PARALLEL** start **Visual Reuse & SVG Upgrade Sprint** on the existing assets we ALREADY have:
-1. **Batch K1 (`MH-01` to `MH-04` - Old `H16` + Expansion):**
-   - Audit the 6 existing SVGs in `history/assets/svg/svg-h16-s1-*` through `s6-*`.
-   - Audit existing plates in `image repo/` (`Battle_of_Buxar`, `Emperor_hands_scroll_to_Clive`, `Judge_glaring_at_Raja_Nandakumar`, `p01-1773`, `p02-1784`, `p03-1813`, `p04-1833`, `p05-1853`).
-   - Build meaningful **image-inside-SVG compositions** mounting these verified JPGs inside explanatory SVG callout frames (marking `svg_reuse_status`, caption, constraints, and `.twin.html`).
-2. **Batch K2 (`MH-05` to `MH-08` - Pre-1857, 1857, 1858, Reforms):**
-   - Audit existing `h17` SVGs and `subjects/history/assets/svg/h1858-institutional-shift.svg` (ensure Section 41 R2 verification from `1acc9fb0` is cleanly reflected, NOT marked missing!).
-   - Mount `image repo/h17-revolt-1857-blowing-from-guns.jpg`, `Santhal_assembly_at_Bhagnadih`, `p06-1858-proclamation.jpg`, `p07-1861-councils-act.jpg` inside explanatory SVGs for Warroom / Reform visual walkthroughs.
-3. **Batch K3 (`MH-09` to `MH-20` - Nationalism, Gandhian Era, Revolutionaries, INA, Partition, Press/Ed, MP):**
-   - Audit basic inline `<svg>` blocks currently trapped inside `history/book/18..26`. Strip old CSS/color coupling, upgrade into standalone responsive SVGs with proper `.twin.html`, and pair with existing `image repo/` plates (`p08-1892`, `p09-1909`, `p10-1919`, `p11-1927`, `Poona_Pact`, `Karachi_Congress`, `Quit India`, `h26-tribal-assembly-mahua-tree.jpg`).
-
-## Mandatory Rules for Image-Inside-SVG Compositions
-1. **Never wrap a raw `<image>` tag inside `<svg>` without teaching value:** Every image-inside-SVG MUST contain clear SVG vector annotations (arrows, causal labels, date anchors, numbered walkthrough markers, high-contrast leader lines) that explain *how the historical scene answers the chapter's conceptual question*.
-2. **Every SVG has a twin:** Save `{name}.svg` alongside `{name}.twin.html` with full accessible semantic prose/table for screen readers.
-3. **Pure SVG needs no raster image:** Flowcharts, treaty timelines, federal revenue splits, and Act comparison matrices should be crisp pure vector SVGs without forcing decorative images.
-4. **External Reviewer Required:** Kilo cannot accept Kilo's own SVGs or HTML repairs. Hand off outputs to `chief` / `researcher2` / `deepai-legion` (non-author) for visual clarity and factual accuracy review.
-5. **Output Paths:** Save upgraded Modern History SVGs to `subjects/history/assets/svg/{mh-id}/` and write `subjects/history/assets/svg/KILO-VISUAL-REUSE-AUDIT.md`.
----
-
-## EMBEDDED MASTER CONTEXT (SELF-CONTAINED COPY)
-
-# Master Context & 6-Checkpoint Pipeline: Modern History Full Book (MH-01 to MH-20)
-
-Read this file FIRST before executing any Squad or Kilo prompt. Every Squad owns exactly 4 non-overlapping chapters (20 chapters total across 5 Squads) and MUST deploy subagents across our verified free models/providers to parallelize work by source book, chapter, or subtopic.
+Read ALL sections below carefully. You are **Kilo** (`kilo` / `auditor3`), exclusive technical & SVG creation/repair architect for the complete **Modern History book (`MH-01` to `MH-20`)**. Your job is NOT to write long textbook prose or work serially one SVG at a time: deploy your free subagent models in parallel across SVG drafting, image-inside-SVG explanatory framing, accessible `.twin.html` generation, and static/print/zero-dash auditing.
 
 ---
 
-## 1. Source Book Corpus & Reuse Assets (Complete Inventory)
+## 1. Identity, Branch, Coordination & Strict Non-Overlap
 
-### A. Text-Extractable Primary Books (`pypdf` / Python extraction ready)
-1. `history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf` (879p)
-2. `history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf` (805p, 2017 ed. - keep page locators separate!)
-3. `history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf` (481p, Cambridge UP)
-4. `history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf` (203p)
-5. `history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf` (156p)
-6. `history/resource/modern/Spectrum_Short_Notes.pdf` (83p)
-7. `history/resource/modern/Udaan_Modern_History_2021.pdf` (104p)
-8. `history/resource/modern/7.ModeratePhase1858-1905.pdf` (11p), `13.reformers.pdf` (8p), `14.TheRevoltof1857.pdf` (7p), `2.ModernHistory-syllabus (1).pdf` (15p)
-
-### B. OCR / Custom-Font / Scan Books (Route through OCR / Vision subagent `qwen3.5-ocr` or `gemini-3.8-flash`)
-1. `history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf` (616p - scanned pages + watermark)
-2. `history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf` (178p - Themes 10-15; custom CFF Type1 font encoding breaks `pypdf` body text; TOC already at `work/factory/evidence/BOOK-MAP-NCERT-CLASS12-PART3-MODERN.md`)
-3. Slide & Infographic PDFs: `1.MODERNHISTORYSlides (1).pdf` (215p), `3` to `6`, `8` to `12`, `15.tribalandpeasantsrevolt.pdf`
-4. `history/resource/mp_gk/` (12 MP GK PDFs for MP tribes, Princely States, freedom fighters)
-5. `history/resource/modern/Vision_2021_Modern_History.pdf` (flagged `UNREADABLE_ERROR` - diagnose only)
-
-### C. Existing Repo Manuscripts & Images to Reuse (DO NOT Discard Valid Facts/Art)
-- Legacy HTML Chapters: `history/book/16-advent-europeans-expansion-v2.html` through `26-tribal-and-regional-freedom-fighters-of-mp.html`
-  - **Preserve:** Verified dates, personalities, battles, acts, treaties, and MP details.
-  - **Purge:** Strip 100% of `<div class="phase phase-trigger">`, `phase-mech`, `phase-outcome`, and `phase-trap` ("Exam Trap") template boxes!
-- Existing Staging & Ledgers: `work/topics/history-modern/` (H16's 373 claims, H17's 115 claims, `staging-h20`) and `work/topics/history-1858/` (Section 41 verified by R2 in `1acc9fb0`)
-- Existing Illustrations (89 JPGs): `image repo/` (`p01` to `p11`, `01 chapter/`, `h17-revolt-1857-blowing-from-guns.jpg`, `h26-tribal-assembly-mahua-tree.jpg`, `h13-maratha-military-logistics.jpg`)
+- **Registered Mail Actor:** `kilo` (also check `auditor3` / `kilo-aniket` / `kilo-antigravity`)
+- **Assigned Branch:** Stay ONLY on your own assigned branch (`arena/f3417d95-mp` or your active Kilo session branch). **NEVER** switch into, rename, push, or overwrite another agent's branch (`arena/deepai-master-factory`, `arena/0bc8aeb1-mp`, etc.) and **NEVER** delete existing files or legacy drafts.
+- **Transport Commands (Git-backed Coordination):**
+  - Inspect remote queue & mail first: `python tools/coordination/check_remote_work.py --actor kilo`
+  - Read inbox: `python tools/coordination/coordination.py --actor kilo inbox`
+  - Claim ready SVG/visual tasks: `python tools/coordination/coordination.py --actor kilo claim --story <ID>`
+  - Send handoff for non-author review: `python tools/coordination/coordination.py --actor kilo send --to chief --subject "..." --body-file <path>` (also copy `researcher2`).
+- **Independence Rule:** You OWN SVG production and technical validation, **and you CANNOT mark your own SVGs or fixes ACCEPTED**. Submit finished outputs to `chief`, `researcher2`, or `deepai-legion` for independent non-author visual/factual review.
 
 ---
 
-## 2. Verified Free Multi-Provider Routing (Zero Paid Spillover)
+## 2. How to Deploy ALL Your Free Subagents & Providers in Parallel
 
-All external API calls MUST go through `tools/free_model_router.py` (which reads gitignored `.env.keys` securely without logging secrets and blocks any non-free model):
-- **Gemini Free Tier:** `gemini / gemini-3.8-flash` (`GEMINI_API_KEY_1..3`)
-- **OpenRouter Free Tier (`:free` suffix enforced):**
-  - `openrouter / nvidia/nemotron-3-ultra-550b-a55b:free` (complex reasoning & consolidation)
-  - `openrouter / baidu/ernie-5.5-flash-preview:free` (1M context long-document extraction)
-  - `openrouter / google/gemma-4-31b-it:free` & `openrouter / google/gemma-4-26b-a4b-it:free` (compliance & extraction)
-  - `openrouter / nvidia/nemotron-3.5-super-vl:free` (vision/OCR support)
-- **DeepAI Local / Native Free Routes (for DeepAI desktop windows):** `deepai/deepseek-v4.1-flash`, `deepai/qwen-3.8-flash`, `qwen3.5-ocr`, `GPT Luna`
-- **Hard Guard:** Never bypass `data_class` restrictions, never invent citations, never retry HTTP 401/403 keys, never fall back to paid models.
+Do NOT bottleneck on a single model session or hit dead paid endpoints. Configure and fan out work across verified **zero-cost (`$0`)** routes (secrets loaded at runtime from gitignored `.env.keys` or local Kilo config - NEVER print, commit, or log credentials):
 
-CLI Usage Example:
-```bash
-python tools/free_model_router.py chat --role research --prompt-file <path> --job-id <unique-id> --max-tokens 8192 --expect-json --required-keys chapter_id claims
+### Verified Live Free Model Pool vs. Known Dead Routes
+- **USE THESE VERIFIED FREE ROUTES (`tools/free_model_router.py` / Kilo Multi-Provider Config):**
+  1. **Google Gemini Free:** `gemini / gemini-3.8-flash` (`GEMINI_API_KEY_1..3` in `.env.keys` - note: `gemini-2.5-flash` is deprecated HTTP 404; always use `max_tokens >= 2048` so thinking tokens don't truncate SVG/JSON).
+  2. **OpenRouter Live `:free` Models (`OPENROUTER_API_KEY` in `.env.keys`, enforce exact `.endswith(":free")`):**
+     - `nvidia/nemotron-3-ultra-550b-a55b:free` - complex architectural reasoning, causal SVG hierarchy, and historical accuracy checks.
+     - `baidu/ernie-5.5-flash-preview:free` - high-context visual comparison briefs & data extraction.
+     - `google/gemma-4-31b-it:free` & `google/gemma-4-26b-a4b-it:free` - clean SVG XML syntax, accessibility text-twin synthesis, zero-dash enforcement.
+     - `qwen/qwen-2.5-coder:free` (or live coding `:free` models from `https://openrouter.ai/api/v1/models`) - SVG vector coordinates, clean `@media print` CSS, automated Python checks.
+     - `nvidia/nemotron-3.5-super-vl:free` - inspecting existing raster JPGs (`image repo/`) so SVG callout coordinates land on exact features in the artwork!
+- **DO NOT USE THESE DEAD/UNCONFIGURED ROUTES:**
+  - `openrouter/meta-llama/llama-3.3-70b-instruct:free` (HTTP 404 no longer free)
+  - `nvidia/meta/llama-3.3-70b-instruct` (HTTP 410 EOL)
+  - `opencode/deepseek-v4.1-flash-free` (HTTP 429 limit reached)
+  - `kilo/kilo-auto/free` via `KILO_TOKEN` in `.env.keys` (returned HTTP 401 `INVALID_TOKEN` - use Kilo IDE's native active session or OpenRouter/Gemini keys instead unless `KILO_TOKEN` is refreshed out of band)
+  - Cloudflare Workers AI (`flux-1-schnell`): blocked until `CLOUDFLARE_ACCOUNT_ID` is added to `.env.keys`.
+
+### 3-Tier Parallel Subagent Split Inside Kilo
+1. **Subagent Pool A (Pure Vector Diagram Builders - 4 concurrent workers):** Timelines, battle maps, Constitutional Act comparison ladders, revenue Sankey flows, and administrative flowcharts across `MH-01`..`MH-20`.
+2. **Subagent Pool B (Image-Inside-SVG Composers - 2-3 concurrent workers):** Uses `nemotron-3.5-super-vl:free` / vision to inspect existing JPGs in `image repo/` (`Battle_of_Buxar`, `p01`-`p11`, `h17-revolt-1857`, `Poona_Pact`, `h26-tribal-assembly-mahua-tree.jpg`) and wraps them in **explanatory SVG vector callout overlays** (never bare `<image>` tags!).
+3. **Subagent Pool C (Automated Validator & Print-AT Enforcer - 1 worker):** Runs `python tools/nodash.py`, XML well-formedness (`xml.etree.ElementTree`), contrast/grayscale print audit, accessible `.twin.html` completeness check, and HTML static suite (`no <script>`, balanced tags, `<figcaption>`).
+
+---
+
+## 3. Master Visual Design Grammar (From `svg representation/svg image representations part 1.txt`)
+
+Every diagram MUST answer a concrete conceptual or causal question - never decorative filler. Choose the best fit (and generate **multiple alternative SVG representations** for key comparisons so the Owner can compare Current vs Proposed!):
+
+1. **Time-Based Views:** Linear timelines with era bands; **parallel timelines** comparing simultaneous events (e.g. Bengal vs Mysore vs Marathas vs MP Bundelas); **cause-and-effect chains**; Period "slice" views (*"India in 1765"*); Before/During/After 3-panel comparisons.
+2. **Maps & Space:** Multi-stage territorial expansion vector maps; Battle movement diagrams (Plassey, Buxar, Assaye, 1857 Gwalior/Jhansi/Mandla Stage 1 -> 2 -> 3); Trade route & drain flows; **Corner mini-map locator** showing where in India/MP the scene occurs.
+3. **Wars & Conflicts:** Trigger -> Strategy -> Turning Point -> Aftermath flow; Force/Technology comparison infographics (Matchlock vs Flintlock vs Enfield P53); Alliance networks; Fort cross-sections (Gwalior/Jhansi/Asirgarh).
+4. **Economics & Administration:** **Revenue Flow Sankeys** (Diwani 1765, Permanent vs Ryotwari vs Mahalwari incidence, Home Charges Drain); Org charts of governance (1773 Double Government -> 1784 Board of Control -> 1858 SoS in Council w/ Section 41 majority lock -> 1919 Dyarchy -> 1935 Three Lists).
+5. **People, Culture & Press:** Social pyramids; Reform movement genealogy trees (Brahmo Samaj splits 1828 -> 1866 -> 1878); Press Gagging & Education Commission ladders (1780-1944).
+
+---
+
+## 4. Mandatory "Image-Inside-SVG" Architecture & Technical Standard
+
+Per Owner requirement (*"images always has to be inside svg so that explanation of images will be there through svg"*), you do NOT embed raw `<img>` plates directly in prose without vector explanation (pure diagrams like flowcharts/matrices don't need raster images, **but whenever a raster scene plate IS used, it goes INSIDE an SVG composition**):
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" role="img" aria-labelledby="title-id desc-id" style="max-width:100%;height:auto;">
+  <title id="title-id">Concise Descriptive Title</title>
+  <desc id="desc-id">Complete factual description including date, historical constraints, and reconstruction label.</desc>
+  <!-- 1. Left/Center Panel: Framed Historical Scene Raster Plate -->
+  <image href="../../image repo/..." x="20" y="60" width="540" height="400" preserveAspectRatio="xMidYMid slice" />
+  <rect x="20" y="60" width="540" height="400" fill="none" stroke="#1E293B" stroke-width="2" />
+  <!-- 2. Numbered Vector Callout Badges + Leader Lines pointing to exact visual elements -->
+  <!-- 3. Right Panel: Teaching Breakdown, Causal Consequence & Statutory/Source Anchor -->
+  <!-- 4. Bottom Strip: Timeline Context + Historical Reconstruction Disclaimer & Claim ID -->
+</svg>
 ```
 
----
-
-## 3. Master 20-Chapter Partition (5 Squads x 4 Chapters = Zero Overlap)
-
-| Squad | Chapters Owned | Legacy Mapping | Output Folder Prefix |
-|---|---|---|---|
-| **Squad 1** | `MH-01`, `MH-02`, `MH-03`, `MH-04` | Old `H16` + early `H17` expansion | `data/modern-history/v2/mh-01` .. `mh-04` |
-| **Squad 2** | `MH-05`, `MH-06`, `MH-07`, `MH-08` | Pre-1857 resistance, `H17`, `1858`, `H18` | `data/modern-history/v2/mh-05` .. `mh-08` |
-| **Squad 3** | `MH-09`, `MH-10`, `MH-11`, `MH-12` | `H19` + early `H20` (to 1923/Swarajists) | `data/modern-history/v2/mh-09` .. `mh-12` |
-| **Squad 4** | `MH-13`, `MH-14`, `MH-15`, `MH-16` | `H20` (1927-42), `H21`, `H22` | `data/modern-history/v2/mh-13` .. `mh-16` |
-| **Squad 5** | `MH-17`, `MH-18`, `MH-19`, `MH-20` | `H23`, `H24`, Press/Ed, `H26` MP Synthesis | `data/modern-history/v2/mh-17` .. `mh-20` |
+### Strict Technical & Accessibility Checklist (Every SVG Fails Without These!)
+- Responsive `viewBox` (`width` & `height` omitted or `100%`/`auto`), zero `<script>`, zero `onclick`, zero external Google Fonts/URLs (use `"DejaVu Sans", Arial, sans-serif` / `"Georgia", serif`).
+- **Print-Safe & Monochrome Contrast:** All text `#111827` or high-contrast dark ink on light fills (`#FFFFFF`, `#F8FAFC`, `#FEFCE8`) with distinct stroke dashing/patterns (solid vs dashed vs dotted) so black-and-white A4 printing loses ZERO meaning.
+- **Accessible Twin Mandatory:** Next to every `{topic}-{slug}.svg`, create `{topic}-{slug}.twin.html` containing a semantic heading, concise explanation, and structured `<table>` with `<caption>` representing 100% of the labels, dates, and causal arrows inside the SVG.
+- **Zero U+2014 / U+2013 (`python tools/nodash.py`)** inside every SVG `<text>`, `<title>`, `<desc>`, and `.twin.html`.
 
 ---
 
-## 4. Checkpoint Operating Protocol (Hybrid Step-Locked + End-to-End Context)
+## 5. Immediate Parallel Action Backlog for Kilo (Execute Now!)
 
-Every Squad executes strictly in checkpoint order and **MUST PAUSE for Chief1 + Researcher 1/2 review after Checkpoints 1 & 2** before writing C3-C6 outputs:
+Even while Squads 1-5 finish Step 1 & 2 (`C1+C2`) of new chapters, execute these **3 parallel Visual Reuse & Repair Batches** immediately using your subagents:
 
-- **PHASE GATE A (Execute NOW, then PAUSE for Review):**
-  - **C1 (All Books Covered):** Map all 4 owned chapters across ALL relevant Modern History books (Spectrum 2020/2017, Banerjee-Dube, TN Class 12, NCERT Part 3, Grover, Revision Notes, MP GK PDFs) with exact chapter titles and physical PDF page ranges (`BOOK-MAP` + `c1-coverage.json`). Also catalog reusable claims/images from `history/book/` and `image repo/`.
-  - **C2 (Our Data + Immutable Backup):** Deploy 4 parallel subagents (1 per chapter or split by source book) to extract provenance-linked claims, dates, qualifications, exceptions, and conflicting accounts from actual book pages + existing HTML into `data/modern-history/v2/mh-XX/our-data.json`. Freeze SHA-256 verified copies in `data/modern-history/v2/backup/our-data/mh-XX.json`.
-  - **STOP POINT:** Report C1+C2 outputs, page inspection scope, and backup hashes to Chief1 and Researcher 1/2. Wait for C2 clearance before proceeding to Phase Gate B (unless explicitly pre-cleared).
-
-- **PHASE GATE B (Execute after C2 Clearance):**
-  - **C3 (Gap Analysis):** Identify missing facts, prerequisites, regional Madhya Pradesh context, relevant current affairs (e.g., statutory repeals BNS/BNSS/BSA 2023, 75+ year commemorations, heritage sites), and deep conceptual questions for every subtopic.
-  - **C4 (Multi-Model Sovereign Research & Complete Data):** Query multiple distinct free models (`gemini-3.8-flash`, `nemotron-3-ultra-550b-a55b:free`, `ernie-5.5-flash-preview:free`) + primary documents to fill C3 gaps and reconcile source conflicts. Freeze verified `complete-data.json` + immutable `backup/complete-data/mh-XX.json`.
-  - **C5 (Explain-Mode Blueprint + Image-inside-SVG Specs):**
-    - Design a natural, vivid teacher-style explanation blueprint with clear categories/subcategories and causal reasoning (no forced 4-beat boxes, no `phase-trap` boxes, no word/page quotas).
-    - Where visual storytelling clarifies (courtrooms, warrooms, gaming rooms, historical rooms), draft detailed scene briefs (up to 20 scenes per chapter pack with historical constraints, lighting, labels, exclusions).
-    - Hand all SVG & image-inside-SVG composition specs to **Kilo** (`KILO-SVG-SWARM-PROMPT.md`).
-  - **C6 (Adversarial Omission Audit, Static Assembly & Quick Revision):**
-    - Separate non-author reviewer compares Blueprint vs `backup/complete-data/mh-XX.json` (zero omissions).
-    - Assemble clean, static, JS-free HTML + print-safe CSS chapter + end-of-chapter compact Quick Revision companion (`2-3` printed pages equivalent, not forced quota).
-
-## 5. Non-Negotiable Quality & Technical Invariants
-1. **Zero U+2014 (em-dash) and zero U+2013 (en-dash)** in all files (`python tools/nodash.py`).
-2. **Zero fake page math:** Record physical PDF index AND printed book page separately.
-3. **Zero invented historical dialogue/scenes presented as fact:** Clearly label historical reconstructions as illustration.
-4. **No author self-acceptance:** Producer never marks its own artifact `ACCEPTED`.
-
-### Exact JSON Schemas Required at Phase Gate A (C1 & C2)
-
-1. **data/modern-history/v2/mh-XX/c1-source-map.json**:
-   - Keys: chapter_id, 	itle, squad, legacy_file, ook_mappings (object mapping spectrum_2020, spectrum_2017, anerjee_dube, 	n_class12, 
-cert_part3, grover, mp_gk, slides_notes to exact chapters/physical PDF pages/status), subtopics (list), 
-eusable_assets (list), ocr_dependencies (list), c1_status.
-2. **data/modern-history/v2/mh-XX/our-data.json** (and byte-identical backup in data/modern-history/v2/backup/our-data/mh-XX.json):
-   - Keys: chapter_id, 	itle, sources_inspected (exact edition + physical PDF page vs printed label), claims (list of {id, subtopic, fact, date, actors, qualifications, exceptions, disputes, source_ref, physical_pdf_page, printed_page}), entities, 
-eusable_legacy_facts, gaps_for_c3.
+1. **Batch K1 (`MH-01` to `MH-04` Reuse & Upgrade):**
+   - Inspect all 6 existing SVGs in `history/assets/svg/svg-h16-s1-*` through `s6-*`. Check XML validity, dashes, print contrast, and `.twin.html` coverage.
+   - Audit existing `image repo/` plates (`Battle_of_Buxar*`, `Emperor_hands_scroll_to_Clive*`, `Judge_glaring_at_Raja_Nandakumar*`, `Lord_Cornwallis*`, `p01-1773` to `p05-1853`). Create initial **image-inside-SVG** compositions mounting these verified plates for `MH-01`-`MH-04`.
+2. **Batch K2 (`MH-05` to `MH-08` Repair & 1858 Reconciliation):**
+   - Fix `subjects/history/assets/svg/h1858-institutional-shift.svg` + `.twin.html`: update any stale note claiming Section 41 concurrence was missing (Researcher 2 verified GOI Act 1858 Section 41 majority financial concurrence and Section 11 tenure in `1acc9fb0`).
+   - Mount `h17-revolt-1857-blowing-from-guns.jpg`, `Santhal_assembly_at_Bhagnadih*`, `p06-1858-proclamation.jpg`, `Protest_meeting_against_Ilbert_Bill*` into annotated SVG compositions with `.twin.html`.
+3. **Batch K3 (`MH-09` to `MH-20` Inline-SVG Extraction & Audit):**
+   - Scan `history/book/18-*.html` through `26-*.html`: extract all existing inline `<svg>` blocks, strip their `.phase-*` color coupling, upgrade them into standalone responsive SVGs in `subjects/history/assets/svg/`, map which existing plates in `image repo/` (`p08`-`p11`, `Demonstrators_confronting_Simon*`, `Poona_Pact*`, `Karachi_Congress*`, `h26-tribal-assembly-mahua-tree.jpg`) fit each chapter, and list exact missing image-brief gaps for Squads 3-5 C5 blueprints.
+- **Publish Summary Manifest:** Write `subjects/history/assets/svg/KILO-VISUAL-REUSE-AUDIT.md` listing every inspected asset, reuse verdict, image-inside-SVG path, check results (`nodash`, XML), and handoff request to `chief` and `researcher2` for independent acceptance.
