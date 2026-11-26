@@ -1,0 +1,34 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"id\": \"H22\",\n  \"title\": \"Peasant, Tribal and Working Class Movements\",\n  \"existing_file\": \"history/book/22-peasant-tribal-trade-union.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 6: People’s Resistance Against British Before 1857\",\n    \"Chapter 17: Emergence of Swarajists, Socialist Ideas, Revolutionary Activities and Other New Forces\"\n  ],\n  \"subtopics\": [\n    \"1. Early Agrarian Revolts: Indigo, Pabna, and Deccan Riots\",\n    \"2. Twentieth-Century Peasant Agitations: Kisan Sabhas to Tebhaga\",\n    \"3. Tribal Resistance in Eastern India: Santhal Hul and Munda Ulgulan\",\n    \"4. Tribal Resistance in Central India & MP: Bhil and Gond Revolts\",\n    \"5. Forest Satyagrahas of Madhya Pradesh: Turia and Ghoda-Dongri (1930)\",\n    \"6. Rise of the Working Class and Trade Unionism (AITUC)\"\n  ],\n  \"c1_gaps\": [\n    \"General Causes and Characteristics of Peasant Movements (e.g., impact of colonial land revenue systems, commercialization of agriculture, exploitation by moneylenders/landlords).\",\n    \"General Causes and Characteristics of Tribal Movements (e.g., impact of forest laws, disruption of traditional lifestyles, land alienation, missionary activities).\",\n    \"Evolution of Working Class in India: Early industrial conditions, key strikes (e.g., Ahmedabad Mill Strike mentioned in Chapter 15 of Spectrum as a Gandhi-led event, but its context as a working-class movement is relevant), and influences on early trade unionism beyond just the formation of AITUC.\",\n    \"More detailed coverage of significant pre-1900 peasant and tribal movements beyond the listed examples, such as the Moplah Rebellions (various phases), Ramosi Risings, Kuka Movement (which had agrarian aspects), and others mentioned in Spectrum Chapter 6.\",\n    \"Interconnection and influence of these movements on the broader Indian Nationalist Movement.\",\n    \"Impact and long-term significance of these movements in shaping colonial policies, fostering political consciousness, and contributing to the anti-colonial struggle.\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "id": "H22",
+    "title": "Peasant, Tribal and Working Class Movements",
+    "existing_file": "history/book/22-peasant-tribal-trade-union.html",
+    "spectrum_2020_chapters": [
+      "Chapter 6: People’s Resistance Against British Before 1857",
+      "Chapter 17: Emergence of Swarajists, Socialist Ideas, Revolutionary Activities and Other New Forces"
+    ],
+    "subtopics": [
+      "1. Early Agrarian Revolts: Indigo, Pabna, and Deccan Riots",
+      "2. Twentieth-Century Peasant Agitations: Kisan Sabhas to Tebhaga",
+      "3. Tribal Resistance in Eastern India: Santhal Hul and Munda Ulgulan",
+      "4. Tribal Resistance in Central India & MP: Bhil and Gond Revolts",
+      "5. Forest Satyagrahas of Madhya Pradesh: Turia and Ghoda-Dongri (1930)",
+      "6. Rise of the Working Class and Trade Unionism (AITUC)"
+    ],
+    "c1_gaps": [
+      "General Causes and Characteristics of Peasant Movements (e.g., impact of colonial land revenue systems, commercialization of agriculture, exploitation by moneylenders/landlords).",
+      "General Causes and Characteristics of Tribal Movements (e.g., impact of forest laws, disruption of traditional lifestyles, land alienation, missionary activities).",
+      "Evolution of Working Class in India: Early industrial conditions, key strikes (e.g., Ahmedabad Mill Strike mentioned in Chapter 15 of Spectrum as a Gandhi-led event, but its context as a working-class movement is relevant), and influences on early trade unionism beyond just the formation of AITUC.",
+      "More detailed coverage of significant pre-1900 peasant and tribal movements beyond the listed examples, such as the Moplah Rebellions (various phases), Ramosi Risings, Kuka Movement (which had agrarian aspects), and others mentioned in Spectrum Chapter 6.",
+      "Interconnection and influence of these movements on the broader Indian Nationalist Movement.",
+      "Impact and long-term significance of these movements in shaping colonial policies, fostering political consciousness, and contributing to the anti-colonial struggle."
+    ]
+  },
+  "request_fingerprint": "83ec565da820569c2f29680cb80756a22dfe130036d653c07dbf039dc8e19b95"
+}

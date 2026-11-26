@@ -1,0 +1,494 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "key_slot": 1,
+  "content": "{\n  \"chapter_id\": \"H18\",\n  \"title\": \"Socio-Religious Reform Movements\",\n  \"claims\": [\n    {\n      \"id\": \"H18-C1\",\n      \"fact\": \"Raja Ram Mohan Roy authored Tuhfat-ul-Muwahhiddin (A Gift to Monotheists) in Persian asserting universal monotheism.\",\n      \"date\": \"1803\",\n      \"actors\": [\"Raja Ram Mohan Roy\"],\n      \"qualifications\": [\"Written in Persian\", \"Early articulation of monotheistic reform\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.8\"\n    },\n    {\n      \"id\": \"H18-C2\",\n      \"fact\": \"Raja Ram Mohan Roy founded the Atmiya Sabha in Calcutta for philosophical discussions.\",\n      \"date\": \"1814\",\n      \"actors\": [\"Raja Ram Mohan Roy\"],\n      \"qualifications\": [\"Predecessor to Brahmo Samaj\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.8\"\n    },\n    {\n      \"id\": \"H18-C3\",\n      \"fact\": \"Raja Ram Mohan Roy established the Brahmo Sabha (later Brahmo Samaj) in Calcutta.\",\n      \"date\": \"August 1828\",\n      \"actors\": [\"Raja Ram Mohan Roy\"],\n      \"qualifications\": [\"Evolved into Brahmo Samaj\", \"Intellectual foundation of modern Indian social reform\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.8\"\n    },\n    {\n      \"id\": \"H18-C4\",\n      \"fact\": \"Sati Abolition Regulation XVII enacted by Governor-General Lord William Bentinck with Raja Ram Mohan Roy's scriptural advocacy.\",\n      \"date\": \"1829\",\n      \"actors\": [\"Lord William Bentinck\", \"Raja Ram Mohan Roy\"],\n      \"qualifications\": [\"Declared Sati illegal and punishable as culpable homicide\", \"Roy used Upanishadic evidence to prove Sati lacked scriptural sanction\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.8; Statutory milestone table\"\n    },\n    {\n      \"id\": \"H18-C5\",\n      \"fact\": \"Raja Ram Mohan Roy founded Sambad Kaumudi (Bengali) and Mirat-ul-Akhbar (Persian) advocating freedom of the press.\",\n      \"date\": \"Early 1820s\",\n      \"actors\": [\"Raja Ram Mohan Roy\"],\n      \"qualifications\": [\"Pioneer of Indian journalism and press freedom\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.8\"\n    },\n    {\n      \"id\": \"H18-C6\",\n      \"fact\": \"Debendranath Tagore founded Tattvabodhini Sabha and revitalized Brahmo Samaj after Roy's death.\",\n      \"date\": \"1839\",\n      \"actors\": [\"Debendranath Tagore\"],\n      \"qualifications\": [\"Traditionalist faction leader\", \"Father of Rabindranath Tagore\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.8\"\n    },\n    {\n      \"id\": \"H18-C7\",\n      \"fact\": \"Keshab Chandra Sen formed Brahmo Samaj of India (radical internationalist faction) splitting from Debendranath Tagore's Adi Brahmo Samaj.\",\n      \"date\": \"1866\",\n      \"actors\": [\"Keshab Chandra Sen\", \"Debendranath Tagore\"],\n      \"qualifications\": [\"Ideological rift: traditionalism vs radical internationalism\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.8; Exam Trap note\"\n    },\n    {\n      \"id\": \"H18-C8\",\n      \"fact\": \"Sadharan Brahmo Samaj broke away from Keshab Chandra Sen over his daughter's underage marriage to Maharaja of Cooch Behar.\",\n      \"date\": \"1878\",\n      \"actors\": [\"Anand Mohan Bose\", \"Sivanath Sastri\", \"Keshab Chandra Sen\"],\n      \"qualifications\": [\"Split over child marriage hypocrisy\", \"Led by Anand Mohan Bose and Sivanath Sastri\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.8; Exam Trap note\"\n    },\n    {\n      \"id\": \"H18-C9\",\n      \"fact\": \"Swami Dayananda Saraswati founded Arya Samaj at Bombay (HQ shifted to Lahore 1877) with the call 'Go Back to the Vedas'.\",\n      \"date\": \"1875\",\n      \"actors\": [\"Swami Dayananda Saraswati (Mool Shankar)\"],\n      \"qualifications\": [\"Rejected Puranic polytheism, idol worship, priestcraft, child marriage, birth-based caste\", \"Recognized only four Vedic Samhitas as infallible\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9; Satyarth Prakash\"\n    },\n    {\n      \"id\": \"H18-C10\",\n      \"fact\": \"Dayananda Saraswati published Satyarth Prakash (The Light of Truth), his magnum opus.\",\n      \"date\": \"1875\",\n      \"actors\": [\"Swami Dayananda Saraswati\"],\n      \"qualifications\": [\"Foundational text of Arya Samaj\", \"Militant critique of Puranic Hinduism and other religions\"],\n      \"source_hint\": \"Manuscript text; Primary source: Satyarth Prakash\"\n    },\n    {\n      \"id\": \"H18-C11\",\n      \"fact\": \"Arya Samaj instituted Shuddhi Movement to reconvert individuals to Vedic fold.\",\n      \"date\": \"1875 onward\",\n      \"actors\": [\"Swami Dayananda Saraswati\", \"Arya Samaj\"],\n      \"qualifications\": [\"Response to Christian/Islamic proselytization\", \"Precursor to later communal tensions\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9\"\n    },\n    {\n      \"id\": \"H18-C12\",\n      \"fact\": \"Post-Dayanda (1883), Arya Samaj split into College Party (DAV Colleges) and Gurukul Party (Gurukul Kangri).\",\n      \"date\": \"1883-1902\",\n      \"actors\": [\"Lala Lajpat Rai\", \"Lala Hansraj (College Party)\", \"Swami Shraddhanand (Gurukul Party)\"],\n      \"qualifications\": [\"College Party: Western scientific education via DAV Colleges\", \"Gurukul Party: Orthodox Vedic education, vegetarianism, Gurukul Kangri at Haridwar (1902)\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9\"\n    },\n    {\n      \"id\": \"H18-C13\",\n      \"fact\": \"Sri Ramakrishna Paramahamsa practiced spiritual disciplines across Hinduism, Islam, Christianity, concluding 'Jato Mat, Tato Path' (as many faiths, so many paths).\",\n      \"date\": \"Mid-late 19th century\",\n      \"actors\": [\"Sri Ramakrishna Paramahamsa\"],\n      \"qualifications\": [\"Priest at Dakshineswar temple, Calcutta\", \"Mystical universalism\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9\"\n    },\n    {\n      \"id\": \"H18-C14\",\n      \"fact\": \"Swami Vivekananda (Narendranath Datta) delivered universal address at World's Parliament of Religions, Chicago.\",\n      \"date\": \"September 1893\",\n      \"actors\": [\"Swami Vivekananda\"],\n      \"qualifications\": [\"Opening words: 'Sisters and Brothers of America'\", \"Bridged mystical experience with social action\"],\n      \"source_hint\": \"Manuscript text; Primary source: Chicago addresses\"\n    },\n    {\n      \"id\": \"H18-C15\",\n      \"fact\": \"Ramakrishna Math founded at Baranagar; Ramakrishna Mission formally established at Belur Math by Vivekananda.\",\n      \"date\": \"Math: 1886; Mission: May 1897\",\n      \"actors\": [\"Swami Vivekananda\", \"Ramakrishna disciples\"],\n      \"qualifications\": [\"Math: monastic order; Mission: philanthropic/educational social work\", \"Motto: 'Service to Man is Service to God' (Jiva is Shiva)\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9; Exam Trap note\"\n    },\n    {\n      \"id\": \"H18-C16\",\n      \"fact\": \"Jyotirao Phule and Savitribai Phule established first indigenous girls' school at Bhide Wada, Pune.\",\n      \"date\": \"1848\",\n      \"actors\": [\"Jyotirao Govindrao Phule\", \"Savitribai Phule\"],\n      \"qualifications\": [\"Pioneered female and lower-caste education\", \"Pre-dated Satyashodhak Samaj by 25 years\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9\"\n    },\n    {\n      \"id\": \"H18-C17\",\n      \"fact\": \"Jyotirao Phule founded Satyashodhak Samaj (Truth Seekers' Society) in Pune.\",\n      \"date\": \"24 September 1873\",\n      \"actors\": [\"Jyotirao Govindrao Phule\"],\n      \"qualifications\": [\"Anti-Brahmanical hegemony, female education, priestless weddings\", \"Opened private well to untouchables, founded Balhatya Pratibandhak Griha\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9\"\n    },\n    {\n      \"id\": \"H18-C18\",\n      \"fact\": \"Jyotirao Phule authored Gulamgiri (Slavery), dedicating it to US abolitionist movement.\",\n      \"date\": \"1873\",\n      \"actors\": [\"Jyotirao Govindrao Phule\"],\n      \"qualifications\": [\"Radical treatise exposing Brahminical religious hegemony\", \"Replaced traditional rites with secular moral oaths before Nirmik (creator)\"],\n      \"source_hint\": \"Manuscript text; Primary source: Gulamgiri; Exam Trap note\"\n    },\n    {\n      \"id\": \"H18-C19\",\n      \"fact\": \"Sri Narayana Guru consecrated Shiva lingam at Aruvippuram, challenging caste restrictions on temple rituals.\",\n      \"date\": \"1888\",\n      \"actors\": [\"Sri Narayana Guru\"],\n      \"qualifications\": [\"Precursor to SNDP Yogam\", \"Motto: 'One Caste, One Religion, One God for Man'\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9; Taxonomic table\"\n    },\n    {\n      \"id\": \"H18-C20\",\n      \"fact\": \"SNDP Yogam (Sree Narayana Dharma Paripalana Yogam) formally established.\",\n      \"date\": \"1903\",\n      \"actors\": [\"Sri Narayana Guru\", \"SNDP Yogam\"],\n      \"qualifications\": [\"Institutionalization of Ezhava reform movement in Kerala\"],\n      \"source_hint\": \"Manuscript text; Taxonomic table\"\n    },\n    {\n      \"id\": \"H18-C21\",\n      \"fact\": \"E.V. Ramasamy Periyar launched Self-Respect Movement in Tamil Nadu, repudiating Manusmriti and caste titles.\",\n      \"date\": \"1925\",\n      \"actors\": [\"E.V. Ramasamy Periyar\"],\n      \"qualifications\": [\"Rationalism, priestless weddings, Dalit dignity\", \"Later influenced Dravidian politics\"],\n      \"source_hint\": \"Manuscript text; Taxonomic table\"\n    },\n    {\n      \"id\": \"H18-C22\",\n      \"fact\": \"Sir Syed Ahmad Khan founded Muhammadan Anglo-Oriental (MAO) College at Aligarh on Oxford/Cambridge model.\",\n      \"date\": \"1875\",\n      \"actors\": [\"Sir Syed Ahmad Khan\"],\n      \"qualifications\": [\"Became Aligarh Muslim University in 1920\", \"Modernist: reconcile Islamic theology with modern science\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9\"\n    },\n    {\n      \"id\": \"H18-C23\",\n      \"fact\": \"Sir Syed Ahmad Khan started journal Tahzib-ul-Akhlaq (Reform of Morals) advocating modern education, criticizing Purdah, polygamy, religious dogma.\",\n      \"date\": \"1870\",\n      \"actors\": [\"Sir Syed Ahmad Khan\"],\n      \"qualifications\": [\"Intellectual organ of Aligarh Movement\", \"Urged Muslims to master Western sciences/English before politics\"],\n      \"source_hint\": \"Manuscript text; Primary source: Tahzib-ul-Akhlaq\"\n    },\n    {\n      \"id\": \"H18-C24\",\n      \"fact\": \"Deoband Movement (Darul Uloom Deoband) founded at Saharanpur by Muhammad Qasim Nanautavi and Rashid Ahmad Gangohi; orthodox revivalist, anti-British, pro-Congress.\",\n      \"date\": \"1866\",\n      \"actors\": [\"Muhammad Qasim Nanautavi\", \"Rashid Ahmad Gangohi\"],\n      \"qualifications\": [\"Opposed Aligarh's pro-British stance\", \"Issued fatwas against Sir Syed\", \"Supported Indian National Congress (1885)\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9; Taxonomic table; Exam Trap note\"\n    },\n    {\n      \"id\": \"H18-C25\",\n      \"fact\": \"Prarthana Samaj founded in Bombay by Atmaram Pandurang and M.G. Ranade; focused on inter-dining, inter-caste marriage, widow uplift.\",\n      \"date\": \"1867\",\n      \"actors\": [\"Atmaram Pandurang\", \"M.G. Ranade\"],\n      \"qualifications\": [\"Reformist current, Western India parallel to Brahmo Samaj\"],\n      \"source_hint\": \"Manuscript text; Taxonomic table\"\n    },\n    {\n      \"id\": \"H18-C26\",\n      \"fact\": \"Hindu Widows' Remarriage Act (Act XV) passed under Lord Canning, championed by Ishwar Chandra Vidyasagar; legalized Hindu widow remarriage and legitimized offspring.\",\n      \"date\": \"1856\",\n      \"actors\": [\"Lord Canning\", \"Ishwar Chandra Vidyasagar\"],\n      \"qualifications\": [\"Major legislative victory for women's rights\"],\n      \"source_hint\": \"Manuscript text; Statutory milestone table\"\n    },\n    {\n      \"id\": \"H18-C27\",\n      \"fact\": \"Age of Consent Act raised female consent age from 10 to 12 years; spearheaded by Behramji Malabari; opposed by B.G. Tilak.\",\n      \"date\": \"1891\",\n      \"actors\": [\"Behramji Malabari\", \"B.G. Tilak\"],\n      \"qualifications\": [\"Controversial: reformers vs orthodox nationalists\", \"Tilak opposed as interference in Hindu customs\"],\n      \"source_hint\": \"Manuscript text; Statutory milestone table\"\n    },\n    {\n      \"id\": \"H18-C28\",\n      \"fact\": \"Child Marriage Restraint Act (Sarda Act) fixed minimum marriage age at 14 for females, 18 for males; sponsored by Harbilas Sarda.\",\n      \"date\": \"1929\",\n      \"actors\": [\"Harbilas Sarda\"],\n      \"qualifications\": [\"Also known as Sarda Act\", \"Applied to all communities\"],\n      \"source_hint\": \"Manuscript text; Statutory milestone table\"\n    },\n    {\n      \"id\": \"H18-C29\",\n      \"fact\": \"British authorities dubbed Arya Samaj a 'political movement in religious garb' due to its nationalist leaders like Lala Lajpat Rai.\",\n      \"date\": \"Late 19th-early 20th century\",\n      \"actors\": [\"British authorities\", \"Lala Lajpat Rai\"],\n      \"qualifications\": [\"Indicates political impact of socio-religious reform\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9\"\n    },\n    {\n      \"id\": \"H18-C30\",\n      \"fact\": \"Aligarh Movement's political insulation provided ideological ground for All India Muslim League (1906).\",\n      \"date\": \"1906\",\n      \"actors\": [\"Sir Syed Ahmad Khan (ideological precursor)\", \"All India Muslim League founders\"],\n      \"qualifications\": [\"Sir Syed advised Muslims to remain aloof from Congress\"],\n      \"source_hint\": \"Manuscript text; Spectrum Ch.9\"\n    }\n  ],\n  \"entities\": [\n    \"Raja Ram Mohan Roy\",\n    \"Debendranath Tagore\",\n    \"Keshab Chandra Sen\",\n    \"Anand Mohan Bose\",\n    \"Sivanath Sastri\",\n    \"Swami Dayananda Saraswati (Mool Shankar)\",\n    \"Lala Lajpat Rai\",\n    \"Lala Hansraj\",\n    \"Swami Shraddhanand\",\n    \"Sri Ramakrishna Paramahamsa\",\n    \"Swami Vivekananda (Narendranath Datta)\",\n    \"Jyotirao Govindrao Phule\",\n    \"Savitribai Phule\",\n    \"Sri Narayana Guru\",\n    \"E.V. Ramasamy Periyar\",\n    \"Sir Syed Ahmad Khan\",\n    \"Muhammad Qasim Nanautavi\",\n    \"Rashid Ahmad Gangohi\",\n    \"Atmaram Pandurang\",\n    \"M.G. Ranade\",\n    \"Ishwar Chandra Vidyasagar\",\n    \"Behramji Malabari\",\n    \"B.G. Tilak\",\n    \"Harbilas Sarda\",\n    \"Lord William Bentinck\",\n    \"Lord Canning\",\n    \"Brahmo Samaj\",\n    \"Adi Brahmo Samaj\",\n    \"Brahmo Samaj of India\",\n    \"Sadharan Brahmo Samaj\",\n    \"Arya Samaj\",\n    \"DAV Colleges\",\n    \"Gurukul Kangri\",\n    \"Ramakrishna Math\",\n    \"Ramakrishna Mission\",\n    \"Satyashodhak Samaj\",\n    \"SNDP Yogam\",\n    \"Self-Respect Movement\",\n    \"Aligarh Movement / MAO College / AMU\",\n    \"Deoband Movement / Darul Uloom Deoband\",\n    \"Prarthana Samaj\",\n    \"Sati Abolition Regulation XVII (1829)\",\n    \"Hindu Widows' Remarriage Act (1856)\",\n    \"Age of Consent Act (1891)\",\n    \"Child Marriage Restraint Act / Sarda Act (1929)\",\n    \"Tuhfat-ul-Muwahhiddin (1803)\",\n    \"Satyarth Prakash (1875)\",\n    \"Gulamgiri (1873)\",\n    \"Tahzib-ul-Akhlaq (1870)\",\n    \"Sambad Kaumudi\",\n    \"Mirat-ul-Akhbar\",\n    \"Calcutta (Kolkata)\",\n    \"Bombay (Mumbai)\",\n    \"Lahore\",\n    \"Pune\",\n    \"Haridwar\",\n    \"Belur Math\",\n    \"Dakshineswar\",\n    \"Aligarh\",\n    \"Saharanpur\",\n    \"Aruvippuram\",\n    \"Chicago (World's Parliament of Religions)\",\n    \"Bristol\"\n  ],\n  \"missing_gaps_for_c3\": [\n    \"Primary source excerpts: Tuhfat-ul-Muwahhiddin (1803), Satyarth Prakash (1875), Gulamgiri (1873), Tahzib-ul-Akhlaq (1870), Sambad Kaumudi editorials\",\n    \"Parliamentary debates (Hansard) on Sati Regulation XVII (1829), Widow Remarriage Act (1856), Age of Consent Act (1891), Sarda Act (1929)\",\n    \"Contemporary Indian newspaper coverage (Amrita Bazar Patrika, The Hindu, Kesari) of reform movements and legislation\",\n    \"Colonial government reports: Census of India (1871 onward) data on caste, education, widowhood; Education Commission reports (Hunter 1882, Raleigh 1902)\",\n    \"Missionary society records (Church Missionary Society, Baptist Missionary Society) on conversion activities and Shuddhi counter-movements\",\n    \"Vernacular tracts and pamphlets: Phule's Shetkarayacha Asud, Periyar's Kudi Arasu, Arya Samaj's Shuddhi Patra\",\n    \"Women's own voices: Savitribai Phule's letters/poems, Pandita Ramabai's testimony, Begum Rokeya's writings (though Bengal-focused)\",\n    \"Recent historiography (post-2000): Dalit feminist critiques of Phule, revisionist studies on Arya Samaj communalism, Aligarh/Deoband reassessments\",\n    \"Current affairs links: Uniform Civil Code debates referencing 1856/1929 Acts; Sabarimala judgment referencing Narayana Guru's temple entry; NEP 2020 invoking Vivekananda's education philosophy\",\n    \"MP/Parliamentary questions (Lok Sabha/Rajya Sabha) on reform legacy: e.g., debates on renaming institutions, curriculum inclusion, minority institution status (AMU Act amendments)\",\n    \"Archaeological/epigraphic evidence: Aruvippuram temple consecration records, Brahmo Samaj trust deeds, Arya Samaj foundation inscriptions\",\n    \"Quantitative data: Literacy rates by caste/gender/region (1881-1931 censuses); girls' school enrollment numbers; widow remarriage statistics post-1856\",\n    \"Oral history collections: Interviews with descendants of reform families (Tagore, Phule, Periyar lineages); community memories of Shuddhi/Satyashodhak activities\",\n    \"Digital humanities datasets: Network analysis of reformist correspondence (Roy-Tagore-Sen letters); GIS mapping of reform institution locations\",\n    \"Legal case law: Privy Council judgments on Brahmo marriage validity (e.g., 1872 Act cases); temple entry suits (1920s-30s) citing Narayana Guru precedent\"\n  ]\n}",
+  "parsed_json": {
+    "chapter_id": "H18",
+    "title": "Socio-Religious Reform Movements",
+    "claims": [
+      {
+        "id": "H18-C1",
+        "fact": "Raja Ram Mohan Roy authored Tuhfat-ul-Muwahhiddin (A Gift to Monotheists) in Persian asserting universal monotheism.",
+        "date": "1803",
+        "actors": [
+          "Raja Ram Mohan Roy"
+        ],
+        "qualifications": [
+          "Written in Persian",
+          "Early articulation of monotheistic reform"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.8"
+      },
+      {
+        "id": "H18-C2",
+        "fact": "Raja Ram Mohan Roy founded the Atmiya Sabha in Calcutta for philosophical discussions.",
+        "date": "1814",
+        "actors": [
+          "Raja Ram Mohan Roy"
+        ],
+        "qualifications": [
+          "Predecessor to Brahmo Samaj"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.8"
+      },
+      {
+        "id": "H18-C3",
+        "fact": "Raja Ram Mohan Roy established the Brahmo Sabha (later Brahmo Samaj) in Calcutta.",
+        "date": "August 1828",
+        "actors": [
+          "Raja Ram Mohan Roy"
+        ],
+        "qualifications": [
+          "Evolved into Brahmo Samaj",
+          "Intellectual foundation of modern Indian social reform"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.8"
+      },
+      {
+        "id": "H18-C4",
+        "fact": "Sati Abolition Regulation XVII enacted by Governor-General Lord William Bentinck with Raja Ram Mohan Roy's scriptural advocacy.",
+        "date": "1829",
+        "actors": [
+          "Lord William Bentinck",
+          "Raja Ram Mohan Roy"
+        ],
+        "qualifications": [
+          "Declared Sati illegal and punishable as culpable homicide",
+          "Roy used Upanishadic evidence to prove Sati lacked scriptural sanction"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.8; Statutory milestone table"
+      },
+      {
+        "id": "H18-C5",
+        "fact": "Raja Ram Mohan Roy founded Sambad Kaumudi (Bengali) and Mirat-ul-Akhbar (Persian) advocating freedom of the press.",
+        "date": "Early 1820s",
+        "actors": [
+          "Raja Ram Mohan Roy"
+        ],
+        "qualifications": [
+          "Pioneer of Indian journalism and press freedom"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.8"
+      },
+      {
+        "id": "H18-C6",
+        "fact": "Debendranath Tagore founded Tattvabodhini Sabha and revitalized Brahmo Samaj after Roy's death.",
+        "date": "1839",
+        "actors": [
+          "Debendranath Tagore"
+        ],
+        "qualifications": [
+          "Traditionalist faction leader",
+          "Father of Rabindranath Tagore"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.8"
+      },
+      {
+        "id": "H18-C7",
+        "fact": "Keshab Chandra Sen formed Brahmo Samaj of India (radical internationalist faction) splitting from Debendranath Tagore's Adi Brahmo Samaj.",
+        "date": "1866",
+        "actors": [
+          "Keshab Chandra Sen",
+          "Debendranath Tagore"
+        ],
+        "qualifications": [
+          "Ideological rift: traditionalism vs radical internationalism"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.8; Exam Trap note"
+      },
+      {
+        "id": "H18-C8",
+        "fact": "Sadharan Brahmo Samaj broke away from Keshab Chandra Sen over his daughter's underage marriage to Maharaja of Cooch Behar.",
+        "date": "1878",
+        "actors": [
+          "Anand Mohan Bose",
+          "Sivanath Sastri",
+          "Keshab Chandra Sen"
+        ],
+        "qualifications": [
+          "Split over child marriage hypocrisy",
+          "Led by Anand Mohan Bose and Sivanath Sastri"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.8; Exam Trap note"
+      },
+      {
+        "id": "H18-C9",
+        "fact": "Swami Dayananda Saraswati founded Arya Samaj at Bombay (HQ shifted to Lahore 1877) with the call 'Go Back to the Vedas'.",
+        "date": "1875",
+        "actors": [
+          "Swami Dayananda Saraswati (Mool Shankar)"
+        ],
+        "qualifications": [
+          "Rejected Puranic polytheism, idol worship, priestcraft, child marriage, birth-based caste",
+          "Recognized only four Vedic Samhitas as infallible"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9; Satyarth Prakash"
+      },
+      {
+        "id": "H18-C10",
+        "fact": "Dayananda Saraswati published Satyarth Prakash (The Light of Truth), his magnum opus.",
+        "date": "1875",
+        "actors": [
+          "Swami Dayananda Saraswati"
+        ],
+        "qualifications": [
+          "Foundational text of Arya Samaj",
+          "Militant critique of Puranic Hinduism and other religions"
+        ],
+        "source_hint": "Manuscript text; Primary source: Satyarth Prakash"
+      },
+      {
+        "id": "H18-C11",
+        "fact": "Arya Samaj instituted Shuddhi Movement to reconvert individuals to Vedic fold.",
+        "date": "1875 onward",
+        "actors": [
+          "Swami Dayananda Saraswati",
+          "Arya Samaj"
+        ],
+        "qualifications": [
+          "Response to Christian/Islamic proselytization",
+          "Precursor to later communal tensions"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9"
+      },
+      {
+        "id": "H18-C12",
+        "fact": "Post-Dayanda (1883), Arya Samaj split into College Party (DAV Colleges) and Gurukul Party (Gurukul Kangri).",
+        "date": "1883-1902",
+        "actors": [
+          "Lala Lajpat Rai",
+          "Lala Hansraj (College Party)",
+          "Swami Shraddhanand (Gurukul Party)"
+        ],
+        "qualifications": [
+          "College Party: Western scientific education via DAV Colleges",
+          "Gurukul Party: Orthodox Vedic education, vegetarianism, Gurukul Kangri at Haridwar (1902)"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9"
+      },
+      {
+        "id": "H18-C13",
+        "fact": "Sri Ramakrishna Paramahamsa practiced spiritual disciplines across Hinduism, Islam, Christianity, concluding 'Jato Mat, Tato Path' (as many faiths, so many paths).",
+        "date": "Mid-late 19th century",
+        "actors": [
+          "Sri Ramakrishna Paramahamsa"
+        ],
+        "qualifications": [
+          "Priest at Dakshineswar temple, Calcutta",
+          "Mystical universalism"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9"
+      },
+      {
+        "id": "H18-C14",
+        "fact": "Swami Vivekananda (Narendranath Datta) delivered universal address at World's Parliament of Religions, Chicago.",
+        "date": "September 1893",
+        "actors": [
+          "Swami Vivekananda"
+        ],
+        "qualifications": [
+          "Opening words: 'Sisters and Brothers of America'",
+          "Bridged mystical experience with social action"
+        ],
+        "source_hint": "Manuscript text; Primary source: Chicago addresses"
+      },
+      {
+        "id": "H18-C15",
+        "fact": "Ramakrishna Math founded at Baranagar; Ramakrishna Mission formally established at Belur Math by Vivekananda.",
+        "date": "Math: 1886; Mission: May 1897",
+        "actors": [
+          "Swami Vivekananda",
+          "Ramakrishna disciples"
+        ],
+        "qualifications": [
+          "Math: monastic order; Mission: philanthropic/educational social work",
+          "Motto: 'Service to Man is Service to God' (Jiva is Shiva)"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9; Exam Trap note"
+      },
+      {
+        "id": "H18-C16",
+        "fact": "Jyotirao Phule and Savitribai Phule established first indigenous girls' school at Bhide Wada, Pune.",
+        "date": "1848",
+        "actors": [
+          "Jyotirao Govindrao Phule",
+          "Savitribai Phule"
+        ],
+        "qualifications": [
+          "Pioneered female and lower-caste education",
+          "Pre-dated Satyashodhak Samaj by 25 years"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9"
+      },
+      {
+        "id": "H18-C17",
+        "fact": "Jyotirao Phule founded Satyashodhak Samaj (Truth Seekers' Society) in Pune.",
+        "date": "24 September 1873",
+        "actors": [
+          "Jyotirao Govindrao Phule"
+        ],
+        "qualifications": [
+          "Anti-Brahmanical hegemony, female education, priestless weddings",
+          "Opened private well to untouchables, founded Balhatya Pratibandhak Griha"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9"
+      },
+      {
+        "id": "H18-C18",
+        "fact": "Jyotirao Phule authored Gulamgiri (Slavery), dedicating it to US abolitionist movement.",
+        "date": "1873",
+        "actors": [
+          "Jyotirao Govindrao Phule"
+        ],
+        "qualifications": [
+          "Radical treatise exposing Brahminical religious hegemony",
+          "Replaced traditional rites with secular moral oaths before Nirmik (creator)"
+        ],
+        "source_hint": "Manuscript text; Primary source: Gulamgiri; Exam Trap note"
+      },
+      {
+        "id": "H18-C19",
+        "fact": "Sri Narayana Guru consecrated Shiva lingam at Aruvippuram, challenging caste restrictions on temple rituals.",
+        "date": "1888",
+        "actors": [
+          "Sri Narayana Guru"
+        ],
+        "qualifications": [
+          "Precursor to SNDP Yogam",
+          "Motto: 'One Caste, One Religion, One God for Man'"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9; Taxonomic table"
+      },
+      {
+        "id": "H18-C20",
+        "fact": "SNDP Yogam (Sree Narayana Dharma Paripalana Yogam) formally established.",
+        "date": "1903",
+        "actors": [
+          "Sri Narayana Guru",
+          "SNDP Yogam"
+        ],
+        "qualifications": [
+          "Institutionalization of Ezhava reform movement in Kerala"
+        ],
+        "source_hint": "Manuscript text; Taxonomic table"
+      },
+      {
+        "id": "H18-C21",
+        "fact": "E.V. Ramasamy Periyar launched Self-Respect Movement in Tamil Nadu, repudiating Manusmriti and caste titles.",
+        "date": "1925",
+        "actors": [
+          "E.V. Ramasamy Periyar"
+        ],
+        "qualifications": [
+          "Rationalism, priestless weddings, Dalit dignity",
+          "Later influenced Dravidian politics"
+        ],
+        "source_hint": "Manuscript text; Taxonomic table"
+      },
+      {
+        "id": "H18-C22",
+        "fact": "Sir Syed Ahmad Khan founded Muhammadan Anglo-Oriental (MAO) College at Aligarh on Oxford/Cambridge model.",
+        "date": "1875",
+        "actors": [
+          "Sir Syed Ahmad Khan"
+        ],
+        "qualifications": [
+          "Became Aligarh Muslim University in 1920",
+          "Modernist: reconcile Islamic theology with modern science"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9"
+      },
+      {
+        "id": "H18-C23",
+        "fact": "Sir Syed Ahmad Khan started journal Tahzib-ul-Akhlaq (Reform of Morals) advocating modern education, criticizing Purdah, polygamy, religious dogma.",
+        "date": "1870",
+        "actors": [
+          "Sir Syed Ahmad Khan"
+        ],
+        "qualifications": [
+          "Intellectual organ of Aligarh Movement",
+          "Urged Muslims to master Western sciences/English before politics"
+        ],
+        "source_hint": "Manuscript text; Primary source: Tahzib-ul-Akhlaq"
+      },
+      {
+        "id": "H18-C24",
+        "fact": "Deoband Movement (Darul Uloom Deoband) founded at Saharanpur by Muhammad Qasim Nanautavi and Rashid Ahmad Gangohi; orthodox revivalist, anti-British, pro-Congress.",
+        "date": "1866",
+        "actors": [
+          "Muhammad Qasim Nanautavi",
+          "Rashid Ahmad Gangohi"
+        ],
+        "qualifications": [
+          "Opposed Aligarh's pro-British stance",
+          "Issued fatwas against Sir Syed",
+          "Supported Indian National Congress (1885)"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9; Taxonomic table; Exam Trap note"
+      },
+      {
+        "id": "H18-C25",
+        "fact": "Prarthana Samaj founded in Bombay by Atmaram Pandurang and M.G. Ranade; focused on inter-dining, inter-caste marriage, widow uplift.",
+        "date": "1867",
+        "actors": [
+          "Atmaram Pandurang",
+          "M.G. Ranade"
+        ],
+        "qualifications": [
+          "Reformist current, Western India parallel to Brahmo Samaj"
+        ],
+        "source_hint": "Manuscript text; Taxonomic table"
+      },
+      {
+        "id": "H18-C26",
+        "fact": "Hindu Widows' Remarriage Act (Act XV) passed under Lord Canning, championed by Ishwar Chandra Vidyasagar; legalized Hindu widow remarriage and legitimized offspring.",
+        "date": "1856",
+        "actors": [
+          "Lord Canning",
+          "Ishwar Chandra Vidyasagar"
+        ],
+        "qualifications": [
+          "Major legislative victory for women's rights"
+        ],
+        "source_hint": "Manuscript text; Statutory milestone table"
+      },
+      {
+        "id": "H18-C27",
+        "fact": "Age of Consent Act raised female consent age from 10 to 12 years; spearheaded by Behramji Malabari; opposed by B.G. Tilak.",
+        "date": "1891",
+        "actors": [
+          "Behramji Malabari",
+          "B.G. Tilak"
+        ],
+        "qualifications": [
+          "Controversial: reformers vs orthodox nationalists",
+          "Tilak opposed as interference in Hindu customs"
+        ],
+        "source_hint": "Manuscript text; Statutory milestone table"
+      },
+      {
+        "id": "H18-C28",
+        "fact": "Child Marriage Restraint Act (Sarda Act) fixed minimum marriage age at 14 for females, 18 for males; sponsored by Harbilas Sarda.",
+        "date": "1929",
+        "actors": [
+          "Harbilas Sarda"
+        ],
+        "qualifications": [
+          "Also known as Sarda Act",
+          "Applied to all communities"
+        ],
+        "source_hint": "Manuscript text; Statutory milestone table"
+      },
+      {
+        "id": "H18-C29",
+        "fact": "British authorities dubbed Arya Samaj a 'political movement in religious garb' due to its nationalist leaders like Lala Lajpat Rai.",
+        "date": "Late 19th-early 20th century",
+        "actors": [
+          "British authorities",
+          "Lala Lajpat Rai"
+        ],
+        "qualifications": [
+          "Indicates political impact of socio-religious reform"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9"
+      },
+      {
+        "id": "H18-C30",
+        "fact": "Aligarh Movement's political insulation provided ideological ground for All India Muslim League (1906).",
+        "date": "1906",
+        "actors": [
+          "Sir Syed Ahmad Khan (ideological precursor)",
+          "All India Muslim League founders"
+        ],
+        "qualifications": [
+          "Sir Syed advised Muslims to remain aloof from Congress"
+        ],
+        "source_hint": "Manuscript text; Spectrum Ch.9"
+      }
+    ],
+    "entities": [
+      "Raja Ram Mohan Roy",
+      "Debendranath Tagore",
+      "Keshab Chandra Sen",
+      "Anand Mohan Bose",
+      "Sivanath Sastri",
+      "Swami Dayananda Saraswati (Mool Shankar)",
+      "Lala Lajpat Rai",
+      "Lala Hansraj",
+      "Swami Shraddhanand",
+      "Sri Ramakrishna Paramahamsa",
+      "Swami Vivekananda (Narendranath Datta)",
+      "Jyotirao Govindrao Phule",
+      "Savitribai Phule",
+      "Sri Narayana Guru",
+      "E.V. Ramasamy Periyar",
+      "Sir Syed Ahmad Khan",
+      "Muhammad Qasim Nanautavi",
+      "Rashid Ahmad Gangohi",
+      "Atmaram Pandurang",
+      "M.G. Ranade",
+      "Ishwar Chandra Vidyasagar",
+      "Behramji Malabari",
+      "B.G. Tilak",
+      "Harbilas Sarda",
+      "Lord William Bentinck",
+      "Lord Canning",
+      "Brahmo Samaj",
+      "Adi Brahmo Samaj",
+      "Brahmo Samaj of India",
+      "Sadharan Brahmo Samaj",
+      "Arya Samaj",
+      "DAV Colleges",
+      "Gurukul Kangri",
+      "Ramakrishna Math",
+      "Ramakrishna Mission",
+      "Satyashodhak Samaj",
+      "SNDP Yogam",
+      "Self-Respect Movement",
+      "Aligarh Movement / MAO College / AMU",
+      "Deoband Movement / Darul Uloom Deoband",
+      "Prarthana Samaj",
+      "Sati Abolition Regulation XVII (1829)",
+      "Hindu Widows' Remarriage Act (1856)",
+      "Age of Consent Act (1891)",
+      "Child Marriage Restraint Act / Sarda Act (1929)",
+      "Tuhfat-ul-Muwahhiddin (1803)",
+      "Satyarth Prakash (1875)",
+      "Gulamgiri (1873)",
+      "Tahzib-ul-Akhlaq (1870)",
+      "Sambad Kaumudi",
+      "Mirat-ul-Akhbar",
+      "Calcutta (Kolkata)",
+      "Bombay (Mumbai)",
+      "Lahore",
+      "Pune",
+      "Haridwar",
+      "Belur Math",
+      "Dakshineswar",
+      "Aligarh",
+      "Saharanpur",
+      "Aruvippuram",
+      "Chicago (World's Parliament of Religions)",
+      "Bristol"
+    ],
+    "missing_gaps_for_c3": [
+      "Primary source excerpts: Tuhfat-ul-Muwahhiddin (1803), Satyarth Prakash (1875), Gulamgiri (1873), Tahzib-ul-Akhlaq (1870), Sambad Kaumudi editorials",
+      "Parliamentary debates (Hansard) on Sati Regulation XVII (1829), Widow Remarriage Act (1856), Age of Consent Act (1891), Sarda Act (1929)",
+      "Contemporary Indian newspaper coverage (Amrita Bazar Patrika, The Hindu, Kesari) of reform movements and legislation",
+      "Colonial government reports: Census of India (1871 onward) data on caste, education, widowhood; Education Commission reports (Hunter 1882, Raleigh 1902)",
+      "Missionary society records (Church Missionary Society, Baptist Missionary Society) on conversion activities and Shuddhi counter-movements",
+      "Vernacular tracts and pamphlets: Phule's Shetkarayacha Asud, Periyar's Kudi Arasu, Arya Samaj's Shuddhi Patra",
+      "Women's own voices: Savitribai Phule's letters/poems, Pandita Ramabai's testimony, Begum Rokeya's writings (though Bengal-focused)",
+      "Recent historiography (post-2000): Dalit feminist critiques of Phule, revisionist studies on Arya Samaj communalism, Aligarh/Deoband reassessments",
+      "Current affairs links: Uniform Civil Code debates referencing 1856/1929 Acts; Sabarimala judgment referencing Narayana Guru's temple entry; NEP 2020 invoking Vivekananda's education philosophy",
+      "MP/Parliamentary questions (Lok Sabha/Rajya Sabha) on reform legacy: e.g., debates on renaming institutions, curriculum inclusion, minority institution status (AMU Act amendments)",
+      "Archaeological/epigraphic evidence: Aruvippuram temple consecration records, Brahmo Samaj trust deeds, Arya Samaj foundation inscriptions",
+      "Quantitative data: Literacy rates by caste/gender/region (1881-1931 censuses); girls' school enrollment numbers; widow remarriage statistics post-1856",
+      "Oral history collections: Interviews with descendants of reform families (Tagore, Phule, Periyar lineages); community memories of Shuddhi/Satyashodhak activities",
+      "Digital humanities datasets: Network analysis of reformist correspondence (Roy-Tagore-Sen letters); GIS mapping of reform institution locations",
+      "Legal case law: Privy Council judgments on Brahmo marriage validity (e.g., 1872 Act cases); temple entry suits (1920s-30s) citing Narayana Guru precedent"
+    ]
+  },
+  "request_fingerprint": "689ddcc5c68b6eae7ef5da3f12028d1337b54391c5688b94860a3cf09d3330ae"
+}

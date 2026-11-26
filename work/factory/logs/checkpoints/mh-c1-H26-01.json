@@ -1,0 +1,35 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"id\": \"H26\",\n  \"title\": \"Tribal and Regional Freedom Fighters of Madhya Pradesh\",\n  \"existing_file\": \"history/book/26-tribal-and-regional-freedom-fighters-of-mp.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 2: Major Approaches to the History of Modern India\",\n    \"Chapter 6: People's Resistance Against British Before 1857\",\n    \"Chapter 7: The Revolt of 1857\",\n    \"Chapter 16: Non-Cooperation and Khilafat Movements\",\n    \"Chapter 19: Civil Disobedience Movement and Round Table Conferences\"\n  ],\n  \"subtopics\": [\n    \"1. Gondwana and Bundelkhand Martyrdoms: Shankar Shah, Avantibai, Jhalkari Bai and Girdhari Bai\",\n    \"2. Bhima Nayak and Khajya Nayak: Masters of the Sendhwa Ghat Corridor\",\n    \"3. Tantia Bhil (Tantia Mama): Subaltern Resistance in Nimar and Satpura\",\n    \"4. Badal Bhoi (Chhindwara) and the Satpura Jungle Satyagrahas (1923-1940)\",\n    \"5. Jhanda Satyagraha (1923), Charan Paduka Massacre (1931) and Praja Mandals\"\n  ],\n  \"c1_gaps\": [\n    \"Lack of specific regional focus on Madhya Pradesh and its localized freedom struggles.\",\n    \"Absence of detailed biographical accounts and specific contributions of individual MP-based tribal and regional freedom fighters (e.g., Shankar Shah, Avantibai, Bhima Nayak, Khajya Nayak, Tantia Bhil, Badal Bhoi).\",\n    \"Limited in-depth coverage of localized movements and events specific to Madhya Pradesh, such as the Satpura Jungle Satyagrahas and the precise context of the Charan Paduka Massacre within MP.\",\n    \"Insufficient exploration of the unique socio-cultural and economic contexts of tribal communities in Madhya Pradesh and how these shaped their resistance movements.\",\n    \"General treatment of 'Praja Mandals' without specific reference to their activities and leaders within the princely states of Madhya Pradesh.\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "id": "H26",
+    "title": "Tribal and Regional Freedom Fighters of Madhya Pradesh",
+    "existing_file": "history/book/26-tribal-and-regional-freedom-fighters-of-mp.html",
+    "spectrum_2020_chapters": [
+      "Chapter 2: Major Approaches to the History of Modern India",
+      "Chapter 6: People's Resistance Against British Before 1857",
+      "Chapter 7: The Revolt of 1857",
+      "Chapter 16: Non-Cooperation and Khilafat Movements",
+      "Chapter 19: Civil Disobedience Movement and Round Table Conferences"
+    ],
+    "subtopics": [
+      "1. Gondwana and Bundelkhand Martyrdoms: Shankar Shah, Avantibai, Jhalkari Bai and Girdhari Bai",
+      "2. Bhima Nayak and Khajya Nayak: Masters of the Sendhwa Ghat Corridor",
+      "3. Tantia Bhil (Tantia Mama): Subaltern Resistance in Nimar and Satpura",
+      "4. Badal Bhoi (Chhindwara) and the Satpura Jungle Satyagrahas (1923-1940)",
+      "5. Jhanda Satyagraha (1923), Charan Paduka Massacre (1931) and Praja Mandals"
+    ],
+    "c1_gaps": [
+      "Lack of specific regional focus on Madhya Pradesh and its localized freedom struggles.",
+      "Absence of detailed biographical accounts and specific contributions of individual MP-based tribal and regional freedom fighters (e.g., Shankar Shah, Avantibai, Bhima Nayak, Khajya Nayak, Tantia Bhil, Badal Bhoi).",
+      "Limited in-depth coverage of localized movements and events specific to Madhya Pradesh, such as the Satpura Jungle Satyagrahas and the precise context of the Charan Paduka Massacre within MP.",
+      "Insufficient exploration of the unique socio-cultural and economic contexts of tribal communities in Madhya Pradesh and how these shaped their resistance movements.",
+      "General treatment of 'Praja Mandals' without specific reference to their activities and leaders within the princely states of Madhya Pradesh."
+    ]
+  },
+  "request_fingerprint": "a03a2090f85966464f4640a7f458ffebd76918ce2a863ec35f02b2098da7810e"
+}

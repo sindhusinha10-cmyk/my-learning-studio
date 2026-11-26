@@ -1,0 +1,31 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"id\": \"h20\",\n  \"title\": \"The Gandhian Era and Mass Movements (1915-1942)\",\n  \"existing_file\": \"history/book/20-gandhian-era-mass-movements.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 15 Emergence of Gandhi\",\n    \"Chapter 16 Non-Cooperation Movement and Khilafat Agitation\",\n    \"Chapter 17 Emergence of Swarajists, Socialist Ideas, Revolutionary Activities and Other New Forces\",\n    \"Chapter 19 Civil Disobedience Movement and Round Table Conferences\"\n  ],\n  \"subtopics\": [\n    \"1. Gandhi's Arrival and Early Local Satyagrahas\",\n    \"2. Rowlatt Satyagraha, Jallianwala Bagh, and Hunter Committee\",\n    \"3. Non-Cooperation Movement and Khilafat Agitation (1920-1922)\",\n    \"4. Chauri Chaura Incident and the Swarajist Interlude\",\n    \"5. Civil Disobedience Movement, Dandi March, and RTCs\",\n    \"6. Quit India Movement (1942) and 'Do or Die' Mandate\"\n  ],\n  \"c1_gaps\": [\n    \"Coverage of the Quit India Movement (1942) and its context (e.g., Cripps Mission, WWII impact on India, 'Do or Die' mandate) is not present in the provided Spectrum 2020 TOC excerpt, which ends around 1939/Poona Pact.\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "id": "h20",
+    "title": "The Gandhian Era and Mass Movements (1915-1942)",
+    "existing_file": "history/book/20-gandhian-era-mass-movements.html",
+    "spectrum_2020_chapters": [
+      "Chapter 15 Emergence of Gandhi",
+      "Chapter 16 Non-Cooperation Movement and Khilafat Agitation",
+      "Chapter 17 Emergence of Swarajists, Socialist Ideas, Revolutionary Activities and Other New Forces",
+      "Chapter 19 Civil Disobedience Movement and Round Table Conferences"
+    ],
+    "subtopics": [
+      "1. Gandhi's Arrival and Early Local Satyagrahas",
+      "2. Rowlatt Satyagraha, Jallianwala Bagh, and Hunter Committee",
+      "3. Non-Cooperation Movement and Khilafat Agitation (1920-1922)",
+      "4. Chauri Chaura Incident and the Swarajist Interlude",
+      "5. Civil Disobedience Movement, Dandi March, and RTCs",
+      "6. Quit India Movement (1942) and 'Do or Die' Mandate"
+    ],
+    "c1_gaps": [
+      "Coverage of the Quit India Movement (1942) and its context (e.g., Cripps Mission, WWII impact on India, 'Do or Die' mandate) is not present in the provided Spectrum 2020 TOC excerpt, which ends around 1939/Poona Pact."
+    ]
+  },
+  "request_fingerprint": "a4dbcbb7a4467a772fb658245f5c4e73ccd3b6321b73a41fb27a74d4c6afb928"
+}

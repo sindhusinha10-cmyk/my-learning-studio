@@ -1,0 +1,41 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"id\": \"H17\",\n  \"title\": \"British Expansionist Policies, Colonial Machinery & the Great Revolt of 1857\",\n  \"existing_file\": \"history/book/17-great-revolt-1857.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 5: Expansion and Consolidation of British Power in India\",\n    \"Chapter 7: The Revolt of 1857\"\n  ],\n  \"subtopics\": [\n    \"The Policy of Ring Fence: Buffer State Defence\",\n    \"Subsidiary Alliance: Disarmament Treaty Architecture and Implementation\",\n    \"Policy of Paramountcy: Subordinating Princely Sovereignty to the Crown\",\n    \"Doctrine of Lapse: Annexation Jurisprudence and its Application (1848-1856), including Awadh\",\n    \"Colonial Administrative Machinery: The 'Steel Frame' (Civil Services, Police, Army)\",\n    \"Government of India Act 1858: Post-Revolt Administrative Reorganization\",\n    \"Subjugation of Princely States (General and specific to Madhya Pradesh)\",\n    \"Multi-Dimensional Causes of the 1857 Revolt (Economic, Political, Administrative, Socio-Religious, Military)\",\n    \"Outbreak and Geographic Spread of the Revolt: Meerut to Delhi\",\n    \"Epicenters of Revolt and Key Leadership Matrix\",\n    \"The 1857 Revolt in Madhya Pradesh: Bundelkhand-Mahakoshal Region\",\n    \"Nature of the 1857 Revolt: Characterizations and Interpretations\",\n    \"Causes of Failure of the 1857 Revolt\",\n    \"Historiographical Debates on the Great Revolt of 1857\"\n  ],\n  \"c1_gaps\": [\n    \"Evolution and cumulative impact of British expansionist policies (Ring Fence to Doctrine of Lapse) on Indian states and society.\",\n    \"Pre-1857 resistance movements (peasant, tribal, civil, and sepoy uprisings) as a background to the Great Revolt, demonstrating continuous discontent.\",\n    \"Detailed economic and social impact of colonial administration and policies on various sections of Indian society, contributing to widespread grievances.\",\n    \"The immediate spark/trigger of the 1857 Revolt, specifically the greased cartridges incident.\",\n    \"Broader consequences and significance of the 1857 Revolt beyond the Government of India Act 1858 (e.g., changes in British policy towards princely states, army reorganization, deepening racial divide, rise of nationalism).\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "id": "H17",
+    "title": "British Expansionist Policies, Colonial Machinery & the Great Revolt of 1857",
+    "existing_file": "history/book/17-great-revolt-1857.html",
+    "spectrum_2020_chapters": [
+      "Chapter 5: Expansion and Consolidation of British Power in India",
+      "Chapter 7: The Revolt of 1857"
+    ],
+    "subtopics": [
+      "The Policy of Ring Fence: Buffer State Defence",
+      "Subsidiary Alliance: Disarmament Treaty Architecture and Implementation",
+      "Policy of Paramountcy: Subordinating Princely Sovereignty to the Crown",
+      "Doctrine of Lapse: Annexation Jurisprudence and its Application (1848-1856), including Awadh",
+      "Colonial Administrative Machinery: The 'Steel Frame' (Civil Services, Police, Army)",
+      "Government of India Act 1858: Post-Revolt Administrative Reorganization",
+      "Subjugation of Princely States (General and specific to Madhya Pradesh)",
+      "Multi-Dimensional Causes of the 1857 Revolt (Economic, Political, Administrative, Socio-Religious, Military)",
+      "Outbreak and Geographic Spread of the Revolt: Meerut to Delhi",
+      "Epicenters of Revolt and Key Leadership Matrix",
+      "The 1857 Revolt in Madhya Pradesh: Bundelkhand-Mahakoshal Region",
+      "Nature of the 1857 Revolt: Characterizations and Interpretations",
+      "Causes of Failure of the 1857 Revolt",
+      "Historiographical Debates on the Great Revolt of 1857"
+    ],
+    "c1_gaps": [
+      "Evolution and cumulative impact of British expansionist policies (Ring Fence to Doctrine of Lapse) on Indian states and society.",
+      "Pre-1857 resistance movements (peasant, tribal, civil, and sepoy uprisings) as a background to the Great Revolt, demonstrating continuous discontent.",
+      "Detailed economic and social impact of colonial administration and policies on various sections of Indian society, contributing to widespread grievances.",
+      "The immediate spark/trigger of the 1857 Revolt, specifically the greased cartridges incident.",
+      "Broader consequences and significance of the 1857 Revolt beyond the Government of India Act 1858 (e.g., changes in British policy towards princely states, army reorganization, deepening racial divide, rise of nationalism)."
+    ]
+  },
+  "request_fingerprint": "620293120f6721832698256027a5fe9734140088879d5d9fd6f2826c34a8fb00"
+}

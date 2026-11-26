@@ -1,0 +1,30 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"id\": \"H21\",\n  \"title\": \"Revolutionary Movements for Indian Independence\",\n  \"existing_file\": \"history/book/21-revolutionary-movements.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 13: Revolutionary Activities (1907-1917)\",\n    \"Chapter 17: Emergence of Swarajists, Socialist Ideas, Revolutionary Activities and Other New Forces\"\n  ],\n  \"subtopics\": [\n    \"1. First Phase in Bengal and Maharashtra (1902-1917)\",\n    \"2. Revolutionary Activities Abroad: Ghadar and Komagata Maru\",\n    \"3. Inter-War Transformation: HRA and Kakori Action (1925)\",\n    \"4. HSRA and Bhagat Singh: Ideological Evolution to Socialism\",\n    \"5. Surya Sen and the Chittagong Armoury Raid (1930)\",\n    \"6. Central India and Chandrashekhar Azad (Bhavra, MP)\"\n  ],\n  \"c1_gaps\": [\n    \"Broader contextual factors and influences for the rise and transformation of revolutionary movements (e.g., impact of international events like the Russian Revolution, disillusionment with mainstream politics, failure of Swarajists)\",\n    \"Overall assessment of the decline and long-term significance/legacy of revolutionary movements\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "id": "H21",
+    "title": "Revolutionary Movements for Indian Independence",
+    "existing_file": "history/book/21-revolutionary-movements.html",
+    "spectrum_2020_chapters": [
+      "Chapter 13: Revolutionary Activities (1907-1917)",
+      "Chapter 17: Emergence of Swarajists, Socialist Ideas, Revolutionary Activities and Other New Forces"
+    ],
+    "subtopics": [
+      "1. First Phase in Bengal and Maharashtra (1902-1917)",
+      "2. Revolutionary Activities Abroad: Ghadar and Komagata Maru",
+      "3. Inter-War Transformation: HRA and Kakori Action (1925)",
+      "4. HSRA and Bhagat Singh: Ideological Evolution to Socialism",
+      "5. Surya Sen and the Chittagong Armoury Raid (1930)",
+      "6. Central India and Chandrashekhar Azad (Bhavra, MP)"
+    ],
+    "c1_gaps": [
+      "Broader contextual factors and influences for the rise and transformation of revolutionary movements (e.g., impact of international events like the Russian Revolution, disillusionment with mainstream politics, failure of Swarajists)",
+      "Overall assessment of the decline and long-term significance/legacy of revolutionary movements"
+    ]
+  },
+  "request_fingerprint": "ed839560fc217d4134fc5c7f75d6fe0226db8db979025e647804ec17d056710f"
+}

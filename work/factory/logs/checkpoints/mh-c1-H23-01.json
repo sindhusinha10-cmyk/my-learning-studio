@@ -1,0 +1,33 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"id\": \"H23\",\n  \"title\": \"Subhas Chandra Bose, the INA and the Final Surge\",\n  \"existing_file\": \"history/book/23-subhas-bose-ina-final-surge.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 20: Debates on the Future Strategy after CDM (1934-1939)\",\n    \"Chapter 21: Towards Freedom and Partition (1939-1947)\"\n  ],\n  \"subtopics\": [\n    \"Ideological Rift: Tripuri Crisis (1939)\",\n    \"Formation of Forward Bloc\",\n    \"Subhas Chandra Bose's escape and activities in Europe (Germany)\",\n    \"Subhas Chandra Bose's move to Japan and assumption of INA command\",\n    \"Origin and structure of the Indian National Army (INA)\",\n    \"Establishment of Arzi Hukumat-e-Azad Hind (Provisional Government of Free India)\",\n    \"INA campaigns and contributions (e.g., Imphal-Kohima)\",\n    \"INA Trials at Red Fort (1945)\",\n    \"Popular mass reaction and impact of INA Trials (1945-1946)\",\n    \"The Royal Indian Navy (RIN) Mutiny of February 1946\"\n  ],\n  \"c1_gaps\": [\n    \"Explicit naming of 'Imphal-Kohima Campaigns and the Retreat' as a dedicated sub-heading, though the content is implied under 'Contributions of INA'.\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "id": "H23",
+    "title": "Subhas Chandra Bose, the INA and the Final Surge",
+    "existing_file": "history/book/23-subhas-bose-ina-final-surge.html",
+    "spectrum_2020_chapters": [
+      "Chapter 20: Debates on the Future Strategy after CDM (1934-1939)",
+      "Chapter 21: Towards Freedom and Partition (1939-1947)"
+    ],
+    "subtopics": [
+      "Ideological Rift: Tripuri Crisis (1939)",
+      "Formation of Forward Bloc",
+      "Subhas Chandra Bose's escape and activities in Europe (Germany)",
+      "Subhas Chandra Bose's move to Japan and assumption of INA command",
+      "Origin and structure of the Indian National Army (INA)",
+      "Establishment of Arzi Hukumat-e-Azad Hind (Provisional Government of Free India)",
+      "INA campaigns and contributions (e.g., Imphal-Kohima)",
+      "INA Trials at Red Fort (1945)",
+      "Popular mass reaction and impact of INA Trials (1945-1946)",
+      "The Royal Indian Navy (RIN) Mutiny of February 1946"
+    ],
+    "c1_gaps": [
+      "Explicit naming of 'Imphal-Kohima Campaigns and the Retreat' as a dedicated sub-heading, though the content is implied under 'Contributions of INA'."
+    ]
+  },
+  "request_fingerprint": "2fe2c05d0952ea9bec67e5842036b1c80936ffd936c1ead9ccb97e7a61e07a2a"
+}

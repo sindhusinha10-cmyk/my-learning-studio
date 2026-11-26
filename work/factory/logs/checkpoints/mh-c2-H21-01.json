@@ -1,0 +1,489 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "key_slot": 1,
+  "content": "{\n  \"chapter_id\": \"H21\",\n  \"title\": \"Revolutionary Movements for Indian Independence\",\n  \"claims\": [\n    {\n      \"id\": \"H21-C1\",\n      \"fact\": \"The Chapekar Brothers (Damodar and Balkrishna) assassinated Walter Charles Rand, the Plague Commissioner of Pune, in 1897.\",\n      \"date\": \"1897\",\n      \"actors\": [\"Damodar Chapekar\", \"Balkrishna Chapekar\", \"Walter Charles Rand\"],\n      \"qualifications\": [],\n      \"source_hint\": \"Station H21-S1, Maharashtra mechanism\"\n    },\n    {\n      \"id\": \"H21-C2\",\n      \"fact\": \"Vinayak Damodar Savarkar and his brother Ganesh Savarkar founded the Mitra Mela in Nashik in 1899, which expanded into the secret revolutionary society Abhinav Bharat in 1904.\",\n      \"date\": \"1899-1904\",\n      \"actors\": [\"Vinayak Damodar Savarkar\", \"Ganesh Savarkar\"],\n      \"qualifications\": [],\n      \"source_hint\": \"Station H21-S1, Maharashtra mechanism\"\n    },\n    {\n      \"id\": \"H21-C3\",\n      \"fact\": \"Anant Laxman Kanhere shot dead Nashik District Magistrate A.M.T. Jackson in 1909.\",\n      \"date\": \"1909\",\n      \"actors\": [\"Anant Laxman Kanhere\", \"A.M.T. Jackson\"],\n      \"qualifications\": [],\n      \"source_hint\": \"Station H21-S1, Maharashtra mechanism\"\n    },\n    {\n      \"id\": \"H21-C4\",\n      \"fact\": \"The Anushilan Samiti was established in 1902 by Pramathanath Mitra, Jatindranath Banerjee, and Barindra Kumar Ghosh in Bengal.\",\n      \"date\": \"1902\",\n      \"actors\": [\"Pramathanath Mitra\", \"Jatindranath Banerjee\", \"Barindra Kumar Ghosh\"],\n      \"qualifications\": [],\n      \"source_hint\": \"Station H21-S1, Bengal mechanism\"\n    },\n    {\n      \"id\": \"H21-C5\",\n      \"fact\": \"Barindra Ghosh and Bhupendranath Datta started the weekly revolutionary journal Yugantar in 1906.\",\n      \"date\": \"1906\",\n      \"actors\": [\"Barindra Ghosh\", \"Bhupendranath Datta\"],\n      \"qualifications\": [],\n      \"source_hint\": \"Station H21-S1, Bengal mechanism\"\n    },\n    {\n      \"id\": \"H21-C6\",\n      \"fact\": \"On 30 April 1908 at Muzaffarpur, Khudiram Bose (aged 18) and Prafulla Chaki threw a bomb at the carriage of Magistrate Kingsford; Prafulla shot himself, while Khudiram was hanged on 11 August 1908.\",\n      \"date\": \"1908-04-30\",\n      \"actors\": [\"Khudiram Bose\", \"Prafulla Chaki\", \"Magistrate Kingsford\"],\n      \"qualifications\": [\"Khudiram Bose was 18 years old\"],\n      \"source_hint\": \"Station H21-S1, Bengal mechanism\"\n    },\n    {\n      \"id\": \"H21-C7\",\n      \"fact\": \"The Alipore Bomb Conspiracy Case followed the Muzaffarpur bombing, where Aurobindo Ghosh was defended and acquitted by Chittaranjan Das.\",\n      \"date\": \"1908-1909\",\n      \"actors\": [\"Aurobindo Ghosh\", \"Chittaranjan Das\"],\n      \"qualifications\": [],\n      \"source_hint\": \"Station H21-S1, Bengal mechanism\"\n    },\n    {\n      \"id\": \"H21-C8\",\n      \"fact\": \"Shyamji Krishna Varma established India House and the Indian Home Rule Society in London in 1905, alongside his journal The Indian Sociologist.\",\n      \"date\": \"1905\",\n      \"actors\": [\"Shyamji Krishna Varma\"],\n      \"qualifications\": [],\n      \"source_hint\": \"Station H21-S2, London and Paris mechanism\"\n    },\n    {\n      \"id\": \"H21-C9\",\n      \"fact\": \"Madan Lal Dhingra assassinated Sir William Hutt Curzon Wyllie in July 1909.\",\n      \"date\": \"1909-07\",\n      \"actors\": [\"Madan Lal Dhingra\", \"Sir William Hutt Curzon Wyllie\"],\n      \"qualifications\": [],\n      \"source_hint\": \"Station H21-S2, London and Paris mechanism\"\n    },\n    {\n      \"id\": \"H21-C10\",\n      \"fact\": \"Bhikaji Rustom Cama unfurled the first design of the Indian national flag at the International Socialist Congress in Stuttgart, Germany in August 1907.\",\n      \"date\": \"1907-08\",\n      \"actors\": [\"Bhikaji Rustom Cama\"],\n      \"qualifications\": [\"First design of the Indian national flag\"],\n      \"source_hint\": \"Station H21-S2, London and Paris mechanism\"\n    },\n    {\n      \"id\": \"H21-C11\",\n      \"fact\": \"The Ghadar Movement was founded on 1 November 1913 at San Francisco as the Pacific Coast Hindustan Association by Lala Har Dayal, Sohan Singh Bhakna (President), Kartar Singh Sarabha, and Kashiram.\",\n      \"date\": \"1913-11-01\",\n      \"actors\": [\"Lala Har Dayal\", \"Sohan Singh Bhakna\", \"Kartar Singh Sarabha\", \"Kashiram\"],\n      \"qualifications\": [\"Sohan Singh Bhakna was founding President\", \"Lala Har Dayal served as General Secretary and ideological chief\"],\n      \"source_hint\": \"Station H21-S2, Ghadar Movement mechanism\"\n    },\n    {\n      \"id\": \"H21-C12\",\n      \"fact\": \"The Komagata Maru incident occurred in 1914 when a Japanese steamship chartered by Gurdit Singh carrying 376 Indian passengers was turned back from Vancouver due to discriminatory Canadian immigration laws.\",\n      \"date\": \"1914\",\n      \"actors\": [\"Gurdit Singh\"],\n      \"qualifications\": [\"376 Indian passengers\"],\n      \"source_hint\": \"Station H21-S2, Komagata Maru Incident mechanism\"\n    },\n    {\n      \"id\": \"H21-C13\",\n      \"fact\": \"Upon returning to Budge Budge (Calcutta) in September 1914, police opened fire killing 20 passengers and triggering widespread armed revolts organized by Rash Behari Bose and Sachin Sanyal.\",\n      \"date\": \"1914-09\",\n      \"actors\": [\"Rash Behari Bose\", \"Sachin Sanyal\"],\n      \"qualifications\": [\"20 passengers killed\"],\n      \"source_hint\": \"Station H21-S2, Komagata Maru Incident mechanism\"\n    },\n    {\n      \"id\": \"H21-C14\",\n      \"fact\": \"The Hindustan Republican Association (HRA) was founded in October 1924 at Kanpur by Ram Prasad Bismil, Sachindra Nath Sanyal, Jogesh Chandra Chatterjee, and Chandrashekhar Azad.\",\n      \"date\": \"1924-10\",\n      \"actors\": [\"Ram Prasad Bismil\", \"Sachindra Nath Sanyal\", \"Jogesh Chandra Chatterjee\", \"Chandrashekhar Azad\"],\n      \"qualifications\": [\"Constitution envisioned organized armed revolution to overthrow British rule and establish 'Federal Republic of the United States of India'\"],\n      \"source_hint\": \"Station H21-S3, Inter-War Transformation mechanism\"\n    },\n    {\n      \"id\": \"H21-C15\",\n      \"fact\": \"The Kakori Train Action occurred on 9 August 1925 when ten revolutionaries led by Ram Prasad Bismil, Ashfaqulla Khan, Rajendra Lahiri, and Chandrashekhar Azad stopped the 8-Down passenger train near Kakori and seized the British railway government treasury chest.\",\n      \"date\": \"1925-08-09\",\n      \"actors\": [\"Ram Prasad Bismil\", \"Ashfaqulla Khan\", \"Rajendra Lahiri\", \"Chandrashekhar Azad\"],\n      \"qualifications\": [\"Ten revolutionaries involved\", \"8-Down passenger train\", \"British railway government treasury chest seized\"],\n      \"source_hint\": \"Station H21-S3, Inter-War Transformation mechanism\"\n    },\n    {\n      \"id\": \"H21-C16\",\n      \"fact\": \"Four leaders were hanged in December 1927 following the Kakori trial: Ram Prasad Bismil (Gorakhpur Jail), Ashfaqulla Khan (Faizabad Jail), Roshan Singh (Naini Jail, Allahabad), and Rajendra Lahiri (Gonda Jail). Sachindra Sanyal was sentenced to life imprisonment in the Cellular Jail (Andamans).\",\n      \"date\": \"1927-12\",\n      \"actors\": [\"Ram Prasad Bismil\", \"Ashfaqulla Khan\", \"Roshan Singh\", \"Rajendra Lahiri\", \"Sachindra Sanyal\"],\n      \"qualifications\": [\"Ashfaqulla Khan was the first Muslim revolutionary hanged for conspiracy against British rule in 20th-century national struggle\", \"Chandrashekhar Azad was present at Kakori but evaded arrest\"],\n      \"source_hint\": \"Station H21-S3, Inter-War Transformation mechanism\"\n    },\n    {\n      \"id\": \"H21-C17\",\n      \"fact\": \"The HRA was reorganized as the Hindustan Socialist Republican Association (HSRA) in September 1928 at Feroz Shah Kotla, Delhi, under the ideological guidance of Bhagat Singh and commander-in-chief Chandrashekhar Azad, explicitly committing to Marxist-socialist liberation.\",\n      \"date\": \"1928-09\",\n      \"actors\": [\"Bhagat Singh\", \"Chandrashekhar Azad\"],\n      \"qualifications\": [\"Explicitly committed to Marxist-socialist liberation: ending exploitation of man by man\"],\n      \"source_hint\": \"Station H21-S4, HSRA and Bhagat Singh mechanism\"\n    },\n    {\n      \"id\": \"H21-C18\",\n      \"fact\": \"On 17 December 1928, Bhagat Singh, Shivaram Rajguru, and Sukhdev shot dead Assistant Police Superintendent J.P. Saunders outside Lahore police headquarters to avenge Lala Lajpat Rai's death; Chandrashekhar Azad covered their escape, shooting Head Constable Chanan Singh.\",\n      \"date\": \"1928-12-17\",\n      \"actors\": [\"Bhagat Singh\", \"Shivaram Rajguru\", \"Sukhdev\", \"J.P. Saunders\", \"Chandrashekhar Azad\", \"Chanan Singh\"],\n      \"qualifications\": [\"Lala Lajpat Rai died on 17 November 1928 from lathi blows during anti-Simon Commission procession led by J.A. Scott on 30 October 1928\"],\n      \"source_hint\": \"Station H21-S4, HSRA and Bhagat Singh mechanism\"\n    },\n    {\n      \"id\": \"H21-C19\",\n      \"fact\": \"On 8 April 1929, Bhagat Singh and Batukeshwar Dutt threw two low-intensity, non-lethal smoke bombs into the empty benches of the Central Legislative Assembly in Delhi to protest the Public Safety Bill and Trade Disputes Bill, shouted 'Inquilab Zindabad', and deliberately courted arrest.\",\n      \"date\": \"1929-04-08\",\n      \"actors\": [\"Bhagat Singh\", \"Batukeshwar Dutt\"],\n      \"qualifications\": [\"Non-lethal smoke bombs\", \"Empty benches\", \"Leaflets quoting French anarchist Valliant: 'It takes a loud voice to make the deaf hear'\", \"Deliberately did not flee\"],\n      \"source_hint\": \"Station H21-S4, HSRA and Bhagat Singh mechanism\"\n    },\n    {\n      \"id\": \"H21-C20\",\n      \"fact\": \"Jatin Das attained martyrdom on 13 September 1929 after a 63-day hunger strike in Lahore Central Jail demanding political prisoner rights.\",\n      \"date\": \"1929-09-13\",\n      \"actors\": [\"Jatin Das\"],\n      \"qualifications\": [\"63-day hunger strike\", \"Demanded equal rights for political prisoners\"],\n      \"source_hint\": \"Station H21-S4, HSRA and Bhagat Singh mechanism\"\n    },\n    {\n      \"id\": \"H21-C21\",\n      \"fact\": \"Bhagat Singh, Sukhdev, and Rajguru were secretly hanged on the evening of 23 March 1931 in Lahore Central Jail; their bodies were surreptitiously cremated on the banks of the Sutlej at Hussainiwala.\",\n      \"date\": \"1931-03-23\",\n      \"actors\": [\"Bhagat Singh\", \"Sukhdev\", \"Rajguru\"],\n      \"qualifications\": [\"Celebrated as Shaheed Diwas\", \"Batukeshwar Dutt was NOT hanged but sentenced to transportation for life in the Andamans\"],\n      \"source_hint\": \"Station H21-S4, HSRA and Bhagat Singh mechanism\"\n    },\n    {\n      \"id\": \"H21-C22\",\n      \"fact\": \"The Chittagong Armoury Raid was executed on the night of 18 April 1930 by sixty-five revolutionaries led by Surya Sen ('Masterda'), who captured the Police Armoury, cut telegraph/telephone wires, derailed the railway line, seized the Auxiliary Forces armoury, hoisted the National Tricolor, and proclaimed a Provisional Revolutionary Government.\",\n      \"date\": \"1930-04-18\",\n      \"actors\": [\"Surya Sen\"],\n      \"qualifications\": [\"Sixty-five revolutionaries\", \"Indian Republican Army\", \"Provisional Revolutionary Government proclaimed\"],\n      \"source_hint\": \"Station H21-S5, Surya Sen and Chittagong Armoury Raid mechanism\"\n    },\n    {\n      \"id\": \"H21-C23\",\n      \"fact\": \"On 22 April 1930, a pitched battle occurred at Jalalabad Hills against British troops armed with machine guns, where 12 revolutionaries attained martyrdom.\",\n      \"date\": \"1930-04-22\",\n      \"actors\": [],\n      \"qualifications\": [\"12 revolutionaries martyred\", \"British troops used machine guns\"],\n      \"source_hint\": \"Station H21-S5, Surya Sen and Chittagong Armoury Raid mechanism\"\n    },\n    {\n      \"id\": \"H21-C24\",\n      \"fact\": \"Chandrashekhar Azad was born in 1906 at Bhavra (now Chandra Shekhar Azad Nagar, Alirajpur district, Madhya Pradesh), commanded HSRA, lived undercover near Orchha (Jhansi), and attained martyrdom at Alfred Park, Allahabad on 27 February 1931.\",\n      \"date\": \"1906-1931\",\n      \"actors\": [\"Chandrashekhar Azad\"],\n      \"qualifications\": [\"Born at Bhavra, MP\", \"Commanded HSRA\", \"Lived undercover near Orchha\", \"Martyrdom at Alfred Park, Allahabad\"],\n      \"source_hint\": \"Figure H21.1, Madhya Pradesh Connections\"\n    },\n    {\n      \"id\": \"H21-C25\",\n      \"fact\": \"Pritilata Waddedar led the Pahartali Club raid; Kalpana Datta, Suniti Choudhury, and Santi Ghosh were prominent women revolutionaries in the Chittagong movement.\",\n      \"date\": \"1930s\",\n      \"actors\": [\"Pritilata Waddedar\", \"Kalpana Datta\", \"Suniti Choudhury\", \"Santi Ghosh\"],\n      \"qualifications\": [\"Prominent women revolutionaries in Chittagong\"],\n      \"source_hint\": \"Station H21-S5, Surya Sen and Chittagong Armoury Raid mechanism (truncated text)\"\n    }\n  ],\n  \"entities\": [\n    \"Walter Charles Rand\",\n    \"Damodar Chapekar\",\n    \"Balkrishna Chapekar\",\n    \"Vinayak Damodar Savarkar\",\n    \"Ganesh Savarkar\",\n    \"Mitra Mela\",\n    \"Abhinav Bharat\",\n    \"Anant Laxman Kanhere\",\n    \"A.M.T. Jackson\",\n    \"Pramathanath Mitra\",\n    \"Jatindranath Banerjee\",\n    \"Barindra Kumar Ghosh\",\n    \"Anushilan Samiti\",\n    \"Yugantar\",\n    \"Bhupendranath Datta\",\n    \"Khudiram Bose\",\n    \"Prafulla Chaki\",\n    \"Magistrate Kingsford\",\n    \"Alipore Bomb Conspiracy Case\",\n    \"Aurobindo Ghosh\",\n    \"Chittaranjan Das\",\n    \"Shyamji Krishna Varma\",\n    \"India House\",\n    \"Indian Home Rule Society\",\n    \"The Indian Sociologist\",\n    \"Madan Lal Dhingra\",\n    \"Sir William Hutt Curzon Wyllie\",\n    \"Bhikaji Rustom Cama\",\n    \"International Socialist Congress\",\n    \"Stuttgart\",\n    \"Ghadar Movement\",\n    \"Pacific Coast Hindustan Association\",\n    \"Lala Har Dayal\",\n    \"Sohan Singh Bhakna\",\n    \"Kartar Singh Sarabha\",\n    \"Kashiram\",\n    \"The Ghadar\",\n    \"Komagata Maru\",\n    \"Gurdit Singh\",\n    \"Vancouver\",\n    \"Budge Budge\",\n    \"Rash Behari Bose\",\n    \"Sachin Sanyal\",\n    \"Hindustan Republican Association (HRA)\",\n    \"Ram Prasad Bismil\",\n    \"Sachindra Nath Sanyal\",\n    \"Jogesh Chandra Chatterjee\",\n    \"Chandrashekhar Azad\",\n    \"Kakori Train Action\",\n    \"Ashfaqulla Khan\",\n    \"Rajendra Lahiri\",\n    \"Roshan Singh\",\n    \"Cellular Jail\",\n    \"Andamans\",\n    \"Hindustan Socialist Republican Association (HSRA)\",\n    \"Bhagat Singh\",\n    \"Feroz Shah Kotla\",\n    \"Marxist-socialist\",\n    \"J.P. Saunders\",\n    \"Shivaram Rajguru\",\n    \"Sukhdev\",\n    \"Chanan Singh\",\n    \"Lala Lajpat Rai\",\n    \"J.A. Scott\",\n    \"Simon Commission\",\n    \"Central Legislative Assembly\",\n    \"Public Safety Bill\",\n    \"Trade Disputes Bill\",\n    \"Batukeshwar Dutt\",\n    \"Valliant\",\n    \"Inquilab Zindabad\",\n    \"Jatin Das\",\n    \"Lahore Conspiracy Case\",\n    \"Lahore Central Jail\",\n    \"Sutlej\",\n    \"Hussainiwala\",\n    \"Why I am an Atheist\",\n    \"Shaheed Diwas\",\n    \"Surya Sen\",\n    \"Masterda\",\n    \"Chittagong Armoury Raid\",\n    \"Indian Republican Army\",\n    \"Provisional Revolutionary Government\",\n    \"Jalalabad Hills\",\n    \"Pritilata Waddedar\",\n    \"Pahartali Club\",\n    \"Kalpana Datta\",\n    \"Suniti Choudhury\",\n    \"Santi Ghosh\",\n    \"Bhavra\",\n    \"Chandra Shekhar Azad Nagar\",\n    \"Alirajpur district\",\n    \"Madhya Pradesh\",\n    \"Orchha\",\n    \"Jhansi\",\n    \"Alfred Park\",\n    \"Allahabad\",\n    \"Muzaffarpur\",\n    \"Bihar\",\n    \"Calcutta\",\n    \"Kanpur\",\n    \"Lucknow\",\n    \"Gorakhpur Jail\",\n    \"Faizabad Jail\",\n    \"Naini Jail\",\n    \"Gonda Jail\",\n    \"Delhi\",\n    \"Lahore\",\n    \"Chittagong\",\n    \"Bangladesh\",\n    \"San Francisco\",\n    \"London\",\n    \"Paris\",\n    \"Berlin\",\n    \"Germany\"\n  ],\n  \"missing_gaps_for_c3\": [\n    \"Primary source: Bhagat Singh's 'Why I am an Atheist' essay (full text)\",\n    \"Primary source: HRA Constitution (1924) and HSRA Manifesto (1928)\",\n    \"Primary source: Kakori Trial Judgment (1927)\",\n    \"Primary source: Lahore Conspiracy Case Judgment (1931)\",\n    \"Primary source: Surya Sen's letters/writings from prison\",\n    \"Primary source: Ghadar Party newspaper 'The Ghadar' (1913-1917 issues)\",\n    \"Primary source: Yugantar newspaper (1906-1908 issues)\",\n    \"Primary source: Komagata Maru Inquiry Commission Report (1914)\",\n    \"MP-specific: Chandrashekhar Azad's birthplace Bhavra - current memorial status, museum, annual commemorations\",\n    \"MP-specific: Alirajpur district administration records on Chandra Shekhar Azad Nagar renaming\",\n    \"MP-specific: Orchha/Jhansi area - HSRA hideout sites, current preservation status\",\n    \"Current affairs: 2023-2024 government initiatives on revolutionary martyrs' memorials (e.g., Hussainiwala, Kakori, Chittagong)\",\n    \"Current affairs: Recent historical debates on revolutionary vs Gandhian historiography (e.g., NCERT textbook revisions 2022-2024)\",\n    \"Current affairs: UNESCO/ASI status of Chittagong Armoury Raid sites (now in Bangladesh) - cross-border heritage\",\n    \"Current affairs: 2023 Shaheed Diwas (March 23) and Kakori Diwas (August 9) official commemorations\",\n    \"Current affairs: Madhya Pradesh government's 'Chandrashekhar Azad' tourism circuit development\",\n    \"Primary source: British intelligence files on Ghadar Movement (India Office Records, London)\",\n    \"Primary source: Trial transcripts of Alipore Bomb Case (1908-1909)\",\n    \"Primary source: Hunger strike prison records of Jatin Das (Lahore Jail, 1929)\",\n    \"Missing: Detailed account of women revolutionaries in Chittagong (Pritilata Waddedar, Kalpana Datta, etc.) - text truncated\",\n    \"Missing: Second phase revolutionary activities in Bengal post-1920s (Volunteer Corps, etc.)\",\n    \"Missing: Revolutionary activities in Punjab beyond HSRA (e.g., Naujawan Bharat Sabha)\",\n    \"Missing: International dimensions - Soviet Comintern links, Irish republican influences\"\n  ]\n}",
+  "parsed_json": {
+    "chapter_id": "H21",
+    "title": "Revolutionary Movements for Indian Independence",
+    "claims": [
+      {
+        "id": "H21-C1",
+        "fact": "The Chapekar Brothers (Damodar and Balkrishna) assassinated Walter Charles Rand, the Plague Commissioner of Pune, in 1897.",
+        "date": "1897",
+        "actors": [
+          "Damodar Chapekar",
+          "Balkrishna Chapekar",
+          "Walter Charles Rand"
+        ],
+        "qualifications": [],
+        "source_hint": "Station H21-S1, Maharashtra mechanism"
+      },
+      {
+        "id": "H21-C2",
+        "fact": "Vinayak Damodar Savarkar and his brother Ganesh Savarkar founded the Mitra Mela in Nashik in 1899, which expanded into the secret revolutionary society Abhinav Bharat in 1904.",
+        "date": "1899-1904",
+        "actors": [
+          "Vinayak Damodar Savarkar",
+          "Ganesh Savarkar"
+        ],
+        "qualifications": [],
+        "source_hint": "Station H21-S1, Maharashtra mechanism"
+      },
+      {
+        "id": "H21-C3",
+        "fact": "Anant Laxman Kanhere shot dead Nashik District Magistrate A.M.T. Jackson in 1909.",
+        "date": "1909",
+        "actors": [
+          "Anant Laxman Kanhere",
+          "A.M.T. Jackson"
+        ],
+        "qualifications": [],
+        "source_hint": "Station H21-S1, Maharashtra mechanism"
+      },
+      {
+        "id": "H21-C4",
+        "fact": "The Anushilan Samiti was established in 1902 by Pramathanath Mitra, Jatindranath Banerjee, and Barindra Kumar Ghosh in Bengal.",
+        "date": "1902",
+        "actors": [
+          "Pramathanath Mitra",
+          "Jatindranath Banerjee",
+          "Barindra Kumar Ghosh"
+        ],
+        "qualifications": [],
+        "source_hint": "Station H21-S1, Bengal mechanism"
+      },
+      {
+        "id": "H21-C5",
+        "fact": "Barindra Ghosh and Bhupendranath Datta started the weekly revolutionary journal Yugantar in 1906.",
+        "date": "1906",
+        "actors": [
+          "Barindra Ghosh",
+          "Bhupendranath Datta"
+        ],
+        "qualifications": [],
+        "source_hint": "Station H21-S1, Bengal mechanism"
+      },
+      {
+        "id": "H21-C6",
+        "fact": "On 30 April 1908 at Muzaffarpur, Khudiram Bose (aged 18) and Prafulla Chaki threw a bomb at the carriage of Magistrate Kingsford; Prafulla shot himself, while Khudiram was hanged on 11 August 1908.",
+        "date": "1908-04-30",
+        "actors": [
+          "Khudiram Bose",
+          "Prafulla Chaki",
+          "Magistrate Kingsford"
+        ],
+        "qualifications": [
+          "Khudiram Bose was 18 years old"
+        ],
+        "source_hint": "Station H21-S1, Bengal mechanism"
+      },
+      {
+        "id": "H21-C7",
+        "fact": "The Alipore Bomb Conspiracy Case followed the Muzaffarpur bombing, where Aurobindo Ghosh was defended and acquitted by Chittaranjan Das.",
+        "date": "1908-1909",
+        "actors": [
+          "Aurobindo Ghosh",
+          "Chittaranjan Das"
+        ],
+        "qualifications": [],
+        "source_hint": "Station H21-S1, Bengal mechanism"
+      },
+      {
+        "id": "H21-C8",
+        "fact": "Shyamji Krishna Varma established India House and the Indian Home Rule Society in London in 1905, alongside his journal The Indian Sociologist.",
+        "date": "1905",
+        "actors": [
+          "Shyamji Krishna Varma"
+        ],
+        "qualifications": [],
+        "source_hint": "Station H21-S2, London and Paris mechanism"
+      },
+      {
+        "id": "H21-C9",
+        "fact": "Madan Lal Dhingra assassinated Sir William Hutt Curzon Wyllie in July 1909.",
+        "date": "1909-07",
+        "actors": [
+          "Madan Lal Dhingra",
+          "Sir William Hutt Curzon Wyllie"
+        ],
+        "qualifications": [],
+        "source_hint": "Station H21-S2, London and Paris mechanism"
+      },
+      {
+        "id": "H21-C10",
+        "fact": "Bhikaji Rustom Cama unfurled the first design of the Indian national flag at the International Socialist Congress in Stuttgart, Germany in August 1907.",
+        "date": "1907-08",
+        "actors": [
+          "Bhikaji Rustom Cama"
+        ],
+        "qualifications": [
+          "First design of the Indian national flag"
+        ],
+        "source_hint": "Station H21-S2, London and Paris mechanism"
+      },
+      {
+        "id": "H21-C11",
+        "fact": "The Ghadar Movement was founded on 1 November 1913 at San Francisco as the Pacific Coast Hindustan Association by Lala Har Dayal, Sohan Singh Bhakna (President), Kartar Singh Sarabha, and Kashiram.",
+        "date": "1913-11-01",
+        "actors": [
+          "Lala Har Dayal",
+          "Sohan Singh Bhakna",
+          "Kartar Singh Sarabha",
+          "Kashiram"
+        ],
+        "qualifications": [
+          "Sohan Singh Bhakna was founding President",
+          "Lala Har Dayal served as General Secretary and ideological chief"
+        ],
+        "source_hint": "Station H21-S2, Ghadar Movement mechanism"
+      },
+      {
+        "id": "H21-C12",
+        "fact": "The Komagata Maru incident occurred in 1914 when a Japanese steamship chartered by Gurdit Singh carrying 376 Indian passengers was turned back from Vancouver due to discriminatory Canadian immigration laws.",
+        "date": "1914",
+        "actors": [
+          "Gurdit Singh"
+        ],
+        "qualifications": [
+          "376 Indian passengers"
+        ],
+        "source_hint": "Station H21-S2, Komagata Maru Incident mechanism"
+      },
+      {
+        "id": "H21-C13",
+        "fact": "Upon returning to Budge Budge (Calcutta) in September 1914, police opened fire killing 20 passengers and triggering widespread armed revolts organized by Rash Behari Bose and Sachin Sanyal.",
+        "date": "1914-09",
+        "actors": [
+          "Rash Behari Bose",
+          "Sachin Sanyal"
+        ],
+        "qualifications": [
+          "20 passengers killed"
+        ],
+        "source_hint": "Station H21-S2, Komagata Maru Incident mechanism"
+      },
+      {
+        "id": "H21-C14",
+        "fact": "The Hindustan Republican Association (HRA) was founded in October 1924 at Kanpur by Ram Prasad Bismil, Sachindra Nath Sanyal, Jogesh Chandra Chatterjee, and Chandrashekhar Azad.",
+        "date": "1924-10",
+        "actors": [
+          "Ram Prasad Bismil",
+          "Sachindra Nath Sanyal",
+          "Jogesh Chandra Chatterjee",
+          "Chandrashekhar Azad"
+        ],
+        "qualifications": [
+          "Constitution envisioned organized armed revolution to overthrow British rule and establish 'Federal Republic of the United States of India'"
+        ],
+        "source_hint": "Station H21-S3, Inter-War Transformation mechanism"
+      },
+      {
+        "id": "H21-C15",
+        "fact": "The Kakori Train Action occurred on 9 August 1925 when ten revolutionaries led by Ram Prasad Bismil, Ashfaqulla Khan, Rajendra Lahiri, and Chandrashekhar Azad stopped the 8-Down passenger train near Kakori and seized the British railway government treasury chest.",
+        "date": "1925-08-09",
+        "actors": [
+          "Ram Prasad Bismil",
+          "Ashfaqulla Khan",
+          "Rajendra Lahiri",
+          "Chandrashekhar Azad"
+        ],
+        "qualifications": [
+          "Ten revolutionaries involved",
+          "8-Down passenger train",
+          "British railway government treasury chest seized"
+        ],
+        "source_hint": "Station H21-S3, Inter-War Transformation mechanism"
+      },
+      {
+        "id": "H21-C16",
+        "fact": "Four leaders were hanged in December 1927 following the Kakori trial: Ram Prasad Bismil (Gorakhpur Jail), Ashfaqulla Khan (Faizabad Jail), Roshan Singh (Naini Jail, Allahabad), and Rajendra Lahiri (Gonda Jail). Sachindra Sanyal was sentenced to life imprisonment in the Cellular Jail (Andamans).",
+        "date": "1927-12",
+        "actors": [
+          "Ram Prasad Bismil",
+          "Ashfaqulla Khan",
+          "Roshan Singh",
+          "Rajendra Lahiri",
+          "Sachindra Sanyal"
+        ],
+        "qualifications": [
+          "Ashfaqulla Khan was the first Muslim revolutionary hanged for conspiracy against British rule in 20th-century national struggle",
+          "Chandrashekhar Azad was present at Kakori but evaded arrest"
+        ],
+        "source_hint": "Station H21-S3, Inter-War Transformation mechanism"
+      },
+      {
+        "id": "H21-C17",
+        "fact": "The HRA was reorganized as the Hindustan Socialist Republican Association (HSRA) in September 1928 at Feroz Shah Kotla, Delhi, under the ideological guidance of Bhagat Singh and commander-in-chief Chandrashekhar Azad, explicitly committing to Marxist-socialist liberation.",
+        "date": "1928-09",
+        "actors": [
+          "Bhagat Singh",
+          "Chandrashekhar Azad"
+        ],
+        "qualifications": [
+          "Explicitly committed to Marxist-socialist liberation: ending exploitation of man by man"
+        ],
+        "source_hint": "Station H21-S4, HSRA and Bhagat Singh mechanism"
+      },
+      {
+        "id": "H21-C18",
+        "fact": "On 17 December 1928, Bhagat Singh, Shivaram Rajguru, and Sukhdev shot dead Assistant Police Superintendent J.P. Saunders outside Lahore police headquarters to avenge Lala Lajpat Rai's death; Chandrashekhar Azad covered their escape, shooting Head Constable Chanan Singh.",
+        "date": "1928-12-17",
+        "actors": [
+          "Bhagat Singh",
+          "Shivaram Rajguru",
+          "Sukhdev",
+          "J.P. Saunders",
+          "Chandrashekhar Azad",
+          "Chanan Singh"
+        ],
+        "qualifications": [
+          "Lala Lajpat Rai died on 17 November 1928 from lathi blows during anti-Simon Commission procession led by J.A. Scott on 30 October 1928"
+        ],
+        "source_hint": "Station H21-S4, HSRA and Bhagat Singh mechanism"
+      },
+      {
+        "id": "H21-C19",
+        "fact": "On 8 April 1929, Bhagat Singh and Batukeshwar Dutt threw two low-intensity, non-lethal smoke bombs into the empty benches of the Central Legislative Assembly in Delhi to protest the Public Safety Bill and Trade Disputes Bill, shouted 'Inquilab Zindabad', and deliberately courted arrest.",
+        "date": "1929-04-08",
+        "actors": [
+          "Bhagat Singh",
+          "Batukeshwar Dutt"
+        ],
+        "qualifications": [
+          "Non-lethal smoke bombs",
+          "Empty benches",
+          "Leaflets quoting French anarchist Valliant: 'It takes a loud voice to make the deaf hear'",
+          "Deliberately did not flee"
+        ],
+        "source_hint": "Station H21-S4, HSRA and Bhagat Singh mechanism"
+      },
+      {
+        "id": "H21-C20",
+        "fact": "Jatin Das attained martyrdom on 13 September 1929 after a 63-day hunger strike in Lahore Central Jail demanding political prisoner rights.",
+        "date": "1929-09-13",
+        "actors": [
+          "Jatin Das"
+        ],
+        "qualifications": [
+          "63-day hunger strike",
+          "Demanded equal rights for political prisoners"
+        ],
+        "source_hint": "Station H21-S4, HSRA and Bhagat Singh mechanism"
+      },
+      {
+        "id": "H21-C21",
+        "fact": "Bhagat Singh, Sukhdev, and Rajguru were secretly hanged on the evening of 23 March 1931 in Lahore Central Jail; their bodies were surreptitiously cremated on the banks of the Sutlej at Hussainiwala.",
+        "date": "1931-03-23",
+        "actors": [
+          "Bhagat Singh",
+          "Sukhdev",
+          "Rajguru"
+        ],
+        "qualifications": [
+          "Celebrated as Shaheed Diwas",
+          "Batukeshwar Dutt was NOT hanged but sentenced to transportation for life in the Andamans"
+        ],
+        "source_hint": "Station H21-S4, HSRA and Bhagat Singh mechanism"
+      },
+      {
+        "id": "H21-C22",
+        "fact": "The Chittagong Armoury Raid was executed on the night of 18 April 1930 by sixty-five revolutionaries led by Surya Sen ('Masterda'), who captured the Police Armoury, cut telegraph/telephone wires, derailed the railway line, seized the Auxiliary Forces armoury, hoisted the National Tricolor, and proclaimed a Provisional Revolutionary Government.",
+        "date": "1930-04-18",
+        "actors": [
+          "Surya Sen"
+        ],
+        "qualifications": [
+          "Sixty-five revolutionaries",
+          "Indian Republican Army",
+          "Provisional Revolutionary Government proclaimed"
+        ],
+        "source_hint": "Station H21-S5, Surya Sen and Chittagong Armoury Raid mechanism"
+      },
+      {
+        "id": "H21-C23",
+        "fact": "On 22 April 1930, a pitched battle occurred at Jalalabad Hills against British troops armed with machine guns, where 12 revolutionaries attained martyrdom.",
+        "date": "1930-04-22",
+        "actors": [],
+        "qualifications": [
+          "12 revolutionaries martyred",
+          "British troops used machine guns"
+        ],
+        "source_hint": "Station H21-S5, Surya Sen and Chittagong Armoury Raid mechanism"
+      },
+      {
+        "id": "H21-C24",
+        "fact": "Chandrashekhar Azad was born in 1906 at Bhavra (now Chandra Shekhar Azad Nagar, Alirajpur district, Madhya Pradesh), commanded HSRA, lived undercover near Orchha (Jhansi), and attained martyrdom at Alfred Park, Allahabad on 27 February 1931.",
+        "date": "1906-1931",
+        "actors": [
+          "Chandrashekhar Azad"
+        ],
+        "qualifications": [
+          "Born at Bhavra, MP",
+          "Commanded HSRA",
+          "Lived undercover near Orchha",
+          "Martyrdom at Alfred Park, Allahabad"
+        ],
+        "source_hint": "Figure H21.1, Madhya Pradesh Connections"
+      },
+      {
+        "id": "H21-C25",
+        "fact": "Pritilata Waddedar led the Pahartali Club raid; Kalpana Datta, Suniti Choudhury, and Santi Ghosh were prominent women revolutionaries in the Chittagong movement.",
+        "date": "1930s",
+        "actors": [
+          "Pritilata Waddedar",
+          "Kalpana Datta",
+          "Suniti Choudhury",
+          "Santi Ghosh"
+        ],
+        "qualifications": [
+          "Prominent women revolutionaries in Chittagong"
+        ],
+        "source_hint": "Station H21-S5, Surya Sen and Chittagong Armoury Raid mechanism (truncated text)"
+      }
+    ],
+    "entities": [
+      "Walter Charles Rand",
+      "Damodar Chapekar",
+      "Balkrishna Chapekar",
+      "Vinayak Damodar Savarkar",
+      "Ganesh Savarkar",
+      "Mitra Mela",
+      "Abhinav Bharat",
+      "Anant Laxman Kanhere",
+      "A.M.T. Jackson",
+      "Pramathanath Mitra",
+      "Jatindranath Banerjee",
+      "Barindra Kumar Ghosh",
+      "Anushilan Samiti",
+      "Yugantar",
+      "Bhupendranath Datta",
+      "Khudiram Bose",
+      "Prafulla Chaki",
+      "Magistrate Kingsford",
+      "Alipore Bomb Conspiracy Case",
+      "Aurobindo Ghosh",
+      "Chittaranjan Das",
+      "Shyamji Krishna Varma",
+      "India House",
+      "Indian Home Rule Society",
+      "The Indian Sociologist",
+      "Madan Lal Dhingra",
+      "Sir William Hutt Curzon Wyllie",
+      "Bhikaji Rustom Cama",
+      "International Socialist Congress",
+      "Stuttgart",
+      "Ghadar Movement",
+      "Pacific Coast Hindustan Association",
+      "Lala Har Dayal",
+      "Sohan Singh Bhakna",
+      "Kartar Singh Sarabha",
+      "Kashiram",
+      "The Ghadar",
+      "Komagata Maru",
+      "Gurdit Singh",
+      "Vancouver",
+      "Budge Budge",
+      "Rash Behari Bose",
+      "Sachin Sanyal",
+      "Hindustan Republican Association (HRA)",
+      "Ram Prasad Bismil",
+      "Sachindra Nath Sanyal",
+      "Jogesh Chandra Chatterjee",
+      "Chandrashekhar Azad",
+      "Kakori Train Action",
+      "Ashfaqulla Khan",
+      "Rajendra Lahiri",
+      "Roshan Singh",
+      "Cellular Jail",
+      "Andamans",
+      "Hindustan Socialist Republican Association (HSRA)",
+      "Bhagat Singh",
+      "Feroz Shah Kotla",
+      "Marxist-socialist",
+      "J.P. Saunders",
+      "Shivaram Rajguru",
+      "Sukhdev",
+      "Chanan Singh",
+      "Lala Lajpat Rai",
+      "J.A. Scott",
+      "Simon Commission",
+      "Central Legislative Assembly",
+      "Public Safety Bill",
+      "Trade Disputes Bill",
+      "Batukeshwar Dutt",
+      "Valliant",
+      "Inquilab Zindabad",
+      "Jatin Das",
+      "Lahore Conspiracy Case",
+      "Lahore Central Jail",
+      "Sutlej",
+      "Hussainiwala",
+      "Why I am an Atheist",
+      "Shaheed Diwas",
+      "Surya Sen",
+      "Masterda",
+      "Chittagong Armoury Raid",
+      "Indian Republican Army",
+      "Provisional Revolutionary Government",
+      "Jalalabad Hills",
+      "Pritilata Waddedar",
+      "Pahartali Club",
+      "Kalpana Datta",
+      "Suniti Choudhury",
+      "Santi Ghosh",
+      "Bhavra",
+      "Chandra Shekhar Azad Nagar",
+      "Alirajpur district",
+      "Madhya Pradesh",
+      "Orchha",
+      "Jhansi",
+      "Alfred Park",
+      "Allahabad",
+      "Muzaffarpur",
+      "Bihar",
+      "Calcutta",
+      "Kanpur",
+      "Lucknow",
+      "Gorakhpur Jail",
+      "Faizabad Jail",
+      "Naini Jail",
+      "Gonda Jail",
+      "Delhi",
+      "Lahore",
+      "Chittagong",
+      "Bangladesh",
+      "San Francisco",
+      "London",
+      "Paris",
+      "Berlin",
+      "Germany"
+    ],
+    "missing_gaps_for_c3": [
+      "Primary source: Bhagat Singh's 'Why I am an Atheist' essay (full text)",
+      "Primary source: HRA Constitution (1924) and HSRA Manifesto (1928)",
+      "Primary source: Kakori Trial Judgment (1927)",
+      "Primary source: Lahore Conspiracy Case Judgment (1931)",
+      "Primary source: Surya Sen's letters/writings from prison",
+      "Primary source: Ghadar Party newspaper 'The Ghadar' (1913-1917 issues)",
+      "Primary source: Yugantar newspaper (1906-1908 issues)",
+      "Primary source: Komagata Maru Inquiry Commission Report (1914)",
+      "MP-specific: Chandrashekhar Azad's birthplace Bhavra - current memorial status, museum, annual commemorations",
+      "MP-specific: Alirajpur district administration records on Chandra Shekhar Azad Nagar renaming",
+      "MP-specific: Orchha/Jhansi area - HSRA hideout sites, current preservation status",
+      "Current affairs: 2023-2024 government initiatives on revolutionary martyrs' memorials (e.g., Hussainiwala, Kakori, Chittagong)",
+      "Current affairs: Recent historical debates on revolutionary vs Gandhian historiography (e.g., NCERT textbook revisions 2022-2024)",
+      "Current affairs: UNESCO/ASI status of Chittagong Armoury Raid sites (now in Bangladesh) - cross-border heritage",
+      "Current affairs: 2023 Shaheed Diwas (March 23) and Kakori Diwas (August 9) official commemorations",
+      "Current affairs: Madhya Pradesh government's 'Chandrashekhar Azad' tourism circuit development",
+      "Primary source: British intelligence files on Ghadar Movement (India Office Records, London)",
+      "Primary source: Trial transcripts of Alipore Bomb Case (1908-1909)",
+      "Primary source: Hunger strike prison records of Jatin Das (Lahore Jail, 1929)",
+      "Missing: Detailed account of women revolutionaries in Chittagong (Pritilata Waddedar, Kalpana Datta, etc.) - text truncated",
+      "Missing: Second phase revolutionary activities in Bengal post-1920s (Volunteer Corps, etc.)",
+      "Missing: Revolutionary activities in Punjab beyond HSRA (e.g., Naujawan Bharat Sabha)",
+      "Missing: International dimensions - Soviet Comintern links, Irish republican influences"
+    ]
+  },
+  "request_fingerprint": "1913546a0a9c212a78ebb2451e3d999f8c0f531904288f055b317bdc62ea013e"
+}

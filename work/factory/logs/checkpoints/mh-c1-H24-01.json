@@ -1,0 +1,36 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "key_slot": 1,
+  "content": "{\n  \"id\": \"H24\",\n  \"title\": \"Partition, Independence and Integration of Princely States\",\n  \"existing_file\": \"history/book/24-partition-independence-integration.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 22: Partition and Independence\",\n    \"Chapter 23: Integration of Princely States\"\n  ],\n  \"subtopics\": [\n    \"Post-War Constitutional Missions (1945-1946)\",\n    \"Communal Holocaust: Direct Action Day (1946)\",\n    \"Mountbatten Plan and the Indian Independence Act 1947\",\n    \"Partition Trauma and the Radcliffe Boundary Commission\",\n    \"Integration of Princely States: Patel and V.P. Menon\",\n    \"Integration and Evolution of Madhya Pradesh Princely States (1947-1956)\"\n  ],\n  \"c1_gaps\": [\n    \"Cabinet Mission Plan (1946) and its breakdown\",\n    \"Wavell Plan and Shimla Conference (1945)\",\n    \"Formation of Interim Government (1946)\",\n    \"Detailed analysis of Mountbatten Plan provisions\",\n    \"Radcliffe Award: specific territorial disputes (e.g., Gurdaspur, Chittagong Hill Tracts)\",\n    \"Integration of major princely states: Hyderabad, Junagadh, Kashmir, Travancore\",\n    \"Role of V.P. Menon and the States Department\",\n    \"Instrument of Accession and Standstill Agreement details\",\n    \"States Reorganisation Commission (1953) and linguistic reorganisation\",\n    \"Refugee crisis and rehabilitation efforts\"\n  ]\n}",
+  "parsed_json": {
+    "id": "H24",
+    "title": "Partition, Independence and Integration of Princely States",
+    "existing_file": "history/book/24-partition-independence-integration.html",
+    "spectrum_2020_chapters": [
+      "Chapter 22: Partition and Independence",
+      "Chapter 23: Integration of Princely States"
+    ],
+    "subtopics": [
+      "Post-War Constitutional Missions (1945-1946)",
+      "Communal Holocaust: Direct Action Day (1946)",
+      "Mountbatten Plan and the Indian Independence Act 1947",
+      "Partition Trauma and the Radcliffe Boundary Commission",
+      "Integration of Princely States: Patel and V.P. Menon",
+      "Integration and Evolution of Madhya Pradesh Princely States (1947-1956)"
+    ],
+    "c1_gaps": [
+      "Cabinet Mission Plan (1946) and its breakdown",
+      "Wavell Plan and Shimla Conference (1945)",
+      "Formation of Interim Government (1946)",
+      "Detailed analysis of Mountbatten Plan provisions",
+      "Radcliffe Award: specific territorial disputes (e.g., Gurdaspur, Chittagong Hill Tracts)",
+      "Integration of major princely states: Hyderabad, Junagadh, Kashmir, Travancore",
+      "Role of V.P. Menon and the States Department",
+      "Instrument of Accession and Standstill Agreement details",
+      "States Reorganisation Commission (1953) and linguistic reorganisation",
+      "Refugee crisis and rehabilitation efforts"
+    ]
+  },
+  "request_fingerprint": "d5451748e5dcd6d4187bf1335f58dd1d0f7699b2c4684f58e486301cbddeffcf"
+}

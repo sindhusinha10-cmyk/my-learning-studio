@@ -1,0 +1,276 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "key_slot": 1,
+  "content": "{\n  \"chapter_id\": \"H24\",\n  \"title\": \"Partition, Independence and Integration of Princely States\",\n  \"claims\": [\n    {\n      \"id\": \"H24-C1\",\n      \"fact\": \"The Wavell Plan proposed an all-Indian Executive Council (except Viceroy and Commander-in-Chief) at the Simla Conference in June 1945; talks broke down when Jinnah demanded the Muslim League possess an absolute monopoly to nominate all Muslim members, which Congress rejected.\",\n      \"date\": \"June 1945\",\n      \"actors\": [\"Lord Wavell\", \"M.A. Jinnah\", \"Maulana Abul Kalam Azad\"],\n      \"qualifications\": \"Plan aimed at forming interim government; failure deepened Congress-League deadlock.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 22; manuscript Station H24-S1\"\n    },\n    {\n      \"id\": \"H24-C2\",\n      \"fact\": \"The Cabinet Mission (March–June 1946) comprising Pethick-Lawrence, Cripps, and A.V. Alexander rejected a sovereign Pakistan and proposed a Three-Tier Federation: Union controlling Defence, Foreign Affairs, Communications; three Groups of Provinces (A: Hindu-majority, B: Muslim-majority NW, C: Bengal & Assam); and a Constituent Assembly elected by provincial assemblies.\",\n      \"date\": \"March–June 1946\",\n      \"actors\": [\"Lord Pethick-Lawrence\", \"Sir Stafford Cripps\", \"A.V. Alexander\"],\n      \"qualifications\": \"Explicitly rejected partition; grouping clauses became core dispute.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 22; manuscript Station H24-S1\"\n    },\n    {\n      \"id\": \"H24-C3\",\n      \"fact\": \"The Interim Government was sworn in on 2 September 1946 with Jawaharlal Nehru as Vice-President of the Executive Council; Muslim League initially boycotted, then joined in October 1946 with Liaquat Ali Khan as Finance Member, sabotaging governance from within.\",\n      \"date\": \"2 September 1946\",\n      \"actors\": [\"Jawaharlal Nehru\", \"Liaquat Ali Khan\"],\n      \"qualifications\": \"League's entry marked by obstruction; failure to resolve grouping made united federation impossible.\",\n      \"source_hint\": \"Manuscript Station H24-S1\"\n    },\n    {\n      \"id\": \"H24-C4\",\n      \"fact\": \"Direct Action Day was observed on 16 August 1946 after Jinnah withdrew League's acceptance of the Cabinet Mission Plan on 29 July 1946; in Bengal under Premier H.S. Suhrawardy, the 'Great Calcutta Killings' lasted four days, causing over 5,000 deaths and 15,000 injured while British military refrained from intervening.\",\n      \"date\": \"16 August 1946\",\n      \"actors\": [\"M.A. Jinnah\", \"H.S. Suhrawardy\"],\n      \"qualifications\": \"Triggered irreversible communal poisoning across northern India; spread to Noakhali, Tippera, Bihar, Garhmukteshwar, Rawalpindi, Multan.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 22; manuscript Station H24-S2\"\n    },\n    {\n      \"id\": \"H24-C5\",\n      \"fact\": \"Mahatma Gandhi walked barefoot through Noakhali villages in late 1946 and camped at Beliaghata (Calcutta) in August 1947, fasting to restore communal sanity; Mountbatten described him as the 'One-Man Boundary Force' who maintained peace where 50,000 troops failed in Punjab.\",\n      \"date\": \"Late 1946 – August 1947\",\n      \"actors\": [\"Mahatma Gandhi\", \"Lord Mountbatten\"],\n      \"qualifications\": \"Moral intervention during peak partition violence.\",\n      \"source_hint\": \"Manuscript Station H24-S2\"\n    },\n    {\n      \"id\": \"H24-C6\",\n      \"fact\": \"Clement Attlee declared on 20 February 1947 Britain's definitive intention to transfer power by June 1948, appointing Rear Admiral Lord Louis Mountbatten as 34th and final Viceroy.\",\n      \"date\": \"20 February 1947\",\n      \"actors\": [\"Clement Attlee\", \"Lord Louis Mountbatten\"],\n      \"qualifications\": \"Set firm deadline; Mountbatten advanced transfer to 15 August 1947.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 22; manuscript Station H24-S3\"\n    },\n    {\n      \"id\": \"H24-C7\",\n      \"fact\": \"The Mountbatten Plan (3 June 1947) proposed partition of British India into two sovereign Dominions (India and Pakistan); legislative assemblies of Bengal and Punjab to vote in sections; referendums in NWFP and Sylhet; transfer of power advanced from June 1948 to 15 August 1947.\",\n      \"date\": \"3 June 1947\",\n      \"actors\": [\"Lord Mountbatten\"],\n      \"qualifications\": \"Plan accepted by Congress and League; basis for Indian Independence Act.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 22; manuscript Station H24-S3\"\n    },\n    {\n      \"id\": \"H24-C8\",\n      \"fact\": \"The Indian Independence Act 1947 was passed by British Parliament on 5 July 1947, received Royal Assent on 18 July 1947; terminated British suzerainty and paramountcy over princely states, created two sovereign Dominions, authorized Constituent Assemblies as legislative bodies.\",\n      \"date\": \"5 July 1947 (passed), 18 July 1947 (Royal Assent)\",\n      \"actors\": [\"British Parliament\", \"King George VI\"],\n      \"qualifications\": \"Formal statutory termination of British rule; paramountcy lapse left 565 princely states technically sovereign.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 22; manuscript Station H24-S3 & Chronology\"\n    },\n    {\n      \"id\": \"H24-C9\",\n      \"fact\": \"Sir Cyril Radcliffe, who had never set foot in India, was appointed Chairman of two Boundary Commissions (Punjab and Bengal); the Radcliffe Award was completed by 12 August 1947 but Mountbatten delayed public announcement until 17 August 1947 (two days after independence) to shield British government from culpability.\",\n      \"date\": \"12 August 1947 (completed), 17 August 1947 (announced)\",\n      \"actors\": [\"Sir Cyril Radcliffe\", \"Lord Mountbatten\"],\n      \"qualifications\": \"Arbitrary line severed economic canals, transport, communities; triggered largest peacetime refugee migration.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 22; manuscript Station H24-S4\"\n    },\n    {\n      \"id\": \"H24-C10\",\n      \"fact\": \"Partition trauma displaced over 15 million people; between 500,000 and 1,000,000 killed in ethnic cleansing across Punjab, Bengal, Delhi; thousands of women abducted, raped, subjected to honor killings; massive refugee camps at Purana Qila and Kurukshetra strained nascent Indian state capacity.\",\n      \"date\": \"August–September 1947\",\n      \"actors\": [\"Refugee populations\", \"Indian state administration\"],\n      \"qualifications\": \"Estimates vary; psychological scars and institutionalized hostility persist.\",\n      \"source_hint\": \"Manuscript Station H24-S4\"\n    },\n    {\n      \"id\": \"H24-C11\",\n      \"fact\": \"The States Department was created in July 1947 under Home Minister Sardar Vallabhbhai Patel with V.P. Menon as Secretary; Patel used carrots (Privy Purses, property guarantees, titular honors) and sticks (Praja Mandal agitations, economic cutoffs, military encirclement) to persuade princes to sign Standstill Agreement and Instrument of Accession surrendering Defence, External Affairs, Communications.\",\n      \"date\": \"July 1947 onward\",\n      \"actors\": [\"Sardar Vallabhbhai Patel\", \"V.P. Menon\"],\n      \"qualifications\": \"By 15 August 1947, all contiguous states acceded except Junagadh, Hyderabad, Jammu & Kashmir.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 23; manuscript Station H24-S5\"\n    },\n    {\n      \"id\": \"H24-C12\",\n      \"fact\": \"Junagadh: Muslim Nawab Mahabat Khan acceded to Pakistan despite 80% Hindu population; Arzi Hukumat formed by Samaldas Gandhi; Nawab fled to Karachi; Indian troops entered; democratic plebiscite in February 1948 yielded 99.95% vote for India.\",\n      \"date\": \"February 1948\",\n      \"actors\": [\"Nawab Mahabat Khan\", \"Samaldas Gandhi\"],\n      \"qualifications\": \"Plebiscite confirmed popular will; integration completed.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 23; manuscript Station H24-S5\"\n    },\n    {\n      \"id\": \"H24-C13\",\n      \"fact\": \"Hyderabad: Nizam Mir Osman Ali Khan declared independence, backed by Kasim Razvi's Razakars who unleashed terror in Telangana; Patel launched Operation Polo (Police Action) on 13 September 1948 under Major General J.N. Chaudhuri; Hyderabad forces surrendered 17 September 1948; Nizam acceded to Indian Union.\",\n      \"date\": \"13–17 September 1948\",\n      \"actors\": [\"Nizam Mir Osman Ali Khan\", \"Kasim Razvi\", \"Major General J.N. Chaudhuri\"],\n      \"qualifications\": \"Military action termed 'Police Action'; largest princely state integrated.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 23; manuscript Station H24-S5\"\n    },\n    {\n      \"id\": \"H24-C14\",\n      \"fact\": \"Jammu & Kashmir: Maharaja Hari Singh signed Standstill Agreement, vacillated; Pakistan launched Operation Gulmarg on 22 October 1947 sending Pashtun tribal raiders led by Pakistani Army regulars; facing capture of Srinagar, Hari Singh signed Instrument of Accession on 26 October 1947; Indian troops airlifted to Srinagar, repelled invaders, secured Kashmir Valley.\",\n      \"date\": \"22 October 1947 (invasion), 26 October 1947 (accession)\",\n      \"actors\": [\"Maharaja Hari Singh\", \"Pakistani Army regulars\"],\n      \"qualifications\": \"Accession conditional; dispute remains unresolved; UN involvement followed.\",\n      \"source_hint\": \"Spectrum 2020 Chapter 23; manuscript Station H24-S5\"\n    },\n    {\n      \"id\": \"H24-C15\",\n      \"fact\": \"Bhopal State merged with Indian Union on 1 June 1949 after Nawab Hamidullah Khan signed merger agreement following intense Praja Mandal and public agitations.\",\n      \"date\": \"1 June 1949\",\n      \"actors\": [\"Nawab Hamidullah Khan\", \"Praja Mandal activists\"],\n      \"qualifications\": \"Last major princely state to merge in central India region.\",\n      \"source_hint\": \"Manuscript Chronology\"\n    },\n    {\n      \"id\": \"H24-C16\",\n      \"fact\": \"The States Reorganisation Commission (Fazal Ali Commission, 1953) recommended merger of Hindi-speaking units; States Reorganisation Act 1956 created modern Madhya Pradesh on 1 November 1956 combining CP & Berar (Mahakoshal), Madhya Bharat, Vindhya Pradesh, and Bhopal; capital Bhopal; Pt. Ravishankar Shukla first CM; Dr. Pattabhi Sitaramayya first Governor.\",\n      \"date\": \"1953 (Commission), 1 November 1956 (formation)\",\n      \"actors\": [\"Fazal Ali\", \"K.M. Panikkar\", \"Pt. Ravishankar Shukla\", \"Dr. Pattabhi Sitaramayya\"],\n      \"qualifications\": \"Linguistic reorganisation; integrated former princely states into new state.\",\n      \"source_hint\": \"Manuscript Chronology & Figure H24.1\"\n    }\n  ],\n  \"entities\": [\n    \"Clement Attlee\",\n    \"Lord Wavell\",\n    \"M.A. Jinnah\",\n    \"Maulana Abul Kalam Azad\",\n    \"Lord Pethick-Lawrence\",\n    \"Sir Stafford Cripps\",\n    \"A.V. Alexander\",\n    \"Jawaharlal Nehru\",\n    \"Liaquat Ali Khan\",\n    \"H.S. Suhrawardy\",\n    \"Mahatma Gandhi\",\n    \"Lord Louis Mountbatten\",\n    \"Sir Cyril Radcliffe\",\n    \"Sardar Vallabhbhai Patel\",\n    \"V.P. Menon\",\n    \"Nawab Mahabat Khan\",\n    \"Samaldas Gandhi\",\n    \"Nizam Mir Osman Ali Khan\",\n    \"Kasim Razvi\",\n    \"Major General J.N. Chaudhuri\",\n    \"Maharaja Hari Singh\",\n    \"Nawab Hamidullah Khan\",\n    \"Fazal Ali\",\n    \"K.M. Panikkar\",\n    \"Pt. Ravishankar Shukla\",\n    \"Dr. Pattabhi Sitaramayya\",\n    \"Indian Independence Act 1947\",\n    \"Cabinet Mission Plan\",\n    \"Mountbatten Plan (3 June Plan)\",\n    \"Radcliffe Award\",\n    \"Instrument of Accession\",\n    \"Standstill Agreement\",\n    \"Operation Polo\",\n    \"Operation Gulmarg\",\n    \"States Reorganisation Act 1956\",\n    \"Fazal Ali Commission\",\n    \"Privy Purses\",\n    \"Razakars\",\n    \"Arzi Hukumat\",\n    \"Praja Mandal\",\n    \"Calcutta (Kolkata)\",\n    \"Noakhali\",\n    \"Tippera\",\n    \"Bihar\",\n    \"Garhmukteshwar\",\n    \"Rawalpindi\",\n    \"Multan\",\n    \"Punjab\",\n    \"Bengal\",\n    \"Delhi\",\n    \"Junagadh\",\n    \"Hyderabad\",\n    \"Jammu & Kashmir\",\n    \"Srinagar\",\n    \"NWFP\",\n    \"Sylhet\",\n    \"Bhopal\",\n    \"Madhya Pradesh\",\n    \"CP & Berar (Nagpur)\",\n    \"Madhya Bharat (Gwalior/Indore)\",\n    \"Vindhya Pradesh (Rewa)\",\n    \"Purana Qila\",\n    \"Kurukshetra\"\n  ],\n  \"missing_gaps_for_c3\": [\n    \"Primary source: Cabinet Mission Report (1946) full text and dissent notes\",\n    \"Primary source: Mountbatten's personal reports to Attlee (March–August 1947)\",\n    \"Primary source: Radcliffe Boundary Commission proceedings and Radcliffe's private papers\",\n    \"Primary source: Patel-Menon correspondence on princely integration (July 1947–1949)\",\n    \"Primary source: Nizam's firman and Razakar communiqués; Hyderabad Police Action military records\",\n    \"Primary source: Instrument of Accession documents for Junagadh, Hyderabad, J&K (originals)\",\n    \"Primary source: Nehru-Liaquat Pact (1950) and minority commission reports\",\n    \"MP-specific: Madhya Pradesh State Archives records on Bhopal merger agitation (1948–49)\",\n    \"MP-specific: Fazal Ali Commission hearings transcripts for Central India region\",\n    \"MP-specific: First Madhya Pradesh Legislative Assembly debates (1957) on integration legacy\",\n    \"Current-affairs: Supreme Court/High Court judgments on Privy Purses abolition (1971) and Article 370 abrogation (2019) referencing 1947 accessions\",\n    \"Current-affairs: NRC/CAA debates invoking partition trauma and 1947 displacement narratives\",\n    \"Current-affairs: India-Pakistan bilateral talks references to Radcliffe Line and Sir Creek disputes\",\n    \"Historiography: Recent scholarship on gendered violence during partition (e.g., Butalia, Menon, Khan)\",\n    \"Historiography: Subaltern studies on princely state peasant movements (Telangana, Bhopal) vs. elite integration narrative\",\n    \"Digital primary sources: National Archives of India digitized accession files; British Library IOR/L/WS series\"\n  ]\n}",
+  "parsed_json": {
+    "chapter_id": "H24",
+    "title": "Partition, Independence and Integration of Princely States",
+    "claims": [
+      {
+        "id": "H24-C1",
+        "fact": "The Wavell Plan proposed an all-Indian Executive Council (except Viceroy and Commander-in-Chief) at the Simla Conference in June 1945; talks broke down when Jinnah demanded the Muslim League possess an absolute monopoly to nominate all Muslim members, which Congress rejected.",
+        "date": "June 1945",
+        "actors": [
+          "Lord Wavell",
+          "M.A. Jinnah",
+          "Maulana Abul Kalam Azad"
+        ],
+        "qualifications": "Plan aimed at forming interim government; failure deepened Congress-League deadlock.",
+        "source_hint": "Spectrum 2020 Chapter 22; manuscript Station H24-S1"
+      },
+      {
+        "id": "H24-C2",
+        "fact": "The Cabinet Mission (March–June 1946) comprising Pethick-Lawrence, Cripps, and A.V. Alexander rejected a sovereign Pakistan and proposed a Three-Tier Federation: Union controlling Defence, Foreign Affairs, Communications; three Groups of Provinces (A: Hindu-majority, B: Muslim-majority NW, C: Bengal & Assam); and a Constituent Assembly elected by provincial assemblies.",
+        "date": "March–June 1946",
+        "actors": [
+          "Lord Pethick-Lawrence",
+          "Sir Stafford Cripps",
+          "A.V. Alexander"
+        ],
+        "qualifications": "Explicitly rejected partition; grouping clauses became core dispute.",
+        "source_hint": "Spectrum 2020 Chapter 22; manuscript Station H24-S1"
+      },
+      {
+        "id": "H24-C3",
+        "fact": "The Interim Government was sworn in on 2 September 1946 with Jawaharlal Nehru as Vice-President of the Executive Council; Muslim League initially boycotted, then joined in October 1946 with Liaquat Ali Khan as Finance Member, sabotaging governance from within.",
+        "date": "2 September 1946",
+        "actors": [
+          "Jawaharlal Nehru",
+          "Liaquat Ali Khan"
+        ],
+        "qualifications": "League's entry marked by obstruction; failure to resolve grouping made united federation impossible.",
+        "source_hint": "Manuscript Station H24-S1"
+      },
+      {
+        "id": "H24-C4",
+        "fact": "Direct Action Day was observed on 16 August 1946 after Jinnah withdrew League's acceptance of the Cabinet Mission Plan on 29 July 1946; in Bengal under Premier H.S. Suhrawardy, the 'Great Calcutta Killings' lasted four days, causing over 5,000 deaths and 15,000 injured while British military refrained from intervening.",
+        "date": "16 August 1946",
+        "actors": [
+          "M.A. Jinnah",
+          "H.S. Suhrawardy"
+        ],
+        "qualifications": "Triggered irreversible communal poisoning across northern India; spread to Noakhali, Tippera, Bihar, Garhmukteshwar, Rawalpindi, Multan.",
+        "source_hint": "Spectrum 2020 Chapter 22; manuscript Station H24-S2"
+      },
+      {
+        "id": "H24-C5",
+        "fact": "Mahatma Gandhi walked barefoot through Noakhali villages in late 1946 and camped at Beliaghata (Calcutta) in August 1947, fasting to restore communal sanity; Mountbatten described him as the 'One-Man Boundary Force' who maintained peace where 50,000 troops failed in Punjab.",
+        "date": "Late 1946 – August 1947",
+        "actors": [
+          "Mahatma Gandhi",
+          "Lord Mountbatten"
+        ],
+        "qualifications": "Moral intervention during peak partition violence.",
+        "source_hint": "Manuscript Station H24-S2"
+      },
+      {
+        "id": "H24-C6",
+        "fact": "Clement Attlee declared on 20 February 1947 Britain's definitive intention to transfer power by June 1948, appointing Rear Admiral Lord Louis Mountbatten as 34th and final Viceroy.",
+        "date": "20 February 1947",
+        "actors": [
+          "Clement Attlee",
+          "Lord Louis Mountbatten"
+        ],
+        "qualifications": "Set firm deadline; Mountbatten advanced transfer to 15 August 1947.",
+        "source_hint": "Spectrum 2020 Chapter 22; manuscript Station H24-S3"
+      },
+      {
+        "id": "H24-C7",
+        "fact": "The Mountbatten Plan (3 June 1947) proposed partition of British India into two sovereign Dominions (India and Pakistan); legislative assemblies of Bengal and Punjab to vote in sections; referendums in NWFP and Sylhet; transfer of power advanced from June 1948 to 15 August 1947.",
+        "date": "3 June 1947",
+        "actors": [
+          "Lord Mountbatten"
+        ],
+        "qualifications": "Plan accepted by Congress and League; basis for Indian Independence Act.",
+        "source_hint": "Spectrum 2020 Chapter 22; manuscript Station H24-S3"
+      },
+      {
+        "id": "H24-C8",
+        "fact": "The Indian Independence Act 1947 was passed by British Parliament on 5 July 1947, received Royal Assent on 18 July 1947; terminated British suzerainty and paramountcy over princely states, created two sovereign Dominions, authorized Constituent Assemblies as legislative bodies.",
+        "date": "5 July 1947 (passed), 18 July 1947 (Royal Assent)",
+        "actors": [
+          "British Parliament",
+          "King George VI"
+        ],
+        "qualifications": "Formal statutory termination of British rule; paramountcy lapse left 565 princely states technically sovereign.",
+        "source_hint": "Spectrum 2020 Chapter 22; manuscript Station H24-S3 & Chronology"
+      },
+      {
+        "id": "H24-C9",
+        "fact": "Sir Cyril Radcliffe, who had never set foot in India, was appointed Chairman of two Boundary Commissions (Punjab and Bengal); the Radcliffe Award was completed by 12 August 1947 but Mountbatten delayed public announcement until 17 August 1947 (two days after independence) to shield British government from culpability.",
+        "date": "12 August 1947 (completed), 17 August 1947 (announced)",
+        "actors": [
+          "Sir Cyril Radcliffe",
+          "Lord Mountbatten"
+        ],
+        "qualifications": "Arbitrary line severed economic canals, transport, communities; triggered largest peacetime refugee migration.",
+        "source_hint": "Spectrum 2020 Chapter 22; manuscript Station H24-S4"
+      },
+      {
+        "id": "H24-C10",
+        "fact": "Partition trauma displaced over 15 million people; between 500,000 and 1,000,000 killed in ethnic cleansing across Punjab, Bengal, Delhi; thousands of women abducted, raped, subjected to honor killings; massive refugee camps at Purana Qila and Kurukshetra strained nascent Indian state capacity.",
+        "date": "August–September 1947",
+        "actors": [
+          "Refugee populations",
+          "Indian state administration"
+        ],
+        "qualifications": "Estimates vary; psychological scars and institutionalized hostility persist.",
+        "source_hint": "Manuscript Station H24-S4"
+      },
+      {
+        "id": "H24-C11",
+        "fact": "The States Department was created in July 1947 under Home Minister Sardar Vallabhbhai Patel with V.P. Menon as Secretary; Patel used carrots (Privy Purses, property guarantees, titular honors) and sticks (Praja Mandal agitations, economic cutoffs, military encirclement) to persuade princes to sign Standstill Agreement and Instrument of Accession surrendering Defence, External Affairs, Communications.",
+        "date": "July 1947 onward",
+        "actors": [
+          "Sardar Vallabhbhai Patel",
+          "V.P. Menon"
+        ],
+        "qualifications": "By 15 August 1947, all contiguous states acceded except Junagadh, Hyderabad, Jammu & Kashmir.",
+        "source_hint": "Spectrum 2020 Chapter 23; manuscript Station H24-S5"
+      },
+      {
+        "id": "H24-C12",
+        "fact": "Junagadh: Muslim Nawab Mahabat Khan acceded to Pakistan despite 80% Hindu population; Arzi Hukumat formed by Samaldas Gandhi; Nawab fled to Karachi; Indian troops entered; democratic plebiscite in February 1948 yielded 99.95% vote for India.",
+        "date": "February 1948",
+        "actors": [
+          "Nawab Mahabat Khan",
+          "Samaldas Gandhi"
+        ],
+        "qualifications": "Plebiscite confirmed popular will; integration completed.",
+        "source_hint": "Spectrum 2020 Chapter 23; manuscript Station H24-S5"
+      },
+      {
+        "id": "H24-C13",
+        "fact": "Hyderabad: Nizam Mir Osman Ali Khan declared independence, backed by Kasim Razvi's Razakars who unleashed terror in Telangana; Patel launched Operation Polo (Police Action) on 13 September 1948 under Major General J.N. Chaudhuri; Hyderabad forces surrendered 17 September 1948; Nizam acceded to Indian Union.",
+        "date": "13–17 September 1948",
+        "actors": [
+          "Nizam Mir Osman Ali Khan",
+          "Kasim Razvi",
+          "Major General J.N. Chaudhuri"
+        ],
+        "qualifications": "Military action termed 'Police Action'; largest princely state integrated.",
+        "source_hint": "Spectrum 2020 Chapter 23; manuscript Station H24-S5"
+      },
+      {
+        "id": "H24-C14",
+        "fact": "Jammu & Kashmir: Maharaja Hari Singh signed Standstill Agreement, vacillated; Pakistan launched Operation Gulmarg on 22 October 1947 sending Pashtun tribal raiders led by Pakistani Army regulars; facing capture of Srinagar, Hari Singh signed Instrument of Accession on 26 October 1947; Indian troops airlifted to Srinagar, repelled invaders, secured Kashmir Valley.",
+        "date": "22 October 1947 (invasion), 26 October 1947 (accession)",
+        "actors": [
+          "Maharaja Hari Singh",
+          "Pakistani Army regulars"
+        ],
+        "qualifications": "Accession conditional; dispute remains unresolved; UN involvement followed.",
+        "source_hint": "Spectrum 2020 Chapter 23; manuscript Station H24-S5"
+      },
+      {
+        "id": "H24-C15",
+        "fact": "Bhopal State merged with Indian Union on 1 June 1949 after Nawab Hamidullah Khan signed merger agreement following intense Praja Mandal and public agitations.",
+        "date": "1 June 1949",
+        "actors": [
+          "Nawab Hamidullah Khan",
+          "Praja Mandal activists"
+        ],
+        "qualifications": "Last major princely state to merge in central India region.",
+        "source_hint": "Manuscript Chronology"
+      },
+      {
+        "id": "H24-C16",
+        "fact": "The States Reorganisation Commission (Fazal Ali Commission, 1953) recommended merger of Hindi-speaking units; States Reorganisation Act 1956 created modern Madhya Pradesh on 1 November 1956 combining CP & Berar (Mahakoshal), Madhya Bharat, Vindhya Pradesh, and Bhopal; capital Bhopal; Pt. Ravishankar Shukla first CM; Dr. Pattabhi Sitaramayya first Governor.",
+        "date": "1953 (Commission), 1 November 1956 (formation)",
+        "actors": [
+          "Fazal Ali",
+          "K.M. Panikkar",
+          "Pt. Ravishankar Shukla",
+          "Dr. Pattabhi Sitaramayya"
+        ],
+        "qualifications": "Linguistic reorganisation; integrated former princely states into new state.",
+        "source_hint": "Manuscript Chronology & Figure H24.1"
+      }
+    ],
+    "entities": [
+      "Clement Attlee",
+      "Lord Wavell",
+      "M.A. Jinnah",
+      "Maulana Abul Kalam Azad",
+      "Lord Pethick-Lawrence",
+      "Sir Stafford Cripps",
+      "A.V. Alexander",
+      "Jawaharlal Nehru",
+      "Liaquat Ali Khan",
+      "H.S. Suhrawardy",
+      "Mahatma Gandhi",
+      "Lord Louis Mountbatten",
+      "Sir Cyril Radcliffe",
+      "Sardar Vallabhbhai Patel",
+      "V.P. Menon",
+      "Nawab Mahabat Khan",
+      "Samaldas Gandhi",
+      "Nizam Mir Osman Ali Khan",
+      "Kasim Razvi",
+      "Major General J.N. Chaudhuri",
+      "Maharaja Hari Singh",
+      "Nawab Hamidullah Khan",
+      "Fazal Ali",
+      "K.M. Panikkar",
+      "Pt. Ravishankar Shukla",
+      "Dr. Pattabhi Sitaramayya",
+      "Indian Independence Act 1947",
+      "Cabinet Mission Plan",
+      "Mountbatten Plan (3 June Plan)",
+      "Radcliffe Award",
+      "Instrument of Accession",
+      "Standstill Agreement",
+      "Operation Polo",
+      "Operation Gulmarg",
+      "States Reorganisation Act 1956",
+      "Fazal Ali Commission",
+      "Privy Purses",
+      "Razakars",
+      "Arzi Hukumat",
+      "Praja Mandal",
+      "Calcutta (Kolkata)",
+      "Noakhali",
+      "Tippera",
+      "Bihar",
+      "Garhmukteshwar",
+      "Rawalpindi",
+      "Multan",
+      "Punjab",
+      "Bengal",
+      "Delhi",
+      "Junagadh",
+      "Hyderabad",
+      "Jammu & Kashmir",
+      "Srinagar",
+      "NWFP",
+      "Sylhet",
+      "Bhopal",
+      "Madhya Pradesh",
+      "CP & Berar (Nagpur)",
+      "Madhya Bharat (Gwalior/Indore)",
+      "Vindhya Pradesh (Rewa)",
+      "Purana Qila",
+      "Kurukshetra"
+    ],
+    "missing_gaps_for_c3": [
+      "Primary source: Cabinet Mission Report (1946) full text and dissent notes",
+      "Primary source: Mountbatten's personal reports to Attlee (March–August 1947)",
+      "Primary source: Radcliffe Boundary Commission proceedings and Radcliffe's private papers",
+      "Primary source: Patel-Menon correspondence on princely integration (July 1947–1949)",
+      "Primary source: Nizam's firman and Razakar communiqués; Hyderabad Police Action military records",
+      "Primary source: Instrument of Accession documents for Junagadh, Hyderabad, J&K (originals)",
+      "Primary source: Nehru-Liaquat Pact (1950) and minority commission reports",
+      "MP-specific: Madhya Pradesh State Archives records on Bhopal merger agitation (1948–49)",
+      "MP-specific: Fazal Ali Commission hearings transcripts for Central India region",
+      "MP-specific: First Madhya Pradesh Legislative Assembly debates (1957) on integration legacy",
+      "Current-affairs: Supreme Court/High Court judgments on Privy Purses abolition (1971) and Article 370 abrogation (2019) referencing 1947 accessions",
+      "Current-affairs: NRC/CAA debates invoking partition trauma and 1947 displacement narratives",
+      "Current-affairs: India-Pakistan bilateral talks references to Radcliffe Line and Sir Creek disputes",
+      "Historiography: Recent scholarship on gendered violence during partition (e.g., Butalia, Menon, Khan)",
+      "Historiography: Subaltern studies on princely state peasant movements (Telangana, Bhopal) vs. elite integration narrative",
+      "Digital primary sources: National Archives of India digitized accession files; British Library IOR/L/WS series"
+    ]
+  },
+  "request_fingerprint": "acd2311290b57aeb17d0c127b6289bd4eee86def861d361f5b6f305e3299ec0c"
+}

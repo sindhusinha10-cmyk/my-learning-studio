@@ -1,0 +1,33 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"id\": \"H16\",\n  \"title\": \"Advent of Europeans and British Territorial Expansion (1498-1849)\",\n  \"existing_file\": \"history/book/16-advent-europeans-expansion-v2.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 3: Advent of the Europeans in India\",\n    \"Chapter 4: India on the Eve of British Conquest\",\n    \"Chapter 5: Expansion and Consolidation of British Power in India\"\n  ],\n  \"subtopics\": [\n    \"Advent of European Trading Companies (1498-1740s): Motivations, Portuguese maritime empire, Dutch commercial interests, and the establishment of English and French trading posts.\",\n    \"Anglo-French Rivalry and the Carnatic Wars (1740s-1763): Background of political instability, key events, players, and outcomes of the First, Second, and Third Carnatic Wars.\",\n    \"British Ascendancy in Bengal (1757-1772): Economic importance of Bengal, Battle of Plassey (1757), Battle of Buxar (1764), Treaty of Allahabad, and the implementation of the Dual System of Administration.\",\n    \"Expansion and Consolidation Against Major Indian Powers (Late 18th - Early 19th Century): Rise of Haidar Ali and Tipu Sultan (Anglo-Mysore Wars), decline of Maratha Confederacy (Anglo-Maratha Wars), and the strategic policies of Ring-Fence and Subsidiary Alliance.\",\n    \"Annexations in the North-West and Further Consolidation (1830s-1849): Conquest of Sindh, rise and fall of the Sikh Empire under Ranjit Singh (Anglo-Sikh Wars), and the application of the Doctrine of Lapse.\",\n    \"Factors Contributing to British Success and Master Chronology (1498-1849): Analysis of military, economic, and political factors leading to British dominance, alongside a chronological overview of key events, treaties, and figures.\"\n  ],\n  \"c1_gaps\": [\n    \"Initial European motivations for seeking new trade routes and establishing a presence in India, beyond specific company monopolies.\",\n    \"The underlying political fragmentation and economic conditions in India that facilitated European intervention and subsequent British expansion.\",\n    \"Systematic administrative and diplomatic policies, such as the Policy of Ring-Fence, Subsidiary Alliance, and Doctrine of Lapse, as distinct mechanisms of territorial expansion.\",\n    \"A dedicated analysis of the key factors contributing to British military, economic, and political success over Indian powers.\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "id": "H16",
+    "title": "Advent of Europeans and British Territorial Expansion (1498-1849)",
+    "existing_file": "history/book/16-advent-europeans-expansion-v2.html",
+    "spectrum_2020_chapters": [
+      "Chapter 3: Advent of the Europeans in India",
+      "Chapter 4: India on the Eve of British Conquest",
+      "Chapter 5: Expansion and Consolidation of British Power in India"
+    ],
+    "subtopics": [
+      "Advent of European Trading Companies (1498-1740s): Motivations, Portuguese maritime empire, Dutch commercial interests, and the establishment of English and French trading posts.",
+      "Anglo-French Rivalry and the Carnatic Wars (1740s-1763): Background of political instability, key events, players, and outcomes of the First, Second, and Third Carnatic Wars.",
+      "British Ascendancy in Bengal (1757-1772): Economic importance of Bengal, Battle of Plassey (1757), Battle of Buxar (1764), Treaty of Allahabad, and the implementation of the Dual System of Administration.",
+      "Expansion and Consolidation Against Major Indian Powers (Late 18th - Early 19th Century): Rise of Haidar Ali and Tipu Sultan (Anglo-Mysore Wars), decline of Maratha Confederacy (Anglo-Maratha Wars), and the strategic policies of Ring-Fence and Subsidiary Alliance.",
+      "Annexations in the North-West and Further Consolidation (1830s-1849): Conquest of Sindh, rise and fall of the Sikh Empire under Ranjit Singh (Anglo-Sikh Wars), and the application of the Doctrine of Lapse.",
+      "Factors Contributing to British Success and Master Chronology (1498-1849): Analysis of military, economic, and political factors leading to British dominance, alongside a chronological overview of key events, treaties, and figures."
+    ],
+    "c1_gaps": [
+      "Initial European motivations for seeking new trade routes and establishing a presence in India, beyond specific company monopolies.",
+      "The underlying political fragmentation and economic conditions in India that facilitated European intervention and subsequent British expansion.",
+      "Systematic administrative and diplomatic policies, such as the Policy of Ring-Fence, Subsidiary Alliance, and Doctrine of Lapse, as distinct mechanisms of territorial expansion.",
+      "A dedicated analysis of the key factors contributing to British military, economic, and political success over Indian powers."
+    ]
+  },
+  "request_fingerprint": "717433655d9880491764504b44501349a8d5243c1a67d222083cc66a2f92dfe3"
+}

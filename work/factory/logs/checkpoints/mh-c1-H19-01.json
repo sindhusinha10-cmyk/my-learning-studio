@@ -1,0 +1,32 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"id\": \"H19\",\n  \"title\": \"Early Nationalism and the Indian National Congress (1885-1907)\",\n  \"existing_file\": \"history/book/19-early-nationalism-inc.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 10: Political Associations Before the Indian National Congress\",\n    \"Chapter 11: Indian National Congress: Foundation and the Moderate Phase\",\n    \"Chapter 12: Era of Militant Nationalism (1905-1909)\"\n  ],\n  \"subtopics\": [\n    \"1. Pre-Congress Political Associations and Safety Valve Controversy\",\n    \"2. The Moderate Phase (1885-1905): Constitutionalism and 3Ps\",\n    \"3. Economic Critique of Colonialism: Drain of Wealth\",\n    \"4. Rise of Militant Nationalism: Lal-Bal-Pal and Aurobindo\",\n    \"5. Partition of Bengal (1905) and the Swadeshi Movement\",\n    \"6. Surat Split (1907) and Colonial Repression\"\n  ],\n  \"c1_gaps\": [\n    \"Aims and Objectives of the Indian National Congress (at foundation)\",\n    \"Contributions and Limitations/Evaluation of the Moderates\",\n    \"Causes for the Rise of Militant Nationalism\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "id": "H19",
+    "title": "Early Nationalism and the Indian National Congress (1885-1907)",
+    "existing_file": "history/book/19-early-nationalism-inc.html",
+    "spectrum_2020_chapters": [
+      "Chapter 10: Political Associations Before the Indian National Congress",
+      "Chapter 11: Indian National Congress: Foundation and the Moderate Phase",
+      "Chapter 12: Era of Militant Nationalism (1905-1909)"
+    ],
+    "subtopics": [
+      "1. Pre-Congress Political Associations and Safety Valve Controversy",
+      "2. The Moderate Phase (1885-1905): Constitutionalism and 3Ps",
+      "3. Economic Critique of Colonialism: Drain of Wealth",
+      "4. Rise of Militant Nationalism: Lal-Bal-Pal and Aurobindo",
+      "5. Partition of Bengal (1905) and the Swadeshi Movement",
+      "6. Surat Split (1907) and Colonial Repression"
+    ],
+    "c1_gaps": [
+      "Aims and Objectives of the Indian National Congress (at foundation)",
+      "Contributions and Limitations/Evaluation of the Moderates",
+      "Causes for the Rise of Militant Nationalism"
+    ]
+  },
+  "request_fingerprint": "72fac1e2716ebfc53d6f4c28fb4bab8957ab7ad098977b6a4eea8196f0ac8ccc"
+}

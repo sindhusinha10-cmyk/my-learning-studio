@@ -1,0 +1,41 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "key_slot": 1,
+  "attempts": 1,
+  "content": "```json\n{\n  \"id\": \"H18\",\n  \"title\": \"Socio-Religious Reform Movements\",\n  \"existing_file\": \"history/book/18-socio-religious-reform-movements.html\",\n  \"spectrum_2020_chapters\": [\n    \"Chapter 8: Socio-Religious Reform Movements: General Features\",\n    \"Chapter 9: A General Survey of Socio-Cultural Reform Movements\"\n  ],\n  \"subtopics\": [\n    \"1. Bengal Renaissance and Raja Ram Mohan Roy (Brahmo Samaj)\",\n    \"2. Dayananda Saraswati and the Arya Samaj Movement\",\n    \"3. Ramakrishna Paramahamsa and Swami Vivekananda\",\n    \"4. Western India and Subaltern Reforms: Jyotirao Phule\",\n    \"5. Islamic Reform Movements: Aligarh Movement\",\n    \"6. Social Reform Legislation and Women's Emancipation Matrix\"\n  ],\n  \"c1_gaps\": [\n    \"General Features: Factors Giving Rise to Desire for Reform (Impact of British Rule, Social Conditions, New Awareness)\",\n    \"General Features: Social and Ideological Bases of Reform (Middle Class Base, Intellectual Criteria, Reformist vs. Revivalist Streams)\",\n    \"General Features: Direction of Social Reform, specifically 'Struggle Against Caste-Based Exploitation' as a broader theme beyond specific movements\",\n    \"Young Bengal Movement\",\n    \"Ishwar Chandra Vidyasagar (as a key individual and his specific contributions beyond general legislation)\",\n    \"Reform movements and figures in Western India: Balshastri Jambhekar, Paramahansa Mandali, Gopalhari Deshmukh ‘Lokahitawadi’, Gopal Ganesh Agarkar, Servants of India Society, Social Service League, Seva Sadan\",\n    \"Hindu Revivalist/Conservative Movements: Dev Samaj, Dharma Sabha, Bharat Dharma Mahamandala, Radhaswami Movement\",\n    \"South Indian Reform Movements: Sree Narayana Guru Dharma Paripalana (SNDP) Movement, Vokkaliga Sangha, Justice Movement, Self-Respect Movement, Temple Entry Movement\",\n    \"Other Islamic Reform Movements (beyond Aligarh): Wahabi/Walliullah Movement, Titu Mir‘s Movement, Faraizi Movement, Ahmadiyya Movement, The Deoband School (Darul Uloom)\",\n    \"Parsi Reform Movements\",\n    \"Sikh Reform Movements\",\n    \"The Theosophical Movement\",\n    \"Indian Social Conference\"\n  ]\n}\n```",
+  "cost_usd": 0.0,
+  "parsed_json": {
+    "id": "H18",
+    "title": "Socio-Religious Reform Movements",
+    "existing_file": "history/book/18-socio-religious-reform-movements.html",
+    "spectrum_2020_chapters": [
+      "Chapter 8: Socio-Religious Reform Movements: General Features",
+      "Chapter 9: A General Survey of Socio-Cultural Reform Movements"
+    ],
+    "subtopics": [
+      "1. Bengal Renaissance and Raja Ram Mohan Roy (Brahmo Samaj)",
+      "2. Dayananda Saraswati and the Arya Samaj Movement",
+      "3. Ramakrishna Paramahamsa and Swami Vivekananda",
+      "4. Western India and Subaltern Reforms: Jyotirao Phule",
+      "5. Islamic Reform Movements: Aligarh Movement",
+      "6. Social Reform Legislation and Women's Emancipation Matrix"
+    ],
+    "c1_gaps": [
+      "General Features: Factors Giving Rise to Desire for Reform (Impact of British Rule, Social Conditions, New Awareness)",
+      "General Features: Social and Ideological Bases of Reform (Middle Class Base, Intellectual Criteria, Reformist vs. Revivalist Streams)",
+      "General Features: Direction of Social Reform, specifically 'Struggle Against Caste-Based Exploitation' as a broader theme beyond specific movements",
+      "Young Bengal Movement",
+      "Ishwar Chandra Vidyasagar (as a key individual and his specific contributions beyond general legislation)",
+      "Reform movements and figures in Western India: Balshastri Jambhekar, Paramahansa Mandali, Gopalhari Deshmukh ‘Lokahitawadi’, Gopal Ganesh Agarkar, Servants of India Society, Social Service League, Seva Sadan",
+      "Hindu Revivalist/Conservative Movements: Dev Samaj, Dharma Sabha, Bharat Dharma Mahamandala, Radhaswami Movement",
+      "South Indian Reform Movements: Sree Narayana Guru Dharma Paripalana (SNDP) Movement, Vokkaliga Sangha, Justice Movement, Self-Respect Movement, Temple Entry Movement",
+      "Other Islamic Reform Movements (beyond Aligarh): Wahabi/Walliullah Movement, Titu Mir‘s Movement, Faraizi Movement, Ahmadiyya Movement, The Deoband School (Darul Uloom)",
+      "Parsi Reform Movements",
+      "Sikh Reform Movements",
+      "The Theosophical Movement",
+      "Indian Social Conference"
+    ]
+  },
+  "request_fingerprint": "bb3c5f5ab244f03148d322373d1d7265cc7f9392bf0440b6ba9e8ba8e85b5f23"
+}

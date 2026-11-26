@@ -1,0 +1,348 @@
+{
+  "provider": "openrouter",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "key_slot": 1,
+  "content": "{\n  \"chapter_id\": \"H23\",\n  \"title\": \"Subhas Chandra Bose, the INA and the Final Surge\",\n  \"claims\": [\n    {\n      \"id\": \"H23-C1\",\n      \"fact\": \"Subhas Chandra Bose won the 1939 Congress presidential election at Tripuri (near Jabalpur, Madhya Pradesh) with 1,580 votes against Dr. Bhogaraju Pattabhi Sitaramayya's 1,377 votes.\",\n      \"date\": \"January 1939\",\n      \"actors\": [\"Subhas Chandra Bose\", \"Mahatma Gandhi\", \"Dr. Bhogaraju Pattabhi Sitaramayya\"],\n      \"qualifications\": \"Gandhi sponsored Sitaramayya and declared 'Pattabhi's defeat is my defeat'.\",\n      \"source_hint\": \"Station H23-S1: Ideological Rift: Tripuri Crisis (1939, MP) and Forward Bloc\"\n    },\n    {\n      \"id\": \"H23-C2\",\n      \"fact\": \"Govind Ballabh Pant moved a resolution at the Tripuri session (March 1939) binding the Congress President to nominate the Working Committee per Gandhi's wishes; Gandhi declined to recommend names, causing deadlock.\",\n      \"date\": \"March 1939\",\n      \"actors\": [\"Govind Ballabh Pant\", \"Mahatma Gandhi\", \"Subhas Chandra Bose\"],\n      \"qualifications\": \"Organizational deadlock led to Bose's resignation.\",\n      \"source_hint\": \"Station H23-S1\"\n    },\n    {\n      \"id\": \"H23-C3\",\n      \"fact\": \"Subhas Chandra Bose resigned as Congress President on 29 April 1939 at the Calcutta AICC meeting; Dr. Rajendra Prasad was elected as his successor.\",\n      \"date\": \"29 April 1939\",\n      \"actors\": [\"Subhas Chandra Bose\", \"Dr. Rajendra Prasad\"],\n      \"qualifications\": \"Bose refused to function as a titular puppet.\",\n      \"source_hint\": \"Station H23-S1\"\n    },\n    {\n      \"id\": \"H23-C4\",\n      \"fact\": \"On 3 May 1939, Bose founded the Forward Bloc within the Indian National Congress to consolidate left-wing anti-imperialist forces.\",\n      \"date\": \"3 May 1939\",\n      \"actors\": [\"Subhas Chandra Bose\"],\n      \"qualifications\": \"Marked decisive break with constitutional restraint.\",\n      \"source_hint\": \"Station H23-S1\"\n    },\n    {\n      \"id\": \"H23-C5\",\n      \"fact\": \"Bose escaped house arrest in Calcutta on the night of 16-17 January 1941, disguised as Muhammad Ziauddin, assisted by nephew Sisir Bose and revolutionary Bhagat Ram Talwar.\",\n      \"date\": \"16-17 January 1941\",\n      \"actors\": [\"Subhas Chandra Bose\", \"Sisir Bose\", \"Bhagat Ram Talwar\"],\n      \"qualifications\": \"Escape route: Calcutta -> Peshawar -> Afghanistan -> Moscow -> Berlin.\",\n      \"source_hint\": \"Station H23-S2: The Great Escape and Bose in Europe (1941-1943)\"\n    },\n    {\n      \"id\": \"H23-C6\",\n      \"fact\": \"In Berlin (April 1941), Bose met Adolf Hitler, established the Free India Centre, and formed the Free India Legion (4,500 Indian POWs from North Africa). He was first addressed as 'Netaji' and the salutation 'Jai Hind' was coined by Zain-ul-Abideen Hasan.\",\n      \"date\": \"April 1941\",\n      \"actors\": [\"Subhas Chandra Bose\", \"Adolf Hitler\", \"Zain-ul-Abideen Hasan\"],\n      \"qualifications\": \"Free India Legion comprised Indian soldiers captured by Axis forces.\",\n      \"source_hint\": \"Station H23-S2\"\n    },\n    {\n      \"id\": \"H23-C7\",\n      \"fact\": \"Bose undertook a 90-day underwater voyage from Germany to Japan via submarines U-180 and I-29 (February–May 1943), transferring off Madagascar.\",\n      \"date\": \"February–May 1943\",\n      \"actors\": [\"Subhas Chandra Bose\"],\n      \"qualifications\": \"Transferred theater of armed struggle to Southeast Asia.\",\n      \"source_hint\": \"Station H23-S2\"\n    },\n    {\n      \"id\": \"H23-C8\",\n      \"fact\": \"The original Indian National Army was conceived by General Mohan Singh with Japanese Major Iwaichi Fujiwara in Malaya (1942); Bose took command from Rash Behari Bose in July 1943.\",\n      \"date\": \"1942 (origin), July 1943 (Bose's takeover)\",\n      \"actors\": [\"General Mohan Singh\", \"Major Iwaichi Fujiwara\", \"Rash Behari Bose\", \"Subhas Chandra Bose\"],\n      \"qualifications\": \"Bose was not the founder but the later supreme commander.\",\n      \"source_hint\": \"Station H23-S2 (Exam Trap)\"\n    },\n    {\n      \"id\": \"H23-C9\",\n      \"fact\": \"After the fall of Singapore (February 1942), Rash Behari Bose convened the Bangkok Conference (June 1942) establishing the Indian Independence League.\",\n      \"date\": \"June 1942\",\n      \"actors\": [\"Rash Behari Bose\"],\n      \"qualifications\": \"Precursor to INA under Japanese patronage.\",\n      \"source_hint\": \"Station H23-S3: Indian National Army and Arzi Hukumat-e-Azad Hind\"\n    },\n    {\n      \"id\": \"H23-C10\",\n      \"fact\": \"Subhas Chandra Bose arrived in Singapore on 2 July 1943; on 4 July, Rash Behari Bose formally transferred leadership of the Indian Independence League and the INA to Netaji.\",\n      \"date\": \"2–4 July 1943\",\n      \"actors\": [\"Subhas Chandra Bose\", \"Rash Behari Bose\"],\n      \"qualifications\": \"Formal handover of command.\",\n      \"source_hint\": \"Station H23-S3\"\n    },\n    {\n      \"id\": \"H23-C11\",\n      \"fact\": \"On 21 October 1943 at Cathay Cinema Hall, Singapore, Netaji proclaimed the Arzi Hukumat-e-Azad Hind (Provisional Government of Free India), recognized by nine sovereign nations including Japan, Germany, Italy, and Burma.\",\n      \"date\": \"21 October 1943\",\n      \"actors\": [\"Subhas Chandra Bose\"],\n      \"qualifications\": \"Government had its own national bank, currency, postal stamps, military code, and armed forces.\",\n      \"source_hint\": \"Station H23-S3\"\n    },\n    {\n      \"id\": \"H23-C12\",\n      \"fact\": \"Netaji gave the battle cries 'Chalo Dilli' and 'Give me blood, and I shall give you freedom'; INA battalions were named Gandhi Brigade, Nehru Brigade, Maulana Azad Brigade, and Subhas Brigade.\",\n      \"date\": \"1943\",\n      \"actors\": [\"Subhas Chandra Bose\"],\n      \"qualifications\": \"Symbolic mobilization of nationalist icons.\",\n      \"source_hint\": \"Station H23-S3\"\n    },\n    {\n      \"id\": \"H23-C13\",\n      \"fact\": \"The Rani of Jhansi Regiment, an all-female combat brigade, was established under Captain Lakshmi Sahgal (née Swaminathan).\",\n      \"date\": \"1943\",\n      \"actors\": [\"Captain Lakshmi Sahgal\"],\n      \"qualifications\": \"Unique all-women combat unit in INA.\",\n      \"source_hint\": \"Station H23-S3\"\n    },\n    {\n      \"id\": \"H23-C14\",\n      \"fact\": \"Japan handed over the Andaman and Nicobar Islands to the Provisional Government on 30 December 1943; Netaji renamed them Shaheed Dweep and Swaraj Dweep respectively.\",\n      \"date\": \"30 December 1943\",\n      \"actors\": [\"Subhas Chandra Bose\"],\n      \"qualifications\": \"Territorial administration by Azad Hind.\",\n      \"source_hint\": \"Station H23-S3 (Exam Trap)\"\n    },\n    {\n      \"id\": \"H23-C15\",\n      \"fact\": \"In March 1944, INA alongside Japanese 15th Army launched Operation U-Go across the Chindwin River; Subhas Brigade under Colonel Shaukat Malik advanced into Manipur.\",\n      \"date\": \"March 1944\",\n      \"actors\": [\"Colonel Shaukat Malik\", \"Japanese 15th Army\"],\n      \"qualifications\": \"Part of Imphal-Kohima offensive.\",\n      \"source_hint\": \"Station H23-S4: Imphal-Kohima Campaigns and the Retreat\"\n    },\n    {\n      \"id\": \"H23-C16\",\n      \"fact\": \"On 14 April 1944, Colonel Shaukat Malik hoisted the National Tricolor at Moirang (Manipur), establishing the first liberated Indian administrative headquarters on the mainland.\",\n      \"date\": \"14 April 1944\",\n      \"actors\": [\"Colonel Shaukat Malik\"],\n      \"qualifications\": \"Symbolic milestone of INA's mainland presence.\",\n      \"source_hint\": \"Station H23-S4 (Exam Trap)\"\n    },\n    {\n      \"id\": \"H23-C17\",\n      \"fact\": \"The offensive collapsed due to monsoon rains (May–June 1944), Allied air supremacy under Lord Louis Mountbatten, Japanese withdrawal of air cover, and acute starvation/malaria among INA ranks; Netaji ordered strategic retreat to Burma.\",\n      \"date\": \"May–June 1944\",\n      \"actors\": [\"Subhas Chandra Bose\", \"Lord Louis Mountbatten\"],\n      \"qualifications\": \"Military failure but political heroism electrified Indian public.\",\n      \"source_hint\": \"Station H23-S4\"\n    },\n    {\n      \"id\": \"H23-C18\",\n      \"fact\": \"Netaji reportedly died in a plane crash at Taihoku airfield, Taiwan on 18 August 1945, following Japan's surrender.\",\n      \"date\": \"18 August 1945\",\n      \"actors\": [\"Subhas Chandra Bose\"],\n      \"qualifications\": \"Subject of ongoing controversy; not universally accepted.\",\n      \"source_hint\": \"Station H23-S4\"\n    },\n    {\n      \"id\": \"H23-C19\",\n      \"fact\": \"In November 1945, the British staged public court-martials of three senior INA officers at Delhi's Red Fort: Major General Shah Nawaz Khan (Muslim), Colonel Prem Kumar Sahgal (Hindu), and Colonel Gurbaksh Singh Dhillon (Sikh).\",\n      \"date\": \"November 1945\",\n      \"actors\": [\"Shah Nawaz Khan\", \"Prem Kumar Sahgal\", \"Gurbaksh Singh Dhillon\", \"British colonial government\"],\n      \"qualifications\": \"Joint trial of Hindu, Muslim, Sikh created composite national unity symbol.\",\n      \"source_hint\": \"Station H23-S5: INA Trials at Red Fort and Popular Mass Explosion (1945-1946)\"\n    },\n    {\n      \"id\": \"H23-C20\",\n      \"fact\": \"Congress formed the INA Defence Committee with Bhulabhai Desai (lead counsel), Sir Tej Bahadur Sapru, K.N. Katju, and Jawaharlal Nehru; massive nationwide protests erupted in Calcutta, Bombay, Lahore, Karachi with strikes and demonstrations.\",\n      \"date\": \"November 1945 – January 1946\",\n      \"actors\": [\"Bhulabhai Desai\", \"Tej Bahadur Sapru\", \"Jawaharlal Nehru\", \"K.N. Katju\"],\n      \"qualifications\": \"Nehru donned barrister's gown after 25 years; Desai delivered masterful constitutional argument.\",\n      \"source_hint\": \"Station H23-S5\"\n    },\n    {\n      \"id\": \"H23-C21\",\n      \"fact\": \"Although the tribunal found the officers guilty, Commander-in-Chief General Claude Auchinleck commuted and remitted their sentences in January 1946 due to fear of total military mutiny.\",\n      \"date\": \"January 1946\",\n      \"actors\": [\"General Claude Auchinleck\"],\n      \"qualifications\": \"Demonstrated colonial authority's fragility.\",\n      \"source_hint\": \"Station H23-S5\"\n    },\n    {\n      \"id\": \"H23-C22\",\n      \"fact\": \"The Royal Indian Navy (RIN) Mutiny began on 18 February 1946 when 1,100 naval ratings of HMIS Talwar struck against racial discrimination, abusive British officers, unpalatable food, and the arrest of B.C. Dutt for painting 'Quit India' slogans.\",\n      \"date\": \"18 February 1946\",\n      \"actors\": [\"B.C. Dutt\", \"naval ratings of HMIS Talwar\"],\n      \"qualifications\": \"Triggered wider revolt across 78 ships involving 20,000 ratings.\",\n      \"source_hint\": \"Station H23-S6: The Royal Indian Navy (RIN) Mutiny of February 1946\"\n    },\n    {\n      \"id\": \"H23-C23\",\n      \"fact\": \"The RIN Mutiny (18–23 February 1946) saw 20,000 ratings across 78 ships revolt, hoisting Congress, Muslim League, and Communist flags; they surrendered after mediation by Sardar Patel.\",\n      \"date\": \"18–23 February 1946\",\n      \"actors\": [\"Sardar Patel\", \"RIN ratings\"],\n      \"qualifications\": \"Final military nail in the Raj; Attlee conceded loyalty of Indian Armed Forces had vanished.\",\n      \"source_hint\": \"Figure H23.1 summary\"\n    },\n    {\n      \"id\": \"H23-C24\",\n      \"fact\": \"British PM Clement Attlee declared that the loyalty of the Indian Armed Forces had vanished, making British rule impossible; Cabinet Mission (Pethick-Lawrence, Stafford Cripps, A.V. Alexander) dispatched in March 1946 to negotiate transfer of power.\",\n      \"date\": \"March 1946\",\n      \"actors\": [\"Clement Attlee\", \"Pethick-Lawrence\", \"Stafford Cripps\", \"A.V. Alexander\"],\n      \"qualifications\": \"Direct consequence of INA trials and RIN Mutiny.\",\n      \"source_hint\": \"Figure H23.1 summary\"\n    }\n  ],\n  \"entities\": [\n    \"Subhas Chandra Bose\",\n    \"Mahatma Gandhi\",\n    \"Dr. Bhogaraju Pattabhi Sitaramayya\",\n    \"Govind Ballabh Pant\",\n    \"Dr. Rajendra Prasad\",\n    \"Forward Bloc\",\n    \"Sisir Bose\",\n    \"Bhagat Ram Talwar\",\n    \"Adolf Hitler\",\n    \"Free India Centre\",\n    \"Free India Legion\",\n    \"Zain-ul-Abideen Hasan\",\n    \"General Mohan Singh\",\n    \"Major Iwaichi Fujiwara\",\n    \"Rash Behari Bose\",\n    \"Indian Independence League\",\n    \"Bangkok Conference\",\n    \"Arzi Hukumat-e-Azad Hind\",\n    \"Cathay Cinema Hall\",\n    \"Captain Lakshmi Sahgal\",\n    \"Rani of Jhansi Regiment\",\n    \"Shaheed Dweep\",\n    \"Swaraj Dweep\",\n    \"Operation U-Go\",\n    \"Colonel Shaukat Malik\",\n    \"Moirang\",\n    \"Lord Louis Mountbatten\",\n    \"Taihoku airfield\",\n    \"Red Fort Trials\",\n    \"Shah Nawaz Khan\",\n    \"Prem Kumar Sahgal\",\n    \"Gurbaksh Singh Dhillon\",\n    \"INA Defence Committee\",\n    \"Bhulabhai Desai\",\n    \"Tej Bahadur Sapru\",\n    \"Jawaharlal Nehru\",\n    \"K.N. Katju\",\n    \"General Claude Auchinleck\",\n    \"Royal Indian Navy Mutiny\",\n    \"HMIS Talwar\",\n    \"B.C. Dutt\",\n    \"Sardar Patel\",\n    \"Clement Attlee\",\n    \"Cabinet Mission\",\n    \"Pethick-Lawrence\",\n    \"Stafford Cripps\",\n    \"A.V. Alexander\",\n    \"Tripuri\",\n    \"Jabalpur\",\n    \"Madhya Pradesh\",\n    \"Singapore\",\n    \"Manipur\",\n    \"Kohima\",\n    \"Burma\",\n    \"Germany\",\n    \"Japan\",\n    \"Italy\",\n    \"Afghanistan\",\n    \"USSR\"\n  ],\n  \"missing_gaps_for_c3\": [\n    \"Madhya Pradesh specific details: Commemoration of Tripuri session site, local memorials, MP government initiatives on Bose/INA heritage.\",\n    \"Primary sources: Netaji's speeches (e.g., 'Give me blood' speech), INA soldiers' memoirs, Azad Hind government proclamations, Japanese military records on INA collaboration.\",\n    \"Current affairs: Recent Government of India decisions on Netaji's birth anniversary as Parakram Diwas, declassification of Netaji files, INA veterans' pensions, inclusion of INA history in NCERT curriculum updates.\",\n    \"Madhya Pradesh current affairs: Any MP-specific events, museums, or educational programs related to Tripuri Congress or Bose's MP connection.\",\n    \"Primary source gaps: Access to British intelligence reports on Bose's escape, German/Japanese archives on Free India Legion and INA, Red Fort trial transcripts, RIN Mutiny naval records.\",\n    \"Scholarly debates: Controversy over Netaji's death (Taihoku crash vs. other theories), extent of Japanese control over INA, role of INA in hastening British departure vs. Quit India Movement.\"\n  ]\n}",
+  "parsed_json": {
+    "chapter_id": "H23",
+    "title": "Subhas Chandra Bose, the INA and the Final Surge",
+    "claims": [
+      {
+        "id": "H23-C1",
+        "fact": "Subhas Chandra Bose won the 1939 Congress presidential election at Tripuri (near Jabalpur, Madhya Pradesh) with 1,580 votes against Dr. Bhogaraju Pattabhi Sitaramayya's 1,377 votes.",
+        "date": "January 1939",
+        "actors": [
+          "Subhas Chandra Bose",
+          "Mahatma Gandhi",
+          "Dr. Bhogaraju Pattabhi Sitaramayya"
+        ],
+        "qualifications": "Gandhi sponsored Sitaramayya and declared 'Pattabhi's defeat is my defeat'.",
+        "source_hint": "Station H23-S1: Ideological Rift: Tripuri Crisis (1939, MP) and Forward Bloc"
+      },
+      {
+        "id": "H23-C2",
+        "fact": "Govind Ballabh Pant moved a resolution at the Tripuri session (March 1939) binding the Congress President to nominate the Working Committee per Gandhi's wishes; Gandhi declined to recommend names, causing deadlock.",
+        "date": "March 1939",
+        "actors": [
+          "Govind Ballabh Pant",
+          "Mahatma Gandhi",
+          "Subhas Chandra Bose"
+        ],
+        "qualifications": "Organizational deadlock led to Bose's resignation.",
+        "source_hint": "Station H23-S1"
+      },
+      {
+        "id": "H23-C3",
+        "fact": "Subhas Chandra Bose resigned as Congress President on 29 April 1939 at the Calcutta AICC meeting; Dr. Rajendra Prasad was elected as his successor.",
+        "date": "29 April 1939",
+        "actors": [
+          "Subhas Chandra Bose",
+          "Dr. Rajendra Prasad"
+        ],
+        "qualifications": "Bose refused to function as a titular puppet.",
+        "source_hint": "Station H23-S1"
+      },
+      {
+        "id": "H23-C4",
+        "fact": "On 3 May 1939, Bose founded the Forward Bloc within the Indian National Congress to consolidate left-wing anti-imperialist forces.",
+        "date": "3 May 1939",
+        "actors": [
+          "Subhas Chandra Bose"
+        ],
+        "qualifications": "Marked decisive break with constitutional restraint.",
+        "source_hint": "Station H23-S1"
+      },
+      {
+        "id": "H23-C5",
+        "fact": "Bose escaped house arrest in Calcutta on the night of 16-17 January 1941, disguised as Muhammad Ziauddin, assisted by nephew Sisir Bose and revolutionary Bhagat Ram Talwar.",
+        "date": "16-17 January 1941",
+        "actors": [
+          "Subhas Chandra Bose",
+          "Sisir Bose",
+          "Bhagat Ram Talwar"
+        ],
+        "qualifications": "Escape route: Calcutta -> Peshawar -> Afghanistan -> Moscow -> Berlin.",
+        "source_hint": "Station H23-S2: The Great Escape and Bose in Europe (1941-1943)"
+      },
+      {
+        "id": "H23-C6",
+        "fact": "In Berlin (April 1941), Bose met Adolf Hitler, established the Free India Centre, and formed the Free India Legion (4,500 Indian POWs from North Africa). He was first addressed as 'Netaji' and the salutation 'Jai Hind' was coined by Zain-ul-Abideen Hasan.",
+        "date": "April 1941",
+        "actors": [
+          "Subhas Chandra Bose",
+          "Adolf Hitler",
+          "Zain-ul-Abideen Hasan"
+        ],
+        "qualifications": "Free India Legion comprised Indian soldiers captured by Axis forces.",
+        "source_hint": "Station H23-S2"
+      },
+      {
+        "id": "H23-C7",
+        "fact": "Bose undertook a 90-day underwater voyage from Germany to Japan via submarines U-180 and I-29 (February–May 1943), transferring off Madagascar.",
+        "date": "February–May 1943",
+        "actors": [
+          "Subhas Chandra Bose"
+        ],
+        "qualifications": "Transferred theater of armed struggle to Southeast Asia.",
+        "source_hint": "Station H23-S2"
+      },
+      {
+        "id": "H23-C8",
+        "fact": "The original Indian National Army was conceived by General Mohan Singh with Japanese Major Iwaichi Fujiwara in Malaya (1942); Bose took command from Rash Behari Bose in July 1943.",
+        "date": "1942 (origin), July 1943 (Bose's takeover)",
+        "actors": [
+          "General Mohan Singh",
+          "Major Iwaichi Fujiwara",
+          "Rash Behari Bose",
+          "Subhas Chandra Bose"
+        ],
+        "qualifications": "Bose was not the founder but the later supreme commander.",
+        "source_hint": "Station H23-S2 (Exam Trap)"
+      },
+      {
+        "id": "H23-C9",
+        "fact": "After the fall of Singapore (February 1942), Rash Behari Bose convened the Bangkok Conference (June 1942) establishing the Indian Independence League.",
+        "date": "June 1942",
+        "actors": [
+          "Rash Behari Bose"
+        ],
+        "qualifications": "Precursor to INA under Japanese patronage.",
+        "source_hint": "Station H23-S3: Indian National Army and Arzi Hukumat-e-Azad Hind"
+      },
+      {
+        "id": "H23-C10",
+        "fact": "Subhas Chandra Bose arrived in Singapore on 2 July 1943; on 4 July, Rash Behari Bose formally transferred leadership of the Indian Independence League and the INA to Netaji.",
+        "date": "2–4 July 1943",
+        "actors": [
+          "Subhas Chandra Bose",
+          "Rash Behari Bose"
+        ],
+        "qualifications": "Formal handover of command.",
+        "source_hint": "Station H23-S3"
+      },
+      {
+        "id": "H23-C11",
+        "fact": "On 21 October 1943 at Cathay Cinema Hall, Singapore, Netaji proclaimed the Arzi Hukumat-e-Azad Hind (Provisional Government of Free India), recognized by nine sovereign nations including Japan, Germany, Italy, and Burma.",
+        "date": "21 October 1943",
+        "actors": [
+          "Subhas Chandra Bose"
+        ],
+        "qualifications": "Government had its own national bank, currency, postal stamps, military code, and armed forces.",
+        "source_hint": "Station H23-S3"
+      },
+      {
+        "id": "H23-C12",
+        "fact": "Netaji gave the battle cries 'Chalo Dilli' and 'Give me blood, and I shall give you freedom'; INA battalions were named Gandhi Brigade, Nehru Brigade, Maulana Azad Brigade, and Subhas Brigade.",
+        "date": "1943",
+        "actors": [
+          "Subhas Chandra Bose"
+        ],
+        "qualifications": "Symbolic mobilization of nationalist icons.",
+        "source_hint": "Station H23-S3"
+      },
+      {
+        "id": "H23-C13",
+        "fact": "The Rani of Jhansi Regiment, an all-female combat brigade, was established under Captain Lakshmi Sahgal (née Swaminathan).",
+        "date": "1943",
+        "actors": [
+          "Captain Lakshmi Sahgal"
+        ],
+        "qualifications": "Unique all-women combat unit in INA.",
+        "source_hint": "Station H23-S3"
+      },
+      {
+        "id": "H23-C14",
+        "fact": "Japan handed over the Andaman and Nicobar Islands to the Provisional Government on 30 December 1943; Netaji renamed them Shaheed Dweep and Swaraj Dweep respectively.",
+        "date": "30 December 1943",
+        "actors": [
+          "Subhas Chandra Bose"
+        ],
+        "qualifications": "Territorial administration by Azad Hind.",
+        "source_hint": "Station H23-S3 (Exam Trap)"
+      },
+      {
+        "id": "H23-C15",
+        "fact": "In March 1944, INA alongside Japanese 15th Army launched Operation U-Go across the Chindwin River; Subhas Brigade under Colonel Shaukat Malik advanced into Manipur.",
+        "date": "March 1944",
+        "actors": [
+          "Colonel Shaukat Malik",
+          "Japanese 15th Army"
+        ],
+        "qualifications": "Part of Imphal-Kohima offensive.",
+        "source_hint": "Station H23-S4: Imphal-Kohima Campaigns and the Retreat"
+      },
+      {
+        "id": "H23-C16",
+        "fact": "On 14 April 1944, Colonel Shaukat Malik hoisted the National Tricolor at Moirang (Manipur), establishing the first liberated Indian administrative headquarters on the mainland.",
+        "date": "14 April 1944",
+        "actors": [
+          "Colonel Shaukat Malik"
+        ],
+        "qualifications": "Symbolic milestone of INA's mainland presence.",
+        "source_hint": "Station H23-S4 (Exam Trap)"
+      },
+      {
+        "id": "H23-C17",
+        "fact": "The offensive collapsed due to monsoon rains (May–June 1944), Allied air supremacy under Lord Louis Mountbatten, Japanese withdrawal of air cover, and acute starvation/malaria among INA ranks; Netaji ordered strategic retreat to Burma.",
+        "date": "May–June 1944",
+        "actors": [
+          "Subhas Chandra Bose",
+          "Lord Louis Mountbatten"
+        ],
+        "qualifications": "Military failure but political heroism electrified Indian public.",
+        "source_hint": "Station H23-S4"
+      },
+      {
+        "id": "H23-C18",
+        "fact": "Netaji reportedly died in a plane crash at Taihoku airfield, Taiwan on 18 August 1945, following Japan's surrender.",
+        "date": "18 August 1945",
+        "actors": [
+          "Subhas Chandra Bose"
+        ],
+        "qualifications": "Subject of ongoing controversy; not universally accepted.",
+        "source_hint": "Station H23-S4"
+      },
+      {
+        "id": "H23-C19",
+        "fact": "In November 1945, the British staged public court-martials of three senior INA officers at Delhi's Red Fort: Major General Shah Nawaz Khan (Muslim), Colonel Prem Kumar Sahgal (Hindu), and Colonel Gurbaksh Singh Dhillon (Sikh).",
+        "date": "November 1945",
+        "actors": [
+          "Shah Nawaz Khan",
+          "Prem Kumar Sahgal",
+          "Gurbaksh Singh Dhillon",
+          "British colonial government"
+        ],
+        "qualifications": "Joint trial of Hindu, Muslim, Sikh created composite national unity symbol.",
+        "source_hint": "Station H23-S5: INA Trials at Red Fort and Popular Mass Explosion (1945-1946)"
+      },
+      {
+        "id": "H23-C20",
+        "fact": "Congress formed the INA Defence Committee with Bhulabhai Desai (lead counsel), Sir Tej Bahadur Sapru, K.N. Katju, and Jawaharlal Nehru; massive nationwide protests erupted in Calcutta, Bombay, Lahore, Karachi with strikes and demonstrations.",
+        "date": "November 1945 – January 1946",
+        "actors": [
+          "Bhulabhai Desai",
+          "Tej Bahadur Sapru",
+          "Jawaharlal Nehru",
+          "K.N. Katju"
+        ],
+        "qualifications": "Nehru donned barrister's gown after 25 years; Desai delivered masterful constitutional argument.",
+        "source_hint": "Station H23-S5"
+      },
+      {
+        "id": "H23-C21",
+        "fact": "Although the tribunal found the officers guilty, Commander-in-Chief General Claude Auchinleck commuted and remitted their sentences in January 1946 due to fear of total military mutiny.",
+        "date": "January 1946",
+        "actors": [
+          "General Claude Auchinleck"
+        ],
+        "qualifications": "Demonstrated colonial authority's fragility.",
+        "source_hint": "Station H23-S5"
+      },
+      {
+        "id": "H23-C22",
+        "fact": "The Royal Indian Navy (RIN) Mutiny began on 18 February 1946 when 1,100 naval ratings of HMIS Talwar struck against racial discrimination, abusive British officers, unpalatable food, and the arrest of B.C. Dutt for painting 'Quit India' slogans.",
+        "date": "18 February 1946",
+        "actors": [
+          "B.C. Dutt",
+          "naval ratings of HMIS Talwar"
+        ],
+        "qualifications": "Triggered wider revolt across 78 ships involving 20,000 ratings.",
+        "source_hint": "Station H23-S6: The Royal Indian Navy (RIN) Mutiny of February 1946"
+      },
+      {
+        "id": "H23-C23",
+        "fact": "The RIN Mutiny (18–23 February 1946) saw 20,000 ratings across 78 ships revolt, hoisting Congress, Muslim League, and Communist flags; they surrendered after mediation by Sardar Patel.",
+        "date": "18–23 February 1946",
+        "actors": [
+          "Sardar Patel",
+          "RIN ratings"
+        ],
+        "qualifications": "Final military nail in the Raj; Attlee conceded loyalty of Indian Armed Forces had vanished.",
+        "source_hint": "Figure H23.1 summary"
+      },
+      {
+        "id": "H23-C24",
+        "fact": "British PM Clement Attlee declared that the loyalty of the Indian Armed Forces had vanished, making British rule impossible; Cabinet Mission (Pethick-Lawrence, Stafford Cripps, A.V. Alexander) dispatched in March 1946 to negotiate transfer of power.",
+        "date": "March 1946",
+        "actors": [
+          "Clement Attlee",
+          "Pethick-Lawrence",
+          "Stafford Cripps",
+          "A.V. Alexander"
+        ],
+        "qualifications": "Direct consequence of INA trials and RIN Mutiny.",
+        "source_hint": "Figure H23.1 summary"
+      }
+    ],
+    "entities": [
+      "Subhas Chandra Bose",
+      "Mahatma Gandhi",
+      "Dr. Bhogaraju Pattabhi Sitaramayya",
+      "Govind Ballabh Pant",
+      "Dr. Rajendra Prasad",
+      "Forward Bloc",
+      "Sisir Bose",
+      "Bhagat Ram Talwar",
+      "Adolf Hitler",
+      "Free India Centre",
+      "Free India Legion",
+      "Zain-ul-Abideen Hasan",
+      "General Mohan Singh",
+      "Major Iwaichi Fujiwara",
+      "Rash Behari Bose",
+      "Indian Independence League",
+      "Bangkok Conference",
+      "Arzi Hukumat-e-Azad Hind",
+      "Cathay Cinema Hall",
+      "Captain Lakshmi Sahgal",
+      "Rani of Jhansi Regiment",
+      "Shaheed Dweep",
+      "Swaraj Dweep",
+      "Operation U-Go",
+      "Colonel Shaukat Malik",
+      "Moirang",
+      "Lord Louis Mountbatten",
+      "Taihoku airfield",
+      "Red Fort Trials",
+      "Shah Nawaz Khan",
+      "Prem Kumar Sahgal",
+      "Gurbaksh Singh Dhillon",
+      "INA Defence Committee",
+      "Bhulabhai Desai",
+      "Tej Bahadur Sapru",
+      "Jawaharlal Nehru",
+      "K.N. Katju",
+      "General Claude Auchinleck",
+      "Royal Indian Navy Mutiny",
+      "HMIS Talwar",
+      "B.C. Dutt",
+      "Sardar Patel",
+      "Clement Attlee",
+      "Cabinet Mission",
+      "Pethick-Lawrence",
+      "Stafford Cripps",
+      "A.V. Alexander",
+      "Tripuri",
+      "Jabalpur",
+      "Madhya Pradesh",
+      "Singapore",
+      "Manipur",
+      "Kohima",
+      "Burma",
+      "Germany",
+      "Japan",
+      "Italy",
+      "Afghanistan",
+      "USSR"
+    ],
+    "missing_gaps_for_c3": [
+      "Madhya Pradesh specific details: Commemoration of Tripuri session site, local memorials, MP government initiatives on Bose/INA heritage.",
+      "Primary sources: Netaji's speeches (e.g., 'Give me blood' speech), INA soldiers' memoirs, Azad Hind government proclamations, Japanese military records on INA collaboration.",
+      "Current affairs: Recent Government of India decisions on Netaji's birth anniversary as Parakram Diwas, declassification of Netaji files, INA veterans' pensions, inclusion of INA history in NCERT curriculum updates.",
+      "Madhya Pradesh current affairs: Any MP-specific events, museums, or educational programs related to Tripuri Congress or Bose's MP connection.",
+      "Primary source gaps: Access to British intelligence reports on Bose's escape, German/Japanese archives on Free India Legion and INA, Red Fort trial transcripts, RIN Mutiny naval records.",
+      "Scholarly debates: Controversy over Netaji's death (Taihoku crash vs. other theories), extent of Japanese control over INA, role of INA in hastening British departure vs. Quit India Movement."
+    ]
+  },
+  "request_fingerprint": "973f7c685952143027310425f6edcfb0bfafcd8dc505f04dd8bceca24af9efac"
+}
