@@ -1,0 +1,361 @@
+{
+  "method": "Independent local pypdf metadata/selected-page checks; Spectrum2020 full-text keyword search, not full substantive reading",
+  "sources": [
+    {
+      "file": "Spectrum_Modern_India_2020_Edition.pdf",
+      "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_pages": 879,
+      "samples": [
+        {
+          "pdf_page": 33,
+          "chars": 1900,
+          "numeric_tokens_first_12": [
+            "2",
+            "2",
+            "1600",
+            "1857"
+          ]
+        },
+        {
+          "pdf_page": 100,
+          "chars": 2057,
+          "numeric_tokens_first_12": [
+            "69",
+            "1740"
+          ]
+        },
+        {
+          "pdf_page": 198,
+          "chars": 1305,
+          "numeric_tokens_first_12": [
+            "167",
+            "7",
+            "1857",
+            "1757",
+            "1857",
+            "1757",
+            "1857",
+            "1757",
+            "1857"
+          ]
+        },
+        {
+          "pdf_page": 700,
+          "chars": 2210,
+          "numeric_tokens_first_12": [
+            "669",
+            "1974",
+            "1973",
+            "1974"
+          ]
+        }
+      ],
+      "keyword_hits_not_substantive_coverage": [
+        {
+          "pdf_page": 35,
+          "terms": [
+            "Indore",
+            "Gwalior",
+            "Bhopal"
+          ]
+        },
+        {
+          "pdf_page": 100,
+          "terms": [
+            "Bundelkhand"
+          ]
+        },
+        {
+          "pdf_page": 132,
+          "terms": [
+            "Indore",
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 134,
+          "terms": [
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 137,
+          "terms": [
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 138,
+          "terms": [
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 148,
+          "terms": [
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 156,
+          "terms": [
+            "Bundelkhand"
+          ]
+        },
+        {
+          "pdf_page": 177,
+          "terms": [
+            "Bundelkhand"
+          ]
+        },
+        {
+          "pdf_page": 196,
+          "terms": [
+            "Bundelkhand"
+          ]
+        },
+        {
+          "pdf_page": 204,
+          "terms": [
+            "Bundelkhand"
+          ]
+        },
+        {
+          "pdf_page": 206,
+          "terms": [
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 207,
+          "terms": [
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 209,
+          "terms": [
+            "Indore",
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 232,
+          "terms": [
+            "Indore"
+          ]
+        },
+        {
+          "pdf_page": 356,
+          "terms": [
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 414,
+          "terms": [
+            "Gwalior",
+            "Bhopal"
+          ]
+        },
+        {
+          "pdf_page": 415,
+          "terms": [
+            "Indore",
+            "Gwalior",
+            "Bhopal"
+          ]
+        },
+        {
+          "pdf_page": 418,
+          "terms": [
+            "Bhopal"
+          ]
+        },
+        {
+          "pdf_page": 449,
+          "terms": [
+            "Jabalpur"
+          ]
+        },
+        {
+          "pdf_page": 528,
+          "terms": [
+            "Gwalior"
+          ]
+        },
+        {
+          "pdf_page": 640,
+          "terms": [
+            "Bhopal"
+          ]
+        },
+        {
+          "pdf_page": 752,
+          "terms": [
+            "Bhopal"
+          ]
+        },
+        {
+          "pdf_page": 753,
+          "terms": [
+            "Bhopal"
+          ]
+        },
+        {
+          "pdf_page": 756,
+          "terms": [
+            "Bhopal"
+          ]
+        },
+        {
+          "pdf_page": 849,
+          "terms": [
+            "Gwalior"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "pdf_pages": 203,
+      "samples": [
+        {
+          "pdf_page": 6,
+          "chars": 2938,
+          "numeric_tokens_first_12": [
+            "31",
+            "1600",
+            "1608",
+            "1613",
+            "1639",
+            "10",
+            "1668",
+            "1690",
+            "1757",
+            "1764",
+            "1858",
+            "1772"
+          ]
+        },
+        {
+          "pdf_page": 60,
+          "chars": 3034,
+          "numeric_tokens_first_12": [
+            "103",
+            "102",
+            "1857",
+            "1857",
+            "1857",
+            "1833",
+            "1857",
+            "1947",
+            "1857",
+            "1857",
+            "1857",
+            "1857"
+          ]
+        },
+        {
+          "pdf_page": 115,
+          "chars": 2950,
+          "numeric_tokens_first_12": [
+            "207",
+            "206",
+            "1949",
+            "1950",
+            "11",
+            "566",
+            "15",
+            "1947",
+            "1947",
+            "1946",
+            "20",
+            "1"
+          ]
+        }
+      ],
+      "keyword_hits_not_substantive_coverage": []
+    },
+    {
+      "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "pdf_pages": 481,
+      "samples": [
+        {
+          "pdf_page": 50,
+          "chars": 3526,
+          "numeric_tokens_first_12": [
+            "34",
+            "1982",
+            "1979",
+            "2005",
+            "121",
+            "1962",
+            "1962",
+            "312",
+            "1999",
+            "4",
+            "26",
+            "22"
+          ]
+        },
+        {
+          "pdf_page": 100,
+          "chars": 3972,
+          "numeric_tokens_first_12": [
+            "84",
+            "1963",
+            "1970",
+            "1077",
+            "3",
+            "1765",
+            "22",
+            "1818",
+            "1806",
+            "1813",
+            "1077",
+            "30"
+          ]
+        },
+        {
+          "pdf_page": 200,
+          "chars": 3990,
+          "numeric_tokens_first_12": [
+            "184",
+            "2006",
+            "1964",
+            "2006",
+            "42",
+            "2007",
+            "95",
+            "96",
+            "2007",
+            "99"
+          ]
+        }
+      ],
+      "keyword_hits_not_substantive_coverage": []
+    },
+    {
+      "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+      "sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "pdf_pages": 178,
+      "samples": [
+        {
+          "pdf_page": 10,
+          "chars": 2134,
+          "numeric_tokens_first_12": []
+        },
+        {
+          "pdf_page": 50,
+          "chars": 3393,
+          "numeric_tokens_first_12": []
+        }
+      ],
+      "keyword_hits_not_substantive_coverage": []
+    }
+  ],
+  "ncert_followup": "Installed fonttools and repeated PDF10/50 extraction: bodies still garbled. No full visual/content verification."
+}
