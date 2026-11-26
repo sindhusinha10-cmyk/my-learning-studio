@@ -1,0 +1,173 @@
+{
+  "chapter_id": "H16",
+  "title": "Advent of Europeans and British Territorial Expansion (1498-1849)",
+  "claims": [
+    {
+      "id": "H16-C001",
+      "fact": "Vasco da Gama landed at Kappad near Calicut in May 1498, guided by Gujarati pilot Abdul Majid, and was received by the Hindu Zamorin (Samuthiri).",
+      "date": "1498-05",
+      "actors": [
+        "Vasco da Gama",
+        "Zamorin (Samuthiri)",
+        "Abdul Majid"
+      ],
+      "qualifications": "First direct European sea voyage to India via Cape of Good Hope; broke Arab-Venetian trade monopoly.",
+      "source_hint": "Manuscript: Station S1, Exhaustive Historical Fact Roster (1487-1739)"
+    },
+    {
+      "id": "H16-C002",
+      "fact": "The Portuguese established their first factory at Calicut in 1500 under Pedro Alvares Cabral, subsequently destroyed in clashes.",
+      "date": "1500",
+      "actors": [
+        "Pedro Alvares Cabral",
+        "Zamorin"
+      ],
+      "qualifications": "First Portuguese commercial establishment in India; short-lived due to hostilities.",
+      "source_hint": "Manuscript: Station S1, Exhaustive Historical Fact Roster"
+    },
+    {
+      "id": "H16-C003",
+      "fact": "First Portuguese fort in India (Fort Manuel) constructed at Cochin in 1503; became first European fortress on Indian soil.",
+      "date": "1503",
+      "actors": [
+        "Afonso de Albuquerque"
+      ],
+      "qualifications": "Marked shift from factory to fortified military presence; Cochin served as Portuguese capital 1503-1530.",
+      "source_hint": "Manuscript: Station S1, Exhaustive Historical Fact Roster; Table 16.1 Strategic Maritime Choke Points"
+    },
+    {
+      "id": "H16-C004",
+      "fact": "Francisco de Almeida appointed first Portuguese Viceroy (1505-1509); formulated Blue Water Policy emphasizing naval dominance over territorial conquest.",
+      "date": "1505-1509",
+      "actors": [
+        "Francisco de Almeida"
+      ],
+      "qualifications": "Strategic doctrine: 'Rule the waves rather than maintain costly inland fortresses'; basis for Cartaz system.",
+      "source_hint": "Manuscript: Station S1, Exhaustive Historical Fact Roster"
+    },
+    {
+      "id": "H16-C005",
+      "fact": "Battle of Diu (1509): Francisco de Almeida decisively defeated combined fleet of Mamluk Egypt, Gujarat Sultanate, and Calicut, establishing Portuguese naval hegemony.",
+      "date": "1509",
+      "actors": [
+        "Francisco de Almeida",
+        "Mamluk Egypt",
+        "Mahmud Begarha (Gujarat)",
+        "Zamorin of Calicut"
+      ],
+      "qualifications": "Decisive naval victory securing Portuguese control of Arabian Sea trade routes; avenged death of Lourenco de Almeida at Battle of Chaul (1508).",
+      "source_hint": "Manuscript: Station S1, Exhaustive Historical Fact Roster; Table 16.1"
+    },
+    {
+      "id": "H16-C006",
+      "fact": "Afonso de Albuquerque (1509-1515) captured Goa (1510) from Ismail Adil Shah of Bijapur, Malacca (1511), and Ormuz (1515), implementing choke-point strategy.",
+      "date": "1510-1515",
+      "actors": [
+        "Afonso de Albuquerque",
+        "Ismail Adil Shah (Bijapur)"
+      ],
+      "qualifications": "Goa became political capital of Estado da India; first European territorial possession in India since Alexander (326 BC); Malacca sealed Spice Islands gateway; Ormuz sealed Persian Gulf.",
+      "source_hint": "Manuscript: Station S1, Exhaustive Historical Fact Roster; Table 16.1"
+    },
+    {
+      "id": "H16-C007",
+      "fact": "Cartaz System enforced: Every Asian merchant vessel required Portuguese sailing permit (Cartaz), paying customs duties; prohibited trade in pepper and firearms; converted Indian Ocean into Portuguese mare clausum.",
+      "date": "1505-1700s",
+      "actors": [
+        "Francisco de Almeida",
+        "Afonso de Albuquerque",
+        "Portuguese Estado da India"
+      ],
+      "qualifications": "Core instrument of Blue Water Policy; extracted toll revenue and enforced spice/weapon monopolies without large land armies.",
+      "source_hint": "Manuscript: Station S1, The Geopolitical Mechanism; 5-Marker Model Answer"
+    },
+    {
+      "id": "H16-C008",
+      "fact": "Nino da Cunha officially shifted Portuguese capital from Cochin to Goa in 1530; Treaty of Bassein (1534) with Bahadur Shah of Gujarat ceded Bassein and Diu.",
+      "date": "1530-1534",
+      "actors": [
+        "Nino da Cunha",
+        "Bahadur Shah (Gujarat)"
+      ],
+      "qualifications": "Consolidated Portuguese territorial holdings; Bassein and Diu became key fortified positions.",
+      "source_hint": "Manuscript: Station S1, Exhaustive Historical Fact Roster"
+    },
+    {
+      "id": "H16-C009",
+      "fact": "Portuguese introduced tobacco, cashew nuts, pineapples, potatoes, papayas; established India's first printing press in Goa (1556); abolished Sati in Goa; encouraged mixed marriages creating Luso-Indian community.",
+      "date": "1510-1560",
+      "actors": [
+        "Afonso de Albuquerque",
+        "Portuguese administration"
+      ],
+      "qualifications": "Socio-cultural and agricultural legacy; printing press enabled early European knowledge dissemination in India.",
+      "source_hint": "Manuscript: Station S1, Exhaustive Historical Fact Roster"
+    },
+    {
+      "id": "H16-C010",
+      "fact": "Portuguese decline factors: Goa Inquisition (1560), forced conversions, diversion of resources to Brazil, rise of Dutch VOC and English EIC navies, Maratha capture of Salsette and Bassein by Chimaji Appa (1739).",
+      "date": "1560-1739",
+      "actors": [
+        "Chimaji Appa",
+        "Dutch VOC",
+        "English EIC",
+        "Marathas"
+      ],
+      "qualifications": "Multi-causal decline: institutional rigidity, religious intolerance, strategic overextension, and rising European/Indian competitors.",
+      "source_hint": "Manuscript: Station S1, Exhaustive Historical Fact Roster"
+    }
+  ],
+  "entities": [
+    "Vasco da Gama",
+    "Zamorin (Samuthiri) of Calicut",
+    "Abdul Majid (Gujarati pilot)",
+    "Pedro Alvares Cabral",
+    "Francisco de Almeida",
+    "Lourenco de Almeida",
+    "Afonso de Albuquerque",
+    "Ismail Adil Shah (Sultan of Bijapur)",
+    "Nino da Cunha",
+    "Bahadur Shah of Gujarat",
+    "Chimaji Appa (Maratha)",
+    "Peshwa Baji Rao I",
+    "Portuguese Estado da India",
+    "Dutch VOC",
+    "English East India Company",
+    "French Compagnie des Indes",
+    "Mamluk Egypt",
+    "Mahmud Begarha (Gujarat Sultanate)",
+    "Calicut (Kappad)",
+    "Cochin (Fort Manuel)",
+    "Cannanore",
+    "Goa",
+    "Diu",
+    "Malacca",
+    "Ormuz",
+    "Bassein",
+    "Salsette",
+    "Cartaz System",
+    "Blue Water Policy",
+    "Choke-Point Strategy",
+    "Goa Inquisition",
+    "Battle of Chaul (1508)",
+    "Battle of Diu (1509)",
+    "Treaty of Bassein (1534)"
+  ],
+  "missing_gaps_for_c3": [
+    "Primary source: Extracts from Vasco da Gama's journal (Roteiro) or Barros/Goes chronicles on 1498 landing and Zamorin interaction",
+    "Primary source: Portuguese Cartaz permit specimen or royal decree (Regimento) establishing the system",
+    "Primary source: Afonso de Albuquerque's letters/commentaries on Goa conquest and choke-point strategy",
+    "Primary source: Mughal farmans or Gujarat Sultanate correspondence regarding Portuguese presence at Diu/Bassein",
+    "Current affairs: Recent archaeological findings at Goa (Old Goa excavations) or underwater archaeology at Diu shipwrecks",
+    "Current affairs: UNESCO World Heritage status updates for Portuguese sites (Churches of Goa, Diu Fort)",
+    "Current affairs: Repatriation debates on Portuguese-era artifacts/archives (e.g., Torre do Tombo holdings)",
+    "MP/State PSC specific: State-specific Portuguese heritage (e.g., Daman & Diu administration history, Kerala's Portuguese forts)",
+    "MP/State PSC specific: Regional language sources on Portuguese impact (Malayalam, Konkani, Marathi chronicles)",
+    "Historiography gap: Revisionist views on Portuguese 'trade vs. empire' debate (Subrahmanyam, Disney, Pearson)",
+    "Historiography gap: Environmental history of Portuguese crop introductions (cashew, tobacco) and ecological impact",
+    "Data gap: Quantitative data on Cartaz revenue, pepper trade volumes, and Portuguese naval expenditure (1500-1600)",
+    "Primary source: Travel accounts (Pyrard de Laval, Della Valle, Tavernier) on Portuguese India in 17th century",
+    "Current affairs: India-Portugal bilateral agreements on shared heritage/conservation (post-1974)",
+    "MP/State PSC specific: Portuguese contribution to Indian medical botany (Garcia da Orta's Colloquies)"
+  ]
+}

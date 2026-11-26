@@ -1,0 +1,231 @@
+{
+  "chapter_id": "H20",
+  "title": "The Gandhian Era and Mass Movements (1915-1942)",
+  "claims": [
+    {
+      "id": "CLM-H20-001",
+      "fact": "M.K. Gandhi returned to India from South Africa on 9 January 1915, commemorated as Pravasi Bharatiya Divas, and spent two years touring the country on the advice of Gopal Krishna Gokhale.",
+      "date": "1915-01-09",
+      "actors": [
+        "M.K. Gandhi",
+        "Gopal Krishna Gokhale"
+      ],
+      "qualifications": "Marked the transition from overseas passive resistance to pan-Indian grassroots mobilization.",
+      "source_hint": "Station H20-S1; Spectrum 2020 Ch. 15"
+    },
+    {
+      "id": "CLM-H20-002",
+      "fact": "In 1917, Gandhi launched the Champaran Satyagraha in Bihar against the European planters' exploitative Tinkathia system (indigo cultivation on 3/20th of land), achieving the abolition of Tinkathia and a 25% refund of extorted money, marking his first civil disobedience in India.",
+      "date": "1917",
+      "actors": [
+        "M.K. Gandhi",
+        "Raj Kumar Shukla"
+      ],
+      "qualifications": "First Civil Disobedience in India; an inquiry committee included Gandhi as a member.",
+      "source_hint": "Station H20-S1; Spectrum 2020 Ch. 15"
+    },
+    {
+      "id": "CLM-H20-003",
+      "fact": "In March 1918, Gandhi intervened in the Ahmedabad Mill Strike over the withdrawal of the Plague Bonus, undertaking his first hunger strike and securing a 35% wage hike settlement via arbitration.",
+      "date": "1918-03",
+      "actors": [
+        "M.K. Gandhi",
+        "Anasuya Sarabhai"
+      ],
+      "qualifications": "First Hunger Strike in India.",
+      "source_hint": "Station H20-S1; Spectrum 2020 Ch. 15"
+    },
+    {
+      "id": "CLM-H20-004",
+      "fact": "In June 1918, Gandhi organized the Kheda Satyagraha in Gujarat alongside Vallabhbhai Patel and Indulal Yagnik when authorities demanded full revenue collection despite drought-induced crop failure below 25%, resulting in confidential orders to collect only from capable peasants.",
+      "date": "1918-06",
+      "actors": [
+        "M.K. Gandhi",
+        "Vallabhbhai Patel",
+        "Indulal Yagnik"
+      ],
+      "qualifications": "First Non-Cooperation in India.",
+      "source_hint": "Station H20-S1; Spectrum 2020 Ch. 15"
+    },
+    {
+      "id": "CLM-H20-005",
+      "fact": "The Imperial Legislative Council enacted the Anarchical and Revolutionary Crimes Act of 1919 (Rowlatt Act) allowing detention without trial for up to two years, prompting Gandhi to establish the Rowlatt Satyagraha Sabha and call a nationwide Hartal on 6 April 1919.",
+      "date": "1919-04-06",
+      "actors": [
+        "Sir Sidney Rowlatt",
+        "M.K. Gandhi"
+      ],
+      "qualifications": "Popularly termed 'No Dalil, No Vakil, No Appeal'.",
+      "source_hint": "Station H20-S2; Spectrum 2020 Ch. 15"
+    },
+    {
+      "id": "CLM-H20-006",
+      "fact": "On 13 April 1919 (Baisakhi Day), Brigadier-General Reginald Dyer ordered troops to fire 1,650 rounds into an unarmed crowd at Jallianwala Bagh protesting the arrest of Dr. Saifuddin Kitchlew and Dr. Satyapal, killing hundreds.",
+      "date": "1919-04-13",
+      "actors": [
+        "Brigadier-General Reginald Dyer",
+        "Dr. Saifuddin Kitchlew",
+        "Dr. Satyapal",
+        "Sir Michael O'Dwyer"
+      ],
+      "qualifications": "British official count was 379 dead; Congress committee under Madan Mohan Malaviya estimated over 1,000 martyrs. Michael O'Dwyer was Lieutenant Governor of Punjab.",
+      "source_hint": "Station H20-S2; Spectrum 2020 Ch. 15"
+    },
+    {
+      "id": "CLM-H20-007",
+      "fact": "In protest of the Jallianwala Bagh massacre, Rabindranath Tagore renounced his British Knighthood and Gandhi surrendered his Kaiser-i-Hind medal; the subsequent Hunter Committee whitewashed Dyer's actions as an 'error of judgment'.",
+      "date": "1919",
+      "actors": [
+        "Rabindranath Tagore",
+        "M.K. Gandhi",
+        "Lord Hunter"
+      ],
+      "qualifications": "Disorders Inquiry Committee (Hunter Committee) offered mild censures without criminal trial.",
+      "source_hint": "Station H20-S2; Spectrum 2020 Ch. 15"
+    },
+    {
+      "id": "CLM-H20-008",
+      "fact": "The Khilafat Committee was formed by the Ali Brothers (Shaukat Ali and Mohammad Ali) and Maulana Abul Kalam Azad to protest the dismemberment of the Ottoman Empire under the Treaty of Sevres (1920) and the removal of the Caliph's temporal authority.",
+      "date": "1919-1920",
+      "actors": [
+        "Shaukat Ali",
+        "Mohammad Ali",
+        "Maulana Abul Kalam Azad",
+        "M.K. Gandhi"
+      ],
+      "qualifications": "Allied with Congress to forge unified Hindu-Muslim mass anti-imperialism.",
+      "source_hint": "Station H20-S3; Spectrum 2020 Ch. 16"
+    },
+    {
+      "id": "CLM-H20-009",
+      "fact": "The Non-Cooperation Movement was endorsed at the Special Calcutta Session (September 1920) and ratified at the Nagpur Session (December 1920) under C. Vijayaraghavachariar, changing the Congress creed to Swaraj through peaceful and legitimate means, forming a 15-member CWC, linguistic PCCs, and a 4-anna fee.",
+      "date": "1920-12",
+      "actors": [
+        "C. Vijayaraghavachariar",
+        "M.K. Gandhi"
+      ],
+      "qualifications": "Constitutional restructuring converted Congress into an organized mass party; Tilak Swaraj Fund collected over ₹1 crore.",
+      "source_hint": "Station H20-S3; Spectrum 2020 Ch. 16"
+    },
+    {
+      "id": "CLM-H20-010",
+      "fact": "On 4 February 1922, protestors at Chauri Chaura (Gorakhpur, UP) torched a police station after being fired upon, killing 22 policemen, leading Gandhi to unilaterally suspend the Non-Cooperation Movement via the Bardoli Resolution on 12 February 1922.",
+      "date": "1922-02-12",
+      "actors": [
+        "M.K. Gandhi",
+        "C.N. Broomfield"
+      ],
+      "qualifications": "Gandhi was arrested on 10 March 1922 and sentenced to 6 years imprisonment by Judge Broomfield.",
+      "source_hint": "Station H20-S4; Spectrum 2020 Ch. 16"
+    },
+    {
+      "id": "CLM-H20-011",
+      "fact": "At the 1922 Gaya Session, Congress split between Pro-Changers (C.R. Das, Motilal Nehru) who founded the Congress-Khilafat Swarajya Party to contest elections, and No-Changers (C. Rajagopalachari, Vallabhbhai Patel, Rajendra Prasad) who focused on constructive work.",
+      "date": "1922-12",
+      "actors": [
+        "C.R. Das",
+        "Motilal Nehru",
+        "C. Rajagopalachari",
+        "Vallabhbhai Patel",
+        "Dr. Rajendra Prasad",
+        "M.A. Ansari"
+      ],
+      "qualifications": "Swarajists won 42 of 101 elected Central Legislative Assembly seats in 1923.",
+      "source_hint": "Station H20-S4; Spectrum 2020 Ch. 17"
+    },
+    {
+      "id": "CLM-H20-012",
+      "fact": "In August 1925, Vithalbhai Patel was elected as the first Indian President (Speaker) of the Central Legislative Assembly, representing the zenith of Swarajist institutional parliamentary strategy.",
+      "date": "1925-08",
+      "actors": [
+        "Vithalbhai Patel"
+      ],
+      "qualifications": "Achieved with the support of Swarajists and independent members.",
+      "source_hint": "Station H20-S4; Spectrum 2020 Ch. 17"
+    },
+    {
+      "id": "CLM-H20-013",
+      "fact": "The 1929 Lahore Congress Session, presided over by Jawaharlal Nehru, passed the Purna Swaraj resolution, authorized the launch of Civil Disobedience, and unfurled the tricolor flag on the banks of the Ravi on 31 December 1929.",
+      "date": "1929-12-31",
+      "actors": [
+        "Jawaharlal Nehru",
+        "M.K. Gandhi"
+      ],
+      "qualifications": "Designated 26 January 1930 as the first Independence Day.",
+      "source_hint": "Station H20-S5; Spectrum 2020 Ch. 19"
+    },
+    {
+      "id": "CLM-H20-014",
+      "fact": "Gandhi initiated the Salt Satyagraha on 12 March 1930, marching 240 miles from Sabarmati Ashram to Dandi with 78 volunteers, and formally broke the Salt Law on 6 April 1930, inaugurating the Civil Disobedience Movement.",
+      "date": "1930-04-06",
+      "actors": [
+        "M.K. Gandhi",
+        "Lord Irwin"
+      ],
+      "qualifications": "Followed Lord Irwin's refusal to respond to Gandhi's Eleven Demands.",
+      "source_hint": "Station H20-S5; Spectrum 2020 Ch. 19"
+    },
+    {
+      "id": "CLM-H20-015",
+      "fact": "In August 1942, following the failure of the Cripps Mission, the All India Congress Committee met at Gowalia Tank (Bombay), adopting the Quit India Resolution and Gandhi's 'Do or Die' mantra, which sparked widespread parallel governments (Prati Sarkar) before facing massive colonial repression.",
+      "date": "1942-08-08",
+      "actors": [
+        "M.K. Gandhi",
+        "Aruna Asaf Ali",
+        "Jayaprakash Narayan",
+        "Rammanohar Lohia"
+      ],
+      "qualifications": "Parallel governments emerged in Balia (Chittu Pandey), Tamluk (Jatiya Sarkar), and Satara (Nana Patil).",
+      "source_hint": "Figure H20.1 & Station H20-S6; Spectrum 2020 Ch. 19 & Ch. 22"
+    }
+  ],
+  "entities": [
+    "Mohandas Karamchand Gandhi",
+    "Gopal Krishna Gokhale",
+    "Raj Kumar Shukla",
+    "Anasuya Sarabhai",
+    "Vallabhbhai Patel",
+    "Indulal Yagnik",
+    "Sir Sidney Rowlatt",
+    "Dr. Saifuddin Kitchlew",
+    "Dr. Satyapal",
+    "Brigadier-General Reginald Dyer",
+    "Sir Michael O'Dwyer",
+    "Madan Mohan Malaviya",
+    "Rabindranath Tagore",
+    "Lord Hunter",
+    "Shaukat Ali",
+    "Mohammad Ali",
+    "Maulana Abul Kalam Azad",
+    "C. Vijayaraghavachariar",
+    "C.R. Das",
+    "Motilal Nehru",
+    "C. Rajagopalachari",
+    "Dr. Rajendra Prasad",
+    "Vithalbhai Patel",
+    "Jawaharlal Nehru",
+    "Lord Irwin",
+    "Chittu Pandey",
+    "Nana Patil",
+    "Aruna Asaf Ali",
+    "Jayaprakash Narayan",
+    "Rammanohar Lohia",
+    "Champaran (Bihar)",
+    "Ahmedabad (Gujarat)",
+    "Kheda (Gujarat)",
+    "Jallianwala Bagh (Amritsar)",
+    "Chauri Chaura (Gorakhpur)",
+    "Dandi (Gujarat)",
+    "Gowalia Tank (Bombay)",
+    "Rowlatt Act 1919",
+    "Treaty of Sevres 1920",
+    "Government of India Act 1919",
+    "Government of India Act 1935"
+  ],
+  "missing_gaps_for_c3": [
+    "Complete Station H20-S5 text which cuts off abruptly at 'On 6 April 1930, Gandhi' (Dharsana salt raid led by Sarojini Naidu, C. Rajagopalachari Vedaranyam march, K. Kelappan Payyanur march, Gandhi-Irwin Pact 1931, Karachi Session 1931, Second RTC, Communal Award 1932, Poona Pact 1932).",
+    "Station H20-S6 text for Quit India Movement (1942) details: AICC August 8 meeting at Gowalia Tank Maidan, Operation Zero Hour arrests, underground radio by Usha Mehta, parallel governments of Ballia, Tamluk, Satara.",
+    "Madhya Pradesh specific connections: Flag Satyagraha in Jabalpur (1923), Jungle Satyagraha in Seoni/Betul (1930), Charan Paduka massacre / 'Jallianwala Bagh of MP' (Chhatarpur, 1931), Quit India strikes in Jabalpur/Indore/Gwalior.",
+    "Primary source and historiographical insights: Bipan Chandra's Struggle-Truce-Struggle (S-T-S) paradigm vs Judith Brown's 'sub-contractor' model; Shahid Amin's 'Gandhi as Mahatma' peasant perception."
+  ]
+}

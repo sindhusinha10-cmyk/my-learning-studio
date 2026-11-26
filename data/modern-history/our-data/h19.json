@@ -1,0 +1,529 @@
+{
+  "chapter_id": "H19",
+  "title": "Early Nationalism and the Indian National Congress (1885-1907)",
+  "claims": [
+    {
+      "id": "H19-S1-01",
+      "fact": "Reactionary policies of Viceroy Lord Lytton (Vernacular Press Act 1878, Arms Act 1878, lowering ICS examination age to 19) and the white backlash against the Ilbert Bill under Lord Ripon convinced Indian leaders of the need for a unified national political forum.",
+      "date": "1876-1883",
+      "actors": [
+        "Lord Lytton",
+        "Lord Ripon"
+      ],
+      "qualifications": "Ilbert Bill crisis framed as catalyst; specific triggering role is interpretive.",
+      "source_hint": "Mapped Spectrum 2020, Ch.10 (Political Associations Before the INC)"
+    },
+    {
+      "id": "H19-S1-02",
+      "fact": "Pre-Congress bodies created regional political consciousness: Landholders' Society (1838), British Indian Association (1851), Poona Sarvajanik Sabha (1870, M.G. Ranade), Indian Association of Calcutta (1876, Surendranath Banerjea & Anand Mohan Bose), Madras Mahajana Sabha (1884).",
+      "date": "1838-1884",
+      "actors": [
+        "M.G. Ranade",
+        "Surendranath Banerjea",
+        "Anand Mohan Bose"
+      ],
+      "qualifications": "List representative, not exhaustive.",
+      "source_hint": "Mapped Spectrum 2020, Ch.10"
+    },
+    {
+      "id": "H19-S1-03",
+      "fact": "Surendranath Banerjea organized the Indian National Conference in Calcutta in 1883 and 1885.",
+      "date": "1883, 1885",
+      "actors": [
+        "Surendranath Banerjea"
+      ],
+      "qualifications": "Merged with INC in 1886.",
+      "source_hint": "Mapped Spectrum 2020, Ch.10"
+    },
+    {
+      "id": "H19-S1-04",
+      "fact": "Allan Octavian Hume organized the Indian National Congress; its inaugural session was held at Gokuldas Tejpal Sanskrit College, Bombay, 28-31 December 1885, presided over by Womesh Chandra Bonnerjee, with 72 delegates.",
+      "date": "28-31 December 1885",
+      "actors": [
+        "Allan Octavian Hume",
+        "Womesh Chandra Bonnerjee"
+      ],
+      "qualifications": "Delegate count (72) and venue per standard historiography.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11 (INC Foundation)"
+    },
+    {
+      "id": "H19-S1-05",
+      "fact": "Safety Valve Theory: advanced by Lala Lajpat Rai (Young India, 1916) and R.P. Dutt (India Today), arguing Hume was instructed by Viceroy Lord Dufferin to create a release valve for mounting unrest.",
+      "date": "1916 (Rai), later (Dutt)",
+      "actors": [
+        "Lala Lajpat Rai",
+        "R.P. Dutt",
+        "Lord Dufferin",
+        "A.O. Hume"
+      ],
+      "qualifications": "Contested historiographical interpretation, not established fact.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11; primary: Lajpat Rai, Young India (1916)"
+    },
+    {
+      "id": "H19-S1-06",
+      "fact": "Lightning Conductor Theory: advanced by Gopal Krishna Gokhale (1913) and corroborated by Bipan Chandra, holding that early nationalists used Hume's British status to shield the nascent organization from early suppression.",
+      "date": "1913 (Gokhale)",
+      "actors": [
+        "Gopal Krishna Gokhale",
+        "Bipan Chandra",
+        "A.O. Hume"
+      ],
+      "qualifications": "Historiographical interpretation countering Safety Valve Theory.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11; Bipan Chandra, India's Struggle for Independence"
+    },
+    {
+      "id": "H19-S1-07",
+      "fact": "Banerjea did not attend the first 1885 Bombay session because he was presiding over the second Indian National Conference session in Calcutta; the two bodies merged in 1886.",
+      "date": "1885-1886",
+      "actors": [
+        "Surendranath Banerjea"
+      ],
+      "qualifications": "Common exam trap detail.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11"
+    },
+    {
+      "id": "H19-S2-01",
+      "fact": "Moderates led by Dadabhai Naoroji, Gopal Krishna Gokhale, Pherozeshah Mehta, Dinshaw Wacha, and Badruddin Tyabji operated within constitutional limits using the 3Ps: Prayer, Petition, and Protest.",
+      "date": "1885-1905",
+      "actors": [
+        "Dadabhai Naoroji",
+        "Gopal Krishna Gokhale",
+        "Pherozeshah Mehta",
+        "Dinshaw Wacha",
+        "Badruddin Tyabji"
+      ],
+      "qualifications": "Moderates viewed India as a 'nation-in-the-making'.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11 (Moderate Phase)"
+    },
+    {
+      "id": "H19-S2-02",
+      "fact": "Moderate key demands: expanded Legislative Councils with elected Indian representation and financial control; simultaneous ICS exams in England and India with raised age limit; separation of judiciary from executive; reduction of land revenue and military expenditure; repeal of the Arms Act and defense of civil liberties.",
+      "date": "1885-1905",
+      "actors": [
+        "Moderate leadership"
+      ],
+      "qualifications": "Reformist, non-revolutionary program.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11"
+    },
+    {
+      "id": "H19-S2-03",
+      "fact": "Moderate pressure contributed to the Indian Councils Act 1892, which introduced indirect elections and allowed discussion of the budget and questions under stringent limitations.",
+      "date": "1892",
+      "actors": [
+        "Moderate leadership",
+        "British Parliament"
+      ],
+      "qualifications": "Reforms were limited; introduced indirect (not direct) elections.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11"
+    },
+    {
+      "id": "H19-S3-01",
+      "fact": "Dadabhai Naoroji authored Poverty and Un-British Rule in India (1901), calculating that 30-40 million pounds were drained from India annually with no economic return.",
+      "date": "1901",
+      "actors": [
+        "Dadabhai Naoroji"
+      ],
+      "qualifications": "Drain figure is an estimate; exact sum varies by theorist.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11; primary: Naoroji, Poverty and Un-British Rule in India (1901)"
+    },
+    {
+      "id": "H19-S3-02",
+      "fact": "The Drain operated through Home Charges (EIC dividends, interest on Indian public debt, railway guaranteed interest), pensions and furloughs paid in sterling to retired British officials, and remittances of private British profits, savings, and banking commissions.",
+      "date": "1901 (formulation)",
+      "actors": [
+        "Dadabhai Naoroji"
+      ],
+      "qualifications": "Three-channel mechanism per Naoroji's analysis.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11"
+    },
+    {
+      "id": "H19-S3-03",
+      "fact": "R.C. Dutt published the two-volume Economic History of India (1901-1903), showing British tariff manipulation and land over-assessment ruined rural prosperity and deindustrialized handloom weaving.",
+      "date": "1901-1903",
+      "actors": [
+        "Romesh Chunder Dutt"
+      ],
+      "qualifications": "Landmark economic history work.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11; primary: R.C. Dutt, Economic History of India"
+    },
+    {
+      "id": "H19-S3-04",
+      "fact": "G.V. Joshi, Dinshaw Wacha, and M.G. Ranade documented India's forced reduction to an exporter of cheap raw materials (cotton, jute, indigo) and importer of British manufactured goods.",
+      "date": "c. 1900s",
+      "actors": [
+        "G.V. Joshi",
+        "Dinshaw Wacha",
+        "M.G. Ranade"
+      ],
+      "qualifications": "Collective nationalist economic critique.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11"
+    },
+    {
+      "id": "H19-S3-05",
+      "fact": "Dadabhai Naoroji was the first Indian elected to the British House of Commons (Finsbury constituency, 1892, on a Liberal ticket).",
+      "date": "1892",
+      "actors": [
+        "Dadabhai Naoroji"
+      ],
+      "qualifications": "Exam-trap factual detail.",
+      "source_hint": "Mapped Spectrum 2020, Ch.11"
+    },
+    {
+      "id": "H19-S4-01",
+      "fact": "Militant nationalism arose amid frustration with Moderate results, famines (1896-97, 1899-1900), the Pune bubonic plague, and international inspirations: Japan's defeat of Russia (1905) and Ethiopia's defeat of Italy at Adwa (1896).",
+      "date": "1896-1905",
+      "actors": [
+        "Japan",
+        "Russia",
+        "Ethiopia",
+        "Italy"
+      ],
+      "qualifications": "International events cited as inspirational catalysts.",
+      "source_hint": "Mapped Spectrum 2020, Ch.12 (Militant Nationalism)"
+    },
+    {
+      "id": "H19-S4-02",
+      "fact": "The Lal-Bal-Pal triumvirate comprised Lala Lajpat Rai (Punjab), Bal Gangadhar Tilak (Maharashtra), and Bipin Chandra Pal (Bengal), alongside Aurobindo Ghosh.",
+      "date": "1905-1907",
+      "actors": [
+        "Lala Lajpat Rai",
+        "Bal Gangadhar Tilak",
+        "Bipin Chandra Pal",
+        "Aurobindo Ghosh"
+      ],
+      "qualifications": "Regional bases as assigned.",
+      "source_hint": "Mapped Spectrum 2020, Ch.12"
+    },
+    {
+      "id": "H19-S4-03",
+      "fact": "Bal Gangadhar Tilak ('Lokmanya', dubbed 'Father of Indian Unrest' by Valentine Chirol) launched Kesari (Marathi) and Mahratta (English), and revived the Ganapati Festival (1893) and Shivaji Festival (1895) for mass mobilization; slogan: 'Swaraj is my birthright and I shall have it.'",
+      "date": "1893, 1895",
+      "actors": [
+        "Bal Gangadhar Tilak",
+        "Valentine Chirol"
+      ],
+      "qualifications": "'Father of Indian Unrest' was derogatory; Tilak filed a libel suit against Chirol in London.",
+      "source_hint": "Mapped Spectrum 2020, Ch.12; primary: Chirol, Indian Unrest"
+    },
+    {
+      "id": "H19-S4-04",
+      "fact": "Aurobindo Ghosh wrote the series 'New Lamps for Old' in Indu Prakash (1893-1894) attacking Moderate politics, and articulated the doctrine of Passive Resistance in Bande Mataram, calling for total non-cooperation with colonial machinery.",
+      "date": "1893-1894",
+      "actors": [
+        "Aurobindo Ghosh"
+      ],
+      "qualifications": "Concept of Atmashakti (radical self-reliance) associated with this phase.",
+      "source_hint": "Mapped Spectrum 2020, Ch.12; primary: Indu Prakash / Bande Mataram articles"
+    },
+    {
+      "id": "H19-S5-01",
+      "fact": "Viceroy Lord Curzon issued the proclamation partitioning Bengal into Western Bengal and Eastern Bengal & Assam on 20 July 1905, effective 16 October 1905.",
+      "date": "20 July 1905 (proclamation); 16 October 1905 (effective)",
+      "actors": [
+        "Lord Curzon"
+      ],
+      "qualifications": "Officially for administrative efficiency; covertly to divide along Hindu-Muslim lines (interpretive).",
+      "source_hint": "Mapped Spectrum 2020, Ch.12"
+    },
+    {
+      "id": "H19-S5-02",
+      "fact": "On 7 August 1905 at Calcutta Town Hall, the Boycott and Swadeshi Resolution was declared; 16 October 1905 was observed as a day of national mourning with Ganga bathing, singing of Tagore's 'Amar Sonar Bangla', and tying of Rakhi threads.",
+      "date": "7 August 1905; 16 October 1905",
+      "actors": [
+        "Rabindranath Tagore"
+      ],
+      "qualifications": "Symbolic acts of national fraternity.",
+      "source_hint": "Mapped Spectrum 2020, Ch.12"
+    },
+    {
+      "id": "H19-S5-03",
+      "fact": "Swadeshi methods included Boycott (bonfires of Manchester cloth, foreign sugar, salt; social boycott) and Swadeshi Industry (Acharya P.C. Ray's Bengal Chemical Swadeshi Stores; V.O. Chidambaram Pillai's Swadeshi Steam Navigation Company at Tuticorin).",
+      "date": "1905 onward",
+      "actors": [
+        "Acharya P.C. Ray",
+        "V.O. Chidambaram Pillai"
+      ],
+      "qualifications": "Economic self-reliance thrust.",
+      "source_hint": "Mapped Spectrum 2020, Ch.12"
+    },
+    {
+      "id": "H19-S5-04",
+      "fact": "National Education push included founding the National Council of Education (15 August 1906) and the Bengal National College with Aurobindo Ghosh as first Principal.",
+      "date": "15 August 1906",
+      "actors": [
+        "Aurobindo Ghosh"
+      ],
+      "qualifications": "Alternative nationalist education system.",
+      "source_hint": "Mapped Spectrum 2020, Ch.12"
+    },
+    {
+      "id": "H19-S5-05",
+      "fact": "Samitis (volunteer corps) such as the Swadesh Bandhab Samiti, founded by Ashwini Kumar Dutt in Barisal, mobilized thousands across villages.",
+      "date": "1905 onward",
+      "actors": [
+        "Ashwini Kumar Dutt"
+      ],
+      "qualifications": "Grassroots mobilization networks.",
+      "source_hint": "Mapped Spectrum 2020, Ch.12"
+    },
+    {
+      "id": "H19-FIG-01",
+      "fact": "December 1906 Calcutta Session, presided by Dadabhai Naoroji, adopted four resolutions: Swaraj, Swadeshi, Boycott, and National Education.",
+      "date": "December 1906",
+      "actors": [
+        "Dadabhai Naoroji"
+      ],
+      "qualifications": "From Figure H19.1 comparative table.",
+      "source_hint": "Figure H19.1 / Mapped Spectrum 2020, Ch.12"
+    },
+    {
+      "id": "H19-FIG-02",
+      "fact": "December 1907 Surat Split: open clash between Moderates and Extremists; Rash Behari Ghosh presided; the Congress fractured for nine years.",
+      "date": "December 1907",
+      "actors": [
+        "Rash Behari Ghosh"
+      ],
+      "qualifications": "Fracture lasted nine years (until 1916 Lucknow reunion).",
+      "source_hint": "Mapped Spectrum 2020, Ch.12"
+    },
+    {
+      "id": "H19-FIG-03",
+      "fact": "1909 Morley-Minto Reforms (Indian Councils Act) introduced Separate Electorates for Muslims, institutionalizing communalism in Indian politics.",
+      "date": "1909",
+      "actors": [
+        "Lord Morley",
+        "Lord Minto"
+      ],
+      "qualifications": "Just beyond chapter window (1885-1907) but noted as aftermath.",
+      "source_hint": "Mapped Spectrum 2020, Ch.12"
+    }
+  ],
+  "entities": [
+    {
+      "name": "Indian National Congress",
+      "type": "organization"
+    },
+    {
+      "name": "Allan Octavian Hume",
+      "type": "person"
+    },
+    {
+      "name": "Womesh Chandra Bonnerjee",
+      "type": "person"
+    },
+    {
+      "name": "Dadabhai Naoroji",
+      "type": "person"
+    },
+    {
+      "name": "Gopal Krishna Gokhale",
+      "type": "person"
+    },
+    {
+      "name": "Pherozeshah Mehta",
+      "type": "person"
+    },
+    {
+      "name": "Dinshaw Wacha",
+      "type": "person"
+    },
+    {
+      "name": "Badruddin Tyabji",
+      "type": "person"
+    },
+    {
+      "name": "Surendranath Banerjea",
+      "type": "person"
+    },
+    {
+      "name": "Bal Gangadhar Tilak",
+      "type": "person"
+    },
+    {
+      "name": "Lala Lajpat Rai",
+      "type": "person"
+    },
+    {
+      "name": "Bipin Chandra Pal",
+      "type": "person"
+    },
+    {
+      "name": "Aurobindo Ghosh",
+      "type": "person"
+    },
+    {
+      "name": "Romesh Chunder Dutt",
+      "type": "person"
+    },
+    {
+      "name": "Lord Lytton",
+      "type": "person"
+    },
+    {
+      "name": "Lord Ripon",
+      "type": "person"
+    },
+    {
+      "name": "Lord Curzon",
+      "type": "person"
+    },
+    {
+      "name": "Lord Dufferin",
+      "type": "person"
+    },
+    {
+      "name": "Rash Behari Ghosh",
+      "type": "person"
+    },
+    {
+      "name": "Rabindranath Tagore",
+      "type": "person"
+    },
+    {
+      "name": "Acharya P.C. Ray",
+      "type": "person"
+    },
+    {
+      "name": "V.O. Chidambaram Pillai",
+      "type": "person"
+    },
+    {
+      "name": "Ashwini Kumar Dutt",
+      "type": "person"
+    },
+    {
+      "name": "M.G. Ranade",
+      "type": "person"
+    },
+    {
+      "name": "Anand Mohan Bose",
+      "type": "person"
+    },
+    {
+      "name": "Valentine Chirol",
+      "type": "person"
+    },
+    {
+      "name": "Indian Councils Act 1892",
+      "type": "act"
+    },
+    {
+      "name": "Indian Councils Act 1909 (Morley-Minto)",
+      "type": "act"
+    },
+    {
+      "name": "Vernacular Press Act 1878",
+      "type": "act"
+    },
+    {
+      "name": "Arms Act 1878",
+      "type": "act"
+    },
+    {
+      "name": "Ilbert Bill 1883",
+      "type": "act"
+    },
+    {
+      "name": "Partition of Bengal 1905",
+      "type": "event"
+    },
+    {
+      "name": "Swadeshi Movement",
+      "type": "movement"
+    },
+    {
+      "name": "Surat Split 1907",
+      "type": "event"
+    },
+    {
+      "name": "Indian National Conference",
+      "type": "organization"
+    },
+    {
+      "name": "National Council of Education",
+      "type": "organization"
+    },
+    {
+      "name": "Bengal National College",
+      "type": "institution"
+    },
+    {
+      "name": "Swadesh Bandhab Samiti",
+      "type": "organization"
+    },
+    {
+      "name": "Bengal Chemical Swadeshi Stores",
+      "type": "institution"
+    },
+    {
+      "name": "Swadeshi Steam Navigation Company, Tuticorin",
+      "type": "institution"
+    },
+    {
+      "name": "Kesari",
+      "type": "publication"
+    },
+    {
+      "name": "Mahratta",
+      "type": "publication"
+    },
+    {
+      "name": "Bande Mataram",
+      "type": "publication"
+    },
+    {
+      "name": "Indu Prakash",
+      "type": "publication"
+    },
+    {
+      "name": "Poverty and Un-British Rule in India (1901)",
+      "type": "primary-source"
+    },
+    {
+      "name": "Economic History of India (1901-1903)",
+      "type": "primary-source"
+    },
+    {
+      "name": "Young India (1916, Lajpat Rai)",
+      "type": "primary-source"
+    },
+    {
+      "name": "India Today (R.P. Dutt)",
+      "type": "primary-source"
+    },
+    {
+      "name": "Indian Unrest (Valentine Chirol)",
+      "type": "primary-source"
+    },
+    {
+      "name": "Gokuldas Tejpal Sanskrit College, Bombay",
+      "type": "place"
+    },
+    {
+      "name": "Calcutta Town Hall",
+      "type": "place"
+    },
+    {
+      "name": "Barisal",
+      "type": "place"
+    },
+    {
+      "name": "Adwa (Ethiopia)",
+      "type": "place"
+    }
+  ],
+  "missing_gaps_for_c3": [
+    "Modern-politics (MP) linkage: how Drain of Wealth theory informs present debates on capital flight, colonial reparations, and India's economic historiography.",
+    "MP linkage: continuity from Swadeshi 'Atmashakti' and national education to contemporary Swadeshi/Atmanirbhar Bharat political rhetoric (with careful, neutral framing).",
+    "Current-affairs hook: relevance of Separate Electorates (1909) debate to present-day discussions on electoral reform and communal representation.",
+    "Primary-source excerpts needed: actual passages from Naoroji's Poverty and Un-British Rule (1901) with page-level drain calculations.",
+    "Primary-source excerpt: Tilak's Kesari/Mahratta editorials and the exact 'Swaraj is my birthright' articulation and its 1916 reiteration.",
+    "Primary-source excerpt: Aurobindo's 'New Lamps for Old' and Bande Mataram Passive Resistance series texts.",
+    "Full text of Station H19-S5 Outcome (truncated in manuscript: 'The Swadeshi Movement marked the tr...').",
+    "Complete Station H19-S6 content (Surat Split 1907 and Colonial Repression) — subtopic listed but body text absent from manuscript.",
+    "Specific dates/presidents for the 1886-1905 annual INC sessions and the 1907 Surat session sequence.",
+    "Quantitative data: exact figures debated among Naoroji, Dutt, and later official estimates for the annual drain.",
+    "Cross-check on the 72-delegate count and any newly researched attendance lists for the 1885 Bombay session.",
+    "Muslim League formation (1906) and its role in the communal trajectory leading to 1909 reforms (contextual gap for communalism thread)."
+  ]
+}

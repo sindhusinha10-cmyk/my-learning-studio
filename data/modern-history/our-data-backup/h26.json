@@ -1,0 +1,406 @@
+{
+  "chapter_id": "H26",
+  "title": "Tribal and Regional Freedom Fighters of Madhya Pradesh",
+  "claims": [
+    {
+      "id": "C1",
+      "fact": "Kunwar Chain Singh of Narsinghgarh challenged colonial annexation at Sehore's Dussehra Bagh, an early precursor to anti-colonial resistance in MP.",
+      "date": "24 July 1824",
+      "actors": [
+        "Kunwar Chain Singh"
+      ],
+      "qualifications": "Framed as first challenge to Sagar and Nerbudda Territories annexation.",
+      "source_hint": "Chapter narrative (H26 module); needs primary gazetteer verification"
+    },
+    {
+      "id": "C2",
+      "fact": "Bundela Revolt led by Madhukar Shah of Narhat and Hirde Shah of Hirapur.",
+      "date": "1842",
+      "actors": [
+        "Madhukar Shah",
+        "Hirde Shah"
+      ],
+      "qualifications": "Listed as early precursor risings.",
+      "source_hint": "Chapter narrative; regional history sources needed"
+    },
+    {
+      "id": "C3",
+      "fact": "The 1857 Revolt broke out in Madhya Pradesh at Neemuch Cantonment.",
+      "date": "3 June 1857",
+      "actors": [
+        "Neemuch Cantonment sepoys"
+      ],
+      "qualifications": "Triggered by Court of Wards/Lapse seizures of Gond and Lodhi estates.",
+      "source_hint": "Standard 1857 chronology"
+    },
+    {
+      "id": "C4",
+      "fact": "Raja Shankar Shah (septuagenarian Gond monarch) and son Kunwar Raghunath Shah of Garha-Mandla/Purwa secretly coordinated with sepoys of the 52nd Bengal Native Infantry; Shankar Shah composed patriotic verses invoking Goddess Chandi.",
+      "date": "18 September (year contested)",
+      "actors": [
+        "Shankar Shah",
+        "Raghunath Shah",
+        "Lt. E. Clark",
+        "Girdhari Lal Das"
+      ],
+      "qualifications": "Betrayed by domestic spy Girdhari Lal Das; refused clemency; execution year reported as 1857 (PIB 2021) or 1858 (PIB 2025) - unresolved.",
+      "source_hint": "PIB 2021 release vs PIB 2025 article (conflicting); Figure H26.1 caption"
+    },
+    {
+      "id": "C5",
+      "fact": "Shankar Shah and Raghunath Shah were tied to cannon mouths and blown apart at Jabalpur.",
+      "date": "18 September 1857 or 1858",
+      "actors": [
+        "Shankar Shah",
+        "Raghunath Shah"
+      ],
+      "qualifications": "Date conflict explicitly flagged; 18 September commemorated as Balidan Diwas statewide.",
+      "source_hint": "PIB 2021 (1857) / PIB 2025 (1858)"
+    },
+    {
+      "id": "C6",
+      "fact": "Rani Avantibai Lodhi of Ramgarh expelled British officials after the Court of Wards placed Raja Vikramaditya Singh's estate under a colonial Tehsildar, sent glass bangles to neighboring chiefs, mobilized ~4,000 Lodhi/Gond/peasant fighters, and defeated Deputy Commissioner Waddington's troops at the Battle of Kheri.",
+      "date": "1858 (before 20 March)",
+      "actors": [
+        "Rani Avantibai Lodhi",
+        "Raja Vikramaditya Singh",
+        "Deputy Commissioner Waddington",
+        "Girdhari Bai"
+      ],
+      "qualifications": "Trigger was declaration of Raja Vikramaditya Singh as unfit.",
+      "source_hint": "Chapter narrative (H26-S1); Mandla District records needed"
+    },
+    {
+      "id": "C7",
+      "fact": "Rani Avantibai pierced herself with her own sword at Devharigarh after being surrounded by British and Rewa troops; bodyguard/commander Girdhari Bai followed suit.",
+      "date": "20 March 1858",
+      "actors": [
+        "Rani Avantibai Lodhi",
+        "Girdhari Bai"
+      ],
+      "qualifications": "Emulated Rani Durgavati; Girdhari Bai died immediately after.",
+      "source_hint": "Chapter narrative; 1857-58 martyrdom sources"
+    },
+    {
+      "id": "C8",
+      "fact": "Jhalkari Bai (born Koli family at Bhojla near Jhansi) commanded Lakshmibai's Durga Dal, disguised herself as the Queen, and rode into General Hugh Rose's camp to buy time for Lakshmibai's breakout toward Kalpi and Gwalior.",
+      "date": "1830-1858 (fall of Jhansi April 1858)",
+      "actors": [
+        "Jhalkari Bai",
+        "Rani Lakshmibai",
+        "General Hugh Rose"
+      ],
+      "qualifications": "Striking physical resemblance to the Queen enabled the ruse.",
+      "source_hint": "Chapter narrative (H26-S1)"
+    },
+    {
+      "id": "C9",
+      "fact": "Rani Lakshmibai and aide Mundar Bai achieved martyrdom at Kotah-ki-Sarai; Tatya Tope was executed at Shivpuri.",
+      "date": "18 June 1858 (Lakshmibai); 18 April 1859 (Tatya Tope)",
+      "actors": [
+        "Rani Lakshmibai",
+        "Mundar Bai",
+        "Tatya Tope"
+      ],
+      "qualifications": "None stated.",
+      "source_hint": "Standard 1857-58 chronology"
+    },
+    {
+      "id": "C10",
+      "fact": "Cannon execution at Jabalpur triggered immediate sepoy mutiny in the 52nd Regiment; Chhindwara University was renamed Raja Shankar Shah University.",
+      "date": "N/A (outcome)",
+      "actors": [
+        "52nd Regiment sepoys"
+      ],
+      "qualifications": "Institutional renaming as commemorative outcome.",
+      "source_hint": "Chapter narrative; university notification needed"
+    },
+    {
+      "id": "C11",
+      "fact": "Bhima Nayak (Panchmohali/Dhaba Bawdi, Barwani) and Khajya Nayak forged a multi-tribal coalition of Bhil, Bhilala, Mankar, and Naika fighters (3,000+ archers/matchlockmen), severed telegraph lines, intercepted bullion convoys, and aided Tatya Tope's Narmada crossing.",
+      "date": "1857-1867 (Narmada crossing late 1858)",
+      "actors": [
+        "Bhima Nayak",
+        "Khajya Nayak",
+        "Tatya Tope"
+      ],
+      "qualifications": "Controlled Sendhwa Ghat on Bombay-Agra Trunk Road; Bhima associated with Panchmohali/Dhaba Bawdi.",
+      "source_hint": "Chapter narrative (H26-S2); Barwani/West Nimar gazetteer"
+    },
+    {
+      "id": "C12",
+      "fact": "British forces assaulted Bhil hill positions at the Battle of Ambapani (between Sendhwa and Barwani).",
+      "date": "11 April 1858",
+      "actors": [
+        "Bhima Nayak",
+        "Khajya Nayak",
+        "British detachments"
+      ],
+      "qualifications": "Many Bhil fighters captured; Bhima and Khajya escaped to reorganize.",
+      "source_hint": "Chapter narrative"
+    },
+    {
+      "id": "C13",
+      "fact": "Khajya Nayak (former British Bhil Corps patrol leader controlling Sangvi-Sendhwa ghat) and his son Daulat Singh were assassinated by infiltrated agent Rohilla Jamadar Makassar Khan.",
+      "date": "1860",
+      "actors": [
+        "Khajya Nayak",
+        "Daulat Singh",
+        "Makassar Khan"
+      ],
+      "qualifications": "Treachery/colonial deceit.",
+      "source_hint": "Chapter narrative"
+    },
+    {
+      "id": "C14",
+      "fact": "Bhima Nayak was convicted of waging war against the Crown, transported for life (Kala Pani) to Port Blair, and died in captivity; MP Government erected Bhima Nayak Prerna Kendra memorial at Dhaba Bawdi.",
+      "date": "Captured 1867; died 29 December 1876",
+      "actors": [
+        "Bhima Nayak"
+      ],
+      "qualifications": "Distinguish from Tantia Bhil (later generation, executed Jabalpur).",
+      "source_hint": "Chapter narrative; Andaman/Port Blair records; MP Govt memorial"
+    },
+    {
+      "id": "C15",
+      "fact": "Tantia Bhil ('Tantia Mama'), documented in police and Central Provinces gazetteer records c.1878-1889, was a guerrilla tactician across East Nimar, West Nimar and Holkar-Berar borderlands who redistributed grain to indebted tribals (Robin Hood epithet).",
+      "date": "c. 1878-1889",
+      "actors": [
+        "Tantia Bhil"
+      ],
+      "qualifications": "Birth date unsubstantiated in primary registers; popular accounts place birth in East Nimar/Pandhana tehsil, Khandwa.",
+      "source_hint": "Central Provinces gazetteer & colonial police records (per text)"
+    },
+    {
+      "id": "C16",
+      "fact": "Tantia Bhil was executed; shrine associated with Patalpani (Mhow).",
+      "date": "4 December 1889",
+      "actors": [
+        "Tantia Bhil"
+      ],
+      "qualifications": "Executed at Jabalpur per timeline; manuscript text truncated before final details.",
+      "source_hint": "Chapter narrative (H26-S3, truncated)"
+    },
+    {
+      "id": "C17",
+      "fact": "Jhanda Satyagraha began at Jabalpur when British Dy Commissioner Hamilton barred hoisting the Swaraj Tricolour on Jabalpur Town Hall (Victoria Hall); leaders Pandit Sundarlal, Subhadra Kumari Chauhan, Laxman Singh Chauhan, Nathuram Modi and Premchand were arrested.",
+      "date": "March 1923",
+      "actors": [
+        "Hamilton",
+        "Pandit Sundarlal",
+        "Subhadra Kumari Chauhan",
+        "Laxman Singh Chauhan",
+        "Nathuram Modi",
+        "Premchand"
+      ],
+      "qualifications": "Catalyst was barring of the Tricolour on Victoria Hall.",
+      "source_hint": "Chapter narrative (H26.1 card 4)"
+    },
+    {
+      "id": "C18",
+      "fact": "Jhanda Satyagraha shifted to Nagpur under Sardar Patel, winning the right to march with the Tricolour; Seth Govind Das linked to the 1930 Salt phase.",
+      "date": "May 1923 (Nagpur shift); August 1923 (right won); 1930 (Salt)",
+      "actors": [
+        "Sardar Patel",
+        "Seth Govind Das"
+      ],
+      "qualifications": "All-India expansion phase.",
+      "source_hint": "Chapter narrative"
+    },
+    {
+      "id": "C19",
+      "fact": "Badal Bhoi (Jananayak) held a rally at Chhindwara Collector bungalow, led the Ramakona forest disobedience, and died in Chanda Jail; a museum was inaugurated in his honor.",
+      "date": "1923 (rally); August 1930 (Ramakona); died 1940; museum 15 Nov 2024",
+      "actors": [
+        "Badal Bhoi"
+      ],
+      "qualifications": "Museum inauguration 2024 is a recent/current-affairs hook.",
+      "source_hint": "Chapter narrative; museum inauguration (15 Nov 2024)"
+    },
+    {
+      "id": "C20",
+      "fact": "Ganjan Singh Korku led an axe-and-blanket forest satyagraha at Ghoda-Dongri (Betul); associated with Banjari Dhal.",
+      "date": "1930",
+      "actors": [
+        "Ganjan Singh Korku"
+      ],
+      "qualifications": "Part of Jungle Satyagrahas; details sparse in text.",
+      "source_hint": "Chapter narrative (H26.1 card 5)"
+    },
+    {
+      "id": "C21",
+      "fact": "Turia (Seoni) forest satyagraha involved Durga Shankar Mehta; martyrs included Muddobai, Renubai, Debobai and Birju Bhoi, under the Jal-Jangal-Zameen banner.",
+      "date": "October 1930",
+      "actors": [
+        "Durga Shankar Mehta",
+        "Muddobai",
+        "Renubai",
+        "Debobai",
+        "Birju Bhoi"
+      ],
+      "qualifications": "Named tribal martyrs of the Turia satyagraha.",
+      "source_hint": "Chapter narrative"
+    },
+    {
+      "id": "C22",
+      "fact": "Charan Paduka Massacre: at a Makar Sankranti assembly on the Urmil River bank (Singhpur, Chhatarpur), Agent Fisher ordered Bhil Corps firing killing 21, dubbed the 'Jallianwala Bagh of MP'.",
+      "date": "14 January 1931",
+      "actors": [
+        "Agent Fisher",
+        "Bhil Corps"
+      ],
+      "qualifications": "21 martyred; commemorative framing as MP's Jallianwala Bagh.",
+      "source_hint": "Chapter narrative (H26.1 card 6)"
+    },
+    {
+      "id": "C23",
+      "fact": "Other princely-state/princely integration flashpoints: Punjab Mail (July 1931), Sohawal (July 1938), Tripuri INC (1939, Bose), Bhopal Praja Mandal (1938) and Boras firing (Raisen); Chandra Shekhar Azad associated with Bhavra (Alirajpur).",
+      "date": "1931-1949 (Boras firing 14 Jan 1949)",
+      "actors": [
+        "Subhash Chandra Bose",
+        "Chandra Shekhar Azad"
+      ],
+      "qualifications": "Praja Mandal integration struggles; Azad's Bhavra (Alirajpur) connection noted.",
+      "source_hint": "Chapter narrative (H26.1 card 6)"
+    },
+    {
+      "id": "C24",
+      "fact": "Mhow and Amjhera associated with Saadat Khan (Mhow); Raja Bakhtawar Singh Memorial at Dhaba Bawdi.",
+      "date": "N/A",
+      "actors": [
+        "Saadat Khan",
+        "Raja Bakhtawar Singh"
+      ],
+      "qualifications": "Details sparse in provided text.",
+      "source_hint": "Chapter narrative (Nimar-Barwani section)"
+    }
+  ],
+  "entities": {
+    "people": [
+      "Kunwar Chain Singh",
+      "Madhukar Shah",
+      "Hirde Shah",
+      "Shankar Shah",
+      "Raghunath Shah",
+      "Rani Avantibai Lodhi",
+      "Girdhari Bai",
+      "Jhalkari Bai",
+      "Rani Lakshmibai",
+      "Mundar Bai",
+      "Tatya Tope",
+      "Rani Durgavati",
+      "Sangram Shah",
+      "Raja Vikramaditya Singh",
+      "Bhima Nayak",
+      "Khajya Nayak",
+      "Daulat Singh",
+      "Tantia Bhil",
+      "Badal Bhoi",
+      "Ganjan Singh Korku",
+      "Durga Shankar Mehta",
+      "Pandit Sundarlal",
+      "Subhadra Kumari Chauhan",
+      "Laxman Singh Chauhan",
+      "Nathuram Modi",
+      "Premchand",
+      "Sardar Patel",
+      "Seth Govind Das",
+      "Chandra Shekhar Azad",
+      "Subhash Chandra Bose",
+      "Saadat Khan",
+      "Raja Bakhtawar Singh",
+      "Rohilla Jamadar Makassar Khan",
+      "Girdhari Lal Das",
+      "Lt. E. Clark",
+      "Deputy Commissioner Waddington",
+      "General Hugh Rose",
+      "Hamilton",
+      "Agent Fisher",
+      "Birju Bhoi",
+      "Muddobai",
+      "Renubai",
+      "Debobai"
+    ],
+    "acts_events": [
+      "Sehore sacrifice (1824)",
+      "Bundela Revolt (1842)",
+      "1857 Revolt at Neemuch",
+      "Cannon execution at Jabalpur",
+      "Battle of Kheri",
+      "Battle of Ambapani",
+      "Kala Pani transportation to Port Blair",
+      "Durga Dal",
+      "Jhanda Satyagraha (1923)",
+      "Ramakona forest disobedience (1930)",
+      "Ghoda-Dongri axe-and-blanket satyagraha",
+      "Turia forest satyagraha",
+      "Charan Paduka Massacre (1931)",
+      "Bhopal Praja Mandal",
+      "Boras firing (1949)",
+      "Tripuri INC (1939)"
+    ],
+    "places": [
+      "Sehore",
+      "Dussehra Bagh",
+      "Narsinghgarh",
+      "Neemuch",
+      "Garha-Mandla",
+      "Purwa",
+      "Jabalpur",
+      "Ramgarh",
+      "Mandla",
+      "Devharigarh",
+      "Jhansi",
+      "Bhojla",
+      "Kalpi",
+      "Gwalior",
+      "Kotah-ki-Sarai",
+      "Shivpuri",
+      "Panchmohali",
+      "Barwani",
+      "Sendhwa Ghat",
+      "Ambapani",
+      "Port Blair (Andaman)",
+      "Dhaba Bawdi",
+      "Pandhana",
+      "Khandwa",
+      "East Nimar",
+      "West Nimar",
+      "Patalpani",
+      "Mhow",
+      "Chhindwara",
+      "Betul",
+      "Ghoda-Dongri",
+      "Seoni",
+      "Turia",
+      "Chhatarpur",
+      "Singhpur",
+      "Urmil River",
+      "Sagar",
+      "Nerbudda Territories",
+      "Satpura",
+      "Vindhya",
+      "Raisen",
+      "Bhavra",
+      "Alirajpur",
+      "Victoria Hall (Jabalpur Town Hall)",
+      "Nagpur",
+      "Amjhera",
+      "Bombay-Agra Trunk Road"
+    ]
+  },
+  "missing_gaps_for_c3": [
+    "Resolve Shankar Shah/Raghunath Shah execution year (PIB 2021: 1857 vs PIB 2025: 1858) with a primary/archival source; currently flagged unresolved.",
+    "Tantia Bhil birth date/place unsubstantiated; obtain primary colonial birth/register verification and identity of companions (manuscript text truncated at 'companions like Bij...').",
+    "Full Tantia Bhil death/execution details and Patalpani shrine documentation (text truncated mid-sentence in H26-S3).",
+    "Current-affairs update: 2024 Badal Bhoi museum (Chhindwara, inaugurated 15 Nov 2024) - confirm official name, location, and any state/OSD notification.",
+    "Primary-source citations for Battle of Ambapani (11 April 1858) and Bhima Nayak Port Blair death (29 Dec 1876) - Andaman/colonial records not yet referenced.",
+    "Expand Saadat Khan (Mhow) and Raja Bakhtawar Singh / Dhaba Bawdi memorial - names appear without dates or roles.",
+    "Expand Ganjan Singh Korku and Banjari Dhal specifics (exact locality, outcome, martyr status).",
+    "Confirm MP state government commemorations/renamings (Raja Shankar Shah University, Balidan Diwas 18 Sept) via official notification.",
+    "Add cross-references to the five mapped Spectrum 2020 chapters (esp. Ch 6 People's Resistance pre-1857, Ch 7 Revolt of 1857, Ch 16 Non-Cooperation/Khilafat for 1923 Jhanda Satyagraha, Ch 19 Civil Disobedience for 1930 Jungle Satyagrahas and 1931 Charan Paduka).",
+    "Verify Chhindwara University renaming claim (chronology and official name change) - potential inconsistency to reconcile.",
+    "Chandra Shekhar Azad's Bhavra (Alirajpur) connection needs a date/event anchor beyond a passing mention.",
+    "Local-source citations for Charan Paduka Massacre (Agent Fisher, 21 martyrs, Urmil River, Singhpur) and Boras firing (14 Jan 1949, Raisen)."
+  ]
+}

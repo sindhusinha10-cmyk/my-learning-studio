@@ -1,0 +1,214 @@
+{
+  "chapter_id": "H17",
+  "title": "British Expansionist Policies, Colonial Machinery & the Great Revolt of 1857",
+  "claims": [
+    {
+      "id": "H17-C1",
+      "fact": "Warren Hastings (Governor of Bengal 1772-1785) devised the Policy of Ring Fence, a buffer zone strategy defending neighbours' borders so invasion shocks landed outside Bengal.",
+      "date": "1772-1785",
+      "actors": [
+        "Warren Hastings"
+      ],
+      "qualifications": [
+        "Buffer state strategy",
+        "Awadh as principal buffer",
+        "Cost borne by Awadh treasury"
+      ],
+      "source_hint": "Station H17-S1 manuscript text"
+    },
+    {
+      "id": "H17-C2",
+      "fact": "Awadh was maintained as the principal buffer state shielding Bengal from Maratha and Afghan incursions; Company brigades stationed inside Awadh were funded entirely by the Awadh treasury.",
+      "date": "1772-1801",
+      "actors": [
+        "Nawab of Awadh",
+        "East India Company"
+      ],
+      "qualifications": [
+        "Rohilkhand and Lower Doab ceded 1801",
+        "Final annexation 1856"
+      ],
+      "source_hint": "Station H17-S1 manuscript text"
+    },
+    {
+      "id": "H17-C3",
+      "fact": "Lord Wellesley (Governor-General 1798-1805) instituted the Subsidiary Alliance with five mandatory terms: disband native army, maintain British subsidiary force, cede territory or pay subsidy, accept British Resident, bar European employment without permission, surrender foreign relations to British mediation.",
+      "date": "1798-1805",
+      "actors": [
+        "Lord Wellesley"
+      ],
+      "qualifications": [
+        "Triggered by Napoleon's occupation of Egypt 1798",
+        "French influence surgically excised"
+      ],
+      "source_hint": "Station H17-S2 manuscript text"
+    },
+    {
+      "id": "H17-C4",
+      "fact": "Chronological roster of Subsidiary Alliances: Hyderabad (1798, first acceptor; reinforced 1800 ceding Berar and Bellary), Mysore (1799 imposed on restored Wodeyar), Tanjore (Oct 1799), Awadh (Nov 1801 ceding Rohilkhand and Lower Doab), Peshwa Baji Rao II (Dec 1802 Treaty of Bassein), Bhonsle of Berar (Dec 1803 Treaty of Deogaon), Scindia of Gwalior (Feb 1804 Treaty of Surji-Anjangaon), Holkar of Indore (1818 Treaty of Mandsaur).",
+      "date": "1798-1818",
+      "actors": [
+        "Hyderabad",
+        "Mysore",
+        "Tanjore",
+        "Awadh",
+        "Peshwa Baji Rao II",
+        "Bhonsle of Berar",
+        "Scindia of Gwalior",
+        "Holkar of Indore"
+      ],
+      "qualifications": [
+        "Awadh paid by territorial cession not cash",
+        "Treaty of Bassein provoked Second Anglo-Maratha War 1803-1805"
+      ],
+      "source_hint": "Station H17-S2 manuscript text"
+    },
+    {
+      "id": "H17-C5",
+      "fact": "Lord Hastings (Governor-General 1813-1823) declared the Policy of Paramountcy: Company authority paramount and supreme; native states' sovereignty subordinate to British Crown interest; Company reserved right to intervene in internal affairs of protected states.",
+      "date": "1813-1823",
+      "actors": [
+        "Lord Hastings (Marquess of Hastings)"
+      ],
+      "qualifications": [
+        "Overrode succession disputes",
+        "Abolished Peshwaship 1818",
+        "Drew Rajputana and Central Indian states into hierarchical network via treaties like Mandsaur 1818"
+      ],
+      "source_hint": "Station H17-S3 manuscript text"
+    },
+    {
+      "id": "H17-C6",
+      "fact": "Lord Dalhousie (Governor-General 1848-1856) applied the Doctrine of Lapse: in states created by or dependent on British sanction (sanad states), adoption to the gaddi required prior Company approval; a dependent ruler dying without natural male heir and lacking sanctioned adoption saw his state lapse to the paramount power.",
+      "date": "1848-1856",
+      "actors": [
+        "Lord Dalhousie"
+      ],
+      "qualifications": [
+        "Distinction between private inheritance and political sovereignty",
+        "Utilitarian annexationist ideology"
+      ],
+      "source_hint": "Station H17-S4 manuscript text"
+    },
+    {
+      "id": "H17-C7",
+      "fact": "Chronological roster of lapsed states under Doctrine of Lapse: Satara (1848, first lapse), Jaitpur in Bundelkhand and Sambalpur in Odisha (1849), Baghat (1850, later restored by Lord Canning), Udaipur in Rajasthan (1852, later restored), Jhansi (1853, Raja Gangadhar Rao died; adopted son Anand Rao renamed Damodar Rao rejected, igniting Rani Lakshmibai's resistance), Nagpur (1854).",
+      "date": "1848-1854",
+      "actors": [
+        "Satara",
+        "Jaitpur",
+        "Sambalpur",
+        "Baghat",
+        "Udaipur",
+        "Jhansi (Rani Lakshmibai)",
+        "Nagpur"
+      ],
+      "qualifications": [
+        "Baghat and Udaipur later restored",
+        "Jhansi lapse sparked Rani Lakshmibai's resistance"
+      ],
+      "source_hint": "Station H17-S4 manuscript text"
+    },
+    {
+      "id": "H17-C8",
+      "fact": "Awadh annexed in 1856 on charge of misgovernment, not under Doctrine of Lapse.",
+      "date": "1856",
+      "actors": [
+        "Awadh",
+        "Lord Dalhousie"
+      ],
+      "qualifications": [
+        "Capped the annexation policy",
+        "Cumulative dispossession fuelled the Great Revolt of 1857"
+      ],
+      "source_hint": "Station H17-S4 manuscript text & Figure H17.1 synthesis"
+    },
+    {
+      "id": "H17-C9",
+      "fact": "Three sequential instruments of Company expansion compared: Ring Fence (Warren Hastings 1772-1785) defended neighbour borders with cost on buffer state treasury; Subsidiary Alliance (Wellesley 1798-1805) imposed contractual vassalage with cost on ceded districts/subsidy; Doctrine of Lapse (Dalhousie 1848-1854) extinguished states with cost borne by annexed dynasty.",
+      "date": "1772-1856",
+      "actors": [
+        "Warren Hastings",
+        "Lord Wellesley",
+        "Lord Dalhousie"
+      ],
+      "qualifications": [
+        "Bridged chronologically by Policy of Paramountcy (Lord Hastings 1813-1823)",
+        "MP application: Scindia 1804, Holkar 1818 under Subsidiary Alliance; Jaitpur 1849, Jhansi 1853 under Lapse"
+      ],
+      "source_hint": "Figure H17.1 Comparative Matrix"
+    },
+    {
+      "id": "H17-C10",
+      "fact": "Policy of Paramountcy (Lord Hastings 1813-1823) converted alliance into hierarchy and licensed lapse jurisprudence; cumulative dispossession of dynasties (Satara to Awadh) supplied political fuel for the Great Revolt of 1857.",
+      "date": "1813-1857",
+      "actors": [
+        "Lord Hastings",
+        "Lord Dalhousie"
+      ],
+      "qualifications": [
+        "Synthesis statement from Figure H17.1"
+      ],
+      "source_hint": "Figure H17.1 synthesis"
+    }
+  ],
+  "entities": [
+    "Warren Hastings",
+    "Lord Wellesley",
+    "Lord Hastings (Marquess of Hastings)",
+    "Lord Dalhousie",
+    "Lord Canning",
+    "Nawab of Awadh",
+    "Rani Lakshmibai of Jhansi",
+    "Peshwa Baji Rao II",
+    "Scindia of Gwalior",
+    "Holkar of Indore",
+    "Bhonsle of Berar",
+    "Hyderabad",
+    "Mysore",
+    "Tanjore",
+    "Satara",
+    "Jaitpur (Bundelkhand)",
+    "Sambalpur (Odisha)",
+    "Baghat",
+    "Udaipur (Rajasthan)",
+    "Nagpur",
+    "Awadh (Oudh)",
+    "Policy of Ring Fence",
+    "Subsidiary Alliance",
+    "Policy of Paramountcy",
+    "Doctrine of Lapse",
+    "Government of India Act 1858",
+    "Treaty of Bassein (1802)",
+    "Treaty of Surji-Anjangaon (1804)",
+    "Treaty of Deogaon (1803)",
+    "Treaty of Mandsaur (1818)",
+    "Meerut",
+    "Delhi",
+    "Bundelkhand",
+    "Mahakoshal",
+    "Madhya Pradesh",
+    "Maratha Confederacy",
+    "East India Company",
+    "British Crown",
+    "Civil Services",
+    "Police",
+    "Army",
+    "Steel Frame"
+  ],
+  "missing_gaps_for_c3": [
+    "Detailed coverage of Colonial Administrative Machinery: 'Steel Frame' (Civil Services, Police, Army) - not in provided text",
+    "Government of India Act 1858: Post-Revolt Administrative Reorganization - not in provided text",
+    "Subjugation of Princely States (General and specific to Madhya Pradesh) - only partial MP references in matrix",
+    "The 1857 Revolt in Madhya Pradesh: Bundelkhand-Mahakoshal Region - not covered in provided text",
+    "Multi-Dimensional Causes of the 1857 Revolt (Economic, Political, Administrative, Socio-Religious, Military) - not covered",
+    "Outbreak and Geographic Spread of the Revolt: Meerut to Delhi - not covered",
+    "Epicenters of Revolt and Key Leadership Matrix - not covered",
+    "Nature of the 1857 Revolt: Characterizations and Interpretations - not covered",
+    "Causes of Failure of the 1857 Revolt - not covered",
+    "Historiographical Debates on the Great Revolt of 1857 - not covered",
+    "Primary source references (sanads, treaties, proclamations, despatches) - absent",
+    "Current affairs linkages (MPSC/UPSC recent questions, anniversaries, commemorations) - absent",
+    "Madhya Pradesh specific data: rebel leaders, battles, repression, aftermath in Bundelkhand-Mahakoshal - absent"
+  ]
+}

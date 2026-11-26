@@ -1,0 +1,399 @@
+{
+  "chapter_id": "H22",
+  "title": "Peasant, Tribal and Working Class Movements",
+  "claims": [
+    {
+      "id": "H22-C1",
+      "fact": "The Indigo Revolt (1859-1860) in Bengal was led by Digambar Biswas and Bishnu Biswas; ryots collectively refused to accept advance contracts (Dadon) or sow indigo, repulsing planters' armed retainers.",
+      "date": "1859-1860",
+      "actors": [
+        "Digambar Biswas",
+        "Bishnu Biswas",
+        "ryots of Nadia district",
+        "planters' lathiyals"
+      ],
+      "qualifications": "Supported by intelligentsia: Harish Chandra Mukherjee in The Hindoo Patriot, Dinabandhu Mitra's play Nil Darpan (translated by Michael Madhusudan Dutt, published by Rev. James Long).",
+      "source_hint": "Station H22-S1"
+    },
+    {
+      "id": "H22-C2",
+      "fact": "The Indigo Commission (1860) declared indigo cultivation non-remunerative, ending the planter regime in Bengal.",
+      "date": "1860",
+      "actors": [
+        "Indigo Commission"
+      ],
+      "qualifications": "Outcome of the Indigo Revolt; commission's finding led to collapse of forced indigo cultivation.",
+      "source_hint": "Station H22-S1"
+    },
+    {
+      "id": "H22-C3",
+      "fact": "The Pabna Agrarian Unrest (1873-1876) in East Bengal saw peasants form the Pabna Agrarian League to resist illegal rent hikes (Abwabs) by zamindars, using rent strikes and court litigation.",
+      "date": "1873-1876",
+      "actors": [
+        "Pabna Agrarian League",
+        "peasants",
+        "zamindars"
+      ],
+      "qualifications": "Peasants declared themselves 'Queen's ryots'; led to enactment of Bengal Tenancy Act of 1885.",
+      "source_hint": "Station H22-S1"
+    },
+    {
+      "id": "H22-C4",
+      "fact": "The Deccan Riots (1875) in Pune and Ahmednagar involved peasants revolting against Marwari and Gujarati moneylenders (Sowkars) who expropriated lands via inflated mortgage debts; rioters publicly burned debt bonds and mortgage deeds.",
+      "date": "1875",
+      "actors": [
+        "peasants of Pune and Ahmednagar",
+        "Marwari and Gujarati moneylenders (Sowkars)"
+      ],
+      "qualifications": "Resulted in Deccan Agriculturists' Relief Act of 1879.",
+      "source_hint": "Station H22-S1"
+    },
+    {
+      "id": "H22-C5",
+      "fact": "The UP Kisan Sabha was formed in 1918 by Gauri Shankar Mishra and Indra Narayan Dwivedi; Baba Ramchandra organized Oudh peasants against Bedakhli (eviction).",
+      "date": "1918",
+      "actors": [
+        "Gauri Shankar Mishra",
+        "Indra Narayan Dwivedi",
+        "Baba Ramchandra",
+        "Oudh peasants"
+      ],
+      "qualifications": "Early 20th-century peasant organization preceding broader Kisan Sabha movement.",
+      "source_hint": "Station H22-S2"
+    },
+    {
+      "id": "H22-C6",
+      "fact": "The Eka Movement (Unity Movement) in northern UP (1921) was led by Madari Pasi, radicalizing peasant resistance.",
+      "date": "1921",
+      "actors": [
+        "Madari Pasi",
+        "peasants of northern UP"
+      ],
+      "qualifications": "Part of early 1920s peasant agitations.",
+      "source_hint": "Station H22-S2"
+    },
+    {
+      "id": "H22-C7",
+      "fact": "The Bardoli Satyagraha (1928) in Gujarat protested a 22% land tax hike; Vallabhbhai Patel organized total tax refusal, earning the title 'Sardar' from women of Bardoli; the Maxwell-Broomfield Commission reduced the hike to 6.03%.",
+      "date": "1928",
+      "actors": [
+        "Vallabhbhai Patel",
+        "peasants of Bardoli taluk",
+        "Maxwell-Broomfield Commission"
+      ],
+      "qualifications": "Successful non-violent resistance; Patel's leadership elevated his national stature.",
+      "source_hint": "Station H22-S2"
+    },
+    {
+      "id": "H22-C8",
+      "fact": "The All India Kisan Sabha (AIKS) was founded at Lucknow in April 1936 with Swami Sahjanand Saraswati as President and N.G. Ranga as General Secretary; it published the Kisan Manifesto demanding abolition of Zamindari.",
+      "date": "April 1936",
+      "actors": [
+        "Swami Sahjanand Saraswati",
+        "N.G. Ranga",
+        "All India Kisan Sabha"
+      ],
+      "qualifications": "Founded during Lucknow Congress session; marked national consolidation of peasant movement.",
+      "source_hint": "Station H22-S2"
+    },
+    {
+      "id": "H22-C9",
+      "fact": "The Tebhaga Movement (1946-1947) in Bengal mobilized sharecroppers (Bargadars) via the Bengal Provincial Kisan Sabha to demand two-thirds share of produce instead of half, based on the Floud Commission report.",
+      "date": "1946-1947",
+      "actors": [
+        "Bengal Provincial Kisan Sabha",
+        "Bargadars (sharecroppers)"
+      ],
+      "qualifications": "Post-WWII peasant upsurge; contributed to post-independence zamindari abolition.",
+      "source_hint": "Station H22-S2"
+    },
+    {
+      "id": "H22-C10",
+      "fact": "The Santhal Hul (1855-1856) in the Damin-i-Koh tract of the Rajmahal Hills was led by Sidhu and Kanhu Murmu (with Chand and Bhairav); 30,000 Santhals attacked moneylenders, police stations, and railways; over 15,000 were killed by British troops under Major Burroughs.",
+      "date": "1855-1856",
+      "actors": [
+        "Sidhu Murmu",
+        "Kanhu Murmu",
+        "Chand",
+        "Bhairav",
+        "Santhal tribespeople",
+        "Major Burroughs",
+        "British troops"
+      ],
+      "qualifications": "Rebellion forced creation of Santhal Parganas district under Regulation XXXVII of 1855, prohibiting non-tribal land transfer.",
+      "source_hint": "Station H22-S3"
+    },
+    {
+      "id": "H22-C11",
+      "fact": "The Munda Ulgulan (1899-1900) in Chotanagpur was led by Birsa Munda ('Dharti Aba') against erosion of Khuntkatti communal landholding by Christian missionaries and Thikadars; Birsa proclaimed Munda sovereignty, attacked British police stations and contractors; arrested February 1900, died of cholera in Ranchi Jail on 9 June 1900.",
+      "date": "1899-1900",
+      "actors": [
+        "Birsa Munda",
+        "Munda tribespeople",
+        "Christian missionaries",
+        "Thikadars",
+        "British authorities"
+      ],
+      "qualifications": "Resulted in Chotanagpur Tenancy Act (CNTA) of 1908, legalizing Khuntkatti rights and outlawing bonded labor.",
+      "source_hint": "Station H22-S3"
+    },
+    {
+      "id": "H22-C12",
+      "fact": "The Bhil Revolts (1818-1831) in Khandesh, Nimar, and Dhar featured guerrilla warfare under leaders Chil Nayak and Hiriya Bhil; in 1825 Captain Outram raised the Bhil Corps combining pacification with recruitment.",
+      "date": "1818-1831",
+      "actors": [
+        "Chil Nayak",
+        "Hiriya Bhil",
+        "Bhil tribespeople",
+        "Captain Outram"
+      ],
+      "qualifications": "Early resistance to British annexation after Third Anglo-Maratha War.",
+      "source_hint": "Station H22-S4"
+    },
+    {
+      "id": "H22-C13",
+      "fact": "Bhima Nayak mobilized thousands of Bhils during 1857 in Barwani and Nimar, ambushing British military convoys; captured in 1867, deported to Cellular Jail in Port Blair where he attained martyrdom.",
+      "date": "1857-1867",
+      "actors": [
+        "Bhima Nayak",
+        "Bhils of Barwani and Nimar",
+        "British authorities"
+      ],
+      "qualifications": "Hero of Nimar; linked 1857 revolt with tribal resistance.",
+      "source_hint": "Station H22-S4"
+    },
+    {
+      "id": "H22-C14",
+      "fact": "Tantia Bhil ('Robin Hood of Nimar') fought colonial authorities for twelve years (1878-1889) across Khandwa, Hoshangabad, and Dhar, seizing treasury shipments to distribute food grains and wealth to starving tribal families; executed at Jabalpur Jail on 4 December 1889.",
+      "date": "1878-1889",
+      "actors": [
+        "Tantia Bhil",
+        "tribal families",
+        "British authorities"
+      ],
+      "qualifications": "4 December commemorated annually by Madhya Pradesh government as Tantia Mama Martyrdom Day.",
+      "source_hint": "Station H22-S4"
+    },
+    {
+      "id": "H22-C15",
+      "fact": "Gond Dynasty Revolts included Shankar Shah and Raghunath Shah at Garha-Mandla (1857), who sacrificed their lives resisting British subjugation of their ancestral Gond kingdom.",
+      "date": "1857",
+      "actors": [
+        "Shankar Shah",
+        "Raghunath Shah",
+        "Gond royalty"
+      ],
+      "qualifications": "Part of 1857 uprising in Central India.",
+      "source_hint": "Station H22-S4"
+    },
+    {
+      "id": "H22-C16",
+      "fact": "The Turia Jungle Satyagraha (Seoni, 1930) led by Muka Lohar and Durga Shankar Mehta saw thousands of tribal peasants enter reserved forests on 9 October 1930 to cut grass; British police opened fire, killing tribal women Gona Bai, Resso Bai, and Mudde Bai.",
+      "date": "9 October 1930",
+      "actors": [
+        "Muka Lohar",
+        "Durga Shankar Mehta",
+        "tribal peasants",
+        "Gona Bai",
+        "Resso Bai",
+        "Mudde Bai",
+        "British police"
+      ],
+      "qualifications": "Part of Civil Disobedience Movement; protested Indian Forest Act of 1927.",
+      "source_hint": "Station H22-S5"
+    },
+    {
+      "id": "H22-C17",
+      "fact": "The Ghoda-Dongri Jungle Satyagraha (Betul, 1930) involved Gond and Korku tribals led by Ganjan Singh Korku assembling at Ghoda-Dongri with bamboo axes and grass sickles, surrounding colonial timber depots and defying forest guard monopolies.",
+      "date": "1930",
+      "actors": [
+        "Ganjan Singh Korku",
+        "Gond and Korku tribals"
+      ],
+      "qualifications": "Parallel forest satyagraha in Betul district.",
+      "source_hint": "Station H22-S5"
+    },
+    {
+      "id": "H22-C18",
+      "fact": "The Charan Paduka Massacre (Chhatarpur, 14 January 1931) occurred when a peaceful gathering on Makar Sankranti at Charan Paduka ground on the Urmil River was fired upon by British Political Agent Fisher, killing 21 persons; known as the 'Jallianwala Bagh of Madhya Pradesh'.",
+      "date": "14 January 1931",
+      "actors": [
+        "Political Agent Fisher",
+        "peaceful gathering",
+        "victims"
+      ],
+      "qualifications": "Commemorated as a major atrocity in MP's freedom struggle.",
+      "source_hint": "Station H22-S5"
+    },
+    {
+      "id": "H22-C19",
+      "fact": "The All India Trade Union Congress (AITUC) was founded in Bombay in 1920, presided over by Lala Lajpat Rai, with N.M. Joshi as founding General Secretary.",
+      "date": "1920",
+      "actors": [
+        "Lala Lajpat Rai",
+        "N.M. Joshi",
+        "AITUC founders"
+      ],
+      "qualifications": "First national trade union federation in India.",
+      "source_hint": "Station H22-S6"
+    },
+    {
+      "id": "H22-C20",
+      "fact": "The Indian Trade Unions Act (Act XVI) of 1926 provided formal legal recognition and civil/criminal immunity to registered trade unions for bona fide trade disputes.",
+      "date": "1926",
+      "actors": [
+        "British Indian legislature"
+      ],
+      "qualifications": "Legal framework for trade union activity.",
+      "source_hint": "Station H22-S6"
+    },
+    {
+      "id": "H22-C21",
+      "fact": "The Bombay Textile General Strike (1928) led by the Girni Kamgar Union (Red Flag) immobilized 150,000 workers for six months against wage reductions.",
+      "date": "1928",
+      "actors": [
+        "Girni Kamgar Union",
+        "150,000 textile workers",
+        "mill owners"
+      ],
+      "qualifications": "Major industrial action highlighting communist influence in labor movement.",
+      "source_hint": "Station H22-S6"
+    },
+    {
+      "id": "H22-C22",
+      "fact": "The Meerut Conspiracy Case (1929) saw the British arrest 31 prominent labor leaders, including British communists Philip Spratt and Ben Bradley.",
+      "date": "1929",
+      "actors": [
+        "Philip Spratt",
+        "Ben Bradley",
+        "31 labor leaders",
+        "British authorities"
+      ],
+      "qualifications": "Attempt to suppress communist influence in Indian trade unionism.",
+      "source_hint": "Station H22-S6"
+    },
+    {
+      "id": "H22-C23",
+      "fact": "The Rampa Rebellion (1922-1924) in Andhra was led by Alluri Sitarama Raju, waging guerrilla war against the 1882 Madras Forest Act.",
+      "date": "1922-1924",
+      "actors": [
+        "Alluri Sitarama Raju",
+        "tribal rebels",
+        "British authorities"
+      ],
+      "qualifications": "Mentioned in the subaltern resistance matrix; not detailed in station text.",
+      "source_hint": "Figure H22.1 matrix"
+    }
+  ],
+  "entities": [
+    "Digambar Biswas",
+    "Bishnu Biswas",
+    "Harish Chandra Mukherjee",
+    "Dinabandhu Mitra",
+    "Michael Madhusudan Dutt",
+    "Rev. James Long",
+    "Indigo Commission",
+    "Pabna Agrarian League",
+    "Bengal Tenancy Act 1885",
+    "Deccan Riots",
+    "Deccan Agriculturists' Relief Act 1879",
+    "Gauri Shankar Mishra",
+    "Indra Narayan Dwivedi",
+    "Baba Ramchandra",
+    "Madari Pasi",
+    "Vallabhbhai Patel",
+    "Bardoli Satyagraha",
+    "Maxwell-Broomfield Commission",
+    "Swami Sahjanand Saraswati",
+    "N.G. Ranga",
+    "All India Kisan Sabha",
+    "Kisan Manifesto",
+    "Tebhaga Movement",
+    "Bargadars",
+    "Floud Commission",
+    "Sidhu Murmu",
+    "Kanhu Murmu",
+    "Birsa Munda",
+    "Santhal Hul",
+    "Munda Ulgulan",
+    "Chotanagpur Tenancy Act 1908",
+    "Khuntkatti",
+    "Chil Nayak",
+    "Hiriya Bhil",
+    "Captain Outram",
+    "Bhil Corps",
+    "Bhima Nayak",
+    "Tantia Bhil",
+    "Shankar Shah",
+    "Raghunath Shah",
+    "Muka Lohar",
+    "Durga Shankar Mehta",
+    "Gona Bai",
+    "Resso Bai",
+    "Mudde Bai",
+    "Ganjan Singh Korku",
+    "Political Agent Fisher",
+    "Charan Paduka Massacre",
+    "Lala Lajpat Rai",
+    "N.M. Joshi",
+    "All India Trade Union Congress (AITUC)",
+    "Indian Trade Unions Act 1926",
+    "Girni Kamgar Union",
+    "Bombay Textile General Strike",
+    "Meerut Conspiracy Case",
+    "Philip Spratt",
+    "Ben Bradley",
+    "Alluri Sitarama Raju",
+    "Rampa Rebellion",
+    "Indian Forest Act 1927",
+    "Regulation XXXVII of 1855",
+    "Santhal Parganas",
+    "Damin-i-Koh",
+    "Rajmahal Hills",
+    "Chotanagpur",
+    "Ranchi",
+    "Khandesh",
+    "Nimar",
+    "Dhar",
+    "Barwani",
+    "Cellular Jail Port Blair",
+    "Jabalpur",
+    "Garha-Mandla",
+    "Seoni",
+    "Betul",
+    "Chhatarpur",
+    "Urmil River",
+    "Bombay",
+    "Lucknow",
+    "Bengal",
+    "Gujarat",
+    "UP",
+    "Oudh",
+    "Madhya Pradesh",
+    "Central Provinces"
+  ],
+  "missing_gaps_for_c3": [
+    "Primary source: Nil Darpan (play) by Dinabandhu Mitra (1860) – full text or critical edition.",
+    "Primary source: Indigo Commission Report (1860) – official proceedings and findings.",
+    "Primary source: Bengal Tenancy Act (1885) – legislative text and amendment history.",
+    "Primary source: Deccan Agriculturists' Relief Act (1879) – act and implementation records.",
+    "Primary source: Chotanagpur Tenancy Act (1908) – provisions on Khuntkatti rights and bonded labor prohibition.",
+    "Primary source: Indian Forest Act (1927) – sections criminalizing tribal forest use.",
+    "Primary source: Indian Trade Unions Act (1926) – Act XVI text and subsequent amendments.",
+    "Primary source: Meerut Conspiracy Case (1929) – trial transcripts, judgments, and defense arguments.",
+    "Primary source: Floud Commission Report (1939-40) – recommendations on sharecropping in Bengal.",
+    "Primary source: Kisan Manifesto (1936) – AIKS founding document.",
+    "Primary source: Rampa Rebellion records – Alluri Sitarama Raju's proclamations, British military reports.",
+    "Current affairs: Madhya Pradesh government's annual Tantia Mama Martyrdom Day (4 Dec) commemorations and tribal welfare schemes.",
+    "Current affairs: Charan Paduka Massacre memorial status and annual observances in Chhatarpur.",
+    "Current affairs: Implementation of Forest Rights Act (2006) in Madhya Pradesh and impact on tribal forest satyagraha legacy.",
+    "Current affairs: Recent labor law reforms (2020 Labour Codes) and their effect on trade union rights established by AITUC.",
+    "Current affairs: Historiographical debates on subaltern resistance (e.g., Guha's Subaltern Studies, recent revisions).",
+    "MP-specific: Status of forest satyagraha sites (Turia, Ghoda-Dongri) as heritage monuments.",
+    "MP-specific: Tribal displacement and rehabilitation policies in Madhya Pradesh post-independence.",
+    "Missing detail: Comprehensive coverage of Kol Revolt (1831-32), Ho Revolt (1820-21), and other tribal uprisings not in manuscript.",
+    "Missing detail: Women's participation in peasant movements beyond Bardoli (e.g., Tebhaga women's role).",
+    "Missing detail: Communist Party of India's role in organizing AIKS and Tebhaga beyond 1936.",
+    "Missing detail: Post-1947 continuation of peasant struggles (e.g., Telangana Armed Struggle, Naxalbari)."
+  ]
+}

@@ -37,6 +37,7 @@ COARENA_FREE_MODELS = {
 }
 
 GEMINI_FREE_MODELS = {
+    "gemini-3.8-flash",
     "gemini-2.5-flash",
     "gemini-2.0-flash",
     "gemini-2.0-flash-lite",
@@ -122,14 +123,14 @@ ROLE_ROUTES = {
         ("opencode", "deepseek-v4.1-flash-free"),
     ],
     "research": [
-        ("gemini", "gemini-2.5-flash"),
-        ("openrouter", "google/gemma-4-31b-it:free"),
+        ("gemini", "gemini-3.8-flash"),
         ("openrouter", "nvidia/nemotron-3-ultra-550b-a55b:free"),
-        ("kilo", "kilo-auto/free"),
+        ("openrouter", "baidu/ernie-5.5-flash-preview:free"),
+        ("openrouter", "google/gemma-4-31b-it:free"),
         ("cloudflare", "@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
     ],
     "extraction": [
-        ("gemini", "gemini-2.5-flash"),
+        ("gemini", "gemini-3.8-flash"),
         ("openrouter", "baidu/ernie-5.5-flash-preview:free"),
         ("openrouter", "google/gemma-4-26b-a4b-it:free"),
         ("cloudflare", "@cf/qwen/qwen2.5-coder-32b-instruct"),

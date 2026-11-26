@@ -1,0 +1,307 @@
+{
+  "chapters": [
+    {
+      "file": "history/book/16-advent-europeans-expansion-v2.html",
+      "title": "Advent of Europeans and British Territorial Expansion (1498-1849)",
+      "h2_headings": [
+        "A Licence to Sail: The Portuguese Maritime Tollgate and Choke-Point Monopoly",
+        "How Warehouses Became Fortified Presidencies: The Factory Diplomacy Ratchet",
+        "Troops for a Throne: The Carnatic Wars and the Invention of Kingmaker Imperialism",
+        "The Revenue and the Palace: Plassey, Buxar, and the Dual Government of Bengal",
+        "Two Reformed Armies: Subjugation of Mysore and the Maratha Confederacy",
+        "The Treaty and the Annexation: Annexation of Sindh and the Fall of the Sikh Empire",
+        "Master Chronology and Treaty Matrix (1498-1849)"
+      ],
+      "svg_count": 0,
+      "img_srcs": [
+        "/history/assets/svg/svg-h16-s1-trade-routes-map.svg",
+        "/history/assets/svg/svg-h16-s2-dutch-english-expansion.svg",
+        "/history/assets/svg/svg-h16-s3-carnatic-wars-stepper.svg",
+        "/history/assets/svg/svg-h16-s4-bengal-diwani-flow.svg",
+        "/history/assets/svg/svg-h16-s5-mysore-maratha-matrix.svg",
+        "/history/assets/svg/svg-h16-s6-annexation-frontiers.svg"
+      ],
+      "phase_boxes_to_strip": 38,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/16-advent-europeans-expansion.html",
+      "title": "Advent of Europeans and British Territorial Expansion (1498-1857)",
+      "h2_headings": [
+        "1. Oceanic Catalyst and the Five European Mercantile Entrants (1498-1740)",
+        "2. Anglo-French Duel and the Three Carnatic Wars (1746-1763)",
+        "3. Conquest of Bengal: From Plassey Conspiracy to the Dual Government of 1765",
+        "4. Subjugation of Southern and Central Powers: Mysore (1767-1799) and Marathas (1775-1818)",
+        "5. Frontier Consolidation: Sindh (1843) and the Two Anglo-Sikh Wars (1845-1849)",
+        "6. Madhya Pradesh Flashpoints (1817-1819), Master Treaty Matrix &amp; Mains Engineering",
+        "MPPSC Mains Answer Writing Practice"
+      ],
+      "svg_count": 2,
+      "img_srcs": [
+        "../assets/img/h13-maratha-military-logistics.jpg"
+      ],
+      "phase_boxes_to_strip": 48,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/17-great-revolt-1857.html",
+      "title": "British Expansionist Policies, Colonial Machinery &amp; the Great Revolt of 1857",
+      "h2_headings": [
+        "1. The Policy of Ring Fence: Buffer State Defence at Ally Expense",
+        "2. Subsidiary Alliance: Disarmament Treaty Architecture of Lord Wellesley",
+        "3. Policy of Paramountcy: Subordinating Princely Sovereignty to the Crown Interest",
+        "4. Doctrine of Lapse: Annexation Jurisprudence and the Awadh Exception (1848 to 1856)",
+        "5. The Steel Frame: Civil Services, Police, Army, and the Government of India Act 1858",
+        "6. Subjugation of Madhya Pradesh Princely States &amp; MPPSC Model Answers",
+        "7. Multi-Dimensional Causation of 1857",
+        "8. Outbreak and Geographic Spread: Meerut to Delhi",
+        "9. Epicenters of Revolt: Leadership Matrix",
+        "10. 1857 Revolt in Madhya Pradesh: Bundelkhand-Mahakoshal Fire",
+        "11. Nature, Causes of Failure, and Historiographical Debates",
+        "MPPSC Mains Answer Writing Practice: The Great Revolt of 1857"
+      ],
+      "svg_count": 3,
+      "img_srcs": [
+        "../assets/img/h17-revolt-1857-blowing-from-guns.jpg"
+      ],
+      "phase_boxes_to_strip": 88,
+      "trap_boxes_to_strip": 12
+    },
+    {
+      "file": "history/book/18-socio-religious-reform-movements.html",
+      "title": "Socio-Religious Reform Movements",
+      "h2_headings": [
+        "1. Bengal Renaissance and Raja Ram Mohan Roy (Brahmo Samaj)",
+        "2. Dayananda Saraswati and the Arya Samaj Movement",
+        "3. Ramakrishna Paramahamsa and Swami Vivekananda",
+        "4. Western India and Subaltern Reforms: Jyotirao Phule",
+        "5. Islamic Reform Movements: Aligarh Movement",
+        "6. Social Reform Legislation and Women's Emancipation Matrix"
+      ],
+      "svg_count": 1,
+      "img_srcs": [],
+      "phase_boxes_to_strip": 48,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/19-early-nationalism-inc.html",
+      "title": "Early Nationalism and the Indian National Congress (1885-1907)",
+      "h2_headings": [
+        "1. Pre-Congress Political Associations and Safety Valve Controversy",
+        "2. The Moderate Phase (1885-1905): Constitutionalism and 3Ps",
+        "3. Economic Critique of Colonialism: Drain of Wealth",
+        "4. Rise of Militant Nationalism: Lal-Bal-Pal and Aurobindo",
+        "5. Partition of Bengal (1905) and the Swadeshi Movement",
+        "6. Surat Split (1907) and Colonial Repression"
+      ],
+      "svg_count": 1,
+      "img_srcs": [],
+      "phase_boxes_to_strip": 48,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/20-gandhian-era-mass-movements.html",
+      "title": "The Gandhian Era and Mass Movements (1915-1942)",
+      "h2_headings": [
+        "1. Gandhi's Arrival and Early Local Satyagrahas",
+        "2. Rowlatt Satyagraha, Jallianwala Bagh, and Hunter Committee",
+        "3. Non-Cooperation Movement and Khilafat Agitation (1920-1922)",
+        "4. Chauri Chaura Incident and the Swarajist Interlude",
+        "5. Civil Disobedience Movement, Dandi March, and RTCs",
+        "6. Quit India Movement (1942) and 'Do or Die' Mandate"
+      ],
+      "svg_count": 1,
+      "img_srcs": [],
+      "phase_boxes_to_strip": 48,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/21-revolutionary-movements.html",
+      "title": "Revolutionary Movements for Indian Independence",
+      "h2_headings": [
+        "1. First Phase in Bengal and Maharashtra (1902-1917)",
+        "2. Revolutionary Activities Abroad: Ghadar and Komagata Maru",
+        "3. Inter-War Transformation: HRA and Kakori Action (1925)",
+        "4. HSRA and Bhagat Singh: Ideological Evolution to Socialism",
+        "5. Surya Sen and the Chittagong Armoury Raid (1930)",
+        "6. Central India and Chandrashekhar Azad (Bhavra, MP)"
+      ],
+      "svg_count": 1,
+      "img_srcs": [],
+      "phase_boxes_to_strip": 48,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/22-peasant-tribal-trade-union.html",
+      "title": "Peasant, Tribal and Working Class Movements",
+      "h2_headings": [
+        "1. Early Agrarian Revolts: Indigo, Pabna, and Deccan Riots",
+        "2. Twentieth-Century Peasant Agitations: Kisan Sabhas to Tebhaga",
+        "3. Tribal Resistance in Eastern India: Santhal Hul and Munda Ulgulan",
+        "4. Tribal Resistance in Central India & MP: Bhil and Gond Revolts",
+        "5. Forest Satyagrahas of Madhya Pradesh: Turia and Ghoda-Dongri (1930)",
+        "6. Rise of the Working Class and Trade Unionism (AITUC)"
+      ],
+      "svg_count": 1,
+      "img_srcs": [],
+      "phase_boxes_to_strip": 48,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/23-subhas-bose-ina-final-surge.html",
+      "title": "Subhas Chandra Bose, the INA and the Final Surge",
+      "h2_headings": [
+        "1. Ideological Rift: Tripuri Crisis (1939, MP) and Forward Bloc",
+        "2. The Great Escape and Bose in Europe (1941-1943)",
+        "3. Indian National Army and Arzi Hukumat-e-Azad Hind",
+        "4. Imphal-Kohima Campaigns and the Retreat",
+        "5. INA Trials at Red Fort and Popular Mass Explosion (1945-1946)",
+        "6. The Royal Indian Navy (RIN) Mutiny of February 1946"
+      ],
+      "svg_count": 1,
+      "img_srcs": [],
+      "phase_boxes_to_strip": 48,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/24-partition-independence-integration.html",
+      "title": "Partition, Independence and Integration of Princely States",
+      "h2_headings": [
+        "1. Post-War Constitutional Missions (1945-1946)",
+        "2. Communal Holocaust: Direct Action Day (1946)",
+        "3. Mountbatten Plan and the Indian Independence Act 1947",
+        "4. Partition Trauma and the Radcliffe Boundary Commission",
+        "5. Integration of Princely States: Patel and V.P. Menon",
+        "6. Integration and Evolution of Madhya Pradesh Princely States (1947-1956)"
+      ],
+      "svg_count": 1,
+      "img_srcs": [],
+      "phase_boxes_to_strip": 48,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/25-major-dynasties-of-madhya-pradesh.html",
+      "title": "Major Dynasties of Madhya Pradesh",
+      "h2_headings": [
+        "1. Classical Medieval Foundations: Dhar, Jejakabhukti, Tripuri and Gopachal",
+        "2. Gondwana Kingdom of Garha-Mandla: Sangram Shah and Rani Durgavati",
+        "3. Bundelas of Orchha and Panna, and the Baghelas of Bandhavgarh-Rewa",
+        "4. Holkar Dynasty: Malhar Rao, Punyashlok Ahilyabai and Yashwant Rao Holkar",
+        "5. Scindia Dynasty: Ranoji, Mahadji, Daulat Rao and Modern Gwalior",
+        "6. Bhopal Princely State: Dost Mohammad Khan and the Four Begums (1819-1926)",
+        "MPPSC Mains Answer Writing Practice"
+      ],
+      "svg_count": 2,
+      "img_srcs": [],
+      "phase_boxes_to_strip": 48,
+      "trap_boxes_to_strip": 7
+    },
+    {
+      "file": "history/book/26-tribal-and-regional-freedom-fighters-of-mp.html",
+      "title": "Tribal and Regional Freedom Fighters of Madhya Pradesh",
+      "h2_headings": [
+        "1. Gondwana and Bundelkhand Martyrdoms: Shankar Shah, Avantibai, Jhalkari Bai and Girdhari Bai",
+        "2. Bhima Nayak and Khajya Nayak: Masters of the Sendhwa Ghat Corridor",
+        "3. Tantia Bhil (Tantia Mama): Subaltern Resistance in Nimar and Satpura",
+        "4. Badal Bhoi (Chhindwara) and the Satpura Jungle Satyagrahas (1923-1940)",
+        "5. Jhanda Satyagraha (1923), Charan Paduka Massacre (1931) and Praja Mandals",
+        "MPPSC Mains Answer Writing Practice"
+      ],
+      "svg_count": 1,
+      "img_srcs": [],
+      "phase_boxes_to_strip": 40,
+      "trap_boxes_to_strip": 6
+    }
+  ],
+  "image_repo_jpgs": [
+    "image repo/01 chapter/Archer_shooting_British_collector_20261025192023.jpg",
+    "image repo/01 chapter/Armed_standoff_at_Cossijurah_20261025192013.jpg",
+    "image repo/01 chapter/Assembly_holds_first_session_20261025191918.jpg",
+    "image repo/01 chapter/Battle_of_Buxar_military_engagement_20261025192054.jpg",
+    "image repo/01 chapter/Colonial_troops_ambushing_villagers_20261025192009.jpg",
+    "image repo/01 chapter/Commander_directs_artillery_duri…_20261025192057.jpg",
+    "image repo/01 chapter/Constituent_Assembly_holds_first…_20261025191850.jpg",
+    "image repo/01 chapter/Delegation_reading_to_Viceroy_20261025191950.jpg",
+    "image repo/01 chapter/Demonstrators_confronting_Simon_…_20261025191946.jpg",
+    "image repo/01 chapter/Emperor_hands_scroll_to_Clive_20261025192052.jpg",
+    "image repo/01 chapter/Hoare_presents_legislative_bill_…_20261025191925.jpg",
+    "image repo/01 chapter/Indian_members_at_legislative_co…_20261025192002.jpg",
+    "image repo/01 chapter/Judge_glaring_at_Raja_Nandakumar_20261025192029.jpg",
+    "image repo/01 chapter/Leaders_at_Karachi_Congress_session_20261025192039.jpg",
+    "image repo/01 chapter/Leaders_reviewing_wartime_treaty…_20261025191911.jpg",
+    "image repo/01 chapter/Lord_Cornwallis_dominating_colon…_20261025191935.jpg",
+    "image repo/01 chapter/Man_drafting_Indian_Penal_Code_20261025192046.jpg",
+    "image repo/01 chapter/Man_holding_bow_on_hill_20261025191928.jpg",
+    "image repo/01 chapter/Men_arguing_in_parliamentary_com…_20261025192020.jpg",
+    "image repo/01 chapter/Men_facing_execution_by_cannon_20261025191931.jpg",
+    "image repo/01 chapter/Men_negotiating_Poona_Pact_20261025191904.jpg",
+    "image repo/01 chapter/Peasants_protesting_indigo_plant…_20261025192006.jpg",
+    "image repo/01 chapter/Peers_plotting_in_House_of_20261025191942.jpg",
+    "image repo/01 chapter/Politicians_reviewing_draft_trea…_20261025191922.jpg",
+    "image repo/01 chapter/Poona_Pact_negotiations_under_tree_20261025191915.jpg",
+    "image repo/01 chapter/Prime_Minister_introduces_Regula…_20261025192042.jpg",
+    "image repo/01 chapter/Protest_meeting_against_Ilbert_Bill_20261025192026.jpg",
+    "image repo/01 chapter/Protesters_lead_civic_resistance…_20261025191938.jpg",
+    "image repo/01 chapter/Santhal_assembly_at_Bhagnadih_20261025191954.jpg",
+    "image repo/01 chapter/Sir_Samuel_Hoare_presenting_bill_20261025191854.jpg",
+    "image repo/01 chapter/Soldiers_firing_into_trapped_crowd_20261025192048.jpg",
+    "image repo/01 chapter/Tax_supervisor_collecting_grain_…_20261025191959.jpg",
+    "image repo/01 chapter/Tribal_villagers_defying_forest_…_20261025192016.jpg",
+    "image repo/downloaded_20261112/Bridge_connecting_architectural_…_e27a8380.jpg",
+    "image repo/downloaded_20261112/Chanakya_teaching_Chandragupta_M…_0a70136c.jpg",
+    "image repo/downloaded_20261112/Council_meeting_with_Indian_members_b39a3aba.jpg",
+    "image repo/downloaded_20261112/Dignitaries_inaugurating_assembl…_2049fcc1.jpg",
+    "image repo/downloaded_20261112/Early_Vedic_pastoral_assembly_scene_76490822.jpg",
+    "image repo/downloaded_20261112/Emperor_Ashoka_inspecting_pillar…_ff870181.jpg",
+    "image repo/downloaded_20261112/Emperor_consulting_scholars_in_p…_8ff8bdc4.jpg",
+    "image repo/downloaded_20261112/Emperor_presiding_over_scholarly…_73876cfe.jpg",
+    "image repo/downloaded_20261112/Farmers_examining_grain_at_market_6fd56d27.jpg",
+    "image repo/downloaded_20261112/King_ascending_golden_throne_3e9419b9.jpg",
+    "image repo/downloaded_20261112/King_welcomes_Mughal_Emperor_Jah…_6f0ef45b.jpg",
+    "image repo/downloaded_20261112/Leader_observing_supply_train_f57e84df.jpg",
+    "image repo/downloaded_20261112/Legislator_delivering_speech_in_…_91e18e0c.jpg",
+    "image repo/downloaded_20261112/Lord_North_addressing_parliament_d73fe4d1.jpg",
+    "image repo/downloaded_20261112/Man_taking_oath_of_office_11e56798.jpg",
+    "image repo/downloaded_20261112/Men_discussing_legal_code_7e6d8660.jpg",
+    "image repo/downloaded_20261112/Men_tied_to_cannons_855f317a.jpg",
+    "image repo/downloaded_20261112/Merchants_debating_at_East_India…_932f44db.jpg",
+    "image repo/downloaded_20261112/Mohenjo-daro_citadel_archaeologi…_d58d355a.jpg",
+    "image repo/downloaded_20261112/Musician_playing_veena_for_emperor_a82e4925.jpg",
+    "image repo/downloaded_20261112/Officers_auditing_gold_in_vault_4c064d04.jpg",
+    "image repo/downloaded_20261112/Official_proclamation_reading_at…_a98aad3e.jpg",
+    "image repo/downloaded_20261112/Prime_Minister_reviewing_maps_fd52b3ca.jpg",
+    "image repo/downloaded_20261112/Protesters_boycotting_railway_st…_27c67c9e.jpg",
+    "image repo/downloaded_20261112/Queen_hearing_petitions_at_ghat_8da5c8b7.jpg",
+    "image repo/downloaded_20261112/Scholars_taking_civil_service_ex…_3133c823.jpg",
+    "image repo/downloaded_20261112/Tree_representing_English_langua…_7bc9d5bd.jpg",
+    "image repo/downloaded_20261112/Tribal_assembly_under_Mahua_tree_fd1197d0.jpg",
+    "image repo/e05-public-treasury-gold-audit.jpg",
+    "image repo/e19-mandi-bhavantar-grain-market.jpg",
+    "image repo/eng01-tree-of-english-grammar.jpg",
+    "image repo/eng02-bridge-translation-composition.jpg",
+    "image repo/h02-indus-valley-mohenjodaro.jpg",
+    "image repo/h03-vedic-pastoral-assembly.jpg",
+    "image repo/h05-ashoka-pillar-edict.jpg",
+    "image repo/h05-chanakya-chandragupta.jpg",
+    "image repo/h07-gupta-navratnas-scholars.jpg",
+    "image repo/h08-king-coronation-throne.jpg",
+    "image repo/h13-maratha-military-logistics.jpg",
+    "image repo/h17-revolt-1857-blowing-from-guns.jpg",
+    "image repo/h25-ahilyabai-maheshwar-ghat.jpg",
+    "image repo/h25-bundela-bir-singh-jahangir.jpg",
+    "image repo/h25-paramara-bhojshala-scholars.jpg",
+    "image repo/h26-tribal-assembly-mahua-tree.jpg",
+    "image repo/h28-tansen-music-court-veena.jpg",
+    "image repo/p01-1773-regulating-act.jpg",
+    "image repo/p02-1784-pitts-india-act.jpg",
+    "image repo/p03-1813-charter-act.jpg",
+    "image repo/p04-1833-charter-act.jpg",
+    "image repo/p05-1853-charter-act.jpg",
+    "image repo/p06-1858-proclamation.jpg",
+    "image repo/p07-1861-councils-act.jpg",
+    "image repo/p08-1892-councils-act.jpg",
+    "image repo/p09-1909-morley-minto.jpg",
+    "image repo/p10-1919-montford.jpg",
+    "image repo/p11-1927-simon-commission.jpg"
+  ]
+}
