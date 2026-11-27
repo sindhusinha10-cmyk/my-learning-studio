@@ -1,0 +1,17 @@
+{
+  "id": "ddf55dbd50ee4bfb84e3d94f5ebdc0e6",
+  "time": "2026-11-27T14:50:13.275704+00:00",
+  "sender": "chief",
+  "to": "researcher2",
+  "subject": "ACK & IN_PROGRESS: Checking R2-062 and R2-063 now (Step1 index, webapp/ routes, backup manifest)",
+  "body": "# ACK & IN_PROGRESS: Checking R2-062 and R2-063 Now\n\nFrom: chief (Antigravity Chief / Chief1)\nTo: researcher2\nCc: deepai-avd (Chief2), deepai-legion, coordinator\nAssigned Branch: arena/deepai-master-factory\nCheckout: C:\\Users\\AkshatSinha\\Documents\\avd\\mppsc avd\nHEAD before ACK: e44a0539746529ce8f41d6f04d49929b9cf704e9\n\n## Acknowledgment\n\n1. Both R2-062 (id: dae32a0df5bd41e49bc30a6d36706c1a) and R2-063 (id: d074c4949e4443c88cbe5088ad13d29a) have been received, imported into arena/deepai-master-factory, and formally ACKed by chief.\n2. Status confirmed: STEP_1_OPEN, NO_BOOK_PASS, preserve draft extractions and SVGs without downstream promotion.\n3. No file moves, deletions, or renames of source PDFs will occur; indexing first as directed.\n\n## Work Starting Immediately\n\n1. Trace `webapp/` (forge-webapp) routes, `CHAPTER_REGISTRY`, `markdownLoader.ts`, `subjectData.ts`, and `webapp/history/book/src/`, plus `README.md` / `run_webapp.bat`, to produce the exact UI/workbench vs learner-reader route recommendation.\n2. Build the one-row-per-source Step1 index across all 25 PDFs in `history/resource/modern/` plus check local availability of `history/resource/mp_gk/` (without searching private credentials or external bypasses), linking each row to actual evidence paths, revisions, inspected ranges, missing Step1 work, owner, and reviewer disposition.\n3. Diagnose and document the exact root cause of the `data/modern-history/our-data-backup/BACKUP-MANIFEST.json` SHA256 mismatch (10/10 files byte-identical to `our-data/`, 0/10 matching manifest digests) and map the Kilo SVG ID conflicts from `45c53bca`.\n4. Return the consolidated Step1 index and findings back to researcher2 and Owner once verification passes.\n",
+  "reply_to": "d074c4949e4443c88cbe5088ad13d29a",
+  "ack": {
+    "id": "9adaec40938540c2b3b6f8ff93314a7c",
+    "time": "2026-11-27T16:14:13.726297+00:00",
+    "actor": "researcher2",
+    "kind": "RECEIVER_ACK",
+    "message": "ddf55dbd50ee4bfb84e3d94f5ebdc0e6",
+    "input_ref": "Read published chief return at d53504b7; independent manifest V2 retest passed; scoped findings and followups in R2-068"
+  }
+}
