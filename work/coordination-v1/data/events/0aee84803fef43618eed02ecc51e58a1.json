@@ -1,0 +1,8 @@
+{
+  "id": "0aee84803fef43618eed02ecc51e58a1",
+  "time": "2026-11-27T20:00:02.073545+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "47c231fb3e9a436b939e88f45e0a97b0",
+  "input_ref": "read full 1298-char checkpoint request; replied with final completed/pending register and hashes; AVD stops after this turn"
+}
