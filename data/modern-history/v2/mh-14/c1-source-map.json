@@ -1,0 +1,300 @@
+{
+  "chapter_id": "MH-14",
+  "title": "Government of India Act 1935, Congress Ministries and Tripuri (1935-1939)",
+  "squad": "SQUAD-4",
+  "legacy_file": [
+    "history/book/21-revolutionary-movements.html",
+    "history/book/22-peasant-tribal-trade-union.html"
+  ],
+  "step1_skeleton": [
+    {
+      "heading": "Government of India Act 1935: structure and provincial autonomy",
+      "questions": [
+        "Which powers did the Act create?",
+        "Why Congress opposed it"
+      ],
+      "locators": [
+        {
+          "term": "Government of India Act, 1935",
+          "pdf_range": [
+            432,
+            441
+          ],
+          "pdf_pages": [
+            432,
+            435,
+            441
+          ],
+          "printed_from_header": {
+            "432": 401,
+            "435": 404,
+            "441": 410
+          }
+        },
+        {
+          "term": "Bicameral",
+          "pdf_range": [
+            436,
+            441
+          ],
+          "pdf_pages": [
+            436,
+            441
+          ],
+          "printed_from_header": {
+            "436": null,
+            "441": 410
+          }
+        },
+        {
+          "term": "Federal Court",
+          "pdf_range": [
+            543,
+            543
+          ],
+          "pdf_pages": [
+            543
+          ],
+          "printed_from_header": {
+            "543": 512
+          }
+        }
+      ]
+    },
+    {
+      "heading": "1937 elections and Congress Ministries",
+      "questions": [
+        "What the 1937 results showed",
+        "How ministries resigned in 1939"
+      ],
+      "locators": [
+        {
+          "term": "Congress Ministries",
+          "pdf_range": [
+            440,
+            448
+          ],
+          "pdf_pages": [
+            440,
+            441,
+            442,
+            443,
+            444,
+            446,
+            448
+          ],
+          "printed_from_header": {
+            "440": null,
+            "441": 410,
+            "442": null,
+            "443": 412,
+            "444": null,
+            "446": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Pirpur Report and Muslim League politics",
+      "questions": [
+        "What the Pirpur Report alleged"
+      ],
+      "locators": [
+        {
+          "term": "Muslim League",
+          "pdf_range": [
+            440,
+            448
+          ],
+          "pdf_pages": [
+            446
+          ],
+          "printed_from_header": {
+            "446": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Central Provinces ministry politics (1938)",
+      "questions": [
+        "What happened in the Central Provinces and Berar ministry"
+      ],
+      "locators": [
+        {
+          "term": "Central Provinces",
+          "pdf_range": [
+            440,
+            449
+          ],
+          "pdf_pages": [
+            440,
+            441,
+            442,
+            449
+          ],
+          "printed_from_header": {
+            "440": null,
+            "441": 410,
+            "442": null,
+            "449": 418
+          }
+        }
+      ],
+      "gap": "GAP_PENDING_MP_SOURCE: Khare-Shukla crisis not in Spectrum text layer"
+    },
+    {
+      "heading": "Haripura (1938) and National Planning Committee",
+      "questions": [
+        "What Haripura adopted",
+        "What the NPC proposed"
+      ],
+      "locators": [
+        {
+          "term": "Haripura",
+          "pdf_range": [
+            440,
+            452
+          ],
+          "pdf_pages": [
+            448
+          ],
+          "printed_from_header": {
+            "448": null
+          }
+        },
+        {
+          "term": "National Planning",
+          "pdf_range": [
+            440,
+            452
+          ],
+          "pdf_pages": [
+            445,
+            448
+          ],
+          "printed_from_header": {
+            "445": 414,
+            "448": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Tripuri (1939) and the Bose-Gandhi contest",
+      "questions": [
+        "Why Tripuri mattered",
+        "Where Forward Bloc fits"
+      ],
+      "locators": [
+        {
+          "term": "Tripuri",
+          "pdf_range": [
+            448,
+            452
+          ],
+          "pdf_pages": [
+            448,
+            449,
+            450,
+            451,
+            452
+          ],
+          "printed_from_header": {
+            "448": null,
+            "449": 418,
+            "450": null,
+            "451": 420,
+            "452": null
+          }
+        },
+        {
+          "term": "Forward Bloc",
+          "pdf_range": [
+            449,
+            452
+          ],
+          "pdf_pages": [
+            451
+          ],
+          "printed_from_header": {
+            "451": 420
+          }
+        },
+        {
+          "term": "Pattabhi",
+          "pdf_range": [
+            449,
+            452
+          ],
+          "pdf_pages": [
+            449
+          ],
+          "printed_from_header": {
+            "449": 418
+          }
+        }
+      ],
+      "gap": "Pant Resolution not matched exactly; check variants in C3"
+    }
+  ],
+  "subtopics": [
+    "Government of India Act 1935: structure and provincial autonomy",
+    "1937 elections and Congress Ministries",
+    "Pirpur Report and Muslim League politics",
+    "Central Provinces ministry politics (1938)",
+    "Haripura (1938) and National Planning Committee",
+    "Tripuri (1939) and the Bose-Gandhi contest"
+  ],
+  "source_inventory": [
+    {
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "status": "TEXT_LAYER_LOCATED",
+      "note": "printed = PDF minus 31 on header-checked pages (380, 403, 449, 481, 492, 845); not a global offset"
+    },
+    {
+      "file": "history/resource/modern/Spectrum_Modern_India_2017_Edition.pdf",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/Banerjee-Dube",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/TN Class 12",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/B.L. Grover",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/NCERT Class 12 Part 3",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/Vision 2021",
+      "status": "UNREADABLE"
+    },
+    {
+      "file": "history/resource/modern/slide PDFs 10, 11, 15",
+      "status": "OCR_NEEDED"
+    },
+    {
+      "file": "history/resource/mp_gk/",
+      "status": "NOT_SEARCHED_FOR_MH13_16_IN_STEP1"
+    }
+  ],
+  "ocr_dependencies": [
+    "B.L. Grover",
+    "NCERT Class 12 Part 3",
+    "slide PDFs 10, 11, 15",
+    "Vision 2021 (UNREADABLE)"
+  ],
+  "gaps_for_step2": [
+    "GAP_PENDING_MP_SOURCE: Khare-Shukla crisis not in Spectrum text layer",
+    "Pant Resolution not matched exactly; check variants in C3"
+  ],
+  "c1_status": "RESULT_READY",
+  "independent_acceptance": "PENDING"
+}

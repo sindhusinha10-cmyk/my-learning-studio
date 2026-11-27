@@ -1,0 +1,30 @@
+{
+  "squad": "SQUAD-5",
+  "chapters": [
+    {
+      "chapter_id": "MH-17",
+      "backup": "backup/our-data/mh-17.json",
+      "sha256": "c77ddd6b14045927a741d31925944ad525707c8a77c78baafc6db541c42d4830",
+      "claims": 14
+    },
+    {
+      "chapter_id": "MH-18",
+      "backup": "backup/our-data/mh-18.json",
+      "sha256": "5930c1fc3dfcfdc2a5d5341bca3823ad3f0e47a718d17ff59099f75c48434888",
+      "claims": 12
+    },
+    {
+      "chapter_id": "MH-19",
+      "backup": "backup/our-data/mh-19.json",
+      "sha256": "0075195ed4e34f05e48ecb2a51cdb8af3045e04d087317dfdc4cb6691d2ee6a1",
+      "claims": 15
+    },
+    {
+      "chapter_id": "MH-20",
+      "backup": "backup/our-data/mh-20.json",
+      "sha256": "f374a34ca3da91788b19d2e569ed276771d87d935cca57567e887ca52f4d4082",
+      "claims": 6
+    }
+  ],
+  "note": "Backups of mh-17..20 our-data.json; byte-identical copies"
+}

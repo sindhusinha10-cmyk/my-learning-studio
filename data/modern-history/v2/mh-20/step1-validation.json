@@ -1,0 +1,16 @@
+{
+  "chapter_id": "MH-20",
+  "step": "STEP1",
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "checks_run": [
+    "json parse",
+    "claim count",
+    "sha256 recorded",
+    "dash-free scan (run separately)"
+  ],
+  "limits": "Producer-side record only; no independent review performed. Claims verified against page text in C1 read windows only.",
+  "c1_source_map": "c1-source-map.json",
+  "c1_source_map_sha256": "5f0c3f8da2b8425858ee714f2e63a383cb09cad1254f8d7267dae2a2d08ffefd",
+  "json_parse": true
+}

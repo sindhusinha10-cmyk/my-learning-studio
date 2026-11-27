@@ -1,0 +1,297 @@
+{
+  "chapter_id": "MH-17",
+  "title": "Subhas Chandra Bose, INA, Red Fort Trials and RIN Mutiny (1943-1946)",
+  "squad": "SQUAD-5",
+  "checkpoint": "C2",
+  "revision": "RESULT_READY (not accepted; Phase Gate A pending)",
+  "corpus_root_note": "Spectrum PDF read from F:/Code by Akshat/mppsc/history/resource/modern (pypdf text layer).",
+  "sources_inspected": [
+    {
+      "book": "Spectrum Modern India 2020, ed. 2020",
+      "edition": "2020",
+      "physical_pdf_pages": "486-499, 521, 525, 490-491",
+      "printed_pages": "455-468, 494, 459-460",
+      "disposition": "EXTRACTED (text layer); font warnings noted"
+    },
+    {
+      "book": "history/book/23-subhas-bose-ina-final-surge.html",
+      "edition": "legacy HTML",
+      "physical_pdf_pages": "n/a",
+      "printed_pages": "n/a",
+      "disposition": "READ AS TEXT ONLY; no claim promoted without a source locator"
+    },
+    {
+      "book": "B.L. Grover, A New Look at Modern Indian History",
+      "physical_pdf_pages": "n/a",
+      "printed_pages": "n/a",
+      "disposition": "OCR_PENDING (not read)"
+    },
+    {
+      "book": "NCERT Class 12 History Part 3 Modern",
+      "physical_pdf_pages": "n/a",
+      "printed_pages": "n/a",
+      "disposition": "OCR_PENDING (not read)"
+    }
+  ],
+  "claims": [
+    {
+      "id": "MH17-C001",
+      "subtopic": "Provisional Government",
+      "fact": "Subhas Chandra Bose formed the Provisional Government for Free India at Singapore on 21 October 1943.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "490",
+        "printed_pages": "459",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH17-C002",
+      "subtopic": "INA campaign",
+      "fact": "The INA moved into Indian territory: Bose's Azad Hind forces stood on Indian soil in 1944, and the INA flag was hoisted at Moirang (Manipur) in April 1944.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "491",
+        "printed_pages": "460",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Source gives 14 April 1944 for Moirang; re-check the date in C3."
+    },
+    {
+      "id": "MH17-C003",
+      "subtopic": "Andaman and Nicobar",
+      "fact": "The Andaman and Nicobar islands were renamed Shahid Dweep and Swaraj Dweep under INA-linked administration.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "490",
+        "printed_pages": "459",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH17-C004",
+      "subtopic": "Azad Hind Radio",
+      "fact": "On Azad Hind Radio (6 July 1944) Bose addressed Gandhi as 'Father of Nation' and asked for his blessings for the final war of independence.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "490",
+        "printed_pages": "459",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Date and broadcast as given by the source."
+    },
+    {
+      "id": "MH17-C005",
+      "subtopic": "Withdrawal and surrender",
+      "fact": "The Japanese-led Burma campaign collapsed; the INA brigades withdrew from 18 July 1944, and the INA surrendered after Japan's surrender on 15 August 1945.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "491",
+        "printed_pages": "460",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH17-C006",
+      "subtopic": "Death of Bose (reported)",
+      "fact": "The source reports Bose's death in an air crash (18 August 1945) and describes the circumstances as reported, not established.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "491",
+        "printed_pages": "460",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Death is reported in the source. Alternative accounts (including the Netaji inquiry commissions) are a C3 task."
+    },
+    {
+      "id": "MH17-C007",
+      "subtopic": "Wavell Plan 1945",
+      "fact": "The Wavell Plan (Shimla, June 1945) offered a reconstituted executive council with Indian members; Congress leaders were released in June 1945.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "486",
+        "printed_pages": "455",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH17-C008",
+      "subtopic": "Labour government 1945",
+      "fact": "After the Labour government's victory in July 1945, Pethick-Lawrence became Secretary of State and pursued a policy of Indian negotiation.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "494",
+        "printed_pages": "463",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Recorded from the pages read; cross-read in C3."
+    },
+    {
+      "id": "MH17-C009",
+      "subtopic": "Red Fort trials",
+      "fact": "The Red Fort trials of INA officers began in November 1945, and the Calcutta upsurge of 21 November 1945 followed.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "495-497",
+        "printed_pages": "464-466",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Exact trial start day not given in the read passage; C3 must verify."
+    },
+    {
+      "id": "MH17-C010",
+      "subtopic": "Upsurge: Calcutta 1946",
+      "fact": "Calcutta saw a further upsurge on 11 February 1946, protesting the seven-year sentence on INA officer Rashid Ali.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "497",
+        "printed_pages": "466",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH17-C011",
+      "subtopic": "Upsurge: RIN strike",
+      "fact": "The Royal Indian Navy (RIN) ratings' strike in Bombay on 18 February 1946 began at HMIS Talwar.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "497-498",
+        "printed_pages": "466-467",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH17-C012",
+      "subtopic": "Concessions",
+      "fact": "Following the upsurges, the government announced in December 1946 that only INA members accused of murder or brutal treatment would be tried; sentences were remitted in January-February 1947.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "499",
+        "printed_pages": "468",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Source's account; how far concessions were caused by the upsurges is a contested question (see MH17-C014)."
+    },
+    {
+      "id": "MH17-C013",
+      "subtopic": "Limits of the upsurges",
+      "fact": "The source assesses the upsurges as short-lived and confined to some urban centres and militant sections, with communal unity organisational rather than popular.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "499",
+        "printed_pages": "468",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Source's own assessment; other historians rate the RIN revolt and INA trials differently."
+    },
+    {
+      "id": "MH17-C014",
+      "subtopic": "Historiography of the INA effect",
+      "fact": "The source attributes to R.C. Majumdar the view that the INA-trial reaction contributed to British doubts about the army's loyalty, which weighed in the decision to quit India; the source also argues the INA influence should not be overstated.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "525",
+        "printed_pages": "494",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "CONTESTED_INTERPRETATION_ATTRIBUTED",
+      "qualification": "Presented as one named historian's view, not as settled fact. Exact wording to be re-checked in C3."
+    }
+  ],
+  "entities": [
+    {
+      "name": "Subhas Chandra Bose",
+      "type": "person"
+    },
+    {
+      "name": "Shah Nawaz Khan",
+      "type": "person"
+    },
+    {
+      "name": "Rashid Ali",
+      "type": "person"
+    },
+    {
+      "name": "Lord Wavell",
+      "type": "person"
+    },
+    {
+      "name": "Pethick-Lawrence",
+      "type": "person"
+    },
+    {
+      "name": "R.C. Majumdar",
+      "type": "historian"
+    },
+    {
+      "name": "Indian National Army (INA)",
+      "type": "organisation"
+    },
+    {
+      "name": "Royal Indian Navy (RIN)",
+      "type": "organisation"
+    },
+    {
+      "name": "Provisional Government for Free India",
+      "type": "institution"
+    },
+    {
+      "name": "Moirang (Manipur)",
+      "type": "place"
+    },
+    {
+      "name": "Shahid Dweep / Swaraj Dweep",
+      "type": "place"
+    }
+  ],
+  "reusable_legacy_facts": [
+    {
+      "source": "history/book/23-subhas-bose-ina-final-surge.html",
+      "legacy_file": "history/book/23-subhas-bose-ina-final-surge.html",
+      "words_approx": 2488,
+      "phase_marks": 28,
+      "use": "Legacy text only. Claims are not promoted to VERIFIED unless matched to a source locator in claims[]. Phase/trap markup is not extracted or stripped (Phase Gate B)."
+    }
+  ],
+  "gaps_for_c3": [
+    {
+      "gap_id": "MH17-G001",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "Bose death circumstances (18 August 1945) are reported only; no primary inquiry record is cited in the read pages. Netaji inquiry commissions and the Japanese record are not verified here."
+    },
+    {
+      "gap_id": "MH17-G002",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "Red Fort trial sentences and verdict details are not fully read (PDF 495-497 read in part)."
+    },
+    {
+      "gap_id": "MH17-G003",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "Ramgarh 1940 and Bose's break from the Congress presidency: PDF 487 mentions Ramgarh, not yet read in full."
+    },
+    {
+      "gap_id": "MH17-G004",
+      "status": "OCR_PENDING",
+      "issue": "B.L. Grover and NCERT Class 12 Part 3 are not read (see ocr_dependencies)."
+    }
+  ]
+}

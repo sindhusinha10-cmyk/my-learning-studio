@@ -1,0 +1,178 @@
+{
+  "chapter_id": "MH-20",
+  "title": "Madhya Pradesh and Subaltern Freedom Fighters Master Chronicle (1818-1956)",
+  "squad": "SQUAD-5",
+  "checkpoint": "C2",
+  "revision": "RESULT_READY (not accepted; Phase Gate A pending)",
+  "corpus_root_note": "Spectrum PDF read from F:/Code by Akshat/mppsc/history/resource/modern (pypdf text layer). MP GK text layers checked for merger dates; no date evidence found.",
+  "sources_inspected": [
+    {
+      "book": "Spectrum Modern India 2020, ed. 2020",
+      "physical_pdf_pages": "640 (Part-C), 528, 661 (located), 44-50 (located)",
+      "printed_pages": "609, 497, 630, 13-19",
+      "disposition": "PARTLY EXTRACTED"
+    },
+    {
+      "book": "history/resource/mp_gk/ (MP GK 05 Class Notes, MP tribes unit 10, MP Current Affairs 2023)",
+      "physical_pdf_pages": "searched",
+      "printed_pages": "n/a",
+      "disposition": "TEXT LAYER SEARCHED for 1949/1956/Bhopal; no merger evidence"
+    },
+    {
+      "book": "history/book/25-major-dynasties-of-madhya-pradesh.html",
+      "physical_pdf_pages": "n/a",
+      "printed_pages": "n/a",
+      "disposition": "READ AS TEXT ONLY; legacy claims only"
+    },
+    {
+      "book": "history/book/26-tribal-and-regional-freedom-fighters-of-mp.html",
+      "physical_pdf_pages": "n/a",
+      "printed_pages": "n/a",
+      "disposition": "READ AS TEXT ONLY; legacy claims only"
+    }
+  ],
+  "claims": [
+    {
+      "id": "MH20-C001",
+      "subtopic": "Bhopal as Part-C state",
+      "fact": "Bhopal is listed among the Part-C (centrally administered) states, with Vindhya Pradesh and others.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "640",
+        "printed_pages": "609",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH20-C002",
+      "subtopic": "Vindhya Pradesh (located only)",
+      "fact": "Vindhya Pradesh appears in the Part-C discussion and in the Madhya Bharat/Vindhya context (PDF 528, 661).",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "528",
+        "printed_pages": "497",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "LOCATED_NOT_READ",
+      "qualification": "Only the term is confirmed; the formation details are not read."
+    },
+    {
+      "id": "MH20-C003",
+      "subtopic": "Seventh Amendment 1956",
+      "fact": "The Seventh Amendment (1956) abolished the Part-B category of states.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "640",
+        "printed_pages": "609",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH20-C004",
+      "subtopic": "Bhopal Princely State (legacy)",
+      "fact": "The legacy HTML describes Bhopal as a princely state ruled by the Begums, with the Anglo-Bhopal Treaty of Raisen (1818) as a decisive treaty.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "n/a",
+        "printed_pages": "n/a",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "LEGACY_UNVERIFIED",
+      "qualification": "Legacy only; the treaty and dynasty claims are not matched to a read source in this pass."
+    },
+    {
+      "id": "MH20-C005",
+      "subtopic": "Dynasties and tribal rebels (legacy)",
+      "fact": "Legacy HTML 25 and 26 describe Madhya Pradesh dynasties (Holkar, Scindia, Bhopal) and tribal and regional freedom fighters; legacy HTML 26 records a date conflict for the 1857-58 uprisings (PIB 2021 1857 vs PIB 2025 1858).",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "n/a",
+        "printed_pages": "n/a",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "LEGACY_UNVERIFIED",
+      "qualification": "Extracted as legacy claims only. The source conflict is recorded as a legacy self-note and must be verified in C3."
+    },
+    {
+      "id": "MH20-C006",
+      "subtopic": "Subaltern historiography (located)",
+      "fact": "Spectrum uses the term 'Subaltern' at PDF 4, 44, 47 and 50 (introductory historiography).",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "44",
+        "printed_pages": "13",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "LOCATED_NOT_READ",
+      "qualification": "Located only. Content not read; used only as a navigation pointer."
+    }
+  ],
+  "entities": [
+    {
+      "name": "Bhopal (princely state, Part-C)",
+      "type": "place"
+    },
+    {
+      "name": "Vindhya Pradesh",
+      "type": "place"
+    },
+    {
+      "name": "Madhya Bharat",
+      "type": "place"
+    },
+    {
+      "name": "Holkar",
+      "type": "dynasty"
+    },
+    {
+      "name": "Scindia",
+      "type": "dynasty"
+    },
+    {
+      "name": "Begums of Bhopal",
+      "type": "dynasty"
+    }
+  ],
+  "reusable_legacy_facts": [
+    {
+      "source": "history/book/25-major-dynasties-of-madhya-pradesh.html",
+      "legacy_file": "history/book/25-major-dynasties-of-madhya-pradesh.html",
+      "words_approx": 4759,
+      "phase_marks": 28,
+      "use": "Legacy text only. Claims are not promoted to VERIFIED unless matched to a source locator in claims[]. Phase/trap markup is not extracted or stripped (Phase Gate B)."
+    },
+    {
+      "source": "history/book/26-tribal-and-regional-freedom-fighters-of-mp.html",
+      "legacy_file": "history/book/26-tribal-and-regional-freedom-fighters-of-mp.html",
+      "words_approx": 3834,
+      "phase_marks": 24,
+      "use": "Legacy text only. Claims are not promoted to VERIFIED unless matched to a source locator in claims[]. Phase/trap markup is not extracted or stripped (Phase Gate B)."
+    }
+  ],
+  "gaps_for_c3": [
+    {
+      "gap_id": "MH20-G001",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "Bhopal Part-C merger date (1 June 1949) is not stated in Spectrum 2020 or in the MP GK text layers checked (MP GK 05 Class Notes, MP tribes unit 10, MP Current Affairs 2023). Legacy HTML 25 gives the date, but it is unverified."
+    },
+    {
+      "gap_id": "MH20-G002",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "1 November 1956 MP formation date is not verified; the Seventh Amendment (1956) is confirmed in Spectrum, but the state-reorganisation date is not in the read text."
+    },
+    {
+      "gap_id": "MH20-G003",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "Tribal and subaltern freedom fighters (legacy HTML 26): names, dates and the 1857-58 conflict need primary or readable-source verification."
+    },
+    {
+      "gap_id": "MH20-G004",
+      "status": "OCR_PENDING",
+      "issue": "Grover, NCERT Part 3 and the Spectrum subaltern passages (PDF 44-50) are not read; Vision 2021 is UNREADABLE."
+    }
+  ]
+}

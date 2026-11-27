@@ -1,0 +1,270 @@
+{
+  "chapter_id": "MH-19",
+  "title": "Press, Education, Civil Services and Judiciary (colonial pillars)",
+  "squad": "SQUAD-5",
+  "checkpoint": "C2",
+  "revision": "RESULT_READY (not accepted; Phase Gate A pending)",
+  "corpus_root_note": "Spectrum PDF read from F:/Code by Akshat/mppsc/history/resource/modern (pypdf text layer).",
+  "sources_inspected": [
+    {
+      "book": "Spectrum Modern India 2020, ed. 2020",
+      "physical_pdf_pages": "39, 544-547, 551-554, 588-601",
+      "printed_pages": "8, 513-516, 520-523, 557-570",
+      "disposition": "EXTRACTED (text layer); civil services and judiciary partly read"
+    }
+  ],
+  "claims": [
+    {
+      "id": "MH19-C001",
+      "subtopic": "Early press",
+      "fact": "James Augustus Hickey published the Bengal Gazette (1780), the first newspaper in India; the same book states the press was seized within two years.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "39",
+        "printed_pages": "8",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH19-C002",
+      "subtopic": "Early press (source conflict)",
+      "fact": "A later passage in the same book dates the Bengal Gazette seizure to 1872, which conflicts with the 1780s account.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "588",
+        "printed_pages": "557",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "SOURCE_CONFLICT_FLAGGED",
+      "qualification": "Not adopted. The 1872 date may be an error in the source; C3 must verify the Hickey seizure year."
+    },
+    {
+      "id": "MH19-C003",
+      "subtopic": "Censorship and licensing",
+      "fact": "The Censorship of Press Act (1799) imposed pre-censorship; the Licensing Regulations (1823) required licences for presses and penalised unlicensed printing, targeting Indian-language papers.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "588",
+        "printed_pages": "557",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Source states the 1823 measures were directed against Indian-language newspapers; C3 to verify against a primary text."
+    },
+    {
+      "id": "MH19-C004",
+      "subtopic": "Press Act 1835",
+      "fact": "The Press Act of 1835 (Metcalfe) relaxed censorship and is recorded as the period's liberal press measure.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "588-589",
+        "printed_pages": "557-558",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH19-C005",
+      "subtopic": "Vernacular Press Act (1878)",
+      "fact": "The Vernacular Press Act (1878) discriminated against vernacular newspapers, gave no right of appeal, and was repealed by Ripon in 1882.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "590-591",
+        "printed_pages": "559-560",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Source describes it as a 'gagging act'; the term is the source's characterisation."
+    },
+    {
+      "id": "MH19-C006",
+      "subtopic": "Surendranath Banerjea",
+      "fact": "The source records Surendranath Banerjea as an early Indian journalist imprisoned in 1883.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "591",
+        "printed_pages": "560",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH19-C007",
+      "subtopic": "Education: Macaulay and filtration",
+      "fact": "Macaulay's Minute (1835) and the 'downward filtration' theory of education are presented as the early colonial education policy.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "595-596",
+        "printed_pages": "564-565",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH19-C008",
+      "subtopic": "Wood's Despatch 1854",
+      "fact": "Charles Wood's Despatch (1854) is called the 'Magna Carta of English Education in India'; it asked the government of India to take responsibility for mass education and set up a systematic hierarchy from vernacular schools upwards.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "596-597",
+        "printed_pages": "565-566",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH19-C009",
+      "subtopic": "Universities",
+      "fact": "Universities were established in Calcutta, Bombay and Madras in 1857.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "597",
+        "printed_pages": "566",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH19-C010",
+      "subtopic": "Sadler and Sergeant Plan",
+      "fact": "The Sadler Commission (spelled 'Saddler' in the source TOC) and the Sergeant Plan are part of the post-1920 education policy record.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "599-601",
+        "printed_pages": "568-570",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "The Sergeant Plan is spelled 'Sergeant' in the source; the brief uses 'Sargent' (spelling gap). The date of the Sergeant Plan needs C3 verification."
+    },
+    {
+      "id": "MH19-C011",
+      "subtopic": "Civil services demand 1885",
+      "fact": "Indian demands for civil-service examination reform were voiced from 1885; the Aitchison Committee (1886) examined the issue.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "546",
+        "printed_pages": "515",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "The source covers this briefly; C3 to verify the recommendations of the 1886 committee."
+    },
+    {
+      "id": "MH19-C012",
+      "subtopic": "Montford reforms and services",
+      "fact": "The Montford Reforms (1919) stated the policy that the more Indians employed in public service, the better, if responsible government was to be established.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "546",
+        "printed_pages": "515",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH19-C013",
+      "subtopic": "Army counterpoise",
+      "fact": "The Indian army was reorganised on a policy of balance and counterpoise (divide and rule); the 1879 Army Commission stressed a European force as the counterpoise.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "551",
+        "printed_pages": "520",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH19-C014",
+      "subtopic": "Judiciary: Mayor's Courts and Supreme Court",
+      "fact": "Mayor's Courts were established in the presidencies; the Regulating Act (1773) set up the Supreme Court at Calcutta, which had jurisdiction over British subjects, and its jurisdiction often clashed with other courts.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "552",
+        "printed_pages": "521",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Mayor's Courts date (1726) and court list to be verified in C3."
+    },
+    {
+      "id": "MH19-C015",
+      "subtopic": "Judiciary: Warren Hastings reforms",
+      "fact": "Warren Hastings' district Diwani and Fauzdari adalat reforms (1772-85) are described in the source as part of the judicial reorganisation.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "552-553",
+        "printed_pages": "521-522",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Named only; the reform detail is not read in full."
+    }
+  ],
+  "entities": [
+    {
+      "name": "James Augustus Hickey",
+      "type": "person"
+    },
+    {
+      "name": "Surendranath Banerjea",
+      "type": "person"
+    },
+    {
+      "name": "Charles Wood",
+      "type": "person"
+    },
+    {
+      "name": "Lord Macaulay",
+      "type": "person"
+    },
+    {
+      "name": "Lord Ripon",
+      "type": "person"
+    },
+    {
+      "name": "Bengal Gazette",
+      "type": "publication"
+    },
+    {
+      "name": "Vernacular Press Act 1878",
+      "type": "law"
+    },
+    {
+      "name": "Wood's Despatch 1854",
+      "type": "document"
+    }
+  ],
+  "reusable_legacy_facts": [],
+  "gaps_for_c3": [
+    {
+      "gap_id": "MH19-G001",
+      "status": "SOURCE_CONFLICT_FLAGGED",
+      "issue": "Bengal Gazette seizure: 1780s (PDF 39, printed 8) vs 1872 (PDF 588, printed 557). C3 to verify with primary/secondary authority."
+    },
+    {
+      "gap_id": "MH19-G002",
+      "status": "SPELLING_GAP",
+      "issue": "Sergeant (source) vs Sargent (brief). Source TOC also spells 'Saddler' for Sadler."
+    },
+    {
+      "gap_id": "MH19-G003",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "Civil services and judiciary details beyond the pages read (PDF 544-547 and 551-554) need completion in C3."
+    },
+    {
+      "gap_id": "MH19-G004",
+      "status": "OCR_PENDING",
+      "issue": "Grover and NCERT Part 3 not read."
+    }
+  ]
+}

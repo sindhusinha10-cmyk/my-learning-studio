@@ -1,0 +1,241 @@
+{
+  "chapter_id": "MH-18",
+  "title": "Post-War Transfers, Cabinet Mission, Partition, Independence and Integration (1944-1948)",
+  "squad": "SQUAD-5",
+  "checkpoint": "C2",
+  "revision": "RESULT_READY (not accepted; Phase Gate A pending)",
+  "corpus_root_note": "Spectrum PDF read from F:/Code by Akshat/mppsc/history/resource/modern (pypdf text layer).",
+  "sources_inspected": [
+    {
+      "book": "Spectrum Modern India 2020, ed. 2020",
+      "physical_pdf_pages": "501-503, 521-527, 524, 638-640",
+      "printed_pages": "470-472, 490-496, 493, 607-609",
+      "disposition": "EXTRACTED (partial reads: 623-627 Radcliffe and 522-531 3 June plan not yet fully read)"
+    },
+    {
+      "book": "history/book/24-partition-independence-integration.html",
+      "physical_pdf_pages": "n/a",
+      "printed_pages": "n/a",
+      "disposition": "READ AS TEXT ONLY"
+    }
+  ],
+  "claims": [
+    {
+      "id": "MH18-C001",
+      "subtopic": "Cabinet Mission",
+      "fact": "The Cabinet Mission (1946) proposed a federal union with three groups of provinces, with a constituent-assembly process; the source notes the Congress and League interpreted the grouping differently.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "521",
+        "printed_pages": "490",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH18-C002",
+      "subtopic": "Direct action",
+      "fact": "The Muslim League called Direct Action Day on 16 August 1946, after which communal violence spread.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "521-527",
+        "printed_pages": "490-496",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH18-C003",
+      "subtopic": "Interim Government",
+      "fact": "An Interim Government was formed in September 1946 and the Muslim League joined it in October 1946.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "521-527",
+        "printed_pages": "490-496",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Sequence as given in the source; C3 to check the membership details."
+    },
+    {
+      "id": "MH18-C004",
+      "subtopic": "Mountbatten Plan (3 June 1947)",
+      "fact": "The 3 June 1947 plan provided for partition on the basis of dominion status; the source states that the dominion-status-with-right-of-secession idea was actually suggested by V.P. Menon, and that the freedom-with-partition formula was widely accepted before Mountbatten arrived.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "524",
+        "printed_pages": "493",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH18-C005",
+      "subtopic": "Balkan Plan",
+      "fact": "Between March and May 1947 Mountbatten decided the Cabinet Mission Plan had become untenable and formulated an alternative ('Plan Balkan').",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "527",
+        "printed_pages": "496",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH18-C006",
+      "subtopic": "Boundary Commission award",
+      "fact": "The Boundary Commission (Radcliffe) award was ready by 12 August 1947, but Mountbatten decided to make it public after 15 August; the source says this was so that the British could escape responsibility for disturbances.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "527",
+        "printed_pages": "496",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "The motive ascribed is the source's interpretation."
+    },
+    {
+      "id": "MH18-C007",
+      "subtopic": "Integration of states",
+      "fact": "By 15 August 1947, 136 princely states had joined the Indian Union, but others remained precariously outside.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "638",
+        "printed_pages": "607",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH18-C008",
+      "subtopic": "Part-C states",
+      "fact": "Part-C (centrally administered) states included Bhopal and Vindhya Pradesh, among others (the source lists 61 states in Part-C).",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "640",
+        "printed_pages": "609",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Status as Part-C only. The Bhopal merger date is NOT given in the source (see gap MH18-G001)."
+    },
+    {
+      "id": "MH18-C009",
+      "subtopic": "Five unions",
+      "fact": "The source records five unions formed from princely states: United States of Kathiawar, United States of Matsya, Patiala and East Punjab States Union, Rajasthan, and United States of Travancore-Cochin.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "640",
+        "printed_pages": "609",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH18-C010",
+      "subtopic": "Hyderabad",
+      "fact": "Hyderabad signed a Standstill Agreement with India in November 1947; after the Nizam's Razakar violence, Indian troops moved in during 1948, described as 'a police action'.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "639",
+        "printed_pages": "608",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": ""
+    },
+    {
+      "id": "MH18-C011",
+      "subtopic": "Hyderabad (source conflict)",
+      "fact": "The same source passage states Hyderabad 'acceded in November 1949', which conflicts with the usual 1948 date for the police action and accession.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "639",
+        "printed_pages": "608",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "SOURCE_CONFLICT_FLAGGED",
+      "qualification": "Recorded as a conflict; not adopted. C3 must check the primary date."
+    },
+    {
+      "id": "MH18-C012",
+      "subtopic": "Seventh Amendment",
+      "fact": "The source notes that the Seventh Amendment (1956) abolished the Part-B category of states.",
+      "locator": {
+        "book": "Spectrum Modern India 2020, ed. 2020",
+        "physical_pdf_pages": "640",
+        "printed_pages": "609",
+        "offset_note": "printed = physical - 31 (checked on PDF 39/8, 486/455, 495/464, 521/490, 551/520, 588/557, 601/570, 640/609)"
+      },
+      "status": "VERIFIED_SPECTRUM_2020_TEXT_LAYER",
+      "qualification": "Used only for post-1956 context; the MP formation date is a gap (MH20 gaps)."
+    }
+  ],
+  "entities": [
+    {
+      "name": "Lord Mountbatten",
+      "type": "person"
+    },
+    {
+      "name": "V.P. Menon",
+      "type": "person"
+    },
+    {
+      "name": "Sardar Patel",
+      "type": "person"
+    },
+    {
+      "name": "Radcliffe",
+      "type": "person"
+    },
+    {
+      "name": "Muslim League",
+      "type": "organisation"
+    },
+    {
+      "name": "Hyderabad (Nizam)",
+      "type": "place"
+    },
+    {
+      "name": "Bhopal (Part-C)",
+      "type": "place"
+    }
+  ],
+  "reusable_legacy_facts": [
+    {
+      "source": "history/book/24-partition-independence-integration.html",
+      "legacy_file": "history/book/24-partition-independence-integration.html",
+      "words_approx": 2674,
+      "phase_marks": 28,
+      "use": "Legacy text only. Claims are not promoted to VERIFIED unless matched to a source locator in claims[]. Phase/trap markup is not extracted or stripped (Phase Gate B)."
+    }
+  ],
+  "gaps_for_c3": [
+    {
+      "gap_id": "MH18-G001",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "Bhopal merger date (1 June 1949) is not stated in Spectrum 2020 or in the MP GK text layers checked. Primary or Government of India record needed."
+    },
+    {
+      "gap_id": "MH18-G002",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "Hyderabad accession date conflict (source says November 1949; usual account is 1948). Verify against an authoritative source."
+    },
+    {
+      "gap_id": "MH18-G003",
+      "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+      "issue": "Partition conditions and Radcliffe award content (PDF 623-627) are only partly read in this pass."
+    },
+    {
+      "gap_id": "MH18-G004",
+      "status": "OCR_PENDING",
+      "issue": "Grover and NCERT Part 3 not read."
+    }
+  ]
+}

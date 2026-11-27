@@ -1,0 +1,41 @@
+{
+  "chapter_id": "MH-18",
+  "title": "Post-War Transfers, Cabinet Mission, Partition, Independence and Integration (1944-1948)",
+  "squad": "SQUAD-5",
+  "legacy_file": "history/book/24-partition-independence-integration.html",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "EXTRACTED (partial)",
+      "physical_pdf_pages": "501-503, 521-527, 524, 638-640",
+      "printed_pages": "470-472, 490-496, 493, 607-609",
+      "offset": "31"
+    }
+  },
+  "subtopics": [
+    "Cabinet Mission and Direct Action",
+    "Interim Government and League entry",
+    "3 June plan and Balkan Plan",
+    "Boundary award and independence",
+    "Integration of princely states",
+    "Part-C states and Bhopal status"
+  ],
+  "reusable_assets": {
+    "legacy": {
+      "legacy_file": "history/book/24-partition-independence-integration.html",
+      "words_approx": 2674,
+      "phase_marks": 28,
+      "use": "Legacy text only. Claims are not promoted to VERIFIED unless matched to a source locator in claims[]. Phase/trap markup is not extracted or stripped (Phase Gate B)."
+    }
+  },
+  "ocr_dependencies": [
+    {
+      "file": "history/resource/modern/B_L_Grover_*.pdf",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "status": "OCR_PENDING"
+    }
+  ],
+  "c1_status": "C1_DONE_FOR_PHASE_GATE_A (partial reads flagged)"
+}

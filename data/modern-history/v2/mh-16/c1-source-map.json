@@ -1,0 +1,436 @@
+{
+  "chapter_id": "MH-16",
+  "title": "Second World War, Cripps Mission, August Offer and Quit India (1939-1944)",
+  "squad": "SQUAD-4",
+  "legacy_file": [
+    "history/book/20-gandhian-era-mass-movements.html",
+    "history/book/22-peasant-tribal-trade-union.html"
+  ],
+  "step1_skeleton": [
+    {
+      "heading": "Congress resignations and the war (October 1939)",
+      "questions": [
+        "Why ministries resigned",
+        "How the League responded"
+      ],
+      "locators": [
+        {
+          "term": "October 1939",
+          "pdf_range": [
+            446,
+            468
+          ],
+          "pdf_pages": [
+            446,
+            468
+          ],
+          "printed_from_header": {
+            "446": null,
+            "468": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "August Offer (1940) and Individual Satyagraha",
+      "questions": [
+        "What the August Offer conceded"
+      ],
+      "locators": [
+        {
+          "term": "August Offer",
+          "pdf_range": [
+            470,
+            477
+          ],
+          "pdf_pages": [
+            470,
+            474,
+            475,
+            477
+          ],
+          "printed_from_header": {
+            "470": null,
+            "474": null,
+            "475": 444,
+            "477": 446
+          }
+        },
+        {
+          "term": "Individual Satyagraha",
+          "pdf_range": [
+            471,
+            477
+          ],
+          "pdf_pages": [
+            471,
+            477
+          ],
+          "printed_from_header": {
+            "471": 440,
+            "477": 446
+          }
+        },
+        {
+          "term": "Vinoba",
+          "pdf_range": [
+            472,
+            472
+          ],
+          "pdf_pages": [
+            472
+          ],
+          "printed_from_header": {
+            "472": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Cripps Mission (1942)",
+      "questions": [
+        "What the offer proposed and why it failed"
+      ],
+      "locators": [
+        {
+          "term": "Cripps",
+          "pdf_range": [
+            473,
+            478
+          ],
+          "pdf_pages": [
+            473,
+            474,
+            475,
+            476,
+            477,
+            478
+          ],
+          "printed_from_header": {
+            "473": 442,
+            "474": null,
+            "475": 444,
+            "476": null,
+            "477": 446,
+            "478": 447
+          }
+        }
+      ],
+      "gap": "CR Formula and Cripps overlap with Squad 5 MH-17/18 scope; assign by date"
+    },
+    {
+      "heading": "Quit India Movement (1942)",
+      "questions": [
+        "Why the call was issued",
+        "Where activity spread"
+      ],
+      "locators": [
+        {
+          "term": "Quit India",
+          "pdf_range": [
+            478,
+            488
+          ],
+          "pdf_pages": [
+            478,
+            479,
+            480,
+            482,
+            483,
+            484,
+            486,
+            488
+          ],
+          "printed_from_header": {
+            "478": 447,
+            "479": 448,
+            "480": null,
+            "482": null,
+            "483": 452,
+            "484": null
+          }
+        },
+        {
+          "term": "Do or Die",
+          "pdf_range": [
+            480,
+            481
+          ],
+          "pdf_pages": [
+            480,
+            481
+          ],
+          "printed_from_header": {
+            "480": null,
+            "481": 450
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Parallel governments and underground",
+      "questions": [
+        "How Ballia, Tamluk and Satara functioned",
+        "Usha Mehta's role"
+      ],
+      "locators": [
+        {
+          "term": "Parallel Government",
+          "pdf_range": [
+            406,
+            492
+          ],
+          "pdf_pages": [
+            406,
+            481,
+            492
+          ],
+          "printed_from_header": {
+            "406": null,
+            "481": 450,
+            "492": null
+          }
+        },
+        {
+          "term": "Ballia",
+          "pdf_range": [
+            481,
+            492
+          ],
+          "pdf_pages": [
+            481,
+            492
+          ],
+          "printed_from_header": {
+            "481": 450,
+            "492": null
+          }
+        },
+        {
+          "term": "Tamluk",
+          "pdf_range": [
+            481,
+            492
+          ],
+          "pdf_pages": [
+            481,
+            484,
+            492
+          ],
+          "printed_from_header": {
+            "481": 450,
+            "484": null,
+            "492": null
+          }
+        },
+        {
+          "term": "Satara",
+          "pdf_range": [
+            481,
+            492
+          ],
+          "pdf_pages": [
+            481,
+            492
+          ],
+          "printed_from_header": {
+            "481": 450,
+            "492": null
+          }
+        },
+        {
+          "term": "Usha Mehta",
+          "pdf_range": [
+            481,
+            482
+          ],
+          "pdf_pages": [
+            481,
+            482
+          ],
+          "printed_from_header": {
+            "481": 450,
+            "482": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Responses: Muslim League, Hindu Mahasabha, Communists",
+      "questions": [
+        "Why each party opposed or joined"
+      ],
+      "locators": [
+        {
+          "term": "Muslim League",
+          "pdf_range": [
+            482,
+            482
+          ],
+          "pdf_pages": [
+            482
+          ],
+          "printed_from_header": {
+            "482": null
+          }
+        },
+        {
+          "term": "Hindu Mahasabha",
+          "pdf_range": [
+            482,
+            482
+          ],
+          "pdf_pages": [
+            482
+          ],
+          "printed_from_header": {
+            "482": null
+          }
+        },
+        {
+          "term": "Communist",
+          "pdf_range": [
+            482,
+            482
+          ],
+          "pdf_pages": [
+            482
+          ],
+          "printed_from_header": {
+            "482": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Bengal famine (1943) and the CR Formula",
+      "questions": [
+        "How the famine shaped debate"
+      ],
+      "locators": [
+        {
+          "term": "famine",
+          "pdf_range": [
+            484,
+            485
+          ],
+          "pdf_pages": [
+            484
+          ],
+          "printed_from_header": {
+            "484": null
+          }
+        },
+        {
+          "term": "Rajagopalachari",
+          "pdf_range": [
+            484,
+            485
+          ],
+          "pdf_pages": [
+            484
+          ],
+          "printed_from_header": {
+            "484": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Madhya Pradesh 1942 activity",
+      "questions": [
+        "Documented MP activity in Quit India"
+      ],
+      "locators": [
+        {
+          "term": "Betul",
+          "pdf_range": [
+            844,
+            844
+          ],
+          "pdf_pages": [
+            844
+          ],
+          "printed_from_header": {
+            "844": null
+          }
+        },
+        {
+          "term": "Gond",
+          "pdf_range": [
+            844,
+            844
+          ],
+          "pdf_pages": [
+            844
+          ],
+          "printed_from_header": {
+            "844": null
+          }
+        }
+      ],
+      "gap": "GAP_PENDING_MP_SOURCE: MP 1942 detail needs MP GK or legacy sources"
+    }
+  ],
+  "subtopics": [
+    "Congress resignations and the war (October 1939)",
+    "August Offer (1940) and Individual Satyagraha",
+    "Cripps Mission (1942)",
+    "Quit India Movement (1942)",
+    "Parallel governments and underground",
+    "Responses: Muslim League, Hindu Mahasabha, Communists",
+    "Bengal famine (1943) and the CR Formula",
+    "Madhya Pradesh 1942 activity"
+  ],
+  "source_inventory": [
+    {
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "status": "TEXT_LAYER_LOCATED",
+      "note": "printed = PDF minus 31 on header-checked pages (380, 403, 449, 481, 492, 845); not a global offset"
+    },
+    {
+      "file": "history/resource/modern/Spectrum_Modern_India_2017_Edition.pdf",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/Banerjee-Dube",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/TN Class 12",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/B.L. Grover",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/NCERT Class 12 Part 3",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/Vision 2021",
+      "status": "UNREADABLE"
+    },
+    {
+      "file": "history/resource/modern/slide PDFs 10, 11, 15",
+      "status": "OCR_NEEDED"
+    },
+    {
+      "file": "history/resource/mp_gk/",
+      "status": "NOT_SEARCHED_FOR_MH13_16_IN_STEP1"
+    }
+  ],
+  "ocr_dependencies": [
+    "B.L. Grover",
+    "NCERT Class 12 Part 3",
+    "slide PDFs 10, 11, 15",
+    "Vision 2021 (UNREADABLE)"
+  ],
+  "gaps_for_step2": [
+    "CR Formula and Cripps overlap with Squad 5 MH-17/18 scope; assign by date",
+    "GAP_PENDING_MP_SOURCE: MP 1942 detail needs MP GK or legacy sources"
+  ],
+  "c1_status": "RESULT_READY",
+  "independent_acceptance": "PENDING"
+}

@@ -1,0 +1,46 @@
+{
+  "chapter_id": "MH-17",
+  "title": "Subhas Chandra Bose, INA, Red Fort Trials and RIN Mutiny (1943-1946)",
+  "squad": "SQUAD-5",
+  "legacy_file": "history/book/23-subhas-bose-ina-final-surge.html",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "EXTRACTED",
+      "physical_pdf_pages": "486-499, 521, 525",
+      "printed_pages": "455-468, 494",
+      "offset": "31 (not global)"
+    }
+  },
+  "subtopics": [
+    "Provisional Government (1943)",
+    "INA campaign and withdrawal (1944-45)",
+    "Wavell Plan and release (1945)",
+    "Red Fort trials and upsurges (1945-46)",
+    "Concessions and their limits",
+    "Historiography of the INA effect"
+  ],
+  "reusable_assets": {
+    "legacy": {
+      "legacy_file": "history/book/23-subhas-bose-ina-final-surge.html",
+      "words_approx": 2488,
+      "phase_marks": 28,
+      "use": "Legacy text only. Claims are not promoted to VERIFIED unless matched to a source locator in claims[]. Phase/trap markup is not extracted or stripped (Phase Gate B)."
+    },
+    "notes": "No image assessed in this pass."
+  },
+  "ocr_dependencies": [
+    {
+      "file": "history/resource/modern/B_L_Grover_*.pdf",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "status": "UNREADABLE"
+    }
+  ],
+  "c1_status": "C1_DONE_FOR_PHASE_GATE_A; OCR_PENDING for listed sources"
+}

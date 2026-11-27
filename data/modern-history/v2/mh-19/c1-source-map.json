@@ -1,0 +1,34 @@
+{
+  "chapter_id": "MH-19",
+  "title": "Press, Education, Civil Services and Judiciary (colonial pillars)",
+  "squad": "SQUAD-5",
+  "legacy_file": "none (no legacy HTML chapter for MH-19 in history/book)",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "EXTRACTED (partial)",
+      "physical_pdf_pages": "39, 544-547, 551-554, 588-601",
+      "printed_pages": "8, 513-516, 520-523, 557-570",
+      "offset": "31"
+    }
+  },
+  "subtopics": [
+    "Press regulation and Vernacular Press Act",
+    "Education policy (Macaulay, Wood's Despatch, universities, Sadler/Sergeant)",
+    "Civil services",
+    "Judiciary"
+  ],
+  "reusable_assets": {
+    "legacy": null
+  },
+  "ocr_dependencies": [
+    {
+      "file": "history/resource/modern/B_L_Grover_*.pdf",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "status": "OCR_PENDING"
+    }
+  ],
+  "c1_status": "C1_DONE_FOR_PHASE_GATE_A (partial reads flagged)"
+}

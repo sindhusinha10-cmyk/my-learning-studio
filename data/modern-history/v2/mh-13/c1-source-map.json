@@ -1,0 +1,424 @@
+{
+  "chapter_id": "MH-13",
+  "title": "Simon Commission, Poorna Swaraj and Civil Disobedience (1927-1934)",
+  "squad": "SQUAD-4",
+  "legacy_file": [
+    "history/book/19-early-nationalism-inc.html",
+    "history/book/20-gandhian-era-mass-movements.html"
+  ],
+  "step1_skeleton": [
+    {
+      "heading": "Simon Commission and the 1927 boycott",
+      "questions": [
+        "Why did an all-white commission provoke boycott?"
+      ],
+      "locators": [
+        {
+          "term": "Simon Commission",
+          "pdf_range": [
+            380,
+            396
+          ],
+          "pdf_pages": [
+            381,
+            388,
+            389,
+            390,
+            391,
+            392,
+            394,
+            396
+          ],
+          "printed_from_header": {
+            "381": 350,
+            "388": null,
+            "389": 358,
+            "390": null,
+            "391": 360,
+            "392": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Nehru Report (1928) and Jinnah's Fourteen Points (1929)",
+      "questions": [
+        "Dominion Status versus independence",
+        "Why Muslim representation became the dispute"
+      ],
+      "locators": [
+        {
+          "term": "Nehru Report",
+          "pdf_range": [
+            388,
+            397
+          ],
+          "pdf_pages": [
+            388,
+            390,
+            392,
+            393,
+            394,
+            395,
+            396,
+            397
+          ],
+          "printed_from_header": {
+            "388": null,
+            "390": null,
+            "392": null,
+            "393": 362,
+            "394": null,
+            "395": 364
+          }
+        },
+        {
+          "term": "Fourteen Points",
+          "pdf_range": [
+            395,
+            395
+          ],
+          "pdf_pages": [
+            395
+          ],
+          "printed_from_header": {
+            "395": 364
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Lahore Congress (1929) and Poorna Swaraj",
+      "questions": [
+        "What the Lahore resolution committed Congress to"
+      ],
+      "locators": [
+        {
+          "term": "Lahore",
+          "pdf_range": [
+            431,
+            440
+          ],
+          "pdf_pages": [
+            431,
+            434
+          ],
+          "printed_from_header": {
+            "431": 400,
+            "434": null
+          }
+        },
+        {
+          "term": "Poorna Swaraj",
+          "pdf_range": [
+            448,
+            448
+          ],
+          "pdf_pages": [
+            448
+          ],
+          "printed_from_header": {
+            "448": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Dandi March and Civil Disobedience (1930)",
+      "questions": [
+        "Why salt became the instrument of mobilisation"
+      ],
+      "locators": [
+        {
+          "term": "Dandi",
+          "pdf_range": [
+            402,
+            412
+          ],
+          "pdf_pages": [
+            402,
+            403,
+            412
+          ],
+          "printed_from_header": {
+            "402": null,
+            "403": 372,
+            "412": null
+          }
+        },
+        {
+          "term": "Civil Disobedience",
+          "pdf_range": [
+            380,
+            412
+          ],
+          "pdf_pages": [
+            397,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            408,
+            409,
+            410,
+            411
+          ],
+          "printed_from_header": {
+            "397": 366,
+            "400": null,
+            "401": 370,
+            "402": null,
+            "403": 372,
+            "404": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Regional streams: Khudai Khidmatgar, Dharasana, Rani Gaidinliu",
+      "questions": [
+        "How regional leaders extended the movement"
+      ],
+      "locators": [
+        {
+          "term": "Khudai",
+          "pdf_range": [
+            406,
+            431
+          ],
+          "pdf_pages": [
+            406,
+            419,
+            431
+          ],
+          "printed_from_header": {
+            "406": null,
+            "419": 388,
+            "431": 400
+          }
+        },
+        {
+          "term": "Dharasana",
+          "pdf_range": [
+            403,
+            407
+          ],
+          "pdf_pages": [
+            403,
+            406,
+            407
+          ],
+          "printed_from_header": {
+            "403": 372,
+            "406": null,
+            "407": 376
+          }
+        },
+        {
+          "term": "Gaidinliu",
+          "pdf_range": [
+            407,
+            408
+          ],
+          "pdf_pages": [
+            407,
+            408
+          ],
+          "printed_from_header": {
+            "407": 376,
+            "408": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Madhya Pradesh streams: Jungle Satyagraha, Ghoda Dongri, Charan Paduka",
+      "questions": [
+        "What local grievances drove MP satyagraha?",
+        "What happened at Chhatarpur in 1931?"
+      ],
+      "locators": [],
+      "gap": "GAP_PENDING_MP_SOURCE: no Spectrum text hits"
+    },
+    {
+      "heading": "Gandhi-Irwin Pact (1931) and Karachi Congress (1931)",
+      "questions": [
+        "What the pact conceded and left open"
+      ],
+      "locators": [
+        {
+          "term": "Gandhi-Irwin",
+          "pdf_range": [
+            410,
+            415
+          ],
+          "pdf_pages": [
+            410,
+            411,
+            412,
+            415
+          ],
+          "printed_from_header": {
+            "410": null,
+            "411": 380,
+            "412": null,
+            "415": 384
+          }
+        },
+        {
+          "term": "Karachi",
+          "pdf_range": [
+            412,
+            413
+          ],
+          "pdf_pages": [
+            412,
+            413
+          ],
+          "printed_from_header": {
+            "412": null,
+            "413": 382
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Round Table Conferences (1930-32), Communal Award, Poona Pact",
+      "questions": [
+        "Why the RTCs failed on representation",
+        "How the Poona Pact altered the Communal Award"
+      ],
+      "locators": [
+        {
+          "term": "Round Table",
+          "pdf_range": [
+            397,
+            410
+          ],
+          "pdf_pages": [
+            397,
+            398,
+            399,
+            400,
+            402,
+            404,
+            406,
+            408,
+            409,
+            410
+          ],
+          "printed_from_header": {
+            "397": 366,
+            "398": null,
+            "399": 368,
+            "400": null,
+            "402": null,
+            "404": null
+          }
+        },
+        {
+          "term": "Communal Award",
+          "pdf_range": [
+            418,
+            423
+          ],
+          "pdf_pages": [
+            418,
+            420,
+            421,
+            422,
+            423
+          ],
+          "printed_from_header": {
+            "418": null,
+            "420": null,
+            "421": 390,
+            "422": null,
+            "423": 392
+          }
+        },
+        {
+          "term": "Poona Pact",
+          "pdf_range": [
+            420,
+            425
+          ],
+          "pdf_pages": [
+            420,
+            423,
+            424,
+            425
+          ],
+          "printed_from_header": {
+            "420": null,
+            "423": 392,
+            "424": null,
+            "425": 394
+          }
+        }
+      ]
+    }
+  ],
+  "subtopics": [
+    "Simon Commission and the 1927 boycott",
+    "Nehru Report (1928) and Jinnah's Fourteen Points (1929)",
+    "Lahore Congress (1929) and Poorna Swaraj",
+    "Dandi March and Civil Disobedience (1930)",
+    "Regional streams: Khudai Khidmatgar, Dharasana, Rani Gaidinliu",
+    "Madhya Pradesh streams: Jungle Satyagraha, Ghoda Dongri, Charan Paduka",
+    "Gandhi-Irwin Pact (1931) and Karachi Congress (1931)",
+    "Round Table Conferences (1930-32), Communal Award, Poona Pact"
+  ],
+  "source_inventory": [
+    {
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "status": "TEXT_LAYER_LOCATED",
+      "note": "printed = PDF minus 31 on header-checked pages (380, 403, 449, 481, 492, 845); not a global offset"
+    },
+    {
+      "file": "history/resource/modern/Spectrum_Modern_India_2017_Edition.pdf",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/Banerjee-Dube",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/TN Class 12",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/B.L. Grover",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/NCERT Class 12 Part 3",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/Vision 2021",
+      "status": "UNREADABLE"
+    },
+    {
+      "file": "history/resource/modern/slide PDFs 10, 11, 15",
+      "status": "OCR_NEEDED"
+    },
+    {
+      "file": "history/resource/mp_gk/",
+      "status": "NOT_SEARCHED_FOR_MH13_16_IN_STEP1"
+    }
+  ],
+  "ocr_dependencies": [
+    "B.L. Grover",
+    "NCERT Class 12 Part 3",
+    "slide PDFs 10, 11, 15",
+    "Vision 2021 (UNREADABLE)"
+  ],
+  "gaps_for_step2": [
+    "GAP_PENDING_MP_SOURCE: no Spectrum text hits"
+  ],
+  "c1_status": "RESULT_READY",
+  "independent_acceptance": "PENDING"
+}

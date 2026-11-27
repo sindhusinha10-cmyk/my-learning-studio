@@ -1,0 +1,458 @@
+{
+  "chapter_id": "MH-15",
+  "title": "Revolutionary, Left, Peasant and Labour Movements (1924-1939)",
+  "squad": "SQUAD-4",
+  "legacy_file": [
+    "history/book/21-revolutionary-movements.html",
+    "history/book/22-peasant-tribal-trade-union.html"
+  ],
+  "step1_skeleton": [
+    {
+      "heading": "HRA, Kakori and the Central Assembly bomb",
+      "questions": [
+        "How HRA became HSRA",
+        "What these actions aimed to do"
+      ],
+      "locators": [
+        {
+          "term": "Kakori",
+          "pdf_range": [
+            380,
+            381
+          ],
+          "pdf_pages": [
+            380,
+            381
+          ],
+          "printed_from_header": {
+            "380": null,
+            "381": 350
+          }
+        },
+        {
+          "term": "Vohra",
+          "pdf_range": [
+            380,
+            385
+          ],
+          "pdf_pages": [
+            380,
+            381,
+            385
+          ],
+          "printed_from_header": {
+            "380": null,
+            "381": 350,
+            "385": 354
+          }
+        },
+        {
+          "term": "Philosophy of the Bomb",
+          "pdf_range": [
+            385,
+            385
+          ],
+          "pdf_pages": [
+            385
+          ],
+          "printed_from_header": {
+            "385": 354
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Bhagat Singh, Rajguru, Sukhdev and the Lahore conspiracy",
+      "questions": [
+        "How the trial shaped opinion"
+      ],
+      "locators": [
+        {
+          "term": "Bhagat Singh",
+          "pdf_range": [
+            380,
+            387
+          ],
+          "pdf_pages": [
+            380,
+            381,
+            382,
+            384,
+            385,
+            386,
+            387
+          ],
+          "printed_from_header": {
+            "380": null,
+            "381": 350,
+            "382": null,
+            "384": null,
+            "385": 354,
+            "386": null
+          }
+        },
+        {
+          "term": "Sukhdev",
+          "pdf_range": [
+            380,
+            387
+          ],
+          "pdf_pages": [
+            380,
+            381,
+            382,
+            385,
+            387
+          ],
+          "printed_from_header": {
+            "380": null,
+            "381": 350,
+            "382": null,
+            "385": 354,
+            "387": 356
+          }
+        },
+        {
+          "term": "Rajguru",
+          "pdf_range": [
+            381,
+            387
+          ],
+          "pdf_pages": [
+            381,
+            382,
+            387
+          ],
+          "printed_from_header": {
+            "381": 350,
+            "382": null,
+            "387": 356
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Chittagong Armoury Raid and Surya Sen",
+      "questions": [
+        "Goals and limits of the raid"
+      ],
+      "locators": [
+        {
+          "term": "Chittagong",
+          "pdf_range": [
+            380,
+            387
+          ],
+          "pdf_pages": [
+            383,
+            384,
+            387
+          ],
+          "printed_from_header": {
+            "383": 352,
+            "384": null,
+            "387": 356
+          }
+        },
+        {
+          "term": "Armoury",
+          "pdf_range": [
+            342,
+            383
+          ],
+          "pdf_pages": [
+            342,
+            383
+          ],
+          "printed_from_header": {
+            "342": null,
+            "383": 352
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Revolutionary women and later actions",
+      "questions": [
+        "Pritilata's documented role"
+      ],
+      "locators": [
+        {
+          "term": "Pritilata",
+          "pdf_range": [
+            384,
+            384
+          ],
+          "pdf_pages": [
+            384
+          ],
+          "printed_from_header": {
+            "384": null
+          }
+        },
+        {
+          "term": "Kalpana",
+          "pdf_range": [
+            384,
+            384
+          ],
+          "pdf_pages": [
+            384
+          ],
+          "printed_from_header": {
+            "384": null
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Trade unions: AITUC, Trade Disputes Act, Meerut Conspiracy",
+      "questions": [
+        "What the Trade Disputes Act restricted"
+      ],
+      "locators": [
+        {
+          "term": "AITUC",
+          "pdf_range": [
+            378,
+            620
+          ],
+          "pdf_pages": [
+            378,
+            618,
+            620
+          ],
+          "printed_from_header": {
+            "378": null,
+            "618": null,
+            "620": null
+          }
+        },
+        {
+          "term": "Trade Disputes",
+          "pdf_range": [
+            382,
+            382
+          ],
+          "pdf_pages": [
+            382
+          ],
+          "printed_from_header": {
+            "382": null
+          }
+        },
+        {
+          "term": "Meerut",
+          "pdf_range": [
+            398,
+            619
+          ],
+          "pdf_pages": [
+            398,
+            619
+          ],
+          "printed_from_header": {
+            "398": null,
+            "619": 588
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Peasant movements: Bardoli, Kisan Sabha, Tebhaga, Bakasht",
+      "questions": [
+        "What Bardoli achieved",
+        "How Kisan Sabhas spread"
+      ],
+      "locators": [
+        {
+          "term": "Bardoli",
+          "pdf_range": [
+            367,
+            611
+          ],
+          "pdf_pages": [
+            367,
+            376,
+            378,
+            398,
+            407,
+            611
+          ],
+          "printed_from_header": {
+            "367": 336,
+            "376": null,
+            "378": null,
+            "398": null,
+            "407": 376,
+            "611": 580
+          }
+        },
+        {
+          "term": "Kisan Sabha",
+          "pdf_range": [
+            433,
+            614
+          ],
+          "pdf_pages": [
+            433,
+            487,
+            609,
+            613,
+            614
+          ],
+          "printed_from_header": {
+            "433": 402,
+            "487": 456,
+            "609": 578,
+            "613": 582,
+            "614": null
+          }
+        },
+        {
+          "term": "Tebhaga",
+          "pdf_range": [
+            493,
+            632
+          ],
+          "pdf_pages": [
+            493,
+            614,
+            632
+          ],
+          "printed_from_header": {
+            "493": 462,
+            "614": null,
+            "632": null
+          }
+        },
+        {
+          "term": "Bakasht",
+          "pdf_range": [
+            613,
+            613
+          ],
+          "pdf_pages": [
+            613
+          ],
+          "printed_from_header": {
+            "613": 582
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Left parties: CPI and Congress Socialist Party",
+      "questions": [
+        "How socialists differed from Congress"
+      ],
+      "locators": [
+        {
+          "term": "Congress Socialist Party",
+          "pdf_range": [
+            449,
+            612
+          ],
+          "pdf_pages": [
+            449,
+            612
+          ],
+          "printed_from_header": {
+            "449": 418,
+            "612": null
+          }
+        },
+        {
+          "term": "Narendra Dev",
+          "pdf_range": [
+            364,
+            466
+          ],
+          "pdf_pages": [
+            364,
+            466
+          ],
+          "printed_from_header": {
+            "364": null,
+            "466": null
+          }
+        },
+        {
+          "term": "Jayaprakash",
+          "pdf_range": [
+            452,
+            466
+          ],
+          "pdf_pages": [
+            452,
+            466
+          ],
+          "printed_from_header": {
+            "452": null,
+            "466": null
+          }
+        }
+      ],
+      "gap": "Sahajanand 1936 Kisan Sabha matched only at PDF 860; locate earlier mention"
+    }
+  ],
+  "subtopics": [
+    "HRA, Kakori and the Central Assembly bomb",
+    "Bhagat Singh, Rajguru, Sukhdev and the Lahore conspiracy",
+    "Chittagong Armoury Raid and Surya Sen",
+    "Revolutionary women and later actions",
+    "Trade unions: AITUC, Trade Disputes Act, Meerut Conspiracy",
+    "Peasant movements: Bardoli, Kisan Sabha, Tebhaga, Bakasht",
+    "Left parties: CPI and Congress Socialist Party"
+  ],
+  "source_inventory": [
+    {
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "status": "TEXT_LAYER_LOCATED",
+      "note": "printed = PDF minus 31 on header-checked pages (380, 403, 449, 481, 492, 845); not a global offset"
+    },
+    {
+      "file": "history/resource/modern/Spectrum_Modern_India_2017_Edition.pdf",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/Banerjee-Dube",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/TN Class 12",
+      "status": "NOT_SEARCHED_IN_STEP1"
+    },
+    {
+      "file": "history/resource/modern/B.L. Grover",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/NCERT Class 12 Part 3",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/Vision 2021",
+      "status": "UNREADABLE"
+    },
+    {
+      "file": "history/resource/modern/slide PDFs 10, 11, 15",
+      "status": "OCR_NEEDED"
+    },
+    {
+      "file": "history/resource/mp_gk/",
+      "status": "NOT_SEARCHED_FOR_MH13_16_IN_STEP1"
+    }
+  ],
+  "ocr_dependencies": [
+    "B.L. Grover",
+    "NCERT Class 12 Part 3",
+    "slide PDFs 10, 11, 15",
+    "Vision 2021 (UNREADABLE)"
+  ],
+  "gaps_for_step2": [
+    "Sahajanand 1936 Kisan Sabha matched only at PDF 860; locate earlier mention"
+  ],
+  "c1_status": "RESULT_READY",
+  "independent_acceptance": "PENDING"
+}

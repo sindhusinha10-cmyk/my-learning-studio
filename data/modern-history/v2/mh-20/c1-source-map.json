@@ -1,0 +1,51 @@
+{
+  "chapter_id": "MH-20",
+  "title": "Madhya Pradesh and Subaltern Freedom Fighters Master Chronicle (1818-1956)",
+  "squad": "SQUAD-5",
+  "legacy_file": "history/book/25-major-dynasties-of-madhya-pradesh.html; history/book/26-tribal-and-regional-freedom-fighters-of-mp.html",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "PARTLY EXTRACTED",
+      "physical_pdf_pages": "640, 528, 661, 44-50",
+      "offset": "31"
+    }
+  },
+  "subtopics": [
+    "Bhopal and Part-C status",
+    "Madhya Pradesh dynasties (legacy)",
+    "Tribal and regional freedom fighters (legacy)",
+    "Subaltern historiography (located)",
+    "MP formation 1956 (gap)"
+  ],
+  "reusable_assets": {
+    "legacy": [
+      {
+        "legacy_file": "history/book/25-major-dynasties-of-madhya-pradesh.html",
+        "words_approx": 4759,
+        "phase_marks": 28,
+        "use": "Legacy text only. Claims are not promoted to VERIFIED unless matched to a source locator in claims[]. Phase/trap markup is not extracted or stripped (Phase Gate B)."
+      },
+      {
+        "legacy_file": "history/book/26-tribal-and-regional-freedom-fighters-of-mp.html",
+        "words_approx": 3834,
+        "phase_marks": 24,
+        "use": "Legacy text only. Claims are not promoted to VERIFIED unless matched to a source locator in claims[]. Phase/trap markup is not extracted or stripped (Phase Gate B)."
+      }
+    ]
+  },
+  "ocr_dependencies": [
+    {
+      "file": "history/resource/modern/B_L_Grover_*.pdf",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "status": "OCR_PENDING"
+    },
+    {
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "status": "UNREADABLE"
+    }
+  ],
+  "c1_status": "C1_DONE_FOR_PHASE_GATE_A (merger dates are GAPS)"
+}
