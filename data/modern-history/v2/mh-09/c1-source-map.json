@@ -1,0 +1,116 @@
+{
+  "chapter_id": "MH-09",
+  "title": "Birth of Indian Nationalism and the Moderate Phase, 1885 to 1905",
+  "squad": "SQUAD-3",
+  "legacy_file": "history/book/19-early-nationalism-inc.html",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "EXTRACTED",
+      "chapters": [
+        10,
+        11
+      ],
+      "physical_pdf_pages": [
+        270,
+        287
+      ],
+      "printed_pages": [
+        239,
+        247
+      ],
+      "note": "Printed numbers were read on the opening sheets only; the rest stay unread rather than computed."
+    },
+    "spectrum_2017": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "banerjee_dube": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "tn_class12": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "ncert_part3": {
+      "status": "OCR_PENDING",
+      "chapters": [
+        "Theme 13"
+      ],
+      "physical_pdf_pages": [],
+      "printed_pages": [],
+      "note": "Custom font; text layer must be tested before any citation."
+    },
+    "grover": {
+      "status": "OCR_PENDING",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": [],
+      "note": "Watermark text layer only."
+    },
+    "mp_gk": {
+      "status": "GAP_PENDING_MP_SOURCE",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": [],
+      "note": "Twelve PDFs, mostly Hindi; relevance to this chapter not yet established."
+    },
+    "slides_notes": {
+      "status": "OCR_PENDING",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    }
+  },
+  "subtopics": [
+    "Pre-Congress political associations",
+    "Factors in the growth of nationalism",
+    "Foundation of the Indian National Congress, 1885",
+    "The Moderate method: petition, prayer, protest",
+    "Economic critique and the drain theory",
+    "Limits of Moderate politics"
+  ],
+  "reusable_assets": [
+    {
+      "path": "history/book/19-early-nationalism-inc.html",
+      "kind": "legacy_html",
+      "note": "Facts unverified against sources; phase boxes must be stripped before reuse."
+    }
+  ],
+  "ocr_dependencies": [
+    "NCERT Class 12 Part 3 Theme 13",
+    "Grover New Look at Modern Indian History",
+    "Slide PDFs"
+  ],
+  "step1_skeleton": {
+    "headings": [
+      "Factors in the Growth of Modern Nationalism",
+      "Political, Administrative and Economic Unification",
+      "Western Thought and Education",
+      "Foundation and the Moderate Phase",
+      "The Safety Valve Theory",
+      "The Economic Critique of Colonialism",
+      "The Welby Commission and Home Charges"
+    ],
+    "conceptual_questions": [
+      "Why were the Moderates politically cautious while economically radical?",
+      "What did Naoroji's drain theory prove that petitioning could not?",
+      "Was the Congress a safety valve, a lightning conductor, or neither?"
+    ],
+    "missing_topic_candidates": [
+      "Welby Commission evidence and its verdict",
+      "R.C. Dutt's Economic History as a distinct source",
+      "MP or Malwa participation in the early Congress"
+    ]
+  },
+  "c1_status": "C1_PARTIAL_NOT_ACCEPTED",
+  "open_notes": [
+    "Spectrum chapter 10 and 11 located at sheets 270 and 278. All other books still unmapped for this chapter, so this is not a complete C1."
+  ]
+}

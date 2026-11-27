@@ -1,0 +1,113 @@
+{
+  "chapter_id": "MH-11",
+  "title": "First Phase Revolutionary Activities and the Home Rule League, 1907 to 1918",
+  "squad": "SQUAD-3",
+  "legacy_file": "history/book/21-revolutionary-movements.html",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "EXTRACTED",
+      "chapters": [
+        13,
+        14
+      ],
+      "physical_pdf_pages": [
+        313,
+        335
+      ],
+      "printed_pages": [],
+      "note": "Opening sheets read; unread printed numbers stay empty."
+    },
+    "spectrum_2017": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "banerjee_dube": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "tn_class12": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "ncert_part3": {
+      "status": "OCR_PENDING",
+      "chapters": [
+        "Theme 13"
+      ],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "grover": {
+      "status": "OCR_PENDING",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "mp_gk": {
+      "status": "GAP_PENDING_MP_SOURCE",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "slides_notes": {
+      "status": "OCR_PENDING",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    }
+  },
+  "subtopics": [
+    "Why Swadeshi turned underground",
+    "Anushilan Samiti and Yugantar",
+    "Alipore and Muzaffarpur",
+    "Abhinav Bharat and Nasik",
+    "Foreign centres: India House, Berlin Committee",
+    "Ghadar and Komagata Maru",
+    "Home Rule Leagues, 1916",
+    "Lucknow Pact and the 1917 declaration"
+  ],
+  "reusable_assets": [
+    {
+      "path": "history/book/21-revolutionary-movements.html",
+      "kind": "legacy_html",
+      "note": "Unverified legacy facts; phase boxes must be stripped."
+    }
+  ],
+  "ocr_dependencies": [
+    "NCERT Part 3 Theme 13",
+    "Grover",
+    "Slide PDFs"
+  ],
+  "step1_skeleton": {
+    "headings": [
+      "Why the Surge of Revolutionary Activities",
+      "The Revolutionary Programme",
+      "A Survey of Revolutionary Activities",
+      "Revolutionary Activities in Maharashtra",
+      "Revolutionary Activities Abroad",
+      "The Ghadar Movement",
+      "Home Rule Movement",
+      "The Lucknow Session"
+    ],
+    "conceptual_questions": [
+      "Why did the first revolutionary phase fail militarily yet change nationalist sacrifice?",
+      "How did the Home Rule Leagues bridge Congress and League positions at Lucknow?",
+      "What did the Lucknow Pact concede by accepting separate electorates?"
+    ],
+    "missing_topic_candidates": [
+      "Foreign centres and the Berlin Committee in detail",
+      "Madame Cama and the Stuttgart flag, 1907",
+      "MP connections to the Home Rule movement"
+    ]
+  },
+  "c1_status": "C1_PARTIAL_NOT_ACCEPTED",
+  "open_notes": [
+    "Spectrum chapters 13 and 14 located at sheets 313 and 325. Printed numbers on those sheets were not read, so printed_pages is empty rather than computed."
+  ]
+}

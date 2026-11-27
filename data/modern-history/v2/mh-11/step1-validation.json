@@ -1,0 +1,21 @@
+{
+  "chapter_id": "MH-11",
+  "step": 1,
+  "status": "PARTIAL_SPECTRUM_ONLY",
+  "independent_acceptance": "PENDING",
+  "books_mapped": 1,
+  "ocr_pending": [
+    "NCERT Part 3 Theme 13",
+    "Grover"
+  ],
+  "pages_inspected_ranges": [],
+  "validator_checks": {
+    "schema_valid": true,
+    "zero_dash": true,
+    "no_guessed_offsets": true
+  },
+  "open_notes": [
+    "Only Spectrum 2020 mapped so far.",
+    "Other books not yet located for this chapter."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "chapter_id": "MH-12",
+  "title": "Emergence of Gandhi, Montford Reforms and Khilafat Non-Cooperation, 1915 to 1927",
+  "squad": "SQUAD-3",
+  "legacy_file": "history/book/20-gandhian-era-mass-movements.html",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "EXTRACTED",
+      "chapters": [
+        15,
+        16,
+        17
+      ],
+      "physical_pdf_pages": [
+        336,
+        387
+      ],
+      "printed_pages": [],
+      "note": "Opening sheets read; unread printed numbers stay empty."
+    },
+    "spectrum_2017": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "banerjee_dube": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "tn_class12": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "ncert_part3": {
+      "status": "OCR_PENDING",
+      "chapters": [
+        "Theme 13"
+      ],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "grover": {
+      "status": "OCR_PENDING",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "mp_gk": {
+      "status": "GAP_PENDING_MP_SOURCE",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "slides_notes": {
+      "status": "OCR_PENDING",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    }
+  },
+  "subtopics": [
+    "Gandhi in South Africa",
+    "Champaran, Ahmedabad and Kheda",
+    "Rowlatt Act and Jallianwala Bagh",
+    "Government of India Act 1919 and dyarchy",
+    "Khilafat and Non-Cooperation",
+    "Nagpur session and linguistic provinces",
+    "Chauri Chaura and suspension",
+    "Swarajists versus No-Changers"
+  ],
+  "reusable_assets": [
+    {
+      "path": "history/book/20-gandhian-era-mass-movements.html",
+      "kind": "legacy_html",
+      "note": "Unverified legacy facts; phase boxes must be stripped."
+    }
+  ],
+  "ocr_dependencies": [
+    "NCERT Part 3 Theme 13",
+    "Grover",
+    "Slide PDFs"
+  ],
+  "step1_skeleton": {
+    "headings": [
+      "Emergence of Gandhi",
+      "The Making of the Mahatma",
+      "Champaran Satyagraha",
+      "Ahmedabad Mill Strike",
+      "Kheda Satyagraha",
+      "Rowlatt Act",
+      "Jallianwala Bagh",
+      "Government of India Act 1919",
+      "Non-Cooperation Movement",
+      "Chauri Chaura"
+    ],
+    "conceptual_questions": [
+      "What was structurally flawed in dyarchy as a fiscal arrangement?",
+      "Why did Gandhi suspend Non-Cooperation at Chauri Chaura when mass energy was rising?",
+      "How did the 1920 Nagpur session reshape the Congress into a mass organization with linguistic units?"
+    ],
+    "missing_topic_candidates": [
+      "Mahakoshal and Vidarbha provincial committee formation",
+      "Makhanlal Chaturvedi and Karmaveer",
+      "Pandit Sundarlal",
+      "1923 Flag Satyagraha at Jabalpur and Nagpur"
+    ]
+  },
+  "c1_status": "C1_PARTIAL_NOT_ACCEPTED",
+  "open_notes": [
+    "Spectrum chapters 15 and 16 located at sheets 336 and 359; chapter 17 falls before sheet 388 but its opening sheet was not read. MP material for this chapter is not yet sourced."
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "chapter_id": "MH-10",
+  "title": "Militant Nationalism, the Swadeshi Movement and Morley-Minto, 1905 to 1909",
+  "squad": "SQUAD-3",
+  "legacy_file": "history/book/19-early-nationalism-inc.html",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "EXTRACTED",
+      "chapters": [
+        12
+      ],
+      "physical_pdf_pages": [
+        288,
+        312
+      ],
+      "printed_pages": [],
+      "note": "Printed numbers were read on the opening sheets only; the rest stay unread rather than computed."
+    },
+    "spectrum_2017": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "banerjee_dube": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "tn_class12": {
+      "status": "PENDING_LOCATION",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    },
+    "ncert_part3": {
+      "status": "OCR_PENDING",
+      "chapters": [
+        "Theme 13"
+      ],
+      "physical_pdf_pages": [],
+      "printed_pages": [],
+      "note": "Custom font; text layer must be tested before any citation."
+    },
+    "grover": {
+      "status": "OCR_PENDING",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": [],
+      "note": "Watermark text layer only."
+    },
+    "mp_gk": {
+      "status": "GAP_PENDING_MP_SOURCE",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": [],
+      "note": "Twelve PDFs, mostly Hindi; relevance to this chapter not yet established."
+    },
+    "slides_notes": {
+      "status": "OCR_PENDING",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": []
+    }
+  },
+  "subtopics": [
+    "Curzon's administrative measures before 1905",
+    "Partition of Bengal, October 1905",
+    "Swadeshi and boycott",
+    "Samitis and national education",
+    "Surat Split, 1907",
+    "Simla Deputation and the Muslim League, 1906",
+    "Indian Councils Act 1909"
+  ],
+  "reusable_assets": [
+    {
+      "path": "history/book/19-early-nationalism-inc.html",
+      "kind": "legacy_html",
+      "note": "Facts unverified against sources; phase boxes must be stripped before reuse."
+    }
+  ],
+  "ocr_dependencies": [
+    "NCERT Class 12 Part 3 Theme 13",
+    "Grover New Look at Modern Indian History",
+    "Slide PDFs"
+  ],
+  "step1_skeleton": {
+    "headings": [
+      "Growth of Militant Nationalism",
+      "Why Militant Nationalism Grew",
+      "Recognition of the True Nature of British Rule",
+      "Growth of Confidence and Self Respect",
+      "International Influences",
+      "The Swadeshi and Boycott Movement",
+      "The Surat Split",
+      "Morley-Minto Reforms"
+    ],
+    "conceptual_questions": [
+      "How did the 1905 partition convert elite petition into mass mobilisation?",
+      "Why did the movement split at Surat in 1907?",
+      "How did the 1909 Act turn a concession into a structural division?"
+    ],
+    "missing_topic_candidates": [
+      "Details of the National Council of Education",
+      "Ashwini Kumar Dutta's Swadesh Bandhab Samiti",
+      "PC Ray and Bengal Chemicals",
+      "MP press or association response to the partition"
+    ]
+  },
+  "c1_status": "C1_PARTIAL_NOT_ACCEPTED",
+  "open_notes": [
+    "Spectrum chapter 12 located at sheet 288; printed number not read there, so printed_pages is empty. Other books unmapped for this chapter."
+  ]
+}
