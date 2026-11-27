@@ -1,0 +1,161 @@
+{
+  "schema": "modern-history-hold-marker-register/1",
+  "generated_at_utc": "2026-11-27T19:20:46.176Z",
+  "generated_by": "deepai-avd",
+  "purpose": "Surface existing OCR, encryption and missing-corpus blockers as explicit downstream hold markers so Step 1 can be audited without inferring a hold from a filename.",
+  "authority": [
+    "cross-review 6962cb88",
+    "lane1 return 2d260ddc",
+    "lane2 return 43445d82"
+  ],
+  "step1_gate": {
+    "state": "OPEN",
+    "independently_accepted_chapters": 0,
+    "total_chapters": 20
+  },
+  "applied_in_file": [
+    {
+      "chapter_id": "MH-01",
+      "path": "data/modern-history/v2/mh-01/step1-validation.json",
+      "sha256": "1ce3d3f07d23a3de0d76cc901743fa21c24634450d57b646d3ca1423733e727a",
+      "blocker_codes": [
+        "OCR_PENDING",
+        "OCR_PENDING_PARTIAL",
+        "BLOCKED_ENCRYPTED",
+        "BLOCKED_MISSING_CORPUS",
+        "DO_NOT_USE"
+      ],
+      "downstream_holds": {
+        "step2": "HELD_STEP2",
+        "step3": "HELD_STEP3",
+        "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+        "recorded_by": "deepai-avd",
+        "recorded_at_utc": "2026-11-27T19:20:19.077Z"
+      }
+    },
+    {
+      "chapter_id": "MH-02",
+      "path": "data/modern-history/v2/mh-02/step1-validation.json",
+      "sha256": "f48c15af2016aa357fe970f33aadb9de82d6421f75b36ed4694a73836329ea4e",
+      "blocker_codes": [
+        "OCR_PENDING",
+        "OCR_PENDING_PARTIAL",
+        "BLOCKED_ENCRYPTED",
+        "BLOCKED_MISSING_CORPUS",
+        "DO_NOT_USE"
+      ],
+      "downstream_holds": {
+        "step2": "HELD_STEP2",
+        "step3": "HELD_STEP3",
+        "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+        "recorded_by": "deepai-avd",
+        "recorded_at_utc": "2026-11-27T19:20:19.077Z"
+      }
+    },
+    {
+      "chapter_id": "MH-03",
+      "path": "data/modern-history/v2/mh-03/step1-validation.json",
+      "sha256": "ed31014d94ae5e4da49429860d6a85023c1d317686e75d43446f695159d9f96a",
+      "blocker_codes": [
+        "OCR_PENDING",
+        "OCR_PENDING_PARTIAL",
+        "BLOCKED_ENCRYPTED",
+        "BLOCKED_MISSING_CORPUS",
+        "DO_NOT_USE"
+      ],
+      "downstream_holds": {
+        "step2": "HELD_STEP2",
+        "step3": "HELD_STEP3",
+        "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+        "recorded_by": "deepai-avd",
+        "recorded_at_utc": "2026-11-27T19:20:19.077Z"
+      }
+    },
+    {
+      "chapter_id": "MH-04",
+      "path": "data/modern-history/v2/mh-04/step1-validation.json",
+      "sha256": "894acedd1a1e9774da71304e082e39f7babdd1d22f957ef4606e528b114efcc9",
+      "blocker_codes": [
+        "OCR_PENDING",
+        "OCR_PENDING_PARTIAL",
+        "BLOCKED_ENCRYPTED",
+        "BLOCKED_MISSING_CORPUS",
+        "DO_NOT_USE"
+      ],
+      "downstream_holds": {
+        "step2": "HELD_STEP2",
+        "step3": "HELD_STEP3",
+        "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+        "recorded_by": "deepai-avd",
+        "recorded_at_utc": "2026-11-27T19:20:19.077Z"
+      }
+    }
+  ],
+  "pending_lane2_patch": [
+    {
+      "chapter_id": "MH-05",
+      "branch": "arena/deepai-squad2-mh05-08",
+      "branch_revision": "43445d82",
+      "validation_path": "data/modern-history/v2/mh-05/step1-validation.json",
+      "current_state": "RESULT_READY, independent_acceptance PENDING, no downstream hold field",
+      "required_blocker_codes": [
+        "OCR_PENDING"
+      ],
+      "required_holds": {
+        "step2": "HELD_STEP2",
+        "step3": "HELD_STEP3"
+      },
+      "note": "OCR_PENDING applies here too; do not record it only for MH-07 and MH-08."
+    },
+    {
+      "chapter_id": "MH-06",
+      "branch": "arena/deepai-squad2-mh05-08",
+      "branch_revision": "43445d82",
+      "validation_path": "data/modern-history/v2/mh-06/step1-validation.json",
+      "current_state": "RESULT_READY, independent_acceptance PENDING, no downstream hold field",
+      "required_blocker_codes": [
+        "OCR_PENDING"
+      ],
+      "required_holds": {
+        "step2": "HELD_STEP2",
+        "step3": "HELD_STEP3"
+      },
+      "note": "OCR_PENDING applies here too; do not record it only for MH-07 and MH-08."
+    },
+    {
+      "chapter_id": "MH-07",
+      "branch": "arena/deepai-squad2-mh05-08",
+      "branch_revision": "43445d82",
+      "validation_path": "data/modern-history/v2/mh-07/step1-validation.json",
+      "current_state": "RESULT_READY, independent_acceptance PENDING, no downstream hold field",
+      "required_blocker_codes": [
+        "OCR_PENDING"
+      ],
+      "required_holds": {
+        "step2": "HELD_STEP2",
+        "step3": "HELD_STEP3"
+      },
+      "note": "OCR_PENDING explicitly recorded for this chapter; no text layer for NCERT Part 3 and Grover."
+    },
+    {
+      "chapter_id": "MH-08",
+      "branch": "arena/deepai-squad2-mh05-08",
+      "branch_revision": "43445d82",
+      "validation_path": "data/modern-history/v2/mh-08/step1-validation.json",
+      "current_state": "RESULT_READY, independent_acceptance PENDING, no downstream hold field",
+      "required_blocker_codes": [
+        "OCR_PENDING"
+      ],
+      "required_holds": {
+        "step2": "HELD_STEP2",
+        "step3": "HELD_STEP3"
+      },
+      "note": "OCR_PENDING explicitly recorded for this chapter; no text layer for NCERT Part 3 and Grover."
+    }
+  ],
+  "limits": [
+    "mh-01..mh-04 hold fields were added additively to untracked lane files; the producer has not re-run its own validation.",
+    "mh-05..mh-08 remain unmodified on lane2 branch 43445d82; a lane2 owner or an authorized integration commit must apply the fields.",
+    "This register does not close Step 1, does not accept a chapter and does not replace a non-author review."
+  ]
+}

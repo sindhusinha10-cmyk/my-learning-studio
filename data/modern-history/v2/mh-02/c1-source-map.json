@@ -1,0 +1,184 @@
+{
+  "schema": "modern-history-v2-c1-source-map/1",
+  "chapter_id": "MH-02",
+  "title_candidate": "Decline of Mughals, 18th Century Regional Polities & Early MP States",
+  "lane": "Lane 1 (MH-01..MH-04)",
+  "step": 1,
+  "step2_started": false,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "producer": {
+    "session": "Chief2 (deepai-avd) acting as Lane 1 producer",
+    "model_actual": "claude-haiku-5-5",
+    "note": "Prompt recommended DeepSeek V4.1 Flash 1017; this session runs the model above. No subagent was deployed; producer and reviewer are not the same session."
+  },
+  "branch_actual": "arena/deepai-master-factory (prompt named a session branch; not switched)",
+  "chapter_boundary": "PROVISIONAL: skeleton STEP_1_PROPOSAL_UNACCEPTED; Owner TOC approval pending",
+  "scope_limit": "Step 1 structural source map only. No Step 2 extraction, no Step 3 HTML, no reader prose.",
+  "sources_used": {
+    "SRC-BD": {
+      "source_id": "SRC-BD",
+      "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "title_as_recorded": "Banerjee-Dube, History of Modern India",
+      "sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "physical_pdf_pages": 481,
+      "book_map": "work/factory/evidence/BOOK-MAP-BANERJEE-DUBE-MODERN.md",
+      "text_layer": "extractable with pypdf; reading order not guaranteed"
+    },
+    "SRC-S17": {
+      "source_id": "SRC-S17",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "title_as_recorded": "Spectrum 2017 (file name as recorded in BOOK-MAP-SPECTRUM-2017-MODERN.md)",
+      "sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "physical_pdf_pages": 805,
+      "book_map": "work/factory/evidence/BOOK-MAP-SPECTRUM-2017-MODERN.md",
+      "text_layer": "extractable with pypdf; reading order not guaranteed"
+    },
+    "SRC-S20": {
+      "source_id": "SRC-S20",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "title_as_recorded": "Spectrum Modern India (2020 Edition)",
+      "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "physical_pdf_pages": 879,
+      "book_map": "work/factory/evidence/BOOK-MAP-SPECTRUM-2020-MODERN.md",
+      "text_layer": "extractable with pypdf; reading order not guaranteed"
+    },
+    "SRC-UD": {
+      "source_id": "SRC-UD",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "title_as_recorded": "Udaan Modern History 2021",
+      "sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "physical_pdf_pages": 104,
+      "book_map": "work/factory/evidence/BOOK-MAP-UDAAN-2021-MODERN.md",
+      "text_layer": "extractable with pypdf; reading order not guaranteed"
+    }
+  },
+  "topics_source_located": [
+    {
+      "topic_id": "T1",
+      "heading": "Mughal Decline Debate & Successor/Rebel Polities (Bengal, Awadh, Hyderabad, Mysore, Marathas, Sikhs)",
+      "locators": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "locators": [
+    {
+      "source_id": "SRC-S20",
+      "printed_page": 59,
+      "pdf_sheet": 90,
+      "anchor_observed": "Chapter 4 India on the Eve of British Conquest",
+      "verification": "VERIFIED_TEXT_LAYER",
+      "used_by_topics": [
+        "T1"
+      ]
+    },
+    {
+      "source_id": "SRC-S17",
+      "printed_page": 64,
+      "pdf_sheet": 94,
+      "anchor_observed": "4 India on the Eve of British Conquest",
+      "verification": "VERIFIED_HEADING_PRINTED_PAGE_FROM_BOOK_MAP",
+      "used_by_topics": [
+        "T1"
+      ]
+    },
+    {
+      "source_id": "SRC-BD",
+      "printed_page": 2,
+      "pdf_sheet": 18,
+      "anchor_observed": "1 The Colourful World (range pr.2-41 recorded in BOOK-MAP)",
+      "verification": "BOOK_MAP_RECORDED_NOT_RECHECKED",
+      "used_by_topics": [
+        "T1"
+      ],
+      "note": "Range end not rechecked on sheet 57"
+    },
+    {
+      "source_id": "SRC-UD",
+      "printed_page": 1,
+      "pdf_sheet": 5,
+      "anchor_observed": "1. INDIA DURING A... (heading truncated in text layer)",
+      "verification": "VERIFIED_TEXT_LAYER",
+      "used_by_topics": [
+        "T1"
+      ],
+      "note": "Weak anchor; context only"
+    }
+  ],
+  "gap_candidates": [
+    {
+      "gap_id": "G1",
+      "text": "18th-century Malwa, Holkar (Indore), Scindia (Gwalior), Bhopal and Baghelkhand statecraft (proposed by skeleton)",
+      "status": "PROPOSED_NOT_ACCEPTED",
+      "requires": "BLOCKED_MISSING_CORPUS: history/resource/mp_gk/ absent in this checkout"
+    }
+  ],
+  "blockers": [
+    {
+      "blocker_id": "B1-GROVER",
+      "status": "OCR_PENDING",
+      "detail": "Grover 616p: text layer is watermark only (about 73 characters per page). No local OCR engine (tesseract, ocrmypdf, pdftoppm, mutool absent).",
+      "affects": [
+        "MH-01 (skeleton anchor)",
+        "MH-02 (skeleton anchor)",
+        "MH-03 (skeleton anchor)"
+      ]
+    },
+    {
+      "blocker_id": "B2-NCERT-PART3",
+      "status": "OCR_PENDING_PARTIAL",
+      "detail": "NCERT Part 3 178p: headers and anchors readable, body text garbled. Sheet 3 header reads 258 while BOOK-MAP-NCERT records printed 257; unresolved, needs independent review before any offset is used. Index: work/factory/evidence/CHIEF2-NCERT-PART3-SHEET-INDEX-01.json.",
+      "affects": [
+        "MH-04 (Theme 10 anchor)"
+      ]
+    },
+    {
+      "blocker_id": "B3-SLIDES-3-4-6",
+      "status": "OCR_PENDING",
+      "detail": "Slide PDFs 3 (Governors 1773-1828 infographic, 5p), 4 (GG of India 1833-1856 infographic, 4p) and 6 (European Expansion before 1857 supM, 26p) have no text layer. Slide deck 1 (215 sheets) has a usable text layer (183 sheets with text).",
+      "affects": [
+        "MH-01",
+        "MH-04"
+      ]
+    },
+    {
+      "blocker_id": "B4-VISION-2021",
+      "status": "BLOCKED_ENCRYPTED",
+      "detail": "Vision 2021 Modern History PDF is AES-128 password-protected. Owner input needed.",
+      "affects": [
+        "not used in Step 1 for MH-01..MH-04"
+      ]
+    },
+    {
+      "blocker_id": "B5-MP-GK-CORPUS",
+      "status": "BLOCKED_MISSING_CORPUS",
+      "detail": "history/resource/mp_gk/ is absent in this checkout (history/resource contains ancient, exam, medieval, modern only). All MP-specific gap candidates stay unsourced.",
+      "affects": [
+        "MH-02",
+        "MH-03",
+        "MH-04 gap candidates"
+      ]
+    },
+    {
+      "blocker_id": "B6-QUARANTINE",
+      "status": "DO_NOT_USE",
+      "detail": "history/book/16-advent-europeans-expansion.html is quarantined per the Lane 1 prompt. The v2 draft history/book/16-advent-europeans-expansion-v2.html exists but is not a Step 1 source and is not promoted.",
+      "affects": [
+        "MH-01"
+      ]
+    }
+  ],
+  "do_not_use": [
+    "history/book/16-advent-europeans-expansion.html (quarantined)"
+  ],
+  "not_verified_here": [
+    "Banerjee-Dube prologue sheet (BOOK_MAP_RECORDED_NOT_RECHECKED)",
+    "Verification is heading/anchor presence on the text layer, not full transcription or reading-order proof",
+    "image/SVG assets and reader HTML not examined (Step 3 is out of scope)"
+  ],
+  "zero_dash": true
+}

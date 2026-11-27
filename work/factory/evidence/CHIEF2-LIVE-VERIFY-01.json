@@ -1,0 +1,106 @@
+{
+  "schema": "chief2-live-verification/1",
+  "observed_at_utc": "2026-11-27T19:21:10.550Z",
+  "observer": "deepai-avd",
+  "branch": "arena/deepai-master-factory",
+  "app_revision": "e0cab448",
+  "build_id": "mDxcyVA3ouvdMzREBwPIf",
+  "server": {
+    "command": "node .next/standalone/server.js",
+    "port": 3000,
+    "pid_at_start": 19112
+  },
+  "build_note": "A first build attempt collided with a second concurrent Next build and failed at page data collection (PageNotFoundError /_document). A second build completed; .next and .next/standalone reported the same BUILD_ID. The server was restarted from that build.",
+  "routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 24273,
+      "check": "contains 'generic multi-subject dashboard'"
+    },
+    {
+      "path": "/subject/history/modern",
+      "status": 200,
+      "bytes": 13595
+    },
+    {
+      "path": "/subject/history/chapters/16",
+      "status": 200,
+      "bytes": 345673,
+      "check": "contains 'LEGACY DRAFT, NOT AN ACCEPTED CHAPTER'"
+    },
+    {
+      "path": "/subject/history/chapters/17",
+      "status": 200,
+      "bytes": 308449
+    },
+    {
+      "path": "/owner",
+      "status": 200,
+      "bytes": 10632
+    }
+  ],
+  "api": {
+    "path": "/api/modern-history",
+    "status": 200,
+    "head_revision": "e0cab448",
+    "step1_gate_status": "OPEN",
+    "h25_disposition": "NOT_EXTRACTED_TO_OUR_DATA",
+    "skeleton_amendment": [
+      "F1",
+      "F3",
+      "F4"
+    ],
+    "meta_keys": [
+      "appName",
+      "branch",
+      "headRevision",
+      "lastRefreshedUtc",
+      "step1GateStatus",
+      "isAcceptedToc",
+      "skeletonAmendment",
+      "h25Disposition",
+      "dataOriginNote",
+      "remoteRefs"
+    ],
+    "mh01": {
+      "legacy_join_status": "ALL_IDS_JOINED",
+      "syllabus_refs": 1,
+      "legacy_our_data_keys": 1,
+      "svg_files": 0
+    },
+    "mh02": {
+      "legacy_join_status": "PARTIAL_SOME_IDS_MISSING_OUR_DATA",
+      "missing_our_data_keys": [
+        "h25"
+      ],
+      "svg_files": 1,
+      "svg_sample": {
+        "svg_id": "mh-25-mp-dynasties-statecraft",
+        "target_chapter_id": "MH-02",
+        "has_numbering_conflict": true,
+        "svg_exists": true,
+        "svg_relation": "overlap_scope_slice"
+      }
+    }
+  },
+  "checks": {
+    "typescript_no_emit": "PASS",
+    "production_build": "PASS",
+    "http_routes": "PASS",
+    "dash_scan_manuals": "PASS",
+    "full_artifact_drilldown_ui": "NOT_RUN",
+    "independent_review": "PENDING"
+  },
+  "known_gaps": [
+    "The API still returns summaries for source maps, OurData, CompleteData and validation reports. R2-073 full drilldowns are not implemented by this verification.",
+    "Chapter 16 and 17 remain legacy Polity/History surfaces; they are labeled legacy-draft, not Modern History MH chapters.",
+    "Lane3 worktree holds unpushed commit d9545e5d; no branch creation was performed by this session.",
+    "MH-05..MH-08 hold fields remain pending on lane2 branch 43445d82.",
+    "059 role runbooks are absent from this checkout."
+  ],
+  "limits": [
+    "This verifies one local Windows standalone server and its HTTP payloads. It does not certify factual accuracy, source completeness, accessibility or release readiness.",
+    "No independent reviewer has signed this evidence."
+  ]
+}

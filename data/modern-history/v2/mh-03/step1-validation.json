@@ -1,0 +1,61 @@
+{
+  "schema": "modern-history-v2-step1-validation/1",
+  "chapter_id": "MH-03",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "step2_started": false,
+  "zero_dash": true,
+  "checks": [
+    {
+      "check": "source_hashes_recorded",
+      "result": "PASS",
+      "detail": "sha256 computed for every source file used"
+    },
+    {
+      "check": "locators_text_layer_verified",
+      "result": "PASS",
+      "count": 7,
+      "total": 7
+    },
+    {
+      "check": "locators_recorded_not_rechecked",
+      "result": "INFO",
+      "count": 0
+    },
+    {
+      "check": "blockers_recorded",
+      "result": "PASS",
+      "count": 6
+    },
+    {
+      "check": "step2_not_started",
+      "result": "PASS"
+    },
+    {
+      "check": "dash_scan_authored_files",
+      "result": "PENDING_POST_WRITE_SCAN"
+    }
+  ],
+  "reviewer": null,
+  "not_proved": [
+    "Scholarly accuracy of topic headings (Step 2 and reviewer work)",
+    "Reviewer identity and independent acceptance (none yet)",
+    "Completeness of source coverage across all books"
+  ],
+  "producer_model_actual": "claude-haiku-5-5",
+  "blocker_codes": [
+    "OCR_PENDING",
+    "OCR_PENDING_PARTIAL",
+    "BLOCKED_ENCRYPTED",
+    "BLOCKED_MISSING_CORPUS",
+    "DO_NOT_USE"
+  ],
+  "downstream_holds": {
+    "step2": "HELD_STEP2",
+    "step3": "HELD_STEP3",
+    "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+    "recorded_by": "deepai-avd",
+    "recorded_at_utc": "2026-11-27T19:20:19.077Z"
+  }
+}
