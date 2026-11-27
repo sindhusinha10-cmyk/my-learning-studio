@@ -78,8 +78,8 @@
         {
           "unit": "Ch.39",
           "unit_title": "After Nehru...",
-          "pdf_sheets": "684-712",
-          "printed_pages": "653-681",
+          "pdf_sheets": "684-833",
+          "printed_pages": "653-802",
           "role": "CONTEXT",
           "printed_offset_observed": 31
         }
@@ -151,8 +151,8 @@
         {
           "unit": "Ch.38",
           "unit_title": "Developments under Nehru's Leadership (1947-64)",
-          "pdf_sheets": "735-759",
-          "printed_pages": "713-737",
+          "pdf_sheets": "735-754",
+          "printed_pages": "713-732",
           "role": "CONTEXT",
           "printed_offset_observed": 22
         }
@@ -1424,7 +1424,7 @@
       "role": "CORE",
       "status": "VERIFIED",
       "opening_anchor": "sheet 522: printed 491 and heading 'Chapter 25 Independence with Partition' read",
-      "end_anchor": "sheet 531: printed 501, last sheet before Chapter 26 opens on sheet 532"
+      "end_anchor": "sheet 531: printed 500, last sheet before Chapter 26 opens on sheet 532: printed 501"
     },
     {
       "source": "spectrum_2020",
@@ -1529,15 +1529,15 @@
       "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
       "unit": "Ch.39",
       "unit_title": "After Nehru...",
-      "pdf_sheets": "684-712",
-      "printed_pages": "653-681",
+      "pdf_sheets": "684-833",
+      "printed_pages": "653-802",
       "printed_offset_observed": 31,
       "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
       "role": "CONTEXT",
       "status": "VERIFIED",
       "opening_anchor": "sheet 684: printed 653 and heading 'Chapter 39 After Nehru...' read",
-      "end_anchor": "sheet 712: printed 681, last text sheet before the appendices",
-      "note": "Chapter 39 exists only in the 2020 edition; the 2017 edition has 38 chapters."
+      "end_anchor": "sheet 833: printed 802, last text sheet before the appendices; appendices start on sheet 834: printed 803",
+      "note": "Chapter 39 exists only in the 2020 edition; the 2017 edition has 38 chapters. A second-pass audit found the earlier end at sheet 712/printed 681 was a section break, not the chapter end. The corrected end is sheet 833/printed 802."
     },
     {
       "source": "spectrum_2017",
@@ -1659,15 +1659,15 @@
       "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
       "unit": "Ch.38",
       "unit_title": "Developments under Nehru's Leadership (1947-64)",
-      "pdf_sheets": "735-759",
-      "printed_pages": "713-737",
+      "pdf_sheets": "735-754",
+      "printed_pages": "713-732",
       "printed_offset_observed": 22,
       "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
       "role": "CONTEXT",
       "status": "VERIFIED",
       "opening_anchor": "sheet 735: printed 713 and chapter heading read",
-      "end_anchor": "sheet 759: printed 738; appendices begin on sheet 760",
-      "note": "2017 has no 'After Nehru' chapter; this is its final numbered chapter."
+      "end_anchor": "sheet 754: printed 732, last chapter sheet; Appendices divider on sheet 755 and appendices start on sheet 756: printed 735",
+      "note": "2017 has no 'After Nehru' chapter; this is its final numbered chapter. The earlier end at sheet 759 was inside the appendices and is corrected to sheet 754/printed 732."
     },
     {
       "source": "banerjee_dube",
@@ -1785,7 +1785,11 @@
       "udaan_2021"
     ],
     "dedicated_mp_narrative": "PARTIAL_CONTEXT_ONLY",
-    "independent_acceptance": "PENDING"
+    "independent_acceptance": "PENDING",
+    "edition_exceptions": [
+      "Spectrum 2017 has 38 numbered chapters and no Ch.39. The 2020 Ch.39 range is the only post-Nehru chapter range. This is an edition limitation, not a search gap."
+    ],
+    "boundary_repaired": true
   },
   "step1_blockers": [
     {
@@ -1890,5 +1894,28 @@
     "step2_drafts": "HELD_UNPROMOTED",
     "complete_data_created": false,
     "rule": "R2-069 Step 1 closure only; ab3c805f Step 2 drafts remain unpublished."
-  }
+  },
+  "step1_repair_log": [
+    {
+      "id": "L5-R1",
+      "field": "spectrum_2020 Ch.39 pdf_sheets and printed_pages",
+      "before": "684-712 / 653-681",
+      "after": "684-833 / 653-802",
+      "reason": "The earlier end was a section break. Sheet 833/printed 802 is the last text sheet; appendices start at sheet 834/printed 803."
+    },
+    {
+      "id": "L5-R2",
+      "field": "spectrum_2017 Ch.38 pdf_sheets and printed_pages",
+      "before": "735-759 / 713-737",
+      "after": "735-754 / 713-732",
+      "reason": "The earlier end ran into the appendices. Sheet 754/printed 732 is the last chapter sheet; the Appendices divider is sheet 755 and appendices start at sheet 756/printed 735."
+    },
+    {
+      "id": "L5-R3",
+      "field": "spectrum_2020 Ch.25 end_anchor",
+      "before": "sheet 531: printed 501",
+      "after": "sheet 531: printed 500",
+      "reason": "Sheet arithmetic and the sheet header both give printed 500. Chapter 26 opens at sheet 532/printed 501."
+    }
+  ]
 }

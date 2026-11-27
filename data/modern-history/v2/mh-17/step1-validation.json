@@ -246,9 +246,10 @@
     "scope": "Six machine checks only: offset arithmetic, Tamil Nadu two-up layout, canonical blocker labels, MH-20 zero dedicated ranges, stage flags, dash scan.",
     "result": "PASS_6_OF_6_ZERO_FINDINGS",
     "independent_acceptance": false,
-    "note": "Free-route model second pass on the eight authored files. It did not read historical passages and is not independent acceptance.",
+    "note": "Free-route machine checks on the eight files at 341df308. The pass did not reopen PDF chapter ends. A separate second-pass audit did, found two boundary errors, and those are repaired in this revision.",
     "audited_revision": "341df308",
-    "audit_scope_note": "The audit ran on the maps and validations at 341df308, before this metadata field was added."
+    "audit_scope_note": "The audit ran on the maps and validations at 341df308, before this metadata field was added.",
+    "boundary_check": "NOT_IN_SCOPE"
   },
   "term_hits": {
     "state": "INHERITED_NOT_REVERIFIED",
@@ -262,15 +263,29 @@
     "Vision 2021 is encrypted and was not read. No password was supplied.",
     "Dedicated Madhya Pradesh coverage is absent for MH-20 and Bhopal 1949. Passing mentions are context only.",
     "The legacy HTML, existing subtopics and the inherited term-hit lists were not fact-checked.",
-    "No independent reviewer has accepted this revision. Producer status is not acceptance."
+    "No independent reviewer has accepted this revision. Producer status is not acceptance.",
+    "Machine offset arithmetic can be internally consistent while a chapter boundary is still wrong. The 2017 Ch.38 case had a recorded end of printed 737 that equalled sheet 759 minus 22, but the sheet header reads 738 and the range was inside the appendices. Boundaries are now read from the sheet, not inferred from arithmetic.",
+    "Spectrum 2017 has no Ch.39. The absence is recorded as an edition exception, not as a search gap."
   ],
   "independent_review": {
     "state": "PENDING",
-    "reason": "No qualified independent review of this MH-17..20 revision has occurred. A cross-review of Lane 4 does not review Lane 5."
+    "reason": "No independent reviewer has accepted this revision. A second-pass child audit found two boundary errors that have been repaired, and acceptance remains pending."
   },
   "cross_review_of_lane4": {
-    "path": "data/modern-history/v2/reviews/LANE5-STEP1-REVIEW-OF-LANE4-83f726f1.json",
+    "path": "data/modern-history/v2/reviews/LANE5-STEP1-REVIEW-OF-LANE4-317CD34B.json",
     "note": "Separate review artifact. It is not evidence of acceptance for MH-17..20."
   },
-  "zero_dash": true
+  "zero_dash": true,
+  "second_pass_audit": {
+    "state": "COMPLETED_WITH_REPAIRS",
+    "provider": "deepai-deepseek",
+    "model": "deepseek-v4.1-flash",
+    "task_id": "node:delegated-task:command%3Amcp%3Abe5d0304-b63f-4549-a441-9fd1f69c13f4%3Adelegate-task%3Alane5-step1-audit-341df308",
+    "target_note": "This child inherited the parent target rather than the requested free route. It is recorded as a second-pass audit, not as the free-model pass.",
+    "findings": [
+      "cross_review_of_lane4.path pointed to an absent review file."
+    ],
+    "disposition": "All findings in this chapter were repaired in this revision. Independent acceptance is still not granted.",
+    "independent_acceptance": false
+  }
 }

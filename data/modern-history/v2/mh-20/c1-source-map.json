@@ -1335,14 +1335,14 @@
   "step1_gap_candidates": [
     {
       "id": "MP-DEDICATED-CORPUS",
-      "state": "BLOCKED",
+      "state": "BLOCKED_MISSING_CORPUS",
       "issue": "No dedicated readable Madhya Pradesh history chapter was located in the five mapped books. Every MP passage found is a passing mention.",
       "needs": "Restore history/resource/mp_gk/ or supply an equivalent MP corpus.",
       "blocked_by": "MP-GK"
     },
     {
       "id": "MP-EVENTS-1930-1942",
-      "state": "BLOCKED",
+      "state": "BLOCKED_MISSING_CORPUS",
       "issue": "Jungle Satyagraha 1930, Charan Paduka 1931, the 1938 CP and Berar Khare ministry crisis, Tripuri 1939 and the 1942 MP Quit India movement have no readable source range.",
       "needs": "MP GK corpus or primary collections.",
       "blocked_by": "MP-GK"
@@ -1422,6 +1422,20 @@
       "printed_page": 91,
       "observed": "Motilal Tejawat organised the Bhils and the Bhil movement strengthened non-cooperation activities.",
       "relevance": "Subaltern movement context only. The passage is not about Madhya Pradesh and is not used as MP evidence."
+    }
+  ],
+  "step1_gap_state_note": "Gap candidates use the canonical missing-corpus state because history/resource/mp_gk/ is absent.",
+  "step1_repair_log": [
+    {
+      "id": "L5-R4",
+      "field": "step1_gap_candidates.state",
+      "before": "BLOCKED",
+      "after": "BLOCKED_MISSING_CORPUS",
+      "reason": "Use the canonical blocked state instead of an undefined label.",
+      "items": [
+        "MP-DEDICATED-CORPUS",
+        "MP-EVENTS-1930-1942"
+      ]
     }
   ]
 }
