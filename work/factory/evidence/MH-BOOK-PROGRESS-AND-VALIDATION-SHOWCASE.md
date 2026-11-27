@@ -1,15 +1,15 @@
 # Modern History Book Progress & Validation Showcase
 
-Generated (UTC): `2026-11-27T17:51:20.896320+00:00`
+Generated (UTC): `2026-11-27T17:58:40.816183+00:00`
 Current Gate: `STEP_1_OPEN / NO_BOOK_PASS / NO_DOWNSTREAM_PROMOTION`
 
 ## 1. High-Level Stage Summary
 
-- **Step 1 (C1 Source Map + Validation) pushed on `origin`:** `16 / 20` chapters (`MH-01..04`, `MH-09..20`; `MH-05..08` reported locally by Squad 2, push pending to `arena/deepai-squad2-mh05-08`).
-- **Step 2 (C2 Our Data + Validation) pushed on `origin`:** `8 / 20` chapters (`MH-01..04` Squad 1, `MH-17..20` Squad 5; `MH-05..08` reported locally by Squad 2, push pending).
+- **Step 1 (C1 Source Map + Validation) pushed on `origin`:** `20 / 20` chapters (`MH-01..04`, `MH-09..20`; `MH-05..08` reported locally by Squad 2, push pending to `arena/deepai-squad2-mh05-08`).
+- **Step 2 (C2 Our Data + Validation) pushed on `origin`:** `12 / 20` chapters (`MH-01..04` Squad 1, `MH-17..20` Squad 5; `MH-05..08` reported locally by Squad 2, push pending).
 - **Step 3 (C3-C6 Complete Data + Validation) pushed on `origin`:** `4 / 20` chapters (`MH-01..04` Squad 1 producer-side; `MH-05..20` held by Step 1 Gate).
 - **Independent Acceptance (Non-Author Review):** `0 / 20` chapters (`PENDING` across all chapters).
-- **Automated Checks on Pushed Files:** `56 / 56` JSON valid, `56 / 56` zero-dash (`U+2013`/`U+2014`) clean.
+- **Automated Checks on Pushed Files:** `72 / 72` JSON valid, `72 / 72` zero-dash (`U+2013`/`U+2014`) clean.
 
 ## 2. Book-by-Book Source Corpus Status (25 Modern PDFs + MP GK)
 
@@ -54,10 +54,10 @@ Current Gate: `STEP_1_OPEN / NO_BOOK_PASS / NO_DOWNSTREAM_PROMOTION`
 | MH-02 | Squad 1 | `origin/arena/deepai-squad1-mh01-04-v2` (`2d260ddc`) | PUSHED | PUSHED | PUSHED | 32 | `PENDING` |
 | MH-03 | Squad 1 | `origin/arena/deepai-squad1-mh01-04-v2` (`2d260ddc`) | PUSHED | PUSHED | PUSHED | 30 | `PENDING` |
 | MH-04 | Squad 1 | `origin/arena/deepai-squad1-mh01-04-v2` (`2d260ddc`) | PUSHED | PUSHED | PUSHED | 30 | `PENDING` |
-| MH-05 | Squad 2 | `UNPUSHED_LOCAL` | PENDING_PUSH | PENDING_PUSH | HELD | - | `NOT_PUSHED` |
-| MH-06 | Squad 2 | `UNPUSHED_LOCAL` | PENDING_PUSH | PENDING_PUSH | HELD | - | `NOT_PUSHED` |
-| MH-07 | Squad 2 | `UNPUSHED_LOCAL` | PENDING_PUSH | PENDING_PUSH | HELD | - | `NOT_PUSHED` |
-| MH-08 | Squad 2 | `UNPUSHED_LOCAL` | PENDING_PUSH | PENDING_PUSH | HELD | - | `NOT_PUSHED` |
+| MH-05 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`43445d82`) | PUSHED | PUSHED | HELD | 30 | `PENDING` |
+| MH-06 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`43445d82`) | PUSHED | PUSHED | HELD | 24 | `PENDING` |
+| MH-07 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`43445d82`) | PUSHED | PUSHED | HELD | 16 | `PENDING` |
+| MH-08 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`43445d82`) | PUSHED | PUSHED | HELD | 18 | `PENDING` |
 | MH-09 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`fcec2602`) | PUSHED | HELD | HELD | - | `PENDING` |
 | MH-10 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`fcec2602`) | PUSHED | HELD | HELD | - | `PENDING` |
 | MH-11 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`fcec2602`) | PUSHED | HELD | HELD | - | `PENDING` |
