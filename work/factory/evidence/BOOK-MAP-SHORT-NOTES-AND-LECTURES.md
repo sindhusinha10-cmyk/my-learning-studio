@@ -64,3 +64,60 @@ All five are third party coaching material re-uploaded with watermarks. Internal
 ## 10. Next action
 
 None. These files cannot carry a chapter and should not be scheduled for extraction beyond targeted fact checks.
+
+---
+
+## 11. Revision 2 Addendum (2026-11-27T16:04Z, Chief1 Per-Page Outline for `SRC-MOD-11..14`)
+
+Verified all `41` pages across the four readable Arti Chhawari coaching/syllabus files (`pypdf` word counts and opening headers per sheet):
+
+### A. `2.ModernHistory-syllabus (1).pdf` (`SRC-MOD-11`, 15 sheets, UPSC CSE outline, non-citable)
+- `p.1` (17w): Title (`Modern Indian History`, Arti Chhawari)
+- `p.2` (118w): Syllabus break-down, approach, referred coaching books list
+- `p.3` (98w): Topics start: Decline of Mughal Empire
+- `p.4` (130w): Penetration of European Powers (Portuguese, Dutch, Britishers)
+- `p.5` (139w): Civil services open competition, Wars
+- `p.6` (130w): Land Revenue Policies (pre-British and British systems)
+- `p.7` (128w): Socio-religious reforms (Satyashodhak Samaj, publications)
+- `p.8` (150w): Revolt of 1857 (lack of cohesive ideology, impact)
+- `p.9` (147w): Police Act 1861, Judiciary system
+- `p.10` (174w): Partition of Bengal (official reasons and events)
+- `p.11` (142w): Swadeshi significance, political ideas and strategies
+- `p.12` (127w): Anti-Simon upsurge, death of Lala Lajpat Rai
+- `p.13` (143w): Civil Disobedience Movement, Gandhi's 11 demands
+- `p.14` (125w): Indian National Army (INA) formation
+- `p.15` (72w): Women organisations (Bharat Stree Mahamandal, Women India Association)
+
+### B. `7.ModeratePhase1858-1905.pdf` (`SRC-MOD-12`, 11 sheets, uncited coaching prose)
+- `p.1` (295w): Moderate Phase; 1. Foundation of Indian National Congress
+- `p.2` (268w): INC objectives (national unity, public demands)
+- `p.3` (316w): Economic critique & foreign policy criticism (Burma, Afghanistan, tribals)
+- `p.4` (304w): Attitude of the Government ("seditious brahmins", Dufferin/Curzon hostility)
+- `p.5` (305w): Extremist shift (`swaraj`, direct political action, mass capacity)
+- `p.6` (298w): Calcutta Congress 1906 (Dadabhai Naoroji)
+- `p.7` (348w): Swadeshi cultural sphere (Subramania Bharati *Sudesha Geetham*, Abanindranath Tagore)
+- `p.8` (326w): Surat Split (1907) internal squabbles and impact
+- `p.9` (303w): Benaras Congress Dec 1905 (Gokhale) background
+- `p.10` (392w): 8. Morley-Minto Reforms 1909 (1906 Simla Deputation, Agha Khan)
+- `p.11` (94w): Morley quote & closing summary
+
+### C. `13.reformers.pdf` (`SRC-MOD-13`, 8 sheets, uncited coaching prose)
+- `p.1` (475w): Socio-Cultural Reform Movements and Leaders (Rammohan Roy / Brahmo Samaj)
+- `p.2` (586w): Debendranath Tagore (joined 1842), Keshab Chandra Sen, Prarthana Samaj
+- `p.3` (540w): Young Bengal / Derozians & educational reform traditions
+- `p.4` (602w): Agarkar (*Kesari*, *Sudharak*), Western India reformers
+- `p.5` (563w): Dayananda Saraswati, Arya Samaj, D.A.V. schools (Lahore)
+- `p.6` (550w): Sree Narayana Guru Dharma Paripalana Yogam (SNDP, Aruvippuram 1889)
+- `p.7` (585w): Muslim & Parsi/Sikh reform movements (Ahmadiyya, Aligarh, etc.)
+- `p.8` (265w): Theosophical Society (Annie Besant, Olcott) closing sheet
+
+### D. `14.TheRevoltof1857.pdf` (`SRC-MOD-14`, 7 sheets, uncited coaching prose)
+- `p.1` (312w): 1. Simmering Discontent & structural causes
+- `p.2` (332w): Racial overtones & administrative/military grievances
+- `p.3` (349w): Meerut mutiny trigger (May 9 fetters on 85 sepoys)
+- `p.4` (269w): Regional centres & leaders (Maulvi Ahmadullah of Faizabad, etc.)
+- `p.5` (322w): Zamindars & Awadh taluqdars ("break-waters to storm", land restitution)
+- `p.6` (377w): Causes of failure (absence of cohesion & unity of purpose; K.K. Datta cited inline)
+- `p.7` (185w): 1858 Queen's Proclamation aftermath & promises
+
+**Remaining Limits:** `Spectrum_Revision_Notes_Ch1_to_Ch38.pdf` (34 remaining chapter boundaries) and `Spectrum_Short_Notes.pdf` (internal subtopics) remain to be finished in `Step 1` gap closure (`PROMPTS` ready). All 4 Arti Chhawari files remain non-authoritative coaching summaries pending independent review.

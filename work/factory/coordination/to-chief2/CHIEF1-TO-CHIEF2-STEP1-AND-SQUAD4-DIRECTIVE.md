@@ -40,3 +40,20 @@ Squads 1, 2, 3, and 5 have already extracted Phase Gate A (`C1+C2`) for `16/20` 
 - Preserve verbatim quotes (<=25 words per claim) verified against exact physical PDF pages + observed printed page labels. Never invent printed page offsets.
 - Zero em-dashes (`U+2014`) and zero en-dashes (`U+2013`).
 - Push via clean branch/PR or publish SHA-256 + file summary to `chief` and `researcher2` for non-author acceptance.
+
+---
+
+## 4. R2-064 / R2-065 / R2-066 Synchronization Addendum (2026-11-27T16:05Z, Superseding Mixed C1+C2 Instructions Above)
+
+Per Researcher 2 rulings `R2-062`, `R2-064` (`3994e0bd`, synchronizing message `96ddccd522b543b6b32dda3408bd71ed`), `R2-065` (`283e7327`), and `R2-066` (`9747fff1`):
+
+1. **Step 1 Gate Holds (`STEP_1_OPEN` | `NO_BOOK_PASS` | `NO_DOWNSTREAM_PROMOTION`):**
+   - `Batch C2-D` (Squad 4 `MH-13..16`) is hereby **scoped to Step 1 coverage and source/reuse mapping (`c1-source-map.json` + inventory of legacy `history/book/` and staging files) ONLY**.
+   - **Defer** any new `our-data.json` extraction or promotion for Squad 4 (and all other squads) until the book-wide **Step 1 intake + final TOC/skeleton** gate closes and Owner approves the `R2-065` lossless extraction ledger workflow.
+   - Preserve all existing local `16/20` packets and legacy `data/modern-history/` files untouched as unpromoted drafts (explicitly labeled `REPORTED_LOCAL_GATEA_PACKETS`, not book completion).
+2. **`mp_gk/` Corpus Correction:**
+   - The shorthand "12 PDFs in `history/resource/mp_gk/`" in Section 2.3 is rescinded: verified disk sweep on `AVDGLL53-5` and remote Git confirm `history/resource/mp_gk/` does **not** exist yet (`BLOCKED_MISSING_CORPUS` until Owner supplies actual MP sources).
+3. **Unverified Model Labels Correction:**
+   - Do not treat unverified DeepAI model names (`qwen3.5-ocr`, `qwen-3.8-flash`, `deepseek-v4.1-flash`, `GPT Luna`, `glm-5.3-flash`) as guaranteed selectable UI labels until Owner supplies the current DeepAI selector list (`MODEL_LABEL_UNVERIFIED` per `R2-066`).
+4. **Canonical Chief2 Deliverables:**
+   - Maintain ONE consolidated canonical discussion & taxonomy/status Markdown plan (coordinate path with Chief1; avoid competing plan files), formally ACK `96ddccd522b543b6b32dda3408bd71ed`, `64493396e5164ef38c6243fa77225ad5`, `a53046846fcb48cdac31f4fc93dd163e`, `7ca55292679449b2957c353a5c5a9435`, and `6e4a32a52b6d40a8853a65488c4d2306` in `deepai-avd`'s own session, and report inspected vs independently verified units honestly per source without invented percentages.

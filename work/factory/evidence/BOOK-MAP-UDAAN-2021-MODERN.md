@@ -70,3 +70,13 @@ Commercial coaching material, re-uploaded with an OnlyIAS channel watermark in t
 ## 7. Next action
 
 Read the index tail on sheets 2 and 3 to close the chapter list before anyone relies on the count.
+
+---
+
+## 8. Revision 2 Addendum (2026-11-27T16:04Z, Chief1 Index Tail & Last-Third Verification)
+
+1. **Full Index Tail Verified (`Sheet 2`):** Read all lines of `Sheet 2` (`INDEX`, `Sr. 1..23`) and confirmed `Sheet 3` contains only OnlyIAS community subscription links (no extra chapters). **Chapter 23 (`GOVERNORS-GENERAL AND VICEROYS OF INDIA: CONTRIBUTIONS AND IMPORTANCE`, printed page `96`, PDF `Sheet 100`) is the final chapter.**
+2. **Last-Third Offset Verified (`Sheets 71..104`):** Checked last-third printed footers (`Sheet 95` = printed `91`, `Sheet 100` = printed `96`, `Sheet 104` = printed `100`). Offset `+4` holds consistently through the final page (`Sheet 104`), closing Chapter 23 at `printed 96-100` (`PDF sheets 100-104`).
+3. **Updated Entry for Ch 23:**
+   - `23 | Governors-General and Viceroys of India: Contributions and Importance | printed 96 | PDF sheet 100 (+4)`
+4. **Remaining Step 1 / Review Limit:** Independent non-author review of this map remains `PREPARED_FOR_REVIEW`.
