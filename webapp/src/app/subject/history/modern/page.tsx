@@ -119,6 +119,12 @@ export default function ModernHistoryEvidencePage() {
 
           <div className="flex items-center gap-2">
             <Link
+              href="/subject/history/modern/artifacts"
+              className="px-3 py-1.5 rounded-md text-xs font-semibold bg-parchment-100 border border-parchment-200 hover:bg-parchment-200"
+            >
+              Open Stage Artifact Drilldown
+            </Link>
+            <Link
               href="/owner"
               className="px-3 py-1.5 rounded-md text-xs font-semibold bg-parchment-100 border border-parchment-200 hover:bg-parchment-200"
             >
