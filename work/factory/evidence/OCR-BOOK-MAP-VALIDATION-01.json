@@ -1,0 +1,82 @@
+{
+  "schema_version": "OCR-BOOK-MAP-VALIDATION-01",
+  "status": "STRUCTURE_VALIDATED_CONTENT_NOT_ACCEPTED",
+  "generated_by": "deepai-avd",
+  "generated_at_utc": "2026-11-27T19:33:48Z",
+  "scope": "Structural validation only of the Grover OCR book map published by deepai-ocr-grover. This is discovery evidence for Step 1 intake, not an accepted TOC and not a factual review.",
+  "source": {
+    "branch": "arena/deepai-ocr-grover",
+    "commit": "ca30535b",
+    "json_path": "work/factory/evidence/BOOK-MAP-GROVER-MODERN.json",
+    "json_sha256": "cdcb0e404e761ed20d8a65a0d340c52c4cf4c97ba54629517c6247ed0cdac38f",
+    "md_path": "work/factory/evidence/BOOK-MAP-GROVER-MODERN.md",
+    "md_sha256": "5aaf8608dc32c82e84d561f5b68e421700346199d02de09ca7af555252a5f282",
+    "pdf_pages": 616,
+    "ocr_engine": "Windows.Data.Pdf render plus Windows.Media.Ocr (PowerShell 5.1)",
+    "ocr_pages_recognised": 616
+  },
+  "checks": {
+    "json_parses": true,
+    "declared_pdf_pages": 616,
+    "ocr_pages_recognised": 616,
+    "chapter_units": 51,
+    "chapter_ranges_contiguous_from_27_to": 524,
+    "range_gaps": [],
+    "out_of_bounds_ranges": [],
+    "topic_anchors": 29,
+    "appendices": 4,
+    "mh_chapters_covered": [
+      "MH-01",
+      "MH-02",
+      "MH-03",
+      "MH-04",
+      "MH-05",
+      "MH-06",
+      "MH-07",
+      "MH-08",
+      "MH-09",
+      "MH-10",
+      "MH-11",
+      "MH-12",
+      "MH-13",
+      "MH-14",
+      "MH-15",
+      "MH-16",
+      "MH-18",
+      "MH-19"
+    ],
+    "mh_chapters_not_covered": [
+      "MH-17",
+      "MH-20"
+    ],
+    "dash_count_json": {
+      "U2013": 0,
+      "U2014": 0
+    },
+    "dash_count_md": {
+      "U2013": 0,
+      "U2014": 0
+    }
+  },
+  "declared_coverage_gaps": [
+    "MH-20 Madhya Pradesh chronicle is not covered by this book at all; no page range can be cited.",
+    "MH-17 INA is appendix-only (Appendix XI).",
+    "Grover is chronological-thematic, not section-matched to MH-01..MH-20: chapters 34, 41, 42, 44 and 45 each straddle several MH chapters, so topic anchors are supplied for those.",
+    "Several chapters end with Select Opinions that belong to the same chapter range; no separate page split was attempted."
+  ],
+  "declared_limitations": [
+    "OCR errors remain in names, diacritics and Devanagari; chapter titles here are normalised from OCR and cross-checked against the printed Contents.",
+    "The running header often merges with body text. Folios were matched to a monotone page sequence anchored on pages whose header begins with the folio: 495 of the 580 body leaves (physical pp. 31-610) carry a sequence-matched folio. The other 85 are 51 chapter opening leaves, blank or plate leaves, and leaves whose folio was not machine-readable; these are placed by the adjacent-leaf rule and flagged in printed_start_basis.",
+    "Printed chapter numbers are recorded only where visible on the opening page; blank means not visible, not absent from the book.",
+    "This map supports discovery and page location. It does not verify the factual accuracy of Grover text and does not replace reading the cited pages."
+  ],
+  "what_this_does_not_prove": [
+    "OCR recognition accuracy on names, diacritics, tables or Devanagari.",
+    "Factual correctness of any historical statement in the mapped chapters.",
+    "Correct printed folio for the 85 leaves placed by the adjacent-leaf rule.",
+    "Rights or permission for external redistribution of the PDF or OCR text.",
+    "Independent review, TOC acceptance or Step 1 gate closure."
+  ],
+  "next_action": "Independent spot-check at least 10 mapped openings against the PDF, then record REVIEWED or keep PENDING. Do not use this map as an accepted TOC.",
+  "acceptance": "PENDING"
+}
