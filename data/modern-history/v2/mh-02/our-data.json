@@ -1,0 +1,921 @@
+{
+  "chapter_id": "MH-02",
+  "title": "Decline of the Mughals, Eighteenth Century Polities and Early Madhya Pradesh States",
+  "sources_inspected": [
+    {
+      "book": "Ishita Banerjee-Dube, A History of Modern India",
+      "edition": "Cambridge University Press (PDF created 2014); Chapter 1 'The Colourful World of the Eighteenth Century' and Chapter 2 'Emergence of the Company Raj'",
+      "physical_pdf_pages": "sheets 18-95 (1-based sheet index)",
+      "printed_pages": "printed 2-79 where printed folio visible on the extracted sheets",
+      "disposition": "EXTRACTED"
+    },
+    {
+      "book": "Rajiv Ahir (ed. Kalpana Rajaram), Spectrum's A Brief History of Modern India",
+      "edition": "Revised and Enlarged Edition 2019, Spectrum Books (file titled Spectrum_Modern_India_2020_Edition.pdf)",
+      "physical_pdf_pages": "sheets 90-140 (1-based sheet index)",
+      "printed_pages": "printed 59-109 where printed folio visible on the extracted sheets",
+      "disposition": "EXTRACTED"
+    }
+  ],
+  "claims": [
+    {
+      "id": "MH-02-C001",
+      "subtopic": "anarchy vs decentralisation debate",
+      "fact": "For long the eighteenth century in India was regarded as a period of decline and chaos, an interlude between the collapse of the Mughal empire and the rise of the British; intensive work on the period later yielded richer understandings and revised this perception.",
+      "date": "historiographical claim covering the 18th century",
+      "actors": [
+        "historians of eighteenth-century India"
+      ],
+      "qualifications": "Dube frames this as the older view that has been revised; the revisionist literature she cites includes Alavi 2002 and Marshall 2005 anthologies.",
+      "exceptions": "",
+      "disputes": "Decline-and-anarchy reading versus revised continuity/decentralisation readings; both sides covered by separate claims in this file.",
+      "source_ref": "Dube, Ch.1, 'The Colourful World of the Eighteenth Century'",
+      "physical_pdf_page": 19,
+      "printed_page": null
+    },
+    {
+      "id": "MH-02-C002",
+      "subtopic": "anarchy vs decentralisation debate",
+      "fact": "In a 1940 review article the Dutch historian and administrator Job Van Leur advocated an Asia-centric history of the eighteenth century, juxtaposing vitality and strong continuity in Asian history (dynamic polities from Persia to Japan) with abrupt changes in Europe, countering the Eurocentric Asian-decline analysis.",
+      "date": "1940",
+      "actors": [
+        "Job Van Leur"
+      ],
+      "qualifications": "Dube notes there are obvious problems with Van Leur's analysis, but his thesis inspired revisionist writings debating continuity and change in Asia.",
+      "exceptions": "",
+      "disputes": "Van Leur continuity thesis versus Eurocentric decline thesis; Christopher Bayly calls Van Leur's essay more 'heuristic' than substantive historical writing.",
+      "source_ref": "Dube, Ch.1, 'The Colourful World of the Eighteenth Century'",
+      "physical_pdf_page": 19,
+      "printed_page": null
+    },
+    {
+      "id": "MH-02-C003",
+      "subtopic": "decline of the Mughal empire",
+      "fact": "In 1707, the year of Aurangzeb's death, the Mughal empire had reached its farthest physical limits, with the conquest of Bijapur and Golconda in the late 1680s bringing almost the entire subcontinent under Mughal sovereignty; yet the imperial structure collapsed within 40 years of Aurangzeb's death, and by mid-century its possessions were reduced to a roughly rectangular wedge of territory about 250 miles from north to south and 100 miles broad (Spear 1951).",
+      "date": "1707 to mid-18th century",
+      "actors": [
+        "Aurangzeb",
+        "later Mughals"
+      ],
+      "qualifications": "The wedge figure is quoted by Dube from Percival Spear, Twilight of the Mughals (1951).",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'The end of an empire'",
+      "physical_pdf_page": 20,
+      "printed_page": 4
+    },
+    {
+      "id": "MH-02-C004",
+      "subtopic": "decline of the Mughal empire: causes debate",
+      "fact": "Early historians such as Sir Jadunath Sarkar blamed Mughal decline squarely on Aurangzeb's religious bigotry and the weakness of later Mughals and their nobles, holding that his discriminatory religious policy generated a 'Hindu reaction' among Rathor, Bundela, Maratha and Sikh groups; Dube records that Sarkar's view is no longer accepted, since contemporary sources identify rebels in terms of class (such as zamindar), clan or region, and not as 'Hindu' (Alam 1986), and Muslim nobility and religious orthodoxy also created problems for the Mughals.",
+      "date": "historiographical claim",
+      "actors": [
+        "Jadunath Sarkar",
+        "William Irvine",
+        "Muzaffar Alam"
+      ],
+      "qualifications": "Dube also notes William Irvine ascribed decline to deterioration of the character of emperors and nobles (1922).",
+      "exceptions": "",
+      "disputes": "Religious-bigotry and elite-degeneration explanation (Sarkar, Irvine) versus structural and class-based explanations (Alam; Satish Chandra; Irfan Habib) - both sides kept as separate claims.",
+      "source_ref": "Dube, Ch.1, 'Causes and consequences'",
+      "physical_pdf_page": 23,
+      "printed_page": 7
+    },
+    {
+      "id": "MH-02-C005",
+      "subtopic": "decline of the Mughal empire: causes debate",
+      "fact": "Satish Chandra's Parties and Politics at the Mughal Court, 1707-1740 (1959) drew attention to the 'jagirdari crisis' of the late-seventeenth and early-eighteenth century as the root cause of Mughal weakness, the first serious effort at examining structural weaknesses of the Mughal state; in a later work (1982) Chandra revised his position, ruling out the view that the Deccan was a deficit area and that the crisis was caused by be-jagiri, tying the crisis instead to the non-functionality of the system, compounded by transfer of jagirs, rising luxury-goods prices and power-play between jagirdars, zamindars and khudkasht cultivators.",
+      "date": "jagirdari crisis late 17th to early 18th century; works of 1959 and 1982",
+      "actors": [
+        "Satish Chandra"
+      ],
+      "qualifications": "Dube records Chandra's own later revision of his earlier position.",
+      "exceptions": "",
+      "disputes": "Structural jagirdari-crisis explanation versus elite-character explanations (Sarkar, Irvine) and versus later revisionist regional-growth readings.",
+      "source_ref": "Dube, Ch.1, 'Causes and consequences'",
+      "physical_pdf_page": 24,
+      "printed_page": 8
+    },
+    {
+      "id": "MH-02-C006",
+      "subtopic": "decline of the Mughal empire: causes debate",
+      "fact": "Irfan Habib's The Agrarian System of Mughal India (1963, revised 1999) concluded that the agrarian crisis was the primary cause of Mughal decline: endemic state oppression arising from a high revenue demand designed to approximate the surplus produce, leaving peasants only the barest minimum for subsistence, drove peasant resistance, flight from land and, as a last resort, rebellion after refusal to pay land revenue.",
+      "date": "late 17th to 18th century; work published 1963, revised 1999",
+      "actors": [
+        "Irfan Habib"
+      ],
+      "qualifications": "Dube notes that where surveys existed the demand amounted to about a third of the produce; most of it was assigned to jagirdars.",
+      "exceptions": "",
+      "disputes": "Agrarian-crisis explanation versus revisionist argument that Habib overstates the link between jagirdari crisis and rebellion, and that prosperous commerce co-existed with stagnant agriculture (Chaudhuri 2008).",
+      "source_ref": "Dube, Ch.1, 'Causes and consequences'",
+      "physical_pdf_page": 24,
+      "printed_page": 8
+    },
+    {
+      "id": "MH-02-C007",
+      "subtopic": "decline of the Mughal empire: causes debate",
+      "fact": "In Habib's analysis the zamindars (hereditary local potentates, never reconciled to the Mughal extraction of almost the entire revenue surplus) made common cause with oppressed peasants, giving refuge to fleeing peasants and gaining recruits and resources; from Aurangzeb's reign their struggle ceased to be only defensive and they used armed bands in predatory warfare to extend dominance, and the leadership of the two major revolts against Mughal power, those of the Marathas and the Jats, was provided by zamindars or men who aspired to be so.",
+      "date": "late 17th century onward",
+      "actors": [
+        "zamindars",
+        "peasants",
+        "Marathas",
+        "Jats",
+        "Irfan Habib (analysis)"
+      ],
+      "qualifications": "Dube records that the peasant-zamindar combine was neither uniform nor widespread.",
+      "exceptions": "",
+      "disputes": "Habib's peasant-distress-as-root-cause reading versus rebels' own proclaimed aims, which did not include alleviation of distress.",
+      "source_ref": "Dube, Ch.1, 'Causes and consequences'",
+      "physical_pdf_page": 26,
+      "printed_page": 10
+    },
+    {
+      "id": "MH-02-C008",
+      "subtopic": "anarchy vs decentralisation debate",
+      "fact": "In 1983 Tapan Raychaudhuri indicated that the assumption of general eighteenth-century 'decline' rested on very slender evidence: political disarray affected economic life in many parts but did not imply a general decline, and even at the heart of the ravaged empire Agra, under Jat and Maratha occupation, was a flourishing city until 1787, with many wealthy Delhi citizens finding refuge in its comparative security.",
+      "date": "1983 (argument); 18th century (substance)",
+      "actors": [
+        "Tapan Raychaudhuri"
+      ],
+      "qualifications": "Raychaudhuri also held that real decline in Bengal's economy was largely a post-Plassey and even post-1813 phenomenon.",
+      "exceptions": "",
+      "disputes": "General-decline assumption versus regionally differentiated prosperity; revisionist works cited by Dube include Alam, Barnett, Bayly, Grover, Perlin, Stein, Subrahmanyam, Washbrook and Wink.",
+      "source_ref": "Dube, Ch.1, 'Causes and consequences'",
+      "physical_pdf_page": 26,
+      "printed_page": 10
+    },
+    {
+      "id": "MH-02-C009",
+      "subtopic": "anarchy vs decentralisation debate",
+      "fact": "Recent revisionist works proffer a 'disaggregated picture' of different regional trajectories instead of a monolithic one, and according to this literature the eighteenth century, far from being a period of decay, was one of slow population growth and rise in prices, urbanization, commercialization and the growth of new markets and of new economic and political forces; Alam and Subrahmanyam add that the political turmoil of the first half did not have a counterpart in general social and economic dislocation, and that warfare became more disruptive of social life only after the 1750s.",
+      "date": "18th century",
+      "actors": [
+        "Muzaffar Alam",
+        "Sanjay Subrahmanyam",
+        "C.A. Bayly",
+        "Burton Stein",
+        "Andre Wink",
+        "Frank Perlin"
+      ],
+      "qualifications": "Dube records the revisionists urge understanding the century 'in terms of its own structure', not in terms of what preceded and followed it.",
+      "exceptions": "Only after the 1750s did warfare become more disruptive of social life, though that did not totally invert earlier processes.",
+      "disputes": "Decay/anarchy reading versus decentralisation-and-growth reading; the polarity underlines that eighteenth-century processes admit alternative interpretations (Chaudhuri 2008).",
+      "source_ref": "Dube, Ch.1, 'Causes and consequences'",
+      "physical_pdf_page": 26,
+      "printed_page": 10
+    },
+    {
+      "id": "MH-02-C010",
+      "subtopic": "anarchy vs decentralisation debate",
+      "fact": "Muzaffar Alam's study of Punjab and Awadh in the eighteenth century, marking four phases (1707-1713; 1713-c.1722; c.1722-1739; 1739-1748), shows that although the histories of the two regions varied, both showed signs of economic growth reflected in rising revenue figures and the emergence and affluence of towns with links to long-distance trade; the inability of weak central power to control these flourishing regions contributed to its gradual substitution by 'successor states'.",
+      "date": "1707-1748",
+      "actors": [
+        "Muzaffar Alam (study)",
+        "Punjab",
+        "Awadh"
+      ],
+      "qualifications": "Dube records that prosperity benefited zamindars in 'constant conflict' with the central administration and merchants who dominated markets, generating regional identity and competition among regional elements.",
+      "exceptions": "",
+      "disputes": "Supports the decentralisation/regional-growth side against the empire-centred decline reading.",
+      "source_ref": "Dube, Ch.1, 'Causes and consequences'",
+      "physical_pdf_page": 27,
+      "printed_page": 11
+    },
+    {
+      "id": "MH-02-C011",
+      "subtopic": "decline of the Mughal empire: causes debate",
+      "fact": "Spectrum divides scholarly opinion on the Mughal decline into two broad lines: the empire-related or Mughal-centric view, which locates causes within the structure and functioning of the empire itself, and the region-related view, which finds causes in the turmoil and instability in different parts of the empire; Spectrum holds that the decline was due to both aspects.",
+      "date": "historiographical claim",
+      "actors": [
+        "Spectrum (Rajiv Ahir / Kalpana Rajaram, eds)"
+      ],
+      "qualifications": "Spectrum also states disintegration began during Aurangzeb's reign but picked up momentum only after his death in 1707, and that at his death no chief or ruler could assert independence in the face of imperial might.",
+      "exceptions": "",
+      "disputes": "Empire-centric versus region-centric causation; Spectrum's own position is that both operated together.",
+      "source_ref": "Spectrum, Ch.4 'India on the Eve of British Conquest', Causes of Decline",
+      "physical_pdf_page": 95,
+      "printed_page": 64
+    },
+    {
+      "id": "MH-02-C012",
+      "subtopic": "later Mughals",
+      "fact": "After a nearly two-year-long war of succession the 63-year-old Prince Muazzam, eldest son of Aurangzeb, became emperor as Bahadur Shah I, having killed his brothers Muhammad Azam and Kam Bakhsh; Khafi Khan gave him the title Shah-i-Bekhabar. He adopted a pacific policy with the Marathas, Rajputs and Jats, released the Maratha prince Shahu from Mughal captivity and confirmed Rajput chiefs in their states, but took action against the Sikh leader Banda Bahadur, and died in February 1712.",
+      "date": "1709-March 1712 (Spectrum heading); died February 1712",
+      "actors": [
+        "Bahadur Shah I (Muazzam)",
+        "Muhammad Azam",
+        "Kam Bakhsh",
+        "Shahu",
+        "Banda Bahadur",
+        "Khafi Khan"
+      ],
+      "qualifications": "Spectrum's reign heading reads '1709-March 1712' while the succession followed Aurangzeb's death in 1707.",
+      "exceptions": "",
+      "disputes": "Spectrum quotes Sidney Owen: Bahadur Shah I was the last emperor of whom anything favourable can be said.",
+      "source_ref": "Spectrum, Ch.4, Weak Rulers after Aurangzeb",
+      "physical_pdf_page": 93,
+      "printed_page": 62
+    },
+    {
+      "id": "MH-02-C013",
+      "subtopic": "later Mughals",
+      "fact": "Farrukhsiyar became emperor in 1713 after killing Jahandar Shah with the help of the Sayyid brothers (Abdulla Khan and Hussain Ali, known as 'King Makers'), followed a policy of religious tolerance by abolishing jaziya and the pilgrimage tax, gave farmans to the British in 1717, and in 1719 was dethroned by the Sayyid brothers with the help of Peshwa Balaji Vishwanath, then blinded and killed - the first time in Mughal history that an emperor was killed by his nobles.",
+      "date": "1713-1719",
+      "actors": [
+        "Farrukhsiyar",
+        "Sayyid brothers (Abdulla Khan, Hussain Ali)",
+        "Balaji Vishwanath"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Weak Rulers after Aurangzeb",
+      "physical_pdf_page": 93,
+      "printed_page": 62
+    },
+    {
+      "id": "MH-02-C014",
+      "subtopic": "later Mughals",
+      "fact": "Muhammad Shah (Raushan Akhtar, titled 'Rangeela') ruled a long spell of 29 years (1719-48) but imperial fortunes were not revived as he was an incompetent ruler; with the help of Nizam-ul-Mulk he had the Sayyid brothers killed, and in 1737 Baji Rao I invaded Delhi with a small army of 500 horsemen; in 1739 Nadir Shah defeated the Mughals at Karnal and imprisoned Muhammad Shah.",
+      "date": "1719-1748",
+      "actors": [
+        "Muhammad Shah",
+        "Nizam-ul-Mulk",
+        "Sayyid brothers",
+        "Baji Rao I",
+        "Nadir Shah"
+      ],
+      "qualifications": "Spectrum notes his reign witnessed the establishment of the independent states of Hyderabad, Bengal, Awadh and Punjab.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Weak Rulers after Aurangzeb",
+      "physical_pdf_page": 94,
+      "printed_page": 63
+    },
+    {
+      "id": "MH-02-C015",
+      "subtopic": "later Mughals",
+      "fact": "Shah Alam II (reign 1759-1806) saw two decisive battles, the Third Battle of Panipat (1761) and the Battle of Buxar (1764); under the Treaty of Allahabad (August 1765) he was taken under the East India Company's protection at Allahabad and issued a farman granting the Company the Diwani of Bengal, Bihar and Orissa in perpetuity; in 1772 the Marathas took him to Delhi where he lived till 1803, and in 1803 he again accepted English protection after Daulat Rao Scindia's defeat, after which Mughal emperors became pensioners of the English.",
+      "date": "1759-1806",
+      "actors": [
+        "Shah Alam II",
+        "East India Company",
+        "Marathas",
+        "Daulat Rao Scindia"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Weak Rulers after Aurangzeb",
+      "physical_pdf_page": 94,
+      "printed_page": 63
+    },
+    {
+      "id": "MH-02-C016",
+      "subtopic": "end of the Mughal empire",
+      "fact": "Akbar II (1806-37) gave the title of Raja to Rammohan Rai, and in 1835 coins bearing the names of Mughal emperors were stopped; Bahadur Shah II (Bahadur Shah Zafar), the last Mughal emperor, was captured by the English after the Revolt of 1857 and sent to Rangoon where he died in 1862; in legal terms the Mughal Empire came to an end on November 1, 1858 with the declaration of Queen Victoria.",
+      "date": "1806-1858 (claims extend to 1862)",
+      "actors": [
+        "Akbar II",
+        "Bahadur Shah II",
+        "Rammohan Rai",
+        "Queen Victoria"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Weak Rulers after Aurangzeb",
+      "physical_pdf_page": 95,
+      "printed_page": 64
+    },
+    {
+      "id": "MH-02-C017",
+      "subtopic": "foreign invasions",
+      "fact": "Nadir Shah, the Persian emperor, attacked India in 1738-39, conquered Lahore and defeated the Mughal army at Karnal on February 13, 1739; Muhammad Shah was captured and Delhi looted and devastated; by one estimate, apart from the Peacock Throne and the Kohinoor diamond, seventy crore rupees were collected from the official treasury and the safes of rich nobles; Nadir Shah gained the Mughal territory west of the Indus including Kabul, leaving India again vulnerable to attacks from the north-west.",
+      "date": "1738-1739",
+      "actors": [
+        "Nadir Shah",
+        "Muhammad Shah"
+      ],
+      "qualifications": "The seventy crore rupees figure is given by Spectrum 'according to an estimate'.",
+      "exceptions": "",
+      "disputes": "Spectrum quotes Jon Wilson (India Conquered) that Nadir Shah was Mughal emperor for only fifty-seven days in 1739 but those days broke existing centres of authority, massively shrinking the scope of Mughal power and laying the ground that later allowed the East India Company to conquer territory in India.",
+      "source_ref": "Spectrum, Ch.4, External Challenges",
+      "physical_pdf_page": 91,
+      "printed_page": 60
+    },
+    {
+      "id": "MH-02-C018",
+      "subtopic": "foreign invasions",
+      "fact": "Ahmad Shah Abdali (Ahmad Shah Durrani), elected successor of Nadir Shah after the latter's death in 1747, invaded India several times between 1748 and 1767; the Mughals tried to buy peace in 1751-52 by ceding Punjab to him; in 1757 he captured Delhi, recognised Alamgir II as Mughal emperor and the Rohilla chief Najib-ud-Daula as Mir Bakhshi acting as Abdali's personal 'supreme agent'; he returned in 1759 to take revenge on the Marathas, defeated them at the Third Battle of Panipat in 1761, and his last invasion came in 1767.",
+      "date": "1748-1767",
+      "actors": [
+        "Ahmad Shah Abdali",
+        "Najib-ud-Daula",
+        "Alamgir II",
+        "Marathas"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, External Challenges",
+      "physical_pdf_page": 91,
+      "printed_page": 60
+    },
+    {
+      "id": "MH-02-C019",
+      "subtopic": "rise of regional states",
+      "fact": "Spectrum classifies the states that emerged from the decline of the Mughal Empire into three broad categories: successor states (Mughal provinces that broke away, exemplified by Awadh, Bengal and Hyderabad), independent kingdoms (arising from destabilised Mughal control over provinces, exemplified by Mysore and the Rajput states), and new states set up by rebels against the empire (Maratha, Sikh and Jat states).",
+      "date": "18th century",
+      "actors": [
+        "Awadh",
+        "Bengal",
+        "Hyderabad",
+        "Mysore",
+        "Rajput states",
+        "Marathas",
+        "Sikhs",
+        "Jats"
+      ],
+      "qualifications": "Spectrum notes successor states did not challenge the sovereignty of the Mughal ruler, but their governors established virtually independent and hereditary authority.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Rise of Regional States",
+      "physical_pdf_page": 100,
+      "printed_page": 69
+    },
+    {
+      "id": "MH-02-C020",
+      "subtopic": "successor state: Hyderabad",
+      "fact": "The founder of the Asaf-Jah house of Hyderabad was Kilich Khan (Nizam-ul-Mulk); it was Zulfikar Khan who first conceived the idea of an independent state in the Deccan but the dream remained unfulfilled with his death in 1713; disgusted with the Mughal emperor's appointment of Mubariz Khan as full-fledged viceroy of the Deccan, Kilich Khan defeated and killed Mubariz Khan in the Battle of Shakr-Kheda (1724) and assumed control of the Deccan, becoming viceroy in 1725 and conferring on himself the title Asaf-Jah.",
+      "date": "1724-1725",
+      "actors": [
+        "Nizam-ul-Mulk (Kilich Khan)",
+        "Mubariz Khan",
+        "Zulfikar Khan"
+      ],
+      "qualifications": "Spectrum separately records 1724 as the founding year of Hyderabad under Nizam-ul-Mulk in its summary.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Survey of Regional Kingdoms: Hyderabad",
+      "physical_pdf_page": 101,
+      "printed_page": 70
+    },
+    {
+      "id": "MH-02-C021",
+      "subtopic": "successor state: Awadh",
+      "fact": "The founder of the independent principality of Awadh was Saadat Khan, popularly known as Burhan-ul-Mulk, a Shia who had joined a conspiracy against the Sayyid brothers (earning an increased mansab) and, driven out of court, was prompted to found a new independent state; he committed suicide under pressure from Nadir Shah, who was demanding a huge booty from him, and was succeeded as Nawab of Awadh by Safdar Jang.",
+      "date": "early 18th century; death during Nadir Shah's invasion (1738-39 context)",
+      "actors": [
+        "Saadat Khan (Burhan-ul-Mulk)",
+        "Safdar Jang",
+        "Nadir Shah",
+        "Sayyid brothers"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Survey of Regional Kingdoms: Awadh",
+      "physical_pdf_page": 101,
+      "printed_page": 70
+    },
+    {
+      "id": "MH-02-C022",
+      "subtopic": "successor state: Bengal",
+      "fact": "Murshid Quli Khan was the founder of the independent state of Bengal and a capable ruler who made Bengal prosperous; he was succeeded in 1727 by his son-in-law Shuja-ud-din (ruling till 1739), then for a year by Sarfaraz Khan, who was killed in 1740 by Alivardi Khan, the deputy governor of Bihar, at Gheria; Alivardi assumed power and made himself independent of the Mughal emperor by giving yearly tribute.",
+      "date": "1717/1727-1740",
+      "actors": [
+        "Murshid Quli Khan",
+        "Shuja-ud-din",
+        "Sarfaraz Khan",
+        "Alivardi Khan"
+      ],
+      "qualifications": "Spectrum elsewhere records Murshid Quli Khan as Dewan of Bengal from 1700 till his death in 1727.",
+      "exceptions": "",
+      "disputes": "Spectrum calls Sarfaraz Khan an 'incapable son of Murshid Quli Khan' while also calling Shuja-ud-din his son-in-law; the family relationship descriptions differ within the same chapter.",
+      "source_ref": "Spectrum, Ch.4, Survey of Regional Kingdoms: Bengal (and Ch.5, Bengal on the Eve of British Conquest)",
+      "physical_pdf_page": 101,
+      "printed_page": 70
+    },
+    {
+      "id": "MH-02-C023",
+      "subtopic": "successor state: Bengal",
+      "fact": "Aurangzeb appointed the Shia nobleman Kartalab Khan (later Murshid Quli Khan) as diwan of Bengal in 1701; in 1703 he transferred the capital from Dacca to Maksusabad, which he renamed Murshidabad; his appointment as subadar of Bengal in 1717 gave him, for the first time in any province, the joint powers of diwan and nazim, two offices Mughal emperors had carefully kept apart, doing away with the Mughal system of checks and balances while Delhi regularly received its revenue.",
+      "date": "1701-1717",
+      "actors": [
+        "Murshid Quli Khan (Kartalab Khan)",
+        "Aurangzeb",
+        "Farrukhsiyar"
+      ],
+      "qualifications": "Dube notes the arrangement suited both sides: Delhi regularly got its revenue and Murshid Quli enjoyed remarkable freedom within Bengal.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'Nawabs of Bengal'",
+      "physical_pdf_page": 34,
+      "printed_page": 18
+    },
+    {
+      "id": "MH-02-C024",
+      "subtopic": "successor state: Bengal",
+      "fact": "Alivardi Khan did not formally declare independence from Delhi but acted on his own, making all important appointments without imperial sanction and eventually stopping the remittance of revenue to Delhi; the severe damage caused by constant Maratha raids prompted him to stop sending tribute, and he was forced to come to a settlement with the Marathas in 1751, ceding Orissa and agreeing to pay chauth.",
+      "date": "1740-1751",
+      "actors": [
+        "Alivardi Khan",
+        "Marathas"
+      ],
+      "qualifications": "Dube notes Alivardi continued the fiscal innovations set in motion by Murshid Quli, which made Bengal's revenue increase by 40 per cent between 1722 and 1756 (McLane 1993).",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'Nawabs of Bengal'",
+      "physical_pdf_page": 36,
+      "printed_page": 20
+    },
+    {
+      "id": "MH-02-C025",
+      "subtopic": "rebel state: Jats",
+      "fact": "The agriculturist Jat settlers living around Delhi, Mathura and Agra revolted against the oppressive policies of Aurangzeb; after some initial setbacks, Churaman and Badan Singh succeeded in setting up the Jat state of Bharatpur.",
+      "date": "Aurangzeb's reign onward; early 18th century",
+      "actors": [
+        "Churaman",
+        "Badan Singh",
+        "Jats"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Survey of Regional Kingdoms: The Jats",
+      "physical_pdf_page": 102,
+      "printed_page": 71
+    },
+    {
+      "id": "MH-02-C026",
+      "subtopic": "rebel state: Jats",
+      "fact": "Jat power reached its zenith under Suraj Mal, who provided an efficient system of administration and greatly extended the state's territory, which stretched from the Ganga in the east to the Chambal in the south and included the subahs of Agra, Mathura, Meerut and Aligarh; the Jat state suffered decline after Suraj Mal's death in 1763, splitting into small areas controlled by petty zamindars who mainly lived by plunder.",
+      "date": "mid-18th century; Suraj Mal died 1763",
+      "actors": [
+        "Suraj Mal",
+        "Jats"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Survey of Regional Kingdoms: The Jats",
+      "physical_pdf_page": 103,
+      "printed_page": 72
+    },
+    {
+      "id": "MH-02-C027",
+      "subtopic": "rebel state: Sikhs",
+      "fact": "After the defeat and killing of Banda Bahadur (who assumed Sikh leadership in 1708), the Sikhs asserted their authority in the wake of the invasions of Nadir Shah and Ahmad Shah Abdali and organised themselves into 12 misls or confederacies controlling different parts of the kingdom; the credit for establishing a strong kingdom of Punjab goes to Ranjit Singh, son of Mahan Singh, leader of the Sukarchakiya misl, who conquered Lahore in 1799 and Amritsar in 1802 and brought the area from the Sutlej to the Jhelum under control.",
+      "date": "1708-1802",
+      "actors": [
+        "Banda Bahadur",
+        "Ranjit Singh",
+        "Mahan Singh",
+        "Sikh misls"
+      ],
+      "qualifications": "Spectrum records that Ranjit Singh modernised his army with the help of Europeans and by the Treaty of Amritsar acknowledged the British right over the cis-Sutlej territories.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Survey of Regional Kingdoms: The Sikhs",
+      "physical_pdf_page": 103,
+      "printed_page": 72
+    },
+    {
+      "id": "MH-02-C028",
+      "subtopic": "rebel states: Rohilkhand and Farrukhabad",
+      "fact": "The states of Rohilakhand and the kingdom of the Bangash Pathans were a fall-out of large-scale Afghan migration into India in the mid-18th century caused by political and economic turmoil in Afghanistan: Ali Muhammad Khan took advantage of the collapse of authority in north India following Nadir Shah's invasion to set up the petty kingdom of Rohilakhand, the area of the Himalayan foothills between Kumaon in the north and the Ganga in the south, while Mohammad Khan Bangash, an Afghan, set up an independent kingdom east of Delhi around Farrukhabad during the reigns of Farrukhsiyar and Muhammad Shah.",
+      "date": "mid-18th century",
+      "actors": [
+        "Ali Muhammad Khan",
+        "Mohammad Khan Bangash",
+        "Rohillas",
+        "Bangash Pathans"
+      ],
+      "qualifications": "Spectrum records the Rohillas suffered heavily at the hands of the Jats and the Awadh rulers and, later, the Marathas and the British.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Survey of Regional Kingdoms: Rohilakhand and Farukhabad",
+      "physical_pdf_page": 104,
+      "printed_page": 73
+    },
+    {
+      "id": "MH-02-C029",
+      "subtopic": "nature of regional states",
+      "fact": "The independent political systems that emerged in the provinces continued to maintain ties with the Mughal imperial authority and acknowledged the emperor's importance as an umbrella; even rebel chieftains of the Marathas and Sikhs recognised the Mughal emperor as the supreme authority. The polity that emerged was regional in character and functional with the collaborative support of local groups such as zamindars, merchants, local nobles and chieftains; in Mysore, by exception, rulers did not recognise the local chieftains.",
+      "date": "18th century",
+      "actors": [
+        "regional states",
+        "Mughal emperor",
+        "Maratha and Sikh chieftains"
+      ],
+      "qualifications": "Spectrum also lists limitations: the provincial rulers failed to develop sound financial, administrative and military organisation, and no regional state could replace Mughal power with a stable all-India polity.",
+      "exceptions": "Mysore's rulers did not recognise local chieftains.",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Nature and Limitations of Regional States",
+      "physical_pdf_page": 104,
+      "printed_page": 73
+    },
+    {
+      "id": "MH-02-C030",
+      "subtopic": "Maratha revenue claims",
+      "fact": "Maratha claims to revenue termed chauth and sardeshmukhi represented a quarter and an additional exaction of one-tenth of the Mughal government's share of the revenue, in return for not plundering; Maratha Swarajya did not stand for abstract sovereignty over specific territories but for revenue claims that overlapped with Mughal pararajya (rule by others) (Wink 1986).",
+      "date": "late 17th to 18th century",
+      "actors": [
+        "Marathas",
+        "Mughal government"
+      ],
+      "qualifications": "Dube cites Andre Wink, Land and Sovereignty in India (1986).",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'The mighty Marathas'",
+      "physical_pdf_page": 30,
+      "printed_page": 14
+    },
+    {
+      "id": "MH-02-C031",
+      "subtopic": "Maratha state under Shahu and the Peshwa",
+      "fact": "Balaji Viswanath, appointed Peshwa and chief financial officer by Shahu in 1713, helped the Sayyid brothers install a puppet emperor on the throne of Delhi in 1719 and negotiated a treaty with the Mughals which virtually recognised Maratha control over the Mughal provinces in the Deccan: the Marathas were granted the right of chauth over the six Mughal provinces, and Shahu got the additional right of sardeshmukhi in the Deccan in recognition of his status as head of the deshmukhs.",
+      "date": "1713-1719",
+      "actors": [
+        "Balaji Viswanath",
+        "Shahu",
+        "Sayyid brothers",
+        "Mughal emperor"
+      ],
+      "qualifications": "Dube records this began the trend that made the Brahman Peshwas the de facto rulers of the Maratha state based in Pune (Asher and Talbot 2006).",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'The mighty Marathas'",
+      "physical_pdf_page": 31,
+      "printed_page": 15
+    },
+    {
+      "id": "MH-02-C032",
+      "subtopic": "Maratha confederacy formation",
+      "fact": "Soon after assuming power, the 20-year-old Baji Rao convinced Shahu of the importance of marching north against the Mughals; the established deshmukh elite was bypassed and men were appointed from the Gaekwad, Holkar and Shinde families as commanders of military bands, given jagirs in newly conquered territories as well as in the Swarajya; the loose state structure that resulted came to be called the Maratha Confederacy, in which the kings at Satara nominally ruled over the powerful Peshwa and several feudatory chiefs who administered their own territories.",
+      "date": "1720s onward",
+      "actors": [
+        "Baji Rao I",
+        "Shahu",
+        "Gaekwad",
+        "Holkar",
+        "Shinde (Scindia)"
+      ],
+      "qualifications": "Dube cites Stein 2010 and Fukuzawa 1982 for the confederacy structure.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'The mighty Marathas'",
+      "physical_pdf_page": 31,
+      "printed_page": 15
+    },
+    {
+      "id": "MH-02-C033",
+      "subtopic": "Maratha expansion: Malwa and Gujarat",
+      "fact": "Mughal rule over Malwa and Gujarat virtually ended in the late 1720s when the joint forces of the Mughal commander and the Nizam of Hyderabad were defeated by Baji Rao; Subahdar Girdaur Bahadur, the Mughal head of Malwa, was captured and killed towards the end of 1728, and Maratha military commanders started collecting tribute. Even so, the local gentry and petty zamindars of these regions allowed the Marathas to divert resources from the Mughal court but did not allow them to 'appropriate the rituals and symbols of sovereignty' and take the place of the Mughal state (Hasan 2004).",
+      "date": "late 1720s; end of 1728",
+      "actors": [
+        "Baji Rao I",
+        "Girdaur Bahadur",
+        "Nizam of Hyderabad",
+        "Maratha commanders"
+      ],
+      "qualifications": "Dube cites Gordon 1994 for the conquest and Farhat Hasan 2004 for the limits of Maratha sovereignty in these regions.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'The mighty Marathas'",
+      "physical_pdf_page": 32,
+      "printed_page": 16
+    },
+    {
+      "id": "MH-02-C034",
+      "subtopic": "Maratha expansion: Palkhed",
+      "fact": "In March 1728 Baji Rao outmanoeuvred the Nizam's troops in guerrilla warfare, trapped them in the dry hills of Palkhed, cut off their supplies and forced the Nizam to come to terms: the Nizam had to recognise Shahu as the sole Maratha monarch with the right of chauth and sardeshmukhi over the Deccan, reinstate Maratha revenue collectors, and pay outstanding chauth and sardeshmukhi arrears.",
+      "date": "March 1728",
+      "actors": [
+        "Baji Rao I",
+        "Nizam-ul-Mulk Asaf Jah",
+        "Shahu"
+      ],
+      "qualifications": "Dube notes Baji Rao had been fighting the Nizam off and on from 1725, and quotes Gordon's judgement that he defeated 'the best-equipped Mughal army of the day under its best general'.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'The mighty Marathas'",
+      "physical_pdf_page": 32,
+      "printed_page": 16
+    },
+    {
+      "id": "MH-02-C035",
+      "subtopic": "Maratha expansion: Malwa and Delhi",
+      "fact": "Baji Rao's success was such that he dared to raid Delhi in 1737 and obliged the humiliated Mughal emperor to formally cede Malwa, the region between the Narmada and the Chambal rivers, in 1739, allowing Maratha rule to spread close to Agra.",
+      "date": "1737-1739",
+      "actors": [
+        "Baji Rao I",
+        "Mughal emperor (Muhammad Shah)"
+      ],
+      "qualifications": "Dube notes that control over Malwa allowed Baji Rao to reach Rajasthan in 1729, and that Maratha raiding warfare outdid the heavy cavalry and slow-moving armies of the Mughals.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'The mighty Marathas'",
+      "physical_pdf_page": 32,
+      "printed_page": 16
+    },
+    {
+      "id": "MH-02-C036",
+      "subtopic": "Maratha expansion: Bundelkhand and Gujarat",
+      "fact": "The Marathas' aim soon went beyond regaining control of Maharashtra to getting legal sanction from the Mughal emperor for collecting sardeshmukhi and chauth throughout India; they forged northwards and by 1740 succeeded in spreading their influence over the provinces of Gujarat, Malwa and Bundelkhand.",
+      "date": "by 1740",
+      "actors": [
+        "Marathas",
+        "Mughal emperor"
+      ],
+      "qualifications": "Spectrum adds that at one time the Marathas claimed the right to be the chief inheritors of the Mughal dominion.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.4, Causes of the Mughals' Downfall / The Marathas too were becoming a formidable enemy",
+      "physical_pdf_page": 100,
+      "printed_page": 69
+    },
+    {
+      "id": "MH-02-C037",
+      "subtopic": "Third Battle of Panipat (1761)",
+      "fact": "In the Third Battle of Panipat in 1761 the light, mobile artillery of the Afghan king Ahmad Shah Abdali wiped out the Maratha infantry and cavalry, bringing an end to Maratha supremacy in the subcontinent; estimates of Maratha loss vary widely, but it is believed as many as 50,000 combatants and non-combatants were killed, and Abdali's forces captured thousands of horses, pack animals and whatever could be looted from the bazaar (Gordon 1993).",
+      "date": "1761",
+      "actors": [
+        "Ahmad Shah Abdali",
+        "Marathas",
+        "Peshwa Balaji Baji Rao"
+      ],
+      "qualifications": "Dube stresses estimates vary widely; the Maratha loss of money, credit, manpower and prestige was aggravated by a leadership crisis at the centre, with the Peshwa dying within weeks of the battle.",
+      "exceptions": "",
+      "disputes": "Casualty figures: Dube records estimates 'vary widely' and gives the 50,000 figure as a belief attributed to Gordon.",
+      "source_ref": "Dube, Ch.1, 'The mighty Marathas'",
+      "physical_pdf_page": 34,
+      "printed_page": 18
+    },
+    {
+      "id": "MH-02-C038",
+      "subtopic": "Maratha confederacy after Panipat; Scindia and the Mughal court",
+      "fact": "The Maratha reversal at Panipat marked the beginning of a shift of power between the Maratha centre and the periphery, that is between the Raja/Peshwa and the powerful Maratha chiefs - the Shinde (Scindia), Gaekwad, Holkar and Bhonsle families - and enabled the English to emerge as the main competitor on the subcontinent (Gordon 1993).",
+      "date": "after 1761",
+      "actors": [
+        "Shinde (Scindia)",
+        "Gaekwad",
+        "Holkar",
+        "Bhonsle",
+        "Peshwa",
+        "English East India Company"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Dube, Ch.1, 'The mighty Marathas'",
+      "physical_pdf_page": 34,
+      "printed_page": 18
+    },
+    {
+      "id": "MH-02-C039",
+      "subtopic": "Scindia and the Mughal court",
+      "fact": "After the defeat of the combined armies of the Nawab of Bengal, the vizier of Awadh and the Mughal emperor at Buxar (1764), Daulat Rao Scindia's predecessor Mahadji Scindia reinstated Shah Alam II to his throne in Delhi in 1771, provoking Warren Hastings to send an army to capture Gwalior; Dube records that this so-called First Anglo-Maratha War ended with the Treaty of Salbei in 1781, where Mahadji Scindia was obliged to accept the terms set by the Company.",
+      "date": "1771-1781",
+      "actors": [
+        "Mahadji Scindia",
+        "Shah Alam II",
+        "Warren Hastings",
+        "East India Company"
+      ],
+      "qualifications": "Dube names the treaty 'Salbei'; Spectrum names it the Treaty of Salbai, signed May 1782, ratified by Hastings in June 1782 and by Phadnavis in February 1783.",
+      "exceptions": "",
+      "disputes": "Treaty naming and dating differ between sources: Dube's 'Treaty of Salbei in 1781' versus Spectrum's 'Treaty of Salbai, May 1782'. Both readings are recorded; no reconciliation is made from outside knowledge.",
+      "source_ref": "Dube, Ch.2, 'The Maratha chiefs' (with Spectrum, Ch.5, Treaty of Salbai, for the naming dispute)",
+      "physical_pdf_page": 86,
+      "printed_page": 70
+    },
+    {
+      "id": "MH-02-C040",
+      "subtopic": "Maratha confederacy structure (Spectrum)",
+      "fact": "Bajirao I, considered the greatest of all the Peshwas, started a confederacy of prominent Maratha chiefs to manage the rapidly expanding Maratha power; under the arrangement each prominent family under a chief was assigned a sphere of influence which he was supposed to conquer and rule, but in the name of the Maratha king Shahu; the prominent families were the Gaekwad of Baroda, the Bhonsle of Nagpur, the Holkars of Indore, the Sindhias of Gwalior, and the Peshwa of Poona.",
+      "date": "1720-1740 (Bajirao I's Peshwaship); arrangement running later",
+      "actors": [
+        "Bajirao I",
+        "Shahu",
+        "Gaekwad of Baroda",
+        "Bhonsle of Nagpur",
+        "Holkars of Indore",
+        "Sindhias of Gwalior",
+        "Peshwa of Poona"
+      ],
+      "qualifications": "Spectrum records the confederacy worked cordially from Bajirao I to Madhavrao I, but the defeat at Panipat (1761) and Madhavrao I's death in 1772 weakened the Peshwas' control; the chiefs more often quarrelled among themselves than united.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.5, Anglo-Maratha Struggle for Supremacy: Rise of the Marathas",
+      "physical_pdf_page": 132,
+      "printed_page": 101
+    },
+    {
+      "id": "MH-02-C041",
+      "subtopic": "Treaty of Bassein (1802)",
+      "fact": "On October 25, 1802 Jaswant Rao Holkar decisively defeated the combined armies of the Peshwa and Sindhia at Hadapsar near Poona; a terrified Bajirao II fled to Bassein, where on December 31, 1802 he signed the Treaty of Bassein with the English, under which the Peshwa agreed to receive a permanent subsidiary force of not less than 6,000 native infantry with the usual proportion of artillery, to cede territories yielding Rs 26 lakh, to surrender the city of Surat, to give up all claims for chauth on the Nizam's dominions, to accept the Company's arbitration in differences with the Nizam or the Gaekwad, not to employ Europeans of any nation at war with the English, and to subject his relations with other states to English control.",
+      "date": "October 25, 1802; December 31, 1802",
+      "actors": [
+        "Jaswant Rao Holkar",
+        "Bajirao II",
+        "Daulat Rao Scindia",
+        "East India Company"
+      ],
+      "qualifications": "Spectrum assesses the treaty as a major development: with troops already in Mysore, Hyderabad and Lucknow, the addition of Poona meant Company troops were evenly spread; the observation that it 'gave the English the key to India' may be exaggerated but appears understandable.",
+      "exceptions": "",
+      "disputes": "Spectrum records that the treaty was signed by a Peshwa who lacked political authority, and that it wounded the feelings of the other Maratha leaders, who saw it as an absolute surrender of independence.",
+      "source_ref": "Spectrum, Ch.5, Second Anglo-Maratha War",
+      "physical_pdf_page": 135,
+      "printed_page": 104
+    },
+    {
+      "id": "MH-02-C042",
+      "subtopic": "Second Anglo-Maratha War (1803-1805)",
+      "fact": "After the Peshwa accepted the subsidiary alliance, Sindhia and Bhonsle attempted to save Maratha independence but Arthur Wellesley's well-prepared army defeated their combined forces and forced separate subsidiary treaties: defeat of Bhonsle (December 17, 1803, Treaty of Devgaon), defeat of Sindhia (December 30, 1803, Treaty of Surajianjangaon), and defeat of Holkar (1806, Treaty of Rajpurghat); Jaswantrao Holkar's 1804 attempt to form a coalition of Indian rulers against the English proved unsuccessful, and the Marathas were reduced to British vassalage and isolated from one another.",
+      "date": "1803-1806",
+      "actors": [
+        "Daulat Rao Scindia",
+        "Raghuji Bhonsle",
+        "Jaswant Rao Holkar",
+        "Arthur Wellesley"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.5, Second Anglo-Maratha War",
+      "physical_pdf_page": 136,
+      "printed_page": 105
+    },
+    {
+      "id": "MH-02-C043",
+      "subtopic": "Third Anglo-Maratha War (1817-1819)",
+      "fact": "Lord Hastings' actions against the Pindaris, seen as a transgression of Maratha sovereignty, served to unite the Maratha confederacy once more; Bajirao II made a last bid in 1817, but the English struck back vigorously and the Peshwa was defeated at Khirki, Bhonsle at Sitabuldi, and Holkar at Mahidpur; treaties followed with the Peshwa (Treaty of Poona, June 1817), Sindhia (Treaty of Gwalior, November 1817) and Holkar (Treaty of Mandasor, January 1818); in June 1818 the Peshwa surrendered, the Maratha confederacy was dissolved, the peshwaship was abolished, Bajirao became a British retainer at Bithur near Kanpur, and Pratap Singh, a lineal descendant of Shivaji, was made ruler of the small principality of Satara formed out of the Peshwa's dominions.",
+      "date": "1817-1819",
+      "actors": [
+        "Bajirao II",
+        "Appa Sahib of Nagpur",
+        "Holkar",
+        "Lord Hastings",
+        "Pratap Singh"
+      ],
+      "qualifications": "Spectrum records the Pindaris, made up of many castes and classes attached to Maratha armies as mercenaries, began plundering neighbouring territories including those of the Company once Maratha weakness ended their regular employment.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.5, Third Anglo-Maratha War (1817-19)",
+      "physical_pdf_page": 138,
+      "printed_page": 107
+    },
+    {
+      "id": "MH-02-C044",
+      "subtopic": "successor state: Mysore",
+      "fact": "In the early 18th century two brothers, Nanjaraj (the sarvadhikari) and Devaraj (the Dulwai), had reduced Chikka Krishnaraja Wodeyar to a mere puppet; Haidar Ali, born in 1721 in an obscure family, started his career as a horseman in the Mysore army under these ministers and usurped the royal authority, becoming de facto ruler of Mysore in 1761; with French help he set up an arms factory at Dindigul, introduced Western methods of training, captured Dod Ballapur, Sera, Bednur and Hoskote in 1761-63, and brought to submission the troublesome Poligars of South India.",
+      "date": "1761-1763",
+      "actors": [
+        "Haidar Ali",
+        "Nanjaraj",
+        "Devaraj",
+        "Chikka Krishnaraja Wodeyar"
+      ],
+      "qualifications": "Spectrum records that repeated Maratha and Nizam incursions had made Mysore financially and politically weak, creating the need for a leader with military power and diplomatic skill.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.5, Mysore's Resistance to the Company: Rise of Haidar Ali",
+      "physical_pdf_page": 126,
+      "printed_page": 95
+    },
+    {
+      "id": "MH-02-C045",
+      "subtopic": "Treaty of Seringapatam (1792)",
+      "fact": "Under the Treaty of Seringapatam of 1792, at the close of the Third Anglo-Mysore War, nearly half of the Mysorean territory was taken over by the victors: Baramahal, Dindigul and Malabar went to the English, the Marathas got the regions surrounding the Tungabhadra and its tributaries, and the Nizam acquired the areas from the Krishna to beyond the Pennar; a war damage of three crore rupees was taken from Tipu, half payable immediately and half in installments, for which Tipu's two sons were taken as hostages by the English.",
+      "date": "1792",
+      "actors": [
+        "Tipu Sultan",
+        "Cornwallis",
+        "Marathas",
+        "Nizam",
+        "English East India Company"
+      ],
+      "qualifications": "Spectrum quotes Cornwallis: 'We have crippled our enemy effectively without making our friends too formidable.'",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": "Spectrum, Ch.5, Third Anglo-Mysore War: Treaty of Seringapatam",
+      "physical_pdf_page": 128,
+      "printed_page": 97
+    }
+  ],
+  "entities": [
+    "Bahadur Shah I (Muazzam)",
+    "Jahandar Shah",
+    "Farrukhsiyar",
+    "Rafi-ud-Darajat",
+    "Rafi-ud-Daula (Shah Jahan II)",
+    "Muhammad Shah (Rangeela)",
+    "Ahmad Shah",
+    "Alamgir II",
+    "Shah Alam II",
+    "Akbar II",
+    "Bahadur Shah II (Zafar)",
+    "Sayyid brothers (Abdulla Khan, Hussain Ali)",
+    "Zulfikar Khan",
+    "Nizam-ul-Mulk Asaf Jah (Kilich Khan)",
+    "Mubariz Khan",
+    "Saadat Khan (Burhan-ul-Mulk)",
+    "Safdar Jang",
+    "Murshid Quli Khan (Kartalab Khan)",
+    "Shuja-ud-din",
+    "Sarfaraz Khan",
+    "Alivardi Khan",
+    "Siraj-ud-daula",
+    "Shahu",
+    "Tarabai",
+    "Balaji Viswanath",
+    "Baji Rao I",
+    "Balaji Baji Rao",
+    "Madhavrao I",
+    "Bajirao II",
+    "Girdaur Bahadur",
+    "Mahadji Scindia",
+    "Daulat Rao Scindia",
+    "Jaswant Rao Holkar",
+    "Gaekwad of Baroda",
+    "Bhonsle of Nagpur",
+    "Holkars of Indore",
+    "Sindhias of Gwalior",
+    "Raghuji Bhonsle",
+    "Pratap Singh of Satara",
+    "Churaman",
+    "Badan Singh",
+    "Suraj Mal",
+    "Banda Bahadur",
+    "Ranjit Singh",
+    "Sikh misls",
+    "Ali Muhammad Khan (Rohilkhand)",
+    "Mohammad Khan Bangash (Farrukhabad)",
+    "Najib-ud-Daula",
+    "Nadir Shah",
+    "Ahmad Shah Abdali (Durrani)",
+    "Raghunath Rao",
+    "Chikka Krishnaraja Wodeyar",
+    "Haidar Ali",
+    "Tipu Sultan",
+    "Chikka Deva Wodeyar",
+    "Mysore",
+    "Hyderabad",
+    "Awadh",
+    "Bengal",
+    "Malwa",
+    "Bundelkhand",
+    "Gujarat",
+    "Punjab",
+    "Rajput states",
+    "Jat state of Bharatpur",
+    "East India Company",
+    "Robert Clive",
+    "Warren Hastings",
+    "Arthur Wellesley",
+    "Lord Hastings",
+    "Cornwallis"
+  ],
+  "reusable_legacy_facts": [
+    "Rafi-ud-Darajat ruled February 28 to June 4, 1719, the shortest period among the Mughals (Spectrum, printed 62).",
+    "Rafi-ud-Daula was placed on the throne as Shah Jahan II (June 6 to September 17, 1719); Spectrum calls him an opium addict (printed 63).",
+    "Ahmad Shah (1748-54) left state affairs to Udham Bai, the 'Queen Mother' (title Qibla-i-Alam), who ruled with her paramour Javid Khan (Spectrum, printed 63).",
+    "Alamgir II (1754-58) was a grandson of Jahandar Shah; the Battle of Plassey was fought in June 1757 during his reign (Spectrum, printed 63).",
+    "Spectrum's nutshell of Mughal decline lists: personal despotism dependent on the ruler's character; absence of a definite law of succession causing wars of succession; degeneration of rulers and nobility; deterioration of the army; the empire too vast to govern from a centre under weak rulers; Aurangzeb's religious policy revolts (Rajputs, Sikhs, Jats, Marathas); failure of Aurangzeb's Deccan policy; and Irani/Durrani invasions giving a death-blow (printed 68).",
+    "Spectrum records Aurangzeb tried to solve be-jagiri (acute shortage of jagirs) by showing enhanced income from jagirs on record, a short-sighted measure that antagonised both amirs and the peasantry (printed 69).",
+    "Spectrum quotes William Irvine (Army of the Indian Mughals) that military inefficiency was the principal, if not the sole, cause of the empire's final collapse (printed 66).",
+    "Spectrum quotes Satish Chandra (Parties and Politics at the Mughal Court, 1707-40) that the roots of disintegration lay in the medieval Indian economy, the jagirdari crisis, factional struggle and the inability to accommodate the Marathas (printed 66).",
+    "Spectrum quotes Irfan Habib (Agrarian System of Mughal India): 17th and early 18th century authorities put the greatest store by economic and administrative causes, knowing little of religious reaction or national consciousness (printed 66).",
+    "Spectrum quotes J.N. Sarkar (Fall of the Mughal Empire, Vol. IV) that the empire fell because of rottenness at the core of Indian society, shown as military and political helplessness (printed 67).",
+    "Dube: the Marathas were named protectors of the Mughal throne in 1752 and given chauth rights in Punjab; Maratha armies went deep into the northwest (printed 17).",
+    "Dube: when Balaji Baji Rao succeeded in 1740 the Maratha central exchequer had accumulated a debt of Rs 1.45 million (printed 17).",
+    "Dube: the end of Shahu's long reign in 1749 caused confusion; Balaji Baji Rao intervened on his terms and Pune replaced Satara as the Maratha capital, with power concentrated in the Peshwa (printed 17).",
+    "Dube: by the time of Baji Rao's death in 1740 the frontiers of the Maratha state extended to Rajasthan, Delhi and the Punjab in the north, Bihar, Bengal and Orissa in the east, and Karnataka and the Tamil and Telugu areas in the south (printed 16).",
+    "Spectrum: the Battle of Plassey (June 23, 1757) was decided before it was fought through Clive's secret alliance with Mir Jafar, Rai Durlabh, Jagat Seth and Omichand; Siraj's 50,000-strong force was defeated; Siraj was captured and murdered by the order of Mir Jafar's son Miran (printed 88-89).",
+    "Spectrum: the 'Black Hole Tragedy' figure of 146 imprisoned and 123 dead is doubted by historians, who hold the number of victims must have been much smaller (printed 88).",
+    "Spectrum: Treaty of Allahabad, August 1765 - Nawab Shuja-ud-Daula surrendered Allahabad and Kara to Shah Alam II, paid Rs 50 lakh war indemnity and gave Balwant Singh, Zamindar of Banaras, full possession of his estate; Shah Alam II granted the diwani of Bengal, Bihar and Orissa for an annual payment of Rs 26 lakh, with Rs 53 lakh provisioned to the Company in return for nizamat functions (printed 92).",
+    "Spectrum: Clive introduced the Dual Government in Bengal (1765-72) with two deputy diwans, Mohammad Reza Khan for Bengal and Raja Sitab Roy for Bihar; the system led to administrative breakdown and was done away with by Warren Hastings in 1772 (printed 93).",
+    "Spectrum: Mir Kasim shifted the capital from Murshidabad to Munger, reorganised the bureaucracy and remodelled the army; the Nawab-Company tussle over transit duty (dastak misuse) led to war in 1763 (printed 90-91).",
+    "Spectrum: Calcutta's population rose from 15,000 in 1706 to 100,000 in 1750; Bengal supplied nearly 60 per cent of British imports from Asia, while the Company paid Rs 3,000 (350 pounds) per annum against exports worth more than 50,000 pounds (printed 86-87).",
+    "Spectrum: the Fourth Anglo-Mysore War began April 17, 1799 and ended May 4, 1799 with the fall of Seringapatam; Tipu laid down his life fighting; the English took Kanara, Wynad, Coimbatore, Dwaraporam and Seringapatam, and the new Mysore state was handed to the Wodeyars under minor Krishnaraja III under a subsidiary alliance (printed 98-100).",
+    "Spectrum: Tipu set up a Board of Admiralty in 1796 and planned a fleet of 22 battleships and 20 large frigates with dockyards at Mangalore, Wajedabad and Molidabad; the plans did not fructify (printed 99).",
+    "Spectrum: First Anglo-Maratha War - Treaty of Surat (1775) between Raghunathrao and the Bombay authorities ceded Salsette and Bassein; the Calcutta Council annulled it via the Treaty of Purandhar (1776); the English were surrounded at Wadgaon (January 1779) and signed the Treaty of Wadgaon; the Treaty of Salbai (May 1782, ratified June 1782/February 1783) guaranteed twenty years' peace and made Mahadji Sindhia the mutual guarantor (printed 102-104).",
+    "Spectrum: the Treaty of Bassein has been described as 'a treaty with a cipher (the Peshwa)' by wounded Maratha leaders (printed 106).",
+    "Dube: Mysore was technically part of the Mughal sarkar of Sira, whose ruler Chikka Deva Wodeyar rendered allegiance to Aurangzeb; Haidar Ali's father Fat'h Muhammad was an employee of the Mughal faujdar of Sira (printed 24).",
+    "Dube: Portuguese reports suggest that by 1765 the Mysore navy possessed 30 vessels of war and a large number of transport ships (printed 25)."
+  ],
+  "gaps_for_c3": [
+    "Bhopal state: no material on the founding or rulers of Bhopal (Dost Mohammad Khan, the nawabs of Bhopal, or Bhopal's treaty relations) appears anywhere in the inspected ranges of either source; nothing may be filled from memory.",
+    "Bundelkhand states: Bundelkhand appears only in two places - Spectrum's note that Maratha influence spread over Bundelkhand by 1740 (printed 69), and Dube's citation of Sarkar listing Bundela among the groups in the alleged 'Hindu reaction' (printed 7). No Bundelkhand state formation (Orchha, Panna, Chhatarpur, Jhansi, Datia, Samthar, Ajaigarh, Charkhari) is present in the inspected pages.",
+    "Holkar and Scindia state formation: present only as confederacy strongholds (Holkars of Indore, Sindhias of Gwalior; Spectrum printed 101), as commanders appointed by Baji Rao (Dube printed 15), and as combatants in the Anglo-Maratha wars (Spectrum printed 104-107). Internal administration, revenue systems, institution building or founding personalities (Malhar Rao Holkar, Ranoji Scindia, Ahilyabai Holkar) are absent from the inspected pages; detailed Holkar/Scindia state formation must come from other sources.",
+    "Malwa under Maratha rule: conquest events are present (Girdaur Bahadur killed end 1728; formal cession of Malwa between the Narmada and Chambal in 1739; Dube printed 16) and Dube's bibliography cites Gordon's 'The Slow Conquest: Administrative Integration of Malwa into the Maratha Empire, 1720-60', but the inspected text carries no detail of Maratha revenue administration or integration of Malwa itself.",
+    "Rajasthan (Jodhpur/Jaipur): Dube's Rajasthan section covers Rajput statecraft generally (Jodhpur stress, patronage networks; printed 13) and Spectrum mentions Bahadur Shah I's 1708 march against Ajit Singh only in passing; no detailed Rajput state-by-state material in the inspected ranges. Spectrum's Rajput paragraph and the 1708 Ajit Singh note (sheets 102 and 96-97) were not converted into numbered claims; usable as background only.",
+    "Nizam of Hyderabad internal administration: Dube covers Asaf Jah's autonomy (printed 21) but detailed Hyderabad revenue or successor-struggle material is thin in these pages; Spectrum covers the Nizam mainly as an ally in the Mysore and Maratha wars.",
+    "Awadh after Safdar Jang (Shuja-ud-Daula, Buxar, Treaty of Allahabad 1765, Awadh as buffer state): Spectrum's Buxar and Allahabad material exists (printed 91-92) and Dube touches Awadh's Lucknow/Faizabad chapter (printed 3, 34-35), but a dedicated MH-02 numbered claim on Awadh's post-1765 status was not raised; the Allahabad clause details are parked in reusable_legacy_facts instead.",
+    "Mysore after 1792: Spectrum records Bentinck taking control in 1831 and Ripon restoring the kingdom in 1881 (printed 100); these post-1800 facts were not converted into claims as they fall outside the MH-02 window.",
+    "Dube's chapter 2 (sheets 58-95, printed 42-79) covers Company consolidation, the Permanent Settlement, Tipu, Wellesley and the Maratha wars; this overlaps MH-03 scope, so only a few claims were drawn from it here (Mahadji Scindia 1771, Panipat shift, chauth/sardeshmukhi definitions) to avoid duplicating the MH-03 lane."
+  ]
+}
