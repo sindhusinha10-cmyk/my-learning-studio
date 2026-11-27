@@ -1,0 +1,19 @@
+{
+  "chapter_id": "MH-07",
+  "step": 2,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "claim_count": 16,
+  "quote_substring_pass_count": 16,
+  "quote_substring_method": "this session's verify_v2.py: whitespace-normalised, case-sensitive substring of cited physical page text; all claims passed on final bytes",
+  "scratch_restore_pass": true,
+  "backup_sha256": "276132eafe2468a7cdfdda918f9f04151be50eec3becd65395fc185655d935fa",
+  "our_data_sha256": "276132eafe2468a7cdfdda918f9f04151be50eec3becd65395fc185655d935fa",
+  "zero_dash": true,
+  "disputes_open": [
+    "MH-07-D001",
+    "MH-07-D002",
+    "MH-07-D003"
+  ],
+  "gaps_for_c3_count": 9
+}

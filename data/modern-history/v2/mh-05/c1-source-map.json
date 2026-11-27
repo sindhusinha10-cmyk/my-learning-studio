@@ -1,0 +1,357 @@
+{
+  "chapter_id": "MH-05",
+  "title": "Pre-1857 People's Resistance and Early Uprisings",
+  "squad": "SQUAD-02",
+  "legacy_file": null,
+  "legacy_note": "Legacy HTML (16, 17) has almost no MH-05 content; legacy facts remain UNVERIFIED until matched to primary pages.",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "INSPECTED",
+      "chapters": [
+        {
+          "number": 6,
+          "title": "People's Resistance Against British Before 1857",
+          "printed": "136-166",
+          "physical": "167-197",
+          "region_labels": {
+            "INSPECTED": "PDF 170-172, 178, 180, 185, 190, 193-197",
+            "PASSAGE_LOCATED": "PDF 177",
+            "OBSERVED_IN_TOC": "chapter opener PDF 167"
+          },
+          "offset_note": "Printed-to-physical offset 31 observed on checked pages within this file only; not a general rule."
+        }
+      ],
+      "keyword_locators": {
+        "Sanyasi": [
+          41,
+          170,
+          171,
+          195
+        ],
+        "Chuar": [
+          186,
+          187,
+          190,
+          197
+        ],
+        "Paika": [
+          179,
+          180,
+          196
+        ],
+        "Poligar": [
+          126,
+          169,
+          170,
+          175,
+          176,
+          195
+        ],
+        "Kuka": [
+          182,
+          196
+        ],
+        "Faraizi": [
+          181,
+          182,
+          183,
+          196,
+          197
+        ],
+        "Santhal": [
+          188,
+          190,
+          197
+        ],
+        "Vellore": [
+          193,
+          197
+        ],
+        "Barrackpore": [
+          193,
+          202,
+          203
+        ],
+        "Bundela": [
+          177
+        ],
+        "Bhil": [
+          189,
+          190,
+          197
+        ],
+        "Gond": [
+          191
+        ],
+        "Khond": [
+          180,
+          188,
+          189,
+          190,
+          197
+        ],
+        "Ramosi": [
+          189,
+          191,
+          197
+        ]
+      },
+      "no_hits": [
+        "Chain Singh",
+        "Appa Sahib/Saheb",
+        "Madhukar"
+      ],
+      "notes": "Pages outside 167-197 hit by keywords (e.g. 202-203, 126) are not in the Ch 6 span and were not read."
+    },
+    "banerjee_dube": {
+      "status": "PASSAGE_LOCATED",
+      "physical_pages_located": [
+        68,
+        88,
+        109
+      ],
+      "printed_pages": "not recorded",
+      "notes": "Locators only; full passages not read. Other keyword hits (Wahabi, Bhil, Pabna) not yet read."
+    },
+    "tn_class12": {
+      "status": "OBSERVED_IN_TOC",
+      "notes": "Poligar/palayakkarar and Vellore keyword locators only; not read in full. Printed/physical mapping not confirmed."
+    },
+    "ncert_part3": {
+      "status": "NO_MH05_HIT_IN_READABLE_TEXT",
+      "notes": "Keyword search found no MH-05 passage; body garbled per mh-04 note."
+    },
+    "grover": {
+      "status": "OCR_NEEDED",
+      "notes": "About 45,584 characters for 616 pages."
+    },
+    "spectrum_revision_and_short_notes": {
+      "status": "NOT_INSPECTED_FOR_MH05",
+      "notes": "Searched for keywords only; no MH-05 claims drawn from them."
+    },
+    "udaan_2021": {
+      "status": "NOT_INSPECTED"
+    },
+    "vision_2021": {
+      "status": "NOT_INSPECTED"
+    }
+  },
+  "subtopics": [
+    "Sanyasi-Fakir Revolt 1763-1800",
+    "Gorakhpur/Basti/Bahraich 1781 and Vizianagaram",
+    "Chuar uprising",
+    "Paika Bidroh 1817 and Waghera Rising 1818-20",
+    "Kutch, Bareilly 1816, Parlakimedi",
+    "Poligar/palayakkarar revolts",
+    "Tribal revolts: Kol 1831, Santhal 1855-56, Ho/Munda, Kondh, Bhil, Pahariya 1778, north-east frontier",
+    "Kuka 1840-72 and Faraizi/Wahabi",
+    "Bundelkhand 1808-12",
+    "Sepoy mutinies: Vellore 1806, Barrackpore 1824, other pre-1857 mutinies"
+  ],
+  "reusable_assets": {
+    "our_data_file": "data/modern-history/v2/mh-05/our-data.json",
+    "backup_file": "data/modern-history/v2/backup/our-data/mh-05.json",
+    "claims_total": 30,
+    "claims_per_book": {
+      "spectrum_2020": 27,
+      "banerjee_dube": 3,
+      "tn_class12": 0,
+      "ncert_part3": 0
+    },
+    "disputes": 9,
+    "gaps": 8
+  },
+  "ocr_dependencies": [
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf"
+  ],
+  "out_of_scope_for_mh05": [
+    "Garha-Mandla",
+    "Ramgarh/Avantibai",
+    "Nimar/Malwa and Bhima Nayak",
+    "Mangal Pandey and 1857 Revolt (MH-06)"
+  ],
+  "c1_status": "RESULT_READY",
+  "step1_locator_extension": {
+    "source_extract": "sq02-step1-mh05-mh06-v1 / sq02-step1-mh07-mh08-v2 (sub-agent locator check; independently re-checked by this session)",
+    "independent_acceptance": "PENDING",
+    "books": [
+      {
+        "book_name": "Spectrum Modern India 2020 Edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+        "locators": [
+          {
+            "chapter_id": "MH-05",
+            "topic": "Ch.6 People's Resistance Against British Before 1857",
+            "physical_pdf_page": 167,
+            "printed_page": 136,
+            "heading_seen": "Chapter 6 People\u2019s Resistance Against British Before 1857",
+            "status": "VERIFIED_LOCATOR",
+            "note": "offset 31 confirmed on this sheet; printed 136 visible"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Spectrum Brief History of Modern India (Rajiv Ahir, 2017 printing)",
+        "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "locators": [
+          {
+            "chapter_id": "MH-05",
+            "topic": "Ch.6 People's Resistance Against British Before 1857",
+            "physical_pdf_page": 178,
+            "printed_page": 149,
+            "heading_seen": "People\u2019s Resistance Against British Before 1857",
+            "status": "VERIFIED_LOCATOR",
+            "note": "listed sheet 178 verified; printed 149 visible (offset 29)"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Ishita Banerjee-Dube History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "file_sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+        "locators": [
+          {
+            "chapter_id": "MH-05",
+            "topic": "Ch.3 An Inaugural Century (Unrest and Uprising section in outline)",
+            "physical_pdf_page": 96,
+            "printed_page": null,
+            "heading_seen": "An Inaugural Century",
+            "status": "VERIFIED_LOCATOR",
+            "note": "printed 80 not visible in text layer; chapter outline on this sheet lists Unrest and Uprising"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Tamil Nadu Board Class 12 History Modern",
+        "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+        "locators": [
+          {
+            "chapter_id": "MH-05",
+            "topic": "Lesson 9 Palayakkarar Rebellion",
+            "physical_pdf_page": 50,
+            "printed_page": 86,
+            "heading_seen": "LESSON 9 PALAYAKKARAR REBELLION",
+            "status": "VERIFIED_LOCATOR",
+            "note": "two-up sheet; printed 86 on right page of pair 85 86"
+          },
+          {
+            "chapter_id": "MH-05",
+            "topic": "Lesson 10 Vellore Mutiny",
+            "physical_pdf_page": 56,
+            "printed_page": 95,
+            "heading_seen": "LESSON 10 VELLORE MUTINY",
+            "status": "VERIFIED_LOCATOR",
+            "note": "two-up sheet; printed 95 on left page of pair 95 96"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 2
+        }
+      },
+      {
+        "book_name": "Udaan Modern History 2021",
+        "file": "Udaan_Modern_History_2021.pdf",
+        "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+        "locators": [
+          {
+            "chapter_id": "MH-05",
+            "topic": "Ch.3 People's Resistance Against British Before 1857",
+            "physical_pdf_page": 17,
+            "printed_page": 13,
+            "heading_seen": "People\u2019s Resistance Against British Before 1857",
+            "status": "VERIFIED_LOCATOR",
+            "note": "offset 4 confirmed; printed 13 visible"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Spectrum Revision Notes Ch1 to Ch38",
+        "file": "Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "file_sha256": "65bfed8d911c5f8b8fdf852b6f0117c6dc14587cacb4fe6ab5ef41dee0cd269c",
+        "locators": [
+          {
+            "chapter_id": "MH-05",
+            "topic": "Ch.6 People's Resistance Against British Before 1857 (heading search; sub-sections sheets 31-36)",
+            "physical_pdf_page": 30,
+            "printed_page": null,
+            "heading_seen": "Chapter-6 People\u2019s Resistance Against British Before 1857",
+            "status": "VERIFIED_LOCATOR",
+            "note": "heading search hit sheet 30; own printed label not visible (footer reads Page 30 of 156)"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Spectrum Short Notes",
+        "file": "Spectrum_Short_Notes.pdf",
+        "file_sha256": "a0be2b5aa4735aa902eb504355d76f792bdf367437de1da340f2457294e99e5f",
+        "locators": [
+          {
+            "chapter_id": "MH-05",
+            "topic": "Topic block: Revolt of 1857 with civil rebellions and tribal uprisings 1757-1900 (heading search, no page guess)",
+            "physical_pdf_page": 62,
+            "printed_page": null,
+            "heading_seen": "TOPIC- REVOLT OF 1857, THE STRUGGLE BEGINS",
+            "status": "VERIFIED_LOCATOR",
+            "note": "topic block only; printed label not visible"
+          },
+          {
+            "chapter_id": "MH-05",
+            "topic": "Santhal Rebellion heading (heading search)",
+            "physical_pdf_page": 63,
+            "printed_page": null,
+            "heading_seen": "Santhal Rebellion (1855-57)",
+            "status": "VERIFIED_LOCATOR",
+            "note": "date label reads 1855-57 here but 1855-56 in Revision Notes sheet 36; flagged, not resolved"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 2
+        }
+      },
+      {
+        "book_name": "15.tribalandpeasantsrevolt.pdf (lecture notes on tribal and peasant revolts)",
+        "file": "15.tribalandpeasantsrevolt.pdf",
+        "file_sha256": "f4c4243bef941c5d14d8357b406530aeabdeb2898a246352bd33760a765a50dd",
+        "locators": [
+          {
+            "chapter_id": "MH-05",
+            "topic": "Title page only; body not read",
+            "physical_pdf_page": 1,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "OCR_PENDING",
+            "note": "no text layer on title page; OCR pending; not read beyond title page"
+          }
+        ],
+        "status_counts": {
+          "OCR_PENDING": 1
+        }
+      }
+    ],
+    "ocr_pending": [
+      "15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded",
+      "5.Viceroys1856-1948infographics.pdf",
+      "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted"
+    ],
+    "not_found_notes": []
+  }
+}

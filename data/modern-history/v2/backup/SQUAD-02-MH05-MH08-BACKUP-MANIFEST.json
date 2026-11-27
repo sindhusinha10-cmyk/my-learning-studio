@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-11-27T05:50:34.822986Z",
+  "generator": "deepai-legion SQUAD-02 (sq02-verify/make_manifest.py)",
+  "scope": "SQUAD 2 Phase Gate A backups MH-05 to MH-08 only; does not replace the shared BACKUP-MANIFEST.json",
+  "policy": "backup files are byte-identical copies; restore test re-hashes and re-parses claim counts",
+  "entries": [
+    {
+      "chapter_id": "MH-05",
+      "source": "F:/Code by Akshat/mppsc deepai\\data/modern-history/v2\\mh-05\\our-data.json",
+      "backup": "F:/Code by Akshat/mppsc deepai\\data/modern-history/v2/backup\\our-data\\mh-05.json",
+      "source_sha256": "f027ec5266f3ffef14280128f68af9f38c006a5b7808968febc6af7fa77d97fe",
+      "backup_sha256": "f027ec5266f3ffef14280128f68af9f38c006a5b7808968febc6af7fa77d97fe",
+      "identical": true,
+      "claims": 30
+    },
+    {
+      "chapter_id": "MH-06",
+      "source": "F:/Code by Akshat/mppsc deepai\\data/modern-history/v2\\mh-06\\our-data.json",
+      "backup": "F:/Code by Akshat/mppsc deepai\\data/modern-history/v2/backup\\our-data\\mh-06.json",
+      "source_sha256": "3b7cedf314c08e6d012d8662f5a1540bd79579e54bbb2fcf626dc69f96807858",
+      "backup_sha256": "3b7cedf314c08e6d012d8662f5a1540bd79579e54bbb2fcf626dc69f96807858",
+      "identical": true,
+      "claims": 24
+    },
+    {
+      "chapter_id": "MH-07",
+      "source": "F:/Code by Akshat/mppsc deepai\\data/modern-history/v2\\mh-07\\our-data.json",
+      "backup": "F:/Code by Akshat/mppsc deepai\\data/modern-history/v2/backup\\our-data\\mh-07.json",
+      "source_sha256": "276132eafe2468a7cdfdda918f9f04151be50eec3becd65395fc185655d935fa",
+      "backup_sha256": "276132eafe2468a7cdfdda918f9f04151be50eec3becd65395fc185655d935fa",
+      "identical": true,
+      "claims": 16
+    },
+    {
+      "chapter_id": "MH-08",
+      "source": "F:/Code by Akshat/mppsc deepai\\data/modern-history/v2\\mh-08\\our-data.json",
+      "backup": "F:/Code by Akshat/mppsc deepai\\data/modern-history/v2/backup\\our-data\\mh-08.json",
+      "source_sha256": "c0c787bfe416e8ef90848c9d9b55004c0be04652d53e11105c27df207056b6df",
+      "backup_sha256": "c0c787bfe416e8ef90848c9d9b55004c0be04652d53e11105c27df207056b6df",
+      "identical": true,
+      "claims": 18
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "chapter_id": "MH-08",
+  "title": "19th-century socio-religious reform movements",
+  "squad": "SQUAD-02",
+  "status": "RESULT_READY",
+  "sources_inspected": [
+    {
+      "file": "Spectrum_Modern_India_2020_Edition.pdf",
+      "pages": [
+        223,
+        224,
+        225,
+        231,
+        237,
+        238,
+        239,
+        242,
+        243,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        261,
+        262,
+        264,
+        265
+      ],
+      "scope": "Full read: 223-224. Keyword windows elsewhere; 247, 249 and 252 gave no usable hit."
+    },
+    {
+      "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "pages": [
+        115,
+        116,
+        117,
+        119,
+        128,
+        145,
+        147,
+        172,
+        173,
+        203,
+        207,
+        235,
+        271
+      ],
+      "scope": "Keyword windows only. 128, 145, 147 and 235 gave no usable hit (index or bibliography)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "MH-08-C001",
+      "subtopic": "Common ideology of reform movements",
+      "fact": "Rationalism, religious universalism and humanism gave the reform movements their shared ideological unity.",
+      "date": "19th century (general framing)",
+      "actors": [
+        "Raja Rammohan Roy",
+        "Akshay Kumar Dutt",
+        "Swami Vivekananda"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          223
+        ],
+        "printed_pages": [
+          192
+        ],
+        "locator": "Intellectual Criteria (PDF 223)"
+      },
+      "physical_pdf_page": 223,
+      "printed_page": 192,
+      "evidence_quote": "What gave these reform movements an ideological unity were rationalism, religious universalism and humanism",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum's own synthesis of the movements; an interpretive framing rather than a dated event. Spectrum PDF 223-224 were read in full.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C002",
+      "subtopic": "Brahmo Samaj (Rammohun Roy)",
+      "fact": "Raja Rammohan Roy founded the Brahmo Sabha in August 1828, later renamed the Brahmo Samaj.",
+      "date": "August 1828",
+      "actors": [
+        "Raja Rammohan Roy"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          238
+        ],
+        "printed_pages": [
+          207
+        ],
+        "locator": "Brahmo Samaj section (PDF 238)"
+      },
+      "physical_pdf_page": 238,
+      "printed_page": 207,
+      "evidence_quote": "Raja Rammohan Roy founded the Brahmo Sabha in August 1828; it was later renamed Brahmo Samaj",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Date is Spectrum's. The predecessor-society date is disputed (see MH-08-C005).",
+      "disputes": [
+        "MH-08-D001"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C003",
+      "subtopic": "Brahmo Samaj (Rammohun Roy)",
+      "fact": "The Brahmo Samaj denounced polytheism and idol worship, discarded faith in divine avataras, and denied that any scripture held ultimate authority.",
+      "date": "1828 onward",
+      "actors": [
+        "Brahmo Samaj"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          239
+        ],
+        "printed_pages": [
+          208
+        ],
+        "locator": "Features of Brahmo Samaj (PDF 239)"
+      },
+      "physical_pdf_page": 239,
+      "printed_page": 208,
+      "evidence_quote": "it denounced polytheism and idol worship",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum lists these as features of the Samaj; the quote covers only the first feature, the others are on the same page.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C004",
+      "subtopic": "Brahmo Samaj (Rammohun Roy)",
+      "fact": "Spectrum dates Rammohun Roy's Atmiya Sabha, a Calcutta society for monotheistic reform, to 1814.",
+      "date": "1814",
+      "actors": [
+        "Raja Rammohan Roy"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          237
+        ],
+        "printed_pages": [
+          206
+        ],
+        "locator": "Rammohun Roy biography (PDF 237)"
+      },
+      "physical_pdf_page": 237,
+      "printed_page": 206,
+      "evidence_quote": "In 1814, he set up the Atmiya Sabha (or Society of Friends) in Calcutta",
+      "verification_status": "CONFLICTED",
+      "qualifications": "Spectrum's date conflicts with Banerjee-Dube (1815). Not resolved here; both are recorded.",
+      "disputes": [
+        "MH-08-D001"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C005",
+      "subtopic": "Brahmo Samaj (Rammohun Roy)",
+      "fact": "Banerjee-Dube describes the 1828 Brahmo Sabha as the successor to Rammohun Roy's Atmiya Sabha of 1815.",
+      "date": "1815 (Atmiya Sabha); 1828 (Brahmo Sabha)",
+      "actors": [
+        "Raja Rammohan Roy"
+      ],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, A History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          115
+        ],
+        "printed_pages": [
+          99
+        ],
+        "locator": "An Inaugural Century, Brahmo Sabha (PDF 115)"
+      },
+      "physical_pdf_page": 115,
+      "printed_page": 99,
+      "evidence_quote": "1828, as successor to his Atmiya Sabha of 1815",
+      "verification_status": "CONFLICTED",
+      "qualifications": "Conflicts with Spectrum's 1814 date for the Atmiya Sabha; the 1828 date agrees in both books.",
+      "disputes": [
+        "MH-08-D001"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C006",
+      "subtopic": "Prarthana Samaj",
+      "fact": "Keshab Chandra Sen helped Atmaram Pandurang found the Prarthana Samaj in Bombay in 1867.",
+      "date": "1867",
+      "actors": [
+        "Keshab Chandra Sen",
+        "Atmaram Pandurang"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          242
+        ],
+        "printed_pages": [
+          211
+        ],
+        "locator": "Prarthana Samaj (PDF 242)"
+      },
+      "physical_pdf_page": 242,
+      "printed_page": 211,
+      "evidence_quote": "In 1867, Keshab Chandra Sen helped Atmaram Pandurang found the Prarthana Samaj in Bombay",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Banerjee-Dube gives the same founding year and city (see MH-08-C007 for its account of later leaders).",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C007",
+      "subtopic": "Prarthana Samaj",
+      "fact": "M. G. Ranade and R. G. Bhandarkar joined the Prarthana Samaj after Keshab Sen's 1868 visit and gave it new vigour.",
+      "date": "1868 onward",
+      "actors": [
+        "M. G. Ranade",
+        "R. G. Bhandarkar",
+        "Keshab Chandra Sen"
+      ],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, A History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          116
+        ],
+        "printed_pages": [
+          100
+        ],
+        "locator": "An Inaugural Century, Prarthana Samaj (PDF 116)"
+      },
+      "physical_pdf_page": 116,
+      "printed_page": 100,
+      "evidence_quote": "M. G. Ranade and R. G. Bhandarkar joined the Prarthana Samaj",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Banerjee-Dube's account; the founding details are in MH-08-C006.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C008",
+      "subtopic": "Arya Samaj (Dayananda Saraswati)",
+      "fact": "Dayananda Saraswati formally set up the first Arya Samaj unit at Bombay in 1875; the headquarters were later established at Lahore.",
+      "date": "1875",
+      "actors": [
+        "Dayananda Saraswati"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          251
+        ],
+        "printed_pages": [
+          220
+        ],
+        "locator": "Dayananda Saraswati and Arya Samaj (PDF 251)"
+      },
+      "physical_pdf_page": 251,
+      "printed_page": 220,
+      "evidence_quote": "The first Arya Samaj unit was formally set up by him at Bombay in 1875",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum's account of the first unit and later headquarters. The same page classes the movement as revivalist in form though not in content, a reaction to Western influence; Banerjee-Dube reads it differently (MH-08-D002).",
+      "disputes": [
+        "MH-08-D002"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C009",
+      "subtopic": "Arya Samaj (Dayananda Saraswati)",
+      "fact": "Banerjee-Dube argues that Dayananda adopted the Orientalist privileging of texts and treated the Vedas as the most authoritative source of religion.",
+      "date": "1870s onward",
+      "actors": [
+        "Swami Dayananda Saraswati"
+      ],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, A History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          116
+        ],
+        "printed_pages": [
+          100
+        ],
+        "locator": "An Inaugural Century, Arya Samaj (PDF 116)"
+      },
+      "physical_pdf_page": 116,
+      "printed_page": 100,
+      "evidence_quote": "Dayananda internalized the Orientalist privileging of texts as the basis of religion",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "An interpretive reading, not a dated event. It presents the movement as a redefinition of Hinduism as a religion of the Book.",
+      "disputes": [
+        "MH-08-D002"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C010",
+      "subtopic": "Satyashodhak Samaj (Jyotirao Phule)",
+      "fact": "Jyotiba Phule founded the Satyashodhak Samaj in 1873, with leadership coming from backward castes such as malis, telis, kunbis, saris and dhangars.",
+      "date": "1873",
+      "actors": [
+        "Jyotiba Phule"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          246
+        ],
+        "printed_pages": [
+          215
+        ],
+        "locator": "Satyashodhak Samaj and Jyotiba Phule (PDF 246)"
+      },
+      "physical_pdf_page": 246,
+      "printed_page": 215,
+      "evidence_quote": "Phule founded the Satyashodhak Samaj",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "The caste list is Spectrum's own; Spectrum also records the Samaj's aims of social service and education of women and lower castes.",
+      "disputes": [
+        "MH-08-D003"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C011",
+      "subtopic": "Satyashodhak Samaj (Jyotirao Phule)",
+      "fact": "Banerjee-Dube says Phule and his friends set up the Satyashodhak Samaj in 1873, the first of many lower-caste attempts at organisation in the late nineteenth century.",
+      "date": "1873",
+      "actors": [
+        "Jotirao Phule"
+      ],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, A History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          119
+        ],
+        "printed_pages": [
+          103
+        ],
+        "locator": "An Inaugural Century, Phule (PDF 119)"
+      },
+      "physical_pdf_page": 119,
+      "printed_page": 103,
+      "evidence_quote": "represented the first of the many attempts made by lower-caste politicians",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Banerjee-Dube frames the Samaj as a low-caste political initiative, which gives the subaltern lens for this subtopic.",
+      "disputes": [
+        "MH-08-D003"
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C012",
+      "subtopic": "Ramakrishna Mission / Vedanta (Vivekananda)",
+      "fact": "Vivekananda founded the Ramakrishna Mission in 1897 after Ramakrishna's death; the Math and Mission headquarters are at Belur, near Calcutta.",
+      "date": "1897",
+      "actors": [
+        "Swami Vivekananda",
+        "Ramakrishna Paramahamsa"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          248
+        ],
+        "printed_pages": [
+          217
+        ],
+        "locator": "Ramakrishna Paramahamsa and Mission (PDF 248)"
+      },
+      "physical_pdf_page": 248,
+      "printed_page": 217,
+      "evidence_quote": "when he founded the Ramakrishna Mission in 1897",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum notes that the Math and the Mission are twin organisations, legally and financially separate.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C013",
+      "subtopic": "Ramakrishna Mission / Vedanta (Vivekananda)",
+      "fact": "Vivekananda spoke at the Parliament of Religions in Chicago in 1893, lectured on Vedanta in the USA and London, and returned to India in 1897.",
+      "date": "1893-1897",
+      "actors": [
+        "Swami Vivekananda"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          250
+        ],
+        "printed_pages": [
+          219
+        ],
+        "locator": "Swami Vivekananda (PDF 250)"
+      },
+      "physical_pdf_page": 250,
+      "printed_page": 219,
+      "evidence_quote": "At the Parliament of Religions held at Chicago in 1893, Swami Vivekananda made a great impression",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum's account of the overseas phase; the quote covers only the Chicago part.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C014",
+      "subtopic": "Aligarh movement and Deoband",
+      "fact": "Sir Syed Ahmad Khan started the Mohammedan Anglo-Oriental College at Aligarh in 1875, later the Aligarh Muslim University.",
+      "date": "1875",
+      "actors": [
+        "Sayyid Ahmad Khan"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          261
+        ],
+        "printed_pages": [
+          230
+        ],
+        "locator": "Sayyid Ahmad Khan and Aligarh (PDF 261)"
+      },
+      "physical_pdf_page": 261,
+      "printed_page": 230,
+      "evidence_quote": "started the Mohammedan Anglo-Oriental College (later, the Aligarh Muslim University) at Aligarh in 1875",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum's biography; it also records his work on modern education and women's education.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C015",
+      "subtopic": "Aligarh movement and Deoband",
+      "fact": "The Deoband movement began at the Darul Uloom in Deoband in 1866, as an orthodox revivalist effort to train religious leaders.",
+      "date": "1866",
+      "actors": [
+        "Mohammad Qasim Nanotavi",
+        "Rashid Ahmed Gangohi"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          262
+        ],
+        "printed_pages": [
+          231
+        ],
+        "locator": "The Deoband School (PDF 262)"
+      },
+      "physical_pdf_page": 262,
+      "printed_page": 231,
+      "evidence_quote": "begun at the Darul Uloom (or Islamic academic centre), Deoband, in Saharanpur district (United Provinces) in 1866",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum's classification as revivalist is its own; it contrasts Deoband with the Aligarh movement.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C016",
+      "subtopic": "Young Bengal (Derozio)",
+      "fact": "In the late 1820s and early 1830s a radical, intellectual trend emerged among young men in Bengal, known as Young Bengal.",
+      "date": "late 1820s to early 1830s",
+      "actors": [
+        "Henry Vivian Derozio",
+        "Young Bengal"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          243
+        ],
+        "printed_pages": [
+          212
+        ],
+        "locator": "Young Bengal Movement and Derozio (PDF 243)"
+      },
+      "physical_pdf_page": 243,
+      "printed_page": 212,
+      "evidence_quote": "During the late 1820s and early 1830s, there emerged a radical, intellectual trend among the youth in Bengal",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "A loose intellectual trend, not an organisation.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C017",
+      "subtopic": "Young Bengal (Derozio)",
+      "fact": "Derozio joined Hindu College in 1826 or 1827, and his students formed the Young Bengal group, which Banerjee-Dube says became an isolated force.",
+      "date": "1826-1827 (joining Hindu College)",
+      "actors": [
+        "Henry Louis Vivian Derozio"
+      ],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, A History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          115
+        ],
+        "printed_pages": [
+          99
+        ],
+        "locator": "An Inaugural Century, Young Bengal (PDF 115)"
+      },
+      "physical_pdf_page": 115,
+      "printed_page": 99,
+      "evidence_quote": "Derozio, who had joined Hindu College in 1826 or 1827",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Banerjee-Dube gives the joining year as one of two years; the spelling of the name differs from Spectrum.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-08-C018",
+      "subtopic": "Theosophical Society",
+      "fact": "Madame H. P. Blavatsky and Colonel M. S. Olcott founded the Theosophical Society in New York City, United States.",
+      "date": "year not confirmed in the text read",
+      "actors": [
+        "H. P. Blavatsky",
+        "M. S. Olcott"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          264
+        ],
+        "printed_pages": [
+          233
+        ],
+        "locator": "The Theosophical Movement (PDF 264)"
+      },
+      "physical_pdf_page": 264,
+      "printed_page": 233,
+      "evidence_quote": "founded the Theosophical Society in New York City",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "The founding place is verified; the founding year is not confirmed in the text read and is left open (see gaps).",
+      "disputes": [],
+      "exceptions": []
+    }
+  ],
+  "disputes": [
+    {
+      "id": "MH-08-D001",
+      "issue": "Date of Rammohun Roy's Atmiya Sabha",
+      "sources": [
+        "Spectrum PDF 237 (1814)",
+        "Banerjee-Dube PDF 115 (1815)"
+      ],
+      "status": "CONFLICTED",
+      "note": "Not resolved. The 1828 Brahmo Sabha date agrees across both books. Verify against a primary or specialist source before publication."
+    },
+    {
+      "id": "MH-08-D002",
+      "issue": "Characterisation of the Arya Samaj",
+      "sources": [
+        "Spectrum PDF 251 (revivalist in form, reaction to Western influence)",
+        "Banerjee-Dube PDF 116 (redefinition of Hinduism as a religion of the Book)"
+      ],
+      "status": "INTERPRETIVE_DISAGREEMENT",
+      "note": "Both views are recorded; they are not merged into one claim."
+    },
+    {
+      "id": "MH-08-D003",
+      "issue": "English rendering of the Satyashodhak Samaj name",
+      "sources": [
+        "Spectrum PDF 246 (Truth Seekers' Society)",
+        "Banerjee-Dube PDF 119 (Truth-Seeking Society)"
+      ],
+      "status": "TRANSLATION_VARIANT",
+      "note": "Not a factual dispute; the Samaj is the same body in both books."
+    }
+  ],
+  "gaps_for_c3": [
+    "Sati abolition and widow remarriage are not extracted (Spectrum PDF 243 mentions a widows' home association; Banerjee-Dube has keyword hits at PDF 110-112 that were not read).",
+    "Theosophical Society founding year is not confirmed in the text read. Annie Besant's Central Hindu College (1898) and the Adyar base are in Spectrum PDF 265 and Banerjee-Dube PDF 271 but are not turned into claims.",
+    "Banerjee-Dube PDF 128 (Ramakrishna) was not read; the Vedanta strand from Banerjee-Dube is not covered.",
+    "Satyashodhak detail (Phule's 1848 school in Banerjee-Dube PDF 119) is only partly used.",
+    "Aligarh and Deoband interactions (Banerjee-Dube PDF 172-173: rivalry, limited success of Sayyid Ahmad) are not turned into claims.",
+    "Subaltern and Muslim-community lenses are thin; more pages from the Spectrum Muslim section and Banerjee-Dube PDF 172-173 would be needed.",
+    "NCERT Part 3 and B_L_Grover were not read (OCR dependencies per brief).",
+    "Printed page numbers use the offsets (Spectrum -31, Banerjee-Dube -16); they were spot-checked on several pages only."
+  ],
+  "legacy_facts": []
+}

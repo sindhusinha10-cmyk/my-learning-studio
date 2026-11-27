@@ -1,0 +1,319 @@
+{
+  "chapter_id": "MH-06",
+  "sources": [
+    {
+      "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "Spectrum_Modern_India_2020_Edition.pdf",
+      "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "physical_pages": 879,
+      "printed_page_mapping": "offset 31 (verified on sampled pages)"
+    },
+    {
+      "book": "Spectrum: A Brief History of Modern India (Rajiv Ahir), 2017 file",
+      "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "physical_pages": 805,
+      "printed_page_mapping": "offset 29 (verified on sampled pages)"
+    },
+    {
+      "book": "Ishita Banerjee-Dube, A History of Modern India",
+      "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "path": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "physical_pages": 481,
+      "printed_page_mapping": "offset 16 (verified on sampled pages)"
+    },
+    {
+      "book": "Udaan Modern History 2021",
+      "file": "Udaan_Modern_History_2021.pdf",
+      "path": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "physical_pages": 104,
+      "printed_page_mapping": "no printed page numbers in text layer"
+    },
+    {
+      "book": "Tamil Nadu Board Class 12 History (Modern)",
+      "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "path": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "physical_pages": 203,
+      "printed_page_mapping": "no printed page numbers in text layer"
+    },
+    {
+      "book": "Spectrum Revision Notes Ch1-Ch38",
+      "file": "Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+      "path": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+      "sha256": "65bfed8d911c5f8b8fdf852b6f0117c6dc14587cacb4fe6ab5ef41dee0cd269c",
+      "physical_pages": 156,
+      "printed_page_mapping": "no printed page numbers in text layer"
+    },
+    {
+      "book": "Arti Chhawari, The Revolt of 1857 (7-page notes sheet)",
+      "file": "14.TheRevoltof1857.pdf",
+      "path": "history/resource/modern/14.TheRevoltof1857.pdf",
+      "sha256": "45200dfb63cd55d924ed6de35a578fb9306b05d4c74a0ada8ea4343fdec5cfea",
+      "physical_pages": 7,
+      "printed_page_mapping": "no printed page numbers in text layer"
+    },
+    {
+      "book": "B. L. Grover, A New Look at Modern Indian History",
+      "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "path": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "physical_pages": null,
+      "printed_page_mapping": "Text layer holds only a Telegram footer (616 sheets); OCR not run; 0 hits for Mutiny/1857 in the text layer.",
+      "read_status": "OCR_NEEDED"
+    },
+    {
+      "book": "Vision 2021 Modern History",
+      "file": "Vision_2021_Modern_History.pdf",
+      "path": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "sha256": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+      "physical_pages": null,
+      "printed_page_mapping": "Password-protected (245 sheets); not opened; password bypass not attempted.",
+      "read_status": "UNREADABLE"
+    }
+  ],
+  "notes": "Printed-page numbers computed from verified per-book offsets, checked on sampled sheets only.",
+  "step1_locator_extension": {
+    "source_extract": "sq02-step1-mh05-mh06-v1 / sq02-step1-mh07-mh08-v2 (sub-agent locator check; independently re-checked by this session)",
+    "independent_acceptance": "PENDING",
+    "books": [
+      {
+        "book_name": "Spectrum Modern India 2020 Edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+        "locators": [
+          {
+            "chapter_id": "MH-06",
+            "topic": "Ch.7 The Revolt of 1857",
+            "physical_pdf_page": 198,
+            "printed_page": 167,
+            "heading_seen": "Chapter 7 The Revolt of 1857",
+            "status": "VERIFIED_LOCATOR",
+            "note": "offset 31 confirmed; printed 167 visible"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Spectrum Brief History of Modern India (Rajiv Ahir, 2017 printing)",
+        "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "locators": [
+          {
+            "chapter_id": "MH-06",
+            "topic": "Ch.7 The Revolt of 1857",
+            "physical_pdf_page": 212,
+            "printed_page": 183,
+            "heading_seen": "The Revolt of 1857",
+            "status": "VERIFIED_LOCATOR",
+            "note": "listed sheet 212 verified; printed 183 visible (offset 29)"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Ishita Banerjee-Dube History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "file_sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+        "locators": [
+          {
+            "chapter_id": "MH-06",
+            "topic": "Ch.3 An Inaugural Century (1857: Different Visions section in outline)",
+            "physical_pdf_page": 96,
+            "printed_page": null,
+            "heading_seen": "1857: Different Visions",
+            "status": "VERIFIED_LOCATOR",
+            "note": "same sheet; Revolt section sits in Ch.3 per outline; printed 80 not visible"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Tamil Nadu Board Class 12 History Modern",
+        "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+        "locators": [
+          {
+            "chapter_id": "MH-06",
+            "topic": "Lesson 11 The Great Revolt of 1857",
+            "physical_pdf_page": 60,
+            "printed_page": 102,
+            "heading_seen": "LESSON 11 THE GREAT REVOLT OF 1857",
+            "status": "VERIFIED_LOCATOR",
+            "note": "two-up sheet; pair printed as 103 102, 102 on this sheet"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Udaan Modern History 2021",
+        "file": "Udaan_Modern_History_2021.pdf",
+        "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+        "locators": [
+          {
+            "chapter_id": "MH-06",
+            "topic": "Ch.4 The Revolt of 1857",
+            "physical_pdf_page": 20,
+            "printed_page": 16,
+            "heading_seen": "THE REVOLT OF 1857",
+            "status": "VERIFIED_LOCATOR",
+            "note": "offset 4 confirmed; printed 16 visible"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Spectrum Revision Notes Ch1 to Ch38",
+        "file": "Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "file_sha256": "65bfed8d911c5f8b8fdf852b6f0117c6dc14587cacb4fe6ab5ef41dee0cd269c",
+        "locators": [
+          {
+            "chapter_id": "MH-06",
+            "topic": "Ch.7 The Revolt of 1857 (heading search)",
+            "physical_pdf_page": 39,
+            "printed_page": null,
+            "heading_seen": "CHAPTER-7 The Revolt of 1857",
+            "status": "VERIFIED_LOCATOR",
+            "note": "heading search hit sheet 39; own printed label not visible"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "14.TheRevoltof1857.pdf (lecture notes, sheets 1-7 only)",
+        "file": "14.TheRevoltof1857.pdf",
+        "file_sha256": "45200dfb63cd55d924ed6de35a578fb9306b05d4c74a0ada8ea4343fdec5cfea",
+        "locators": [
+          {
+            "chapter_id": "MH-06",
+            "topic": "Sheet 1 heading: The Revolt of 1857 with 1. Simmering Discontent",
+            "physical_pdf_page": 1,
+            "printed_page": null,
+            "heading_seen": "The Revolt of 1857 1. Simmering Discontent",
+            "status": "VERIFIED_LOCATOR",
+            "note": "heading read; running header Arti Chhawari"
+          },
+          {
+            "chapter_id": "MH-06",
+            "topic": "Sheet 2 (heading check)",
+            "physical_pdf_page": 2,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "no section heading on sheet; running header Arti Chhawari only"
+          },
+          {
+            "chapter_id": "MH-06",
+            "topic": "Sheet 3 (heading check)",
+            "physical_pdf_page": 3,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "no section heading on sheet; running header only"
+          },
+          {
+            "chapter_id": "MH-06",
+            "topic": "Sheet 4 (heading check)",
+            "physical_pdf_page": 4,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "no section heading on sheet; running header only"
+          },
+          {
+            "chapter_id": "MH-06",
+            "topic": "Sheet 5 (heading check)",
+            "physical_pdf_page": 5,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "no section heading on sheet; running header only"
+          },
+          {
+            "chapter_id": "MH-06",
+            "topic": "Sheet 6 (heading check)",
+            "physical_pdf_page": 6,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "no section heading on sheet; running header only"
+          },
+          {
+            "chapter_id": "MH-06",
+            "topic": "Sheet 7 (heading check)",
+            "physical_pdf_page": 7,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "no section heading on sheet; running header only"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1,
+          "NOT_FOUND": 6
+        }
+      },
+      {
+        "book_name": "NCERT Class 12 History Part III Modern (OCR-limited, headers only)",
+        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "file_sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+        "locators": [
+          {
+            "chapter_id": "MH-06",
+            "topic": "Theme 11 Rebels and the Raj (header only)",
+            "physical_pdf_page": 34,
+            "printed_page": null,
+            "heading_seen": "THEME ELEVEN Rebels and the Raj",
+            "status": "OCR_PENDING",
+            "note": "Downgraded: heading not in PDF text layer on re-check (glyph-garbled body); needs OCR"
+          }
+        ],
+        "status_counts": {
+          "OCR_PENDING": 1
+        }
+      },
+      {
+        "book_name": "B. L. Grover A New Look at Modern Indian History",
+        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "file_sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+        "locators": [
+          {
+            "chapter_id": "MH-06",
+            "topic": "Status only; not extracted",
+            "physical_pdf_page": null,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "OCR_PENDING",
+            "note": "OCR pending; no extraction attempted"
+          }
+        ],
+        "status_counts": {
+          "OCR_PENDING": 1
+        }
+      }
+    ],
+    "ocr_pending": [
+      "15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded",
+      "5.Viceroys1856-1948infographics.pdf",
+      "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted"
+    ],
+    "not_found_notes": []
+  }
+}

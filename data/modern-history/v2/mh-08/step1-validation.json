@@ -1,0 +1,76 @@
+{
+  "chapter_id": "MH-08",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "books_mapped": 6,
+  "books_mapped_names": [
+    "13.reformers.pdf",
+    "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+    "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+    "Spectrum_Modern_India_2020_Edition.pdf",
+    "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+    "Udaan_Modern_History_2021.pdf"
+  ],
+  "ocr_pending": [
+    "NCERT Part 3",
+    "B_L_Grover",
+    "15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded",
+    "5.Viceroys1856-1948infographics.pdf",
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted"
+  ],
+  "pages_inspected_ranges": [
+    {
+      "source": "spectrum_2020",
+      "pdf_pages": [
+        223,
+        224,
+        225,
+        231,
+        237,
+        238,
+        239,
+        242,
+        243,
+        246,
+        248,
+        250,
+        251,
+        261,
+        262,
+        264,
+        265
+      ]
+    },
+    {
+      "source": "banerjee_dube",
+      "pdf_pages": [
+        115,
+        116,
+        117,
+        119,
+        203,
+        207,
+        271
+      ]
+    }
+  ],
+  "validator_checks": {
+    "schema_valid": true,
+    "zero_dash": true,
+    "no_guessed_offsets": "per_page_verified_only"
+  },
+  "c1_sha256": "896bc872c075c4f1bd7f0815ce2b35db5573e6c6174593d3af39772c3edb2d88",
+  "open_notes": [
+    "Not mapped in C1 (listed in master context, not inspected): Spectrum_Revision_Notes_Ch1_to_Ch38.pdf; NCERT_Class_12_History_Part3_Modern.pdf; B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf; Vision_2021_Modern_History.pdf",
+    "OCR_PENDING: NCERT Part 3; B_L_Grover; 15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded; 5.Viceroys1856-1948infographics.pdf; B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf; B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted",
+    "Printed-page offsets are per-book and per-page (Spectrum 2020 = -31; Banerjee-Dube = -16; TN Class 12 unresolved); not a general rule.",
+    "Vision_2021_Modern_History.pdf: password-protected; not read (no extraction attempted).",
+    "Locator NOT_FOUND (Step 1 extension): MH-08: sati/widow/age of consent topic pages not located in Spectrum 2020 Ch.8, Spectrum 2017 Ch.8; TN Lesson 8 sheet 45 is CONFLICT",
+    "Locator NOT_FOUND (Step 1 extension): MH-08: Prarthana, Ramakrishna, Satyashodhak, Aligarh/Deoband, Parsi, Sikh not located on checked sheets (Spectrum 2020 sheet 237, Spectrum 2017 sheet 256, 13.reformers sheets 1-8 snippets)",
+    "Locator NOT_FOUND (Step 1 extension): MH-08: Banerjee-Dube Ch.3 (sheet 96, TOC only) and Ch.4 reform headings not located; Spectrum Revision Notes socio-religious section not searched",
+    "Locator CONFLICT (Tamil_Nadu_Board_Class_12_History_Modern.pdf physical 45): Sheet 45 is a Lesson 8 exercise page (Hastings and tariff items); sati/widow content not on it; pair label 75/76 ambiguous",
+    "Step 1 extension: locators re-checked against PDF text layer by this session (heading_seen present on physical page); no quotes or claims extracted at Step 1."
+  ]
+}

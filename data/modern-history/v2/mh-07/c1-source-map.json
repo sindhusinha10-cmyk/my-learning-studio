@@ -1,0 +1,279 @@
+{
+  "chapter_id": "MH-07",
+  "title": "1858 Settlement and Crown Administration",
+  "squad": "SQUAD-02",
+  "legacy_file": null,
+  "legacy_note": "Legacy MH-07 facts not reconciled in this pass.",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "INSPECTED",
+      "pdf_pages": [
+        213,
+        216,
+        218,
+        274,
+        282,
+        283,
+        557,
+        558
+      ],
+      "printed_offset": 31
+    },
+    "banerjee_dube": {
+      "status": "INSPECTED",
+      "pdf_pages": [
+        43
+      ],
+      "printed_offset": 16
+    },
+    "tn_class12": {
+      "status": "INSPECTED",
+      "pdf_pages": [
+        64
+      ],
+      "printed_offset": null
+    },
+    "ncert_part3": {
+      "status": "OCR_NEEDED"
+    },
+    "grover": {
+      "status": "OCR_NEEDED"
+    },
+    "vision_2021": {
+      "status": "UNREADABLE_PASSWORD_PROTECTED"
+    },
+    "dossier_1acc9fb0": {
+      "status": "DOSSIER_CLAIM_ONLY",
+      "file": "data/research/history/h1858-statutory-evidence.json"
+    }
+  },
+  "subtopics": [
+    "Crown assumption of rule (Government of India Act 1858)",
+    "Queen's Proclamation (1858)",
+    "Civil service equality and examination rules",
+    "Indian Councils Act (1861) and the Imperial Legislative Council",
+    "Repressive laws and Ilbert Bill (1878-83)",
+    "Councils Act (1892) and decentralisation",
+    "Section 41 and Section 11 (dossier)"
+  ],
+  "reusable_assets": {
+    "our_data_file": "data/modern-history/v2/mh-07/our-data.json",
+    "claims_total": 16
+  },
+  "ocr_dependencies": [
+    "NCERT Part 3",
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf"
+  ],
+  "out_of_scope_for_mh07": [
+    "Congress foundation (MH-09 scope)",
+    "Socio-religious reform (MH-08)"
+  ],
+  "c1_status": "RESULT_READY",
+  "step1_locator_extension": {
+    "source_extract": "sq02-step1-mh05-mh06-v1 / sq02-step1-mh07-mh08-v2 (sub-agent locator check; independently re-checked by this session)",
+    "independent_acceptance": "PENDING",
+    "books": [
+      {
+        "book_name": "Spectrum Modern India 2020 Edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+        "locators": [
+          {
+            "chapter_id": "MH-07",
+            "topic": "Ch.26 opener (Constitutional, Administrative and Judicial Developments)",
+            "physical_pdf_page": 532,
+            "printed_page": null,
+            "heading_seen": "Chapter 26 Constitutional, Administrative and Judicial Developments",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Heading confirmed; printed 501 not visible in text layer"
+          },
+          {
+            "chapter_id": "MH-07",
+            "topic": "Queen's Proclamation 1858 / GOI Act 1858 / Councils Acts 1861, 1892 (named text)",
+            "physical_pdf_page": null,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "Named Acts not on sheet 532 text; not located within budget"
+          },
+          {
+            "chapter_id": "MH-07",
+            "topic": "Lytton, Ripon, Ilbert Bill 1883, Curzon (Ch.26-27 heading search)",
+            "physical_pdf_page": null,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "Heading search across Ch.26-27 not performed within 40-page read budget"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1,
+          "NOT_FOUND": 2
+        }
+      },
+      {
+        "book_name": "Spectrum Brief History of Modern India (Rajiv Ahir, 2017)",
+        "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "locators": [
+          {
+            "chapter_id": "MH-07",
+            "topic": "Ch.26 opener (Constitutional, Administrative and Judicial developments)",
+            "physical_pdf_page": 586,
+            "printed_page": 563,
+            "heading_seen": "Constitutional, Administrative and Judicial Developments",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Printed 563 visible; offset 23 on this page; Act names not on this sheet"
+          },
+          {
+            "chapter_id": "MH-07",
+            "topic": "Queen's Proclamation 1858 / GOI Act 1858 / Councils Acts 1861, 1892 (named text)",
+            "physical_pdf_page": null,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "Named Acts not on sheet 586 text; not located within budget"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1,
+          "NOT_FOUND": 1
+        }
+      },
+      {
+        "book_name": "Tamil Nadu Board Class 12 History Modern",
+        "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+        "locators": [
+          {
+            "chapter_id": "MH-07",
+            "topic": "Lesson 12 (Lytton, Ripon, Ilbert, Curzon)",
+            "physical_pdf_page": 67,
+            "printed_page": null,
+            "heading_seen": "Lesson 12",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Two-up label 115/114 visible, printed null; all four names in text layer; heading match case-insensitive"
+          },
+          {
+            "chapter_id": "MH-07",
+            "topic": "Lesson 19 (Crown administration after 1858)",
+            "physical_pdf_page": 109,
+            "printed_page": null,
+            "heading_seen": "the Indian administration came under the direct control of the Crown",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Two-up label 195/194 visible, printed null; Lesson 19 match case-insensitive"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 2
+        }
+      },
+      {
+        "book_name": "Udaan Modern History 2021",
+        "file": "Udaan_Modern_History_2021.pdf",
+        "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+        "locators": [
+          {
+            "chapter_id": "MH-07",
+            "topic": "Ch.18 Constitutional, Administrative and Judicial Developments",
+            "physical_pdf_page": 76,
+            "printed_page": 72,
+            "heading_seen": "18.Constitutional, Administrative and Judicial Developments",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Printed 72 visible; offset 4 verified on this page; Councils term in text"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Ishita Banerjee-Dube History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "file_sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+        "locators": [
+          {
+            "chapter_id": "MH-07",
+            "topic": "Ch.4 opener (Lytton, Ripon, Ilbert, Curzon topics)",
+            "physical_pdf_page": 150,
+            "printed_page": null,
+            "heading_seen": "Proclamations and Promises: The New Imperial Rule",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Chapter 4 opener confirmed ('4' visible); printed 134 not visible; named officials not on this sheet"
+          },
+          {
+            "chapter_id": "MH-07",
+            "topic": "Lytton, Ripon, Ilbert Bill 1883, Curzon (named text in Ch.4)",
+            "physical_pdf_page": null,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "Not on sheet 150; Ch.4 page range not further searched within budget"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1,
+          "NOT_FOUND": 1
+        }
+      },
+      {
+        "book_name": "Spectrum Revision Notes Ch1 to Ch38",
+        "file": "Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "file_sha256": "65bfed8d911c5f8b8fdf852b6f0117c6dc14587cacb4fe6ab5ef41dee0cd269c",
+        "locators": [
+          {
+            "chapter_id": "MH-07",
+            "topic": "Crown / Councils / 1858 sections (heading search)",
+            "physical_pdf_page": null,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "No bookmarks; heading search not performed within budget"
+          }
+        ],
+        "status_counts": {
+          "NOT_FOUND": 1
+        }
+      },
+      {
+        "book_name": "7.ModeratePhase1858-1905 (headings)",
+        "file": "7.ModeratePhase1858-1905.pdf",
+        "file_sha256": "536737707242b48f62356a2298b26e656a81f48e62857b09b66ec25a6207becf",
+        "locators": [
+          {
+            "chapter_id": "MH-07",
+            "topic": "Moderate Phase (file headings overview)",
+            "physical_pdf_page": 1,
+            "printed_page": null,
+            "heading_seen": "Moderate Phase",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Headings-only file; Crown/Councils 1858-1892 headings not identified"
+          },
+          {
+            "chapter_id": "MH-07",
+            "topic": "Morley-Minto Reforms (1909) heading",
+            "physical_pdf_page": 10,
+            "printed_page": null,
+            "heading_seen": "8. Morley-Minto Reforms",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Heading seen; 1909 is outside the 1892 Councils scope of this locator"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 2
+        }
+      }
+    ],
+    "ocr_pending": [
+      "15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded",
+      "5.Viceroys1856-1948infographics.pdf",
+      "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted"
+    ],
+    "not_found_notes": [
+      "MH-07: Lytton/Ripon/Ilbert/Curzon heading search in Spectrum 2020 Ch.26-27 not performed (budget)",
+      "MH-07: Queen's Proclamation 1858 / GOI Act 1858 / Councils Acts 1861, 1892 named text not located on Spectrum 2020 sheet 532 or Spectrum 2017 sheet 586",
+      "MH-07: Crown/Councils/1858 sections in Spectrum Revision Notes not searched (no bookmarks; budget)"
+    ]
+  }
+}

@@ -1,0 +1,771 @@
+{
+  "chapter_id": "MH-06",
+  "title": "The Great Revolt of 1857, Pan-India and Madhya Pradesh epicentres",
+  "status": "C1_C2_EXTRACTED",
+  "sources_inspected": [
+    {
+      "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "physical_pdf_pages": 879,
+      "disposition": "EXTRACTED"
+    },
+    {
+      "book": "Spectrum: A Brief History of Modern India (Rajiv Ahir), 2017 file",
+      "physical_pdf_pages": 805,
+      "disposition": "EXTRACTED"
+    },
+    {
+      "book": "Ishita Banerjee-Dube, A History of Modern India",
+      "physical_pdf_pages": 481,
+      "disposition": "EXTRACTED"
+    },
+    {
+      "book": "Udaan Modern History 2021",
+      "physical_pdf_pages": 104,
+      "disposition": "EXTRACTED"
+    },
+    {
+      "book": "Tamil Nadu Board Class 12 History (Modern)",
+      "physical_pdf_pages": 203,
+      "disposition": "EXTRACTED"
+    },
+    {
+      "book": "Spectrum Revision Notes Ch1-Ch38",
+      "physical_pdf_pages": 156,
+      "disposition": "EXTRACTED"
+    },
+    {
+      "book": "Arti Chhawari, The Revolt of 1857 (7-page notes sheet)",
+      "physical_pdf_pages": 7,
+      "disposition": "EXTRACTED_SECONDARY"
+    },
+    {
+      "book": "B. L. Grover, A New Look at Modern Indian History",
+      "physical_pdf_pages": null,
+      "disposition": "EXTRACTED"
+    },
+    {
+      "book": "Vision 2021 Modern History",
+      "physical_pdf_pages": null,
+      "disposition": "EXTRACTED"
+    }
+  ],
+  "claims": [
+    {
+      "id": "MH06-C001",
+      "subtopic": "Beginning and spread of the revolt",
+      "fact": "The revolt began at Meerut on 10 May 1857 and spread over an area from the Punjab in the north and the Narmada in the south to Bihar in the east and Rajputana in the west.",
+      "date": "1857-05-10",
+      "actors": [
+        "Sepoys at Meerut"
+      ],
+      "qualifications": "General spread; no province-level list in this passage.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          203
+        ],
+        "printed_pages": [
+          172
+        ],
+        "locator": "sheet 203-203"
+      },
+      "evidence_quote": "began at Meerut, 58 km from Delhi, on May 10, 1857",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C002",
+      "subtopic": "Regional spread",
+      "fact": "Awadh, Rohilkhand, the Doab, Bundelkhand, central India, large parts of Bihar and East Punjab shook off British authority.",
+      "date": "1857",
+      "actors": [
+        "Sepoys and rebels"
+      ],
+      "qualifications": "Regional description, not a dated chronology.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          204
+        ],
+        "printed_pages": [
+          173
+        ],
+        "locator": "sheet 204-204"
+      },
+      "evidence_quote": "Awadh, Rohilkhand, the Doab, Bundelkhand, central India, large parts of Bihar and East Punjab shook off British authority.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C003",
+      "subtopic": "Mangal Pandey",
+      "fact": "Mangal Pandey fired at his sergeant major at Barrackpore (Bengal) and was executed on 8 April 1857.",
+      "date": "1857-04-08",
+      "actors": [
+        "Mangal Pandey, 34th Native Infantry"
+      ],
+      "qualifications": "Barrackpore is in Bengal, outside Madhya Pradesh.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          203
+        ],
+        "printed_pages": [
+          172
+        ],
+        "locator": "sheet 203-203"
+      },
+      "evidence_quote": "He was overpowered and executed on April 8 while his regiment was disbanded in May.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C004",
+      "subtopic": "Jhansi",
+      "fact": "Lord Dalhousie refused to let the adopted son of Rani Laxmibai succeed to the Jhansi throne; the state was then annexed under the Doctrine of Lapse.",
+      "date": "1854 or 1853 (see disputes)",
+      "actors": [
+        "Rani Laxmibai",
+        "Lord Dalhousie"
+      ],
+      "qualifications": "Year of annexation disputed within sources.",
+      "disputes": [
+        "D-01"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          206
+        ],
+        "printed_pages": [
+          175
+        ],
+        "locator": "sheet 206-206"
+      },
+      "evidence_quote": "had refused to allow her adopted son to succeed to the throne",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C005",
+      "subtopic": "Gwalior",
+      "fact": "The Rani of Jhansi and Tantia Tope marched towards Gwalior, where Indian soldiers hailed them.",
+      "date": "1858 (no day given)",
+      "actors": [
+        "Rani Laxmibai",
+        "Tantia Tope"
+      ],
+      "qualifications": "No day or month given for the march.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          206
+        ],
+        "printed_pages": [
+          175
+        ],
+        "locator": "sheet 206-206"
+      },
+      "evidence_quote": "marched towards Gwalior where they were hailed by the Indian soldiers",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C006",
+      "subtopic": "Gwalior and Sindhia",
+      "fact": "The Sindhia, the local ruler of Gwalior, decided to side with the English and took shelter at Agra.",
+      "date": "1858",
+      "actors": [
+        "Sindhia of Gwalior"
+      ],
+      "qualifications": "The Agra detail appears on the following sheet.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          206,
+          207
+        ],
+        "printed_pages": [
+          175,
+          176
+        ],
+        "locator": "sheet 206-207"
+      },
+      "evidence_quote": "The Sindhia, the local ruler, however, decided to side with the English",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C007",
+      "subtopic": "Gwalior recapture",
+      "fact": "Gwalior was recaptured by the English in June 1858.",
+      "date": "1858-06",
+      "actors": [
+        "British forces"
+      ],
+      "qualifications": "Month only.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          207
+        ],
+        "printed_pages": [
+          176
+        ],
+        "locator": "sheet 207-207"
+      },
+      "evidence_quote": "Gwalior was recaptured by the English in June 1858.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C008",
+      "subtopic": "Rulers who did not join",
+      "fact": "Rulers who did not join the revolt included the Sindhia of Gwalior and the Holkar of Indore.",
+      "date": "1857",
+      "actors": [
+        "Sindhia of Gwalior",
+        "Holkar of Indore"
+      ],
+      "qualifications": "Lists non-participation only; no detail on the Holkar state.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          209
+        ],
+        "printed_pages": [
+          178
+        ],
+        "locator": "sheet 209-209"
+      },
+      "evidence_quote": "Rulers who did not participate included the Sindhia of Gwalior, the Holkar of Indore",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C009",
+      "subtopic": "Death of Rani Laxmibai",
+      "fact": "Rani Laxmibai died on the battlefield in June 1858, and Jhansi was recaptured by Sir Hugh Rose.",
+      "date": "1858-06",
+      "actors": [
+        "Rani Laxmibai",
+        "Hugh Rose"
+      ],
+      "qualifications": "No place of death given.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          208
+        ],
+        "printed_pages": [
+          177
+        ],
+        "locator": "sheet 208-208"
+      },
+      "evidence_quote": "The Rani of Jhansi had died on the battlefield earlier in June 1858.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C010",
+      "subtopic": "Capture of Tantia Tope",
+      "fact": "Tantia Tope was captured while asleep in April 1859 and put to death.",
+      "date": "1859-04",
+      "actors": [
+        "Tantia Tope"
+      ],
+      "qualifications": "No place of capture; circumstances differ from Banerjee-Dube.",
+      "disputes": [
+        "D-03"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          208
+        ],
+        "printed_pages": [
+          177
+        ],
+        "locator": "sheet 208-208"
+      },
+      "evidence_quote": "captured while asleep in April 1859",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C011",
+      "subtopic": "Kunwar Singh",
+      "fact": "Kunwar Singh, zamindar of Jagdishpur, led the revolt in Bihar; the source describes him as an old man in his seventies.",
+      "date": "1857",
+      "actors": [
+        "Kunwar Singh"
+      ],
+      "qualifications": "Age disputed by Udaan 2021.",
+      "disputes": [
+        "D-04"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          206
+        ],
+        "printed_pages": [
+          175
+        ],
+        "locator": "sheet 206-206"
+      },
+      "evidence_quote": "An old man in his seventies, he nursed a grudge",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C012",
+      "subtopic": "Doctrine of Lapse list",
+      "fact": "Satara, Jhansi and Nagpur were among the states annexed under the Doctrine of Lapse; Jhansi is dated 1854.",
+      "date": "1854 (Jhansi)",
+      "actors": [
+        "Lord Dalhousie"
+      ],
+      "qualifications": "Printed page 125.",
+      "disputes": [
+        "D-01"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          156
+        ],
+        "printed_pages": [
+          125
+        ],
+        "locator": "sheet 156-156"
+      },
+      "evidence_quote": "Satara (1848), Jhansi and Nagpur (1854)",
+      "verification_status": "CONFLICTED"
+    },
+    {
+      "id": "MH06-C013",
+      "subtopic": "Chronology appendix",
+      "fact": "The chronology appendix dates the annexation of Jhansi to 1853.",
+      "date": "1853 (Jhansi)",
+      "actors": [
+        "Dalhousie"
+      ],
+      "qualifications": "Appendix chronology, not narrative.",
+      "disputes": [
+        "D-01"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          849
+        ],
+        "printed_pages": [
+          818
+        ],
+        "locator": "sheet 849-849"
+      },
+      "evidence_quote": "Udaipur (1852), Jhansi (1853), Nagpur (1854)",
+      "verification_status": "CONFLICTED"
+    },
+    {
+      "id": "MH06-C014",
+      "subtopic": "Doctrine of Lapse list (2017 file)",
+      "fact": "Satara, Jhansi and Nagpur were among the states annexed under the Doctrine of Lapse; Jhansi is dated 1854.",
+      "date": "1854 (Jhansi)",
+      "actors": [
+        "Lord Dalhousie"
+      ],
+      "qualifications": "Same date as the 2020 edition page 125, differing from its page 818.",
+      "disputes": [
+        "D-01"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India (Rajiv Ahir), 2017 file",
+        "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "physical_pdf_pages": [
+          164
+        ],
+        "printed_pages": [
+          135
+        ],
+        "locator": "sheet 164-164"
+      },
+      "evidence_quote": "Satara (1848), Jhansi and Nagpur (1854)",
+      "verification_status": "CONFLICTED"
+    },
+    {
+      "id": "MH06-C015",
+      "subtopic": "Tantia Tope betrayed and captured",
+      "fact": "Tantia Tope was betrayed and captured at Paron Jungles on 7 April 1859.",
+      "date": "1859-04-07",
+      "actors": [
+        "Tantia Tope"
+      ],
+      "qualifications": "Chronology entry.",
+      "disputes": [
+        "D-03"
+      ],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, A History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          136
+        ],
+        "printed_pages": [
+          120
+        ],
+        "locator": "sheet 136-136"
+      },
+      "evidence_quote": "Paron Jungles: Tantia Tope betrayed and captured.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C016",
+      "subtopic": "Jhansi siege chronology",
+      "fact": "The chronology records the siege and capture of Jhansi by the British under Maj-Gen. Rose, with the period ending 3 April 1858.",
+      "date": "1858-03-19 to 1858-04-03",
+      "actors": [
+        "Maj-Gen. Rose",
+        "Rani Laxmibai"
+      ],
+      "qualifications": "Date is the end of the March 19 to April 3 range.",
+      "disputes": [
+        "D-02"
+      ],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, A History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          136
+        ],
+        "printed_pages": [
+          120
+        ],
+        "locator": "sheet 136-136"
+      },
+      "evidence_quote": "Jhansi: Siege and capture by British under Maj-Gen. Rose of rebel leader, the Rani",
+      "verification_status": "CONFLICTED"
+    },
+    {
+      "id": "MH06-C017",
+      "subtopic": "Jhansi capture (narrative)",
+      "fact": "The narrative states that Jhansi was captured by British troops in June 1858.",
+      "date": "1858-06",
+      "actors": [
+        "British troops",
+        "Lakshmibai"
+      ],
+      "qualifications": "Contradicts the chronology on the preceding page.",
+      "disputes": [
+        "D-02"
+      ],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, A History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          137
+        ],
+        "printed_pages": [
+          121
+        ],
+        "locator": "sheet 137-137"
+      },
+      "evidence_quote": "When Jhansi was captured by British troops in June 1858",
+      "verification_status": "CONFLICTED"
+    },
+    {
+      "id": "MH06-C018",
+      "subtopic": "Rani and Gwalior",
+      "fact": "After leaving Jhansi, Lakshmibai fled to Kalpi, joined Tantia Tope and captured Gwalior fort by defeating the army of the Raja of Gwalior.",
+      "date": "1858 (no day given)",
+      "actors": [
+        "Lakshmibai",
+        "Tantia Tope",
+        "Raja of Gwalior"
+      ],
+      "qualifications": "No day given.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, A History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          137
+        ],
+        "printed_pages": [
+          121
+        ],
+        "locator": "sheet 137-137"
+      },
+      "evidence_quote": "joined forces with Tantia Tope, and captured Gwalior fort",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C019",
+      "subtopic": "Centres of revolt",
+      "fact": "Six main centres of revolt included Kanpur, Lucknow, Bareilly, Jhansi, Gwalior and Arrah in Bihar.",
+      "date": "1857",
+      "actors": [
+        "Multiple leaders"
+      ],
+      "qualifications": "Exam-notes volume; no printed page in the text layer.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Udaan Modern History 2021",
+        "file": "Udaan_Modern_History_2021.pdf",
+        "physical_pdf_pages": [
+          21
+        ],
+        "printed_pages": [
+          null
+        ],
+        "locator": "sheet 21-21"
+      },
+      "evidence_quote": "There were six main centres of revolt in these regions namely Kanpur, Lucknow, Bareilly, Jhansi, Gwalior and Arrah in Bihar.",
+      "verification_status": "SECONDARY_ONLY"
+    },
+    {
+      "id": "MH06-C020",
+      "subtopic": "Kunwar Singh age and locality",
+      "fact": "Udaan describes Kunwar Singh as an 80-year-old jamadar of Arrah.",
+      "date": "1857",
+      "actors": [
+        "Kunwar Singh"
+      ],
+      "qualifications": "Conflicts with Spectrum 2020 (seventies) and locates him at Arrah, not Jagdishpur.",
+      "disputes": [
+        "D-04"
+      ],
+      "source_ref": {
+        "book": "Udaan Modern History 2021",
+        "file": "Udaan_Modern_History_2021.pdf",
+        "physical_pdf_pages": [
+          21
+        ],
+        "printed_pages": [
+          null
+        ],
+        "locator": "sheet 21-21"
+      },
+      "evidence_quote": "Kunwar Singh, 80 years old jamadar of Aarah",
+      "verification_status": "CONFLICTED"
+    },
+    {
+      "id": "MH06-C021",
+      "subtopic": "Gwalior recapture (revision notes)",
+      "fact": "Gwalior was recaptured by the English in June 1858.",
+      "date": "1858-06",
+      "actors": [
+        "British forces"
+      ],
+      "qualifications": "Revision notes; not independent of the Spectrum 2020 text.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Spectrum Revision Notes Ch1-Ch38",
+        "file": "Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "physical_pdf_pages": [
+          41
+        ],
+        "printed_pages": [
+          null
+        ],
+        "locator": "sheet 41-41"
+      },
+      "evidence_quote": "Gwalior was recaptured by the English in June 1858.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C022",
+      "subtopic": "Tantia Tope (revision notes)",
+      "fact": "Tantia Tope was captured while asleep in April 1859 and put to death.",
+      "date": "1859-04",
+      "actors": [
+        "Tantia Tope"
+      ],
+      "qualifications": "Repeats Spectrum 2020; not an independent confirmation.",
+      "disputes": [
+        "D-03"
+      ],
+      "source_ref": {
+        "book": "Spectrum Revision Notes Ch1-Ch38",
+        "file": "Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "physical_pdf_pages": [
+          41
+        ],
+        "printed_pages": [
+          null
+        ],
+        "locator": "sheet 41-41"
+      },
+      "evidence_quote": "Tantia Tope was captured while asleep in April 1859 and put to death.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C023",
+      "subtopic": "Lakshmibai and Doctrine of Lapse",
+      "fact": "Rani Lakshmi Bai was affected by the Doctrine of Lapse and was joined by Tantia Tope.",
+      "date": "1857 (no day given)",
+      "actors": [
+        "Rani Lakshmi Bai",
+        "Tantia Tope"
+      ],
+      "qualifications": "Textbook summary; no date for the joining.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Tamil Nadu Board Class 12 History (Modern)",
+        "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "physical_pdf_pages": [
+          63
+        ],
+        "printed_pages": [
+          null
+        ],
+        "locator": "sheet 63-63"
+      },
+      "evidence_quote": "Rani Lakshmi Bai was affected by Dalhousie",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH06-C024",
+      "subtopic": "Nature of the revolt (notes)",
+      "fact": "The simmering discontent of 1857 burst into a violent storm.",
+      "date": "1857",
+      "actors": [
+        "Multiple"
+      ],
+      "qualifications": "Compiled notes sheet, not a primary source. Sheets 2 to 7 read; no printed page numbers in the text layer.",
+      "disputes": [],
+      "source_ref": {
+        "book": "Arti Chhawari, The Revolt of 1857 (7-page notes sheet)",
+        "file": "14.TheRevoltof1857.pdf",
+        "physical_pdf_pages": [
+          1
+        ],
+        "printed_pages": [
+          null
+        ],
+        "locator": "sheet 1-1"
+      },
+      "evidence_quote": "The simmering discontent burst in the form of a violent storm in 1857",
+      "verification_status": "SECONDARY_ONLY"
+    }
+  ],
+  "disputes": [
+    {
+      "id": "D-01",
+      "topic": "Year of Jhansi annexation under the Doctrine of Lapse",
+      "positions": [
+        "1854: Spectrum 2020 printed 125 (physical 156); Spectrum 2017 printed 135 (physical 164)",
+        "1853: Spectrum 2020 chronology printed 818 (physical 849)"
+      ],
+      "status": "OPEN_WITHIN_AND_ACROSS_BOOKS"
+    },
+    {
+      "id": "D-02",
+      "topic": "Date of capture of Jhansi by the British",
+      "positions": [
+        "Chronology, Banerjee-Dube printed 120: siege 19 March to 3 April 1858",
+        "Narrative, Banerjee-Dube printed 121: captured June 1858"
+      ],
+      "status": "OPEN_WITHIN_BOOK"
+    },
+    {
+      "id": "D-03",
+      "topic": "Capture of Tantia Tope",
+      "positions": [
+        "Spectrum 2020 printed 177 and revision notes: captured while asleep, April 1859, no place",
+        "Banerjee-Dube printed 120: betrayed and captured at Paron Jungles, 7 April 1859"
+      ],
+      "status": "OPEN_ACROSS_BOOKS"
+    },
+    {
+      "id": "D-04",
+      "topic": "Age and locality of Kunwar Singh",
+      "positions": [
+        "Spectrum 2020 printed 175: old man in his seventies, zamindar of Jagdishpur",
+        "Udaan 2021 physical 21: 80 years old jamadar of Arrah"
+      ],
+      "status": "OPEN_ACROSS_BOOKS"
+    }
+  ],
+  "legacy_facts": [
+    {
+      "id": "L-01",
+      "legacy_claim": "Neemuch uprising 3 June 1857",
+      "status": "NOT_FOUND",
+      "note": "Neemuch has zero hits in all inspected books."
+    },
+    {
+      "id": "L-02",
+      "legacy_claim": "Mhow mutiny under Saadat Khan, 1 July 1857",
+      "status": "NOT_FOUND",
+      "note": "Mhow and Saadat Khan absent from the Revolt pages."
+    },
+    {
+      "id": "L-03",
+      "legacy_claim": "Rani Lakshmibai died at Kotah-ki-Serai on 18 June 1858",
+      "status": "PARTIAL",
+      "note": "Death in June 1858 supported (MH06-C009); place and day not found."
+    },
+    {
+      "id": "L-04",
+      "legacy_claim": "Tantia Tope executed at Shivpuri on 18 April 1859",
+      "status": "CONFLICTED",
+      "note": "Sources give capture in April 1859 (asleep, no place) or betrayal at Paron Jungles on 7 April 1859; Shivpuri not found."
+    },
+    {
+      "id": "L-05",
+      "legacy_claim": "Jhansi lapsed in 1853",
+      "status": "CONFLICTED",
+      "note": "Sources give 1854 and 1853 (see D-01)."
+    },
+    {
+      "id": "L-06",
+      "legacy_claim": "Shankar Shah and Raghunath Shah executed on 18 September 1857 at Jabalpur",
+      "status": "NOT_FOUND",
+      "note": "Shankar Shah has zero hits; Mandla absent."
+    },
+    {
+      "id": "L-07",
+      "legacy_claim": "Rani Avantibai of Ramgarh martyred on 20 March 1858",
+      "status": "NOT_FOUND",
+      "note": "Avantibai has zero hits."
+    },
+    {
+      "id": "L-08",
+      "legacy_claim": "Bhima Nayak resisted in Nimar",
+      "status": "NOT_FOUND",
+      "note": "Nimar absent; the single Bhima hit is unrelated."
+    },
+    {
+      "id": "L-09",
+      "legacy_claim": "Tantia Tope 18-month guerrilla campaign across the Narmada valley and Bundelkhand",
+      "status": "PARTIAL",
+      "note": "Narmada and Bundelkhand named as regions of revolt (MH06-C001, C002); no Tantia campaign chronology found."
+    },
+    {
+      "id": "L-10",
+      "legacy_claim": "Sindhia of Gwalior did not join the revolt",
+      "status": "UNVERIFIED",
+      "note": "Candidate match MH06-C006 and C008; legacy fact not confirmed against a primary page."
+    }
+  ],
+  "gaps_for_c3": [
+    "Primary documents on the revolt (for example, government records) are absent from the packet; the only file named as primary, 14.TheRevoltof1857.pdf, is a secondary notes sheet.",
+    "Grover A New Look at Modern Indian History (616 sheets): text layer is only a Telegram footer; OCR needed, not run.",
+    "Vision 2021 Modern History (245 sheets): password-protected; not opened, password bypass not attempted.",
+    "Madhya Pradesh epicentre detail (Mandla, Nimar, Saugor, Narmada valley, Shankar Shah, Avantibai, Bhima Nayak) is not present in the inspected books.",
+    "Neemuch, Mhow, Kotah-ki-Serai and Shivpuri are not found in any inspected book.",
+    "Within-book Jhansi dates (1853 vs 1854; April vs June 1858) and Tantia Tope capture circumstances remain open."
+  ]
+}

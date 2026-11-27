@@ -1,0 +1,985 @@
+{
+  "chapter_id": "MH-05",
+  "title": "Pre-1857 People's Resistance and Early Uprisings",
+  "squad": "SQUAD-02",
+  "status": "C2_EXTRACTION_RESULT",
+  "sources_inspected": [
+    {
+      "book": "Spectrum Modern India 2020 Edition",
+      "physical_pdf_pages": "167-197 (Ch 6; pages 170-172, 178, 180, 185, 190, 193-197 read in full; 186-187 read)",
+      "printed_pages": "136-166",
+      "disposition": "INSPECTED"
+    },
+    {
+      "book": "Ishita Banerjee-Dube, History of Modern India",
+      "physical_pdf_pages": "68, 88, 109 (locators)",
+      "printed_pages": "not read",
+      "disposition": "PASSAGE_LOCATED"
+    }
+  ],
+  "claims": [
+    {
+      "id": "MH-05-C001",
+      "subtopic": "Sanyasi Revolt",
+      "fact": "Sanyasi revolt in eastern India, 1763-1800, after the 1770 famine and harsh British economic order; participants were former peasants, dispossessed small zamindars, disbanded soldiers and rural poor; they raided Company factories and treasuries.",
+      "date": "1763-1800; famine 1770",
+      "actors": [
+        "sanyasis",
+        "dispossessed zamindars",
+        "disbanded soldiers"
+      ],
+      "qualifications": "Spectrum summary places it in Bihar and Bengal.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          170
+        ],
+        "printed_pages": [
+          139
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 170,
+      "printed_page": 139,
+      "evidence_quote": "The disastrous famine of 1770 and the harsh economic order of the British compelled a group of sanyasis",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C002",
+      "subtopic": "Sanyasi Revolt",
+      "fact": "Warren Hastings subdued the sanyasis only after prolonged military action; Hindu and Muslim participation is described as equal.",
+      "date": "c.1770s-1800",
+      "actors": [
+        "Warren Hastings"
+      ],
+      "qualifications": "Textbook characterisation; not checked against a primary Company record.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          170
+        ],
+        "printed_pages": [
+          139
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 170,
+      "printed_page": 139,
+      "evidence_quote": "It was only after a prolonged action that Warren Hastings could subdue the sanyasis.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C003",
+      "subtopic": "Sanyasi Revolt",
+      "fact": "Named leaders of the Sanyasi-Fakir rebellion: Majnu Shah, Chirag Ali, Musa Shah, Bhawani Pathak and Debi Chaudhurani.",
+      "date": "",
+      "actors": [
+        "Majnu Shah",
+        "Chirag Ali",
+        "Musa Shah",
+        "Bhawani Pathak",
+        "Debi Chaudhurani"
+      ],
+      "qualifications": "Names as printed in text.",
+      "exceptions": "",
+      "disputes": "Summary list on PDF 195 spells the first leader 'Manju Shah' (see D008).",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          171
+        ],
+        "printed_pages": [
+          140
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 171,
+      "printed_page": 140,
+      "evidence_quote": "Majnum Shah (or Majnu Shah), Chirag Ali, Musa Shah, Bhawani Pathak and Debi Chaudhurani were important leaders.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C004",
+      "subtopic": "Gorakhpur, Basti and Bahraich",
+      "fact": "In 1778 Warren Hastings' scheme made Major Alexander Hannay an izaradar of Gorakhpur and Bahraich at 22 lakh rupees for one year; zamindars and cultivators rose in 1781, Hannay's subordinates were killed or besieged, and Hannay was dismissed.",
+      "date": "1778 (izara); 1781 (revolt)",
+      "actors": [
+        "Warren Hastings",
+        "Major Alexander Hannay",
+        "zamindars",
+        "cultivators"
+      ],
+      "qualifications": "Spectrum describes the izara as a Company experiment to measure accessible surplus.",
+      "exceptions": "Rebellion suppressed.",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          172
+        ],
+        "printed_pages": [
+          141
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 172,
+      "printed_page": 141,
+      "evidence_quote": "The zamindars and cultivators rose against the unbearable exactions in 1781",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C005",
+      "subtopic": "Vizianagaram",
+      "fact": "Raja of Vizianagaram resisted a Company demand for three lakh rupees tribute and an order to disband troops; the raja was captured in 1793 and died in battle at Padmanabham in 1794.",
+      "date": "1793; 1794",
+      "actors": [
+        "Raja of Vizianagaram"
+      ],
+      "qualifications": "Earlier 1758 treaty with the English against the French in the Northern Circars is background.",
+      "exceptions": "Estate later offered to his son.",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          172
+        ],
+        "printed_pages": [
+          141
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 172,
+      "printed_page": 141,
+      "evidence_quote": "The East India Company went on to demand a tribute of three lakh rupees from Vizayaramaraju, the Raja of Vizianagaram",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C006",
+      "subtopic": "Dhundia Wagh, Bednur",
+      "fact": "Revolt of Dhundia in Bednur (1799-1800) after the conquest of Mysore in 1799; the English had to confront many native leaders.",
+      "date": "1799-1800",
+      "actors": [
+        "Dhundia Wagh"
+      ],
+      "qualifications": "Heading on PDF 172; body text on later pages not yet read.",
+      "exceptions": "",
+      "disputes": "Summary list on PDF 195 gives 'Revolt in Bednur (1797-1800)' (see D006).",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          172
+        ],
+        "printed_pages": [
+          141
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 172,
+      "printed_page": 141,
+      "evidence_quote": "After the conquest of Mysore in 1799, the English had to confront many native leaders.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C007",
+      "subtopic": "Kutch",
+      "fact": "A 1816 treaty between the British and Maharaja Bharmal II of Kutch; in 1819 the ruler raised Arab and African troops to remove the British; the British deposed Rao Bharmal in favour of an infant son under a British resident and regency council.",
+      "date": "1816 (treaty); 1819 (deposition)",
+      "actors": [
+        "Maharaja Bharmal II",
+        "chieftains",
+        "British resident",
+        "regency council"
+      ],
+      "qualifications": "Spectrum gives the rebellion span 1816-1832; chieftains continued revolt after the deposition.",
+      "exceptions": "British conciliatory policy followed after failed operations.",
+      "disputes": "Summary list on PDF 196 gives 'Kutch Rebellion (1819)' (see D003).",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          178
+        ],
+        "printed_pages": [
+          147
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 178,
+      "printed_page": 147,
+      "evidence_quote": "in 1819, Raja Bharmal II raised Arab and African troops with the firm intention of removing the British from his territory.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C008",
+      "subtopic": "Bareilly 1816",
+      "fact": "A police tax in Bareilly in March 1816 triggered the rising; the Mufti Muhammad Aiwaz petitioned the magistrate; a scuffle between the Mufti's followers and the police followed after police injured a woman.",
+      "date": "March 1816",
+      "actors": [
+        "Mufti Muhammad Aiwaz",
+        "police"
+      ],
+      "qualifications": "Religious framing emerged after the tax protest.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          178
+        ],
+        "printed_pages": [
+          147
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 178,
+      "printed_page": 147,
+      "evidence_quote": "The issue became religious when Mufti Muhammad Aiwaz, a venerated old man, gave a petition to the magistrate of the town in March 1816.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C009",
+      "subtopic": "Parlakimedi",
+      "fact": "Narayan Deo of Parlakimedi was defeated by Colonel Peach in 1768; the Madras Presidency appointed George Russell commissioner in 1832, who pacified the region by 1834.",
+      "date": "1768; 1832; 1834",
+      "actors": [
+        "Narayan Deo",
+        "Colonel Peach",
+        "George Russell"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "Summary list on PDF 196 gives 'Parlakimedi Outbreak (1813-34)'.",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          178
+        ],
+        "printed_pages": [
+          147
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 178,
+      "printed_page": 147,
+      "evidence_quote": "Peach defeated Narayan Deo in 1768 and made Gajapathi Deo (son of Narayan) proclaimed zamindar.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C010",
+      "subtopic": "Chuar uprising",
+      "fact": "Chuar aboriginal tribesmen of the Jungle Mahal (Midnapore and Bankura) took up arms after famine, enhanced land revenue demands and economic distress.",
+      "date": "",
+      "actors": [
+        "Chuar tribesmen"
+      ],
+      "qualifications": "Spectrum describes them as basically farmers and hunters.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          186
+        ],
+        "printed_pages": [
+          155
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 186,
+      "printed_page": 155,
+      "evidence_quote": "Famine, enhanced land revenue demands and economic distress goaded the Chuar aboriginal tribesmen of the Jungle Mahal of Midnapore district",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C011",
+      "subtopic": "Chuar uprising",
+      "fact": "The Chuar uprising lasted 1766-1772 and resurfaced 1795-1816; in Manbhum and Barabhum Jagannath Singh of Ghatsila rose in 1768 with thousands of Chuars; Chuar sardars rose again in 1771.",
+      "date": "1766-1772; 1795-1816; 1768; 1771",
+      "actors": [
+        "Jagannath Singh (Ghatsila)",
+        "Shyam Ganjan",
+        "Subla Singh",
+        "Dubraj"
+      ],
+      "qualifications": "Date range given in chapter text.",
+      "exceptions": "",
+      "disputes": "Table on PDF 190 gives 'Chuar 1776' (see D004).",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          187
+        ],
+        "printed_pages": [
+          156
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 187,
+      "printed_page": 156,
+      "evidence_quote": "The uprising lasted from 1766 to 1772 and then, again surfaced between 1795 and 1816.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C012",
+      "subtopic": "Paika Bidroh",
+      "fact": "Paika Bidroh (1817) in Orissa was led by Bakshi Jagabandhu Bidyadhar; Mukunda Deva and Dinabandhu Santra are also named as important leaders.",
+      "date": "1817",
+      "actors": [
+        "Bakshi Jagabandhu Bidyadhar",
+        "Mukunda Deva",
+        "Dinabandhu Santra"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "Fate of Jagabandhu: PDF 180 says surrender 1825; another source (not identified in this inspection) says captured and died 1829 (see D001).",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          180
+        ],
+        "printed_pages": [
+          149
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 180,
+      "printed_page": 149,
+      "evidence_quote": "Mukunda Deva, the last Raja of Khurda, and other zamindars of the region, Bakshi Jagabandhu Bidyadhar led a sundry army of Paikas",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C013",
+      "subtopic": "Waghera Rising",
+      "fact": "The Waghera Rising (1818-1820) in the Okha Mandal area of the Baroda region was led by Waghera chiefs.",
+      "date": "1818-1820",
+      "actors": [
+        "Waghera chiefs"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          180
+        ],
+        "printed_pages": [
+          149
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 180,
+      "printed_page": 149,
+      "evidence_quote": "compelled the Waghera chiefs of Okha Mandal to take up arms.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C014",
+      "subtopic": "Tribal revolts: land and forests",
+      "fact": "British land settlements disrupted tribal communal ownership; settled agriculture led to tribal land loss and an influx of non-tribals; shifting cultivation was curbed; reserved forests restricted timber use and grazing, partly to meet Company demand for timber for shipping and railways.",
+      "date": "colonial period",
+      "actors": [
+        "tribals",
+        "non-tribal settlers",
+        "forest administration"
+      ],
+      "qualifications": "Generalisation across non-frontier tribal regions.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          185
+        ],
+        "printed_pages": [
+          154
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 185,
+      "printed_page": 154,
+      "evidence_quote": "As agriculture was extended in a settled form by the Company government, the tribals lost their land, and there was an influx of non-tribals",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C015",
+      "subtopic": "Tribal revolts: north-east frontier",
+      "fact": "North-east frontier tribal revolts differed from non-frontier revolts: they often sought political autonomy or independence, were not forest or agrarian revolts, and lasted longer; the British entered the north-east much later.",
+      "date": "colonial period",
+      "actors": [
+        "north-eastern frontier tribes"
+      ],
+      "qualifications": "Comparative characterisation in the chapter.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          185
+        ],
+        "printed_pages": [
+          154
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 185,
+      "printed_page": 154,
+      "evidence_quote": "Their revolts were often in favour of political autonomy within the Indian Union or complete independence.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C016",
+      "subtopic": "Santhal rebellion",
+      "fact": "Santhal Rebellion (1855-56) led by Sido and Kanhu (Spectrum 2020 lists it under Rajmahal hills, Bihar).",
+      "date": "1855-56",
+      "actors": [
+        "Sidhu",
+        "Kanhu"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "Table on PDF 190 writes 'Sido and Kanhu'; PDF 197 writes 'Sidhu and Kanhu' (see D007).",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          190
+        ],
+        "printed_pages": [
+          159
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 190,
+      "printed_page": 159,
+      "evidence_quote": "Santhal Rebellion by the Santhals led by Sido and Kanhu (1855- 56;",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C017",
+      "subtopic": "Kol mutiny",
+      "fact": "Kol Mutiny of 1831 in Ranchi, Singhbhum, Hazaribagh, Palamau and Manbhum, with Buddho Bhagat as an important leader.",
+      "date": "1831",
+      "actors": [
+        "Buddho Bhagat"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          197
+        ],
+        "printed_pages": [
+          166
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 197,
+      "printed_page": 166,
+      "evidence_quote": "Buddho Bhagat was an important leader.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C018",
+      "subtopic": "Ho and Munda uprisings",
+      "fact": "Ho and Munda uprisings in Chhotanagpur are listed for 1820-22, 1831-37 and 1899-1900; Birsa Munda led the 1899-1900 rebellion.",
+      "date": "1820-22; 1831-37; 1899-1900",
+      "actors": [
+        "Birsa Munda"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "Table on PDF 190 gives 'Ho/Munda 1827, 1831' (see D005).",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          197
+        ],
+        "printed_pages": [
+          166
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 197,
+      "printed_page": 166,
+      "evidence_quote": "Birsa Munda in 1899-1900 led the rebellion.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C019",
+      "subtopic": "Pahariya rebellion",
+      "fact": "Pahariyas' Rebellion of 1778 in the Raj Mahal Hills.",
+      "date": "1778",
+      "actors": [
+        "Pahariyas"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          190
+        ],
+        "printed_pages": [
+          159
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 190,
+      "printed_page": 159,
+      "evidence_quote": "Pahariyas’ Rebellion by the martial Pahariyas (1778;",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C020",
+      "subtopic": "Kondh and Bhil revolts",
+      "fact": "Kondh revolts are listed for 1837-56 and 1914 (Chakra Bisnoi); Bhil revolts for 1817-19 and 1913.",
+      "date": "1837-56; 1914; 1817-19; 1913",
+      "actors": [
+        "Chakra Bisnoi"
+      ],
+      "qualifications": "Table entries only; full narratives not yet read.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          190
+        ],
+        "printed_pages": [
+          159
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 190,
+      "printed_page": 159,
+      "evidence_quote": "Kondh uprisings led by Chakra Bisnoi (1837-56 and later in 1914;",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C021",
+      "subtopic": "Sepoy grievances",
+      "fact": "Sepoy discontent included discrimination in pay and promotion, mistreatment by officials, refusal of foreign service allowance, and high-caste Hindu objection to the General Service Enlistment Act (1856).",
+      "date": "1856 (Act)",
+      "actors": [
+        "sepoys"
+      ],
+      "qualifications": "Spectrum lists four causes.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          193
+        ],
+        "printed_pages": [
+          162
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 193,
+      "printed_page": 162,
+      "evidence_quote": "There was rising discontent of the sepoys against the British rule due to the following reasons",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C022",
+      "subtopic": "Vellore mutiny",
+      "fact": "The Vellore mutiny of 1806 followed the replacement of the turban by a leather cockade and protest against interference in religious practice; the sepoys raised the flag of the ruler of Mysore.",
+      "date": "1806",
+      "actors": [
+        "sepoys at Vellore"
+      ],
+      "qualifications": "",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          193
+        ],
+        "printed_pages": [
+          162
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 193,
+      "printed_page": 162,
+      "evidence_quote": "For example, in 1806, the replacement of the turban by a leather cockade caused a mutiny at Vellore.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C023",
+      "subtopic": "Barrackpore 1824; 47th NI",
+      "fact": "In 1824 sepoys at Barrackpore rose when asked to go to Burma, since crossing the sea meant loss of caste; the 47th Native Infantry mutinied in 1824.",
+      "date": "1824",
+      "actors": [
+        "sepoys at Barrackpore",
+        "47th Native Infantry"
+      ],
+      "qualifications": "Spectrum lists both as 1824 unrest.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          193
+        ],
+        "printed_pages": [
+          162
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 193,
+      "printed_page": 162,
+      "evidence_quote": "the sepoys at Barrackpore rose in revolt when they were asked to go to Burma because crossing the sea would mean loss of caste",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C024",
+      "subtopic": "Other pre-1857 mutinies",
+      "fact": "Listed pre-1857 mutinies: Bengal army 1764; Grenadier Company in Assam 1825; an Indian regiment at Sholapur 1838; 34th NI 1844; 22nd NI 1849; 66th NI 1850; 37th NI 1852.",
+      "date": "1764; 1825; 1838; 1844; 1849; 1850; 1852",
+      "actors": [],
+      "qualifications": "Spectrum states these did not spread beyond their units.",
+      "exceptions": "",
+      "disputes": "Sholapur: PDF 194 gives 1838; PDF 197 gives 'Assam Mutiny in Sholapur (1833)' (see D002).",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          194
+        ],
+        "printed_pages": [
+          163
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 194,
+      "printed_page": 163,
+      "evidence_quote": "However, all these mutinies did not spread beyond their locality and were ruthlessly crushed by the British Indian government",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C025",
+      "subtopic": "Kuka movement",
+      "fact": "The Kuka movement (1840-1872) in Punjab began as a religious movement under Bhagat Jawahar Mal and became political; Ram Singh, a noted leader, was deported to Rangoon.",
+      "date": "1840-1872",
+      "actors": [
+        "Bhagat Jawahar Mal",
+        "Ram Singh"
+      ],
+      "qualifications": "Summary list on PDF 196.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          196
+        ],
+        "printed_pages": [
+          165
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 196,
+      "printed_page": 165,
+      "evidence_quote": "A religious movement started by Bhagat Jawahar Mal transformed into political one.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C026",
+      "subtopic": "Poligar revolt",
+      "fact": "Poligars' revolt (1795-1805) in Tinnevelly, Ramnathapuram, Sivagiri, Madurai and North Arcot; Kattabomman Nayakan was an important leader.",
+      "date": "1795-1805",
+      "actors": [
+        "Kattabomman Nayakan"
+      ],
+      "qualifications": "Summary list only; text not yet read.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          195
+        ],
+        "printed_pages": [
+          164
+        ],
+        "locator": "INSPECTED"
+      },
+      "physical_pdf_page": 195,
+      "printed_page": 164,
+      "evidence_quote": "Kattabomman Nayakan was an important leader.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C027",
+      "subtopic": "Poligars and palayakkarars (Banerjee-Dube)",
+      "fact": "Under the 1801 Madras settlement, Company officers confirmed poligars (paliagars) in possession of their land as zamindars; where poligars were not found, villages were aggregated into estates.",
+      "date": "1801",
+      "actors": [
+        "Company officers",
+        "poligars"
+      ],
+      "qualifications": "Banerjee-Dube cites Ludden 1985.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          88
+        ],
+        "printed_pages": [
+          72
+        ],
+        "locator": "PASSAGE_LOCATED"
+      },
+      "physical_pdf_page": 88,
+      "printed_page": 72,
+      "evidence_quote": "In 1801, Company officers introduced a Permanent Settlement in the Madras districts and confirmed poligars (paliagars) in possession of their land as zamindars",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C028",
+      "subtopic": "Sanyasi Revolt (Banerjee-Dube)",
+      "fact": "Clashes between the Company army and armed groups of religious mendicants (gosains, faqirs and sanyasis) occurred in the northern frontiers of Bengal after the famine.",
+      "date": "c.1770s",
+      "actors": [
+        "gosains",
+        "faqirs",
+        "sanyasis"
+      ],
+      "qualifications": "Banerjee-Dube cites Travers 2007.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          68
+        ],
+        "printed_pages": [
+          52
+        ],
+        "locator": "PASSAGE_LOCATED"
+      },
+      "physical_pdf_page": 68,
+      "printed_page": 52,
+      "evidence_quote": "was causing frequent clashes between the Company’s army and armed groups of religious mendicants",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C029",
+      "subtopic": "Vellore mutiny (Banerjee-Dube)",
+      "fact": "A governor of Madras appointed in 1803 was recalled in 1807 by the Court of Directors, whose anger was caused by his conduct in relation to the Vellore mutiny of 1806.",
+      "date": "1806; 1807",
+      "actors": [
+        "Court of Directors",
+        "governor of Madras (1803)"
+      ],
+      "qualifications": "Governor not named in the located snippet.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          109
+        ],
+        "printed_pages": [
+          93
+        ],
+        "locator": "PASSAGE_LOCATED"
+      },
+      "physical_pdf_page": 109,
+      "printed_page": 93,
+      "evidence_quote": "However, his conduct in relation to the Mutiny at Vellore in 1806 had angered the Court of Directors who recalled him in 1807",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    },
+    {
+      "id": "MH-05-C030",
+      "subtopic": "Bundelkhand",
+      "fact": "Bundelkhand was conquered in the Second Anglo-Maratha Wars (1803-05) and put under the Bengal Presidency; Bundela chiefs resisted from forts they numbered near 150.",
+      "date": "1803-05; 1808-12 (heading)",
+      "actors": [
+        "Bundela chiefs"
+      ],
+      "qualifications": "Heading gives 1808-12 for the resistance period.",
+      "exceptions": "",
+      "disputes": "",
+      "source_ref": {
+        "book": "Spectrum Modern India 2020 Edition, Ch 6",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          177
+        ],
+        "printed_pages": [
+          146
+        ],
+        "locator": "PASSAGE_LOCATED"
+      },
+      "physical_pdf_page": 177,
+      "printed_page": 146,
+      "evidence_quote": "The vast province of Bundelkhand, conquered by the British during the Second Anglo-Maratha Wars (1803-05), was put within the Presidency of Bengal.",
+      "verification_status": "VERIFIED_IN_SOURCE"
+    }
+  ],
+  "disputes": [
+    {
+      "id": "MH-05-D001",
+      "topic": "Jagabandhu Bidyadhar fate",
+      "sides": [
+        "Spectrum 2020 PDF 180: surrendered 1825",
+        "Other source (unidentified): captured and died 1829"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "MH-05-D002",
+      "topic": "Sholapur mutiny date",
+      "sides": [
+        "Spectrum 2020 PDF 194: 1838",
+        "Spectrum 2020 PDF 197 list: 1833"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "MH-05-D003",
+      "topic": "Kutch rebellion span",
+      "sides": [
+        "Spectrum 2020 PDF 178 text: 1816-1832",
+        "Spectrum 2020 PDF 196 list: 1819"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "MH-05-D004",
+      "topic": "Chuar uprising dates",
+      "sides": [
+        "PDF 187 and 197: 1766-1772, 1795-1816",
+        "PDF 190 table: 1776"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "MH-05-D005",
+      "topic": "Ho/Munda uprising dates",
+      "sides": [
+        "PDF 197: 1820-22, 1831-37, 1899-1900",
+        "PDF 190 table: 1827, 1831, 1899-1900"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "MH-05-D006",
+      "topic": "Bednur (Dhundia Wagh) date",
+      "sides": [
+        "PDF 172 heading: 1799-1800",
+        "PDF 195 list: 1797-1800"
+      ],
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "MH-05-D007",
+      "topic": "Sidhu/Sido and Kanhu spelling",
+      "sides": [
+        "PDF 190 table: Sido",
+        "PDF 197 and text: Sidhu"
+      ],
+      "status": "SPELLING_ONLY"
+    },
+    {
+      "id": "MH-05-D008",
+      "topic": "Sanyasi leader spelling",
+      "sides": [
+        "PDF 171: Majnu Shah",
+        "PDF 195: Manju Shah"
+      ],
+      "status": "SPELLING_ONLY"
+    },
+    {
+      "id": "MH-05-D009",
+      "topic": "Ganjam/Gumsur dates",
+      "sides": [
+        "PDF 195 summary: 1800, 1935-37 (apparent typo for 1835-37; not claimed)"
+      ],
+      "status": "UNVERIFIED_TYPO_SUSPECTED"
+    }
+  ],
+  "gaps_for_c3": [
+    {
+      "topic": "Bundela Rebellion 1842 (Madhukar Shah, Jawahar Singh Bundela)",
+      "status": "NOT_LOCATED",
+      "note": "No hits in inspected Spectrum 2020, Banerjee-Dube, TN, Rajiv Ahir or revision-notes caches. Not claimed."
+    },
+    {
+      "topic": "Kunwar Chain Singh 1824 (Narsinghgarh)",
+      "status": "NOT_LOCATED",
+      "note": "No hits in cached sources. Not claimed."
+    },
+    {
+      "topic": "Appa Saheb 1818 (Nagpur)",
+      "status": "NOT_LOCATED_SPECTRUM_2020",
+      "note": "No hits in Spectrum 2020 keyword search; other sources not confirmed."
+    },
+    {
+      "topic": "Garha-Mandla, Nimar/Malwa, Mangal Pandey, 1857 items",
+      "status": "OUT_OF_SCOPE",
+      "note": "Belong to MH-06 (1857 Revolt)."
+    },
+    {
+      "topic": "Grover, A New Look at Modern Indian History",
+      "status": "OCR_NEEDED",
+      "note": "Cached text is about 45,584 characters for 616 pages; treated as image-only."
+    },
+    {
+      "topic": "NCERT Class 12 History Part 3",
+      "status": "NO_MH05_HIT_IN_READABLE_TEXT",
+      "note": "Keyword search found no MH-05 passage; body partly garbled per the mh-04 note."
+    },
+    {
+      "topic": "Spectrum 2020 Faraizi, Kuka, Indigo/Pabna, Santhal, Bhil and Khond full narratives",
+      "status": "LOCATOR_ONLY",
+      "note": "Keyword hits recorded; full pages not yet read."
+    },
+    {
+      "topic": "Udaan 2021, Vision 2021",
+      "status": "NOT_INSPECTED",
+      "note": "Not extracted for MH-05."
+    }
+  ],
+  "legacy_facts": "No legacy HTML fact is reusable for MH-05; all legacy facts remain UNVERIFIED.",
+  "schema_version": "v2-sq02-mh05-fixed"
+}

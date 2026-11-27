@@ -1,0 +1,513 @@
+{
+  "chapter_id": "MH-07",
+  "title": "1858 Settlement and Crown Administration",
+  "squad": "SQUAD-02",
+  "status": "RESULT_READY",
+  "sources_inspected": [
+    {
+      "file": "Spectrum_Modern_India_2020_Edition.pdf",
+      "pages": [
+        213,
+        216,
+        274,
+        282,
+        283,
+        557,
+        558
+      ]
+    },
+    {
+      "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "pages": [
+        64
+      ]
+    },
+    {
+      "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "pages": [
+        43
+      ]
+    },
+    {
+      "file": "7.ModeratePhase1858-1905.pdf",
+      "pages": "1-11 (context only)"
+    },
+    {
+      "file": "h1858-statutory-evidence.json (git 1acc9fb0)",
+      "pages": "operative clauses 11, 41"
+    }
+  ],
+  "claims": [
+    {
+      "id": "MH-07-C001",
+      "subtopic": "Crown assumption of rule",
+      "fact": "The Government of India Act 1858 declared Queen Victoria sovereign of British India and provided for a Secretary of State for India.",
+      "date": "1858",
+      "actors": [
+        "Queen Victoria",
+        "Parliament"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          213
+        ],
+        "printed_pages": [
+          182
+        ],
+        "locator": "Spectrum 2020 Ch 6-era section on 1858 Act (PDF 213)"
+      },
+      "physical_pdf_page": 213,
+      "printed_page": 182,
+      "evidence_quote": "The Act declared Queen Victoria as the sovereign of British India and provided for the appointment of a Secretary of State for India",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum statement; the operative sections of the Act are not quoted here.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C002",
+      "subtopic": "Queen's Proclamation",
+      "fact": "Lord Canning announced the Queen's Proclamation at Allahabad on 1 November 1858.",
+      "date": "1858-11-01",
+      "actors": [
+        "Lord Canning"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          213
+        ],
+        "printed_pages": [
+          182
+        ],
+        "locator": "Spectrum 2020 PDF 213"
+      },
+      "physical_pdf_page": 213,
+      "printed_page": 182,
+      "evidence_quote": "announced by Lord Canning at a durbar at Allahabad in the ‘Queen’s Proclamation’ issued on November 1, 1858.",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Date and place as stated by Spectrum; the Proclamation text itself was not inspected.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C003",
+      "subtopic": "Queen's Proclamation",
+      "fact": "The Proclamation gave the governor-general the additional title of Viceroy.",
+      "date": "1858",
+      "actors": [
+        "Governor-General"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          213
+        ],
+        "printed_pages": [
+          182
+        ],
+        "locator": "Spectrum 2020 PDF 213"
+      },
+      "physical_pdf_page": 213,
+      "printed_page": 182,
+      "evidence_quote": "It was by this proclamation that the governor-general acquired the additional title of ‘Viceroy’.",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": null,
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C004",
+      "subtopic": "Proclaimed equality and civil service",
+      "fact": "Spectrum presents the 1858 Proclamation's equality promise as the context for the Indian Civil Service Act of 1861.",
+      "date": "1861",
+      "actors": [
+        "Queen Victoria",
+        "colonial civil service"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          216
+        ],
+        "printed_pages": [
+          185
+        ],
+        "locator": "Spectrum 2020 PDF 216"
+      },
+      "physical_pdf_page": 216,
+      "printed_page": 185,
+      "evidence_quote": "which was to give an impression that under the Queen all were equal, irrespective of race or creed.",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum's wording refers to the Indian Civil Service Act of 1861; the Act's text was not inspected. Spectrum frames equality as an impression, not as a fact.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C005",
+      "subtopic": "Civil service examinations",
+      "fact": "Spectrum argues that the examination rules kept the higher services largely closed to Indians.",
+      "date": "1858-1861",
+      "actors": [
+        "British colonial civil service"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          216
+        ],
+        "printed_pages": [
+          185
+        ],
+        "locator": "Spectrum 2020 PDF 216"
+      },
+      "physical_pdf_page": 216,
+      "printed_page": 185,
+      "evidence_quote": "detailed rules framed for the conduct of the civil service examination had the effect of keeping the higher services a close preserve of the colonisers",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Interpretive claim by Spectrum; an Indian or subaltern historiographical view is not yet reconciled. Banerjee-Dube not inspected for this point.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C006",
+      "subtopic": "Magna Carta of Indian people",
+      "fact": "A Tamil Nadu Class 12 text calls the 1858 Proclamation the Magna Carta of the Indian people, stating it disclaimed territorial extension and promised religious toleration.",
+      "date": "1858",
+      "actors": [
+        "Queen Victoria"
+      ],
+      "source_ref": {
+        "book": "Tamil Nadu Board Class 12 History (Modern India)",
+        "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "physical_pdf_pages": [
+          64
+        ],
+        "printed_pages": [],
+        "locator": "TN Class 12 PDF 64 (printed label unconfirmed: 108 or 109)"
+      },
+      "physical_pdf_page": 64,
+      "printed_page": null,
+      "evidence_quote": "The latter has been called the Magna Carta of the Indian people; it disclaimed any extension of territory",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Printed page not confirmed. Textbook characterization, not a legal authority.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C007",
+      "subtopic": "Transfer of control in London",
+      "fact": "The East India Company and Board of Control were replaced by the India Office and the Council of India.",
+      "date": "1858",
+      "actors": [
+        "East India Company",
+        "Board of Control",
+        "India Office"
+      ],
+      "source_ref": {
+        "book": "Ishita Banerjee-Dube, History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "physical_pdf_pages": [
+          43
+        ],
+        "printed_pages": [
+          27
+        ],
+        "locator": "Banerjee-Dube chronology PDF 43"
+      },
+      "physical_pdf_page": 43,
+      "printed_page": 27,
+      "evidence_quote": "1858 East India Company and Board of Control replaced by India Office and Council of India",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Chronology entry only; the reasons for the change are not discussed here.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C008",
+      "subtopic": "Repressive laws 1878",
+      "fact": "The Vernacular Press Act and the Arms Act of 1878 provoked widespread opposition.",
+      "date": "1878",
+      "actors": [
+        "Lord Lytton's government"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          274
+        ],
+        "printed_pages": [
+          243
+        ],
+        "locator": "Spectrum 2020 PDF 274"
+      },
+      "physical_pdf_page": 274,
+      "printed_page": 243,
+      "evidence_quote": "the Vernacular Press Act (1878) and the Arms Act (1878) provoked a storm of opposition in the country.",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Spectrum's account; the laws' texts were not inspected.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C009",
+      "subtopic": "Ilbert Bill controversy",
+      "fact": "Ripon's government sought to abolish judicial disqualification based on race distinctions, which triggered the Ilbert Bill controversy.",
+      "date": "not stated on cited page (Ilbert Bill controversy; year to be sourced in C3)",
+      "actors": [
+        "Lord Ripon",
+        "Ilbert"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          274
+        ],
+        "printed_pages": [
+          243
+        ],
+        "locator": "Spectrum 2020 PDF 274"
+      },
+      "physical_pdf_page": 274,
+      "printed_page": 243,
+      "evidence_quote": "Ripon’s Government had sought to abolish “judicial disqualification based on race distinctions”",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Year 1883 is not in the quoted sentence; confirm on page before C3.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C010",
+      "subtopic": "Ilbert Bill and nationalism",
+      "fact": "European agitation against the Ilbert Bill also taught the nationalists how to agitate for rights.",
+      "date": "1883-84",
+      "actors": [
+        "Europeans",
+        "nationalists"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          274
+        ],
+        "printed_pages": [
+          243
+        ],
+        "locator": "Spectrum 2020 PDF 274"
+      },
+      "physical_pdf_page": 274,
+      "printed_page": 243,
+      "evidence_quote": "the organised agitation by the Europeans to revoke the Ilbert Bill also taught the nationalists how to agitate for certain rights and demands.",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Interpretive claim by Spectrum.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C011",
+      "subtopic": "Imperial Legislative Council (1861)",
+      "fact": "Spectrum characterizes the Imperial Legislative Council created by the Indian Councils Act (1861) as an impotent body designed to disguise official measures.",
+      "date": "1861",
+      "actors": [
+        "Imperial Legislative Council"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          282
+        ],
+        "printed_pages": [
+          251
+        ],
+        "locator": "Spectrum 2020 PDF 282"
+      },
+      "physical_pdf_page": 282,
+      "printed_page": 251,
+      "evidence_quote": "was an impotent body designed to disguise official measures as having been passed by a representative body.",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Contested interpretation (Spectrum). Other historians may weigh the Council's role differently; reconcile in C3.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C012",
+      "subtopic": "Councils Act (1892) expansion",
+      "fact": "Spectrum records a rise in the number of additional members in the Imperial and Provincial Legislative Councils.",
+      "date": "1892",
+      "actors": [
+        "Imperial and Provincial Legislative Councils"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          283
+        ],
+        "printed_pages": [
+          252
+        ],
+        "locator": "Spectrum 2020 PDF 283"
+      },
+      "physical_pdf_page": 283,
+      "printed_page": 252,
+      "evidence_quote": "Number of additional members in Imperial Legislative Councils and the Provincial Legislative Councils was raised.",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Year 1892 not in the quoted sentence; confirm on page before C3.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C013",
+      "subtopic": "Legislative powers of Madras and Bombay",
+      "fact": "The Indian Councils Act of 1861 returned legislative powers to the Madras and Bombay provinces that had been taken away in 1833.",
+      "date": "1861",
+      "actors": [
+        "Madras and Bombay Presidencies"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          557
+        ],
+        "printed_pages": [
+          526
+        ],
+        "locator": "Spectrum 2020 PDF 557"
+      },
+      "physical_pdf_page": 557,
+      "printed_page": 526,
+      "evidence_quote": "The Indian Councils Act, 1861 returned the legislative powers to provinces of Madras and Bombay which had been taken away in 1833.",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": null,
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C014",
+      "subtopic": "Decentralisation",
+      "fact": "Spectrum states that overcentralisation made decentralisation imperative for the Government.",
+      "date": "1870-1882",
+      "actors": [
+        "Government of India"
+      ],
+      "source_ref": {
+        "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "physical_pdf_pages": [
+          558
+        ],
+        "printed_pages": [
+          527
+        ],
+        "locator": "Spectrum 2020 PDF 558"
+      },
+      "physical_pdf_page": 558,
+      "printed_page": 527,
+      "evidence_quote": "the Government, due to overcentralisation, made decentralisation imperative.",
+      "verification_status": "VERIFIED_IN_SOURCE",
+      "qualifications": "Summary statement; the 1870 and 1882 resolutions were not inspected in text.",
+      "disputes": [],
+      "exceptions": []
+    },
+    {
+      "id": "MH-07-C015",
+      "subtopic": "Section 41: revenue control",
+      "fact": "Under Section 41 of the 1858 Act, the Council of the Secretary of State controlled revenue expenditure; grants required a majority of votes at a Council meeting.",
+      "date": "1858",
+      "actors": [
+        "Secretary of State in Council"
+      ],
+      "source_ref": {
+        "book": "Government of India Act 1858 (21 & 22 Vict. c. 106), dossier h1858-statutory-evidence.json",
+        "file": "data/research/history/h1858-statutory-evidence.json (git 1acc9fb0)",
+        "physical_pdf_pages": [],
+        "printed_pages": [],
+        "locator": "Dossier operative clause H1858-41, section XLI (41)"
+      },
+      "physical_pdf_page": null,
+      "printed_page": null,
+      "evidence_quote": "The Expenditure of the Revenues of India, both in India and elsewhere, shall be subject to the Control of the Secretary of State in Council",
+      "verification_status": "DOSSIER_CLAIM_ONLY",
+      "qualifications": "Dossier by Researcher2 (1acc9fb0), status RESEARCH_DRAFT_NOT_ACCEPTED; independent review PENDING; PDF page and printed page not located. Parser text, not a visual comparison.",
+      "disputes": [],
+      "exceptions": [],
+      "page_note": "PDF and printed page not located; dossier cites legislation.gov.uk text"
+    },
+    {
+      "id": "MH-07-C016",
+      "subtopic": "Section 11: tenure of Council members",
+      "fact": "Under Section 11 of the 1858 Act, Council members held office during good behaviour and could be removed only on an address of both Houses of Parliament.",
+      "date": "1858",
+      "actors": [
+        "Members of the Council of India"
+      ],
+      "source_ref": {
+        "book": "Government of India Act 1858 (21 & 22 Vict. c. 106), dossier h1858-statutory-evidence.json",
+        "file": "data/research/history/h1858-statutory-evidence.json (git 1acc9fb0)",
+        "physical_pdf_pages": [],
+        "printed_pages": [],
+        "locator": "Dossier operative clause H1858-11, section XI (11)"
+      },
+      "physical_pdf_page": null,
+      "printed_page": null,
+      "evidence_quote": "Every Member of the Council appointed or elected under this Act shall hold his Office during good Behaviour",
+      "verification_status": "DOSSIER_CLAIM_ONLY",
+      "qualifications": "Original 1858 rule only; later amendments not researched. Dossier status RESEARCH_DRAFT_NOT_ACCEPTED.",
+      "disputes": [],
+      "exceptions": [],
+      "page_note": "PDF and printed page not located; dossier cites legislation.gov.uk text"
+    }
+  ],
+  "disputes": [
+    {
+      "id": "MH-07-D001",
+      "topic": "Equality promise vs practice in civil service",
+      "accounts": [
+        "Spectrum (PDF 216): Proclamation's equality an impression; examination rules kept higher services a close preserve of colonisers",
+        "Not yet reconciled with an Indian/subaltern or Banerjee-Dube account"
+      ],
+      "status": "OPEN_FOR_C3"
+    },
+    {
+      "id": "MH-07-D002",
+      "topic": "Interpretation of the 1861 Imperial Legislative Council",
+      "accounts": [
+        "Spectrum (PDF 282): impotent body designed to disguise official measures",
+        "Other scholarly assessments not inspected in this packet"
+      ],
+      "status": "OPEN_FOR_C3"
+    },
+    {
+      "id": "MH-07-D003",
+      "topic": "Section 41 and 11 dossier status",
+      "accounts": [
+        "Dossier h1858-statutory-evidence.json (Researcher2 commit 1acc9fb0): RESEARCH_DRAFT_NOT_ACCEPTED, independent review PENDING",
+        "PDF page and printed page not located; no visual facsimile comparison"
+      ],
+      "status": "BLOCKED_PENDING_INDEPENDENT_STATUTORY_REVIEW"
+    }
+  ],
+  "gaps_for_c3": [
+    "Printed page for TN Class 12 PDF 64 not confirmed (header labels 108 and 109 both present).",
+    "Ilbert Bill year (1883) and 1892 Act year: 1892 confirmed on PDF 283; 1883 not on cited PDF 274.",
+    "Spectrum 2017 not inspected for MH-07 (offset 29).",
+    "Vision 2021 is password-protected: UNREADABLE, not attempted.",
+    "NCERT Part 3 and Grover need OCR routing; not run in this pass.",
+    "Mp-specific 1858 settlement (princely states, MP regional administration) not located in packet.",
+    "Section 41/11 quotes come from the dossier parser text; they are DOSSIER_CLAIM_ONLY until a physical PDF page is located.",
+    "7.ModeratePhase1858-1905.pdf covers Congress 1885-1909, not the 1858 settlement; used only for context, not claims.",
+    "Legacy facts for MH-07 not reconciled in this pass."
+  ],
+  "legacy_facts": []
+}

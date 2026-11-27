@@ -1,0 +1,357 @@
+{
+  "chapter_id": "MH-08",
+  "title": "19th-century socio-religious reform movements",
+  "squad": "SQUAD-02",
+  "legacy_file": null,
+  "legacy_note": "No legacy MH-08 file is used. Source map built from Spectrum 2020 (Socio-Religious Reform Movements, printed pp. 192-193 and following) and Banerjee-Dube (An Inaugural Century / Challenge and Rupture sections). Extraction was keyword-window based (PyMuPDF, 300-char windows); only Spectrum physical pp. 223-224 were read in full. Verification of printed offsets: Spectrum physical 223 = printed 192, 224 = 193, 239 = 208, 246 = 215 (offset -31 confirmed); Banerjee-Dube physical 115 = printed 99, 116 = 100, 119 = 103, 145 = 129 (offset -16 confirmed).",
+  "book_mappings": {
+    "spectrum_2020": {
+      "book": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "Spectrum_Modern_India_2020_Edition.pdf",
+      "status": "PRIMARY_USED",
+      "pdf_pages": [
+        223,
+        224,
+        225,
+        231,
+        237,
+        238,
+        239,
+        242,
+        243,
+        246,
+        248,
+        250,
+        251,
+        261,
+        262,
+        264,
+        265
+      ],
+      "printed_offset": -31,
+      "offset_verified_on_pages": [
+        223,
+        224,
+        239,
+        246
+      ]
+    },
+    "banerjee_dube": {
+      "book": "Ishita Banerjee-Dube, A History of Modern India",
+      "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "status": "PRIMARY_USED",
+      "pdf_pages": [
+        115,
+        116,
+        117,
+        119,
+        203,
+        207,
+        271
+      ],
+      "printed_offset": -16,
+      "offset_verified_on_pages": [
+        115,
+        116,
+        119,
+        145
+      ]
+    }
+  },
+  "subtopics": [
+    "Common ideology of reform movements (rationalism, universalism, humanism)",
+    "Brahmo Samaj (Rammohun Roy)",
+    "Prarthana Samaj",
+    "Arya Samaj (Dayananda Saraswati)",
+    "Ramakrishna Mission / Vedanta (Vivekananda)",
+    "Satyashodhak Samaj (Jyotirao Phule)",
+    "Aligarh movement and Deoband",
+    "Young Bengal (Derozio)",
+    "Theosophical Society (founding; Annie Besant in India not yet claimed)"
+  ],
+  "reusable_assets": {
+    "our_data_file": "data/modern-history/v2/mh-08/our-data.json",
+    "claims_total": 18
+  },
+  "ocr_dependencies": [
+    "NCERT Part 3",
+    "B_L_Grover"
+  ],
+  "ocr_dependencies_note": "Not read in this phase; listed as dependencies per brief.",
+  "out_of_scope_for_mh08": [
+    "Congress foundation (MH-09)",
+    "1857 revolt (MH-06)"
+  ],
+  "c1_status": "RESULT_READY",
+  "step1_locator_extension": {
+    "source_extract": "sq02-step1-mh05-mh06-v1 / sq02-step1-mh07-mh08-v2 (sub-agent locator check; independently re-checked by this session)",
+    "independent_acceptance": "PENDING",
+    "books": [
+      {
+        "book_name": "Spectrum Modern India 2020 Edition",
+        "file": "Spectrum_Modern_India_2020_Edition.pdf",
+        "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+        "locators": [
+          {
+            "chapter_id": "MH-08",
+            "topic": "Ch.8 opener (Socio-Religious Reform Movements: General Features)",
+            "physical_pdf_page": 219,
+            "printed_page": 188,
+            "heading_seen": "Chapter 8 Socio-Religious Reform Movements: General Features",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Opener only; printed 188 visible"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Sati, widow remarriage, age of consent (topic page)",
+            "physical_pdf_page": null,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "Not located; sheet 219 is chapter opener only"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Ch.9 opener and Brahmo Samaj (Rammohan Roy)",
+            "physical_pdf_page": 237,
+            "printed_page": 206,
+            "heading_seen": "Chapter 9 A General Survey of Socio-Cultural Reform Movements",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Brahmo Samaj text seen; printed 206 visible; Prarthana, Arya, Ramakrishna, Satyashodhak, Aligarh, Deoband, Ahmadiyya, Parsi, Sikh not on this sheet"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 2,
+          "NOT_FOUND": 1
+        }
+      },
+      {
+        "book_name": "Spectrum Brief History of Modern India (Rajiv Ahir, 2017)",
+        "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+        "locators": [
+          {
+            "chapter_id": "MH-08",
+            "topic": "Ch.8 opener (Socio-Religious Reform Movements: General Features)",
+            "physical_pdf_page": 237,
+            "printed_page": 209,
+            "heading_seen": "Socio-Religious Reform Movements: General Features",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Printed 209 visible; offset 28 on this page; sati/widow topic not on this sheet"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Sati, widow remarriage, age of consent (topic page)",
+            "physical_pdf_page": null,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "Not located; sheet 237 is chapter opener only"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Ch.9 opener (A General Survey of Socio-Cultural Reform Movements)",
+            "physical_pdf_page": 256,
+            "printed_page": 228,
+            "heading_seen": "A General Survey of Socio- Cultural Reform Movements",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Printed 228 visible; offset 28 on this page; Brahmo text seen; other named movements not on this sheet"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 2,
+          "NOT_FOUND": 1
+        }
+      },
+      {
+        "book_name": "Tamil Nadu Board Class 12 History Modern",
+        "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+        "locators": [
+          {
+            "chapter_id": "MH-08",
+            "topic": "Lesson 8 (sati, widow remarriage, age of consent)",
+            "physical_pdf_page": 45,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "CONFLICT",
+            "note": "Sheet 45 is a Lesson 8 exercise page (Hastings and tariff items); sati/widow content not on it; pair label 75/76 ambiguous"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Lesson 13 (socio-religious reforms)",
+            "physical_pdf_page": 72,
+            "printed_page": null,
+            "heading_seen": "the socio-religious reforms occupy a significant place",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Two-up label 125/124 visible, printed null; widow/age of consent not on this sheet"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Lesson 13 extra: Derozio and Young Bengal (not in brief list)",
+            "physical_pdf_page": 73,
+            "printed_page": null,
+            "heading_seen": "Henry Vivian Derozio and the Young Bengal Movement",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Extra read within budget; pair 127/126 visible, printed null"
+          }
+        ],
+        "status_counts": {
+          "CONFLICT": 1,
+          "VERIFIED_LOCATOR": 2
+        }
+      },
+      {
+        "book_name": "Udaan Modern History 2021",
+        "file": "Udaan_Modern_History_2021.pdf",
+        "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+        "locators": [
+          {
+            "chapter_id": "MH-08",
+            "topic": "Ch.5 Socio-Religious Reform Movements",
+            "physical_pdf_page": 24,
+            "printed_page": 20,
+            "heading_seen": "5. SOCIO-RELIGIOUS REFORM MOVEMENTS",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Printed 20 visible; offset 4 verified; Brahmo and Arya terms in text"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 1
+        }
+      },
+      {
+        "book_name": "Ishita Banerjee-Dube History of Modern India",
+        "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "file_sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+        "locators": [
+          {
+            "chapter_id": "MH-08",
+            "topic": "Ch.3 reform chapter (heading search Ch.3-4)",
+            "physical_pdf_page": 96,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "Bookmark (TOC) entry p96 only; page not read within budget"
+          }
+        ],
+        "status_counts": {
+          "NOT_FOUND": 1
+        }
+      },
+      {
+        "book_name": "Spectrum Revision Notes Ch1 to Ch38",
+        "file": "Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "file_sha256": "65bfed8d911c5f8b8fdf852b6f0117c6dc14587cacb4fe6ab5ef41dee0cd269c",
+        "locators": [
+          {
+            "chapter_id": "MH-08",
+            "topic": "Socio-religious section (heading search)",
+            "physical_pdf_page": null,
+            "printed_page": null,
+            "heading_seen": null,
+            "status": "NOT_FOUND",
+            "note": "No bookmarks; heading search not performed within budget"
+          }
+        ],
+        "status_counts": {
+          "NOT_FOUND": 1
+        }
+      },
+      {
+        "book_name": "13.reformers (sheets 1-8 headings)",
+        "file": "13.reformers.pdf",
+        "file_sha256": "b64b21bda2d47e540f29055d2d2f22cfa33f93c32f4d043298fcb9b0019764be",
+        "locators": [
+          {
+            "chapter_id": "MH-08",
+            "topic": "Socio-Cultural Reform Movements; Brahmo Samaj (Rammohan Roy)",
+            "physical_pdf_page": 1,
+            "printed_page": null,
+            "heading_seen": "Socio- Cultural Reform Movements",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Heading-level snippet read; Brahmo Samaj text on sheet"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Brahmo Samaj (Debendranath Tagore, Tattvabodhini Sabha)",
+            "physical_pdf_page": 2,
+            "printed_page": null,
+            "heading_seen": "Maharishi Debendranath Tagore",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Heading-level snippet only"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Young Bengal / Derozians",
+            "physical_pdf_page": 3,
+            "printed_page": null,
+            "heading_seen": "the Derozians carried forward Rammohan Roy",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Heading-level snippet only"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Satyashodhak (not seen in 150-char snippet; Kesari text)",
+            "physical_pdf_page": 4,
+            "printed_page": null,
+            "heading_seen": "He was also the first editor of Kesari",
+            "status": "NOT_FOUND",
+            "note": "Satyashodhak not confirmed; keyword not checked on full sheet"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Arya Samaj (Dayananda, D.A.V. schools)",
+            "physical_pdf_page": 5,
+            "printed_page": null,
+            "heading_seen": "Dayananda Anglo-Vedic (D.A.V.) schools",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Heading-level snippet only"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "SNDP / Sree Narayana Guru (extra, not in brief list)",
+            "physical_pdf_page": 6,
+            "printed_page": null,
+            "heading_seen": "the Aruvippuram Kshetra Yogam was formed",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Extra sheet within headings scope"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Ahmadiyya (Mirza Ghulam Ahmad); Sir Syed text",
+            "physical_pdf_page": 7,
+            "printed_page": null,
+            "heading_seen": "The Ahmadiyya community is the only Islamic sect",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Ahmadiyya confirmed; Aligarh not confirmed in snippet"
+          },
+          {
+            "chapter_id": "MH-08",
+            "topic": "Theosophical Society (Annie Besant, Olcott)",
+            "physical_pdf_page": 8,
+            "printed_page": null,
+            "heading_seen": "election of Annie Besant (1847- 1933)",
+            "status": "VERIFIED_LOCATOR",
+            "note": "Heading-level snippet only; 'Theosophical' not in snippet"
+          }
+        ],
+        "status_counts": {
+          "VERIFIED_LOCATOR": 7,
+          "NOT_FOUND": 1
+        }
+      }
+    ],
+    "ocr_pending": [
+      "15.tribalandpeasantsrevolt.pdf (MH-05): no text layer, OCR pending; only title page status recorded",
+      "5.Viceroys1856-1948infographics.pdf",
+      "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (MH-06): OCR pending; not extracted"
+    ],
+    "not_found_notes": [
+      "MH-08: sati/widow/age of consent topic pages not located in Spectrum 2020 Ch.8, Spectrum 2017 Ch.8; TN Lesson 8 sheet 45 is CONFLICT",
+      "MH-08: Prarthana, Ramakrishna, Satyashodhak, Aligarh/Deoband, Parsi, Sikh not located on checked sheets (Spectrum 2020 sheet 237, Spectrum 2017 sheet 256, 13.reformers sheets 1-8 snippets)",
+      "MH-08: Banerjee-Dube Ch.3 (sheet 96, TOC only) and Ch.4 reform headings not located; Spectrum Revision Notes socio-religious section not searched"
+    ]
+  }
+}
