@@ -238,6 +238,16 @@
     ],
     "note": "The five ab3c805f Step 2 artifacts and the squad manifest are preserved byte for byte. They are not promoted. step2-validation.json is also held because it belongs to the same premature draft."
   },
+  "free_model_second_pass": {
+    "state": "COMPLETED",
+    "provider": "antigravity",
+    "model": "gemini-3.8-flash-high",
+    "task_id": "node:delegated-task:command%3Amcp%3Abe5d0304-b63f-4549-a441-9fd1f69c13f4%3Adelegate-task%3Alane5-step1-free-model-audit-341df308",
+    "scope": "Six machine checks only: offset arithmetic, Tamil Nadu two-up layout, canonical blocker labels, MH-20 zero dedicated ranges, stage flags, dash scan.",
+    "result": "PASS_6_OF_6_ZERO_FINDINGS",
+    "independent_acceptance": false,
+    "note": "Free-route model second pass on the eight authored files. It did not read historical passages and is not independent acceptance."
+  },
   "term_hits": {
     "state": "INHERITED_NOT_REVERIFIED",
     "note": "The step1_full_sources keyword lists predate this pass. They are retained as discovery leads, not as verified page citations."
