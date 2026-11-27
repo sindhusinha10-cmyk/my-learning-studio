@@ -41,7 +41,7 @@
 ## Prompt B: Evidence-Backed Book TOC & Chapter Skeleton Proposal (`MH-01..20` Reconciliation)
 
 - **Target Actor / Owner:** `deepai-avd` / `chief` coordinated skeleton worker (operating strictly on its own session-assigned branch)
-- **Model Selection (`R2-067` Zero-Theos Trial):** Primary trial `DeepSeek V4.1 Flash 1017`; alternate structured-text trial `Qwen 3.8 Flash`. (`Claude Haiku 5.5` and `GPT-6 Luna` are reserved strictly for gated Step 3 teaching/critic trials, NOT Step 1 mapping.)
+- **Model Selection (`R2-067` / `R2-071` Zero-Theos Trial):** Primary trial `DeepSeek V4.1 Flash 1017`; alternate structured-text trial `Qwen 3.8 Flash`. (`Claude Haiku 5.5` and `GPT-6 Luna` are also permitted for source-grounded Step 1 trials per `R2-071` Point 6, selected by measured trial output.)
 - **Verified Inputs:**
   - `work/factory/evidence/STEP1-SOURCE-INDEX-AND-READER-ARCHITECTURE.md`
   - `work/factory/evidence/BOOK-MAP-SPECTRUM-2020-MODERN.md` (`c9eae14afbc5`)

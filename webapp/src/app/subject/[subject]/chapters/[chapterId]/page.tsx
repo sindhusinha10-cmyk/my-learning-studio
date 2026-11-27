@@ -142,10 +142,36 @@ const CHAPTER_REGISTRY: Record<string, ChapterRecord> = {
 export default async function ChapterDetail({ params }: ChapterDetailProps) {
   const { subject, chapterId } = await params;
   const chId = chapterId.replace(/^0+/, '') || chapterId;
-  const chapter = CHAPTER_REGISTRY[chapterId] || CHAPTER_REGISTRY[chId] || CHAPTER_REGISTRY['16'];
+  const chapter = CHAPTER_REGISTRY[chapterId] || CHAPTER_REGISTRY[chId];
+
+  if (!chapter) {
+    return (
+      <div className="min-h-screen bg-parchment-50 p-8 font-sans">
+        <div className="max-w-2xl mx-auto bg-white border border-parchment-200 rounded-xl p-6 space-y-4">
+          <div className="text-xs font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded inline-block">
+            STEP_1_OPEN | NOT_YET_ACCEPTED
+          </div>
+          <h1 className="text-xl font-bold text-ink-900">
+            Chapter `{chapterId}` (`{subject}`) is not an accepted showcase chapter
+          </h1>
+          <p className="text-sm text-ink-600">
+            Silent fallback to legacy Chapter 16 has been removed (`R2-069` / `R2-071`). Check live Step 1-3 stage status, candidate skeleton, and source blockers in the Modern History Evidence view.
+          </p>
+          <div className="flex gap-3">
+            <Link href="/subject/history/modern" className="px-3.5 py-2 rounded-lg bg-ink-900 text-white text-xs font-semibold">
+              Open Live Modern History Evidence
+            </Link>
+            <Link href={`/subject/${subject}`} className="px-3.5 py-2 rounded-lg border border-parchment-200 text-xs font-semibold">
+              Back to {subject}
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
   
-  // Load real chapter content from file system
-  const markdownData = loadChapterMarkdown(subject, chapterId) || loadChapterMarkdown('history', '16') || loadChapterMarkdown(subject, '01a');
+  // Load real chapter content from file system without silent Chapter 16 fallback
+  const markdownData = loadChapterMarkdown(subject, chapterId);
   const renderedHtml = markdownData?.content || '';
 
   const getStatusConfig = (status: string) => {

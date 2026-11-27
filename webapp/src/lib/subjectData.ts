@@ -104,11 +104,11 @@ export const SUBJECTS_DATA: Record<string, Subject> = {
   history: {
     slug: 'history',
     name: 'History & Culture',
-    description: 'Ancient, Medieval, Modern & Madhya Pradesh Regional Freedom Struggle',
+    description: 'Modern History Rebuild (MH-01 to MH-20, Step 1 Open - view live evidence at /subject/history/modern)',
     color: 'amber',
-    totalChapters: 28,
-    completedChapters: 12,
-    progress: 45,
+    totalChapters: 20,
+    completedChapters: 0,
+    progress: 0,
     status: 'active',
     parts: [
       { number: 1, name: 'Ancient India', chapters: 8 },

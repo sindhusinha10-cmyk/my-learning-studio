@@ -90,15 +90,13 @@ const SUBJECTS: Subject[] = [
   {
     name: 'History',
     slug: 'history',
-    progress: 45,
-    totalChapters: 28,
-    completedChapters: 12,
+    progress: 0,
+    totalChapters: 20,
+    completedChapters: 0,
     status: 'active',
     color: 'gold',
     parts: [
-      { number: 1, name: 'Ancient India', chapters: 8 },
-      { number: 2, name: 'Medieval India', chapters: 8 },
-      { number: 3, name: 'Modern India', chapters: 12 },
+      { number: 1, name: 'Modern India Rebuild (MH-01 to MH-20, Step 1 Open)', chapters: 20 },
     ],
   },
   {
@@ -301,6 +299,27 @@ export default function Home() {
 
       {/* MAIN WORKSPACE CONTENT */}
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        {/* LIVE MODERN HISTORY EVIDENCE BANNER */}
+        <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
+          <div className="text-xs text-amber-950">
+            <span className="font-bold">Modern History Rebuild (`STEP_1_OPEN`, 0/20 Accepted):</span> View live 25-PDF Source Coverage, `MH-01..20` Step 1-3 Matrix, Candidate Skeleton, and 5-Lane Status.
+          </div>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/subject/history/modern"
+              className="px-3 py-1.5 rounded-lg bg-ink-900 text-white text-xs font-semibold hover:bg-ink-800"
+            >
+              Open Live Modern History Evidence
+            </Link>
+            <Link
+              href="/owner"
+              className="px-3 py-1.5 rounded-lg bg-white border border-amber-300 text-amber-950 text-xs font-semibold hover:bg-amber-100"
+            >
+              Owner Fleet Console
+            </Link>
+          </div>
+        </div>
+
         {/* METRICS ROW */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <StatCard 

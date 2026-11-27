@@ -176,6 +176,12 @@ export default function SubjectDetail({ subjectSlug }: SubjectDetailProps) {
           ))}
           
           <div className="pt-4 px-2 py-1 text-xs font-semibold text-ink-500 uppercase tracking-wider">{subject.name} Sections</div>
+          {subjectSlug === 'history' && (
+            <Link href="/subject/history/modern" className="sidebar-link bg-amber-50 border border-amber-200 text-amber-950 font-semibold">
+              <Layers className="w-5 h-5 text-amber-700" />
+              <span>Live Step 1-3 Evidence</span>
+            </Link>
+          )}
           <Link href={`/subject/${subjectSlug}`} className={cn('sidebar-link', viewMode === 'overview' && 'sidebar-link-active')} onClick={() => setViewMode('overview')}>
             <LayoutDashboard className="w-5 h-5" />
             <span>Overview</span>

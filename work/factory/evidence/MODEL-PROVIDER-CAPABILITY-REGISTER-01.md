@@ -36,8 +36,8 @@ Basis: Four Owner-supplied screenshots transcribed in `work/factory/coordination
 | `DeepSeek V4.1 Flash 1017` | Primary Step 1 trial: source/topic coverage, structured reasoning, block-to-heading ID mapping | Unverified (`TEXT_TRIAL_ONLY`) | **`TRIAL_ELIGIBLE_STEP1`** (Prompt A/B) |
 | `GLM 5.3 Flash` | Independent trial critic of TOC/source omissions, placements, and schema review | Unverified (`TEXT_TRIAL_ONLY`) | **`TRIAL_ELIGIBLE_STEP1`** (Prompt C) |
 | `Qwen 3.8 Flash` | Alternate structured extraction/heading classification & multilingual check | **`VISION_OCR_UNVERIFIED`** (name does not prove vision) | **`TRIAL_ELIGIBLE_STEP1_ALT`** (use local OCR for scans) |
-| `Claude Haiku 5.5` | Teacher-style narrative/rewrite pilot **AFTER** validated inputs & Step 1/2 gates | Unverified (`PROSE_TRIAL_ONLY`) | **`RESERVED_FOR_GATED_STEP3`** |
-| `GPT-6 Luna` | Alternate teaching/structure critic or synthesis pilot (compare vs `Claude Haiku 5.5`) | Unverified (`PROSE_TRIAL_ONLY`) | **`RESERVED_FOR_GATED_STEP3`** |
+| `Claude Haiku 5.5` | Source-grounded Step 1 / 2 / 3 trial (`R2-071` Point 6 supersedes rigid Step 3 restriction; judge by small measured trial) | Unverified (`TEXT_TRIAL_ONLY`) | **`TRIAL_ELIGIBLE_STEP1_TO_3`** |
+| `GPT-6 Luna` | Source-grounded Step 1 / 2 / 3 trial or alternate critic (`R2-071` Point 6 supersedes rigid Step 3 restriction) | Unverified (`TEXT_TRIAL_ONLY`) | **`TRIAL_ELIGIBLE_STEP1_TO_3`** |
 | `MiniMax M3.1 Flash` | Reserve independent review / coding / organization trial | Unverified | **`RESERVE_TRIAL`** |
 | `MiMo 2.6 Flash` | Reserve independent review / coding / organization trial | Unverified | **`RESERVE_TRIAL`** |
 | `MiMo 2.6 Pro` | Reserve independent review / coding / organization trial | Unverified | **`RESERVE_TRIAL`** |
