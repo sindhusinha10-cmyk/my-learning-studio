@@ -1,0 +1,58 @@
+{
+  "chapter_id": "MH-20",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "map_scope": "chapter routing plus selected source windows, not comprehensive closure",
+  "books_mapped": 5,
+  "pages_inspected_ranges": [
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 504,
+      "observed_printed_page": "473",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 640,
+      "observed_printed_page": "609",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 640,
+      "observed_printed_page": "609",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    }
+  ],
+  "ocr_pending": [
+    "SRC-MOD-08 Grover, watermark-only text layer; OCR not performed",
+    "SRC-MOD-09 NCERT Part III body, custom-font garbled in pypdf; OCR pending",
+    "Relevant scanned supplements and slides in source_refs remain OCR_PENDING"
+  ],
+  "validator_checks": {
+    "json_syntax_valid": true,
+    "no_guessed_offsets": true,
+    "quoted_windows_exactly_matched_to_pdf": true,
+    "formal_schema_validation": "NOT_RUN_NO_SQUAD_SCHEMA_PROVIDED",
+    "zero_dash": true
+  },
+  "open_notes": [
+    "All individual names and events listed in the Squad 5 prompt need authoritative regional sources and remain unverified.",
+    "MP GK source corpus absent; no replacement source inferred.",
+    "Bhopal merger and the 1956 state-formation dates require official documents.",
+    "Tripuri, flag and jungle satyagraha, Praja Mandal and regional Quit India coverage require reliable records.",
+    "Tantya Bhil/Tantya Mama naming, biography and folklore boundaries require specialist source criticism.",
+    "National-source references do not close regional coverage.",
+    "No independent reviewer has checked maps or excerpts.",
+    "Book-wide Step 1 remains OPEN.",
+    "No independent review.",
+    "Step 3 not authorized."
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "chapter_id": "MH-18",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "map_scope": "chapter routing plus selected source windows, not comprehensive closure",
+  "books_mapped": 7,
+  "pages_inspected_ranges": [
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 503,
+      "observed_printed_page": "472",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 504,
+      "observed_printed_page": "473",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 504,
+      "observed_printed_page": "473",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 505,
+      "observed_printed_page": "474",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 507,
+      "observed_printed_page": "476",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 522,
+      "observed_printed_page": "491",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 528,
+      "observed_printed_page": "497",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 531,
+      "observed_printed_page": "500",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    }
+  ],
+  "ocr_pending": [
+    "SRC-MOD-08 Grover, watermark-only text layer; OCR not performed",
+    "SRC-MOD-09 NCERT Part III body, custom-font garbled in pypdf; OCR pending",
+    "Relevant scanned supplements and slides in source_refs remain OCR_PENDING"
+  ],
+  "validator_checks": {
+    "json_syntax_valid": true,
+    "no_guessed_offsets": true,
+    "quoted_windows_exactly_matched_to_pdf": true,
+    "formal_schema_validation": "NOT_RUN_NO_SQUAD_SCHEMA_PROVIDED",
+    "zero_dash": true
+  },
+  "open_notes": [
+    "Read the Indian Independence Act 1947 and verify sections and commencement from primary legislation.",
+    "Verify Cabinet Mission wording and grouping dispute against original plan and constitutional records.",
+    "Verify Wavell Plan, Shimla Conference, CR Formula and Desai-Liaquat Pact with primary or scholarly sources.",
+    "Radcliffe boundary process, displacement, violence and rehabilitation need additional sources and careful framing.",
+    "Bhopal accession, merger movement, administrative merger date and MP formation date need official records and regional sources.",
+    "Distinguish accession from later integration and constitutional reorganization.",
+    "No independent reviewer has checked maps or excerpts.",
+    "Book-wide Step 1 remains OPEN.",
+    "No independent review.",
+    "Step 3 not authorized."
+  ]
+}

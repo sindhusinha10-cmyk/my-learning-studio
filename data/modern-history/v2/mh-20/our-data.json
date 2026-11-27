@@ -1,0 +1,73 @@
+{
+  "chapter_id": "MH-20",
+  "title": "Madhya Pradesh and Subaltern Freedom Fighters Chronicle (1818-1956)",
+  "dataset_status": "DRAFT_PARTIAL_EXTRACTION_SOURCE_VALIDATION_PENDING",
+  "independent_acceptance": "PENDING",
+  "claims": [
+    {
+      "id": "CLM-MH20-001",
+      "heading": "Central Provinces mention",
+      "claim_type": "SOURCE_TEXT_EXTRACT",
+      "source_id": "SRC-MOD-01",
+      "source_title": "A Brief History of Modern India",
+      "edition": "2020 printing",
+      "source_pdf": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 504,
+      "printed_page_label_observed": "473",
+      "verification_tier": "SENTENCE_WINDOW_READ",
+      "quote": "Section-A: Madras, Bombay, Central Provinces, United Provinces, Bihar and Orissa",
+      "quote_word_count": 10,
+      "qualifications": "National constitutional summary only; not a regional history claim.",
+      "verification": "Exact text-layer substring matched on cited physical sheet after whitespace normalization. It is not independent historical fact verification.",
+      "rights": "Internal inspection only; short excerpt retained for provenance."
+    },
+    {
+      "id": "CLM-MH20-002",
+      "heading": "Bhopal listing",
+      "claim_type": "SOURCE_TEXT_EXTRACT",
+      "source_id": "SRC-MOD-01",
+      "source_title": "A Brief History of Modern India",
+      "edition": "2020 printing",
+      "source_pdf": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 640,
+      "printed_page_label_observed": "609",
+      "verification_tier": "SENTENCE_WINDOW_READ",
+      "quote": "Himachal Pradesh, Vindhya Pradesh, Manipur, Tripura, Bhopal",
+      "quote_word_count": 7,
+      "qualifications": "Source lists Bhopal among Part-C territories; does not establish merger or formation dates.",
+      "verification": "Exact text-layer substring matched on cited physical sheet after whitespace normalization. It is not independent historical fact verification.",
+      "rights": "Internal inspection only; short excerpt retained for provenance."
+    },
+    {
+      "id": "CLM-MH20-003",
+      "heading": "Integration text fragment",
+      "claim_type": "SOURCE_TEXT_EXTRACT",
+      "source_id": "SRC-MOD-01",
+      "source_title": "A Brief History of Modern India",
+      "edition": "2020 printing",
+      "source_pdf": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 640,
+      "printed_page_label_observed": "609",
+      "verification_tier": "SENTENCE_WINDOW_READ",
+      "quote": "39 states of Orissa and Chhattisgarh were incorporated into Central Provinces, Orissa.",
+      "quote_word_count": 12,
+      "qualifications": "Source wording unclear; source-text fragment only, no MP inference.",
+      "verification": "Exact text-layer substring matched on cited physical sheet after whitespace normalization. It is not independent historical fact verification.",
+      "rights": "Internal inspection only; short excerpt retained for provenance."
+    }
+  ],
+  "disputes": [],
+  "gaps_for_c3": [
+    "All individual names and events listed in the Squad 5 prompt need authoritative regional sources and remain unverified.",
+    "MP GK source corpus absent; no replacement source inferred.",
+    "Bhopal merger and the 1956 state-formation dates require official documents.",
+    "Tripuri, flag and jungle satyagraha, Praja Mandal and regional Quit India coverage require reliable records.",
+    "Tantya Bhil/Tantya Mama naming, biography and folklore boundaries require specialist source criticism.",
+    "National-source references do not close regional coverage.",
+    "No independent reviewer has checked maps or excerpts."
+  ],
+  "scope_note": "Narrow source-text excerpt ledger only. Legacy our-data chapters use a different numbering scheme and were not promoted. This is not complete chapter data or a book-wide Step 1 pass."
+}

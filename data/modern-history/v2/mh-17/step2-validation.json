@@ -1,0 +1,21 @@
+{
+  "chapter_id": "MH-17",
+  "step": 2,
+  "status": "RESULT_READY",
+  "dataset_state": "DRAFT_PARTIAL_EXTRACTION_SOURCE_VALIDATION_PENDING",
+  "independent_acceptance": "PENDING",
+  "claim_count": 4,
+  "quote_substring_pass_count": 4,
+  "scratch_restore_pass": true,
+  "backup_sha256": "5857e1d0b327407244deb2ed72ad6a595599e234e48a2fcd6d2dd3bdb28e47ed",
+  "backup_bytes": 5351,
+  "disputes_open": [],
+  "zero_dash": true,
+  "gaps_for_c3_count": 6,
+  "open_notes": [
+    "Technical quote checks do not establish historical accuracy.",
+    "Partial excerpts do not satisfy complete topic/source coverage.",
+    "No complete-data.json or Step 3 file was created.",
+    "Book-wide Step 1 remains OPEN; acceptance is PENDING."
+  ]
+}

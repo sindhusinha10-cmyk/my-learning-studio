@@ -1,0 +1,171 @@
+{
+  "chapter_id": "MH-19",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "map_scope": "chapter routing plus selected source windows, not comprehensive closure",
+  "books_mapped": 6,
+  "pages_inspected_ranges": [
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 588,
+      "observed_printed_page": "557",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 588,
+      "observed_printed_page": "557",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 588,
+      "observed_printed_page": "557",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 588,
+      "observed_printed_page": "557",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 589,
+      "observed_printed_page": "558",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 589,
+      "observed_printed_page": "558",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 591,
+      "observed_printed_page": "560",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 595,
+      "observed_printed_page": "564",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 596,
+      "observed_printed_page": "565",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 598,
+      "observed_printed_page": "567",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 598,
+      "observed_printed_page": "567",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 600,
+      "observed_printed_page": "569",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 601,
+      "observed_printed_page": "570",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 601,
+      "observed_printed_page": "570",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 545,
+      "observed_printed_page": "514",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 546,
+      "observed_printed_page": "515",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 547,
+      "observed_printed_page": "516",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    }
+  ],
+  "ocr_pending": [
+    "SRC-MOD-08 Grover, watermark-only text layer; OCR not performed",
+    "SRC-MOD-09 NCERT Part III body, custom-font garbled in pypdf; OCR pending",
+    "Relevant scanned supplements and slides in source_refs remain OCR_PENDING"
+  ],
+  "validator_checks": {
+    "json_syntax_valid": true,
+    "no_guessed_offsets": true,
+    "quoted_windows_exactly_matched_to_pdf": true,
+    "formal_schema_validation": "NOT_RUN_NO_SQUAD_SCHEMA_PROVIDED",
+    "zero_dash": true
+  },
+  "open_notes": [
+    "Spectrum 2020 p.557 says Hickey’s paper began in 1780 and was seized in 1872. Preserve as an internal chronology anomaly; do not teach 1872 as settled.",
+    "1908, 1910 and 1931 press laws and repeal chronology remain unchecked.",
+    "Separate Macaulay Minute, contemporaneous resolution and later interpretations using primary documents.",
+    "Verify dates, titles and recommendations of Hunter, 1904 Act, Sadler, Hartog, Wardha and Sargent against original reports.",
+    "Judiciary is routed to Ch.26 but not mapped at subsection level; primary laws and court records needed.",
+    "Assess administrative objectives and Indian appropriation through scholarship and primary sources.",
+    "Current NEP and criminal-law links need dated official documents.",
+    "No independent reviewer has checked maps or excerpts.",
+    "Book-wide Step 1 remains OPEN.",
+    "No independent review.",
+    "Step 3 not authorized."
+  ]
+}

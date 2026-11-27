@@ -1,0 +1,183 @@
+{
+  "chapter_id": "MH-20",
+  "title": "Madhya Pradesh and Subaltern Freedom Fighters Chronicle (1818-1956)",
+  "artifact_status": "DRAFT_RESULT_READY_STEP1_OPEN",
+  "independent_acceptance": "PENDING",
+  "scope_basis": "Squad 5 assignment and proposed candidate skeleton; not an accepted final TOC.",
+  "legacy_crosswalk": [
+    "H26 partial; H25 colonial-state material is not adopted without source traceability."
+  ],
+  "coverage_method": "Book maps establish chapter or lesson routing, not body completeness. Only specified PDF sheet windows were directly read. Printed page labels are observed independently of physical PDF sheets.",
+  "source_refs": [
+    {
+      "source_id": "SRC-MOD-01",
+      "filename": "Spectrum_Modern_India_2020_Edition.pdf",
+      "edition_or_identity": "Spectrum 2020 printing",
+      "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "physical_pdf_sheets": 879,
+      "locator": "Ch.24 p.473/sheet 504; Ch.34 p.609/sheet 640.",
+      "inspection_scope": "Selected mentions read, not MP-specific narrative.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-02",
+      "filename": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "edition_or_identity": "Spectrum 2017 printing",
+      "sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "physical_pdf_sheets": 805,
+      "locator": "Ch.34 opening p.679/sheet 701.",
+      "inspection_scope": "Chapter opening only.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-05",
+      "filename": "Udaan_Modern_History_2021.pdf",
+      "edition_or_identity": "Udaan 2021",
+      "sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "physical_pdf_sheets": 104,
+      "locator": "Ch.22 index heading at printed p.89; exact physical sheet not directly observed in this pass.",
+      "inspection_scope": "Index title only; do not treat as a verified tribal reference.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Udaan_Modern_History_2021.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-25",
+      "filename": "15.tribalandpeasantsrevolt.pdf",
+      "edition_or_identity": "15.tribalandpeasantsrevolt.pdf",
+      "sha256": "f4c4243bef941c5d14d8357b406530aeabdeb2898a246352bd33760a765a50dd",
+      "physical_pdf_sheets": 2,
+      "locator": "Two scanned sheets.",
+      "inspection_scope": "OCR pending.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/15.tribalandpeasantsrevolt.pdf"
+    },
+    {
+      "source_id": "SRC-MPGK-MISSING",
+      "filename": null,
+      "edition_or_identity": "MP GK corpus unavailable",
+      "sha256": null,
+      "physical_pdf_sheets": 0,
+      "locator": null,
+      "inspection_scope": "No history/resource/mp_gk directory in lane5 worktree.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/mp_gk/"
+    }
+  ],
+  "step1_skeleton": [
+    {
+      "heading": "Regional setting and jurisdictional changes",
+      "status": "PROPOSED_SCOPE",
+      "locator_or_limit": "Requires accepted boundary and regional evidence.",
+      "conceptual_questions": [
+        "How do Mahakoshal, Malwa/Madhya Bharat, Vindhya Pradesh and Bhopal histories relate without flattening distinct political contexts?",
+        "Which dates and biographies can be traced to primary records or responsible regional scholarship?",
+        "What evidence establishes the Bhopal transition and 1956 reorganization?"
+      ]
+    },
+    {
+      "heading": "Company-era and 1857 resistance",
+      "status": "BLOCKED_MISSING_REGIONAL_SOURCE",
+      "locator_or_limit": "Prompt names are scope candidates, not verified facts.",
+      "conceptual_questions": [
+        "How do Mahakoshal, Malwa/Madhya Bharat, Vindhya Pradesh and Bhopal histories relate without flattening distinct political contexts?",
+        "Which dates and biographies can be traced to primary records or responsible regional scholarship?",
+        "What evidence establishes the Bhopal transition and 1956 reorganization?"
+      ]
+    },
+    {
+      "heading": "Tribal resistance and local archives",
+      "status": "BLOCKED_MISSING_REGIONAL_SOURCE",
+      "locator_or_limit": "No MP tribal source; two-sheet slide is OCR pending.",
+      "conceptual_questions": [
+        "How do Mahakoshal, Malwa/Madhya Bharat, Vindhya Pradesh and Bhopal histories relate without flattening distinct political contexts?",
+        "Which dates and biographies can be traced to primary records or responsible regional scholarship?",
+        "What evidence establishes the Bhopal transition and 1956 reorganization?"
+      ]
+    },
+    {
+      "heading": "National movement across princely and provincial territories",
+      "status": "BLOCKED_MISSING_REGIONAL_SOURCE",
+      "locator_or_limit": "Tripuri, satyagrahas and Praja Mandals require inspected evidence.",
+      "conceptual_questions": [
+        "How do Mahakoshal, Malwa/Madhya Bharat, Vindhya Pradesh and Bhopal histories relate without flattening distinct political contexts?",
+        "Which dates and biographies can be traced to primary records or responsible regional scholarship?",
+        "What evidence establishes the Bhopal transition and 1956 reorganization?"
+      ]
+    },
+    {
+      "heading": "Bhopal integration and 1956 reorganization",
+      "status": "BLOCKED_MISSING_REGIONAL_SOURCE",
+      "locator_or_limit": "No official or MP regional source inspected; dates unresolved.",
+      "conceptual_questions": [
+        "How do Mahakoshal, Malwa/Madhya Bharat, Vindhya Pradesh and Bhopal histories relate without flattening distinct political contexts?",
+        "Which dates and biographies can be traced to primary records or responsible regional scholarship?",
+        "What evidence establishes the Bhopal transition and 1956 reorganization?"
+      ]
+    },
+    {
+      "heading": "Narrow national-source mentions",
+      "status": "BODY_INSPECTED_NARROW",
+      "locator_or_limit": "Spectrum 2020 p.473/sheet 504 names Central Provinces in Group A; p.609/sheet 640 lists Bhopal among Part-C territories. These do not establish a regional chronology.",
+      "conceptual_questions": [
+        "How do Mahakoshal, Malwa/Madhya Bharat, Vindhya Pradesh and Bhopal histories relate without flattening distinct political contexts?",
+        "Which dates and biographies can be traced to primary records or responsible regional scholarship?",
+        "What evidence establishes the Bhopal transition and 1956 reorganization?"
+      ]
+    }
+  ],
+  "goal_questions": [
+    "How do Mahakoshal, Malwa/Madhya Bharat, Vindhya Pradesh and Bhopal histories relate without flattening distinct political contexts?",
+    "Which dates and biographies can be traced to primary records or responsible regional scholarship?",
+    "What evidence establishes the Bhopal transition and 1956 reorganization?"
+  ],
+  "inspected_body_windows": [
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 504,
+      "observed_printed_page": "473",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 640,
+      "observed_printed_page": "609",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 640,
+      "observed_printed_page": "609",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    }
+  ],
+  "gaps_for_c3": [
+    "All individual names and events listed in the Squad 5 prompt need authoritative regional sources and remain unverified.",
+    "MP GK source corpus absent; no replacement source inferred.",
+    "Bhopal merger and the 1956 state-formation dates require official documents.",
+    "Tripuri, flag and jungle satyagraha, Praja Mandal and regional Quit India coverage require reliable records.",
+    "Tantya Bhil/Tantya Mama naming, biography and folklore boundaries require specialist source criticism.",
+    "National-source references do not close regional coverage.",
+    "No independent reviewer has checked maps or excerpts."
+  ],
+  "open_disputes": [],
+  "source_limits": [
+    "Spectrum 2017 body pages were not inspected in this pass.",
+    "Banerjee-Dube, Tamil Nadu and Udaan references are map-level routing only except where noted.",
+    "Grover OCR pending; NCERT body extraction unreliable; scanned slides OCR pending.",
+    "history/resource/mp_gk/ absent from lane5 worktree.",
+    "Selected pages do not close book-wide source or topic coverage."
+  ],
+  "book_wide_gate": {
+    "status": "STEP_1_OPEN",
+    "independent_review": "PENDING",
+    "step3_authorized": false
+  }
+}

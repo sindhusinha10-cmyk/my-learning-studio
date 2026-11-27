@@ -1,0 +1,41 @@
+{
+  "manifest_id": "SQUAD-05-BACKUP-MANIFEST",
+  "revision": 1,
+  "status": "RESULT_READY_DRAFT",
+  "hash_algorithm": "SHA-256 over exact UTF-8 bytes with LF line endings",
+  "backup_root": "data/modern-history/v2/backup/our-data",
+  "chapters": {
+    "MH-17": {
+      "path": "data/modern-history/v2/backup/our-data/mh-17.json",
+      "source_path": "data/modern-history/v2/mh-17/our-data.json",
+      "sha256": "5857e1d0b327407244deb2ed72ad6a595599e234e48a2fcd6d2dd3bdb28e47ed",
+      "bytes": 5351,
+      "line_endings": "LF",
+      "byte_identical_to_source": true
+    },
+    "MH-18": {
+      "path": "data/modern-history/v2/backup/our-data/mh-18.json",
+      "source_path": "data/modern-history/v2/mh-18/our-data.json",
+      "sha256": "fda71b67488dfa09306a7410ff8e9be1fef76f4576772e446005dbb7546081ae",
+      "bytes": 9461,
+      "line_endings": "LF",
+      "byte_identical_to_source": true
+    },
+    "MH-19": {
+      "path": "data/modern-history/v2/backup/our-data/mh-19.json",
+      "source_path": "data/modern-history/v2/mh-19/our-data.json",
+      "sha256": "23c206577ab715baee9af6831257e9f9128a89f664eb6059adeae9e907553890",
+      "bytes": 18782,
+      "line_endings": "LF",
+      "byte_identical_to_source": true
+    },
+    "MH-20": {
+      "path": "data/modern-history/v2/backup/our-data/mh-20.json",
+      "source_path": "data/modern-history/v2/mh-20/our-data.json",
+      "sha256": "2bac216387f0a55fd36646424171edb63975a947537d8e67978bffb871fc2fe2",
+      "bytes": 4220,
+      "line_endings": "LF",
+      "byte_identical_to_source": true
+    }
+  }
+}

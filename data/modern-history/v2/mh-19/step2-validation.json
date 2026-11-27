@@ -1,0 +1,24 @@
+{
+  "chapter_id": "MH-19",
+  "step": 2,
+  "status": "RESULT_READY",
+  "dataset_state": "DRAFT_PARTIAL_EXTRACTION_SOURCE_VALIDATION_PENDING",
+  "independent_acceptance": "PENDING",
+  "claim_count": 17,
+  "quote_substring_pass_count": 17,
+  "scratch_restore_pass": true,
+  "backup_sha256": "23c206577ab715baee9af6831257e9f9128a89f664eb6059adeae9e907553890",
+  "backup_bytes": 18782,
+  "disputes_open": [
+    "MH19-D-01",
+    "MH19-D-02"
+  ],
+  "zero_dash": true,
+  "gaps_for_c3_count": 8,
+  "open_notes": [
+    "Technical quote checks do not establish historical accuracy.",
+    "Partial excerpts do not satisfy complete topic/source coverage.",
+    "No complete-data.json or Step 3 file was created.",
+    "Book-wide Step 1 remains OPEN; acceptance is PENDING."
+  ]
+}

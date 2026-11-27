@@ -1,0 +1,256 @@
+{
+  "chapter_id": "MH-18",
+  "title": "Post-War Transfers, Cabinet Mission, Partition, Independence and Integration (1944-1948)",
+  "artifact_status": "DRAFT_RESULT_READY_STEP1_OPEN",
+  "independent_acceptance": "PENDING",
+  "scope_basis": "Squad 5 assignment and proposed candidate skeleton; not an accepted final TOC.",
+  "legacy_crosswalk": [
+    "H24",
+    "H25 integration overlap"
+  ],
+  "coverage_method": "Book maps establish chapter or lesson routing, not body completeness. Only specified PDF sheet windows were directly read. Printed page labels are observed independently of physical PDF sheets.",
+  "source_refs": [
+    {
+      "source_id": "SRC-MOD-01",
+      "filename": "Spectrum_Modern_India_2020_Edition.pdf",
+      "edition_or_identity": "Spectrum 2020 printing",
+      "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "physical_pdf_sheets": 879,
+      "locator": "Ch.24 p.462/sheet 493; Ch.25 p.491/sheet 522. Body samples pp.472-476/sheets 503-507; pp.491, 493-497, 500/sheets 522, 524-528, 531.",
+      "inspection_scope": "Chapter openings plus selected body windows.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-02",
+      "filename": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "edition_or_identity": "Spectrum 2017 printing",
+      "sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "physical_pdf_sheets": 805,
+      "locator": "Ch.24 p.518/sheet 542; Ch.25 p.550/sheet 574.",
+      "inspection_scope": "Chapter openings only; do not derive continuous ranges.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-03",
+      "filename": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "edition_or_identity": "Banerjee-Dube, Cambridge UP",
+      "sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "physical_pdf_sheets": 481,
+      "locator": "Ch.10 pp.386-435/sheets 402-451; Ch.11 pp.436-465/sheets 452-481.",
+      "inspection_scope": "Contents chapter ranges only.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-04",
+      "filename": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "edition_or_identity": "Tamil Nadu Board 2007 edition",
+      "sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "physical_pdf_sheets": 203,
+      "locator": "Lesson 16 p.158/sheet 90; Lesson 20 p.206/sheet 115.",
+      "inspection_scope": "Lesson openings only; two-up.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-05",
+      "filename": "Udaan_Modern_History_2021.pdf",
+      "edition_or_identity": "Udaan 2021",
+      "sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "physical_pdf_sheets": 104,
+      "locator": "Ch.14 p.56/sheet 60.",
+      "inspection_scope": "Index only.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Udaan_Modern_History_2021.pdf"
+    },
+    {
+      "source_id": "SRC-MPGK-MISSING",
+      "filename": null,
+      "edition_or_identity": "MP GK corpus unavailable",
+      "sha256": null,
+      "physical_pdf_sheets": 0,
+      "locator": null,
+      "inspection_scope": "No history/resource/mp_gk directory in lane5 worktree.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/mp_gk/"
+    },
+    {
+      "source_id": "SRC-MOD-09",
+      "filename": "NCERT_Class_12_History_Part3_Modern.pdf",
+      "path": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "edition_or_identity": "NCERT Class 12 Themes in Indian History Part III",
+      "sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "physical_pdf_sheets": 178,
+      "locator": "Theme 14 printed p.376 / PDF sheet 122; Theme 15 printed p.405 / PDF sheet 151 per book map.",
+      "inspection_scope": "Opening headers only; body custom-font garbled in pypdf; OCR pending.",
+      "rights": "Internal inspection only; no external redistribution."
+    }
+  ],
+  "step1_skeleton": [
+    {
+      "heading": "Negotiations before the Cabinet Mission",
+      "status": "ROUTING",
+      "locator_or_limit": "Spectrum 2020 Ch.23-24 openings pp.447, 462/sheets 478, 493. CR Formula, Desai-Liaquat and Shimla body not mapped.",
+      "conceptual_questions": [
+        "How did competing interpretations of provincial grouping shape acceptance and rejection of the Cabinet Mission scheme?",
+        "How did the transfer framework distinguish accession from political integration?",
+        "What can national sources establish, and what remains unverified for Bhopal and Madhya Pradesh reorganization?"
+      ]
+    },
+    {
+      "heading": "Cabinet Mission: federal structure, grouping and competing readings",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.24, printed pp.472-475/sheets 503-506; selected windows.",
+      "conceptual_questions": [
+        "How did competing interpretations of provincial grouping shape acceptance and rejection of the Cabinet Mission scheme?",
+        "How did the transfer framework distinguish accession from political integration?",
+        "What can national sources establish, and what remains unverified for Bhopal and Madhya Pradesh reorganization?"
+      ]
+    },
+    {
+      "heading": "Interim government and negotiation breakdown",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.24, printed p.476/sheet 507; one window.",
+      "conceptual_questions": [
+        "How did competing interpretations of provincial grouping shape acceptance and rejection of the Cabinet Mission scheme?",
+        "How did the transfer framework distinguish accession from political integration?",
+        "What can national sources establish, and what remains unverified for Bhopal and Madhya Pradesh reorganization?"
+      ]
+    },
+    {
+      "heading": "Attlee statement, Mountbatten plan and transfer dates",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.25 starts p.491/sheet 522; sampled p.491, pp.493-495 and p.500.",
+      "conceptual_questions": [
+        "How did competing interpretations of provincial grouping shape acceptance and rejection of the Cabinet Mission scheme?",
+        "How did the transfer framework distinguish accession from political integration?",
+        "What can national sources establish, and what remains unverified for Bhopal and Madhya Pradesh reorganization?"
+      ]
+    },
+    {
+      "heading": "Independence Act and partition boundary process",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.25, printed pp.495-497/sheets 526-528; secondary source only.",
+      "conceptual_questions": [
+        "How did competing interpretations of provincial grouping shape acceptance and rejection of the Cabinet Mission scheme?",
+        "How did the transfer framework distinguish accession from political integration?",
+        "What can national sources establish, and what remains unverified for Bhopal and Madhya Pradesh reorganization?"
+      ]
+    },
+    {
+      "heading": "Accession, integration and limits of national summaries",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.25, printed pp.496-497/sheets 527-528.",
+      "conceptual_questions": [
+        "How did competing interpretations of provincial grouping shape acceptance and rejection of the Cabinet Mission scheme?",
+        "How did the transfer framework distinguish accession from political integration?",
+        "What can national sources establish, and what remains unverified for Bhopal and Madhya Pradesh reorganization?"
+      ]
+    },
+    {
+      "heading": "Bhopal and 1956 reorganization",
+      "status": "BLOCKED_MISSING_REGIONAL_SOURCE",
+      "locator_or_limit": "MP GK corpus absent. Merger and formation dates not verified.",
+      "conceptual_questions": [
+        "How did competing interpretations of provincial grouping shape acceptance and rejection of the Cabinet Mission scheme?",
+        "How did the transfer framework distinguish accession from political integration?",
+        "What can national sources establish, and what remains unverified for Bhopal and Madhya Pradesh reorganization?"
+      ]
+    }
+  ],
+  "goal_questions": [
+    "How did competing interpretations of provincial grouping shape acceptance and rejection of the Cabinet Mission scheme?",
+    "How did the transfer framework distinguish accession from political integration?",
+    "What can national sources establish, and what remains unverified for Bhopal and Madhya Pradesh reorganization?"
+  ],
+  "inspected_body_windows": [
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 503,
+      "observed_printed_page": "472",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 504,
+      "observed_printed_page": "473",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 504,
+      "observed_printed_page": "473",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 505,
+      "observed_printed_page": "474",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 507,
+      "observed_printed_page": "476",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 522,
+      "observed_printed_page": "491",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 528,
+      "observed_printed_page": "497",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 531,
+      "observed_printed_page": "500",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    }
+  ],
+  "gaps_for_c3": [
+    "Read the Indian Independence Act 1947 and verify sections and commencement from primary legislation.",
+    "Verify Cabinet Mission wording and grouping dispute against original plan and constitutional records.",
+    "Verify Wavell Plan, Shimla Conference, CR Formula and Desai-Liaquat Pact with primary or scholarly sources.",
+    "Radcliffe boundary process, displacement, violence and rehabilitation need additional sources and careful framing.",
+    "Bhopal accession, merger movement, administrative merger date and MP formation date need official records and regional sources.",
+    "Distinguish accession from later integration and constitutional reorganization.",
+    "No independent reviewer has checked maps or excerpts."
+  ],
+  "open_disputes": [],
+  "source_limits": [
+    "Spectrum 2017 body pages were not inspected in this pass.",
+    "Banerjee-Dube, Tamil Nadu and Udaan references are map-level routing only except where noted.",
+    "Grover OCR pending; NCERT body extraction unreliable; scanned slides OCR pending.",
+    "history/resource/mp_gk/ absent from lane5 worktree.",
+    "Selected pages do not close book-wide source or topic coverage."
+  ],
+  "book_wide_gate": {
+    "status": "STEP_1_OPEN",
+    "independent_review": "PENDING",
+    "step3_authorized": false
+  }
+}

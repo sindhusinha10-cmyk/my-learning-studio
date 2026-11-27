@@ -1,0 +1,340 @@
+{
+  "chapter_id": "MH-19",
+  "title": "Evolution of Indian Press, Education, Civil Services and Judiciary (Colonial Institutions)",
+  "artifact_status": "DRAFT_RESULT_READY_STEP1_OPEN",
+  "independent_acceptance": "PENDING",
+  "scope_basis": "Squad 5 assignment and proposed candidate skeleton; not an accepted final TOC.",
+  "legacy_crosswalk": [
+    "No stable legacy chapter match; partial institutional topics occur in old H16-H26 drafts."
+  ],
+  "coverage_method": "Book maps establish chapter or lesson routing, not body completeness. Only specified PDF sheet windows were directly read. Printed page labels are observed independently of physical PDF sheets.",
+  "source_refs": [
+    {
+      "source_id": "SRC-MOD-01",
+      "filename": "Spectrum_Modern_India_2020_Edition.pdf",
+      "edition_or_identity": "Spectrum 2020 printing",
+      "sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "physical_pdf_sheets": 879,
+      "locator": "Ch.26 p.501/sheet 532; Ch.29 p.557/sheet 588; Ch.30 p.563/sheet 594. Samples: pp.514-516/sheets 545-547; pp.557-560/sheets 588-591; pp.564-570/sheets 595-601.",
+      "inspection_scope": "Chapter starts plus selected body pages.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-02",
+      "filename": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "edition_or_identity": "Spectrum 2017 printing",
+      "sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "physical_pdf_sheets": 805,
+      "locator": "Ch.26 p.563/sheet 586; Ch.29 p.625/sheet 648; Ch.30 p.632/sheet 655.",
+      "inspection_scope": "Chapter openings only.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-04",
+      "filename": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "edition_or_identity": "Tamil Nadu Board 2007 edition",
+      "sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "physical_pdf_sheets": 203,
+      "locator": "Lesson 8 p.76/sheet 45.",
+      "inspection_scope": "Opening only; paired pages need direct reading.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-05",
+      "filename": "Udaan_Modern_History_2021.pdf",
+      "edition_or_identity": "Udaan 2021",
+      "sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "physical_pdf_sheets": 104,
+      "locator": "Ch.18 p.72/sheet 76; Ch.19 p.80/sheet 84; Ch.20 p.84/sheet 88.",
+      "inspection_scope": "Index only.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/Udaan_Modern_History_2021.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-24",
+      "filename": "12.NewspapersandJournals.pdf",
+      "edition_or_identity": "12.NewspapersandJournals.pdf",
+      "sha256": "5bf5cdc7c1d843695e81e8fed8760aea4df4e49077e2c419f65be6097e967637",
+      "physical_pdf_sheets": 2,
+      "locator": "Two scanned sheets.",
+      "inspection_scope": "OCR pending; chart not visually read.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/12.NewspapersandJournals.pdf"
+    },
+    {
+      "source_id": "SRC-MOD-08",
+      "filename": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "edition_or_identity": "Grover, A New Look at Modern Indian History",
+      "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "physical_pdf_sheets": 616,
+      "locator": "616 sheets.",
+      "inspection_scope": "Watermark-only text layer in source audit; OCR not done.",
+      "rights": "Internal inspection only; no external redistribution.",
+      "path": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf"
+    }
+  ],
+  "step1_skeleton": [
+    {
+      "heading": "Press controls and publication",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.29 p.557/sheet 588 and following; Hickey date anomaly open.",
+      "conceptual_questions": [
+        "How did press controls shift between censorship, licensing and differentiated regulation?",
+        "How did educational policy balance administrative objectives and mass education, and how were institutions redirected by Indian actors?",
+        "How did recruitment structures preserve European control in civil services?",
+        "Which sources are needed for judiciary history and constitutional continuity?"
+      ]
+    },
+    {
+      "heading": "Charter education, Anglicist-Orientalist dispute and Macaulay",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.30 pp.564-565/sheets 595-596.",
+      "conceptual_questions": [
+        "How did press controls shift between censorship, licensing and differentiated regulation?",
+        "How did educational policy balance administrative objectives and mass education, and how were institutions redirected by Indian actors?",
+        "How did recruitment structures preserve European control in civil services?",
+        "Which sources are needed for judiciary history and constitutional continuity?"
+      ]
+    },
+    {
+      "heading": "Wood, Hunter and university policy",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.30 pp.566-569/sheets 597-600.",
+      "conceptual_questions": [
+        "How did press controls shift between censorship, licensing and differentiated regulation?",
+        "How did educational policy balance administrative objectives and mass education, and how were institutions redirected by Indian actors?",
+        "How did recruitment structures preserve European control in civil services?",
+        "Which sources are needed for judiciary history and constitutional continuity?"
+      ]
+    },
+    {
+      "heading": "Wardha, Sargent and competing aims",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.30 p.570/sheet 601. Spelling variations remain open.",
+      "conceptual_questions": [
+        "How did press controls shift between censorship, licensing and differentiated regulation?",
+        "How did educational policy balance administrative objectives and mass education, and how were institutions redirected by Indian actors?",
+        "How did recruitment structures preserve European control in civil services?",
+        "Which sources are needed for judiciary history and constitutional continuity?"
+      ]
+    },
+    {
+      "heading": "Civil-service recruitment and commissions",
+      "status": "BODY_PARTIAL",
+      "locator_or_limit": "Spectrum 2020 Ch.26 pp.514-516/sheets 545-547.",
+      "conceptual_questions": [
+        "How did press controls shift between censorship, licensing and differentiated regulation?",
+        "How did educational policy balance administrative objectives and mass education, and how were institutions redirected by Indian actors?",
+        "How did recruitment structures preserve European control in civil services?",
+        "Which sources are needed for judiciary history and constitutional continuity?"
+      ]
+    },
+    {
+      "heading": "Judiciary and constitutional institutions",
+      "status": "ROUTING",
+      "locator_or_limit": "Spectrum 2020 Ch.26 starts p.501/sheet 532; subsection-level judiciary coverage not inspected.",
+      "conceptual_questions": [
+        "How did press controls shift between censorship, licensing and differentiated regulation?",
+        "How did educational policy balance administrative objectives and mass education, and how were institutions redirected by Indian actors?",
+        "How did recruitment structures preserve European control in civil services?",
+        "Which sources are needed for judiciary history and constitutional continuity?"
+      ]
+    },
+    {
+      "heading": "Current institutional connections",
+      "status": "PROPOSED_GAP",
+      "locator_or_limit": "Official dated primary sources needed; no contemporary linkage verified.",
+      "conceptual_questions": [
+        "How did press controls shift between censorship, licensing and differentiated regulation?",
+        "How did educational policy balance administrative objectives and mass education, and how were institutions redirected by Indian actors?",
+        "How did recruitment structures preserve European control in civil services?",
+        "Which sources are needed for judiciary history and constitutional continuity?"
+      ]
+    }
+  ],
+  "goal_questions": [
+    "How did press controls shift between censorship, licensing and differentiated regulation?",
+    "How did educational policy balance administrative objectives and mass education, and how were institutions redirected by Indian actors?",
+    "How did recruitment structures preserve European control in civil services?",
+    "Which sources are needed for judiciary history and constitutional continuity?"
+  ],
+  "inspected_body_windows": [
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 588,
+      "observed_printed_page": "557",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 588,
+      "observed_printed_page": "557",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 588,
+      "observed_printed_page": "557",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 588,
+      "observed_printed_page": "557",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 589,
+      "observed_printed_page": "558",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 589,
+      "observed_printed_page": "558",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 591,
+      "observed_printed_page": "560",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 595,
+      "observed_printed_page": "564",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 596,
+      "observed_printed_page": "565",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 598,
+      "observed_printed_page": "567",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 598,
+      "observed_printed_page": "567",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 600,
+      "observed_printed_page": "569",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 601,
+      "observed_printed_page": "570",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 601,
+      "observed_printed_page": "570",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 545,
+      "observed_printed_page": "514",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 546,
+      "observed_printed_page": "515",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    },
+    {
+      "source_id": "SRC-MOD-01",
+      "edition": "A Brief History of Modern India, 2020 printing",
+      "source_pdf_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "pdf_sheet_1based": 547,
+      "observed_printed_page": "516",
+      "inspection": "Selected sentence window matched to this sheet; no adjacent coverage implied."
+    }
+  ],
+  "gaps_for_c3": [
+    "Spectrum 2020 p.557 says Hickey’s paper began in 1780 and was seized in 1872. Preserve as an internal chronology anomaly; do not teach 1872 as settled.",
+    "1908, 1910 and 1931 press laws and repeal chronology remain unchecked.",
+    "Separate Macaulay Minute, contemporaneous resolution and later interpretations using primary documents.",
+    "Verify dates, titles and recommendations of Hunter, 1904 Act, Sadler, Hartog, Wardha and Sargent against original reports.",
+    "Judiciary is routed to Ch.26 but not mapped at subsection level; primary laws and court records needed.",
+    "Assess administrative objectives and Indian appropriation through scholarship and primary sources.",
+    "Current NEP and criminal-law links need dated official documents.",
+    "No independent reviewer has checked maps or excerpts."
+  ],
+  "open_disputes": [
+    {
+      "id": "MH19-D-01",
+      "issue": "Hickey Bengal Gazette chronology",
+      "observed": "Spectrum 2020 Ch.29 p.557/sheet 588 places a 1780 start and 1872 seizure in the same sentence.",
+      "status": "OPEN_INTERNAL_SOURCE_ANOMALY",
+      "handling": "Do not teach seizure year until contemporary press and judicial records are checked."
+    },
+    {
+      "id": "MH19-D-02",
+      "issue": "Sadler/Saddler and Sargent/Sergeant spelling",
+      "observed": "Spectrum 2020 sampled text prints “Saddler report” at p.569 and “Sergeant Plan” at p.570.",
+      "status": "OPEN_NAME_AND_DOCUMENT_VERIFICATION",
+      "handling": "Check original report title pages before normalization."
+    }
+  ],
+  "source_limits": [
+    "Spectrum 2017 body pages were not inspected in this pass.",
+    "Banerjee-Dube, Tamil Nadu and Udaan references are map-level routing only except where noted.",
+    "Grover OCR pending; NCERT body extraction unreliable; scanned slides OCR pending.",
+    "history/resource/mp_gk/ absent from lane5 worktree.",
+    "Selected pages do not close book-wide source or topic coverage."
+  ],
+  "book_wide_gate": {
+    "status": "STEP_1_OPEN",
+    "independent_review": "PENDING",
+    "step3_authorized": false
+  }
+}
