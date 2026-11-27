@@ -260,11 +260,13 @@ export async function GET() {
     let sourceLocation = s1 || s1Val ? 'LOCAL_FACTORY_DISK' : 'NOT_ON_FACTORY_BRANCH';
     let branchRev = gitHead;
 
-    // 2) If absent locally, inspect unmerged remote branch read-only (honestly tagged UNMERGED_REMOTE)
+    // 2) Inspect the unmerged remote branch read-only and prefer the revision with more stage evidence.
+    // Local-first selection previously hid a richer remote Step 1-3 tree once a local Step 1 file existed.
     const remoteRef = laneMeta.remoteRef;
     const rRev = remoteRevs[remoteRef];
     const rTree = remoteTrees[remoteRef];
-    if (!s1 && !s1Val && rRev && rTree) {
+    let remoteStageCount = 0;
+    if (rRev && rTree) {
       const prefix = `data/modern-history/v2/${chLower}/`;
       const rS1 = rTree[`${prefix}c1-source-map.json`] || null;
       const rS1Val = rTree[`${prefix}step1-validation.json`] || null;
@@ -272,7 +274,9 @@ export async function GET() {
       const rS2Val = rTree[`${prefix}step2-validation.json`] || null;
       const rS3 = rTree[`${prefix}complete-data.json`] || null;
       const rS3Val = rTree[`${prefix}step3-validation.json`] || null;
-      if (rS1 || rS1Val || rS2 || rS2Val) {
+      remoteStageCount = [rS1, rS1Val, rS2, rS2Val, rS3, rS3Val].filter(Boolean).length;
+      const localStageCount = [s1, s1Val, s2, s2Val, s3, s3Val].filter(Boolean).length;
+      if (remoteStageCount > localStageCount) {
         s1 = rS1;
         s1Val = rS1Val;
         s2 = rS2;
@@ -281,6 +285,8 @@ export async function GET() {
         s3Val = rS3Val;
         sourceLocation = `UNMERGED_REMOTE (${remoteRef} @ ${rRev})`;
         branchRev = rRev;
+      } else if (remoteStageCount > 0) {
+        sourceLocation = `${sourceLocation} + REMOTE_AVAILABLE (${remoteRef} @ ${rRev}, ${remoteStageCount} stage files, not preferred)`;
       }
     } else if (!s1 && !s1Val && remoteRef === 'origin/arena/deepai-squad1-mh01-04' && rRev) {
       sourceLocation = `QUARANTINED_LEGACY_REMOTE (${remoteRef} @ ${rRev})`;
@@ -311,7 +317,13 @@ export async function GET() {
       sourceLocation,
       branchRev,
       legacyCrosswalk: ch.legacy_id_crosswalk || [],
+      legacyCrosswalkV2: ch.legacy_id_crosswalk_v2 || [],
+      legacyJoinStatus: ch.legacy_join_status || 'UNKNOWN',
+      legacyOurDataKeys: ch.legacy_our_data_keys || [],
+      legacyMissingOurDataKeys: ch.legacy_missing_our_data_keys || [],
+      syllabusRefs: ch.syllabus_refs || [],
       svgDrafts: ch.svg_draft_crosswalk || [],
+      svgFiles: ch.svg_files || [],
       sourceDerivedTopics: ch.source_derived_topics || [],
       proposedGapCandidates: ch.proposed_gap_candidates || [],
       ocrOrCorpusBlockers: ch.ocr_or_corpus_blockers || [],
@@ -388,6 +400,8 @@ export async function GET() {
       lastRefreshedUtc: refreshedUtc,
       step1GateStatus: 'STEP_1_OPEN | NO_BOOK_PASS | NO_DOWNSTREAM_PROMOTION',
       isAcceptedToc: Boolean(candidateSkeleton?.is_accepted_toc),
+      skeletonAmendment: candidateSkeleton?.repair_amendment || null,
+      h25Disposition: candidateSkeleton?.legacy_h25_disposition || null,
       dataOriginNote: 'Read-only live view from local factory files + fetched origin remote squad refs (SAVED_ARTIFACTS, NOT live token stream).',
       remoteRefs: remoteRevs,
     },

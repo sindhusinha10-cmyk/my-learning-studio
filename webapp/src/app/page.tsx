@@ -302,7 +302,10 @@ export default function Home() {
         {/* LIVE MODERN HISTORY EVIDENCE BANNER */}
         <div className="mb-6 p-4 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs text-amber-950">
-            <span className="font-bold">Modern History Rebuild (`STEP_1_OPEN`, 0/20 Accepted):</span> View live 25-PDF Source Coverage, `MH-01..20` Step 1-3 Matrix, Candidate Skeleton, and 5-Lane Status.
+            <p className="font-bold mb-1">You are on the generic multi-subject dashboard, not the Modern History workbench.</p>
+            <p>
+              <span className="font-bold">Modern History Rebuild (STEP_1_OPEN, 0/20 independently accepted):</span> open the dedicated route for live 25-PDF source coverage, the `MH-01..20` Step 1-3 matrix, the candidate skeleton and 5-lane status. The percentage bars below are legacy registry figures, not current acceptance records.
+            </p>
           </div>
           <div className="flex items-center gap-2">
             <Link
@@ -449,7 +452,7 @@ export default function Home() {
             <div>
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold text-ink-900">Curriculum Subjects</h2>
-                <span className="text-sm text-ink-500">6 Core Disciplines</span>
+                <span className="text-xs text-ink-500">Legacy registry figures, not acceptance records</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {SUBJECTS.map((s) => (
@@ -458,7 +461,7 @@ export default function Home() {
                       <h3 className="font-bold text-ink-900 text-lg">{s.name}</h3>
                       <span className={cn('badge', s.status === 'active' ? 'badge-info' : 'badge-warning')}>{s.status}</span>
                     </div>
-                    <p className="text-xs text-ink-500 mb-4">{s.completedChapters} of {s.totalChapters} chapters published</p>
+                    <p className="text-xs text-ink-500 mb-4">Legacy registry: {s.completedChapters} of {s.totalChapters} marked</p>
                     <div className="progress-bar mb-4">
                       <div className="progress-fill progress-complete" style={{ width: `${s.progress}%` }} />
                     </div>
