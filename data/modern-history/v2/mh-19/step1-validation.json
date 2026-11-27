@@ -245,7 +245,9 @@
     "scope": "Six machine checks only: offset arithmetic, Tamil Nadu two-up layout, canonical blocker labels, MH-20 zero dedicated ranges, stage flags, dash scan.",
     "result": "PASS_6_OF_6_ZERO_FINDINGS",
     "independent_acceptance": false,
-    "note": "Free-route model second pass on the eight authored files. It did not read historical passages and is not independent acceptance."
+    "note": "Free-route model second pass on the eight authored files. It did not read historical passages and is not independent acceptance.",
+    "audited_revision": "341df308",
+    "audit_scope_note": "The audit ran on the maps and validations at 341df308, before this metadata field was added."
   },
   "term_hits": {
     "state": "INHERITED_NOT_REVERIFIED",
