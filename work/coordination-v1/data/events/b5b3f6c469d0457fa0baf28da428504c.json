@@ -1,0 +1,8 @@
+{
+  "id": "b5b3f6c469d0457fa0baf28da428504c",
+  "time": "2026-11-27T19:56:48.179128+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "0ae20e0c42e74fd491528829cc1bbcfd",
+  "input_ref": "read full 5547-char body; not adopted by AVD because 076 and 077 state AVD closure; routed to Chief1 and Legion"
+}

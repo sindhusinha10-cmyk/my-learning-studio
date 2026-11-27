@@ -1,0 +1,8 @@
+{
+  "id": "6d0d7b390b164362bb291190ed173ca2",
+  "time": "2026-11-27T19:56:47.771604+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "c6ea7bca0b3d47dcb7a39d69a5798705",
+  "input_ref": "read full 19330-char body at a88d8dba; published return 1ca19a09; AVD stops after this turn"
+}
