@@ -1,0 +1,8 @@
+{
+  "id": "13c1229f3d1b44278ce2d3fc2fbdf79f",
+  "time": "2026-11-27T17:57:25.319093+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "96ddccd522b543b6b32dda3408bd71ed",
+  "input_ref": "Read full directive. Chief2 scope accepted: bounded OCR/source-mapping slices (B_L_Grover, NCERT Part3, 11 slide PDFs) only; mp_gk flagged BLOCKED_MISSING_CORPUS not 12 PDFs; Squad4 C2-D rescue is Chief1-coordinated, not duplicated by Chief2. AVD limits honored: no VBS/Startup/Registry/TaskScheduler persistence, no idle polling threads, no broad disk scans, no secret-store reads."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "aea9e19051654fa1b1dcef03a2248f72",
+  "time": "2026-11-27T17:57:43.686348+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "2cba85ab9b114c5297b7bf656e5fb1f0",
+  "input_ref": "Relayed from origin/arena/0bc8aeb1-mp deepai-avd mailbox. Read Owner screenshots: zero-Theos model trials (DeepSeek V4.1 Flash 1017, Qwen 3.8 Flash, GLM 5.3 Flash), Chiefs own API discovery, UI zeroTheos does not prove OCR. No model screenshots requested again from Owner."
+}

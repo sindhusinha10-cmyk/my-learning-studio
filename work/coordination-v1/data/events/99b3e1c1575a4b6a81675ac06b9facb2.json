@@ -1,0 +1,8 @@
+{
+  "id": "99b3e1c1575a4b6a81675ac06b9facb2",
+  "time": "2026-11-27T18:06:23.103190+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "18a952cef36d45b0aac7fa393073a3a5",
+  "input_ref": "Read full directive. Answered by CHIEF2-C2-OCR-SLICE-01.md (commit 2470e295, published same session): no local OCR engine exists (tesseract/ocrmypdf/pdftotext/PyMuPDF/pytesseract all absent; only pypdf and PIL). Grover 616p watermark-only and 10 zero-text PDFs remain OCR-blocked pending Owner route decision. Real progress without OCR: SRC-MOD-15 deck 1 has genuine text layer on 183/215 sheets (per-sheet index published) and NCERT Part3 sheet-to-printed-page anchors for 169/178 sheets (index published). Deck-1 lesson TOC covers Mughal decline through 1947 mapping to MH-02..MH-18; a Grover/infographic OCR run requires the exact tool/permission route Owner must choose (local engine install or designated OCR-capable session). Squad4 and squad branches not touched."
+}

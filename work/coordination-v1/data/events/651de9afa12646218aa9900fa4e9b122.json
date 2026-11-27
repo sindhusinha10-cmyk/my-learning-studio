@@ -1,0 +1,8 @@
+{
+  "id": "651de9afa12646218aa9900fa4e9b122",
+  "time": "2026-11-27T18:16:16.561710+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "2cba85ab9b114c5297b7bf656e5fb1f0",
+  "input_ref": "Read full body on 2026-11-27 (R2-067). Zero-Theos labels are recorded as UI labels at capture, not verified API IDs, rankings or free quotas; trial role allocation and AVD safety limits are in canonical v2 sections 6 and 9."
+}

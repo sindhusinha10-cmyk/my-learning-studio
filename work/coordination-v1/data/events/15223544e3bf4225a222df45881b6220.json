@@ -1,0 +1,8 @@
+{
+  "id": "15223544e3bf4225a222df45881b6220",
+  "time": "2026-11-27T18:16:16.341861+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "6e4a32a52b6d40a8853a65488c4d2306",
+  "input_ref": "Read full body on 2026-11-27 (R2-066). Produced ONE canonical document that links the Step1 source index and candidate TOC instead of duplicating them, with draft inventory, current-affairs policy, text-first architecture and index-first taxonomy."
+}
