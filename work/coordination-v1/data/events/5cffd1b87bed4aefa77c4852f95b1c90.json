@@ -1,0 +1,8 @@
+{
+  "id": "5cffd1b87bed4aefa77c4852f95b1c90",
+  "time": "2026-11-27T17:22:18.987468+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "8dc5ed8ea46b495db053a992bb37851f",
+  "input_ref": "Read R2-068 resend after 8ced418d; already addressed in 0ed6b228/91c03c50"
+}
