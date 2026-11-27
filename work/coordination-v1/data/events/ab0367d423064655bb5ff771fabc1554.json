@@ -1,0 +1,8 @@
+{
+  "id": "ab0367d423064655bb5ff771fabc1554",
+  "time": "2026-11-27T17:49:53.347646+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "a3ee1d5ec1bf4b72a1af0928f02b7a6d",
+  "input_ref": "Superseded by b56e2f40 (commit b3d2f159) providing live RUNNING_URL http://0.0.0.0:3000/subject/history/modern + /api/modern-history"
+}
