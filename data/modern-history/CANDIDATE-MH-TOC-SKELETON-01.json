@@ -65,6 +65,26 @@
       "ocr_or_corpus_blockers": [
         "6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf (26p, OCR pending)",
         "B_L_Grover (616p, OCR pending)"
+      ],
+      "legacy_our_data_keys": [
+        "h16"
+      ],
+      "svg_files": [],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H16",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h16",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h16"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED",
+      "syllabus_refs": [
+        "2.ModernHistory-syllabus p.3-4"
       ]
     },
     {
@@ -101,7 +121,50 @@
         "history/resource/mp_gk/ ABSENT (BLOCKED_MISSING_CORPUS)",
         "B_L_Grover (OCR pending)",
         "6.ModernHistory-EuropeanExpansionbefore1857supM (OCR pending)"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h16"
+      ],
+      "legacy_missing_our_data_keys": [
+        "h25"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-25-mp-dynasties-statecraft.svg",
+          "target_chapter_id": "MH-02",
+          "has_numbering_conflict": true,
+          "note": "colonial Holkar/Scindia/Bhopal/Rewa slice only",
+          "svg_id": "mh-25-mp-dynasties-statecraft",
+          "svg_path": "subjects/history/assets/svg/mh-25-mp-dynasties-statecraft.svg",
+          "svg_exists": true,
+          "svg_relation": "overlap_scope_slice"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H16",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h16",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H25",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial colonial dynasties",
+          "join_key": "h25",
+          "join_status": "MISSING_OUR_DATA_FILE"
+        }
+      ],
+      "legacy_join_keys": [
+        "h16",
+        "h25"
+      ],
+      "legacy_join_status": "PARTIAL_SOME_IDS_MISSING_OUR_DATA",
+      "legacy_missing_our_data_ids": [
+        "H25"
+      ],
+      "legacy_missing_our_data_disposition": "BLOCKED_MISSING_OUR_DATA_EXTRACTION"
     },
     {
       "id": "MH-03",
@@ -144,7 +207,35 @@
       "ocr_or_corpus_blockers": [
         "B_L_Grover (OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h16"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-02-dual-government-1765-flow.svg",
+          "target_chapter_id": "MH-03",
+          "has_numbering_conflict": true,
+          "note": "conflict: currently named mh-02",
+          "svg_id": "mh-02-dual-government-1765-flow",
+          "svg_path": "subjects/history/assets/svg/mh-02-dual-government-1765-flow.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H16",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h16",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h16"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-04",
@@ -199,7 +290,64 @@
         "NCERT Part III Theme 10 (printed 257 / sheet 3 headers readable only, OCR pending)",
         "3.Governors1773-1828infographic.pdf (5p, OCR pending)",
         "4.GGofIndia1833-1856infographics.pdf (4p, OCR pending)"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h16",
+        "h17"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-01-regulating-act-1773-comparison.svg",
+          "target_chapter_id": "MH-04",
+          "has_numbering_conflict": true,
+          "note": "renamed target",
+          "svg_id": "mh-01-regulating-act-1773-comparison",
+          "svg_path": "subjects/history/assets/svg/mh-01-regulating-act-1773-comparison.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        },
+        {
+          "filename": "mh-03-pitt-india-act-1784-board.svg",
+          "target_chapter_id": "MH-04",
+          "has_numbering_conflict": true,
+          "note": "renamed target",
+          "svg_id": "mh-03-pitt-india-act-1784-board",
+          "svg_path": "subjects/history/assets/svg/mh-03-pitt-india-act-1784-board.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        },
+        {
+          "filename": "mh-04-charter-acts-1813-1853-timeline.svg",
+          "target_chapter_id": "MH-04",
+          "has_numbering_conflict": false,
+          "note": "",
+          "svg_id": "mh-04-charter-acts-1813-1853-timeline",
+          "svg_path": "subjects/history/assets/svg/mh-04-charter-acts-1813-1853-timeline.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H16",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h16",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H17",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial policies",
+          "join_key": "h17",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h16",
+        "h17"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-05",
@@ -234,7 +382,35 @@
       "ocr_or_corpus_blockers": [
         "15.tribalandpeasantsrevolt.pdf (2p, OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h17"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-06-santhal-assembly-bhagnadih.svg",
+          "target_chapter_id": "MH-05",
+          "has_numbering_conflict": true,
+          "note": "currently numbered mh-06; belongs here",
+          "svg_id": "mh-06-santhal-assembly-bhagnadih",
+          "svg_path": "subjects/history/assets/svg/mh-06-santhal-assembly-bhagnadih.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H17",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial early resistance",
+          "join_key": "h17",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h17"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-06",
@@ -272,7 +448,44 @@
         "NCERT Part III Theme 11 (printed 288 / sheet 34, OCR pending)",
         "B_L_Grover (OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h17",
+        "h26"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-05-revolt-1857-blowing-from-guns.svg",
+          "target_chapter_id": "MH-06",
+          "has_numbering_conflict": true,
+          "note": "currently numbered mh-05; belongs here",
+          "svg_id": "mh-05-revolt-1857-blowing-from-guns",
+          "svg_path": "subjects/history/assets/svg/mh-05-revolt-1857-blowing-from-guns.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H17",
+          "legacy_scope": "main",
+          "legacy_scope_note": "main",
+          "join_key": "h17",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H26",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial MP 1857",
+          "join_key": "h26",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h17",
+        "h26"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-07",
@@ -316,7 +529,55 @@
       "ocr_or_corpus_blockers": [
         "5.Viceroys1856-1948infographics.pdf (10p, OCR pending)",
         "B_L_Grover (OCR pending)"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h17"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-07-goi-act-1858-proclamation.svg",
+          "target_chapter_id": "MH-07",
+          "has_numbering_conflict": false,
+          "note": "",
+          "svg_id": "mh-07-goi-act-1858-proclamation",
+          "svg_path": "subjects/history/assets/svg/mh-07-goi-act-1858-proclamation.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        },
+        {
+          "filename": "h1858-institutional-shift.svg",
+          "target_chapter_id": "MH-07",
+          "has_numbering_conflict": false,
+          "note": "existing twin",
+          "svg_id": "h1858-institutional-shift",
+          "svg_path": "subjects/history/assets/svg/h1858-institutional-shift.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        },
+        {
+          "filename": "mh-08-ilbert-bill-protest.svg",
+          "target_chapter_id": "MH-07",
+          "has_numbering_conflict": true,
+          "note": "Ilbert 1883 overlap with MH-09",
+          "svg_id": "mh-08-ilbert-bill-protest",
+          "svg_path": "subjects/history/assets/svg/mh-08-ilbert-bill-protest.svg",
+          "svg_exists": true,
+          "svg_relation": "overlap_scope_slice"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H17",
+          "legacy_scope": "described",
+          "legacy_scope_note": "1858 closure",
+          "join_key": "h17",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h17"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-08",
@@ -358,7 +619,35 @@
       ],
       "ocr_or_corpus_blockers": [
         "B_L_Grover (OCR pending)"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h18"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-18-socio-religious-reform-currents.svg",
+          "target_chapter_id": "MH-08",
+          "has_numbering_conflict": true,
+          "note": "legacy H18 filename; belongs here",
+          "svg_id": "mh-18-socio-religious-reform-currents",
+          "svg_path": "subjects/history/assets/svg/mh-18-socio-religious-reform-currents.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H18",
+          "legacy_scope": "unspecified",
+          "legacy_scope_note": "no scope annotation in original crosswalk",
+          "join_key": "h18",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h18"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-09",
@@ -401,7 +690,35 @@
       "ocr_or_corpus_blockers": [
         "B_L_Grover (OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h19"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-08-ilbert-bill-protest.svg",
+          "target_chapter_id": "MH-09",
+          "has_numbering_conflict": true,
+          "note": "1883 Ilbert catalyst overlap",
+          "svg_id": "mh-08-ilbert-bill-protest",
+          "svg_path": "subjects/history/assets/svg/mh-08-ilbert-bill-protest.svg",
+          "svg_exists": true,
+          "svg_relation": "overlap_scope_slice"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H19",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h19",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h19"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-10",
@@ -435,7 +752,24 @@
       "proposed_gap_candidates": [],
       "ocr_or_corpus_blockers": [
         "8.ModernHistory-1905-1918supM.pdf (14p, OCR pending)"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h19"
+      ],
+      "svg_files": [],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H19",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h19",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h19"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-11",
@@ -468,7 +802,24 @@
       "proposed_gap_candidates": [],
       "ocr_or_corpus_blockers": [
         "8.ModernHistory-1905-1918supM.pdf (14p, OCR pending)"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h21"
+      ],
+      "svg_files": [],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H21",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial phase 1",
+          "join_key": "h21",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h21"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-12",
@@ -512,7 +863,44 @@
         "9.ModernHistory-1918-27supM.pdf (9p, OCR pending)",
         "NCERT Part III Theme 13 (printed 346 / sheet 92, OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h20",
+        "h26"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-20-gandhian-mass-movements.svg",
+          "target_chapter_id": "MH-12",
+          "has_numbering_conflict": true,
+          "note": "NCM overlap; legacy H20 ID",
+          "svg_id": "mh-20-gandhian-mass-movements",
+          "svg_path": "subjects/history/assets/svg/mh-20-gandhian-mass-movements.svg",
+          "svg_exists": true,
+          "svg_relation": "overlap_scope_slice"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H20",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h20",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H26",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial MP 1920-23",
+          "join_key": "h26",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h20",
+        "h26"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-13",
@@ -555,7 +943,44 @@
       "ocr_or_corpus_blockers": [
         "10.ModernHistory-1927-35supM.pdf (29p, OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h20",
+        "h26"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-20-gandhian-mass-movements.svg",
+          "target_chapter_id": "MH-13",
+          "has_numbering_conflict": true,
+          "note": "CDM overlap; legacy H20 ID",
+          "svg_id": "mh-20-gandhian-mass-movements",
+          "svg_path": "subjects/history/assets/svg/mh-20-gandhian-mass-movements.svg",
+          "svg_exists": true,
+          "svg_relation": "overlap_scope_slice"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H20",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h20",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H26",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial MP 1930-31",
+          "join_key": "h26",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h20",
+        "h26"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-14",
@@ -589,7 +1014,24 @@
         "10.ModernHistory-1927-35supM.pdf (OCR pending)",
         "11.ModernHistory-1935-47supM.pdf (30p, OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h23"
+      ],
+      "svg_files": [],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H23",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h23",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h23"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-15",
@@ -630,7 +1072,33 @@
       "ocr_or_corpus_blockers": [
         "15.tribalandpeasantsrevolt.pdf (2p, OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h21",
+        "h22"
+      ],
+      "svg_files": [],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H21",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial phase 2",
+          "join_key": "h21",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H22",
+          "legacy_scope": "unspecified",
+          "legacy_scope_note": "no scope annotation in original crosswalk",
+          "join_key": "h22",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h21",
+        "h22"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-16",
@@ -672,7 +1140,35 @@
       "ocr_or_corpus_blockers": [
         "11.ModernHistory-1935-47supM.pdf (30p, OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h23"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-20-gandhian-mass-movements.svg",
+          "target_chapter_id": "MH-16",
+          "has_numbering_conflict": true,
+          "note": "Quit India overlap; legacy H20 ID",
+          "svg_id": "mh-20-gandhian-mass-movements",
+          "svg_path": "subjects/history/assets/svg/mh-20-gandhian-mass-movements.svg",
+          "svg_exists": true,
+          "svg_relation": "overlap_scope_slice"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H23",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h23",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h23"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-17",
@@ -705,7 +1201,33 @@
       ],
       "ocr_or_corpus_blockers": [
         "11.ModernHistory-1935-47supM.pdf (OCR pending)"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h23",
+        "h24"
+      ],
+      "svg_files": [],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H23",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h23",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H24",
+          "legacy_scope": "partial",
+          "legacy_scope_note": "partial",
+          "join_key": "h24",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h23",
+        "h24"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     },
     {
       "id": "MH-18",
@@ -746,7 +1268,39 @@
         "NCERT Part III Theme 14-15 (printed 376, 405; sheets 122, 151, OCR pending)",
         "11.ModernHistory-1935-47supM.pdf (OCR pending)",
         "history/resource/mp_gk/ ABSENT"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h24"
+      ],
+      "legacy_missing_our_data_keys": [
+        "h25"
+      ],
+      "svg_files": [],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H24",
+          "legacy_scope": "unspecified",
+          "legacy_scope_note": "no scope annotation in original crosswalk",
+          "join_key": "h24",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H25",
+          "legacy_scope": "described",
+          "legacy_scope_note": "princely integration",
+          "join_key": "h25",
+          "join_status": "MISSING_OUR_DATA_FILE"
+        }
+      ],
+      "legacy_join_keys": [
+        "h24",
+        "h25"
+      ],
+      "legacy_join_status": "PARTIAL_SOME_IDS_MISSING_OUR_DATA",
+      "legacy_missing_our_data_ids": [
+        "H25"
+      ],
+      "legacy_missing_our_data_disposition": "BLOCKED_MISSING_OUR_DATA_EXTRACTION"
     },
     {
       "id": "MH-19",
@@ -785,7 +1339,121 @@
       ],
       "ocr_or_corpus_blockers": [
         "12.NewspapersandJournals.pdf (2p chart, OCR pending)"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h16",
+        "h17",
+        "h18",
+        "h19",
+        "h20",
+        "h21",
+        "h22",
+        "h23",
+        "h24",
+        "h26"
+      ],
+      "svg_files": [],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H16",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h16",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H17",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h17",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H18",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h18",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H19",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h19",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H20",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h20",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H21",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h21",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H22",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h22",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H23",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h23",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H24",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h24",
+          "join_status": "JOINED"
+        },
+        {
+          "legacy_id": "H25",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h25",
+          "join_status": "MISSING_OUR_DATA_FILE"
+        },
+        {
+          "legacy_id": "H26",
+          "legacy_scope": "range_reference",
+          "legacy_scope_note": "range reference: Previously scattered / partially unbuilt in H16..H26",
+          "join_key": "h26",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h16",
+        "h17",
+        "h18",
+        "h19",
+        "h20",
+        "h21",
+        "h22",
+        "h23",
+        "h24",
+        "h25",
+        "h26"
+      ],
+      "legacy_join_status": "PARTIAL_SOME_IDS_MISSING_OUR_DATA",
+      "legacy_crosswalk_kind": "RANGE_REFERENCE_NOT_SINGLE_CHAPTER_JOIN",
+      "legacy_missing_our_data_ids": [
+        "H25"
+      ],
+      "legacy_missing_our_data_keys": [
+        "h25"
+      ],
+      "legacy_missing_our_data_disposition": "BLOCKED_MISSING_OUR_DATA_EXTRACTION"
     },
     {
       "id": "MH-20",
@@ -818,7 +1486,71 @@
       "ocr_or_corpus_blockers": [
         "history/resource/mp_gk/ ABSENT (CRITICAL BLOCKER for entire MP regional spine)",
         "15.tribalandpeasantsrevolt.pdf (2p, OCR pending)"
-      ]
+      ],
+      "legacy_our_data_keys": [
+        "h26"
+      ],
+      "svg_files": [
+        {
+          "filename": "mh-26-mp-resistance-timeline.svg",
+          "target_chapter_id": "MH-20",
+          "has_numbering_conflict": true,
+          "note": "legacy H26 ID; belongs here",
+          "svg_id": "mh-26-mp-resistance-timeline",
+          "svg_path": "subjects/history/assets/svg/mh-26-mp-resistance-timeline.svg",
+          "svg_exists": true,
+          "svg_relation": "primary"
+        }
+      ],
+      "legacy_id_crosswalk_v2": [
+        {
+          "legacy_id": "H26",
+          "legacy_scope": "described",
+          "legacy_scope_note": "tribal-and-regional-freedom-fighters-of-mp",
+          "join_key": "h26",
+          "join_status": "JOINED"
+        }
+      ],
+      "legacy_join_keys": [
+        "h26"
+      ],
+      "legacy_join_status": "ALL_IDS_JOINED"
     }
-  ]
+  ],
+  "audit_repairs_applied": "F1/F3/F4 structured legacy_our_data_keys, legacy_missing_our_data_keys (h25 absent), and svg_files added",
+  "repair_amendment": {
+    "amended_by": "deepai-avd (Chief2), branch arena/deepai-master-factory",
+    "amended_date_utc": "2026-11-27T19:08:51.144Z",
+    "repairs_applied": [
+      "F1",
+      "F3",
+      "F4"
+    ],
+    "source_audit": "work/factory/evidence/CHIEF2-MH01-20-CONSISTENCY-AUDIT-01.md",
+    "additive_only": true,
+    "note": "Adds joinable legacy fields and structured SVG fields. Existing free-text crosswalk retained for traceability. This is not a TOC acceptance; is_accepted_toc remains false."
+  },
+  "legacy_id_crosswalk_format": "FREE_TEXT_RETAINED_PLUS_JOINABLE_V2",
+  "legacy_h25_disposition": {
+    "legacy_id": "H25",
+    "state": "NOT_EXTRACTED_TO_OUR_DATA",
+    "evidence": [
+      "data/modern-history/our-data/ holds h16..h24 and h26 only; no h25.json",
+      "data/modern-history/our-data-backup/ holds the same files; no h25.json",
+      "no h25 claim ledger found elsewhere in the repository",
+      "a separate legacy manuscript history/book/src/25-major-dynasties-of-madhya-pradesh.html and h25-* image assets exist, but prose and images are not an extracted claim ledger"
+    ],
+    "referenced_by": [
+      "MH-02",
+      "MH-18"
+    ],
+    "effect": "H25 references stay aspirational. No H25 claims may be loaded into MH-02 or MH-18 until extraction produces a ledger with page identity and hash.",
+    "owner": "chief",
+    "status": "OPEN"
+  },
+  "svg_crosswalk_counts": {
+    "chapters_with_svg": 12,
+    "svg_entries": 16,
+    "numbering_conflicts": 13
+  }
 }

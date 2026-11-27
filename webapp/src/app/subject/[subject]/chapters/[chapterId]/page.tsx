@@ -30,9 +30,11 @@ interface ChapterRecord {
   part: string;
   partNumber: number;
   chapterNumber: string;
-  status: 'completed' | 'in-progress' | 'queued';
+  status: 'completed' | 'in-progress' | 'queued' | 'legacy-draft';
   phase: string;
   progress: number;
+  progressBasis?: string;
+  acceptance?: 'LEGACY_DRAFT_NOT_ACCEPTED' | 'CURRENT_GATE';
   stations: StationInfo[];
   assets: {
     svgs: string[];
@@ -55,9 +57,11 @@ const CHAPTER_REGISTRY: Record<string, ChapterRecord> = {
     part: 'Modern Indian History',
     partNumber: 1,
     chapterNumber: '16',
-    status: 'completed',
+    status: 'legacy-draft',
     phase: 'P7.5/P14',
-    progress: 100,
+    progress: 0,
+    progressBasis: 'Station progress is not measured under the current Step 1-3 gate.',
+    acceptance: 'LEGACY_DRAFT_NOT_ACCEPTED',
     stations: [
       { num: 1, title: 'A Licence to Sail (1498-1515)', words: 2850, status: 'done', laneNote: 'Both lanes ACCEPT; 81 locators sanitized; 77 claims verified' },
       { num: 2, title: 'Dutch and English Entry (1612-1698)', words: 2420, status: 'done', laneNote: 'Both lanes ACCEPT; 45 locators sanitized; 47 claims verified' },
@@ -85,9 +89,11 @@ const CHAPTER_REGISTRY: Record<string, ChapterRecord> = {
     part: 'Modern Indian History',
     partNumber: 1,
     chapterNumber: '17',
-    status: 'completed',
+    status: 'legacy-draft',
     phase: 'P7.5/P14',
-    progress: 100,
+    progress: 0,
+    progressBasis: 'Station progress is not measured under the current Step 1-3 gate.',
+    acceptance: 'LEGACY_DRAFT_NOT_ACCEPTED',
     stations: [
       { num: 1, title: 'The Imperial Ratchet and the Causal Spine (1765-1856)', words: 4200, status: 'done', laneNote: 'Zero-dash verified; print CSS validated; AT compliant' },
       { num: 2, title: 'The Social and Agrarian Powder Keg', words: 3800, status: 'done', laneNote: 'Zero-dash verified; print CSS validated; AT compliant' },
@@ -113,9 +119,11 @@ const CHAPTER_REGISTRY: Record<string, ChapterRecord> = {
     part: 'Constitutional History',
     partNumber: 1,
     chapterNumber: '01A',
-    status: 'completed',
+    status: 'legacy-draft',
     phase: 'P14',
-    progress: 100,
+    progress: 0,
+    progressBasis: 'Station progress is not measured under the current Step 1-3 gate. This is a pre-gate legacy draft, not an accepted chapter.',
+    acceptance: 'LEGACY_DRAFT_NOT_ACCEPTED',
     stations: [
       { num: 1, title: 'Human Catalyst', words: 520, status: 'done', laneNote: 'Verified' },
       { num: 2, title: 'Statutory Fact Engine', words: 1100, status: 'done', laneNote: 'Verified' },
@@ -177,6 +185,7 @@ export default async function ChapterDetail({ params }: ChapterDetailProps) {
   const getStatusConfig = (status: string) => {
     switch (status) {
       case 'completed': return { icon: '✓', color: 'bg-sage text-sage', text: 'Completed', phaseColor: 'phase-complete' };
+      case 'legacy-draft': return { icon: '!', color: 'bg-gold text-gold', text: 'Legacy draft (not accepted)', phaseColor: 'phase-pending' };
       case 'in-progress': return { icon: '⏳', color: 'bg-blue text-blue', text: 'In Progress', phaseColor: 'phase-active' };
       case 'queued': return { icon: '⏱', color: 'bg-parchment-300 text-ink-500', text: 'Queued', phaseColor: 'phase-pending' };
       default: return { icon: '⏱', color: 'bg-parchment-300 text-ink-500', text: status, phaseColor: 'phase-pending' };
@@ -255,10 +264,26 @@ export default async function ChapterDetail({ params }: ChapterDetailProps) {
               <div>
                 <h1 className="text-3xl font-bold text-ink-900">{chapter.title}</h1>
                 <p className="text-ink-600 mt-1">
-                  Part {chapter.partNumber}: {chapter.part} • Status: {config.text} • Phase: {chapter.phase} • Station Progress: {chapter.progress}%
+                  Part {chapter.partNumber}: {chapter.part} • Status: {config.text} • Phase: {chapter.phase}
+                  {chapter.acceptance === 'LEGACY_DRAFT_NOT_ACCEPTED'
+                    ? ' • Current gate: STEP_1_OPEN, independent acceptance PENDING'
+                    : ` • Station Progress: ${chapter.progress}%`}
                 </p>
               </div>
             </div>
+
+            {chapter.acceptance === 'LEGACY_DRAFT_NOT_ACCEPTED' && (
+              <div className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900">
+                <p className="font-semibold mb-1">LEGACY DRAFT, NOT AN ACCEPTED CHAPTER</p>
+                <p>
+                  This page preserves an earlier pipeline artifact for traceability. It is not accepted under the
+                  current Modern History Step 1-3 gate: the candidate skeleton marks MH-01 to MH-20 as
+                  STEP_1_PROPOSAL_UNACCEPTED and every inspected producer validation file records
+                  independent_acceptance = PENDING. Station badges below are a historical record, not current acceptance.
+                  Live stage evidence is at /subject/history/modern.
+                </p>
+              </div>
+            )}
 
             {/* Authoritative Validation Ledger (Measured Data, No Invented Flags) */}
             <div className="card p-5 mb-8 bg-white border border-parchment-200 shadow-sm">
