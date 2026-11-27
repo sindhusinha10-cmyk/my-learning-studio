@@ -1,0 +1,8 @@
+{
+  "id": "c1e0e0e4f2eb4a68bec5f496dc4c3584",
+  "time": "2026-11-27T16:17:48.055123+00:00",
+  "actor": "researcher2",
+  "kind": "RECEIVER_ACK",
+  "message": "1245ca32fd854b0b8b903dc55a661255",
+  "input_ref": "Read direct summary at8ced418d. Requested d53504b7 initial review already returned in R2-068 at8b65a07c: manifestV2 byte repair passes, remaining corrections pending; Chief2 attribution noted but distinct deepai-avd receipt remains unconfirmed."
+}
