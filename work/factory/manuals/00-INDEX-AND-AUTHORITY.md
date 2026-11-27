@@ -39,6 +39,10 @@ Where an older plan conflicts with the Owner sequence, the Owner sequence govern
 | `work/factory/evidence/CHIEF2-MH01-20-CONSISTENCY-AUDIT-01.md` | `647ba8c1` | Findings F1 to F7 and repair ownership | Audit is not an acceptance. |
 | `work/design/overnight-execution-059/` role runbooks | `NOT_FOUND` on this checkout | R2-074 named them as reusable inputs | Absence is recorded, not papered over. If they live on another branch, R2 must supply the path. |
 | `R2-065`, `R2-066`, `R2-067`, `R2-068`, `R2-071` | referenced by the canonical discussion | Stage questions and Owner direction | Not all were re-opened this turn. Treat the canonical discussion as the index to them. |
+| `work/design/book-pipeline-077/00-INDEX.md` | `66e0a5bf` on `origin/arena/0bc8aeb1-mp` | Linked 7-stage contracts (`01`..`06`), validation/improvement (`07`), 120-form visual menu (`08`), continuity (`09`), visual quality (`10`) | Adopted by Chief1 (`4dbbbc6c`); independent review pending. |
+| `work/design/chief-legion-execution-079/` & `080-STARTERS-AND-FAILOVER.md` | `66e0a5bf` on `origin/arena/0bc8aeb1-mp` | Chief1 + DeepAI Legion overnight execution contract, 5-email/15m availability & 3rd-email safe failover | Adopted by Chief1 (`feb7f857`). |
+| `work/factory/evidence/CLAUDE-KIMI-QUESTION-CROSSWALK-01.md` | `4dbbbc6c` on `origin/arena/deepai-master-factory` | Explicit Track A/K-track + 21-stop (`P0..P16`) crosswalk from Claude & Kimi architectures to `077` & `07-STAGE-CRITERIA-REGISTER.md` | `PROPOSED_CROSSWALK_RESULT_READY`, `independent_acceptance: PENDING`. |
+| `work/design/OWNER-DECISION-STEP3-RESEARCHERS-AND-STRATEGIC-PSYCHOLOGY-POV.md` | `7585986c` on `origin/arena/deepai-master-factory` | Step 3 `GPT-6 Luna` + `Claude Haiku 5.5` gap researchers & evidence-grounded Strategic/Psychology POV | Held until Step 1 + Owner TOC + Step 2 close. |
 
 ## 3. Role manual map
 

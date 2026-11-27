@@ -1,6 +1,6 @@
 # Modern History Book Progress & Validation Showcase
 
-Generated (UTC): `2026-11-27T17:58:40.816183+00:00`
+Generated (UTC): `2026-11-27T21:11:16.756478+00:00`
 Current Gate: `STEP_1_OPEN / NO_BOOK_PASS / NO_DOWNSTREAM_PROMOTION`
 
 ## 1. High-Level Stage Summary
@@ -54,19 +54,19 @@ Current Gate: `STEP_1_OPEN / NO_BOOK_PASS / NO_DOWNSTREAM_PROMOTION`
 | MH-02 | Squad 1 | `origin/arena/deepai-squad1-mh01-04-v2` (`2d260ddc`) | PUSHED | PUSHED | PUSHED | 32 | `PENDING` |
 | MH-03 | Squad 1 | `origin/arena/deepai-squad1-mh01-04-v2` (`2d260ddc`) | PUSHED | PUSHED | PUSHED | 30 | `PENDING` |
 | MH-04 | Squad 1 | `origin/arena/deepai-squad1-mh01-04-v2` (`2d260ddc`) | PUSHED | PUSHED | PUSHED | 30 | `PENDING` |
-| MH-05 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`43445d82`) | PUSHED | PUSHED | HELD | 30 | `PENDING` |
-| MH-06 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`43445d82`) | PUSHED | PUSHED | HELD | 24 | `PENDING` |
-| MH-07 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`43445d82`) | PUSHED | PUSHED | HELD | 16 | `PENDING` |
-| MH-08 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`43445d82`) | PUSHED | PUSHED | HELD | 18 | `PENDING` |
-| MH-09 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`fcec2602`) | PUSHED | HELD | HELD | - | `PENDING` |
-| MH-10 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`fcec2602`) | PUSHED | HELD | HELD | - | `PENDING` |
-| MH-11 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`fcec2602`) | PUSHED | HELD | HELD | - | `PENDING` |
-| MH-12 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`fcec2602`) | PUSHED | HELD | HELD | - | `PENDING` |
-| MH-13 | Squad 4 | `origin/arena/squad-5-4-modern-history` (`800468b8`) | PUSHED | HELD | HELD | - | `PENDING` |
-| MH-14 | Squad 4 | `origin/arena/squad-5-4-modern-history` (`800468b8`) | PUSHED | HELD | HELD | - | `PENDING` |
-| MH-15 | Squad 4 | `origin/arena/squad-5-4-modern-history` (`800468b8`) | PUSHED | HELD | HELD | - | `PENDING` |
-| MH-16 | Squad 4 | `origin/arena/squad-5-4-modern-history` (`800468b8`) | PUSHED | HELD | HELD | - | `PENDING` |
-| MH-17 | Squad 5 | `origin/arena/squad-5-4-modern-history` (`800468b8`) | PUSHED | PUSHED | HELD | 14 | `PENDING` |
-| MH-18 | Squad 5 | `origin/arena/squad-5-4-modern-history` (`800468b8`) | PUSHED | PUSHED | HELD | 12 | `PENDING` |
-| MH-19 | Squad 5 | `origin/arena/squad-5-4-modern-history` (`800468b8`) | PUSHED | PUSHED | HELD | 15 | `PENDING` |
-| MH-20 | Squad 5 | `origin/arena/squad-5-4-modern-history` (`800468b8`) | PUSHED | PUSHED | HELD | 6 | `PENDING` |
+| MH-05 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`869869ae`) | PUSHED | PUSHED | HELD | 30 | `PENDING` |
+| MH-06 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`869869ae`) | PUSHED | PUSHED | HELD | 24 | `PENDING` |
+| MH-07 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`869869ae`) | PUSHED | PUSHED | HELD | 16 | `PENDING` |
+| MH-08 | Squad 2 | `origin/arena/deepai-squad2-mh05-08` (`869869ae`) | PUSHED | PUSHED | HELD | 18 | `PENDING` |
+| MH-09 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`d9545e5d`) | PUSHED | HELD | HELD | - | `PENDING` |
+| MH-10 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`d9545e5d`) | PUSHED | HELD | HELD | - | `PENDING` |
+| MH-11 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`d9545e5d`) | PUSHED | HELD | HELD | - | `PENDING` |
+| MH-12 | Squad 3 | `origin/arena/deepai-squad3-mh09-12` (`d9545e5d`) | PUSHED | HELD | HELD | - | `PENDING` |
+| MH-13 | Squad 4 | `origin/arena/squad-5-4-modern-history` (`6be240eb`) | PUSHED | HELD | HELD | - | `PENDING` |
+| MH-14 | Squad 4 | `origin/arena/squad-5-4-modern-history` (`6be240eb`) | PUSHED | HELD | HELD | - | `PENDING` |
+| MH-15 | Squad 4 | `origin/arena/squad-5-4-modern-history` (`6be240eb`) | PUSHED | HELD | HELD | - | `PENDING` |
+| MH-16 | Squad 4 | `origin/arena/squad-5-4-modern-history` (`6be240eb`) | PUSHED | HELD | HELD | - | `PENDING` |
+| MH-17 | Squad 5 | `origin/arena/squad-5-4-modern-history` (`6be240eb`) | PUSHED | PUSHED | HELD | 14 | `PENDING` |
+| MH-18 | Squad 5 | `origin/arena/squad-5-4-modern-history` (`6be240eb`) | PUSHED | PUSHED | HELD | 12 | `PENDING` |
+| MH-19 | Squad 5 | `origin/arena/squad-5-4-modern-history` (`6be240eb`) | PUSHED | PUSHED | HELD | 15 | `PENDING` |
+| MH-20 | Squad 5 | `origin/arena/squad-5-4-modern-history` (`6be240eb`) | PUSHED | PUSHED | HELD | 6 | `PENDING` |
