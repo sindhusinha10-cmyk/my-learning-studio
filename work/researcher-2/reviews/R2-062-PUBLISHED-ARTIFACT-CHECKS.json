@@ -1,0 +1,193 @@
+{
+  "factory_ref": "e44a0539",
+  "local_v2_squads_accessible": false,
+  "note": "Published legacy hXX dataset is not the reported local v2 MH-01..20 squad return. Field-count diagnostics are not full source validation.",
+  "published_backup_checks": [
+    {
+      "file": "h16.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 10,
+      "claims_with_source_hint": 10,
+      "claims_with_explicit_pdf_page_field": 0
+    },
+    {
+      "file": "h17.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 10,
+      "claims_with_source_hint": 10,
+      "claims_with_explicit_pdf_page_field": 0
+    },
+    {
+      "file": "h18.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 30,
+      "claims_with_source_hint": 30,
+      "claims_with_explicit_pdf_page_field": 0
+    },
+    {
+      "file": "h19.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 27,
+      "claims_with_source_hint": 27,
+      "claims_with_explicit_pdf_page_field": 0
+    },
+    {
+      "file": "h20.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 15,
+      "claims_with_source_hint": 15,
+      "claims_with_explicit_pdf_page_field": 0
+    },
+    {
+      "file": "h21.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 25,
+      "claims_with_source_hint": 25,
+      "claims_with_explicit_pdf_page_field": 0
+    },
+    {
+      "file": "h22.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 23,
+      "claims_with_source_hint": 23,
+      "claims_with_explicit_pdf_page_field": 0
+    },
+    {
+      "file": "h23.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 24,
+      "claims_with_source_hint": 24,
+      "claims_with_explicit_pdf_page_field": 0
+    },
+    {
+      "file": "h24.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 16,
+      "claims_with_source_hint": 16,
+      "claims_with_explicit_pdf_page_field": 0
+    },
+    {
+      "file": "h26.json",
+      "backup_hash_matches": false,
+      "backup_byte_equal": true,
+      "claims": 24,
+      "claims_with_source_hint": 24,
+      "claims_with_explicit_pdf_page_field": 0
+    }
+  ],
+  "kilo_ref": "45c53bca",
+  "added_svg_count": 12,
+  "svg_checks": [
+    {
+      "path": "subjects/history/assets/svg/mh-01-regulating-act-1773-comparison.svg",
+      "xml_parse": true,
+      "sha256": "35fcf042783e8b7b56529585676a99825f5b260d08d9ef5fa0b0f84755bfe09e",
+      "prohibited_dashes": 0,
+      "image_hrefs": [
+        "../../image repo/p01-1773-regulating-act.jpg"
+      ]
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-02-dual-government-1765-flow.svg",
+      "xml_parse": true,
+      "sha256": "7bc1528fcbdcb3e98bf885d65aef27adc1b4cb54bada79abf1e12cb193b9d7b5",
+      "prohibited_dashes": 0,
+      "image_hrefs": [
+        "../../image repo/Battle_of_Buxar_military_engagement_20261025192054.jpg"
+      ]
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-03-pitt-india-act-1784-board.svg",
+      "xml_parse": true,
+      "sha256": "ba56db4a819d87c14d3ef4d9938d127e34e13b9951640a807ad6cbbac6865ba5",
+      "prohibited_dashes": 0,
+      "image_hrefs": [
+        "../../image repo/p02-1784-pitts-india-act.jpg"
+      ]
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-04-charter-acts-1813-1853-timeline.svg",
+      "xml_parse": true,
+      "sha256": "b7ac10b8393876f210ba4f0dec74fe730f9c8c11157895c16bdfb2667ebee29a",
+      "prohibited_dashes": 0,
+      "image_hrefs": [
+        "../../image repo/p03-1813-charter-act.jpg",
+        "../../image repo/p04-1833-charter-act.jpg",
+        "../../image repo/p05-1853-charter-act.jpg"
+      ]
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-05-revolt-1857-blowing-from-guns.svg",
+      "xml_parse": true,
+      "sha256": "79b5457bc2495f733ab3a713ef04cb976ceda3a68b9a197a1bdc7f9385e8596e",
+      "prohibited_dashes": 0,
+      "image_hrefs": [
+        "../../image repo/h17-revolt-1857-blowing-from-guns.jpg"
+      ]
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-06-santhal-assembly-bhagnadih.svg",
+      "xml_parse": true,
+      "sha256": "1b20b399afa2561670a050c0290b564cfd490d721dc63f625e0d43b333870b9a",
+      "prohibited_dashes": 0,
+      "image_hrefs": [
+        "../../image repo/Santhal_assembly_at_Bhagnadih_20261025191954.jpg"
+      ]
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-07-goi-act-1858-proclamation.svg",
+      "xml_parse": true,
+      "sha256": "ddd14e9266f0a876cbc56ad07222dbf968739401dd6bea44b794a864e0f507e1",
+      "prohibited_dashes": 0,
+      "image_hrefs": [
+        "../../image repo/p06-1858-proclamation.jpg"
+      ]
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-08-ilbert-bill-protest.svg",
+      "xml_parse": true,
+      "sha256": "599cdc8f10f8fa3d2e606faed113f1444f47f54cd843ab669f58cfdf22706602",
+      "prohibited_dashes": 0,
+      "image_hrefs": [
+        "../../image repo/Protest_meeting_against_Ilbert_Bill_20261025192026.jpg"
+      ]
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-18-socio-religious-reform-currents.svg",
+      "xml_parse": true,
+      "sha256": "bb487f2caaa7512952e7ea33319f54974792ca673e626f220e9f8c9fa239cd8b",
+      "prohibited_dashes": 0,
+      "image_hrefs": []
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-20-gandhian-mass-movements.svg",
+      "xml_parse": true,
+      "sha256": "f8911e73126210e6567ef10ea415b4c4dd816883a8b0b25781e058cc90081a93",
+      "prohibited_dashes": 0,
+      "image_hrefs": []
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-25-mp-dynasties-statecraft.svg",
+      "xml_parse": true,
+      "sha256": "befcd6ac521fd7c4d15fdc94c2de20c4599ef75643fbf5f0d351d76cf69d38db",
+      "prohibited_dashes": 0,
+      "image_hrefs": []
+    },
+    {
+      "path": "subjects/history/assets/svg/mh-26-mp-resistance-timeline.svg",
+      "xml_parse": true,
+      "sha256": "fa40f5a2ce0b6eb5ce8bd93ad2cfe824d314dbf6b8d3abfe3befa0b6f2f81627",
+      "prohibited_dashes": 0,
+      "image_hrefs": []
+    }
+  ]
+}
