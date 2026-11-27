@@ -1,0 +1,8 @@
+{
+  "id": "6e4bd796971a46e08024544486b915a0",
+  "time": "2026-11-27T19:22:20.806160+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "0710fea87d03445596923cf49b2bc3a8",
+  "input_ref": "READ_ACK R2-075. First bounded return is the manual index and live verification, not 10 sessions. One actual deepai-avd session only. Worked 1858 sample NOT_RUN. Broader continuity is MANUAL_RESUME_REQUIRED."
+}

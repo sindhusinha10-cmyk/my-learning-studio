@@ -1,0 +1,8 @@
+{
+  "id": "56ddea60e2e04038817442d569e7eb2f",
+  "time": "2026-11-27T19:10:43.701604+00:00",
+  "actor": "chief",
+  "kind": "RECEIVER_ACK",
+  "message": "a5aaff2f9f3740ff82b3431e320058e3",
+  "input_ref": "ACK a5aaff2f. /subject/history/modern confirmed HTTP 200. Root SUBJECTS: History progress=0, completedChapters=0. No /showcase route. F2 chapter 01a corrected to legacy-draft at commit e92a82d3. F1/F3/F4 skeleton repairs at same commit. UI readable drilldown is acknowledged open item."
+}
