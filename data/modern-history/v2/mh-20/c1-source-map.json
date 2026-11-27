@@ -47,5 +47,921 @@
       "status": "UNREADABLE"
     }
   ],
-  "c1_status": "C1_DONE_FOR_PHASE_GATE_A (merger dates are GAPS)"
+  "c1_status": "RESULT_READY",
+  "step1_full_sources": {
+    "sources": {
+      "spectrum_2020": {
+        "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+        "pages": 879,
+        "locator_unit": "PDF sheet; printed = PDF minus 31 on header-checked pages only",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Madhya Pradesh": {
+            "n": 11,
+            "pdf_pages": [
+              35,
+              156,
+              190,
+              196,
+              449,
+              528,
+              631,
+              735,
+              747,
+              790,
+              795
+            ]
+          },
+          "Bhopal": {
+            "n": 8,
+            "pdf_pages": [
+              35,
+              414,
+              415,
+              418,
+              640,
+              752,
+              753,
+              756
+            ]
+          },
+          "Gwalior": {
+            "n": 14,
+            "pdf_pages": [
+              35,
+              132,
+              134,
+              137,
+              138,
+              148,
+              206,
+              207,
+              209,
+              356,
+              414,
+              415
+            ]
+          },
+          "Indore": {
+            "n": 5,
+            "pdf_pages": [
+              35,
+              132,
+              209,
+              232,
+              415
+            ]
+          },
+          "Rewa": {
+            "n": 15,
+            "pdf_pages": [
+              35,
+              105,
+              119,
+              143,
+              180,
+              228,
+              239,
+              305,
+              352,
+              358,
+              414,
+              415
+            ]
+          },
+          "Vindhya": {
+            "n": 3,
+            "pdf_pages": [
+              528,
+              640,
+              661
+            ]
+          },
+          "Subaltern": {
+            "n": 5,
+            "pdf_pages": [
+              4,
+              44,
+              47,
+              48,
+              50
+            ]
+          },
+          "Mahakoshal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Nimar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Berar": {
+            "n": 4,
+            "pdf_pages": [
+              153,
+              165,
+              328,
+              335
+            ]
+          },
+          "Central Provinces": {
+            "n": 20,
+            "pdf_pages": [
+              305,
+              328,
+              335,
+              374,
+              375,
+              404,
+              407,
+              409,
+              416,
+              431,
+              440,
+              441
+            ]
+          },
+          "1956": {
+            "n": 12,
+            "pdf_pages": [
+              35,
+              41,
+              230,
+              236,
+              640,
+              669,
+              670,
+              671,
+              676,
+              678,
+              686,
+              859
+            ]
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Khare": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tribal": {
+            "n": 39,
+            "pdf_pages": [
+              3,
+              8,
+              9,
+              163,
+              164,
+              168,
+              169,
+              182,
+              183,
+              184,
+              185,
+              186
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pages": 481,
+        "locator_unit": "PDF sheet; printed page not yet checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Madhya Pradesh": {
+            "n": 1,
+            "pdf_pages": [
+              357
+            ]
+          },
+          "Bhopal": {
+            "n": 1,
+            "pdf_pages": [
+              442
+            ]
+          },
+          "Gwalior": {
+            "n": 6,
+            "pdf_pages": [
+              85,
+              86,
+              136,
+              137,
+              151,
+              442
+            ]
+          },
+          "Indore": {
+            "n": 1,
+            "pdf_pages": [
+              85
+            ]
+          },
+          "Rewa": {
+            "n": 6,
+            "pdf_pages": [
+              62,
+              63,
+              91,
+              113,
+              180,
+              455
+            ]
+          },
+          "Vindhya": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Subaltern": {
+            "n": 30,
+            "pdf_pages": [
+              6,
+              15,
+              17,
+              92,
+              93,
+              94,
+              143,
+              144,
+              184,
+              186,
+              187,
+              194
+            ]
+          },
+          "Mahakoshal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Nimar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Berar": {
+            "n": 8,
+            "pdf_pages": [
+              127,
+              181,
+              184,
+              239,
+              241,
+              269,
+              355,
+              463
+            ]
+          },
+          "Central Provinces": {
+            "n": 21,
+            "pdf_pages": [
+              123,
+              124,
+              131,
+              147,
+              180,
+              186,
+              197,
+              202,
+              238,
+              254,
+              292,
+              325
+            ]
+          },
+          "1956": {
+            "n": 6,
+            "pdf_pages": [
+              214,
+              446,
+              461,
+              471,
+              472,
+              473
+            ]
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Khare": {
+            "n": 1,
+            "pdf_pages": [
+              385
+            ]
+          },
+          "Tribal": {
+            "n": 26,
+            "pdf_pages": [
+              104,
+              119,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              148,
+              176,
+              180,
+              186
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      },
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pages": 805,
+        "locator_unit": "PDF sheet; 2017 pagination differs from 2020",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Madhya Pradesh": {
+            "n": 7,
+            "pdf_pages": [
+              37,
+              164,
+              203,
+              209,
+              493,
+              581,
+              698
+            ]
+          },
+          "Bhopal": {
+            "n": 5,
+            "pdf_pages": [
+              37,
+              451,
+              453,
+              456,
+              707
+            ]
+          },
+          "Gwalior": {
+            "n": 14,
+            "pdf_pages": [
+              37,
+              140,
+              142,
+              145,
+              146,
+              157,
+              221,
+              222,
+              224,
+              386,
+              452,
+              453
+            ]
+          },
+          "Indore": {
+            "n": 5,
+            "pdf_pages": [
+              37,
+              140,
+              224,
+              251,
+              453
+            ]
+          },
+          "Rewa": {
+            "n": 15,
+            "pdf_pages": [
+              37,
+              110,
+              126,
+              152,
+              192,
+              246,
+              258,
+              331,
+              382,
+              389,
+              451,
+              453
+            ]
+          },
+          "Vindhya": {
+            "n": 3,
+            "pdf_pages": [
+              581,
+              707,
+              730
+            ]
+          },
+          "Subaltern": {
+            "n": 5,
+            "pdf_pages": [
+              6,
+              46,
+              49,
+              50,
+              52
+            ]
+          },
+          "Mahakoshal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Nimar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Berar": {
+            "n": 4,
+            "pdf_pages": [
+              163,
+              175,
+              356,
+              364
+            ]
+          },
+          "Central Provinces": {
+            "n": 20,
+            "pdf_pages": [
+              331,
+              356,
+              364,
+              407,
+              408,
+              440,
+              444,
+              446,
+              454,
+              471,
+              482,
+              483
+            ]
+          },
+          "1956": {
+            "n": 11,
+            "pdf_pages": [
+              37,
+              43,
+              249,
+              255,
+              707,
+              739,
+              741,
+              746,
+              748,
+              749,
+              785
+            ]
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Khare": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tribal": {
+            "n": 38,
+            "pdf_pages": [
+              4,
+              10,
+              173,
+              174,
+              178,
+              179,
+              180,
+              194,
+              196,
+              197,
+              198,
+              199
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pages": 203,
+        "locator_unit": "PDF sheet; lesson pages per printed book not checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Madhya Pradesh": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhopal": {
+            "n": 1,
+            "pdf_pages": [
+              27
+            ]
+          },
+          "Gwalior": {
+            "n": 2,
+            "pdf_pages": [
+              9,
+              63
+            ]
+          },
+          "Indore": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Rewa": {
+            "n": 1,
+            "pdf_pages": [
+              59
+            ]
+          },
+          "Vindhya": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Subaltern": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Mahakoshal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Nimar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Berar": {
+            "n": 1,
+            "pdf_pages": [
+              42
+            ]
+          },
+          "Central Provinces": {
+            "n": 4,
+            "pdf_pages": [
+              26,
+              36,
+              41,
+              42
+            ]
+          },
+          "1956": {
+            "n": 5,
+            "pdf_pages": [
+              116,
+              118,
+              119,
+              189,
+              190
+            ]
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Khare": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tribal": {
+            "n": 1,
+            "pdf_pages": [
+              118
+            ]
+          }
+        },
+        "terms_with_hits": 7
+      },
+      "revision_notes": {
+        "file": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "pages": 156,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Madhya Pradesh": {
+            "n": 3,
+            "pdf_pages": [
+              2,
+              27,
+              103
+            ]
+          },
+          "Bhopal": {
+            "n": 2,
+            "pdf_pages": [
+              2,
+              147
+            ]
+          },
+          "Gwalior": {
+            "n": 7,
+            "pdf_pages": [
+              2,
+              20,
+              21,
+              22,
+              24,
+              41,
+              76
+            ]
+          },
+          "Indore": {
+            "n": 3,
+            "pdf_pages": [
+              2,
+              20,
+              41
+            ]
+          },
+          "Rewa": {
+            "n": 4,
+            "pdf_pages": [
+              2,
+              17,
+              46,
+              49
+            ]
+          },
+          "Vindhya": {
+            "n": 1,
+            "pdf_pages": [
+              147
+            ]
+          },
+          "Subaltern": {
+            "n": 1,
+            "pdf_pages": [
+              4
+            ]
+          },
+          "Mahakoshal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Nimar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Berar": {
+            "n": 2,
+            "pdf_pages": [
+              26,
+              69
+            ]
+          },
+          "Central Provinces": {
+            "n": 10,
+            "pdf_pages": [
+              69,
+              81,
+              91,
+              92,
+              100,
+              101,
+              103,
+              114,
+              141,
+              147
+            ]
+          },
+          "1956": {
+            "n": 4,
+            "pdf_pages": [
+              3,
+              47,
+              153,
+              154
+            ]
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Khare": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tribal": {
+            "n": 11,
+            "pdf_pages": [
+              30,
+              35,
+              36,
+              37,
+              60,
+              82,
+              91,
+              92,
+              141,
+              150,
+              155
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      },
+      "short_notes": {
+        "file": "history/resource/modern/Spectrum_Short_Notes.pdf",
+        "pages": 83,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Madhya Pradesh": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhopal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gwalior": {
+            "n": 1,
+            "pdf_pages": [
+              65
+            ]
+          },
+          "Indore": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Rewa": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Vindhya": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Subaltern": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Mahakoshal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Nimar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Berar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Central Provinces": {
+            "n": 1,
+            "pdf_pages": [
+              45
+            ]
+          },
+          "1956": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Khare": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tribal": {
+            "n": 5,
+            "pdf_pages": [
+              6,
+              7,
+              62,
+              72,
+              78
+            ]
+          }
+        },
+        "terms_with_hits": 3
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pages": 104,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Madhya Pradesh": {
+            "n": 1,
+            "pdf_pages": [
+              69
+            ]
+          },
+          "Bhopal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gwalior": {
+            "n": 4,
+            "pdf_pages": [
+              14,
+              21,
+              22,
+              101
+            ]
+          },
+          "Indore": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Rewa": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Vindhya": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Subaltern": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Mahakoshal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Nimar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Berar": {
+            "n": 3,
+            "pdf_pages": [
+              15,
+              44,
+              74
+            ]
+          },
+          "Central Provinces": {
+            "n": 4,
+            "pdf_pages": [
+              44,
+              59,
+              72,
+              74
+            ]
+          },
+          "1956": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Khare": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tribal": {
+            "n": 7,
+            "pdf_pages": [
+              15,
+              19,
+              52,
+              56,
+              64,
+              95,
+              97
+            ]
+          }
+        },
+        "terms_with_hits": 5
+      }
+    },
+    "ocr_and_unreadable": [
+      {
+        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "status": "OCR_PENDING",
+        "note": "no text layer used; 616 pages per BOOK-MAP"
+      },
+      {
+        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "note": "body text not extracted"
+      },
+      {
+        "file": "10, 11, 15 slide PDFs",
+        "status": "OCR_NEEDED",
+        "note": "no text layer; no page numbers cited"
+      },
+      {
+        "file": "Vision_2021_Modern_History.pdf",
+        "status": "UNREADABLE",
+        "note": "encrypted per BOOK-MAP"
+      },
+      {
+        "file": "history/resource/mp_gk/",
+        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+        "note": "not searched in this pass"
+      }
+    ],
+    "boundary_notes": [],
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+  }
 }

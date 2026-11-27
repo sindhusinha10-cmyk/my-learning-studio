@@ -42,5 +42,637 @@
       "status": "UNREADABLE"
     }
   ],
-  "c1_status": "C1_DONE_FOR_PHASE_GATE_A; OCR_PENDING for listed sources"
+  "c1_status": "RESULT_READY",
+  "step1_full_sources": {
+    "sources": {
+      "spectrum_2020": {
+        "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+        "pages": 879,
+        "locator_unit": "PDF sheet; printed = PDF minus 31 on header-checked pages only",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Subhas Chandra Bose": {
+            "n": 1,
+            "pdf_pages": [
+              368
+            ]
+          },
+          "Azad Hind": {
+            "n": 4,
+            "pdf_pages": [
+              454,
+              460,
+              490,
+              491
+            ]
+          },
+          "Indian National Army": {
+            "n": 10,
+            "pdf_pages": [
+              20,
+              318,
+              454,
+              463,
+              487,
+              488,
+              489,
+              490,
+              845,
+              854
+            ]
+          },
+          "Red Fort": {
+            "n": 5,
+            "pdf_pages": [
+              495,
+              622,
+              738,
+              867,
+              868
+            ]
+          },
+          "Provisional Government": {
+            "n": 7,
+            "pdf_pages": [
+              405,
+              454,
+              479,
+              485,
+              490,
+              727,
+              842
+            ]
+          },
+          "Shah Nawaz": {
+            "n": 3,
+            "pdf_pages": [
+              490,
+              495,
+              868
+            ]
+          },
+          "Bhulabhai": {
+            "n": 6,
+            "pdf_pages": [
+              328,
+              432,
+              485,
+              496,
+              843,
+              845
+            ]
+          },
+          "Royal Indian Navy": {
+            "n": 4,
+            "pdf_pages": [
+              493,
+              497,
+              498,
+              520
+            ]
+          },
+          "Talwar": {
+            "n": 2,
+            "pdf_pages": [
+              40,
+              498
+            ]
+          },
+          "Moirang": {
+            "n": 1,
+            "pdf_pages": [
+              491
+            ]
+          },
+          "Netaji": {
+            "n": 3,
+            "pdf_pages": [
+              452,
+              488,
+              491
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pages": 481,
+        "locator_unit": "PDF sheet; printed page not yet checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Subhas Chandra Bose": {
+            "n": 6,
+            "pdf_pages": [
+              290,
+              406,
+              419,
+              436,
+              447,
+              448
+            ]
+          },
+          "Azad Hind": {
+            "n": 4,
+            "pdf_pages": [
+              8,
+              402,
+              419,
+              420
+            ]
+          },
+          "Indian National Army": {
+            "n": 5,
+            "pdf_pages": [
+              403,
+              419,
+              420,
+              436,
+              448
+            ]
+          },
+          "Red Fort": {
+            "n": 3,
+            "pdf_pages": [
+              32,
+              421,
+              422
+            ]
+          },
+          "Provisional Government": {
+            "n": 2,
+            "pdf_pages": [
+              406,
+              420
+            ]
+          },
+          "Shah Nawaz": {
+            "n": 2,
+            "pdf_pages": [
+              419,
+              421
+            ]
+          },
+          "Bhulabhai": {
+            "n": 1,
+            "pdf_pages": [
+              381
+            ]
+          },
+          "Royal Indian Navy": {
+            "n": 1,
+            "pdf_pages": [
+              422
+            ]
+          },
+          "Talwar": {
+            "n": 5,
+            "pdf_pages": [
+              147,
+              190,
+              324,
+              360,
+              422
+            ]
+          },
+          "Moirang": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Netaji": {
+            "n": 5,
+            "pdf_pages": [
+              8,
+              398,
+              402,
+              403,
+              419
+            ]
+          }
+        },
+        "terms_with_hits": 10
+      },
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pages": 805,
+        "locator_unit": "PDF sheet; 2017 pagination differs from 2020",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Subhas Chandra Bose": {
+            "n": 1,
+            "pdf_pages": [
+              400
+            ]
+          },
+          "Azad Hind": {
+            "n": 3,
+            "pdf_pages": [
+              499,
+              505,
+              539
+            ]
+          },
+          "Indian National Army": {
+            "n": 10,
+            "pdf_pages": [
+              23,
+              347,
+              499,
+              509,
+              535,
+              536,
+              537,
+              538,
+              769,
+              779
+            ]
+          },
+          "Red Fort": {
+            "n": 4,
+            "pdf_pages": [
+              544,
+              687,
+              793,
+              794
+            ]
+          },
+          "Provisional Government": {
+            "n": 6,
+            "pdf_pages": [
+              442,
+              499,
+              526,
+              532,
+              538,
+              765
+            ]
+          },
+          "Shah Nawaz": {
+            "n": 3,
+            "pdf_pages": [
+              539,
+              544,
+              794
+            ]
+          },
+          "Bhulabhai": {
+            "n": 6,
+            "pdf_pages": [
+              357,
+              473,
+              533,
+              545,
+              767,
+              769
+            ]
+          },
+          "Royal Indian Navy": {
+            "n": 4,
+            "pdf_pages": [
+              542,
+              546,
+              547,
+              572
+            ]
+          },
+          "Talwar": {
+            "n": 2,
+            "pdf_pages": [
+              42,
+              547
+            ]
+          },
+          "Moirang": {
+            "n": 1,
+            "pdf_pages": [
+              539
+            ]
+          },
+          "Netaji": {
+            "n": 3,
+            "pdf_pages": [
+              496,
+              536,
+              539
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pages": 203,
+        "locator_unit": "PDF sheet; lesson pages per printed book not checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Subhas Chandra Bose": {
+            "n": 2,
+            "pdf_pages": [
+              84,
+              96
+            ]
+          },
+          "Azad Hind": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Indian National Army": {
+            "n": 2,
+            "pdf_pages": [
+              96,
+              99
+            ]
+          },
+          "Red Fort": {
+            "n": 2,
+            "pdf_pages": [
+              54,
+              96
+            ]
+          },
+          "Provisional Government": {
+            "n": 2,
+            "pdf_pages": [
+              164,
+              165
+            ]
+          },
+          "Shah Nawaz": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhulabhai": {
+            "n": 1,
+            "pdf_pages": [
+              96
+            ]
+          },
+          "Royal Indian Navy": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Talwar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Moirang": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Netaji": {
+            "n": 1,
+            "pdf_pages": [
+              84
+            ]
+          }
+        },
+        "terms_with_hits": 6
+      },
+      "revision_notes": {
+        "file": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "pages": 156,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Subhas Chandra Bose": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Azad Hind": {
+            "n": 2,
+            "pdf_pages": [
+              104,
+              111
+            ]
+          },
+          "Indian National Army": {
+            "n": 3,
+            "pdf_pages": [
+              104,
+              110,
+              111
+            ]
+          },
+          "Red Fort": {
+            "n": 1,
+            "pdf_pages": [
+              144
+            ]
+          },
+          "Provisional Government": {
+            "n": 4,
+            "pdf_pages": [
+              91,
+              108,
+              110,
+              111
+            ]
+          },
+          "Shah Nawaz": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhulabhai": {
+            "n": 3,
+            "pdf_pages": [
+              70,
+              110,
+              112
+            ]
+          },
+          "Royal Indian Navy": {
+            "n": 2,
+            "pdf_pages": [
+              112,
+              113
+            ]
+          },
+          "Talwar": {
+            "n": 2,
+            "pdf_pages": [
+              3,
+              113
+            ]
+          },
+          "Moirang": {
+            "n": 1,
+            "pdf_pages": [
+              111
+            ]
+          },
+          "Netaji": {
+            "n": 1,
+            "pdf_pages": [
+              111
+            ]
+          }
+        },
+        "terms_with_hits": 9
+      },
+      "short_notes": {
+        "file": "history/resource/modern/Spectrum_Short_Notes.pdf",
+        "pages": 83,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Subhas Chandra Bose": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Azad Hind": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Indian National Army": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Red Fort": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Provisional Government": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Shah Nawaz": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhulabhai": {
+            "n": 1,
+            "pdf_pages": [
+              45
+            ]
+          },
+          "Royal Indian Navy": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Talwar": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Moirang": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Netaji": {
+            "n": 0,
+            "pdf_pages": []
+          }
+        },
+        "terms_with_hits": 1
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pages": 104,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Subhas Chandra Bose": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Azad Hind": {
+            "n": 2,
+            "pdf_pages": [
+              64,
+              65
+            ]
+          },
+          "Indian National Army": {
+            "n": 7,
+            "pdf_pages": [
+              42,
+              64,
+              65,
+              66,
+              98,
+              99,
+              103
+            ]
+          },
+          "Red Fort": {
+            "n": 1,
+            "pdf_pages": [
+              66
+            ]
+          },
+          "Provisional Government": {
+            "n": 3,
+            "pdf_pages": [
+              64,
+              66,
+              97
+            ]
+          },
+          "Shah Nawaz": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhulabhai": {
+            "n": 4,
+            "pdf_pages": [
+              44,
+              64,
+              97,
+              99
+            ]
+          },
+          "Royal Indian Navy": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Talwar": {
+            "n": 2,
+            "pdf_pages": [
+              66,
+              87
+            ]
+          },
+          "Moirang": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Netaji": {
+            "n": 0,
+            "pdf_pages": []
+          }
+        },
+        "terms_with_hits": 6
+      }
+    },
+    "ocr_and_unreadable": [
+      {
+        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "status": "OCR_PENDING",
+        "note": "no text layer used; 616 pages per BOOK-MAP"
+      },
+      {
+        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "note": "body text not extracted"
+      },
+      {
+        "file": "10, 11, 15 slide PDFs",
+        "status": "OCR_NEEDED",
+        "note": "no text layer; no page numbers cited"
+      },
+      {
+        "file": "Vision_2021_Modern_History.pdf",
+        "status": "UNREADABLE",
+        "note": "encrypted per BOOK-MAP"
+      },
+      {
+        "file": "history/resource/mp_gk/",
+        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+        "note": "not searched in this pass"
+      }
+    ],
+    "boundary_notes": [],
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+  }
 }

@@ -37,5 +37,1024 @@
       "status": "OCR_PENDING"
     }
   ],
-  "c1_status": "C1_DONE_FOR_PHASE_GATE_A (partial reads flagged)"
+  "c1_status": "RESULT_READY",
+  "step1_full_sources": {
+    "sources": {
+      "spectrum_2020": {
+        "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+        "pages": 879,
+        "locator_unit": "PDF sheet; printed = PDF minus 31 on header-checked pages only",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cabinet Mission": {
+            "n": 18,
+            "pdf_pages": [
+              21,
+              499,
+              501,
+              503,
+              505,
+              506,
+              507,
+              519,
+              521,
+              523,
+              524,
+              527
+            ]
+          },
+          "CR Formula": {
+            "n": 1,
+            "pdf_pages": [
+              854
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 14,
+            "pdf_pages": [
+              20,
+              258,
+              372,
+              404,
+              484,
+              492,
+              508,
+              622,
+              673,
+              674,
+              838,
+              841
+            ]
+          },
+          "Desai-Liaquat": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wavell Plan": {
+            "n": 8,
+            "pdf_pages": [
+              20,
+              485,
+              486,
+              492,
+              494,
+              544,
+              638,
+              854
+            ]
+          },
+          "Direct Action": {
+            "n": 7,
+            "pdf_pages": [
+              434,
+              469,
+              506,
+              507,
+              521,
+              529,
+              854
+            ]
+          },
+          "Mountbatten": {
+            "n": 13,
+            "pdf_pages": [
+              21,
+              522,
+              524,
+              525,
+              526,
+              527,
+              531,
+              544,
+              622,
+              625,
+              638,
+              645
+            ]
+          },
+          "Radcliffe": {
+            "n": 6,
+            "pdf_pages": [
+              26,
+              527,
+              623,
+              624,
+              625,
+              626
+            ]
+          },
+          "Indian Independence Act": {
+            "n": 6,
+            "pdf_pages": [
+              21,
+              526,
+              527,
+              531,
+              544,
+              646
+            ]
+          },
+          "Instrument of Accession": {
+            "n": 3,
+            "pdf_pages": [
+              528,
+              542,
+              639
+            ]
+          },
+          "Sardar Patel": {
+            "n": 10,
+            "pdf_pages": [
+              350,
+              449,
+              479,
+              529,
+              622,
+              628,
+              638,
+              647,
+              649,
+              859
+            ]
+          },
+          "Hyderabad": {
+            "n": 44,
+            "pdf_pages": [
+              71,
+              75,
+              76,
+              77,
+              79,
+              80,
+              88,
+              90,
+              94,
+              101,
+              109,
+              110
+            ]
+          },
+          "Junagadh": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhopal": {
+            "n": 8,
+            "pdf_pages": [
+              35,
+              414,
+              415,
+              418,
+              640,
+              752,
+              753,
+              756
+            ]
+          },
+          "Constituent Assembly": {
+            "n": 40,
+            "pdf_pages": [
+              27,
+              399,
+              439,
+              465,
+              469,
+              470,
+              471,
+              473,
+              474,
+              475,
+              477,
+              494
+            ]
+          }
+        },
+        "terms_with_hits": 13
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pages": 481,
+        "locator_unit": "PDF sheet; printed page not yet checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cabinet Mission": {
+            "n": 12,
+            "pdf_pages": [
+              8,
+              366,
+              402,
+              426,
+              428,
+              433,
+              434,
+              435,
+              436,
+              437,
+              438,
+              442
+            ]
+          },
+          "CR Formula": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Rajagopalachari": {
+            "n": 7,
+            "pdf_pages": [
+              324,
+              325,
+              350,
+              381,
+              390,
+              415,
+              426
+            ]
+          },
+          "Desai-Liaquat": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wavell Plan": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Direct Action": {
+            "n": 5,
+            "pdf_pages": [
+              345,
+              417,
+              437,
+              438,
+              439
+            ]
+          },
+          "Mountbatten": {
+            "n": 9,
+            "pdf_pages": [
+              154,
+              437,
+              438,
+              440,
+              441,
+              442,
+              443,
+              453,
+              455
+            ]
+          },
+          "Radcliffe": {
+            "n": 1,
+            "pdf_pages": [
+              442
+            ]
+          },
+          "Indian Independence Act": {
+            "n": 1,
+            "pdf_pages": [
+              442
+            ]
+          },
+          "Instrument of Accession": {
+            "n": 2,
+            "pdf_pages": [
+              355,
+              442
+            ]
+          },
+          "Sardar Patel": {
+            "n": 5,
+            "pdf_pages": [
+              391,
+              422,
+              424,
+              429,
+              442
+            ]
+          },
+          "Hyderabad": {
+            "n": 34,
+            "pdf_pages": [
+              22,
+              27,
+              32,
+              37,
+              40,
+              41,
+              83,
+              84,
+              87,
+              92,
+              94,
+              143
+            ]
+          },
+          "Junagadh": {
+            "n": 1,
+            "pdf_pages": [
+              442
+            ]
+          },
+          "Bhopal": {
+            "n": 1,
+            "pdf_pages": [
+              442
+            ]
+          },
+          "Constituent Assembly": {
+            "n": 18,
+            "pdf_pages": [
+              403,
+              404,
+              407,
+              408,
+              434,
+              437,
+              438,
+              440,
+              441,
+              442,
+              443,
+              453
+            ]
+          }
+        },
+        "terms_with_hits": 12
+      },
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pages": 805,
+        "locator_unit": "PDF sheet; 2017 pagination differs from 2020",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cabinet Mission": {
+            "n": 19,
+            "pdf_pages": [
+              23,
+              24,
+              549,
+              551,
+              553,
+              555,
+              556,
+              558,
+              571,
+              572,
+              573,
+              576
+            ]
+          },
+          "CR Formula": {
+            "n": 1,
+            "pdf_pages": [
+              779
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 14,
+            "pdf_pages": [
+              23,
+              278,
+              405,
+              440,
+              532,
+              540,
+              558,
+              688,
+              743,
+              744,
+              761,
+              764
+            ]
+          },
+          "Desai-Liaquat": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wavell Plan": {
+            "n": 8,
+            "pdf_pages": [
+              23,
+              533,
+              534,
+              540,
+              542,
+              599,
+              705,
+              779
+            ]
+          },
+          "Direct Action": {
+            "n": 7,
+            "pdf_pages": [
+              475,
+              515,
+              557,
+              558,
+              573,
+              581,
+              780
+            ]
+          },
+          "Mountbatten": {
+            "n": 13,
+            "pdf_pages": [
+              24,
+              574,
+              576,
+              577,
+              579,
+              580,
+              584,
+              599,
+              688,
+              690,
+              706,
+              713
+            ]
+          },
+          "Radcliffe": {
+            "n": 6,
+            "pdf_pages": [
+              29,
+              580,
+              689,
+              690,
+              691,
+              692
+            ]
+          },
+          "Indian Independence Act": {
+            "n": 5,
+            "pdf_pages": [
+              24,
+              579,
+              584,
+              599,
+              713
+            ]
+          },
+          "Instrument of Accession": {
+            "n": 3,
+            "pdf_pages": [
+              580,
+              597,
+              706
+            ]
+          },
+          "Sardar Patel": {
+            "n": 10,
+            "pdf_pages": [
+              380,
+              492,
+              526,
+              582,
+              687,
+              695,
+              706,
+              714,
+              717,
+              785
+            ]
+          },
+          "Hyderabad": {
+            "n": 40,
+            "pdf_pages": [
+              74,
+              75,
+              78,
+              79,
+              80,
+              82,
+              84,
+              92,
+              94,
+              98,
+              105,
+              115
+            ]
+          },
+          "Junagadh": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhopal": {
+            "n": 5,
+            "pdf_pages": [
+              37,
+              451,
+              453,
+              456,
+              707
+            ]
+          },
+          "Constituent Assembly": {
+            "n": 41,
+            "pdf_pages": [
+              30,
+              435,
+              480,
+              511,
+              515,
+              516,
+              517,
+              520,
+              521,
+              524,
+              543,
+              554
+            ]
+          }
+        },
+        "terms_with_hits": 13
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pages": 203,
+        "locator_unit": "PDF sheet; lesson pages per printed book not checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cabinet Mission": {
+            "n": 5,
+            "pdf_pages": [
+              90,
+              96,
+              97,
+              99,
+              200
+            ]
+          },
+          "CR Formula": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Rajagopalachari": {
+            "n": 5,
+            "pdf_pages": [
+              5,
+              99,
+              101,
+              103,
+              107
+            ]
+          },
+          "Desai-Liaquat": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wavell Plan": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Direct Action": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Mountbatten": {
+            "n": 4,
+            "pdf_pages": [
+              5,
+              97,
+              99,
+              180
+            ]
+          },
+          "Radcliffe": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Indian Independence Act": {
+            "n": 4,
+            "pdf_pages": [
+              97,
+              99,
+              103,
+              200
+            ]
+          },
+          "Instrument of Accession": {
+            "n": 1,
+            "pdf_pages": [
+              116
+            ]
+          },
+          "Sardar Patel": {
+            "n": 1,
+            "pdf_pages": [
+              94
+            ]
+          },
+          "Hyderabad": {
+            "n": 12,
+            "pdf_pages": [
+              9,
+              14,
+              18,
+              19,
+              20,
+              21,
+              24,
+              43,
+              67,
+              115,
+              116,
+              123
+            ]
+          },
+          "Junagadh": {
+            "n": 2,
+            "pdf_pages": [
+              115,
+              116
+            ]
+          },
+          "Bhopal": {
+            "n": 1,
+            "pdf_pages": [
+              27
+            ]
+          },
+          "Constituent Assembly": {
+            "n": 9,
+            "pdf_pages": [
+              95,
+              96,
+              115,
+              116,
+              123,
+              144,
+              148,
+              150,
+              174
+            ]
+          }
+        },
+        "terms_with_hits": 10
+      },
+      "revision_notes": {
+        "file": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "pages": 156,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cabinet Mission": {
+            "n": 7,
+            "pdf_pages": [
+              113,
+              114,
+              115,
+              116,
+              118,
+              146,
+              148
+            ]
+          },
+          "CR Formula": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Rajagopalachari": {
+            "n": 4,
+            "pdf_pages": [
+              54,
+              81,
+              91,
+              110
+            ]
+          },
+          "Desai-Liaquat": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wavell Plan": {
+            "n": 3,
+            "pdf_pages": [
+              110,
+              112,
+              146
+            ]
+          },
+          "Direct Action": {
+            "n": 3,
+            "pdf_pages": [
+              115,
+              116,
+              119
+            ]
+          },
+          "Mountbatten": {
+            "n": 3,
+            "pdf_pages": [
+              118,
+              119,
+              148
+            ]
+          },
+          "Radcliffe": {
+            "n": 2,
+            "pdf_pages": [
+              119,
+              144
+            ]
+          },
+          "Indian Independence Act": {
+            "n": 2,
+            "pdf_pages": [
+              119,
+              148
+            ]
+          },
+          "Instrument of Accession": {
+            "n": 1,
+            "pdf_pages": [
+              119
+            ]
+          },
+          "Sardar Patel": {
+            "n": 1,
+            "pdf_pages": [
+              147
+            ]
+          },
+          "Hyderabad": {
+            "n": 10,
+            "pdf_pages": [
+              9,
+              10,
+              11,
+              12,
+              23,
+              26,
+              118,
+              119,
+              145,
+              147
+            ]
+          },
+          "Junagadh": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhopal": {
+            "n": 2,
+            "pdf_pages": [
+              2,
+              147
+            ]
+          },
+          "Constituent Assembly": {
+            "n": 13,
+            "pdf_pages": [
+              104,
+              105,
+              106,
+              107,
+              112,
+              115,
+              116,
+              118,
+              120,
+              148,
+              149,
+              150
+            ]
+          }
+        },
+        "terms_with_hits": 12
+      },
+      "short_notes": {
+        "file": "history/resource/modern/Spectrum_Short_Notes.pdf",
+        "pages": 83,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cabinet Mission": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "CR Formula": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Rajagopalachari": {
+            "n": 1,
+            "pdf_pages": [
+              57
+            ]
+          },
+          "Desai-Liaquat": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wavell Plan": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Direct Action": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Mountbatten": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Radcliffe": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Indian Independence Act": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Instrument of Accession": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Sardar Patel": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Hyderabad": {
+            "n": 2,
+            "pdf_pages": [
+              6,
+              78
+            ]
+          },
+          "Junagadh": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhopal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Constituent Assembly": {
+            "n": 0,
+            "pdf_pages": []
+          }
+        },
+        "terms_with_hits": 2
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pages": 104,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cabinet Mission": {
+            "n": 4,
+            "pdf_pages": [
+              66,
+              67,
+              68,
+              104
+            ]
+          },
+          "CR Formula": {
+            "n": 1,
+            "pdf_pages": [
+              104
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 9,
+            "pdf_pages": [
+              52,
+              55,
+              62,
+              64,
+              68,
+              95,
+              97,
+              99,
+              104
+            ]
+          },
+          "Desai-Liaquat": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wavell Plan": {
+            "n": 2,
+            "pdf_pages": [
+              65,
+              104
+            ]
+          },
+          "Direct Action": {
+            "n": 3,
+            "pdf_pages": [
+              67,
+              68,
+              104
+            ]
+          },
+          "Mountbatten": {
+            "n": 4,
+            "pdf_pages": [
+              68,
+              69,
+              80,
+              104
+            ]
+          },
+          "Radcliffe": {
+            "n": 1,
+            "pdf_pages": [
+              69
+            ]
+          },
+          "Indian Independence Act": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Instrument of Accession": {
+            "n": 1,
+            "pdf_pages": [
+              69
+            ]
+          },
+          "Sardar Patel": {
+            "n": 1,
+            "pdf_pages": [
+              66
+            ]
+          },
+          "Hyderabad": {
+            "n": 9,
+            "pdf_pages": [
+              8,
+              9,
+              12,
+              13,
+              15,
+              19,
+              69,
+              100,
+              101
+            ]
+          },
+          "Junagadh": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Bhopal": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Constituent Assembly": {
+            "n": 12,
+            "pdf_pages": [
+              50,
+              60,
+              61,
+              62,
+              67,
+              68,
+              69,
+              80,
+              86,
+              97,
+              103,
+              104
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      }
+    },
+    "ocr_and_unreadable": [
+      {
+        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "status": "OCR_PENDING",
+        "note": "no text layer used; 616 pages per BOOK-MAP"
+      },
+      {
+        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "note": "body text not extracted"
+      },
+      {
+        "file": "10, 11, 15 slide PDFs",
+        "status": "OCR_NEEDED",
+        "note": "no text layer; no page numbers cited"
+      },
+      {
+        "file": "Vision_2021_Modern_History.pdf",
+        "status": "UNREADABLE",
+        "note": "encrypted per BOOK-MAP"
+      },
+      {
+        "file": "history/resource/mp_gk/",
+        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+        "note": "not searched in this pass"
+      }
+    ],
+    "boundary_notes": [
+      "Cripps Mission and CR Formula: the cross-book map (BOOK-MAP-CROSS-BOOK-TOPIC-MAP.md) contains no Cripps or CR Formula entry, so the MH-16/MH-18 boundary is not settled by that file. Proposed assignment for Chief1 decision: Cripps (1942) stays in MH-16; CR Formula (1944) and its later negotiation go to MH-18."
+    ],
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+  }
 }

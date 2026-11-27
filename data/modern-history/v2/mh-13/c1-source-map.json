@@ -420,5 +420,1235 @@
     "GAP_PENDING_MP_SOURCE: no Spectrum text hits"
   ],
   "c1_status": "RESULT_READY",
-  "independent_acceptance": "PENDING"
+  "independent_acceptance": "PENDING",
+  "step1_full_sources": {
+    "sources": {
+      "spectrum_2020": {
+        "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+        "pages": 879,
+        "locator_unit": "PDF sheet; printed = PDF minus 31 on header-checked pages only",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Simon Commission": {
+            "n": 23,
+            "pdf_pages": [
+              16,
+              17,
+              22,
+              336,
+              381,
+              388,
+              389,
+              390,
+              391,
+              392,
+              394,
+              396
+            ]
+          },
+          "Nehru Report": {
+            "n": 16,
+            "pdf_pages": [
+              16,
+              17,
+              336,
+              388,
+              390,
+              392,
+              393,
+              394,
+              395,
+              396,
+              397,
+              448
+            ]
+          },
+          "Fourteen Points": {
+            "n": 2,
+            "pdf_pages": [
+              395,
+              517
+            ]
+          },
+          "Lahore": {
+            "n": 51,
+            "pdf_pages": [
+              17,
+              30,
+              34,
+              38,
+              39,
+              43,
+              61,
+              91,
+              103,
+              106,
+              132,
+              141
+            ]
+          },
+          "Poorna Swaraj": {
+            "n": 1,
+            "pdf_pages": [
+              448
+            ]
+          },
+          "Dandi": {
+            "n": 7,
+            "pdf_pages": [
+              17,
+              402,
+              403,
+              412,
+              431,
+              841,
+              853
+            ]
+          },
+          "Civil Disobedience": {
+            "n": 60,
+            "pdf_pages": [
+              17,
+              31,
+              258,
+              336,
+              344,
+              347,
+              348,
+              352,
+              358,
+              363,
+              365,
+              367
+            ]
+          },
+          "Khudai": {
+            "n": 5,
+            "pdf_pages": [
+              406,
+              419,
+              431,
+              518,
+              841
+            ]
+          },
+          "Dharasana": {
+            "n": 4,
+            "pdf_pages": [
+              403,
+              406,
+              407,
+              431
+            ]
+          },
+          "Gaidinliu": {
+            "n": 3,
+            "pdf_pages": [
+              192,
+              407,
+              408
+            ]
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Ghoda Dongri": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Charan Paduka": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gandhi-Irwin": {
+            "n": 9,
+            "pdf_pages": [
+              17,
+              410,
+              411,
+              412,
+              415,
+              431,
+              448,
+              853,
+              858
+            ]
+          },
+          "Karachi": {
+            "n": 15,
+            "pdf_pages": [
+              17,
+              140,
+              143,
+              291,
+              403,
+              412,
+              413,
+              431,
+              498,
+              681,
+              726,
+              843
+            ]
+          },
+          "Round Table": {
+            "n": 31,
+            "pdf_pages": [
+              17,
+              336,
+              397,
+              398,
+              399,
+              400,
+              402,
+              404,
+              406,
+              408,
+              409,
+              410
+            ]
+          },
+          "Communal Award": {
+            "n": 10,
+            "pdf_pages": [
+              18,
+              418,
+              420,
+              421,
+              422,
+              423,
+              431,
+              437,
+              518,
+              853
+            ]
+          },
+          "Poona Pact": {
+            "n": 7,
+            "pdf_pages": [
+              18,
+              420,
+              423,
+              424,
+              425,
+              431,
+              853
+            ]
+          }
+        },
+        "terms_with_hits": 15
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pages": 481,
+        "locator_unit": "PDF sheet; printed page not yet checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Simon Commission": {
+            "n": 15,
+            "pdf_pages": [
+              7,
+              320,
+              330,
+              337,
+              339,
+              341,
+              342,
+              344,
+              349,
+              356,
+              365,
+              370
+            ]
+          },
+          "Nehru Report": {
+            "n": 8,
+            "pdf_pages": [
+              7,
+              320,
+              341,
+              342,
+              343,
+              351,
+              365,
+              394
+            ]
+          },
+          "Fourteen Points": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Lahore": {
+            "n": 26,
+            "pdf_pages": [
+              22,
+              117,
+              211,
+              213,
+              214,
+              290,
+              297,
+              303,
+              317,
+              323,
+              339,
+              341
+            ]
+          },
+          "Poorna Swaraj": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Dandi": {
+            "n": 3,
+            "pdf_pages": [
+              346,
+              347,
+              435
+            ]
+          },
+          "Civil Disobedience": {
+            "n": 42,
+            "pdf_pages": [
+              7,
+              297,
+              299,
+              304,
+              310,
+              311,
+              320,
+              324,
+              328,
+              342,
+              343,
+              345
+            ]
+          },
+          "Khudai": {
+            "n": 5,
+            "pdf_pages": [
+              7,
+              320,
+              345,
+              348,
+              425
+            ]
+          },
+          "Dharasana": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gaidinliu": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Ghoda Dongri": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Charan Paduka": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gandhi-Irwin": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Karachi": {
+            "n": 13,
+            "pdf_pages": [
+              349,
+              354,
+              359,
+              381,
+              401,
+              422,
+              425,
+              438,
+              443,
+              449,
+              450,
+              451
+            ]
+          },
+          "Round Table": {
+            "n": 15,
+            "pdf_pages": [
+              304,
+              326,
+              344,
+              345,
+              352,
+              353,
+              354,
+              365,
+              375,
+              376,
+              377,
+              378
+            ]
+          },
+          "Communal Award": {
+            "n": 3,
+            "pdf_pages": [
+              354,
+              365,
+              377
+            ]
+          },
+          "Poona Pact": {
+            "n": 6,
+            "pdf_pages": [
+              355,
+              365,
+              377,
+              378,
+              380,
+              399
+            ]
+          }
+        },
+        "terms_with_hits": 10
+      },
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pages": 805,
+        "locator_unit": "PDF sheet; 2017 pagination differs from 2020",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Simon Commission": {
+            "n": 23,
+            "pdf_pages": [
+              19,
+              25,
+              415,
+              423,
+              424,
+              425,
+              426,
+              427,
+              428,
+              430,
+              432,
+              434
+            ]
+          },
+          "Nehru Report": {
+            "n": 14,
+            "pdf_pages": [
+              19,
+              423,
+              424,
+              426,
+              428,
+              429,
+              430,
+              431,
+              432,
+              433,
+              491,
+              568
+            ]
+          },
+          "Fourteen Points": {
+            "n": 2,
+            "pdf_pages": [
+              431,
+              569
+            ]
+          },
+          "Lahore": {
+            "n": 47,
+            "pdf_pages": [
+              19,
+              36,
+              40,
+              45,
+              63,
+              95,
+              108,
+              112,
+              139,
+              149,
+              154,
+              155
+            ]
+          },
+          "Poorna Swaraj": {
+            "n": 1,
+            "pdf_pages": [
+              492
+            ]
+          },
+          "Dandi": {
+            "n": 7,
+            "pdf_pages": [
+              19,
+              439,
+              440,
+              449,
+              471,
+              764,
+              778
+            ]
+          },
+          "Civil Disobedience": {
+            "n": 59,
+            "pdf_pages": [
+              19,
+              20,
+              32,
+              278,
+              373,
+              378,
+              383,
+              390,
+              395,
+              397,
+              399,
+              400
+            ]
+          },
+          "Khudai": {
+            "n": 5,
+            "pdf_pages": [
+              443,
+              457,
+              471,
+              569,
+              765
+            ]
+          },
+          "Dharasana": {
+            "n": 4,
+            "pdf_pages": [
+              440,
+              443,
+              444,
+              471
+            ]
+          },
+          "Gaidinliu": {
+            "n": 3,
+            "pdf_pages": [
+              205,
+              444,
+              445
+            ]
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Ghoda Dongri": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Charan Paduka": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gandhi-Irwin": {
+            "n": 9,
+            "pdf_pages": [
+              20,
+              447,
+              448,
+              450,
+              453,
+              471,
+              492,
+              778,
+              784
+            ]
+          },
+          "Karachi": {
+            "n": 14,
+            "pdf_pages": [
+              20,
+              149,
+              152,
+              315,
+              440,
+              450,
+              451,
+              471,
+              548,
+              752,
+              767,
+              779
+            ]
+          },
+          "Round Table": {
+            "n": 33,
+            "pdf_pages": [
+              20,
+              433,
+              434,
+              435,
+              436,
+              438,
+              440,
+              442,
+              444,
+              446,
+              447,
+              448
+            ]
+          },
+          "Communal Award": {
+            "n": 10,
+            "pdf_pages": [
+              20,
+              456,
+              459,
+              460,
+              461,
+              462,
+              472,
+              478,
+              569,
+              778
+            ]
+          },
+          "Poona Pact": {
+            "n": 8,
+            "pdf_pages": [
+              20,
+              459,
+              461,
+              462,
+              463,
+              464,
+              472,
+              778
+            ]
+          }
+        },
+        "terms_with_hits": 15
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pages": 203,
+        "locator_unit": "PDF sheet; lesson pages per printed book not checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Simon Commission": {
+            "n": 7,
+            "pdf_pages": [
+              3,
+              86,
+              92,
+              93,
+              101,
+              111,
+              200
+            ]
+          },
+          "Nehru Report": {
+            "n": 3,
+            "pdf_pages": [
+              93,
+              99,
+              200
+            ]
+          },
+          "Fourteen Points": {
+            "n": 3,
+            "pdf_pages": [
+              93,
+              99,
+              167
+            ]
+          },
+          "Lahore": {
+            "n": 9,
+            "pdf_pages": [
+              30,
+              34,
+              42,
+              44,
+              73,
+              75,
+              93,
+              98,
+              200
+            ]
+          },
+          "Poorna Swaraj": {
+            "n": 3,
+            "pdf_pages": [
+              93,
+              98,
+              200
+            ]
+          },
+          "Dandi": {
+            "n": 5,
+            "pdf_pages": [
+              93,
+              98,
+              99,
+              101,
+              200
+            ]
+          },
+          "Civil Disobedience": {
+            "n": 4,
+            "pdf_pages": [
+              93,
+              97,
+              101,
+              200
+            ]
+          },
+          "Khudai": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Dharasana": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gaidinliu": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Ghoda Dongri": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Charan Paduka": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gandhi-Irwin": {
+            "n": 2,
+            "pdf_pages": [
+              94,
+              98
+            ]
+          },
+          "Karachi": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Round Table": {
+            "n": 4,
+            "pdf_pages": [
+              3,
+              94,
+              97,
+              111
+            ]
+          },
+          "Communal Award": {
+            "n": 2,
+            "pdf_pages": [
+              94,
+              98
+            ]
+          },
+          "Poona Pact": {
+            "n": 5,
+            "pdf_pages": [
+              94,
+              97,
+              98,
+              99,
+              200
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      },
+      "revision_notes": {
+        "file": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "pages": 156,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Simon Commission": {
+            "n": 4,
+            "pdf_pages": [
+              84,
+              86,
+              89,
+              124
+            ]
+          },
+          "Nehru Report": {
+            "n": 6,
+            "pdf_pages": [
+              86,
+              87,
+              88,
+              89,
+              117,
+              148
+            ]
+          },
+          "Fourteen Points": {
+            "n": 1,
+            "pdf_pages": [
+              87
+            ]
+          },
+          "Lahore": {
+            "n": 18,
+            "pdf_pages": [
+              2,
+              3,
+              11,
+              13,
+              14,
+              23,
+              24,
+              25,
+              50,
+              52,
+              53,
+              67
+            ]
+          },
+          "Poorna Swaraj": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Dandi": {
+            "n": 2,
+            "pdf_pages": [
+              90,
+              91
+            ]
+          },
+          "Civil Disobedience": {
+            "n": 21,
+            "pdf_pages": [
+              54,
+              74,
+              75,
+              79,
+              80,
+              81,
+              82,
+              89,
+              90,
+              91,
+              92,
+              93
+            ]
+          },
+          "Khudai": {
+            "n": 3,
+            "pdf_pages": [
+              91,
+              94,
+              117
+            ]
+          },
+          "Dharasana": {
+            "n": 1,
+            "pdf_pages": [
+              91
+            ]
+          },
+          "Gaidinliu": {
+            "n": 1,
+            "pdf_pages": [
+              92
+            ]
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Ghoda Dongri": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Charan Paduka": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gandhi-Irwin": {
+            "n": 2,
+            "pdf_pages": [
+              92,
+              93
+            ]
+          },
+          "Karachi": {
+            "n": 4,
+            "pdf_pages": [
+              22,
+              91,
+              93,
+              155
+            ]
+          },
+          "Round Table": {
+            "n": 5,
+            "pdf_pages": [
+              89,
+              92,
+              93,
+              94,
+              124
+            ]
+          },
+          "Communal Award": {
+            "n": 4,
+            "pdf_pages": [
+              94,
+              95,
+              99,
+              117
+            ]
+          },
+          "Poona Pact": {
+            "n": 1,
+            "pdf_pages": [
+              95
+            ]
+          }
+        },
+        "terms_with_hits": 14
+      },
+      "short_notes": {
+        "file": "history/resource/modern/Spectrum_Short_Notes.pdf",
+        "pages": 83,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Simon Commission": {
+            "n": 4,
+            "pdf_pages": [
+              9,
+              28,
+              29,
+              35
+            ]
+          },
+          "Nehru Report": {
+            "n": 3,
+            "pdf_pages": [
+              9,
+              29,
+              31
+            ]
+          },
+          "Fourteen Points": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Lahore": {
+            "n": 8,
+            "pdf_pages": [
+              6,
+              9,
+              19,
+              20,
+              23,
+              29,
+              31,
+              59
+            ]
+          },
+          "Poorna Swaraj": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Dandi": {
+            "n": 2,
+            "pdf_pages": [
+              9,
+              31
+            ]
+          },
+          "Civil Disobedience": {
+            "n": 11,
+            "pdf_pages": [
+              4,
+              9,
+              12,
+              13,
+              28,
+              30,
+              31,
+              32,
+              33,
+              57,
+              70
+            ]
+          },
+          "Khudai": {
+            "n": 1,
+            "pdf_pages": [
+              32
+            ]
+          },
+          "Dharasana": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gaidinliu": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Ghoda Dongri": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Charan Paduka": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gandhi-Irwin": {
+            "n": 3,
+            "pdf_pages": [
+              9,
+              33,
+              34
+            ]
+          },
+          "Karachi": {
+            "n": 2,
+            "pdf_pages": [
+              19,
+              20
+            ]
+          },
+          "Round Table": {
+            "n": 5,
+            "pdf_pages": [
+              9,
+              31,
+              32,
+              33,
+              34
+            ]
+          },
+          "Communal Award": {
+            "n": 4,
+            "pdf_pages": [
+              9,
+              27,
+              28,
+              34
+            ]
+          },
+          "Poona Pact": {
+            "n": 2,
+            "pdf_pages": [
+              9,
+              34
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pages": 104,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Simon Commission": {
+            "n": 7,
+            "pdf_pages": [
+              33,
+              46,
+              50,
+              51,
+              74,
+              79,
+              103
+            ]
+          },
+          "Nehru Report": {
+            "n": 4,
+            "pdf_pages": [
+              50,
+              51,
+              52,
+              103
+            ]
+          },
+          "Fourteen Points": {
+            "n": 1,
+            "pdf_pages": [
+              51
+            ]
+          },
+          "Lahore": {
+            "n": 13,
+            "pdf_pages": [
+              8,
+              9,
+              14,
+              19,
+              27,
+              33,
+              42,
+              50,
+              56,
+              74,
+              87,
+              101
+            ]
+          },
+          "Poorna Swaraj": {
+            "n": 1,
+            "pdf_pages": [
+              50
+            ]
+          },
+          "Dandi": {
+            "n": 3,
+            "pdf_pages": [
+              52,
+              96,
+              103
+            ]
+          },
+          "Civil Disobedience": {
+            "n": 15,
+            "pdf_pages": [
+              2,
+              34,
+              47,
+              49,
+              50,
+              52,
+              53,
+              54,
+              55,
+              56,
+              63,
+              86
+            ]
+          },
+          "Khudai": {
+            "n": 2,
+            "pdf_pages": [
+              52,
+              97
+            ]
+          },
+          "Dharasana": {
+            "n": 1,
+            "pdf_pages": [
+              52
+            ]
+          },
+          "Gaidinliu": {
+            "n": 1,
+            "pdf_pages": [
+              52
+            ]
+          },
+          "Jungle Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Ghoda Dongri": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Charan Paduka": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Gandhi-Irwin": {
+            "n": 2,
+            "pdf_pages": [
+              53,
+              103
+            ]
+          },
+          "Karachi": {
+            "n": 3,
+            "pdf_pages": [
+              34,
+              53,
+              104
+            ]
+          },
+          "Round Table": {
+            "n": 7,
+            "pdf_pages": [
+              2,
+              50,
+              51,
+              52,
+              53,
+              98,
+              103
+            ]
+          },
+          "Communal Award": {
+            "n": 3,
+            "pdf_pages": [
+              53,
+              54,
+              103
+            ]
+          },
+          "Poona Pact": {
+            "n": 2,
+            "pdf_pages": [
+              54,
+              103
+            ]
+          }
+        },
+        "terms_with_hits": 15
+      }
+    },
+    "ocr_and_unreadable": [
+      {
+        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "status": "OCR_PENDING",
+        "note": "no text layer used; 616 pages per BOOK-MAP"
+      },
+      {
+        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "note": "body text not extracted"
+      },
+      {
+        "file": "10, 11, 15 slide PDFs",
+        "status": "OCR_NEEDED",
+        "note": "no text layer; no page numbers cited"
+      },
+      {
+        "file": "Vision_2021_Modern_History.pdf",
+        "status": "UNREADABLE",
+        "note": "encrypted per BOOK-MAP"
+      },
+      {
+        "file": "history/resource/mp_gk/",
+        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+        "note": "not searched in this pass"
+      }
+    ],
+    "boundary_notes": [],
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+  }
 }

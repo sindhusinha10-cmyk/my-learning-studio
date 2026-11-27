@@ -432,5 +432,1110 @@
     "GAP_PENDING_MP_SOURCE: MP 1942 detail needs MP GK or legacy sources"
   ],
   "c1_status": "RESULT_READY",
-  "independent_acceptance": "PENDING"
+  "independent_acceptance": "PENDING",
+  "step1_full_sources": {
+    "sources": {
+      "spectrum_2020": {
+        "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+        "pages": 879,
+        "locator_unit": "PDF sheet; printed = PDF minus 31 on header-checked pages only",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cripps": {
+            "n": 19,
+            "pdf_pages": [
+              19,
+              473,
+              474,
+              475,
+              476,
+              477,
+              478,
+              491,
+              494,
+              501,
+              502,
+              519
+            ]
+          },
+          "August Offer": {
+            "n": 8,
+            "pdf_pages": [
+              19,
+              470,
+              474,
+              475,
+              477,
+              519,
+              544,
+              854
+            ]
+          },
+          "Individual Satyagraha": {
+            "n": 4,
+            "pdf_pages": [
+              19,
+              471,
+              477,
+              685
+            ]
+          },
+          "Quit India": {
+            "n": 26,
+            "pdf_pages": [
+              19,
+              20,
+              31,
+              447,
+              478,
+              479,
+              480,
+              482,
+              483,
+              484,
+              486,
+              488
+            ]
+          },
+          "Do or Die": {
+            "n": 3,
+            "pdf_pages": [
+              480,
+              481,
+              844
+            ]
+          },
+          "Parallel Government": {
+            "n": 4,
+            "pdf_pages": [
+              406,
+              481,
+              492,
+              845
+            ]
+          },
+          "Ballia": {
+            "n": 3,
+            "pdf_pages": [
+              481,
+              492,
+              845
+            ]
+          },
+          "Tamluk": {
+            "n": 5,
+            "pdf_pages": [
+              481,
+              484,
+              492,
+              838,
+              846
+            ]
+          },
+          "Satara": {
+            "n": 14,
+            "pdf_pages": [
+              138,
+              156,
+              165,
+              189,
+              191,
+              245,
+              246,
+              379,
+              481,
+              492,
+              608,
+              635
+            ]
+          },
+          "Usha Mehta": {
+            "n": 3,
+            "pdf_pages": [
+              481,
+              482,
+              845
+            ]
+          },
+          "Muslim League": {
+            "n": 48,
+            "pdf_pages": [
+              14,
+              15,
+              20,
+              299,
+              307,
+              331,
+              332,
+              333,
+              335,
+              360,
+              362,
+              389
+            ]
+          },
+          "Hindu Mahasabha": {
+            "n": 19,
+            "pdf_pages": [
+              389,
+              394,
+              396,
+              414,
+              438,
+              475,
+              482,
+              496,
+              515,
+              516,
+              517,
+              518
+            ]
+          },
+          "famine": {
+            "n": 28,
+            "pdf_pages": [
+              20,
+              24,
+              37,
+              78,
+              109,
+              170,
+              186,
+              189,
+              198,
+              251,
+              253,
+              274
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 14,
+            "pdf_pages": [
+              20,
+              258,
+              372,
+              404,
+              484,
+              492,
+              508,
+              622,
+              673,
+              674,
+              838,
+              841
+            ]
+          },
+          "CR Formula": {
+            "n": 1,
+            "pdf_pages": [
+              854
+            ]
+          }
+        },
+        "terms_with_hits": 15
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pages": 481,
+        "locator_unit": "PDF sheet; printed page not yet checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cripps": {
+            "n": 14,
+            "pdf_pages": [
+              7,
+              366,
+              402,
+              407,
+              408,
+              409,
+              412,
+              426,
+              428,
+              433,
+              434,
+              435
+            ]
+          },
+          "August Offer": {
+            "n": 1,
+            "pdf_pages": [
+              436
+            ]
+          },
+          "Individual Satyagraha": {
+            "n": 1,
+            "pdf_pages": [
+              404
+            ]
+          },
+          "Quit India": {
+            "n": 22,
+            "pdf_pages": [
+              8,
+              9,
+              366,
+              402,
+              403,
+              409,
+              410,
+              411,
+              412,
+              413,
+              415,
+              416
+            ]
+          },
+          "Do or Die": {
+            "n": 5,
+            "pdf_pages": [
+              403,
+              410,
+              412,
+              414,
+              417
+            ]
+          },
+          "Parallel Government": {
+            "n": 3,
+            "pdf_pages": [
+              345,
+              349,
+              415
+            ]
+          },
+          "Ballia": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tamluk": {
+            "n": 2,
+            "pdf_pages": [
+              413,
+              416
+            ]
+          },
+          "Satara": {
+            "n": 7,
+            "pdf_pages": [
+              31,
+              32,
+              33,
+              34,
+              133,
+              415,
+              450
+            ]
+          },
+          "Usha Mehta": {
+            "n": 1,
+            "pdf_pages": [
+              414
+            ]
+          },
+          "Muslim League": {
+            "n": 59,
+            "pdf_pages": [
+              7,
+              214,
+              262,
+              263,
+              267,
+              269,
+              270,
+              271,
+              289,
+              296,
+              300,
+              323
+            ]
+          },
+          "Hindu Mahasabha": {
+            "n": 24,
+            "pdf_pages": [
+              7,
+              290,
+              320,
+              323,
+              327,
+              329,
+              343,
+              346,
+              353,
+              359,
+              360,
+              377
+            ]
+          },
+          "famine": {
+            "n": 39,
+            "pdf_pages": [
+              6,
+              9,
+              15,
+              66,
+              67,
+              68,
+              72,
+              79,
+              117,
+              125,
+              126,
+              127
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 7,
+            "pdf_pages": [
+              324,
+              325,
+              350,
+              381,
+              390,
+              415,
+              426
+            ]
+          },
+          "CR Formula": {
+            "n": 0,
+            "pdf_pages": []
+          }
+        },
+        "terms_with_hits": 13
+      },
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pages": 805,
+        "locator_unit": "PDF sheet; 2017 pagination differs from 2020",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cripps": {
+            "n": 18,
+            "pdf_pages": [
+              22,
+              519,
+              521,
+              522,
+              523,
+              524,
+              525,
+              540,
+              543,
+              551,
+              571,
+              574
+            ]
+          },
+          "August Offer": {
+            "n": 9,
+            "pdf_pages": [
+              22,
+              516,
+              517,
+              520,
+              522,
+              524,
+              571,
+              599,
+              779
+            ]
+          },
+          "Individual Satyagraha": {
+            "n": 4,
+            "pdf_pages": [
+              22,
+              517,
+              518,
+              524
+            ]
+          },
+          "Quit India": {
+            "n": 21,
+            "pdf_pages": [
+              22,
+              32,
+              525,
+              526,
+              527,
+              529,
+              531,
+              533,
+              535,
+              537,
+              539,
+              540
+            ]
+          },
+          "Do or Die": {
+            "n": 3,
+            "pdf_pages": [
+              527,
+              528,
+              768
+            ]
+          },
+          "Parallel Government": {
+            "n": 4,
+            "pdf_pages": [
+              443,
+              529,
+              540,
+              768
+            ]
+          },
+          "Ballia": {
+            "n": 3,
+            "pdf_pages": [
+              529,
+              540,
+              768
+            ]
+          },
+          "Tamluk": {
+            "n": 5,
+            "pdf_pages": [
+              529,
+              531,
+              540,
+              760,
+              770
+            ]
+          },
+          "Satara": {
+            "n": 13,
+            "pdf_pages": [
+              146,
+              164,
+              175,
+              204,
+              265,
+              412,
+              528,
+              529,
+              540,
+              670,
+              702,
+              770
+            ]
+          },
+          "Usha Mehta": {
+            "n": 3,
+            "pdf_pages": [
+              528,
+              529,
+              769
+            ]
+          },
+          "Muslim League": {
+            "n": 51,
+            "pdf_pages": [
+              16,
+              17,
+              23,
+              324,
+              334,
+              360,
+              361,
+              362,
+              364,
+              392,
+              394,
+              424
+            ]
+          },
+          "Hindu Mahasabha": {
+            "n": 18,
+            "pdf_pages": [
+              424,
+              430,
+              432,
+              452,
+              480,
+              521,
+              530,
+              546,
+              566,
+              568,
+              570,
+              575
+            ]
+          },
+          "famine": {
+            "n": 27,
+            "pdf_pages": [
+              23,
+              27,
+              38,
+              81,
+              114,
+              181,
+              199,
+              202,
+              212,
+              271,
+              273,
+              296
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 14,
+            "pdf_pages": [
+              23,
+              278,
+              405,
+              440,
+              532,
+              540,
+              558,
+              688,
+              743,
+              744,
+              761,
+              764
+            ]
+          },
+          "CR Formula": {
+            "n": 1,
+            "pdf_pages": [
+              779
+            ]
+          }
+        },
+        "terms_with_hits": 15
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pages": 203,
+        "locator_unit": "PDF sheet; lesson pages per printed book not checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cripps": {
+            "n": 5,
+            "pdf_pages": [
+              3,
+              95,
+              96,
+              103,
+              200
+            ]
+          },
+          "August Offer": {
+            "n": 2,
+            "pdf_pages": [
+              95,
+              200
+            ]
+          },
+          "Individual Satyagraha": {
+            "n": 2,
+            "pdf_pages": [
+              3,
+              95
+            ]
+          },
+          "Quit India": {
+            "n": 8,
+            "pdf_pages": [
+              3,
+              90,
+              95,
+              96,
+              97,
+              99,
+              103,
+              200
+            ]
+          },
+          "Do or Die": {
+            "n": 1,
+            "pdf_pages": [
+              95
+            ]
+          },
+          "Parallel Government": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Ballia": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tamluk": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Satara": {
+            "n": 2,
+            "pdf_pages": [
+              36,
+              43
+            ]
+          },
+          "Usha Mehta": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Muslim League": {
+            "n": 9,
+            "pdf_pages": [
+              85,
+              87,
+              89,
+              93,
+              95,
+              96,
+              97,
+              99,
+              199
+            ]
+          },
+          "Hindu Mahasabha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "famine": {
+            "n": 11,
+            "pdf_pages": [
+              6,
+              8,
+              40,
+              67,
+              68,
+              71,
+              72,
+              80,
+              84,
+              85,
+              163
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 5,
+            "pdf_pages": [
+              5,
+              99,
+              101,
+              103,
+              107
+            ]
+          },
+          "CR Formula": {
+            "n": 0,
+            "pdf_pages": []
+          }
+        },
+        "terms_with_hits": 9
+      },
+      "revision_notes": {
+        "file": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "pages": 156,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cripps": {
+            "n": 6,
+            "pdf_pages": [
+              106,
+              107,
+              108,
+              114,
+              118,
+              146
+            ]
+          },
+          "August Offer": {
+            "n": 2,
+            "pdf_pages": [
+              105,
+              107
+            ]
+          },
+          "Individual Satyagraha": {
+            "n": 2,
+            "pdf_pages": [
+              105,
+              106
+            ]
+          },
+          "Quit India": {
+            "n": 5,
+            "pdf_pages": [
+              108,
+              109,
+              111,
+              112,
+              113
+            ]
+          },
+          "Do or Die": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Parallel Government": {
+            "n": 1,
+            "pdf_pages": [
+              108
+            ]
+          },
+          "Ballia": {
+            "n": 1,
+            "pdf_pages": [
+              108
+            ]
+          },
+          "Tamluk": {
+            "n": 1,
+            "pdf_pages": [
+              108
+            ]
+          },
+          "Satara": {
+            "n": 5,
+            "pdf_pages": [
+              22,
+              27,
+              37,
+              83,
+              108
+            ]
+          },
+          "Usha Mehta": {
+            "n": 1,
+            "pdf_pages": [
+              109
+            ]
+          },
+          "Muslim League": {
+            "n": 17,
+            "pdf_pages": [
+              64,
+              70,
+              71,
+              78,
+              86,
+              87,
+              88,
+              105,
+              107,
+              109,
+              110,
+              112
+            ]
+          },
+          "Hindu Mahasabha": {
+            "n": 6,
+            "pdf_pages": [
+              86,
+              87,
+              88,
+              109,
+              116,
+              153
+            ]
+          },
+          "famine": {
+            "n": 6,
+            "pdf_pages": [
+              36,
+              37,
+              58,
+              109,
+              110,
+              132
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 4,
+            "pdf_pages": [
+              54,
+              81,
+              91,
+              110
+            ]
+          },
+          "CR Formula": {
+            "n": 0,
+            "pdf_pages": []
+          }
+        },
+        "terms_with_hits": 13
+      },
+      "short_notes": {
+        "file": "history/resource/modern/Spectrum_Short_Notes.pdf",
+        "pages": 83,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cripps": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "August Offer": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Individual Satyagraha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Quit India": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Do or Die": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Parallel Government": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Ballia": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tamluk": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Satara": {
+            "n": 2,
+            "pdf_pages": [
+              2,
+              76
+            ]
+          },
+          "Usha Mehta": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Muslim League": {
+            "n": 9,
+            "pdf_pages": [
+              9,
+              17,
+              25,
+              27,
+              29,
+              30,
+              32,
+              45,
+              46
+            ]
+          },
+          "Hindu Mahasabha": {
+            "n": 4,
+            "pdf_pages": [
+              6,
+              9,
+              25,
+              29
+            ]
+          },
+          "famine": {
+            "n": 3,
+            "pdf_pages": [
+              6,
+              67,
+              73
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 1,
+            "pdf_pages": [
+              57
+            ]
+          },
+          "CR Formula": {
+            "n": 0,
+            "pdf_pages": []
+          }
+        },
+        "terms_with_hits": 5
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pages": 104,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Cripps": {
+            "n": 5,
+            "pdf_pages": [
+              62,
+              63,
+              67,
+              98,
+              103
+            ]
+          },
+          "August Offer": {
+            "n": 3,
+            "pdf_pages": [
+              61,
+              62,
+              103
+            ]
+          },
+          "Individual Satyagraha": {
+            "n": 1,
+            "pdf_pages": [
+              61
+            ]
+          },
+          "Quit India": {
+            "n": 6,
+            "pdf_pages": [
+              62,
+              63,
+              64,
+              75,
+              98,
+              104
+            ]
+          },
+          "Do or Die": {
+            "n": 2,
+            "pdf_pages": [
+              63,
+              98
+            ]
+          },
+          "Parallel Government": {
+            "n": 2,
+            "pdf_pages": [
+              63,
+              98
+            ]
+          },
+          "Ballia": {
+            "n": 2,
+            "pdf_pages": [
+              63,
+              98
+            ]
+          },
+          "Tamluk": {
+            "n": 4,
+            "pdf_pages": [
+              63,
+              64,
+              95,
+              99
+            ]
+          },
+          "Satara": {
+            "n": 6,
+            "pdf_pages": [
+              15,
+              17,
+              63,
+              64,
+              99,
+              101
+            ]
+          },
+          "Usha Mehta": {
+            "n": 2,
+            "pdf_pages": [
+              64,
+              98
+            ]
+          },
+          "Muslim League": {
+            "n": 18,
+            "pdf_pages": [
+              33,
+              39,
+              45,
+              48,
+              50,
+              51,
+              53,
+              60,
+              61,
+              62,
+              64,
+              65
+            ]
+          },
+          "Hindu Mahasabha": {
+            "n": 3,
+            "pdf_pages": [
+              50,
+              53,
+              102
+            ]
+          },
+          "famine": {
+            "n": 8,
+            "pdf_pages": [
+              18,
+              19,
+              37,
+              40,
+              63,
+              72,
+              92,
+              101
+            ]
+          },
+          "Rajagopalachari": {
+            "n": 9,
+            "pdf_pages": [
+              52,
+              55,
+              62,
+              64,
+              68,
+              95,
+              97,
+              99,
+              104
+            ]
+          },
+          "CR Formula": {
+            "n": 1,
+            "pdf_pages": [
+              104
+            ]
+          }
+        },
+        "terms_with_hits": 15
+      }
+    },
+    "ocr_and_unreadable": [
+      {
+        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "status": "OCR_PENDING",
+        "note": "no text layer used; 616 pages per BOOK-MAP"
+      },
+      {
+        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "note": "body text not extracted"
+      },
+      {
+        "file": "10, 11, 15 slide PDFs",
+        "status": "OCR_NEEDED",
+        "note": "no text layer; no page numbers cited"
+      },
+      {
+        "file": "Vision_2021_Modern_History.pdf",
+        "status": "UNREADABLE",
+        "note": "encrypted per BOOK-MAP"
+      },
+      {
+        "file": "history/resource/mp_gk/",
+        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+        "note": "not searched in this pass"
+      }
+    ],
+    "boundary_notes": [
+      "Cripps Mission and CR Formula: the cross-book map (BOOK-MAP-CROSS-BOOK-TOPIC-MAP.md) contains no Cripps or CR Formula entry, so the MH-16/MH-18 boundary is not settled by that file. Proposed assignment for Chief1 decision: Cripps (1942) stays in MH-16; CR Formula (1944) and its later negotiation go to MH-18."
+    ],
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+  }
 }

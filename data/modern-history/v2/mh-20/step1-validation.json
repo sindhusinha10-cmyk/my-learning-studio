@@ -7,10 +7,31 @@
     "json parse",
     "claim count",
     "sha256 recorded",
-    "dash-free scan (run separately)"
+    "dash-free scan (run separately)",
+    "text-layer keyword locator over 7 sources",
+    "dash-free scan"
   ],
-  "limits": "Producer-side record only; no independent review performed. Claims verified against page text in C1 read windows only.",
+  "limits": "Locator-level only. Hits are not facts. Printed pages not verified per hit.",
   "c1_source_map": "c1-source-map.json",
   "c1_source_map_sha256": "5f0c3f8da2b8425858ee714f2e63a383cb09cad1254f8d7267dae2a2d08ffefd",
-  "json_parse": true
+  "json_parse": true,
+  "step1_full_sources": "RESULT_READY_PRODUCER_SIDE",
+  "sources_searched": [
+    "spectrum_2020",
+    "banerjee_dube",
+    "spectrum_2017",
+    "tn_class12",
+    "revision_notes",
+    "short_notes",
+    "udaan_2021",
+    "spectrum_2020 (earlier pass)"
+  ],
+  "terms_searched_per_source": 15,
+  "ocr_flags": [
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+    "NCERT_Class_12_History_Part3_Modern.pdf",
+    "10, 11, 15 slide PDFs",
+    "Vision_2021_Modern_History.pdf",
+    "history/resource/mp_gk/"
+  ]
 }

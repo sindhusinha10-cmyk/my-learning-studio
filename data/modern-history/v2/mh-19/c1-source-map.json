@@ -30,5 +30,782 @@
       "status": "OCR_PENDING"
     }
   ],
-  "c1_status": "C1_DONE_FOR_PHASE_GATE_A (partial reads flagged)"
+  "c1_status": "RESULT_READY",
+  "step1_full_sources": {
+    "sources": {
+      "spectrum_2020": {
+        "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+        "pages": 879,
+        "locator_unit": "PDF sheet; printed = PDF minus 31 on header-checked pages only",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Hickey": {
+            "n": 2,
+            "pdf_pages": [
+              39,
+              588
+            ]
+          },
+          "Metcalfe": {
+            "n": 6,
+            "pdf_pages": [
+              141,
+              146,
+              566,
+              568,
+              589,
+              848
+            ]
+          },
+          "Vernacular Press": {
+            "n": 8,
+            "pdf_pages": [
+              24,
+              274,
+              276,
+              277,
+              566,
+              590,
+              591,
+              850
+            ]
+          },
+          "Macaulay": {
+            "n": 6,
+            "pdf_pages": [
+              24,
+              254,
+              554,
+              576,
+              595,
+              596
+            ]
+          },
+          "Wood's Despatch": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Hunter Commission": {
+            "n": 2,
+            "pdf_pages": [
+              598,
+              603
+            ]
+          },
+          "Sadler": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wardha": {
+            "n": 13,
+            "pdf_pages": [
+              19,
+              25,
+              424,
+              465,
+              466,
+              476,
+              478,
+              479,
+              481,
+              601,
+              734,
+              843
+            ]
+          },
+          "Sergeant": {
+            "n": 3,
+            "pdf_pages": [
+              25,
+              203,
+              601
+            ]
+          },
+          "Indian Civil Service": {
+            "n": 10,
+            "pdf_pages": [
+              22,
+              216,
+              276,
+              277,
+              487,
+              545,
+              546,
+              547,
+              623,
+              627
+            ]
+          },
+          "High Court": {
+            "n": 20,
+            "pdf_pages": [
+              36,
+              316,
+              329,
+              351,
+              356,
+              392,
+              554,
+              591,
+              647,
+              701,
+              715,
+              716
+            ]
+          },
+          "Press Act": {
+            "n": 14,
+            "pdf_pages": [
+              24,
+              274,
+              276,
+              277,
+              306,
+              312,
+              566,
+              588,
+              589,
+              590,
+              591,
+              593
+            ]
+          }
+        },
+        "terms_with_hits": 10
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pages": 481,
+        "locator_unit": "PDF sheet; printed page not yet checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Hickey": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Metcalfe": {
+            "n": 2,
+            "pdf_pages": [
+              75,
+              212
+            ]
+          },
+          "Vernacular Press": {
+            "n": 3,
+            "pdf_pages": [
+              211,
+              214,
+              215
+            ]
+          },
+          "Macaulay": {
+            "n": 7,
+            "pdf_pages": [
+              102,
+              103,
+              107,
+              108,
+              145,
+              216,
+              234
+            ]
+          },
+          "Wood's Despatch": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Hunter Commission": {
+            "n": 1,
+            "pdf_pages": [
+              301
+            ]
+          },
+          "Sadler": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wardha": {
+            "n": 2,
+            "pdf_pages": [
+              34,
+              410
+            ]
+          },
+          "Sergeant": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Indian Civil Service": {
+            "n": 4,
+            "pdf_pages": [
+              132,
+              211,
+              258,
+              291
+            ]
+          },
+          "High Court": {
+            "n": 7,
+            "pdf_pages": [
+              73,
+              220,
+              265,
+              307,
+              373,
+              465,
+              476
+            ]
+          },
+          "Press Act": {
+            "n": 5,
+            "pdf_pages": [
+              211,
+              212,
+              213,
+              214,
+              215
+            ]
+          }
+        },
+        "terms_with_hits": 8
+      },
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pages": 805,
+        "locator_unit": "PDF sheet; 2017 pagination differs from 2020",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Hickey": {
+            "n": 2,
+            "pdf_pages": [
+              41,
+              648
+            ]
+          },
+          "Metcalfe": {
+            "n": 6,
+            "pdf_pages": [
+              149,
+              155,
+              623,
+              625,
+              649,
+              773
+            ]
+          },
+          "Vernacular Press": {
+            "n": 8,
+            "pdf_pages": [
+              27,
+              296,
+              298,
+              299,
+              623,
+              651,
+              652,
+              775
+            ]
+          },
+          "Macaulay": {
+            "n": 4,
+            "pdf_pages": [
+              28,
+              609,
+              634,
+              657
+            ]
+          },
+          "Wood's Despatch": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Hunter Commission": {
+            "n": 2,
+            "pdf_pages": [
+              659,
+              665
+            ]
+          },
+          "Sadler": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wardha": {
+            "n": 12,
+            "pdf_pages": [
+              22,
+              28,
+              463,
+              511,
+              523,
+              525,
+              526,
+              528,
+              663,
+              767,
+              768,
+              769
+            ]
+          },
+          "Sergeant": {
+            "n": 3,
+            "pdf_pages": [
+              28,
+              218,
+              663
+            ]
+          },
+          "Indian Civil Service": {
+            "n": 10,
+            "pdf_pages": [
+              25,
+              232,
+              298,
+              300,
+              535,
+              600,
+              601,
+              603,
+              689,
+              693
+            ]
+          },
+          "High Court": {
+            "n": 11,
+            "pdf_pages": [
+              38,
+              344,
+              358,
+              382,
+              386,
+              427,
+              610,
+              652,
+              715,
+              774,
+              793
+            ]
+          },
+          "Press Act": {
+            "n": 14,
+            "pdf_pages": [
+              27,
+              296,
+              298,
+              299,
+              332,
+              339,
+              347,
+              623,
+              648,
+              649,
+              651,
+              654
+            ]
+          }
+        },
+        "terms_with_hits": 10
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pages": 203,
+        "locator_unit": "PDF sheet; lesson pages per printed book not checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Hickey": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Metcalfe": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Vernacular Press": {
+            "n": 6,
+            "pdf_pages": [
+              67,
+              68,
+              69,
+              71,
+              72,
+              80
+            ]
+          },
+          "Macaulay": {
+            "n": 7,
+            "pdf_pages": [
+              32,
+              33,
+              34,
+              35,
+              46,
+              49,
+              50
+            ]
+          },
+          "Wood's Despatch": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Hunter Commission": {
+            "n": 2,
+            "pdf_pages": [
+              69,
+              72
+            ]
+          },
+          "Sadler": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wardha": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Sergeant": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Indian Civil Service": {
+            "n": 1,
+            "pdf_pages": [
+              15
+            ]
+          },
+          "High Court": {
+            "n": 2,
+            "pdf_pages": [
+              106,
+              115
+            ]
+          },
+          "Press Act": {
+            "n": 6,
+            "pdf_pages": [
+              67,
+              68,
+              69,
+              71,
+              72,
+              80
+            ]
+          }
+        },
+        "terms_with_hits": 6
+      },
+      "revision_notes": {
+        "file": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "pages": 156,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Hickey": {
+            "n": 1,
+            "pdf_pages": [
+              135
+            ]
+          },
+          "Metcalfe": {
+            "n": 2,
+            "pdf_pages": [
+              23,
+              135
+            ]
+          },
+          "Vernacular Press": {
+            "n": 3,
+            "pdf_pages": [
+              58,
+              130,
+              135
+            ]
+          },
+          "Macaulay": {
+            "n": 1,
+            "pdf_pages": [
+              127
+            ]
+          },
+          "Wood's Despatch": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Hunter Commission": {
+            "n": 1,
+            "pdf_pages": [
+              139
+            ]
+          },
+          "Sadler": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wardha": {
+            "n": 3,
+            "pdf_pages": [
+              96,
+              104,
+              108
+            ]
+          },
+          "Sergeant": {
+            "n": 2,
+            "pdf_pages": [
+              40,
+              138
+            ]
+          },
+          "Indian Civil Service": {
+            "n": 5,
+            "pdf_pages": [
+              43,
+              58,
+              110,
+              125,
+              144
+            ]
+          },
+          "High Court": {
+            "n": 3,
+            "pdf_pages": [
+              66,
+              76,
+              127
+            ]
+          },
+          "Press Act": {
+            "n": 5,
+            "pdf_pages": [
+              58,
+              64,
+              130,
+              135,
+              136
+            ]
+          }
+        },
+        "terms_with_hits": 10
+      },
+      "short_notes": {
+        "file": "history/resource/modern/Spectrum_Short_Notes.pdf",
+        "pages": 83,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Hickey": {
+            "n": 1,
+            "pdf_pages": [
+              70
+            ]
+          },
+          "Metcalfe": {
+            "n": 1,
+            "pdf_pages": [
+              70
+            ]
+          },
+          "Vernacular Press": {
+            "n": 3,
+            "pdf_pages": [
+              67,
+              68,
+              70
+            ]
+          },
+          "Macaulay": {
+            "n": 1,
+            "pdf_pages": [
+              71
+            ]
+          },
+          "Wood's Despatch": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Hunter Commission": {
+            "n": 2,
+            "pdf_pages": [
+              9,
+              17
+            ]
+          },
+          "Sadler": {
+            "n": 1,
+            "pdf_pages": [
+              17
+            ]
+          },
+          "Wardha": {
+            "n": 2,
+            "pdf_pages": [
+              72,
+              80
+            ]
+          },
+          "Sergeant": {
+            "n": 1,
+            "pdf_pages": [
+              72
+            ]
+          },
+          "Indian Civil Service": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "High Court": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Press Act": {
+            "n": 4,
+            "pdf_pages": [
+              42,
+              67,
+              68,
+              70
+            ]
+          }
+        },
+        "terms_with_hits": 9
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pages": 104,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Hickey": {
+            "n": 2,
+            "pdf_pages": [
+              84,
+              86
+            ]
+          },
+          "Metcalfe": {
+            "n": 5,
+            "pdf_pages": [
+              70,
+              84,
+              85,
+              86,
+              101
+            ]
+          },
+          "Vernacular Press": {
+            "n": 5,
+            "pdf_pages": [
+              31,
+              70,
+              85,
+              101,
+              102
+            ]
+          },
+          "Macaulay": {
+            "n": 4,
+            "pdf_pages": [
+              81,
+              86,
+              88,
+              92
+            ]
+          },
+          "Wood's Despatch": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Hunter Commission": {
+            "n": 3,
+            "pdf_pages": [
+              89,
+              90,
+              92
+            ]
+          },
+          "Sadler": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Wardha": {
+            "n": 5,
+            "pdf_pages": [
+              61,
+              63,
+              91,
+              97,
+              98
+            ]
+          },
+          "Sergeant": {
+            "n": 1,
+            "pdf_pages": [
+              90
+            ]
+          },
+          "Indian Civil Service": {
+            "n": 3,
+            "pdf_pages": [
+              31,
+              81,
+              82
+            ]
+          },
+          "High Court": {
+            "n": 3,
+            "pdf_pages": [
+              81,
+              85,
+              101
+            ]
+          },
+          "Press Act": {
+            "n": 9,
+            "pdf_pages": [
+              31,
+              39,
+              42,
+              70,
+              84,
+              85,
+              101,
+              102,
+              103
+            ]
+          }
+        },
+        "terms_with_hits": 10
+      }
+    },
+    "ocr_and_unreadable": [
+      {
+        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "status": "OCR_PENDING",
+        "note": "no text layer used; 616 pages per BOOK-MAP"
+      },
+      {
+        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "note": "body text not extracted"
+      },
+      {
+        "file": "10, 11, 15 slide PDFs",
+        "status": "OCR_NEEDED",
+        "note": "no text layer; no page numbers cited"
+      },
+      {
+        "file": "Vision_2021_Modern_History.pdf",
+        "status": "UNREADABLE",
+        "note": "encrypted per BOOK-MAP"
+      },
+      {
+        "file": "history/resource/mp_gk/",
+        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+        "note": "not searched in this pass"
+      }
+    ],
+    "boundary_notes": [],
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+  }
 }

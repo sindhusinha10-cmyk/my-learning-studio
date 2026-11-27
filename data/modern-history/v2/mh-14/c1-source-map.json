@@ -296,5 +296,878 @@
     "Pant Resolution not matched exactly; check variants in C3"
   ],
   "c1_status": "RESULT_READY",
-  "independent_acceptance": "PENDING"
+  "independent_acceptance": "PENDING",
+  "step1_full_sources": {
+    "sources": {
+      "spectrum_2020": {
+        "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+        "pages": 879,
+        "locator_unit": "PDF sheet; printed = PDF minus 31 on header-checked pages only",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Government of India Act, 1935": {
+            "n": 13,
+            "pdf_pages": [
+              18,
+              22,
+              233,
+              424,
+              432,
+              435,
+              441,
+              527,
+              542,
+              547,
+              562,
+              638
+            ]
+          },
+          "Government of India Act 1935": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Provincial Autonomy": {
+            "n": 10,
+            "pdf_pages": [
+              390,
+              395,
+              436,
+              438,
+              441,
+              505,
+              542,
+              543,
+              557,
+              562
+            ]
+          },
+          "Federal Court": {
+            "n": 2,
+            "pdf_pages": [
+              543,
+              554
+            ]
+          },
+          "Congress Ministries": {
+            "n": 20,
+            "pdf_pages": [
+              18,
+              19,
+              25,
+              440,
+              441,
+              442,
+              443,
+              444,
+              446,
+              448,
+              467,
+              468
+            ]
+          },
+          "Pirpur": {
+            "n": 1,
+            "pdf_pages": [
+              446
+            ]
+          },
+          "Central Provinces": {
+            "n": 20,
+            "pdf_pages": [
+              305,
+              328,
+              335,
+              374,
+              375,
+              404,
+              407,
+              409,
+              416,
+              431,
+              440,
+              441
+            ]
+          },
+          "Haripura": {
+            "n": 5,
+            "pdf_pages": [
+              19,
+              448,
+              459,
+              644,
+              858
+            ]
+          },
+          "National Planning": {
+            "n": 5,
+            "pdf_pages": [
+              445,
+              448,
+              676,
+              688,
+              858
+            ]
+          },
+          "Tripuri": {
+            "n": 8,
+            "pdf_pages": [
+              19,
+              448,
+              449,
+              450,
+              451,
+              452,
+              653,
+              858
+            ]
+          },
+          "Pattabhi": {
+            "n": 6,
+            "pdf_pages": [
+              46,
+              286,
+              449,
+              669,
+              840,
+              858
+            ]
+          },
+          "Forward Bloc": {
+            "n": 8,
+            "pdf_pages": [
+              451,
+              481,
+              487,
+              497,
+              663,
+              665,
+              675,
+              854
+            ]
+          },
+          "Pant": {
+            "n": 32,
+            "pdf_pages": [
+              55,
+              87,
+              119,
+              183,
+              194,
+              196,
+              201,
+              228,
+              315,
+              363,
+              380,
+              381
+            ]
+          }
+        },
+        "terms_with_hits": 12
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pages": 481,
+        "locator_unit": "PDF sheet; printed page not yet checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Government of India Act, 1935": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Government of India Act 1935": {
+            "n": 1,
+            "pdf_pages": [
+              10
+            ]
+          },
+          "Provincial Autonomy": {
+            "n": 3,
+            "pdf_pages": [
+              290,
+              326,
+              354
+            ]
+          },
+          "Federal Court": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Congress Ministries": {
+            "n": 9,
+            "pdf_pages": [
+              366,
+              383,
+              384,
+              385,
+              388,
+              391,
+              395,
+              403,
+              436
+            ]
+          },
+          "Pirpur": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Central Provinces": {
+            "n": 21,
+            "pdf_pages": [
+              123,
+              124,
+              131,
+              147,
+              180,
+              186,
+              197,
+              202,
+              238,
+              254,
+              292,
+              325
+            ]
+          },
+          "Haripura": {
+            "n": 2,
+            "pdf_pages": [
+              392,
+              395
+            ]
+          },
+          "National Planning": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tripuri": {
+            "n": 2,
+            "pdf_pages": [
+              392,
+              419
+            ]
+          },
+          "Pattabhi": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Forward Bloc": {
+            "n": 4,
+            "pdf_pages": [
+              290,
+              393,
+              412,
+              419
+            ]
+          },
+          "Pant": {
+            "n": 29,
+            "pdf_pages": [
+              22,
+              39,
+              63,
+              82,
+              113,
+              133,
+              142,
+              145,
+              147,
+              159,
+              161,
+              190
+            ]
+          }
+        },
+        "terms_with_hits": 8
+      },
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pages": 805,
+        "locator_unit": "PDF sheet; 2017 pagination differs from 2020",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Government of India Act, 1935": {
+            "n": 13,
+            "pdf_pages": [
+              21,
+              25,
+              252,
+              463,
+              473,
+              476,
+              483,
+              579,
+              597,
+              602,
+              619,
+              705
+            ]
+          },
+          "Government of India Act 1935": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Provincial Autonomy": {
+            "n": 10,
+            "pdf_pages": [
+              425,
+              431,
+              478,
+              480,
+              483,
+              556,
+              596,
+              598,
+              614,
+              619
+            ]
+          },
+          "Federal Court": {
+            "n": 2,
+            "pdf_pages": [
+              598,
+              610
+            ]
+          },
+          "Congress Ministries": {
+            "n": 20,
+            "pdf_pages": [
+              21,
+              29,
+              482,
+              483,
+              484,
+              485,
+              486,
+              488,
+              489,
+              492,
+              512,
+              514
+            ]
+          },
+          "Pirpur": {
+            "n": 1,
+            "pdf_pages": [
+              488
+            ]
+          },
+          "Central Provinces": {
+            "n": 20,
+            "pdf_pages": [
+              331,
+              356,
+              364,
+              407,
+              408,
+              440,
+              444,
+              446,
+              454,
+              471,
+              482,
+              483
+            ]
+          },
+          "Haripura": {
+            "n": 6,
+            "pdf_pages": [
+              21,
+              491,
+              492,
+              503,
+              711,
+              784
+            ]
+          },
+          "National Planning": {
+            "n": 4,
+            "pdf_pages": [
+              487,
+              492,
+              746,
+              784
+            ]
+          },
+          "Tripuri": {
+            "n": 7,
+            "pdf_pages": [
+              21,
+              491,
+              493,
+              495,
+              496,
+              721,
+              784
+            ]
+          },
+          "Pattabhi": {
+            "n": 6,
+            "pdf_pages": [
+              48,
+              310,
+              493,
+              738,
+              763,
+              784
+            ]
+          },
+          "Forward Bloc": {
+            "n": 8,
+            "pdf_pages": [
+              495,
+              528,
+              535,
+              547,
+              732,
+              733,
+              745,
+              779
+            ]
+          },
+          "Pant": {
+            "n": 26,
+            "pdf_pages": [
+              57,
+              91,
+              125,
+              196,
+              208,
+              210,
+              215,
+              246,
+              343,
+              395,
+              414,
+              415
+            ]
+          }
+        },
+        "terms_with_hits": 12
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pages": 203,
+        "locator_unit": "PDF sheet; lesson pages per printed book not checked",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Government of India Act, 1935": {
+            "n": 1,
+            "pdf_pages": [
+              94
+            ]
+          },
+          "Government of India Act 1935": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Provincial Autonomy": {
+            "n": 5,
+            "pdf_pages": [
+              107,
+              111,
+              112,
+              113,
+              114
+            ]
+          },
+          "Federal Court": {
+            "n": 1,
+            "pdf_pages": [
+              112
+            ]
+          },
+          "Congress Ministries": {
+            "n": 3,
+            "pdf_pages": [
+              94,
+              95,
+              103
+            ]
+          },
+          "Pirpur": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Central Provinces": {
+            "n": 4,
+            "pdf_pages": [
+              26,
+              36,
+              41,
+              42
+            ]
+          },
+          "Haripura": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "National Planning": {
+            "n": 1,
+            "pdf_pages": [
+              118
+            ]
+          },
+          "Tripuri": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Pattabhi": {
+            "n": 1,
+            "pdf_pages": [
+              116
+            ]
+          },
+          "Forward Bloc": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Pant": {
+            "n": 1,
+            "pdf_pages": [
+              174
+            ]
+          }
+        },
+        "terms_with_hits": 8
+      },
+      "revision_notes": {
+        "file": "history/resource/modern/Spectrum_Revision_Notes_Ch1_to_Ch38.pdf",
+        "pages": 156,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Government of India Act, 1935": {
+            "n": 6,
+            "pdf_pages": [
+              47,
+              98,
+              124,
+              126,
+              129,
+              146
+            ]
+          },
+          "Government of India Act 1935": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Provincial Autonomy": {
+            "n": 6,
+            "pdf_pages": [
+              87,
+              99,
+              100,
+              115,
+              125,
+              129
+            ]
+          },
+          "Federal Court": {
+            "n": 2,
+            "pdf_pages": [
+              124,
+              127
+            ]
+          },
+          "Congress Ministries": {
+            "n": 8,
+            "pdf_pages": [
+              100,
+              101,
+              102,
+              105,
+              114,
+              139,
+              141,
+              143
+            ]
+          },
+          "Pirpur": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Central Provinces": {
+            "n": 10,
+            "pdf_pages": [
+              69,
+              81,
+              91,
+              92,
+              100,
+              101,
+              103,
+              114,
+              141,
+              147
+            ]
+          },
+          "Haripura": {
+            "n": 1,
+            "pdf_pages": [
+              103
+            ]
+          },
+          "National Planning": {
+            "n": 1,
+            "pdf_pages": [
+              101
+            ]
+          },
+          "Tripuri": {
+            "n": 2,
+            "pdf_pages": [
+              103,
+              150
+            ]
+          },
+          "Pattabhi": {
+            "n": 1,
+            "pdf_pages": [
+              153
+            ]
+          },
+          "Forward Bloc": {
+            "n": 2,
+            "pdf_pages": [
+              108,
+              111
+            ]
+          },
+          "Pant": {
+            "n": 10,
+            "pdf_pages": [
+              6,
+              35,
+              38,
+              39,
+              46,
+              66,
+              92,
+              103,
+              108,
+              121
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      },
+      "short_notes": {
+        "file": "history/resource/modern/Spectrum_Short_Notes.pdf",
+        "pages": 83,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Government of India Act, 1935": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Government of India Act 1935": {
+            "n": 3,
+            "pdf_pages": [
+              9,
+              33,
+              35
+            ]
+          },
+          "Provincial Autonomy": {
+            "n": 1,
+            "pdf_pages": [
+              35
+            ]
+          },
+          "Federal Court": {
+            "n": 1,
+            "pdf_pages": [
+              35
+            ]
+          },
+          "Congress Ministries": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Pirpur": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Central Provinces": {
+            "n": 1,
+            "pdf_pages": [
+              45
+            ]
+          },
+          "Haripura": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "National Planning": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Tripuri": {
+            "n": 1,
+            "pdf_pages": [
+              21
+            ]
+          },
+          "Pattabhi": {
+            "n": 1,
+            "pdf_pages": [
+              21
+            ]
+          },
+          "Forward Bloc": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Pant": {
+            "n": 5,
+            "pdf_pages": [
+              18,
+              29,
+              33,
+              52,
+              74
+            ]
+          }
+        },
+        "terms_with_hits": 7
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pages": 104,
+        "locator_unit": "PDF sheet",
+        "status": "TEXT_LAYER_LOCATED",
+        "term_hits": {
+          "Government of India Act, 1935": {
+            "n": 3,
+            "pdf_pages": [
+              58,
+              65,
+              69
+            ]
+          },
+          "Government of India Act 1935": {
+            "n": 1,
+            "pdf_pages": [
+              60
+            ]
+          },
+          "Provincial Autonomy": {
+            "n": 4,
+            "pdf_pages": [
+              51,
+              58,
+              67,
+              79
+            ]
+          },
+          "Federal Court": {
+            "n": 2,
+            "pdf_pages": [
+              80,
+              81
+            ]
+          },
+          "Congress Ministries": {
+            "n": 5,
+            "pdf_pages": [
+              58,
+              59,
+              75,
+              91,
+              103
+            ]
+          },
+          "Pirpur": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Central Provinces": {
+            "n": 4,
+            "pdf_pages": [
+              44,
+              59,
+              72,
+              74
+            ]
+          },
+          "Haripura": {
+            "n": 1,
+            "pdf_pages": [
+              34
+            ]
+          },
+          "National Planning": {
+            "n": 2,
+            "pdf_pages": [
+              34,
+              59
+            ]
+          },
+          "Tripuri": {
+            "n": 1,
+            "pdf_pages": [
+              34
+            ]
+          },
+          "Pattabhi": {
+            "n": 0,
+            "pdf_pages": []
+          },
+          "Forward Bloc": {
+            "n": 3,
+            "pdf_pages": [
+              34,
+              61,
+              103
+            ]
+          },
+          "Pant": {
+            "n": 7,
+            "pdf_pages": [
+              5,
+              17,
+              20,
+              31,
+              49,
+              51,
+              96
+            ]
+          }
+        },
+        "terms_with_hits": 11
+      }
+    },
+    "ocr_and_unreadable": [
+      {
+        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "status": "OCR_PENDING",
+        "note": "no text layer used; 616 pages per BOOK-MAP"
+      },
+      {
+        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "note": "body text not extracted"
+      },
+      {
+        "file": "10, 11, 15 slide PDFs",
+        "status": "OCR_NEEDED",
+        "note": "no text layer; no page numbers cited"
+      },
+      {
+        "file": "Vision_2021_Modern_History.pdf",
+        "status": "UNREADABLE",
+        "note": "encrypted per BOOK-MAP"
+      },
+      {
+        "file": "history/resource/mp_gk/",
+        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
+        "note": "not searched in this pass"
+      }
+    ],
+    "boundary_notes": [],
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+  }
 }
