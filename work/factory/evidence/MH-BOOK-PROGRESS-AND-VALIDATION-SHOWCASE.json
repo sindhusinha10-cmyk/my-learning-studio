@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-27T17:51:20.896320+00:00",
+  "generated_at_utc": "2026-11-27T17:58:40.816183+00:00",
   "current_gate": "STEP_1_OPEN / NO_BOOK_PASS / NO_DOWNSTREAM_PROMOTION",
   "source_corpus_summary": {
     "total_modern_pdfs": 25,
@@ -148,13 +148,13 @@
     "status": "Preserved partial Step 1/2 draft + MH-19/20 audit notes (superseding producer work is on origin/arena/squad-5-4-modern-history)"
   },
   "totals": {
-    "step1_pushed": 16,
-    "step2_pushed": 8,
+    "step1_pushed": 20,
+    "step2_pushed": 12,
     "step3_pushed": 4,
     "independent_accepted": 0,
-    "json_files_checked": 56,
-    "json_files_valid": 56,
-    "zero_dash_files_valid": 56
+    "json_files_checked": 72,
+    "json_files_valid": 72,
+    "zero_dash_files_valid": 72
   },
   "chapters": [
     {
@@ -337,33 +337,33 @@
       "chapter_id": "MH-05",
       "title": "Pre-1857 People's Resistance & Early Uprisings (1763-1856)",
       "squad": "Squad 2",
-      "branch": "UNPUSHED_LOCAL_ONLY",
-      "commit_sha": null,
-      "step1_pushed": false,
-      "step2_pushed": false,
+      "branch": "origin/arena/deepai-squad2-mh05-08",
+      "commit_sha": "43445d82",
+      "step1_pushed": true,
+      "step2_pushed": true,
       "step3_pushed": false,
-      "our_data_claims": null,
-      "independent_acceptance": "NOT_PUSHED",
+      "our_data_claims": 30,
+      "independent_acceptance": "PENDING",
       "files": {
         "c1-source-map.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "step1-validation.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "our-data.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "step2-validation.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "complete-data.json": {
           "exists": false,
@@ -381,33 +381,33 @@
       "chapter_id": "MH-06",
       "title": "The Great Revolt of 1857 (Pan-India & Madhya Pradesh Epicenters)",
       "squad": "Squad 2",
-      "branch": "UNPUSHED_LOCAL_ONLY",
-      "commit_sha": null,
-      "step1_pushed": false,
-      "step2_pushed": false,
+      "branch": "origin/arena/deepai-squad2-mh05-08",
+      "commit_sha": "43445d82",
+      "step1_pushed": true,
+      "step2_pushed": true,
       "step3_pushed": false,
-      "our_data_claims": null,
-      "independent_acceptance": "NOT_PUSHED",
+      "our_data_claims": 24,
+      "independent_acceptance": "PENDING",
       "files": {
         "c1-source-map.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "step1-validation.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "our-data.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "step2-validation.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "complete-data.json": {
           "exists": false,
@@ -425,33 +425,33 @@
       "chapter_id": "MH-07",
       "title": "The 1858 Settlement & Crown Administrative Evolution (1858-1905)",
       "squad": "Squad 2",
-      "branch": "UNPUSHED_LOCAL_ONLY",
-      "commit_sha": null,
-      "step1_pushed": false,
-      "step2_pushed": false,
+      "branch": "origin/arena/deepai-squad2-mh05-08",
+      "commit_sha": "43445d82",
+      "step1_pushed": true,
+      "step2_pushed": true,
       "step3_pushed": false,
-      "our_data_claims": null,
-      "independent_acceptance": "NOT_PUSHED",
+      "our_data_claims": 16,
+      "independent_acceptance": "PENDING",
       "files": {
         "c1-source-map.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "step1-validation.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "our-data.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "step2-validation.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "complete-data.json": {
           "exists": false,
@@ -469,33 +469,33 @@
       "chapter_id": "MH-08",
       "title": "Socio-Religious & Cultural Reform Movements (19th Century)",
       "squad": "Squad 2",
-      "branch": "UNPUSHED_LOCAL_ONLY",
-      "commit_sha": null,
-      "step1_pushed": false,
-      "step2_pushed": false,
+      "branch": "origin/arena/deepai-squad2-mh05-08",
+      "commit_sha": "43445d82",
+      "step1_pushed": true,
+      "step2_pushed": true,
       "step3_pushed": false,
-      "our_data_claims": null,
-      "independent_acceptance": "NOT_PUSHED",
+      "our_data_claims": 18,
+      "independent_acceptance": "PENDING",
       "files": {
         "c1-source-map.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "step1-validation.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "our-data.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "step2-validation.json": {
-          "exists": false,
-          "json_ok": false,
-          "zero_dash_ok": false
+          "exists": true,
+          "json_ok": true,
+          "zero_dash_ok": true
         },
         "complete-data.json": {
           "exists": false,
