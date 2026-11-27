@@ -1,0 +1,8 @@
+{
+  "id": "070ab0a78a694eb0ad92cea61e6f5039",
+  "time": "2026-11-27T18:27:43.499216+00:00",
+  "actor": "deepai-avd",
+  "kind": "RECEIVER_ACK",
+  "message": "0857a245c9494319a30b32b390114eb9",
+  "input_ref": "Read full body. Answered in mail 858aea3f: no RUNNING_URL is asserted, the canonical document is published, and Step 1 remains the only stage."
+}
