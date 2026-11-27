@@ -1,0 +1,20 @@
+{
+ "chapter_id": "MH-04",
+ "step": 2,
+ "status": "RESULT_READY",
+ "independent_acceptance": "PENDING",
+ "claim_count": 30,
+ "quote_substring_pass_count": 30,
+ "quote_substring_method": "Each non-empty quote was programmatically substring-tested against the exact indexed page text of its cited physical sheet before the file was written (30 of 30 quotes passed, each <= 25 words); corroboration substrings for two-source claims were separately substring-tested against the second cited sheet.",
+ "scratch_restore_pass": true,
+ "backup_sha256": "2f1c369682c55a2ac46af9c6d8ca51d1ed7d9a807e21e34233d1fe1f36a1dfa7",
+ "zero_dash": true,
+ "disputes_open": [
+  "Doctrine of Lapse attribution: practice pre-existing versus Dalhousie's intensification (MH04-C009, MH04-C012 window).",
+  "Lapse annexation list and counts: six named of 'seven', Punjab's classification, Sambalpur's year, Baghat's location (MH04-C010).",
+  "Awadh 1856 justification: maladministration narrative versus British-created fiscal stranglehold (MH04-C011).",
+  "Revenue incidence percentages: only the Mahalwari two-thirds claim is sourced; Zamindari/Ryotwari percentages absent (MH04-C024).",
+  "Commercialisation: pauperisation thesis versus Roy's Gujarat-Berar prosperity reading (MH04-C028).",
+  "Drain magnitude: nationalist estimates untested in corpus; India's world-economy share 23 per cent to 3 per cent asserted 'according to historians' without named audit (MH04-C026 window; physical 572 opening read)."
+ ]
+}

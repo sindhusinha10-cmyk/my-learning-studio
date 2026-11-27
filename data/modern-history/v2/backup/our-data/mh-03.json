@@ -1,0 +1,725 @@
+{
+ "chapter_id": "MH-03",
+ "title": "British Conquest of Bengal, Mysore, the Marathas and the Sikhs (1757-1849)",
+ "squad": "SQUAD-1",
+ "checkpoint": "C2",
+ "revision": "RESULT_READY",
+ "sources_inspected": [
+  {
+   "book": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition",
+   "edition": "2020",
+   "physical_pdf_pages": "116-150 (Ch 5 printed 85-119); also 170 and 177 outside the chapter",
+   "printed_pages": "85-119; 139; 146",
+   "disposition": "primary narrative source for every claim"
+  },
+  {
+   "book": "Spectrum Brief History of Modern India (Rajiv Ahir), 2017 edition",
+   "edition": "2017",
+   "physical_pdf_pages": "126-127, 129-131, 135, 142-143, 146",
+   "printed_pages": "96-97, 99-101, 105, 112-113, 116 (offset 30 verified on each sheet read)",
+   "disposition": "cross-verification of Plassey, Buxar, Mangalore, Salbai, Bassein, Mandsaur sentences"
+  },
+  {
+   "book": "Ishita Banerjee-Dube, A History of Modern India, CUP (ISBN 9781107065475)",
+   "edition": "CUP",
+   "physical_pdf_pages": "62-66, 84, 86, 100",
+   "printed_pages": "46-50, 68, 70, 84 (offset 16 verified on each sheet read)",
+   "disposition": "revenue-financed-expansion thesis, famine, nizamat-fiction, Tipu commerce"
+  },
+  {
+   "book": "TN Class 12 History textbook (Higher Secondary volume, per page-index)",
+   "edition": "indexed HS volume",
+   "physical_pdf_pages": "6-27",
+   "printed_pages": "folios read per sheet (sheet 7 shows printed 34, sheet 8 shows printed 56, sheet 20 shows printed 27-28: the index is not monotonic, so folios are recorded as read, never computed)",
+   "disposition": "famine-bankruptcy-1773 loan chain; Mangalore 1783 variant; Tipu's foreign contacts"
+  },
+  {
+   "book": "Vision revision notes (revnotes index)",
+   "edition": "Vision-style revision notes (revnotes index)",
+   "physical_pdf_pages": "revnotes index pages carrying the Allahabad and 1760 treaty text",
+   "printed_pages": "own page labels of the notes PDF",
+   "disposition": "second source for Allahabad clause wording"
+  },
+  {
+   "book": "udaan notes index",
+   "edition": "n/a",
+   "physical_pdf_pages": "8, 13, 100",
+   "printed_pages": "not legible on read",
+   "disposition": "dispute witness only (Buxar 1765 slip; Salbai 1782; Seringapatam indemnity)"
+  },
+  {
+   "book": "MP GK corpus: mpg__MP_MP_Unit_2_4_5_6_10_pdf.txt",
+   "edition": "n/a (no per-page delimiters in the extracted index)",
+   "physical_pdf_pages": "n/a",
+   "printed_pages": "n/a",
+   "disposition": "MP regional anchors: Holkar founding 1731, Rajwada 1747/1766, Scindia Ujjain-to-Gwalior 1810, Mandsaur district context"
+  },
+  {
+   "book": "legacy H16 claim ledger",
+   "edition": "work/topics/history-modern/h16/ledger/H16-TRACK-A-CLAIM-KB.md",
+   "physical_pdf_pages": "n/a",
+   "printed_pages": "n/a",
+   "disposition": "reusable only; its Plassey/Buxar page cites match this chapter's independent readings (sheets 120, 122; printed 89, 91)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "MH03-C001",
+   "subtopic": "Bengal on the eve of conquest",
+   "fact": "Bengal was the richest province of the Mughal Empire and about 60 per cent of British imports from Asia came from it. The Company paid the Mughal emperor Rs 3,000 (GBP 350) a year for free trade in Bengal while its exports from Bengal exceeded GBP 50,000 a year; factories ran from Balasore, Hooghly, Kasimbazar, Patna and Dacca and Calcutta completed the commercial settlement by the 1690s.",
+   "date": "1630s-1756",
+   "actors": [
+    "English East India Company",
+    "Nawabs of Bengal",
+    "Mughal emperor"
+   ],
+   "quote": "nearly 60 per cent of the British imports from Asia consisted of goods from Bengal",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, British Conquest of Bengal section",
+   "physical_pdf_page": "117",
+   "printed_page": "86",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C002",
+   "subtopic": "The dastak and its abuse",
+   "fact": "The dastak was a trade permit exempting specified goods from customs duties. By imperial farman the Company traded in Bengal free of transit dues; its servants claimed the same privilege for private trade, sold dastaks to Indian merchants for a commission and used coercive methods to buy cheap in a competitive market. This cost the nawab transit revenue and exposed local merchants to unequal competition; the friction was a chief cause of the nawab-Company conflict.",
+   "date": "1757-1763 (escalation)",
+   "actors": [
+    "Company servants",
+    "Bengal merchants",
+    "Nawab of Bengal"
+   ],
+   "quote": "The misuse of the dastak meant the loss of tax revenue to the nawab.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Plassey prelude and Battle of Buxar prelude",
+   "physical_pdf_page": "122",
+   "printed_page": "91",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C003",
+   "subtopic": "The Battle of Plassey, 23 June 1757",
+   "fact": "Siraj-ud-daula faced rivals (Shaukat Jang, Ghasiti Begum, Mir Jafar, the Jagat Seth-Omichand court group) and clashed with the Company over fortification of Calcutta and the asylum given to Krishna Das. Clive's secret alliance with Mir Jafar, Rai Durlabh, Jagat Seth and Omichand meant the English victory at Plassey on 23 June 1757 was, in the book's words, decided before the battle was fought; the 50,000-strong force of Siraj was defeated by a handful of Clive's forces and Siraj was captured and murdered on the order of Miran.",
+   "date": "23 June 1757",
+   "actors": [
+    "Siraj-ud-daula",
+    "Robert Clive",
+    "Mir Jafar",
+    "Jagat Seth",
+    "Omichand",
+    "Rai Durlabh"
+   ],
+   "quote": "the English victory in the Battle of Plassey (June 23, 1757) was decided before the battle was even fought",
+   "qualifications": "Both Spectrum editions give the identical June 23, 1757 parenthetical; no indexed corpus source offers an alternative Plassey date, so the date dispute stays open pending external primary verification.",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Black Hole Tragedy casualty figure",
+     "positions": "Colonial account: 146 imprisoned, 123 died of suffocation; the book itself records that historians either disbelieve the story or hold the victims were far fewer.",
+     "resolution": "OPEN (the indexed corpus takes no side beyond recording the scepticism)"
+    },
+    {
+     "issue": "Exact Plassey date",
+     "positions": "Spectrum 2020 sheet 120 and Spectrum 2017 sheet 126 both print June 23, 1757; no corpus source gives another date.",
+     "resolution": "OPEN pending forensic check against external primary records; kept out of settled prose."
+    }
+   ],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Battle of Plassey; cross-checked in Spectrum Brief History of Modern India (Rajiv Ahir), 2017 edition (same sentence on its sheet 126, printed 96)",
+   "physical_pdf_page": "119-120",
+   "printed_page": "88-89",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C004",
+   "subtopic": "Plassey aftermath: tribute, territory, monopoly, Dutch",
+   "fact": "Mir Jafar became nawab and gave large sums of money plus the zamindari of 24 parganas to the English; English sovereignty over Calcutta was recognised, a Resident was posted at the nawab's court, and after Plassey the English virtually monopolised the trade and commerce of Bengal. Mir Jafar then conspired with the Dutch at Chinsura; the Dutch were defeated at Bedara in November 1759.",
+   "date": "1757-1759",
+   "actors": [
+    "Mir Jafar",
+    "English East India Company",
+    "Dutch (Chinsura)"
+   ],
+   "quote": "The Battle of Plassey placed at the disposal of the English vast resources of Bengal.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Significance of Battle of Plassey; corroborated by Ishita Banerjee-Dube, A History of Modern India, CUP (ISBN 9781107065475) (sheet 63, printed 47: the 24 Parganas as payment of Mir Jafar's accumulated 'debt', inland trade as part of the 'prize of Plassey')",
+   "physical_pdf_page": "120",
+   "printed_page": "89",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C005",
+   "subtopic": "Mir Kasim and the Treaty of 1760",
+   "fact": "Governor Vansittart agreed to support Mir Kasim's claim after the 1760 treaty: Mir Kasim ceded Burdwan, Midnapur and Chittagong, gave half the chunam trade of Sylhet, paid the Company's outstanding dues, promised Rs 5 lakh specifically towards financing the Company's war efforts in southern India, exchanged enemies/friends status, and barred tenant migration across Company and nawab lands. Mir Jafar was forced to resign in Mir Kasim's favour with a pension of Rs 1,500 a year.",
+   "date": "1760",
+   "actors": [
+    "Mir Kasim",
+    "English East India Company",
+    "Vansittart",
+    "Mir Jafar"
+   ],
+   "quote": "Mir Kasim promised to pay a sum of rupees five lakh towards financing the Company’s war efforts in southern India.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Mir Kasim and the Treaty of 1760; the same clause text appears in Vision revision notes (revnotes index)",
+   "physical_pdf_page": "121",
+   "printed_page": "90",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C006",
+   "subtopic": "Mir Kasim's internal reforms",
+   "fact": "Described as the ablest nawab among Alivardi Khan's successors, Mir Kasim shifted the capital from Murshidabad to Munger in Bihar to keep a safe distance from the Company at Calcutta, reorganised the bureaucracy with his own men and remodelled the army for skill and efficiency.",
+   "date": "1760-1763",
+   "actors": [
+    "Mir Kasim"
+   ],
+   "quote": "Mir Kasim shifted the capital from Murshidabad to Munger in Bihar",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Steps taken by Mir Kasim",
+   "physical_pdf_page": "121",
+   "printed_page": "90",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C007",
+   "subtopic": "The duty clash and the 1763 campaign",
+   "fact": "Ram Narayan, deputy-governor of Bihar, defied Mir Kasim's revenue accounting with the support of Patna English officials. Mir Kasim abolished transit duties altogether, including for the Company; the British protested and insisted on preferential treatment. War broke out in 1763; the English won successively at Katwah, Murshidabad, Giria, Sooty and Munger, and Mir Kasim fled to Awadh and formed a confederacy with Shuja-ud-daula and Shah Alam II to recover Bengal.",
+   "date": "1763",
+   "actors": [
+    "Mir Kasim",
+    "Shuja-ud-daula",
+    "Shah Alam II",
+    "Ram Narayan",
+    "English East India Company"
+   ],
+   "quote": "formed a confederacy with the Nawab of Awadh, Shuja-ud-daulah, and the Mughal Emperor, Shah Alam II",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Battle of Buxar prelude",
+   "physical_pdf_page": "122",
+   "printed_page": "91",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C008",
+   "subtopic": "The Battle of Buxar, 22 October 1764",
+   "fact": "The combined armies of Mir Kasim, the Nawab of Awadh and Shah Alam II were defeated by the English forces under Major Hector Munro at Buxar on 22 October 1764 in a closely contested battle. Its importance: not only the Nawab of Bengal but the Mughal Emperor was defeated, making the English a great power in northern India and contenders for supremacy over the whole country.",
+   "date": "22 October 1764",
+   "actors": [
+    "Major Hector Munro",
+    "Mir Kasim",
+    "Shuja-ud-daula",
+    "Shah Alam II"
+   ],
+   "quote": "defeated by the English forces under Major Hector Munro at Buxar on October 22, 1764",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Buxar year in a coaching corpus",
+     "positions": "Spectrum 2020 and 2017: 22 October 1764; the udaan notes index sheet 8 lists 'Battle of Buxar (1765)' in its chronology.",
+     "resolution": "The 1765 entry is a chronology slip in the notes volume; 1764 is retained from both Spectrum editions."
+    }
+   ],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Battle of Buxar; cross-checked in Spectrum Brief History of Modern India (Rajiv Ahir), 2017 edition (sheet 129 carries the identical October 22, 1764 sentence; printed 99 read on that sheet)",
+   "physical_pdf_page": "122",
+   "printed_page": "91",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C009",
+   "subtopic": "Terms after Buxar and the puppet nawab",
+   "fact": "Mir Jafar (restored as nawab in 1763 when relations with Mir Kasim broke) agreed to hand over Midnapore, Burdwan and Chittagong to the English for the maintenance of their army; the English were permitted duty-free trade in Bengal except a two per cent duty on salt. After Mir Jafar's death his minor son Najim-ud-daula was appointed nawab while real power lay with the naib-subahdar, who could be appointed or dismissed by the English.",
+   "date": "1764-1765",
+   "actors": [
+    "Mir Jafar",
+    "Najim-ud-daula",
+    "English East India Company"
+   ],
+   "quote": "except for a duty of two per cent on salt",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Buxar aftermath",
+   "physical_pdf_page": "122-123",
+   "printed_page": "91-92",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C010",
+   "subtopic": "Treaty of Allahabad with Awadh (August 1765)",
+   "fact": "Clive concluded two treaties at Allahabad in August 1765. With Shuja-ud-daula: surrender of Allahabad and Kara to Emperor Shah Alam II; payment of Rs 50 lakh to the Company as war indemnity; and full possession of his estate for Balwant Singh, zamindar of Banaras.",
+   "date": "August 1765",
+   "actors": [
+    "Robert Clive",
+    "Shuja-ud-daula",
+    "Shah Alam II",
+    "Balwant Singh"
+   ],
+   "quote": "pay Rs 50 lakh to the Company as war indemnity",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Treaty of Allahabad; the same three Awadh clauses appear verbatim in Vision revision notes (revnotes index)",
+   "physical_pdf_page": "123",
+   "printed_page": "92",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C011",
+   "subtopic": "Allahabad farman: Diwani against Nizamat payments",
+   "fact": "With Shah Alam II: the emperor was to reside at Allahabad under Company protection; he agreed to issue a farman granting the diwani of Bengal, Bihar and Orissa to the East India Company in lieu of an annual payment of Rs 26 lakh; and a provision of Rs 53 lakh to the Company in return for nizamat functions (military defence, police, and administration of justice) of the said provinces. This is the documentary split of Diwani from Nizamat. Clive refused to annex Awadh because it would have placed the Company under an obligation to protect an extensive land frontier against the Afghan and Maratha invasions; the treaty turned Awadh into a buffer state. The arrangement with Shah Alam II made the emperor a useful 'rubber stamp' of the Company and his farman legalised the Company's political gains in Bengal (sheet 124, printed 93).",
+   "date": "August 1765",
+   "actors": [
+    "Shah Alam II",
+    "Robert Clive",
+    "English East India Company"
+   ],
+   "quote": "in return for nizamat functions (military defence, police, and administration of justice) of the said provinces",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Exact clause wording and direction of the Rs 26 lakh and Rs 53 lakh payments",
+     "positions": "Spectrum 2020, Spectrum 2017 (sheet 130, printed 100) and the revnotes index all reproduce the same clause order (diwani farman in lieu of Rs 26 lakh; Rs 53 lakh to the Company for nizamat). No indexed corpus source gives an alternative wording; external historiographical disputes about the sums are not settled by this corpus.",
+     "resolution": "OPEN: wording recorded verbatim from the printed book; forensic audit against the text of the 1765 farman itself is kept pending (c3 gap)."
+    }
+   ],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Treaty of Allahabad; mirrored in Vision revision notes (revnotes index) (revnotes index page carrying the same 26/53 lakh wording); merged detail also from Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Treaty of Allahabad commentary",
+   "physical_pdf_page": "123",
+   "printed_page": "92",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C012",
+   "subtopic": "Dual Government 1765-72: mechanism",
+   "fact": "Clive introduced the dual system in which both diwani (revenue collection) and nizamat (police and judicial functions) came under Company control: the Company exercised diwani rights as the diwan (granted by the emperor) and nizamat rights through its right to nominate the deputy subahdar (from the subahdar of Bengal). The puppet nawab kept the appearance of authority but depended on the Company for funds and forces. Deputy diwans: Mohammad Reza Khan for Bengal and Raja Sitab Roy for Bihar; Reza Khan also acted as deputy nazim or deputy subahdar. The dual system led to an administrative breakdown and proved disastrous for the people of Bengal: neither the Company nor the nawab cared for administration or public welfare. Warren Hastings did away with it in 1772; the same fiscal strain (famine-hit collections, near-bankruptcy) fed the parliamentary intervention of 1773 recorded in the TN textbook.",
+   "date": "1765-1772",
+   "actors": [
+    "Robert Clive",
+    "Mohammad Reza Khan",
+    "Raja Sitab Roy",
+    "Nawab of Bengal"
+   ],
+   "quote": "The Company exercised diwani rights as the diwan and the nizamat rights through its right to nominate the deputy subahdar.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Dual Government in Bengal (1765-72); Ishita Banerjee-Dube, A History of Modern India, CUP (ISBN 9781107065475) (sheet 64, printed 48) adds that the independence of the nizamat was 'a fiction preserved by the company for its own convenience' (quoting Marshall 1987); merged detail also from Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Dual Government in Bengal (1765-72); the bankruptcy-to-1773 chain is carried by TN Class 12 History textbook (Higher Secondary volume, per page-index) (sheet 8)",
+   "physical_pdf_page": "124",
+   "printed_page": "93",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C013",
+   "subtopic": "The Bengal famine of 1770",
+   "fact": "A catastrophic famine struck Bengal at the end of 1769 and the beginning of 1770, after drought and crop failure in 1768-69, and its impact was exacerbated by the negligence of the East India Company. The TN textbook chain: the famine ruined agriculturists, revenue collection fell, the Company was on the brink of bankruptcy and approached the British government for an immediate loan in 1773. Spectrum links the famine to the Sanyasi Revolt (1763-1800). The corpus nowhere states the death toll.",
+   "date": "late 1769-1770",
+   "actors": [
+    "English East India Company",
+    "peasants of Bengal"
+   ],
+   "quote": "A catastrophic famine struck Bengal at the end of 1769 and the beginning of 1770",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Famine mortality (often given in the literature as about one third of Bengal's population)",
+     "positions": "None of the indexed corpus sources (Spectrum 2020/2017, Banerjee-Dube, TN, notes volumes) states any death-toll figure.",
+     "resolution": "OPEN; recorded as a c3 gap rather than asserted."
+    }
+   ],
+   "source_ref": "Ishita Banerjee-Dube, A History of Modern India, CUP (ISBN 9781107065475), Emergence of the Company Raj, famine passage; plus TN Class 12 History textbook (Higher Secondary volume, per page-index) (sheet 8, printed folio 56 on the sheet) and Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition (sheet 170, printed 139, Sanyasi Revolt)",
+   "physical_pdf_page": "bd 66 (printed 50); tn 8; sp2020 170 (printed 139)",
+   "printed_page": "50",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C014",
+   "subtopic": "Core question: Bengal revenue financed the conquest of south and west India",
+   "fact": "Spectrum lists 'Strong Financial Backup' among the British advantages: the Company's income was adequate to pay dividends and to finance the English wars in India. The machinery is traceable: Plassey put 'the vast resources of Bengal' at the English disposal (C004); the 1760 treaty forced Rs 5 lakh from Bengal expressly for the Company's southern-India war effort (C005); post-Buxar cessions funded the army (C009); and Banerjee-Dube quantifies the result: annual revenue of 3 million pounds from the 1765 diwani soared to 22 million pounds by the final defeat of the Marathas in 1818, with expensive wars forcing the Company to make good its India investments from Indian revenue. The news of the grant of diwani generated a debate in Britain over whether the revenue from Bengal, believed to yield over 2 million pounds, belonged solely to the Company or whether the 'British public' had a share in it (BD sheet 65, printed 49; window truncated at 'In 1767, the Company', PARTIAL_WINDOW for that sub-fact).",
+   "date": "1757-1818",
+   "actors": [
+    "English East India Company",
+    "Bengal",
+    "Mysore",
+    "Maratha confederacy"
+   ],
+   "quote": "The annual revenue of 3 million pounds that it got from the grant of diwani in 1765 soared to 22 million pounds",
+   "qualifications": "Window read to 'In 1767, the Company' where the extracted line is truncated; the 1767 consequence is paraphrased, not quoted.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5 sheets 116, 120, 122-123 (printed 85, 89, 91-92) plus Ishita Banerjee-Dube, A History of Modern India, CUP (ISBN 9781107065475) sheet 100 (printed 84); merged detail also from Ishita Banerjee-Dube, A History of Modern India, CUP (ISBN 9781107065475), sheet 65, printed 49 (citing Marshall 2005: 208)",
+   "physical_pdf_page": "bd 100 (printed 84); sp2020 116 (printed 85)",
+   "printed_page": "84",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C015",
+   "subtopic": "Haidar Ali's rise and military methods",
+   "fact": "Haidar Ali (born 1721) became de facto ruler of Mysore in 1761. He read the military problem precisely: mobile Marathas needed swift cavalry, the French-trained Nizami artillery needed effective artillery, and Western arms needed Western know-how. With French help he set up an arms factory at Dindigul and introduced Western training; he captured Dod Ballapur, Sera, Bednur and Hoskote in 1761-63 and subdued the poligars; defeated by Madhavrao's Marathas in 1764, 1766 and 1771, he bought peace with money and then recovered everything in 1774-76.",
+   "date": "1761-1776",
+   "actors": [
+    "Haidar Ali",
+    "Marathas",
+    "Nizam",
+    "French officers"
+   ],
+   "quote": "Haidar Ali took the help of the French to set up an arms factory at Dindigul",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Rise of Haidar Ali",
+   "physical_pdf_page": "126",
+   "printed_page": "95",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C016",
+   "subtopic": "First Anglo-Mysore War 1767-69 and the Treaty of Madras",
+   "fact": "The 1766 Company-Nizam treaty gave the English the Northern Circars against a promise to protect the Nizam from Haidar. The Nizam, Marathas and English allied against Haidar; he paid the Marathas for neutrality, co-opted the Nizam and attacked the Nawab of Arcot. After a year and a half of inconclusive war he suddenly appeared before Madras, forcing the humiliating Treaty of Madras of 4 April 1769: exchange of prisoners, mutual restitution of conquests, and English help if Haidar were attacked.",
+   "date": "1766-1769",
+   "actors": [
+    "Haidar Ali",
+    "Nizam of Hyderabad",
+    "Marathas",
+    "English East India Company",
+    "Nawab of Arcot"
+   ],
+   "quote": "The treaty provided for the exchange of prisoners and mutual restitution of conquests.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, First Anglo-Mysore War",
+   "physical_pdf_page": "126-127",
+   "printed_page": "95-96",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C017",
+   "subtopic": "Second Anglo-Mysore War 1780-84 and the Treaty of Mangalore",
+   "fact": "Haidar accused the English of breaching the 1769 treaty when the Marathas attacked him in 1771 without English aid; French war material came through Mahe; the English attempt to capture Mahe was the direct challenge. Haidar's alliance with Marathas and Nizam, the capture of Arcot and the defeat of Colonel Baillie (1781) were followed by Sir Eyre Coote detaching both allies, Haidar's defeat at Porto Novo (November 1781), and his recovery, defeating the English and capturing their commander Braithwaite. Haidar died of cancer on 7 December 1782; Tipu carried the war a further year; the Treaty of Mangalore (March 1784) restored each side's conquests.",
+   "date": "1780-1784",
+   "actors": [
+    "Haidar Ali",
+    "Tipu Sultan",
+    "Sir Eyre Coote",
+    "Marathas",
+    "Nizam",
+    "French"
+   ],
+   "quote": "each party gave back the territories it had taken from the other",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Treaty of Mangalore year (1783 vs March 1784)",
+     "positions": "Spectrum 2020: negotiated March 1784; TN textbook (sheet 10): 'The Second Mysore War came to an end by the Treaty of Mangalore in 1783'; the 1782-83 negotiation and 1784 ratification are not distinguished by either source.",
+     "resolution": "OPEN: both dates recorded; the difference likely turns on negotiation versus ratification."
+    }
+   ],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Second Anglo-Mysore War / Treaty of Mangalore; Spectrum Brief History of Modern India (Rajiv Ahir), 2017 edition sheet 135 (printed 105) carries the same Mangalore sentence",
+   "physical_pdf_page": "127-128",
+   "printed_page": "96-97",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C018",
+   "subtopic": "Third Anglo-Mysore War 1790-92 and the Treaty of Seringapatam",
+   "fact": "Travancore's purchase of Jalkottal and Cannanore from the Dutch (Cochin being Tipu's feudatory) triggered Tipu's April 1790 declaration of war; the English sided with Travancore. Tipu beat General Meadows in 1790; Cornwallis took Bangalore in March 1791 and advanced on Seringapatam; Coimbatore changed hands; with Maratha and Nizam support the second attack on Seringapatam forced the 1792 treaty: nearly half of Mysorean territory partitioned (Baramahal, Dindigul and Malabar to the English; Tungabhadra regions to the Marathas; Krishna-to-Pennar to the Nizam) plus three crore rupees war damage, half at once, with Tipu's two sons as hostages until the installments.",
+   "date": "1790-1792",
+   "actors": [
+    "Tipu Sultan",
+    "Travancore",
+    "Lord Cornwallis",
+    "Marathas",
+    "Nizam"
+   ],
+   "quote": "nearly half of the Mysorean territory was taken over by the victors",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Third Anglo-Mysore War / Treaty of Seringapatam; the indemnity sentence spans the sheet 128/129 break",
+   "physical_pdf_page": "128-129",
+   "printed_page": "97-98",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C019",
+   "subtopic": "Fourth Anglo-Mysore War 1799, Tipu's diplomacy and the settlement",
+   "fact": "Wellesley (from 1798), fearing Tipu's French friendship, charged that he had sent emissaries to Arabia, Afghanistan, Kabul and Zaman Shah, and to the Isle of France (Mauritius) and Versailles. The war ran 17 April to 4 May 1799, ending with the fall of Seringapatam and Tipu's death; his family was interned at Vellore and his treasures confiscated. Settlement: Soonda and Harponelly offered to (and refused by) the Marathas; Gooty and Gurramkonda to the Nizam; the English took Kanara, Wynad, Coimbatore, Dwaraporam and Seringapatam; the Wodeyar minor Krishnaraja III received the restored state under subsidiary alliance; Bentinck took charge in 1831 and Ripon restored the kingdom in 1881. The TN textbook independently records Tipu seeking help from France, Arabia, Kabul and Turkey and corresponding with the Revolutionary French government in July 1798.",
+   "date": "1798-1799 (settlement to 1881)",
+   "actors": [
+    "Tipu Sultan",
+    "Lord Wellesley",
+    "Arthur Wellesley",
+    "General Harris",
+    "Marathas",
+    "Nizam",
+    "Krishnaraja III"
+   ],
+   "quote": "The war began on April 17, 1799 and ended on May 4, 1799 with the fall of Seringapatam.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Fourth Anglo-Mysore War / Mysore After Tipu; TN Class 12 History textbook (Higher Secondary volume, per page-index) sheet 21 for the embassy correspondence",
+   "physical_pdf_page": "129-131",
+   "printed_page": "98-100",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C020",
+   "subtopic": "Tipu Sultan's military, naval and institutional reforms",
+   "fact": "Tipu (born November 1750 to Haidar and Fatima; fluent in Arabic, Persian, Kanarese and Urdu) organised his army on the European model with Persian words of command, using French officers while never letting them become a pressure group. In 1796 he set up a Board of Admiralty planning a fleet of 22 battleships and 20 large frigates, with three dockyards at Mangalore, Wajidabad and Molidabad (the plans never fructified). He is credited as pioneer of Indian rocket technology, wrote a military manual on rocket operation, introduced sericulture to Mysore, and patronised the Seringapatam Jacobin Club of 1797 as 'Citizen Tipu', planting the Tree of Liberty.",
+   "date": "1784-1799",
+   "actors": [
+    "Tipu Sultan",
+    "French officers"
+   ],
+   "quote": "In 1796, he set up a Board of Admiralty and planned for a fleet of 22 battleships and 20 large frigates.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Estimate of Tipu Sultan; Ishita Banerjee-Dube, A History of Modern India, CUP (ISBN 9781107065475) (sheet 84, printed 68) corroborates his commercial diplomacy: letters to foreign merchants, treasure imports, ship-building and a merchant navy",
+   "physical_pdf_page": "130",
+   "printed_page": "99",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C021",
+   "subtopic": "The Maratha confederacy: structure and families",
+   "fact": "By the mid-eighteenth century the Marathas controlled large parts of the country, exacted tribute, held Lahore and played kingmaker at the Mughal court; Panipat (1761) and Madhavrao I's death (1772) broke Peshwa control over the confederacy. Under Bajirao I's arrangement each prominent family held a sphere assigned in the name of the Maratha king: Gaekwad of Baroda, Bhonsle of Nagpur, Holkar of Indore, Sindhia of Gwalior, Peshwa of Poona. MP anchor: the Holkar dynasty was founded by Malhar Rao Holkar in 1731 and the Rajwada palace of Indore was begun in 1747 and completed in 1766 (mpg corpus, line-located, secondary authority).",
+   "date": "1740s-1772",
+   "actors": [
+    "Peshwas",
+    "Gaekwad",
+    "Bhonsle",
+    "Holkar",
+    "Sindhia"
+   ],
+   "quote": "the Holkars of Indore, (iv) the Sindhias of Gwalior, and (v) the Peshwa of Poona",
+   "qualifications": "Coaching/PYQ compilation, secondary authority; used only for the MP regional anchor, with the dynasty's conquest-era role carried by Spectrum Ch 5.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Anglo-Maratha Struggle for Supremacy; merged detail also from mpg__MP_MP_Unit_2_4_5_6_10_pdf.txt (MP GK PYQ compilation index; file carries no per-page delimiters; located at text lines 19886-19887; Rajwada statement at line 20303)",
+   "physical_pdf_page": "132",
+   "printed_page": "101",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C022",
+   "subtopic": "First Anglo-Maratha War: Surat, Purandhar, Wadgaon",
+   "fact": "After Madhavrao's 1772 death the succession split: Raghunathrao (usurper after Narayanrao's assassination) sought Bombay's help and signed the Treaty of Surat (1775), ceding Salsette and Bassein plus a portion of the revenues of Surat and Bharuch for 2,500 English soldiers. The Calcutta Council annulled it via the Treaty of Purandhar (1776); Nana Phadnavis' 1777 French port grant brought a British force towards Pune; Mahadji Sindhia trapped the English near Talegaon, cut their supply base at Khopali, and the surrounded English surrendered by mid-January 1779, signing the Treaty of Wadgaon, relinquishing all territories acquired since 1775.",
+   "date": "1775-1779",
+   "actors": [
+    "Raghunathrao",
+    "Nana Phadnavis",
+    "Mahadji Sindhia",
+    "Bombay and Calcutta councils"
+   ],
+   "quote": "Raghunathrao ceded the territories of Salsette and Bassein to the English along with a portion of the revenues from Surat and Bharuch districts",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, First Anglo-Maratha War; the war's 1775-82 frame is independently carried by TN Class 12 History textbook (Higher Secondary volume, per page-index) sheet 9",
+   "physical_pdf_page": "133-134",
+   "printed_page": "102-103",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C023",
+   "subtopic": "The Treaty of Salbai, May 1782",
+   "fact": "Hastings rejected Wadgaon; Goddard took Ahmedabad (February 1779) and Bassein (December 1780), Popham took Gwalior (August 1780), Camac beat Sindhia at Sipri (February 1781). The Treaty of Salbai, signed May 1782 and ratified by Hastings in June 1782 and Phadnavis in February 1783, guaranteed twenty years of peace: Salsette retained by the English; all territory conquered since Purandhar (1776), including Bassein, restored to the Marathas; Fateh Singh Gaekwad restored in Gujarat; no further English support to Raghunathrao; Haidar to return English and Arcot territory; English trade privileges as before; the Peshwa to support no other European nation and to keep his allies at peace; Mahadji Sindhia as guarantor.",
+   "date": "May 1782 (ratified June 1782 / February 1783)",
+   "actors": [
+    "Warren Hastings",
+    "Mahadji Sindhia",
+    "Nana Phadnavis",
+    "Colonel Goddard",
+    "Captain Popham",
+    "General Camac"
+   ],
+   "quote": "The treaty guaranteed peace between the two sides for twenty years.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Treaty of Salbai; Spectrum Brief History of Modern India (Rajiv Ahir), 2017 edition sheet 142 (printed 112) carries the Salbai passage and the 1782 date",
+   "physical_pdf_page": "134-135",
+   "printed_page": "103-104",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C024",
+   "subtopic": "The Treaty of Bassein, 31 December 1802",
+   "fact": "After Madhavrao Narayan's 1795 suicide, Bajirao II (son of Raghunathrao) became Peshwa; Nana Phadnavis' death (1800) removed the check. On 1 April 1801 Bajirao's men murdered Vithuji, brother of Jaswantrao Holkar; on 25 October 1802 Jaswant crushed the Peshwa-Sindhia armies at Hadapsar near Poona; the terrified Bajirao II fled to Bassein and on 31 December 1802 signed the treaty: a Company-subsidiary force of not less than 6,000 native infantry with artillery permanently stationed in his territories; cession of territories yielding Rs 26 lakh of income; surrender of Surat; renunciation of chauth claims on the Nizam's dominions; Company arbitration over disputes with the Nizam and Gaekwad; no employment of Europeans of nations at war with the English; and Company control of his relations with other states.",
+   "date": "31 December 1802",
+   "actors": [
+    "Bajirao II",
+    "Jaswantrao Holkar",
+    "English East India Company",
+    "Sindhia"
+   ],
+   "quote": "to cede to the Company territories yielding an income of Rs 26 lakh",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Treaty of Bassein (1802); Spectrum Brief History of Modern India (Rajiv Ahir), 2017 edition sheet 143 (printed 113) confirms the December 31, 1802 signing date",
+   "physical_pdf_page": "135-136",
+   "printed_page": "104-105",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C025",
+   "subtopic": "Third Anglo-Maratha War 1817-19: Mandsaur and the end of the confederacy",
+   "fact": "The Charter Act of 1813 ended the China trade monopoly (tea excepted), pushing the Company to seek markets; the Pindaris, unemployed mercenaries of weakened Maratha armies, raided Company territory, and Hastings' anti-Pindari campaigns were seen as a transgression of Maratha sovereignty. The Peshwa attacked the Poona Residency; he was beaten at Khirki, the Bhonsle at Sitabuldi and the Holkar at Mahidpur. Treaties: Poona (June 1817) with the Peshwa, Gwalior (November 1817) with Sindhia, and Mandasor (January 1818) with the Holkar. In June 1818 the Peshwa surrendered; the confederacy was dissolved, the peshwaship abolished, Bajirao II retired to Bithur near Kanpur, and Satara was created for Pratap Singh, a descendant of Shivaji. The MP GK corpus adds that Daulat Rao Sindhia had moved his capital from Ujjain to Gwalior in 1810, and his reign spans both the second and third Anglo-Maratha wars. Subsidiary settlements of the Second War: Bhonsle after Devgaon (17 December 1803), Sindhia after Surajianjangaon (30 December 1803), Holkar after Rajpurghat (1806); Jaswantrao Holkar's 1804 coalition attempt failed; permanent troops at Poona joined Mysore, Hyderabad and Lucknow on the strategic list, and the book judges the 'key to India' phrase about Bassein exaggerated but understandable (sheet 136, printed 105).",
+   "date": "1817-1818",
+   "actors": [
+    "Lord Hastings",
+    "Bajirao II",
+    "Appa Sahib (Bhonsle)",
+    "Daulat Rao Sindhia",
+    "Marton Rao/Holkar court",
+    "Pindaris"
+   ],
+   "quote": "The Peshwa was defeated at Khirki, Bhonsle at Sitabuldi, and Holkar at Mahidpur",
+   "qualifications": "The book spells the treaty place 'Mandasor' (modern Mandsaur, Madhya Pradesh); the 1818 Holkar minority regime ran through Tulsi Bai with Balram Seth and Amir Khan, per the same pages.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Third Anglo-Maratha War / Result; Spectrum Brief History of Modern India (Rajiv Ahir), 2017 edition sheet 146 (printed 116) carries the same treaty list including 'Treaty of Mandasor'; the Scindia capital-shift line is from mpg__MP_MP_Unit_2_4_5_6_10_pdf.txt; merged detail also from Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Reduced to Vassalage",
+   "physical_pdf_page": "137-138",
+   "printed_page": "106-107",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH03-C026",
+   "subtopic": "MP anchor: the conquest of Bundelkhand",
+   "fact": "The vast province of Bundelkhand, conquered by the British during the Second Anglo-Maratha Wars (1803-05), was put within the Presidency of Bengal. Bundela chiefs resisted from nearly 150 forts: Lakshman Dawa of Ajaygarh surrendered in February 1809; Darya Singh of Kalanjar was suppressed in January 1812; the adventurer Gopal Singh evaded the British for four years; the hereditary chieftains were finally bound down by contractual obligations called Ikarnamahs.",
+   "date": "1803-1812",
+   "actors": [
+    "Bundela chiefs",
+    "English East India Company"
+   ],
+   "quote": "The vast province of Bundelkhand, conquered by the British during the Second Anglo-Maratha Wars (1803-05), was put within the Presidency of Bengal.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, People's Resistance Against the British Before 1857 (Disturbances in Bundelkhand 1808-12)",
+   "physical_pdf_page": "177",
+   "printed_page": "146",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C027",
+   "subtopic": "The Treaty of Amritsar, 25 April 1809",
+   "fact": "Alarmed by a possible joint Franco-Russian invasion, Minto sent Metcalfe to Lahore (1807); Ranjit Singh offered alliance conditions (English neutrality in a Sikh-Afghan war and recognition of his sovereignty over the whole Punjab including the cis-Sutlej Malwa) and the talks failed. With the Napoleonic danger receding, the Treaty of Amritsar (25 April 1809) accepted the Sutlej as the boundary between Ranjit Singh's dominions and the Company's, checking his ambition to unite the Sikh nation and turning him westward to Multan (1818), Kashmir (1819) and Peshawar (1834).",
+   "date": "1807-1834",
+   "actors": [
+    "Ranjit Singh",
+    "Charles Metcalfe",
+    "Lord Minto",
+    "English East India Company"
+   ],
+   "quote": "by accepting the river Sutlej as the boundary line for his dominions and the Company’s",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Ranjit Singh and the English / Treaty of Amritsar",
+   "physical_pdf_page": "146",
+   "printed_page": "115",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C028",
+   "subtopic": "First Anglo-Sikh War 1845-46 and the Treaty of Lahore",
+   "fact": "The Sikh army's crossing of the Sutlej on 11 December 1845 gave the English the pretext; deeper causes were the Lahore anarchy after Ranjit Singh's 1839 death, Sikh suspicions after Gwalior (1841), Sindh (1843) and Afghanistan (1842), and the growing English force on the border. Treachery of wazir Lal Singh and commander Teja Singh brought Sikh defeats at Mudki (18 December 1845), Ferozeshah (21-22 December), Buddelwal, Aliwal (28 January 1846) and Sobraon (10 February 1846); Lahore fell on 20 February 1846 without a fight. The Treaty of Lahore (8 March 1846): war indemnity of more than one crore rupees; annexation of the Jalandhar Doab between the Beas and the Sutlej; a British Resident at Lahore under Henry Lawrence; reduction of the Sikh army; Daleep Singh recognised under Rani Jindan's regency. Unable to pay the whole indemnity, Kashmir including Jammu was sold to Gulab Singh for Rs 75 lakh, formalised by a separate treaty on 16 March 1846.",
+   "date": "11 December 1845 - 16 March 1846",
+   "actors": [
+    "Lal Singh",
+    "Teja Singh",
+    "Daleep Singh",
+    "Rani Jindan",
+    "Henry Lawrence",
+    "Gulab Singh"
+   ],
+   "quote": "War indemnity of more than 1 crore of rupees was to be given to the English.",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, First Anglo-Sikh War / Treaty of Lahore",
+   "physical_pdf_page": "147-149",
+   "printed_page": "116-118",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C029",
+   "subtopic": "The Treaty of Bhairowal, December 1846",
+   "fact": "Sikh dissatisfaction with the Kashmir settlement of the Treaty of Lahore led to rebellion; the Treaty of Bhairowal (December 1846) removed Rani Jindan as regent and created a council of regency of eight Sikh sardars presided over by the English Resident, Henry Lawrence.",
+   "date": "December 1846",
+   "actors": [
+    "Rani Jindan",
+    "Henry Lawrence",
+    "Sikh sardars"
+   ],
+   "quote": "the Treaty of Bhairowal was signed",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Treaty of Bhairowal",
+   "physical_pdf_page": "149",
+   "printed_page": "118",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH03-C030",
+   "subtopic": "Second Anglo-Sikh War 1848-49 and the annexation of the Punjab",
+   "fact": "The humiliation of Lahore and Bhairowal, the inhuman treatment of Rani Jindan (sent to Benares as a pensioner), and Mulraj's revolt at Multan after his removal over increased revenue (he murdered two English officers; Sher Singh, sent to suppress him, joined him) gave Dalhousie the pretext. Battles: Ramnagar (Gough), Chillhanwala (January 1849) and Gujarat (21 February 1849, a small town on the Jhelum); the Sikh army surrendered at Rawalpindi and their Afghan allies were chased out. Result (1849): surrender of Sher Singh, annexation of Punjab, thanks of the British Parliament and a marquessate for Dalhousie, and a three-member board (Henry Lawrence, John Lawrence, Charles Mansel), replaced in 1853 by a chief commissionership with John Lawrence first.",
+   "date": "1848-1853",
+   "actors": [
+    "Lord Dalhousie",
+    "Mulraj",
+    "Sher Singh",
+    "Rani Jindan",
+    "Sir Hugh Gough",
+    "Henry Lawrence",
+    "John Lawrence",
+    "Charles Mansel"
+   ],
+   "quote": "provisions of the treaties of Lahore and Bhairowal were highly humiliating for the Sikhs",
+   "qualifications": "Quote taken from the Causes paragraph; the annexation bullets are on sheet 150 (printed 119). The book spells the final battle town 'Gujarat' and glosses it as a small town on the Jhelum; it is the town usually written Gujrat, not Gujarat province.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India (Rajiv Ahir), Bharat Publications, 2020 edition, Ch 5, Second Anglo-Sikh War / Result",
+   "physical_pdf_page": "149-150",
+   "printed_page": "118-119",
+   "verification": "SENTENCE_WINDOW_READ"
+  }
+ ],
+ "reusable_legacy_facts": [
+  {
+   "fact": "kb-h16-s4-0021: Plassey 23 June 1757 decided before the battle; ledger cites PDF p.120 printed p.89",
+   "status": "reconfirmed against the same 2020 index sheet in this pass; ledger also cites a Krishna Reddy copy at its PDF p.1654 (offset differs per edition copy, not re-read here)"
+  },
+  {
+   "fact": "kb-h16-s4-0033/0034/0035: post-Buxar cessions, Buxar 22 October 1764 under Hector Munro, emperor's defeat",
+   "status": "reconfirmed against spectrum2020 sheets 122-123 in this pass"
+  }
+ ],
+ "gaps_for_c3": [
+  "Famine of 1770 mortality: no indexed source states any figure; the popular one-third claim is unsupported in this corpus.",
+  "Allahabad farman: external primary text of the farman not in corpus; clause amounts (26/53 lakh) rest on the textbook chain only.",
+  "Mangalore 1783 vs March 1784: negotiation versus ratification dates need an external dated record.",
+  "Central Provinces administrative history and the Mahakoshal/Gondwana/Nimar/Rewa anchors: no MH-03-period corpus support found in spectrum2020 or the mpg files.",
+  "Dated current affairs bearing on MH-03: the mpg current-affairs files contain no Plassey/Buxar/Mysore/Maratha items."
+ ]
+}

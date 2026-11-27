@@ -1,0 +1,853 @@
+{
+ "chapter_id": "MH-01",
+ "title": "Historiography, Sources and Advent of Europeans (1498-1763)",
+ "squad": "SQUAD-1",
+ "checkpoint": "C2",
+ "revision": "RESULT_READY",
+ "sources_inspected": [
+  {
+   "book": "Spectrum Modern India, Rajiv Ahir, 2020, Spectrum Books",
+   "edition": "2020",
+   "physical_pdf_pages": "32-89",
+   "printed_pages": "1-58",
+   "disposition": "EXTRACTED"
+  },
+  {
+   "book": "Spectrum Brief History of Modern India, Rajiv Ahir, Revised and Enlarged Edition 2017",
+   "edition": "2017",
+   "physical_pdf_pages": "34, 46, 55, 88-93",
+   "printed_pages": "1, 25-63",
+   "disposition": "EXTRACTED for cross-check only"
+  },
+  {
+   "book": "Ishita Banerjee-Dube, A History of Modern India, Cambridge University Press",
+   "edition": "CUP, ISBN 9781107065475",
+   "physical_pdf_pages": "18, 21, 37, 39, 45, 47, 58",
+   "printed_pages": "2-41 range, key windows at 5, 21, 23, 29, 31",
+   "disposition": "EXTRACTED Ch 1 windows"
+  },
+  {
+   "book": "RevNotes (Arora IAS modern history revision notes)",
+   "edition": "unspecified notes PDF",
+   "physical_pdf_pages": "note pages 2, 4, 6-10, 17",
+   "printed_pages": "note page labels",
+   "disposition": "EXTRACTED as second-source cross-check"
+  },
+  {
+   "book": "Tamil Nadu Class 12 History (indexed second-year volume)",
+   "edition": "State Board",
+   "physical_pdf_pages": "1-11 spot sheets",
+   "printed_pages": "two folios per sheet",
+   "disposition": "OBSERVED_IN_TOC only; does not cover the advent period"
+  },
+  {
+   "book": "NCERT Class 12 Part III",
+   "edition": "NCERT",
+   "physical_pdf_pages": "not citable",
+   "printed_pages": "TOC only",
+   "disposition": "OCR_PENDING"
+  },
+  {
+   "book": "B.L. Grover Modern History",
+   "edition": "unverifiable",
+   "physical_pdf_pages": "watermark layer only",
+   "printed_pages": "unreadable",
+   "disposition": "OCR_PENDING"
+  },
+  {
+   "book": "legacy HTML chapter 16 v2",
+   "edition": "prior book draft",
+   "physical_pdf_pages": "n/a",
+   "printed_pages": "n/a",
+   "disposition": "keyword-searched; LEGACY_UNVERIFIED"
+  }
+ ],
+ "claims": [
+  {
+   "id": "MH01-C001",
+   "subtopic": "sources-archives",
+   "fact": "For modern Indian history archives get priority: they are primary records created as a necessary part of administrative, legal, social or commercial activity, not written for future generations. East India Company records detail trading conditions 1600-1857; Portuguese, Dutch and French company records serve 17th-18th century history; official records fall into central, state, subordinate and judicial categories, plus private and foreign archives.",
+   "date": "period covered 1600-1857 for Company records",
+   "actors": [
+    "East India Company",
+    "National Archives of India"
+   ],
+   "quote": "In constructing the history of modern India, priority needs to be given to archives.",
+   "qualifications": "The full definition sentence in the source uses an em dash after 'activity'; quoted window stops before it so this file stays dash-free.",
+   "exceptions": "The book notes contemporary memoirs, travel accounts and newspapers also carry the period; archives are primary, not exclusive.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 1, sheets 32-33",
+   "physical_pdf_page": "32-33",
+   "printed_page": "1-2",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C002",
+   "subtopic": "sources-archives",
+   "fact": "The National Archives of India, New Delhi, holds most Government of India records, grouped by the Company's branches (public, revenue, political, military, secret, commercial, judicial, education). James Rennell became the first Surveyor General of Bengal in 1767; a Home Political record series began in 1907; Reforms Office records serve constitutional history 1920-1937. State archives hold provincial, princely and foreign-enclave records, including the Khalsa Darbar papers (Lahore, 1800-1849) and the Peshwa Daftar at the Alienation Office, Pune.",
+   "date": "1767; 1907; 1920-1937",
+   "actors": [
+    "James Rennell",
+    "National Archives of India"
+   ],
+   "quote": "",
+   "qualifications": "All particulars read in the window on sheets 33-35.",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 1, sheets 33-35; RevNotes note-page 2",
+   "physical_pdf_page": "33-35",
+   "printed_page": "2-4",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C003",
+   "subtopic": "sources-mp-anchor",
+   "fact": "Among the most significant princely-state archives of India are those of Gwalior, Indore, Bhopal and Rewa, all located in Madhya Pradesh; the RevNotes copy of the same passage lists the four states identically.",
+   "date": "undated (source statements)",
+   "actors": [
+    "Gwalior",
+    "Indore",
+    "Bhopal",
+    "Rewa"
+   ],
+   "quote": "archives of the princely states are those of Gwalior, Indore, Bhopal and Rewa, all in Madhya Pradesh",
+   "qualifications": "MP anchor verified in two independent local sources on the same day.",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 1, sheet 35; RevNotes note-page 2",
+   "physical_pdf_page": "35",
+   "printed_page": "4",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C004",
+   "subtopic": "sources-repositories",
+   "fact": "Presidency archives: the early Fort William (Bengal) records were lost in the sack of Calcutta in 1756, but a near-complete Bengal series survives post-Plassey; Madras records begin from AD 1670; Bombay records sit in the Maharashtra Secretariat Record Office. Other European repositories: Portuguese papers in Goa (mostly 1700-1900) with Lisbon dispatches; Dutch Cochin and Malabar records in the Madras Record Office and Chinsura papers in the West Bengal State Archives; French Chandernagore and Pondicherry archives taken to Paris; Danish papers moved to Copenhagen in 1845. Earliest judicial archives are the Mayor's Court of Fort St. George from AD 1689; the Mayor's Court at Bombay dates from 1728; Calcutta High Court holds Mayor's Court papers 1757-73 with Supreme Court records 1774-1861. Abroad, the India Office Records and British Museum in London, the Rijksarchief at The Hague, and archives at Lisbon, Copenhagen, Lahore, Peshawar and Karachi-side repositories hold subcontinent material.",
+   "date": "1756; 1670; 1689; 1728; 1757-73; 1774-1861; 1845; 1700-1900",
+   "actors": [
+    "Fort St. George",
+    "Bombay Presidency",
+    "Madras Presidency",
+    "India Office Records",
+    "Rijksarchief"
+   ],
+   "quote": "",
+   "qualifications": "Sheet 35 prints 'Fort Williams' for Fort William; treated as a source typo. RevNotes (note-page 2) says 'the Dutch sold Tranquebar and Serampore' where Spectrum says the Danes sold them; Spectrum's Danish reading is correct in context, recorded here so the note is not copied blindly.",
+   "exceptions": [],
+   "disputes": [
+    {
+     "issue": "Who sold Tranquebar and Serampore in 1845",
+     "positions": [
+      "Spectrum 2020: the Danes sold them",
+      "RevNotes: 'the Dutch sold' (note-page 2)"
+     ],
+     "resolution": "OPEN: the Danish reading matches the surrounding Danish-possession passage; the note appears to be a transcription slip."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 1, sheets 35-38; RevNotes note-page 2",
+   "physical_pdf_page": "35-38",
+   "printed_page": "4-7",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C005",
+   "subtopic": "sources-newspapers",
+   "fact": "Newspapers: the first attempts came from disgruntled Company servants exposing private trade (William Bolts's announced paper of 1776 died under official pressure); James Augustus Hickey published the first newspaper, The Bengal Gazette or Calcutta General Advertiser, in 1780 and his press was seized within two years; The Calcutta Gazette (1784), The Madras Courier (1788) and The Bombay Herald (1789) followed; roughly one-third of the founding fathers of the Indian National Congress (1885) were journalists; nationalist papers abroad included Indian Sociologist (London), Bande Matram (Paris), Talwar (Berlin) and Ghadar (San Francisco). Newspaper accounts are not unbiased: pro-Raj London reporting differed from nationalist Indian reporting.",
+   "date": "1776; 1780; 1784; 1788; 1789; 1885",
+   "actors": [
+    "William Bolts",
+    "James Augustus Hickey",
+    "Bal Gangadhar Tilak",
+    "Dadabhai Naoroji"
+   ],
+   "quote": "In 1780, James Augustus Hickey published the first newspaper in India entitled The Bengal Gazette or Calcutta General Advertiser",
+   "qualifications": "Window read on sheets 39-40; the editors list (Kesari/Mahratta under Tilak, Bengalee under Surendranath Banerjea etc.) is in the same window.",
+   "exceptions": "Depiction value only from around the 1870s onward, and event-tracking from the 1920s onward, per the same page.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 1, sheets 39-40",
+   "physical_pdf_page": "39-40",
+   "printed_page": "8-9",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C006",
+   "subtopic": "sources-non-documentary",
+   "fact": "Non-documentary sources: oral history builds on non-written sources such as personal reminiscence, though many historians doubt its veracity; creative literature (the novel from the later 19th century) records social milieu, e.g. Bankim Chandra Chatterji's Anandamath (1882) with Vandemataram and the Sanyasi Revolt of the 1760s, I.C. Desai's Hind ane Britannia, Basheer's Balyakalasakhi (1944), Pillai's Chemmeen (1956); paintings, including Company Painting ('Patna Kalam'), pictorial records of the 1857 revolt (Relief of Lucknow, 1859; In Memoriam), Kalighat satires and the later Bengal School, are readable as evidence of worldviews; photography reached India in the 1840s.",
+   "date": "1882; 1840s; 1859; 1931; 1944; 1956",
+   "actors": [
+    "Bankim Chandra Chatterji",
+    "Gopal Krishna Gokhale",
+    "Nandalal Bose",
+    "Raja Ravi Varma",
+    "Abanindranath Tagore"
+   ],
+   "quote": "",
+   "qualifications": "Window read across sheets 40-43. The book spells the Gujarati novelist's name 'Icharam Suryaram Desai'; only the book's own spelling is recorded here, and it is flagged for a name-form check in step 3.",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 1, sheets 40-43",
+   "physical_pdf_page": "40-43",
+   "printed_page": "9-12",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C007",
+   "subtopic": "historiography-frame",
+   "fact": "Historiography, the study of historical interpretation, is the starting point for reading modern Indian history; Spectrum groups the field into four broad approaches, Colonial (Imperialist), Nationalist, Marxist and Subaltern, and then treats Communalist, Cambridge, Liberal and Neo-liberal, and Feminist interpretations as further influencing schools. The chapter opens with Percival Spear's two-fold explanation: changes in the Indian scene requiring reinterpretation, and changes in historians' attitudes.",
+   "date": "chapter-level statement",
+   "actors": [
+    "Percival Spear"
+   ],
+   "quote": "the study of historical interpretation",
+   "qualifications": "The book itself frames only four as 'broad' approaches; the seven named in the MH-01 syllabus scope all appear as separate headed sections in the same chapter (sheets 45-51).",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 2, sheet 44",
+   "physical_pdf_page": "44",
+   "printed_page": "13",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C008",
+   "subtopic": "approach-colonial-imperialist",
+   "fact": "The Colonial (Imperialist) school dominated most of the 19th century; it criticised indigenous society and culture, praised Western values and glorified empire-builders, with James Mill, Mountstuart Elphinstone and Vincent Smith as the book's named exemplars; its five listed traits are Orientalist representation, the claim that British rule brought unity, Social Darwinism, the stagnant-society/White Man's burden idea, and Pax Britannica as law-and-order.",
+   "date": "dominance: major part of the 19th century",
+   "actors": [
+    "James Mill",
+    "Mountstuart Elphinstone",
+    "Vincent Smith"
+   ],
+   "quote": "",
+   "qualifications": "RevNotes note-page 4 reproduces the same five traits, giving a second local witness.",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 2, sheet 45; RevNotes note-page 4",
+   "physical_pdf_page": "45",
+   "printed_page": "14",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C009",
+   "subtopic": "approach-nationalist",
+   "fact": "Nationalist historiography grew as a response to colonial writing; its 19th-century economic critique was developed by Dadabhai Naoroji, M.G. Ranade, G.V. Joshi, R.C. Dutt, K.T. Telang, G.K. Gokhale and D.E. Wacha; movement accounts came from leaders such as R.G. Pradhan, A.C. Mazumdar, Jawaharlal Nehru and Pattabhi Sitaramayya; R.C. Majumdar and Tara Chand are the noted nationalist historians of modern India. The book stresses that nationalist historians of modern India effectively did not exist before 1947 (pre-independence nationalism wrote ancient/medieval history).",
+   "date": "last quarter of 19th century; 1947 dividing line",
+   "actors": [
+    "Dadabhai Naoroji",
+    "R.C. Dutt",
+    "R.C. Majumdar",
+    "Tara Chand",
+    "Jawaharlal Nehru"
+   ],
+   "quote": "",
+   "qualifications": "RevNotes note-page 4 lists the same economists and nationalists (with spelling slips such as 'Dada bhai Naroji', 'Pattabi Sittaramayya').",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 2, sheet 46; RevNotes note-page 4",
+   "physical_pdf_page": "46",
+   "printed_page": "15",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C010",
+   "subtopic": "approach-marxist",
+   "fact": "The Marxist approach was heralded by two classics, Rajani Palme Dutt's India Today (first published in England 1940, in India 1947; written for the Left Book Club) and A.R. Desai's Social Background of Indian Nationalism (1948); it sees the primary contradiction as colonial ruler versus subject people while also tracking inner class contradictions; Sumit Sarkar criticized R.P. Dutt's paradigm as a 'simplistic version of the Marxian class approach' and read nationalist leaders as intelligentsia acting as a proxy for passive social forces; Desai analysed the national movement in five class-based phases.",
+   "date": "1940; 1947; 1948",
+   "actors": [
+    "Rajani Palme Dutt",
+    "A.R. Desai",
+    "Sumit Sarkar"
+   ],
+   "quote": "was heralded by two classic books",
+   "qualifications": "The book spells the author 'Rajni Palme Dutt'; the standard name is Rajani Palme Dutt. The em dash after 'classic books' in the source is avoided inside the quoted window. RevNotes note-page 4 mirrors the same pairing and the Sarkar critique.",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 2, sheets 46-47; RevNotes note-page 4",
+   "physical_pdf_page": "46-47",
+   "printed_page": "15-16",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C011",
+   "subtopic": "approach-subaltern",
+   "fact": "The Subaltern school began in the early 1980s under the editorship of Ranajit Guha as a critique of the elitist bias of all previous historiography; for subaltern historians the basic colonial-era contradiction was elite versus subaltern (Indian and foreign elites together), not colonialism versus the Indian people; it rejects reading society through class alone because capitalism was nascent, sees nationalism as exploitative along caste, gender and religious lines, and argues there were two streams: a real subaltern anti-imperialist current and a bogus elite national movement, the Congress-led stream being a cloak for elite power struggle. Bipan Chandra's dissenting view is quoted in the same chapter.",
+   "date": "early 1980s",
+   "actors": [
+    "Ranajit Guha",
+    "Bipan Chandra"
+   ],
+   "quote": "This school of thought began in the early 1980s under the editorship of Ranajit Guha",
+   "qualifications": "RevNotes note-page 4 records the same start ('School of thought began- Ranjit guha', mis-spelled).",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 2, sheets 47-48; RevNotes note-page 4",
+   "physical_pdf_page": "47-48",
+   "printed_page": "16-17",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C012",
+   "subtopic": "approach-communalist",
+   "fact": "The Communalist school, relying on colonial historiography of medieval India and colonial-era textbooks, treated Hindus and Muslims as permanently hostile groups with mutually antagonistic interests, read the medieval period as one long Hindu-Muslim conflict, assigned Muslims a 'happy' ruling-class memory and Hindus a 'humiliating' subject memory, and thereby rationalised communal riots and Partition; the book notes the view was taken up more virulently by communal political leaders. No individual author is named for this school in the chapter.",
+   "date": "chapter-level statement",
+   "actors": [],
+   "quote": "viewed Hindus and Muslims as permanent hostile groups whose interests were mutually different and antagonistic",
+   "qualifications": "Named-author requirement for this school is NOT met by the local corpus; recorded in gaps_for_c3.",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 2, sheet 48; RevNotes note-page 4",
+   "physical_pdf_page": "48",
+   "printed_page": "17",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C013",
+   "subtopic": "approach-cambridge",
+   "fact": "The Cambridge School held that the fundamental contradiction under colonial rule was among Indians themselves, that Indian nationalism arose from conflicts among Indians for benefits distributed by the rulers, and that nationalist leaders sought power and material advantage; critics charge it with taking ideals out of human behaviour and reducing nationalism to 'animal politics'. The chapter names no Cambridge-school author.",
+   "date": "chapter-level statement",
+   "actors": [],
+   "quote": "reduces nationalism to",
+   "qualifications": "Quote window truncated because the full clause continues with 'animal politics'; recorded window is verbatim. Anil Seal and other school authors are absent from all indexed local sources; recorded in gaps_for_c3.",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 2, sheet 49; RevNotes note-page 4",
+   "physical_pdf_page": "49",
+   "printed_page": "18",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C014",
+   "subtopic": "approach-liberal-feminist",
+   "fact": "Liberal and Neo-liberal interpretations argue colonial exploitation did not benefit the British as a whole, with overseas markets and railway investment possibly crowding out domestic investment; the book's named proponents are Patrick O'Brian (sic, O'Brien), Hopkins and Cain. Feminist historiography grew from the 1970s women's movement into gender history, studying how colonial structures such as law affected women and how denial of ownership of productive resources made women vulnerable; the two colonial-period works named are Pandita Ramabai's The High Caste Hindu Woman (1887) and Katherine Mayo's Mother India (1927).",
+   "date": "1887; 1927; 1970s",
+   "actors": [
+    "Patrick O'Brien (printed 'O'Brian' in source)",
+    "Anthony Hopkins and Peter Cain (as 'Hopkins and Cain' in source)",
+    "Pandita Ramabai",
+    "Katherine Mayo"
+   ],
+   "quote": "",
+   "qualifications": "The book prints 'Patrick O'Brian'; the economic historian's standard spelling is O'Brien. Actor surnames only for Hopkins and Cain (first names not in source).",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 2, sheets 49-50",
+   "physical_pdf_page": "49-50",
+   "printed_page": "18-19",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C015",
+   "subtopic": "portuguese-arrival",
+   "fact": "Prince Henry the Navigator drove the search for an ocean route; Pope Nicholas V's 1454 bull and the Treaty of Tordesillas (1494) framed Portugal's claim east of the line; Bartholomew Dias rounded the Cape in 1487; in May 1498 three ships under Vasco da Gama, guided by a Gujarati pilot named Abdul Majid, reached Calicut, and the Zamorin received him friendly; da Gama's cargo sold in Europe at huge profit (direct pepper cost roughly a tenth of the middleman price per the book); Cabral established a factory at Calicut in September 1500, was attacked, retaliated against Arab shipping and bombarded Calicut, then made treaties with Cochin and Cannanore; da Gama's 1501-02 second passage set up a factory at Cannanore and made Calicut, Cannanore and Cochin the Portuguese trade centres.",
+   "date": "1454; 1487; 1494; May 1498; September 1500; 1501-02",
+   "actors": [
+    "Vasco da Gama",
+    "Zamorin",
+    "Pedro Alvarez Cabral",
+    "Prince Henry the Navigator",
+    "Abdul Majid"
+   ],
+   "quote": "",
+   "qualifications": "RevNotes note-page 6 mirrors the Abdul Majid pilot and Zamorin reception. The 'ten times as much' pepper comparison is the book's phrasing on printed page 24.",
+   "exceptions": "Satish Chandra's inserted view stresses religious as well as commercial motives for the Portuguese venture.",
+   "disputes": [
+    {
+     "issue": "Which voyage opened trading stations at Calicut, Cochin and Cannanore",
+     "positions": [
+      "Spectrum 2020 chapter body: factories under da Gama's 1501 return and Cabral's 1500 mission",
+      "Spectrum 2020 summary (sheet 87): 'Vasco's second visit in 1502 led to the establishment of trading stations at Calicut, Cochin and Cannanore'"
+     ],
+     "resolution": "OPEN: body and summary of the same book date the trading-station phase differently (1500-1501 vs 1502)."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 54-56; RevNotes note-page 6",
+   "physical_pdf_page": "54-56",
+   "printed_page": "23-25",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C016",
+   "subtopic": "portuguese-cartaze-state",
+   "fact": "Francisco de Almeida (governor from 1505) pursued mastery of the Indian Ocean, his design known as the Blue Water Policy or cartaze system; his maxim 'power at sea' is quoted in the chapter. Albuquerque, his successor (1509-15), is called the real founder of Portuguese power in the East: bases at East Africa, the Red Sea, Ormuz, Malabar and Malacca, a permit (cartaz) regime over other shipping, control of ship-building centres aided by timber scarcity in the Gulf and Red Sea, capture of Goa from Bijapur in 1510, encouragement of local marriages, abolition of sati in his zone, and persecution of Muslims as a noted drawback. Nuno da Cunha ('Nino da Cunha' in the print) shifted the headquarters from Cochin to Goa (assumed 1529; Goa capital by the book's 1530 date), gained Bassein from Bahadur Shah of Gujarat (1534) and a Diu base, and was entangled in Bahadur Shah's death aboard a Portuguese ship in 1537; Portuguese village landlords, artisans and new crops (tobacco, cashew) rooted them in Goa and the North Province; the Estado da India held a string of coastal posts from San Thome and Nagapatnam to a Hooghly settlement, and exchanged envoys and treaties (Goa-Deccan sultan treaties from 1570) with Indian powers.",
+   "date": "1505; 1509-15; 1510; 1529-30; 1534; 1537; 1570",
+   "actors": [
+    "Francisco de Almeida",
+    "Afonso de Albuquerque",
+    "Nuno da Cunha",
+    "Bahadur Shah"
+   ],
+   "quote": "His policy was known as the Blue Water Policy (cartaze system).",
+   "qualifications": "Book spells Albuquerque 'Alfonso de Albuquerque' and Cunha 'Nino da Cunha'; standard spellings are Afonso/Nuno. The cartaz's start-date differs across sources (see dispute). Banerjee-Dube's chapter carries the Almeida-era policy discussion at printed 23.",
+   "exceptions": "Almeida's 1507-08 war with the Egypt-Gujarat fleet (defeat off Diu, then revenge) shows the policy's limits.",
+   "disputes": [
+    {
+     "issue": "When the cartaz permit regime was imposed",
+     "positions": [
+      "Spectrum 2020 associates the cartaze system with Almeida (from 1505) and Albuquerque's permit regime",
+      "Banerjee-Dube (printed 23): the Portuguese imposed 'the system of cartaz - licences for traders - from 1502'"
+     ],
+     "resolution": "OPEN: 1502 vs 1505-15 attribution unresolved in the local corpus; chapter should present both datings."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 57-61 and summary sheet 87; Banerjee-Dube Ch 1, sheet 39",
+   "physical_pdf_page": "57-61",
+   "printed_page": "26-30",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C017",
+   "subtopic": "portuguese-decline",
+   "fact": "Portuguese favour with the Mughals eroded: Hawkins's 1608-1611 mission was obstructed by the Portuguese, the English victory off Surat (November 1612) impressed Jahangir, and Portuguese piracy, the 1613 seizure of Mughal ships, the slave trade in children and the abduction of two of Mumtaz Mahal's slave girls led Shah Jahan to besiege Hooghly from June 24, 1632, taking it three months later. The chapter lists the decline factors: rise of powerful dynasties in Egypt, Persia and north India and the Marathas on their borders (Salsette and Bassein captured by the Marathas in 1739), Jesuit and Inquisition activity arousing political fear and Hindu resentment, dishonest trade and piracy, arrogance against small rulers and Mughals, the union with Spain (1580-81) dragging Portugal into England and Holland's wars, the Brazil diversion of colonising energy, and the loss of the sea-route secret to better-resourced Dutch and English competitors; the Dutch took all Portuguese forts on the Malabar coast in 1663 and Brazil superseded Goa economically; Goa remained till India recaptured Goa, Daman and Diu in 1961, making the Portuguese 'the first Europeans to come to India, ... also the last to leave'.",
+   "date": "1608-1611; November 1612; 1613; June 24, 1632; 1580-81; 1663; 1739; 1961",
+   "actors": [
+    "Shah Jahan",
+    "Qasim Khan",
+    "William Hawkins",
+    "Jahangir"
+   ],
+   "quote": "It was 1961 before the Government of India recaptured Goa, Daman and Diu from them.",
+   "qualifications": "The 1632 siege dates, prisoner numbers (400 taken to Agra; Mughal loss 1,000) and the decline-factor list were read on sheets 62-64; the 1739 Salsette/Bassein parenthetical on sheet 63 and summary sheet 87.",
+   "exceptions": "The book cautions against underestimating the Estado da India: coastal power within fifty years of 1498, and military-technical contributions (shipborne cannon, infantry drill adopted later by Marathas and Sikhs).",
+   "disputes": [
+    {
+     "issue": "Albuquerque's religious policy",
+     "positions": [
+      "The chapter's quoted view (from a modern historian via the book's margin box) sees anti-Muslim persecution as the fatal drawback of his system",
+      "The body text also credits Albuquerque's strategic consolidation and sati abolition"
+     ],
+     "resolution": "OPEN: kept as a value conflict for step 3 discussion."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheet 60 (printed 29)",
+   "physical_pdf_page": "60",
+   "printed_page": "29",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C018",
+   "subtopic": "dutch-voc",
+   "fact": "Cornelis de Houtman reached Sumatra and Bantam in 1596; in 1602 the States-General amalgamated rival trading companies into the Dutch East India Company (VOC), empowered to wage war, conclude treaties, take territory and erect forts; its first Indian factory was Masulipatnam (1605), then Pulicat (the chapter body says 1609, its summary and the legacy timeline say 1610), Surat (1616), Bimlipatam (1641), Karaikal/Karikal (1645), Chinsura/Chinsurah (1653), Kasimbazar, Baranagar, Patna, Balasore, Nagapatam (1658, taken from the Portuguese and made their main South Indian stronghold) and Cochin (1663); they monopolised black pepper and spices, carried indigo, textiles, silk, saltpetre, opium and rice in the carrying trade, and clashed with the English to the Amboyna massacre of 1623 (ten Englishmen and nine Japanese killed), ending in the 1667 compromise by which the British withdrew from Indonesia and the Dutch from India.",
+   "date": "1596; 1602; 1605; 1609/1610; 1623; 1658; 1663; 1667",
+   "actors": [
+    "Cornelis de Houtman",
+    "States-General",
+    "VOC"
+   ],
+   "quote": "In 1609, they opened a factory in Pulicat, north of Madras.",
+   "qualifications": "RevNotes note-page 8 confirms Amboyna 1623 and the 1667 retirement. The factory-year lists differ slightly between body (printed 36) and summary (printed 57).",
+   "exceptions": [],
+   "disputes": [
+    {
+     "issue": "Pulicat factory year",
+     "positions": [
+      "Spectrum 2020 body (printed 36): 1609",
+      "Spectrum 2020 summary (printed 57): 1610"
+     ],
+     "resolution": "OPEN: the book contradicts itself; standard references split between 1609 and 1610; chapter will present 1609/1610."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 66-67 and 88; RevNotes note-page 8",
+   "physical_pdf_page": "66-67",
+   "printed_page": "35-36",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C019",
+   "subtopic": "dutch-decline-bedara",
+   "fact": "Dutch decline in India came from defeat in the Anglo-Dutch rivalry, absorption in the Malay Archipelago spice trade, and the third Anglo-Dutch War (1672-74), during which Dutch capture of English homebound ships cut Bombay-Surat communications; the retaliation that broke Dutch pretensions was the English defeat of the Dutch in Bengal in November 1759, which the chapter body calls the 'battle of Hooghly' and the book's own summary boxes twice call the 'Battle of Bidara (1759)' (the standard spelling Bedara/Bidir near Chinsurah); Banerjee-Dube adds that Dutch companies in the eighteenth century invested more than they traded, stagnated and gave up Malabar bases.",
+   "date": "1672-74; November 1759",
+   "actors": [
+    "Dutch East India Company",
+    "English East India Company"
+   ],
+   "quote": "the defeat of the Dutch, in the battle of Hooghly (November 1759), which dealt a crushing blow to Dutch ambitions in India.",
+   "qualifications": "RevNotes note-page 8 and note-page 10 both carry 'Battle of bidara-1759 the English defeated Dutch' alongside 'battle of Hooghly (November 1759)'. No commander is named in any indexed source.",
+   "exceptions": [],
+   "disputes": [
+    {
+     "issue": "Name and command of the 1759 Bengal action against the Dutch",
+     "positions": [
+      "Spectrum 2020 body: battle of Hooghly (November 1759)",
+      "Spectrum 2020 summary and RevNotes: Battle of Bidara 1759",
+      "legacy HTML: 'Clive decisively defeats Dutch in Bengal' at Bedara 1759"
+     ],
+     "resolution": "OPEN: Bidara/Bedara/Hooghly denote the same November 1759 engagement near Chinsurah; the legacy's Clive attribution is unverified in any indexed source and must not be taught as fact."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 67-68, 81 and 88; RevNotes note-pages 8 and 10; Banerjee-Dube Ch 1, sheet 39",
+   "physical_pdf_page": "67-68",
+   "printed_page": "36-37",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C020",
+   "subtopic": "english-charter",
+   "fact": "Drake's circumnavigation (1580) and the defeat of the Spanish Armada (1588) fed English eastern ambition; a group of 'Merchant Adventurers' formed a company in 1599, and on December 31, 1600 Queen Elizabeth I issued a charter of exclusive trade to the 'Governor and Company of Merchants of London trading into the East Indies', initially a fifteen-year monopoly, extended indefinitely by a fresh charter of May 1609.",
+   "date": "1580; 1588; 1599; December 31, 1600; May 1609",
+   "actors": [
+    "Elizabeth I",
+    "Merchant Adventurers"
+   ],
+   "quote": "On December 31, 1600, Queen Elizabeth I issued a charter with rights of exclusive trading to the company",
+   "qualifications": "RevNotes note-page 8 repeats the 1599 formation and 1600 charter. The charter of 1657 appears only in the summary merger sentence (C024); the charter of 1661 is absent from the entire indexed corpus and is recorded in gaps_for_c3.",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 68-69; RevNotes note-page 8",
+   "physical_pdf_page": "68-69",
+   "printed_page": "37-38",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C021",
+   "subtopic": "english-footholds",
+   "fact": "Captain Hawkins reached Surat with the Hector in 1608 and Jahangir's court in 1609 (made a 400 mansabdar; left the court in 1611); after Captain Thomas Best's sea victory over the Portuguese off Surat in November 1612, Jahangir permitted the first Company factory at Surat (1613, under Thomas Aldworth); Sir Thomas Roe came as James I's ambassador (1615 to February 1619) and secured permission for factories at Agra, Ahmedabad and Broach; English trading at Masulipatnam began 1611 with a factory in 1616; the Golconda 'Golden Farman' of 1632 (500 pagodas a year) opened Golconda ports; factories at Hariharpur (Mahanadi delta) and Balasore followed in 1633; Bengal factories began at Hooghly (1651) under Shah Shuja's permission of Rs 3,000 a year, then Kasimbazar, Patna and Rajmahal; war broke out under Shaista Khan, Hooghly was sacked by imperial forces in October 1686.",
+   "date": "1608; 1609; 1611; 1612; 1613; 1615-1619; 1616; 1632; 1633; 1651; 1682; 1686",
+   "actors": [
+    "William Hawkins",
+    "Thomas Best",
+    "Sir Thomas Roe",
+    "Jahangir",
+    "Shah Shuja",
+    "William Hedges",
+    "Shaista Khan"
+   ],
+   "quote": "",
+   "qualifications": "Read across sheets 69-70 and 72's own 'Formative Years' box (which dates Middleton's Surat permission 1611 and Roe's confirming farmans by 1618). RevNotes note-page 8 mirrors the sequence.",
+   "exceptions": "The book notes customs officers repeatedly obstructed Company trade despite farmans, driving the Company's push for a fortified Hooghly settlement.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 69-70, 72; RevNotes note-page 8",
+   "physical_pdf_page": "69-70",
+   "printed_page": "38-39",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C022",
+   "subtopic": "english-madras-bombay",
+   "fact": "Madras: in 1639 Francis Day, a member of the Masulipatnam council, obtained from the ruler of Chandragiri permission to build a fortified factory that became Fort St. George, replacing Masulipatnam as the English south-east headquarters. Bombay: Charles II received Bombay in 1662 as dowry on his marriage to the Portuguese princess Catherine (of Braganza), and in 1668 made it over to the East India Company for an annual rent of just ten pounds; the seat of the Western Presidency moved from Surat to Bombay in 1687.",
+   "date": "1639; 1662; 1668; 1687",
+   "actors": [
+    "Francis Day",
+    "Charles II",
+    "Catherine of Braganza",
+    "ruler of Chandragiri"
+   ],
+   "quote": "Bombay was given over to the East India Company on an annual payment of ten pounds only in 1668.",
+   "qualifications": "RevNotes note-page 8 repeats the 1662 dowry, 1668 ten-pound lease and 1687 shift verbatim in substance; the 1639 lease also appears in the book's own Formative Years box (sheet 72).",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 69-70, 72; RevNotes note-page 8",
+   "physical_pdf_page": "69-70",
+   "printed_page": "38-39",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C023",
+   "subtopic": "english-calcutta-1717",
+   "fact": "Calcutta: after the 1686 sacking of Hooghly, Job Charnock negotiated a return to Sutanuti, signed a treaty with the Mughals in February 1690 and re-established the English presence there in August 1690; an imperial farman of February 10, 1691 confirmed trade for Rs 3,000 a year; the Sobha Singh zamindari rebellion gave the pretext to fortify Sutanuti in 1696; in 1698 the Company bought the zamindari of Sutanuti, Gobindapur and Kalikata for Rs 1,200; the fortified settlement was named Fort William in 1700, becoming the eastern presidency seat with Sir Charles Eyre as its first president. Farrukhsiyar's 1717 farmans (the John Surman mission of 1715), dubbed the Company's Magna Carta, exempted Bengal trade from customs beyond Rs 3,000 a year, granted dastak passes, permitted renting land around Calcutta, kept Hyderabad-duty freedom, set Surat at Rs 10,000 a year for full duty exemption, and gave Company-minted Bombay coins currency across the empire.",
+   "date": "February 1690; August 1690; February 10, 1691; 1696; 1698; 1700; 1715; 1717",
+   "actors": [
+    "Job Charnock",
+    "Sobha Singh",
+    "Sir Charles Eyre",
+    "John Surman",
+    "Farrukhsiyar"
+   ],
+   "quote": "The farmans thus obtained were regarded the Magna Carta of the Company.",
+   "qualifications": "Sheet 71 prints the treaty and farman sequence; the summary sheet 88 compresses it to 'In 1717, the Mughal Emperor Farrukhsiyar's farmans, called Magna Carta of the East India Company'.",
+   "exceptions": [],
+   "disputes": [
+    {
+     "issue": "Calcutta's founding date",
+     "positions": [
+      "Body: Charnock's treaty February 1690 and return August 1690",
+      "Body: factory established under farman of February 10, 1691",
+      "Summary box: 'city grew from three villages secured from the Mughal governor'"
+     ],
+     "resolution": "OPEN: the book itself wavers among 1690 (treaty/return) and 1691 (farman); a founding-date claim must carry both."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 71-72 and 88",
+   "physical_pdf_page": "71-72",
+   "printed_page": "40-41",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C024",
+   "subtopic": "english-rival-companies",
+   "fact": "Rival English companies: in 1635 (the summary's date) a rival association formed by Sir William Courteen, later called the Assada company, was licensed by Charles I; in 1657 the two companies merged; in 1668 the Crown's Bombay grant flowed to the Company; after the Revolution of 1688 the Whigs opposed the monopoly and a new rival company sent Sir William Norris as ambassador to Aurangzeb (January 1701-April 1702); the rivalry (a further company dated 1698 in the summary) wound up by 1702 and the two companies amalgamated in 1708 under arbitration of the Earl of Godolphin as the 'United Company of Merchants of England Trading to the East Indies', which established British power in India and ruled till 1858.",
+   "date": "1635; 1657; 1668; 1688; 1698; 1701-02; 1702; 1708",
+   "actors": [
+    "Sir William Courteen",
+    "Charles I",
+    "Sir William Norris",
+    "Earl of Godolphin"
+   ],
+   "quote": "",
+   "qualifications": "Body chapter (sheet 73) gives the 1708 amalgamation title and dates; the summary (sheets 88-89) supplies 1635/1657/1698/1702. The charter of 1661 named in the MH-01 scope appears in NO indexed source (zero '1661' hits corpus-wide); kept in gaps_for_c3.",
+   "exceptions": [],
+   "disputes": [
+    {
+     "issue": "What 'merged in 1657' refers to",
+     "positions": [
+      "Spectrum summary: 'In 1657, both the companies merged'",
+      "Other standard accounts: the 1657 Commonwealth charter renewed/traded votes in the old Company, with the Courteen/Assada rivalry ending by arbitration around 1657"
+     ],
+     "resolution": "OPEN: keep the book's phrasing but flag that separate sources treat 1657 as a charter renewal rather than a merger."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 73 and 88-89",
+   "physical_pdf_page": "73, 88-89",
+   "printed_page": "42, 57-58",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C025",
+   "subtopic": "french-foundation",
+   "fact": "The French came last with commercial intent; under Louis XIV, Colbert founded the Compagnie des Indes Orientales in 1664 with a 50-year monopoly on French eastern trade and perpetual concession of Madagascar; early effort and money were sunk into reviving Madagascar colonies; Francois Caron led the 1667 expedition that set up the Surat factory, and Mercara, a Persian accompanying Caron, founded Masulipatnam (1669) with a Golconda patent; Chandernagore came by Shaista Khan's permission in 1673; in 1673 Sher Khan Lodi, governor of Valikondapuram under Bijapur, granted Francois Martin (director of the Masulipatnam factory) a settlement site, Pondicherry was founded in 1674, and Martin (replacing Caron as governor the same year) built it into the French stronghold, with Mahe, Karaikal, Balasore and Qasim Bazar as factories. Setbacks: the Dutch (allied to England after 1688) captured Pondicherry in 1693; the Treaty of Ryswick (September 1697) restored it though the Dutch garrison stayed two more years; the War of Spanish Succession forced abandonment of Surat, Masulipatnam and Bantam; Martin died December 31, 1706; the company was reorganised as the 'Perpetual Company of the Indies' in 1720, revived under governors Lenoir and Dumas (1720-42), and was backed by Mauritius and Reunion.",
+   "date": "1664; 1667; 1669; 1673; 1674; 1693; 1697; 1706; 1720; 1720-42",
+   "actors": [
+    "Louis XIV",
+    "Colbert",
+    "Francois Caron",
+    "Mercara",
+    "Francois Martin",
+    "Sher Khan Lodi",
+    "Lenoir",
+    "Dumas"
+   ],
+   "quote": "Pondicherry was founded in 1674.",
+   "qualifications": "Read on sheets 73-75 and summary sheet 89 (which adds Pondicherry's final incorporation into the Indian Union in 1954).",
+   "exceptions": [],
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 73-75 and 89",
+   "physical_pdf_page": "73-75",
+   "printed_page": "42-44",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C026",
+   "subtopic": "carnatic-wars-1-2",
+   "fact": "The Anglo-French struggle mirrored the European wars from the Austrian Succession conflict to the Seven Years War and took three Carnatic wars. First (book heading 1740-48, fighting from 1746): after the English navy under Barnet seized French ships, France took Madras in 1746 with La Bourdonnais's Mauritius fleet; the Treaty of Aix-la-Chapelle (1748) returned Madras; the Battle of St. Thome showed a small disciplined French force (Captain Paradise) routing a larger Indian army (Mahfuz Khan), an eye-opener on both European army quality and naval importance. Second (1749-54, an intra-Indian succession fight: French-backed Muzaffar Jang and Chanda Sahib versus English-backed Nasir Jang and Anwar-ud-din): Anwar-ud-din was defeated and killed at Ambur (1749); Dupleix was appointed governor of the Mughal territories south of the Krishna, Bussy's army was stationed at Hyderabad, and territories near Pondicherry and on the Orissa coast (including Masulipatnam) were ceded to the French; Clive's diversionary capture of Arcot (August 1751, 210 men) relieved Trichinopoly, Chanda Sahib's 53-day siege of Arcot failed, and Muhammad Ali executed Chanda Sahib in June 1752 after Srirangam's surrender.",
+   "date": "1746; 1748; 1749; August 1751; September 23-November 14, 1751; June 1752; 1749-54",
+   "actors": [
+    "Dupleix",
+    "Robert Clive",
+    "La Bourdonnais",
+    "Anwar-ud-din",
+    "Chanda Sahib",
+    "Muzaffar Jang",
+    "Nasir Jang",
+    "Bussy",
+    "Captain Paradise",
+    "Mahfuz Khan"
+   ],
+   "quote": "in August 1751, with only a force of 210 men Robert Clive attacked and captured Arcot",
+   "qualifications": "Read sheets 75-77. RevNotes note-page 10 mirrors Ambur, Arcot 210 men and St. Thome.",
+   "exceptions": [],
+   "disputes": [
+    {
+     "issue": "First Carnatic War start date",
+     "positions": [
+      "Book headings (body sheet 75 and summary sheet 89): 'First Carnatic War (1740-48)'",
+      "The same chapter's narrative: war began when Madras was seized in 1746",
+      "Standard references: 1746-48"
+     ],
+     "resolution": "OPEN: the '1740' prefix is almost certainly the book's error or shorthand for the wider Anglo-French European war context; chapter must teach 1746 start with the Aix-la-Chapelle end of 1748."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, printed p.44-46 (Arcot passage on printed 46)",
+   "physical_pdf_page": "75-77",
+   "printed_page": "44-46",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C027",
+   "subtopic": "dupleix",
+   "fact": "Joseph Francis Dupleix (b. 1697), son of a wealthy Farmer-General of Taxes and director of the Company of the Indies, rose at Pondicherry (high post 1720, enriched by permitted private trade), was suspended in December 1726, made governor of Chandernagore in 1730, became Director-General of French colonies in 1741 and Governor-General at Pondicherry; he cut expenditure and balanced the colony's accounts against the directors' orders while fortifying settlements at his own cost, made Pondicherry the emporium of south Indian commerce, was the first European to interfere in the internal politics of Indian rulers, and was, in the book's phrase, 'the originator of the practice of subsidiary alliance in India' (a French army at Hyderabad at the subahdar's expense); he was conferred the title of Nawab by the Mughal emperor and Muzaffar Jang. His weaknesses: over-sanguine temper, autocratic style that estranged peers, and commanding from plans rather than battlefields; the failed Trichinopoly schemes (1752-53) illustrated it. Recalled in 1754 after heavy company losses, he was succeeded by Godeheu, who negotiated non-interference and left each side its actual possessions; historians in the book's telling call the recall a blunder tied to the France-England compromise over America.",
+   "date": "1697; 1720; 1726; 1730; 1741; 1752-53; 1754",
+   "actors": [
+    "Joseph Francis Dupleix",
+    "Godeheu",
+    "Muzaffar Jang"
+   ],
+   "quote": "Dupleix was, in fact, the originator of the practice of subsidiary alliance in India.",
+   "qualifications": "Read sheets 78-79 and 80 (implications: Muhammad Ali and Salabat Jang became clients rather than patrons; countenance of Indian authority no longer needed for European success).",
+   "exceptions": "Alfred Lyall's quoted caution: the conception of an Indian Empire predated and exceeded Dupleix, whose personal power could not decide the ultimate issue.",
+   "disputes": [
+    {
+     "issue": "Was Dupleix's recall a blunder?",
+     "positions": [
+      "Book: many historians call the recall a blunder resulting from the Anglo-French American compromise",
+      "Book also catalogues Dupleix's own financial and temperamental failures"
+     ],
+     "resolution": "OPEN: keep both the structural (company losses, directors) and personal-fault readings."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 78-80",
+   "physical_pdf_page": "78-80",
+   "printed_page": "47-49",
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH01-C028",
+   "subtopic": "carnatic-war-3-wandiwash",
+   "fact": "The Third Carnatic War (1758-63) echoed the Seven Years War (1756-63): Count de Lally's French army took St. David and Vizianagaram in 1758; the English inflicted heavy losses on Admiral D'Ache's fleet at Masulipatnam; on January 22, 1760 General Eyre Coote routed Lally at Wandiwash (Vandavasi, Tamil Nadu) and took Bussy prisoner; Pondicherry surrendered on January 16, 1761 after an eight-month defence, Lally was later executed in France (1766), and with Jinji and Mahe lost French power hit its lowest. The Treaty of Paris (1763) restored the factories for commerce only, banned fortification and ended French political influence; the book stresses the Dutch had already been beaten in 1759 (Bidara) and that while Plassey (1757) is usually cast as the decisive event, the Wandiwash victory left the Company with no European rival and may be the true turning point for control of the subcontinent; at Wandiwash, natives served as sepoys in both armies.",
+   "date": "1756-63; 1758; January 22, 1760; January 16, 1761; 1763; 1766",
+   "actors": [
+    "Count de Lally",
+    "Eyre Coote",
+    "Bussy",
+    "Admiral D'Ache"
+   ],
+   "quote": "The decisive battle of the Third Carnatic War was won by the English on January 22, 1760 at Wandiwash",
+   "qualifications": "Read sheets 80-81 and summary sheet 89; RevNotes note-page 10 mirrors Wandiwash date, Treaty of Paris and Bidara sequencing.",
+   "exceptions": "H.H. Dodwell's quoted view (Cambridge History of India) is cited as source of the logistics contrast (see C029).",
+   "disputes": [
+    {
+     "issue": "Decisive event for British rule: Plassey 1757 or Wandiwash 1760?",
+     "positions": [
+      "Usual historian view (in-book): Plassey",
+      "The book's own 'one cannot quite ignore' view: Wandiwash as true turning point"
+     ],
+     "resolution": "OPEN: the chapter should teach both with reasons."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 80-81 and 89; RevNotes note-page 10",
+   "physical_pdf_page": "80-81",
+   "printed_page": "49-50",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C029",
+   "subtopic": "why-english-succeeded",
+   "fact": "The chapter's causes for English success and French failure: the English Company was a private enterprise with self-confidence and instant decision-making free of government approval, while the French Company was a State concern hemmed in by regulation and delay; English naval superiority cut the sea link between French possessions and France; the English held three bases (Calcutta, Bombay, Madras) against only Pondicherry; the French subordinated commerce to territorial ambition and ran short of funds, while the British never neglected trade and kept sound finances; and the British had a long list of good commanders (Coote, Lawrence, Clive) against only Dupleix. Dodwell's quoted contrast closes the loop: the English drew food, money and recruits from Bengal, Europe and their northern settlements, while the French could receive only what came laboriously by land, so Coote could hem Lally inside Pondicherry.",
+   "date": "chapter-level analysis",
+   "actors": [
+    "Robert Clive",
+    "Stringer Lawrence",
+    "H.H. Dodwell"
+   ],
+   "quote": "The French subordinated their commercial interest to territorial ambition, which made the French company short of funds.",
+   "qualifications": "Read sheet 82; RevNotes note-page 10 reproduces the same list. The Almeida maxim ('As long as you may be powerful at sea you will hold India as yours...', sheet 57) supplies the naval-logistics thesis in the book's own margins.",
+   "exceptions": "Dupleix's premature continental distraction is the book's implicit French counter-case: garrisons and armies at Hyderabad, Trichinopoly and Pondicherry sieges drained company funds (C026-C028).",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 82 and 57; RevNotes note-page 10",
+   "physical_pdf_page": "82",
+   "printed_page": "51",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH01-C030",
+   "subtopic": "capital-structure-debt",
+   "fact": "The 'Why the English Succeeded' section adds structural causes: the English Company, amalgamated from rival companies, was controlled by a board of directors elected annually and shareholders exercised real influence because votes could be bought and sold with shares, whereas French and Portuguese companies were largely state-owned and feudal in nature; in the French company the monarch held over 60 per cent of shares, directors were Crown nominees answerable to two government high commissioners, the state guaranteed dividends so shareholders stayed indifferent, and between 1725 and 1765 no general meeting of shareholders was ever held and the company was simply managed as a department of the State. On finance and war: Britain used the debt market, the world's first central bank, the Bank of England, being established to sell government debt to the money markets on the promise of a decent return, letting Britain outspend rivals militarily, while France, between 1694 and 1812, under monarchs, revolutionaries and Napoleon, simply went bankrupt on outdated methods of raising money; the Royal Navy's material lead (Armada, Trafalgar) and Britain's early Industrial Revolution complete the comparison; Banerjee-Dube's parallel verdict is that Dutch and English companies were 'structurally capitalist' and free-trade in method, and that Company rule after Plassey ended the 'bullion for goods' tradition of Indo-European trade.",
+   "date": "1725-1765; 1694-1812; 1757 (bullion shift)",
+   "actors": [
+    "Bank of England",
+    "East India Company Court of Directors",
+    "Compagnie des Indes"
+   ],
+   "quote": "between 1725 and 1765, there was no meeting of the shareholders and the company was simply managed as a department of the State.",
+   "qualifications": "The 'Use of Debt Market' passage is word-identical in Spectrum 2017 (sheet 90 = printed 60) and Spectrum 2020 (sheet 86 = printed 55), giving a genuine two-edition witness; the book does not print the Bank of England's founding year, only the 1694-1812 span. The 'structurally capitalist' and 'bullion for goods' sentences were read in Banerjee-Dube sheets 39 and 47 (printed 23 and 31).",
+   "exceptions": "The book's own caveat: it names the 'world's first central bank' without a date; 1694 is the standard year but is NOT printed in this passage, so the chapter may not attribute the year to this source.",
+   "disputes": [
+    {
+     "issue": "Did the Industrial Revolution help explain a victory decided by 1763?",
+     "positions": [
+      "The book lists the Industrial Revolution (early 18th century inventions) among success factors",
+      "Chronologically the classic dating is mid-18th to 19th century, i.e. largely after the Carnatic wars"
+     ],
+     "resolution": "OPEN: flag as a timing weakness in the book's list; the debt-market and capital-structure arguments survive it."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 3, sheets 84-86; Spectrum 2017, sheet 90; Banerjee-Dube Ch 1, sheets 39 and 47",
+   "physical_pdf_page": "84-86",
+   "printed_page": "53-55",
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  }
+ ],
+ "entities": [
+  {
+   "name": "cartaz / cartaze system",
+   "kind": "institution",
+   "note": "Portuguese sea-licence regime; Blue Water Policy; 1502 vs 1505-15 start disputed in corpus (C016)"
+  },
+  {
+   "name": "Compagnie des Indes Orientales",
+   "kind": "company",
+   "note": "1664 Colbert, 50-year monopoly, 1720 reorganisation as Perpetual Company of the Indies"
+  },
+  {
+   "name": "Governor and Company of Merchants of London trading into the East Indies",
+   "kind": "company",
+   "note": "December 31, 1600 charter, fifteen-year monopoly, 1609 renewal"
+  },
+  {
+   "name": "United Company of Merchants of England Trading to the East Indies",
+   "kind": "company",
+   "note": "1708 amalgamation under Godolphin's arbitration"
+  },
+  {
+   "name": "Vereenigde Oost Indische Compagnie (VOC)",
+   "kind": "company",
+   "note": "1602 States-General charter; printed in the book as 'Verehgidge' (OCR/typo)"
+  },
+  {
+   "name": "Pulicat",
+   "kind": "place",
+   "note": "Dutch headquarters; 1609 vs 1610 date dispute (C018)"
+  },
+  {
+   "name": "Bedara / Bidara / battle of Hooghly",
+   "kind": "event",
+   "note": "November 1759 English victory over the Dutch in Bengal (C019)"
+  },
+  {
+   "name": "Wandiwash (Vandavasi)",
+   "kind": "event",
+   "note": "January 22, 1760 Coote defeats Lally (C028)"
+  },
+  {
+   "name": "National Archives of India / Abhilekh Patal",
+   "kind": "institution",
+   "note": "archival anchor for current affairs link (C001-C002)"
+  },
+  {
+   "name": "Gwalior, Indore, Bhopal, Rewa archives",
+   "kind": "institution",
+   "note": "MP anchor (C003)"
+  }
+ ],
+ "reusable_legacy_facts": [
+  {
+   "fact": "Dutch minted gold pagoda coins at Pulicat",
+   "source": "history/book/16-advent-europeans-expansion-v2.html",
+   "verification": "LEGACY_UNVERIFIED"
+  },
+  {
+   "fact": "Clive as commander at Bedara 1759",
+   "source": "history/book/16-advent-europeans-expansion-v2.html",
+   "verification": "LEGACY_UNVERIFIED",
+   "note": "contradicts silence of all indexed sources; DO NOT teach (kept in C019 dispute)"
+  },
+  {
+   "fact": "Battle of Swally 1612 naval defeat of Portuguese",
+   "source": "history/book/16-advent-europeans-expansion-v2.html",
+   "verification": "LEGACY_UNVERIFIED",
+   "note": "Spectrum 2020 (sheet 69) describes the same 1612 victory off Surat without the name Swally"
+  },
+  {
+   "fact": "Cuddalore weavers' protest 1778 and Nawab of Arcot letter",
+   "source": "Banerjee-Dube printed 29 (sheet 45), read directly",
+   "verification": "SENTENCE_WINDOW_READ",
+   "note": "kept here because it belongs to MH-04 territory"
+  }
+ ],
+ "gaps_for_c3": [
+  "Charter of 1661: zero hits in spectrum2020, spectrum2017, revnotes, shortnotes, udaan, banerjeedube, tnclass12, moderate1858 and the legacy HTML; needs NCERT/Grover OCR or an external dated source before it can become a claim.",
+  "St. Helena (Company ship-repair and convoy station, acquired 1673 in standard accounts): absent from the entire indexed corpus.",
+  "Named Cambridge-school authors (e.g. Anil Seal) and named Communalist-school authors: not in Spectrum Ch 2 or RevNotes; NCERT Part III theme and Grover are OCR_PENDING.",
+  "TN Class 12 advent lesson: the indexed volume starts at 1773; Lessons 1-2 of the TN first-year/term volume are not present.",
+  "Bank of England founding year (1694) is not printed in the Spectrum passage; only the span 1694-1812 appears.",
+  "Portuguese administration detail (Vedor da Fazenda, viceroy 3-year term) read but thin; needs Gazetteer-of-India style second source if step 3 expands it.",
+  "Malwa, Bundelkhand, Mahakoshal, Gondwana and Nimar have no MH-01-relevant corpus anchors (MP GK hits are folklore items); MP lens rests on the princely-state archives anchor (C003) plus dated external archive sources."
+ ]
+}

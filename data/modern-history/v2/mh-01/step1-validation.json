@@ -1,0 +1,40 @@
+{
+  "chapter_id": "MH-01",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "books_mapped": 8,
+  "books_mapped_detail": [
+    "spectrum2020 (INSPECTED)",
+    "spectrum2017 (INSPECTED, cross-check)",
+    "banerjeedube (INSPECTED Ch 1)",
+    "revnotes (INSPECTED Ch 1-3 notes)",
+    "tnclass12 (OBSERVED_IN_TOC, wrong volume for advent)",
+    "ncertpart3 (OCR_PENDING)",
+    "grover (OCR_PENDING)",
+    "slides1905/slides1918 (OCR_PENDING)",
+    "udaan, shortnotes, moderate1858, mpg_*.txt (keyword sweeps, no MH-01 advent coverage)"
+  ],
+  "ocr_pending": ["ncert_part3", "grover", "slides1905", "slides1918"],
+  "pages_inspected_ranges": [
+    "spectrum2020 sheets 32-43 (printed 1-12)",
+    "spectrum2020 sheets 44-51 (printed 13-20)",
+    "spectrum2020 sheets 52-89 (printed 21-58), full chapter text window read for all cited claims",
+    "spectrum2017 sheets 34, 46, 55, 67-68, 88-90, 93",
+    "banerjeedube sheets 5 (TOC), 18, 21-58 (folio spot-reads), 37, 39, 45, 47",
+    "revnotes note-pages 2, 4, 6-10, 17, 20",
+    "tnclass12 sheets 1-5, 8, 11, 20, 60, 80, 100, 120, 160, 200",
+    "udaan sheet 45 (only Helena hit: Helena Blavatsky, not St. Helena)"
+  ],
+  "validator_checks": {
+    "schema_valid": true,
+    "zero_dash": true,
+    "no_guessed_offsets": "every printed page cited was read on the sheet; spectrum2017 Ch 2 offset not asserted because its folio strip is watermarked"
+  },
+  "open_notes": [
+    "1661 charter: zero hits across spectrum2020, spectrum2017, revnotes, shortnotes, udaan, banerjeedube, ncertpart3, grover, legacy HTML. Gap kept open for C3 note.",
+    "St. Helena: zero hits in the indexed corpus (udaan hit is Helena Blavatsky). Gap kept open.",
+    "Spectrum 2020 renders 'Nuno da Cunha' as 'Nino da Cunha' and 'Fort William' as 'Fort Williams' in places; treated as source typography/OCR noise, recorded in claim qualifications.",
+    "TN Class 12 indexed volume does not cover the advent of Europeans; the brief's 'Lessons 1-2' expectation could not be met from this file."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "chapter_id": "MH-02",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "books_mapped": 10,
+  "ocr_pending": [
+    "ncert_part3",
+    "grover",
+    "slides1905",
+    "slides1918"
+  ],
+  "pages_inspected_ranges": [
+    "spectrum2020: PDF 90-111 whole chapter surveyed, 20 pages read in full or window (90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,110,111); PDF 177 window",
+    "spectrum2017: PDF 94,95,97,99,115,116,117,118",
+    "banerjeedube: PDF 5,18,19,20,21,23,26,27,30,34,35,47,48,49",
+    "tnclass12: lesson-heading sweep plus PDF 6,60 samples",
+    "revnotes: PDF 2,14,20,21",
+    "udaan: PDF 14,15,21,22",
+    "mpg files: line-level windows",
+    "ncertpart3: PDF 40 sample (OCR_PENDING confirmation)",
+    "grover: PDF 60 sample (OCR_PENDING confirmation)"
+  ],
+  "validator_checks": {
+    "schema_valid": true,
+    "zero_dash": true,
+    "no_guessed_offsets": true
+  },
+  "open_notes": [
+    "Brief mapped BD Ch 3; actual eighteenth-century chapter is Ch 1, recorded in c1-source-map.",
+    "Indexed TN volume has no eighteenth-century regional-states lesson; Lesson 3 is Wellesley.",
+    "Spectrum 2017 offset inside Ch 4 measured 30 (94->64), within the drift warning of the brief; every sheet cited was read, none computed."
+  ]
+}

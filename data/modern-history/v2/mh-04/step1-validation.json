@@ -1,0 +1,32 @@
+{
+ "chapter_id": "MH-04",
+ "step": 1,
+ "status": "RESULT_READY",
+ "independent_acceptance": "PENDING",
+ "books_mapped": 10,
+ "ocr_pending": [
+  "ncertpart3",
+  "grover",
+  "slides1905",
+  "slides1918",
+  "Vision 2021 (UNREADABLE, excluded)"
+ ],
+ "pages_inspected_ranges": [
+  "spectrum2020: 150-156, 166, 532-540, 551-554, 563-565, 572-583, 605-606, appendix sheets at printed 816/819",
+  "spectrum2017: 164-165, 610, 632",
+  "banerjeedube: 79-82, 88-90, 123-124, 133, 181",
+  "tnclass12: 7-11, 30",
+  "revnotes: 23-26",
+  "mpg corpus: line-addressed windows (1735-1744; 1315-1350)"
+ ],
+ "validator_checks": {
+  "schema_valid": true,
+  "zero_dash": true,
+  "no_guessed_offsets": true
+ },
+ "open_notes": [
+  "All offsets read from sheets, none computed: 2020 offset 31 confirmed at four openings; 2017 shows 30 in Ch 5 and 23 in Ch 26/28 windows; BD 16 confirmed per sheet.",
+  "Patna and Cossijurah cases have zero corpus coverage; Step 1 keeps them as skeleton questions, not content.",
+  "No web verification tool is exposed in this producer session, so all statute-commencement dates without corpus support are staged as C3 gaps."
+ ]
+}

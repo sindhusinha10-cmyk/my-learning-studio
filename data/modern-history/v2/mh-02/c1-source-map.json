@@ -1,0 +1,179 @@
+{
+  "chapter_id": "MH-02",
+  "title": "Decline of the Mughals, Regional Polities and Early MP States",
+  "squad": "SQUAD-1",
+  "checkpoint": "C1",
+  "legacy_file": null,
+  "legacy_note": "No legacy HTML found mapped to MH-02 in this branch; H16 KB holds adjacent MH-01/MH-03 material.",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "EXTRACTED",
+      "chapters": [
+        {
+          "number": 4,
+          "title": "India on the Eve of British Conquest",
+          "printed": "59-80",
+          "physical": "90-111",
+          "offset_note": "printed = physical - 31 confirmed at BOTH chapter ends (PDF 90 carries 59; PDF 111 carries 80; PDF 112 opens Ch 5 at 81). Additional window read: PDF 177 (printed 146, Ch 6 Bundelkhand), same offset confirmed on sheet."
+        }
+      ],
+      "locator_method": "Chapter title search in spectrum2020.txt index, then the printed numeral read off each opening sheet."
+    },
+    "spectrum_2017": {
+      "status": "PARTIALLY EXTRACTED",
+      "chapters": [
+        {
+          "number": 4,
+          "title": "India on the Eve of British Conquest",
+          "printed": "64-87",
+          "physical": "94-117",
+          "offset_note": "Located by chapter-title search; PDF 94 carries printed 64, Ch 5 opens at PDF 118 printed 88, so offset 30 within this chapter's span. Brief's drift table (27/26/25) starts later in the volume; not applied here."
+        }
+      ],
+      "locator_method": "Title search per brief; printed numeral read from sheet."
+    },
+    "banerjee_dube": {
+      "status": "EXTRACTED",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "The Colourful World of the Eighteenth Century",
+          "printed": "2-41",
+          "physical": "18-57 (windows read 18-49)",
+          "offset_note": "Located independently: contents (PDF 5), chapter opener sheet PDF 18, printed 4 on PDF 20, printed 31 on PDF 47; offset 16 verified at both ends of the read span."
+        },
+        {
+          "number": 3,
+          "title": "An Inaugural Century (NOT this chapter's material: 19th century)",
+          "printed": "80-133",
+          "physical": "not read for MH-02",
+          "offset_note": "Brief mapped MH-02 to BD Ch 3; direct inspection shows the eighteenth-century chapter is Ch 1. Deviation recorded, not silently corrected."
+        }
+      ],
+      "locator_method": "Contents page title search + per-sheet printed numerals."
+    },
+    "tn_class12": {
+      "status": "OBSERVED_IN_TOC",
+      "sections": [
+        {
+          "note": "All LESSON headings enumerated from the indexed volume (PDF 6,14,18,25,...): Lesson 3 is 'The Marquess of Wellesley (1798-1805)', Lessons 1-2 Warren Hastings and Cornwallis. No eighteenth-century regional-states lesson exists in this volume; TN is therefore not evidence for MH-02 and its sheet-carries-two-printed-pages rule was noted (e.g. PDF 60 shows printed 102 and 103)."
+        }
+      ],
+      "locator_method": "LESSON heading regex sweep over tnclass12.txt."
+    },
+    "ncert_part3": {
+      "status": "OCR_PENDING",
+      "sections": [
+        {
+          "theme": "Relevant eighteenth-century material sits in this Part's body but its CFF Type1 text layer is broken (sample page confirmed unreadable glyphs); TOC/numbering usable for mapping only."
+        }
+      ],
+      "locator_method": "Sample-window read of ncertpart3.txt page 40 showing mojibake body."
+    },
+    "grover": {
+      "status": "OCR_PENDING",
+      "sections": [
+        {
+          "note": "Text layer is a Telegram watermark line only (sample confirmed); not citable."
+        }
+      ],
+      "locator_method": "Sample-window reads of grover.txt."
+    },
+    "revnotes_notes": {
+      "status": "EXTRACTED",
+      "sections": [
+        {
+          "topic": "Arora IAS Spectrum revision notes: confederacy houses (PDF 20), Malwa/Gujarat clause (PDF 14), MP princely archives (PDF 2), Salbai terms (PDF 21). Page label 'Page N of 156' verified 1:1 with PDF page at PDF 2 and PDF 14."
+        }
+      ],
+      "locator_method": "Keyword sweeps then whole-page reads.",
+      "caution": "Derivative of Spectrum; used only as corroborator or for content Spectrum Ch 4 omits."
+    },
+    "mp_gk": {
+      "status": "PARTIAL_WINDOW",
+      "sections": [
+        {
+          "note": "mpg__MP_MP_Unit_2_4_5_6_10 (unpaginated Lucky Xerox): Bagheli dialect/Baghelkhand-Rewa-Panna fact (line 11943); Holkar-founder, Scindia Ujjain-to-Gwalior and Baghel-founder items exist only as MCQ options without answer keys (lines 9147-9307, 9477-9484). MP Current Affairs Compilation: Orchha Ram Raja Lok/Bundela ruler temple lines 5795-5898 (dated about Sept 2023)."
+        },
+        {
+          "note": "No occurrence of Dost Mohammad Khan of Bhopal; Baghela/Mahakoshal/Gondwana 18th-century anchors absent."
+        }
+      ],
+      "locator_method": "grep across all mpg_*.txt, line-level windows."
+    },
+    "slides_notes": {
+      "status": "OCR_PENDING",
+      "sections": [
+        {
+          "note": "slides1905 and slides1918 are image-only decks; not citable."
+        }
+      ],
+      "locator_method": "Not opened beyond status check per brief."
+    }
+  },
+  "step1_skeleton": {
+    "headings": [
+      "The debate: Dark Age versus regional vitality",
+      "The later Mughals, 1707-1858",
+      "Invasions from the north-west: Nadir Shah 1739, Abdali 1761",
+      "Successor states: Bengal, Awadh, Hyderabad",
+      "Rebel states: the Marathas, the Sikhs, the Jats",
+      "Independent and other polities: Rajputs, Mysore, Kerala, Rohilkhand, Farrukhabad",
+      "Nature and limitations of the regional states",
+      "Socio-economic conditions: trade, stagnation, the debate",
+      "Central India and MP: Holkar/Indore, Scindia/Gwalior, Bundelas, Bhopal, Rewa/Baghelkhand"
+    ],
+    "subheadings": [
+      "Jagirdari crisis and shifting zamindari allegiance",
+      "Six historians on one collapse",
+      "Kingmakers and puppet emperors, 1713-1719",
+      "Why Panipat kept deciding India",
+      "The hereditary-governorship mechanism",
+      "The Maratha five houses and the MP map",
+      "Misl Punjab to Ranjit Singh",
+      "Bharatpur from Churaman to Suraj Mal",
+      "Bundelkhand's forts, 1808-12",
+      "Chanderi and Burhanpur: the textile geography"
+    ],
+    "conceptual_questions": [
+      "Was the eighteenth century uniform anarchy or decentralised commercialisation?",
+      "Did Panipat end Maratha power or redistribute it to the sardars?",
+      "Why did successor governors keep swearing to an emperor they ignored?",
+      "What happened to Malwa, Bundelkhand and the Gwalior-Indore zone in the same century?",
+      "How much of the Dark Age picture is a British imperial necessity rather than evidence?"
+    ],
+    "missing_topic_candidates": [
+      "Bhopal under Dost Mohammad Khan (no corpus support found)",
+      "Baghel dynasty of Rewa (MCQ only)",
+      "Mahakoshal/Gondwana eighteenth-century polities (no support)",
+      "Rajput state internal history (single Spectrum paragraph only)"
+    ]
+  },
+  "reusable_assets": [
+    "H16 Track-A claim KB verified Maratha-war windows (adjacent chapter MH-03)",
+    "Spectrum 2020 Ch 6 Bundelkhand 1808-12 window, PDF 177"
+  ],
+  "ocr_dependencies": [
+    {
+      "book": "ncertpart3",
+      "why": "broken CFF Type1 body text; TOC usable only"
+    },
+    {
+      "book": "grover",
+      "why": "Telegram watermark text layer only"
+    },
+    {
+      "book": "slides1905",
+      "why": "image-only"
+    },
+    {
+      "book": "slides1918",
+      "why": "image-only"
+    },
+    {
+      "book": "Vision 2021",
+      "why": "encrypted, UNREADABLE; excluded entirely"
+    }
+  ],
+  "c1_status": "RESULT_READY"
+}

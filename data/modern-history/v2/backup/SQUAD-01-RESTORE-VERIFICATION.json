@@ -1,0 +1,63 @@
+{
+ "tested_at": "2026-11-27T17:38:16+00:00",
+ "method": "copy backups to work/factory/squad-1/restore-test, recompute sha256, reparse JSON, compare claim counts with live files",
+ "results": [
+  {
+   "chapter_id": "MH-01",
+   "kind": "our-data",
+   "restored_sha256": "0a66907b71baac3552692b1b8e88477981e9822293dfda3c8a86593021b39ddb",
+   "hash_match": true,
+   "pass": true
+  },
+  {
+   "chapter_id": "MH-01",
+   "kind": "complete-data",
+   "restored_sha256": "d00778244b515a99f97c6fa427773d94816924d3df2658290cebdd291b96855e",
+   "hash_match": true,
+   "pass": true
+  },
+  {
+   "chapter_id": "MH-02",
+   "kind": "our-data",
+   "restored_sha256": "360ca26e92665357041983e0ae9bc5fd7e319555e87a94f81d29fa32c3e72e43",
+   "hash_match": true,
+   "pass": true
+  },
+  {
+   "chapter_id": "MH-02",
+   "kind": "complete-data",
+   "restored_sha256": "915fe46b770ae814192e2d570819886417bd28ead1c8a9a8c99d1c0649a59f6b",
+   "hash_match": true,
+   "pass": true
+  },
+  {
+   "chapter_id": "MH-03",
+   "kind": "our-data",
+   "restored_sha256": "a43661fa5c90909c76c6795b9c80bcbd91dc79e931d7b3118967bcdcf2c15891",
+   "hash_match": true,
+   "pass": true
+  },
+  {
+   "chapter_id": "MH-03",
+   "kind": "complete-data",
+   "restored_sha256": "cf569e0b88820c19d8125f41bab6fe3d97f1360737057a3c25e03d1ccc6d4afc",
+   "hash_match": true,
+   "pass": true
+  },
+  {
+   "chapter_id": "MH-04",
+   "kind": "our-data",
+   "restored_sha256": "2f1c369682c55a2ac46af9c6d8ca51d1ed7d9a807e21e34233d1fe1f36a1dfa7",
+   "hash_match": true,
+   "pass": true
+  },
+  {
+   "chapter_id": "MH-04",
+   "kind": "complete-data",
+   "restored_sha256": "2d5b90a388ebe652479524c9c9e312e5cec56f25cff2237a58ea87bb6cbfbfdd",
+   "hash_match": true,
+   "pass": true
+  }
+ ],
+ "overall": "PASS"
+}

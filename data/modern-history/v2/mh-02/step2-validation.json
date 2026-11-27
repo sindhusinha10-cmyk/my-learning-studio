@@ -1,0 +1,20 @@
+{
+  "chapter_id": "MH-02",
+  "step": 2,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "claim_count": 32,
+  "quote_substring_pass_count": 32,
+  "scratch_restore_pass": true,
+  "backup_sha256": "4b87bfe1d408028eeda79991d57ca5954dbf58c263e87ab80ead447926a0901a",
+  "zero_dash": true,
+  "disputes_open": [
+    "Was the eighteenth century a Dark Age or a century of regional vitality?",
+    "Is Sarkar's moral-administrative collapse narrative still tenable?",
+    "Did 1761 break Maratha power or redirect it?",
+    "Which year marks Bengal's effective separation?",
+    "Did the empire's collapse mean India's economic collapse?"
+  ],
+  "omissions_vs_step2_backup_note": "complete-data preserves all 32 claim ids and facts; omissions=0",
+  "disputes_open_count": 5
+}

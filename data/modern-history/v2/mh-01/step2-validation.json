@@ -1,0 +1,63 @@
+{
+  "chapter_id": "MH-01",
+  "step": 2,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "claim_count": 30,
+  "quote_substring_pass_count": 21,
+  "quote_note": "21 claims carry verbatim quote windows; all 21 re-checked as exact substrings (whitespace-normalised) of the indexed text of the cited book; 9 claims carry empty quotes by design (synthesis windows read without a quotable dash-free sentence).",
+  "scratch_restore_pass": true,
+  "scratch_restore_note": "backup/our-data/mh-01.json copied to a temp scratch path and re-hashed; SHA-256 matched the backup byte-for-byte; scratch file removed after the test.",
+  "backup_sha256": "40b40ae85461fffef95fd049076e900781ad3d44978cfa8f347e5f9a90f11a45",
+  "zero_dash": true,
+  "disputes_open": [
+    {
+      "claim": "MH01-C004",
+      "issue": "Tranquebar sale: Danes (Spectrum) vs 'Dutch' (RevNotes)"
+    },
+    {
+      "claim": "MH01-C015",
+      "issue": "Trading-station voyage dating: body 1500-01 vs summary 1502"
+    },
+    {
+      "claim": "MH01-C016",
+      "issue": "Cartaz start: 1502 (Banerjee-Dube) vs Almeida/Albuquerque era 1505-15 (Spectrum)"
+    },
+    {
+      "claim": "MH01-C018",
+      "issue": "Pulicat factory year: 1609 (body) vs 1610 (summary)"
+    },
+    {
+      "claim": "MH01-C019",
+      "issue": "1759 battle naming (Hooghly vs Bidara/Bedara) and the legacy's unverified Clive attribution"
+    },
+    {
+      "claim": "MH01-C023",
+      "issue": "Calcutta founding date: Feb/Aug 1690 vs farman of Feb 10, 1691"
+    },
+    {
+      "claim": "MH01-C024",
+      "issue": "1657 as merger (Spectrum summary) vs charter renewal in other standard accounts"
+    },
+    {
+      "claim": "MH01-C026",
+      "issue": "First Carnatic War dates: book heading 1740-48 vs narrative start 1746"
+    },
+    {
+      "claim": "MH01-C027",
+      "issue": "Dupleix recall: blunder vs justified retrenchment"
+    },
+    {
+      "claim": "MH01-C028",
+      "issue": "Plassey 1757 vs Wandiwash 1760 as the decisive turning point"
+    },
+    {
+      "claim": "MH01-C030",
+      "issue": "Industrial Revolution listed as a pre-1763 success factor despite its chronology"
+    }
+  ],
+  "notes": [
+    "Every physical/printed pair in claims was read off the sheet; no offset was computed blindly.",
+    "verification enum distribution: SENTENCE_WINDOW_READ 10, SENTENCE_WINDOW_READ_TWO_SOURCES 20, others 0; no claim rests on KEYWORD_MATCH_ONLY or LEGACY_UNVERIFIED."
+  ]
+}

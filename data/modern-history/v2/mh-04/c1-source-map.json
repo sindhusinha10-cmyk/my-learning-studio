@@ -1,0 +1,209 @@
+{
+ "chapter_id": "MH-04",
+ "title": "Expansionist Machinery and Economic Transformation, 1773-1856",
+ "squad": "SQUAD-1",
+ "checkpoint": "C1",
+ "legacy_file": "book/16-advent-europeans-expansion-v2.html",
+ "legacy_note": "Legacy HTML covers adjacent expansion material; LEGACY_UNVERIFIED, not used as evidence.",
+ "book_mappings": {
+  "spectrum_2020": {
+   "status": "EXTRACTED",
+   "chapters": [
+    {
+     "number": 5,
+     "part": "later part",
+     "title": "Expansion and Consolidation of British Power (Extension of Paramountcy)",
+     "printed": "119-135",
+     "physical": "150-166",
+     "offset_note": "Opening verified on the sheet: physical 150 carries printed 119 and opens Ring-Fence exactly where the contents page places it; sheet 166 carries printed 135."
+    },
+    {
+     "number": 26,
+     "title": "Constitutional, Administrative and Judicial Developments",
+     "printed": "501-531",
+     "physical": "532-562",
+     "offset_note": "Physical 532 carries printed 501 and the chapter opener; windows read 532-540 and 551-554."
+    },
+    {
+     "number": 27,
+     "title": "Survey of British Policies in India",
+     "printed": "532-540",
+     "physical": "563-571",
+     "offset_note": "Physical 563 carries printed 532 and the chapter opener; windows read 563-565 (zamindars/taluqdars reaction and labour legislation)."
+    },
+    {
+     "number": 28,
+     "title": "Economic Impact of British Rule in India",
+     "printed": "541-556",
+     "physical": "572-587",
+     "offset_note": "Physical 572 carries printed 541 and the chapter opener; windows read 572-583 (deindustrialisation to drain)."
+    }
+   ],
+   "locator_method": "Chapter and sub-section title search in spectrum2020.txt; printed numeral read off each opening sheet; contents-page anchors Ring-Fence 119, Subsidiary Alliance 120, Doctrine of Lapse 123 matched exactly at physical 150-154."
+  },
+  "spectrum_2017": {
+   "status": "PASSAGE_LOCATED",
+   "chapters": [
+    {
+     "number": 5,
+     "title": "Expansion and Consolidation of British Power",
+     "printed": "134-135 windows (Awadh box)",
+     "physical": "164-165",
+     "offset_note": "Located by title search; sheet 165 carries printed 135, offset 30 in this span (never computed); judiciary window at sheet 610 printed 587, economic window at sheet 632 printed 609, offset 23 there: the 2017 volume's drift confirmed within this chapter's own spans."
+    }
+   ],
+   "locator_method": "Title search plus printed numeral read from each sheet."
+  },
+  "banerjee_dube": {
+   "status": "EXTRACTED",
+   "chapters": [
+    {
+     "number": 5,
+     "title": "Emergence of the Company Raj",
+     "printed": "51-76",
+     "physical": "67-92 (windows read 79-82, 88-90)",
+     "offset_note": "Printed 63 at physical 79, printed 65 at 81, printed 73 at 89, printed 74 at 90: offset 16 verified per sheet."
+    },
+    {
+     "number": 7,
+     "title": "An Inaugural Century (windows used; brief maps Ch 5 to Ch 8 range)",
+     "printed": "107-108, 117, 165",
+     "physical": "123-124, 133, 181",
+     "offset_note": "Each printed numeral read off the sheet: 107 at 123, 108 at 124, 117 at 133, 165 at 181; offset 16 throughout."
+    }
+   ],
+   "locator_method": "Land-revenue section located by phrase search (Ryotwari, Permanent, Mahalwari, Central Provinces) then per-sheet printed numerals."
+  },
+  "tn_class12": {
+   "status": "EXTRACTED",
+   "sections": [
+    {
+     "section": "Lesson 1, India under the English East India Company: Warren Hastings (1772-1785)",
+     "physical": "sheets 7-11",
+     "printed": "folios printed on sheets: Lesson opener folio 12; Act-detail sheet tails show folio pairs 34, 56, 910",
+     "note": "Regulating Act 1773 provisions, Supreme Court by Royal Charter 1774, Pitt's India Act bill January 1784 and royal assent August 1784, impeachment window."
+    },
+    {
+     "section": "Lesson 6, Lord William Bentinck",
+     "physical": "sheet 30",
+     "printed": "folio pair 47 and 48 read off the sheet",
+     "note": "Non-intervention policy with the annexations of Cachar (1832), Jaintia and Coorg (1834) on misgovernment or humanitarian grounds; Charter Act of 1833 opening."
+    }
+   ],
+   "locator_method": "LESSON heading sweep plus phrase windows; two printed folios per sheet rule honoured."
+  },
+  "ncert_part3": {
+   "status": "OCR_PENDING",
+   "sections": [
+    {
+     "note": "Colonialism-and-countryside themes would corroborate the revenue systems, but the body font is a broken CFF Type1 layer; TOC usable for mapping only, never as evidence."
+    }
+   ],
+   "locator_method": "Status check per brief; not opened for evidence."
+  },
+  "grover": {
+   "status": "OCR_PENDING",
+   "sections": [
+    {
+     "note": "Text layer is a Telegram watermark only; not cited."
+    }
+   ],
+   "locator_method": "Sample check per brief."
+  },
+  "revnotes_notes": {
+   "status": "PASSAGE_LOCATED",
+   "sections": [
+    {
+     "topic": "Arora IAS revision notes Ch 5: ring-fence and subsidiary alliance lines, PDF 26 (label Page 26 of 156 verified 1:1)",
+     "note": "Derivative of Spectrum; corroborator only."
+    }
+   ],
+   "locator_method": "Keyword sweep then whole-page windows."
+  },
+  "mp_gk": {
+   "status": "PARTIAL_WINDOW",
+   "sections": [
+    {
+     "topic": "mpg_MP_Current_Affairs_Compilation_English_M.txt, lines 1735-1744: Bharatiya Nyaya Sanhita 2023 (introduced Lok Sabha 11 August 2023, replacing IPC 1860; omissions include adultery and Section 377)",
+     "note": "Undated secondary compilation; gives no commencement date; BNSS and BSA absent from all mpg files."
+    },
+    {
+     "topic": "mpg__MP_MP_Unit_2_4_5_6_10_pdf.txt: region names (Malwa, Bundelkhand, Nimar, Baghelkhand, Gondwana) appear only in geography/culture MCQ contexts, never colonial land revenue.",
+     "note": "No MP colonial-revenue anchor support; recorded as gap rather than invented."
+    }
+   ],
+   "locator_method": "grep across all mpg_*.txt plus line windows."
+  },
+  "slides_notes": {
+   "status": "OCR_PENDING",
+   "sections": [
+    {
+     "note": "slides1905 and slides1918 are image-only decks; not citable."
+    }
+   ],
+   "locator_method": "Status check only per brief."
+  }
+ },
+ "step1_skeleton": {
+  "headings": [
+   "The two machines of empire: conquest and administrative annexation",
+   "Ring-Fence and Subsidiary Alliance: buying protection, losing sovereignty",
+   "Doctrine of Lapse and the annexation of Awadh (1856)",
+   "Constitutional scaffolding 1773-1858: Regulating Act to Charter Acts",
+   "The judiciary and codification: from adalats to the Indian Penal Code",
+   "Land revenue designs: Zamindari, Ryotwari, Mahalwari",
+   "Economic transformation: deindustrialisation, commercialisation, drain",
+   "Which designs pauperised the peasant and which survived 1947"
+  ],
+  "subheadings": [
+   "Awadh as the laboratory: 1765 treaty to 1856 deposition",
+   "The Board of Control versus the Court of Directors",
+   "Patna and Cossijurah: the jurisdiction fight behind the Act of 1781 (gap until sourced)",
+   "10.5 per cent dividend and the 1793 home-charges clause",
+   "Holt Mackenzie 1822 and R. M. Bird 1833: the Mahalwari machinery over the Central Provinces",
+   "The 1860s cotton boom, the 1866 slump and the Deccan riots",
+   "Naoroji's arithmetic and Maddison's 190-year outflow"
+  ],
+  "conceptual_questions": [
+   "Why did an alliance that promised protection always end in ceded territory?",
+   "Did Dalhousie invent the Doctrine of Lapse or only weaponise it?",
+   "What did the Court of Directors fear more: anarchy in Awadh or the cost of the subsidiary troops it imposed?",
+   "If all three revenue designs extracted maximally, what distinguished them for the actual cultivator?",
+   "Which structures of the colonial revenue and penal state survived into independent India, and on what dates did the replacement statutes actually commence?"
+  ],
+  "missing_topic_candidates": [
+   "Case-level detail of the Patna and Cossijurah disputes (absent from corpus)",
+   "Evidence Act 1872 and BNS/BNSS/BSA commencement chain (absent from corpus)",
+   "Central Provinces-specific settlement history: Saugor, Nagpur, Nimar, Mahakoshal, Gondwana (absent from corpus)",
+   "Quantified revenue incidence for Ryotwari districts"
+  ]
+ },
+ "reusable_assets": [
+  "Spectrum 2020 Ch 5 later part windows physically re-anchored at 150-156 (usable by MH-03 boundary check, no write to other chapters)",
+  "Banerjee-Dube Mahalwari spread printed 107-108 for the Central Provinces lens",
+  "TN Lesson 6 annexation window (sheet 30) for the Bentinck non-intervention counter-case"
+ ],
+ "ocr_dependencies": [
+  {
+   "book": "ncertpart3",
+   "why": "broken CFF Type1 body text; TOC usable only for mapping"
+  },
+  {
+   "book": "grover",
+   "why": "Telegram watermark text layer only"
+  },
+  {
+   "book": "slides1905",
+   "why": "image-only"
+  },
+  {
+   "book": "slides1918",
+   "why": "image-only"
+  },
+  {
+   "book": "Vision 2021",
+   "why": "encrypted, UNREADABLE; excluded entirely"
+  }
+ ],
+ "c1_status": "RESULT_READY"
+}

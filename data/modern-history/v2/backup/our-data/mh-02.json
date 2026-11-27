@@ -1,0 +1,815 @@
+{
+ "chapter_id": "MH-02",
+ "title": "Decline of the Mughals, Regional Polities and Early MP States",
+ "squad": "SQUAD-1",
+ "checkpoint": "C2",
+ "revision": "RESULT_READY",
+ "sources_inspected": [
+  {
+   "book": "Spectrum A Brief History of Modern India 2020 (Rajiv Ahir)",
+   "edition": "2020",
+   "physical_pdf_pages": "90-111 (Ch 4, verified: PDF 90 carries printed 59, PDF 111 carries printed 80); PDF 177 (printed 146, Ch 6 Bundelkhand)",
+   "printed_pages": "59-80; 146",
+   "disposition": "EXTRACTED"
+  },
+  {
+   "book": "Spectrum A Brief History of Modern India 2017",
+   "edition": "2017",
+   "physical_pdf_pages": "94-117 (Ch 4 opener verified: PDF 94 carries printed 64; Ch 5 opens PDF 118 printed 88)",
+   "printed_pages": "64-87",
+   "disposition": "PARTIALLY EXTRACTED (used to cross-read Nadir Shah passage, PDF 95 printed 65)"
+  },
+  {
+   "book": "Banerjee-Dube, A History of Modern India",
+   "edition": "Cambridge, as indexed",
+   "physical_pdf_pages": "18-49 (Ch 1 The Colourful World of the Eighteenth Century; PDF 20 carries printed 4, PDF 47 carries printed 31; offset 16 verified at both ends)",
+   "printed_pages": "1-33",
+   "disposition": "EXTRACTED"
+  },
+  {
+   "book": "Arora IAS revision notes (revnotes)",
+   "edition": "notes last update 14 Feb 2021",
+   "physical_pdf_pages": "2, 14, 20, 21 (printed Page N of 156 label verified 1:1 with PDF page)",
+   "printed_pages": "2, 14, 20, 21",
+   "disposition": "EXTRACTED (secondary derivative of Spectrum, flagged)"
+  },
+  {
+   "book": "Tamil Nadu Class 12 History (indexed volume)",
+   "edition": "Samacheer Kalvi as indexed",
+   "physical_pdf_pages": "6, 14, 18, 60 (lesson headings enumerated)",
+   "printed_pages": "sheets carry two printed pages; lesson map recorded",
+   "disposition": "OBSERVED_IN_TOC (no eighteenth-century regional-states lesson exists in this volume)"
+  },
+  {
+   "book": "MP GK quiz compilation mpg__MP_MP_Unit_2_4_5_6_10_pdf.txt",
+   "edition": "Lucky Xerox scan, no reliable page delimiters",
+   "physical_pdf_pages": "line-level only (11943, 9147-9307, 9477-9484)",
+   "printed_pages": "n/a",
+   "disposition": "PARTIAL (MCQ stems and dialect facts read; answer keys absent)"
+  },
+  {
+   "book": "MP Current Affairs Compilation English (mpg_..._Compilation_English_M.txt)",
+   "edition": "compilation dated about Sept 2023",
+   "physical_pdf_pages": "lines 5795-5898 (Orchha/Niwari district note, Ram Raja Lok project)",
+   "printed_pages": "n/a",
+   "disposition": "PARTIAL"
+  },
+  {
+   "book": "UDAAN modern history revision (udaan)",
+   "edition": "ONLYIAS",
+   "physical_pdf_pages": "14-15, 21-22",
+   "printed_pages": "n/a",
+   "disposition": "PARTIAL (Afghan Dost Mohammad sentence only)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "MH02-C001",
+   "subtopic": "The debate: Dark Age versus regional vitality",
+   "fact": "The received view long held the eighteenth century in India to be an age of decline and chaos, a mere interregnum between the fall of the Mughal empire and the rise of the British. Banerjee-Dube presents this as the starting position of the debate, then shows how it generated the revisionist work.",
+   "date": "Historiographical position, tradition to 1980s-2000s",
+   "actors": [
+    "Banerjee-Dube",
+    "Job van Leur",
+    "Christopher Bayly",
+    "Tapan Raychaudhuri",
+    "Muzaffar Alam",
+    "Sanjay Subrahmanyam"
+   ],
+   "quote": "the eighteenth century in India was regarded as a period of decline and chaos",
+   "qualifications": "Banerjee-Dube is the book the brief mapped to Ch 3 for this chapter; direct inspection shows the eighteenth-century chapter is Ch 1, The Colourful World of the Eighteenth Century (printed 2-41). Recorded rather than silently corrected.",
+   "exceptions": "The same book also notes the century remains a live theme of analysis (anthologies such as Alavi 2002, Marshall 2005).",
+   "disputes": [
+    {
+     "issue": "Was the eighteenth century a Dark Age or a century of regional vitality?",
+     "positions": [
+      {
+       "position": "Decline-and-chaos interregnum (older imperial and nationalist accounts; see C007, C029).",
+       "source": "Spectrum 2020 printed 66-67; Banerjee-Dube printed 3"
+      },
+      {
+       "position": "Regional vitality, commercialisation and continuity (van Leur, Bayly, Raychaudhuri, Alam, Subrahmanyam, Perlin, Washbrook, Stein).",
+       "source": "Banerjee-Dube printed 3, 10-11, 31"
+      }
+     ],
+     "resolution": "OPEN (kept deliberately unresolved)"
+    }
+   ],
+   "source_ref": "Banerjee-Dube, A History of Modern India, PDF p.19 (printed 3)",
+   "physical_pdf_page": 19,
+   "printed_page": 3,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C002",
+   "subtopic": "The debate: van Leur and the continuity thesis",
+   "fact": "In a 1940 review essay the Dutch historian Job van Leur countered the Eurocentric decline model with an Asia-centric account stressing vitality and strong continuity in Asian history in the eighteenth century; his thesis inspired the later revisionist literature, with Bayly read as a strong advocate of continuity.",
+   "date": "1940 (van Leur essay); debate continues to 2000s",
+   "actors": [
+    "Job van Leur",
+    "Christopher Bayly"
+   ],
+   "quote": "Van Leur advocated an Asia-centric history by juxtaposing the vitality and strong continuity in Asian history",
+   "qualifications": "Banerjee-Dube adds that van Leur's analysis has obvious problems and that Bayly treats it as heuristic rather than substantive.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Banerjee-Dube PDF p.19 (printed 3)",
+   "physical_pdf_page": 19,
+   "printed_page": 3,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C003",
+   "subtopic": "The debate: two families of explanation",
+   "fact": "Spectrum divides explanations of Mughal decline into the empire-related (Mughal-centric) view, locating causes inside the structure and functioning of the empire, and the region-related view, locating them in turmoil across the provinces; it judges the decline to have been due to both.",
+   "date": "Debate framed for 1707-1761; commentary current",
+   "actors": [
+    "Rajiv Ahir (Spectrum)",
+    "Satish Chandra",
+    "Irfan Habib"
+   ],
+   "quote": "The empire-related or Mughal-centric view sees the causes of the decline within the structure and functioning of the empire itself",
+   "qualifications": "Spectrum states the decline \"was due to both aspects\"; the weight given to each is where historians differ.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum Modern India 2020 (Rajiv Ahir) PDF p.95 (printed 64)",
+   "physical_pdf_page": 95,
+   "printed_page": 64,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C004",
+   "subtopic": "The debate: Satish Chandra on Jagirdari and the economy",
+   "fact": "Satish Chandra roots the disintegration in the medieval Indian economy itself: stagnant trade and technology, the jagirdari crisis, factional noble ambition, and the failure to accommodate the Marathas and build a composite ruling class.",
+   "date": "1959 (Parties and Politics at the Mughal Court 1707-40, cited in Spectrum)",
+   "actors": [
+    "Satish Chandra"
+   ],
+   "quote": "The roots of the disintegration of the Mughal empire may be found in the Medieval Indian economy",
+   "qualifications": "Quote extracted from the Views box, Spectrum printed 66. Banerjee-Dube (printed 7) also names this 1959 book as drawing attention to the jagirdari crisis, corroborating the framing.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.97 (printed 66); corroborated Banerjee-Dube PDF p.23 (printed 7)",
+   "physical_pdf_page": 97,
+   "printed_page": 66,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C005",
+   "subtopic": "The debate: Irfan Habib, societal crisis",
+   "fact": "Irfan Habib explains the revolts that destroyed the Mughal empire in agrarian and fiscal terms (jagirdari crisis, exploitation of peasants, zamindar-peasant dynamics) and denies that the rebel forces could build any new order.",
+   "date": "1963/1999 (The Agrarian System of Mughal India, cited in Spectrum)",
+   "actors": [
+    "Irfan Habib",
+    "K.M. Ashraf",
+    "Athar Ali"
+   ],
+   "quote": "No new order was, or could be, created by the forces ranged against it",
+   "qualifications": "Banerjee-Dube printed 10 summarises Habib's societal-crisis line and then criticises it for overstating the jagirdari-rebellion link and reading decline as given.",
+   "exceptions": "Habib notes 17th-18th century authorities themselves stressed economic-administrative causes over religious reaction.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.97 (printed 66); Banerjee-Dube PDF p.26 (printed 10)",
+   "physical_pdf_page": 97,
+   "printed_page": 66,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C006",
+   "subtopic": "The debate: William Irvine, military collapse",
+   "fact": "Irvine holds military inefficiency to be the principal, if not sole, cause of the final collapse: the empire had lost all military energy at the centre and would have crumble to pieces without Nadir Shah, Abdali, Dupleix or Clive.",
+   "date": "1903 (The Army of the Indian Mughals, cited in Spectrum)",
+   "actors": [
+    "William Irvine"
+   ],
+   "quote": "military inefficiency was the principal, if not the sole, cause of that empire",
+   "qualifications": "Quote stops before the page's empire's apostrophe for typography reasons; the window was read whole.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.97 (printed 66)",
+   "physical_pdf_page": 97,
+   "printed_page": 66,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C007",
+   "subtopic": "The debate: Jadunath Sarkar, rottenness at the core",
+   "fact": "J.N. Sarkar declares the Mughal empire and the Maratha overlordship of Hindustan fell from rottenness at the core of Indian society: military helplessness, depraved royalty, selfish nobles, ruined literature and religion. This is the classic collapse-narrative position.",
+   "date": "1930s-1940s (Fall of the Mughal Empire, cited in Spectrum)",
+   "actors": [
+    "Jadunath Sarkar"
+   ],
+   "quote": "The Mughal Empire and with it the Maratha overlordship of Hindustan fell because of the rottenness at the core of Indian society",
+   "qualifications": "Banerjee-Dube (printed 7) states outright that Sarkar's bigoted-religious-policy explanation \"is no longer accepted by historians\", an explicit modern rejection of this position.",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Is Sarkar's moral-administrative collapse narrative still tenable?",
+     "positions": [
+      {
+       "position": "Sarkar/Irvine/Owen: decline flowed from degenerate rulers, bigotry and military decay.",
+       "source": "Spectrum 2020 printed 66-67"
+      },
+      {
+       "position": "Banerjee-Dube: contemporary sources frame rebels by class, clan or region, not as Hindus; Sarkar's view no longer accepted.",
+       "source": "Banerjee-Dube PDF p.23 (printed 7)"
+      }
+     ],
+     "resolution": "OPEN (kept deliberately unresolved)"
+    }
+   ],
+   "source_ref": "Spectrum 2020 PDF p.98 (printed 67); counter-position Banerjee-Dube PDF p.23 (printed 7)",
+   "physical_pdf_page": 98,
+   "printed_page": 67,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C008",
+   "subtopic": "Later Mughals: Aurangzeb to Muhammad Shah",
+   "fact": "Aurangzeb's reign (1658-1707) marks the beginning of the end; decline gathered momentum after 1707 through wars of succession and weak rulers, and Muhammad Shah's long reign (1719-48) saw no revival while Hyderabad, Bengal, Awadh and Punjab asserted independence.",
+   "date": "1658-1748",
+   "actors": [
+    "Aurangzeb",
+    "Muhammad Shah"
+   ],
+   "quote": "The reign of Aurangzeb (1658-1707) proved to signify the beginning of the end of Mughal rule in India",
+   "qualifications": "",
+   "exceptions": "Spectrum notes conditions at Aurangzeb's death were not such that decline could not have been checked had successors been capable.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.90 (printed 59)",
+   "physical_pdf_page": 90,
+   "printed_page": 59,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C009",
+   "subtopic": "Later Mughals: Bahadur Shah I to Farrukhsiyar",
+   "fact": "Bahadur Shah I (1709-1712), called Shah-i-Bekhabar by Khafi Khan, pacified Marathas, Rajputs and Jats but fought Banda Bahadur; the Sayyid brothers then ruled as kingmakers, granting Farrukhsiyar (1713-19) his throne, receiving the 1717 farmans for the English, and in 1719 deposing and killing him, the first Mughal emperor killed by his nobles.",
+   "date": "1709-1719",
+   "actors": [
+    "Bahadur Shah I",
+    "Khafi Khan",
+    "Jahandar Shah",
+    "Zulfikar Khan",
+    "Farrukhsiyar",
+    "Sayyid Abdulla Khan",
+    "Sayyid Hussain Ali",
+    "Banda Bahadur"
+   ],
+   "quote": "It was the first time in the Mughal history that an emperor was killed by his nobles",
+   "qualifications": "Spectrum also records Jahandar Shah's abolition of jizya and Farrukhsiyar's abolition of jizya and pilgrimage tax, and the Sayyids' fall to Muhammad Shah with Nizam-ul-Mulk in 1720.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.93 (printed 62)",
+   "physical_pdf_page": 93,
+   "printed_page": 62,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C010",
+   "subtopic": "Later Mughals: Muhammad Shah to Alamgir II",
+   "fact": "Under Muhammad Shah Rangeela (1719-48) Baji Rao I raided Delhi in 1737 with about 500 horsemen, the Sayyid brothers were killed, Nizam-ul-Mulk founded Hyderabad in 1724, and Nadir Shah defeated and imprisoned the emperor in 1739; Ahmad Shah (1748-54) left affairs to Udham Bai, and under Alamgir II (1754-58) Abdali took Delhi (1757) and Plassey was fought.",
+   "date": "1719-1758",
+   "actors": [
+    "Muhammad Shah",
+    "Baji Rao I",
+    "Nizam-ul-Mulk",
+    "Ahmad Shah",
+    "Udham Bai",
+    "Alamgir II",
+    "Nadir Shah"
+   ],
+   "quote": "In 1737, Baji Rao I, the Maratha Peshwa invaded Delhi with a small army of 500 horsemen",
+   "qualifications": "Rafi-ud-Darajat (Feb-Jun 1719) and Rafi-ud-Daula/Shah Jahan II (Jun-Sep 1719) reigned for months in the interval, the shortest tenures in Mughal history.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.94 (printed 63)",
+   "physical_pdf_page": 94,
+   "printed_page": 63,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C011",
+   "subtopic": "Later Mughals: Shah Alam II and the Company's custody",
+   "fact": "Shah Alam II (1759-1806) saw Panipat (1761) and Buxar (1764); by the Treaty of Allahabad (August 1765) he came under Company protection at Allahabad and granted the Company the Diwani of Bengal, Bihar and Orissa in perpetuity; after the defeat of Daulat Rao Scindia by the English in 1803 the emperors became Company pensioners.",
+   "date": "1759-1806",
+   "actors": [
+    "Shah Alam II",
+    "Daulat Rao Scindia",
+    "East India Company"
+   ],
+   "quote": "also issued a farman granting to the Company in perpetuity the Diwani (the right to collect revenue) of Bengal, Bihar and Orissa",
+   "qualifications": "The Scindia reference anchors Gwalior power to the fate of the Later Mughal court: it is the defeat of Daulat Rao Scindia (the Maratha sardar whose seat was Gwalior) that handed the emperor to the English.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.94 (printed 63)",
+   "physical_pdf_page": 94,
+   "printed_page": 63,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C012",
+   "subtopic": "Later Mughals: the symbolic end",
+   "fact": "Akbar II (1806-37) gave Rammohan Roy the title Raja; in 1835 coins bearing Mughal names stopped; Bahadur Shah Zafar (1837-58) died in exile at Rangoon in 1862, and in legal terms the Mughal empire ended on 1 November 1858 with Queen Victoria's declaration.",
+   "date": "1806-1862",
+   "actors": [
+    "Akbar II",
+    "Rammohan Roy",
+    "Bahadur Shah II (Zafar)",
+    "Queen Victoria"
+   ],
+   "quote": "In legal terms, the Mughal Empire came to an end on November 1, 1858 with the declaration of Queen Victoria",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.95 (printed 64)",
+   "physical_pdf_page": 95,
+   "printed_page": 64,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C013",
+   "subtopic": "Invasions: Nadir Shah 1739",
+   "fact": "Nadir Shah of Persia attacked in 1738-39, took Lahore, beat the Mughal army at Karnal on 13 February 1739, captured Muhammad Shah and sacked Delhi, carrying off the Peacock Throne and the Kohinoor and an estimated seventy crore rupees; he annexed the Mughal territory west of the Indus including Kabul, reopening the north-west to invasion.",
+   "date": "1738-1739",
+   "actors": [
+    "Nadir Shah",
+    "Muhammad Shah"
+   ],
+   "quote": "the Persian emperor, attacked India in 1738-39, conquered Lahore and defeated the Mughal army at Karnal on February 13, 1739",
+   "qualifications": "Cross-read in Spectrum 2017 (PDF p.95, printed 65, same wording) and independently narrated by Banerjee-Dube (PDF p.23, printed 7), who adds the Kohinoor loot and dates Abdali's first raid to 1748.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.91 (printed 60); Spectrum 2017 PDF p.95 (printed 65); Banerjee-Dube PDF p.23 (printed 7)",
+   "physical_pdf_page": 91,
+   "printed_page": 60,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C014",
+   "subtopic": "Invasions: the Jon Wilson reading of 1739",
+   "fact": "Jon Wilson argues Nadir Shah's fifty-seven days as emperor in 1739 created aftershocks that transformed Indian politics: authority centres broke, plunder briefly replaced negotiation as a path to wealth, and traders sheltered behind the strongest forts, preparing the ground for the Company's first territorial conquests.",
+   "date": "1739; interpretation published 2016 (India Conquered, quoted by Spectrum)",
+   "actors": [
+    "Jon Wilson"
+   ],
+   "quote": "They broke existing centres of authority, massively shrinking the scope of Mughal power",
+   "qualifications": "Quoted inside Spectrum's Views box; it is a current-scholarship reading, not the textbook's own voice.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.91 (printed 60)",
+   "physical_pdf_page": 91,
+   "printed_page": 60,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C015",
+   "subtopic": "Invasions: Ahmad Shah Abdali 1748-1767",
+   "fact": "Ahmad Shah Abdali (Durrani), Nadir's elected successor in 1747, invaded repeatedly between 1748 and 1767; the Mughals bought peace in 1751-52 by ceding Punjab, he took Delhi in 1757 leaving an Afghan caretaker, recognised Alamgir II and installed Najib-ud-Daula as his supreme agent, was beaten back from Delhi by Raghunath Rao in 1758, and in 1761 defeated the Marathas at the Third Battle of Panipat.",
+   "date": "1747-1767",
+   "actors": [
+    "Ahmad Shah Abdali",
+    "Najib-ud-Daula",
+    "Raghunath Rao",
+    "Alamgir II"
+   ],
+   "quote": "He continuously harassed the Mughals who tried to buy peace in 1751-52 by ceding Punjab to him",
+   "qualifications": "Spectrum prints Abdali's repeated invasions as a death-blow; Banerjee-Dube (printed 7) compresses the same sequence, dating the first Afghan raid to 1748 and the Panipat defeat of the combined Mughal-Maratha side to 1761.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.91 (printed 60); Banerjee-Dube PDF p.23 (printed 7)",
+   "physical_pdf_page": 91,
+   "printed_page": 60,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C016",
+   "subtopic": "1761: Panipat and its meaning",
+   "fact": "The Third Battle of Panipat (1761) pitted the Marathas against Ahmad Shah Abdali. Spectrum says it ended Maratha ambitions of ruling India; Banerjee-Dube, citing Gordon, says it marked a shift of power within the Maratha system from the Peshwa centre to the peripheral chiefs, the very chiefs who later dominated Central India.",
+   "date": "14 January 1761 (date of battle not carried on the quoted pages; year as printed)",
+   "actors": [
+    "Marathas",
+    "Ahmad Shah Abdali",
+    "Peshwa Balaji Baji Rao (context)",
+    "Stewart Gordon"
+   ],
+   "quote": "The Third Battle of Panipat, in effect, ‘marked the beginning of a shift of power between the [Maratha] centre and the periphery",
+   "qualifications": "Panipat's role as a recurring imperial battlefield (1526, 1556, 1761) is explained in Spectrum's Why Panipat box (printed 61): flat cavalry ground near Delhi on the old Grand Trunk route. Battle-day January date not read in these windows, so only the year is asserted.",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Did 1761 break Maratha power or redirect it?",
+     "positions": [
+      {
+       "position": "Spectrum: Panipat put an end to the Maratha ambition of ruling over India.",
+       "source": "Spectrum 2020 PDF p.92 (printed 61)"
+      },
+      {
+       "position": "Gordon via Banerjee-Dube: Panipat shifted power to the sardar houses (Shinde, Gaekwad, Holkar, Bhonsle) and the Marathas recovered quickly, remaining the strongest Indian challenge to the Company.",
+       "source": "Banerjee-Dube PDF p.34 (printed 18); Spectrum 2020 PDF p.104 (printed 73)"
+      }
+     ],
+     "resolution": "OPEN (kept deliberately unresolved)"
+    }
+   ],
+   "source_ref": "Banerjee-Dube PDF p.34 (printed 18); Spectrum 2020 PDF p.92 (printed 61)",
+   "physical_pdf_page": 34,
+   "printed_page": 18,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C017",
+   "subtopic": "Regional states: the three categories",
+   "fact": "Spectrum classifies the post-Mughal states as Successor States (Mughal provinces turned hereditary governorships: Awadh, Bengal, Hyderabad), Independent Kingdoms (destabilisation of Mughal control: Mysore, the Rajput states), and New States built by rebels (Maratha, Sikh, Jat). The summary dates Hyderabad 1724, Bengal 1717 and Awadh 1722.",
+   "date": "c.1717-1748",
+   "actors": [
+    "Nizam-ul-Mulk",
+    "Murshid Quli Khan",
+    "Saadat Khan Burhan-ul-Mulk",
+    "Haider Ali",
+    "Martanda Varma"
+   ],
+   "quote": "These were the states set up by the rebels against the Mughal empire",
+   "qualifications": "The Successor-States definition sentence (\"These were the Mughal provinces that turned into states after breaking away from the empire\") sits on PDF p.100 (printed 69); successor governors did not deny the emperor's sovereignty, only made their authority effectively independent and hereditary.",
+   "exceptions": "The Rajputs are treated by Spectrum as an Independent Kingdom strand; their 18th-century resurgence (Ajit Singh, Jai Singh II, Durgadas Rathor) is noted on printed 71.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.100-101 (printed 69-70); dates from p.111 (printed 80)",
+   "physical_pdf_page": 101,
+   "printed_page": 70,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C018",
+   "subtopic": "Successor state: Hyderabad",
+   "fact": "Kilich Khan Nizam-ul-Mulk defeated and killed the Mughal viceroy Mubariz Khan at the Battle of Shakr-Kheda in 1724, took control of the Deccan, became viceroy again in 1725 and adopted the title Asaf Jah; Spectrum elsewhere dates the founding to 1724 when Nizam-ul-Mulk became wazir under Muhammad Shah.",
+   "date": "1724-1725",
+   "actors": [
+    "Nizam-ul-Mulk (Kilich Khan)",
+    "Mubariz Khan",
+    "Zulfikar Khan (earlier Deccan plan)"
+   ],
+   "quote": "He defeated and later killed Mubariz Khan in the Battle of Shakr-Kheda (1724)",
+   "qualifications": "Banerjee-Dube confirms the governorship of Hyderabad, with Awadh and Bengal, became hereditary (printed 11). Zulfikar Khan had first conceived an independent Deccan state but died in 1713.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.101 (printed 70); Banerjee-Dube PDF p.27 (printed 11)",
+   "physical_pdf_page": 101,
+   "printed_page": 70,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C019",
+   "subtopic": "Successor state: Awadh",
+   "fact": "Saadat Khan Burhan-ul-Mulk, a Shia noble once involved in the conspiracy against the Sayyid brothers, founded independent Awadh (dated 1722 in Spectrum's summary); driven from the court he built a new state and finally killed himself under Nadir Shah's extortion of booty, to be succeeded by Safdar Jang.",
+   "date": "1722-1739 (founder died c.1739 per the Nadir Shah pressure)",
+   "actors": [
+    "Saadat Khan Burhan-ul-Mulk",
+    "Safdar Jang",
+    "Nadir Shah"
+   ],
+   "quote": "Saadat Khan committed suicide due to pressure from Nadir Shah who was demanding a huge booty from him",
+   "qualifications": "Spectrum gives no explicit founding year in the narrative survey; 1722 comes from its own summary table (printed 80). Muzaffar Alam's Province of the Orient treats Awadh's eighteenth-century political history in four phases (1707-13, 1713-22, 1722-39, 1739-48), per Banerjee-Dube.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.101 (printed 70) and p.111 (printed 80); Banerjee-Dube PDF p.26 (printed 10)",
+   "physical_pdf_page": 101,
+   "printed_page": 70,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C020",
+   "subtopic": "Successor state: Bengal",
+   "fact": "Murshid Quli Khan made Bengal prosperous and effectively independent; Shuja-ud-din succeeded in 1727, and Alivardi Khan, deputy governor of Bihar, killed Sarfaraz Khan at Gheria in 1740 and ruled by paying annual tribute. Banerjee-Dube notes Murshid Quli moved the capital from Dacca to Murshidabad and that his 1717 appointment as subadar first combined the offices of diwan and nazim in one province.",
+   "date": "1700s-1740 (capital transfer 1703; subadar 1717; Gheria 1740)",
+   "actors": [
+    "Murshid Quli Khan",
+    "Shuja-ud-din",
+    "Sarfaraz Khan",
+    "Alivardi Khan"
+   ],
+   "quote": "Sarfaraz Khan, was killed in 1740 by Alivardi Khan, the deputy governor of Bihar at Gheria",
+   "qualifications": "Founding date is contested in the corpus itself: Spectrum's summary prints Bengal (1717, Murshid Quli Khan) while its narrative gives no single founding year; Banerjee-Dube records the 1701 diwani, the 1717 subadari and the gradual assumption of independence.",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Which year marks Bengal's effective separation?",
+     "positions": [
+      {
+       "position": "1717, the year Murshid Quli Khan became subadar with united diwani and nazim powers (Spectrum summary; Banerjee-Dube: first in any province).",
+       "source": "Spectrum 2020 PDF p.111 (printed 80); Banerjee-Dube PDF p.34 (printed 18)"
+      },
+      {
+       "position": "A process, not one date: diwani from 1701, capital shifted 1703, increasing independence after 1707-1717.",
+       "source": "Banerjee-Dube PDF p.34 (printed 18)"
+      }
+     ],
+     "resolution": "OPEN (kept deliberately unresolved)"
+    }
+   ],
+   "source_ref": "Spectrum 2020 PDF p.102 (printed 71); Banerjee-Dube PDF p.34 (printed 18)",
+   "physical_pdf_page": 102,
+   "printed_page": 71,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C021",
+   "subtopic": "The successor mechanism: hereditary governorships",
+   "fact": "By mid-century the offices of governor in Awadh, Bengal and Hyderabad had become hereditary, with the province treated as the governor's home province, while amildars and other Mughal functionaries carved out independent niches; regions of surplus production slipped beyond the weak centre's control, producing successor states.",
+   "date": "c.1720s-1750s",
+   "actors": [
+    "Mughal subahdars",
+    "amildars",
+    "Muzaffar Alam (analysis)",
+    "Bernard Cohn (analysis)"
+   ],
+   "quote": "The office of the governor in Awadh, Bengal and Hyderabad, for instance, became hereditary with the province being designated",
+   "qualifications": "Banerjee-Dube also cites Cohn's four levels of eighteenth-century polity (imperial, secondary, regional, local) and Bayly's many sharers in kingship as the frame.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Banerjee-Dube PDF p.27 (printed 11)",
+   "physical_pdf_page": 27,
+   "printed_page": 11,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C022",
+   "subtopic": "Rebel state: the Marathas",
+   "fact": "Rising as hired light cavalry under the Deccan sultans and perfected by Shivaji, the Marathas under the Peshwas uprooted Mughal authority from Malwa and Gujarat and by 1740 had spread their influence over Gujarat, Malwa and Bundelkhand, claiming sardeshmukhi and chauth and remaining after 1761 the foremost Indian challenge to the Company.",
+   "date": "1674-1761 (bid) to 1818 (end; see MH-03)",
+   "actors": [
+    "Shivaji",
+    "Peshwas",
+    "Baji Rao I",
+    "Balaji Baji Rao (Madhavrao era to follow)"
+   ],
+   "quote": "the Marathas uprooted the Mughal authority from Malwa and Gujarat and established their rule",
+   "qualifications": "Banerjee-Dube (printed 14) stresses their origin as dominant peasant clans of the cotton zone feeding Surat's trade; Malwa's integration into the Maratha system 1720-60 is a documented sub-process in Gordon's work cited there (printed 37 bibliography).",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.103 (printed 72) and p.100 (printed 69); Banerjee-Dube PDF p.30 (printed 14)",
+   "physical_pdf_page": 103,
+   "printed_page": 72,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C023",
+   "subtopic": "The Maratha confederacy and its Central India houses",
+   "fact": "The Maratha system matured into a confederacy of five great houses: the Peshwa at Poona, the Gaekwad of Baroda, the Bhonsle of Nagpur, the Holkar of Indore and the Sindhia (Scindia) of Gwalior. Panipat and Madhavrao I's death (1772) shifted gravity from the centre to these chiefs, whose spheres included most of Modern Madhya Pradesh.",
+   "date": "c.1720-1805",
+   "actors": [
+    "Shinde/Scindia",
+    "Holkar",
+    "Gaekwad",
+    "Bhonsle",
+    "Peshwa"
+   ],
+   "quote": "the Holkars of Indore, (iv) the Sindhias of Gwalior, and (v) the Peshwa of Poona",
+   "qualifications": "The five-house list is read from Arora IAS revision notes (page-labelling verified 1:1) and matches Banerjee-Dube's centre-periphery shift (printed 18). Note the house names sit with later wars belonging to MH-03.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "revnotes PDF p.20 (printed 20 of 156); Banerjee-Dube PDF p.34 (printed 18)",
+   "physical_pdf_page": 20,
+   "printed_page": 20,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C024",
+   "subtopic": "Rebel state: the Jats",
+   "fact": "Jat settlers around Delhi, Mathura and Agra revolted against Aurangzeb's exactions; Churaman and Badan Singh founded the Bharatpur state and under Suraj Mal Jat power reached its zenith, holding Agra, Mathura, Meerut and Aligarh from the Ganga to the Chambal, before the state fragmented into petty plundering zamindaris after 1763.",
+   "date": "1680s-1763 (revolt c.1689-1707; zenith to 1763)",
+   "actors": [
+    "Aurangzeb",
+    "Churaman",
+    "Badan Singh",
+    "Suraj Mal"
+   ],
+   "quote": "His state included territories from Ganga in the east to Chambal in the south",
+   "qualifications": "Banerjee-Dube (printed 5) independently records the 1689-1719 Jat uprising in Agra-Mathura that cut the bullock-train route between the Deccan and the Gangetic basin, with Irfan Habib reading the Jat leadership as zamindari-led revolt.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.102-103 (printed 71-72); Banerjee-Dube PDF p.21 (printed 5)",
+   "physical_pdf_page": 103,
+   "printed_page": 72,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C025",
+   "subtopic": "Rebel state: the Sikhs",
+   "fact": "Guru Gobind Singh militarised the Khalsa; Banda Bahadur led the 1708 rising and was killed; in the vacuum after Nadir Shah and Abdali the Sikhs reasserted themselves through the twelve misls confederacies; Ranjit Singh of the Sukarchakiya misl took Lahore in 1799 and Amritsar in 1802, ruling from the Sutlej to the Jhelum until after his death in 1839 the British took over.",
+   "date": "1708-1839",
+   "actors": [
+    "Guru Gobind Singh",
+    "Banda Bahadur",
+    "twelve misls",
+    "Ranjit Singh",
+    "Mahan Singh"
+   ],
+   "quote": "they organised themselves into 12 misls or confederacies which exercised control over different parts of the kingdom",
+   "qualifications": "Spectrum's spelling is the mughal-era Sikh narrative; Ranjit Singh's treaties (Amritsar 1809 cis-Sutlej; Tripartite 1838) belong more fully to MH-03 scope.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.103 (printed 72)",
+   "physical_pdf_page": 103,
+   "printed_page": 72,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C026",
+   "subtopic": "Rebel state: the Jats, Rajputs and Rohillas: the wider map",
+   "fact": "Afghan migration created the petty kingdoms of Rohilkhand (Ali Muhammad Khan) and Farrukhabad (Mohammad Khan Bangash) in the mid-eighteenth century, while Rajput houses reasserted independence from Ajmer to the western coast; both were counted among the destabilisers of the Mughal north.",
+   "date": "c.1740s-1760s",
+   "actors": [
+    "Ali Muhammad Khan",
+    "Mohammad Khan Bangash",
+    "Ajit Singh",
+    "Jai Singh II",
+    "Durgadas Rathor"
+   ],
+   "quote": "Ali Muhammad Khan took advantage of the collapse of authority in north India following Nadir Shah’s invasion, to set up a petty kingdom, Rohilakhand",
+   "qualifications": "",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.104 (printed 73)",
+   "physical_pdf_page": 104,
+   "printed_page": 73,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C027",
+   "subtopic": "Regional states: nature and limits",
+   "fact": "The new polities still sought legitimacy under the Mughal umbrella, even rebel Maratha and Sikh chiefs acknowledging the emperor as supreme authority; their polities worked through collaboration with local zamindars, merchants and chieftains, and though strong enough to challenge the empire none replaced it with a stable all-India polity.",
+   "date": "c.1720-1770s",
+   "actors": [
+    "Maratha chiefs",
+    "Sikh misls",
+    "provincial rulers",
+    "zamindars and merchants"
+   ],
+   "quote": "Even rebel chieftains of the Marathas and Sikhs recognised the Mughal emperor as the supreme authority",
+   "qualifications": "Banerjee-Dube's Alam reading agrees: regional actors courted the court not to rebuild the centre but to secure their positions in the regions.",
+   "exceptions": "Mysore under Haidar/Tipu is Spectrum's named exception to the collaborative local-elite model.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.104 (printed 73); Banerjee-Dube PDF p.27 (printed 11)",
+   "physical_pdf_page": 104,
+   "printed_page": 73,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH02-C028",
+   "subtopic": "The revisionist evidence: Agra, Bengal, and disaggregation",
+   "fact": "Raychaudhuri (1983) judged the assumption of decline to rest on slender evidence: ravaged Agra remained a flourishing refugee city under Jat-Maratha occupation until 1787, and Bengal's real decline came only after Plassey and especially after 1813; Alam and Subrahmanyam likewise find eighteenth-century political turmoil without general social or economic dislocation.",
+   "date": "1983; 1998 (essays cited by Banerjee-Dube)",
+   "actors": [
+    "Tapan Raychaudhuri",
+    "Muzaffar Alam",
+    "Sanjay Subrahmanyam"
+   ],
+   "quote": "Agra under Jat and Maratha occupation, was a flourishing city until 1787",
+   "qualifications": "The revisionists also call for a disaggregated picture of different regional trajectories rather than a monolithic one.",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Did the empire's collapse mean India's economic collapse?",
+     "positions": [
+      {
+       "position": "Stagnation reading: jagirdari crisis, exhausted treasury, stagnant economy (Habib, Sarkar, Spectrum survey).",
+       "source": "Spectrum 2020 printed 66, 74"
+      },
+      {
+       "position": "Growth-within-turmoil reading: population, prices, towns, markets and revenue rose in the regions (Raychaudhuri, Alam, Subrahmanyam, Perlin, Washbrook).",
+       "source": "Banerjee-Dube printed 10-11"
+      }
+     ],
+     "resolution": "OPEN (kept deliberately unresolved)"
+    }
+   ],
+   "source_ref": "Banerjee-Dube PDF p.26-27 (printed 10-11)",
+   "physical_pdf_page": 26,
+   "printed_page": 10,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C029",
+   "subtopic": "Commercialisation: Bengal's numbers",
+   "fact": "Under Murshid Quli and his successors Bengal's recorded revenue rose over twenty per cent between 1700 and 1722 (from about 11.72 to 14.11 million rupees), most zamindaris were Hindu, dispossession was rare and the zamindari system was strengthened rather than weakened: the strongest single statistic for the decentralised-commercialisation thesis.",
+   "date": "1700-1722",
+   "actors": [
+    "Murshid Quli Khan",
+    "Bengal zamindars and taluqdars",
+    "B.N. Sarkar (cited by Banerjee-Dube)"
+   ],
+   "quote": "revenue increased by over 20 per cent, from 11.72 to 14.11 million",
+   "qualifications": "Sourced via Banerjee-Dube citing Prakash 1998 and Sinha 1968; the underlying figures were not verified against those works (not in corpus).",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Banerjee-Dube PDF p.35 (printed 19)",
+   "physical_pdf_page": 35,
+   "printed_page": 19,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C030",
+   "subtopic": "The economy between the narratives: trade boomed, rest stagnated",
+   "fact": "Spectrum's own synthesis: within the regional-states system trade internal and foreign continued without disruption and even prospered while the rest of the economy stagnated; India kept its exports surplus balanced by bullion inflow as the sink of precious metals, its textile geography still running through Chanderi and Burhanpur in what is now Madhya Pradesh.",
+   "date": "c.1700-1750",
+   "actors": [
+    "peasants",
+    "zamindars",
+    "jagirdars",
+    "revenue-farmers",
+    "textile centres of central India"
+   ],
+   "quote": "Though trade, internal and foreign, continued without disruption and even prospered, the rest of the economy stagnated",
+   "qualifications": "Spectrum quotes Shashi Tharoor on Bengal muslin exports still running to Egypt, Turkey and Persia into the mid-eighteenth century (printed 75), against its own statement that agriculture was technologically backward and peasants impoverished.",
+   "exceptions": "Life of the masses, Spectrum adds, was by and large better in the eighteenth century than after 100 years of British rule (printed 74).",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.105-106 (printed 74-75)",
+   "physical_pdf_page": 105,
+   "printed_page": 74,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C031",
+   "subtopic": "Bundelkhand: Bundela resistance after the Maratha fall",
+   "fact": "Bundelkhand, conquered by the British in the Second Anglo-Maratha War, was put under the Bengal Presidency and the Bundela chiefs resisted from some 150 forts, the first major challenge coming from Lakshman Dawa, killadar of Ajaygarh, in the disturbances of 1808-12.",
+   "date": "1808-1812",
+   "actors": [
+    "Bundela chiefs",
+    "Lakshman Dawa of Ajaygarh",
+    "British East India Company"
+   ],
+   "quote": "The Bundela chiefs offered resistance to the new government as long as they could fight from their forts numbering nearly one hundred and fifty",
+   "qualifications": "This is Spectrum Ch 6 (People's Resistance before 1857, PDF p.177 = printed 146, offset verified on the sheet) but is retained as the corpus's strongest Bundelkhand anchor; chapter ownership of the 1808-12 narrative itself sits with MH-06.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020 PDF p.177 (printed 146)",
+   "physical_pdf_page": 177,
+   "printed_page": 146,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH02-C032",
+   "subtopic": "Madhya Pradesh memory and archives anchors",
+   "fact": "The princely archives of Gwalior, Indore, Bhopal and Rewa are preserved in Madhya Pradesh, and the Bagheli dialect is spoken across the Baghelkhand plateau and parts of the Rewa-Panna plateau: both are corpus-supported Central Indian anchors that keep the region present even where 18th-century state narratives thin out.",
+   "date": "present-day repositories and dialect geography; notes updated 2021",
+   "actors": [
+    "Gwalior (Scindia)",
+    "Indore (Holkar)",
+    "Bhopal",
+    "Rewa",
+    "Panna",
+    "Baghelkhand"
+   ],
+   "quote": "Gwalior, Indore, Bhopal and Rewa, all archives in Madhya Pradesh",
+   "qualifications": "The Bagheli/Baghelkhand sentence was read from the unpaginated Lucky Xerox MP quiz compilation (line-level, page delimiters unreliable), so this claim's verification is capped at PARTIAL_WINDOW.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "revnotes PDF p.2; mpg__MP_MP_Unit_2_4_5_6_10_pdf.txt (line 11943, file unpaginated)",
+   "physical_pdf_page": 2,
+   "printed_page": 2,
+   "verification": "PARTIAL_WINDOW"
+  }
+ ],
+ "entities": [
+  "Mughal emperors 1707-1858",
+  "Nadir Shah",
+  "Ahmad Shah Abdali",
+  "Nizam-ul-Mulk/Asaf Jah",
+  "Saadat Khan Burhan-ul-Mulk",
+  "Murshid Quli Khan",
+  "Alivardi Khan",
+  "Suraj Mal",
+  "Ranjit Singh",
+  "the twelve misls",
+  "Maratha confederacy (Peshwa, Gaekwad, Bhonsle, Holkar, Sindhia)",
+  "Daulat Rao Scindia",
+  "Bundela chiefs",
+  "Lakshman Dawa",
+  "Satish Chandra",
+  "Irfan Habib",
+  "William Irvine",
+  "Jadunath Sarkar",
+  "Muzaffar Alam",
+  "Tapan Raychaudhuri",
+  "Sanjay Subrahmanyam",
+  "Job van Leur",
+  "Christopher Bayly",
+  "Jon Wilson",
+  "Bernard Cohn",
+  "Stewart Gordon"
+ ],
+ "reusable_legacy_facts": [
+  {
+   "note": "H16 Track-A claim KB (work/topics/history-modern/h16/ledger/H16-TRACK-A-CLAIM-KB.json) carries verified Maratha-warfare claims (Salbai, Rajghat, Hadapsar) sourced to Spectrum 2020 PDF 132-136; useful to MH-03, none silently reused as MH-02 claims.",
+   "status": "LEGACY_UNVERIFIED for this chapter"
+  }
+ ],
+ "gaps_for_c3": [
+  "Dost Mohammad Khan, founder of the Bhopal state: no occurrence anywhere in the indexed corpus (only the Afghan ruler Dost Mohammad). Needs a permitted source or remains a named gap.",
+  "Baghel dynasty founder of Baghelkhand/Rewa appears only as MCQ options (Veeramdev vs Bhimaldev, quiz file, no answer key).",
+  "Mahakoshal and Gondwana 18th-century political anchors unsupported in the corpus; the only Gondwana hit is an 1857 note (Shankarshah) belonging to MH-17.",
+  "Muzaffar Alam's own Province of the Orient not in corpus; all Alam claims run through Banerjee-Dube's summary.",
+  "Third Battle of Panipat exact day (14 January 1761) not printed on the windows read; only year asserted.",
+  "NCERT Part III body text OCR_PENDING (broken CFF encoding confirmed on sample page); Grover text layer is a Telegram watermark only; slide decks image-only.",
+  "James Mill or other imperialist-era primary phrase for the collapse narrative not located; older view currently carried via Banerjee-Dube's characterisation."
+ ]
+}

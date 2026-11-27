@@ -1,0 +1,18 @@
+{
+ "chapter_id": "MH-03",
+ "step": 2,
+ "status": "RESULT_READY",
+ "independent_acceptance": "PENDING",
+ "claim_count": 30,
+ "quote_substring_pass_count": 30,
+ "scratch_restore_pass": true,
+ "backup_sha256": "a43661fa5c90909c76c6795b9c80bcbd91dc79e931d7b3118967bcdcf2c15891",
+ "zero_dash": true,
+ "disputes_open": [
+  "Black Hole Tragedy casualty figures (MH03-C003)",
+  "Exact Plassey date: corpus unanimous on 23 June 1757, external primary verification pending (MH03-C003)",
+  "Allahabad farman clause amounts and direction of payments (MH03-C011)",
+  "Treaty of Mangalore 1783 vs March 1784 negotiation/ratification (MH03-C017)",
+  "1770 famine death toll absent from corpus (MH03-C013)"
+ ]
+}

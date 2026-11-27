@@ -1,0 +1,28 @@
+{
+ "chapter_id": "MH-03",
+ "step": 3,
+ "status": "RESULT_READY",
+ "independent_acceptance": "PENDING",
+ "c3_gaps_resolved": 8,
+ "c3_gaps_remaining": [
+  "1770 famine mortality figure: unsupported anywhere in corpus (do not state one).",
+  "Primary text of the 1765 Allahabad farman: outside corpus; clause-amount direction dispute stays open.",
+  "Mangalore negotiation vs ratification dates: need an external dated record.",
+  "Central Provinces administrative history and Mahakoshal/Gondwana/Nimar/Rewa MH-03-era anchors: no corpus support in this scope (CP material belongs to MH-04 sources).",
+  "Dated MH-03 current affairs: mpg current-affairs files carry none; nothing invented.",
+  "Tipu's embassy replies abroad (reception at Versailles/Kabul): dispatches only, not outcomes, in corpus."
+ ],
+ "omissions_vs_step2_backup": 0,
+ "phase_trap_boxes_count": 0,
+ "mp_anchors_verified": [
+  "Holkar dynasty founded 1731 by Malhar Rao Holkar (mpg line-located)",
+  "Rajwada palace, Indore: begun 1747, completed 1766 (mpg line-located)",
+  "Daulat Rao Scindia shifted capital Ujjain-to-Gwalior in 1810; reign spans Second and Third Anglo-Maratha Wars (mpg line-located)",
+  "Treaty of Mandsaur January 1818 with the Holkar (Spectrum 2020 sheet 138 printed 107; cross-checked Spectrum 2017 sheet 146 printed 116)",
+  "Bundelkhand conquered 1803-05, placed within the Bengal Presidency, disturbances 1808-12 (Spectrum 2020 sheet 177 printed 146)"
+ ],
+ "visual_slots_planned": 5,
+ "zero_dash": true,
+ "current_affairs_count": 1,
+ "current_affairs_note": "One dated item added in the lead integration pass from a named external source read at headline and publish-date level. The producer had found none in the corpus and said so."
+}

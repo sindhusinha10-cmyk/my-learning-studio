@@ -1,0 +1,33 @@
+{
+ "chapter_id": "MH-03",
+ "step": 1,
+ "status": "RESULT_READY",
+ "independent_acceptance": "PENDING",
+ "books_mapped": 9,
+ "ocr_pending": [
+  "ncert_part3",
+  "grover",
+  "slides1905",
+  "slides1918"
+ ],
+ "pages_inspected_ranges": [
+  "spectrum2020 sheets 112,116-151,170,177 (printed 81,85-120,139,146)",
+  "spectrum2017 sheets 126-131,135,142-143,146,157,174",
+  "banerjeedube sheets 19,62-66,84,86,100 (printed 46-50,68,70,84)",
+  "tnclass12 sheets 6-10,13-15,20-24",
+  "revnotes Allahabad and 1760 treaty pages",
+  "udaan sheets 8,13,100",
+  "mpg__MP_MP_Unit_2_4_5_6_10_pdf.txt (line located)"
+ ],
+ "validator_checks": {
+  "schema_valid": true,
+  "zero_dash": true,
+  "no_guessed_offsets": true
+ },
+ "open_notes": [
+  "TN index folio order is not monotonic across sheets; folios were recorded exactly as printed on each sheet read.",
+  "mpg index files carry no <<<PAGE>>> delimiters; MP anchors are cited by file and line, flagged PARTIAL_WINDOW.",
+  "Plassey-date and Allahabad-wording disputes intentionally left open per instruction.",
+  "Famine mortality figure unsupported in corpus; recorded as gap, not claim."
+ ]
+}

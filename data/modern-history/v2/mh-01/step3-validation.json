@@ -1,0 +1,60 @@
+{
+ "chapter_id": "MH-01",
+ "step": 3,
+ "status": "RESULT_READY",
+ "independent_acceptance": "PENDING",
+ "c3_gaps_resolved": 6,
+ "c3_gaps_resolved_note": "Five step-2 gaps closed with local sources (Pulicat dating localized, Bidara/Bedara naming settled with no commander asserted, Portuguese administration second-witnessed, Feminist and Liberal named authors second-witnessed, MP-anchor framing, dated current-affairs hook); see complete-data resolved_gaps.",
+ "c3_gaps_remaining": [
+  "Charter of 1661: no hit in any indexed book, note, syllabus file or legacy HTML; needs NCERT/Grover OCR or an admitted external printed source before it can be claimed.",
+  "St. Helena acquisition and use as Company station: absent from the entire indexed corpus (the only 'Helena' hit is Helena Blavatsky in udaan.txt).",
+  "Cambridge school named authors (Anil Seal etc.): absent from Spectrum Ch 2 and RevNotes; NCERT Part III and Grover are OCR_PENDING.",
+  "Communalist school named authors: absent from both local sources.",
+  "TN Class 12 advent lesson: not present in the indexed volume (it begins at 1773).",
+  "Bank of England founding year 1694: not printed in the Spectrum passage (only the 1694-1812 span); do not cite the book for the year.",
+  "Region anchors Malwa, Bundelkhand, Mahakoshal, Gondwana, Nimar have no MH-01-relevant corpus content (MP GK hits are folklore items); they belong to the MH-02 and MH-04 lanes.",
+  "Plassey 1757 is cited in this chapter only as the book's comparative remark (sheet 81); the full Plassey, Mir Qasim and Buxar chain lives in MH-03 and was not extracted here."
+ ],
+ "omissions_vs_step2_backup": 0,
+ "omissions_method": "programmatic set comparison of claim ids and fact strings between backup/our-data/mh-01.json and complete-data.json claims: ids removed 0, ids added 0, fact drift 0 (complete-data carries all 30 claims verbatim plus resolved_gaps and step3_teaching_blueprint).",
+ "phase_trap_boxes_count": 0,
+ "phase_module_scan": "regex 'phase-[a-z]+' over complete-data.json returned zero matches; no banned four-beat box string present; the evidence-trap discussion is ordinary prose inside exam_companion_outline",
+ "mp_anchors_verified": [
+  {
+   "anchor": "Gwalior princely-state archives",
+   "basis": "Spectrum 2020 sheet 35 (printed 4) read verbatim; RevNotes note-page 2 second witness; MP state portal holdings (Central Province and Berar 1798-1919, Gwalior 1802-1947 collections)",
+   "verified": true
+  },
+  {
+   "anchor": "Indore (Holkar) archives",
+   "basis": "same Spectrum sentence; MP portal Holkar State 1818-1948 records and Rajwada Indore regional office; TOI Indore 2025-01-09 digitisation report",
+   "verified": true
+  },
+  {
+   "anchor": "Bhopal archives",
+   "basis": "same Spectrum sentence; MP portal Bhopal State records (pre-1914 with Regional National Archives Bhopal); TOI 2025-01-09",
+   "verified": true
+  },
+  {
+   "anchor": "Rewa archives",
+   "basis": "same Spectrum sentence; TOI 2025-01-09 lists Rewa among the princely states being digitised",
+   "verified": true
+  },
+  {
+   "anchor": "Malwa, Bundelkhand, Mahakoshal, Gondwana, Nimar",
+   "basis": "no MH-01-relevant corpus support; recorded in c3_gaps_remaining rather than invented",
+   "verified": false
+  }
+ ],
+ "mp_anchors_verified_count": 4,
+ "visual_slots_planned": 5,
+ "zero_dash": true,
+ "current_affairs_as_of": "2026-11-27",
+ "typography_note": "the only dashes in this file and its siblings are ASCII hyphens; em and en dashes were counted zero on every output with tools/nodash.py run against absolute paths.",
+ "honesty_notes": [
+  "Independent acceptance is not this producer's act; the chapter stays RESULT_READY.",
+  "Banerjee-Dube, NCERT and Grover coverage of the Portuguese cartaz remains partly OCR-restricted; NCERT Theme 10 and Grover were not read (OCR_PENDING) and nothing from them is claimed.",
+  "Web-sourced current-affairs figures are dated as of their publication dates and must be re-verified at print time.",
+  "The legacy HTML 'Clive at Bedara' attribution was checked against every indexed source and found in none; it stays LEGACY_UNVERIFIED and disputed, not taught."
+ ]
+}

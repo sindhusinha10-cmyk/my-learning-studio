@@ -1,0 +1,207 @@
+{
+ "chapter_id": "MH-03",
+ "title": "British Conquest of Bengal, Mysore, the Marathas and the Sikhs (1757-1849)",
+ "squad": "SQUAD-1",
+ "checkpoint": "C1",
+ "legacy_file": "history/book/16-advent-europeans-expansion-v2.html",
+ "legacy_note": "Legacy chapter covers MH-03 territory; per brief its facts are LEGACY_UNVERIFIED until source-checked. This pass worked directly from the indexed PDFs; legacy H16 claim-ledger entries for Plassey and Buxar were independently reconfirmed against the same spectrum2020 sheets.",
+ "book_mappings": {
+  "spectrum_2020": {
+   "status": "EXTRACTED",
+   "chapters": [
+    {
+     "number": 5,
+     "title": "Expansion and Consolidation of British Power in India (first part)",
+     "physical_pdf_pages": "112-150 used (112-151 range read; chapter map 112-166 = printed 81-135)",
+     "printed_pages": "81-119",
+     "offset_verified": "offset 31 re-verified on nine sheets read in this pass: 112=81, 116=85, 117=86, 119=88, 120=89, 121=90, 123=92, 124=93, 125=94; also 170=139 and 177=146 outside the chapter (same offset)"
+    },
+    {
+     "number": "Ch 6 (people's resistance)",
+     "title": "used only for the Bundelkhand conquest anchor and the Sanyasi-famine line",
+     "physical_pdf_pages": "170, 177",
+     "printed_pages": "139, 146",
+     "offset_verified": "printed 139 read on sheet 170 and printed 146 read on sheet 177"
+    }
+   ],
+   "sub_section_anchors_confirmed": "printed 86 British Conquest of Bengal (sheet 117); 88 Battle of Plassey prelude (119); 89 Plassey battle and treaty clauses (120-121); 90 Buxar prelude (121); 92 Treaty of Allahabad (123); 93 Dual Government (124); 94 Mysore (125); Anglo-Maratha 101+ (132+); Anglo-Sikh 113-119 (144-150). Each opening was located by title/section search and the printed folio read on the sheet.",
+   "locator_method": "title search in work/factory/squad-3/pdf-index/spectrum2020.txt plus readwin.py windows; printed folio read on each cited sheet"
+  },
+  "spectrum_2017": {
+   "status": "PASSAGE_LOCATED",
+   "chapters": [
+    {
+     "number": 5,
+     "title": "Expansion and Consolidation of British Power",
+     "physical_pdf_pages": "126-131, 135, 142-143, 146, 157, 174 (summary)",
+     "printed_pages": "96-101, 105, 112-113, 116, 127, 144 (offset 30 verified by reading the folio on every sheet used)",
+     "offset_verified": "drift respected: never computed, always read; in this range 2017 offset is 30 (e.g. sheet 130 = printed 100)"
+    }
+   ],
+   "used_for": "second-sentence confirmation for Plassey date, Buxar, Mangalore, Salbai, Bassein, Mandsaur list",
+   "locator_method": "exact-sentence search in spectrum2017.txt; sheet header folio read"
+  },
+  "banerjee_dube": {
+   "status": "PASSAGE_LOCATED",
+   "chapters": [
+    {
+     "number": "Ch 2-3 (Emergence of the Company Raj; Colonial India c. 1770-1858)",
+     "physical_pdf_pages": "62-66, 84, 86, 100",
+     "printed_pages": "46-50, 68, 70, 84",
+     "offset_verified": "printed 46 read on sheet 62, 48 on 64, 50 on 66, 68 on 84, 70 on 86, 84 on 100 (offset 16 consistent with the brief's Ch 5-8 anchor)"
+    },
+    {
+     "relevant_sections": "Plassey and the 'prize of Plassey' (printed 46-47); nizamat as 'a fiction preserved by the company' (printed 48); diwani revenue debate (printed 49); famine 1769-70 (printed 50); Tipu's commercial diplomacy (printed 68); revenue 3M-to-22M pounds (printed 84)"
+    }
+   ],
+   "locator_method": "keyword windows for Plassey, diwani, famine, Buxar in banerjeedube.txt with folio read per sheet"
+  },
+  "tn_class12": {
+   "status": "PASSAGE_LOCATED",
+   "sections": [
+    {
+     "observation": "The indexed volume carries the conquest narrative across sheets 6-27 (Regulating Act-era lesson chain including Hastings, the two Maratha and two Mysore war lessons, and Cornwallis/Wellesley).",
+     "physical_pdf_pages": "6-10, 13-15, 20-24",
+     "printed_pages": "two printed folios per sheet; sheet 7 shows folio 34, sheet 8 shows folio 56, sheet 20 shows 27-28; the index order is not monotonic, so each folio is recorded as read and none is computed",
+     "used": "famine-bankruptcy-1773 loan chain (sheet 8); dastak abolition and 2.5% tariff under Hastings (sheet 7); Mangalore 1783 variant (sheet 10); Tipu's France/Arabia/Kabul/Turkey contacts (sheet 21)"
+    }
+   ],
+   "locator_method": "keyword search in tnclass12.txt; folio digits read in the watermark lines"
+  },
+  "ncert_part3": {
+   "status": "OCR_PENDING",
+   "sections": [
+    "relevant themes not citable"
+   ],
+   "physical_pdf_pages": "not citable",
+   "printed_pages": "TOC folios only",
+   "locator_method": "per brief: body font broken CFF Type1; TOC usable for mapping only, never evidence"
+  },
+  "grover": {
+   "status": "OCR_PENDING",
+   "sections": [
+    "watermark-only text layer"
+   ],
+   "physical_pdf_pages": "616 sheets",
+   "printed_pages": "unreadable",
+   "locator_method": "per brief; not cited as read"
+  },
+  "revnotes_notes": {
+   "status": "INSPECTED",
+   "sections": [
+    {
+     "heading": "Allahabad and 1760 treaty clauses reproduced verbatim (index location matching spectrum2020 sheets 121, 123)",
+     "used_as": "second source for the Rs 26 lakh / Rs 53 lakh wording and the Rs 5 lakh southern-war clause"
+    }
+   ],
+   "physical_pdf_pages": "revnotes index pages (own labels)",
+   "printed_pages": "notes carry their own labels",
+   "locator_method": "exact-phrase search in revnotes.txt"
+  },
+  "mp_gk": {
+   "status": "INSPECTED",
+   "sections": [
+    {
+     "heading": "mpg__MP_MP_Unit_2_4_5_6_10_pdf.txt",
+     "anchors": "Holkar dynasty founded by Malhar Rao Holkar in 1731; Rajwada palace Indore started 1747, completed 1766; Daulatrao Scindia shifted capital Ujjain-to-Gwalior in 1810, reign covering the Second (1803-05) and Third (1817-19) Anglo-Maratha Wars; Mandsaur appears as a present MP district (Gandhi Sagar fair entry)"
+    },
+    {
+     "heading": "mpg current-affairs files",
+     "anchors": "no MH-03 period items found (Plassey/Buxar/Tipu/Maratha keyword sweeps returned nothing)"
+    }
+   ],
+   "physical_pdf_pages": "n/a (these index files carry no <<<PAGE>>> delimiters; located by line numbers)",
+   "printed_pages": "n/a",
+   "locator_method": "grep and context windows on line numbers in work/factory/squad-3/pdf-index/mpg_*.txt"
+  },
+  "slides_notes": {
+   "status": "OCR_PENDING",
+   "sections": [
+    "slides1905 and slides1918 image-only per brief"
+   ],
+   "physical_pdf_pages": "n/a",
+   "printed_pages": "n/a",
+   "locator_method": "not cited"
+  }
+ },
+ "step1_skeleton": {
+  "headings": [
+   "Why Bengal: wealth, the dastak and the collision with Siraj-ud-daula",
+   "Plassey 1757: conspiracy, tribute and the transfer of Bengal's resources",
+   "Mir Kasim and the Treaty of 1760: reform, duty clash, and money for the southern war",
+   "Buxar 1764 and Allahabad 1765: emperor, nawab and the diwani",
+   "Dual Government 1765-72: the split of Diwani from Nizamat in practice",
+   "Famine of 1770 and the near-bankruptcy that brought Parliament in 1773",
+   "Mysore 1767-1799: four wars, four settlements, Tipu's reforms and embassies",
+   "The Marathas 1775-1818: Surat, Wadgaon, Salbai, Bassein, Mandsaur",
+   "The Sikhs 1809-1849: Amritsar, Lahore, Bhairowal and annexation",
+   "Core synthesis: how plundered Bengal revenue financed the conquest of south and west India"
+  ],
+  "subheadings": [
+   "dastak abuse and the nawab's exchequer",
+   "the Black Hole dispute",
+   "the 24 parganas grant and Calcutta monopoly",
+   "Bedara 1759 and the Dutch",
+   "the Rs 5 lakh clause for southern India",
+   "Katwah to Munger 1763",
+   "Munro at Buxar",
+   "the two Allahabad treaties",
+   "deputy diwans and the deputy subahdar",
+   "famine, revenue fall, and the 1773 loan",
+   "Haidar's Dindigul arsenal",
+   "Treaty of Madras 1769",
+   "Mangalore 1784",
+   "Seringapatam 1792: Circars-line territorial carve",
+   "Tipu's Board of Admiralty and rocket corps",
+   "the embassy charge sheet of 1798",
+   "the confederacy families",
+   "Surat/Purandhar/Wadgaon 1775-79",
+   "Salbai's twenty years",
+   "Bassein's seven clauses",
+   "Deogaon, Surajianjangaon, Rajpurghat",
+   "Pindaris and Mandsaur 1818",
+   "Sutlej boundary 1809",
+   "Lahore indemnity and the Kashmir sale 1846",
+   "Bhairowal and the regency council",
+   "Punjab annexation 1849"
+  ],
+  "conceptual_questions": [
+   "What exactly was a dastak, and why did its abuse threaten the nawab's treasury rather than only his customs houses?",
+   "Why do both Spectrum editions say Plassey was decided before it was fought?",
+   "How did the 1760 treaty's Rs 5 lakh clause connect Bengal's money to the Company's southern wars?",
+   "What did 'diwani in lieu of Rs 26 lakh, Rs 53 lakh for nizamat' actually transfer?",
+   "Why is the dual government's Diwani/Nizamat split the key to understanding 1765-72 anarchy?",
+   "Why did a famine that ruined Bengal leave the Company on the brink of bankruptcy?",
+   "Which Mysore war settlement first carved nearly half a kingdom, and who paid?",
+   "Why did Salbai restore what Wadgaon had demanded, yet still favour the English strategically?",
+   "What made Bassein 'the key to India' for some and an exaggeration for the book?",
+   "How did the Holkar-Mandsaur and Scindia-Gwalior outcomes re-map central India (Malwa)?",
+   "Why did the Sutlej boundary of 1809 make the 1846 Jalandhar Doab annexation possible?"
+  ],
+  "missing_topic_candidates": [
+   "Exact text of the 1765 Allahabad farman (primary document not in corpus)",
+   "1770 famine mortality figures (absent from every indexed source)",
+   "Clive's restitution/council records behind the 1767 settlement (only BD partial window)",
+   "Tipu's embassy reception outcomes abroad (corpus gives dispatches, not replies)",
+   "Sindhia's post-1803 territory schedule between Surajianjangaon and Mandsaur (not itemised in Ch 5)"
+  ]
+ },
+ "reusable_assets": [
+  {
+   "asset": "H16 claim-ledger rows kb-h16-s4-0021/0033/0034/0035 (Plassey, Buxar)",
+   "path": "work/topics/history-modern/h16/ledger/H16-TRACK-A-CLAIM-KB.md",
+   "status": "reconfirmed this pass"
+  },
+  {
+   "asset": "Spectrum 2020 boxes: Robert Clive profile (printed 92, sheet 123), Malleson and Percival Spear views (printed 94, sheet 125), Cornwallis view (sheet 129), Tipu estimates by Mohibbul Hasan and Lt Moore (sheet 131)",
+   "status": "EXTRACTED"
+  }
+ ],
+ "ocr_dependencies": [
+  "ncert_part3 (broken CFF body font)",
+  "grover (watermark-only text layer)",
+  "slides1905 (image-only)",
+  "slides1918 (image-only)"
+ ],
+ "c1_status": "RESULT_READY"
+}

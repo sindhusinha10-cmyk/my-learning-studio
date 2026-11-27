@@ -1,0 +1,80 @@
+{
+ "squad": "SQUAD-1",
+ "generated_at": "2026-11-27T17:38:16+00:00",
+ "generator": "work/factory/squad-1/tools/gate_squad1.py",
+ "policy": "backups are byte-identical copies; restore test copies them to a scratch directory, re-hashes and re-parses them instead of trusting the copy",
+ "entries": [
+  {
+   "chapter_id": "MH-01",
+   "kind": "our-data",
+   "live": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\mh-01\\our-data.json",
+   "backup": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\backup\\our-data\\mh-01.json",
+   "sha256": "0a66907b71baac3552692b1b8e88477981e9822293dfda3c8a86593021b39ddb",
+   "bytes": 59102,
+   "byte_identical": true
+  },
+  {
+   "chapter_id": "MH-01",
+   "kind": "complete-data",
+   "live": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\mh-01\\complete-data.json",
+   "backup": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\backup\\complete-data\\mh-01.json",
+   "sha256": "d00778244b515a99f97c6fa427773d94816924d3df2658290cebdd291b96855e",
+   "bytes": 82380,
+   "byte_identical": true
+  },
+  {
+   "chapter_id": "MH-02",
+   "kind": "our-data",
+   "live": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\mh-02\\our-data.json",
+   "backup": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\backup\\our-data\\mh-02.json",
+   "sha256": "360ca26e92665357041983e0ae9bc5fd7e319555e87a94f81d29fa32c3e72e43",
+   "bytes": 44747,
+   "byte_identical": true
+  },
+  {
+   "chapter_id": "MH-02",
+   "kind": "complete-data",
+   "live": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\mh-02\\complete-data.json",
+   "backup": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\backup\\complete-data\\mh-02.json",
+   "sha256": "915fe46b770ae814192e2d570819886417bd28ead1c8a9a8c99d1c0649a59f6b",
+   "bytes": 62606,
+   "byte_identical": true
+  },
+  {
+   "chapter_id": "MH-03",
+   "kind": "our-data",
+   "live": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\mh-03\\our-data.json",
+   "backup": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\backup\\our-data\\mh-03.json",
+   "sha256": "a43661fa5c90909c76c6795b9c80bcbd91dc79e931d7b3118967bcdcf2c15891",
+   "bytes": 48823,
+   "byte_identical": true
+  },
+  {
+   "chapter_id": "MH-03",
+   "kind": "complete-data",
+   "live": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\mh-03\\complete-data.json",
+   "backup": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\backup\\complete-data\\mh-03.json",
+   "sha256": "cf569e0b88820c19d8125f41bab6fe3d97f1360737057a3c25e03d1ccc6d4afc",
+   "bytes": 68644,
+   "byte_identical": true
+  },
+  {
+   "chapter_id": "MH-04",
+   "kind": "our-data",
+   "live": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\mh-04\\our-data.json",
+   "backup": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\backup\\our-data\\mh-04.json",
+   "sha256": "2f1c369682c55a2ac46af9c6d8ca51d1ed7d9a807e21e34233d1fe1f36a1dfa7",
+   "bytes": 47812,
+   "byte_identical": true
+  },
+  {
+   "chapter_id": "MH-04",
+   "kind": "complete-data",
+   "live": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\mh-04\\complete-data.json",
+   "backup": "F:/Code by Akshat/mppsc deepai\\data\\modern-history\\v2\\backup\\complete-data\\mh-04.json",
+   "sha256": "2d5b90a388ebe652479524c9c9e312e5cec56f25cff2237a58ea87bb6cbfbfdd",
+   "bytes": 69850,
+   "byte_identical": true
+  }
+ ]
+}

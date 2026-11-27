@@ -1,0 +1,731 @@
+{
+ "chapter_id": "MH-04",
+ "title": "Expansionist Machinery and Economic Transformation, 1773-1856",
+ "squad": "SQUAD-1",
+ "checkpoint": "C2",
+ "revision": "RESULT_READY",
+ "sources_inspected": [
+  {
+   "book": "Spectrum A Brief History of Modern India 2020 (Rajiv Ahir)",
+   "edition": "2020",
+   "physical_pdf_pages": "150-156, 166 (Ch 5 later part); 532-540, 551-554 (Ch 26); 563-565 (Ch 27); 572-583 (Ch 28); 605-606 (Ch 31 framing); appendix sheets carrying printed 816, 819",
+   "printed_pages": "119-135; 501-509, 520-523; 532-534; 541-552; 574-575; 816, 819",
+   "disposition": "EXTRACTED (offset 31 verified at four chapter openings: sheet 150 shows 119, 532 shows 501, 563 shows 532, 572 shows 541)"
+  },
+  {
+   "book": "Spectrum A Brief History of Modern India 2017 (Rajiv Ahir)",
+   "edition": "2017",
+   "physical_pdf_pages": "164-165 (Ch 5 later part, Awadh box); 610 (Ch 26 judiciary); 632 (Ch 28)",
+   "printed_pages": "134-135; 587; 609 (printed numeral read from each sheet; offset 30 in Ch 5 span, 23 in Ch 26/28 span)",
+   "disposition": "PASSAGE_LOCATED (corroboration windows only)"
+  },
+  {
+   "book": "Banerjee-Dube, A History of Modern India (Pearson)",
+   "edition": "paperback as indexed",
+   "physical_pdf_pages": "79-82 (printed 63-66); 88-90 (printed 72-74); 123-124 (printed 107-108); 133 (printed 117); 181 (printed 165)",
+   "printed_pages": "63-66; 72-74; 107-108; 117; 165",
+   "disposition": "EXTRACTED (offset 16 verified at both ends of each read window)"
+  },
+  {
+   "book": "Tamil Nadu Class 12 Modern History (indexed volume)",
+   "edition": "school text",
+   "physical_pdf_pages": "7-11 (Lesson 1, Warren Hastings: Regulating Act, Pitt's India Act, impeachment); 30 (Lesson 6, Bentinck annexations and Charter Act of 1833)",
+   "printed_pages": "folios read off each sheet (two per sheet): Lesson 1 opener folios 12-13 visible on sheet; Act-detail sheets carry concatenated folio pairs 34, 56, 910 and 4748",
+   "disposition": "EXTRACTED"
+  },
+  {
+   "book": "Arora IAS Spectrum revision notes (revnotes)",
+   "edition": "156-page PDF",
+   "physical_pdf_pages": "23-26 (Ch 5 windows)",
+   "printed_pages": "labels Page N of 156 verified 1:1 with PDF page",
+   "disposition": "PASSAGE_LOCATED (derivative of Spectrum; corroborator only)"
+  },
+  {
+   "book": "MP GK corpus (mpg_*.txt, 13 files)",
+   "edition": "unpaginated xerox compilations",
+   "physical_pdf_pages": "n/a (line-addressed)",
+   "printed_pages": "MP Current Affairs Compilation English, lines 1735-1744: Bharatiya Nyaya Sanhita 2023 item",
+   "disposition": "PARTIAL_WINDOW (no colonial land-revenue content found for MP regions)"
+  }
+ ],
+ "claims": [
+  {
+   "id": "MH04-C001",
+   "subtopic": "Expansion machinery: the two methods",
+   "fact": "After the wars of conquest, the Company extended paramountcy through a two-fold method: annexation by conquest or war, and annexation by diplomacy and administrative mechanisms; the book names Hastings' ring-fence, Wellesley's subsidiary alliance and Dalhousie's doctrine of lapse as the three administrative devices.",
+   "date": "Framework applied across 1757-1857",
+   "actors": [
+    "East India Company",
+    "Warren Hastings",
+    "Lord Wellesley",
+    "Lord Dalhousie"
+   ],
+   "quote": "(a) policy of annexation by conquest or war",
+   "qualifications": "This is the book's own organising frame for the chapter's later part, not a contemporary period term.",
+   "exceptions": "The same two-fold machinery continued after 1858 in princely-state supervision.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 5 later part, Extension of British Paramountcy Through Administrative Policy",
+   "physical_pdf_page": 150,
+   "printed_page": 119,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C002",
+   "subtopic": "Ring-Fence policy",
+   "fact": "Warren Hastings' ring-fence policy created buffer zones to defend Company frontiers: the Company organised the defence of Awadh's frontiers at the Nawab's expense, since the defence of Awadh was then the defence of Bengal; states under the system paid for the subsidiary forces that protected them.",
+   "date": "Hastings' governor-generalship 1773-1785 (policy roots from 1765 treaty)",
+   "actors": [
+    "Warren Hastings",
+    "Nawab of Awadh",
+    "East India Company"
+   ],
+   "quote": "defence of the frontiers of Awadh on the condition that the Nawab would defray the expenses of the defending army",
+   "qualifications": "The book dates the ring-fence idea to Hastings' period but notes the first Awadh treaty of 1765; the two dates mark policy and precursor.",
+   "exceptions": "The chief stated dangers were Afghan invaders and the Marathas.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 5 later part, The Policy of Ring-Fence",
+   "physical_pdf_page": 151,
+   "printed_page": 120,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C003",
+   "subtopic": "Subsidiary Alliance: core terms",
+   "fact": "Lord Wellesley (governor-general 1798-1805) used the subsidiary alliance to build an empire: the ally had to accept a permanent British force on its soil and pay its subsidy, accept a British resident, dismiss or refrain from employing other Europeans without consultation, and ask the governor-general before war or negotiation; in return the British promised defence and non-interference in internal affairs.",
+   "date": "1798-1805",
+   "actors": [
+    "Lord Wellesley",
+    "Indian princely states",
+    "East India Company"
+   ],
+   "quote": "compelled to accept the permanent stationing of a British force within his territory and to pay a subsidy for its maintenance",
+   "qualifications": "The book states the non-interference promise was nominal: residents interfered in practice.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 5 later part, Subsidiary Alliance",
+   "physical_pdf_page": 151,
+   "printed_page": 120,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C004",
+   "subtopic": "Subsidiary Alliance: the French dimension",
+   "fact": "One objective of Wellesley's system was to keep the French from reviving influence in India; fear of Napoleon's eastern expedition and of attacks on the western coast from Mauritius produced the treaty clause requiring Indian rulers to dismiss non-British Europeans from their service.",
+   "date": "c. 1798-1805, against the backdrop of Napoleon's Egyptian eastern campaign",
+   "actors": [
+    "Lord Wellesley",
+    "France",
+    "Napoleon"
+   ],
+   "quote": "the fear of Napoleon’s expedition towards the East was very real for the British",
+   "qualifications": "The book links the clause both to anti-French strategy and to keeping French-trained Indian armies from re-forming.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 5 later part, Subsidiary Alliance",
+   "physical_pdf_page": 152,
+   "printed_page": 121,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C005",
+   "subtopic": "Subsidiary Alliance: consequences for allies",
+   "fact": "The alliance drained Indian treasuries and sovereignty: rulers lost independence by buying security, paid for British troops from their revenue, and their subjects were exploited because the British shield protected oppressive rulers from being deposed.",
+   "date": "1798-1818 application window",
+   "actors": [
+    "Indian princely rulers",
+    "British Residents"
+   ],
+   "quote": "The Indian rulers lost their independence by buying security.",
+   "qualifications": "The book's consequence paragraph; it also notes the French-resident analogy that Wellesley inverted against the Indian states.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 5 later part, Subsidiary Alliance",
+   "physical_pdf_page": 152,
+   "printed_page": 121,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C006",
+   "subtopic": "Subsidiary Alliance: evolution before Wellesley",
+   "fact": "The system evolved in stages: Dupleix first hired European troops to Indian rulers; Awadh fell first into the protection trap by the 1765 treaty; Cornwallis's February 1787 treaty with the Nawab of Carnatic first barred the subsidiary state from foreign relations; Wellesley's innovation was to make general rule the surrender of territory in full sovereignty to maintain the subsidiary force.",
+   "date": "Precursors 1765 and 1787; generalised rule after 1798",
+   "actors": [
+    "Marquis de Dupleix",
+    "Lord Cornwallis",
+    "Nawab of Carnatic",
+    "Lord Wellesley"
+   ],
+   "quote": "It was in 1787 that the Company first insisted that the subsidiary state should not have foreign relations.",
+   "qualifications": "The book hedges Dupleix's priority with 'probably'.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 5 later part, Evolution and Perfection",
+   "physical_pdf_page": 152,
+   "printed_page": 121,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C007",
+   "subtopic": "Subsidiary Alliance: four stages of application",
+   "fact": "The book identifies four stages: help with troops in the ally's wars; joint field campaigns; payment in money for a Company-maintained contingent; and a fixed protection fee set high, with territorial cession demanded on default, after which the Resident hastened eventual annexation.",
+   "date": "Analytical sequence, applied 1765-1818",
+   "actors": [
+    "East India Company"
+   ],
+   "quote": "the money or the protection fee was fixed, usually at a high level",
+   "qualifications": "The four-stage scheme is the book's synthesis of how the practice hardened.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 5 later part, Stages of Application of Subsidiary Alliance",
+   "physical_pdf_page": 153,
+   "printed_page": 122,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C008",
+   "subtopic": "Subsidiary Alliance: who accepted, and the Maratha end",
+   "fact": "States accepting the alliance: Nizam of Hyderabad (September 1798 and 1800), Mysore (1799), Tanjore (October 1799), Awadh (November 1801), the Peshwa (December 1801), the Bhonsle Raja of Berar (December 1803), the Sindhia (February 1804), the Rajput states of Jodhpur, Jaipur, Macheri, Bundi and Bharatpur (1818); the Holkars (Indore) were the last Maratha confederates to accept in 1818.",
+   "date": "1798-1818",
+   "actors": [
+    "Nizam of Hyderabad",
+    "Tipu Sultan successor state Mysore",
+    "Peshwa",
+    "Bhonsle",
+    "Sindhia",
+    "Holkar of Indore"
+   ],
+   "quote": "The Holkars were the last Maratha confederation to accept the Subsidiary Alliance in 1818.",
+   "qualifications": "MP anchor: Holkar (Indore) and Sindhia (Gwalior) entries place Central Indian powers inside the alliance net by 1804-1818.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 5 later part, States which Accepted Alliance",
+   "physical_pdf_page": 153,
+   "printed_page": 122,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C009",
+   "subtopic": "Doctrine of Lapse: content and attribution",
+   "fact": "The doctrine held that an adopted son could inherit his foster father's private property but not the state, whose fate rested with the paramount power's decision; it claimed Hindu law and Indian custom as basis though Hindu law was inconclusive, rare precedents existed (Ranjit Singh's lapse annexations; some Cis-Sutlej states in 1820), and though attributed to Dalhousie (1848-1856) he was not its originator but its most zealous enforcer.",
+   "date": "Associated with Dalhousie 1848-1856; precedents from 1820",
+   "actors": [
+    "Lord Dalhousie",
+    "Maharaja Ranjit Singh",
+    "Court of Directors"
+   ],
+   "quote": "the adopted son could be the heir to his foster father’s private property, but not the state",
+   "qualifications": "Spectrum 2020 printed 124 window states 'he was not its originator'; Banerjee-Dube printed 117 similarly calls Dalhousie's marginal fault 'over-ambitious'.",
+   "exceptions": "Banerjee-Dube treats Satara, Sambalpur, Jhansi, Nagpur and Awadh as lapse-driven annexations and also lists Punjab (1849) among 'lapse' fear causes, while Spectrum treats Punjab as conquest.",
+   "disputes": [
+    {
+     "issue": "Was the Doctrine of Lapse Dalhousie's invention or an existing practice he intensified?",
+     "positions": [
+      {
+       "position": "Not its originator; a coincidence of several cases during his tenure; predecessors avoided annexation, he annexed where he could claim legitimacy (Spectrum 2020 printed 124-125).",
+       "source": "Spectrum 2020 physical 155, printed 124"
+      },
+      {
+       "position": "Dalhousie's 'fault was marginal', over-ambitious application; his high-handedness overruled dying rulers' pleas for adoption consent (Banerjee-Dube printed 117).",
+       "source": "Banerjee-Dube physical 133, printed 117"
+      }
+     ],
+     "resolution": "OPEN: both local sources agree practice preceded Dalhousie and disagree only on emphasis; no adjudicating source in corpus."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 5 later part, Doctrine of Lapse",
+   "physical_pdf_page": 154,
+   "printed_page": 123,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH04-C010",
+   "subtopic": "Doctrine of Lapse: the annexed states and the MP map",
+   "fact": "During Dalhousie's eight years the book lists seven lapse annexations, the chief being Satara (1848), Jhansi and Nagpur (1854), with smaller Jaitpur (Bundelkhand), Sambhalpur (Orissa) and Baghat (labelled Madhya Pradesh in the book); with Awadh (1856) this makes eight states and roughly a quarter million square miles annexed, completing the expansion begun at Plassey.",
+   "date": "1848-1856",
+   "actors": [
+    "Lord Dalhousie",
+    "Rani Lakshmibai's ward context (Jhansi)",
+    "Nagpur Bhonsles"
+   ],
+   "quote": "seven states were annexed under the Doctrine of Lapse. The most important of these were Satara (1848), Jhansi and Nagpur (1854)",
+   "qualifications": "MP anchors verified in this window: Jhansi and Jaitpur (Bundelkhand), Nagpur, and Baghat as the book labels it (Madhya Pradesh). Banerjee-Dube printed 117 gives Sambalpur as 1850. Note the book's own count: 'seven states' but only six named in its list.",
+   "exceptions": "Baghat's location: standard imperial references place Baghat in the Simla hill tracts (today Himachal Pradesh), not Madhya Pradesh; the corpus contains no second source to settle this, recorded as a named gap.",
+   "disputes": [
+    {
+     "issue": "Count and list of lapse annexations (six named, 'seven' claimed; Baghat's location; whether Punjab counts)",
+     "positions": [
+      {
+       "position": "Seven lapse states plus Awadh equals eight, list as above (Spectrum 2020 printed 125).",
+       "source": "Spectrum 2020 physical 156, printed 125"
+      },
+      {
+       "position": "Satara (1848), Punjab (1849), Sambalpur (1850), Jhansi and Nagpur (1854) cited as lapse-annexation fear cases (Banerjee-Dube printed 117).",
+       "source": "Banerjee-Dube physical 133, printed 117"
+      }
+     ],
+     "resolution": "OPEN: lists overlap but differ in membership and years; kept unresolved with both tables recorded."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 5 later part, Annexed Lapsed States",
+   "physical_pdf_page": 156,
+   "printed_page": 125,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH04-C011",
+   "subtopic": "Annexation of Awadh 1856: the maladministration case",
+   "fact": "Awadh, the oldest surviving subsidiary state, was annexed in 1856 on stated grounds of eighty years of continuous maladministration: heavy Nawab taxes and illegal exactions, a treasury bankrupt partly because of the subsidiary-force charges themselves, Sleeman's inspection report of 'anarchical condition', Outram's concurring report of 1854; Dalhousie preferred British administration with the Nawab keeping titles, but the Court of Directors ordered annexation; Wajid Ali Shah refused to surrender his rights and was exiled to Calcutta, a political blunder paid for in 1857.",
+   "date": "Annexation ordered and executed 1856; Residents' reports 1852-1856",
+   "actors": [
+    "Lord Dalhousie",
+    "Colonel Sleeman",
+    "Sir John Outram",
+    "Wajid Ali Shah",
+    "Court of Directors"
+   ],
+   "quote": "But the Court of Directors ordered annexation and abolition of the throne (1856).",
+   "qualifications": "Identical Annexation of Awadh box in Spectrum 2017 physical 165 (printed 135), read as a second window.",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Was the 1856 annexation justified by maladministration or driven by the alliance's fiscal logic itself?",
+     "positions": [
+      {
+       "position": "The maladministration narrative: eighty years of profligate nawabs, anarchy found by Residents' inspection (Spectrum 2020 printed 124; 2017 printed 135 box).",
+       "source": "Spectrum 2020 physical 155, printed 124"
+      },
+      {
+       "position": "The same passage concedes the treasury's chronic bankruptcy was 'partly due to the heavy charges realised by the British government for maintenance of the subsidiary troops' and to large contributions squeezed out by Hastings, Amherst and Bentinck, so the pretext was partly British-made; Banerjee-Dube printed 117 records Dalhousie's high-handedness and Awadh's long loyalty causing anger among Muslims in 1857.",
+       "source": "Spectrum 2020 physical 155, printed 124; Banerjee-Dube physical 133, printed 117"
+      }
+     ],
+     "resolution": "OPEN: the corpus itself holds both the official justification and its partial deconstruction in one paragraph; no independent adjudicating source read."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 5 later part, Annexation of Awadh",
+   "physical_pdf_page": 155,
+   "printed_page": 124,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH04-C012",
+   "subtopic": "Regulating Act 1773: background and provisions",
+   "fact": "The first British-government intervention came in 1767 with a demand for a 10 per cent share of the plunder estimated at 4 million pounds annually; the dual system of 1765-1772 brought rampant corruption, excessive revenue collection and Company bankruptcy while its servants flourished; the 1773 loan request triggered Lord North's inquiry and the Regulating Act, which recognised the Company's political role, required correspondence on revenue, civil and military affairs to be submitted to government (first cabinet control), placed Bengal under a governor-general with a four-member council acting by majority, provided a Supreme Court of judicature in Bengal with original and appellate jurisdiction, and gave the governor-general vague powers over Madras and Bombay.",
+   "date": "1767 demand; Act of 1773; Supreme Court opened 1774",
+   "actors": [
+    "British Parliament",
+    "Lord North",
+    "Warren Hastings (named in the Act)",
+    "East India Company"
+   ],
+   "quote": "The whole scheme was based on checks and balances.",
+   "qualifications": "Background sentences come from the physical 533 (printed 502) window, provisions from physical 534 (printed 503); both windows read. TN Class 12 Lesson 1 adds: Directors' term one year to four, Governor-General of Fort William for five years, casting vote in a tie, Supreme Court independent of the council, gifts banned, and the Court actually established in 1774 by Royal Charter.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 26, The Regulating Act of 1773 (printed 502-503); TN Class 12 Lesson 1",
+   "physical_pdf_page": 534,
+   "printed_page": 503,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH04-C013",
+   "subtopic": "Act of 1781 (Settlement): fixing the Supreme Court problem",
+   "fact": "The 1781 amendment defined the Supreme Court's jurisdiction within Calcutta as the personal law of the defendant, immunised Company servants for acts done in their official capacity, and required subjects' social and religious usages to be honoured; the jurisdictional conflict between the Court and the Governor-General-in-Council that these clauses ended was, in the standard constitutional narrative, brought on by cases of this period.",
+   "date": "1781",
+   "actors": [
+    "Supreme Court at Calcutta",
+    "Governor-General-in-Council"
+   ],
+   "quote": "it was to administer the personal law of the defendant",
+   "qualifications": "The Patna case and the Cossijurah case are NOT named anywhere in the indexed corpus (searched all 12 books, zero hits for Cossijurah/Kossojurah/Patna case/Cause); Spectrum's appendix printed 816 states only that the Act of 1781 'clearly divided' the powers of the Governor-General-in-Council and the Supreme Court. Case-level detail recorded as a Step 3 gap, not asserted here.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 26, Amendments (1781); Spectrum 2020 appendix printed 816; TN Class 12 Lesson 1 (Supreme Court set up 1774 by Royal Charter)",
+   "physical_pdf_page": 534,
+   "printed_page": 503,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C014",
+   "subtopic": "Pitt's India Act 1784",
+   "fact": "Pitt's India Act made the Company a subordinate department of the State, termed its territories 'British possessions', created a Board of Control (chancellor of the exchequer, a secretary of state and four Privy Councillors) over all civil, military and revenue affairs with every dispatch requiring its approval, set up dual control, subordinated Bombay and Madras to a governor-general with a three-member council, and prohibited aggressive wars and treaties.",
+   "date": "1784",
+   "actors": [
+    "William Pitt the Younger",
+    "Board of Control",
+    "Court of Directors"
+   ],
+   "quote": "The Company’s territories in India were termed ‘British possessions’",
+   "qualifications": "TN Class 12 Lesson 1 dates the bill to January 1784 and royal assent to August 1784, and notes the six-member Board of Control appointed by the Crown; it frames the contradiction as Directors (commercial) versus Board (political).",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 26, Pitt's India Act of 1784; TN Class 12 Lesson 1",
+   "physical_pdf_page": 534,
+   "printed_page": 503,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH04-C015",
+   "subtopic": "Charter Act 1793 and the home-charges seed",
+   "fact": "The Charter Act of 1793 renewed commercial privileges for twenty years, required the Company to pay 500,000 pounds annually to the British government out of Indian revenues, mandated royal approval for the governor-general, governors and commander-in-chief, empowered privilege or country-trade licences (opening the opium shipments to China), separated revenue administration from judiciary (ending the Maal Adalats), and provided that Home Government members be paid out of Indian revenues, which the book says continued up to 1919.",
+   "date": "1793",
+   "actors": [
+    "East India Company",
+    "British government"
+   ],
+   "quote": "The Home Government members were to be paid out of Indian revenues which continued up to 1919.",
+   "qualifications": "This is the corpus's clearest constitutional root for what the nationalist economists later named home charges.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 26, The Charter Act of 1793",
+   "physical_pdf_page": 535,
+   "printed_page": 504,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C016",
+   "subtopic": "Charter Act 1813",
+   "fact": "The 1813 Act ended the Company's monopoly over trade in India (retaining the China trade and the tea trade), gave shareholders a 10.5 per cent dividend, kept territories 'without prejudice to the sovereignty of the Crown' (the constitutional position of British India defined explicitly for the first time), enlarged the Board of Control's superintendence, set apart one lakh rupees annually for education of the natives, required colonial regulations to be laid before Parliament, kept separate commercial and territorial accounts, and permitted missionaries to preach.",
+   "date": "1813",
+   "actors": [
+    "British Parliament",
+    "East India Company",
+    "Christian missionaries"
+   ],
+   "quote": "but the Company retained the trade with China and the trade in tea",
+   "qualifications": "The one lakh rupees education clause is treated by the education chapter and TN Lesson 6 as the humble beginning of state responsibility for education.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 26, The Charter Act of 1813",
+   "physical_pdf_page": 536,
+   "printed_page": 505,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C017",
+   "subtopic": "Charter Act 1833",
+   "fact": "The 1833 Act ended even the China and tea monopoly, placed all territories under the governor-general's complete control in the name of the Crown, stripped Madras and Bombay of legislative power, added a law member to the council, directed codification and consolidation of Indian laws, barred denial of Company employment to Indians on religion, colour, birth or descent, and urged amelioration and abolition of slavery (abolished 1843, per the book).",
+   "date": "1833",
+   "actors": [
+    "Lord William Bentinck",
+    "British Parliament"
+   ],
+   "quote": "A law member was added to the governor-general’s council for professional advice on law-making.",
+   "qualifications": "TN Class 12 lists Bentinck as first Governor-General of India under the 1833 Act's title change; Spectrum's own appendix table uses the same periodisation.",
+   "exceptions": "The non-discrimination clause was declaratory; the book itself notes 'the reality was different'.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 26, The Charter Act of 1833",
+   "physical_pdf_page": 537,
+   "printed_page": 505,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C018",
+   "subtopic": "Charter Act 1853",
+   "fact": "The 1853 Act kept the Company's territories at Parliament's pleasure, reduced the Court of Directors to 18, dissolved the Company's patronage over services (open competitive examination), made the law member a full executive member, separated executive and legislative functions by adding six members for legislation (the Indian Legislative Council), and introduced local representation; every law still needed the governor-general's assent and veto.",
+   "date": "1853",
+   "actors": [
+    "Court of Directors",
+    "Indian Legislative Council"
+   ],
+   "quote": "the services were now thrown open to a competitive examination",
+   "qualifications": "This is the constitutional bridge from Company machinery to the ICS-style services of the later period.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 26, The Charter Act of 1853",
+   "physical_pdf_page": 537,
+   "printed_page": 506,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C019",
+   "subtopic": "Judiciary build-out: Hastings to Cornwallis",
+   "fact": "Hastings created District Diwani and Fauzdari Adalats with the Sadar courts above; Cornwallis abolished the Fauzdari courts and built circuit courts at Calcutta, Dacca, Murshidabad and Patna, shifted the Sadar Nizamat Adalat to Calcutta, made the collector a pure revenue officer under a separate district judge, graded the civil courts and laid the Cornwallis Code with separation of revenue and justice and officials answerable in civil courts.",
+   "date": "1772-1793",
+   "actors": [
+    "Warren Hastings",
+    "Lord Cornwallis"
+   ],
+   "quote": "The District Fauzdari Courts were abolished and, instead, circuit courts were established at Calcutta, Dacca, Murshidabad and Patna.",
+   "qualifications": "Banerjee-Dube printed 65-66 window (physical 81-82) corroborates the 1793 Bengal Code of Regulations: Revenue Board in Calcutta, district European judge-magistrate, circuits under British judges, nizamat at Murshidabad ended.",
+   "exceptions": "Patna here is a circuit seat; it is not the Patna case (a gap item).",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 26, Development of Judiciary, Reforms under Hastings and Cornwallis",
+   "physical_pdf_page": 553,
+   "printed_page": 522,
+   "verification": "SENTENCE_WINDOW_READ_TWO_SOURCES"
+  },
+  {
+   "id": "MH04-C020",
+   "subtopic": "Codification: the 1833 Law Commission to the IPC 1860",
+   "fact": "In 1833 a Law Commission was set up under Macaulay for codification of Indian laws, and as a result a Civil Procedure Code (1859), an Indian Penal Code (1860) and a Criminal Procedure Code (1861) were prepared; the same chapter records the 1860 rule that Europeans could claim no special privileges except in criminal cases and no Indian judge could try them, and the 1865 merger of the Supreme Court and Sadar Adalats into three High Courts.",
+   "date": "Law Commission 1833; codes 1859, 1860, 1861; High Courts 1865",
+   "actors": [
+    "Lord Macaulay",
+    "Law Commission",
+    "Indian Law Commission outputs"
+   ],
+   "quote": "A Law Commission was set up under Macaulay for codification of Indian laws.",
+   "qualifications": "The Indian Evidence Act 1872 is NOT stated anywhere in the indexed corpus (only a 2013 criminal-law amendment in the post-1947 chapter); its 1872 date therefore remains a corpus gap and is not asserted here.",
+   "exceptions": "The corpus supports Section 124A IPC (sedition) as a press-repression tool, Spectrum printed 559.",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 26, Development of Judiciary; also Ch 29 printed 559 for Section 124A",
+   "physical_pdf_page": 554,
+   "printed_page": 523,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C021",
+   "subtopic": "Permanent Settlement: permanence won, protection lost",
+   "fact": "Cornwallis pushed the settlement to 'unalterable permanence' to buy confidence and improvement; a regulation requiring fixed recorded pattas for ryots was enacted to protect them, but once the Settlement came into force the pattas were ignored and ryots carried the high demand, with the zamindar as master of the land able to re-let when peasants failed to pay.",
+   "date": "Settlement declared permanent 1793 (Cornwallis); pattas regulation 1793",
+   "actors": [
+    "Lord Cornwallis",
+    "zamindars of Bengal and Bihar"
+   ],
+   "quote": "the pattas were ignored and the ryots were compelled to shoulder the burden of the high revenue demand",
+   "qualifications": "Banerjee-Dube's synthesis (citing Sinha 1968, Marshall 1987) with Rammohan Roy's Exposition quoted on the assessment being as high as any ever realised; the book dates excessive rents by 1793 in Bengal and Bihar and by the 1810s in Orissa.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Banerjee-Dube, Ch 5 (Emergence of the Company Raj), printed 65",
+   "physical_pdf_page": 81,
+   "printed_page": 65,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C022",
+   "subtopic": "Permanent Settlement: revenue realisation and ruined old zamindars",
+   "fact": "The Company's largest revenue gain came from resuming rent-free lakhiraj tenures: in Patna, resumption raised revenue 48 per cent between 1790 and 1870 (Chaudhuri citing the Final Report on the Survey and Settlement of the District of Patna, 1907-12); about 51.6 per cent of old proprietors were eliminated in Orissa between 1804 and 1818, while Bihar's big houses like Darbhanga, Hutwa and Burdwan prospered.",
+   "date": "1790-1870 (Patna); 1804-1818 (Orissa)",
+   "actors": [
+    "East India Company",
+    "old zamindars",
+    "Darbhanga Raj"
+   ],
+   "quote": "the increase in revenue through such resumption amounted to 48 per cent between 1790 and 1870",
+   "qualifications": "These are Banerjee-Dube's figures via Rajat Kanta Chaudhuri; no second local source for the percentages was found, kept at one-source status.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Banerjee-Dube, printed 63-64",
+   "physical_pdf_page": 79,
+   "printed_page": 63,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C023",
+   "subtopic": "Ryotwari System: design and practice",
+   "fact": "Thomas Munro's Ryotwari system defined the state as the supreme zamindar, gave each ryot individual proprietary rights against annual cash assessment with patta receipts, kept wastelands with the state, and required an exhaustive survey; in practice the survey was often not carried out, demand was fixed arbitrarily from village accounts, peasants were impoverished, and the system, adopted officially in 1820, was extended to Gujarat and much of Bombay after 1818 by Elphinstone.",
+   "date": "Policy supremacy 1820; extension after 1818 (Madras and Bombay)",
+   "actors": [
+    "Thomas Munro",
+    "Mountstuart Elphinstone"
+   ],
+   "quote": "The Ryotwari System defined the state itself as the supreme zamindar and vested a ryot with individual proprietary rights in land",
+   "qualifications": "Two windows read on this claim: printed 73 (definition, Munro's 30-year proposal, survey failure) and printed 74 (extension to Gujarat and Bombay; 1830s attempts to cut demand).",
+   "exceptions": "Banerjee-Dube stresses that the system did not remove intermediaries but empowered mirasidars and village elites, ending in coercion and corruption.",
+   "disputes": [],
+   "source_ref": "Banerjee-Dube, printed 72-74",
+   "physical_pdf_page": 89,
+   "printed_page": 73,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C024",
+   "subtopic": "Mahalwari System: regions, machinery and the Central Provinces",
+   "fact": "The Mahalwari Settlement was introduced in the North-Western Provinces stretching from the Himalayan foothills through the Ganga-Yamuna Doab to the central Indian plateau, including a large part of Punjab, the United Provinces and most of the Central Provinces; under Holt Mackenzie's Regulation VII of 1822 the village community was recognised as landowner, the survey proved unimplementable, demand was fixed high, and after the 1828 depression Bentinck's review replaced it with R. M. Bird's reformed system under Regulation IX of 1833, settled for 30 years in UP and 20 years in Punjab and the Central Provinces with two-thirds of net produce as the state's share.",
+   "date": "Regulation VII 1822; Regulation IX 1833; 20-year settlement in Central Provinces",
+   "actors": [
+    "Holt Mackenzie",
+    "R. M. Bird",
+    "Lord William Bentinck",
+    "taluqdars"
+   ],
+   "quote": "It included a large part of Punjab, the United Provinces and most of the Central Provinces.",
+   "qualifications": "MP anchor claim: the two-thirds incidence and the CP 20-year term are Banerjee-Dube's own account (printed 107-108, citing Hasan 1969 and Sarwar 2012); incidence disputes kept open (see disputes).",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Revenue incidence percentages under the three systems",
+     "positions": [
+      {
+       "position": "Mahalwari (post-1833): two-thirds of the net produce fixed as the state's share (Banerjee-Dube printed 108).",
+       "source": "Banerjee-Dube physical 124, printed 108"
+      },
+      {
+       "position": "Zamindari and Ryotwari incidence percentages: no figure exists anywhere in the indexed corpus; Ryotwari demand is described qualitatively as 'very high' and arbitrarily fixed.",
+       "source": "Banerjee-Dube physical 89-90; Spectrum 2020 printed 543"
+      },
+      {
+       "position": "Contemporary complaint preserved in Banerjee-Dube: assessment 'as high as had ever been assessed and in many instances higher than had ever been realized' (Rammohan Roy, Exposition).",
+       "source": "Banerjee-Dube physical 81, printed 65"
+      }
+     ],
+     "resolution": "OPEN: the corpus supports one quantitative incidence claim (Mahalwari two-thirds) and refuses a uniform percentage; per instructions the dispute is kept open, not resolved."
+    }
+   ],
+   "source_ref": "Banerjee-Dube, Ch 7 (An Inaugural Century), printed 107-108",
+   "physical_pdf_page": 123,
+   "printed_page": 107,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C025",
+   "subtopic": "One logic, three designs: what the settlements shared",
+   "fact": "Banerjee-Dube argues all three settlements shared the drive to maximise land revenue on the belief that all land belonged to the state; customary rights and informal arrangements were disregarded, land became a marketable commodity, occupancy rights of poor peasants, share-croppers and agricultural labourers were ignored, and women's rights to the produce were wiped out of the codified laws entirely.",
+   "date": "General characterisation of 1793-1850s settlements",
+   "actors": [
+    "colonial state",
+    "zamindars",
+    "ryots",
+    "village communities"
+   ],
+   "quote": "Women, who did not own land but had rights to the produce, were not taken into consideration at all in the new arrangements",
+   "qualifications": "Also records the debate agenda the book lists: displacement of old zamindars and headmen (Chaudhuri 1967), peasant indebtedness (Kumar 1965, 1982), moneylender growth (Charlesworth 1972; Fukuzawa 1982; Guha 1992; Kumar 1968).",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Banerjee-Dube, printed 108",
+   "physical_pdf_page": 124,
+   "printed_page": 108,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C026",
+   "subtopic": "Deindustrialisation: one-way free trade and the tariff wall",
+   "fact": "After the Charter Act of 1813 opened one-way free trade, cheap machine-made imports flooded India while tariffs of nearly 80 per cent priced Indian cloth out of Europe; after 1820 European markets were virtually closed to Indian exports, India turned from net exporter to net importer, artisans without alternative work moved to villages, and the cities declined: the book cites Bentinck's 'bones of cotton weavers' line for the ruin.",
+   "date": "1813 onward; market closure after 1820",
+   "actors": [
+    "British Parliament",
+    "Indian artisans",
+    "William Bentinck (quoted)"
+   ],
+   "quote": "Cheap and machine-made imports flooded the Indian market after the Charter Act of 1813 allowing one-way free trade for the British citizens.",
+   "qualifications": "The claim's direction (deliberate policy versus accidental collapse) is a live historiographic dispute, quoted at printed 547 in the book's own Views box (Tharoor: 'deliberate British policy, not an accident').",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 28, Deindustrialisation",
+   "physical_pdf_page": 572,
+   "printed_page": 541,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C027",
+   "subtopic": "Pauperisation: the triple burden under all three systems",
+   "fact": "The government enforced the Permanent Settlement in large parts for maximum rent; transferability of land destroyed tenant security, zamindars resorted to summary eviction, illegal dues and begar, peasants borrowed from the moneylender-cum-grain-merchant who squeezed prices and manipulated the law, and the book states the peasant 'turned out to be the ultimate sufferer under the triple burden of the Government, zamindar and moneylender', true of Ryotwari and Mahalwari areas as much as zamindari ones.",
+   "date": "Nineteenth-century general process",
+   "actors": [
+    "peasantry",
+    "zamindars",
+    "moneylenders",
+    "colonial state"
+   ],
+   "quote": "This was as much true for the zamindari areas as for areas under Ryotwari and Mahalwari systems.",
+   "qualifications": "By 1815 half the land of Bengal had passed to new moneyed hands and absentee landlordism widened the chain of intermediaries (printed 543-544 window read).",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 28, Impoverishment of Peasantry",
+   "physical_pdf_page": 574,
+   "printed_page": 543,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C028",
+   "subtopic": "Commercialisation of agriculture: a forced process",
+   "fact": "Agriculture turned from a way of life into a business growing cotton, jute, groundnut, sugarcane and plantation crops for national and world markets; for the peasant commercialisation was forced, linked him to world prices, and the 1860s cotton boom followed by the 1866 slump brought indebtedness, famine and the Deccan agrarian riots of the 1870s, so the cultivator hardly emerged better.",
+   "date": "Second half of the nineteenth century; cotton cycle 1860s-1870s",
+   "actors": [
+    "peasantry",
+    "planters",
+    "moneylenders"
+   ],
+   "quote": "For the Indian peasant, commercialisation seemed a forced process.",
+   "qualifications": "Banerjee-Dube printed 165 preserves the counter-reading: Tirthankar Roy (2002) affirms western India's cotton regions (Gujarat and Berar) prospered on commercialisation and labour mobility improved, while the silver-rupee devaluation still hurt growers; Berar's produce and central-India wheat reached Europe easier after the Suez Canal opened in 1869.",
+   "exceptions": "",
+   "disputes": [
+    {
+     "issue": "Did commercialisation pauperise or partially enrich the cultivating peasant?",
+     "positions": [
+      {
+       "position": "Forced process; intermediaries and world-price slumps captured the gains (Spectrum 2020 printed 544-545).",
+       "source": "Spectrum 2020 physical 575-576, printed 544-545"
+      },
+      {
+       "position": "Gujarat and Berar cotton regions prospered; mobility gave labourers manoeuvring power (Tirthankar Roy 2002, via Banerjee-Dube printed 165).",
+       "source": "Banerjee-Dube physical 181, printed 165"
+      }
+     ],
+     "resolution": "OPEN: regional divergence means both can be partly true; corpus holds the disagreement openly."
+    }
+   ],
+   "source_ref": "Spectrum 2020, Ch 28, Commercialisation of Indian Agriculture",
+   "physical_pdf_page": 576,
+   "printed_page": 545,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C029",
+   "subtopic": "Drain and home charges: definition and components",
+   "fact": "Economic drain meant the portion of India's national product taken to Britain for political reasons without adequate returns; Dadabhai Naoroji's drain theory, set out in Poverty and Un-British Rule in India, listed its components as salaries and pensions of civil and military officials, interest on foreign loans, profits on foreign investment, India Office stores purchases and shipping, banking and insurance payments; the constitutional root is the Charter Act of 1793 clause paying Home Government out of Indian revenues (up to 1919), and Banerjee-Dube notes the export surplus existed to cover the rising array of home charges.",
+   "date": "Theory consolidated in the 1870s-1901 book; practice 1793-1919 window",
+   "actors": [
+    "Dadabhai Naoroji",
+    "Indian fiscal system",
+    "Home Government"
+   ],
+   "quote": "The drain theory was put forward by Dadabhai Naoroji in his book Poverty and UnBritish Rule in India.",
+   "qualifications": "Source text prints 'UnBritish' (OCR of Un-British), quoted exactly as found. The exact annual home-charges figures are not given anywhere in the indexed corpus (gap).",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 28, Economic Drain box printed 548; Charter Act 1793 printed 504; Banerjee-Dube printed 165",
+   "physical_pdf_page": 579,
+   "printed_page": 548,
+   "verification": "SENTENCE_WINDOW_READ"
+  },
+  {
+   "id": "MH04-C030",
+   "subtopic": "Drain magnitude: the nationalist estimates",
+   "fact": "The book records the nationalist estimate of the drain as more than the total land revenue, or half the total government revenue, or one-third of the total savings, amounting in today's terms to 8 per cent of national product, with Naoroji's, Sullivan's, Wingate's and Maddison's supporting statements quoted in the same spread; the concept's power lay in being easily grasped by a nation of peasants for whom exploitation was daily experience.",
+   "date": "Estimates current in the nationalist phase, 1870s-1900s; Maddison comment modern",
+   "actors": [
+    "Dadabhai Naoroji",
+    "John Sullivan",
+    "Sir George Wingate",
+    "Angus Maddison"
+   ],
+   "quote": "it amounted to 8 per cent of the national product",
+   "qualifications": "These are flagged nationalist estimates, not audited national accounts; no local source tests them quantitatively. Angus Maddison quote at printed 551: 'substantial outflow which lasted for 190 years'.",
+   "exceptions": "",
+   "disputes": [],
+   "source_ref": "Spectrum 2020, Ch 28, Effect of Economic Drain",
+   "physical_pdf_page": 583,
+   "printed_page": 552,
+   "verification": "SENTENCE_WINDOW_READ"
+  }
+ ],
+ "entities": [
+  "Warren Hastings (ring-fence; judicial build-out; Regulating Act era)",
+  "Lord Wellesley (subsidiary alliance generalised, 1798-1805)",
+  "Lord Cornwallis (1787 Carnatic treaty clause; Permanent Settlement 1793; circuit courts)",
+  "Lord Dalhousie (lapse annexations; Awadh 1856; quarter million sq mi claim)",
+  "Thomas Munro and Mountstuart Elphinstone (Ryotwari, Madras and Bombay)",
+  "Holt Mackenzie and R. M. Bird (Mahalwari Regulation VII 1822 and IX 1833)",
+  "Dadabhai Naoroji (drain theory)",
+  "Holkar of Indore and Sindhia of Gwalior (alliance acceptance 1818 and 1804)",
+  "Wajid Ali Shah, Colonel Sleeman, Sir John Outram (Awadh annexation)",
+  "Law Commission under Macaulay (codification: CPC 1859, IPC 1860, CrPC 1861)"
+ ],
+ "reusable_legacy_facts": [
+  "work/topics/history-modern/h16/ledger/H16-TRACK-A-CLAIM-KB.json was keyword-checked for MH-04 topics: Subsidiary, Ring-Fence, Doctrine of Lapse, Permanent Settlement, Ryotwari, Mahalwari and drain return zero hits; Awadh appears only 4 times in adjacent 1857 context. Nothing reusable as verified MH-04 fact from the legacy ledger.",
+  "book/16-advent-europeans-expansion-v2.html exists and covers adjacent expansion narrative: LEGACY_UNVERIFIED until source-checked; not used for any claim here.",
+  "Spectrum 2020 Ch 5 later part windows (physical 150-156) independently re-read and page-anchored in this session, usable by MH-03 (adjacent chapter) producers."
+ ],
+ "gaps_for_c3": [
+  "Patna case and Cossijurah case: zero occurrences across all twelve indexed books; need a permitted external constitutional-history source with exact years and holdings before any case-level claim is written.",
+  "Indian Evidence Act 1872: absent from the indexed corpus; the 1872 date and its BSA 2023 replacement link are unverified locally.",
+  "BNS, BNSS, BSA 2023: only the MP current-affairs entry on BNS 2023 (introduced in Lok Sabha on 11 August 2023 to replace the IPC 1860) exists; BNSS and BSA have zero corpus occurrences; the exact common commencement date and gazette reference are not verifiable offline in this session (no web tool exposed), so no commencement date is asserted.",
+  "Exact revenue incidence percentages for Zamindari and Ryotwari areas: not in corpus (only the Mahalwari two-thirds figure at Banerjee-Dube printed 108).",
+  "Home charges precise annual amounts: not stated in corpus.",
+  "Baghat's location: Spectrum labels it Madhya Pradesh; no second source in corpus to confirm or correct.",
+  "MP-region princely states Gwalior, Bhopal, Rewa, Nimar, Mahakoshal, Gondwana under or outside the three settlement systems: no corpus support found (the MP GK xerox files carry only geography/culture MCQs and a 2023-era current-affairs item).",
+  "Spectrum 2020 printed 125 names only six of the 'seven' lapse states: the seventh name is not recoverable from the corpus."
+ ]
+}

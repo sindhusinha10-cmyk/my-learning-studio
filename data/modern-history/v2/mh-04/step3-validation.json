@@ -1,0 +1,38 @@
+{
+ "chapter_id": "MH-04",
+ "step": 3,
+ "status": "RESULT_READY",
+ "independent_acceptance": "PENDING",
+ "c3_gaps_resolved": 7,
+ "c3_gaps_remaining": [
+  "Patna and Cossijurah case years, holdings and counsel: zero occurrences in all twelve indexed books and no web tool in this session; nothing asserted.",
+  "Revenue incidence percentages for Zamindari and Ryotwari regions: absent from corpus.",
+  "Home charges precise annual amounts: absent from corpus.",
+  "Baghat's correct location (Spectrum says Madhya Pradesh; hill-tract references cannot be checked offline here).",
+  "Gwalior, Bhopal, Rewa, Nimar, Mahakoshal and Gondwana settlement or paramountcy status in 1773-1856: no corpus support; not invented.",
+  "The seventh lapse state unnamed at Spectrum printed 125.",
+  "The drain estimate of 8 per cent of national product has no named audit trail in the corpus.",
+  "Indian Evidence Act 1872 and the BNS, BNSS and BSA 2023 are recorded in the statutory_succession block at official-notification level only: the PIB page returned HTTP 403 and the gazette text was not read, and the 1862 and 1872 commencement dates are standard statutory history not read in a primary text this session."
+ ],
+ "omissions_vs_step2_backup": 0,
+ "omissions_detail": [],
+ "phase_trap_boxes_count": 0,
+ "exam_trap_boxes_count": 0,
+ "mp_anchors_verified": [
+  "Jhansi 1854 lapse annexation (Spectrum 2020 physical 156, printed 125)",
+  "Jaitpur, Bundelkhand (same window)",
+  "Nagpur 1854 (same window)",
+  "Baghat as labelled Madhya Pradesh by the source (same window, location flagged)",
+  "Holkar of Indore last Maratha acceptance 1818 (physical 153, printed 122)",
+  "Central Provinces under the Mahalwari, 20-year settlement, two-thirds of net produce (Banerjee-Dube physical 123-124, printed 107-108)",
+  "Berar and central-India commercialisation after the 1869 Suez opening (Banerjee-Dube physical 181, printed 165)"
+ ],
+ "visual_slots_planned": 5,
+ "zero_dash": true,
+ "scratch_restore_pass_complete_backup": true,
+ "complete_backup_sha256": "b3513be3f4d035c335250c7932db55b53a70ff9724f06971dfea924ff91e80ee",
+ "current_affairs_as_of": "2026-11-27",
+ "current_affairs_count": 2,
+ "lead_integration_notes": "IPC 1860 and Evidence Act 1872 to BNS, BNSS and BSA 2023 added by the lead integration pass with the commencement date and Act numbers, marked as official-notification-listed but text-not-read. The producer had left these as gaps.",
+ "statutory_succession_status": "OFFICIAL_NOTIFICATION_LISTED_TEXT_NOT_READ"
+}

@@ -1,0 +1,184 @@
+{
+  "chapter_id": "MH-01",
+  "title": "Historiography, Sources and Advent of Europeans (1498-1763)",
+  "squad": "SQUAD-1",
+  "checkpoint": "C1",
+  "legacy_file": "history/book/16-advent-europeans-expansion-v2.html",
+  "legacy_note": "Legacy HTML exists and was keyword-searched (Bedara, cartaz, Pulicat, Wandiwash, 1668). Its facts are LEGACY_UNVERIFIED until matched to inspected pages; its 'Clive decisively defeats Dutch at Bedara' attribution was NOT found in any indexed source and is kept disputed.",
+  "book_mappings": {
+    "spectrum_2020": {
+      "status": "INSPECTED",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Sources for the History of Modern India",
+          "physical_pdf_pages": "32-43",
+          "printed_pages": "1-12",
+          "offset_verified": "printed 1 read on sheet 32; chapter title read on same sheet"
+        },
+        {
+          "number": 2,
+          "title": "Major Approaches to the History of Modern India",
+          "physical_pdf_pages": "44-51",
+          "printed_pages": "13-20",
+          "offset_verified": "printed 13 read on sheet 44"
+        },
+        {
+          "number": 3,
+          "title": "Advent of the Europeans in India",
+          "physical_pdf_pages": "52-89",
+          "printed_pages": "21-58",
+          "offset_verified": "printed 21 read on sheet 52; printed 58 read on sheet 89 (chapter end)"
+        }
+      ],
+      "offset_note": "Offset 31 (printed = physical - 31) re-verified at four openings in this chapter's range, not assumed blindly.",
+      "locator_method": "chapter title search in work/factory/squad-3/pdf-index/spectrum2020.txt, then printed page number read on the sheet itself"
+    },
+    "spectrum_2017": {
+      "status": "INSPECTED",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Sources for the History of Modern India",
+          "physical_pdf_pages": "34-45",
+          "printed_pages": "1-12",
+          "offset_verified": "printed 1 read on sheet 34 (offset 33 for Ch 1)"
+        },
+        {
+          "number": 2,
+          "title": "Major Approaches to the History of Modern India",
+          "physical_pdf_pages": "46-54",
+          "printed_pages": "not re-read per sheet (watermark strips some folios)",
+          "offset_verified": "opening sheet 46 located by title; folio line obscured by Telegram watermark, so no offset is asserted"
+        },
+        {
+          "number": 3,
+          "title": "Advent of the Europeans in India",
+          "physical_pdf_pages": "55-93",
+          "printed_pages": "25-63",
+          "offset_verified": "printed 25 read on sheet 55; printed 63 read on sheet 93 (offset 30 within Ch 3, differs from Ch 1)"
+        }
+      ],
+      "used_for": "cross-verification of the 'Use of Debt Market' passage (sheet 90 = printed 60), which is word-identical to Spectrum 2020 sheet 86 (printed 55)",
+      "locator_method": "chapter title search in spectrum2017.txt; printed numbers read on sheets; drift confirmed (33 in Ch 1, 30 in Ch 3)"
+    },
+    "banerjee_dube": {
+      "status": "INSPECTED",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "The Colourful World of the Eighteenth Century",
+          "physical_pdf_pages": "18-57",
+          "printed_pages": "2-41",
+          "offset_verified": "printed 5 read on sheet 21, printed 21 on sheet 37, printed 31 on sheet 47 (offset 16)",
+          "relevant_sections": "Beginnings of a New Empire (printed 21-31, sheets 37-47): cartaz from 1502, Dutch conquest of Kochi 1663, structurally-capitalist company trade, end of the bullion-for-goods tradition"
+        },
+        {
+          "number": 2,
+          "title": "Emergence of the Company Raj",
+          "physical_pdf_pages": "58-95",
+          "printed_pages": "42-79",
+          "offset_verified": "opening sheet 58 located by TOC page 42 plus sub-heading strip; offset 16 consistent with Ch 1",
+          "relevant_sections": "not yet mined for MH-01 beyond TOC; listed for follow-up"
+        }
+      ],
+      "edition": "Ishita Banerjee-Dube, A History of Modern India, Cambridge University Press (ISBN 9781107065475), CUP Delhi page in front matter",
+      "locator_method": "title search per brief; Ch 1-2 located independently as required (offset 16 confirmed by reading folios, not assumed)"
+    },
+    "tn_class12": {
+      "status": "OBSERVED_IN_TOC",
+      "sections": [
+        {
+          "observation": "The indexed file tnclass12.txt is the Higher Secondary SECOND YEAR volume (sheets 1-203, printed labels such as 140/141 on sheet 80). Its Lesson 1 begins at the Regulating Act 1773 period, not the advent of the Europeans."
+        }
+      ],
+      "physical_pdf_pages": "3 (syllabus), 5 (contents), 8 (Lesson 1 start)",
+      "printed_pages": "two printed folios per sheet; no Advent-of-Europeans lesson present in this file",
+      "locator_method": "lesson-title and keyword search for 'Advent of the European', 'cartaz', found no covering lesson",
+      "note": "MH-01 content for TN Lessons 1-2 was either in a first-year volume not present in the index, or in this volume's later lessons which cover Company administration from 1773. Recorded as a coverage gap, not cited as evidence."
+    },
+    "ncert_part3": {
+      "status": "OCR_PENDING",
+      "sections": ["Theme 10 related body text"],
+      "physical_pdf_pages": "not citable",
+      "printed_pages": "TOC folios readable only",
+      "locator_method": "body font is broken CFF Type1 (grep against the index reports binary/undefined glyph noise); per brief, TOC and folios used for mapping only, never as evidence"
+    },
+    "grover": {
+      "status": "OCR_PENDING",
+      "sections": ["text layer is a Telegram watermark only"],
+      "physical_pdf_pages": "616 sheets",
+      "printed_pages": "unreadable",
+      "locator_method": "per brief; not cited as read"
+    },
+    "revnotes_notes": {
+      "status": "INSPECTED",
+      "sections": [
+        {"heading": "Chapter-1 Sources for the History of Modern India", "sheet_label": "revnotes page 2 of 156"},
+        {"heading": "Chapter-2 Major Approaches to the History of Modern India", "sheet_label": "revnotes page 4 of 156"},
+        {"heading": "Chapter-3 Advent of the Europeans in India", "sheet_label": "revnotes pages 6-10 of 156"}
+      ],
+      "physical_pdf_pages": "index lines 6-30 (page labels 2-10)",
+      "printed_pages": "n/a (notes PDF carries its own page labels, read as printed on each note page)",
+      "locator_method": "chapter-heading search in revnotes.txt; used as second source for cross-verification; its own OCR slips noted (e.g. it says 'the Dutch sold Tranquebar and Serampore' where Spectrum 2020 says the Danes)"
+    },
+    "mp_gk": {
+      "status": "OBSERVED_IN_TOC",
+      "sections": [
+        {"observation": "Keyword sweeps of all mpg_*.txt files for Advent/historiography topics (Portuguese, Carnatic, Pondicherry, cartaz, Bidara) returned no MH-01 teaching content; hits are folk-culture entries (Nimar, Bundelkhand dance/literature items) unrelated to MH-01."}
+      ],
+      "physical_pdf_pages": "n/a",
+      "printed_pages": "n/a",
+      "locator_method": "grep across work/factory/squad-3/pdf-index/mpg_*.txt",
+      "note": "MP lens for MH-01 is therefore carried by the Spectrum 2020 princely-state archives passage (sheet 35) plus dated external archive news recorded in step 3; region tags Malwa, Bundelkhand, Mahakoshal, Gondwana, Nimar have no MH-01 corpus support and are listed as c3_gaps_remaining."
+    },
+    "slides_notes": {
+      "status": "OCR_PENDING",
+      "sections": ["slides1905.txt and slides1918.txt are image-only decks per brief"],
+      "physical_pdf_pages": "n/a",
+      "printed_pages": "n/a",
+      "locator_method": "not cited"
+    }
+  },
+  "step1_skeleton": {
+    "headings": [
+      "Sources for the history of modern India (archives, printed, private, foreign, non-documentary)",
+      "Major approaches and their named authors (Colonial/Imperialist, Nationalist, Marxist, Subaltern, Communalist, Cambridge, Liberal/Neo-liberal, Feminist)",
+      "The Portuguese: 1498 arrival, cartaze and the sea-borne state, decline",
+      "The Dutch: VOC, Pulicat and Coromandel, Bedara 1759",
+      "The English: charters, factories, Madras, Bombay, Calcutta, the merged company",
+      "The French: Pondicherry, Dupleix, the three Carnatic Wars, Wandiwash",
+      "Core question: why the late joint-stock company outlasted state-backed Portugal and France"
+    ],
+    "subheadings": [
+      "Central, state, presidency, judicial and foreign repositories",
+      "Newspapers, oral evidence, creative literature, painting",
+      "Blue Water Policy and the cartaz permit regime",
+      "Anglo-Dutch rivalry and Amboyna",
+      "Elizabethan charter to the United Company of 1708",
+      "Golden Farman, Farrukhsiyar farmans and the dastak system",
+      "Carnatic Wars 1-3 and the recall of Dupleix",
+      "Capital structure, debt markets and naval logistics"
+    ],
+    "conceptual_questions": [
+      "Why do archives get priority over narrative sources for the modern period?",
+      "How does each historiographical school define the fundamental contradiction of the colonial period?",
+      "What made the cartaz regime both the strength and the grievance of Portuguese power?",
+      "Why did a joint-stock company with royal charters outperform companies owned by monarchs?",
+      "Was Dupleix's failure personal, commercial or strategic?",
+      "What role did the Bank of England and purchasable votes play in imperial outcomes?"
+    ],
+    "missing_topic_candidates": [
+      "The charter of 1661 (not present anywhere in the indexed corpus or legacy HTML)",
+      "St. Helena as an English ship-repair/convoy station (not present in the indexed corpus; the only 'Helena' hit is Helena Blavatsky in udaan.txt)",
+      "Named Cambridge-school authors (Anil Seal etc.) and named Communalist-school authors (not in Spectrum Ch 2; NCERT/Grover are OCR_PENDING)",
+      "TN Class 12 advent lesson (wrong volume indexed)"
+    ]
+  },
+  "reusable_assets": [
+    {"asset": "legacy timeline rows 1609/1610 Pulicat, 1612 Swally, 1662/1668 Bombay, 1690 Calcutta, 1759 Bedara, 1760 Wandiwash", "path": "history/book/16-advent-europeans-expansion-v2.html", "status": "LEGACY_UNVERIFIED"},
+    {"asset": "Spectrum 2020 boxes: Portuguese Rise and Fall (sheet 64), Formative Years of the EIC (sheet 72), chapter summary (sheets 86-89)", "status": "EXTRACTED"}
+  ],
+  "ocr_dependencies": ["ncert_part3 (body CFF broken)", "grover (watermark-only text layer)", "slides1905 (image-only)", "slides1918 (image-only)"],
+  "c1_status": "RESULT_READY"
+}

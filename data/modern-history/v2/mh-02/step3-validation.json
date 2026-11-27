@@ -1,0 +1,30 @@
+{
+  "chapter_id": "MH-02",
+  "step": 3,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "c3_gaps_resolved": 5,
+  "c3_gaps_remaining": [
+    "Dost Mohammad Khan, founder of Bhopal: not in corpus (negative search documented in resolved_gaps).",
+    "Baghel dynasty founder of Baghelkhand/Rewa: MCQ options only, no answer key.",
+    "Mahakoshal 18th-century anchor: unsupported.",
+    "Gondwana 18th-century anchor: unsupported (only an MH-17-era 1857 note exists).",
+    "Muzaffar Alam's own 1986 text: not in corpus, cited only via Banerjee-Dube.",
+    "Exact day of the Third Battle of Panipat (14 Jan 1761): not printed on windows read.",
+    "NCERT Part III / Grover / slide decks: OCR_PENDING."
+  ],
+  "omissions_vs_step2_backup": 0,
+  "phase_trap_boxes_count": 0,
+  "mp_anchors_verified": [
+    "Malwa (spectrum2020 PDF 100/103 printed 69/72; banerjeedube PDF 30-34 printed 14-18)",
+    "Bundelkhand (spectrum2020 PDF 100 printed 69 and PDF 177 printed 146; banerjeedube PDF 23 printed 7; IANS 2026 capital-of-Bundelkhand usage)",
+    "Gwalior (spectrum2020 PDF 94 printed 63 Daulat Rao Scindia; revnotes PDF 20/21 printed 20/21; UNESCO tentative 2024-02-08)",
+    "Indore (revnotes PDF 20 'the Holkars of Indore'; banerjeedube PDF 34)",
+    "Bhopal (revnotes PDF 2 archives sentence ONLY; founder narrative unsupported)",
+    "Rewa (revnotes PDF 2 archives; Bagheli-dialect plateau sentence, mpg line 11943)",
+    "Nimar (Burhanpur and Chanderi textile centres, spectrum2020 PDF 106 printed 75; Nimari-dialect MCQ region file)"
+  ],
+  "visual_slots_planned": 6,
+  "current_affairs_as_of": "2026-11-27",
+  "zero_dash": true
+}
