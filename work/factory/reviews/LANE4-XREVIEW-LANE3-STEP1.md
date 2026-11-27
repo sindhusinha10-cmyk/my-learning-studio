@@ -74,7 +74,33 @@ Not confirmed, or requiring repair:
 7. MH-12 chapter 17 note says it falls before sheet 388. That reads as if the position were inferred. It is
    measurable at 371 and should be stated as measured.
 
-## 3. What I am not claiming
+## 3. Two independent AI second passes, and what they changed
+
+After I finished measuring, I ran two bounded subagent checks so that the review did not rest on one
+session's reading. Both wrote their own reports, both are committed beside this file, and neither is a
+human or scholarly review.
+
+Span recheck (deepai/gpt-6-luna, work/factory/reviews/lane3-recheck-spans.md): it re-opened Spectrum 2020
+chapters 10 and 11, Spectrum 2017 chapters 13 and 14, Banerjee-Dube chapter 6 and Tamil Nadu lesson 15.
+It returned three matches and one discrepancy, on Banerjee-Dube chapter 6, reporting that sheet 236
+carries no printed folio and that sheet 275 sits in the references. I checked both sheets myself. Sheet
+236 is the chapter opener and does indeed print no folio, which is a property of that book rather than a
+fault in the Lane 3 entry, and it means the printed start of 220 comes from the contents table rather
+than from the sheet. Sheet 275 does print 259 in its running head, but the page is a bibliography entry,
+so the printed span is correct while the chapter body ends before it. Recorded as a nuance for both lanes,
+not as a defect: Banerjee-Dube spans of this kind include the reference list in their printed range.
+
+Records check (deepai/claude-haiku-5-5, work/factory/reviews/lane3-schema-check.md): it confirmed the
+dash count, the missing stage fields and the accented Udaan key, and it found two contradictions I had
+not written down:
+- MH-09 says "All other books still unmapped" while the same file carries extracted entries for other books,
+  and MH-10 carries the same kind of note.
+- MH-12 records the Udaan book as PRINTED_ONLY with no page at all and a note saying no contents table was
+  read, so that chapter is listed under a book that contributed nothing.
+
+Both findings stand on the text of their records alone and are added to the repair list.
+
+## 4. What I am not claiming
 
 - I did not re-open Banerjee-Dube or Tamil Nadu for this review; those rows are checked against the book map,
   which is weaker than opening the sheet. If Chief wants sheet-level confirmation there, it is a short task.
@@ -84,8 +110,9 @@ Not confirmed, or requiring repair:
 - Nothing here is acceptance. They hold their own producer status and the Owner or the designated reviewer
   holds acceptance.
 
-## 4. Recommendation
+## 5. Recommendation
 
 Return as REVIEWED, accepted with two required repairs: the Udaan key spelling (item 5) and the MH-12 chapter
-17 status (item 1). Items 2, 3, 4, 6 and 7 should be repaired in the same pass because each is a one-line
+17 status (item 1). The two contradictions found in section 3 should go into the same repair request. Items
+2, 3, 4, 6 and 7 should also be repaired in the same pass because each is a one-line
 change and each removes a place where a later reader could be misled about how much was actually verified.
