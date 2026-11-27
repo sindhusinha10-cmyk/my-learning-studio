@@ -1617,6 +1617,852 @@
     "boundary_notes": [],
     "status": "RESULT_READY_PRODUCER_SIDE",
     "independent_acceptance": "PENDING",
-    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only",
+    "gap_closure_pass": "LANE4-SQUAD-5-4-GAP-CLOSURE-01",
+    "gap_closure_evidence": "work/factory/evidence/lane4/LANE4-STEP1-LOCATORS.json"
+  },
+  "step1_gap_closure": {
+    "pass": "LANE4-SQUAD-5-4-GAP-CLOSURE-01",
+    "chapter_id": "MH-15",
+    "chapter_title": "Second Phase Revolutionaries, Left, Peasant, Tribal and Labour Movements (1920-1945)",
+    "stage": "STEP1",
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "step2_started": false,
+    "baseline": "origin/arena/squad-5-4-modern-history ab3c805f, extended on the same squad branch",
+    "method": "pypdf text layer read sheet by sheet inside each chapter span; printed page and PDF sheet recorded together; no printed page derived from an offset except the constant Banerjee-Dube offset of +16 already in BOOK-MAP Revision 2",
+    "extractor": "work/factory/tools/lane4_step1_locator.py",
+    "evidence_file": "work/factory/evidence/lane4/LANE4-STEP1-LOCATORS.json",
+    "books": {
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pdf_sheets": 805,
+        "locator_unit": "PDF sheet plus printed page read from the sheet header",
+        "heading_capture": "CLEAN_SINGLE_COLUMN_HELVETIC_BOLD_11",
+        "units": [
+          {
+            "unit": 17,
+            "title_as_mapped": "Emergence of Swarajists, Socialist Ideas, Revolutionary Activities",
+            "printed_start_mapped": 379,
+            "opening_pdf_sheet": 404,
+            "sheet_span": [
+              404,
+              422
+            ],
+            "printed_span_observed": [
+              379,
+              397
+            ],
+            "opening_observed_printed": 379,
+            "sheets_with_verified_printed_page": "19/19",
+            "sections": [
+              {
+                "heading": "Genesis of Congress-Khilafat Swarajya Party",
+                "pdf_sheet": 404,
+                "printed": 379
+              },
+              {
+                "heading": "Swarajists’ Arguments",
+                "pdf_sheet": 405,
+                "printed": 380
+              },
+              {
+                "heading": "No-Changers’ Arguments",
+                "pdf_sheet": 405,
+                "printed": 380
+              },
+              {
+                "heading": "Agree to Disagree",
+                "pdf_sheet": 406,
+                "printed": 381
+              },
+              {
+                "heading": "The Swarajist Manifesto for Elections",
+                "pdf_sheet": 406,
+                "printed": 381
+              },
+              {
+                "heading": "Gandhi’s Attitude",
+                "pdf_sheet": 407,
+                "printed": 382
+              },
+              {
+                "heading": "Swarajist Activity in Councils",
+                "pdf_sheet": 407,
+                "printed": 382
+              },
+              {
+                "heading": "Constructive Work by No-Changers",
+                "pdf_sheet": 409,
+                "printed": 384
+              },
+              {
+                "heading": "Spread of Marxist and Socialist Ideas",
+                "pdf_sheet": 410,
+                "printed": 385
+              },
+              {
+                "heading": "Activism of Indian Youth",
+                "pdf_sheet": 412,
+                "printed": 387
+              },
+              {
+                "heading": "Peasants’ Agitations",
+                "pdf_sheet": 412,
+                "printed": 387
+              },
+              {
+                "heading": "Growth of Trade Unionism",
+                "pdf_sheet": 412,
+                "printed": 387
+              },
+              {
+                "heading": "Caste Movements",
+                "pdf_sheet": 412,
+                "printed": 387
+              },
+              {
+                "heading": "Revolutionary Activity with a Turn towards Socialism",
+                "pdf_sheet": 413,
+                "printed": 388
+              },
+              {
+                "heading": "Why Attraction for Revolutionary Activity after Non-Cooperation Movement",
+                "pdf_sheet": 413,
+                "printed": 388
+              },
+              {
+                "heading": "Major Influences",
+                "pdf_sheet": 414,
+                "printed": 389
+              },
+              {
+                "heading": "In Punjab-United Provinces-Bihar",
+                "pdf_sheet": 414,
+                "printed": 389
+              },
+              {
+                "heading": "In Bengal",
+                "pdf_sheet": 416,
+                "printed": 391
+              },
+              {
+                "heading": "Official Reaction",
+                "pdf_sheet": 419,
+                "printed": 394
+              },
+              {
+                "heading": "Ideological Rethinking",
+                "pdf_sheet": 419,
+                "printed": 394
+              }
+            ],
+            "anchor_terms": {
+              "Swarajists": {
+                "n_pages": 16,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 404,
+                    "printed": 379
+                  },
+                  {
+                    "pdf_sheet": 405,
+                    "printed": 380
+                  },
+                  {
+                    "pdf_sheet": 406,
+                    "printed": 381
+                  },
+                  {
+                    "pdf_sheet": 407,
+                    "printed": 382
+                  }
+                ]
+              },
+              "No-Changers": {
+                "n_pages": 7,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 404,
+                    "printed": 379
+                  },
+                  {
+                    "pdf_sheet": 405,
+                    "printed": 380
+                  },
+                  {
+                    "pdf_sheet": 409,
+                    "printed": 384
+                  },
+                  {
+                    "pdf_sheet": 410,
+                    "printed": 385
+                  }
+                ]
+              },
+              "Responsivists": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 408,
+                    "printed": 383
+                  }
+                ]
+              },
+              "Hindustan Socialist Republican Association": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 414,
+                    "printed": 389
+                  },
+                  {
+                    "pdf_sheet": 415,
+                    "printed": 390
+                  }
+                ]
+              },
+              "Bhagat Singh": {
+                "n_pages": 7,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 414,
+                    "printed": 389
+                  },
+                  {
+                    "pdf_sheet": 415,
+                    "printed": 390
+                  },
+                  {
+                    "pdf_sheet": 416,
+                    "printed": 391
+                  },
+                  {
+                    "pdf_sheet": 419,
+                    "printed": 394
+                  }
+                ]
+              },
+              "All India Trade Union Congress": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 412,
+                    "printed": 387
+                  }
+                ]
+              },
+              "Simon Commission": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 415,
+                    "printed": 390
+                  }
+                ]
+              }
+            },
+            "shared_across": [
+              "MH-13",
+              "MH-15"
+            ]
+          },
+          {
+            "unit": 31,
+            "title_as_mapped": "Peasant Movements 1857-1947",
+            "printed_start_mapped": 644,
+            "opening_pdf_sheet": 667,
+            "sheet_span": [
+              667,
+              679
+            ],
+            "printed_span_observed": [
+              644,
+              656
+            ],
+            "opening_observed_printed": 644,
+            "sheets_with_verified_printed_page": "13/13",
+            "sections": [
+              {
+                "heading": "Indigo Revolt (1859-60)",
+                "pdf_sheet": 668,
+                "printed": 645
+              },
+              {
+                "heading": "Pabna Agrarian Leagues",
+                "pdf_sheet": 669,
+                "printed": 646
+              },
+              {
+                "heading": "Deccan Riots",
+                "pdf_sheet": 669,
+                "printed": 646
+              },
+              {
+                "heading": "The Kisan Sabha Movement",
+                "pdf_sheet": 671,
+                "printed": 648
+              },
+              {
+                "heading": "Eka Movement",
+                "pdf_sheet": 672,
+                "printed": 649
+              },
+              {
+                "heading": "Mappila Revolt",
+                "pdf_sheet": 673,
+                "printed": 650
+              },
+              {
+                "heading": "Bardoli Satyagraha",
+                "pdf_sheet": 673,
+                "printed": 650
+              },
+              {
+                "heading": "The All India Kisan Congress/Sabha",
+                "pdf_sheet": 675,
+                "printed": 652
+              },
+              {
+                "heading": "Under Congress Ministries",
+                "pdf_sheet": 675,
+                "printed": 652
+              },
+              {
+                "heading": "During the War",
+                "pdf_sheet": 676,
+                "printed": 653
+              },
+              {
+                "heading": "Post-War Phase",
+                "pdf_sheet": 677,
+                "printed": 654
+              }
+            ],
+            "anchor_terms": {
+              "Indigo Revolt": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 668,
+                    "printed": 645
+                  }
+                ]
+              },
+              "Kisan Sabha": {
+                "n_pages": 4,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 671,
+                    "printed": 648
+                  },
+                  {
+                    "pdf_sheet": 672,
+                    "printed": 649
+                  },
+                  {
+                    "pdf_sheet": 676,
+                    "printed": 653
+                  },
+                  {
+                    "pdf_sheet": 677,
+                    "printed": 654
+                  }
+                ]
+              },
+              "Eka Movement": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 672,
+                    "printed": 649
+                  }
+                ]
+              },
+              "Bardoli": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 673,
+                    "printed": 650
+                  },
+                  {
+                    "pdf_sheet": 674,
+                    "printed": 651
+                  }
+                ]
+              },
+              "All India Kisan Congress": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 675,
+                    "printed": 652
+                  }
+                ]
+              },
+              "Peasant Movements": {
+                "n_pages": 10,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 667,
+                    "printed": 644
+                  },
+                  {
+                    "pdf_sheet": 668,
+                    "printed": 645
+                  },
+                  {
+                    "pdf_sheet": 670,
+                    "printed": 647
+                  },
+                  {
+                    "pdf_sheet": 671,
+                    "printed": 648
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "unit": 32,
+            "title_as_mapped": "The Movement of the Working Class",
+            "printed_start_mapped": 657,
+            "opening_pdf_sheet": 680,
+            "sheet_span": [
+              680,
+              686
+            ],
+            "printed_span_observed": [
+              657,
+              662
+            ],
+            "opening_observed_printed": 657,
+            "sheets_with_verified_printed_page": "6/7",
+            "sections": [
+              {
+                "heading": "The AITUC",
+                "pdf_sheet": 682,
+                "printed": 659
+              },
+              {
+                "heading": "The Trade Union Act, 1926",
+                "pdf_sheet": 683,
+                "printed": 660
+              },
+              {
+                "heading": "Late 1920s",
+                "pdf_sheet": 683,
+                "printed": 660
+              },
+              {
+                "heading": "Meerut Conspiracy Case (1929)",
+                "pdf_sheet": 684,
+                "printed": 661
+              },
+              {
+                "heading": "Under Congress Ministries",
+                "pdf_sheet": 684,
+                "printed": 661
+              }
+            ],
+            "anchor_terms": {
+              "Trade Union": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 682,
+                    "printed": 659
+                  },
+                  {
+                    "pdf_sheet": 683,
+                    "printed": 660
+                  },
+                  {
+                    "pdf_sheet": 684,
+                    "printed": 661
+                  }
+                ]
+              },
+              "All India Trade Union Congress": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 682,
+                    "printed": 659
+                  }
+                ]
+              },
+              "Working Class": {
+                "n_pages": 4,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 680,
+                    "printed": 657
+                  },
+                  {
+                    "pdf_sheet": 682,
+                    "printed": 659
+                  },
+                  {
+                    "pdf_sheet": 684,
+                    "printed": 661
+                  },
+                  {
+                    "pdf_sheet": 685,
+                    "printed": 662
+                  }
+                ]
+              },
+              "Bombay": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 681,
+                    "printed": 658
+                  },
+                  {
+                    "pdf_sheet": 683,
+                    "printed": 660
+                  },
+                  {
+                    "pdf_sheet": 685,
+                    "printed": 662
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pdf_sheets": 481,
+        "locator_unit": "printed page read from the sheet; PDF sheet recorded alongside",
+        "heading_capture": "NO_SUBSECTION_HEADINGS_IN_TEXT_LAYER",
+        "units": [
+          {
+            "unit": 9,
+            "title_as_mapped": "Many Pathways of a Nation",
+            "printed_start_mapped": 346,
+            "opening_pdf_sheet": 362,
+            "sheet_span": [
+              362,
+              401
+            ],
+            "printed_span_observed": [
+              348,
+              385
+            ],
+            "opening_observed_printed": null,
+            "sheets_with_verified_printed_page": "38/40",
+            "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis.",
+            "anchor_terms": {
+              "Congress": {
+                "n_pages": 35,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 362,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 363,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 364,
+                    "printed": 348
+                  },
+                  {
+                    "pdf_sheet": 365,
+                    "printed": 349
+                  }
+                ]
+              },
+              "Muslim League": {
+                "n_pages": 15,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 362,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 364,
+                    "printed": 348
+                  },
+                  {
+                    "pdf_sheet": 365,
+                    "printed": 349
+                  },
+                  {
+                    "pdf_sheet": 366,
+                    "printed": 350
+                  }
+                ]
+              },
+              "Labour": {
+                "n_pages": 16,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 362,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 368,
+                    "printed": 352
+                  },
+                  {
+                    "pdf_sheet": 371,
+                    "printed": 355
+                  },
+                  {
+                    "pdf_sheet": 379,
+                    "printed": 363
+                  }
+                ]
+              },
+              "Socialist": {
+                "n_pages": 9,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 365,
+                    "printed": 349
+                  },
+                  {
+                    "pdf_sheet": 381,
+                    "printed": 365
+                  },
+                  {
+                    "pdf_sheet": 382,
+                    "printed": 366
+                  },
+                  {
+                    "pdf_sheet": 383,
+                    "printed": 367
+                  }
+                ]
+              },
+              "Provincial": {
+                "n_pages": 16,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 362,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 364,
+                    "printed": 348
+                  },
+                  {
+                    "pdf_sheet": 365,
+                    "printed": 349
+                  },
+                  {
+                    "pdf_sheet": 366,
+                    "printed": 350
+                  }
+                ]
+              },
+              "Ambedkar": {
+                "n_pages": 18,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 368,
+                    "printed": 352
+                  },
+                  {
+                    "pdf_sheet": 370,
+                    "printed": 354
+                  },
+                  {
+                    "pdf_sheet": 371,
+                    "printed": 355
+                  },
+                  {
+                    "pdf_sheet": 372,
+                    "printed": 356
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pdf_sheets": 203,
+        "locator_unit": "PDF sheet plus the printed page pair printed on that sheet",
+        "heading_capture": "BOLD_RUNS_MAY_MERGE_COLUMNS_AND_INLINE_BOLD",
+        "units": []
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pdf_sheets": 104,
+        "locator_unit": "PDF sheet plus printed page read from the sheet footer",
+        "heading_capture": "BOLD_RUNS_MAY_MERGE_COLUMNS_AND_INLINE_BOLD",
+        "units": [
+          {
+            "unit": 17,
+            "title_as_mapped": "The Movement of the Working Class",
+            "printed_start_mapped": 70,
+            "opening_pdf_sheet": 74,
+            "sheet_span": [
+              74,
+              75
+            ],
+            "printed_span_observed": [
+              70,
+              71
+            ],
+            "opening_observed_printed": 70,
+            "sheets_with_verified_printed_page": "2/2",
+            "sections": [
+              {
+                "heading": "PROBLEMS OF INDIAN WORKING CLASS CONTRIBUTION O EFFORTS FOR REFORM OF LABOR CO YEAR EFFORTS",
+                "pdf_sheet": 74,
+                "printed": 70
+              },
+              {
+                "heading": "STUDENT NOTES:",
+                "pdf_sheet": 75,
+                "printed": 71
+              }
+            ],
+            "anchor_terms": {
+              "Trade Union": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 74,
+                    "printed": 70
+                  },
+                  {
+                    "pdf_sheet": 75,
+                    "printed": 71
+                  }
+                ]
+              },
+              "Working Class": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 74,
+                    "printed": 70
+                  }
+                ]
+              },
+              "AITUC": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 75,
+                    "printed": 71
+                  }
+                ]
+              },
+              "Strike": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 74,
+                    "printed": 70
+                  },
+                  {
+                    "pdf_sheet": 75,
+                    "printed": 71
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ocr_pending": [
+      {
+        "source": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "state": "OCR_PENDING",
+        "observed": "616 sheets; about 73 characters of text per sheet, so the body is image only",
+        "opens": [
+          "MH-13",
+          "MH-14",
+          "MH-15",
+          "MH-16"
+        ]
+      },
+      {
+        "source": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+        "state": "OCR_PENDING",
+        "observed": "Latin header reads, body is custom-coded glyphs and not readable text",
+        "theme_needed": "Theme 13, Mahatma Gandhi and the Nationalist Movement, the body of the theme",
+        "opens": [
+          "MH-13",
+          "MH-14",
+          "MH-16"
+        ]
+      },
+      {
+        "source": "history/resource/modern/10.ModernHistory-1927-35supM.pdf",
+        "state": "OCR_PENDING",
+        "observed": "29 sheets, zero text on every sampled sheet",
+        "opens": [
+          "MH-13"
+        ]
+      },
+      {
+        "source": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+        "state": "OCR_PENDING",
+        "observed": "30 sheets, zero text on every sampled sheet",
+        "opens": [
+          "MH-14",
+          "MH-16"
+        ]
+      },
+      {
+        "source": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+        "state": "OCR_PENDING",
+        "observed": "2 sheets, zero text on every sampled sheet",
+        "opens": [
+          "MH-15"
+        ]
+      }
+    ],
+    "blocked_missing_corpus": [
+      {
+        "source": "history/resource/mp_gk/",
+        "state": "BLOCKED_MISSING_CORPUS",
+        "observed": "the directory is absent from this checkout and from the squad branch tree",
+        "unserved_topics": [
+          "1930 Jungle Satyagraha",
+          "1931 Charan Paduka incident",
+          "1938 CP and Berar Khare ministry crisis",
+          "1939 Tripuri Congress session",
+          "1942 MP Quit India movement"
+        ],
+        "opens": [
+          "MH-13",
+          "MH-14",
+          "MH-16"
+        ]
+      }
+    ],
+    "limits": [
+      "A located heading or term is a position, not a fact and not a summary.",
+      "No passage was read for meaning in this pass, so nothing here supports a claim yet.",
+      "Heading capture from bold runs can merge two columns in the Tamil Nadu and Udaan files; Spectrum 2017 headings are single column.",
+      "Banerjee-Dube prints no subsection heading in its body text layer, so subsection locators for that book are thematic anchors only."
+    ],
+    "gaps_closed_this_pass": [
+      "Spectrum 2017",
+      "Banerjee-Dube",
+      "TN Class 12",
+      "Udaan 2021"
+    ],
+    "gaps_remaining": [
+      "B_L_Grover (OCR_PENDING)",
+      "NCERT body (OCR_PENDING)",
+      "Slide PDFs 10/11/15 (OCR_PENDING)",
+      "mp_gk (BLOCKED_MISSING_CORPUS)"
+    ]
   }
 }

@@ -1,0 +1,6297 @@
+{
+ "squad": "squad-5-4-modern-history",
+ "lane": "Lane 4 / MH-13..MH-16",
+ "scope": "STEP1 only",
+ "method_note": "Locators are observed text-layer positions. A heading or term located here is not a verified fact. Printed pages were read off the sheet itself; the only offset reused is the constant Banerjee-Dube offset of +16 already recorded in BOOK-MAP Revision 2.",
+ "books": {
+  "spectrum_2017": {
+   "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+   "pdf_sheets": 805,
+   "locator_unit": "PDF sheet plus printed page read from the sheet header",
+   "edition_note": "2017 printing; 2020 printed page numbers are never used here",
+   "heading_capture": "CLEAN_SINGLE_COLUMN_HELVETIC_BOLD_11",
+   "text_layer_note": "heading text repaired from cp1252-mangled UTF-8 and dashes rendered as hyphens",
+   "chapters": [
+    {
+     "unit": 17,
+     "title_as_mapped": "Emergence of Swarajists, Socialist Ideas, Revolutionary Activities",
+     "printed_start_mapped": 379,
+     "opening_pdf_sheet": 404,
+     "sheet_span_used": [
+      404,
+      422
+     ],
+     "opening_observed": {
+      "printed": 379,
+      "printed_pair": null,
+      "first_line": "Emergence of Swarajists, Socialist Ideas, ... 379 17 379 Emergence of Swarajists, Socialist Ideas, Revolutiona",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 404,
+       "printed": 379
+      },
+      {
+       "pdf_sheet": 405,
+       "printed": 380
+      },
+      {
+       "pdf_sheet": 406,
+       "printed": 381
+      },
+      {
+       "pdf_sheet": 407,
+       "printed": 382
+      },
+      {
+       "pdf_sheet": 408,
+       "printed": 383
+      },
+      {
+       "pdf_sheet": 409,
+       "printed": 384
+      },
+      {
+       "pdf_sheet": 410,
+       "printed": 385
+      },
+      {
+       "pdf_sheet": 411,
+       "printed": 386
+      },
+      {
+       "pdf_sheet": 412,
+       "printed": 387
+      },
+      {
+       "pdf_sheet": 413,
+       "printed": 388
+      },
+      {
+       "pdf_sheet": 414,
+       "printed": 389
+      },
+      {
+       "pdf_sheet": 415,
+       "printed": 390
+      },
+      {
+       "pdf_sheet": 416,
+       "printed": 391
+      },
+      {
+       "pdf_sheet": 417,
+       "printed": 392
+      },
+      {
+       "pdf_sheet": 418,
+       "printed": 393
+      },
+      {
+       "pdf_sheet": 419,
+       "printed": 394
+      },
+      {
+       "pdf_sheet": 420,
+       "printed": 395
+      },
+      {
+       "pdf_sheet": 421,
+       "printed": 396
+      },
+      {
+       "pdf_sheet": 422,
+       "printed": 397
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Genesis of Congress-Khilafat Swarajya Party",
+       "pdf_sheet": 404,
+       "printed": 379
+      },
+      {
+       "heading": "Swarajists’ Arguments",
+       "pdf_sheet": 405,
+       "printed": 380
+      },
+      {
+       "heading": "No-Changers’ Arguments",
+       "pdf_sheet": 405,
+       "printed": 380
+      },
+      {
+       "heading": "Agree to Disagree",
+       "pdf_sheet": 406,
+       "printed": 381
+      },
+      {
+       "heading": "The Swarajist Manifesto for Elections",
+       "pdf_sheet": 406,
+       "printed": 381
+      },
+      {
+       "heading": "Gandhi’s Attitude",
+       "pdf_sheet": 407,
+       "printed": 382
+      },
+      {
+       "heading": "Swarajist Activity in Councils",
+       "pdf_sheet": 407,
+       "printed": 382
+      },
+      {
+       "heading": "Constructive Work by No-Changers",
+       "pdf_sheet": 409,
+       "printed": 384
+      },
+      {
+       "heading": "Spread of Marxist and Socialist Ideas",
+       "pdf_sheet": 410,
+       "printed": 385
+      },
+      {
+       "heading": "Activism of Indian Youth",
+       "pdf_sheet": 412,
+       "printed": 387
+      },
+      {
+       "heading": "Peasants’ Agitations",
+       "pdf_sheet": 412,
+       "printed": 387
+      },
+      {
+       "heading": "Growth of Trade Unionism",
+       "pdf_sheet": 412,
+       "printed": 387
+      },
+      {
+       "heading": "Caste Movements",
+       "pdf_sheet": 412,
+       "printed": 387
+      },
+      {
+       "heading": "Revolutionary Activity with a Turn towards Socialism",
+       "pdf_sheet": 413,
+       "printed": 388
+      },
+      {
+       "heading": "Why Attraction for Revolutionary Activity after Non-Cooperation Movement",
+       "pdf_sheet": 413,
+       "printed": 388
+      },
+      {
+       "heading": "Major Influences",
+       "pdf_sheet": 414,
+       "printed": 389
+      },
+      {
+       "heading": "In Punjab-United Provinces-Bihar",
+       "pdf_sheet": 414,
+       "printed": 389
+      },
+      {
+       "heading": "In Bengal",
+       "pdf_sheet": 416,
+       "printed": 391
+      },
+      {
+       "heading": "Official Reaction",
+       "pdf_sheet": 419,
+       "printed": 394
+      },
+      {
+       "heading": "Ideological Rethinking",
+       "pdf_sheet": 419,
+       "printed": 394
+      }
+     ],
+     "anchor_terms": {
+      "Swarajists": {
+       "n_pages": 16,
+       "first_locations": [
+        {
+         "pdf_sheet": 404,
+         "printed": 379
+        },
+        {
+         "pdf_sheet": 405,
+         "printed": 380
+        },
+        {
+         "pdf_sheet": 406,
+         "printed": 381
+        },
+        {
+         "pdf_sheet": 407,
+         "printed": 382
+        },
+        {
+         "pdf_sheet": 408,
+         "printed": 383
+        },
+        {
+         "pdf_sheet": 409,
+         "printed": 384
+        },
+        {
+         "pdf_sheet": 410,
+         "printed": 385
+        },
+        {
+         "pdf_sheet": 411,
+         "printed": 386
+        },
+        {
+         "pdf_sheet": 412,
+         "printed": 387
+        },
+        {
+         "pdf_sheet": 413,
+         "printed": 388
+        },
+        {
+         "pdf_sheet": 414,
+         "printed": 389
+        },
+        {
+         "pdf_sheet": 416,
+         "printed": 391
+        }
+       ]
+      },
+      "No-Changers": {
+       "n_pages": 7,
+       "first_locations": [
+        {
+         "pdf_sheet": 404,
+         "printed": 379
+        },
+        {
+         "pdf_sheet": 405,
+         "printed": 380
+        },
+        {
+         "pdf_sheet": 409,
+         "printed": 384
+        },
+        {
+         "pdf_sheet": 410,
+         "printed": 385
+        },
+        {
+         "pdf_sheet": 411,
+         "printed": 386
+        },
+        {
+         "pdf_sheet": 413,
+         "printed": 388
+        },
+        {
+         "pdf_sheet": 421,
+         "printed": 396
+        }
+       ]
+      },
+      "Responsivists": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 408,
+         "printed": 383
+        }
+       ]
+      },
+      "Hindustan Socialist Republican Association": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 414,
+         "printed": 389
+        },
+        {
+         "pdf_sheet": 415,
+         "printed": 390
+        }
+       ]
+      },
+      "Bhagat Singh": {
+       "n_pages": 7,
+       "first_locations": [
+        {
+         "pdf_sheet": 414,
+         "printed": 389
+        },
+        {
+         "pdf_sheet": 415,
+         "printed": 390
+        },
+        {
+         "pdf_sheet": 416,
+         "printed": 391
+        },
+        {
+         "pdf_sheet": 419,
+         "printed": 394
+        },
+        {
+         "pdf_sheet": 420,
+         "printed": 395
+        },
+        {
+         "pdf_sheet": 421,
+         "printed": 396
+        },
+        {
+         "pdf_sheet": 422,
+         "printed": 397
+        }
+       ]
+      },
+      "All India Trade Union Congress": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 412,
+         "printed": 387
+        }
+       ]
+      },
+      "Simon Commission": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 415,
+         "printed": 390
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 18,
+     "title_as_mapped": "Simon Commission and the Nehru Report",
+     "printed_start_mapped": 398,
+     "opening_pdf_sheet": 423,
+     "sheet_span_used": [
+      423,
+      432
+     ],
+     "opening_observed": {
+      "printed": 398,
+      "printed_pair": null,
+      "first_line": "398 A Brief History of Modern India 18 398 Simon Commission and the Nehru Report Appointment of the Indian Sta",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 423,
+       "printed": 398
+      },
+      {
+       "pdf_sheet": 424,
+       "printed": 399
+      },
+      {
+       "pdf_sheet": 425,
+       "printed": 400
+      },
+      {
+       "pdf_sheet": 426,
+       "printed": 401
+      },
+      {
+       "pdf_sheet": 427,
+       "printed": 402
+      },
+      {
+       "pdf_sheet": 428,
+       "printed": 403
+      },
+      {
+       "pdf_sheet": 429,
+       "printed": 404
+      },
+      {
+       "pdf_sheet": 430,
+       "printed": 405
+      },
+      {
+       "pdf_sheet": 431,
+       "printed": 406
+      },
+      {
+       "pdf_sheet": 432,
+       "printed": 407
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Indian Response",
+       "pdf_sheet": 424,
+       "printed": 399
+      },
+      {
+       "heading": "Police Repression",
+       "pdf_sheet": 426,
+       "printed": 401
+      },
+      {
+       "heading": "Impact of Appointment of Simon Commission on the National Movement",
+       "pdf_sheet": 426,
+       "printed": 401
+      },
+      {
+       "heading": "The Simon Commission Recommendations",
+       "pdf_sheet": 427,
+       "printed": 402
+      },
+      {
+       "heading": "Main Recommendations",
+       "pdf_sheet": 428,
+       "printed": 403
+      },
+      {
+       "heading": "The Muslim and Hindu Communal Responses",
+       "pdf_sheet": 429,
+       "printed": 404
+      },
+      {
+       "heading": "Amendments Proposed by Jinnah",
+       "pdf_sheet": 431,
+       "printed": 406
+      },
+      {
+       "heading": "Nehru Report Found Unsatisfactory",
+       "pdf_sheet": 432,
+       "printed": 407
+      }
+     ],
+     "anchor_terms": {
+      "Simon Commission": {
+       "n_pages": 8,
+       "first_locations": [
+        {
+         "pdf_sheet": 423,
+         "printed": 398
+        },
+        {
+         "pdf_sheet": 424,
+         "printed": 399
+        },
+        {
+         "pdf_sheet": 425,
+         "printed": 400
+        },
+        {
+         "pdf_sheet": 426,
+         "printed": 401
+        },
+        {
+         "pdf_sheet": 427,
+         "printed": 402
+        },
+        {
+         "pdf_sheet": 428,
+         "printed": 403
+        },
+        {
+         "pdf_sheet": 430,
+         "printed": 405
+        },
+        {
+         "pdf_sheet": 432,
+         "printed": 407
+        }
+       ]
+      },
+      "Nehru Report": {
+       "n_pages": 8,
+       "first_locations": [
+        {
+         "pdf_sheet": 423,
+         "printed": 398
+        },
+        {
+         "pdf_sheet": 424,
+         "printed": 399
+        },
+        {
+         "pdf_sheet": 426,
+         "printed": 401
+        },
+        {
+         "pdf_sheet": 428,
+         "printed": 403
+        },
+        {
+         "pdf_sheet": 429,
+         "printed": 404
+        },
+        {
+         "pdf_sheet": 430,
+         "printed": 405
+        },
+        {
+         "pdf_sheet": 431,
+         "printed": 406
+        },
+        {
+         "pdf_sheet": 432,
+         "printed": 407
+        }
+       ]
+      },
+      "Delhi Muslim Proposals": {
+       "n_pages": 0,
+       "first_locations": []
+      },
+      "Fourteen Points": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 431,
+         "printed": 406
+        }
+       ]
+      },
+      "Poorna Swaraj": {
+       "n_pages": 0,
+       "first_locations": []
+      },
+      "Lahore Session": {
+       "n_pages": 0,
+       "first_locations": []
+      },
+      "Deepavali Declaration": {
+       "n_pages": 0,
+       "first_locations": []
+      }
+     }
+    },
+    {
+     "unit": 19,
+     "title_as_mapped": "Civil Disobedience Movement and Round Table Conferences",
+     "printed_start_mapped": 408,
+     "opening_pdf_sheet": 433,
+     "sheet_span_used": [
+      433,
+      472
+     ],
+     "opening_observed": {
+      "printed": 408,
+      "printed_pair": null,
+      "first_line": "408 A Brief History of Modern India 19 408 Civil Disobedience Movement and Round Table Conferences The Run-up ",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 433,
+       "printed": 408
+      },
+      {
+       "pdf_sheet": 434,
+       "printed": 409
+      },
+      {
+       "pdf_sheet": 435,
+       "printed": 410
+      },
+      {
+       "pdf_sheet": 436,
+       "printed": 411
+      },
+      {
+       "pdf_sheet": 437,
+       "printed": 412
+      },
+      {
+       "pdf_sheet": 438,
+       "printed": 413
+      },
+      {
+       "pdf_sheet": 439,
+       "printed": 414
+      },
+      {
+       "pdf_sheet": 440,
+       "printed": 415
+      },
+      {
+       "pdf_sheet": 441,
+       "printed": 416
+      },
+      {
+       "pdf_sheet": 442,
+       "printed": 417
+      },
+      {
+       "pdf_sheet": 443,
+       "printed": 418
+      },
+      {
+       "pdf_sheet": 444,
+       "printed": 419
+      },
+      {
+       "pdf_sheet": 445,
+       "printed": 420
+      },
+      {
+       "pdf_sheet": 446,
+       "printed": 421
+      },
+      {
+       "pdf_sheet": 447,
+       "printed": 422
+      },
+      {
+       "pdf_sheet": 448,
+       "printed": 423
+      },
+      {
+       "pdf_sheet": 449,
+       "printed": 424
+      },
+      {
+       "pdf_sheet": 450,
+       "printed": 425
+      },
+      {
+       "pdf_sheet": 451,
+       "printed": 426
+      },
+      {
+       "pdf_sheet": 452,
+       "printed": 427
+      },
+      {
+       "pdf_sheet": 453,
+       "printed": 428
+      },
+      {
+       "pdf_sheet": 454,
+       "printed": 429
+      },
+      {
+       "pdf_sheet": 455,
+       "printed": 430
+      },
+      {
+       "pdf_sheet": 456,
+       "printed": 431
+      },
+      {
+       "pdf_sheet": 457,
+       "printed": 432
+      },
+      {
+       "pdf_sheet": 458,
+       "printed": 433
+      },
+      {
+       "pdf_sheet": 459,
+       "printed": 434
+      },
+      {
+       "pdf_sheet": 460,
+       "printed": 435
+      },
+      {
+       "pdf_sheet": 461,
+       "printed": 436
+      },
+      {
+       "pdf_sheet": 462,
+       "printed": 437
+      },
+      {
+       "pdf_sheet": 463,
+       "printed": 438
+      },
+      {
+       "pdf_sheet": 464,
+       "printed": 439
+      },
+      {
+       "pdf_sheet": 465,
+       "printed": 440
+      },
+      {
+       "pdf_sheet": 466,
+       "printed": 441
+      },
+      {
+       "pdf_sheet": 467,
+       "printed": 442
+      },
+      {
+       "pdf_sheet": 468,
+       "printed": 443
+      },
+      {
+       "pdf_sheet": 469,
+       "printed": 444
+      },
+      {
+       "pdf_sheet": 470,
+       "printed": 445
+      },
+      {
+       "pdf_sheet": 471,
+       "printed": 446
+      },
+      {
+       "pdf_sheet": 472,
+       "printed": 447
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Calcutta Session of Congress",
+       "pdf_sheet": 433,
+       "printed": 408
+      },
+      {
+       "heading": "Political Activity during 1929",
+       "pdf_sheet": 434,
+       "printed": 409
+      },
+      {
+       "heading": "Irwin’s Declaration (October 31, 1929)",
+       "pdf_sheet": 434,
+       "printed": 409
+      },
+      {
+       "heading": "Delhi Manifesto",
+       "pdf_sheet": 435,
+       "printed": 410
+      },
+      {
+       "heading": "Lahore Congress and Purna Swaraj",
+       "pdf_sheet": 435,
+       "printed": 410
+      },
+      {
+       "heading": "January 26, 1930: the Independence Pledge",
+       "pdf_sheet": 437,
+       "printed": 412
+      },
+      {
+       "heading": "Gandhi’s Eleven Demands",
+       "pdf_sheet": 438,
+       "printed": 413
+      },
+      {
+       "heading": "Why Salt was Chosen as the Important Theme",
+       "pdf_sheet": 439,
+       "printed": 414
+      },
+      {
+       "heading": "Dandi March (March 12-April 6, 1930)",
+       "pdf_sheet": 439,
+       "printed": 414
+      },
+      {
+       "heading": "Spread of Salt Disobedience",
+       "pdf_sheet": 440,
+       "printed": 415
+      },
+      {
+       "heading": "Impact of Agitation",
+       "pdf_sheet": 445,
+       "printed": 420
+      },
+      {
+       "heading": "Extent of Mass Participation",
+       "pdf_sheet": 445,
+       "printed": 420
+      },
+      {
+       "heading": "Government Response-Efforts for Truce",
+       "pdf_sheet": 446,
+       "printed": 421
+      },
+      {
+       "heading": "Gandhi-Irwin Pact",
+       "pdf_sheet": 447,
+       "printed": 422
+      },
+      {
+       "heading": "Evaluation of Civil Disobedience Movement",
+       "pdf_sheet": 448,
+       "printed": 423
+      },
+      {
+       "heading": "Congress Resolutions at Karachi",
+       "pdf_sheet": 450,
+       "printed": 425
+      },
+      {
+       "heading": "First Round Table Conference",
+       "pdf_sheet": 451,
+       "printed": 426
+      },
+      {
+       "heading": "Second Round Table Conference",
+       "pdf_sheet": 453,
+       "printed": 428
+      },
+      {
+       "heading": "Third Round Table Conference",
+       "pdf_sheet": 456,
+       "printed": 431
+      },
+      {
+       "heading": "During Truce Period (March-December 1931)",
+       "pdf_sheet": 457,
+       "printed": 432
+      },
+      {
+       "heading": "Changed Government Attitude After Second RTC",
+       "pdf_sheet": 457,
+       "printed": 432
+      },
+      {
+       "heading": "Government Action",
+       "pdf_sheet": 458,
+       "printed": 433
+      },
+      {
+       "heading": "Popular Response",
+       "pdf_sheet": 458,
+       "printed": 433
+      },
+      {
+       "heading": "Main Provisions of the Communal Award",
+       "pdf_sheet": 460,
+       "printed": 435
+      },
+      {
+       "heading": "Congress Stand",
+       "pdf_sheet": 461,
+       "printed": 436
+      },
+      {
+       "heading": "Gandhi’s Response",
+       "pdf_sheet": 461,
+       "printed": 436
+      },
+      {
+       "heading": "Poona Pact",
+       "pdf_sheet": 462,
+       "printed": 437
+      },
+      {
+       "heading": "Impact of Poona Pact on Dalits",
+       "pdf_sheet": 462,
+       "printed": 437
+      }
+     ],
+     "anchor_terms": {
+      "Civil Disobedience Movement": {
+       "n_pages": 13,
+       "first_locations": [
+        {
+         "pdf_sheet": 433,
+         "printed": 408
+        },
+        {
+         "pdf_sheet": 438,
+         "printed": 413
+        },
+        {
+         "pdf_sheet": 440,
+         "printed": 415
+        },
+        {
+         "pdf_sheet": 445,
+         "printed": 420
+        },
+        {
+         "pdf_sheet": 448,
+         "printed": 423
+        },
+        {
+         "pdf_sheet": 449,
+         "printed": 424
+        },
+        {
+         "pdf_sheet": 456,
+         "printed": 431
+        },
+        {
+         "pdf_sheet": 457,
+         "printed": 432
+        },
+        {
+         "pdf_sheet": 458,
+         "printed": 433
+        },
+        {
+         "pdf_sheet": 459,
+         "printed": 434
+        },
+        {
+         "pdf_sheet": 464,
+         "printed": 439
+        },
+        {
+         "pdf_sheet": 471,
+         "printed": 446
+        }
+       ]
+      },
+      "Dandi": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 439,
+         "printed": 414
+        },
+        {
+         "pdf_sheet": 440,
+         "printed": 415
+        },
+        {
+         "pdf_sheet": 449,
+         "printed": 424
+        },
+        {
+         "pdf_sheet": 471,
+         "printed": 446
+        }
+       ]
+      },
+      "Gandhi-Irwin Pact": {
+       "n_pages": 5,
+       "first_locations": [
+        {
+         "pdf_sheet": 447,
+         "printed": 422
+        },
+        {
+         "pdf_sheet": 448,
+         "printed": 423
+        },
+        {
+         "pdf_sheet": 450,
+         "printed": 425
+        },
+        {
+         "pdf_sheet": 453,
+         "printed": 428
+        },
+        {
+         "pdf_sheet": 471,
+         "printed": 446
+        }
+       ]
+      },
+      "Round Table Conference": {
+       "n_pages": 28,
+       "first_locations": [
+        {
+         "pdf_sheet": 433,
+         "printed": 408
+        },
+        {
+         "pdf_sheet": 434,
+         "printed": 409
+        },
+        {
+         "pdf_sheet": 435,
+         "printed": 410
+        },
+        {
+         "pdf_sheet": 436,
+         "printed": 411
+        },
+        {
+         "pdf_sheet": 438,
+         "printed": 413
+        },
+        {
+         "pdf_sheet": 440,
+         "printed": 415
+        },
+        {
+         "pdf_sheet": 442,
+         "printed": 417
+        },
+        {
+         "pdf_sheet": 444,
+         "printed": 419
+        },
+        {
+         "pdf_sheet": 446,
+         "printed": 421
+        },
+        {
+         "pdf_sheet": 447,
+         "printed": 422
+        },
+        {
+         "pdf_sheet": 448,
+         "printed": 423
+        },
+        {
+         "pdf_sheet": 450,
+         "printed": 425
+        }
+       ]
+      },
+      "Communal Award": {
+       "n_pages": 6,
+       "first_locations": [
+        {
+         "pdf_sheet": 456,
+         "printed": 431
+        },
+        {
+         "pdf_sheet": 459,
+         "printed": 434
+        },
+        {
+         "pdf_sheet": 460,
+         "printed": 435
+        },
+        {
+         "pdf_sheet": 461,
+         "printed": 436
+        },
+        {
+         "pdf_sheet": 462,
+         "printed": 437
+        },
+        {
+         "pdf_sheet": 472,
+         "printed": 447
+        }
+       ]
+      },
+      "Poona Pact": {
+       "n_pages": 6,
+       "first_locations": [
+        {
+         "pdf_sheet": 459,
+         "printed": 434
+        },
+        {
+         "pdf_sheet": 461,
+         "printed": 436
+        },
+        {
+         "pdf_sheet": 462,
+         "printed": 437
+        },
+        {
+         "pdf_sheet": 463,
+         "printed": 438
+        },
+        {
+         "pdf_sheet": 464,
+         "printed": 439
+        },
+        {
+         "pdf_sheet": 472,
+         "printed": 447
+        }
+       ]
+      },
+      "Karachi Session": {
+       "n_pages": 0,
+       "first_locations": []
+      }
+     }
+    },
+    {
+     "unit": 20,
+     "title_as_mapped": "Debates on the Future Strategy after Civil Disobedience Movement",
+     "printed_start_mapped": 448,
+     "opening_pdf_sheet": 473,
+     "sheet_span_used": [
+      473,
+      483
+     ],
+     "opening_observed": {
+      "printed": 448,
+      "printed_pair": null,
+      "first_line": "448 A Brief History of Modern India 20 448 Debates on the Future Strategy after Civil Disobedience Movement Fo",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 473,
+       "printed": 448
+      },
+      {
+       "pdf_sheet": 474,
+       "printed": 449
+      },
+      {
+       "pdf_sheet": 475,
+       "printed": 450
+      },
+      {
+       "pdf_sheet": 476,
+       "printed": 451
+      },
+      {
+       "pdf_sheet": 477,
+       "printed": 452
+      },
+      {
+       "pdf_sheet": 478,
+       "printed": 453
+      },
+      {
+       "pdf_sheet": 479,
+       "printed": 454
+      },
+      {
+       "pdf_sheet": 480,
+       "printed": 455
+      },
+      {
+       "pdf_sheet": 481,
+       "printed": 456
+      },
+      {
+       "pdf_sheet": 482,
+       "printed": 457
+      },
+      {
+       "pdf_sheet": 483,
+       "printed": 458
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Nehru’s Vision",
+       "pdf_sheet": 474,
+       "printed": 449
+      },
+      {
+       "heading": "Nehru’s Opposition to Struggle- Truce-Struggle Strategy",
+       "pdf_sheet": 475,
+       "printed": 450
+      },
+      {
+       "heading": "Finally, Yes to Council Entry",
+       "pdf_sheet": 475,
+       "printed": 450
+      },
+      {
+       "heading": "Main Features",
+       "pdf_sheet": 476,
+       "printed": 451
+      },
+      {
+       "heading": "Evaluation of the Act",
+       "pdf_sheet": 479,
+       "printed": 454
+      },
+      {
+       "heading": "Nationalists’ Response",
+       "pdf_sheet": 480,
+       "printed": 455
+      },
+      {
+       "heading": "Divided Opinion",
+       "pdf_sheet": 481,
+       "printed": 456
+      },
+      {
+       "heading": "Gandhi’s Position",
+       "pdf_sheet": 482,
+       "printed": 457
+      },
+      {
+       "heading": "Congress Manifesto for Elections",
+       "pdf_sheet": 482,
+       "printed": 457
+      },
+      {
+       "heading": "Congress’ Performance",
+       "pdf_sheet": 483,
+       "printed": 458
+      }
+     ],
+     "anchor_terms": {
+      "Congress Socialist Party": {
+       "n_pages": 0,
+       "first_locations": []
+      },
+      "Nehru": {
+       "n_pages": 6,
+       "first_locations": [
+        {
+         "pdf_sheet": 474,
+         "printed": 449
+        },
+        {
+         "pdf_sheet": 475,
+         "printed": 450
+        },
+        {
+         "pdf_sheet": 476,
+         "printed": 451
+        },
+        {
+         "pdf_sheet": 479,
+         "printed": 454
+        },
+        {
+         "pdf_sheet": 481,
+         "printed": 456
+        },
+        {
+         "pdf_sheet": 483,
+         "printed": 458
+        }
+       ]
+      },
+      "Swarajya": {
+       "n_pages": 0,
+       "first_locations": []
+      },
+      "Council Entry": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 474,
+         "printed": 449
+        },
+        {
+         "pdf_sheet": 475,
+         "printed": 450
+        }
+       ]
+      },
+      "Left Consolidation": {
+       "n_pages": 0,
+       "first_locations": []
+      }
+     }
+    },
+    {
+     "unit": 21,
+     "title_as_mapped": "Congress Rule in Provinces",
+     "printed_start_mapped": 459,
+     "opening_pdf_sheet": 484,
+     "sheet_span_used": [
+      484,
+      490
+     ],
+     "opening_observed": {
+      "printed": 459,
+      "printed_pair": null,
+      "first_line": "Congress Rule in Provinces 459 21 459 Congress Rule in Provinces Congress ministries were formed in Bombay, Ma",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 484,
+       "printed": 459
+      },
+      {
+       "pdf_sheet": 485,
+       "printed": 460
+      },
+      {
+       "pdf_sheet": 486,
+       "printed": 461
+      },
+      {
+       "pdf_sheet": 487,
+       "printed": 462
+      },
+      {
+       "pdf_sheet": 488,
+       "printed": 463
+      },
+      {
+       "pdf_sheet": 489,
+       "printed": 464
+      },
+      {
+       "pdf_sheet": 490,
+       "printed": null
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Civil Liberties",
+       "pdf_sheet": 485,
+       "printed": 460
+      },
+      {
+       "heading": "Agrarian Reforms",
+       "pdf_sheet": 485,
+       "printed": 460
+      },
+      {
+       "heading": "Attitude Towards Labour",
+       "pdf_sheet": 486,
+       "printed": 461
+      },
+      {
+       "heading": "Social Welfare Reforms",
+       "pdf_sheet": 487,
+       "printed": 462
+      }
+     ],
+     "anchor_terms": {
+      "Congress Rule in Provinces": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 484,
+         "printed": 459
+        },
+        {
+         "pdf_sheet": 486,
+         "printed": 461
+        },
+        {
+         "pdf_sheet": 488,
+         "printed": 463
+        }
+       ]
+      },
+      "Civil Liberties": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 485,
+         "printed": 460
+        },
+        {
+         "pdf_sheet": 489,
+         "printed": 464
+        }
+       ]
+      },
+      "Resignation": {
+       "n_pages": 0,
+       "first_locations": []
+      },
+      "Gandhi": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 484,
+         "printed": 459
+        },
+        {
+         "pdf_sheet": 487,
+         "printed": 462
+        },
+        {
+         "pdf_sheet": 489,
+         "printed": 464
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 22,
+     "title_as_mapped": "Nationalist Response in the Wake of World War II",
+     "printed_start_mapped": 467,
+     "opening_pdf_sheet": 491,
+     "sheet_span_used": [
+      491,
+      524
+     ],
+     "opening_observed": {
+      "printed": 467,
+      "printed_pair": null,
+      "first_line": "Nationalist Response in the Wake of World War II 467 22 467 Nationalist Response in the Wake of World War II C",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 491,
+       "printed": 467
+      },
+      {
+       "pdf_sheet": 492,
+       "printed": 468
+      },
+      {
+       "pdf_sheet": 493,
+       "printed": 469
+      },
+      {
+       "pdf_sheet": 494,
+       "printed": 470
+      },
+      {
+       "pdf_sheet": 495,
+       "printed": 471
+      },
+      {
+       "pdf_sheet": 496,
+       "printed": 472
+      },
+      {
+       "pdf_sheet": 497,
+       "printed": 473
+      },
+      {
+       "pdf_sheet": 498,
+       "printed": 474
+      },
+      {
+       "pdf_sheet": 499,
+       "printed": 475
+      },
+      {
+       "pdf_sheet": 500,
+       "printed": 476
+      },
+      {
+       "pdf_sheet": 501,
+       "printed": 477
+      },
+      {
+       "pdf_sheet": 502,
+       "printed": 478
+      },
+      {
+       "pdf_sheet": 503,
+       "printed": 479
+      },
+      {
+       "pdf_sheet": 504,
+       "printed": 480
+      },
+      {
+       "pdf_sheet": 505,
+       "printed": 481
+      },
+      {
+       "pdf_sheet": 506,
+       "printed": 482
+      },
+      {
+       "pdf_sheet": 507,
+       "printed": 483
+      },
+      {
+       "pdf_sheet": 508,
+       "printed": 484
+      },
+      {
+       "pdf_sheet": 509,
+       "printed": 485
+      },
+      {
+       "pdf_sheet": 510,
+       "printed": 486
+      },
+      {
+       "pdf_sheet": 511,
+       "printed": 487
+      },
+      {
+       "pdf_sheet": 512,
+       "printed": 488
+      },
+      {
+       "pdf_sheet": 513,
+       "printed": 489
+      },
+      {
+       "pdf_sheet": 514,
+       "printed": 490
+      },
+      {
+       "pdf_sheet": 515,
+       "printed": 491
+      },
+      {
+       "pdf_sheet": 516,
+       "printed": 492
+      },
+      {
+       "pdf_sheet": 517,
+       "printed": 493
+      },
+      {
+       "pdf_sheet": 518,
+       "printed": 494
+      },
+      {
+       "pdf_sheet": 519,
+       "printed": 495
+      },
+      {
+       "pdf_sheet": 520,
+       "printed": 496
+      },
+      {
+       "pdf_sheet": 521,
+       "printed": 497
+      },
+      {
+       "pdf_sheet": 522,
+       "printed": 498
+      },
+      {
+       "pdf_sheet": 523,
+       "printed": 499
+      },
+      {
+       "pdf_sheet": 524,
+       "printed": 500
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Haripura and Tripuri Sessions: Subhash Bose’s Views",
+       "pdf_sheet": 491,
+       "printed": 467
+      },
+      {
+       "heading": "Non-Violence versus Militant Approach",
+       "pdf_sheet": 497,
+       "printed": 473
+      },
+      {
+       "heading": "Means and Ends",
+       "pdf_sheet": 497,
+       "printed": 473
+      },
+      {
+       "heading": "Form of Government",
+       "pdf_sheet": 498,
+       "printed": 474
+      },
+      {
+       "heading": "Militarism",
+       "pdf_sheet": 501,
+       "printed": 477
+      },
+      {
+       "heading": "Ideas on Economy",
+       "pdf_sheet": 502,
+       "printed": 478
+      },
+      {
+       "heading": "Religion",
+       "pdf_sheet": 504,
+       "printed": 480
+      },
+      {
+       "heading": "Caste and Untouchability",
+       "pdf_sheet": 506,
+       "printed": 482
+      },
+      {
+       "heading": "Women",
+       "pdf_sheet": 506,
+       "printed": 482
+      },
+      {
+       "heading": "Education",
+       "pdf_sheet": 509,
+       "printed": 485
+      },
+      {
+       "heading": "Congress Offer to Viceroy",
+       "pdf_sheet": 511,
+       "printed": 487
+      },
+      {
+       "heading": "CWC Meeting at Wardha",
+       "pdf_sheet": 511,
+       "printed": 487
+      },
+      {
+       "heading": "Government’s Hidden Agenda",
+       "pdf_sheet": 513,
+       "printed": 489
+      },
+      {
+       "heading": "Responses",
+       "pdf_sheet": 517,
+       "printed": 493
+      },
+      {
+       "heading": "Evaluation",
+       "pdf_sheet": 517,
+       "printed": 493
+      },
+      {
+       "heading": "Why Cripps Mission was Sent",
+       "pdf_sheet": 519,
+       "printed": 495
+      },
+      {
+       "heading": "Main Proposals",
+       "pdf_sheet": 520,
+       "printed": 496
+      },
+      {
+       "heading": "Departures from the Past and Implications",
+       "pdf_sheet": 520,
+       "printed": 496
+      },
+      {
+       "heading": "Why Cripps Mission Failed",
+       "pdf_sheet": 521,
+       "printed": 497
+      }
+     ],
+     "anchor_terms": {
+      "August Offer": {
+       "n_pages": 5,
+       "first_locations": [
+        {
+         "pdf_sheet": 516,
+         "printed": 492
+        },
+        {
+         "pdf_sheet": 517,
+         "printed": 493
+        },
+        {
+         "pdf_sheet": 520,
+         "printed": 496
+        },
+        {
+         "pdf_sheet": 522,
+         "printed": 498
+        },
+        {
+         "pdf_sheet": 524,
+         "printed": 500
+        }
+       ]
+      },
+      "Individual Satyagraha": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 517,
+         "printed": 493
+        },
+        {
+         "pdf_sheet": 518,
+         "printed": 494
+        },
+        {
+         "pdf_sheet": 524,
+         "printed": 500
+        }
+       ]
+      },
+      "Cripps Mission": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 519,
+         "printed": 495
+        },
+        {
+         "pdf_sheet": 521,
+         "printed": 497
+        },
+        {
+         "pdf_sheet": 524,
+         "printed": 500
+        }
+       ]
+      },
+      "Quit India": {
+       "n_pages": 0,
+       "first_locations": []
+      }
+     }
+    },
+    {
+     "unit": 23,
+     "title_as_mapped": "Quit India Movement, Demand for Pakistan, and the INA",
+     "printed_start_mapped": 501,
+     "opening_pdf_sheet": 525,
+     "sheet_span_used": [
+      525,
+      541
+     ],
+     "opening_observed": {
+      "printed": 501,
+      "printed_pair": null,
+      "first_line": "Quit India Movement, Demand for Pakistan, ... 501 23 501 Quit India Movement, Demand for Pakistan, and the INA",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 525,
+       "printed": 501
+      },
+      {
+       "pdf_sheet": 526,
+       "printed": 502
+      },
+      {
+       "pdf_sheet": 527,
+       "printed": 503
+      },
+      {
+       "pdf_sheet": 528,
+       "printed": 504
+      },
+      {
+       "pdf_sheet": 529,
+       "printed": 505
+      },
+      {
+       "pdf_sheet": 530,
+       "printed": 506
+      },
+      {
+       "pdf_sheet": 531,
+       "printed": 507
+      },
+      {
+       "pdf_sheet": 532,
+       "printed": 508
+      },
+      {
+       "pdf_sheet": 533,
+       "printed": 509
+      },
+      {
+       "pdf_sheet": 534,
+       "printed": 510
+      },
+      {
+       "pdf_sheet": 535,
+       "printed": 511
+      },
+      {
+       "pdf_sheet": 536,
+       "printed": 512
+      },
+      {
+       "pdf_sheet": 537,
+       "printed": 513
+      },
+      {
+       "pdf_sheet": 538,
+       "printed": 514
+      },
+      {
+       "pdf_sheet": 539,
+       "printed": 515
+      },
+      {
+       "pdf_sheet": 540,
+       "printed": 516
+      },
+      {
+       "pdf_sheet": 541,
+       "printed": 517
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Why Start a Struggle Now",
+       "pdf_sheet": 525,
+       "printed": 501
+      },
+      {
+       "heading": "The ‘Quit India’ Resolution",
+       "pdf_sheet": 526,
+       "printed": 502
+      },
+      {
+       "heading": "Gandhi’s General Instructions to Different Sections",
+       "pdf_sheet": 526,
+       "printed": 502
+      },
+      {
+       "heading": "Spread of the Movement",
+       "pdf_sheet": 527,
+       "printed": 503
+      },
+      {
+       "heading": "Extent of Mass Participation",
+       "pdf_sheet": 529,
+       "printed": 505
+      },
+      {
+       "heading": "Government Repression",
+       "pdf_sheet": 530,
+       "printed": 506
+      },
+      {
+       "heading": "Estimate",
+       "pdf_sheet": 530,
+       "printed": 506
+      },
+      {
+       "heading": "Gandhi Fasts",
+       "pdf_sheet": 531,
+       "printed": 507
+      },
+      {
+       "heading": "The Formula",
+       "pdf_sheet": 532,
+       "printed": 508
+      },
+      {
+       "heading": "Objections",
+       "pdf_sheet": 532,
+       "printed": 508
+      },
+      {
+       "heading": "Why the Government was Keen on a Solution Now",
+       "pdf_sheet": 533,
+       "printed": 509
+      },
+      {
+       "heading": "The Plan",
+       "pdf_sheet": 534,
+       "printed": 510
+      },
+      {
+       "heading": "Muslim League’s Stand",
+       "pdf_sheet": 534,
+       "printed": 510
+      },
+      {
+       "heading": "Congress Stand",
+       "pdf_sheet": 535,
+       "printed": 511
+      },
+      {
+       "heading": "Wavell’s Mistake",
+       "pdf_sheet": 535,
+       "printed": 511
+      },
+      {
+       "heading": "Origin and First Phase of the Indian National Army",
+       "pdf_sheet": 536,
+       "printed": 512
+      }
+     ],
+     "anchor_terms": {
+      "Quit India Movement": {
+       "n_pages": 10,
+       "first_locations": [
+        {
+         "pdf_sheet": 525,
+         "printed": 501
+        },
+        {
+         "pdf_sheet": 527,
+         "printed": 503
+        },
+        {
+         "pdf_sheet": 529,
+         "printed": 505
+        },
+        {
+         "pdf_sheet": 531,
+         "printed": 507
+        },
+        {
+         "pdf_sheet": 533,
+         "printed": 509
+        },
+        {
+         "pdf_sheet": 535,
+         "printed": 511
+        },
+        {
+         "pdf_sheet": 537,
+         "printed": 513
+        },
+        {
+         "pdf_sheet": 539,
+         "printed": 515
+        },
+        {
+         "pdf_sheet": 540,
+         "printed": 516
+        },
+        {
+         "pdf_sheet": 541,
+         "printed": 517
+        }
+       ]
+      },
+      "Parallel Governments": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 529,
+         "printed": 505
+        },
+        {
+         "pdf_sheet": 540,
+         "printed": 516
+        }
+       ]
+      },
+      "Demand for Pakistan": {
+       "n_pages": 10,
+       "first_locations": [
+        {
+         "pdf_sheet": 525,
+         "printed": 501
+        },
+        {
+         "pdf_sheet": 527,
+         "printed": 503
+        },
+        {
+         "pdf_sheet": 529,
+         "printed": 505
+        },
+        {
+         "pdf_sheet": 531,
+         "printed": 507
+        },
+        {
+         "pdf_sheet": 532,
+         "printed": 508
+        },
+        {
+         "pdf_sheet": 533,
+         "printed": 509
+        },
+        {
+         "pdf_sheet": 535,
+         "printed": 511
+        },
+        {
+         "pdf_sheet": 537,
+         "printed": 513
+        },
+        {
+         "pdf_sheet": 539,
+         "printed": 515
+        },
+        {
+         "pdf_sheet": 541,
+         "printed": 517
+        }
+       ]
+      },
+      "Indian National Army": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 535,
+         "printed": 511
+        },
+        {
+         "pdf_sheet": 536,
+         "printed": 512
+        },
+        {
+         "pdf_sheet": 537,
+         "printed": 513
+        },
+        {
+         "pdf_sheet": 538,
+         "printed": 514
+        }
+       ]
+      },
+      "Subhash Bose": {
+       "n_pages": 5,
+       "first_locations": [
+        {
+         "pdf_sheet": 535,
+         "printed": 511
+        },
+        {
+         "pdf_sheet": 537,
+         "printed": 513
+        },
+        {
+         "pdf_sheet": 538,
+         "printed": 514
+        },
+        {
+         "pdf_sheet": 539,
+         "printed": 515
+        },
+        {
+         "pdf_sheet": 541,
+         "printed": 517
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 26,
+     "title_as_mapped": "Constitutional, Administrative and Judicial Developments",
+     "printed_start_mapped": 563,
+     "opening_pdf_sheet": 586,
+     "sheet_span_used": [
+      586,
+      619
+     ],
+     "opening_observed": {
+      "printed": 563,
+      "printed_pair": null,
+      "first_line": "Constitutional, Administrative and ... 563 26 563 Constitutional, Administrative and Judicial Developments The",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 586,
+       "printed": 563
+      },
+      {
+       "pdf_sheet": 587,
+       "printed": 564
+      },
+      {
+       "pdf_sheet": 588,
+       "printed": 565
+      },
+      {
+       "pdf_sheet": 589,
+       "printed": 566
+      },
+      {
+       "pdf_sheet": 590,
+       "printed": 567
+      },
+      {
+       "pdf_sheet": 591,
+       "printed": 568
+      },
+      {
+       "pdf_sheet": 592,
+       "printed": 569
+      },
+      {
+       "pdf_sheet": 593,
+       "printed": 570
+      },
+      {
+       "pdf_sheet": 594,
+       "printed": 571
+      },
+      {
+       "pdf_sheet": 595,
+       "printed": 572
+      },
+      {
+       "pdf_sheet": 596,
+       "printed": 573
+      },
+      {
+       "pdf_sheet": 597,
+       "printed": 574
+      },
+      {
+       "pdf_sheet": 598,
+       "printed": 575
+      },
+      {
+       "pdf_sheet": 599,
+       "printed": 576
+      },
+      {
+       "pdf_sheet": 600,
+       "printed": 577
+      },
+      {
+       "pdf_sheet": 601,
+       "printed": 578
+      },
+      {
+       "pdf_sheet": 602,
+       "printed": 579
+      },
+      {
+       "pdf_sheet": 603,
+       "printed": 580
+      },
+      {
+       "pdf_sheet": 604,
+       "printed": 581
+      },
+      {
+       "pdf_sheet": 605,
+       "printed": 582
+      },
+      {
+       "pdf_sheet": 606,
+       "printed": 583
+      },
+      {
+       "pdf_sheet": 607,
+       "printed": 584
+      },
+      {
+       "pdf_sheet": 608,
+       "printed": 585
+      },
+      {
+       "pdf_sheet": 609,
+       "printed": 586
+      },
+      {
+       "pdf_sheet": 610,
+       "printed": 587
+      },
+      {
+       "pdf_sheet": 611,
+       "printed": 588
+      },
+      {
+       "pdf_sheet": 612,
+       "printed": 589
+      },
+      {
+       "pdf_sheet": 613,
+       "printed": 590
+      },
+      {
+       "pdf_sheet": 614,
+       "printed": 591
+      },
+      {
+       "pdf_sheet": 615,
+       "printed": 592
+      },
+      {
+       "pdf_sheet": 616,
+       "printed": 593
+      },
+      {
+       "pdf_sheet": 617,
+       "printed": 594
+      },
+      {
+       "pdf_sheet": 618,
+       "printed": 595
+      },
+      {
+       "pdf_sheet": 619,
+       "printed": 596
+      }
+     ],
+     "sections": [
+      {
+       "heading": "The Regulating Act of 1773",
+       "pdf_sheet": 587,
+       "printed": 564
+      },
+      {
+       "heading": "Pitt’s India Act of 1784",
+       "pdf_sheet": 588,
+       "printed": 565
+      },
+      {
+       "heading": "The Act of 1786",
+       "pdf_sheet": 588,
+       "printed": 565
+      },
+      {
+       "heading": "The Charter Act of 1793",
+       "pdf_sheet": 589,
+       "printed": 566
+      },
+      {
+       "heading": "The Charter Act of 1813",
+       "pdf_sheet": 589,
+       "printed": 566
+      },
+      {
+       "heading": "The Charter Act of 1833",
+       "pdf_sheet": 590,
+       "printed": 567
+      },
+      {
+       "heading": "The Charter Act of 1853",
+       "pdf_sheet": 591,
+       "printed": 568
+      },
+      {
+       "heading": "The Act for Better Government of India, 1858",
+       "pdf_sheet": 592,
+       "printed": 569
+      },
+      {
+       "heading": "Indian Councils Act, 1861",
+       "pdf_sheet": 592,
+       "printed": 569
+      },
+      {
+       "heading": "Indian Councils Act, 1892",
+       "pdf_sheet": 593,
+       "printed": 570
+      },
+      {
+       "heading": "Indian Councils Act, 1909",
+       "pdf_sheet": 594,
+       "printed": 571
+      },
+      {
+       "heading": "Government of India Act, 1919",
+       "pdf_sheet": 594,
+       "printed": 571
+      },
+      {
+       "heading": "Simon Commission",
+       "pdf_sheet": 596,
+       "printed": 573
+      },
+      {
+       "heading": "Government of India Act, 1935",
+       "pdf_sheet": 597,
+       "printed": 574
+      },
+      {
+       "heading": "Cornwallis’ Role",
+       "pdf_sheet": 599,
+       "printed": 576
+      },
+      {
+       "heading": "Wellesley’s Role",
+       "pdf_sheet": 600,
+       "printed": 577
+      },
+      {
+       "heading": "Charter Act of 1853",
+       "pdf_sheet": 600,
+       "printed": 577
+      },
+      {
+       "heading": "Indian Civil Service Act, 1861",
+       "pdf_sheet": 600,
+       "printed": 577
+      },
+      {
+       "heading": "Statutory Civil Service",
+       "pdf_sheet": 601,
+       "printed": 578
+      },
+      {
+       "heading": "Congress Demand and Aitchison Committee",
+       "pdf_sheet": 601,
+       "printed": 578
+      },
+      {
+       "heading": "Montford Reforms (1919)",
+       "pdf_sheet": 601,
+       "printed": 578
+      },
+      {
+       "heading": "Lee Commission (1924)",
+       "pdf_sheet": 602,
+       "printed": 579
+      },
+      {
+       "heading": "Evaluation of Civil Services under British Rule",
+       "pdf_sheet": 602,
+       "printed": 579
+      },
+      {
+       "heading": "Reforms under Warren Hastings (1772-1785)",
+       "pdf_sheet": 608,
+       "printed": 585
+      },
+      {
+       "heading": "Reforms under Cornwallis (1786-1793)- Separation of Powers",
+       "pdf_sheet": 608,
+       "printed": 585
+      },
+      {
+       "heading": "Reforms under William Bentinck (1828-1833)",
+       "pdf_sheet": 609,
+       "printed": 586
+      },
+      {
+       "heading": "Later Developments",
+       "pdf_sheet": 610,
+       "printed": 587
+      },
+      {
+       "heading": "Evaluation",
+       "pdf_sheet": 610,
+       "printed": 587
+      },
+      {
+       "heading": "Genesis of Administrative Changes: New Stage of Colonialism",
+       "pdf_sheet": 611,
+       "printed": 588
+      },
+      {
+       "heading": "Central Government",
+       "pdf_sheet": 612,
+       "printed": 589
+      },
+      {
+       "heading": "Provincial Government",
+       "pdf_sheet": 613,
+       "printed": 590
+      },
+      {
+       "heading": "Local Bodies",
+       "pdf_sheet": 614,
+       "printed": 591
+      }
+     ],
+     "anchor_terms": {
+      "Regulating Act": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 587,
+         "printed": 564
+        },
+        {
+         "pdf_sheet": 608,
+         "printed": 585
+        }
+       ]
+      },
+      "Charter Act": {
+       "n_pages": 5,
+       "first_locations": [
+        {
+         "pdf_sheet": 589,
+         "printed": 566
+        },
+        {
+         "pdf_sheet": 590,
+         "printed": 567
+        },
+        {
+         "pdf_sheet": 591,
+         "printed": 568
+        },
+        {
+         "pdf_sheet": 595,
+         "printed": 572
+        },
+        {
+         "pdf_sheet": 600,
+         "printed": 577
+        }
+       ]
+      },
+      "Government of India Act": {
+       "n_pages": 6,
+       "first_locations": [
+        {
+         "pdf_sheet": 594,
+         "printed": 571
+        },
+        {
+         "pdf_sheet": 597,
+         "printed": 574
+        },
+        {
+         "pdf_sheet": 602,
+         "printed": 579
+        },
+        {
+         "pdf_sheet": 610,
+         "printed": 587
+        },
+        {
+         "pdf_sheet": 618,
+         "printed": 595
+        },
+        {
+         "pdf_sheet": 619,
+         "printed": 596
+        }
+       ]
+      },
+      "Federal Court": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 598,
+         "printed": 575
+        },
+        {
+         "pdf_sheet": 610,
+         "printed": 587
+        }
+       ]
+      },
+      "Judicial": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 586,
+         "printed": 563
+        },
+        {
+         "pdf_sheet": 607,
+         "printed": 584
+        },
+        {
+         "pdf_sheet": 610,
+         "printed": 587
+        },
+        {
+         "pdf_sheet": 617,
+         "printed": 594
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 31,
+     "title_as_mapped": "Peasant Movements 1857-1947",
+     "printed_start_mapped": 644,
+     "opening_pdf_sheet": 667,
+     "sheet_span_used": [
+      667,
+      679
+     ],
+     "opening_observed": {
+      "printed": 644,
+      "printed_pair": null,
+      "first_line": "644 A Brief History of Modern India 31 644 Peasant Movements 1857-1947 Peasantry Under Colonialism The impover",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 667,
+       "printed": 644
+      },
+      {
+       "pdf_sheet": 668,
+       "printed": 645
+      },
+      {
+       "pdf_sheet": 669,
+       "printed": 646
+      },
+      {
+       "pdf_sheet": 670,
+       "printed": 647
+      },
+      {
+       "pdf_sheet": 671,
+       "printed": 648
+      },
+      {
+       "pdf_sheet": 672,
+       "printed": 649
+      },
+      {
+       "pdf_sheet": 673,
+       "printed": 650
+      },
+      {
+       "pdf_sheet": 674,
+       "printed": 651
+      },
+      {
+       "pdf_sheet": 675,
+       "printed": 652
+      },
+      {
+       "pdf_sheet": 676,
+       "printed": 653
+      },
+      {
+       "pdf_sheet": 677,
+       "printed": 654
+      },
+      {
+       "pdf_sheet": 678,
+       "printed": 655
+      },
+      {
+       "pdf_sheet": 679,
+       "printed": 656
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Indigo Revolt (1859-60)",
+       "pdf_sheet": 668,
+       "printed": 645
+      },
+      {
+       "heading": "Pabna Agrarian Leagues",
+       "pdf_sheet": 669,
+       "printed": 646
+      },
+      {
+       "heading": "Deccan Riots",
+       "pdf_sheet": 669,
+       "printed": 646
+      },
+      {
+       "heading": "The Kisan Sabha Movement",
+       "pdf_sheet": 671,
+       "printed": 648
+      },
+      {
+       "heading": "Eka Movement",
+       "pdf_sheet": 672,
+       "printed": 649
+      },
+      {
+       "heading": "Mappila Revolt",
+       "pdf_sheet": 673,
+       "printed": 650
+      },
+      {
+       "heading": "Bardoli Satyagraha",
+       "pdf_sheet": 673,
+       "printed": 650
+      },
+      {
+       "heading": "The All India Kisan Congress/Sabha",
+       "pdf_sheet": 675,
+       "printed": 652
+      },
+      {
+       "heading": "Under Congress Ministries",
+       "pdf_sheet": 675,
+       "printed": 652
+      },
+      {
+       "heading": "During the War",
+       "pdf_sheet": 676,
+       "printed": 653
+      },
+      {
+       "heading": "Post-War Phase",
+       "pdf_sheet": 677,
+       "printed": 654
+      }
+     ],
+     "anchor_terms": {
+      "Indigo Revolt": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 668,
+         "printed": 645
+        }
+       ]
+      },
+      "Kisan Sabha": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 671,
+         "printed": 648
+        },
+        {
+         "pdf_sheet": 672,
+         "printed": 649
+        },
+        {
+         "pdf_sheet": 676,
+         "printed": 653
+        },
+        {
+         "pdf_sheet": 677,
+         "printed": 654
+        }
+       ]
+      },
+      "Eka Movement": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 672,
+         "printed": 649
+        }
+       ]
+      },
+      "Bardoli": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 673,
+         "printed": 650
+        },
+        {
+         "pdf_sheet": 674,
+         "printed": 651
+        }
+       ]
+      },
+      "All India Kisan Congress": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 675,
+         "printed": 652
+        }
+       ]
+      },
+      "Peasant Movements": {
+       "n_pages": 10,
+       "first_locations": [
+        {
+         "pdf_sheet": 667,
+         "printed": 644
+        },
+        {
+         "pdf_sheet": 668,
+         "printed": 645
+        },
+        {
+         "pdf_sheet": 670,
+         "printed": 647
+        },
+        {
+         "pdf_sheet": 671,
+         "printed": 648
+        },
+        {
+         "pdf_sheet": 672,
+         "printed": 649
+        },
+        {
+         "pdf_sheet": 674,
+         "printed": 651
+        },
+        {
+         "pdf_sheet": 675,
+         "printed": 652
+        },
+        {
+         "pdf_sheet": 676,
+         "printed": 653
+        },
+        {
+         "pdf_sheet": 678,
+         "printed": 655
+        },
+        {
+         "pdf_sheet": 679,
+         "printed": 656
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 32,
+     "title_as_mapped": "The Movement of the Working Class",
+     "printed_start_mapped": 657,
+     "opening_pdf_sheet": 680,
+     "sheet_span_used": [
+      680,
+      686
+     ],
+     "opening_observed": {
+      "printed": 657,
+      "printed_pair": null,
+      "first_line": "The Movement of the Working Class 657 32 657 The Movement of the Working Class The beginning of the second hal",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 680,
+       "printed": 657
+      },
+      {
+       "pdf_sheet": 681,
+       "printed": 658
+      },
+      {
+       "pdf_sheet": 682,
+       "printed": 659
+      },
+      {
+       "pdf_sheet": 683,
+       "printed": 660
+      },
+      {
+       "pdf_sheet": 684,
+       "printed": 661
+      },
+      {
+       "pdf_sheet": 685,
+       "printed": 662
+      },
+      {
+       "pdf_sheet": 686,
+       "printed": null
+      }
+     ],
+     "sections": [
+      {
+       "heading": "The AITUC",
+       "pdf_sheet": 682,
+       "printed": 659
+      },
+      {
+       "heading": "The Trade Union Act, 1926",
+       "pdf_sheet": 683,
+       "printed": 660
+      },
+      {
+       "heading": "Late 1920s",
+       "pdf_sheet": 683,
+       "printed": 660
+      },
+      {
+       "heading": "Meerut Conspiracy Case (1929)",
+       "pdf_sheet": 684,
+       "printed": 661
+      },
+      {
+       "heading": "Under Congress Ministries",
+       "pdf_sheet": 684,
+       "printed": 661
+      }
+     ],
+     "anchor_terms": {
+      "Trade Union": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 682,
+         "printed": 659
+        },
+        {
+         "pdf_sheet": 683,
+         "printed": 660
+        },
+        {
+         "pdf_sheet": 684,
+         "printed": 661
+        }
+       ]
+      },
+      "All India Trade Union Congress": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 682,
+         "printed": 659
+        }
+       ]
+      },
+      "Working Class": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 680,
+         "printed": 657
+        },
+        {
+         "pdf_sheet": 682,
+         "printed": 659
+        },
+        {
+         "pdf_sheet": 684,
+         "printed": 661
+        },
+        {
+         "pdf_sheet": 685,
+         "printed": 662
+        }
+       ]
+      },
+      "Bombay": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 681,
+         "printed": 658
+        },
+        {
+         "pdf_sheet": 683,
+         "printed": 660
+        },
+        {
+         "pdf_sheet": 685,
+         "printed": 662
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "banerjee_dube": {
+   "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+   "pdf_sheets": 481,
+   "locator_unit": "printed page read from the sheet; PDF sheet recorded alongside",
+   "heading_capture": "NO_SUBSECTION_HEADINGS_IN_TEXT_LAYER",
+   "chapters": [
+    {
+     "unit": 8,
+     "title_as_mapped": "Difficulties and Initiatives",
+     "printed_start_mapped": 304,
+     "opening_pdf_sheet": 320,
+     "sheet_span_used": [
+      320,
+      361
+     ],
+     "opening_observed": {
+      "printed": null,
+      "printed_pair": null,
+      "first_line": "Nehru report, Bardoli, purNa Swaraj Civil diSoBedieNCe, Khudai Khid - matgarS, womeN the aCt of 1935: CeNtre, ",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 320,
+       "printed": null
+      },
+      {
+       "pdf_sheet": 321,
+       "printed": null
+      },
+      {
+       "pdf_sheet": 322,
+       "printed": 306
+      },
+      {
+       "pdf_sheet": 323,
+       "printed": 307
+      },
+      {
+       "pdf_sheet": 324,
+       "printed": 308
+      },
+      {
+       "pdf_sheet": 325,
+       "printed": 309
+      },
+      {
+       "pdf_sheet": 326,
+       "printed": 310
+      },
+      {
+       "pdf_sheet": 327,
+       "printed": 311
+      },
+      {
+       "pdf_sheet": 328,
+       "printed": 312
+      },
+      {
+       "pdf_sheet": 329,
+       "printed": 313
+      },
+      {
+       "pdf_sheet": 330,
+       "printed": 314
+      },
+      {
+       "pdf_sheet": 331,
+       "printed": 315
+      },
+      {
+       "pdf_sheet": 332,
+       "printed": 316
+      },
+      {
+       "pdf_sheet": 333,
+       "printed": 317
+      },
+      {
+       "pdf_sheet": 334,
+       "printed": 318
+      },
+      {
+       "pdf_sheet": 335,
+       "printed": 319
+      },
+      {
+       "pdf_sheet": 336,
+       "printed": 320
+      },
+      {
+       "pdf_sheet": 337,
+       "printed": 321
+      },
+      {
+       "pdf_sheet": 338,
+       "printed": 322
+      },
+      {
+       "pdf_sheet": 339,
+       "printed": 323
+      },
+      {
+       "pdf_sheet": 340,
+       "printed": 324
+      },
+      {
+       "pdf_sheet": 341,
+       "printed": 325
+      },
+      {
+       "pdf_sheet": 342,
+       "printed": 326
+      },
+      {
+       "pdf_sheet": 343,
+       "printed": 327
+      },
+      {
+       "pdf_sheet": 344,
+       "printed": 328
+      },
+      {
+       "pdf_sheet": 345,
+       "printed": 329
+      },
+      {
+       "pdf_sheet": 346,
+       "printed": 330
+      },
+      {
+       "pdf_sheet": 347,
+       "printed": 331
+      },
+      {
+       "pdf_sheet": 348,
+       "printed": 332
+      },
+      {
+       "pdf_sheet": 349,
+       "printed": 333
+      },
+      {
+       "pdf_sheet": 350,
+       "printed": 334
+      },
+      {
+       "pdf_sheet": 351,
+       "printed": 335
+      },
+      {
+       "pdf_sheet": 352,
+       "printed": 336
+      },
+      {
+       "pdf_sheet": 353,
+       "printed": 337
+      },
+      {
+       "pdf_sheet": 354,
+       "printed": 338
+      },
+      {
+       "pdf_sheet": 355,
+       "printed": 339
+      },
+      {
+       "pdf_sheet": 356,
+       "printed": 340
+      },
+      {
+       "pdf_sheet": 357,
+       "printed": 341
+      },
+      {
+       "pdf_sheet": 358,
+       "printed": 342
+      },
+      {
+       "pdf_sheet": 359,
+       "printed": 343
+      },
+      {
+       "pdf_sheet": 360,
+       "printed": 344
+      },
+      {
+       "pdf_sheet": 361,
+       "printed": 345
+      }
+     ],
+     "sections": [],
+     "anchor_terms": {
+      "Non-Cooperation": {
+       "n_pages": 12,
+       "first_locations": [
+        {
+         "pdf_sheet": 321,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 322,
+         "printed": 306
+        },
+        {
+         "pdf_sheet": 323,
+         "printed": 307
+        },
+        {
+         "pdf_sheet": 324,
+         "printed": 308
+        },
+        {
+         "pdf_sheet": 325,
+         "printed": 309
+        },
+        {
+         "pdf_sheet": 332,
+         "printed": 316
+        },
+        {
+         "pdf_sheet": 335,
+         "printed": 319
+        },
+        {
+         "pdf_sheet": 343,
+         "printed": 327
+        },
+        {
+         "pdf_sheet": 347,
+         "printed": 331
+        },
+        {
+         "pdf_sheet": 350,
+         "printed": 334
+        },
+        {
+         "pdf_sheet": 351,
+         "printed": 335
+        },
+        {
+         "pdf_sheet": 352,
+         "printed": 336
+        }
+       ]
+      },
+      "Swaraj": {
+       "n_pages": 21,
+       "first_locations": [
+        {
+         "pdf_sheet": 320,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 321,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 323,
+         "printed": 307
+        },
+        {
+         "pdf_sheet": 325,
+         "printed": 309
+        },
+        {
+         "pdf_sheet": 326,
+         "printed": 310
+        },
+        {
+         "pdf_sheet": 327,
+         "printed": 311
+        },
+        {
+         "pdf_sheet": 328,
+         "printed": 312
+        },
+        {
+         "pdf_sheet": 329,
+         "printed": 313
+        },
+        {
+         "pdf_sheet": 330,
+         "printed": 314
+        },
+        {
+         "pdf_sheet": 332,
+         "printed": 316
+        },
+        {
+         "pdf_sheet": 333,
+         "printed": 317
+        },
+        {
+         "pdf_sheet": 336,
+         "printed": 320
+        }
+       ]
+      },
+      "Simon": {
+       "n_pages": 9,
+       "first_locations": [
+        {
+         "pdf_sheet": 320,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 330,
+         "printed": 314
+        },
+        {
+         "pdf_sheet": 337,
+         "printed": 321
+        },
+        {
+         "pdf_sheet": 339,
+         "printed": 323
+        },
+        {
+         "pdf_sheet": 341,
+         "printed": 325
+        },
+        {
+         "pdf_sheet": 342,
+         "printed": 326
+        },
+        {
+         "pdf_sheet": 344,
+         "printed": 328
+        },
+        {
+         "pdf_sheet": 349,
+         "printed": 333
+        },
+        {
+         "pdf_sheet": 356,
+         "printed": 340
+        }
+       ]
+      },
+      "Civil Disobedience": {
+       "n_pages": 17,
+       "first_locations": [
+        {
+         "pdf_sheet": 320,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 324,
+         "printed": 308
+        },
+        {
+         "pdf_sheet": 328,
+         "printed": 312
+        },
+        {
+         "pdf_sheet": 342,
+         "printed": 326
+        },
+        {
+         "pdf_sheet": 343,
+         "printed": 327
+        },
+        {
+         "pdf_sheet": 345,
+         "printed": 329
+        },
+        {
+         "pdf_sheet": 346,
+         "printed": 330
+        },
+        {
+         "pdf_sheet": 347,
+         "printed": 331
+        },
+        {
+         "pdf_sheet": 348,
+         "printed": 332
+        },
+        {
+         "pdf_sheet": 349,
+         "printed": 333
+        },
+        {
+         "pdf_sheet": 350,
+         "printed": 334
+        },
+        {
+         "pdf_sheet": 351,
+         "printed": 335
+        }
+       ]
+      },
+      "Khudai Khidmatgar": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 345,
+         "printed": 329
+        },
+        {
+         "pdf_sheet": 348,
+         "printed": 332
+        }
+       ]
+      },
+      "Bardoli": {
+       "n_pages": 9,
+       "first_locations": [
+        {
+         "pdf_sheet": 320,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 323,
+         "printed": 307
+        },
+        {
+         "pdf_sheet": 328,
+         "printed": 312
+        },
+        {
+         "pdf_sheet": 335,
+         "printed": 319
+        },
+        {
+         "pdf_sheet": 341,
+         "printed": 325
+        },
+        {
+         "pdf_sheet": 343,
+         "printed": 327
+        },
+        {
+         "pdf_sheet": 344,
+         "printed": 328
+        },
+        {
+         "pdf_sheet": 349,
+         "printed": 333
+        },
+        {
+         "pdf_sheet": 358,
+         "printed": 342
+        }
+       ]
+      },
+      "Revolutionary": {
+       "n_pages": 10,
+       "first_locations": [
+        {
+         "pdf_sheet": 326,
+         "printed": 310
+        },
+        {
+         "pdf_sheet": 332,
+         "printed": 316
+        },
+        {
+         "pdf_sheet": 333,
+         "printed": 317
+        },
+        {
+         "pdf_sheet": 335,
+         "printed": 319
+        },
+        {
+         "pdf_sheet": 339,
+         "printed": 323
+        },
+        {
+         "pdf_sheet": 340,
+         "printed": 324
+        },
+        {
+         "pdf_sheet": 341,
+         "printed": 325
+        },
+        {
+         "pdf_sheet": 350,
+         "printed": 334
+        },
+        {
+         "pdf_sheet": 351,
+         "printed": 335
+        },
+        {
+         "pdf_sheet": 354,
+         "printed": 338
+        }
+       ]
+      }
+     },
+     "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis."
+    },
+    {
+     "unit": 9,
+     "title_as_mapped": "Many Pathways of a Nation",
+     "printed_start_mapped": 346,
+     "opening_pdf_sheet": 362,
+     "sheet_span_used": [
+      362,
+      401
+     ],
+     "opening_observed": {
+      "printed": null,
+      "printed_pair": null,
+      "first_line": "Toward Self-rule: BuSineSS, CongreSS and The ProvinCial governmenT The greaT divide: CongreSS and The muSlim l",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 362,
+       "printed": null
+      },
+      {
+       "pdf_sheet": 363,
+       "printed": null
+      },
+      {
+       "pdf_sheet": 364,
+       "printed": 348
+      },
+      {
+       "pdf_sheet": 365,
+       "printed": 349
+      },
+      {
+       "pdf_sheet": 366,
+       "printed": 350
+      },
+      {
+       "pdf_sheet": 367,
+       "printed": 351
+      },
+      {
+       "pdf_sheet": 368,
+       "printed": 352
+      },
+      {
+       "pdf_sheet": 369,
+       "printed": 353
+      },
+      {
+       "pdf_sheet": 370,
+       "printed": 354
+      },
+      {
+       "pdf_sheet": 371,
+       "printed": 355
+      },
+      {
+       "pdf_sheet": 372,
+       "printed": 356
+      },
+      {
+       "pdf_sheet": 373,
+       "printed": 357
+      },
+      {
+       "pdf_sheet": 374,
+       "printed": 358
+      },
+      {
+       "pdf_sheet": 375,
+       "printed": 359
+      },
+      {
+       "pdf_sheet": 376,
+       "printed": 360
+      },
+      {
+       "pdf_sheet": 377,
+       "printed": 361
+      },
+      {
+       "pdf_sheet": 378,
+       "printed": 362
+      },
+      {
+       "pdf_sheet": 379,
+       "printed": 363
+      },
+      {
+       "pdf_sheet": 380,
+       "printed": 364
+      },
+      {
+       "pdf_sheet": 381,
+       "printed": 365
+      },
+      {
+       "pdf_sheet": 382,
+       "printed": 366
+      },
+      {
+       "pdf_sheet": 383,
+       "printed": 367
+      },
+      {
+       "pdf_sheet": 384,
+       "printed": 368
+      },
+      {
+       "pdf_sheet": 385,
+       "printed": 369
+      },
+      {
+       "pdf_sheet": 386,
+       "printed": 370
+      },
+      {
+       "pdf_sheet": 387,
+       "printed": 371
+      },
+      {
+       "pdf_sheet": 388,
+       "printed": 372
+      },
+      {
+       "pdf_sheet": 389,
+       "printed": 373
+      },
+      {
+       "pdf_sheet": 390,
+       "printed": 374
+      },
+      {
+       "pdf_sheet": 391,
+       "printed": 375
+      },
+      {
+       "pdf_sheet": 392,
+       "printed": 376
+      },
+      {
+       "pdf_sheet": 393,
+       "printed": 377
+      },
+      {
+       "pdf_sheet": 394,
+       "printed": 378
+      },
+      {
+       "pdf_sheet": 395,
+       "printed": 379
+      },
+      {
+       "pdf_sheet": 396,
+       "printed": 380
+      },
+      {
+       "pdf_sheet": 397,
+       "printed": 381
+      },
+      {
+       "pdf_sheet": 398,
+       "printed": 382
+      },
+      {
+       "pdf_sheet": 399,
+       "printed": 383
+      },
+      {
+       "pdf_sheet": 400,
+       "printed": 384
+      },
+      {
+       "pdf_sheet": 401,
+       "printed": 385
+      }
+     ],
+     "sections": [],
+     "anchor_terms": {
+      "Congress": {
+       "n_pages": 35,
+       "first_locations": [
+        {
+         "pdf_sheet": 362,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 363,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 364,
+         "printed": 348
+        },
+        {
+         "pdf_sheet": 365,
+         "printed": 349
+        },
+        {
+         "pdf_sheet": 366,
+         "printed": 350
+        },
+        {
+         "pdf_sheet": 368,
+         "printed": 352
+        },
+        {
+         "pdf_sheet": 369,
+         "printed": 353
+        },
+        {
+         "pdf_sheet": 371,
+         "printed": 355
+        },
+        {
+         "pdf_sheet": 374,
+         "printed": 358
+        },
+        {
+         "pdf_sheet": 375,
+         "printed": 359
+        },
+        {
+         "pdf_sheet": 376,
+         "printed": 360
+        },
+        {
+         "pdf_sheet": 377,
+         "printed": 361
+        }
+       ]
+      },
+      "Muslim League": {
+       "n_pages": 15,
+       "first_locations": [
+        {
+         "pdf_sheet": 362,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 364,
+         "printed": 348
+        },
+        {
+         "pdf_sheet": 365,
+         "printed": 349
+        },
+        {
+         "pdf_sheet": 366,
+         "printed": 350
+        },
+        {
+         "pdf_sheet": 382,
+         "printed": 366
+        },
+        {
+         "pdf_sheet": 383,
+         "printed": 367
+        },
+        {
+         "pdf_sheet": 384,
+         "printed": 368
+        },
+        {
+         "pdf_sheet": 385,
+         "printed": 369
+        },
+        {
+         "pdf_sheet": 386,
+         "printed": 370
+        },
+        {
+         "pdf_sheet": 387,
+         "printed": 371
+        },
+        {
+         "pdf_sheet": 388,
+         "printed": 372
+        },
+        {
+         "pdf_sheet": 389,
+         "printed": 373
+        }
+       ]
+      },
+      "Labour": {
+       "n_pages": 16,
+       "first_locations": [
+        {
+         "pdf_sheet": 362,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 368,
+         "printed": 352
+        },
+        {
+         "pdf_sheet": 371,
+         "printed": 355
+        },
+        {
+         "pdf_sheet": 379,
+         "printed": 363
+        },
+        {
+         "pdf_sheet": 382,
+         "printed": 366
+        },
+        {
+         "pdf_sheet": 383,
+         "printed": 367
+        },
+        {
+         "pdf_sheet": 384,
+         "printed": 368
+        },
+        {
+         "pdf_sheet": 385,
+         "printed": 369
+        },
+        {
+         "pdf_sheet": 389,
+         "printed": 373
+        },
+        {
+         "pdf_sheet": 390,
+         "printed": 374
+        },
+        {
+         "pdf_sheet": 391,
+         "printed": 375
+        },
+        {
+         "pdf_sheet": 392,
+         "printed": 376
+        }
+       ]
+      },
+      "Socialist": {
+       "n_pages": 9,
+       "first_locations": [
+        {
+         "pdf_sheet": 365,
+         "printed": 349
+        },
+        {
+         "pdf_sheet": 381,
+         "printed": 365
+        },
+        {
+         "pdf_sheet": 382,
+         "printed": 366
+        },
+        {
+         "pdf_sheet": 383,
+         "printed": 367
+        },
+        {
+         "pdf_sheet": 387,
+         "printed": 371
+        },
+        {
+         "pdf_sheet": 390,
+         "printed": 374
+        },
+        {
+         "pdf_sheet": 391,
+         "printed": 375
+        },
+        {
+         "pdf_sheet": 392,
+         "printed": 376
+        },
+        {
+         "pdf_sheet": 400,
+         "printed": 384
+        }
+       ]
+      },
+      "Provincial": {
+       "n_pages": 16,
+       "first_locations": [
+        {
+         "pdf_sheet": 362,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 364,
+         "printed": 348
+        },
+        {
+         "pdf_sheet": 365,
+         "printed": 349
+        },
+        {
+         "pdf_sheet": 366,
+         "printed": 350
+        },
+        {
+         "pdf_sheet": 368,
+         "printed": 352
+        },
+        {
+         "pdf_sheet": 373,
+         "printed": 357
+        },
+        {
+         "pdf_sheet": 375,
+         "printed": 359
+        },
+        {
+         "pdf_sheet": 380,
+         "printed": 364
+        },
+        {
+         "pdf_sheet": 382,
+         "printed": 366
+        },
+        {
+         "pdf_sheet": 384,
+         "printed": 368
+        },
+        {
+         "pdf_sheet": 385,
+         "printed": 369
+        },
+        {
+         "pdf_sheet": 390,
+         "printed": 374
+        }
+       ]
+      },
+      "Ambedkar": {
+       "n_pages": 18,
+       "first_locations": [
+        {
+         "pdf_sheet": 368,
+         "printed": 352
+        },
+        {
+         "pdf_sheet": 370,
+         "printed": 354
+        },
+        {
+         "pdf_sheet": 371,
+         "printed": 355
+        },
+        {
+         "pdf_sheet": 372,
+         "printed": 356
+        },
+        {
+         "pdf_sheet": 373,
+         "printed": 357
+        },
+        {
+         "pdf_sheet": 374,
+         "printed": 358
+        },
+        {
+         "pdf_sheet": 375,
+         "printed": 359
+        },
+        {
+         "pdf_sheet": 376,
+         "printed": 360
+        },
+        {
+         "pdf_sheet": 377,
+         "printed": 361
+        },
+        {
+         "pdf_sheet": 378,
+         "printed": 362
+        },
+        {
+         "pdf_sheet": 379,
+         "printed": 363
+        },
+        {
+         "pdf_sheet": 380,
+         "printed": 364
+        }
+       ]
+      }
+     },
+     "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis."
+    },
+    {
+     "unit": 10,
+     "title_as_mapped": "The Tumultous Forties",
+     "printed_start_mapped": 386,
+     "opening_pdf_sheet": 402,
+     "sheet_span_used": [
+      402,
+      451
+     ],
+     "opening_observed": {
+      "printed": null,
+      "printed_pair": null,
+      "first_line": "NegotiatioN aNd CoNfroNtatioN: the rough road to freedom fiNal moves: eleCtioNs aNd CabiNet missioN PartitioNe",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 402,
+       "printed": null
+      },
+      {
+       "pdf_sheet": 403,
+       "printed": null
+      },
+      {
+       "pdf_sheet": 404,
+       "printed": 388
+      },
+      {
+       "pdf_sheet": 405,
+       "printed": 389
+      },
+      {
+       "pdf_sheet": 406,
+       "printed": 390
+      },
+      {
+       "pdf_sheet": 407,
+       "printed": 391
+      },
+      {
+       "pdf_sheet": 408,
+       "printed": 392
+      },
+      {
+       "pdf_sheet": 409,
+       "printed": 393
+      },
+      {
+       "pdf_sheet": 410,
+       "printed": 394
+      },
+      {
+       "pdf_sheet": 411,
+       "printed": 395
+      },
+      {
+       "pdf_sheet": 412,
+       "printed": 396
+      },
+      {
+       "pdf_sheet": 413,
+       "printed": 397
+      },
+      {
+       "pdf_sheet": 414,
+       "printed": 398
+      },
+      {
+       "pdf_sheet": 415,
+       "printed": 399
+      },
+      {
+       "pdf_sheet": 416,
+       "printed": 400
+      },
+      {
+       "pdf_sheet": 417,
+       "printed": 401
+      },
+      {
+       "pdf_sheet": 418,
+       "printed": 402
+      },
+      {
+       "pdf_sheet": 419,
+       "printed": 403
+      },
+      {
+       "pdf_sheet": 420,
+       "printed": 404
+      },
+      {
+       "pdf_sheet": 421,
+       "printed": 405
+      },
+      {
+       "pdf_sheet": 422,
+       "printed": 406
+      },
+      {
+       "pdf_sheet": 423,
+       "printed": 407
+      },
+      {
+       "pdf_sheet": 424,
+       "printed": 408
+      },
+      {
+       "pdf_sheet": 425,
+       "printed": 409
+      },
+      {
+       "pdf_sheet": 426,
+       "printed": 410
+      },
+      {
+       "pdf_sheet": 427,
+       "printed": 411
+      },
+      {
+       "pdf_sheet": 428,
+       "printed": 412
+      },
+      {
+       "pdf_sheet": 429,
+       "printed": 413
+      },
+      {
+       "pdf_sheet": 430,
+       "printed": 414
+      },
+      {
+       "pdf_sheet": 431,
+       "printed": 415
+      },
+      {
+       "pdf_sheet": 432,
+       "printed": 416
+      },
+      {
+       "pdf_sheet": 433,
+       "printed": 417
+      },
+      {
+       "pdf_sheet": 434,
+       "printed": 418
+      },
+      {
+       "pdf_sheet": 435,
+       "printed": 419
+      },
+      {
+       "pdf_sheet": 436,
+       "printed": 420
+      },
+      {
+       "pdf_sheet": 437,
+       "printed": 421
+      },
+      {
+       "pdf_sheet": 438,
+       "printed": 422
+      },
+      {
+       "pdf_sheet": 439,
+       "printed": 423
+      },
+      {
+       "pdf_sheet": 440,
+       "printed": 424
+      },
+      {
+       "pdf_sheet": 441,
+       "printed": 425
+      },
+      {
+       "pdf_sheet": 442,
+       "printed": 426
+      },
+      {
+       "pdf_sheet": 443,
+       "printed": 427
+      },
+      {
+       "pdf_sheet": 444,
+       "printed": 428
+      },
+      {
+       "pdf_sheet": 445,
+       "printed": 429
+      },
+      {
+       "pdf_sheet": 446,
+       "printed": 430
+      },
+      {
+       "pdf_sheet": 447,
+       "printed": 431
+      },
+      {
+       "pdf_sheet": 448,
+       "printed": 432
+      },
+      {
+       "pdf_sheet": 449,
+       "printed": 433
+      },
+      {
+       "pdf_sheet": 450,
+       "printed": 434
+      },
+      {
+       "pdf_sheet": 451,
+       "printed": 435
+      }
+     ],
+     "sections": [],
+     "anchor_terms": {
+      "Cripps": {
+       "n_pages": 12,
+       "first_locations": [
+        {
+         "pdf_sheet": 402,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 407,
+         "printed": 391
+        },
+        {
+         "pdf_sheet": 408,
+         "printed": 392
+        },
+        {
+         "pdf_sheet": 409,
+         "printed": 393
+        },
+        {
+         "pdf_sheet": 412,
+         "printed": 396
+        },
+        {
+         "pdf_sheet": 426,
+         "printed": 410
+        },
+        {
+         "pdf_sheet": 428,
+         "printed": 412
+        },
+        {
+         "pdf_sheet": 433,
+         "printed": 417
+        },
+        {
+         "pdf_sheet": 434,
+         "printed": 418
+        },
+        {
+         "pdf_sheet": 435,
+         "printed": 419
+        },
+        {
+         "pdf_sheet": 436,
+         "printed": 420
+        },
+        {
+         "pdf_sheet": 450,
+         "printed": 434
+        }
+       ]
+      },
+      "Quit India": {
+       "n_pages": 19,
+       "first_locations": [
+        {
+         "pdf_sheet": 402,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 403,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 409,
+         "printed": 393
+        },
+        {
+         "pdf_sheet": 410,
+         "printed": 394
+        },
+        {
+         "pdf_sheet": 411,
+         "printed": 395
+        },
+        {
+         "pdf_sheet": 412,
+         "printed": 396
+        },
+        {
+         "pdf_sheet": 413,
+         "printed": 397
+        },
+        {
+         "pdf_sheet": 415,
+         "printed": 399
+        },
+        {
+         "pdf_sheet": 416,
+         "printed": 400
+        },
+        {
+         "pdf_sheet": 417,
+         "printed": 401
+        },
+        {
+         "pdf_sheet": 418,
+         "printed": 402
+        },
+        {
+         "pdf_sheet": 423,
+         "printed": 407
+        }
+       ]
+      },
+      "Pakistan": {
+       "n_pages": 25,
+       "first_locations": [
+        {
+         "pdf_sheet": 406,
+         "printed": 390
+        },
+        {
+         "pdf_sheet": 425,
+         "printed": 409
+        },
+        {
+         "pdf_sheet": 426,
+         "printed": 410
+        },
+        {
+         "pdf_sheet": 427,
+         "printed": 411
+        },
+        {
+         "pdf_sheet": 430,
+         "printed": 414
+        },
+        {
+         "pdf_sheet": 431,
+         "printed": 415
+        },
+        {
+         "pdf_sheet": 432,
+         "printed": 416
+        },
+        {
+         "pdf_sheet": 433,
+         "printed": 417
+        },
+        {
+         "pdf_sheet": 434,
+         "printed": 418
+        },
+        {
+         "pdf_sheet": 435,
+         "printed": 419
+        },
+        {
+         "pdf_sheet": 437,
+         "printed": 421
+        },
+        {
+         "pdf_sheet": 438,
+         "printed": 422
+        }
+       ]
+      },
+      "Indian National Army": {
+       "n_pages": 5,
+       "first_locations": [
+        {
+         "pdf_sheet": 403,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 419,
+         "printed": 403
+        },
+        {
+         "pdf_sheet": 420,
+         "printed": 404
+        },
+        {
+         "pdf_sheet": 436,
+         "printed": 420
+        },
+        {
+         "pdf_sheet": 448,
+         "printed": 432
+        }
+       ]
+      },
+      "Cabinet Mission": {
+       "n_pages": 10,
+       "first_locations": [
+        {
+         "pdf_sheet": 402,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 426,
+         "printed": 410
+        },
+        {
+         "pdf_sheet": 428,
+         "printed": 412
+        },
+        {
+         "pdf_sheet": 433,
+         "printed": 417
+        },
+        {
+         "pdf_sheet": 434,
+         "printed": 418
+        },
+        {
+         "pdf_sheet": 435,
+         "printed": 419
+        },
+        {
+         "pdf_sheet": 436,
+         "printed": 420
+        },
+        {
+         "pdf_sheet": 437,
+         "printed": 421
+        },
+        {
+         "pdf_sheet": 438,
+         "printed": 422
+        },
+        {
+         "pdf_sheet": 442,
+         "printed": 426
+        }
+       ]
+      },
+      "Partition": {
+       "n_pages": 22,
+       "first_locations": [
+        {
+         "pdf_sheet": 402,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 403,
+         "printed": null
+        },
+        {
+         "pdf_sheet": 406,
+         "printed": 390
+        },
+        {
+         "pdf_sheet": 408,
+         "printed": 392
+        },
+        {
+         "pdf_sheet": 424,
+         "printed": 408
+        },
+        {
+         "pdf_sheet": 426,
+         "printed": 410
+        },
+        {
+         "pdf_sheet": 435,
+         "printed": 419
+        },
+        {
+         "pdf_sheet": 437,
+         "printed": 421
+        },
+        {
+         "pdf_sheet": 438,
+         "printed": 422
+        },
+        {
+         "pdf_sheet": 439,
+         "printed": 423
+        },
+        {
+         "pdf_sheet": 440,
+         "printed": 424
+        },
+        {
+         "pdf_sheet": 441,
+         "printed": 425
+        }
+       ]
+      }
+     },
+     "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis."
+    }
+   ]
+  },
+  "tn_class12": {
+   "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+   "pdf_sheets": 203,
+   "locator_unit": "PDF sheet plus the printed page pair printed on that sheet",
+   "edition_note": "two-up scan; a printed page is never computed from a sheet index",
+   "heading_capture": "BOLD_RUNS_MAY_MERGE_COLUMNS_AND_INLINE_BOLD",
+   "lessons": [
+    {
+     "unit": 16,
+     "title_as_mapped": "The Indian National Movement (1917-1947)",
+     "printed_start_mapped": 158,
+     "opening_pdf_sheet": 90,
+     "sheet_span_used": [
+      90,
+      98
+     ],
+     "opening_observed": {
+      "printed": null,
+      "printed_pair": [
+       159,
+       158
+      ],
+      "first_line": "159 158 1891. In April 1893 he went to South Africa and involved himself in the struggle against apartheid (Ra",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "pdf_sheet": 91,
+       "printed": [
+        161,
+        160
+       ]
+      },
+      {
+       "pdf_sheet": 92,
+       "printed": [
+        163,
+        162
+       ]
+      },
+      {
+       "pdf_sheet": 93,
+       "printed": [
+        165,
+        164
+       ]
+      },
+      {
+       "pdf_sheet": 94,
+       "printed": [
+        167,
+        166
+       ]
+      },
+      {
+       "pdf_sheet": 95,
+       "printed": [
+        169,
+        168
+       ]
+      },
+      {
+       "pdf_sheet": 96,
+       "printed": [
+        171,
+        170
+       ]
+      },
+      {
+       "pdf_sheet": 97,
+       "printed": [
+        173,
+        172
+       ]
+      },
+      {
+       "pdf_sheet": 98,
+       "printed": [
+        175,
+        174
+       ]
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Advent of Gandhi THE INDIAN NATIONAL MOVEMENT (1917-1947) MAHATMA GANDHI Learning Objectives",
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "heading": "violence",
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "heading": "LESSON 16",
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "heading": "Satyagraha",
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "heading": "mass movement",
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "heading": "non-",
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "heading": "Rowlatt Act (1919) Ahmedabad Mill Workers Kheda",
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "heading": "apartheid",
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "heading": "Champaran Satyagraha at",
+       "pdf_sheet": 90,
+       "printed": [
+        159,
+        158
+       ]
+      },
+      {
+       "heading": "Sevres (1920) Khilafat Movement Jallianwala Bagh Massacre (13 April, 1919)",
+       "pdf_sheet": 91,
+       "printed": [
+        161,
+        160
+       ]
+      },
+      {
+       "heading": "Treaty of",
+       "pdf_sheet": 91,
+       "printed": [
+        161,
+        160
+       ]
+      },
+      {
+       "heading": "Non-Cooperation Movement (1920-1922)",
+       "pdf_sheet": 91,
+       "printed": [
+        161,
+        160
+       ]
+      },
+      {
+       "heading": "Programmes",
+       "pdf_sheet": 91,
+       "printed": [
+        161,
+        160
+       ]
+      },
+      {
+       "heading": "Significance of the Non-Cooperation Movement",
+       "pdf_sheet": 92,
+       "printed": [
+        163,
+        162
+       ]
+      },
+      {
+       "heading": "Churi Chaura incident",
+       "pdf_sheet": 92,
+       "printed": [
+        163,
+        162
+       ]
+      },
+      {
+       "heading": "Simon Commission (1927) Swaraj Party MOTILAL NEHRU",
+       "pdf_sheet": 92,
+       "printed": [
+        163,
+        162
+       ]
+      },
+      {
+       "heading": "Gaya session",
+       "pdf_sheet": 92,
+       "printed": [
+        163,
+        162
+       ]
+      },
+      {
+       "heading": "Swaraj Party",
+       "pdf_sheet": 92,
+       "printed": [
+        163,
+        162
+       ]
+      },
+      {
+       "heading": "Report Nehru Nehru Report (1928)",
+       "pdf_sheet": 93,
+       "printed": [
+        165,
+        164
+       ]
+      },
+      {
+       "heading": "Simon Commission",
+       "pdf_sheet": 93,
+       "printed": [
+        165,
+        164
+       ]
+      },
+      {
+       "heading": "The Dandi March Civil Disobedience Movement (1930-1934)",
+       "pdf_sheet": 93,
+       "printed": [
+        165,
+        164
+       ]
+      },
+      {
+       "heading": "Fourteen Points",
+       "pdf_sheet": 93,
+       "printed": [
+        165,
+        164
+       ]
+      },
+      {
+       "heading": "Poorna Swaraj",
+       "pdf_sheet": 93,
+       "printed": [
+        165,
+        164
+       ]
+      },
+      {
+       "heading": "Pact Round Table Conference",
+       "pdf_sheet": 94,
+       "printed": [
+        167,
+        166
+       ]
+      },
+      {
+       "heading": "Gandhi-Irwin",
+       "pdf_sheet": 94,
+       "printed": [
+        167,
+        166
+       ]
+      },
+      {
+       "heading": "The Second World War and National Movement Communal Award Poona Pact (1932)",
+       "pdf_sheet": 94,
+       "printed": [
+        167,
+        166
+       ]
+      },
+      {
+       "heading": "Poona Pact",
+       "pdf_sheet": 94,
+       "printed": [
+        167,
+        166
+       ]
+      },
+      {
+       "heading": "Mission Cripps Mission (1942) Individual Satyagraha Deliverance Day August Offer",
+       "pdf_sheet": 95,
+       "printed": [
+        169,
+        168
+       ]
+      },
+      {
+       "heading": "Individual Satyagraha Cripps",
+       "pdf_sheet": 95,
+       "printed": [
+        169,
+        168
+       ]
+      },
+      {
+       "heading": "VINOBA BHAVE SIR STAFFORD CRIPPS",
+       "pdf_sheet": 95,
+       "printed": [
+        169,
+        168
+       ]
+      },
+      {
+       "heading": "Resolution Quit India Movement (1942-1944) Cheque”",
+       "pdf_sheet": 95,
+       "printed": [
+        169,
+        168
+       ]
+      },
+      {
+       "heading": "“Post-dated ‘do or die’. Quit India",
+       "pdf_sheet": 95,
+       "printed": [
+        169,
+        168
+       ]
+      },
+      {
+       "heading": "Indian National Army SUBHAS CHANDRA BOSE",
+       "pdf_sheet": 96,
+       "printed": [
+        171,
+        170
+       ]
+      },
+      {
+       "heading": "Army Chalo’",
+       "pdf_sheet": 96,
+       "printed": [
+        171,
+        170
+       ]
+      },
+      {
+       "heading": "Indian National",
+       "pdf_sheet": 96,
+       "printed": [
+        171,
+        170
+       ]
+      },
+      {
+       "heading": "‘Dilli",
+       "pdf_sheet": 96,
+       "printed": [
+        171,
+        170
+       ]
+      },
+      {
+       "heading": "Cabinet Mission (1946)",
+       "pdf_sheet": 96,
+       "printed": [
+        171,
+        170
+       ]
+      },
+      {
+       "heading": "Cabinet Mission",
+       "pdf_sheet": 96,
+       "printed": [
+        171,
+        170
+       ]
+      },
+      {
+       "heading": "Indian Independence Act 1947 1947. Mountbatten Plan (1947)",
+       "pdf_sheet": 97,
+       "printed": [
+        173,
+        172
+       ]
+      },
+      {
+       "heading": "Mountbatten Plan.",
+       "pdf_sheet": 97,
+       "printed": [
+        173,
+        172
+       ]
+      },
+      {
+       "heading": "LORD MOUNTBATTEN",
+       "pdf_sheet": 97,
+       "printed": [
+        173,
+        172
+       ]
+      },
+      {
+       "heading": "3 June",
+       "pdf_sheet": 97,
+       "printed": [
+        173,
+        172
+       ]
+      },
+      {
+       "heading": "Learning Outcome",
+       "pdf_sheet": 97,
+       "printed": [
+        173,
+        172
+       ]
+      },
+      {
+       "heading": "Radcliff Boundary Commission",
+       "pdf_sheet": 97,
+       "printed": [
+        173,
+        172
+       ]
+      },
+      {
+       "heading": "IV . Find out the correct statement. One statement alone is III.Match the following. II. Fill in the blanks. I. Choose the correct answer.",
+       "pdf_sheet": 98,
+       "printed": [
+        175,
+        174
+       ]
+      },
+      {
+       "heading": "correct.",
+       "pdf_sheet": 98,
+       "printed": [
+        175,
+        174
+       ]
+      },
+      {
+       "heading": "MODEL QUESTIONS",
+       "pdf_sheet": 98,
+       "printed": [
+        175,
+        174
+       ]
+      }
+     ],
+     "anchor_terms": {
+      "Gandhi": {
+       "n_pages": 9,
+       "first_locations": [
+        {
+         "pdf_sheet": 90,
+         "printed": [
+          159,
+          158
+         ]
+        },
+        {
+         "pdf_sheet": 91,
+         "printed": [
+          161,
+          160
+         ]
+        },
+        {
+         "pdf_sheet": 92,
+         "printed": [
+          163,
+          162
+         ]
+        },
+        {
+         "pdf_sheet": 93,
+         "printed": [
+          165,
+          164
+         ]
+        },
+        {
+         "pdf_sheet": 94,
+         "printed": [
+          167,
+          166
+         ]
+        },
+        {
+         "pdf_sheet": 95,
+         "printed": [
+          169,
+          168
+         ]
+        },
+        {
+         "pdf_sheet": 96,
+         "printed": [
+          171,
+          170
+         ]
+        },
+        {
+         "pdf_sheet": 97,
+         "printed": [
+          173,
+          172
+         ]
+        },
+        {
+         "pdf_sheet": 98,
+         "printed": [
+          175,
+          174
+         ]
+        }
+       ]
+      },
+      "Champaran": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 90,
+         "printed": [
+          159,
+          158
+         ]
+        }
+       ]
+      },
+      "Kheda": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 90,
+         "printed": [
+          159,
+          158
+         ]
+        },
+        {
+         "pdf_sheet": 98,
+         "printed": [
+          175,
+          174
+         ]
+        }
+       ]
+      },
+      "Jallianwala Bagh": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 90,
+         "printed": [
+          159,
+          158
+         ]
+        },
+        {
+         "pdf_sheet": 91,
+         "printed": [
+          161,
+          160
+         ]
+        },
+        {
+         "pdf_sheet": 98,
+         "printed": [
+          175,
+          174
+         ]
+        }
+       ]
+      },
+      "Non-Cooperation": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 90,
+         "printed": [
+          159,
+          158
+         ]
+        },
+        {
+         "pdf_sheet": 91,
+         "printed": [
+          161,
+          160
+         ]
+        },
+        {
+         "pdf_sheet": 92,
+         "printed": [
+          163,
+          162
+         ]
+        },
+        {
+         "pdf_sheet": 97,
+         "printed": [
+          173,
+          172
+         ]
+        }
+       ]
+      },
+      "Civil Disobedience": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 93,
+         "printed": [
+          165,
+          164
+         ]
+        },
+        {
+         "pdf_sheet": 97,
+         "printed": [
+          173,
+          172
+         ]
+        }
+       ]
+      },
+      "Quit India": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 90,
+         "printed": [
+          159,
+          158
+         ]
+        },
+        {
+         "pdf_sheet": 95,
+         "printed": [
+          169,
+          168
+         ]
+        },
+        {
+         "pdf_sheet": 96,
+         "printed": [
+          171,
+          170
+         ]
+        },
+        {
+         "pdf_sheet": 97,
+         "printed": [
+          173,
+          172
+         ]
+        }
+       ]
+      },
+      "Poorna Swaraj": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 93,
+         "printed": [
+          165,
+          164
+         ]
+        },
+        {
+         "pdf_sheet": 98,
+         "printed": [
+          175,
+          174
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 19,
+     "title_as_mapped": "Constitutional Development (1858-1947)",
+     "printed_start_mapped": 194,
+     "opening_pdf_sheet": 109,
+     "sheet_span_used": [
+      109,
+      114
+     ],
+     "opening_observed": {
+      "printed": null,
+      "printed_pair": [
+       195,
+       194
+      ],
+      "first_line": "195 194 /GA7 East India Company’s rule came to an end and the Indian administration came under the direct cont",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "pdf_sheet": 110,
+       "printed": [
+        197,
+        196
+       ]
+      },
+      {
+       "pdf_sheet": 111,
+       "printed": [
+        199,
+        198
+       ]
+      },
+      {
+       "pdf_sheet": 112,
+       "printed": [
+        201,
+        200
+       ]
+      },
+      {
+       "pdf_sheet": 113,
+       "printed": [
+        203,
+        202
+       ]
+      },
+      {
+       "pdf_sheet": 114,
+       "printed": [
+        205,
+        204
+       ]
+      }
+     ],
+     "sections": [
+      {
+       "heading": "Government of India Act of 1858 CONSTITUTIONAL DEVELOPMENT (1858 - 1947) Learning Objectives",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "the main provisions of the",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "LESSON 19",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "Act:",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "Indian Councils Act of 1861 Queen Victoria’s Proclamation",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "Viceroy of India Secretary of State for India Control",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "Company’s rule came to an end",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "abolished Court of Directors",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "India Council",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "Board of",
+       "pdf_sheet": 109,
+       "printed": [
+        195,
+        194
+       ]
+      },
+      {
+       "heading": "Minto- Morley Reforms of 1909 Indian Councils Act of 1892",
+       "pdf_sheet": 110,
+       "printed": [
+        197,
+        196
+       ]
+      },
+      {
+       "heading": "introduced",
+       "pdf_sheet": 110,
+       "printed": [
+        197,
+        196
+       ]
+      },
+      {
+       "heading": "communal representation",
+       "pdf_sheet": 110,
+       "printed": [
+        197,
+        196
+       ]
+      },
+      {
+       "heading": "Separate electorates",
+       "pdf_sheet": 110,
+       "printed": [
+        197,
+        196
+       ]
+      },
+      {
+       "heading": "first time",
+       "pdf_sheet": 110,
+       "printed": [
+        197,
+        196
+       ]
+      },
+      {
+       "heading": "Montague-Chelmsford Reforms of 1919 1. Dyarchy",
+       "pdf_sheet": 111,
+       "printed": [
+        199,
+        198
+       ]
+      },
+      {
+       "heading": "Legislative Assembly Subjects”",
+       "pdf_sheet": 111,
+       "printed": [
+        199,
+        198
+       ]
+      },
+      {
+       "heading": "“Reserved Subjects”",
+       "pdf_sheet": 111,
+       "printed": [
+        199,
+        198
+       ]
+      },
+      {
+       "heading": "Council of States",
+       "pdf_sheet": 111,
+       "printed": [
+        199,
+        198
+       ]
+      },
+      {
+       "heading": "“Transferred",
+       "pdf_sheet": 111,
+       "printed": [
+        199,
+        198
+       ]
+      },
+      {
+       "heading": "The Government of India Act of 1935 powers",
+       "pdf_sheet": 111,
+       "printed": [
+        199,
+        198
+       ]
+      },
+      {
+       "heading": "division of",
+       "pdf_sheet": 111,
+       "printed": [
+        199,
+        198
+       ]
+      },
+      {
+       "heading": "All India Federation",
+       "pdf_sheet": 111,
+       "printed": [
+        199,
+        198
+       ]
+      },
+      {
+       "heading": "1773 The Regulating Act 1750 - 1784 The Pitts India Act 1800 1793 The Charter Act",
+       "pdf_sheet": 112,
+       "printed": [
+        201,
+        200
+       ]
+      },
+      {
+       "heading": "1813 The Charter Act 1800 - 1850 1833 The Charter Act",
+       "pdf_sheet": 112,
+       "printed": [
+        201,
+        200
+       ]
+      },
+      {
+       "heading": "1853 The Charter Act 1850 - 1858 The Government of India Act 1900 1861 The Indian Councils Act",
+       "pdf_sheet": 112,
+       "printed": [
+        201,
+        200
+       ]
+      },
+      {
+       "heading": "1892 The Indian Councils Act",
+       "pdf_sheet": 112,
+       "printed": [
+        201,
+        200
+       ]
+      },
+      {
+       "heading": "1909 The Indian Councils Act (Minto-Morley Reforms) 1900 - 1919 The Government of India Act (Montford Reforms) 1950 1935 Government of India Act",
+       "pdf_sheet": 112,
+       "printed": [
+        201,
+        200
+       ]
+      },
+      {
+       "heading": "Learning Outcome",
+       "pdf_sheet": 113,
+       "printed": [
+        203,
+        202
+       ]
+      },
+      {
+       "heading": "III.Match the following. II. Fill in the blanks. I. Choose the correct answer.",
+       "pdf_sheet": 113,
+       "printed": [
+        203,
+        202
+       ]
+      },
+      {
+       "heading": "MODEL QUESTIONS",
+       "pdf_sheet": 113,
+       "printed": [
+        203,
+        202
+       ]
+      },
+      {
+       "heading": "IV . Find out the correct statement. One statement alone is VI. Write short notes (Any three points). V . State whether the following statements are True or False.",
+       "pdf_sheet": 114,
+       "printed": [
+        205,
+        204
+       ]
+      },
+      {
+       "heading": "right.",
+       "pdf_sheet": 114,
+       "printed": [
+        205,
+        204
+       ]
+      },
+      {
+       "heading": "Dyarchy",
+       "pdf_sheet": 114,
+       "printed": [
+        205,
+        204
+       ]
+      },
+      {
+       "heading": "VIII. Answer in detail (200 words). VII. Answer briefly (100 words).",
+       "pdf_sheet": 114,
+       "printed": [
+        205,
+        204
+       ]
+      }
+     ],
+     "anchor_terms": {
+      "Regulating Act": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 109,
+         "printed": [
+          195,
+          194
+         ]
+        },
+        {
+         "pdf_sheet": 112,
+         "printed": [
+          201,
+          200
+         ]
+        }
+       ]
+      },
+      "Charter Act": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 109,
+         "printed": [
+          195,
+          194
+         ]
+        },
+        {
+         "pdf_sheet": 112,
+         "printed": [
+          201,
+          200
+         ]
+        }
+       ]
+      },
+      "Government of India Act": {
+       "n_pages": 5,
+       "first_locations": [
+        {
+         "pdf_sheet": 109,
+         "printed": [
+          195,
+          194
+         ]
+        },
+        {
+         "pdf_sheet": 111,
+         "printed": [
+          199,
+          198
+         ]
+        },
+        {
+         "pdf_sheet": 112,
+         "printed": [
+          201,
+          200
+         ]
+        },
+        {
+         "pdf_sheet": 113,
+         "printed": [
+          203,
+          202
+         ]
+        },
+        {
+         "pdf_sheet": 114,
+         "printed": [
+          205,
+          204
+         ]
+        }
+       ]
+      },
+      "Morley": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 109,
+         "printed": [
+          195,
+          194
+         ]
+        },
+        {
+         "pdf_sheet": 110,
+         "printed": [
+          197,
+          196
+         ]
+        },
+        {
+         "pdf_sheet": 112,
+         "printed": [
+          201,
+          200
+         ]
+        },
+        {
+         "pdf_sheet": 114,
+         "printed": [
+          205,
+          204
+         ]
+        }
+       ]
+      },
+      "Minto": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 109,
+         "printed": [
+          195,
+          194
+         ]
+        },
+        {
+         "pdf_sheet": 110,
+         "printed": [
+          197,
+          196
+         ]
+        },
+        {
+         "pdf_sheet": 112,
+         "printed": [
+          201,
+          200
+         ]
+        },
+        {
+         "pdf_sheet": 114,
+         "printed": [
+          205,
+          204
+         ]
+        }
+       ]
+      },
+      "Montagu": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 111,
+         "printed": [
+          199,
+          198
+         ]
+        }
+       ]
+      },
+      "Dyarchy": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 111,
+         "printed": [
+          199,
+          198
+         ]
+        },
+        {
+         "pdf_sheet": 113,
+         "printed": [
+          203,
+          202
+         ]
+        },
+        {
+         "pdf_sheet": 114,
+         "printed": [
+          205,
+          204
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "udaan_2021": {
+   "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+   "pdf_sheets": 104,
+   "locator_unit": "PDF sheet plus printed page read from the sheet footer",
+   "heading_capture": "BOLD_RUNS_MAY_MERGE_COLUMNS_AND_INLINE_BOLD",
+   "chapters": [
+    {
+     "unit": 12,
+     "title_as_mapped": "Civil Disobedience Movement (1930-31) and Round Table Conferences",
+     "printed_start_mapped": 46,
+     "opening_pdf_sheet": 50,
+     "sheet_span_used": [
+      50,
+      54
+     ],
+     "opening_observed": {
+      "printed": 46,
+      "printed_pair": null,
+      "first_line": "“UDAAN” - Quick and Comprehensive Revision Series MO DERN HISTORY video.onlyias.in /mains.onlyias.in info@only",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 50,
+       "printed": 46
+      },
+      {
+       "pdf_sheet": 51,
+       "printed": 47
+      },
+      {
+       "pdf_sheet": 52,
+       "printed": 48
+      },
+      {
+       "pdf_sheet": 53,
+       "printed": 49
+      },
+      {
+       "pdf_sheet": 54,
+       "printed": 50
+      }
+     ],
+     "sections": [
+      {
+       "heading": "EVENTS LEADING UPTO THE CIVIL DISOBEDIENCE MOVEMENT DEC,1928 GROUPS/PARTIES AND RESPONSE TO THE SIMON COMMISSION Groups Response",
+       "pdf_sheet": 50,
+       "printed": 46
+      },
+      {
+       "heading": "Simon Commission Nehru Report Muslim’s league reaction to the Report Jinnah’s Fourteen Points",
+       "pdf_sheet": 51,
+       "printed": 47
+      },
+      {
+       "heading": "CIVIL DISOBEDIENCE MOVEMENT GANDHI IRWIN PACT/ DELHI PACT COMPARISION OF NON BASIS NON CIVIL DISOBEDIENCE MOVEMENT",
+       "pdf_sheet": 52,
+       "printed": 48
+      },
+      {
+       "heading": "KARACHI CONGRESS SESSION ROUND TABLE CONFERENCES FIRST RTC",
+       "pdf_sheet": 53,
+       "printed": 49
+      },
+      {
+       "heading": "COMMUNAL AWARD (1932) POONA PACT (1932) STUDENT NOTES:",
+       "pdf_sheet": 54,
+       "printed": 50
+      }
+     ],
+     "anchor_terms": {
+      "Civil Disobedience": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 50,
+         "printed": 46
+        },
+        {
+         "pdf_sheet": 52,
+         "printed": 48
+        },
+        {
+         "pdf_sheet": 53,
+         "printed": 49
+        },
+        {
+         "pdf_sheet": 54,
+         "printed": 50
+        }
+       ]
+      },
+      "Dandi": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 52,
+         "printed": 48
+        }
+       ]
+      },
+      "Gandhi-Irwin": {
+       "n_pages": 0,
+       "first_locations": []
+      },
+      "Round Table": {
+       "n_pages": 4,
+       "first_locations": [
+        {
+         "pdf_sheet": 50,
+         "printed": 46
+        },
+        {
+         "pdf_sheet": 51,
+         "printed": 47
+        },
+        {
+         "pdf_sheet": 52,
+         "printed": 48
+        },
+        {
+         "pdf_sheet": 53,
+         "printed": 49
+        }
+       ]
+      },
+      "Communal Award": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 53,
+         "printed": 49
+        },
+        {
+         "pdf_sheet": 54,
+         "printed": 50
+        }
+       ]
+      },
+      "Poona": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 54,
+         "printed": 50
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 13,
+     "title_as_mapped": "Emergence of Swarajists, Socialist Ideas, Revolutionary Activities",
+     "printed_start_mapped": 51,
+     "opening_pdf_sheet": 55,
+     "sheet_span_used": [
+      55,
+      59
+     ],
+     "opening_observed": {
+      "printed": 51,
+      "printed_pair": null,
+      "first_line": "“UDAAN” - Quick and Comprehensive Revision Series MO DERN HISTORY video.onlyias.in /mains.onlyias.in info@only",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 55,
+       "printed": 51
+      },
+      {
+       "pdf_sheet": 56,
+       "printed": 52
+      },
+      {
+       "pdf_sheet": 57,
+       "printed": 53
+      },
+      {
+       "pdf_sheet": 58,
+       "printed": 54
+      },
+      {
+       "pdf_sheet": 59,
+       "printed": 55
+      }
+     ],
+     "sections": [
+      {
+       "heading": "SWARAJISTS AND NO",
+       "pdf_sheet": 55,
+       "printed": 51
+      },
+      {
+       "heading": "ACTIVISM OF YOUTH CASTE MOVEMENTS REVOLUTIONARY ACTIVITY WITH SOCIALIST TENDENCIES",
+       "pdf_sheet": 57,
+       "printed": 53
+      },
+      {
+       "heading": "CONGRESS RULE IN THE PROVINCES",
+       "pdf_sheet": 58,
+       "printed": 54
+      },
+      {
+       "heading": "CHANGES INTRODUCED BY THE CONGRESS MINISTRIES STUDENT NOTES: CHANGES",
+       "pdf_sheet": 59,
+       "printed": 55
+      }
+     ],
+     "anchor_terms": {
+      "Swarajists": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 55,
+         "printed": 51
+        },
+        {
+         "pdf_sheet": 56,
+         "printed": 52
+        },
+        {
+         "pdf_sheet": 57,
+         "printed": 53
+        }
+       ]
+      },
+      "No-Changers": {
+       "n_pages": 0,
+       "first_locations": []
+      },
+      "Socialist": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 55,
+         "printed": 51
+        },
+        {
+         "pdf_sheet": 57,
+         "printed": 53
+        }
+       ]
+      },
+      "Revolutionary": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 55,
+         "printed": 51
+        },
+        {
+         "pdf_sheet": 57,
+         "printed": 53
+        },
+        {
+         "pdf_sheet": 58,
+         "printed": 54
+        }
+       ]
+      },
+      "Trade Union": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 57,
+         "printed": 53
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 14,
+     "title_as_mapped": "National Movement: Towards Freedom and Partition (1939-47)",
+     "printed_start_mapped": 56,
+     "opening_pdf_sheet": 60,
+     "sheet_span_used": [
+      60,
+      69
+     ],
+     "opening_observed": {
+      "printed": 56,
+      "printed_pair": null,
+      "first_line": "“UDAAN” - Quick and Comprehensive Revision Series MO DERN HISTORY video.onlyias.in /mains.onlyias.in info@only",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 60,
+       "printed": 56
+      },
+      {
+       "pdf_sheet": 61,
+       "printed": 57
+      },
+      {
+       "pdf_sheet": 62,
+       "printed": 58
+      },
+      {
+       "pdf_sheet": 63,
+       "printed": 59
+      },
+      {
+       "pdf_sheet": 64,
+       "printed": 60
+      },
+      {
+       "pdf_sheet": 65,
+       "printed": 61
+      },
+      {
+       "pdf_sheet": 66,
+       "printed": 62
+      },
+      {
+       "pdf_sheet": 67,
+       "printed": 63
+      },
+      {
+       "pdf_sheet": 68,
+       "printed": 64
+      },
+      {
+       "pdf_sheet": 69,
+       "printed": 65
+      }
+     ],
+     "sections": [
+      {
+       "heading": "D PAKIS AUGUST OFFER (1940) The Offer: INDIVIDUAL SATYAGRAHA (1941)",
+       "pdf_sheet": 61,
+       "printed": 57
+      },
+      {
+       "heading": "CRIPP’S MISSION (1942) Why? AUGUST OFFER 1940 CRIPP’S MISSION 1942 QUIT INDIA MOVEMENT/ AUGUST REVOLUTION (1942)",
+       "pdf_sheet": 62,
+       "printed": 58
+      },
+      {
+       "heading": "IMPORTANT PERSONALITIES RELATED TO QUIT IN Mahatma Gandhi:",
+       "pdf_sheet": 63,
+       "printed": 59
+      },
+      {
+       "heading": "C. RAJAGOPALACHARI FORMULA DESAI LIAQAT PACT",
+       "pdf_sheet": 64,
+       "printed": 60
+      },
+      {
+       "heading": "LATER CAREER OF SUBHASH CHANDRA BOSE",
+       "pdf_sheet": 65,
+       "printed": 61
+      },
+      {
+       "heading": "INDIAN NATIONAL ARMY (INA) TRIALS/ RED FORT TRIALS GENERAL ELECTIONS, 1945 Significance: RIN MUTINY (1946)",
+       "pdf_sheet": 66,
+       "printed": 62
+      },
+      {
+       "heading": "Congress DIRECT ACTION DAY, AUGUST 16 1946",
+       "pdf_sheet": 67,
+       "printed": 63
+      },
+      {
+       "heading": "INTER CONSTITUENT ASSEMBLY ATLE MOUNTBATTEN PLAN, JUNE 3 1947",
+       "pdf_sheet": 68,
+       "printed": 64
+      },
+      {
+       "heading": "INDIA INTEGRATION OF STATES STUDENT NOTES:",
+       "pdf_sheet": 69,
+       "printed": 65
+      }
+     ],
+     "anchor_terms": {
+      "Cripps": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 62,
+         "printed": 58
+        },
+        {
+         "pdf_sheet": 63,
+         "printed": 59
+        },
+        {
+         "pdf_sheet": 67,
+         "printed": 63
+        }
+       ]
+      },
+      "Quit India": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 62,
+         "printed": 58
+        },
+        {
+         "pdf_sheet": 63,
+         "printed": 59
+        },
+        {
+         "pdf_sheet": 64,
+         "printed": 60
+        }
+       ]
+      },
+      "Pakistan": {
+       "n_pages": 6,
+       "first_locations": [
+        {
+         "pdf_sheet": 61,
+         "printed": 57
+        },
+        {
+         "pdf_sheet": 63,
+         "printed": 59
+        },
+        {
+         "pdf_sheet": 64,
+         "printed": 60
+        },
+        {
+         "pdf_sheet": 67,
+         "printed": 63
+        },
+        {
+         "pdf_sheet": 68,
+         "printed": 64
+        },
+        {
+         "pdf_sheet": 69,
+         "printed": 65
+        }
+       ]
+      },
+      "INA": {
+       "n_pages": 6,
+       "first_locations": [
+        {
+         "pdf_sheet": 61,
+         "printed": 57
+        },
+        {
+         "pdf_sheet": 62,
+         "printed": 58
+        },
+        {
+         "pdf_sheet": 64,
+         "printed": 60
+        },
+        {
+         "pdf_sheet": 65,
+         "printed": 61
+        },
+        {
+         "pdf_sheet": 66,
+         "printed": 62
+        },
+        {
+         "pdf_sheet": 67,
+         "printed": 63
+        }
+       ]
+      },
+      "Cabinet Mission": {
+       "n_pages": 3,
+       "first_locations": [
+        {
+         "pdf_sheet": 66,
+         "printed": 62
+        },
+        {
+         "pdf_sheet": 67,
+         "printed": 63
+        },
+        {
+         "pdf_sheet": 68,
+         "printed": 64
+        }
+       ]
+      },
+      "Partition": {
+       "n_pages": 7,
+       "first_locations": [
+        {
+         "pdf_sheet": 60,
+         "printed": 56
+        },
+        {
+         "pdf_sheet": 61,
+         "printed": 57
+        },
+        {
+         "pdf_sheet": 62,
+         "printed": 58
+        },
+        {
+         "pdf_sheet": 64,
+         "printed": 60
+        },
+        {
+         "pdf_sheet": 67,
+         "printed": 63
+        },
+        {
+         "pdf_sheet": 68,
+         "printed": 64
+        },
+        {
+         "pdf_sheet": 69,
+         "printed": 65
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 17,
+     "title_as_mapped": "The Movement of the Working Class",
+     "printed_start_mapped": 70,
+     "opening_pdf_sheet": 74,
+     "sheet_span_used": [
+      74,
+      75
+     ],
+     "opening_observed": {
+      "printed": 70,
+      "printed_pair": null,
+      "first_line": "“UDAAN” - Quick and Comprehensive Revision Series MO DERN HISTORY video.onlyias.in /mains.onlyias.in info@only",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 74,
+       "printed": 70
+      },
+      {
+       "pdf_sheet": 75,
+       "printed": 71
+      }
+     ],
+     "sections": [
+      {
+       "heading": "PROBLEMS OF INDIAN WORKING CLASS CONTRIBUTION O EFFORTS FOR REFORM OF LABOR CO YEAR EFFORTS",
+       "pdf_sheet": 74,
+       "printed": 70
+      },
+      {
+       "heading": "STUDENT NOTES:",
+       "pdf_sheet": 75,
+       "printed": 71
+      }
+     ],
+     "anchor_terms": {
+      "Trade Union": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 74,
+         "printed": 70
+        },
+        {
+         "pdf_sheet": 75,
+         "printed": 71
+        }
+       ]
+      },
+      "Working Class": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 74,
+         "printed": 70
+        }
+       ]
+      },
+      "AITUC": {
+       "n_pages": 1,
+       "first_locations": [
+        {
+         "pdf_sheet": 75,
+         "printed": 71
+        }
+       ]
+      },
+      "Strike": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 74,
+         "printed": 70
+        },
+        {
+         "pdf_sheet": 75,
+         "printed": 71
+        }
+       ]
+      }
+     }
+    },
+    {
+     "unit": 18,
+     "title_as_mapped": "Constitutional, Administrative and Judicial Developments",
+     "printed_start_mapped": 72,
+     "opening_pdf_sheet": 76,
+     "sheet_span_used": [
+      76,
+      83
+     ],
+     "opening_observed": {
+      "printed": 72,
+      "printed_pair": null,
+      "first_line": "“UDAAN” - Quick and Comprehensive Revision Series MO DERN HISTORY video.onlyias.in /mains.onlyias.in info@only",
+      "extract_error": null
+     },
+     "sheet_printed_map": [
+      {
+       "pdf_sheet": 76,
+       "printed": 72
+      },
+      {
+       "pdf_sheet": 77,
+       "printed": 73
+      },
+      {
+       "pdf_sheet": 78,
+       "printed": 74
+      },
+      {
+       "pdf_sheet": 79,
+       "printed": 75
+      },
+      {
+       "pdf_sheet": 80,
+       "printed": 76
+      },
+      {
+       "pdf_sheet": 81,
+       "printed": 77
+      },
+      {
+       "pdf_sheet": 82,
+       "printed": 78
+      },
+      {
+       "pdf_sheet": 83,
+       "printed": 79
+      }
+     ],
+     "sections": [
+      {
+       "heading": "CONSTITUTIONAL DEVELOPMENTS BETWEEN (1773",
+       "pdf_sheet": 76,
+       "printed": 72
+      },
+      {
+       "heading": "CONSTITUTIONAL DEVELOPMENTS BETWEEN (1858",
+       "pdf_sheet": 78,
+       "printed": 74
+      },
+      {
+       "heading": "EVOLUTION OF JUDICIARY For Criminal",
+       "pdf_sheet": 80,
+       "printed": 76
+      },
+      {
+       "heading": "1833 Law Commission under Macaulay was formed for Codification of Indian EVOLUTION OF CIVIL SERVICES",
+       "pdf_sheet": 81,
+       "printed": 77
+      },
+      {
+       "heading": "Indian National Congress EVOLUTION OF POLICE",
+       "pdf_sheet": 82,
+       "printed": 78
+      },
+      {
+       "heading": "STUDENT NOTES:",
+       "pdf_sheet": 83,
+       "printed": 79
+      }
+     ],
+     "anchor_terms": {
+      "Regulated Act": {
+       "n_pages": 0,
+       "first_locations": []
+      },
+      "Charter Act": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 77,
+         "printed": 73
+        },
+        {
+         "pdf_sheet": 81,
+         "printed": 77
+        }
+       ]
+      },
+      "Government of India Act": {
+       "n_pages": 5,
+       "first_locations": [
+        {
+         "pdf_sheet": 78,
+         "printed": 74
+        },
+        {
+         "pdf_sheet": 79,
+         "printed": 75
+        },
+        {
+         "pdf_sheet": 80,
+         "printed": 76
+        },
+        {
+         "pdf_sheet": 81,
+         "printed": 77
+        },
+        {
+         "pdf_sheet": 82,
+         "printed": 78
+        }
+       ]
+      },
+      "Federal Court": {
+       "n_pages": 2,
+       "first_locations": [
+        {
+         "pdf_sheet": 80,
+         "printed": 76
+        },
+        {
+         "pdf_sheet": 81,
+         "printed": 77
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

@@ -5,32 +5,31 @@
   "independent_acceptance": "PENDING",
   "checks_run": [
     "spectrum text-layer keyword locator",
-    "printed-page header check on up to 6 hits per term",
-    "dash-free check",
-    "JSON parse",
-    "text-layer keyword locator over 7 sources",
-    "dash-free scan"
+    "chapter-scoped sheet and printed-page extraction (pypdf)",
+    "chapter opener verified against BOOK-MAP Revision 2 sheet table",
+    "printed page read off the sheet for each mapped sheet",
+    "dash-free scan",
+    "JSON parse"
   ],
   "terms_searched": 11,
   "terms_with_hits": 11,
   "not_searched": [
-    "Spectrum 2017",
-    "Banerjee-Dube",
-    "TN Class 12",
-    "MP GK (for this chapter)"
+    "B_L_Grover (OCR_PENDING)",
+    "NCERT body (OCR_PENDING)",
+    "Slide PDFs 10/11/15 (OCR_PENDING)",
+    "mp_gk (BLOCKED_MISSING_CORPUS)"
   ],
   "step2_started": false,
-  "limits": "Locator-level only. Hits are not facts. Printed pages not verified per hit.",
+  "limits": "Locator-level only. A located heading or term is a position, not a fact. A printed page is read off the sheet for every mapped sheet; a sheet with no printed number is reported as null rather than guessed.",
   "step1_full_sources": "RESULT_READY_PRODUCER_SIDE",
   "sources_searched": [
     "spectrum_2020",
-    "banerjee_dube",
     "spectrum_2017",
+    "banerjee_dube",
     "tn_class12",
-    "revision_notes",
-    "short_notes",
     "udaan_2021",
-    "spectrum_2020 (earlier pass)"
+    "revision_notes",
+    "short_notes"
   ],
   "terms_searched_per_source": 13,
   "ocr_flags": [
@@ -39,5 +38,82 @@
     "10, 11, 15 slide PDFs",
     "Vision_2021_Modern_History.pdf",
     "history/resource/mp_gk/"
-  ]
+  ],
+  "zero_dash": true,
+  "searched_books": [
+    "Spectrum 2020",
+    "Spectrum 2017",
+    "Banerjee-Dube",
+    "Tamil Nadu Class 12",
+    "Udaan 2021",
+    "Spectrum Revision Notes",
+    "Spectrum Short Notes"
+  ],
+  "gap_closure": {
+    "pass": "LANE4-SQUAD-5-4-GAP-CLOSURE-01",
+    "opened_gaps_from_ab3c805f": [
+      "Spectrum 2017",
+      "Banerjee-Dube",
+      "TN Class 12",
+      "MP GK"
+    ],
+    "closed_gaps": [
+      "Spectrum 2017",
+      "Banerjee-Dube",
+      "TN Class 12",
+      "Udaan 2021"
+    ],
+    "still_open": [
+      "B_L_Grover (OCR_PENDING)",
+      "NCERT body (OCR_PENDING)",
+      "Slide PDFs 10/11/15 (OCR_PENDING)",
+      "mp_gk (BLOCKED_MISSING_CORPUS)"
+    ],
+    "units_mapped": 7,
+    "section_locators": 85,
+    "evidence_file": "work/factory/evidence/lane4/LANE4-STEP1-LOCATORS.json",
+    "extractor": "work/factory/tools/lane4_step1_locator.py"
+  },
+  "ocr_pending": [
+    {
+      "source": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "state": "OCR_PENDING",
+      "observed": "616 sheets; about 73 characters of text per sheet, so the body is image only"
+    },
+    {
+      "source": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "state": "OCR_PENDING",
+      "observed": "Latin header reads, body is custom-coded glyphs and not readable text"
+    },
+    {
+      "source": "history/resource/modern/10.ModernHistory-1927-35supM.pdf",
+      "state": "OCR_PENDING",
+      "observed": "29 sheets, zero text on every sampled sheet"
+    },
+    {
+      "source": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+      "state": "OCR_PENDING",
+      "observed": "30 sheets, zero text on every sampled sheet"
+    },
+    {
+      "source": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+      "state": "OCR_PENDING",
+      "observed": "2 sheets, zero text on every sampled sheet"
+    }
+  ],
+  "blocked_missing_corpus": [
+    {
+      "source": "history/resource/mp_gk/",
+      "state": "BLOCKED_MISSING_CORPUS",
+      "observed": "the directory is absent from this checkout and from the squad branch tree",
+      "unserved_topics": [
+        "1930 Jungle Satyagraha",
+        "1931 Charan Paduka incident",
+        "1938 CP and Berar Khare ministry crisis",
+        "1939 Tripuri Congress session",
+        "1942 MP Quit India movement"
+      ]
+    }
+  ],
+  "legacy_term_pass": "ab3c805f baseline keyword pass kept unchanged; its page lists were not reverified in this pass"
 }

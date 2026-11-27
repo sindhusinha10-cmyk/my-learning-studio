@@ -1536,6 +1536,1435 @@
     ],
     "status": "RESULT_READY_PRODUCER_SIDE",
     "independent_acceptance": "PENDING",
-    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only",
+    "gap_closure_pass": "LANE4-SQUAD-5-4-GAP-CLOSURE-01",
+    "gap_closure_evidence": "work/factory/evidence/lane4/LANE4-STEP1-LOCATORS.json"
+  },
+  "step1_gap_closure": {
+    "pass": "LANE4-SQUAD-5-4-GAP-CLOSURE-01",
+    "chapter_id": "MH-16",
+    "chapter_title": "World War II, Cripps Mission, Quit India 1942 and Parallel Governments (1939-1944)",
+    "stage": "STEP1",
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "step2_started": false,
+    "baseline": "origin/arena/squad-5-4-modern-history ab3c805f, extended on the same squad branch",
+    "method": "pypdf text layer read sheet by sheet inside each chapter span; printed page and PDF sheet recorded together; no printed page derived from an offset except the constant Banerjee-Dube offset of +16 already in BOOK-MAP Revision 2",
+    "extractor": "work/factory/tools/lane4_step1_locator.py",
+    "evidence_file": "work/factory/evidence/lane4/LANE4-STEP1-LOCATORS.json",
+    "books": {
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pdf_sheets": 805,
+        "locator_unit": "PDF sheet plus printed page read from the sheet header",
+        "heading_capture": "CLEAN_SINGLE_COLUMN_HELVETIC_BOLD_11",
+        "units": [
+          {
+            "unit": 22,
+            "title_as_mapped": "Nationalist Response in the Wake of World War II",
+            "printed_start_mapped": 467,
+            "opening_pdf_sheet": 491,
+            "sheet_span": [
+              491,
+              524
+            ],
+            "printed_span_observed": [
+              467,
+              500
+            ],
+            "opening_observed_printed": 467,
+            "sheets_with_verified_printed_page": "34/34",
+            "sections": [
+              {
+                "heading": "Haripura and Tripuri Sessions: Subhash Bose’s Views",
+                "pdf_sheet": 491,
+                "printed": 467
+              },
+              {
+                "heading": "Non-Violence versus Militant Approach",
+                "pdf_sheet": 497,
+                "printed": 473
+              },
+              {
+                "heading": "Means and Ends",
+                "pdf_sheet": 497,
+                "printed": 473
+              },
+              {
+                "heading": "Form of Government",
+                "pdf_sheet": 498,
+                "printed": 474
+              },
+              {
+                "heading": "Militarism",
+                "pdf_sheet": 501,
+                "printed": 477
+              },
+              {
+                "heading": "Ideas on Economy",
+                "pdf_sheet": 502,
+                "printed": 478
+              },
+              {
+                "heading": "Religion",
+                "pdf_sheet": 504,
+                "printed": 480
+              },
+              {
+                "heading": "Caste and Untouchability",
+                "pdf_sheet": 506,
+                "printed": 482
+              },
+              {
+                "heading": "Women",
+                "pdf_sheet": 506,
+                "printed": 482
+              },
+              {
+                "heading": "Education",
+                "pdf_sheet": 509,
+                "printed": 485
+              },
+              {
+                "heading": "Congress Offer to Viceroy",
+                "pdf_sheet": 511,
+                "printed": 487
+              },
+              {
+                "heading": "CWC Meeting at Wardha",
+                "pdf_sheet": 511,
+                "printed": 487
+              },
+              {
+                "heading": "Government’s Hidden Agenda",
+                "pdf_sheet": 513,
+                "printed": 489
+              },
+              {
+                "heading": "Responses",
+                "pdf_sheet": 517,
+                "printed": 493
+              },
+              {
+                "heading": "Evaluation",
+                "pdf_sheet": 517,
+                "printed": 493
+              },
+              {
+                "heading": "Why Cripps Mission was Sent",
+                "pdf_sheet": 519,
+                "printed": 495
+              },
+              {
+                "heading": "Main Proposals",
+                "pdf_sheet": 520,
+                "printed": 496
+              },
+              {
+                "heading": "Departures from the Past and Implications",
+                "pdf_sheet": 520,
+                "printed": 496
+              },
+              {
+                "heading": "Why Cripps Mission Failed",
+                "pdf_sheet": 521,
+                "printed": 497
+              }
+            ],
+            "anchor_terms": {
+              "August Offer": {
+                "n_pages": 5,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 516,
+                    "printed": 492
+                  },
+                  {
+                    "pdf_sheet": 517,
+                    "printed": 493
+                  },
+                  {
+                    "pdf_sheet": 520,
+                    "printed": 496
+                  },
+                  {
+                    "pdf_sheet": 522,
+                    "printed": 498
+                  }
+                ]
+              },
+              "Individual Satyagraha": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 517,
+                    "printed": 493
+                  },
+                  {
+                    "pdf_sheet": 518,
+                    "printed": 494
+                  },
+                  {
+                    "pdf_sheet": 524,
+                    "printed": 500
+                  }
+                ]
+              },
+              "Cripps Mission": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 519,
+                    "printed": 495
+                  },
+                  {
+                    "pdf_sheet": 521,
+                    "printed": 497
+                  },
+                  {
+                    "pdf_sheet": 524,
+                    "printed": 500
+                  }
+                ]
+              },
+              "Quit India": {
+                "n_pages": 0,
+                "first_locations": []
+              }
+            }
+          },
+          {
+            "unit": 23,
+            "title_as_mapped": "Quit India Movement, Demand for Pakistan, and the INA",
+            "printed_start_mapped": 501,
+            "opening_pdf_sheet": 525,
+            "sheet_span": [
+              525,
+              541
+            ],
+            "printed_span_observed": [
+              501,
+              517
+            ],
+            "opening_observed_printed": 501,
+            "sheets_with_verified_printed_page": "17/17",
+            "sections": [
+              {
+                "heading": "Why Start a Struggle Now",
+                "pdf_sheet": 525,
+                "printed": 501
+              },
+              {
+                "heading": "The ‘Quit India’ Resolution",
+                "pdf_sheet": 526,
+                "printed": 502
+              },
+              {
+                "heading": "Gandhi’s General Instructions to Different Sections",
+                "pdf_sheet": 526,
+                "printed": 502
+              },
+              {
+                "heading": "Spread of the Movement",
+                "pdf_sheet": 527,
+                "printed": 503
+              },
+              {
+                "heading": "Extent of Mass Participation",
+                "pdf_sheet": 529,
+                "printed": 505
+              },
+              {
+                "heading": "Government Repression",
+                "pdf_sheet": 530,
+                "printed": 506
+              },
+              {
+                "heading": "Estimate",
+                "pdf_sheet": 530,
+                "printed": 506
+              },
+              {
+                "heading": "Gandhi Fasts",
+                "pdf_sheet": 531,
+                "printed": 507
+              },
+              {
+                "heading": "The Formula",
+                "pdf_sheet": 532,
+                "printed": 508
+              },
+              {
+                "heading": "Objections",
+                "pdf_sheet": 532,
+                "printed": 508
+              },
+              {
+                "heading": "Why the Government was Keen on a Solution Now",
+                "pdf_sheet": 533,
+                "printed": 509
+              },
+              {
+                "heading": "The Plan",
+                "pdf_sheet": 534,
+                "printed": 510
+              },
+              {
+                "heading": "Muslim League’s Stand",
+                "pdf_sheet": 534,
+                "printed": 510
+              },
+              {
+                "heading": "Congress Stand",
+                "pdf_sheet": 535,
+                "printed": 511
+              },
+              {
+                "heading": "Wavell’s Mistake",
+                "pdf_sheet": 535,
+                "printed": 511
+              },
+              {
+                "heading": "Origin and First Phase of the Indian National Army",
+                "pdf_sheet": 536,
+                "printed": 512
+              }
+            ],
+            "anchor_terms": {
+              "Quit India Movement": {
+                "n_pages": 10,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 525,
+                    "printed": 501
+                  },
+                  {
+                    "pdf_sheet": 527,
+                    "printed": 503
+                  },
+                  {
+                    "pdf_sheet": 529,
+                    "printed": 505
+                  },
+                  {
+                    "pdf_sheet": 531,
+                    "printed": 507
+                  }
+                ]
+              },
+              "Parallel Governments": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 529,
+                    "printed": 505
+                  },
+                  {
+                    "pdf_sheet": 540,
+                    "printed": 516
+                  }
+                ]
+              },
+              "Demand for Pakistan": {
+                "n_pages": 10,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 525,
+                    "printed": 501
+                  },
+                  {
+                    "pdf_sheet": 527,
+                    "printed": 503
+                  },
+                  {
+                    "pdf_sheet": 529,
+                    "printed": 505
+                  },
+                  {
+                    "pdf_sheet": 531,
+                    "printed": 507
+                  }
+                ]
+              },
+              "Indian National Army": {
+                "n_pages": 4,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 535,
+                    "printed": 511
+                  },
+                  {
+                    "pdf_sheet": 536,
+                    "printed": 512
+                  },
+                  {
+                    "pdf_sheet": 537,
+                    "printed": 513
+                  },
+                  {
+                    "pdf_sheet": 538,
+                    "printed": 514
+                  }
+                ]
+              },
+              "Subhash Bose": {
+                "n_pages": 5,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 535,
+                    "printed": 511
+                  },
+                  {
+                    "pdf_sheet": 537,
+                    "printed": 513
+                  },
+                  {
+                    "pdf_sheet": 538,
+                    "printed": 514
+                  },
+                  {
+                    "pdf_sheet": 539,
+                    "printed": 515
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pdf_sheets": 481,
+        "locator_unit": "printed page read from the sheet; PDF sheet recorded alongside",
+        "heading_capture": "NO_SUBSECTION_HEADINGS_IN_TEXT_LAYER",
+        "units": [
+          {
+            "unit": 10,
+            "title_as_mapped": "The Tumultous Forties",
+            "printed_start_mapped": 386,
+            "opening_pdf_sheet": 402,
+            "sheet_span": [
+              402,
+              451
+            ],
+            "printed_span_observed": [
+              388,
+              435
+            ],
+            "opening_observed_printed": null,
+            "sheets_with_verified_printed_page": "48/50",
+            "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis.",
+            "anchor_terms": {
+              "Cripps": {
+                "n_pages": 12,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 402,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 407,
+                    "printed": 391
+                  },
+                  {
+                    "pdf_sheet": 408,
+                    "printed": 392
+                  },
+                  {
+                    "pdf_sheet": 409,
+                    "printed": 393
+                  }
+                ]
+              },
+              "Quit India": {
+                "n_pages": 19,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 402,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 403,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 409,
+                    "printed": 393
+                  },
+                  {
+                    "pdf_sheet": 410,
+                    "printed": 394
+                  }
+                ]
+              },
+              "Pakistan": {
+                "n_pages": 25,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 406,
+                    "printed": 390
+                  },
+                  {
+                    "pdf_sheet": 425,
+                    "printed": 409
+                  },
+                  {
+                    "pdf_sheet": 426,
+                    "printed": 410
+                  },
+                  {
+                    "pdf_sheet": 427,
+                    "printed": 411
+                  }
+                ]
+              },
+              "Indian National Army": {
+                "n_pages": 5,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 403,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 419,
+                    "printed": 403
+                  },
+                  {
+                    "pdf_sheet": 420,
+                    "printed": 404
+                  },
+                  {
+                    "pdf_sheet": 436,
+                    "printed": 420
+                  }
+                ]
+              },
+              "Cabinet Mission": {
+                "n_pages": 10,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 402,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 426,
+                    "printed": 410
+                  },
+                  {
+                    "pdf_sheet": 428,
+                    "printed": 412
+                  },
+                  {
+                    "pdf_sheet": 433,
+                    "printed": 417
+                  }
+                ]
+              },
+              "Partition": {
+                "n_pages": 22,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 402,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 403,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 406,
+                    "printed": 390
+                  },
+                  {
+                    "pdf_sheet": 408,
+                    "printed": 392
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pdf_sheets": 203,
+        "locator_unit": "PDF sheet plus the printed page pair printed on that sheet",
+        "heading_capture": "BOLD_RUNS_MAY_MERGE_COLUMNS_AND_INLINE_BOLD",
+        "units": [
+          {
+            "unit": 16,
+            "title_as_mapped": "The Indian National Movement (1917-1947)",
+            "printed_start_mapped": 158,
+            "opening_pdf_sheet": 90,
+            "sheet_span": [
+              90,
+              98
+            ],
+            "printed_span_observed": [
+              158,
+              175
+            ],
+            "opening_observed_printed": null,
+            "sheets_with_verified_printed_page": "9/9",
+            "opening_observed_printed_pair": [
+              159,
+              158
+            ],
+            "two_up_note": "both printed pages of the sheet are recorded, never a computed page",
+            "sections": [
+              {
+                "heading": "Advent of Gandhi THE INDIAN NATIONAL MOVEMENT (1917-1947) MAHATMA GANDHI Learning Objectives",
+                "pdf_sheet": 90,
+                "printed": [
+                  159,
+                  158
+                ]
+              },
+              {
+                "heading": "violence",
+                "pdf_sheet": 90,
+                "printed": [
+                  159,
+                  158
+                ]
+              },
+              {
+                "heading": "LESSON 16",
+                "pdf_sheet": 90,
+                "printed": [
+                  159,
+                  158
+                ]
+              },
+              {
+                "heading": "Satyagraha",
+                "pdf_sheet": 90,
+                "printed": [
+                  159,
+                  158
+                ]
+              },
+              {
+                "heading": "mass movement",
+                "pdf_sheet": 90,
+                "printed": [
+                  159,
+                  158
+                ]
+              },
+              {
+                "heading": "non-",
+                "pdf_sheet": 90,
+                "printed": [
+                  159,
+                  158
+                ]
+              },
+              {
+                "heading": "Rowlatt Act (1919) Ahmedabad Mill Workers Kheda",
+                "pdf_sheet": 90,
+                "printed": [
+                  159,
+                  158
+                ]
+              },
+              {
+                "heading": "apartheid",
+                "pdf_sheet": 90,
+                "printed": [
+                  159,
+                  158
+                ]
+              },
+              {
+                "heading": "Champaran Satyagraha at",
+                "pdf_sheet": 90,
+                "printed": [
+                  159,
+                  158
+                ]
+              },
+              {
+                "heading": "Sevres (1920) Khilafat Movement Jallianwala Bagh Massacre (13 April, 1919)",
+                "pdf_sheet": 91,
+                "printed": [
+                  161,
+                  160
+                ]
+              },
+              {
+                "heading": "Treaty of",
+                "pdf_sheet": 91,
+                "printed": [
+                  161,
+                  160
+                ]
+              },
+              {
+                "heading": "Non-Cooperation Movement (1920-1922)",
+                "pdf_sheet": 91,
+                "printed": [
+                  161,
+                  160
+                ]
+              },
+              {
+                "heading": "Programmes",
+                "pdf_sheet": 91,
+                "printed": [
+                  161,
+                  160
+                ]
+              },
+              {
+                "heading": "Significance of the Non-Cooperation Movement",
+                "pdf_sheet": 92,
+                "printed": [
+                  163,
+                  162
+                ]
+              },
+              {
+                "heading": "Churi Chaura incident",
+                "pdf_sheet": 92,
+                "printed": [
+                  163,
+                  162
+                ]
+              },
+              {
+                "heading": "Simon Commission (1927) Swaraj Party MOTILAL NEHRU",
+                "pdf_sheet": 92,
+                "printed": [
+                  163,
+                  162
+                ]
+              },
+              {
+                "heading": "Gaya session",
+                "pdf_sheet": 92,
+                "printed": [
+                  163,
+                  162
+                ]
+              },
+              {
+                "heading": "Swaraj Party",
+                "pdf_sheet": 92,
+                "printed": [
+                  163,
+                  162
+                ]
+              },
+              {
+                "heading": "Report Nehru Nehru Report (1928)",
+                "pdf_sheet": 93,
+                "printed": [
+                  165,
+                  164
+                ]
+              },
+              {
+                "heading": "Simon Commission",
+                "pdf_sheet": 93,
+                "printed": [
+                  165,
+                  164
+                ]
+              },
+              {
+                "heading": "The Dandi March Civil Disobedience Movement (1930-1934)",
+                "pdf_sheet": 93,
+                "printed": [
+                  165,
+                  164
+                ]
+              },
+              {
+                "heading": "Fourteen Points",
+                "pdf_sheet": 93,
+                "printed": [
+                  165,
+                  164
+                ]
+              },
+              {
+                "heading": "Poorna Swaraj",
+                "pdf_sheet": 93,
+                "printed": [
+                  165,
+                  164
+                ]
+              },
+              {
+                "heading": "Pact Round Table Conference",
+                "pdf_sheet": 94,
+                "printed": [
+                  167,
+                  166
+                ]
+              },
+              {
+                "heading": "Gandhi-Irwin",
+                "pdf_sheet": 94,
+                "printed": [
+                  167,
+                  166
+                ]
+              },
+              {
+                "heading": "The Second World War and National Movement Communal Award Poona Pact (1932)",
+                "pdf_sheet": 94,
+                "printed": [
+                  167,
+                  166
+                ]
+              },
+              {
+                "heading": "Poona Pact",
+                "pdf_sheet": 94,
+                "printed": [
+                  167,
+                  166
+                ]
+              },
+              {
+                "heading": "Mission Cripps Mission (1942) Individual Satyagraha Deliverance Day August Offer",
+                "pdf_sheet": 95,
+                "printed": [
+                  169,
+                  168
+                ]
+              },
+              {
+                "heading": "Individual Satyagraha Cripps",
+                "pdf_sheet": 95,
+                "printed": [
+                  169,
+                  168
+                ]
+              },
+              {
+                "heading": "VINOBA BHAVE SIR STAFFORD CRIPPS",
+                "pdf_sheet": 95,
+                "printed": [
+                  169,
+                  168
+                ]
+              },
+              {
+                "heading": "Resolution Quit India Movement (1942-1944) Cheque”",
+                "pdf_sheet": 95,
+                "printed": [
+                  169,
+                  168
+                ]
+              },
+              {
+                "heading": "“Post-dated ‘do or die’. Quit India",
+                "pdf_sheet": 95,
+                "printed": [
+                  169,
+                  168
+                ]
+              },
+              {
+                "heading": "Indian National Army SUBHAS CHANDRA BOSE",
+                "pdf_sheet": 96,
+                "printed": [
+                  171,
+                  170
+                ]
+              },
+              {
+                "heading": "Army Chalo’",
+                "pdf_sheet": 96,
+                "printed": [
+                  171,
+                  170
+                ]
+              },
+              {
+                "heading": "Indian National",
+                "pdf_sheet": 96,
+                "printed": [
+                  171,
+                  170
+                ]
+              },
+              {
+                "heading": "‘Dilli",
+                "pdf_sheet": 96,
+                "printed": [
+                  171,
+                  170
+                ]
+              },
+              {
+                "heading": "Cabinet Mission (1946)",
+                "pdf_sheet": 96,
+                "printed": [
+                  171,
+                  170
+                ]
+              },
+              {
+                "heading": "Cabinet Mission",
+                "pdf_sheet": 96,
+                "printed": [
+                  171,
+                  170
+                ]
+              },
+              {
+                "heading": "Indian Independence Act 1947 1947. Mountbatten Plan (1947)",
+                "pdf_sheet": 97,
+                "printed": [
+                  173,
+                  172
+                ]
+              },
+              {
+                "heading": "Mountbatten Plan.",
+                "pdf_sheet": 97,
+                "printed": [
+                  173,
+                  172
+                ]
+              },
+              {
+                "heading": "LORD MOUNTBATTEN",
+                "pdf_sheet": 97,
+                "printed": [
+                  173,
+                  172
+                ]
+              },
+              {
+                "heading": "3 June",
+                "pdf_sheet": 97,
+                "printed": [
+                  173,
+                  172
+                ]
+              },
+              {
+                "heading": "Learning Outcome",
+                "pdf_sheet": 97,
+                "printed": [
+                  173,
+                  172
+                ]
+              },
+              {
+                "heading": "Radcliff Boundary Commission",
+                "pdf_sheet": 97,
+                "printed": [
+                  173,
+                  172
+                ]
+              },
+              {
+                "heading": "IV . Find out the correct statement. One statement alone is III.Match the following. II. Fill in the blanks. I. Choose the correct answer.",
+                "pdf_sheet": 98,
+                "printed": [
+                  175,
+                  174
+                ]
+              },
+              {
+                "heading": "correct.",
+                "pdf_sheet": 98,
+                "printed": [
+                  175,
+                  174
+                ]
+              },
+              {
+                "heading": "MODEL QUESTIONS",
+                "pdf_sheet": 98,
+                "printed": [
+                  175,
+                  174
+                ]
+              }
+            ],
+            "anchor_terms": {
+              "Gandhi": {
+                "n_pages": 9,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 90,
+                    "printed": [
+                      159,
+                      158
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 91,
+                    "printed": [
+                      161,
+                      160
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 92,
+                    "printed": [
+                      163,
+                      162
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 93,
+                    "printed": [
+                      165,
+                      164
+                    ]
+                  }
+                ]
+              },
+              "Champaran": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 90,
+                    "printed": [
+                      159,
+                      158
+                    ]
+                  }
+                ]
+              },
+              "Kheda": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 90,
+                    "printed": [
+                      159,
+                      158
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 98,
+                    "printed": [
+                      175,
+                      174
+                    ]
+                  }
+                ]
+              },
+              "Jallianwala Bagh": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 90,
+                    "printed": [
+                      159,
+                      158
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 91,
+                    "printed": [
+                      161,
+                      160
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 98,
+                    "printed": [
+                      175,
+                      174
+                    ]
+                  }
+                ]
+              },
+              "Non-Cooperation": {
+                "n_pages": 4,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 90,
+                    "printed": [
+                      159,
+                      158
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 91,
+                    "printed": [
+                      161,
+                      160
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 92,
+                    "printed": [
+                      163,
+                      162
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 97,
+                    "printed": [
+                      173,
+                      172
+                    ]
+                  }
+                ]
+              },
+              "Civil Disobedience": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 93,
+                    "printed": [
+                      165,
+                      164
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 97,
+                    "printed": [
+                      173,
+                      172
+                    ]
+                  }
+                ]
+              },
+              "Quit India": {
+                "n_pages": 4,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 90,
+                    "printed": [
+                      159,
+                      158
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 95,
+                    "printed": [
+                      169,
+                      168
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 96,
+                    "printed": [
+                      171,
+                      170
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 97,
+                    "printed": [
+                      173,
+                      172
+                    ]
+                  }
+                ]
+              },
+              "Poorna Swaraj": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 93,
+                    "printed": [
+                      165,
+                      164
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 98,
+                    "printed": [
+                      175,
+                      174
+                    ]
+                  }
+                ]
+              }
+            },
+            "shared_across": [
+              "MH-13",
+              "MH-16"
+            ]
+          }
+        ]
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pdf_sheets": 104,
+        "locator_unit": "PDF sheet plus printed page read from the sheet footer",
+        "heading_capture": "BOLD_RUNS_MAY_MERGE_COLUMNS_AND_INLINE_BOLD",
+        "units": [
+          {
+            "unit": 14,
+            "title_as_mapped": "National Movement: Towards Freedom and Partition (1939-47)",
+            "printed_start_mapped": 56,
+            "opening_pdf_sheet": 60,
+            "sheet_span": [
+              60,
+              69
+            ],
+            "printed_span_observed": [
+              56,
+              65
+            ],
+            "opening_observed_printed": 56,
+            "sheets_with_verified_printed_page": "10/10",
+            "sections": [
+              {
+                "heading": "D PAKIS AUGUST OFFER (1940) The Offer: INDIVIDUAL SATYAGRAHA (1941)",
+                "pdf_sheet": 61,
+                "printed": 57
+              },
+              {
+                "heading": "CRIPP’S MISSION (1942) Why? AUGUST OFFER 1940 CRIPP’S MISSION 1942 QUIT INDIA MOVEMENT/ AUGUST REVOLUTION (1942)",
+                "pdf_sheet": 62,
+                "printed": 58
+              },
+              {
+                "heading": "IMPORTANT PERSONALITIES RELATED TO QUIT IN Mahatma Gandhi:",
+                "pdf_sheet": 63,
+                "printed": 59
+              },
+              {
+                "heading": "C. RAJAGOPALACHARI FORMULA DESAI LIAQAT PACT",
+                "pdf_sheet": 64,
+                "printed": 60
+              },
+              {
+                "heading": "LATER CAREER OF SUBHASH CHANDRA BOSE",
+                "pdf_sheet": 65,
+                "printed": 61
+              },
+              {
+                "heading": "INDIAN NATIONAL ARMY (INA) TRIALS/ RED FORT TRIALS GENERAL ELECTIONS, 1945 Significance: RIN MUTINY (1946)",
+                "pdf_sheet": 66,
+                "printed": 62
+              },
+              {
+                "heading": "Congress DIRECT ACTION DAY, AUGUST 16 1946",
+                "pdf_sheet": 67,
+                "printed": 63
+              },
+              {
+                "heading": "INTER CONSTITUENT ASSEMBLY ATLE MOUNTBATTEN PLAN, JUNE 3 1947",
+                "pdf_sheet": 68,
+                "printed": 64
+              },
+              {
+                "heading": "INDIA INTEGRATION OF STATES STUDENT NOTES:",
+                "pdf_sheet": 69,
+                "printed": 65
+              }
+            ],
+            "anchor_terms": {
+              "Cripps": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 62,
+                    "printed": 58
+                  },
+                  {
+                    "pdf_sheet": 63,
+                    "printed": 59
+                  },
+                  {
+                    "pdf_sheet": 67,
+                    "printed": 63
+                  }
+                ]
+              },
+              "Quit India": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 62,
+                    "printed": 58
+                  },
+                  {
+                    "pdf_sheet": 63,
+                    "printed": 59
+                  },
+                  {
+                    "pdf_sheet": 64,
+                    "printed": 60
+                  }
+                ]
+              },
+              "Pakistan": {
+                "n_pages": 6,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 61,
+                    "printed": 57
+                  },
+                  {
+                    "pdf_sheet": 63,
+                    "printed": 59
+                  },
+                  {
+                    "pdf_sheet": 64,
+                    "printed": 60
+                  },
+                  {
+                    "pdf_sheet": 67,
+                    "printed": 63
+                  }
+                ]
+              },
+              "INA": {
+                "n_pages": 6,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 61,
+                    "printed": 57
+                  },
+                  {
+                    "pdf_sheet": 62,
+                    "printed": 58
+                  },
+                  {
+                    "pdf_sheet": 64,
+                    "printed": 60
+                  },
+                  {
+                    "pdf_sheet": 65,
+                    "printed": 61
+                  }
+                ]
+              },
+              "Cabinet Mission": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 66,
+                    "printed": 62
+                  },
+                  {
+                    "pdf_sheet": 67,
+                    "printed": 63
+                  },
+                  {
+                    "pdf_sheet": 68,
+                    "printed": 64
+                  }
+                ]
+              },
+              "Partition": {
+                "n_pages": 7,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 60,
+                    "printed": 56
+                  },
+                  {
+                    "pdf_sheet": 61,
+                    "printed": 57
+                  },
+                  {
+                    "pdf_sheet": 62,
+                    "printed": 58
+                  },
+                  {
+                    "pdf_sheet": 64,
+                    "printed": 60
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "ocr_pending": [
+      {
+        "source": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "state": "OCR_PENDING",
+        "observed": "616 sheets; about 73 characters of text per sheet, so the body is image only",
+        "opens": [
+          "MH-13",
+          "MH-14",
+          "MH-15",
+          "MH-16"
+        ]
+      },
+      {
+        "source": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+        "state": "OCR_PENDING",
+        "observed": "Latin header reads, body is custom-coded glyphs and not readable text",
+        "theme_needed": "Theme 13, Mahatma Gandhi and the Nationalist Movement, the body of the theme",
+        "opens": [
+          "MH-13",
+          "MH-14",
+          "MH-16"
+        ]
+      },
+      {
+        "source": "history/resource/modern/10.ModernHistory-1927-35supM.pdf",
+        "state": "OCR_PENDING",
+        "observed": "29 sheets, zero text on every sampled sheet",
+        "opens": [
+          "MH-13"
+        ]
+      },
+      {
+        "source": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+        "state": "OCR_PENDING",
+        "observed": "30 sheets, zero text on every sampled sheet",
+        "opens": [
+          "MH-14",
+          "MH-16"
+        ]
+      },
+      {
+        "source": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+        "state": "OCR_PENDING",
+        "observed": "2 sheets, zero text on every sampled sheet",
+        "opens": [
+          "MH-15"
+        ]
+      }
+    ],
+    "blocked_missing_corpus": [
+      {
+        "source": "history/resource/mp_gk/",
+        "state": "BLOCKED_MISSING_CORPUS",
+        "observed": "the directory is absent from this checkout and from the squad branch tree",
+        "unserved_topics": [
+          "1930 Jungle Satyagraha",
+          "1931 Charan Paduka incident",
+          "1938 CP and Berar Khare ministry crisis",
+          "1939 Tripuri Congress session",
+          "1942 MP Quit India movement"
+        ],
+        "opens": [
+          "MH-13",
+          "MH-14",
+          "MH-16"
+        ]
+      }
+    ],
+    "limits": [
+      "A located heading or term is a position, not a fact and not a summary.",
+      "No passage was read for meaning in this pass, so nothing here supports a claim yet.",
+      "Heading capture from bold runs can merge two columns in the Tamil Nadu and Udaan files; Spectrum 2017 headings are single column.",
+      "Banerjee-Dube prints no subsection heading in its body text layer, so subsection locators for that book are thematic anchors only."
+    ],
+    "gaps_closed_this_pass": [
+      "Spectrum 2017",
+      "Banerjee-Dube",
+      "TN Class 12",
+      "Udaan 2021"
+    ],
+    "gaps_remaining": [
+      "B_L_Grover (OCR_PENDING)",
+      "NCERT body (OCR_PENDING)",
+      "Slide PDFs 10/11/15 (OCR_PENDING)",
+      "mp_gk (BLOCKED_MISSING_CORPUS)"
+    ]
   }
 }

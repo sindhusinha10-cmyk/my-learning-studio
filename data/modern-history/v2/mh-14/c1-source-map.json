@@ -1168,6 +1168,1508 @@
     "boundary_notes": [],
     "status": "RESULT_READY_PRODUCER_SIDE",
     "independent_acceptance": "PENDING",
-    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only",
+    "gap_closure_pass": "LANE4-SQUAD-5-4-GAP-CLOSURE-01",
+    "gap_closure_evidence": "work/factory/evidence/lane4/LANE4-STEP1-LOCATORS.json"
+  },
+  "step1_gap_closure": {
+    "pass": "LANE4-SQUAD-5-4-GAP-CLOSURE-01",
+    "chapter_id": "MH-14",
+    "chapter_title": "GOI Act 1935, Congress Ministries and the Tripuri Crisis (1935-1939)",
+    "stage": "STEP1",
+    "status": "RESULT_READY_PRODUCER_SIDE",
+    "independent_acceptance": "PENDING",
+    "step2_started": false,
+    "baseline": "origin/arena/squad-5-4-modern-history ab3c805f, extended on the same squad branch",
+    "method": "pypdf text layer read sheet by sheet inside each chapter span; printed page and PDF sheet recorded together; no printed page derived from an offset except the constant Banerjee-Dube offset of +16 already in BOOK-MAP Revision 2",
+    "extractor": "work/factory/tools/lane4_step1_locator.py",
+    "evidence_file": "work/factory/evidence/lane4/LANE4-STEP1-LOCATORS.json",
+    "books": {
+      "spectrum_2017": {
+        "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+        "pdf_sheets": 805,
+        "locator_unit": "PDF sheet plus printed page read from the sheet header",
+        "heading_capture": "CLEAN_SINGLE_COLUMN_HELVETIC_BOLD_11",
+        "units": [
+          {
+            "unit": 20,
+            "title_as_mapped": "Debates on the Future Strategy after Civil Disobedience Movement",
+            "printed_start_mapped": 448,
+            "opening_pdf_sheet": 473,
+            "sheet_span": [
+              473,
+              483
+            ],
+            "printed_span_observed": [
+              448,
+              458
+            ],
+            "opening_observed_printed": 448,
+            "sheets_with_verified_printed_page": "11/11",
+            "sections": [
+              {
+                "heading": "Nehru’s Vision",
+                "pdf_sheet": 474,
+                "printed": 449
+              },
+              {
+                "heading": "Nehru’s Opposition to Struggle- Truce-Struggle Strategy",
+                "pdf_sheet": 475,
+                "printed": 450
+              },
+              {
+                "heading": "Finally, Yes to Council Entry",
+                "pdf_sheet": 475,
+                "printed": 450
+              },
+              {
+                "heading": "Main Features",
+                "pdf_sheet": 476,
+                "printed": 451
+              },
+              {
+                "heading": "Evaluation of the Act",
+                "pdf_sheet": 479,
+                "printed": 454
+              },
+              {
+                "heading": "Nationalists’ Response",
+                "pdf_sheet": 480,
+                "printed": 455
+              },
+              {
+                "heading": "Divided Opinion",
+                "pdf_sheet": 481,
+                "printed": 456
+              },
+              {
+                "heading": "Gandhi’s Position",
+                "pdf_sheet": 482,
+                "printed": 457
+              },
+              {
+                "heading": "Congress Manifesto for Elections",
+                "pdf_sheet": 482,
+                "printed": 457
+              },
+              {
+                "heading": "Congress’ Performance",
+                "pdf_sheet": 483,
+                "printed": 458
+              }
+            ],
+            "anchor_terms": {
+              "Congress Socialist Party": {
+                "n_pages": 0,
+                "first_locations": []
+              },
+              "Nehru": {
+                "n_pages": 6,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 474,
+                    "printed": 449
+                  },
+                  {
+                    "pdf_sheet": 475,
+                    "printed": 450
+                  },
+                  {
+                    "pdf_sheet": 476,
+                    "printed": 451
+                  },
+                  {
+                    "pdf_sheet": 479,
+                    "printed": 454
+                  }
+                ]
+              },
+              "Swarajya": {
+                "n_pages": 0,
+                "first_locations": []
+              },
+              "Council Entry": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 474,
+                    "printed": 449
+                  },
+                  {
+                    "pdf_sheet": 475,
+                    "printed": 450
+                  }
+                ]
+              },
+              "Left Consolidation": {
+                "n_pages": 0,
+                "first_locations": []
+              }
+            }
+          },
+          {
+            "unit": 21,
+            "title_as_mapped": "Congress Rule in Provinces",
+            "printed_start_mapped": 459,
+            "opening_pdf_sheet": 484,
+            "sheet_span": [
+              484,
+              490
+            ],
+            "printed_span_observed": [
+              459,
+              464
+            ],
+            "opening_observed_printed": 459,
+            "sheets_with_verified_printed_page": "6/7",
+            "sections": [
+              {
+                "heading": "Civil Liberties",
+                "pdf_sheet": 485,
+                "printed": 460
+              },
+              {
+                "heading": "Agrarian Reforms",
+                "pdf_sheet": 485,
+                "printed": 460
+              },
+              {
+                "heading": "Attitude Towards Labour",
+                "pdf_sheet": 486,
+                "printed": 461
+              },
+              {
+                "heading": "Social Welfare Reforms",
+                "pdf_sheet": 487,
+                "printed": 462
+              }
+            ],
+            "anchor_terms": {
+              "Congress Rule in Provinces": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 484,
+                    "printed": 459
+                  },
+                  {
+                    "pdf_sheet": 486,
+                    "printed": 461
+                  },
+                  {
+                    "pdf_sheet": 488,
+                    "printed": 463
+                  }
+                ]
+              },
+              "Civil Liberties": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 485,
+                    "printed": 460
+                  },
+                  {
+                    "pdf_sheet": 489,
+                    "printed": 464
+                  }
+                ]
+              },
+              "Resignation": {
+                "n_pages": 0,
+                "first_locations": []
+              },
+              "Gandhi": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 484,
+                    "printed": 459
+                  },
+                  {
+                    "pdf_sheet": 487,
+                    "printed": 462
+                  },
+                  {
+                    "pdf_sheet": 489,
+                    "printed": 464
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "unit": 26,
+            "title_as_mapped": "Constitutional, Administrative and Judicial Developments",
+            "printed_start_mapped": 563,
+            "opening_pdf_sheet": 586,
+            "sheet_span": [
+              586,
+              619
+            ],
+            "printed_span_observed": [
+              563,
+              596
+            ],
+            "opening_observed_printed": 563,
+            "sheets_with_verified_printed_page": "34/34",
+            "sections": [
+              {
+                "heading": "The Regulating Act of 1773",
+                "pdf_sheet": 587,
+                "printed": 564
+              },
+              {
+                "heading": "Pitt’s India Act of 1784",
+                "pdf_sheet": 588,
+                "printed": 565
+              },
+              {
+                "heading": "The Act of 1786",
+                "pdf_sheet": 588,
+                "printed": 565
+              },
+              {
+                "heading": "The Charter Act of 1793",
+                "pdf_sheet": 589,
+                "printed": 566
+              },
+              {
+                "heading": "The Charter Act of 1813",
+                "pdf_sheet": 589,
+                "printed": 566
+              },
+              {
+                "heading": "The Charter Act of 1833",
+                "pdf_sheet": 590,
+                "printed": 567
+              },
+              {
+                "heading": "The Charter Act of 1853",
+                "pdf_sheet": 591,
+                "printed": 568
+              },
+              {
+                "heading": "The Act for Better Government of India, 1858",
+                "pdf_sheet": 592,
+                "printed": 569
+              },
+              {
+                "heading": "Indian Councils Act, 1861",
+                "pdf_sheet": 592,
+                "printed": 569
+              },
+              {
+                "heading": "Indian Councils Act, 1892",
+                "pdf_sheet": 593,
+                "printed": 570
+              },
+              {
+                "heading": "Indian Councils Act, 1909",
+                "pdf_sheet": 594,
+                "printed": 571
+              },
+              {
+                "heading": "Government of India Act, 1919",
+                "pdf_sheet": 594,
+                "printed": 571
+              },
+              {
+                "heading": "Simon Commission",
+                "pdf_sheet": 596,
+                "printed": 573
+              },
+              {
+                "heading": "Government of India Act, 1935",
+                "pdf_sheet": 597,
+                "printed": 574
+              },
+              {
+                "heading": "Cornwallis’ Role",
+                "pdf_sheet": 599,
+                "printed": 576
+              },
+              {
+                "heading": "Wellesley’s Role",
+                "pdf_sheet": 600,
+                "printed": 577
+              },
+              {
+                "heading": "Charter Act of 1853",
+                "pdf_sheet": 600,
+                "printed": 577
+              },
+              {
+                "heading": "Indian Civil Service Act, 1861",
+                "pdf_sheet": 600,
+                "printed": 577
+              },
+              {
+                "heading": "Statutory Civil Service",
+                "pdf_sheet": 601,
+                "printed": 578
+              },
+              {
+                "heading": "Congress Demand and Aitchison Committee",
+                "pdf_sheet": 601,
+                "printed": 578
+              },
+              {
+                "heading": "Montford Reforms (1919)",
+                "pdf_sheet": 601,
+                "printed": 578
+              },
+              {
+                "heading": "Lee Commission (1924)",
+                "pdf_sheet": 602,
+                "printed": 579
+              },
+              {
+                "heading": "Evaluation of Civil Services under British Rule",
+                "pdf_sheet": 602,
+                "printed": 579
+              },
+              {
+                "heading": "Reforms under Warren Hastings (1772-1785)",
+                "pdf_sheet": 608,
+                "printed": 585
+              },
+              {
+                "heading": "Reforms under Cornwallis (1786-1793)- Separation of Powers",
+                "pdf_sheet": 608,
+                "printed": 585
+              },
+              {
+                "heading": "Reforms under William Bentinck (1828-1833)",
+                "pdf_sheet": 609,
+                "printed": 586
+              },
+              {
+                "heading": "Later Developments",
+                "pdf_sheet": 610,
+                "printed": 587
+              },
+              {
+                "heading": "Evaluation",
+                "pdf_sheet": 610,
+                "printed": 587
+              },
+              {
+                "heading": "Genesis of Administrative Changes: New Stage of Colonialism",
+                "pdf_sheet": 611,
+                "printed": 588
+              },
+              {
+                "heading": "Central Government",
+                "pdf_sheet": 612,
+                "printed": 589
+              },
+              {
+                "heading": "Provincial Government",
+                "pdf_sheet": 613,
+                "printed": 590
+              },
+              {
+                "heading": "Local Bodies",
+                "pdf_sheet": 614,
+                "printed": 591
+              }
+            ],
+            "anchor_terms": {
+              "Regulating Act": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 587,
+                    "printed": 564
+                  },
+                  {
+                    "pdf_sheet": 608,
+                    "printed": 585
+                  }
+                ]
+              },
+              "Charter Act": {
+                "n_pages": 5,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 589,
+                    "printed": 566
+                  },
+                  {
+                    "pdf_sheet": 590,
+                    "printed": 567
+                  },
+                  {
+                    "pdf_sheet": 591,
+                    "printed": 568
+                  },
+                  {
+                    "pdf_sheet": 595,
+                    "printed": 572
+                  }
+                ]
+              },
+              "Government of India Act": {
+                "n_pages": 6,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 594,
+                    "printed": 571
+                  },
+                  {
+                    "pdf_sheet": 597,
+                    "printed": 574
+                  },
+                  {
+                    "pdf_sheet": 602,
+                    "printed": 579
+                  },
+                  {
+                    "pdf_sheet": 610,
+                    "printed": 587
+                  }
+                ]
+              },
+              "Federal Court": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 598,
+                    "printed": 575
+                  },
+                  {
+                    "pdf_sheet": 610,
+                    "printed": 587
+                  }
+                ]
+              },
+              "Judicial": {
+                "n_pages": 4,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 586,
+                    "printed": 563
+                  },
+                  {
+                    "pdf_sheet": 607,
+                    "printed": 584
+                  },
+                  {
+                    "pdf_sheet": 610,
+                    "printed": 587
+                  },
+                  {
+                    "pdf_sheet": 617,
+                    "printed": 594
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "banerjee_dube": {
+        "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+        "pdf_sheets": 481,
+        "locator_unit": "printed page read from the sheet; PDF sheet recorded alongside",
+        "heading_capture": "NO_SUBSECTION_HEADINGS_IN_TEXT_LAYER",
+        "units": [
+          {
+            "unit": 8,
+            "title_as_mapped": "Difficulties and Initiatives",
+            "printed_start_mapped": 304,
+            "opening_pdf_sheet": 320,
+            "sheet_span": [
+              320,
+              361
+            ],
+            "printed_span_observed": [
+              306,
+              345
+            ],
+            "opening_observed_printed": null,
+            "sheets_with_verified_printed_page": "40/42",
+            "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis.",
+            "anchor_terms": {
+              "Non-Cooperation": {
+                "n_pages": 12,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 321,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 322,
+                    "printed": 306
+                  },
+                  {
+                    "pdf_sheet": 323,
+                    "printed": 307
+                  },
+                  {
+                    "pdf_sheet": 324,
+                    "printed": 308
+                  }
+                ]
+              },
+              "Swaraj": {
+                "n_pages": 21,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 320,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 321,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 323,
+                    "printed": 307
+                  },
+                  {
+                    "pdf_sheet": 325,
+                    "printed": 309
+                  }
+                ]
+              },
+              "Simon": {
+                "n_pages": 9,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 320,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 330,
+                    "printed": 314
+                  },
+                  {
+                    "pdf_sheet": 337,
+                    "printed": 321
+                  },
+                  {
+                    "pdf_sheet": 339,
+                    "printed": 323
+                  }
+                ]
+              },
+              "Civil Disobedience": {
+                "n_pages": 17,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 320,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 324,
+                    "printed": 308
+                  },
+                  {
+                    "pdf_sheet": 328,
+                    "printed": 312
+                  },
+                  {
+                    "pdf_sheet": 342,
+                    "printed": 326
+                  }
+                ]
+              },
+              "Khudai Khidmatgar": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 345,
+                    "printed": 329
+                  },
+                  {
+                    "pdf_sheet": 348,
+                    "printed": 332
+                  }
+                ]
+              },
+              "Bardoli": {
+                "n_pages": 9,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 320,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 323,
+                    "printed": 307
+                  },
+                  {
+                    "pdf_sheet": 328,
+                    "printed": 312
+                  },
+                  {
+                    "pdf_sheet": 335,
+                    "printed": 319
+                  }
+                ]
+              },
+              "Revolutionary": {
+                "n_pages": 10,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 326,
+                    "printed": 310
+                  },
+                  {
+                    "pdf_sheet": 332,
+                    "printed": 316
+                  },
+                  {
+                    "pdf_sheet": 333,
+                    "printed": 317
+                  },
+                  {
+                    "pdf_sheet": 335,
+                    "printed": 319
+                  }
+                ]
+              }
+            },
+            "shared_across": [
+              "MH-13",
+              "MH-14"
+            ]
+          },
+          {
+            "unit": 9,
+            "title_as_mapped": "Many Pathways of a Nation",
+            "printed_start_mapped": 346,
+            "opening_pdf_sheet": 362,
+            "sheet_span": [
+              362,
+              401
+            ],
+            "printed_span_observed": [
+              348,
+              385
+            ],
+            "opening_observed_printed": null,
+            "sheets_with_verified_printed_page": "38/40",
+            "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis.",
+            "anchor_terms": {
+              "Congress": {
+                "n_pages": 35,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 362,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 363,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 364,
+                    "printed": 348
+                  },
+                  {
+                    "pdf_sheet": 365,
+                    "printed": 349
+                  }
+                ]
+              },
+              "Muslim League": {
+                "n_pages": 15,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 362,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 364,
+                    "printed": 348
+                  },
+                  {
+                    "pdf_sheet": 365,
+                    "printed": 349
+                  },
+                  {
+                    "pdf_sheet": 366,
+                    "printed": 350
+                  }
+                ]
+              },
+              "Labour": {
+                "n_pages": 16,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 362,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 368,
+                    "printed": 352
+                  },
+                  {
+                    "pdf_sheet": 371,
+                    "printed": 355
+                  },
+                  {
+                    "pdf_sheet": 379,
+                    "printed": 363
+                  }
+                ]
+              },
+              "Socialist": {
+                "n_pages": 9,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 365,
+                    "printed": 349
+                  },
+                  {
+                    "pdf_sheet": 381,
+                    "printed": 365
+                  },
+                  {
+                    "pdf_sheet": 382,
+                    "printed": 366
+                  },
+                  {
+                    "pdf_sheet": 383,
+                    "printed": 367
+                  }
+                ]
+              },
+              "Provincial": {
+                "n_pages": 16,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 362,
+                    "printed": null
+                  },
+                  {
+                    "pdf_sheet": 364,
+                    "printed": 348
+                  },
+                  {
+                    "pdf_sheet": 365,
+                    "printed": 349
+                  },
+                  {
+                    "pdf_sheet": 366,
+                    "printed": 350
+                  }
+                ]
+              },
+              "Ambedkar": {
+                "n_pages": 18,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 368,
+                    "printed": 352
+                  },
+                  {
+                    "pdf_sheet": 370,
+                    "printed": 354
+                  },
+                  {
+                    "pdf_sheet": 371,
+                    "printed": 355
+                  },
+                  {
+                    "pdf_sheet": 372,
+                    "printed": 356
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "tn_class12": {
+        "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+        "pdf_sheets": 203,
+        "locator_unit": "PDF sheet plus the printed page pair printed on that sheet",
+        "heading_capture": "BOLD_RUNS_MAY_MERGE_COLUMNS_AND_INLINE_BOLD",
+        "units": [
+          {
+            "unit": 19,
+            "title_as_mapped": "Constitutional Development (1858-1947)",
+            "printed_start_mapped": 194,
+            "opening_pdf_sheet": 109,
+            "sheet_span": [
+              109,
+              114
+            ],
+            "printed_span_observed": [
+              194,
+              205
+            ],
+            "opening_observed_printed": null,
+            "sheets_with_verified_printed_page": "6/6",
+            "opening_observed_printed_pair": [
+              195,
+              194
+            ],
+            "two_up_note": "both printed pages of the sheet are recorded, never a computed page",
+            "sections": [
+              {
+                "heading": "Government of India Act of 1858 CONSTITUTIONAL DEVELOPMENT (1858 - 1947) Learning Objectives",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "the main provisions of the",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "LESSON 19",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "Act:",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "Indian Councils Act of 1861 Queen Victoria’s Proclamation",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "Viceroy of India Secretary of State for India Control",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "Company’s rule came to an end",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "abolished Court of Directors",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "India Council",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "Board of",
+                "pdf_sheet": 109,
+                "printed": [
+                  195,
+                  194
+                ]
+              },
+              {
+                "heading": "Minto- Morley Reforms of 1909 Indian Councils Act of 1892",
+                "pdf_sheet": 110,
+                "printed": [
+                  197,
+                  196
+                ]
+              },
+              {
+                "heading": "introduced",
+                "pdf_sheet": 110,
+                "printed": [
+                  197,
+                  196
+                ]
+              },
+              {
+                "heading": "communal representation",
+                "pdf_sheet": 110,
+                "printed": [
+                  197,
+                  196
+                ]
+              },
+              {
+                "heading": "Separate electorates",
+                "pdf_sheet": 110,
+                "printed": [
+                  197,
+                  196
+                ]
+              },
+              {
+                "heading": "first time",
+                "pdf_sheet": 110,
+                "printed": [
+                  197,
+                  196
+                ]
+              },
+              {
+                "heading": "Montague-Chelmsford Reforms of 1919 1. Dyarchy",
+                "pdf_sheet": 111,
+                "printed": [
+                  199,
+                  198
+                ]
+              },
+              {
+                "heading": "Legislative Assembly Subjects”",
+                "pdf_sheet": 111,
+                "printed": [
+                  199,
+                  198
+                ]
+              },
+              {
+                "heading": "“Reserved Subjects”",
+                "pdf_sheet": 111,
+                "printed": [
+                  199,
+                  198
+                ]
+              },
+              {
+                "heading": "Council of States",
+                "pdf_sheet": 111,
+                "printed": [
+                  199,
+                  198
+                ]
+              },
+              {
+                "heading": "“Transferred",
+                "pdf_sheet": 111,
+                "printed": [
+                  199,
+                  198
+                ]
+              },
+              {
+                "heading": "The Government of India Act of 1935 powers",
+                "pdf_sheet": 111,
+                "printed": [
+                  199,
+                  198
+                ]
+              },
+              {
+                "heading": "division of",
+                "pdf_sheet": 111,
+                "printed": [
+                  199,
+                  198
+                ]
+              },
+              {
+                "heading": "All India Federation",
+                "pdf_sheet": 111,
+                "printed": [
+                  199,
+                  198
+                ]
+              },
+              {
+                "heading": "1773 The Regulating Act 1750 - 1784 The Pitts India Act 1800 1793 The Charter Act",
+                "pdf_sheet": 112,
+                "printed": [
+                  201,
+                  200
+                ]
+              },
+              {
+                "heading": "1813 The Charter Act 1800 - 1850 1833 The Charter Act",
+                "pdf_sheet": 112,
+                "printed": [
+                  201,
+                  200
+                ]
+              },
+              {
+                "heading": "1853 The Charter Act 1850 - 1858 The Government of India Act 1900 1861 The Indian Councils Act",
+                "pdf_sheet": 112,
+                "printed": [
+                  201,
+                  200
+                ]
+              },
+              {
+                "heading": "1892 The Indian Councils Act",
+                "pdf_sheet": 112,
+                "printed": [
+                  201,
+                  200
+                ]
+              },
+              {
+                "heading": "1909 The Indian Councils Act (Minto-Morley Reforms) 1900 - 1919 The Government of India Act (Montford Reforms) 1950 1935 Government of India Act",
+                "pdf_sheet": 112,
+                "printed": [
+                  201,
+                  200
+                ]
+              },
+              {
+                "heading": "Learning Outcome",
+                "pdf_sheet": 113,
+                "printed": [
+                  203,
+                  202
+                ]
+              },
+              {
+                "heading": "III.Match the following. II. Fill in the blanks. I. Choose the correct answer.",
+                "pdf_sheet": 113,
+                "printed": [
+                  203,
+                  202
+                ]
+              },
+              {
+                "heading": "MODEL QUESTIONS",
+                "pdf_sheet": 113,
+                "printed": [
+                  203,
+                  202
+                ]
+              },
+              {
+                "heading": "IV . Find out the correct statement. One statement alone is VI. Write short notes (Any three points). V . State whether the following statements are True or False.",
+                "pdf_sheet": 114,
+                "printed": [
+                  205,
+                  204
+                ]
+              },
+              {
+                "heading": "right.",
+                "pdf_sheet": 114,
+                "printed": [
+                  205,
+                  204
+                ]
+              },
+              {
+                "heading": "Dyarchy",
+                "pdf_sheet": 114,
+                "printed": [
+                  205,
+                  204
+                ]
+              },
+              {
+                "heading": "VIII. Answer in detail (200 words). VII. Answer briefly (100 words).",
+                "pdf_sheet": 114,
+                "printed": [
+                  205,
+                  204
+                ]
+              }
+            ],
+            "anchor_terms": {
+              "Regulating Act": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 109,
+                    "printed": [
+                      195,
+                      194
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 112,
+                    "printed": [
+                      201,
+                      200
+                    ]
+                  }
+                ]
+              },
+              "Charter Act": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 109,
+                    "printed": [
+                      195,
+                      194
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 112,
+                    "printed": [
+                      201,
+                      200
+                    ]
+                  }
+                ]
+              },
+              "Government of India Act": {
+                "n_pages": 5,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 109,
+                    "printed": [
+                      195,
+                      194
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 111,
+                    "printed": [
+                      199,
+                      198
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 112,
+                    "printed": [
+                      201,
+                      200
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 113,
+                    "printed": [
+                      203,
+                      202
+                    ]
+                  }
+                ]
+              },
+              "Morley": {
+                "n_pages": 4,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 109,
+                    "printed": [
+                      195,
+                      194
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 110,
+                    "printed": [
+                      197,
+                      196
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 112,
+                    "printed": [
+                      201,
+                      200
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 114,
+                    "printed": [
+                      205,
+                      204
+                    ]
+                  }
+                ]
+              },
+              "Minto": {
+                "n_pages": 4,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 109,
+                    "printed": [
+                      195,
+                      194
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 110,
+                    "printed": [
+                      197,
+                      196
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 112,
+                    "printed": [
+                      201,
+                      200
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 114,
+                    "printed": [
+                      205,
+                      204
+                    ]
+                  }
+                ]
+              },
+              "Montagu": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 111,
+                    "printed": [
+                      199,
+                      198
+                    ]
+                  }
+                ]
+              },
+              "Dyarchy": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 111,
+                    "printed": [
+                      199,
+                      198
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 113,
+                    "printed": [
+                      203,
+                      202
+                    ]
+                  },
+                  {
+                    "pdf_sheet": 114,
+                    "printed": [
+                      205,
+                      204
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "udaan_2021": {
+        "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+        "pdf_sheets": 104,
+        "locator_unit": "PDF sheet plus printed page read from the sheet footer",
+        "heading_capture": "BOLD_RUNS_MAY_MERGE_COLUMNS_AND_INLINE_BOLD",
+        "units": [
+          {
+            "unit": 13,
+            "title_as_mapped": "Emergence of Swarajists, Socialist Ideas, Revolutionary Activities",
+            "printed_start_mapped": 51,
+            "opening_pdf_sheet": 55,
+            "sheet_span": [
+              55,
+              59
+            ],
+            "printed_span_observed": [
+              51,
+              55
+            ],
+            "opening_observed_printed": 51,
+            "sheets_with_verified_printed_page": "5/5",
+            "sections": [
+              {
+                "heading": "SWARAJISTS AND NO",
+                "pdf_sheet": 55,
+                "printed": 51
+              },
+              {
+                "heading": "ACTIVISM OF YOUTH CASTE MOVEMENTS REVOLUTIONARY ACTIVITY WITH SOCIALIST TENDENCIES",
+                "pdf_sheet": 57,
+                "printed": 53
+              },
+              {
+                "heading": "CONGRESS RULE IN THE PROVINCES",
+                "pdf_sheet": 58,
+                "printed": 54
+              },
+              {
+                "heading": "CHANGES INTRODUCED BY THE CONGRESS MINISTRIES STUDENT NOTES: CHANGES",
+                "pdf_sheet": 59,
+                "printed": 55
+              }
+            ],
+            "anchor_terms": {
+              "Swarajists": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 55,
+                    "printed": 51
+                  },
+                  {
+                    "pdf_sheet": 56,
+                    "printed": 52
+                  },
+                  {
+                    "pdf_sheet": 57,
+                    "printed": 53
+                  }
+                ]
+              },
+              "No-Changers": {
+                "n_pages": 0,
+                "first_locations": []
+              },
+              "Socialist": {
+                "n_pages": 2,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 55,
+                    "printed": 51
+                  },
+                  {
+                    "pdf_sheet": 57,
+                    "printed": 53
+                  }
+                ]
+              },
+              "Revolutionary": {
+                "n_pages": 3,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 55,
+                    "printed": 51
+                  },
+                  {
+                    "pdf_sheet": 57,
+                    "printed": 53
+                  },
+                  {
+                    "pdf_sheet": 58,
+                    "printed": 54
+                  }
+                ]
+              },
+              "Trade Union": {
+                "n_pages": 1,
+                "first_locations": [
+                  {
+                    "pdf_sheet": 57,
+                    "printed": 53
+                  }
+                ]
+              }
+            },
+            "shared_across": [
+              "MH-13",
+              "MH-14"
+            ]
+          }
+        ]
+      }
+    },
+    "ocr_pending": [
+      {
+        "source": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "state": "OCR_PENDING",
+        "observed": "616 sheets; about 73 characters of text per sheet, so the body is image only",
+        "opens": [
+          "MH-13",
+          "MH-14",
+          "MH-15",
+          "MH-16"
+        ]
+      },
+      {
+        "source": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+        "state": "OCR_PENDING",
+        "observed": "Latin header reads, body is custom-coded glyphs and not readable text",
+        "theme_needed": "Theme 13, Mahatma Gandhi and the Nationalist Movement, the body of the theme",
+        "opens": [
+          "MH-13",
+          "MH-14",
+          "MH-16"
+        ]
+      },
+      {
+        "source": "history/resource/modern/10.ModernHistory-1927-35supM.pdf",
+        "state": "OCR_PENDING",
+        "observed": "29 sheets, zero text on every sampled sheet",
+        "opens": [
+          "MH-13"
+        ]
+      },
+      {
+        "source": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+        "state": "OCR_PENDING",
+        "observed": "30 sheets, zero text on every sampled sheet",
+        "opens": [
+          "MH-14",
+          "MH-16"
+        ]
+      },
+      {
+        "source": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+        "state": "OCR_PENDING",
+        "observed": "2 sheets, zero text on every sampled sheet",
+        "opens": [
+          "MH-15"
+        ]
+      }
+    ],
+    "blocked_missing_corpus": [
+      {
+        "source": "history/resource/mp_gk/",
+        "state": "BLOCKED_MISSING_CORPUS",
+        "observed": "the directory is absent from this checkout and from the squad branch tree",
+        "unserved_topics": [
+          "1930 Jungle Satyagraha",
+          "1931 Charan Paduka incident",
+          "1938 CP and Berar Khare ministry crisis",
+          "1939 Tripuri Congress session",
+          "1942 MP Quit India movement"
+        ],
+        "opens": [
+          "MH-13",
+          "MH-14",
+          "MH-16"
+        ]
+      }
+    ],
+    "limits": [
+      "A located heading or term is a position, not a fact and not a summary.",
+      "No passage was read for meaning in this pass, so nothing here supports a claim yet.",
+      "Heading capture from bold runs can merge two columns in the Tamil Nadu and Udaan files; Spectrum 2017 headings are single column.",
+      "Banerjee-Dube prints no subsection heading in its body text layer, so subsection locators for that book are thematic anchors only."
+    ],
+    "gaps_closed_this_pass": [
+      "Spectrum 2017",
+      "Banerjee-Dube",
+      "TN Class 12",
+      "Udaan 2021"
+    ],
+    "gaps_remaining": [
+      "B_L_Grover (OCR_PENDING)",
+      "NCERT body (OCR_PENDING)",
+      "Slide PDFs 10/11/15 (OCR_PENDING)",
+      "mp_gk (BLOCKED_MISSING_CORPUS)"
+    ]
   }
 }
