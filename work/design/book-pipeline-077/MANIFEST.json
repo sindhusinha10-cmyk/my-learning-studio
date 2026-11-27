@@ -1,0 +1,24 @@
+{
+  "status": "PUBLISHED_CONTRACT_NOT_EXECUTED_PIPELINE",
+  "factory_ref_observed": "ba66585058809b5efc9dc536789129d2fa473f83",
+  "checks": {
+    "markdown_files": 11,
+    "linked_local_targets_exist": true,
+    "stage_contract_sections_present": 7,
+    "candidate_visual_forms": 120,
+    "authored_dash_codepoints": 0
+  },
+  "files": {
+    "work/design/book-pipeline-077/00-INDEX.md": "2d09575811ce560a44c27747282433d35984e7d79f9a359e4ad3f2d93caa1c42",
+    "work/design/book-pipeline-077/01-SOURCES-AND-SKELETON.md": "23f85903d6daddb60f751e05810e6d76ae94ff42186147ad2314aa138e6a0214",
+    "work/design/book-pipeline-077/02-EXTRACTION-AND-OUR-DATA.md": "fa8f9920777f264ef9af7679e3af22f2ed43af6a08defcf2b3a5140095ec69c6",
+    "work/design/book-pipeline-077/03A-RESEARCH-AND-COMPLETE-DATA.md": "1b3c3434d624e9c66ad527210e6b749a1286d21deb4e2bcb29625804939047f6",
+    "work/design/book-pipeline-077/03B-TEACHING-TEXT.md": "ec3fdb20e12d2fdd8cb6fe2e3a64c9bcffcb4ac59902bb74aecf50a725dda1ca",
+    "work/design/book-pipeline-077/04-BLUEPRINT-AND-VISUAL-DESIGN.md": "d2bfdbae21ae5a3d04abfdd467043f14134ec214abe328e5cfb319ca3b54c08c",
+    "work/design/book-pipeline-077/05-ASSETS-AND-PILOT.md": "4ab82fae620f08983133e158096d971b5e7a2ad91a1cc7bcbf9e7ad4430d7198",
+    "work/design/book-pipeline-077/06-ASSEMBLY-RELEASE-AND-LEARNING.md": "2e07c667a143e3675b8e3b15fcd28099f268ee051d6e6ee75eade5e9ca127a12",
+    "work/design/book-pipeline-077/07-VALIDATION-AND-IMPROVEMENT.md": "0d9ea45a0f46a957510a21f490dbff4a465a0a90c23ac22a92e27519065a68a2",
+    "work/design/book-pipeline-077/08-VISUAL-MENU-AND-SAFETY.md": "18340b47b2a4cd7185ab294a681a78c968600bc284e844e67a927a82336d769d",
+    "work/design/book-pipeline-077/09-CONTINUITY-AND-PARALLEL-PROTOCOL.md": "9fa4f7c99c0c6ca9e468387d076746d310f52c372ee9f30bd316fb13cb355f54"
+  }
+}
