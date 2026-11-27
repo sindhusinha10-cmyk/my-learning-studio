@@ -1655,6 +1655,7 @@
             ],
             "opening_observed_printed": 379,
             "sheets_with_verified_printed_page": "19/19",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "Genesis of Congress-Khilafat Swarajya Party",
@@ -1882,6 +1883,7 @@
             ],
             "opening_observed_printed": 644,
             "sheets_with_verified_printed_page": "13/13",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "Indigo Revolt (1859-60)",
@@ -2039,6 +2041,7 @@
             ],
             "opening_observed_printed": 657,
             "sheets_with_verified_printed_page": "6/7",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "The AITUC",
@@ -2156,6 +2159,7 @@
             ],
             "opening_observed_printed": null,
             "sheets_with_verified_printed_page": "38/40",
+            "printed_start_provenance": "FROM_BOOK_MAP_CONTENTS_NOT_PRINTED_ON_SHEET",
             "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis.",
             "anchor_terms": {
               "Congress": {
@@ -2316,6 +2320,7 @@
             ],
             "opening_observed_printed": 70,
             "sheets_with_verified_printed_page": "2/2",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "PROBLEMS OF INDIAN WORKING CLASS CONTRIBUTION O EFFORTS FOR REFORM OF LABOR CO YEAR EFFORTS",

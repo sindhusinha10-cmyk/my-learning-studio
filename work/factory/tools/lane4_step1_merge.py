@@ -98,8 +98,18 @@ def slim_unit(unit, book):
         "opening_observed_printed": unit["opening_observed"]["printed"],
         "sheets_with_verified_printed_page": "%d/%d" % (verified, len(unit["sheet_printed_map"])),
     }
+    obs = unit["opening_observed"].get("printed")
+    pair = unit["opening_observed"].get("printed_pair")
     if book == "tn_class12":
-        out["opening_observed_printed_pair"] = unit["opening_observed"]["printed_pair"]
+        out["printed_start_provenance"] = ("OBSERVED_PAIR_ON_OPENING_SHEET"
+                                           if pair and unit["printed_start_mapped"] in pair
+                                           else "FROM_BOOK_MAP_CONTENTS_NOT_PRINTED_ON_SHEET")
+    else:
+        out["printed_start_provenance"] = ("OBSERVED_ON_OPENING_SHEET"
+                                           if obs == unit["printed_start_mapped"]
+                                           else "FROM_BOOK_MAP_CONTENTS_NOT_PRINTED_ON_SHEET")
+    if book == "tn_class12":
+        out["opening_observed_printed_pair"] = pair
         out["two_up_note"] = "both printed pages of the sheet are recorded, never a computed page"
     if unit.get("subsection_note"):
         out["subsection_note"] = unit["subsection_note"]

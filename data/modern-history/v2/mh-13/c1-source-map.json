@@ -1687,6 +1687,7 @@
             ],
             "opening_observed_printed": 379,
             "sheets_with_verified_printed_page": "19/19",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "Genesis of Congress-Khilafat Swarajya Party",
@@ -1914,6 +1915,7 @@
             ],
             "opening_observed_printed": 398,
             "sheets_with_verified_printed_page": "10/10",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "Indian Response",
@@ -2041,6 +2043,7 @@
             ],
             "opening_observed_printed": 408,
             "sheets_with_verified_printed_page": "40/40",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "Calcutta Session of Congress",
@@ -2339,6 +2342,7 @@
             ],
             "opening_observed_printed": null,
             "sheets_with_verified_printed_page": "40/42",
+            "printed_start_provenance": "FROM_BOOK_MAP_CONTENTS_NOT_PRINTED_ON_SHEET",
             "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis.",
             "anchor_terms": {
               "Non-Cooperation": {
@@ -2509,6 +2513,7 @@
             ],
             "opening_observed_printed": null,
             "sheets_with_verified_printed_page": "9/9",
+            "printed_start_provenance": "OBSERVED_PAIR_ON_OPENING_SHEET",
             "opening_observed_printed_pair": [
               159,
               158
@@ -3116,6 +3121,7 @@
             ],
             "opening_observed_printed": 46,
             "sheets_with_verified_printed_page": "5/5",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "EVENTS LEADING UPTO THE CIVIL DISOBEDIENCE MOVEMENT DEC,1928 GROUPS/PARTIES AND RESPONSE TO THE SIMON COMMISSION Groups Response",
@@ -3238,6 +3244,7 @@
             ],
             "opening_observed_printed": 51,
             "sheets_with_verified_printed_page": "5/5",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "SWARAJISTS AND NO",

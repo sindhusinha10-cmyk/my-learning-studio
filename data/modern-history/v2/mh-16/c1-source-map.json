@@ -1574,6 +1574,7 @@
             ],
             "opening_observed_printed": 467,
             "sheets_with_verified_printed_page": "34/34",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "Haripura and Tripuri Sessions: Subhash Bose’s Views",
@@ -1748,6 +1749,7 @@
             ],
             "opening_observed_printed": 501,
             "sheets_with_verified_printed_page": "17/17",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "Why Start a Struggle Now",
@@ -1953,6 +1955,7 @@
             ],
             "opening_observed_printed": null,
             "sheets_with_verified_printed_page": "48/50",
+            "printed_start_provenance": "FROM_BOOK_MAP_CONTENTS_NOT_PRINTED_ON_SHEET",
             "subsection_note": "No subsection heading is printed in this book's body text layer; the verified sheet-to-printed map and the thematic anchors below are the locator basis.",
             "anchor_terms": {
               "Cripps": {
@@ -2106,6 +2109,7 @@
             ],
             "opening_observed_printed": null,
             "sheets_with_verified_printed_page": "9/9",
+            "printed_start_provenance": "OBSERVED_PAIR_ON_OPENING_SHEET",
             "opening_observed_printed_pair": [
               159,
               158
@@ -2713,6 +2717,7 @@
             ],
             "opening_observed_printed": 56,
             "sheets_with_verified_printed_page": "10/10",
+            "printed_start_provenance": "OBSERVED_ON_OPENING_SHEET",
             "sections": [
               {
                 "heading": "D PAKIS AUGUST OFFER (1940) The Offer: INDIVIDUAL SATYAGRAHA (1941)",
