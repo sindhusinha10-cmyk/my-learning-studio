@@ -8,7 +8,7 @@
 | Delegated task | `node:delegated-task:command%3Amcp%3A7e64614e-b2af-4565-861d-e01b2da420e7%3Adelegate-task%3Achief2-ui-drilldown-02` (cancel requested after code and tsc completed) |
 | Branch | `arena/deepai-master-factory` |
 | Build ID | `xhwX5Hx5WVCfPu9Nhh3CK` |
-| Running server | `node .next/standalone/server.js`, PID 18036, bound to `127.0.0.1:3000` |
+| Last verified server | `node .next/standalone/server.js`, PID 18036, bound to `127.0.0.1:3000`, stopped after verification |
 
 ## Purpose
 
@@ -133,7 +133,8 @@ Scope: the HTTP surface and changed files at this revision. These checks do not 
 
 ## Final status
 
-- Build `xhwX5Hx5WVCfPu9Nhh3CK`, standalone PID 18036, bound to `127.0.0.1:3000`.
+- Build `xhwX5Hx5WVCfPu9Nhh3CK` was verified with standalone PID 18036 on `127.0.0.1:3000`, then stopped. Port 3000 is no longer listening.
 - API and viewer return 200 for a valid saved artifact. A stage mismatch returns 400 `STAGE_ARTIFACT_MISMATCH`. Traversal returns 400. Non-GET returns 405.
 - This is a partial UI implementation. The full R2-076 section 6 view, with purpose, exact inputs, processing records, validator verdict, improvement disposition and repair history, remains `PENDING` independent review.
 - Whole-book acceptance remains 0 of 20 chapters. Step 1 gate is open.
+- Server state: `STOPPED`. No AVD listener or daemon remains.
