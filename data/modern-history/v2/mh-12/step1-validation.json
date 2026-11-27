@@ -1,21 +1,28 @@
 {
   "chapter_id": "MH-12",
   "step": 1,
-  "status": "PARTIAL_SPECTRUM_ONLY",
+  "status": "RESULT_READY",
   "independent_acceptance": "PENDING",
-  "books_mapped": 1,
+  "books_mapped": 5,
   "ocr_pending": [
     "NCERT Part 3 Theme 13",
-    "Grover"
+    "Grover",
+    "9.ModernHistory-1918-27supM.pdf"
   ],
-  "pages_inspected_ranges": [],
+  "pages_inspected_ranges": [
+    "Spectrum 2020 sheets 336 to 387",
+    "Spectrum 2017 sheets 366 to 414",
+    "Banerjee-Dube sheets 276 to 318",
+    "Tamil Nadu lesson 16 sheet 90",
+    "Short Notes sheet 8"
+  ],
   "validator_checks": {
     "schema_valid": true,
     "zero_dash": true,
     "no_guessed_offsets": true
   },
   "open_notes": [
-    "Only Spectrum 2020 mapped so far.",
-    "Other books not yet located for this chapter."
+    "Step 2 and Step 3 held pending book wide Step 1 and Owner TOC approval under R2-062.",
+    "Printed numbers recorded only where read from the page or from a verified book map table."
   ]
 }

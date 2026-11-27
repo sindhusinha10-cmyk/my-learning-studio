@@ -11,61 +11,100 @@
         11
       ],
       "physical_pdf_pages": [
-        270,
-        287
+        "270-287"
       ],
       "printed_pages": [
         239,
         247
       ],
-      "note": "Printed numbers were read on the opening sheets only; the rest stay unread rather than computed."
+      "note": "Chapters 10 and 11, opening sheets read."
     },
     "spectrum_2017": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
+      "status": "PRINTED_ONLY",
+      "chapters": [
+        10,
+        11
+      ],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [
+        265,
+        274
+      ],
+      "note": "Printed start read from the contents table; these sheets were not opened, so physical pages stay empty."
     },
     "banerjee_dube": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": []
+      "status": "EXTRACTED",
+      "chapters": [
+        5
+      ],
+      "physical_pdf_pages": [
+        "194-235"
+      ],
+      "printed_pages": [
+        "178-219"
+      ],
+      "note": "Chapter 5 Imagining India. Chapter range from the verified book map; its offset of +16 is stable there."
     },
     "tn_class12": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": []
-    },
-    "ncert_part3": {
-      "status": "OCR_PENDING",
+      "status": "EXTRACTED",
       "chapters": [
-        "Theme 13"
+        14
+      ],
+      "physical_pdf_pages": [
+        79
+      ],
+      "printed_pages": [
+        139
+      ],
+      "note": "Lesson 14, 1885 to 1905. Two-up scan; lesson starts from the contents table, sheet read. A lesson ends where the next begins."
+    },
+    "short_notes": {
+      "status": "EXTRACTED",
+      "chapters": [
+        "National Movement 1885 to 1905"
       ],
       "physical_pdf_pages": [],
       "printed_pages": [],
-      "note": "Custom font; text layer must be tested before any citation."
+      "note": "Block not located; the two located blocks start at sheets 8 and 37."
+    },
+    "udaán": {
+      "status": "PRINTED_ONLY",
+      "chapters": [
+        7
+      ],
+      "physical_pdf_pages": [],
+      "printed_pages": [
+        28
+      ],
+      "note": "Chapter start from the contents table; sheets not opened."
+    },
+    "ncert_part3": {
+      "status": "OCR_PENDING",
+      "chapters": [],
+      "physical_pdf_pages": [],
+      "printed_pages": [],
+      "note": "Garbled custom font; test the text layer before citing."
     },
     "grover": {
       "status": "OCR_PENDING",
       "chapters": [],
       "physical_pdf_pages": [],
       "printed_pages": [],
-      "note": "Watermark text layer only."
+      "note": "Watermark only text layer."
     },
     "mp_gk": {
       "status": "GAP_PENDING_MP_SOURCE",
       "chapters": [],
       "physical_pdf_pages": [],
       "printed_pages": [],
-      "note": "Twelve PDFs, mostly Hindi; relevance to this chapter not yet established."
+      "note": "Twelve PDFs, mostly Hindi; no MP anchor for this chapter established."
     },
     "slides_notes": {
       "status": "OCR_PENDING",
       "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "7.ModeratePhase1858-1905.pdf is 11 pages, a compilation rather than a book. Unread."
     }
   },
   "subtopics": [
@@ -80,7 +119,7 @@
     {
       "path": "history/book/19-early-nationalism-inc.html",
       "kind": "legacy_html",
-      "note": "Facts unverified against sources; phase boxes must be stripped before reuse."
+      "note": "Unverified legacy facts; phase boxes must be stripped."
     }
   ],
   "ocr_dependencies": [
@@ -109,7 +148,7 @@
       "MP or Malwa participation in the early Congress"
     ]
   },
-  "c1_status": "C1_PARTIAL_NOT_ACCEPTED",
+  "c1_status": "C1_PREPARED_NOT_ACCEPTED",
   "open_notes": [
     "Spectrum chapter 10 and 11 located at sheets 270 and 278. All other books still unmapped for this chapter, so this is not a complete C1."
   ]

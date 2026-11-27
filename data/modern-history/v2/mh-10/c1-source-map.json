@@ -10,58 +10,98 @@
         12
       ],
       "physical_pdf_pages": [
-        288,
-        312
+        "288-312"
       ],
       "printed_pages": [],
-      "note": "Printed numbers were read on the opening sheets only; the rest stay unread rather than computed."
+      "note": "Chapter 12 opening sheet read; printed number not read there."
     },
     "spectrum_2017": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
+      "status": "PRINTED_ONLY",
+      "chapters": [
+        12
+      ],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [
+        287
+      ],
+      "note": "Printed start read from the contents table; these sheets were not opened, so physical pages stay empty."
     },
     "banerjee_dube": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": []
+      "status": "EXTRACTED",
+      "chapters": [
+        5,
+        6
+      ],
+      "physical_pdf_pages": [
+        "194-275"
+      ],
+      "printed_pages": [
+        "178-259"
+      ],
+      "note": "Chapters 5 and 6. Chapter range from the verified book map; its offset of +16 is stable there."
     },
     "tn_class12": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
+      "status": "EXTRACTED",
+      "chapters": [
+        15
+      ],
+      "physical_pdf_pages": [
+        85
+      ],
+      "printed_pages": [
+        148
+      ],
+      "note": "Lesson 15, 1905 to 1916. Two-up scan; lesson starts from the contents table, sheet read. A lesson ends where the next begins."
+    },
+    "short_notes": {
+      "status": "EXTRACTED",
+      "chapters": [
+        "National Movement 1905 to 1918"
+      ],
+      "physical_pdf_pages": [
+        37
+      ],
+      "printed_pages": [],
+      "note": "Topic block starts at sheet 37."
+    },
+    "udaán": {
+      "status": "PRINTED_ONLY",
+      "chapters": [
+        8
+      ],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [
+        33
+      ],
+      "note": "Chapter start from the contents table; sheets not opened."
     },
     "ncert_part3": {
       "status": "OCR_PENDING",
-      "chapters": [
-        "Theme 13"
-      ],
+      "chapters": [],
       "physical_pdf_pages": [],
       "printed_pages": [],
-      "note": "Custom font; text layer must be tested before any citation."
+      "note": "Garbled custom font."
     },
     "grover": {
       "status": "OCR_PENDING",
       "chapters": [],
       "physical_pdf_pages": [],
       "printed_pages": [],
-      "note": "Watermark text layer only."
+      "note": "Watermark only text layer."
     },
     "mp_gk": {
       "status": "GAP_PENDING_MP_SOURCE",
       "chapters": [],
       "physical_pdf_pages": [],
       "printed_pages": [],
-      "note": "Twelve PDFs, mostly Hindi; relevance to this chapter not yet established."
+      "note": "No MP anchor established."
     },
     "slides_notes": {
       "status": "OCR_PENDING",
       "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "8.ModernHistory-1905-1918supM.pdf is 14 pages and OCR. Unread."
     }
   },
   "subtopics": [
@@ -77,7 +117,12 @@
     {
       "path": "history/book/19-early-nationalism-inc.html",
       "kind": "legacy_html",
-      "note": "Facts unverified against sources; phase boxes must be stripped before reuse."
+      "note": "Unverified legacy facts; phase boxes must be stripped."
+    },
+    {
+      "path": "image repo/p09-1909-morley-minto.jpg",
+      "kind": "image",
+      "note": "Provenance not yet checked for this chapter."
     }
   ],
   "ocr_dependencies": [
@@ -108,7 +153,7 @@
       "MP press or association response to the partition"
     ]
   },
-  "c1_status": "C1_PARTIAL_NOT_ACCEPTED",
+  "c1_status": "C1_PREPARED_NOT_ACCEPTED",
   "open_notes": [
     "Spectrum chapter 12 located at sheet 288; printed number not read there, so printed_pages is empty. Other books unmapped for this chapter."
   ]

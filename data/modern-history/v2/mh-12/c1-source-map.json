@@ -12,55 +12,104 @@
         17
       ],
       "physical_pdf_pages": [
-        336,
-        387
+        "336-387"
       ],
       "printed_pages": [],
-      "note": "Opening sheets read; unread printed numbers stay empty."
+      "note": "Chapter 15 at sheet 336 and 16 at 359 read; chapter 17 starts before 388 but its opening sheet was not read."
     },
     "spectrum_2017": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": []
+      "status": "EXTRACTED",
+      "chapters": [
+        15,
+        16,
+        17
+      ],
+      "physical_pdf_pages": [
+        366,
+        391,
+        404
+      ],
+      "printed_pages": [
+        341,
+        366,
+        379
+      ],
+      "note": "Sheet and printed values from the verified book map."
     },
     "banerjee_dube": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": []
+      "status": "EXTRACTED",
+      "chapters": [
+        7
+      ],
+      "physical_pdf_pages": [
+        "276-318"
+      ],
+      "printed_pages": [
+        "260-302"
+      ],
+      "note": "Chapter 7 The Mahatma Phenomenon. Chapter range from the verified book map; its offset of +16 is stable there."
     },
     "tn_class12": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
+      "status": "EXTRACTED",
+      "chapters": [
+        16
+      ],
+      "physical_pdf_pages": [
+        90
+      ],
+      "printed_pages": [
+        158
+      ],
+      "note": "Lesson 16, 1917 to 1947. Two-up scan; lesson starts from the contents table, sheet read. A lesson ends where the next begins."
+    },
+    "short_notes": {
+      "status": "EXTRACTED",
+      "chapters": [
+        "National Movement 1919 to 1939"
+      ],
+      "physical_pdf_pages": [
+        8
+      ],
+      "printed_pages": [],
+      "note": "Topic block starts at sheet 8."
+    },
+    "udaán": {
+      "status": "PRINTED_ONLY",
+      "chapters": [
+        10,
+        11
+      ],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "Gandhi era chapters; contents table not read for these."
     },
     "ncert_part3": {
       "status": "OCR_PENDING",
-      "chapters": [
-        "Theme 13"
-      ],
+      "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "Garbled custom font."
     },
     "grover": {
       "status": "OCR_PENDING",
       "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "Watermark only text layer."
     },
     "mp_gk": {
       "status": "GAP_PENDING_MP_SOURCE",
       "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "Mahakoshal, Vidarbha, Jabalpur and Nagpur material still unsourced."
     },
     "slides_notes": {
       "status": "OCR_PENDING",
       "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "9.ModernHistory-1918-27supM.pdf is 9 pages and OCR. Unread."
     }
   },
   "subtopics": [
@@ -78,6 +127,11 @@
       "path": "history/book/20-gandhian-era-mass-movements.html",
       "kind": "legacy_html",
       "note": "Unverified legacy facts; phase boxes must be stripped."
+    },
+    {
+      "path": "image repo/p10-1919-montford.jpg",
+      "kind": "image",
+      "note": "Provenance not yet checked for this chapter."
     }
   ],
   "ocr_dependencies": [
@@ -110,7 +164,7 @@
       "1923 Flag Satyagraha at Jabalpur and Nagpur"
     ]
   },
-  "c1_status": "C1_PARTIAL_NOT_ACCEPTED",
+  "c1_status": "C1_PREPARED_NOT_ACCEPTED",
   "open_notes": [
     "Spectrum chapters 15 and 16 located at sheets 336 and 359; chapter 17 falls before sheet 388 but its opening sheet was not read. MP material for this chapter is not yet sourced."
   ]

@@ -1,21 +1,26 @@
 {
   "chapter_id": "MH-09",
   "step": 1,
-  "status": "PARTIAL_SPECTRUM_ONLY",
+  "status": "RESULT_READY",
   "independent_acceptance": "PENDING",
-  "books_mapped": 1,
+  "books_mapped": 4,
   "ocr_pending": [
     "NCERT Part 3 Theme 13",
-    "Grover"
+    "Grover",
+    "7.ModeratePhase1858-1905.pdf"
   ],
-  "pages_inspected_ranges": [],
+  "pages_inspected_ranges": [
+    "Spectrum 2020 sheets 270 to 287",
+    "Banerjee-Dube sheets 194 to 235",
+    "Tamil Nadu lesson 14 sheet 79"
+  ],
   "validator_checks": {
     "schema_valid": true,
     "zero_dash": true,
     "no_guessed_offsets": true
   },
   "open_notes": [
-    "Only Spectrum 2020 mapped so far.",
-    "Banerjee-Dube, Tamil Nadu, Spectrum 2017 and MP GK are not located for this chapter yet."
+    "Step 2 and Step 3 held pending book wide Step 1 and Owner TOC approval under R2-062.",
+    "Printed numbers recorded only where read from the page or from a verified book map table."
   ]
 }

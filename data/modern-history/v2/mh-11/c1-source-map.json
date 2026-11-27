@@ -11,55 +11,103 @@
         14
       ],
       "physical_pdf_pages": [
-        313,
-        335
+        "313-335"
       ],
       "printed_pages": [],
-      "note": "Opening sheets read; unread printed numbers stay empty."
+      "note": "Chapters 13 and 14 opening sheets read."
     },
     "spectrum_2017": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": []
+      "status": "EXTRACTED",
+      "chapters": [
+        13,
+        14
+      ],
+      "physical_pdf_pages": [
+        341,
+        354
+      ],
+      "printed_pages": [
+        315,
+        328
+      ],
+      "note": "Sheet and printed values from the verified book map."
     },
     "banerjee_dube": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": []
+      "status": "EXTRACTED",
+      "chapters": [
+        6
+      ],
+      "physical_pdf_pages": [
+        "236-275"
+      ],
+      "printed_pages": [
+        "220-259"
+      ],
+      "note": "Chapter 6 Challenge and Rupture. Chapter range from the verified book map; its offset of +16 is stable there."
     },
     "tn_class12": {
-      "status": "PENDING_LOCATION",
-      "chapters": [],
+      "status": "EXTRACTED",
+      "chapters": [
+        15
+      ],
+      "physical_pdf_pages": [
+        "85-89"
+      ],
+      "printed_pages": [
+        "148-157"
+      ],
+      "note": "Lesson 15, carried through 1916. Two-up scan; lesson starts from the contents table, sheet read. A lesson ends where the next begins."
+    },
+    "short_notes": {
+      "status": "EXTRACTED",
+      "chapters": [
+        "National Movement 1905 to 1918"
+      ],
+      "physical_pdf_pages": [
+        37
+      ],
+      "printed_pages": [],
+      "note": "Topic block starts at sheet 37."
+    },
+    "udaán": {
+      "status": "PRINTED_ONLY",
+      "chapters": [
+        8,
+        9
+      ],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [
+        33
+      ],
+      "note": "Chapter start from the contents table; sheets not opened."
     },
     "ncert_part3": {
       "status": "OCR_PENDING",
-      "chapters": [
-        "Theme 13"
-      ],
+      "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "Garbled custom font."
     },
     "grover": {
       "status": "OCR_PENDING",
       "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "Watermark only text layer."
     },
     "mp_gk": {
       "status": "GAP_PENDING_MP_SOURCE",
       "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "No MP anchor established."
     },
     "slides_notes": {
       "status": "OCR_PENDING",
       "chapters": [],
       "physical_pdf_pages": [],
-      "printed_pages": []
+      "printed_pages": [],
+      "note": "8.ModernHistory-1905-1918supM.pdf is 14 pages and OCR. Unread."
     }
   },
   "subtopics": [
@@ -106,7 +154,7 @@
       "MP connections to the Home Rule movement"
     ]
   },
-  "c1_status": "C1_PARTIAL_NOT_ACCEPTED",
+  "c1_status": "C1_PREPARED_NOT_ACCEPTED",
   "open_notes": [
     "Spectrum chapters 13 and 14 located at sheets 313 and 325. Printed numbers on those sheets were not read, so printed_pages is empty rather than computed."
   ]
