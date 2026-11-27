@@ -51,11 +51,6 @@ def list_targets():
     return get_desktop_windows()
 
 def paste_to_window(hwnd, text, send=False):
-    rect = win32gui.GetWindowRect(hwnd)
-    left, top, right, bottom = rect
-    width = right - left
-    height = bottom - top
-
     # Set text to clipboard
     win32clipboard.OpenClipboard()
     win32clipboard.EmptyClipboard()
@@ -79,6 +74,12 @@ def paste_to_window(hwnd, text, send=False):
     user32.AttachThreadInput(cur_tid, target_tid, False)
 
     time.sleep(0.5)
+
+    # Read rect after SW_RESTORE so minimized windows report true coordinates
+    rect = win32gui.GetWindowRect(hwnd)
+    left, top, right, bottom = rect
+    width = right - left
+    height = bottom - top
 
     # In DeepAI Code and Kilo:
     # Top-level window rect (e.g. left=83, top=0, right=1204, bottom=758)

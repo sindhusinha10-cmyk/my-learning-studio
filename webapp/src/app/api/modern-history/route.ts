@@ -103,8 +103,8 @@ const LANE_CONFIG = [
     ids: ['MH-01', 'MH-02', 'MH-03', 'MH-04'],
     trialModel: 'DeepSeek V4.1 Flash 1017 (0 Theos UI trial)',
     reviewTarget: 'Lane 5 (GLM 5.3 Flash trial)',
-    remoteRef: 'origin/arena/deepai-squad1-mh01-04',
-    remoteDisposition: 'QUARANTINED_LEGACY_PACKET_UNMERGED',
+    remoteRef: 'origin/arena/deepai-squad1-mh01-04-v2',
+    remoteDisposition: 'UNMERGED_REMOTE_STEPS_1_TO_3_HELD_PENDING_REVIEW',
   },
   {
     lane: 'Lane 2 (Squad 2)',
@@ -113,7 +113,7 @@ const LANE_CONFIG = [
     trialModel: 'Qwen 3.8 Flash (0 Theos text trial; OCR unverified)',
     reviewTarget: 'Lane 1 (GLM 5.3 Flash trial)',
     remoteRef: 'origin/arena/deepai-squad2-mh05-08',
-    remoteDisposition: 'NOT_PUSHED_TO_ORIGIN',
+    remoteDisposition: 'UNMERGED_REMOTE_STEP1_AND_HELD_STEP2_PENDING_REVIEW',
   },
   {
     lane: 'Lane 3 (Squad 3)',
@@ -161,10 +161,12 @@ export async function GET() {
 
   // Build remote ref short SHAs once
   const remoteRevs: Record<string, string | null> = {
+    'origin/arena/deepai-squad1-mh01-04-v2': gitOutputSafe(['rev-parse', '--short', 'origin/arena/deepai-squad1-mh01-04-v2']),
     'origin/arena/deepai-squad1-mh01-04': gitOutputSafe(['rev-parse', '--short', 'origin/arena/deepai-squad1-mh01-04']),
     'origin/arena/deepai-squad2-mh05-08': gitOutputSafe(['rev-parse', '--short', 'origin/arena/deepai-squad2-mh05-08']),
     'origin/arena/deepai-squad3-mh09-12': gitOutputSafe(['rev-parse', '--short', 'origin/arena/deepai-squad3-mh09-12']),
     'origin/arena/squad-5-4-modern-history': gitOutputSafe(['rev-parse', '--short', 'origin/arena/squad-5-4-modern-history']),
+    'origin/arena/deepai-lane5-mh17-20': gitOutputSafe(['rev-parse', '--short', 'origin/arena/deepai-lane5-mh17-20']),
     'origin/arena/f3417d95-mp': gitOutputSafe(['rev-parse', '--short', 'origin/arena/f3417d95-mp']),
     'origin/arena/0bc8aeb1-mp': gitOutputSafe(['rev-parse', '--short', 'origin/arena/0bc8aeb1-mp']),
   };
@@ -225,8 +227,14 @@ export async function GET() {
     r2ByteAcceptance: 'ACCEPTED_BY_R2_068_AT_D53504B7',
   }));
 
-  // Pre-load unmerged remote v2 trees in batch (2 fast git calls instead of 70+)
+  // Pre-load unmerged remote v2 trees in batch (4 fast git calls covering all 5 lanes)
   const remoteTrees: Record<string, Record<string, any>> = {
+    'origin/arena/deepai-squad1-mh01-04-v2': remoteRevs['origin/arena/deepai-squad1-mh01-04-v2']
+      ? readRemoteV2Files('origin/arena/deepai-squad1-mh01-04-v2')
+      : {},
+    'origin/arena/deepai-squad2-mh05-08': remoteRevs['origin/arena/deepai-squad2-mh05-08']
+      ? readRemoteV2Files('origin/arena/deepai-squad2-mh05-08')
+      : {},
     'origin/arena/deepai-squad3-mh09-12': remoteRevs['origin/arena/deepai-squad3-mh09-12']
       ? readRemoteV2Files('origin/arena/deepai-squad3-mh09-12')
       : {},
