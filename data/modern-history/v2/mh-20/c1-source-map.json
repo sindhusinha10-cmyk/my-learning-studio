@@ -5,9 +5,152 @@
   "legacy_file": "history/book/25-major-dynasties-of-madhya-pradesh.html; history/book/26-tribal-and-regional-freedom-fighters-of-mp.html",
   "book_mappings": {
     "spectrum_2020": {
-      "status": "PARTLY EXTRACTED",
-      "physical_pdf_pages": "640, 528, 661, 44-50",
-      "offset": "31"
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "CONTEXT_ONLY",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.1",
+          "unit_title": "Sources for the History of Modern India",
+          "pdf_sheets": "35",
+          "printed_pages": "4",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.22",
+          "unit_title": "Nationalist Response in the Wake of World War II",
+          "pdf_sheets": "449",
+          "printed_pages": "418",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.25",
+          "unit_title": "Independence with Partition",
+          "pdf_sheets": "528",
+          "printed_pages": "497",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.34",
+          "unit_title": "The Indian States",
+          "pdf_sheets": "640",
+          "printed_pages": "609",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        }
+      ]
+    },
+    "spectrum_2017": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "CONTEXT_ONLY",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.1",
+          "unit_title": "Sources for the History of Modern India",
+          "pdf_sheets": "37",
+          "printed_pages": "6",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.34",
+          "unit_title": "The Indian States",
+          "pdf_sheets": "707",
+          "printed_pages": "685",
+          "role": "CONTEXT",
+          "printed_offset_observed": 22
+        }
+      ]
+    },
+    "banerjee_dube": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "CONTEXT_ONLY",
+      "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "file_sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.10",
+          "unit_title": "The Tumultuous Forties",
+          "pdf_sheets": "442",
+          "printed_pages": "426",
+          "role": "CONTEXT",
+          "printed_offset_observed": 16
+        }
+      ]
+    },
+    "udaan_2021": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "CONTEXT_ONLY",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.22",
+          "unit_title": "Personalities Associated with Specific Movements",
+          "pdf_sheets": "93-99",
+          "printed_pages": "89-95",
+          "role": "CONTEXT",
+          "printed_offset_observed": 4
+        }
+      ]
+    },
+    "slide_15": {
+      "status": "OCR_PENDING",
+      "file": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+      "file_sha256": "f4c4243bef941c5d14d8357b406530aeabdeb2898a246352bd33760a765a50dd",
+      "observed": "2 PDF sheets; pypdf returned 0 characters on both sheets.",
+      "note": "Tribal and peasant revolt supplement. No page is cited.",
+      "scope": [
+        "MH-20"
+      ]
+    },
+    "grover": {
+      "status": "OCR_PENDING",
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "file_sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text.",
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available.",
+      "scope": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ]
+    },
+    "vision_2021": {
+      "status": "BLOCKED_ENCRYPTED",
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "file_sha256": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+      "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted.",
+      "note": "Encrypted file. No password was supplied and no bypass was attempted.",
+      "scope": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ]
+    },
+    "mp_gk": {
+      "status": "BLOCKED_MISSING_CORPUS",
+      "file": "history/resource/mp_gk/",
+      "file_sha256": null,
+      "observed": "The directory does not exist in the lane worktree or in the checked-out squad tree.",
+      "note": "This is the controlling blocker for MP-specific coverage, including the MP INA cadre gap and Bhopal 1949.",
+      "scope": [
+        "MH-17",
+        "MH-18",
+        "MH-20"
+      ]
     }
   },
   "subtopics": [
@@ -31,23 +174,45 @@
         "phase_marks": 24,
         "use": "Legacy text only. Claims are not promoted to VERIFIED unless matched to a source locator in claims[]. Phase/trap markup is not extracted or stripped (Phase Gate B)."
       }
-    ]
+    ],
+    "svg_crosswalk": {
+      "mh-26-mp-resistance-timeline.svg": {
+        "title": "Chronological and Regional Resistance Network of Madhya Pradesh (1824-1949)",
+        "crosswalk": "MH-20",
+        "fit": "DIRECT_RANGE_MATCH",
+        "use": "Candidate visual crosswalk only. The SVG was not fact-checked against sources in Step 1 and is not evidence."
+      },
+      "mh-25-mp-dynasties-statecraft.svg": {
+        "title": "Major Dynasties of Madhya Pradesh",
+        "crosswalk": "MH-20",
+        "fit": "COLONIAL_SLICE_ONLY",
+        "use": "Mostly ancient and medieval dynasties, with princely-merger milestones at the colonial edge. Do not use it as a colonial-era resistance narrative or as MP coverage."
+      }
+    }
   },
   "ocr_dependencies": [
     {
-      "file": "history/resource/modern/B_L_Grover_*.pdf",
-      "status": "OCR_PENDING"
+      "file": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+      "status": "OCR_PENDING",
+      "note": "Tribal and peasant revolt supplement. No page is cited."
     },
     {
-      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
-      "status": "OCR_PENDING"
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "status": "OCR_PENDING",
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available."
     },
     {
       "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
-      "status": "UNREADABLE"
+      "status": "BLOCKED_ENCRYPTED",
+      "note": "Encrypted file. No password was supplied and no bypass was attempted."
+    },
+    {
+      "file": "history/resource/mp_gk/",
+      "status": "BLOCKED_MISSING_CORPUS",
+      "note": "This is the controlling blocker for MP-specific coverage, including the MP INA cadre gap and Bhopal 1949."
     }
   ],
-  "c1_status": "RESULT_READY",
+  "c1_status": "BLOCKED_MISSING_CORPUS_FOR_DEDICATED_MP_COVERAGE",
   "step1_full_sources": {
     "sources": {
       "spectrum_2020": {
@@ -934,34 +1099,329 @@
     },
     "ocr_and_unreadable": [
       {
-        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "id": "SLIDE-15",
+        "file": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
         "status": "OCR_PENDING",
-        "note": "no text layer used; 616 pages per BOOK-MAP"
+        "observed": "2 PDF sheets; pypdf returned 0 characters on both sheets."
       },
       {
-        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "id": "GROVER",
+        "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
         "status": "OCR_PENDING",
-        "note": "body text not extracted"
+        "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text."
       },
       {
-        "file": "10, 11, 15 slide PDFs",
-        "status": "OCR_NEEDED",
-        "note": "no text layer; no page numbers cited"
+        "id": "VISION-2021",
+        "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+        "status": "BLOCKED_ENCRYPTED",
+        "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted."
       },
       {
-        "file": "Vision_2021_Modern_History.pdf",
-        "status": "UNREADABLE",
-        "note": "encrypted per BOOK-MAP"
-      },
-      {
+        "id": "MP-GK",
         "file": "history/resource/mp_gk/",
-        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
-        "note": "not searched in this pass"
+        "status": "BLOCKED_MISSING_CORPUS",
+        "observed": "The directory does not exist in the lane worktree or in the checked-out squad tree."
       }
     ],
     "boundary_notes": [],
-    "status": "RESULT_READY_PRODUCER_SIDE",
+    "status": "RESULT_READY_PARTIAL_WITH_BLOCKER",
     "independent_acceptance": "PENDING",
-    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
-  }
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only",
+    "term_hit_method": "Inherited baseline keyword scan over the pypdf text layer. Sheet numbers are PDF sheets, not printed pages. The page lists were not re-derived in this pass."
+  },
+  "step1_source_ranges": [
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.1",
+      "unit_title": "Sources for the History of Modern India",
+      "pdf_sheets": "35",
+      "printed_pages": "4",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 35: printed 4; the page names the archives of Gwalior, Indore, Bhopal and Rewa as princely-state records in Madhya Pradesh",
+      "end_anchor": "single context page",
+      "note": "Archive inventory only. It is not a narrative of MP resistance."
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.22",
+      "unit_title": "Nationalist Response in the Wake of World War II",
+      "pdf_sheets": "449",
+      "printed_pages": "418",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 449: printed 418; 'Tripuri In March 1939 the Congress session took place at Tripuri, in the Central Provinces (near Jabalpur in present Madhya Pradesh)' read",
+      "end_anchor": "single context page",
+      "note": "The Tripuri session is the only MP-linked passage located in this chapter range."
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.25",
+      "unit_title": "Independence with Partition",
+      "pdf_sheets": "528",
+      "printed_pages": "497",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 528: printed 497; Nehru presiding over the All India State People's Conference at Gwalior in April 1947 read",
+      "end_anchor": "single context page"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.34",
+      "unit_title": "The Indian States",
+      "pdf_sheets": "640",
+      "printed_pages": "609",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 640: printed 609; Bhopal listed among Part-C states and the merger of 39 Orissa and Chhattisgarh states into Central Provinces read",
+      "end_anchor": "single context page",
+      "note": "Explains the post-1947 status of Bhopal, not the 1949 accession/merger sequence."
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.1",
+      "unit_title": "Sources for the History of Modern India",
+      "pdf_sheets": "37",
+      "printed_pages": "6",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 37: printed 6; the same Gwalior, Indore, Bhopal and Rewa archive inventory read",
+      "end_anchor": "single context page"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.34",
+      "unit_title": "The Indian States",
+      "pdf_sheets": "707",
+      "printed_pages": "685",
+      "printed_offset_observed": 22,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 707: printed 685; Bhopal listed among Part-C states read",
+      "end_anchor": "single context page"
+    },
+    {
+      "source": "banerjee_dube",
+      "source_title": "Ishita Banerjee-Dube, A History of Modern India",
+      "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "file_sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "unit": "Ch.10",
+      "unit_title": "The Tumultuous Forties",
+      "pdf_sheets": "442",
+      "printed_pages": "426",
+      "printed_offset_observed": 16,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 442: printed 426; the Bhopal prince's autonomy claim and the Gwalior session of the All India States Peoples Conference in April 1947 read",
+      "end_anchor": "single context page"
+    },
+    {
+      "source": "udaan_2021",
+      "source_title": "Udaan: Quick and Comprehensive Revision Series, Modern History, 2021",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "unit": "Ch.22",
+      "unit_title": "Personalities Associated with Specific Movements",
+      "pdf_sheets": "93-99",
+      "printed_pages": "89-95",
+      "printed_offset_observed": 4,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 93: printed 89 and heading '22. Personalities Associated with Specific Movements' read",
+      "end_anchor": "sheet 99: printed 95, last sheet before chapter 23 opens on sheet 100",
+      "note": "The Bhil movement and Motilal Tejawat appear on printed 95. This is subaltern context, not verified MP-specific coverage."
+    }
+  ],
+  "step1_coverage": {
+    "locator_ranges_verified": 8,
+    "core_ranges": 0,
+    "supporting_ranges": 0,
+    "context_ranges": 8,
+    "dedicated_chapter_ranges_verified": 0,
+    "context_pages_verified": 8,
+    "books_with_verified_ranges": [
+      "banerjee_dube",
+      "spectrum_2017",
+      "spectrum_2020",
+      "udaan_2021"
+    ],
+    "dedicated_mp_narrative": "NONE_LOCATED",
+    "independent_acceptance": "PENDING"
+  },
+  "step1_blockers": [
+    {
+      "id": "SLIDE-15",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/15.tribalandpeasantsrevolt.pdf",
+      "sha256": "f4c4243bef941c5d14d8357b406530aeabdeb2898a246352bd33760a765a50dd",
+      "observed": "2 PDF sheets; pypdf returned 0 characters on both sheets.",
+      "applies_to": [
+        "MH-20"
+      ],
+      "note": "Tribal and peasant revolt supplement. No page is cited."
+    },
+    {
+      "id": "GROVER",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ],
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available."
+    },
+    {
+      "id": "VISION-2021",
+      "state": "BLOCKED_ENCRYPTED",
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "sha256": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+      "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ],
+      "note": "Encrypted file. No password was supplied and no bypass was attempted."
+    },
+    {
+      "id": "MP-GK",
+      "state": "BLOCKED_MISSING_CORPUS",
+      "file": "history/resource/mp_gk/",
+      "observed": "The directory does not exist in the lane worktree or in the checked-out squad tree.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-20"
+      ],
+      "note": "This is the controlling blocker for MP-specific coverage, including the MP INA cadre gap and Bhopal 1949."
+    }
+  ],
+  "step1_gap_candidates": [
+    {
+      "id": "MP-DEDICATED-CORPUS",
+      "state": "BLOCKED",
+      "issue": "No dedicated readable Madhya Pradesh history chapter was located in the five mapped books. Every MP passage found is a passing mention.",
+      "needs": "Restore history/resource/mp_gk/ or supply an equivalent MP corpus.",
+      "blocked_by": "MP-GK"
+    },
+    {
+      "id": "MP-EVENTS-1930-1942",
+      "state": "BLOCKED",
+      "issue": "Jungle Satyagraha 1930, Charan Paduka 1931, the 1938 CP and Berar Khare ministry crisis, Tripuri 1939 and the 1942 MP Quit India movement have no readable source range.",
+      "needs": "MP GK corpus or primary collections.",
+      "blocked_by": "MP-GK"
+    }
+  ],
+  "step1_boundary_notes": [
+    "No dedicated MP narrative was located in Spectrum, Banerjee-Dube, Tamil Nadu or Udaan. The mapped MP passages are context mentions only.",
+    "The absence of a term hit is not evidence of absence. The missing mp_gk directory is the controlling blocker, not a finding that MP history is empty."
+  ],
+  "step1_gate": {
+    "step2_started": false,
+    "step2_drafts": "HELD_UNPROMOTED",
+    "complete_data_created": false,
+    "rule": "R2-069 Step 1 closure only; ab3c805f Step 2 drafts remain unpublished."
+  },
+  "step1_context_mentions": [
+    {
+      "source": "spectrum_2020",
+      "unit": "Ch.1",
+      "pdf_sheet": 35,
+      "printed_page": 4,
+      "observed": "The other significant archives of the princely states are those of Gwalior, Indore, Bhopal and Rewa, all in Madhya Pradesh.",
+      "relevance": "Names four MP princely-state archives that Step 2 could request. The sentence is an archive guide, not a freedom-struggle narrative."
+    },
+    {
+      "source": "spectrum_2020",
+      "unit": "Ch.22",
+      "pdf_sheet": 449,
+      "printed_page": 418,
+      "observed": "Tripuri In March 1939 the Congress session took place at Tripuri, in the Central Provinces (near Jabalpur in present Madhya Pradesh).",
+      "relevance": "A national Congress event physically located in present-day MP. It does not describe an MP-specific movement."
+    },
+    {
+      "source": "spectrum_2020",
+      "unit": "Ch.25",
+      "pdf_sheet": 528,
+      "printed_page": 497,
+      "observed": "Nehru presided over the All India State People's Conference sessions in Udaipur (1945) and Gwalior (April 1947).",
+      "relevance": "Links Gwalior to the princely-states accession debate. It is one sentence, not a Gwalior movement account."
+    },
+    {
+      "source": "spectrum_2020",
+      "unit": "Ch.34",
+      "pdf_sheet": 640,
+      "printed_page": 609,
+      "observed": "Bhopal is listed among the Part-C states; the merger of 39 Orissa and Chhattisgarh states into the Central Provinces is recorded.",
+      "relevance": "Post-1947 state reorganisation context for Bhopal. It does not establish the 1949 merger sequence."
+    },
+    {
+      "source": "spectrum_2017",
+      "unit": "Ch.1",
+      "pdf_sheet": 37,
+      "printed_page": 6,
+      "observed": "The archives of Gwalior, Indore, Bhopal and Rewa, all in Madhya Pradesh, are named among significant princely-state archives.",
+      "relevance": "Edition cross-check for the archive inventory. Same limitation as the 2020 sentence."
+    },
+    {
+      "source": "spectrum_2017",
+      "unit": "Ch.34",
+      "pdf_sheet": 707,
+      "printed_page": 685,
+      "observed": "Bhopal appears in the list of Part-C states.",
+      "relevance": "Edition cross-check for Bhopal's post-1947 status."
+    },
+    {
+      "source": "banerjee_dube",
+      "unit": "Ch.10",
+      "pdf_sheet": 442,
+      "printed_page": 426,
+      "observed": "Powerful princes, such as those of Bhopal, Hyderabad and Travancore, dreamt of retaining autonomy; Nehru presided over the Gwalior session of the All India States Peoples Conference in April 1947.",
+      "relevance": "Confirms Bhopal's autonomy claim and Gwalior's conference role in a second scholarly synthesis."
+    },
+    {
+      "source": "udaan_2021",
+      "unit": "Ch.22",
+      "pdf_sheet": 95,
+      "printed_page": 91,
+      "observed": "Motilal Tejawat organised the Bhils and the Bhil movement strengthened non-cooperation activities.",
+      "relevance": "Subaltern movement context only. The passage is not about Madhya Pradesh and is not used as MP evidence."
+    }
+  ]
 }

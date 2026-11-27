@@ -1,0 +1,122 @@
+{
+  "schema": "modern-history-v2-step1-cross-review/1",
+  "review_id": "LANE5-STEP1-REVIEW-OF-LANE4-317CD34B",
+  "reviewer": {
+    "lane": "Modern History Lane 5 (MH-17 to MH-20)",
+    "branch": "arena/squad-5-4-modern-history",
+    "independence": "Separate lane session and separate authored paths. The reviewer and the producer share the same squad branch and runtime model family, so this is a cross-lane technical review, not model-diverse scholarly acceptance.",
+    "model_label": "deepseek-v4.1-flash (runtime label, not independently verified)"
+  },
+  "subject": {
+    "lane": "Modern History Lane 4 (MH-13 to MH-16)",
+    "reviewed_commit": "317cd34b",
+    "producer_status": "RESULT_READY_PRODUCER_SIDE",
+    "producer_acceptance": "PENDING",
+    "files_reviewed": [
+      "data/modern-history/v2/mh-13/c1-source-map.json",
+      "data/modern-history/v2/mh-13/step1-validation.json",
+      "data/modern-history/v2/mh-14/c1-source-map.json",
+      "data/modern-history/v2/mh-14/step1-validation.json",
+      "data/modern-history/v2/mh-15/c1-source-map.json",
+      "data/modern-history/v2/mh-15/step1-validation.json",
+      "data/modern-history/v2/mh-16/c1-source-map.json",
+      "data/modern-history/v2/mh-16/step1-validation.json",
+      "work/factory/evidence/lane4/LANE4-STEP1-LOCATORS.json",
+      "work/factory/evidence/lane4/LANE4-STEP1-GAP-CLOSURE-REPORT.md",
+      "work/factory/evidence/lane4/LANE4-INDEPENDENT-RECHECK-HAIKU.md"
+    ]
+  },
+  "scope": "Step 1 only: chapter ranges, PDF sheet to printed page locators, blocker labels, stage discipline and reproducibility. This review does not assess historical accuracy, teaching quality or Step 2 research.",
+  "method": [
+    "Read the four maps and validations at commit 317cd34b.",
+    "Reopened five claimed locator sheets with pypdf and compared the chapter title and printed page.",
+    "Reopened Tamil Nadu sheet 99 to test the Lesson 16 end boundary.",
+    "Compared source_inventory labels against step1_gap_closure book entries and against the files present on disk.",
+    "Checked that no Step 2 artifact was promoted and that the Stage 1 claim stays producer-side."
+  ],
+  "locator_spot_checks": [
+    {"chapter": "MH-13", "claim": "sheet 381, printed 350", "observed": "printed 350 and the expected chapter opening text", "result": "PASS"},
+    {"chapter": "MH-13", "claim": "sheet 388, printed 357, Chapter 18", "observed": "printed 357 and Chapter 18 heading", "result": "PASS"},
+    {"chapter": "MH-14", "claim": "sheet 396, printed 365", "observed": "printed 365 and expected text", "result": "PASS"},
+    {"chapter": "MH-14", "claim": "sheet 432, printed 401, Chapter 20", "observed": "printed 401 and Chapter 20 heading", "result": "PASS"},
+    {"chapter": "MH-14", "claim": "sheet 441, printed 410", "observed": "printed 410 and expected text", "result": "PASS"},
+    {"chapter": "MH-16", "claim": "sheet 478, printed 447, Chapter 23", "observed": "printed 447 and Chapter 23 heading", "result": "PASS"}
+  ],
+  "findings": [
+    {
+      "id": "L4-F1",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "path": "data/modern-history/v2/mh-13/c1-source-map.json source_inventory (repeated in MH-14, MH-15, MH-16)",
+      "issue": "The top-level source_inventory still marks Spectrum 2017, Banerjee-Dube and Tamil Nadu as NOT_SEARCHED_IN_STEP1, while step1_gap_closure.books records verified units with sheet spans and printed spans for all three. A reader who opens source_inventory first gets the opposite of the actual coverage.",
+      "required_repair": "Update source_inventory to the same status as the gap-closure record, or replace it with a pointer to step1_gap_closure and mark it superseded. Do not leave two contradictory coverage statements in one file.",
+      "blocks_acceptance": true
+    },
+    {
+      "id": "L4-F2",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "path": "data/modern-history/v2/mh-13..16/c1-source-map.json source_inventory",
+      "issue": "source_inventory cites history/resource/modern/Spectrum_Modern_India_2017_Edition.pdf. That path does not exist. The actual file is Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf, which step1_gap_closure.books already cites correctly.",
+      "observed": "Test-Path on the cited 2017 filename returned false; Get-ChildItem lists only the Rajiv Ahir file.",
+      "required_repair": "Replace the invented filename with the real path and hash in all four maps.",
+      "blocks_acceptance": true
+    },
+    {
+      "id": "L4-F3",
+      "severity": "LOW",
+      "status": "OPEN",
+      "path": "data/modern-history/v2/mh-13/c1-source-map.json and mh-16/c1-source-map.json, step1_gap_closure.books.tn_class12",
+      "issue": "Tamil Nadu Lesson 16 is recorded as sheets 90-98, printed 158-175. Sheet 99 carries the printed pair 176/177: printed 176 closes Lesson 16 before Lesson 17 opens on printed 177. The final lesson page is clipped from both MH-13 and MH-16.",
+      "observed": "pypdf extraction of sheet 99: header pair 176 and 177; the 176 side contains the Lesson 16 closing text, then LESSON 17 begins on the 177 side.",
+      "required_repair": "Extend the Lesson 16 unit to sheet 99 with printed span 158-176, or record an explicit reason for excluding printed 176. Apply the same correction in MH-13 and MH-16.",
+      "blocks_acceptance": true
+    },
+    {
+      "id": "L4-F4",
+      "severity": "LOW",
+      "status": "OPEN",
+      "path": "data/modern-history/v2/mh-13..16/c1-source-map.json source_inventory",
+      "issue": "Blocker labels are not canonical. Vision 2021 is UNREADABLE (required BLOCKED_ENCRYPTED), slide PDFs are OCR_NEEDED (required OCR_PENDING), and mp_gk is NOT_SEARCHED_FOR_MH13_16_IN_STEP1 (required BLOCKED_MISSING_CORPUS). The validations already use the canonical states, so the map and validation disagree on the same source.",
+      "required_repair": "Use the three canonical states in source_inventory as well as in the validations.",
+      "blocks_acceptance": true
+    },
+    {
+      "id": "L4-F5",
+      "severity": "INFO",
+      "status": "ACKNOWLEDGED_BY_PRODUCER",
+      "path": "data/modern-history/v2/mh-15/c1-source-map.json gaps_for_step2",
+      "issue": "The Sahajanand 1936 Kisan Sabha term is still matched only at PDF 860, outside the mapped chapter ranges. The producer records this as an open gap rather than inventing a locator.",
+      "assessment": "Correct handling for Step 1. It remains a Step 2 locator task and must not be cited until a chapter-scoped occurrence is found.",
+      "blocks_acceptance": false
+    },
+    {
+      "id": "L4-F6",
+      "severity": "INFO",
+      "status": "QUALIFICATION",
+      "path": "work/factory/evidence/lane4/LANE4-INDEPENDENT-RECHECK-HAIKU.md",
+      "issue": "The HAIKU recheck is a useful second-pass arithmetic check over 22 sampled sheets. It is not independent acceptance, it samples only six units, and it does not test the clipped Tamil Nadu Lesson 16 end.",
+      "assessment": "Retain it as supporting evidence, not as a review verdict. A named independent reviewer still has to accept the exact revision.",
+      "blocks_acceptance": false
+    }
+  ],
+  "passes": [
+    "Six of six sampled Spectrum chapter locators matched the claimed printed page and heading.",
+    "The chapter-scoped extractor and the locator JSON are committed, so the arithmetic can be reproduced instead of taken on trust.",
+    "Step 2 was not started in the reviewed records. No our-data.json or complete-data.json is presented as accepted.",
+    "The MH-16 boundary note correctly refuses to settle the Cripps and CR Formula assignment without Chief1.",
+    "The producer records OCR, encrypted and missing-corpus limits instead of silently citing unread pages."
+  ],
+  "verdict": {
+    "decision": "CHANGES_REQUIRED",
+    "independent_acceptance": "NOT_GRANTED",
+    "reason": "The locator core is sound, but the reader-facing source_inventory contradicts the actual coverage, cites a nonexistent 2017 file, and the Tamil Nadu Lesson 16 end is clipped. These are repairable Step 1 defects, not grounds for rejecting the whole pass.",
+    "next_action": "Lane 4 repairs L4-F1 to L4-F4, updates the revision, and requests a fresh review. Lane 4 remains RESULT_READY_PRODUCER_SIDE with acceptance PENDING until then."
+  },
+  "limits": [
+    "This is a locator and record review, not a history review. No historical sentence was checked for accuracy.",
+    "Only six Spectrum sheets and one Tamil Nadu boundary sheet were reopened. Other ranges were checked against the committed evidence structure, not re-read page by page.",
+    "The reviewer is from another lane but the same model family. Model diversity is not claimed.",
+    "A cross-review of Lane 4 is not a review or acceptance of Lane 5."
+  ]
+}

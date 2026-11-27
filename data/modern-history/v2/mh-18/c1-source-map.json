@@ -5,10 +5,312 @@
   "legacy_file": "history/book/24-partition-independence-integration.html",
   "book_mappings": {
     "spectrum_2020": {
-      "status": "EXTRACTED (partial)",
-      "physical_pdf_pages": "501-503, 521-527, 524, 638-640",
-      "printed_pages": "470-472, 490-496, 493, 607-609",
-      "offset": "31"
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "MIXED",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.24",
+          "unit_title": "Post-War National Scenario",
+          "pdf_sheets": "493-521",
+          "printed_pages": "462-490",
+          "role": "CORE",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.25",
+          "unit_title": "Independence with Partition",
+          "pdf_sheets": "522-531",
+          "printed_pages": "491-500",
+          "role": "CORE",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.33",
+          "unit_title": "Challenges Before the New-born Nation",
+          "pdf_sheets": "621-633",
+          "printed_pages": "590-602",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.34",
+          "unit_title": "The Indian States",
+          "pdf_sheets": "634-640",
+          "printed_pages": "603-609",
+          "role": "CORE",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.35",
+          "unit_title": "Making of the Constitution for India",
+          "pdf_sheets": "641-649",
+          "printed_pages": "610-618",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.36",
+          "unit_title": "The Evolution of Nationalist Foreign Policy",
+          "pdf_sheets": "650-658",
+          "printed_pages": "619-627",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.37",
+          "unit_title": "First General Elections",
+          "pdf_sheets": "659-665",
+          "printed_pages": "628-634",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.38",
+          "unit_title": "Developments under Nehru's Leadership (1947-64)",
+          "pdf_sheets": "666-683",
+          "printed_pages": "635-652",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.39",
+          "unit_title": "After Nehru...",
+          "pdf_sheets": "684-712",
+          "printed_pages": "653-681",
+          "role": "CONTEXT",
+          "printed_offset_observed": 31
+        }
+      ]
+    },
+    "spectrum_2017": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "MIXED",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.24",
+          "unit_title": "Post-War National Scenario",
+          "pdf_sheets": "542-573",
+          "printed_pages": "518-549",
+          "role": "CORE",
+          "printed_offset_observed": 24
+        },
+        {
+          "unit": "Ch.25",
+          "unit_title": "Independence with Partition",
+          "pdf_sheets": "574-584",
+          "printed_pages": "550-560",
+          "role": "CORE",
+          "printed_offset_observed": 24
+        },
+        {
+          "unit": "Ch.33",
+          "unit_title": "Challenges Before the New-born Nation",
+          "pdf_sheets": "687-700",
+          "printed_pages": "665-678",
+          "role": "CONTEXT",
+          "printed_offset_observed": 22
+        },
+        {
+          "unit": "Ch.34",
+          "unit_title": "The Indian States",
+          "pdf_sheets": "701-707",
+          "printed_pages": "679-685",
+          "role": "CORE",
+          "printed_offset_observed": 22
+        },
+        {
+          "unit": "Ch.35",
+          "unit_title": "Making of the Constitution for India",
+          "pdf_sheets": "708-717",
+          "printed_pages": "686-695",
+          "role": "CONTEXT",
+          "printed_offset_observed": 22
+        },
+        {
+          "unit": "Ch.36",
+          "unit_title": "The Evolution of Nationalist Foreign Policy",
+          "pdf_sheets": "718-726",
+          "printed_pages": "696-704",
+          "role": "CONTEXT",
+          "printed_offset_observed": 22
+        },
+        {
+          "unit": "Ch.37",
+          "unit_title": "First General Elections",
+          "pdf_sheets": "727-734",
+          "printed_pages": "705-712",
+          "role": "CONTEXT",
+          "printed_offset_observed": 22
+        },
+        {
+          "unit": "Ch.38",
+          "unit_title": "Developments under Nehru's Leadership (1947-64)",
+          "pdf_sheets": "735-759",
+          "printed_pages": "713-737",
+          "role": "CONTEXT",
+          "printed_offset_observed": 22
+        }
+      ]
+    },
+    "banerjee_dube": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "DEDICATED_RANGE",
+      "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "file_sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.10",
+          "unit_title": "The Tumultuous Forties",
+          "pdf_sheets": "402-451",
+          "printed_pages": "386-435",
+          "role": "CORE",
+          "printed_offset_observed": 16
+        },
+        {
+          "unit": "Ch.11",
+          "unit_title": "1947 and After",
+          "pdf_sheets": "452-481",
+          "printed_pages": "436-465",
+          "role": "CORE",
+          "printed_offset_observed": 16
+        }
+      ]
+    },
+    "tn_class12": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "DEDICATED_RANGE",
+      "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Lesson 16",
+          "unit_title": "The Indian National Movement (1917-1947)",
+          "pdf_sheets": "90-99",
+          "printed_pages": "158-176",
+          "role": "SUPPORTING",
+          "printed_offset_observed": null
+        },
+        {
+          "unit": "Lesson 20",
+          "unit_title": "India after Independence",
+          "pdf_sheets": "115-124",
+          "printed_pages": "206-222",
+          "role": "CORE",
+          "printed_offset_observed": null
+        }
+      ]
+    },
+    "udaan_2021": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "DEDICATED_RANGE",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.14",
+          "unit_title": "Second World War and National Movement",
+          "pdf_sheets": "60-69",
+          "printed_pages": "56-65",
+          "role": "CORE",
+          "printed_offset_observed": 4
+        }
+      ]
+    },
+    "mh_syllabus": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "DEDICATED_RANGE",
+      "file": "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
+      "file_sha256": "2c6db25fda723ca4537b5c161c7ad806e3787758ff048163131dac6eb2bdde6a",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "PDF page 14",
+          "unit_title": "Syllabus: transfer of power",
+          "pdf_sheets": "14",
+          "printed_pages": "14",
+          "role": "SUPPORTING",
+          "printed_offset_observed": null
+        }
+      ]
+    },
+    "slide_11": {
+      "status": "OCR_PENDING",
+      "file": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+      "file_sha256": "aa3b96685af6d26da6f8860fb431b51e904728a59ab7dee1717051ade030acca",
+      "observed": "30 PDF sheets; pypdf returned 0 characters on the sampled sheets.",
+      "note": "No slide page is cited in Step 1. OCR is required before any claim can use this source.",
+      "scope": [
+        "MH-17",
+        "MH-18"
+      ]
+    },
+    "grover": {
+      "status": "OCR_PENDING",
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "file_sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text.",
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available.",
+      "scope": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ]
+    },
+    "ncert_theme_14": {
+      "status": "OCR_PENDING",
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "file_sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "observed": "Theme 14, PDF sheets 122-150, printed 376-404. Running header and a few Latin words read; body glyphs are custom-coded and unreliable.",
+      "note": "Theme 14 is 'Understanding Partition'. No body sentence is cited.",
+      "scope": [
+        "MH-18"
+      ]
+    },
+    "ncert_theme_15": {
+      "status": "OCR_PENDING",
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "file_sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "observed": "Theme 15, PDF sheets 151-177, printed 405-431. Running header 'Framing the Constitution' and the closing credits read; body glyphs are unreliable.",
+      "note": "Theme 15 is 'Framing the Constitution'. Headers only; no body sentence is cited.",
+      "scope": [
+        "MH-18",
+        "MH-19"
+      ]
+    },
+    "vision_2021": {
+      "status": "BLOCKED_ENCRYPTED",
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "file_sha256": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+      "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted.",
+      "note": "Encrypted file. No password was supplied and no bypass was attempted.",
+      "scope": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ]
+    },
+    "mp_gk": {
+      "status": "BLOCKED_MISSING_CORPUS",
+      "file": "history/resource/mp_gk/",
+      "file_sha256": null,
+      "observed": "The directory does not exist in the lane worktree or in the checked-out squad tree.",
+      "note": "This is the controlling blocker for MP-specific coverage, including the MP INA cadre gap and Bhopal 1949.",
+      "scope": [
+        "MH-17",
+        "MH-18",
+        "MH-20"
+      ]
     }
   },
   "subtopics": [
@@ -29,15 +331,37 @@
   },
   "ocr_dependencies": [
     {
-      "file": "history/resource/modern/B_L_Grover_*.pdf",
-      "status": "OCR_PENDING"
+      "file": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+      "status": "OCR_PENDING",
+      "note": "No slide page is cited in Step 1. OCR is required before any claim can use this source."
+    },
+    {
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "status": "OCR_PENDING",
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available."
     },
     {
       "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
-      "status": "OCR_PENDING"
+      "status": "OCR_PENDING",
+      "note": "Theme 14 is 'Understanding Partition'. No body sentence is cited."
+    },
+    {
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "status": "OCR_PENDING",
+      "note": "Theme 15 is 'Framing the Constitution'. Headers only; no body sentence is cited."
+    },
+    {
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "status": "BLOCKED_ENCRYPTED",
+      "note": "Encrypted file. No password was supplied and no bypass was attempted."
+    },
+    {
+      "file": "history/resource/mp_gk/",
+      "status": "BLOCKED_MISSING_CORPUS",
+      "note": "This is the controlling blocker for MP-specific coverage, including the MP INA cadre gap and Bhopal 1949."
     }
   ],
-  "c1_status": "RESULT_READY",
+  "c1_status": "RESULT_READY_PRODUCER_SIDE_WITH_OPEN_GAP",
   "step1_full_sources": {
     "sources": {
       "spectrum_2020": {
@@ -1025,29 +1349,40 @@
     },
     "ocr_and_unreadable": [
       {
-        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "id": "SLIDE-11",
+        "file": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
         "status": "OCR_PENDING",
-        "note": "no text layer used; 616 pages per BOOK-MAP"
+        "observed": "30 PDF sheets; pypdf returned 0 characters on the sampled sheets."
       },
       {
-        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "id": "GROVER",
+        "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
         "status": "OCR_PENDING",
-        "note": "body text not extracted"
+        "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text."
       },
       {
-        "file": "10, 11, 15 slide PDFs",
-        "status": "OCR_NEEDED",
-        "note": "no text layer; no page numbers cited"
+        "id": "NCERT-THEME-14",
+        "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "observed": "Theme 14, PDF sheets 122-150, printed 376-404. Running header and a few Latin words read; body glyphs are custom-coded and unreliable."
       },
       {
-        "file": "Vision_2021_Modern_History.pdf",
-        "status": "UNREADABLE",
-        "note": "encrypted per BOOK-MAP"
+        "id": "NCERT-THEME-15",
+        "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "observed": "Theme 15, PDF sheets 151-177, printed 405-431. Running header 'Framing the Constitution' and the closing credits read; body glyphs are unreliable."
       },
       {
+        "id": "VISION-2021",
+        "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+        "status": "BLOCKED_ENCRYPTED",
+        "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted."
+      },
+      {
+        "id": "MP-GK",
         "file": "history/resource/mp_gk/",
-        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
-        "note": "not searched in this pass"
+        "status": "BLOCKED_MISSING_CORPUS",
+        "observed": "The directory does not exist in the lane worktree or in the checked-out squad tree."
       }
     ],
     "boundary_notes": [
@@ -1055,6 +1390,505 @@
     ],
     "status": "RESULT_READY_PRODUCER_SIDE",
     "independent_acceptance": "PENDING",
-    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only",
+    "term_hit_method": "Inherited baseline keyword scan over the pypdf text layer. Sheet numbers are PDF sheets, not printed pages. The page lists were not re-derived in this pass."
+  },
+  "step1_source_ranges": [
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.24",
+      "unit_title": "Post-War National Scenario",
+      "pdf_sheets": "493-521",
+      "printed_pages": "462-490",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 493: printed 462 and heading 'Chapter 24 Post-War National Scenario' read",
+      "end_anchor": "sheet 521: printed 490, last sheet before Chapter 25 opens on sheet 522"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.25",
+      "unit_title": "Independence with Partition",
+      "pdf_sheets": "522-531",
+      "printed_pages": "491-500",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 522: printed 491 and heading 'Chapter 25 Independence with Partition' read",
+      "end_anchor": "sheet 531: printed 501, last sheet before Chapter 26 opens on sheet 532"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.33",
+      "unit_title": "Challenges Before the New-born Nation",
+      "pdf_sheets": "621-633",
+      "printed_pages": "590-602",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 621: printed 590 and heading 'Chapter 33 Challenges Before the New-born Nation' read",
+      "end_anchor": "sheet 633: printed 602, last sheet before Chapter 34 opens on sheet 634"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.34",
+      "unit_title": "The Indian States",
+      "pdf_sheets": "634-640",
+      "printed_pages": "603-609",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 634: printed 603 and heading 'Chapter 34 The Indian States' read; Bhopal Part-C term hit on sheet 640",
+      "end_anchor": "sheet 640: printed 609, last sheet before Chapter 35 opens on sheet 641"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.35",
+      "unit_title": "Making of the Constitution for India",
+      "pdf_sheets": "641-649",
+      "printed_pages": "610-618",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 641: printed 610 and heading 'Chapter 35 Making of the Constitution for India' read",
+      "end_anchor": "sheet 649: printed 618, last sheet before Chapter 36 opens on sheet 650"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.36",
+      "unit_title": "The Evolution of Nationalist Foreign Policy",
+      "pdf_sheets": "650-658",
+      "printed_pages": "619-627",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 650: printed 619 and heading 'Chapter 36 The Evolution of Nationalist Foreign Policy' read",
+      "end_anchor": "sheet 658: printed 627, last sheet before Chapter 37 opens on sheet 659"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.37",
+      "unit_title": "First General Elections",
+      "pdf_sheets": "659-665",
+      "printed_pages": "628-634",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 659: printed 628 and heading 'Chapter 37 First General Elections' read",
+      "end_anchor": "sheet 665: printed 634, last sheet before Chapter 38 opens on sheet 666"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.38",
+      "unit_title": "Developments under Nehru's Leadership (1947-64)",
+      "pdf_sheets": "666-683",
+      "printed_pages": "635-652",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 666: printed 635 and heading 'Chapter 38 Developments under Nehru's Leadership (1947-64)' read",
+      "end_anchor": "sheet 683: printed 652, last sheet before Chapter 39 opens on sheet 684"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.39",
+      "unit_title": "After Nehru...",
+      "pdf_sheets": "684-712",
+      "printed_pages": "653-681",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 684: printed 653 and heading 'Chapter 39 After Nehru...' read",
+      "end_anchor": "sheet 712: printed 681, last text sheet before the appendices",
+      "note": "Chapter 39 exists only in the 2020 edition; the 2017 edition has 38 chapters."
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.24",
+      "unit_title": "Post-War National Scenario",
+      "pdf_sheets": "542-573",
+      "printed_pages": "518-549",
+      "printed_offset_observed": 24,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 542: printed 518 and heading 'Chapter 24 Post-War National Scenario' read",
+      "end_anchor": "sheet 573: printed 549, last sheet before Chapter 25 opens on sheet 574"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.25",
+      "unit_title": "Independence with Partition",
+      "pdf_sheets": "574-584",
+      "printed_pages": "550-560",
+      "printed_offset_observed": 24,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 574: printed 550 and heading 'Chapter 25 Independence with Partition' read",
+      "end_anchor": "sheet 584: printed 560; sheet 585 is a Unit IX divider and Chapter 26 opens on sheet 586",
+      "note": "2017 Chapter 25 ends earlier than the 2020 chapter because the editions are not page-aligned."
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.33",
+      "unit_title": "Challenges Before the New-born Nation",
+      "pdf_sheets": "687-700",
+      "printed_pages": "665-678",
+      "printed_offset_observed": 22,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 687: printed 665 and chapter heading read",
+      "end_anchor": "sheet 700: printed 678, last sheet before Chapter 34 opens on sheet 701"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.34",
+      "unit_title": "The Indian States",
+      "pdf_sheets": "701-707",
+      "printed_pages": "679-685",
+      "printed_offset_observed": 22,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 701: printed 679 and heading 'Chapter 34 The Indian States' read; Bhopal Part-C term hit on sheet 707",
+      "end_anchor": "sheet 707: printed 685, last sheet before Chapter 35 opens on sheet 708"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.35",
+      "unit_title": "Making of the Constitution for India",
+      "pdf_sheets": "708-717",
+      "printed_pages": "686-695",
+      "printed_offset_observed": 22,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 708: printed 686 and chapter heading read",
+      "end_anchor": "sheet 717: printed 695, last sheet before Chapter 36 opens on sheet 718"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.36",
+      "unit_title": "The Evolution of Nationalist Foreign Policy",
+      "pdf_sheets": "718-726",
+      "printed_pages": "696-704",
+      "printed_offset_observed": 22,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 718: printed 696 and chapter heading read",
+      "end_anchor": "sheet 726: printed 704, last sheet before Chapter 37 opens on sheet 727"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.37",
+      "unit_title": "First General Elections",
+      "pdf_sheets": "727-734",
+      "printed_pages": "705-712",
+      "printed_offset_observed": 22,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 727: printed 705 and chapter heading read",
+      "end_anchor": "sheet 734: printed 712, last sheet before Chapter 38 opens on sheet 735"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.38",
+      "unit_title": "Developments under Nehru's Leadership (1947-64)",
+      "pdf_sheets": "735-759",
+      "printed_pages": "713-737",
+      "printed_offset_observed": 22,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 735: printed 713 and chapter heading read",
+      "end_anchor": "sheet 759: printed 738; appendices begin on sheet 760",
+      "note": "2017 has no 'After Nehru' chapter; this is its final numbered chapter."
+    },
+    {
+      "source": "banerjee_dube",
+      "source_title": "Ishita Banerjee-Dube, A History of Modern India",
+      "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "file_sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "unit": "Ch.10",
+      "unit_title": "The Tumultuous Forties",
+      "pdf_sheets": "402-451",
+      "printed_pages": "386-435",
+      "printed_offset_observed": 16,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 402: printed 386 and chapter opening read",
+      "end_anchor": "sheet 451: printed 435, last sheet before Chapter 11 opens on sheet 452"
+    },
+    {
+      "source": "banerjee_dube",
+      "source_title": "Ishita Banerjee-Dube, A History of Modern India",
+      "file": "history/resource/modern/Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+      "file_sha256": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+      "unit": "Ch.11",
+      "unit_title": "1947 and After",
+      "pdf_sheets": "452-481",
+      "printed_pages": "436-465",
+      "printed_offset_observed": 16,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 452: printed 436 and heading '11 1947 and After' read",
+      "end_anchor": "sheet 481: printed 465, final sheet of the book body"
+    },
+    {
+      "source": "tn_class12",
+      "source_title": "Tamil Nadu Board Class 12 History, modern sections",
+      "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "unit": "Lesson 16",
+      "unit_title": "The Indian National Movement (1917-1947)",
+      "pdf_sheets": "90-99",
+      "printed_pages": "158-176",
+      "printed_offset_observed": null,
+      "layout": "TWO_UP_PAIRS",
+      "role": "SUPPORTING",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 90: printed pair 158/159; the 158 side carries the Lesson 16 opening",
+      "end_anchor": "sheet 99: printed pair 176/177; Lesson 16 closes on printed 176 before Lesson 17 opens on printed 177",
+      "note": "Shared with MH-17. Split by topic in Step 2, not by page."
+    },
+    {
+      "source": "tn_class12",
+      "source_title": "Tamil Nadu Board Class 12 History, modern sections",
+      "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "unit": "Lesson 20",
+      "unit_title": "India after Independence",
+      "pdf_sheets": "115-124",
+      "printed_pages": "206-222",
+      "printed_offset_observed": null,
+      "layout": "TWO_UP_PAIRS",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 115: printed pair 206/207; the 206 side carries the Lesson 20 opening",
+      "end_anchor": "sheet 124: printed 222; Lesson 21 opens on sheet 125",
+      "note": "Two-up sheet: printed pair, not a single page number."
+    },
+    {
+      "source": "udaan_2021",
+      "source_title": "Udaan: Quick and Comprehensive Revision Series, Modern History, 2021",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "unit": "Ch.14",
+      "unit_title": "Second World War and National Movement",
+      "pdf_sheets": "60-69",
+      "printed_pages": "56-65",
+      "printed_offset_observed": 4,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 60: printed 56 and chapter heading read",
+      "end_anchor": "sheet 69: printed 65, last sheet before chapter 15 opens on sheet 70"
+    },
+    {
+      "source": "mh_syllabus",
+      "source_title": "MPPSC Modern History syllabus PDF",
+      "file": "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
+      "file_sha256": "2c6db25fda723ca4537b5c161c7ad806e3787758ff048163131dac6eb2bdde6a",
+      "unit": "PDF page 14",
+      "unit_title": "Syllabus: transfer of power",
+      "pdf_sheets": "14",
+      "printed_pages": "14",
+      "printed_offset_observed": null,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "SUPPORTING",
+      "status": "VERIFIED",
+      "opening_anchor": "PDF sheet 14 read; Cabinet Mission, Attlee, Mountbatten and partition are listed",
+      "end_anchor": "same sheet",
+      "note": "Topic checklist, not historical evidence."
+    }
+  ],
+  "step1_coverage": {
+    "locator_ranges_verified": 23,
+    "core_ranges": 10,
+    "supporting_ranges": 2,
+    "context_ranges": 11,
+    "dedicated_chapter_ranges_verified": 12,
+    "context_pages_verified": 11,
+    "books_with_verified_ranges": [
+      "banerjee_dube",
+      "mh_syllabus",
+      "spectrum_2017",
+      "spectrum_2020",
+      "tn_class12",
+      "udaan_2021"
+    ],
+    "dedicated_mp_narrative": "PARTIAL_CONTEXT_ONLY",
+    "independent_acceptance": "PENDING"
+  },
+  "step1_blockers": [
+    {
+      "id": "SLIDE-11",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+      "sha256": "aa3b96685af6d26da6f8860fb431b51e904728a59ab7dee1717051ade030acca",
+      "observed": "30 PDF sheets; pypdf returned 0 characters on the sampled sheets.",
+      "applies_to": [
+        "MH-17",
+        "MH-18"
+      ],
+      "note": "No slide page is cited in Step 1. OCR is required before any claim can use this source."
+    },
+    {
+      "id": "GROVER",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ],
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available."
+    },
+    {
+      "id": "NCERT-THEME-14",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "observed": "Theme 14, PDF sheets 122-150, printed 376-404. Running header and a few Latin words read; body glyphs are custom-coded and unreliable.",
+      "applies_to": [
+        "MH-18"
+      ],
+      "note": "Theme 14 is 'Understanding Partition'. No body sentence is cited."
+    },
+    {
+      "id": "NCERT-THEME-15",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "observed": "Theme 15, PDF sheets 151-177, printed 405-431. Running header 'Framing the Constitution' and the closing credits read; body glyphs are unreliable.",
+      "applies_to": [
+        "MH-18",
+        "MH-19"
+      ],
+      "note": "Theme 15 is 'Framing the Constitution'. Headers only; no body sentence is cited."
+    },
+    {
+      "id": "VISION-2021",
+      "state": "BLOCKED_ENCRYPTED",
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "sha256": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+      "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ],
+      "note": "Encrypted file. No password was supplied and no bypass was attempted."
+    },
+    {
+      "id": "MP-GK",
+      "state": "BLOCKED_MISSING_CORPUS",
+      "file": "history/resource/mp_gk/",
+      "observed": "The directory does not exist in the lane worktree or in the checked-out squad tree.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-20"
+      ],
+      "note": "This is the controlling blocker for MP-specific coverage, including the MP INA cadre gap and Bhopal 1949."
+    }
+  ],
+  "step1_gap_candidates": [
+    {
+      "id": "BHOPAL-1949",
+      "state": "PROPOSED_GAP_CANDIDATE",
+      "issue": "Bhopal appears only as a Part-C state and as an autonomy-claim example. The 1949 accession/merger sequence and the local movement are not in any readable mapped range.",
+      "needs": "MP GK corpus plus a primary or official Bhopal accession record.",
+      "blocked_by": "MP-GK"
+    },
+    {
+      "id": "PARTITION-ORAL-HISTORY",
+      "state": "PROPOSED_GAP_CANDIDATE",
+      "issue": "Partition is mapped through synthesis chapters. No first-person testimonial or district-level MP refugee record was read.",
+      "needs": "Step 2 source selection and rights check.",
+      "blocked_by": null
+    }
+  ],
+  "step1_boundary_notes": [
+    "Cripps Mission and CR Formula: no cross-book entry settles the MH-16/MH-18 boundary. Proposed assignment for Chief decision: Cripps (1942) stays in MH-16; CR Formula (1944) and later negotiation go to MH-18. This is a proposal, not an accepted decision.",
+    "Spectrum Ch.33-39 are post-independence consolidation chapters. They are context for the independence settlement, not a substitute for the 1944-1948 records in Ch.24-25.",
+    "Bhopal 1949 is not covered by any readable mapped range. Only its Part-C status and autonomy claim are located."
+  ],
+  "step1_gate": {
+    "step2_started": false,
+    "step2_drafts": "HELD_UNPROMOTED",
+    "complete_data_created": false,
+    "rule": "R2-069 Step 1 closure only; ab3c805f Step 2 drafts remain unpublished."
   }
 }

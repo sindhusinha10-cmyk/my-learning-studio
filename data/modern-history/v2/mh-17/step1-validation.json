@@ -1,37 +1,264 @@
 {
+  "schema": "modern-history-v2-step1-validation/1",
   "chapter_id": "MH-17",
-  "step": "STEP1",
-  "status": "RESULT_READY",
+  "step": 1,
+  "status": "RESULT_READY_PRODUCER_SIDE",
   "independent_acceptance": "PENDING",
+  "producer": {
+    "lane": "Modern History Lane 5",
+    "chapters": "MH-17 to MH-20",
+    "branch": "arena/squad-5-4-modern-history",
+    "input_commit": "317cd34b",
+    "base_note": "The squad branch advanced through Lane 4 commits 83f726f1, cdd7365e and 317cd34b while this pass was open. Those commits do not touch mh-17..20; the MH-17..20 files are authored on top of 317cd34b.",
+    "model_label": "deepseek-v4.1-flash (runtime label, not independently verified)",
+    "note": "Producer-side record. This is not an independent review or acceptance."
+  },
+  "scope": "Step 1 source mapping only. No Step 2 research, no Step 3 blueprint, no complete-data.json.",
   "checks_run": [
-    "json parse",
-    "claim count",
-    "sha256 recorded",
-    "dash-free scan (run separately)",
-    "text-layer keyword locator over 7 sources",
-    "dash-free scan"
+    {
+      "check": "json_parse",
+      "result": "PASS"
+    },
+    {
+      "check": "c1_source_map_sha256",
+      "result": "RECORDED",
+      "sha256": "3f87338b729e8f5adf41463e54fcead17d8268435e60529c3d1ab178740a19c5"
+    },
+    {
+      "check": "source_file_hashes",
+      "result": "PASS",
+      "detail": "Every mapped range points to an existing PDF whose SHA-256 matches the map."
+    },
+    {
+      "check": "chapter_opening_and_final_sheets",
+      "result": "PASS",
+      "detail": "Each range was opened at its first and last PDF sheet; the printed page and chapter boundary were read from the extracted text."
+    },
+    {
+      "check": "printed_page_offsets",
+      "result": "PASS",
+      "detail": "Offset is recorded as an observed local value, not as a global rule.",
+      "offsets": {
+        "spectrum_2020": [
+          31
+        ],
+        "spectrum_2017": [
+          24
+        ],
+        "banerjee_dube": [
+          16
+        ],
+        "udaan_2021": [
+          4
+        ]
+      }
+    },
+    {
+      "check": "two_up_pair_layout",
+      "result": "PASS",
+      "detail": "Tamil Nadu sheets are recorded as printed pairs; no single-page offset is claimed."
+    },
+    {
+      "check": "canonical_blocker_labels",
+      "result": "PASS",
+      "detail": "Only OCR_PENDING, BLOCKED_ENCRYPTED and BLOCKED_MISSING_CORPUS are used for blockers."
+    },
+    {
+      "check": "held_step2_bytes_unchanged",
+      "result": "PASS",
+      "detail": "all four our-data.json files and the squad manifest match ab3c805f hashes"
+    },
+    {
+      "check": "no_complete_data_json",
+      "result": "PASS",
+      "detail": "No complete-data.json exists under mh-17..mh-20."
+    },
+    {
+      "check": "zero_dash_scan",
+      "result": "PASS",
+      "detail": "No U+2014 or U+2013 in the five authored files for this chapter."
+    }
   ],
-  "limits": "Locator-level only. Hits are not facts. Printed pages not verified per hit.",
-  "c1_source_map": "c1-source-map.json",
-  "c1_source_map_sha256": "6a457e2b6dcb228a2258bfad3ef8bef6a7ef91c2d1306383138a72e3c4d56490",
-  "json_parse": true,
-  "step1_full_sources": "RESULT_READY_PRODUCER_SIDE",
-  "sources_searched": [
-    "spectrum_2020",
-    "banerjee_dube",
-    "spectrum_2017",
-    "tn_class12",
-    "revision_notes",
-    "short_notes",
-    "udaan_2021",
-    "spectrum_2020 (earlier pass)"
+  "locator_counts": {
+    "locator_ranges_verified": 8,
+    "core_ranges": 6,
+    "supporting_ranges": 2,
+    "context_ranges": 0,
+    "dedicated_chapter_ranges_verified": 8,
+    "context_pages_verified": 0,
+    "books_with_verified_ranges": [
+      "banerjee_dube",
+      "mh_syllabus",
+      "spectrum_2017",
+      "spectrum_2020",
+      "tn_class12",
+      "udaan_2021"
+    ],
+    "dedicated_mp_narrative": "NOT_APPLICABLE",
+    "independent_acceptance": "PENDING"
+  },
+  "printed_page_offsets_observed": {
+    "spectrum_2020": [
+      31
+    ],
+    "spectrum_2017": [
+      24
+    ],
+    "banerjee_dube": [
+      16
+    ],
+    "udaan_2021": [
+      4
+    ]
+  },
+  "source_hashes": {
+    "spectrum_2020": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+    "spectrum_2017": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+    "banerjee_dube": "e63a3cb434cf770171af27028e53d101c6c0cd365d1aa553ec07a5bbe78d3852",
+    "tn_class12": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+    "udaan_2021": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+    "mh_syllabus": "2c6db25fda723ca4537b5c161c7ad806e3787758ff048163131dac6eb2bdde6a",
+    "ncert_part3": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+    "grover": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+    "vision_2021": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+    "slide_11": "aa3b96685af6d26da6f8860fb431b51e904728a59ab7dee1717051ade030acca",
+    "slide_12": "5bf5cdc7c1d843695e81e8fed8760aea4df4e49077e2c419f65be6097e967637",
+    "slide_15": "f4c4243bef941c5d14d8357b406530aeabdeb2898a246352bd33760a765a50dd"
+  },
+  "blocker_counts": {
+    "OCR_PENDING": 2,
+    "BLOCKED_ENCRYPTED": 1,
+    "BLOCKED_MISSING_CORPUS": 1
+  },
+  "blockers": [
+    {
+      "id": "SLIDE-11",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/11.ModernHistory-1935-47supM.pdf",
+      "sha256": "aa3b96685af6d26da6f8860fb431b51e904728a59ab7dee1717051ade030acca",
+      "observed": "30 PDF sheets; pypdf returned 0 characters on the sampled sheets.",
+      "applies_to": [
+        "MH-17",
+        "MH-18"
+      ],
+      "note": "No slide page is cited in Step 1. OCR is required before any claim can use this source."
+    },
+    {
+      "id": "GROVER",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ],
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available."
+    },
+    {
+      "id": "VISION-2021",
+      "state": "BLOCKED_ENCRYPTED",
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "sha256": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+      "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ],
+      "note": "Encrypted file. No password was supplied and no bypass was attempted."
+    },
+    {
+      "id": "MP-GK",
+      "state": "BLOCKED_MISSING_CORPUS",
+      "file": "history/resource/mp_gk/",
+      "observed": "The directory does not exist in the lane worktree or in the checked-out squad tree.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-20"
+      ],
+      "note": "This is the controlling blocker for MP-specific coverage, including the MP INA cadre gap and Bhopal 1949."
+    }
   ],
-  "terms_searched_per_source": 11,
-  "ocr_flags": [
-    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
-    "NCERT_Class_12_History_Part3_Modern.pdf",
-    "10, 11, 15 slide PDFs",
-    "Vision_2021_Modern_History.pdf",
-    "history/resource/mp_gk/"
-  ]
+  "gap_candidates": [
+    {
+      "id": "MP-INA-CADRES",
+      "state": "PROPOSED_GAP_CANDIDATE",
+      "issue": "No readable source in this pass identifies MP recruits or MP INA cadre networks. The national INA narrative is mapped; the MP-specific slice is not.",
+      "needs": "MP GK corpus or archival nominal rolls before any MP claim.",
+      "blocked_by": "MP-GK"
+    }
+  ],
+  "held_step2_drafts": {
+    "state": "HELD_UNPROMOTED",
+    "step2_started": false,
+    "complete_data_created": false,
+    "files": [
+      {
+        "path": "data/modern-history/v2/mh-17/our-data.json",
+        "sha256": "C77DDD6B14045927A741D31925944AD525707C8A77C78BAAFC6DB541C42D4830",
+        "expected": "C77DDD6B14045927A741D31925944AD525707C8A77C78BAAFC6DB541C42D4830",
+        "match": true
+      },
+      {
+        "path": "data/modern-history/v2/mh-18/our-data.json",
+        "sha256": "5930C1FC3DFCFDC2A5D5341BCA3823AD3F0E47A718D17FF59099F75C48434888",
+        "expected": "5930C1FC3DFCFDC2A5D5341BCA3823AD3F0E47A718D17FF59099F75C48434888",
+        "match": true
+      },
+      {
+        "path": "data/modern-history/v2/mh-19/our-data.json",
+        "sha256": "0075195ED4E34F05E48ECB2A51CDB8AF3045E04D087317DFDC4CB6691D2EE6A1",
+        "expected": "0075195ED4E34F05E48ECB2A51CDB8AF3045E04D087317DFDC4CB6691D2EE6A1",
+        "match": true
+      },
+      {
+        "path": "data/modern-history/v2/mh-20/our-data.json",
+        "sha256": "F374A34CA3DA91788B19D2E569ED276771D87D935CCA57567E887CA52F4D4082",
+        "expected": "F374A34CA3DA91788B19D2E569ED276771D87D935CCA57567E887CA52F4D4082",
+        "match": true
+      },
+      {
+        "path": "data/modern-history/v2/backup/SQUAD-05-BACKUP-MANIFEST.json",
+        "sha256": "9F2D82B2E3557CD632A341959FF65E3C490E74FB02569F7AC15E7DDE1101E780",
+        "expected": "9F2D82B2E3557CD632A341959FF65E3C490E74FB02569F7AC15E7DDE1101E780",
+        "match": true
+      },
+      {
+        "path": "data/modern-history/v2/mh-17/step2-validation.json",
+        "sha256": "57C1672F75AF26B848AD719796CBB61D7BF7F8FF0E4CFDCFBAD038A4EBD11DD4",
+        "expected": null,
+        "match": null,
+        "note": "Premature Step 2 record preserved unchanged; its hash is recorded for the next audit."
+      }
+    ],
+    "note": "The five ab3c805f Step 2 artifacts and the squad manifest are preserved byte for byte. They are not promoted. step2-validation.json is also held because it belongs to the same premature draft."
+  },
+  "term_hits": {
+    "state": "INHERITED_NOT_REVERIFIED",
+    "note": "The step1_full_sources keyword lists predate this pass. They are retained as discovery leads, not as verified page citations."
+  },
+  "limits": [
+    "A located heading, page or term is a position, not a fact. No passage was read for historical meaning in this validation.",
+    "Ebook printed pages were read from the sheet. No citation is calculated from an offset.",
+    "Tamil Nadu printed pages are two-up pair labels. They cannot be used as if they were single leaf numbers.",
+    "NCERT Themes 14-15, slides 11/12/15 and Grover have no usable body text in this pass. No claim rests on them.",
+    "Vision 2021 is encrypted and was not read. No password was supplied.",
+    "Dedicated Madhya Pradesh coverage is absent for MH-20 and Bhopal 1949. Passing mentions are context only.",
+    "The legacy HTML, existing subtopics and the inherited term-hit lists were not fact-checked.",
+    "No independent reviewer has accepted this revision. Producer status is not acceptance."
+  ],
+  "independent_review": {
+    "state": "PENDING",
+    "reason": "No qualified independent review of this MH-17..20 revision has occurred. A cross-review of Lane 4 does not review Lane 5."
+  },
+  "cross_review_of_lane4": {
+    "path": "data/modern-history/v2/reviews/LANE5-STEP1-REVIEW-OF-LANE4-83f726f1.json",
+    "note": "Separate review artifact. It is not evidence of acceptance for MH-17..20."
+  },
+  "zero_dash": true
 }

@@ -5,10 +5,200 @@
   "legacy_file": "none (no legacy HTML chapter for MH-19 in history/book)",
   "book_mappings": {
     "spectrum_2020": {
-      "status": "EXTRACTED (partial)",
-      "physical_pdf_pages": "39, 544-547, 551-554, 588-601",
-      "printed_pages": "8, 513-516, 520-523, 557-570",
-      "offset": "31"
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "DEDICATED_RANGE",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.26",
+          "unit_title": "Constitutional, Administrative and Judicial Developments",
+          "pdf_sheets": "532-562",
+          "printed_pages": "501-531",
+          "role": "CORE",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.29",
+          "unit_title": "Development of Indian Press",
+          "pdf_sheets": "588-593",
+          "printed_pages": "557-562",
+          "role": "CORE",
+          "printed_offset_observed": 31
+        },
+        {
+          "unit": "Ch.30",
+          "unit_title": "Development of Education",
+          "pdf_sheets": "594-604",
+          "printed_pages": "563-573",
+          "role": "CORE",
+          "printed_offset_observed": 31
+        }
+      ]
+    },
+    "spectrum_2017": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "DEDICATED_RANGE",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.26",
+          "unit_title": "Constitutional, Administrative and Judicial Developments",
+          "pdf_sheets": "586-619",
+          "printed_pages": "563-596",
+          "role": "CORE",
+          "printed_offset_observed": 23
+        },
+        {
+          "unit": "Ch.29",
+          "unit_title": "Development of Indian Press",
+          "pdf_sheets": "648-654",
+          "printed_pages": "625-631",
+          "role": "CORE",
+          "printed_offset_observed": 23
+        },
+        {
+          "unit": "Ch.30",
+          "unit_title": "Development of Education",
+          "pdf_sheets": "655-666",
+          "printed_pages": "632-643",
+          "role": "CORE",
+          "printed_offset_observed": 23
+        }
+      ]
+    },
+    "tn_class12": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "DEDICATED_RANGE",
+      "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Lesson 8",
+          "unit_title": "Educational and Social Reforms",
+          "pdf_sheets": "45-49",
+          "printed_pages": "76-85",
+          "role": "CORE",
+          "printed_offset_observed": null
+        },
+        {
+          "unit": "Lesson 19",
+          "unit_title": "Constitutional Development in India",
+          "pdf_sheets": "109-114",
+          "printed_pages": "194-205",
+          "role": "CORE",
+          "printed_offset_observed": null
+        }
+      ]
+    },
+    "udaan_2021": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "MIXED",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "Ch.18",
+          "unit_title": "Governor Generals and Viceroys",
+          "pdf_sheets": "76-83",
+          "printed_pages": "72-79",
+          "role": "CORE",
+          "printed_offset_observed": 4
+        },
+        {
+          "unit": "Ch.19",
+          "unit_title": "Important British Committees and Commissions",
+          "pdf_sheets": "84-87",
+          "printed_pages": "80-83",
+          "role": "CORE",
+          "printed_offset_observed": 4
+        },
+        {
+          "unit": "Ch.20",
+          "unit_title": "Important Acts and Legislation",
+          "pdf_sheets": "88-91",
+          "printed_pages": "84-87",
+          "role": "CORE",
+          "printed_offset_observed": 4
+        },
+        {
+          "unit": "Ch.23",
+          "unit_title": "Governors-General and Viceroys of India: Contributions and Importance",
+          "pdf_sheets": "100-104",
+          "printed_pages": "96-100",
+          "role": "CONTEXT",
+          "printed_offset_observed": 4
+        }
+      ]
+    },
+    "mh_syllabus": {
+      "status": "VERIFIED_TEXT_LAYER",
+      "coverage": "DEDICATED_RANGE",
+      "file": "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
+      "file_sha256": "2c6db25fda723ca4537b5c161c7ad806e3787758ff048163131dac6eb2bdde6a",
+      "locator_basis": "pypdf text extraction of the opening and final sheets; printed page read from the sheet, never calculated from a global offset",
+      "chapters": [
+        {
+          "unit": "PDF page 15",
+          "unit_title": "Syllabus: press and education",
+          "pdf_sheets": "15",
+          "printed_pages": "15",
+          "role": "SUPPORTING",
+          "printed_offset_observed": null
+        }
+      ]
+    },
+    "slide_12": {
+      "status": "OCR_PENDING",
+      "file": "history/resource/modern/12.NewspapersandJournals.pdf",
+      "file_sha256": "5bf5cdc7c1d843695e81e8fed8760aea4df4e49077e2c419f65be6097e967637",
+      "observed": "2 PDF sheets; pypdf returned 0 characters on both sheets.",
+      "note": "Press-history supplement. No page is cited.",
+      "scope": [
+        "MH-19"
+      ]
+    },
+    "grover": {
+      "status": "OCR_PENDING",
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "file_sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text.",
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available.",
+      "scope": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ]
+    },
+    "ncert_theme_15": {
+      "status": "OCR_PENDING",
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "file_sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "observed": "Theme 15, PDF sheets 151-177, printed 405-431. Running header 'Framing the Constitution' and the closing credits read; body glyphs are unreliable.",
+      "note": "Theme 15 is 'Framing the Constitution'. Headers only; no body sentence is cited.",
+      "scope": [
+        "MH-18",
+        "MH-19"
+      ]
+    },
+    "vision_2021": {
+      "status": "BLOCKED_ENCRYPTED",
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "file_sha256": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+      "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted.",
+      "note": "Encrypted file. No password was supplied and no bypass was attempted.",
+      "scope": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ]
     }
   },
   "subtopics": [
@@ -22,15 +212,27 @@
   },
   "ocr_dependencies": [
     {
-      "file": "history/resource/modern/B_L_Grover_*.pdf",
-      "status": "OCR_PENDING"
+      "file": "history/resource/modern/12.NewspapersandJournals.pdf",
+      "status": "OCR_PENDING",
+      "note": "Press-history supplement. No page is cited."
+    },
+    {
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "status": "OCR_PENDING",
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available."
     },
     {
       "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
-      "status": "OCR_PENDING"
+      "status": "OCR_PENDING",
+      "note": "Theme 15 is 'Framing the Constitution'. Headers only; no body sentence is cited."
+    },
+    {
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "status": "BLOCKED_ENCRYPTED",
+      "note": "Encrypted file. No password was supplied and no bypass was attempted."
     }
   ],
-  "c1_status": "RESULT_READY",
+  "c1_status": "RESULT_READY_PRODUCER_SIDE_WITH_GAP_CANDIDATE",
   "step1_full_sources": {
     "sources": {
       "spectrum_2020": {
@@ -778,34 +980,345 @@
     },
     "ocr_and_unreadable": [
       {
-        "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+        "id": "SLIDE-12",
+        "file": "history/resource/modern/12.NewspapersandJournals.pdf",
         "status": "OCR_PENDING",
-        "note": "no text layer used; 616 pages per BOOK-MAP"
+        "observed": "2 PDF sheets; pypdf returned 0 characters on both sheets."
       },
       {
-        "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+        "id": "GROVER",
+        "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
         "status": "OCR_PENDING",
-        "note": "body text not extracted"
+        "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text."
       },
       {
-        "file": "10, 11, 15 slide PDFs",
-        "status": "OCR_NEEDED",
-        "note": "no text layer; no page numbers cited"
+        "id": "NCERT-THEME-15",
+        "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+        "status": "OCR_PENDING",
+        "observed": "Theme 15, PDF sheets 151-177, printed 405-431. Running header 'Framing the Constitution' and the closing credits read; body glyphs are unreliable."
       },
       {
-        "file": "Vision_2021_Modern_History.pdf",
-        "status": "UNREADABLE",
-        "note": "encrypted per BOOK-MAP"
-      },
-      {
-        "file": "history/resource/mp_gk/",
-        "status": "GAP_PENDING_C3_PRIMARY_SOURCE",
-        "note": "not searched in this pass"
+        "id": "VISION-2021",
+        "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+        "status": "BLOCKED_ENCRYPTED",
+        "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted."
       }
     ],
     "boundary_notes": [],
     "status": "RESULT_READY_PRODUCER_SIDE",
     "independent_acceptance": "PENDING",
-    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only"
+    "printed_pages": "NOT_VERIFIED_PER_HIT; PDF sheet locators only",
+    "term_hit_method": "Inherited baseline keyword scan over the pypdf text layer. Sheet numbers are PDF sheets, not printed pages. The page lists were not re-derived in this pass."
+  },
+  "step1_source_ranges": [
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.26",
+      "unit_title": "Constitutional, Administrative and Judicial Developments",
+      "pdf_sheets": "532-562",
+      "printed_pages": "501-531",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 532: printed 501 and heading 'Chapter 26 Constitutional, Administrative and Judicial Developments' read",
+      "end_anchor": "sheet 562: printed 531, last sheet before Chapter 27",
+      "note": "Core range for civil services, judiciary and administrative evolution."
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.29",
+      "unit_title": "Development of Indian Press",
+      "pdf_sheets": "588-593",
+      "printed_pages": "557-562",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 588: printed 557 and heading 'Chapter 29 Development of Indian Press' read",
+      "end_anchor": "sheet 593: printed 562, last sheet before Chapter 30 opens on sheet 594"
+    },
+    {
+      "source": "spectrum_2020",
+      "source_title": "Spectrum: A Brief History of Modern India, 2020 edition",
+      "file": "history/resource/modern/Spectrum_Modern_India_2020_Edition.pdf",
+      "file_sha256": "c9eae14afbc5c68ef317ddf528ecfa4a9909321036cebbee0dbfc6e37cdcf416",
+      "unit": "Ch.30",
+      "unit_title": "Development of Education",
+      "pdf_sheets": "594-604",
+      "printed_pages": "563-573",
+      "printed_offset_observed": 31,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 594: printed 563 and heading 'Chapter 30 Development of Education' read",
+      "end_anchor": "sheet 604: printed 573, last sheet before Chapter 31"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.26",
+      "unit_title": "Constitutional, Administrative and Judicial Developments",
+      "pdf_sheets": "586-619",
+      "printed_pages": "563-596",
+      "printed_offset_observed": 23,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 586: printed 563 and heading 'Chapter 26 Constitutional, Administrative and Judicial Developments' read",
+      "end_anchor": "sheet 619: printed 596, last sheet before Chapter 27"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.29",
+      "unit_title": "Development of Indian Press",
+      "pdf_sheets": "648-654",
+      "printed_pages": "625-631",
+      "printed_offset_observed": 23,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 648: printed 625 and heading 'Chapter 29 Development of Indian Press' read",
+      "end_anchor": "sheet 654: printed 631, last sheet before Chapter 30 opens on sheet 655"
+    },
+    {
+      "source": "spectrum_2017",
+      "source_title": "Spectrum: A Brief History of Modern India, 2017 edition (Rajiv Ahir)",
+      "file": "history/resource/modern/Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+      "file_sha256": "0ad305209e31b8e46a2d10e0842f002fafdb816c79cf334bae374a2f6dd4c58f",
+      "unit": "Ch.30",
+      "unit_title": "Development of Education",
+      "pdf_sheets": "655-666",
+      "printed_pages": "632-643",
+      "printed_offset_observed": 23,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 655: printed 632 and heading 'Chapter 30 Development of Education' read",
+      "end_anchor": "sheet 666: printed 643, last sheet before Chapter 31"
+    },
+    {
+      "source": "tn_class12",
+      "source_title": "Tamil Nadu Board Class 12 History, modern sections",
+      "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "unit": "Lesson 8",
+      "unit_title": "Educational and Social Reforms",
+      "pdf_sheets": "45-49",
+      "printed_pages": "76-85",
+      "printed_offset_observed": null,
+      "layout": "TWO_UP_PAIRS",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 45: printed pair 75/76; the 76 side carries the Lesson 8 opening",
+      "end_anchor": "sheet 49: printed pair 84/85; Lesson 9 opens on sheet 50",
+      "note": "Two-up sheet: printed pair, not a single page number."
+    },
+    {
+      "source": "tn_class12",
+      "source_title": "Tamil Nadu Board Class 12 History, modern sections",
+      "file": "history/resource/modern/Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+      "file_sha256": "406006e0c62e019d12336bab48fae4fa129d25652ef45e5a5708231ff89f775d",
+      "unit": "Lesson 19",
+      "unit_title": "Constitutional Development in India",
+      "pdf_sheets": "109-114",
+      "printed_pages": "194-205",
+      "printed_offset_observed": null,
+      "layout": "TWO_UP_PAIRS",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 109: printed pair 194/195; the 194 side carries the Lesson 19 opening",
+      "end_anchor": "sheet 114: printed pair 204/205; Lesson 20 opens on sheet 115",
+      "note": "Two-up sheet: printed pair, not a single page number."
+    },
+    {
+      "source": "udaan_2021",
+      "source_title": "Udaan: Quick and Comprehensive Revision Series, Modern History, 2021",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "unit": "Ch.18",
+      "unit_title": "Governor Generals and Viceroys",
+      "pdf_sheets": "76-83",
+      "printed_pages": "72-79",
+      "printed_offset_observed": 4,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 76: printed 72 and heading for chapter 18 read",
+      "end_anchor": "sheet 83: printed 79, last sheet before chapter 19 opens on sheet 84"
+    },
+    {
+      "source": "udaan_2021",
+      "source_title": "Udaan: Quick and Comprehensive Revision Series, Modern History, 2021",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "unit": "Ch.19",
+      "unit_title": "Important British Committees and Commissions",
+      "pdf_sheets": "84-87",
+      "printed_pages": "80-83",
+      "printed_offset_observed": 4,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 84: printed 80 and heading for chapter 19 read",
+      "end_anchor": "sheet 87: printed 83, last sheet before chapter 20 opens on sheet 88"
+    },
+    {
+      "source": "udaan_2021",
+      "source_title": "Udaan: Quick and Comprehensive Revision Series, Modern History, 2021",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "unit": "Ch.20",
+      "unit_title": "Important Acts and Legislation",
+      "pdf_sheets": "88-91",
+      "printed_pages": "84-87",
+      "printed_offset_observed": 4,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CORE",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 88: printed 84 and heading for chapter 20 read",
+      "end_anchor": "sheet 91: printed 87, last sheet before chapter 21 opens on sheet 92"
+    },
+    {
+      "source": "udaan_2021",
+      "source_title": "Udaan: Quick and Comprehensive Revision Series, Modern History, 2021",
+      "file": "history/resource/modern/Udaan_Modern_History_2021.pdf",
+      "file_sha256": "fce9671c552b02d2a99aecbbdbf3790158ee5bf09dfb02726eff74fcdcf38714",
+      "unit": "Ch.23",
+      "unit_title": "Governors-General and Viceroys of India: Contributions and Importance",
+      "pdf_sheets": "100-104",
+      "printed_pages": "96-100",
+      "printed_offset_observed": 4,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "CONTEXT",
+      "status": "VERIFIED",
+      "opening_anchor": "sheet 100: printed 96 and heading '23. Governors-General and Viceroys of India: Contributions and importance' read",
+      "end_anchor": "sheet 104: printed 100, final sheet of the book",
+      "note": "Supporting chronology for colonial administrative evolution, not a separate constitutional-law authority."
+    },
+    {
+      "source": "mh_syllabus",
+      "source_title": "MPPSC Modern History syllabus PDF",
+      "file": "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
+      "file_sha256": "2c6db25fda723ca4537b5c161c7ad806e3787758ff048163131dac6eb2bdde6a",
+      "unit": "PDF page 15",
+      "unit_title": "Syllabus: press and education",
+      "pdf_sheets": "15",
+      "printed_pages": "15",
+      "printed_offset_observed": null,
+      "layout": "ONE_PRINTED_PAGE_PER_PDF_SHEET",
+      "role": "SUPPORTING",
+      "status": "VERIFIED",
+      "opening_anchor": "PDF sheet 15 read; press and education topics are listed",
+      "end_anchor": "same sheet",
+      "note": "Topic checklist, not historical evidence."
+    }
+  ],
+  "step1_coverage": {
+    "locator_ranges_verified": 13,
+    "core_ranges": 11,
+    "supporting_ranges": 1,
+    "context_ranges": 1,
+    "dedicated_chapter_ranges_verified": 12,
+    "context_pages_verified": 1,
+    "books_with_verified_ranges": [
+      "mh_syllabus",
+      "spectrum_2017",
+      "spectrum_2020",
+      "tn_class12",
+      "udaan_2021"
+    ],
+    "dedicated_mp_narrative": "NOT_APPLICABLE",
+    "independent_acceptance": "PENDING"
+  },
+  "step1_blockers": [
+    {
+      "id": "SLIDE-12",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/12.NewspapersandJournals.pdf",
+      "sha256": "5bf5cdc7c1d843695e81e8fed8760aea4df4e49077e2c419f65be6097e967637",
+      "observed": "2 PDF sheets; pypdf returned 0 characters on both sheets.",
+      "applies_to": [
+        "MH-19"
+      ],
+      "note": "Press-history supplement. No page is cited."
+    },
+    {
+      "id": "GROVER",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+      "sha256": "5c2388ca32fc240ec6540e558b809bc6a232061a8ec4f216f5c14fde61a850c6",
+      "observed": "616 PDF sheets; extraction returns about 72 characters of publisher watermark per sheet, not body text.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ],
+      "note": "A whole-book secondary synthesis. It cannot be treated as searched until OCR is available."
+    },
+    {
+      "id": "NCERT-THEME-15",
+      "state": "OCR_PENDING",
+      "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+      "sha256": "f78b7fa338b8f94cbed1b558ed83f0a7cb4f7369e61d62753c6178b51df1a102",
+      "observed": "Theme 15, PDF sheets 151-177, printed 405-431. Running header 'Framing the Constitution' and the closing credits read; body glyphs are unreliable.",
+      "applies_to": [
+        "MH-18",
+        "MH-19"
+      ],
+      "note": "Theme 15 is 'Framing the Constitution'. Headers only; no body sentence is cited."
+    },
+    {
+      "id": "VISION-2021",
+      "state": "BLOCKED_ENCRYPTED",
+      "file": "history/resource/modern/Vision_2021_Modern_History.pdf",
+      "sha256": "8bd8538cda6014bcf42699759fa434cbe46aa263ce0bf22577b5dde29b9b762a",
+      "observed": "pypdf raises FileNotDecryptedError: File has not been decrypted.",
+      "applies_to": [
+        "MH-17",
+        "MH-18",
+        "MH-19",
+        "MH-20"
+      ],
+      "note": "Encrypted file. No password was supplied and no bypass was attempted."
+    }
+  ],
+  "step1_gap_candidates": [
+    {
+      "id": "BNS-BNSS-BSA-2023",
+      "state": "PROPOSED_GAP_CANDIDATE",
+      "issue": "The mapped chapters end with the colonial IPC, CrPC and Evidence Act. The Bharatiya Nyaya Sanhita 2023, Bharatiya Nagarik Suraksha Sanhita 2023 and Bharatiya Sakshya Adhiniyam 2023 replaced them with effect from 1 July 2024 and are not in the mapped books.",
+      "needs": "Primary bare Acts and a dated review before any current-law sentence.",
+      "blocked_by": null
+    },
+    {
+      "id": "PRESS-AFTER-1947",
+      "state": "PROPOSED_GAP_CANDIDATE",
+      "issue": "The press chapter is colonial-era. No post-1947 press-regulation or emergency-era press record is mapped.",
+      "needs": "Step 2 scope decision and primary documents.",
+      "blocked_by": null
+    }
+  ],
+  "step1_boundary_notes": [
+    "Constitution-making overlaps MH-18 Ch.35. MH-18 owns the independence settlement and the making of the Constitution; MH-19 owns the administrative, judicial, press and education machinery. The overlap is recorded, not silently double-counted.",
+    "BNS, BNSS and BSA 2023 are outside every mapped book and are a proposed Step 2 gap, not Step 1 evidence."
+  ],
+  "step1_gate": {
+    "step2_started": false,
+    "step2_drafts": "HELD_UNPROMOTED",
+    "complete_data_created": false,
+    "rule": "R2-069 Step 1 closure only; ab3c805f Step 2 drafts remain unpublished."
   }
 }
