@@ -71,5 +71,16 @@
     "Printed-page offsets are per-book and per-page (Spectrum 2020 = -31; Banerjee-Dube = -16; TN Class 12 unresolved); not a general rule.",
     "Vision_2021_Modern_History.pdf: password-protected; not read (no extraction attempted).",
     "Step 1 extension: locators re-checked against PDF text layer by this session (heading_seen present on physical page); no quotes or claims extracted at Step 1."
-  ]
+  ],
+  "blocker_codes": [
+    "OCR_PENDING",
+    "BLOCKED_ENCRYPTED"
+  ],
+  "downstream_holds": {
+    "step2": "HELD_STEP2",
+    "step3": "HELD_STEP3",
+    "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+    "recorded_by": "deepai-avd",
+    "recorded_at_utc": "2026-11-27T19:29:17.817Z"
+  }
 }

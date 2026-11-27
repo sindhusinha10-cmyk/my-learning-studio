@@ -72,5 +72,16 @@
     "Locator NOT_FOUND (Step 1 extension): MH-08: Banerjee-Dube Ch.3 (sheet 96, TOC only) and Ch.4 reform headings not located; Spectrum Revision Notes socio-religious section not searched",
     "Locator CONFLICT (Tamil_Nadu_Board_Class_12_History_Modern.pdf physical 45): Sheet 45 is a Lesson 8 exercise page (Hastings and tariff items); sati/widow content not on it; pair label 75/76 ambiguous",
     "Step 1 extension: locators re-checked against PDF text layer by this session (heading_seen present on physical page); no quotes or claims extracted at Step 1."
-  ]
+  ],
+  "blocker_codes": [
+    "OCR_PENDING",
+    "BLOCKED_ENCRYPTED"
+  ],
+  "downstream_holds": {
+    "step2": "HELD_STEP2",
+    "step3": "HELD_STEP3",
+    "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+    "recorded_by": "deepai-avd",
+    "recorded_at_utc": "2026-11-27T19:29:17.817Z"
+  }
 }

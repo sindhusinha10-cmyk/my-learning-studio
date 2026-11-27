@@ -61,5 +61,16 @@
     "Locator NOT_FOUND (Step 1 extension): MH-07: Queen's Proclamation 1858 / GOI Act 1858 / Councils Acts 1861, 1892 named text not located on Spectrum 2020 sheet 532 or Spectrum 2017 sheet 586",
     "Locator NOT_FOUND (Step 1 extension): MH-07: Crown/Councils/1858 sections in Spectrum Revision Notes not searched (no bookmarks; budget)",
     "Step 1 extension: locators re-checked against PDF text layer by this session (heading_seen present on physical page); no quotes or claims extracted at Step 1."
-  ]
+  ],
+  "blocker_codes": [
+    "OCR_PENDING",
+    "BLOCKED_ENCRYPTED"
+  ],
+  "downstream_holds": {
+    "step2": "HELD_STEP2",
+    "step3": "HELD_STEP3",
+    "reason": "Step 1 gate open; mh-01..08 hold per cross-review 6962cb88",
+    "recorded_by": "deepai-avd",
+    "recorded_at_utc": "2026-11-27T19:29:17.817Z"
+  }
 }
