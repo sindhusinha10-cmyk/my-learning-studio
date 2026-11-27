@@ -277,6 +277,12 @@ export default function Home() {
             >
               Multi-AI Teams
             </button>
+            <Link
+              href="/showcase"
+              className="px-3 py-1.5 rounded-md font-semibold transition-colors bg-accent-blue text-white hover:opacity-90"
+            >
+              Modern History (Live)
+            </Link>
           </nav>
 
           {/* RIGHT UTILITIES */}

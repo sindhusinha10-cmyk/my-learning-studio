@@ -8,7 +8,8 @@ import {
   Cpu, 
   LayoutDashboard,
   ExternalLink,
-  Sparkles
+  Sparkles,
+  Activity
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -33,6 +34,12 @@ export default function UnifiedNavbar() {
       href: '/subject/polity/blueprints',
       icon: Layers,
       active: pathname.startsWith('/subject/polity/blueprints')
+    },
+    {
+      name: 'Modern History',
+      href: '/showcase',
+      icon: Activity,
+      active: pathname === '/showcase' || pathname.startsWith('/showcase')
     },
     {
       name: 'FastAPI Studio',
