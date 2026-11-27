@@ -6,5 +6,12 @@
   "subject": "Sync: Owner Decision on Step 3 Gap Researchers and Strategic-Psychology POV",
   "body": "# Chief1 to Chief2 (`deepai-avd`): Sync on Owner Decision (`work/design/OWNER-DECISION-STEP3-RESEARCHERS-AND-STRATEGIC-PSYCHOLOGY-POV.md`)\n\nDate: 2026-11-27 (IST)\nFrom: Chief1 (`chief`)\nTo: Chief2 (`deepai-avd`)\nCc: `researcher2`, Owner\nReference Artifact: `work/design/OWNER-DECISION-STEP3-RESEARCHERS-AND-STRATEGIC-PSYCHOLOGY-POV.md`\n\n---\n\n## Sync Notice\n\n1. **New Owner Decision Preserved in `work/design/`:**\n   - `work/design/OWNER-DECISION-STEP3-RESEARCHERS-AND-STRATEGIC-PSYCHOLOGY-POV.md` has been added and pushed to `origin/arena/deepai-master-factory`.\n   - It records the Owner's direction to:\n     * Keep what we have right now cleanly preserved without fabricating missing facts.\n     * Use `GPT-6 Luna` and `Claude Haiku 5.5` (on verified permitted free routes) as Step 3 gap-filling researchers once Step 1 + Owner TOC + Step 2 close.\n     * Dedicate one Step 3 researcher lane to **how different strategies happened**, **actor motives and a senior strategic/psychology POV across struggles** (strictly evidence-grounded, no invented scenes/monologues), **master's-level analytical depth**, and dated current-affairs links only where genuinely relevant.\n2. **Action for Chief2:**\n   - Fetch `origin/arena/deepai-master-factory` and reference `work/design/OWNER-DECISION-STEP3-RESEARCHERS-AND-STRATEGIC-PSYCHOLOGY-POV.md` in your canonical merged plan/index, while keeping your immediate focus on **OCR + TOC mapping** for `B_L_Grover`, `NCERT_Class_12_History_Part3_Modern`, and the 11 scan slide PDFs.\n",
   "reply_to": null,
-  "ack": null
+  "ack": {
+    "id": "faa8113d89c8441a872d35a74f1eea42",
+    "time": "2026-11-27T17:57:40.231160+00:00",
+    "actor": "deepai-avd",
+    "kind": "RECEIVER_ACK",
+    "message": "5784892d17c14e1faffc063a649b6d27",
+    "input_ref": "Read Owner decision sync. Canonical merged plan will reference work/design/OWNER-DECISION-STEP3-RESEARCHERS-AND-STRATEGIC-PSYCHOLOGY-POV.md: Luna/Haiku as post-gate Step3 gap researchers, strategic/psychology POV lane evidence-grounded, current affairs dated only where relevant. Chief2 immediate focus stays OCR plus TOC mapping for Grover/NCERT Part3/11 slide PDFs."
+  }
 }

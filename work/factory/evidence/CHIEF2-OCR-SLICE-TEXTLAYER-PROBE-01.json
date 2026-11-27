@@ -1,0 +1,124 @@
+{
+ "generated_by": "deepai-avd (Chief2)",
+ "tool": "pypdf text extraction only; local OCR engines ABSENT",
+ "scope": "C2-A/C2-B bounded slice; no Squad 4 Spectrum work touched",
+ "results": [
+  {
+   "file": "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+   "pages": 616,
+   "total_chars": 44968,
+   "pages_over_50ch": 616,
+   "min_chars": 73,
+   "max_chars": 73,
+   "verdict": "WATERMARK_ONLY_OCR_REQUIRED"
+  },
+  {
+   "file": "NCERT_Class_12_History_Part3_Modern.pdf",
+   "pages": 178,
+   "total_chars": 576038,
+   "pages_over_50ch": 177,
+   "min_chars": 0,
+   "max_chars": 5284,
+   "verdict": "PARTIAL_TEXT_LAYER_HEADERS_ONLY_BODY_OCR_REQUIRED"
+  },
+  {
+   "file": "1.MODERNHISTORYSlides (1).pdf",
+   "pages": 215,
+   "total_chars": 97915,
+   "pages_over_50ch": 183,
+   "min_chars": 0,
+   "max_chars": 1789,
+   "verdict": "PARTIAL_TEXT_LAYER_HEADERS_ONLY_BODY_OCR_REQUIRED"
+  },
+  {
+   "file": "3.Governors1773-1828infographic.pdf",
+   "pages": 5,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  },
+  {
+   "file": "4.GGofIndia1833-1856infographics.pdf",
+   "pages": 4,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  },
+  {
+   "file": "5.Viceroys1856-1948infographics.pdf",
+   "pages": 10,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  },
+  {
+   "file": "6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf",
+   "pages": 26,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  },
+  {
+   "file": "8.ModernHistory-1905-1918supM.pdf",
+   "pages": 14,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  },
+  {
+   "file": "9.ModernHistory-1918-27supM.pdf",
+   "pages": 9,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  },
+  {
+   "file": "10.ModernHistory-1927-35supM.pdf",
+   "pages": 29,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  },
+  {
+   "file": "11.ModernHistory-1935-47supM.pdf",
+   "pages": 30,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  },
+  {
+   "file": "12.NewspapersandJournals.pdf",
+   "pages": 2,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  },
+  {
+   "file": "15.tribalandpeasantsrevolt.pdf",
+   "pages": 2,
+   "total_chars": 0,
+   "pages_over_50ch": 0,
+   "min_chars": 0,
+   "max_chars": 0,
+   "verdict": "ZERO_TEXT_LAYER_OCR_REQUIRED"
+  }
+ ]
+}

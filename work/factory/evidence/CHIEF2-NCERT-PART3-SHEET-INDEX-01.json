@@ -1,0 +1,1061 @@
+{
+ "source_id": "SRC-MOD-09",
+ "file": "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+ "method": "pypdf text layer; running headers + structural anchors only (CFF body garbled)",
+ "step": "STEP1_STRUCTURAL_INDEX_ONLY_NOT_STEP2_EXTRACTION",
+ "sheet_count": 178,
+ "anchored_sheets": [
+  {
+   "sheet": 3,
+   "printed_page": "258",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 4,
+   "printed_page": "259",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 5,
+   "printed_page": "260",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 6,
+   "printed_page": "261",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 7,
+   "printed_page": "262",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 8,
+   "printed_page": "263",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 9,
+   "printed_page": "264",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 10,
+   "printed_page": "265",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 11,
+   "printed_page": "266",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 12,
+   "printed_page": "267",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 13,
+   "printed_page": "268",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 14,
+   "printed_page": "269",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 15,
+   "printed_page": "270",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 16,
+   "printed_page": "271",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 17,
+   "printed_page": "272",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 18,
+   "printed_page": "273",
+   "theme_numeral": null,
+   "titles": [
+    "COLONIALISM AND THE COUNTRYSIDE"
+   ]
+  },
+  {
+   "sheet": 19,
+   "printed_page": "274",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 20,
+   "printed_page": "275",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 21,
+   "printed_page": "276",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 22,
+   "printed_page": "277",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 23,
+   "printed_page": "278",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 24,
+   "printed_page": "279",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 25,
+   "printed_page": "280",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 26,
+   "printed_page": "281",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 27,
+   "printed_page": "282",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 28,
+   "printed_page": "283",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 29,
+   "printed_page": "284",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 30,
+   "printed_page": "285",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 31,
+   "printed_page": "286",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 32,
+   "printed_page": "287",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 34,
+   "printed_page": "289",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 35,
+   "printed_page": "290",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 36,
+   "printed_page": "291",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 37,
+   "printed_page": "292",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 38,
+   "printed_page": "293",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 39,
+   "printed_page": "294",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 40,
+   "printed_page": "295",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 41,
+   "printed_page": "296",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 42,
+   "printed_page": "297",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 43,
+   "printed_page": "298",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 44,
+   "printed_page": "299",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 45,
+   "printed_page": "300",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 46,
+   "printed_page": "301",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 47,
+   "printed_page": "302",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 48,
+   "printed_page": "303",
+   "theme_numeral": null,
+   "titles": [
+    "REBELS AND THE RAJ"
+   ]
+  },
+  {
+   "sheet": 49,
+   "printed_page": "304",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 50,
+   "printed_page": "305",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 51,
+   "printed_page": "306",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 52,
+   "printed_page": "307",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 53,
+   "printed_page": "308",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 54,
+   "printed_page": "309",
+   "theme_numeral": null,
+   "titles": [
+    "REBELS AND THE RAJ"
+   ]
+  },
+  {
+   "sheet": 55,
+   "printed_page": "310",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 56,
+   "printed_page": "311",
+   "theme_numeral": null,
+   "titles": [
+    "REBELS AND THE RAJ"
+   ]
+  },
+  {
+   "sheet": 57,
+   "printed_page": "312",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 58,
+   "printed_page": "313",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 59,
+   "printed_page": "314",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 60,
+   "printed_page": "315",
+   "theme_numeral": null,
+   "titles": [
+    "REBELS AND THE RAJ"
+   ]
+  },
+  {
+   "sheet": 62,
+   "printed_page": "317",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 63,
+   "printed_page": "318",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 64,
+   "printed_page": "319",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 65,
+   "printed_page": "320",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 66,
+   "printed_page": "321",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 67,
+   "printed_page": "322",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 68,
+   "printed_page": "323",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 69,
+   "printed_page": "324",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 70,
+   "printed_page": "325",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 71,
+   "printed_page": "326",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 72,
+   "printed_page": "327",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 73,
+   "printed_page": "328",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 74,
+   "printed_page": "329",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 75,
+   "printed_page": "330",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 76,
+   "printed_page": "331",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 77,
+   "printed_page": "332",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 78,
+   "printed_page": "333",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 79,
+   "printed_page": "334",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 80,
+   "printed_page": "335",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 81,
+   "printed_page": "336",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 82,
+   "printed_page": "337",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 83,
+   "printed_page": "338",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 84,
+   "printed_page": "339",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 85,
+   "printed_page": "340",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 86,
+   "printed_page": "341",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 87,
+   "printed_page": "342",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 88,
+   "printed_page": "343",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 89,
+   "printed_page": "344",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 90,
+   "printed_page": "345",
+   "theme_numeral": null,
+   "titles": [
+    "COLONIAL CITIES"
+   ]
+  },
+  {
+   "sheet": 92,
+   "printed_page": "347",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 93,
+   "printed_page": "348",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 94,
+   "printed_page": "349",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 95,
+   "printed_page": "350",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 96,
+   "printed_page": "351",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 97,
+   "printed_page": "352",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 98,
+   "printed_page": "353",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 99,
+   "printed_page": "354",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 100,
+   "printed_page": "355",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 101,
+   "printed_page": "356",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 102,
+   "printed_page": "357",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 103,
+   "printed_page": "358",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 104,
+   "printed_page": "359",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 105,
+   "printed_page": "360",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 106,
+   "printed_page": "361",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 107,
+   "printed_page": "362",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 108,
+   "printed_page": "363",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 109,
+   "printed_page": "364",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 110,
+   "printed_page": "365",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 111,
+   "printed_page": "366",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 112,
+   "printed_page": "367",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 113,
+   "printed_page": "368",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 114,
+   "printed_page": "369",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 115,
+   "printed_page": "370",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 116,
+   "printed_page": "371",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 117,
+   "printed_page": "372",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 118,
+   "printed_page": "373",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 119,
+   "printed_page": "374",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 120,
+   "printed_page": "375",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 122,
+   "printed_page": "377",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 123,
+   "printed_page": "378",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 124,
+   "printed_page": "379",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 125,
+   "printed_page": "380",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 126,
+   "printed_page": "381",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 127,
+   "printed_page": "382",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 128,
+   "printed_page": "383",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 129,
+   "printed_page": "384",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 130,
+   "printed_page": "385",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 131,
+   "printed_page": "386",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 132,
+   "printed_page": "387",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 133,
+   "printed_page": "388",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 134,
+   "printed_page": "389",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 135,
+   "printed_page": "390",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 136,
+   "printed_page": "391",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 137,
+   "printed_page": "392",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 138,
+   "printed_page": "393",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 139,
+   "printed_page": "394",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 140,
+   "printed_page": "395",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 141,
+   "printed_page": "396",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 142,
+   "printed_page": "397",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 143,
+   "printed_page": "398",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 144,
+   "printed_page": "399",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 145,
+   "printed_page": "400",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 146,
+   "printed_page": "401",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 147,
+   "printed_page": "402",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 148,
+   "printed_page": "403",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 149,
+   "printed_page": "404",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 151,
+   "printed_page": "406",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 152,
+   "printed_page": "407",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 153,
+   "printed_page": "408",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 154,
+   "printed_page": "409",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 155,
+   "printed_page": "410",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 156,
+   "printed_page": "411",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 157,
+   "printed_page": "412",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 158,
+   "printed_page": "413",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 159,
+   "printed_page": "414",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 160,
+   "printed_page": "415",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 161,
+   "printed_page": "416",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 162,
+   "printed_page": "417",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 163,
+   "printed_page": "418",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 164,
+   "printed_page": "419",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 165,
+   "printed_page": "420",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 166,
+   "printed_page": "421",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 167,
+   "printed_page": "422",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 168,
+   "printed_page": "423",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 169,
+   "printed_page": "424",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 170,
+   "printed_page": "425",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 171,
+   "printed_page": "426",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 172,
+   "printed_page": "427",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 173,
+   "printed_page": "428",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 174,
+   "printed_page": "429",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  },
+  {
+   "sheet": 175,
+   "printed_page": "430",
+   "theme_numeral": null,
+   "titles": []
+  },
+  {
+   "sheet": 176,
+   "printed_page": "431",
+   "theme_numeral": null,
+   "titles": [
+    "FRAMING THE CONSTITUTION"
+   ]
+  }
+ ]
+}
