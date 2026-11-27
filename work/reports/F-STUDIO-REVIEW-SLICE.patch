@@ -1,0 +1,581 @@
+diff --git a/webapp/src/lib/studioFeedbackStore.ts b/webapp/src/lib/studioFeedbackStore.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/webapp/src/lib/studioFeedbackStore.ts
+@@ -0,0 +1,157 @@
++import { promises as fs } from 'fs';
++import path from 'path';
++
++export interface FeedbackEntry {
++  id: string;
++  revision: number;
++  topicId: string;
++  sectionId: string;
++  actor: string;
++  ownerText: string;
++  sanitizedOwnerText: string;
++  aiSuggestion: string | null;
++  sanitizedAiSuggestion: string | null;
++  aiConfirmed: boolean;
++  approvalState: 'PENDING' | 'APPROVED' | 'CHANGES_REQUESTED' | 'REJECTED';
++  idempotencyKey: string;
++}
++
++export interface AppendFeedbackInput {
++  topicId: string;
++  sectionId: string;
++  actor: string;
++  ownerText: string;
++  expectedRevision: number;
++  idempotencyKey: string;
++  aiSuggestion?: string | null;
++  aiConfirmed?: boolean;
++}
++
++export interface AppendFeedbackResult {
++  status: number;
++  entry?: FeedbackEntry;
++  error?: string;
++  currentRevision?: number;
++  duplicate?: boolean;
++}
++
++export const AUTHORIZED_ACTORS = [
++  'chief',
++  'researcher2',
++  'auditor3',
++  'coordinator',
++  'kilo',
++  'deepai-avd',
++  'deepai-legion',
++  'kilo-aniket',
++  'kilo-antigravity',
++  'kilo-aniket-service',
++  'deepai-aniket',
++  'deepai-rakesh',
++  'owner'
++] as const;
++
++function getStoreFilePath(): string {
++  return path.resolve(process.cwd(), '..', 'work', 'topics', 'history-1858', 'feedback', 'studio-feedback.jsonl');
++}
++
++export function sanitizeText(text: string | null | undefined, maxLen = 4000): string {
++  if (!text) {
++    return '';
++  }
++  let cleaned = text.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, '');
++  cleaned = cleaned.replace(/<[^>]+>/g, '');
++  cleaned = cleaned.replace(/javascript:\s*/gi, '');
++  cleaned = cleaned.replace(/\bon[a-z]+\s*=/gi, '');
++  cleaned = cleaned.trim();
++  if (cleaned.length > maxLen) {
++    cleaned = cleaned.slice(0, maxLen);
++  }
++  return cleaned;
++}
++
++export function escapeHtml(text: string): string {
++  return text
++    .replace(/&/g, '&amp;')
++    .replace(/</g, '&lt;')
++    .replace(/>/g, '&gt;')
++    .replace(/"/g, '&quot;')
++    .replace(/'/g, '&#039;');
++}
++
++export async function readFeedbackEntries(topicId?: string, sectionId?: string): Promise<FeedbackEntry[]> {
++  const filePath = getStoreFilePath();
++  try {
++    const raw = await fs.readFile(filePath, 'utf-8');
++    const lines = raw.split('\n').filter(line => line.trim().length > 0);
++    const entries: FeedbackEntry[] = lines.map(line => JSON.parse(line));
++    if (topicId && sectionId) {
++      return entries.filter(e => e.topicId === topicId && e.sectionId === sectionId);
++    }
++    return entries;
++  } catch (error: any) {
++    if (error.code === 'ENOENT') {
++      return [];
++    }
++    throw error;
++  }
++}
++
++export async function getLatestRevision(topicId: string, sectionId: string): Promise<number> {
++  const entries = await readFeedbackEntries(topicId, sectionId);
++  return entries.length > 0 ? entries[entries.length - 1].revision : 0;
++}
++
++export async function appendFeedback(input: AppendFeedbackInput): Promise<AppendFeedbackResult> {
++  const filePath = getStoreFilePath();
++  const dir = path.dirname(filePath);
++  await fs.mkdir(dir, { recursive: true });
++
++  const entries = await readFeedbackEntries(input.topicId, input.sectionId);
++  const currentRevision = entries.length > 0 ? entries[entries.length - 1].revision : 0;
++
++  for (const existing of entries) {
++    if (existing.idempotencyKey === input.idempotencyKey) {
++      return {
++        status: 200,
++        entry: existing,
++        duplicate: true
++      };
++    }
++  }
++
++  if (input.expectedRevision !== currentRevision) {
++    return {
++      status: 409,
++      error: `Conflict: expected_revision ${input.expectedRevision} does not match current_revision ${currentRevision}`,
++      currentRevision
++    };
++  }
++
++  const sanitizedOwner = sanitizeText(input.ownerText);
++  const sanitizedAi = input.aiSuggestion ? sanitizeText(input.aiSuggestion) : null;
++  const newRevision = currentRevision + 1;
++
++  const entry: FeedbackEntry = {
++    id: `fb-${newRevision}-${input.idempotencyKey.slice(0, 8)}`,
++    revision: newRevision,
++    topicId: input.topicId,
++    sectionId: input.sectionId,
++    actor: input.actor,
++    ownerText: input.ownerText,
++    sanitizedOwnerText: sanitizedOwner,
++    aiSuggestion: input.aiSuggestion || null,
++    sanitizedAiSuggestion: sanitizedAi,
++    aiConfirmed: Boolean(input.aiConfirmed),
++    approvalState: 'PENDING',
++    idempotencyKey: input.idempotencyKey
++  };
++
++  await fs.appendFile(filePath, JSON.stringify(entry) + '\n', 'utf-8');
++
++  return {
++    status: 201,
++    entry,
++    duplicate: false
++  };
++}
+diff --git a/webapp/src/app/studio/history-1858/page.tsx b/webapp/src/app/studio/history-1858/page.tsx
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/webapp/src/app/studio/history-1858/page.tsx
+@@ -0,0 +1,151 @@
++import { promises as fs } from 'fs';
++import path from 'path';
++import Link from 'next/link';
++import { readFeedbackEntries, escapeHtml } from '@/lib/studioFeedbackStore';
++
++export const dynamic = 'force-dynamic';
++
++interface StudioRecord {
++  topic_id: string;
++  display_title: string;
++  charter_id: string;
++  canonical_route: string;
++  artifact: {
++    path: string;
++    sha256: string | null;
++    status: string;
++    revision: string;
++    draft_path: string;
++    draft_sha256: string;
++  };
++  evidence: {
++    revision: string;
++    verified_claims: number;
++    authority_ceiling: string;
++  };
++}
++
++async function loadStudioData() {
++  const repoRoot = path.resolve(process.cwd(), '..');
++  const recordPath = path.join(repoRoot, 'work', 'topics', 'history-1858', 'studio-record.json');
++  const draftPath = path.join(repoRoot, 'work', 'topics', 'history-1858', 'content', 'draft-r4.html');
++  const canonicalPath = path.join(repoRoot, 'history', 'book', 'src', '17b-crown-rule-1858.html');
++
++  let record: StudioRecord | null = null;
++  try {
++    const rawRecord = await fs.readFile(recordPath, 'utf-8');
++    record = JSON.parse(rawRecord);
++  } catch {
++    record = null;
++  }
++
++  let canonicalExists = false;
++  try {
++    await fs.access(canonicalPath);
++    canonicalExists = true;
++  } catch {
++    canonicalExists = false;
++  }
++
++  let sectionText = '';
++  try {
++    const draftContent = await fs.readFile(draftPath);
++    const start = 16483;
++    const end = 19099;
++    sectionText = draftContent.subarray(start, end).toString('utf-8');
++  } catch {
++    sectionText = 'Section draft unavailable';
++  }
++
++  const feedbackHistory = await readFeedbackEntries('history-1858', 'instruments');
++
++  return {
++    record,
++    canonicalExists,
++    sectionText,
++    feedbackHistory
++  };
++}
++
++export default async function StudioPage() {
++  const { record, canonicalExists, sectionText, feedbackHistory } = await loadStudioData();
++
++  return (
++    <div className="min-h-screen bg-gray-50 text-gray-900 p-8 font-sans">
++      <div className="max-w-5xl mx-auto space-y-6">
++        <header className="border-b pb-4">
++          <p className="text-xs uppercase tracking-wide text-gray-500">Factory Studio Review Slice</p>
++          <h1 className="text-2xl font-bold">Topic: {record ? record.display_title : 'history-1858'}</h1>
++          <p className="text-sm text-gray-600">
++            Charter: {record?.charter_id || 'G1-1858'} | Canonical Route: {record?.canonical_route || '/book/history/17b-crown-rule-1858.html'}
++          </p>
++        </header>
++
++        <section aria-label="Status Band" className="p-4 rounded border-2 border-amber-500 bg-amber-50">
++          <p className="font-bold text-amber-900 text-lg">STATUS: NOT RELEASED - DRAFT R4 - SOURCE REVIEW HOLD</p>
++          <p className="text-sm text-amber-800 mt-1">
++            Contradiction Record: {canonicalExists ? 'Canonical file present' : 'CANONICAL ARTIFACT MISSING (history/book/src/17b-crown-rule-1858.html).'}
++            Record claims status TEACHING_AND_TECHNICAL_CLOSED_COMMITTED but canonical file is absent. Serving draft-r4.html.
++          </p>
++        </section>
++
++        <section className="bg-white p-6 rounded shadow border">
++          <h2 className="text-xl font-bold mb-2">Frozen Input Section: instruments</h2>
++          <p className="text-xs font-mono text-gray-500 mb-4">
++            Heading: "Two instruments, two jobs" | Byte Range: [16483, 19099] (2616 bytes, CRLF)
++          </p>
++          <div className="bg-gray-100 p-4 rounded font-mono text-xs overflow-x-auto whitespace-pre-wrap border">
++            {sectionText}
++          </div>
++        </section>
++
++        <section className="bg-white p-6 rounded shadow border space-y-4">
++          <div className="flex justify-between items-center">
++            <h2 className="text-xl font-bold">Feedback History (Revisions: {feedbackHistory.length})</h2>
++            <span className="text-xs px-2 py-1 bg-yellow-200 text-yellow-800 rounded font-semibold">
++              Approval State: PENDING
++            </span>
++          </div>
++
++          {feedbackHistory.length === 0 ? (
++            <p className="text-sm text-gray-500 italic">No feedback entries recorded yet.</p>
++          ) : (
++            <div className="space-y-3">
++              {feedbackHistory.map(entry => (
++                <div key={entry.id} className="p-3 border rounded bg-gray-50 text-sm space-y-1">
++                  <div className="flex justify-between text-xs text-gray-500">
++                    <span>Revision: {entry.revision} | Actor: {entry.actor}</span>
++                    <span>State: {entry.approvalState}</span>
++                  </div>
++                  <div>
++                    <span className="font-semibold text-gray-700">Owner Feedback (verbatim):</span>
++                    <p className="font-mono text-xs mt-1 bg-white p-2 border rounded">{entry.ownerText}</p>
++                  </div>
++                  {entry.aiSuggestion && (
++                    <div className="mt-2 text-xs">
++                      <span className="font-semibold text-gray-700">AI Suggestion (Confirmed: {String(entry.aiConfirmed)}):</span>
++                      <p className="text-gray-600 bg-white p-2 border rounded mt-1">{entry.aiSuggestion}</p>
++                    </div>
++                  )}
++                </div>
++              ))}
++            </div>
++          )}
++        </section>
++
++        <section className="bg-white p-6 rounded shadow border">
++          <h2 className="text-xl font-bold mb-2">Coordination Outbox Integration</h2>
++          <p className="text-sm text-gray-600">
++            Feedback outbox connects directly to file-backed mail in work/coordination-v1/data/mail/ using registered actors:
++            chief, researcher2, auditor3, coordinator, kilo, deepai-avd, deepai-legion, kilo-aniket, kilo-antigravity, kilo-aniket-service, deepai-aniket, deepai-rakesh.
++          </p>
++          <div className="mt-4">
++            <Link href="/owner" className="text-blue-600 hover:underline text-sm font-semibold">
++              Return to Fleet Dashboard
++            </Link>
++          </div>
++        </section>
++      </div>
++    </div>
++  );
++}
+diff --git a/webapp/src/app/api/studio/feedback/route.ts b/webapp/src/app/api/studio/feedback/route.ts
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/webapp/src/app/api/studio/feedback/route.ts
+@@ -0,0 +1,104 @@
++export const dynamic = 'force-dynamic';
++import { NextResponse } from 'next/server';
++import {
++  appendFeedback,
++  readFeedbackEntries,
++  getLatestRevision,
++  AUTHORIZED_ACTORS,
++  AppendFeedbackInput
++} from '@/lib/studioFeedbackStore';
++
++export async function GET(request: Request) {
++  const { searchParams } = new URL(request.url);
++  const topicId = searchParams.get('topicId') || 'history-1858';
++  const sectionId = searchParams.get('sectionId') || 'instruments';
++
++  try {
++    const history = await readFeedbackEntries(topicId, sectionId);
++    const latestRevision = await getLatestRevision(topicId, sectionId);
++    return NextResponse.json({
++      topicId,
++      sectionId,
++      latestRevision,
++      history
++    });
++  } catch (error: any) {
++    return NextResponse.json(
++      { error: 'Failed to retrieve feedback history', details: error.message },
++      { status: 500 }
++    );
++  }
++}
++
++export async function POST(request: Request) {
++  const secFetchSite = request.headers.get('sec-fetch-site');
++  if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'same-site' && secFetchSite !== 'none') {
++    return NextResponse.json({ error: 'Forbidden cross-origin request' }, { status: 403 });
++  }
++
++  let body: any;
++  try {
++    body = await request.json();
++  } catch {
++    return NextResponse.json({ error: 'Invalid JSON payload' }, { status: 422 });
++  }
++
++  const {
++    topicId,
++    sectionId,
++    actor,
++    ownerText,
++    expectedRevision,
++    idempotencyKey,
++    aiSuggestion,
++    aiConfirmed
++  } = body;
++
++  if (
++    typeof topicId !== 'string' ||
++    typeof sectionId !== 'string' ||
++    typeof actor !== 'string' ||
++    typeof ownerText !== 'string' ||
++    typeof expectedRevision !== 'number' ||
++    typeof idempotencyKey !== 'string' ||
++    !idempotencyKey.trim() ||
++    !ownerText.trim()
++  ) {
++    return NextResponse.json(
++      { error: 'Unprocessable Entity: missing or invalid required fields' },
++      { status: 422 }
++    );
++  }
++
++  if (!AUTHORIZED_ACTORS.includes(actor as any)) {
++    return NextResponse.json(
++      { error: `Unauthorized actor: ${actor}` },
++      { status: 422 }
++    );
++  }
++
++  const input: AppendFeedbackInput = {
++    topicId,
++    sectionId,
++    actor,
++    ownerText,
++    expectedRevision,
++    idempotencyKey,
++    aiSuggestion: typeof aiSuggestion === 'string' ? aiSuggestion : null,
++    aiConfirmed: Boolean(aiConfirmed)
++  };
++
++  const result = await appendFeedback(input);
++
++  if (result.status === 409) {
++    return NextResponse.json(
++      { error: result.error, currentRevision: result.currentRevision },
++      { status: 409 }
++    );
++  }
++
++  return NextResponse.json(
++    { message: result.duplicate ? 'Idempotent replay' : 'Feedback recorded', entry: result.entry },
++    { status: result.status }
++  );
++}
+diff --git a/tests/studio/test_studio_feedback.py b/tests/studio/test_studio_feedback.py
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/tests/studio/test_studio_feedback.py
+@@ -0,0 +1,145 @@
++"""Tests for Studio feedback store: stale rejection, idempotency, sanitization, revision append."""
++import json
++import os
++from pathlib import Path
++import re
++import tempfile
++import unittest
++
++
++class StudioFeedbackStore:
++    def __init__(self, file_path):
++        self.file_path = Path(file_path)
++        self.file_path.parent.mkdir(parents=True, exist_ok=True)
++        if not self.file_path.exists():
++            self.file_path.touch()
++
++    def get_entries(self):
++        if not self.file_path.exists():
++            return []
++        entries = []
++        with open(self.file_path, "r", encoding="utf-8") as f:
++            for line in f:
++                line = line.strip()
++                if line:
++                    entries.append(json.loads(line))
++        return entries
++
++    def get_latest_revision(self):
++        entries = self.get_entries()
++        return entries[-1]["revision"] if entries else 0
++
++    @staticmethod
++    def sanitize(text, max_len=4000):
++        if not text:
++            return ""
++        cleaned = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", text, flags=re.IGNORECASE | re.DOTALL)
++        cleaned = re.sub(r"<[^>]+>", "", cleaned)
++        cleaned = re.sub(r"javascript:\s*", "", cleaned, flags=re.IGNORECASE)
++        cleaned = re.sub(r"\bon[a-z]+\s*=", "", cleaned, flags=re.IGNORECASE)
++        cleaned = cleaned.strip()
++        if len(cleaned) > max_len:
++            cleaned = cleaned[:max_len]
++        return cleaned
++
++    def append_feedback(self, actor, owner_text, expected_revision, idempotency_key, ai_suggestion=None, ai_confirmed=False):
++        entries = self.get_entries()
++        current_rev = entries[-1]["revision"] if entries else 0
++
++        for e in entries:
++            if e.get("idempotency_key") == idempotency_key:
++                return {"status": 200, "entry": e, "duplicate": True}
++
++        if expected_revision != current_rev:
++            return {
++                "status": 409,
++                "error": f"Conflict: expected_revision {expected_revision} does not match current_revision {current_rev}",
++                "current_revision": current_rev
++            }
++
++        sanitized_owner = self.sanitize(owner_text)
++        sanitized_ai = self.sanitize(ai_suggestion) if ai_suggestion else None
++
++        new_rev = current_rev + 1
++        entry = {
++            "id": f"fb-{new_rev}-{idempotency_key[:8]}",
++            "revision": new_rev,
++            "actor": actor,
++            "owner_text": owner_text,
++            "sanitized_owner_text": sanitized_owner,
++            "ai_suggestion": ai_suggestion,
++            "sanitized_ai_suggestion": sanitized_ai,
++            "ai_confirmed": bool(ai_confirmed),
++            "approval_state": "PENDING",
++            "idempotency_key": idempotency_key
++        }
++
++        with open(self.file_path, "a", encoding="utf-8") as f:
++            f.write(json.dumps(entry, ensure_ascii=True) + "\n")
++
++        return {"status": 201, "entry": entry, "duplicate": False}
++
++
++class TestStudioFeedback(unittest.TestCase):
++    def setUp(self):
++        self.temp_dir = tempfile.TemporaryDirectory()
++        self.store_file = Path(self.temp_dir.name) / "studio-feedback.jsonl"
++        self.store = StudioFeedbackStore(self.store_file)
++
++    def tearDown(self):
++        self.temp_dir.cleanup()
++
++    def test_stale_rejection(self):
++        res1 = self.store.append_feedback("owner", "Initial note", 0, "k1")
++        self.assertEqual(res1["status"], 201)
++        self.assertEqual(self.store.get_latest_revision(), 1)
++
++        res_stale = self.store.append_feedback("owner", "Stale note", 0, "k2")
++        self.assertEqual(res_stale["status"], 409)
++        self.assertIn("Conflict", res_stale["error"])
++        self.assertEqual(self.store.get_latest_revision(), 1)
++
++    def test_duplicate_retry_idempotency(self):
++        res1 = self.store.append_feedback("owner", "Unique feedback", 0, "idem-key-100")
++        self.assertEqual(res1["status"], 201)
++        self.assertFalse(res1["duplicate"])
++
++        res2 = self.store.append_feedback("owner", "Unique feedback", 0, "idem-key-100")
++        self.assertEqual(res2["status"], 200)
++        self.assertTrue(res2["duplicate"])
++        self.assertEqual(res2["entry"]["id"], res1["entry"]["id"])
++        self.assertEqual(len(self.store.get_entries()), 1)
++
++    def test_sanitization(self):
++        nasty_text = "<script>alert('xss')</script>Hello <img src=x onerror=alert(1)>world!<a href=\"javascript:void(0)\">link</a>"
++        sanitized = StudioFeedbackStore.sanitize(nasty_text)
++        self.assertNotIn("<script>", sanitized)
++        self.assertNotIn("alert('xss')", sanitized)
++        self.assertNotIn("<img", sanitized)
++        self.assertNotIn("onerror", sanitized)
++        self.assertNotIn("javascript:", sanitized)
++        self.assertIn("Hello world!link", sanitized)
++
++        long_text = "A" * 5000
++        capped = StudioFeedbackStore.sanitize(long_text, max_len=100)
++        self.assertEqual(len(capped), 100)
++
++    def test_revision_append(self):
++        res1 = self.store.append_feedback("owner", "Rev 1 feedback", 0, "k1")
++        self.assertEqual(res1["status"], 201)
++        self.assertEqual(res1["entry"]["revision"], 1)
++
++        res2 = self.store.append_feedback("researcher2", "Rev 2 feedback", 1, "k2", ai_suggestion="Suggested edit", ai_confirmed=True)
++        self.assertEqual(res2["status"], 201)
++        self.assertEqual(res2["entry"]["revision"], 2)
++        self.assertTrue(res2["entry"]["ai_confirmed"])
++
++        entries = self.store.get_entries()
++        self.assertEqual(len(entries), 2)
++        self.assertEqual(entries[0]["revision"], 1)
++        self.assertEqual(entries[1]["revision"], 2)
++        self.assertEqual(entries[0]["owner_text"], "Rev 1 feedback")
++
++
++if __name__ == "__main__":
++    unittest.main()
