@@ -1,0 +1,13 @@
+{
+  "status": "PREPARED_PROMPTS_NOT_RUNNING_OR_ACCEPTED",
+  "files": {
+    "work/design/chief-legion-execution-079/CHIEF1-1000PLUS-LINE-PROMPT.md": {
+      "lines": 1174,
+      "sha256": "d002768631dc680aaccd0f77143a6d379b26d87de3f4b6f0ad94e014e9542b5d"
+    },
+    "work/design/chief-legion-execution-079/DEEPAI-LEGION-1000PLUS-LINE-PROMPT.md": {
+      "lines": 1174,
+      "sha256": "46e2e7d94b2b58dde8a5f361f5fd6b4dcd41182e1c9cf9ce8dc8c87b4882f911"
+    }
+  }
+}
