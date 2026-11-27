@@ -1,171 +1,153 @@
 {
   "chapter_id": "MH-12",
-  "title": "Emergence of Gandhi, Montford Reforms and Khilafat Non-Cooperation, 1915 to 1927",
-  "squad": "SQUAD-3",
-  "legacy_file": "history/book/20-gandhian-era-mass-movements.html",
-  "book_mappings": {
-    "spectrum_2020": {
-      "status": "EXTRACTED",
-      "chapters": [
-        15,
-        16,
-        17
-      ],
-      "physical_pdf_pages": [
-        "336-387"
-      ],
-      "printed_pages": [],
-      "note": "Chapter 15 at sheet 336 and 16 at 359 read; chapter 17 starts before 388 but its opening sheet was not read."
-    },
-    "spectrum_2017": {
-      "status": "EXTRACTED",
-      "chapters": [
-        15,
-        16,
-        17
-      ],
-      "physical_pdf_pages": [
-        366,
-        391,
-        404
-      ],
-      "printed_pages": [
-        341,
-        366,
-        379
-      ],
-      "note": "Sheet and printed values from the verified book map."
-    },
-    "banerjee_dube": {
-      "status": "EXTRACTED",
-      "chapters": [
-        7
-      ],
-      "physical_pdf_pages": [
-        "276-318"
-      ],
-      "printed_pages": [
-        "260-302"
-      ],
-      "note": "Chapter 7 The Mahatma Phenomenon. Chapter range from the verified book map; its offset of +16 is stable there."
-    },
-    "tn_class12": {
-      "status": "EXTRACTED",
-      "chapters": [
-        16
-      ],
-      "physical_pdf_pages": [
-        90
-      ],
-      "printed_pages": [
-        158
-      ],
-      "note": "Lesson 16, 1917 to 1947. Two-up scan; lesson starts from the contents table, sheet read. A lesson ends where the next begins."
-    },
-    "short_notes": {
-      "status": "EXTRACTED",
-      "chapters": [
-        "National Movement 1919 to 1939"
-      ],
-      "physical_pdf_pages": [
-        8
-      ],
-      "printed_pages": [],
-      "note": "Topic block starts at sheet 8."
-    },
-    "udaán": {
-      "status": "PRINTED_ONLY",
-      "chapters": [
-        10,
-        11
-      ],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "Gandhi era chapters; contents table not read for these."
-    },
-    "ncert_part3": {
-      "status": "OCR_PENDING",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "Garbled custom font."
-    },
-    "grover": {
-      "status": "OCR_PENDING",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "Watermark only text layer."
-    },
-    "mp_gk": {
-      "status": "GAP_PENDING_MP_SOURCE",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "Mahakoshal, Vidarbha, Jabalpur and Nagpur material still unsourced."
-    },
-    "slides_notes": {
-      "status": "OCR_PENDING",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "9.ModernHistory-1918-27supM.pdf is 9 pages and OCR. Unread."
-    }
-  },
-  "subtopics": [
-    "Gandhi in South Africa",
-    "Champaran, Ahmedabad and Kheda",
-    "Rowlatt Act and Jallianwala Bagh",
-    "Government of India Act 1919 and dyarchy",
-    "Khilafat and Non-Cooperation",
-    "Nagpur session and linguistic provinces",
-    "Chauri Chaura and suspension",
-    "Swarajists versus No-Changers"
-  ],
-  "reusable_assets": [
+  "title": "Emergence of Gandhi, Montford 1919 & Khilafat-Non-Cooperation (1915-1927)",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "step2_started": false,
+  "producer_lane": "Lane 3 (MH-09..MH-12)",
+  "producer_branch": "arena/deepai-lane3-mh09-12-step1",
+  "source_derived_topics": [
     {
-      "path": "history/book/20-gandhian-era-mass-movements.html",
-      "kind": "legacy_html",
-      "note": "Unverified legacy facts; phase boxes must be stripped."
+      "heading": "South Africa satyagraha, Champaran, Kheda, Rowlatt Satyagraha, Jallianwala Bagh",
+      "tag": "SOURCE_DERIVED",
+      "sources": [
+        {
+          "book": "Spectrum Modern India 2020 (Spectrum_Modern_India_2020_Edition.pdf, 879 sheets)",
+          "file": "Spectrum_Modern_India_2020_Edition.pdf",
+          "locator": "Ch.15 Emergence of Gandhi",
+          "printed": 305,
+          "pdf_sheet": 336,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO",
+          "note": "earlier map-title string check gave 0.00 overlap; sheet heading read directly and matches"
+        },
+        {
+          "book": "Spectrum Brief History of Modern India 2017 (Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf, 805 sheets)",
+          "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+          "locator": "Ch.15 Emergence of Gandhi",
+          "printed": 341,
+          "pdf_sheet": 366,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO"
+        },
+        {
+          "book": "Ishita Banerjee-Dube History of Modern India (Ishita_Banerjee_Dube_History_of_Modern_India.pdf)",
+          "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+          "locator": "Ch.7 A New Leader (Congress, Khilafat, Non-Cooperation)",
+          "printed": 260,
+          "pdf_sheet": 276,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_OFFSET_PLUS16"
+        },
+        {
+          "book": "Tamil Nadu Board Class 12 History Modern (Tamil_Nadu_Board_Class_12_History_Modern.pdf, 203 pages)",
+          "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+          "locator": "Lesson 16 (locator anchor only; lesson title not read)",
+          "printed": 158,
+          "pdf_sheet": 90,
+          "verification": "VERIFIED_PYPDF_TWO_UP_PAIR_LOCATOR_ONLY",
+          "note": "two-up pair 158/159 read on sheet 90"
+        }
+      ]
     },
     {
-      "path": "image repo/p10-1919-montford.jpg",
-      "kind": "image",
-      "note": "Provenance not yet checked for this chapter."
+      "heading": "GOI Act 1919 (dyarchy), Khilafat-Non-Cooperation, Nagpur 1920, Chauri Chaura, Swarajists",
+      "tag": "SOURCE_DERIVED",
+      "sources": [
+        {
+          "book": "Spectrum Modern India 2020 (Spectrum_Modern_India_2020_Edition.pdf, 879 sheets)",
+          "file": "Spectrum_Modern_India_2020_Edition.pdf",
+          "locator": "Ch.16 Non-Cooperation Movement and Khilafat",
+          "printed": 328,
+          "pdf_sheet": 359,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO",
+          "note": "earlier map-title string check gave 0.00 overlap; sheet heading read directly"
+        },
+        {
+          "book": "Spectrum Modern India 2020 (Spectrum_Modern_India_2020_Edition.pdf, 879 sheets)",
+          "file": "Spectrum_Modern_India_2020_Edition.pdf",
+          "locator": "Ch.17 Emergence of Swarajists, Socialist Ideas, Revolutionary Activities",
+          "printed": 340,
+          "pdf_sheet": 371,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO"
+        },
+        {
+          "book": "Spectrum Modern India 2020 (Spectrum_Modern_India_2020_Edition.pdf, 879 sheets)",
+          "file": "Spectrum_Modern_India_2020_Edition.pdf",
+          "locator": "Ch.26 Constitutional, Administrative and Judicial Developments",
+          "printed": 501,
+          "pdf_sheet": 532,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO_OPENER_NO_RUNNING_HEAD",
+          "note": "folio 502 read on sheet 533"
+        },
+        {
+          "book": "Spectrum Brief History of Modern India 2017 (Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf, 805 sheets)",
+          "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+          "locator": "Ch.16 Non-Cooperation Movement and Khilafat",
+          "printed": 366,
+          "pdf_sheet": 391,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO"
+        },
+        {
+          "book": "Spectrum Brief History of Modern India 2017 (Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf, 805 sheets)",
+          "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+          "locator": "Ch.17 Emergence of Swarajists, Socialist Ideas, Revolutionary Activities",
+          "printed": 379,
+          "pdf_sheet": 404,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO"
+        },
+        {
+          "book": "Spectrum Brief History of Modern India 2017 (Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf, 805 sheets)",
+          "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+          "locator": "Ch.26 Constitutional, Administrative and Judicial Developments",
+          "printed": 563,
+          "pdf_sheet": 586,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO"
+        },
+        {
+          "book": "Udaan Modern History 2021 (Udaan_Modern_History_2021.pdf, 104 sheets)",
+          "file": "Udaan_Modern_History_2021.pdf",
+          "locator": "Ch.11 Non-Cooperation Movement and Khilafat",
+          "printed": 44,
+          "pdf_sheet": 48,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_OFFSET_PLUS4"
+        },
+        {
+          "book": "Udaan Modern History 2021 (Udaan_Modern_History_2021.pdf, 104 sheets)",
+          "file": "Udaan_Modern_History_2021.pdf",
+          "locator": "Ch.13 Emergence of Swarajists, Socialist Ideas, Revolutionary Activities",
+          "printed": 51,
+          "pdf_sheet": 55,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_OFFSET_PLUS4"
+        }
+      ]
+    },
+    {
+      "heading": "1923 Jabalpur-Nagpur Flag Satyagraha",
+      "tag": "PROPOSED_GAP_CANDIDATE",
+      "sources": []
     }
   ],
-  "ocr_dependencies": [
-    "NCERT Part 3 Theme 13",
-    "Grover",
-    "Slide PDFs"
+  "blockers": [
+    "9.ModernHistory-1918-27supM.pdf OCR_PENDING",
+    "NCERT Part 3 Theme 13 OCR_PENDING; sheet 92 not verified",
+    "history/resource/mp_gk/ : BLOCKED_MISSING_CORPUS (directory absent); 1923 Jabalpur-Nagpur Flag Satyagraha cannot be verified",
+    "Vision_2021_Modern_History.pdf : BLOCKED_ENCRYPTED (FileNotDecryptedError)"
   ],
-  "step1_skeleton": {
-    "headings": [
-      "Emergence of Gandhi",
-      "The Making of the Mahatma",
-      "Champaran Satyagraha",
-      "Ahmedabad Mill Strike",
-      "Kheda Satyagraha",
-      "Rowlatt Act",
-      "Jallianwala Bagh",
-      "Government of India Act 1919",
-      "Non-Cooperation Movement",
-      "Chauri Chaura"
-    ],
-    "conceptual_questions": [
-      "What was structurally flawed in dyarchy as a fiscal arrangement?",
-      "Why did Gandhi suspend Non-Cooperation at Chauri Chaura when mass energy was rising?",
-      "How did the 1920 Nagpur session reshape the Congress into a mass organization with linguistic units?"
-    ],
-    "missing_topic_candidates": [
-      "Mahakoshal and Vidarbha provincial committee formation",
-      "Makhanlal Chaturvedi and Karmaveer",
-      "Pandit Sundarlal",
-      "1923 Flag Satyagraha at Jabalpur and Nagpur"
-    ]
-  },
-  "c1_status": "C1_PREPARED_NOT_ACCEPTED",
-  "open_notes": [
-    "Spectrum chapters 15 and 16 located at sheets 336 and 359; chapter 17 falls before sheet 388 but its opening sheet was not read. MP material for this chapter is not yet sourced."
+  "ocr_pending": [
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (616p): OCR_PENDING, sample pages yield about 72 characters",
+    "NCERT Part 3 Theme 13 (map claims printed 346 / sheet 92): OCR_PENDING, sheet 92 NOT verified",
+    "8.ModernHistory-1905-1918supM.pdf (14p): OCR_PENDING, 0 extractable characters",
+    "9.ModernHistory-1918-27supM.pdf (9p): OCR_PENDING, 0 extractable characters"
+  ],
+  "ocr_flags_for_chapter": [
+    "9.ModernHistory-1918-27supM.pdf OCR_PENDING"
+  ],
+  "omissions_and_limits": [
+    "Topic headings are provisional labels from the skeleton/source lists; content not yet read for Step 2.",
+    "Flag Satyagraha 1923 is a PROPOSED_GAP_CANDIDATE with no verified source (mp_gk absent).",
+    "Spectrum 2020 Ch.26 opener folio verified from following sheet."
+  ],
+  "outputs_not_created": [
+    "our-data.json",
+    "teaching HTML (Step 2/3 held pending R2-062 and Owner TOC approval)"
   ]
 }

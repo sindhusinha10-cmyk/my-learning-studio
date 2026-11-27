@@ -3,25 +3,28 @@
   "step": 1,
   "status": "RESULT_READY",
   "independent_acceptance": "PENDING",
-  "books_mapped": 5,
-  "ocr_pending": [
-    "NCERT Part 3 Theme 13",
-    "Grover",
-    "8.ModernHistory-1905-1918supM.pdf"
+  "step2_started": false,
+  "producer_lane": "Lane 3",
+  "producer_branch": "arena/deepai-lane3-mh09-12-step1",
+  "locators_checked_with_pypdf": [
+    "Ch.10 First World War and Nationalist Response",
+    "Ch.13 First Phase of Revolutionary Activities (1907-1917)",
+    "Ch.14 First World War and Nationalist Response",
+    "Ch.9 Revolutionary Activities (1907-17)"
   ],
-  "pages_inspected_ranges": [
-    "Spectrum 2020 sheets 313 to 335",
-    "Spectrum 2017 sheets 341 to 361",
-    "Banerjee-Dube sheets 236 to 275",
-    "Tamil Nadu sheets 85 to 89"
-  ],
-  "validator_checks": {
-    "schema_valid": true,
-    "zero_dash": true,
-    "no_guessed_offsets": true
+  "checks": {
+    "title_or_content_match": "done per locator",
+    "folio_check": "done where printed folio read on the sheet or following sheet",
+    "two_up_pairs": "done for TN L14-16 (locator only)",
+    "ocr_zero_text_check": "done for slides 8-9 and NCERT p1"
   },
-  "open_notes": [
-    "Step 2 and Step 3 held pending book wide Step 1 and Owner TOC approval under R2-062.",
-    "Printed numbers recorded only where read from the page or from a verified book map table."
-  ]
+  "not_verified": [
+    "Grover body (OCR_PENDING)",
+    "NCERT Theme 13 body (OCR_PENDING)",
+    "Slides 8/9 text (OCR_PENDING)",
+    "Vision_2021_Modern_History.pdf (BLOCKED_ENCRYPTED)",
+    "history/resource/mp_gk/ (BLOCKED_MISSING_CORPUS)"
+  ],
+  "lane2_cross_review": "NOT_RUN: Lane 2 exact publication not yet confirmed",
+  "scope": "Step 1 only; no Step 2/3; no our-data.json"
 }

@@ -1,155 +1,134 @@
 {
   "chapter_id": "MH-09",
-  "title": "Birth of Indian Nationalism and the Moderate Phase, 1885 to 1905",
-  "squad": "SQUAD-3",
-  "legacy_file": "history/book/19-early-nationalism-inc.html",
-  "book_mappings": {
-    "spectrum_2020": {
-      "status": "EXTRACTED",
-      "chapters": [
-        10,
-        11
-      ],
-      "physical_pdf_pages": [
-        "270-287"
-      ],
-      "printed_pages": [
-        239,
-        247
-      ],
-      "note": "Chapters 10 and 11, opening sheets read."
-    },
-    "spectrum_2017": {
-      "status": "PRINTED_ONLY",
-      "chapters": [
-        10,
-        11
-      ],
-      "physical_pdf_pages": [],
-      "printed_pages": [
-        265,
-        274
-      ],
-      "note": "Printed start read from the contents table; these sheets were not opened, so physical pages stay empty."
-    },
-    "banerjee_dube": {
-      "status": "EXTRACTED",
-      "chapters": [
-        5
-      ],
-      "physical_pdf_pages": [
-        "194-235"
-      ],
-      "printed_pages": [
-        "178-219"
-      ],
-      "note": "Chapter 5 Imagining India. Chapter range from the verified book map; its offset of +16 is stable there."
-    },
-    "tn_class12": {
-      "status": "EXTRACTED",
-      "chapters": [
-        14
-      ],
-      "physical_pdf_pages": [
-        79
-      ],
-      "printed_pages": [
-        139
-      ],
-      "note": "Lesson 14, 1885 to 1905. Two-up scan; lesson starts from the contents table, sheet read. A lesson ends where the next begins."
-    },
-    "short_notes": {
-      "status": "EXTRACTED",
-      "chapters": [
-        "National Movement 1885 to 1905"
-      ],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "Block not located; the two located blocks start at sheets 8 and 37."
-    },
-    "udaán": {
-      "status": "PRINTED_ONLY",
-      "chapters": [
-        7
-      ],
-      "physical_pdf_pages": [],
-      "printed_pages": [
-        28
-      ],
-      "note": "Chapter start from the contents table; sheets not opened."
-    },
-    "ncert_part3": {
-      "status": "OCR_PENDING",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "Garbled custom font; test the text layer before citing."
-    },
-    "grover": {
-      "status": "OCR_PENDING",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "Watermark only text layer."
-    },
-    "mp_gk": {
-      "status": "GAP_PENDING_MP_SOURCE",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "Twelve PDFs, mostly Hindi; no MP anchor for this chapter established."
-    },
-    "slides_notes": {
-      "status": "OCR_PENDING",
-      "chapters": [],
-      "physical_pdf_pages": [],
-      "printed_pages": [],
-      "note": "7.ModeratePhase1858-1905.pdf is 11 pages, a compilation rather than a book. Unread."
-    }
-  },
-  "subtopics": [
-    "Pre-Congress political associations",
-    "Factors in the growth of nationalism",
-    "Foundation of the Indian National Congress, 1885",
-    "The Moderate method: petition, prayer, protest",
-    "Economic critique and the drain theory",
-    "Limits of Moderate politics"
-  ],
-  "reusable_assets": [
+  "title": "Birth of Indian Nationalism & the Moderate Phase (1885-1905)",
+  "step": 1,
+  "status": "RESULT_READY",
+  "independent_acceptance": "PENDING",
+  "step2_started": false,
+  "producer_lane": "Lane 3 (MH-09..MH-12)",
+  "producer_branch": "arena/deepai-lane3-mh09-12-step1",
+  "source_derived_topics": [
     {
-      "path": "history/book/19-early-nationalism-inc.html",
-      "kind": "legacy_html",
-      "note": "Unverified legacy facts; phase boxes must be stripped."
+      "heading": "Pre-INC associations, foundation of INC (1885), safety-valve debate",
+      "tag": "SOURCE_DERIVED",
+      "sources": [
+        {
+          "book": "Spectrum Modern India 2020 (Spectrum_Modern_India_2020_Edition.pdf, 879 sheets)",
+          "file": "Spectrum_Modern_India_2020_Edition.pdf",
+          "locator": "Ch.10 Beginning of Modern Nationalism in India",
+          "printed": 239,
+          "pdf_sheet": 270,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO"
+        },
+        {
+          "book": "Spectrum Brief History of Modern India 2017 (Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf, 805 sheets)",
+          "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+          "locator": "Ch.10 Beginning of Modern Nationalism in India",
+          "printed": 265,
+          "pdf_sheet": 292,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO"
+        },
+        {
+          "book": "Ishita Banerjee-Dube History of Modern India (Ishita_Banerjee_Dube_History_of_Modern_India.pdf)",
+          "file": "Ishita_Banerjee_Dube_History_of_Modern_India.pdf",
+          "locator": "Ch.5 Imagining India (sheet heading and section 'The First National Organisation' read)",
+          "printed": 178,
+          "pdf_sheet": 194,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_OFFSET_PLUS16"
+        },
+        {
+          "book": "Tamil Nadu Board Class 12 History Modern (Tamil_Nadu_Board_Class_12_History_Modern.pdf, 203 pages)",
+          "file": "Tamil_Nadu_Board_Class_12_History_Modern.pdf",
+          "locator": "Lesson 14 (locator anchor only; lesson title not read)",
+          "printed": 139,
+          "pdf_sheet": 79,
+          "verification": "VERIFIED_PYPDF_TWO_UP_PAIR_LOCATOR_ONLY",
+          "note": "two-up pair 138/139 read on sheet 79"
+        },
+        {
+          "book": "Udaan Modern History 2021 (Udaan_Modern_History_2021.pdf, 104 sheets)",
+          "file": "Udaan_Modern_History_2021.pdf",
+          "locator": "Ch.6 The Struggle Begins",
+          "printed": 26,
+          "pdf_sheet": 30,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_OFFSET_PLUS4"
+        },
+        {
+          "book": "7.ModeratePhase1858-1905.pdf (11 sheets, text extractable)",
+          "file": "7.ModeratePhase1858-1905.pdf",
+          "locator": "Sheets 1-4: Foundation of INC, aims, criticism of policy",
+          "printed": null,
+          "pdf_sheet": "1-4",
+          "verification": "VERIFIED_PYPDF_TEXT_EXTRACTED_TOPIC_READ"
+        }
+      ]
+    },
+    {
+      "heading": "Moderate methods, petitions, economic critique, drain of wealth",
+      "tag": "SOURCE_DERIVED",
+      "sources": [
+        {
+          "book": "Spectrum Modern India 2020 (Spectrum_Modern_India_2020_Edition.pdf, 879 sheets)",
+          "file": "Spectrum_Modern_India_2020_Edition.pdf",
+          "locator": "Ch.11 Indian National Congress: Foundation and the Moderate Phase",
+          "printed": 247,
+          "pdf_sheet": 278,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO"
+        },
+        {
+          "book": "Spectrum Brief History of Modern India 2017 (Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf, 805 sheets)",
+          "file": "Spectrum_Brief_History_of_Modern_India_Rajiv_Ahir.pdf",
+          "locator": "Ch.11 Indian National Congress (Moderate Phase)",
+          "printed": 274,
+          "pdf_sheet": 301,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_FOLIO"
+        },
+        {
+          "book": "Udaan Modern History 2021 (Udaan_Modern_History_2021.pdf, 104 sheets)",
+          "file": "Udaan_Modern_History_2021.pdf",
+          "locator": "Ch.7 Indian National Congress: Foundation and the Moderate Phase",
+          "printed": 28,
+          "pdf_sheet": 32,
+          "verification": "VERIFIED_PYPDF_TITLE_AND_OFFSET_PLUS4"
+        },
+        {
+          "book": "7.ModeratePhase1858-1905.pdf (11 sheets, text extractable)",
+          "file": "7.ModeratePhase1858-1905.pdf",
+          "locator": "Sheets 1-4: Foundation of INC, aims, criticism of policy",
+          "printed": null,
+          "pdf_sheet": "1-4",
+          "verification": "VERIFIED_PYPDF_TEXT_EXTRACTED_TOPIC_READ"
+        },
+        {
+          "book": "7.ModeratePhase1858-1905.pdf (11 sheets, text extractable)",
+          "file": "7.ModeratePhase1858-1905.pdf",
+          "locator": "Sheets 5-7: swaraj goal, Calcutta 1906, cultural impact",
+          "printed": null,
+          "pdf_sheet": "5-7",
+          "verification": "VERIFIED_PYPDF_TEXT_EXTRACTED_TOPIC_READ"
+        }
+      ]
     }
   ],
-  "ocr_dependencies": [
-    "NCERT Class 12 Part 3 Theme 13",
-    "Grover New Look at Modern Indian History",
-    "Slide PDFs"
+  "blockers": [
+    "history/resource/mp_gk/ : BLOCKED_MISSING_CORPUS (directory absent); 1923 Jabalpur-Nagpur Flag Satyagraha cannot be verified",
+    "Vision_2021_Modern_History.pdf : BLOCKED_ENCRYPTED (FileNotDecryptedError)"
   ],
-  "step1_skeleton": {
-    "headings": [
-      "Factors in the Growth of Modern Nationalism",
-      "Political, Administrative and Economic Unification",
-      "Western Thought and Education",
-      "Foundation and the Moderate Phase",
-      "The Safety Valve Theory",
-      "The Economic Critique of Colonialism",
-      "The Welby Commission and Home Charges"
-    ],
-    "conceptual_questions": [
-      "Why were the Moderates politically cautious while economically radical?",
-      "What did Naoroji's drain theory prove that petitioning could not?",
-      "Was the Congress a safety valve, a lightning conductor, or neither?"
-    ],
-    "missing_topic_candidates": [
-      "Welby Commission evidence and its verdict",
-      "R.C. Dutt's Economic History as a distinct source",
-      "MP or Malwa participation in the early Congress"
-    ]
-  },
-  "c1_status": "C1_PREPARED_NOT_ACCEPTED",
-  "open_notes": [
-    "Spectrum chapter 10 and 11 located at sheets 270 and 278. All other books still unmapped for this chapter, so this is not a complete C1."
+  "ocr_pending": [
+    "B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf (616p): OCR_PENDING, sample pages yield about 72 characters",
+    "NCERT Part 3 Theme 13 (map claims printed 346 / sheet 92): OCR_PENDING, sheet 92 NOT verified",
+    "8.ModernHistory-1905-1918supM.pdf (14p): OCR_PENDING, 0 extractable characters",
+    "9.ModernHistory-1918-27supM.pdf (9p): OCR_PENDING, 0 extractable characters"
+  ],
+  "ocr_flags_for_chapter": [
+    "mp_gk absent"
+  ],
+  "omissions_and_limits": [
+    "Topic headings are provisional labels from the skeleton/source lists; content not yet read for Step 2.",
+    "TN lesson entries are locator anchors only; lesson titles not read in this pass."
+  ],
+  "outputs_not_created": [
+    "our-data.json",
+    "teaching HTML (Step 2/3 held pending R2-062 and Owner TOC approval)"
   ]
 }

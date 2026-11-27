@@ -3,24 +3,33 @@
   "step": 1,
   "status": "RESULT_READY",
   "independent_acceptance": "PENDING",
-  "books_mapped": 4,
-  "ocr_pending": [
-    "NCERT Part 3 Theme 13",
-    "Grover",
-    "7.ModeratePhase1858-1905.pdf"
+  "step2_started": false,
+  "producer_lane": "Lane 3",
+  "producer_branch": "arena/deepai-lane3-mh09-12-step1",
+  "locators_checked_with_pypdf": [
+    "Ch.10 Beginning of Modern Nationalism in India",
+    "Ch.11 Indian National Congress (Moderate Phase)",
+    "Ch.11 Indian National Congress: Foundation and the Moderate Phase",
+    "Ch.5 Imagining India (sheet heading and section 'The First National Organisation' read)",
+    "Ch.6 The Struggle Begins",
+    "Ch.7 Indian National Congress: Foundation and the Moderate Phase",
+    "Lesson 14 (locator anchor only; lesson title not read)",
+    "Sheets 1-4: Foundation of INC, aims, criticism of policy",
+    "Sheets 5-7: swaraj goal, Calcutta 1906, cultural impact"
   ],
-  "pages_inspected_ranges": [
-    "Spectrum 2020 sheets 270 to 287",
-    "Banerjee-Dube sheets 194 to 235",
-    "Tamil Nadu lesson 14 sheet 79"
-  ],
-  "validator_checks": {
-    "schema_valid": true,
-    "zero_dash": true,
-    "no_guessed_offsets": true
+  "checks": {
+    "title_or_content_match": "done per locator",
+    "folio_check": "done where printed folio read on the sheet or following sheet",
+    "two_up_pairs": "done for TN L14-16 (locator only)",
+    "ocr_zero_text_check": "done for slides 8-9 and NCERT p1"
   },
-  "open_notes": [
-    "Step 2 and Step 3 held pending book wide Step 1 and Owner TOC approval under R2-062.",
-    "Printed numbers recorded only where read from the page or from a verified book map table."
-  ]
+  "not_verified": [
+    "Grover body (OCR_PENDING)",
+    "NCERT Theme 13 body (OCR_PENDING)",
+    "Slides 8/9 text (OCR_PENDING)",
+    "Vision_2021_Modern_History.pdf (BLOCKED_ENCRYPTED)",
+    "history/resource/mp_gk/ (BLOCKED_MISSING_CORPUS)"
+  ],
+  "lane2_cross_review": "NOT_RUN: Lane 2 exact publication not yet confirmed",
+  "scope": "Step 1 only; no Step 2/3; no our-data.json"
 }
