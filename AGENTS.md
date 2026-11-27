@@ -160,3 +160,9 @@ After each completed task, inspect authoritative remote mail immediately and han
     2. Alternatively, trigger the dedicated **Compact context** button located on the right sidebar at `(window_right - 130, window_top + 280)`.
     3. Return the window immediately to minimized/background state (`SW_MINIMIZE`) to prevent visual interruption.
     4. Resubmit the pending message cleanly into the newly compacted conversation.
+
+### 8.4 Strict ban on VBScript, WScript, Startup-folder, and logon/scheduled persistence
+- **Absolute Ban on VBScript / WScript:** Never create `.vbs` files or invoke `wscript.exe` / `cscript.exe` (codified in fleet directive `20afaf2d`).
+- **No Unapproved OS Persistence:** Never create Windows Startup-folder launchers, Windows Registry `Run` / `RunOnce` persistence entries, Windows services, or unattended Windows Task Scheduler (`schtasks` / `Register-ScheduledTask`) jobs for background polling or process-persistence tests.
+- **Python Foreground / Event-Driven Tooling Only:** All coordination scripts, waiters, and helper tools must run strictly as foreground user-invoked Python scripts within approved active sessions.
+
