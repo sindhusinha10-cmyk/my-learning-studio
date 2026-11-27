@@ -12,7 +12,7 @@
 
 1. **Step 1 Remains OPEN:** Per `R2-062`, `PROVISIONALLY_VERIFIED_BOOK_PASS` is declined until all selected books/topics (including OCR-needed scans, slides, and Madhya Pradesh regional sources) are mapped, independently verified, and linked with explicit per-source closure records.
 2. **Existing Drafts Preserved:** Legacy `data/modern-history/our-data/`, `data/modern-history/our-data-backup/`, `history/book/`, `history/book/src/`, and `origin/arena/f3417d95-mp` SVGs (`45c53bca`) remain preserved as unpromoted draft work.
-3. **Security & Runtime Compliance:** Zero VBS/wscript/cscript scripts, zero Startup/Registry/Task-Scheduler persistence, zero paid API spillover.
+3. **Execution Scope & Observed Limits (`R2-068` Point 7 Clarification):** This session executed bounded repository/Python checks only, created no VBS/wscript/cscript or Startup/Registry/scheduled-task artifacts, and made no secret-store/credential-folder reads. This statement records actions actually performed and observed limits, NOT an independent OS/device security audit.
 
 ---
 
@@ -55,7 +55,7 @@
 
 ## 3. One-Row-Per-Source Step 1 Checklist (25 Modern PDFs + Absent MP GK Corpus)
 
-All 25 files in `history/resource/modern/` were recomputed locally on `AVDGLL53-5` (`2026-11-27T14:53Z`) using `pypdf` and `hashlib.sha256` against `work/factory/evidence/MODERN-HISTORY-SOURCE-INSPECTION-01.json` (rev `3480d4d4` / `e44a0539`). Size, SHA-256, and page counts matched 24/25 readable PDFs + 1 AES-128 encrypted PDF (`Vision_2021_Modern_History.pdf`). `history/resource/mp_gk/` was checked across the entire local checkout and confirmed **ABSENT** both locally and in the remote Git tree.
+All 25 files in `history/resource/modern/` were recomputed locally on `AVDGLL53-5` (`2026-11-27T14:53Z`) using `pypdf` and `hashlib.sha256` against `work/factory/evidence/MODERN-HISTORY-SOURCE-INSPECTION-01.json` (rev `3480d4d4` / `e44a0539`). Size, SHA-256, and page counts matched 24/25 readable PDFs + 1 AES-128 encrypted PDF (`Vision_2021_Modern_History.pdf`). `history/resource/mp_gk/` was checked strictly within repo-scoped `history/resource/` and remote Git (no broad personal/company disk scans) and confirmed **ABSENT** in both locations (`BLOCKED_MISSING_CORPUS`). All `Chief1` Rev 2 map addendums remain `PRODUCER_INSPECTED_REVIEW_PENDING` until independent page-level source review completes.
 
 **Legend:** `Scan` = machine text-layer/pypdf inspection; `Human` = full human body reading (none claimed complete across whole books); `R2/W2` = `deepai-legion` W2 draft verified against `SOURCE-INVENTORY-VERIFICATION-01.md` (`NOT_YET_INDEPENDENTLY_ACCEPTED`).
 
@@ -86,7 +86,7 @@ All 25 files in `history/resource/modern/` were recomputed locally on `AVDGLL53-
 | `SRC-MOD-23` | `modern/11.ModernHistory-1935-47supM.pdf` | Supplementary scan/slides; `aa3b96685af6` (18,916,523 B) | 30 | `MODERN-HISTORY-SOURCE-INSPECTION-01.json` | 4 pages sampled (`1, 5, 16, 30`) via `pypdf` (0 chars) | `MH-14`, `MH-16`..`MH-18` | Classified `SCAN_OR_WATERMARK_OCR_NEEDED`; SHA-256 & 30p verified | Full 30-page OCR inspection + topic map (`C2-SLIDES-02`) | `deepai-avd` (`C2-SLIDES-02`) | `BLOCKED_OCR_PENDING` | Zero text layer; OCR pending |
 | `SRC-MOD-24` | `modern/12.NewspapersandJournals.pdf` | Visual/scan chart; `5bf5cdc7c1d8` (2,403,948 B) | 2 | `MODERN-HISTORY-SOURCE-INSPECTION-01.json` | 2 pages sampled (`1, 2`) via `pypdf` (0 chars) | `MH-19` (Press & Journals) | Classified `SCAN_OR_WATERMARK_OCR_NEEDED`; SHA-256 & 2p verified | Full 2-page OCR transcription & press-table verification (`C2-SLIDES-02`) | `deepai-avd` (`C2-SLIDES-02`) | `BLOCKED_OCR_PENDING` | Zero text layer; OCR pending |
 | `SRC-MOD-25` | `modern/15.tribalandpeasantsrevolt.pdf` | Visual/scan chart; `f4c4243bef94` (2,679,836 B) | 2 | `MODERN-HISTORY-SOURCE-INSPECTION-01.json` | 2 pages sampled (`1, 2`) via `pypdf` (0 chars) | `MH-05`, `MH-15`, `MH-20` (Tribal & peasant) | Classified `SCAN_OR_WATERMARK_OCR_NEEDED`; SHA-256 & 2p verified | Full 2-page OCR transcription & uprising verification (`C2-SLIDES-02`) | `deepai-avd` (`C2-SLIDES-02`) | `BLOCKED_OCR_PENDING` | Zero text layer; OCR pending |
-| `SRC-MPGK-MISSING` | `history/resource/mp_gk/` (reported 12 PDFs) | ABSENT on remote tree AND ABSENT on local disk (`os.walk('history/resource')` shows only `ancient`, `exam`, `medieval`, `modern`) | 0 present | Verified `2026-11-27T14:52Z` | Directory existence & workspace `.pdf` sweep | `MH-02`, `MH-06`, `MH-12`..`MH-14`, `MH-20` (MP regional & tribal) | Confirmed absent; `HISTORY-RESOURCE-REGISTER-01.md` also lists zero `mp_gk` entries | Owner handoff of actual MP GK PDFs/sources, relevance/rights check, and per-file Step 1 mapping | `Owner` / `chief` | `BLOCKED_MISSING_CORPUS` | Files do not exist on disk or in Git; no MP regional coverage possible from modern PDFs alone |
+| `SRC-MPGK-MISSING` | `history/resource/mp_gk/` (reported 12 PDFs) | ABSENT in repo-scoped `history/resource/` AND remote Git (`ancient`, `exam`, `medieval`, `modern` only) | 0 present | Verified `2026-11-27T14:52Z` | Repo-scoped `history/resource/` + Git check | `MH-02`, `MH-06`, `MH-12`..`MH-14`, `MH-20` (MP regional & tribal) | Confirmed absent; `HISTORY-RESOURCE-REGISTER-01.md` also lists zero `mp_gk` entries | Owner handoff of actual MP GK PDFs/sources, relevance/rights check, and per-file Step 1 mapping | `Owner` / `chief` | `BLOCKED_MISSING_CORPUS` | Files do not exist in `history/resource/` or Git; no MP regional coverage possible from modern PDFs alone |
 
 ---
 
@@ -131,12 +131,12 @@ Per `R2-062`, preserve these 12 SVGs as drafts; pause new downstream SVG/image g
 
 ## 6. Next Eligible Bounded Work (Without Violating Step 1 Gate)
 
-1. **Owner Decisions Required:**
-   - Supply currently visible DeepAI UI model selector labels and free indicators (no secrets/keys) so `MODEL_LABEL_UNVERIFIED` slots in `work/factory/prompts/modern-history/R2-066-DEEPAI-STEP1-AND-SKELETON-PROMPTS.md` and `work/factory/evidence/MODEL-PROVIDER-CAPABILITY-REGISTER-01.md` can be finalized.
-   - Supply or locate the missing `history/resource/mp_gk/` PDFs (absent from disk and remote Git) or confirm MP primary/gazetteer sourcing path.
-   - Supply password, unencrypted replacement, or drop decision for `Vision_2021_Modern_History.pdf`.
-   - Approve the proposed destination split: `webapp/` (`/owner`, `/subject/history` workbench + skeleton preview) vs static `subjects/history/book/` learner reader (and removal of stale `webapp/history/book/src/` copies and hardcoded 100% `CHAPTER_REGISTRY` statuses).
-2. **Parallel Step 1 Execution Ready Now (Per `R2-064`/`R2-065`/`R2-066` Prompts):**
-   - **Chief2 (`deepai-avd`):** Maintain single canonical merged discussion & taxonomy plan and return genuine ACKs for `96ddccd5`, `64493396`, `a5304684`, `7ca55292`, `6e4a32a5`.
-   - **Chief1 / `deepai-legion` (Prompts A-C):** Complete remaining `Spectrum Revision Notes` (34 chapter boundaries), `Spectrum Short Notes` subtopics, and `Banerjee-Dube` chapter openings/subsections; publish `CANDIDATE-MH-TOC-SKELETON-01.json` for `webapp/` preview; send to independent non-author critic (`researcher2`).
-   - **OCR / Vision Lanes (Blocked on OCR Install or Verified Model Labels):** `B_L_Grover` (616p), `NCERT Part III` (178p), and the 11 scan/slide PDFs (`1, 3..6, 8..12, 15`), plus Kilo `Prompt D` 7-page lossless extraction benchmark (`MODEL-PROVIDER-CAPABILITY-REGISTER-01.md`).
+1. **Owner Decisions Still Needed (`R2-068` Point 8; DeepAI Screenshot Blocker Resolved via `R2-067`):**
+   - Supply or locate actual MP regional source files (currently absent at `history/resource/mp_gk/`; do not assume 12 files).
+   - Supply password, readable copy, or explicit scope drop decision for `Vision_2021_Modern_History.pdf`.
+   - Approve final TOC/skeleton (`CANDIDATE-MH-TOC-SKELETON-01`) and proposed `webapp/` workbench vs. static `subjects/history/book/` separation when live `webapp/` preview is ready.
+2. **Parallel Step 1 Execution Ready Now (Per `R2-064`..`R2-068`):**
+   - **Chief2 (`deepai-avd`):** Clarify own `deepai-avd` receipt/authorship, return consolidated canonical discussion Markdown (merging Owner workflow, prior Claude/Kimi/R2 drafts, stage validation + improvement critic, current affairs policy, text-first chapters, and visual slots), and record bounded AVD permissions/limits.
+   - **Chief1 / `deepai-legion` (on session-assigned branch):** Execute Prompts A-C using `R2-067` zero-Theos trial labels (`DeepSeek V4.1 Flash 1017`, `Qwen 3.8 Flash`, critic `GLM 5.3 Flash`) to finish `Spectrum Revision Notes` (34 boundaries), `Spectrum Short Notes` subtopics, `Banerjee-Dube` chapter openings/subsections, and `Tamil Nadu` internal subtopics.
+   - **Kilo (`arena/f3417d95-mp`):** Read `R2-067` provider/safety terms and report capability/configuration gaps without secrets prior to `Prompt D` 7-page extraction benchmark.
+   - **Independent Source Review Pending:** `researcher2` source-level spot check of Chief1 Rev 2 `Spectrum 2017` / `Udaan` / `SRC-MOD-11..14` addendums (`PRODUCER_INSPECTED_REVIEW_PENDING`).

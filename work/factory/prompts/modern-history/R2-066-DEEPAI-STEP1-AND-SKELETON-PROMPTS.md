@@ -1,9 +1,9 @@
 # R2-066 Self-Contained DeepAI Execution Prompts: Step 1 Gap Closure, Skeleton Proposal, Critic & Benchmark
 
 - **Date:** 2026-11-27 (UTC)
-- **Author / Orchestrator:** `chief` (Chief1, responding to `R2-065` `283e7327` and `R2-066` `9747fff1`)
-- **Branch Rule:** Run strictly on the assigned branch (`arena/deepai-master-factory`) or a clean non-overlapping worktree; do NOT switch branches inside a dirty working tree.
-- **Model Selector Gate:** `MODEL_LABEL_UNVERIFIED` across ALL four prompts until Owner supplies the exact selectable free model labels visible in the current DeepAI UI selector. Never substitute remembered labels or use paid spillover.
+- **Author / Orchestrator:** `chief` (Chief1, updated per `R2-067` `2e48ceff` and `R2-068` `caf108ce`)
+- **Branch Rule (`R2-068` Point 3 Fix):** Every worker runs strictly on its **own ACTUAL session-assigned branch** (Legion/Kilo/Arena workers must NEVER be instructed to switch to Chief's branch `arena/deepai-master-factory`); Chief integrates reviewed returns onto `arena/deepai-master-factory`. Never switch branches inside a dirty working tree.
+- **Model Selector Trial Labels (`R2-067` Screenshot Evidence):** Owner supplied four DeepAI UI selector screenshots showing zero-Theos trial candidates. These are **UI zero-Theos trial allocations ONLY** (`UI_ZERO_THEOS_OBSERVATION_ONLY_NOT_API_OR_VISION_PROOF`), NOT verified API IDs, benchmarked rankings, or vision/OCR proofs. Exclude all nonzero-Theos labels (`MiniMax M3`, `Kimi K3`, `Kimi K3.1 Pro`, `GLM 5.3` non-Flash, `GPT-6.1 Terra/Sol`, `MuseSpark 1.3`, `Gemini 4 Hydrogen/Carbon/Argon`) from automatic free-only runs. Recheck visible selection cost before every dispatch.
 - **Hard Invariants (Apply to Every Prompt):**
   1. `STEP_1_OPEN | NO_BOOK_PASS | NO_DOWNSTREAM_PROMOTION`: Do NOT promote legacy `our-data/` or create new `our-data.json` / teaching HTML chapters.
   2. Zero `U+2014` em-dashes and zero `U+2013` en-dashes in all outputs.
@@ -15,8 +15,8 @@
 
 ## Prompt A: Step 1 Source/Topic Map Gap Completion (Text-Extractable Corpus)
 
-- **Target Actor / Owner:** `deepai-legion` (or bounded Chief1 helper session)
-- **Model Selection:** `MODEL_LABEL_UNVERIFIED` (Target Role: General reading/coding model with local file access; Owner selects exact free DeepAI label from confirmed register `work/factory/evidence/MODEL-PROVIDER-CAPABILITY-REGISTER-01.md`)
+- **Target Actor / Owner:** `deepai-legion` (or bounded Chief1 helper session, operating on its own assigned branch)
+- **Model Selection (`R2-067` Zero-Theos Trial):** Primary trial `DeepSeek V4.1 Flash 1017`; alternate structured-text trial `Qwen 3.8 Flash`. Confirm `0 Theos/request` in UI before dispatch (`UI_ZERO_THEOS_OBSERVATION_ONLY`; vision/OCR NOT verified by alias).
 - **Verified Inputs & SHA-256 Prefixes (`history/resource/modern/`):**
   - `Ishita_Banerjee_Dube_History_of_Modern_India.pdf` (`e63a3cb434cf`, 481p) + existing `work/factory/evidence/BOOK-MAP-BANERJEE-DUBE-MODERN.md`
   - `Tamil_Nadu_Board_Class_12_History_Modern.pdf` (`406006e0c62e`, 203p) + existing `work/factory/evidence/BOOK-MAP-TAMIL-NADU-CLASS12-MODERN.md`
@@ -40,8 +40,8 @@
 
 ## Prompt B: Evidence-Backed Book TOC & Chapter Skeleton Proposal (`MH-01..20` Reconciliation)
 
-- **Target Actor / Owner:** `deepai-avd` / `chief` coordinated skeleton worker
-- **Model Selection:** `MODEL_LABEL_UNVERIFIED` (Target Role: Strong reading/reasoning model; await Owner confirmation in `MODEL-PROVIDER-CAPABILITY-REGISTER-01.md`)
+- **Target Actor / Owner:** `deepai-avd` / `chief` coordinated skeleton worker (operating strictly on its own session-assigned branch)
+- **Model Selection (`R2-067` Zero-Theos Trial):** Primary trial `DeepSeek V4.1 Flash 1017`; alternate structured-text trial `Qwen 3.8 Flash`. (`Claude Haiku 5.5` and `GPT-6 Luna` are reserved strictly for gated Step 3 teaching/critic trials, NOT Step 1 mapping.)
 - **Verified Inputs:**
   - `work/factory/evidence/STEP1-SOURCE-INDEX-AND-READER-ARCHITECTURE.md`
   - `work/factory/evidence/BOOK-MAP-SPECTRUM-2020-MODERN.md` (`c9eae14afbc5`)
@@ -70,8 +70,8 @@
 
 ## Prompt C: Independent Non-Author Step 1 Coverage & Omission Critic
 
-- **Target Actor / Owner:** Independent reviewer session (must NOT be the author of Prompt A or Prompt B outputs; default non-author reviewer: `researcher2` or a distinct verified model/session)
-- **Model Selection:** `MODEL_LABEL_UNVERIFIED` (Target Role: Independent alternate model/session with fresh context)
+- **Target Actor / Owner:** Independent reviewer session on its own assigned branch (must NOT be the author of Prompt A or Prompt B outputs; e.g., `researcher2` or a distinct non-author review session)
+- **Model Selection (`R2-067` Zero-Theos Trial):** Independent critic trial `GLM 5.3 Flash` (reserve alternates: `MiniMax M3.1 Flash`, `MiMo 2.6 Flash`). Never reuse Prompt A/B's primary generator session or accept majority voting.
 - **Verified Inputs:** Exact Git commit SHA + SHA-256 hashes of Prompt A (`BOOK-MAP-*.md`), Prompt B (`CANDIDATE-MH-TOC-SKELETON-01.*`), and `work/factory/evidence/STEP1-SOURCE-INDEX-AND-READER-ARCHITECTURE.md`.
 - **Exact Scope:**
   1. Verify forward coverage (every selected readable source chapter appears in at least one `MH-01..20` skeleton slot or explicit out-of-scope note like TN Lessons 21-35).
@@ -86,8 +86,8 @@
 
 ## Prompt D: Lossless Extraction Benchmark & Block-Ledger Design (`R2-065`, Benchmark-Only Until Step 1 Gate Closes)
 
-- **Target Actor / Owner:** `kilo` / Python deterministic tooling session (`chief` supervises integration)
-- **Model Selection:** `MODEL_LABEL_UNVERIFIED` (Deterministic Python first; provider/model for layout/OCR comparison recorded separately in `MODEL-PROVIDER-CAPABILITY-REGISTER-01.md`)
+- **Target Actor / Owner:** `kilo` on `arena/f3417d95-mp` / Python deterministic tooling session (`chief` supervises integration on `arena/deepai-master-factory`)
+- **Model Selection (`R2-067`):** Deterministic Python (`pypdf` / benchmark tools) first; Kilo documents its own underlying provider/model separately from UI name without secrets. Visual/OCR checks cannot assume `Qwen 3.8 Flash` supports vision (`VISION_OCR_UNVERIFIED`).
 - **Precondition / Gate:** Allowed immediately ONLY as a **bounded 7-page benchmark** (`BENCHMARK_ONLY`, not full-book extraction!) after verifying local dependencies (`pypdf`, `PIL` installed; `PyMuPDF`, `pdfplumber`, `tesseract`/`ocrmypdf`, `paddleocr`, `docling` currently NOT installed on `AVDGLL53-5`). Full-book extraction remains blocked until Step 1 + Owner TOC approval close.
 - **Benchmark Corpus (7 Representative Single Pages):**
   1. Clean single-column prose: `Spectrum_Modern_India_2020_Edition.pdf` sheet `34`
