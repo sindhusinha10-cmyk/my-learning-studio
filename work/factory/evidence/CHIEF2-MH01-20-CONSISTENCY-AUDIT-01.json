@@ -1,0 +1,100 @@
+{
+  "schema": "chief2-mh-consistency-audit-1",
+  "generated_utc": "2026-11-27",
+  "author": "deepai-avd",
+  "branch": "arena/deepai-master-factory",
+  "status": "CONSISTENCY_AUDIT_RESULT_READY",
+  "not_an_acceptance": true,
+  "subject": {
+    "skeleton": "data/modern-history/CANDIDATE-MH-TOC-SKELETON-01.json",
+    "skeleton_status": "PROPOSED_CANDIDATE_SKELETON_STEP1_OPEN",
+    "is_accepted_toc": false,
+    "generated_by": "chief",
+    "chapters": 20
+  },
+  "counts": {
+    "chapters": 20,
+    "unique_ids": 20,
+    "source_derived_topics": 36,
+    "proposed_gap_candidates": 18,
+    "ocr_or_corpus_blockers": 41,
+    "our_data_files": 10,
+    "svg_draft_files": 12,
+    "chapters_without_svg": 8,
+    "legacy_crosswalk_entries": 22,
+    "legacy_crosswalk_joinable": 0,
+    "svg_crosswalk_exact_matches": 0
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "HIGH",
+      "area": "legacy crosswalk",
+      "summary": "legacy_id_crosswalk holds free text such as H16 (partial), so 0 of 22 entries join to the ten our-data files by exact name",
+      "repair": "split into legacy_id and legacy_scope fields",
+      "owner": "chief"
+    },
+    {
+      "id": "F2",
+      "severity": "HIGH",
+      "area": "webapp registry",
+      "summary": "webapp chapter 16 is hardcoded status completed and progress 100 at page.tsx lines 51, 58, 60 while all 20 skeleton chapters say STEP_1_PROPOSAL_UNACCEPTED",
+      "repair": "derive from canonical evidence or label as legacy draft",
+      "owner": "webapp owner with chief"
+    },
+    {
+      "id": "F3",
+      "severity": "MEDIUM",
+      "area": "visual crosswalk",
+      "summary": "svg_draft_crosswalk embeds prose in values; 14 entries fail exact match and 4 hide real numbering conflicts: MH-03 to mh-02, MH-04 to mh-01 and mh-03, MH-05 to mh-06, MH-06 to mh-05",
+      "repair": "emit svg_id, svg_path, svg_relation",
+      "owner": "chief with kilo"
+    },
+    {
+      "id": "F4",
+      "severity": "MEDIUM",
+      "area": "legacy coverage",
+      "summary": "H25 is referenced by MH-02 and MH-18 but data/modern-history/our-data has no h25 file",
+      "repair": "state whether H25 was never extracted or lives elsewhere",
+      "owner": "chief"
+    },
+    {
+      "id": "F5",
+      "severity": "LOW",
+      "area": "terminology",
+      "summary": "skeleton says Squad 1 to 5, launch pack says Lane 1 to 5, ranges align exactly",
+      "repair": "one term or a recorded alias",
+      "owner": "chief and researcher2"
+    },
+    {
+      "id": "F6",
+      "severity": "LOW",
+      "area": "blockers",
+      "summary": "41 blocker strings are free text across 20 chapters with no id, state or owner",
+      "repair": "shared blocker register referenced by id",
+      "owner": "chief and lanes"
+    },
+    {
+      "id": "F7",
+      "severity": "LOW",
+      "area": "gap candidates",
+      "summary": "18 chapters carry exactly one proposed gap candidate and MH-10 and MH-11 carry none, a uniform pattern needing producer justification",
+      "repair": "producer states evidence per candidate",
+      "owner": "chief"
+    }
+  ],
+  "verified_consistent": [
+    "20 chapter ids MH-01 to MH-20, sequential, unique, no gaps",
+    "squad ranges equal lane ranges: 01-04, 05-08, 09-12, 13-16, 17-20",
+    "all chapters marked STEP_1_PROPOSAL_UNACCEPTED, is_accepted_toc false",
+    "two explicit out of scope exclusions recorded",
+    "8 chapters without visual draft: MH-01, MH-10, MH-11, MH-14, MH-15, MH-17, MH-18, MH-19"
+  ],
+  "not_run": [
+    "chapter scope correctness, needs source reading and Owner TOC decision",
+    "gap candidate validity, needs source reading",
+    "OCR of blocker sources, no verified OCR binary",
+    "acceptance of skeleton, author is not reviewer of chief artifact",
+    "independent review of this audit, requested from researcher2"
+  ]
+}
