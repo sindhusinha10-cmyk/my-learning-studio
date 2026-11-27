@@ -1,12 +1,13 @@
 {
   "schema": "modern-history-hold-marker-register/1",
-  "generated_at_utc": "2026-11-27T19:20:46.176Z",
+  "generated_at_utc": "2026-11-27T19:49:30.000Z",
   "generated_by": "deepai-avd",
   "purpose": "Surface existing OCR, encryption and missing-corpus blockers as explicit downstream hold markers so Step 1 can be audited without inferring a hold from a filename.",
   "authority": [
     "cross-review 6962cb88",
     "lane1 return 2d260ddc",
-    "lane2 return 43445d82"
+    "lane2 return 43445d82",
+    "lane2 applied revision 869869ae"
   ],
   "step1_gate": {
     "state": "OPEN",
@@ -91,71 +92,83 @@
       }
     }
   ],
-  "pending_lane2_patch": [
+  "limits": [
+    "mh-01..mh-04 hold fields were added additively to untracked lane files; the producer has not re-run its own validation.",
+    "mh-05..mh-08 hold fields were applied additively on arena/deepai-squad2-mh05-08 at 869869ae; the lane producer has not re-run its own validation.",
+    "This register does not close Step 1, does not accept a chapter and does not replace a non-author review."
+  ],
+  "applied_lane2_patch": [
     {
       "chapter_id": "MH-05",
       "branch": "arena/deepai-squad2-mh05-08",
-      "branch_revision": "43445d82",
+      "branch_revision": "869869ae5eadfa1ec26cdb3e418d4afac320e4ad",
       "validation_path": "data/modern-history/v2/mh-05/step1-validation.json",
-      "current_state": "RESULT_READY, independent_acceptance PENDING, no downstream hold field",
-      "required_blocker_codes": [
+      "current_state": "RESULT_READY, independent_acceptance PENDING, additive hold fields applied on squad2 branch",
+      "note": "OCR_PENDING applies here too; do not record it only for MH-07 and MH-08.",
+      "sha256": "ecb1113e671f60180290a77f0d990d5a0a579b86b4e6a428466c1a35d6f5dcf1",
+      "applied_blocker_codes": [
         "OCR_PENDING"
       ],
-      "required_holds": {
+      "applied_holds": {
         "step2": "HELD_STEP2",
         "step3": "HELD_STEP3"
-      },
-      "note": "OCR_PENDING applies here too; do not record it only for MH-07 and MH-08."
+      }
     },
     {
       "chapter_id": "MH-06",
       "branch": "arena/deepai-squad2-mh05-08",
-      "branch_revision": "43445d82",
+      "branch_revision": "869869ae5eadfa1ec26cdb3e418d4afac320e4ad",
       "validation_path": "data/modern-history/v2/mh-06/step1-validation.json",
-      "current_state": "RESULT_READY, independent_acceptance PENDING, no downstream hold field",
-      "required_blocker_codes": [
+      "current_state": "RESULT_READY, independent_acceptance PENDING, additive hold fields applied on squad2 branch",
+      "note": "OCR_PENDING applies here too; do not record it only for MH-07 and MH-08.",
+      "sha256": "62d5fa4497df8de9532ba14c7171a2893888c8adbf0a9037924a5ccfc788a4a5",
+      "applied_blocker_codes": [
         "OCR_PENDING"
       ],
-      "required_holds": {
+      "applied_holds": {
         "step2": "HELD_STEP2",
         "step3": "HELD_STEP3"
-      },
-      "note": "OCR_PENDING applies here too; do not record it only for MH-07 and MH-08."
+      }
     },
     {
       "chapter_id": "MH-07",
       "branch": "arena/deepai-squad2-mh05-08",
-      "branch_revision": "43445d82",
+      "branch_revision": "869869ae5eadfa1ec26cdb3e418d4afac320e4ad",
       "validation_path": "data/modern-history/v2/mh-07/step1-validation.json",
-      "current_state": "RESULT_READY, independent_acceptance PENDING, no downstream hold field",
-      "required_blocker_codes": [
+      "current_state": "RESULT_READY, independent_acceptance PENDING, additive hold fields applied on squad2 branch",
+      "note": "OCR_PENDING explicitly recorded for this chapter; no text layer for NCERT Part 3 and Grover.",
+      "sha256": "5ecb412fe25aad0b36b3b623d3a8a998c8e331f86ebf1b5f2e9fda65a82179ba",
+      "applied_blocker_codes": [
         "OCR_PENDING"
       ],
-      "required_holds": {
+      "applied_holds": {
         "step2": "HELD_STEP2",
         "step3": "HELD_STEP3"
-      },
-      "note": "OCR_PENDING explicitly recorded for this chapter; no text layer for NCERT Part 3 and Grover."
+      }
     },
     {
       "chapter_id": "MH-08",
       "branch": "arena/deepai-squad2-mh05-08",
-      "branch_revision": "43445d82",
+      "branch_revision": "869869ae5eadfa1ec26cdb3e418d4afac320e4ad",
       "validation_path": "data/modern-history/v2/mh-08/step1-validation.json",
-      "current_state": "RESULT_READY, independent_acceptance PENDING, no downstream hold field",
-      "required_blocker_codes": [
+      "current_state": "RESULT_READY, independent_acceptance PENDING, additive hold fields applied on squad2 branch",
+      "note": "OCR_PENDING explicitly recorded for this chapter; no text layer for NCERT Part 3 and Grover.",
+      "sha256": "9f8933ab23d87b413aa4cb0f22586c6e59b1554bc046c3866b3af7d71323669d",
+      "applied_blocker_codes": [
         "OCR_PENDING"
       ],
-      "required_holds": {
+      "applied_holds": {
         "step2": "HELD_STEP2",
         "step3": "HELD_STEP3"
-      },
-      "note": "OCR_PENDING explicitly recorded for this chapter; no text layer for NCERT Part 3 and Grover."
+      }
     }
   ],
-  "limits": [
-    "mh-01..mh-04 hold fields were added additively to untracked lane files; the producer has not re-run its own validation.",
-    "mh-05..mh-08 remain unmodified on lane2 branch 43445d82; a lane2 owner or an authorized integration commit must apply the fields.",
-    "This register does not close Step 1, does not accept a chapter and does not replace a non-author review."
-  ]
+  "lane2_application": {
+    "branch": "arena/deepai-squad2-mh05-08",
+    "branch_revision": "869869ae5eadfa1ec26cdb3e418d4afac320e4ad",
+    "commit_subject": "step1(holds): add blocker codes and downstream holds to MH-05..08",
+    "applied_by": "chief2 child chief2-lane2-holds-01",
+    "task_id": "node:delegated-task:command%3Amcp%3A7e64614e-b2af-4565-861d-e01b2da420e7%3Adelegate-task%3Achief2-lane2-holds-01",
+    "scope": "Additive only: blocker_codes and downstream_holds. No prose, source map or acceptance state changed."
+  }
 }
