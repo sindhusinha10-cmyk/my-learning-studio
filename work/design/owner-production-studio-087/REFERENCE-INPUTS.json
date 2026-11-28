@@ -1,0 +1,72 @@
+{
+  "html_references": [
+    {
+      "name": "akshatpckskeleton.html",
+      "bytes": 85888,
+      "sha256": "4bb6ffcd805c13d3808cd9bdf535e23462a16805b1c63b5fdc210ed7e35b4557",
+      "purpose": "UI reference only; defaults, simulated behaviour and scripts are not production requirements."
+    },
+    {
+      "name": "anilfamilyskeletoncode.html",
+      "bytes": 170173,
+      "sha256": "10dbc376e701b93aea597ad5493ee800ba7081cb35d2bbe84a2d8fd1343f9ee0",
+      "purpose": "UI reference only; defaults, simulated behaviour and scripts are not production requirements."
+    },
+    {
+      "name": "sindhuskeleton.html",
+      "bytes": 170173,
+      "sha256": "10dbc376e701b93aea597ad5493ee800ba7081cb35d2bbe84a2d8fd1343f9ee0",
+      "purpose": "UI reference only; defaults, simulated behaviour and scripts are not production requirements."
+    }
+  ],
+  "read_only_git_inputs": [
+    {
+      "ref": "origin/arena/deepai-master-factory",
+      "revision": "b965c9e87bacc2058aa2fe230deca0de4d4ae889",
+      "path": "data/modern-history/CANDIDATE-MH-TOC-SKELETON-01.json",
+      "bytes": 53648,
+      "sha256": "3f308b214a695ecbe04cb4f7e4515d67315182ed82c8a002dee0c7b692da03f3",
+      "scope": "Record inspected; original host-only PDF fidelity not independently checked."
+    },
+    {
+      "ref": "origin/arena/deepai-master-factory",
+      "revision": "b965c9e87bacc2058aa2fe230deca0de4d4ae889",
+      "path": "work/factory/evidence/BOOK-MAP-GROVER-MODERN.json",
+      "bytes": 46405,
+      "sha256": "cdcb0e404e761ed20d8a65a0d340c52c4cf4c97ba54629517c6247ed0cdac38f",
+      "scope": "Record inspected; original host-only PDF fidelity not independently checked."
+    },
+    {
+      "ref": "origin/arena/deepai-master-factory",
+      "revision": "b965c9e87bacc2058aa2fe230deca0de4d4ae889",
+      "path": "work/factory/evidence/BOOK-MAP-NCERT-CLASS12-PART3-MODERN.md",
+      "bytes": 1320,
+      "sha256": "7d92fb2b8f21c5e2968856cc589a422479fdf0310ba487a40597c5839b0e7481",
+      "scope": "Record inspected; original host-only PDF fidelity not independently checked."
+    },
+    {
+      "ref": "origin/arena/deepai-corpus-conv",
+      "revision": "9a9476b73f31f23c01f809ee8da63cbf5980d770",
+      "path": "work/mailboxes/researcher2/20260423-corpus-conv-081-pilot.md",
+      "bytes": 2865,
+      "sha256": "00340a9648a82e8feb50ffc4b421ac84e70b67b8c410c00a3ac67ceb03cac9e4",
+      "scope": "Record inspected; original host-only PDF fidelity not independently checked."
+    },
+    {
+      "ref": "origin/arena/deepai-corpus-conv",
+      "revision": "9a9476b73f31f23c01f809ee8da63cbf5980d770",
+      "path": "work/corpus-conv/pilots/money-final-1694077237/manifest.json",
+      "bytes": 3321,
+      "sha256": "77e8ba973e406db5129e2709ca1967983ee94489d03d8dc4ad17e553ba913995",
+      "scope": "Record inspected; original host-only PDF fidelity not independently checked."
+    },
+    {
+      "ref": "origin/arena/deepai-ocr-slides",
+      "revision": "356a4b565f42b900ee32459fd9db18b7e9d0771d",
+      "path": "work/factory/evidence/BOOK-MAP-SCAN-SLIDES-OCR.json",
+      "bytes": 61732,
+      "sha256": "305956070edf1c4a96ef4722a0f77fc7ce5449bb23c4d34495c80175a7fb1697",
+      "scope": "Record inspected; original host-only PDF fidelity not independently checked."
+    }
+  ]
+}

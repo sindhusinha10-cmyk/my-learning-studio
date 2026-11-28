@@ -1,0 +1,17 @@
+# Private source collections and extracted copyrighted content stay local.
+/sources/pdfs/
+/sources/raw/
+/sources/private-manifests/
+/transcripts/
+/runtime/
+/cache/
+/backups/
+.env
+.env.*
+!.env.example
+*.pdf
+*.PDF
+*.sqlite
+*.sqlite3
+*.db
+*.log

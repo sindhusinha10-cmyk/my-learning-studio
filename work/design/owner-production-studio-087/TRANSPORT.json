@@ -1,0 +1,9 @@
+{
+  "message_id": "a5bcbae734934827a5acef2edb043d18",
+  "recipient": "chief",
+  "state": "LOCAL_GIT_MAIL_RECORD_RECEIPT_UNCONFIRMED",
+  "reply_to": "32afdeb3a727449a908d3d9ff155b7d0",
+  "worker_invoked": false,
+  "acknowledgement_observed": false,
+  "publication_note": "Git commit/push outcome is reported separately; this record is not proof the recipient read or executed it."
+}

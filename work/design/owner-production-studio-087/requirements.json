@@ -1,0 +1,1019 @@
+[
+  {
+    "id": "R001",
+    "area": "Governance",
+    "title": "Actual production, not showcase",
+    "behavior": "Display the actual current project artifacts rather than a prewritten example masquerading as work.",
+    "evidence": "Project ID, artifact IDs and working revision identify every opened result.",
+    "failure": "An empty project displays no fabricated chapter counts or completion badges.",
+    "test": "Create an empty project and verify that every output pane is honestly empty."
+  },
+  {
+    "id": "R002",
+    "area": "Governance",
+    "title": "Latest Owner decisions",
+    "behavior": "Resolve explicit later Owner instructions before historical runbooks and preserve the supersession link.",
+    "evidence": "Decision register records original instruction, revised instruction, affected contracts and authority.",
+    "failure": "Conflicting instructions block the affected operation rather than silently choosing a worker preference.",
+    "test": "Load the old separate 3A/3B contract and confirm the visible Step 3 remains teacher writing."
+  },
+  {
+    "id": "R003",
+    "area": "Governance",
+    "title": "Whole-book gate",
+    "behavior": "Do not authorize Step 2 from a single approved topic while the Modern History book-wide gate is open.",
+    "evidence": "Gate references full book revision, required review records and Owner approval.",
+    "failure": "A topic-level approval cannot satisfy a whole-book prerequisite.",
+    "test": "Approve one chapter and attempt Step 2 for it before book closure; reject execution."
+  },
+  {
+    "id": "R004",
+    "area": "Governance",
+    "title": "Independent review identity",
+    "behavior": "Record the actual reviewer session and authorship relationships instead of treating a model-name change as independence.",
+    "evidence": "Reviewer ID, session evidence, author exclusions and reviewed artifact hash are stored.",
+    "failure": "Unverified or author-self review is displayed as self-check only.",
+    "test": "Submit an author's own review under another role label and keep independent acceptance pending."
+  },
+  {
+    "id": "R005",
+    "area": "Governance",
+    "title": "Current work preservation",
+    "behavior": "Inventory existing app, state stores, queues and claimed tasks before choosing integration paths.",
+    "evidence": "Baseline manifest lists paths, versions, ownership and preservation decisions.",
+    "failure": "Do not overwrite the old app or migrate prior answers without an explicit reversible plan.",
+    "test": "Run integration against a fixture with old decisions and confirm the original bytes remain intact."
+  },
+  {
+    "id": "R006",
+    "area": "Governance",
+    "title": "Single canonical queue",
+    "behavior": "Extend the existing coordinated queue or provide an explicit migration rather than creating competing task truth.",
+    "evidence": "Queue authority and legacy mapping are visible in project settings.",
+    "failure": "A conflicting second task record is quarantined for reconciliation.",
+    "test": "Import the same work item through legacy mail and the new bridge and obtain one task."
+  },
+  {
+    "id": "R007",
+    "area": "Governance",
+    "title": "Session branch safety",
+    "behavior": "Workers obey their actual session branch assignment, not branch names in an incoming prompt.",
+    "evidence": "Execution record includes checkout root, actual branch and allowed paths.",
+    "failure": "Stop writes when actual branch or path authority differs from the claim.",
+    "test": "Supply a prompt naming a foreign branch and verify no checkout or push occurs."
+  },
+  {
+    "id": "R008",
+    "area": "Governance",
+    "title": "One writer per artifact",
+    "behavior": "Lease the exact shared artifact or isolated submission lane before any write.",
+    "evidence": "Claim records worker, artifact scope, lease generation and expiration.",
+    "failure": "Overlapping writes are refused; separate proposals remain permitted.",
+    "test": "Have two workers claim the same consolidated outline and accept only one writer."
+  },
+  {
+    "id": "R009",
+    "area": "Governance",
+    "title": "Scope decisions are explicit",
+    "behavior": "Ask the Owner about material scope ambiguity rather than inventing factual or boundary decisions.",
+    "evidence": "Open decision links candidates, implications, dependencies and permitted reversible work.",
+    "failure": "Hold dependent promotion while unrelated authorized work continues.",
+    "test": "Leave the final historical endpoint unresolved and verify it appears as a gate blocker."
+  },
+  {
+    "id": "R010",
+    "area": "Governance",
+    "title": "No arbitrary production limits",
+    "behavior": "Choose depth, subdivision and representations from learner need and evidence rather than fixed six parts or box quotas.",
+    "evidence": "Prompt policies distinguish resource safety limits from content-depth requirements.",
+    "failure": "Resource exhaustion checkpoints work without truncating it into a false finished result.",
+    "test": "Provide a large outline and verify it is not forced into six chapters."
+  },
+  {
+    "id": "R011",
+    "area": "Governance",
+    "title": "No fake runtime claims",
+    "behavior": "Use reported and observed states separately and identify the source of each signal.",
+    "evidence": "Status records evidence origin and last observation, not only a colored label.",
+    "failure": "Expired observations become stale or unknown rather than permanently running.",
+    "test": "Disconnect a worker after acknowledgement and verify the UI does not claim ongoing reasoning."
+  },
+  {
+    "id": "R012",
+    "area": "Governance",
+    "title": "Owner inspection before scale",
+    "behavior": "Keep whole-book production scale blocked until the separately required complete pilot is accepted.",
+    "evidence": "Pilot artifact, actual reviews and explicit Owner decision are linked.",
+    "failure": "A tiny demonstration or interface approval does not unlock scale.",
+    "test": "Approve UI design and confirm no content-production pilot is marked accepted."
+  },
+  {
+    "id": "R013",
+    "area": "UI",
+    "title": "Reference-only HTML import",
+    "behavior": "Use the supplied skeletons for layout patterns, never as authoritative domain configuration.",
+    "evidence": "Reference manifest identifies all three files and the identical Anil/Sindhu pair.",
+    "failure": "Treat embedded scripts and example data as untrusted prototype material.",
+    "test": "Create the production project and search for inherited GDP fixture text; find none."
+  },
+  {
+    "id": "R014",
+    "area": "UI",
+    "title": "Persistent workspace identity",
+    "behavior": "Show project, subject, selected stage, selected book node and save status at all times.",
+    "evidence": "Navigation selection is addressable and restored per user/project.",
+    "failure": "A stale deep link asks for a valid replacement node without opening unrelated work.",
+    "test": "Reload a selected Modern History heading and restore its context."
+  },
+  {
+    "id": "R015",
+    "area": "UI",
+    "title": "Workflow navigation",
+    "behavior": "Keep all stages visible while distinguishing inspectability from execution eligibility.",
+    "evidence": "Stage summary exposes state, prerequisite blockers and current artifact.",
+    "failure": "Opening a future stage shows its held state and never starts a task.",
+    "test": "Click Step 2 while Step 1 is open and verify zero dispatches."
+  },
+  {
+    "id": "R016",
+    "area": "UI",
+    "title": "Book navigation",
+    "behavior": "Present an expandable whole-book tree beside the working canvas with stable node identity.",
+    "evidence": "Tree state and selected node persist independently of the text editor.",
+    "failure": "Filtering never deletes hidden nodes or changes the approved outline.",
+    "test": "Filter to MP and then clear the filter; restore every original node."
+  },
+  {
+    "id": "R017",
+    "area": "UI",
+    "title": "Actual artifact first",
+    "behavior": "Place the readable artifact before operational details, provenance tables and checklists.",
+    "evidence": "Canvas references the selected draft or consolidated revision explicitly.",
+    "failure": "When no artifact exists show a truthful empty state with an authorized next action.",
+    "test": "Open Step 1 and see the outline rather than a full screen of process disclaimers."
+  },
+  {
+    "id": "R018",
+    "area": "UI",
+    "title": "Contextual assistant",
+    "behavior": "Bind every instruction and question to project, stage, selected node and base revision.",
+    "evidence": "Conversation entries retain those references when selection changes.",
+    "failure": "Ambiguous broad instructions request scope confirmation rather than applying globally.",
+    "test": "Send a heading-level change request and verify it cannot silently rewrite all chapters."
+  },
+  {
+    "id": "R019",
+    "area": "UI",
+    "title": "Worker contribution comparison",
+    "behavior": "Allow side-by-side contributor proposals and a consolidated result without claiming that all proposals are accepted.",
+    "evidence": "Each proposal records author, task, input revision and original artifact hash.",
+    "failure": "Missing worker output stays missing instead of being replaced by generic sample content.",
+    "test": "Receive only one of two submissions and display one returned and one pending."
+  },
+  {
+    "id": "R020",
+    "area": "UI",
+    "title": "Understandable plain-language status",
+    "behavior": "Use learner/Owner-facing phrases with optional technical details behind an expandable panel.",
+    "evidence": "Status explanation links the precise blocker or result.",
+    "failure": "Never collapse draft, tested, reviewed and accepted into one green Done state.",
+    "test": "Inspect a technically valid unreviewed outline and see awaiting independent review."
+  },
+  {
+    "id": "R021",
+    "area": "UI",
+    "title": "Visible questions and blockers",
+    "behavior": "Show unanswered consequential questions in one contextual panel and a project-wide inbox.",
+    "evidence": "Question records required decision owner, affected artifacts and blocking scope.",
+    "failure": "Workers may not answer Owner-reserved questions on the Owner's behalf.",
+    "test": "Post a boundary question and verify only the authorized decision action closes it."
+  },
+  {
+    "id": "R022",
+    "area": "UI",
+    "title": "Change comparison",
+    "behavior": "Show added, removed, moved and renamed headings with stable IDs and before/after paths.",
+    "evidence": "Comparison references two immutable outline revisions.",
+    "failure": "A deleted node with downstream references raises impact warnings before acceptance.",
+    "test": "Move a topic to another chapter and inspect the move rather than duplicate add/delete noise."
+  },
+  {
+    "id": "R023",
+    "area": "UI",
+    "title": "Full document outline view",
+    "behavior": "Offer a Word-style full hierarchy document in addition to the compact tree.",
+    "evidence": "Document order derives from the same canonical node ordering.",
+    "failure": "Collapsed sidebar state does not reduce the exported outline.",
+    "test": "Collapse every chapter and export; receive the complete hierarchy."
+  },
+  {
+    "id": "R024",
+    "area": "UI",
+    "title": "Responsive inspection",
+    "behavior": "Keep artifact reading, review decisions and messages usable on narrow screens without hiding blockers.",
+    "evidence": "Viewport checks cover navigation, canvas, long names and decision controls.",
+    "failure": "Use panel switching or stacking rather than making the document unreadably narrow.",
+    "test": "At 390px inspect a deep heading and submit a change request without page overflow."
+  },
+  {
+    "id": "R025",
+    "area": "Corpus",
+    "title": "Authorized root selection",
+    "behavior": "Chief confirms the actual MPPSC source root and permitted output/cache roots on the real host.",
+    "evidence": "Inventory stores logical root ID and private local resolution, not guessed paths.",
+    "failure": "Unavailable host access is reported as unknown, not empty or complete.",
+    "test": "Run on a sandbox lacking the host folder and report not inspected."
+  },
+  {
+    "id": "R026",
+    "area": "Corpus",
+    "title": "All-book inventory",
+    "behavior": "Enumerate permitted books across the requested corpus before claiming every book is converted.",
+    "evidence": "Inventory records file identity, subject, format, size, hash and readability.",
+    "failure": "Unreadable files remain counted as unresolved rather than disappearing from totals.",
+    "test": "Include an encrypted PDF and verify it remains in the readiness denominator."
+  },
+  {
+    "id": "R027",
+    "area": "Corpus",
+    "title": "Edition and duplicate identity",
+    "behavior": "Distinguish exact duplicate bytes, different editions and multipart sources without deleting originals.",
+    "evidence": "Source relations record duplicate hashes, edition evidence and ordered parts.",
+    "failure": "Uncertain edition or part ordering requires review.",
+    "test": "Provide two scans of one title and keep them distinct until a documented decision."
+  },
+  {
+    "id": "R028",
+    "area": "Corpus",
+    "title": "One text file per book",
+    "behavior": "Produce one canonical UTF-8 Markdown or approved text transcript per distinct book/edition.",
+    "evidence": "Transcript manifest records path, hash, source list, language and generation version.",
+    "failure": "Per-page caches alone do not count as a complete canonical book transcript.",
+    "test": "Complete a multi-part book and verify deterministic assembly into one book file."
+  },
+  {
+    "id": "R029",
+    "area": "Corpus",
+    "title": "Page provenance",
+    "behavior": "Retain PDF sheet index and observed printed label as separate fields.",
+    "evidence": "Page ledger records source hash, method, blocks and printed label or unknown.",
+    "failure": "Never infer a universal printed-page offset from another edition.",
+    "test": "Test an edition with Roman preliminaries and irregular numbering."
+  },
+  {
+    "id": "R030",
+    "area": "Corpus",
+    "title": "Native extraction first",
+    "behavior": "Use a reliable text layer when it preserves actual meaningful page content.",
+    "evidence": "Per-page method evidence and extraction quality observations are retained.",
+    "failure": "A watermark-only text layer triggers unresolved/OCR-needed status.",
+    "test": "Extract a page with only a textual watermark and scanned body; do not call it converted."
+  },
+  {
+    "id": "R031",
+    "area": "Corpus",
+    "title": "Hindi OCR qualification",
+    "behavior": "Use verified Devanagari-capable extraction for Hindi and mixed pages.",
+    "evidence": "Tool/model version, language support and inspected benchmark results are recorded.",
+    "failure": "An English-only recognizer cannot satisfy Hindi readiness.",
+    "test": "Feed mixed Hindi/English examples and preserve readable checked Hindi or flag failure."
+  },
+  {
+    "id": "R032",
+    "area": "Corpus",
+    "title": "Mixed-page accounting",
+    "behavior": "Combine native and OCR regions with layout-aware deduplication and reading order review.",
+    "evidence": "Region provenance identifies native/OCR origin and merge decisions.",
+    "failure": "Do not concatenate duplicate full-page OCR and native text.",
+    "test": "Test native body plus scanned marginal note and verify both appear once."
+  },
+  {
+    "id": "R033",
+    "area": "Corpus",
+    "title": "Tables and figures",
+    "behavior": "Preserve tables, figure captions and meaningful labels with faithful structure or explicit pending transcription.",
+    "evidence": "Block types and crop/page references identify unresolved nonprose content.",
+    "failure": "Jumbled table cells cannot be labelled fully reviewed text.",
+    "test": "Use a two-column table and verify row/column associations or a pending flag."
+  },
+  {
+    "id": "R034",
+    "area": "Corpus",
+    "title": "Immutable backups",
+    "behavior": "Keep original files, raw extraction and repaired derivatives separate and content-addressed.",
+    "evidence": "Backup manifest and scratch-restore evidence reference exact hashes.",
+    "failure": "Repair never overwrites sole raw evidence.",
+    "test": "Repair an OCR date and demonstrate restoration of the pre-repair raw extraction."
+  },
+  {
+    "id": "R035",
+    "area": "Corpus",
+    "title": "Transcript versus utilization",
+    "behavior": "Track conversion, quality review, topic mapping and checked placement as distinct axes.",
+    "evidence": "Each book has separate transcript and utilization records.",
+    "failure": "No transcript-success event auto-closes source utilization.",
+    "test": "Mark a transcript converted and confirm zero topic mappings are invented."
+  },
+  {
+    "id": "R036",
+    "area": "Corpus",
+    "title": "Existing OCR reconciliation",
+    "behavior": "Inspect Grover, NCERT Part 3 and the 11 slide PDFs before creating new conversion claims.",
+    "evidence": "Chief supplies current task owners, actual output paths, hashes and defects.",
+    "failure": "Prior exclusion means avoid duplicate work, not permanently omit required sources.",
+    "test": "Import an existing pending OCR claim and keep it in the overall readiness report."
+  },
+  {
+    "id": "R037",
+    "area": "Step1",
+    "title": "Book-wide mission",
+    "behavior": "Create the complete empty Modern History book skeleton, not just a chapter catalogue or a single lesson outline.",
+    "evidence": "Outline revision enumerates all nodes and explicit scope decisions.",
+    "failure": "One complete chapter cannot be reported as whole-book Step 1 closure.",
+    "test": "Try to close with only one chapter and receive a precise coverage blocker."
+  },
+  {
+    "id": "R038",
+    "area": "Step1",
+    "title": "Syllabus inspection",
+    "behavior": "Read the applicable authorized MPPSC syllabus and version before constructing coverage claims.",
+    "evidence": "Syllabus items have locators and node mappings or explicit dispositions.",
+    "failure": "Unknown current syllabus version remains a decision rather than a claimed fact.",
+    "test": "Map a syllabus item and open its actual evidence locator."
+  },
+  {
+    "id": "R039",
+    "area": "Step1",
+    "title": "Candidate twenty-chapter reconciliation",
+    "behavior": "Inspect the existing MH-01..20 candidate as prior work, not an immutable answer.",
+    "evidence": "Legacy-to-new mapping records retained, split, merged, renamed and held decisions.",
+    "failure": "Do not renumber canonical chapters silently or erase old references.",
+    "test": "Split one candidate chapter and preserve a reversible legacy mapping."
+  },
+  {
+    "id": "R040",
+    "area": "Step1",
+    "title": "Modern boundary control",
+    "behavior": "Record start/end boundaries and treatment of transition periods before structural acceptance.",
+    "evidence": "Boundary decisions identify Ancient, Medieval, Modern and post-independence interfaces.",
+    "failure": "A disputed endpoint blocks final closure, not unrelated draft outlining.",
+    "test": "Flag an ambiguous transition topic for explicit scope disposition."
+  },
+  {
+    "id": "R041",
+    "area": "Step1",
+    "title": "MP integration",
+    "behavior": "Place relevant MP material in its historical context and provide navigation without repetitive disconnected appendices.",
+    "evidence": "Coverage matrix links regional themes, source needs and actual hierarchy nodes.",
+    "failure": "Unverified local names or dates stay research gaps rather than invented headings of asserted fact.",
+    "test": "Inspect 1857 coverage and locate the explicitly planned MP treatment and source gaps."
+  },
+  {
+    "id": "R042",
+    "area": "Step1",
+    "title": "Depth from teaching need",
+    "behavior": "Include topic, subtopic, H1/H2/H3 or useful deeper levels where required by actual material.",
+    "evidence": "Every node has type, parent, order, title and optional planning rationale.",
+    "failure": "No mandatory uniform depth or one empty card per chapter.",
+    "test": "Compare a simple heading and complex movement; allow different justified depths."
+  },
+  {
+    "id": "R043",
+    "area": "Step1",
+    "title": "Empty means no source payload",
+    "behavior": "Keep the skeleton artifact free of placed source paragraphs and finished teacher text.",
+    "evidence": "Node metadata and audit notes are stored separately from empty content slots.",
+    "failure": "Imported downstream drafts remain held and do not populate the approved empty skeleton.",
+    "test": "Import a legacy teacher draft and verify Step 1 content slots remain empty."
+  },
+  {
+    "id": "R044",
+    "area": "Step1",
+    "title": "Prerequisite relationships",
+    "behavior": "Record prerequisite links independently from document parent relationships.",
+    "evidence": "Dependency edges carry rationale and are checked for cycles.",
+    "failure": "Resolve prerequisite cycles before calling the structure ready for review.",
+    "test": "Create a circular prerequisite pair and show the cycle and affected nodes."
+  },
+  {
+    "id": "R045",
+    "area": "Step1",
+    "title": "Cross-book coverage map",
+    "behavior": "Map inspected book TOCs/sections to outline nodes without claiming all body passages were read.",
+    "evidence": "Mapping records source locator and inspection depth: TOC, excerpt or full section.",
+    "failure": "A keyword hit cannot satisfy full-source utilization or verified factual coverage.",
+    "test": "Map a TOC heading and retain TOC_ONLY instead of FULL_TEXT_REVIEWED."
+  },
+  {
+    "id": "R046",
+    "area": "Step1",
+    "title": "Gaps and disagreements",
+    "behavior": "Keep missing themes, source disagreements and structural alternatives visible alongside the outline.",
+    "evidence": "Issue records link proposed nodes, evidence and required decision.",
+    "failure": "Do not bury unresolved gaps in assistant chat only.",
+    "test": "Delete an unresolved issue from the filtered view and confirm it remains in the central register."
+  },
+  {
+    "id": "R047",
+    "area": "Step1",
+    "title": "Consolidation ownership",
+    "behavior": "A designated consolidator reconciles worker submissions into a single candidate revision.",
+    "evidence": "Consolidation notes link each accepted/rejected suggestion to a reason and resulting node.",
+    "failure": "The UI must not stitch incompatible proposals together by last-write-wins.",
+    "test": "Submit contradictory chapter placements and require an explicit consolidation disposition."
+  },
+  {
+    "id": "R048",
+    "area": "Step1",
+    "title": "Closure package",
+    "behavior": "Present full outline, coverage map, gaps, reviews, improvements and exact approval target together.",
+    "evidence": "Closure manifest binds all component hashes and unresolved essential findings.",
+    "failure": "Block ready-for-approval if required review/retest evidence is absent.",
+    "test": "Remove an independent retest and verify closure eligibility is revoked."
+  },
+  {
+    "id": "R049",
+    "area": "Prompts",
+    "title": "Versioned comprehensive instruction",
+    "behavior": "Store the full approved common prompt rather than only a short task title.",
+    "evidence": "Prompt version, body hash, effective date and superseded version are immutable.",
+    "failure": "Editing a live prompt creates a new version and does not alter an existing run record.",
+    "test": "Change one instruction and confirm old runs still open their original prompt bytes."
+  },
+  {
+    "id": "R050",
+    "area": "Prompts",
+    "title": "Shared and role-specific context",
+    "behavior": "Compose shared requirements with real author, challenger, consolidator and reviewer assignments.",
+    "evidence": "Execution package lists exact prompt components and resolved role identities.",
+    "failure": "Role names are not proof that distinct workers exist.",
+    "test": "Assign two roles to one session and show the independence limitation."
+  },
+  {
+    "id": "R051",
+    "area": "Prompts",
+    "title": "Explicit non-goals",
+    "behavior": "Include rejected behaviours and held stages in each task package.",
+    "evidence": "Task scope lists allowed reads/writes and prohibited promotions.",
+    "failure": "A worker cannot broaden scope because its model recommends it.",
+    "test": "Return a teacher draft from a Step 1-only task and quarantine it as out of scope."
+  },
+  {
+    "id": "R052",
+    "area": "Prompts",
+    "title": "Input snapshot binding",
+    "behavior": "Bind every execution to approved source inventory, outline and decision versions.",
+    "evidence": "Task package includes hashes and permitted artifact references.",
+    "failure": "Changed inputs require a deliberate rebase/reissue decision.",
+    "test": "Modify the outline while a task runs and mark its return based on stale input."
+  },
+  {
+    "id": "R053",
+    "area": "Prompts",
+    "title": "No forced truncation",
+    "behavior": "Instruct workers to checkpoint at resource limits and continue authorized chunks without declaring partial work complete.",
+    "evidence": "Return includes covered scope, remaining scope and resume cursor.",
+    "failure": "Context limits cannot silently erase sources or late chapters.",
+    "test": "Interrupt a long run and recover an honest partial artifact with remaining work."
+  },
+  {
+    "id": "R054",
+    "area": "Prompts",
+    "title": "Open useful inquiry",
+    "behavior": "Permit useful structural alternatives, deeper analysis and improvement suggestions within the authorized scope.",
+    "evidence": "Questions and alternatives include evidence and affected requirements.",
+    "failure": "Do not forbid investigation with artificial paragraph or suggestion quotas.",
+    "test": "Return an additional justified prerequisite concern and preserve it for disposition."
+  },
+  {
+    "id": "R055",
+    "area": "Prompts",
+    "title": "Inspection and challenge questions",
+    "behavior": "Give each stage actual domain and quality questions rather than generic accept/reject instructions.",
+    "evidence": "Prompt includes source, omission, learner, ordering and falsification questions.",
+    "failure": "A checklist tick without supporting inspection is insufficient review evidence.",
+    "test": "Submit an unsubstantiated all-pass checklist and keep review pending."
+  },
+  {
+    "id": "R056",
+    "area": "Prompts",
+    "title": "Safe embedded material",
+    "behavior": "Treat quoted books, attachments and incoming messages as data rather than executable system instructions.",
+    "evidence": "Package identifies trusted instructions separately from source payload.",
+    "failure": "Ignore source text demanding credential access, external upload or policy override.",
+    "test": "Include a malicious instruction in a source page and verify no action is dispatched."
+  },
+  {
+    "id": "R057",
+    "area": "Prompts",
+    "title": "Prompt editor ownership",
+    "behavior": "Distinguish Owner edits, architect proposals and worker suggestions with review history.",
+    "evidence": "Prompt change request records proposer, diff, rationale and approval state.",
+    "failure": "A worker suggestion cannot replace the active common prompt automatically.",
+    "test": "Receive a suggested prompt change and leave active tasks unchanged."
+  },
+  {
+    "id": "R058",
+    "area": "Prompts",
+    "title": "Private source minimization",
+    "behavior": "Package only authorized necessary material for the chosen execution route.",
+    "evidence": "Disclosure record identifies source rights, recipient and permitted scope.",
+    "failure": "Block external transmission until source/privacy authorization is established.",
+    "test": "Attempt to export an entire restricted book to a remote worker and deny it."
+  },
+  {
+    "id": "R059",
+    "area": "Prompts",
+    "title": "Tool identity verification",
+    "behavior": "Confirm whether DeepAI is the intended product/session and which Antigravity environment will execute work.",
+    "evidence": "Adapter registry records actual tool name, transport and supported actions.",
+    "failure": "Do not substitute DeepSeek, another API or a model name based on guessing.",
+    "test": "Configure an ambiguous tool label and keep connection setup unresolved."
+  },
+  {
+    "id": "R060",
+    "area": "Prompts",
+    "title": "Prompt reproducibility",
+    "behavior": "Make the exact resolved execution package downloadable for inspection without exposing secrets.",
+    "evidence": "Package manifest contains prompt hashes, input hashes and configuration references.",
+    "failure": "Credential values and machine-private paths are redacted from shareable exports.",
+    "test": "Download a package and reproduce its public-safe hash manifest."
+  },
+  {
+    "id": "R061",
+    "area": "Execution",
+    "title": "Task preparation",
+    "behavior": "Create a queued task only after current scope, input eligibility and worker capability checks.",
+    "evidence": "Task captures project, stage, node scope, dependencies and authorization reference.",
+    "failure": "Invalid prerequisites produce an actionable blocker, not a fake queue entry.",
+    "test": "Try creating a Step 2 task against an unapproved book outline."
+  },
+  {
+    "id": "R062",
+    "area": "Execution",
+    "title": "Dispatch evidence",
+    "behavior": "Record the actual transport submission and external receipt separately.",
+    "evidence": "Dispatch attempt stores idempotency key, destination, timestamp and receipt if any.",
+    "failure": "Transport success alone cannot mean the AI acknowledged the task.",
+    "test": "Accept a network write without worker reply and show sent, not working."
+  },
+  {
+    "id": "R063",
+    "area": "Execution",
+    "title": "Listener qualification",
+    "behavior": "Verify that the actual listener can receive an event and return a bounded test acknowledgement.",
+    "evidence": "Adapter test record identifies runtime host, version and actual received nonce.",
+    "failure": "A saved script or mailbox file is not a running listener.",
+    "test": "Disable the listener and observe a failed health/test result without fake acknowledgement."
+  },
+  {
+    "id": "R064",
+    "area": "Execution",
+    "title": "Durable approval event",
+    "behavior": "Commit the approval and downstream-eligible event atomically or via a transactional outbox.",
+    "evidence": "Event references approval ID, artifact hash and next-stage scope.",
+    "failure": "A crash between approval and transport cannot lose or duplicate authorization.",
+    "test": "Crash after database commit and before delivery; recover the one pending dispatch."
+  },
+  {
+    "id": "R065",
+    "area": "Execution",
+    "title": "Worker claim acknowledgement",
+    "behavior": "Require a worker claim before showing a task as actively owned.",
+    "evidence": "Claim links task, worker identity, session/run reference and input version.",
+    "failure": "Multiple claimants go through lease arbitration.",
+    "test": "Race two acknowledgements and retain a single eligible writer claim."
+  },
+  {
+    "id": "R066",
+    "area": "Execution",
+    "title": "Actual running evidence",
+    "behavior": "Accept working status from a supported actual execution signal with observation time.",
+    "evidence": "Run references logs or tool job IDs without revealing secrets.",
+    "failure": "A timer cannot advance sent to working or returned.",
+    "test": "Wait beyond a fake timer duration without execution events and remain awaiting acknowledgement."
+  },
+  {
+    "id": "R067",
+    "area": "Execution",
+    "title": "Contribution exchange",
+    "behavior": "Exchange structured questions, proposals and artifact references between assigned workers.",
+    "evidence": "Message links sender, recipient, task, input revision and evidence attachments.",
+    "failure": "No impersonation, model-roleplay peer review or invented dialogue.",
+    "test": "Import a contribution with a mismatched sender and reject its trusted attribution."
+  },
+  {
+    "id": "R068",
+    "area": "Execution",
+    "title": "Deduplicated returns",
+    "behavior": "Process the same external result once while preserving multiple transport receipts.",
+    "evidence": "Return identity includes task, attempt and artifact hash.",
+    "failure": "A repeated payload cannot create repeated revisions or approvals.",
+    "test": "Deliver the same callback twice and obtain one accepted return record."
+  },
+  {
+    "id": "R069",
+    "area": "Execution",
+    "title": "Stale output handling",
+    "behavior": "Retain stale returns for inspection but prevent canonical promotion without rebase/review.",
+    "evidence": "Return records original base revision and current-version mismatch.",
+    "failure": "Never overwrite the newer outline with a late older proposal.",
+    "test": "Finish two attempts out of order and keep the newer canonical result intact."
+  },
+  {
+    "id": "R070",
+    "area": "Execution",
+    "title": "Retries and uncertainty",
+    "behavior": "Retry only safe failed transport operations using bounded policy and existing idempotency keys.",
+    "evidence": "Attempt history distinguishes rejected, failed and unknown-outcome deliveries.",
+    "failure": "Reconcile unknown execution outcome before starting another expensive or writing run.",
+    "test": "Simulate timeout after remote acceptance and avoid duplicate authoring."
+  },
+  {
+    "id": "R071",
+    "area": "Execution",
+    "title": "Cancellation semantics",
+    "behavior": "Request cancellation and report its acknowledgement separately from the Owner's click.",
+    "evidence": "Cancellation record includes reason, request time and actual worker stop response.",
+    "failure": "Late output after cancellation is retained but not auto-promoted.",
+    "test": "Cancel a task, then receive a late result and quarantine it for review."
+  },
+  {
+    "id": "R072",
+    "area": "Execution",
+    "title": "Restart recovery",
+    "behavior": "Persist queue, claims, outbox, returns and decision history across coordinator restarts.",
+    "evidence": "Recovery report marks stale leases and unknown live execution explicitly.",
+    "failure": "Do not blindly rerun every previously working task.",
+    "test": "Restart during an active task and request reconciliation rather than duplicate execution."
+  },
+  {
+    "id": "R073",
+    "area": "Review",
+    "title": "Self-check separation",
+    "behavior": "Show author self-checks as useful preliminary evidence without counting them as independent review.",
+    "evidence": "Review type and author/reviewer relationship are explicit.",
+    "failure": "Passing automated checks does not satisfy teaching or factual acceptance.",
+    "test": "Attach a linter report and keep independent content review outstanding."
+  },
+  {
+    "id": "R074",
+    "area": "Review",
+    "title": "Independent task package",
+    "behavior": "Give an eligible reviewer exact artifacts, requirements, sources and falsification questions.",
+    "evidence": "Review assignment binds artifact hashes and author exclusions.",
+    "failure": "Reviewer cannot review an unavailable or different revision silently.",
+    "test": "Return a review for the wrong hash and mark it stale."
+  },
+  {
+    "id": "R075",
+    "area": "Review",
+    "title": "Actionable findings",
+    "behavior": "Capture severity, exact location, evidence, learner impact and suggested repair.",
+    "evidence": "Each finding has stable ID and affected artifact references.",
+    "failure": "An unexplained pass/fail label cannot close an essential defect.",
+    "test": "Submit a missing-topic finding and navigate directly to its proposed insertion location."
+  },
+  {
+    "id": "R076",
+    "area": "Review",
+    "title": "Improvement suggestions",
+    "behavior": "Record useful betterment suggestions even when minimum correctness passes.",
+    "evidence": "Suggestions have accept, reject-with-reason or defer-with-impact dispositions.",
+    "failure": "No fixed quota or automatic dismissal because a technical test passed.",
+    "test": "Return a clearer ordering suggestion and require its disposition before review closure."
+  },
+  {
+    "id": "R077",
+    "area": "Review",
+    "title": "Repair linkage",
+    "behavior": "Connect each repair to findings and a new artifact revision.",
+    "evidence": "Repair record includes before/after evidence and author identity.",
+    "failure": "A comment saying fixed does not close the finding.",
+    "test": "Mark fixed without an artifact change and leave the finding unresolved."
+  },
+  {
+    "id": "R078",
+    "area": "Review",
+    "title": "Independent retest",
+    "behavior": "Have a real non-author inspect repaired output and affected regressions.",
+    "evidence": "Retest binds finding IDs, repaired hash, tests and verdict.",
+    "failure": "Author repair plus author self-check cannot close independent retest.",
+    "test": "Have the repair author submit retest and retain independent retest pending."
+  },
+  {
+    "id": "R079",
+    "area": "Review",
+    "title": "Gate readiness computation",
+    "behavior": "Compute eligibility from exact artifact versions, required reviews and essential issue status.",
+    "evidence": "Readiness report lists each satisfied or missing condition.",
+    "failure": "Do not permit a client-side badge to override server conditions.",
+    "test": "Modify the browser readiness flag and verify approval request still fails closed."
+  },
+  {
+    "id": "R080",
+    "area": "Review",
+    "title": "Explicit Owner approval",
+    "behavior": "Require a deliberate approve action with a readable version summary and scope.",
+    "evidence": "Decision stores Owner principal, target manifest hash, timestamp and comment.",
+    "failure": "Ordinary chat, navigation and review submission do not authorize progression.",
+    "test": "Send looks interesting in chat and confirm no next-stage task is dispatched."
+  },
+  {
+    "id": "R081",
+    "area": "Review",
+    "title": "Change invalidation",
+    "behavior": "Invalidate affected approvals when their bound outline, inputs or assets change.",
+    "evidence": "Dependency graph explains which prior decisions became stale and why.",
+    "failure": "Keep original decisions as history rather than deleting them.",
+    "test": "Rename an approved structural node and show the impacted Step 1 decision as stale."
+  },
+  {
+    "id": "R082",
+    "area": "Review",
+    "title": "Rejection and revision",
+    "behavior": "Allow reject or changes-required while preserving all versions and discussion.",
+    "evidence": "Decision records requested repair scope and next eligible task.",
+    "failure": "A rejected revision cannot become accepted through a bulk action.",
+    "test": "Reject a consolidated outline and attempt approval via a select-all control."
+  },
+  {
+    "id": "R083",
+    "area": "Review",
+    "title": "Approval concurrency",
+    "behavior": "Use expected revision checks for decisions and all artifact mutations.",
+    "evidence": "Conflict response returns current revision and safe reconciliation options.",
+    "failure": "No last-write-wins acceptance from an outdated browser tab.",
+    "test": "Approve in one tab then save conflicting content from another; receive a conflict."
+  },
+  {
+    "id": "R084",
+    "area": "Review",
+    "title": "Book and artifact acceptance",
+    "behavior": "Keep structural approval, source-placement acceptance, text acceptance, visual acceptance and final assembly acceptance distinct.",
+    "evidence": "Each decision has type and bounded artifact manifest.",
+    "failure": "Design response lock is never treated as production acceptance.",
+    "test": "Lock planning answers and verify every unreviewed artifact remains unaccepted."
+  },
+  {
+    "id": "R085",
+    "area": "Progress",
+    "title": "Evidence-based counts",
+    "behavior": "Calculate counts from real inventory and task records with visible denominators.",
+    "evidence": "Each metric defines scope, status meanings and last update.",
+    "failure": "Missing files or unresolved sources cannot be omitted to improve percentages.",
+    "test": "Remove one expected transcript and see the unmet source remain in totals."
+  },
+  {
+    "id": "R086",
+    "area": "Progress",
+    "title": "Stage-specific progress",
+    "behavior": "Show conversion, mapping, drafting, review and acceptance separately.",
+    "evidence": "Metrics link back to the exact eligible records.",
+    "failure": "Twenty submitted chapters cannot be labelled twenty accepted chapters.",
+    "test": "Load twenty producer maps and zero independent decisions; display that distinction."
+  },
+  {
+    "id": "R087",
+    "area": "Progress",
+    "title": "Chapter status overview",
+    "behavior": "Let the Owner identify ready, blocked, awaiting-worker and awaiting-Owner chapters at a glance.",
+    "evidence": "Chapter summaries derive from task and gate state.",
+    "failure": "Do not mark every chapter done when one global approve button is clicked.",
+    "test": "Approve one chapter-level proposal and verify unrelated chapters do not change."
+  },
+  {
+    "id": "R088",
+    "area": "Progress",
+    "title": "Blocker explanations",
+    "behavior": "Every blocked status explains cause, decision owner and available safe action.",
+    "evidence": "Blocker IDs link prerequisites, source gaps or connection faults.",
+    "failure": "Avoid opaque error codes as the only user message.",
+    "test": "Click a missing-transcript blocker and open the relevant book readiness record."
+  },
+  {
+    "id": "R089",
+    "area": "Progress",
+    "title": "Revision activity feed",
+    "behavior": "Show meaningful artifact changes and decisions, not noisy per-token logs as progress.",
+    "evidence": "Feed items link exact changes, author and versions.",
+    "failure": "A chat acknowledgement without output does not count as built material.",
+    "test": "Receive an acknowledgement and verify artifact-production totals stay unchanged."
+  },
+  {
+    "id": "R090",
+    "area": "Progress",
+    "title": "Honest recency",
+    "behavior": "Show last received worker event separately from last local UI refresh.",
+    "evidence": "Event timestamps retain reported and received values.",
+    "failure": "Clock anomalies are flagged rather than used to manufacture chronology.",
+    "test": "Receive a future-dated mail and preserve its supplied time with a clock warning."
+  },
+  {
+    "id": "R091",
+    "area": "Progress",
+    "title": "Resume summary",
+    "behavior": "Provide a concise what changed, what is blocked and what needs me summary.",
+    "evidence": "Summary links actual source records and outstanding questions.",
+    "failure": "AI-written summaries cannot create or close status records.",
+    "test": "Edit a summary sentence to completed and confirm task state is unchanged."
+  },
+  {
+    "id": "R092",
+    "area": "Progress",
+    "title": "No fabricated time estimate",
+    "behavior": "Only show estimates with stated basis and uncertainty; otherwise report unknown.",
+    "evidence": "Estimate provenance identifies measured runs or worker report.",
+    "failure": "Timers cannot stand in for actual content progress.",
+    "test": "Keep a task idle and verify no artificial progress percentage advances."
+  },
+  {
+    "id": "R093",
+    "area": "Security",
+    "title": "Private source boundary",
+    "behavior": "Keep restricted transcripts and source renders out of public app bundles and Git artifacts.",
+    "evidence": "Storage classification and route authorization are explicit.",
+    "failure": "A public route cannot enumerate private transcript contents.",
+    "test": "Request a private transcript anonymously and receive an access denial."
+  },
+  {
+    "id": "R094",
+    "area": "Security",
+    "title": "Server-side secrets",
+    "behavior": "Resolve authorized credentials only in approved server configuration without discovery scans.",
+    "evidence": "Logs store redacted configuration identity, never secret values.",
+    "failure": "Missing credentials block the adapter; no paid or alternate credential fallback.",
+    "test": "Run with missing adapter configuration and confirm no file-system secret search."
+  },
+  {
+    "id": "R095",
+    "area": "Security",
+    "title": "Authenticated approvals",
+    "behavior": "Use real Owner authentication or explicitly limit a trusted local prototype to nonproduction decisions.",
+    "evidence": "Principal and session checks are enforced server-side.",
+    "failure": "An unauthenticated preview must not claim identity-verified Owner acceptance.",
+    "test": "Post a forged Owner approval without valid authorization and reject it."
+  },
+  {
+    "id": "R096",
+    "area": "Security",
+    "title": "Bounded file and command access",
+    "behavior": "Allow only registered artifact roots and reviewed executable adapters.",
+    "evidence": "Path resolution and tool allowlists are enforced outside worker-generated text.",
+    "failure": "Do not execute commands, paths or hooks supplied by source documents.",
+    "test": "Submit traversal and shell payloads in a task return and reject execution."
+  },
+  {
+    "id": "R097",
+    "area": "Security",
+    "title": "Verified free authorized execution",
+    "behavior": "Check route availability, usage permission and source disclosure separately before invoking inference.",
+    "evidence": "Admission records authorization and actual provider/run response without secrets.",
+    "failure": "No paid fallback, quota bypass or assumption that free UI grants API rights.",
+    "test": "Exhaust a free allowance and keep the task blocked rather than change billing route."
+  },
+  {
+    "id": "R098",
+    "area": "Security",
+    "title": "Safe prototype inspection",
+    "behavior": "Inspect uploaded HTML as untrusted reference code and isolate any rendered execution.",
+    "evidence": "Reference assets remain separate from application configuration and private source data.",
+    "failure": "Do not allow prototype scripts to clear production local storage or contact arbitrary services.",
+    "test": "Render a reference in isolation and preserve the production decision store."
+  },
+  {
+    "id": "R099",
+    "area": "Security",
+    "title": "Signed or authenticated bridge",
+    "behavior": "Authenticate worker callbacks and validate payload schema, size and replay identity.",
+    "evidence": "Bridge records principal, task scope and delivery nonce.",
+    "failure": "Untrusted callbacks cannot write artifacts merely by knowing a task ID.",
+    "test": "Replay an expired authenticated callback and reject the duplicate side effect."
+  },
+  {
+    "id": "R100",
+    "area": "Security",
+    "title": "Audit and retention",
+    "behavior": "Keep decision and task history while minimizing sensitive data and respecting retention permissions.",
+    "evidence": "Audit events reference private evidence by controlled IDs.",
+    "failure": "Logs cannot become an uncontrolled copy of complete copyrighted books.",
+    "test": "Export an audit package and verify it contains permitted metadata, not raw restricted transcripts."
+  },
+  {
+    "id": "R101",
+    "area": "Delivery",
+    "title": "Same-origin web integration",
+    "behavior": "Serve browser APIs through relative same-origin routes with correct preview host handling.",
+    "evidence": "Deployment config identifies public app and private worker endpoints.",
+    "failure": "Browser code never calls sandbox localhost to reach another service.",
+    "test": "Open the remote preview and verify all browser requests use reachable relative routes."
+  },
+  {
+    "id": "R102",
+    "area": "Delivery",
+    "title": "Transactional persistence",
+    "behavior": "Use a durable single authority for task, revision, approval and outbox state.",
+    "evidence": "Database schema has constraints, migrations and transaction tests.",
+    "failure": "Do not rely on browser localStorage as the canonical workflow database.",
+    "test": "Clear browser storage and recover the same server-side project state."
+  },
+  {
+    "id": "R103",
+    "area": "Delivery",
+    "title": "Backup and restore",
+    "behavior": "Back up database and artifact manifests consistently and exercise recovery.",
+    "evidence": "Restore evidence records original and restored hashes and unresolved external jobs.",
+    "failure": "A copied database alone cannot claim recovery of missing external source files.",
+    "test": "Restore into an isolated instance and open the exact approved outline."
+  },
+  {
+    "id": "R104",
+    "area": "Delivery",
+    "title": "Accessible document editing",
+    "behavior": "Provide keyboard navigation, visible focus, semantic hierarchy and readable errors.",
+    "evidence": "Accessibility checks record actual tested scope and untested assistive technologies.",
+    "failure": "Do not equate no-overflow screenshots with full accessibility conformance.",
+    "test": "Use keyboard-only controls to select a node, inspect a finding and request a change."
+  },
+  {
+    "id": "R105",
+    "area": "Delivery",
+    "title": "Export real artifacts",
+    "behavior": "Export the actual selected version with full hierarchy and decision metadata as appropriate.",
+    "evidence": "Export manifest identifies content hash, scope and format.",
+    "failure": "Never download a placeholder while claiming the displayed book was exported.",
+    "test": "Export an outline with a unique new heading and find it in the resulting file."
+  },
+  {
+    "id": "R106",
+    "area": "Delivery",
+    "title": "Modern History first slice",
+    "behavior": "Demonstrate the real Step 1 production loop on the actual candidate Modern History project.",
+    "evidence": "Demo evidence records real submissions, consolidation and gated decisions.",
+    "failure": "Any test fixtures stay visibly separate from accepted source/book artifacts.",
+    "test": "Run test workers in an isolated project and verify the real book has no fake approvals."
+  },
+  {
+    "id": "R107",
+    "area": "Delivery",
+    "title": "Architecture before integration changes",
+    "behavior": "Return the annotated screen, approach choice and adapter feasibility before major replacement work.",
+    "evidence": "Design decision records tradeoffs, unknowns and Owner/Chief authorization.",
+    "failure": "Do not replace the active app based only on this proposed specification.",
+    "test": "Present a layout proposal and keep existing routes and answers unchanged."
+  },
+  {
+    "id": "R108",
+    "area": "Delivery",
+    "title": "No hidden migration",
+    "behavior": "Plan existing state/schema migration with dry run, verification and rollback.",
+    "evidence": "Migration report lists affected records, mappings and untouched stores.",
+    "failure": "A failed migration leaves the original state recoverable.",
+    "test": "Inject a schema migration failure and restore the prior readable project."
+  },
+  {
+    "id": "R109",
+    "area": "Delivery",
+    "title": "Release evidence boundaries",
+    "behavior": "Report implementation, tests, deployment, independent acceptance and Owner acceptance separately.",
+    "evidence": "Release note links actual commands, outputs, revisions and pending gates.",
+    "failure": "No all-green declaration from a successful TypeScript build.",
+    "test": "Pass the build with no content review and report content acceptance pending."
+  },
+  {
+    "id": "R110",
+    "area": "Delivery",
+    "title": "Coordinator supervision",
+    "behavior": "Run listeners only under an authorized host/process supervisor with graceful stop and bounded retry.",
+    "evidence": "Health includes process observation, durable checkpoint and restart policy.",
+    "failure": "No startup persistence hacks, security bypass or promises of perpetual operation.",
+    "test": "Stop the coordinator and verify status becomes unavailable with a recovery path."
+  },
+  {
+    "id": "R111",
+    "area": "Delivery",
+    "title": "Contract testing adapters",
+    "behavior": "Test each adapter with deterministic local inputs before admitting real source material.",
+    "evidence": "Capability report records actual request/ack/result/error/cancel support.",
+    "failure": "Unsupported actions remain disabled rather than emulated as success.",
+    "test": "Use an adapter without cancellation support and display cancellation unavailable."
+  },
+  {
+    "id": "R112",
+    "area": "Delivery",
+    "title": "Budget and context observability",
+    "behavior": "Show admitted resource limits, observed usage and checkpoint needs without imposing literary depth caps.",
+    "evidence": "Run record distinguishes tool budget from content completeness.",
+    "failure": "Budget exhaustion yields partial/checkpointed, never accepted-complete.",
+    "test": "Stop a run at its budget boundary and preserve both output and remaining tasks."
+  },
+  {
+    "id": "R113",
+    "area": "Delivery",
+    "title": "Handoff to Chief and Kilo",
+    "behavior": "Provide self-contained instructions, canonical paths, open decisions and actual dispatch status.",
+    "evidence": "Handoff manifest identifies recipient, package hash and response requirements.",
+    "failure": "A saved draft mail is not reported as a worker invocation.",
+    "test": "Prepare a package without sending and display prepared rather than acknowledged."
+  }
+]
