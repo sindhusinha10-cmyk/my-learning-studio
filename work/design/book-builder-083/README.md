@@ -27,3 +27,13 @@ ExistingNextintegration at/book-workshop uses083assets and optionalBOOK_WORKSHOP
 - Actualbrowservisual/keyboard/screenreader/printreview,independentreview,realbooksourceverificationandcompletesetofrenderedvisualalternativesremainNOT_RUN/PENDING. jsdomisnotabrowservisualtest.
 
 walkthrough.jsonisreviewablecontentandisembeddedinindex.html;keepbothconsistentwhenediting. questions.jsondefinesnewdecisionmeaning;newfuturechangesneedversionedanswerreconciliation. EXAMPLE.mdiscurrentfixturetext,notsourcequotations. The5,000+substantivelinearchitectureisstillpendingOwneragreement,notclaimedcompletedbythisworkshop.
+
+## Original Claude and Kimi reference, added after Owner rejection of fixture prose
+
+The initial view now opens "Claude + Kimi original example". It renders the entire archived Claude Economy v0.3 article in a sandboxed, script-disabled iframe, with both original SVGs and equivalent text. A matching unchanged Kimi Economy charter/context/misconception/visual-alternative/verification pack follows. Source revision, line ranges and exact excerpt hashes are recorded in ORIGINAL-REFERENCE-PROVENANCE.json. Raw original punctuation is preserved as source evidence; outer reader styling is added without editing the extracted article.
+
+This reference is not independently verified current financial guidance. Original caveats, held claims, proposed unapplied fixes and pending review remain visible. No schema or Owner answers are changed by the addition. Original-reference discussion prompts are visible; comments can be saved in the existing overall question field.
+
+A concrete mapping distinguishes what the originals actually supply (teacher draft, actual diagrams, charter, alternative briefs and test seeds) from missing whole-book skeleton, actual attributed source extraction, completed alternative renders and independent acceptance. Do not reverse-engineer a hypothetical Step 1/2 and claim those artifacts were actually produced by Claude or Kimi. Do not copy a teacher draft into the source transcript slot. The rejected small history fixture remains only a labelled draft; it is not the accepted teaching standard. Remaining final-book/asset review gaps in SELF-REVIEW-085.md are not closed by this reference addition.
+
+Tests: excerpt hashes match, two original SVGs present, simulated DOM opens the script-disabled reference iframe and existing questionnaire lifecycle still passes. Actual visual/browser/accessibility and non-author factual review remain pending.

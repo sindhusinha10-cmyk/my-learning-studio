@@ -29,6 +29,9 @@ const tick = () => new Promise(resolve => setTimeout(resolve, 20));
   await tick();
   const d = dom.window.document;
   assert.equal(d.querySelectorAll('[data-tab]').length, tabs.length, d.querySelector('#error').textContent + errors.join(';'));
+  assert.match(d.querySelector('iframe').srcdoc, /A rate cut on Friday/);
+  assert.equal(d.querySelector('iframe').getAttribute('sandbox'), '');
+  d.querySelector('[data-tab="s1"]').click();
   assert.match(d.querySelector('.paper pre').textContent, /SUBTOPIC/);
   assert.match(d.querySelector('.paper pre').textContent, /SUBHEADING/);
   for (const tab of tabs) {
