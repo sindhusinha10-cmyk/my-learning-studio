@@ -10,7 +10,7 @@ export async function workshopRoot() {
 }
 export function statePath() {
   // Explicit override permits a durable directory outside build output.
-  return process.env.BOOK_WORKSHOP_083_STATE || path.resolve(process.cwd(), '.book-workshop-private/083-decisions.json');
+  return process.env.BOOK_WORKSHOP_084_STATE || path.resolve(process.cwd(), '.book-workshop-private/084-decisions.json');
 }
 export async function readState() {
   try { return JSON.parse(await fs.readFile(statePath(), 'utf8')); }

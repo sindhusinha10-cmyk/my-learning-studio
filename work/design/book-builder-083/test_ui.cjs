@@ -28,7 +28,7 @@ const tick = () => new Promise(resolve => setTimeout(resolve, 20));
 (async () => {
   await tick();
   const d = dom.window.document;
-  assert.equal(d.querySelectorAll('[data-tab]').length, 20, d.querySelector('#error').textContent + errors.join(';'));
+  assert.equal(d.querySelectorAll('[data-tab]').length, tabs.length, d.querySelector('#error').textContent + errors.join(';'));
   assert.match(d.querySelector('.paper pre').textContent, /SUBTOPIC/);
   assert.match(d.querySelector('.paper pre').textContent, /SUBHEADING/);
   for (const tab of tabs) {
@@ -36,18 +36,22 @@ const tick = () => new Promise(resolve => setTimeout(resolve, 20));
     assert.match(d.querySelector('#content').textContent, /INPUT/);
     assert.match(d.querySelector('#content').textContent, /TOOLS & TECHNOLOGIES/);
     assert.match(d.querySelector('#content').textContent, /SIGN-OFF/);
-    const radio = d.querySelector('#content input');
-    radio.click();
-    const textarea = d.querySelector('#content textarea');
-    textarea.value = 'Owner suggestion for ' + tab.id;
-    textarea.dispatchEvent(new dom.window.Event('input'));
+    for (const field of d.querySelectorAll('#content fieldset')) {
+      const radio = field.querySelector('input');
+      radio.click();
+      const textarea = field.querySelector('textarea');
+      textarea.value = 'Owner suggestion for ' + radio.name;
+      textarea.dispatchEvent(new dom.window.Event('input'));
+    }
+    if (tab.id === 's5') assert.equal(d.querySelectorAll('.svgbox svg').length, 3);
+
   }
   d.querySelector('#summarybutton').click();
   d.querySelector('#content input').click();
   assert.equal(d.querySelector('#lock').disabled, false);
   d.querySelector('#save').click();
   await tick();
-  assert.equal(Object.keys(stored.answers).length, 21);
+  assert.equal(Object.keys(stored.answers).length, questions.length);
   d.querySelector('[data-tab="s1"]').click();
   assert.equal(d.querySelector('textarea').value, 'Owner suggestion for s1');
   d.querySelector('#lock').click();
@@ -56,6 +60,6 @@ const tick = () => new Promise(resolve => setTimeout(resolve, 20));
   assert.equal(d.querySelector('fieldset').disabled, true);
   assert.equal(d.querySelector('#save').disabled, true);
   assert.deepEqual(errors, []);
-  console.log('PASS: 20 tabs render, full skeleton visible, per-tab feedback survives navigation, 21 decisions save and lock in mock DOM. No live Owner state touched.');
+  console.log('PASS: all revised tabs and requirement questions render, three visual blueprint wireframes exist, suggestions survive navigation and all responses save/lock in mock DOM. No live Owner state touched.');
   dom.window.close();
 })().catch(error => {console.error(error); process.exitCode = 1; dom.window.close();});

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from threading import Lock
 
 ROOT = Path(__file__).resolve().parent
-STATE = Path(os.environ.get('BOOK_QNA_STATE', '.cache/book-builder-083/decisions.json')).resolve()
+STATE = Path(os.environ.get('BOOK_QNA_STATE', '.cache/book-builder-084/decisions.json')).resolve()
 QUESTIONS = json.loads((ROOT / 'questions.json').read_text())
 MUTEX = Lock()
 

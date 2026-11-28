@@ -30,8 +30,9 @@
       "Producer quality report, uncertainty list and immutable backup references"
     ],
     "checks": [
-      "Page order/count, block coverage, PDF-to-text fidelity separately",
-      "Restore/resume and cache identity; no source changes"
+      "PAGE/BLOCK COVERAGE: compare PDF sheet count/order with page ledger; enumerate missing, duplicated, unreadable and image-only regions. Output exact page IDs; any unexplained omission fails.",
+      "FIDELITY: compare rendered originals with native/OCR text, focusing Hindi matras/conjuncts, numbers, negation, columns, tables and captions. Record correction evidence and error scope; never call sampling exhaustive.",
+      "REPRODUCIBILITY: resume a deliberately interrupted TEST run from cache/config; rebuild transcript and check accepted snapshot/hash where deterministic. No test against Owner production data."
     ],
     "gate": "Independent extraction/fidelity review at the required coverage level; defects held explicitly. Conversion does not mean topic utilization."
   },
@@ -40,7 +41,7 @@
     "title": "Validation / Source preparation",
     "kind": "validation",
     "parent": "source",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: source demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: Hindi body missing while watermark text was extracted\nIMPROVEMENT: Route affected page to verified hin+eng OCR, compare original page, reassemble and recheck coverage.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
+    "out": "ILLUSTRATIVE REVIEW / NOT EXECUTED ACCEPTANCE\nStage: Source preparation\nFinding: Hindi body missing while watermark text was extracted\nSuggested improvement/repair: Route affected page to verified hin+eng OCR, compare original page, reassemble and recheck coverage.\nProducer disposition: proposal only, not an actual adopted change.\nRequired retest: see the explicit test protocols below; exact evidence and non-author identity required.\nGate: BLOCKED / DEMONSTRATION. No independent production sign-off claimed.",
     "inputs": [
       "Exact submitted version plus original inputs/source evidence",
       "Producer checks, applicable criteria and reviewer authorship/conflict record"
@@ -52,24 +53,29 @@
       "Non-author retests changed material and dependencies; authority records gate/next cursor."
     ],
     "tools": [
-      "Stage-specific methods: pypdf: metadata/native text probe; does not OCR.",
-      "Stage-specific methods: PyMuPDF if licensing approved, or approved renderer + pdfplumber for layout inspection.",
-      "Stage-specific methods: Tesseract hin+eng only with installed language data; benchmark exact Devanagari-capable alternatives.",
-      "Stage-specific methods: Local filesystem/hash manifest/checkpoint code; no cloud upload without permission.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
+      "pypdf: metadata/native text probe; does not OCR.",
+      "PyMuPDF if licensing approved, or approved renderer + pdfplumber for layout inspection.",
+      "Tesseract hin+eng only with installed language data; benchmark exact Devanagari-capable alternatives.",
+      "Local filesystem/hash manifest/checkpoint code; no cloud upload without permission.",
+      "Independent source/manual testing plus relevant deterministic checks; record actual version, command/config, evidence and unchecked scope."
     ],
     "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
+      "For Source preparation: what finding would falsify the producer\u2019s completion claim?",
+      "Which exact source/output revision was inspected, by whom, and was that reviewer independent?",
+      "Which test is exhaustive, which is sampled, and why is that scope sufficient for the agreed criterion?",
+      "What factual/teaching/visual defect remains? What better approach should be proposed even if no defect is found?",
+      "Which suggestions were adopted, rejected or deferred, and what evidence supports the disposition?",
+      "After repair, which checks/dependent artifacts must be retested? Does any prior sign-off become stale?",
+      "Does the evidence actually satisfy the next-step criteria, or is the honest verdict BLOCKED / NOT_RUN / PENDING?"
     ],
     "outputs": [
       "Full findings/improvement/disposition report",
       "Repair diff, exact retest evidence and version-bound gate decision"
     ],
     "checks": [
-      "Page order/count, block coverage, PDF-to-text fidelity separately",
-      "Restore/resume and cache identity; no source changes"
+      "PAGE/BLOCK COVERAGE: compare PDF sheet count/order with page ledger; enumerate missing, duplicated, unreadable and image-only regions. Output exact page IDs; any unexplained omission fails.",
+      "FIDELITY: compare rendered originals with native/OCR text, focusing Hindi matras/conjuncts, numbers, negation, columns, tables and captions. Record correction evidence and error scope; never call sampling exhaustive.",
+      "REPRODUCIBILITY: resume a deliberately interrupted TEST run from cache/config; rebuild transcript and check accepted snapshot/hash where deterministic. No test against Owner production data."
     ],
     "gate": "Independent extraction/fidelity review at the required coverage level; defects held explicitly. Conversion does not mean topic utilization.",
     "defect": "Hindi body missing while watermark text was extracted",
@@ -106,8 +112,9 @@
       "Coverage matrix, scope/gap decisions, node registry and reviewed Owner skeleton snapshot"
     ],
     "checks": [
-      "Every level visibly identifiable; compare sources \u2194 hierarchy",
-      "No duplicate IDs/orphans, omitted topics or unsupported closure"
+      "HIERARCHY: parse full outline/registry; assert unique stable IDs, valid parents, no orphan nodes and visible chapter/topic/subtopic/heading relationships. Inspect the whole document, not just machine schema.",
+      "COVERAGE: reviewer maps every selected relevant source region and syllabus requirement to a node/disposition, then checks each node back against actual source support. List unsupported/missing regions; counts alone cannot pass.",
+      "STRUCTURE: challenge duplicates, misplaced branches, prerequisites and depth with concrete source examples; repair smallest affected branch, retest both mapping directions and obtain Owner revision approval."
     ],
     "gate": "Whole-book independent coverage/structure review, improvements disposed, repairs retested and explicit Owner skeleton approval before Step 2."
   },
@@ -116,7 +123,7 @@
     "title": "Validation / Step 1 / Complete empty skeleton",
     "kind": "validation",
     "parent": "s1",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: s1 demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: Initial candidate combined all 1757\u20131765 material under one broad heading\nIMPROVEMENT: Split military events from the Diwani arrangement; add the qualification heading visible in the corrected outline.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
+    "out": "ILLUSTRATIVE REVIEW / NOT EXECUTED ACCEPTANCE\nStage: Step 1 / Complete empty skeleton\nFinding: Initial candidate combined all 1757\u20131765 material under one broad heading\nSuggested improvement/repair: Split military events from the Diwani arrangement; add the qualification heading visible in the corrected outline.\nProducer disposition: proposal only, not an actual adopted change.\nRequired retest: see the explicit test protocols below; exact evidence and non-author identity required.\nGate: BLOCKED / DEMONSTRATION. No independent production sign-off claimed.",
     "inputs": [
       "Exact submitted version plus original inputs/source evidence",
       "Producer checks, applicable criteria and reviewer authorship/conflict record"
@@ -128,23 +135,28 @@
       "Non-author retests changed material and dependencies; authority records gate/next cursor."
     ],
     "tools": [
-      "Stage-specific methods: Markdown/JSON hierarchy registry and stable node IDs.",
-      "Stage-specific methods: Local source search/extraction plus actual PDF image inspection for doubtful regions.",
-      "Stage-specific methods: Schema checks, duplicate-ID and broken-link tests; AI synthesis for grouping, not proof of completeness.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
+      "Markdown/JSON hierarchy registry and stable node IDs.",
+      "Local source search/extraction plus actual PDF image inspection for doubtful regions.",
+      "Schema checks, duplicate-ID and broken-link tests; AI synthesis for grouping, not proof of completeness.",
+      "Independent source/manual testing plus relevant deterministic checks; record actual version, command/config, evidence and unchecked scope."
     ],
     "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
+      "For Step 1 / Complete empty skeleton: what finding would falsify the producer\u2019s completion claim?",
+      "Which exact source/output revision was inspected, by whom, and was that reviewer independent?",
+      "Which test is exhaustive, which is sampled, and why is that scope sufficient for the agreed criterion?",
+      "What factual/teaching/visual defect remains? What better approach should be proposed even if no defect is found?",
+      "Which suggestions were adopted, rejected or deferred, and what evidence supports the disposition?",
+      "After repair, which checks/dependent artifacts must be retested? Does any prior sign-off become stale?",
+      "Does the evidence actually satisfy the next-step criteria, or is the honest verdict BLOCKED / NOT_RUN / PENDING?"
     ],
     "outputs": [
       "Full findings/improvement/disposition report",
       "Repair diff, exact retest evidence and version-bound gate decision"
     ],
     "checks": [
-      "Every level visibly identifiable; compare sources \u2194 hierarchy",
-      "No duplicate IDs/orphans, omitted topics or unsupported closure"
+      "HIERARCHY: parse full outline/registry; assert unique stable IDs, valid parents, no orphan nodes and visible chapter/topic/subtopic/heading relationships. Inspect the whole document, not just machine schema.",
+      "COVERAGE: reviewer maps every selected relevant source region and syllabus requirement to a node/disposition, then checks each node back against actual source support. List unsupported/missing regions; counts alone cannot pass.",
+      "STRUCTURE: challenge duplicates, misplaced branches, prerequisites and depth with concrete source examples; repair smallest affected branch, retest both mapping directions and obtain Owner revision approval."
     ],
     "gate": "Whole-book independent coverage/structure review, improvements disposed, repairs retested and explicit Owner skeleton approval before Step 2.",
     "defect": "Initial candidate combined all 1757\u20131765 material under one broad heading",
@@ -181,8 +193,9 @@
       "Complete placement/disposition ledger and gap/conflict list; checked backup snapshot"
     ],
     "checks": [
-      "Source fidelity vs block accounting checked separately",
-      "All attribution/locators and source-to-destination joins resolve"
+      "TEXT FIDELITY: compare each required passage/fragment with the exact original PDF/transcript block at agreed exhaustive scope. Verify negation, qualifications, Hindi, tables and captions; record inspected IDs and failures.",
+      "ACCOUNTING: join source ledger to placement/disposition ledger; enumerate unaccounted blocks, missing fragments and invalid destination IDs. One block copied twice must not count as two covered originals.",
+      "PLACEMENT: independent reviewer reads passage plus surrounding context and target heading scope. Flag broad/wrong destinations and lost context; repair and rerun mapping and source checks."
     ],
     "gate": "Whole-book Step 2 reviewed to required fidelity/accounting scope; wrong placements repaired; consequential defects resolved; independent retest. Research gaps may pass forward explicitly, not unchecked omissions."
   },
@@ -191,7 +204,7 @@
     "title": "Validation / Step 2 / Attributed source placement",
     "kind": "validation",
     "parent": "s2",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: s2 demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: C01 was omitted as if it repeated B02\nIMPROVEMENT: Restore C01 under the revenue-versus-all-powers heading and update the source ledger; check B01 split retains both fragments.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
+    "out": "ILLUSTRATIVE REVIEW / NOT EXECUTED ACCEPTANCE\nStage: Step 2 / Attributed source placement\nFinding: C01 was omitted as if it repeated B02\nSuggested improvement/repair: Restore C01 under the revenue-versus-all-powers heading and update the source ledger; check B01 split retains both fragments.\nProducer disposition: proposal only, not an actual adopted change.\nRequired retest: see the explicit test protocols below; exact evidence and non-author identity required.\nGate: BLOCKED / DEMONSTRATION. No independent production sign-off claimed.",
     "inputs": [
       "Exact submitted version plus original inputs/source evidence",
       "Producer checks, applicable criteria and reviewer authorship/conflict record"
@@ -203,23 +216,28 @@
       "Non-author retests changed material and dependencies; authority records gate/next cursor."
     ],
     "tools": [
-      "Stage-specific methods: Local Markdown parser, block ledger and heading registry; deterministic placement records.",
-      "Stage-specific methods: Source viewer for exact PDF comparison; Hindi OCR repairs only with observed evidence.",
-      "Stage-specific methods: Schema/reference checks and coverage reports; semantic matching proposes, review confirms.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
+      "Local Markdown parser, block ledger and heading registry; deterministic placement records.",
+      "Source viewer for exact PDF comparison; Hindi OCR repairs only with observed evidence.",
+      "Schema/reference checks and coverage reports; semantic matching proposes, review confirms.",
+      "Independent source/manual testing plus relevant deterministic checks; record actual version, command/config, evidence and unchecked scope."
     ],
     "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
+      "For Step 2 / Attributed source placement: what finding would falsify the producer\u2019s completion claim?",
+      "Which exact source/output revision was inspected, by whom, and was that reviewer independent?",
+      "Which test is exhaustive, which is sampled, and why is that scope sufficient for the agreed criterion?",
+      "What factual/teaching/visual defect remains? What better approach should be proposed even if no defect is found?",
+      "Which suggestions were adopted, rejected or deferred, and what evidence supports the disposition?",
+      "After repair, which checks/dependent artifacts must be retested? Does any prior sign-off become stale?",
+      "Does the evidence actually satisfy the next-step criteria, or is the honest verdict BLOCKED / NOT_RUN / PENDING?"
     ],
     "outputs": [
       "Full findings/improvement/disposition report",
       "Repair diff, exact retest evidence and version-bound gate decision"
     ],
     "checks": [
-      "Source fidelity vs block accounting checked separately",
-      "All attribution/locators and source-to-destination joins resolve"
+      "TEXT FIDELITY: compare each required passage/fragment with the exact original PDF/transcript block at agreed exhaustive scope. Verify negation, qualifications, Hindi, tables and captions; record inspected IDs and failures.",
+      "ACCOUNTING: join source ledger to placement/disposition ledger; enumerate unaccounted blocks, missing fragments and invalid destination IDs. One block copied twice must not count as two covered originals.",
+      "PLACEMENT: independent reviewer reads passage plus surrounding context and target heading scope. Flag broad/wrong destinations and lost context; repair and rerun mapping and source checks."
     ],
     "gate": "Whole-book Step 2 reviewed to required fidelity/accounting scope; wrong placements repaired; consequential defects resolved; independent retest. Research gaps may pass forward explicitly, not unchecked omissions.",
     "defect": "C01 was omitted as if it repeated B02",
@@ -227,19 +245,20 @@
   },
   {
     "id": "s3",
-    "title": "Step 3 / Complete arranged data",
+    "title": "Step 3 / Teach the topic as a connected story",
     "kind": "step",
-    "out": "CHAPTER 1: COMPANY EXPANSION IN BENGAL\n1.1 Political and military expansion\n  1.1.1 Plassey / The event in 1757\n    Event: Battle of Plassey. Year: 1757.\n    Overlapping statements in A01 and B01a reconciled into one record.\n    Political consequences: RESEARCH REQUIRED, not supplied by these fixtures.\n  1.1.2 Buxar / The event in 1764\n    Event: Battle of Buxar. Year: 1764.\n    Overlapping statements in A02 and B01b reconciled into one record.\n    Distinction: a different event, seven years after Plassey.\n\nCHAPTER 2: REVENUE AUTHORITY AND ADMINISTRATION\n2.1 The Diwani grant\n  2.1.1 The arrangement in 1765\n    Grantor: Shah Alam II.\n    Recipient: East India Company.\n    Territory named in the fixture: Bengal, Bihar and Orissa.\n    Authority: Diwani / revenue authority.\n    Essential qualification: do not equate the grant with every governing power.\n    Order: Plassey (1757) \u2192 Buxar (1764) \u2192 Diwani grant (1765).\n    Caution: chronology alone does not prove the full causal explanation.\n2.2 Administrative consequences\n    Missing question: how were revenue authority and administrative responsibility divided in practice?\n    Research action: inspect authorized operative instruments and reliable scholarship;\n    extract exact support, resolve differences, add reviewed material to this node.\n    Status: RESEARCH PENDING. No purported research result has been invented.\n\nThis is arranged data, NOT the final teacher-style text.\nVisible repetitive DA/DB/DC tags removed; private mapping retained.\nA production Step 3 cannot pass with these consequential gaps open.",
+    "out": "CHAPTER 2 / How a revenue grant fits the expansion of Company power\n\nStart with a question: when a company gains the right to collect revenue, has it necessarily acquired every power of government? Not automatically. That distinction is essential to understanding the Diwani grant.\n\nKeep three moments separate. Plassey took place in 1757. Buxar followed in 1764. In 1765, Shah Alam II granted the East India Company the Diwani of Bengal, Bihar and Orissa. These dates give us an order, but an order is not yet an explanation. A proper account must explain the political connections between these developments instead of presenting a string of dates as the whole story.\n\nNow return to the central distinction. The grant concerned revenue authority. Saying only that the Company \u201cgot Bengal\u201d would hide what the grant actually concerned and would encourage the reader to mistake revenue rights for every governing power. The full lesson must then explain how revenue authority related to administrative responsibility in practice.\n\nRESEARCH GAP: these authored fixture sources do not establish that practical arrangement or the full consequences of the battles. That part of the lesson is deliberately withheld pending actual source inspection. No production acceptance is possible with it missing.\n\nSTYLE DEMONSTRATION, NOT A COMPLETE LESSON\nThe example shows question -> chronology -> distinction -> mechanism to investigate.\nIt does not prescribe a compulsory pattern for every topic. No invented eyewitness,\nhistorical dialogue, motives or researched facts are presented as evidence.\nAll required facts and qualifications must survive in the actual full lesson.",
     "inputs": [
-      "Verified Step 2 collection and all gap/conflict records",
-      "Authorized research access and previous gate evidence"
+      "Checked Step 2 source passages, complete hierarchy and provenance",
+      "Explicit gaps/disagreements, learner needs and approved research sources; no assumption that copied text alone is complete"
     ],
     "actions": [
-      "Read all related passages; identify distinct facts and qualifications before merging.",
-      "Reconcile repetitions with original-to-retained mapping; investigate actual disagreements.",
-      "Form precise gap questions and inspect authorized sources; prefer primary evidence for operative claims.",
-      "Arrange completed data by chronology/concept under stable nodes; preserve uncertainty, not invented certainty.",
-      "Remove repetitive visible source tags but retain private passage provenance; submit full omission/research review."
+      "Read all actual source passages under the topic and nearby nodes; identify the central question and knowledge required to understand it.",
+      "Reconcile repetitions and conflicts privately; retain every distinct relevant fact/qualification. Research precise gaps from authorized actual sources.",
+      "Plan a natural explanatory thread: what happened, why, how it worked, who was affected and why distinctions matter. Choose structure for this topic, not a repeated AI template.",
+      "Write as a knowledgeable teacher explaining to the agreed learner: connected paragraphs, grounded narrative and useful examples, not a rewritten fact list. No fabricated history or forced dramatic scene.",
+      "Compare the full source/research ledger to the story, repair missing facts/causes/exceptions, and keep private evidence links when visible book labels disappear.",
+      "Independently check factual fidelity AND actual teaching/transfer quality; repair/retest before blueprint. Research/reconciliation are internal work, not an extra compulsory reader-facing stage."
     ],
     "tools": [
       "Claim/qualification and source-block mapping records; local diff/traceability tools.",
@@ -247,26 +266,31 @@
       "Chronology/quantity/reference checks plus independent substantive source review."
     ],
     "questions": [
-      "Which unique qualification would disappear if these passages merge?",
-      "Is the difference a real conflict or a difference in scope/edition?",
-      "What exact evidence closes the gap? Does chronology alone support the claimed cause?"
+      "What should the learner understand, not just memorize, at the end? What is the real question driving this topic?",
+      "Which event or mechanism connects these facts, and what evidence establishes that link?",
+      "What prerequisite does the learner lack? Which concrete example would make the mechanism understandable?",
+      "Does this sound like a teacher explaining, or like an AI listing facts with connecting words?",
+      "What source qualification or unique perspective was lost while making it flow? Is a scene/analogy falsely presented as fact?",
+      "Can an independent reader explain why/how and apply the distinction to a new case?"
     ],
     "outputs": [
-      "Complete reconciled/researched arranged data, distinct from teacher prose",
-      "Source-to-data map, research outcomes, disagreements, omissions/dispositions and backup"
+      "Full teacher-style storytelling text under the book hierarchy, with complete required factual coverage",
+      "Private source/research-to-passage map, gap/conflict dispositions and factual plus teaching review evidence"
     ],
     "checks": [
-      "Compare every relevant Step 2 input to retained/qualified/dispositioned output",
-      "Research claim support, names/dates/limits and unresolved gap status"
+      "FACTUAL/OMISSION AUDIT: map every unique relevant Step 2 fact/qualification and research claim to the teacher passage or reviewed exclusion. Independently retrieve risky sources; unsupported additions/missing qualifications fail.",
+      "TEACHING TEST: cold reader answers why/how questions, explains central distinctions and attempts a new evidence-grounded transfer case. Compare reasoning to a source-grounded rubric; factual recall alone cannot pass.",
+      "STYLE/COHERENCE REVIEW: reviewer identifies disconnected fact lists, generic AI filler, forced hooks, unexplained prerequisites and false narrative certainty. Record passage-specific suggestions, revise, then retest coverage and understanding.",
+      "OWNER STYLE VERDICT: show a complete representative treatment, not a tiny hook paragraph. Owner accepts/rejects style separately from source truth; no artificial word limit or mandatory story formula."
     ],
-    "gate": "Consequential research gaps resolved or explicitly withheld by authorized decision; no unsupported addition or silent loss; independent repair/retest. THIS fixture remains blocked."
+    "gate": "Complete evidence-supported teacher explanation; no consequential unreviewed factual gap, unsupported motive or omitted qualification; independent factual/omission AND teaching/transfer review, repair/retest. Owner judges the sample style before scale. The shown fixture remains incomplete."
   },
   {
     "id": "v-s3",
-    "title": "Validation / Step 3 / Complete arranged data",
+    "title": "Validation / Step 3 teaching, facts and completeness",
     "kind": "validation",
     "parent": "s3",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: s3 demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: Merge draft said the Company acquired all governing powers\nIMPROVEMENT: Replace with the limited revenue-authority record, retain C01 qualification, and research the unresolved administrative arrangement.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
+    "out": "ILLUSTRATIVE REVIEW / NOT EXECUTED ACCEPTANCE\nStage: Step 3 / Teach the topic as a connected story\nFinding: A factually correct chronology was presented as teaching, without explaining the revenue-versus-government distinction or checking a learner\u2019s understanding.\nSuggested improvement/repair: Rewrite around the learner\u2019s central question, explain the distinction, preserve dates and qualifications, and test comprehension separately from factual correctness. Missing mechanism evidence still blocks completeness.\nProducer disposition: proposal only, not an actual adopted change.\nRequired retest: see the explicit test protocols below; exact evidence and non-author identity required.\nGate: BLOCKED / DEMONSTRATION. No independent production sign-off claimed.",
     "inputs": [
       "Exact submitted version plus original inputs/source evidence",
       "Producer checks, applicable criteria and reviewer authorship/conflict record"
@@ -278,117 +302,49 @@
       "Non-author retests changed material and dependencies; authority records gate/next cursor."
     ],
     "tools": [
-      "Stage-specific methods: Claim/qualification and source-block mapping records; local diff/traceability tools.",
-      "Stage-specific methods: Authorized source retrieval and original document inspection; no invented research citations.",
-      "Stage-specific methods: Chronology/quantity/reference checks plus independent substantive source review.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
+      "Claim/qualification and source-block mapping records; local diff/traceability tools.",
+      "Authorized source retrieval and original document inspection; no invented research citations.",
+      "Chronology/quantity/reference checks plus independent substantive source review.",
+      "Independent source/manual testing plus relevant deterministic checks; record actual version, command/config, evidence and unchecked scope."
     ],
     "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
+      "For Step 3 / Teach the topic as a connected story: what finding would falsify the producer\u2019s completion claim?",
+      "Which exact source/output revision was inspected, by whom, and was that reviewer independent?",
+      "Which test is exhaustive, which is sampled, and why is that scope sufficient for the agreed criterion?",
+      "What factual/teaching/visual defect remains? What better approach should be proposed even if no defect is found?",
+      "Which suggestions were adopted, rejected or deferred, and what evidence supports the disposition?",
+      "After repair, which checks/dependent artifacts must be retested? Does any prior sign-off become stale?",
+      "Does the evidence actually satisfy the next-step criteria, or is the honest verdict BLOCKED / NOT_RUN / PENDING?"
     ],
     "outputs": [
       "Full findings/improvement/disposition report",
       "Repair diff, exact retest evidence and version-bound gate decision"
     ],
     "checks": [
-      "Compare every relevant Step 2 input to retained/qualified/dispositioned output",
-      "Research claim support, names/dates/limits and unresolved gap status"
+      "FACTUAL/OMISSION AUDIT: map every unique relevant Step 2 fact/qualification and research claim to the teacher passage or reviewed exclusion. Independently retrieve risky sources; unsupported additions/missing qualifications fail.",
+      "TEACHING TEST: cold reader answers why/how questions, explains central distinctions and attempts a new evidence-grounded transfer case. Compare reasoning to a source-grounded rubric; factual recall alone cannot pass.",
+      "STYLE/COHERENCE REVIEW: reviewer identifies disconnected fact lists, generic AI filler, forced hooks, unexplained prerequisites and false narrative certainty. Record passage-specific suggestions, revise, then retest coverage and understanding.",
+      "OWNER STYLE VERDICT: show a complete representative treatment, not a tiny hook paragraph. Owner accepts/rejects style separately from source truth; no artificial word limit or mandatory story formula."
     ],
-    "gate": "Consequential research gaps resolved or explicitly withheld by authorized decision; no unsupported addition or silent loss; independent repair/retest. THIS fixture remains blocked.",
-    "defect": "Merge draft said the Company acquired all governing powers",
-    "repair": "Replace with the limited revenue-authority record, retain C01 qualification, and research the unresolved administrative arrangement."
-  },
-  {
-    "id": "s4",
-    "title": "Teacher writing / Separate transformation",
-    "kind": "step",
-    "out": "CHAPTER 1 / From separate events to a sequence\n\nPlassey and Buxar must not be treated as two names for one event. Plassey took place in 1757; Buxar followed in 1764. Keeping them separate is the first step toward understanding the expansion of Company power. But dates alone do not explain that expansion: the political consequences of each event still need a verified account.\n\nCHAPTER 2 / What did the Diwani grant mean?\n\nIn 1765, Shah Alam II granted the Company the Diwani of Bengal, Bihar and Orissa. The key idea is revenue authority. That is more precise than saying the Company simply acquired every power of government at once.\n\nThink of two questions: who has authority to collect revenue, and who carries out the other responsibilities of government? They are related, but not identical. A complete explanation must show how those responsibilities operated in this particular historical arrangement, using verified evidence rather than treating an analogy as proof.\n\nTEACHING-WRITING DEMONSTRATION ONLY\nThe unresolved research in Step 3 means this text is an isolated draft demonstration,\nnot an eligible production result. Political mechanisms, arrangements and consequences\ncannot be marked complete from these fixture paragraphs. No historical dialogue invented.",
-    "inputs": [
-      "Accepted complete arranged data and learner/prerequisite questions",
-      "Original teaching requirements and evidence map"
-    ],
-    "actions": [
-      "Plan explanation sequence without rewriting away facts; retain the approved knowledge coverage.",
-      "Write connected causes/mechanisms/consequences with essential qualifications in the main prose.",
-      "Use grounded storytelling and labelled analogy, not fabricated historical conversations or motives.",
-      "Check each data item against passages; develop evidence-grounded transfer/assessment questions.",
-      "Review factual fidelity and teaching/transfer separately; repair and retest."
-    ],
-    "tools": [
-      "Versioned text editor/Markdown and data-to-passage omission map.",
-      "AI drafting/critique within actual approved provider permissions.",
-      "Terminology, reading-order and links checks; human/non-author substantive teaching review."
-    ],
-    "questions": [
-      "Can a learner explain why and how, rather than repeat dates?",
-      "Does this analogy illuminate without becoming false historical evidence?",
-      "What fact, exception or regional perspective was lost in the rewrite?"
-    ],
-    "outputs": [
-      "Full teacher-style text, not summary cards",
-      "Data-to-passage mapping, assessments, private provenance and review reports"
-    ],
-    "checks": [
-      "Factual omission/qualification review, misconception and transfer probes",
-      "No fixed word caps, forced boxes, image quota or loss of scope"
-    ],
-    "gate": "Validated factual and teaching treatment with improvements/repairs/retest; unresolved upstream gaps prevent production acceptance."
-  },
-  {
-    "id": "v-s4",
-    "title": "Validation / Teacher writing / Separate transformation",
-    "kind": "validation",
-    "parent": "s4",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: s4 demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: Engaging rewrite implied one battle immediately transferred every power\nIMPROVEMENT: Restore event distinctions and legal qualification; compare every arranged-data item to revised prose.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
-    "inputs": [
-      "Exact submitted version plus original inputs/source evidence",
-      "Producer checks, applicable criteria and reviewer authorship/conflict record"
-    ],
-    "actions": [
-      "Independently reproduce/check the relevant source-to-output relationships.",
-      "Record findings with locations/evidence and suggest improvements, not only syntax errors.",
-      "Producer dispositions every suggestion, repairs accepted findings and records affected versions.",
-      "Non-author retests changed material and dependencies; authority records gate/next cursor."
-    ],
-    "tools": [
-      "Stage-specific methods: Versioned text editor/Markdown and data-to-passage omission map.",
-      "Stage-specific methods: AI drafting/critique within actual approved provider permissions.",
-      "Stage-specific methods: Terminology, reading-order and links checks; human/non-author substantive teaching review.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
-    ],
-    "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
-    ],
-    "outputs": [
-      "Full findings/improvement/disposition report",
-      "Repair diff, exact retest evidence and version-bound gate decision"
-    ],
-    "checks": [
-      "Factual omission/qualification review, misconception and transfer probes",
-      "No fixed word caps, forced boxes, image quota or loss of scope"
-    ],
-    "gate": "Validated factual and teaching treatment with improvements/repairs/retest; unresolved upstream gaps prevent production acceptance.",
-    "defect": "Engaging rewrite implied one battle immediately transferred every power",
-    "repair": "Restore event distinctions and legal qualification; compare every arranged-data item to revised prose."
+    "gate": "Complete evidence-supported teacher explanation; no consequential unreviewed factual gap, unsupported motive or omitted qualification; independent factual/omission AND teaching/transfer review, repair/retest. Owner judges the sample style before scale. The shown fixture remains incomplete.",
+    "defect": "A factually correct chronology was presented as teaching, without explaining the revenue-versus-government distinction or checking a learner\u2019s understanding.",
+    "repair": "Rewrite around the learner\u2019s central question, explain the distinction, preserve dates and qualifications, and test comprehension separately from factual correctness. Missing mechanism evidence still blocks completeness."
   },
   {
     "id": "s5",
-    "title": "Visual blueprint / Explain the design",
+    "title": "Visual blueprint / Compare alternative ways",
     "kind": "step",
-    "out": "EXAMPLE BRIEF BENGAL-V01\nPurpose: distinguish chronological sequence from a claim of complete causation.\nPlacement: beside the reviewed event-sequence explanation.\nForm: three dated nodes (1757, 1764, 1765), not a fabricated battle scene.\nLabels: Plassey / Buxar / Diwani grant.\nMandatory qualification: chronology shown; causal mechanisms require the accompanying verified prose.\nEquivalent text: the three events and their order written in full.\nAlternative: a table comparing event/date/type; choose if it teaches the distinctions better.\nSource bindings: retained event records -> actual source evidence in production.\nRights: original diagram; any external imagery requires separate provenance/permission.\nStatus: DEMO BRIEF, upstream content not accepted.",
+    "out": "VISUAL QUESTION\nHow can the reader distinguish event order from the kind of authority involved?\n\nOPTION A / Layered comparison SVG\nCanvas: responsive viewBox 0 0 1000 600, not a fixed raster export requirement.\nTop band: dated event sequence; lower band: event / authority / qualification comparison.\nComponents: text labels, nodes, two clearly labelled comparison regions, source-bound captions.\nRisk: crowded text. Test narrow reading and move long explanation into adjacent prose.\nBest for: comparing several distinctions together.\n\nOPTION B / Explanatory three-scene SVG\nPanel 1: dates/order; panel 2: revenue authority; panel 3: the limits of the simplified statement.\nEach panel answers a different question, uses short labels and has full equivalent prose.\nUse symbolic reconstruction, not a fake eyewitness depiction or invented dialogue.\nBest for: guided sequential explanation.\n\nOPTION C / SVG-led composition with inspected imagery\nSVG arranges one or more relevant document/map/image crops alongside labels and overlays.\nEach raster element needs actual source/rights, crop coordinates, caption and meaningful purpose.\nNo image is available in this fixture: image slots are blueprints, not generated/archival assets.\nBest for: examining evidence, geography or a source feature when actual authorized material exists.\n\nOPTION D / No image: text plus structured comparison\nUse if all visual alternatives are less clear than the prose/table.\nNo quota requires an image.\n\nFor EACH option record: exact learner question, text/input revision, component/scene order,\ncontent/source bindings, SVG grouping/viewBox/layer plan, raster needs, alt/equivalent text,\nresponsive/print treatment, rights, tool route, tests, estimated effort and weaknesses.\n\nBuild a bounded representative set after review, compare actual rendered results, then\nOwner selects an option, requests a hybrid or rejects all. Do not silently select for Owner.\nNo option is accepted by these descriptions alone.",
     "inputs": [
       "Validated teacher text and evidence; learner question",
       "Approved visual/source/rights/cost constraints"
     ],
     "actions": [
-      "Find where prose would benefit from a visual; define the exact question it answers.",
-      "Compare useful forms; select by question, not a quota.",
-      "Specify labels, scene honesty, sources, layout and equivalent text.",
-      "Review against text, misleading implications and accessible/print alternatives."
+      "Read validated Step 3 text and identify the exact explanatory job, without deleting material to make room for an image.",
+      "Produce several genuinely different suitable form/scene plans, including pure SVG and purposeful raster-inside-SVG when warranted; do not force all topics into the same options.",
+      "For each alternative specify dimensions/viewBox, scene/component/layer hierarchy, exact labels, source/claim bindings, visual grammar, image/crop requirements and equivalent text.",
+      "Check rights/provider permissions, misleading implications, mobile/print/accessibility and feasibility before generating costly assets.",
+      "Implement bounded candidate renders from eligible briefs, show alternatives side by side only in the UI (separate asset files), record tradeoffs and get Owner selection/hybrid/reject decision."
     ],
     "tools": [
       "SVG/layout specification; optional approved diagram tools.",
@@ -396,17 +352,20 @@
       "Real/AI imagery only with approved capability, purpose and permissions."
     ],
     "questions": [
-      "What does the learner understand better because of this visual?",
-      "Could an arrow falsely imply causation?",
-      "Would a table or prose be clearer? Are reconstruction/generated elements labelled?"
+      "What specific question does each alternative answer better than prose?",
+      "What do we gain/lose with a sequence, comparison, scene, map, table or image-under-SVG composition?",
+      "Which facts/qualifications must remain in prose and which must appear visually?",
+      "Are multiple raster elements meaningful evidence/story components or unrelated collage?",
+      "What exactly will the Owner compare, and can they choose a hybrid or reject all?"
     ],
     "outputs": [
       "Reviewed visual briefs, alternatives and layout plan",
       "Equivalent-text, source/rights and risk records"
     ],
     "checks": [
-      "Question-to-form fit, factual/visual honesty and text consistency",
-      "No decorative quota or shortened prose to fit a design"
+      "BRIEF COMPLETENESS: for every option verify learner question, exact source/text version, component labels/layers, alt text, raster source/rights, responsive/print plan and acceptance tests. Missing required evidence blocks production.",
+      "VISUAL HONESTY: non-author checks arrows, scale, scenes, maps and imagery for false causation/precision or invented historical evidence. Compare to equivalent prose; repair/review.",
+      "COMPARATIVE REVIEW: explain what each form teaches and loses. Ensure alternatives genuinely differ and are feasible; no Owner selection inferred from a model preference."
     ],
     "gate": "Independent design/accuracy/accessibility review and repair/retest; approved ready brief before production."
   },
@@ -415,7 +374,7 @@
     "title": "Validation / Visual blueprint / Explain the design",
     "kind": "validation",
     "parent": "s5",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: s5 demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: Connecting arrows could imply that dates alone establish full causation\nIMPROVEMENT: Use a qualified sequence diagram and add explicit text about missing causal explanation.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
+    "out": "ILLUSTRATIVE REVIEW / NOT EXECUTED ACCEPTANCE\nStage: Visual blueprint / Compare alternative ways\nFinding: Connecting arrows could imply that dates alone establish full causation\nSuggested improvement/repair: Use a qualified sequence diagram and add explicit text about missing causal explanation.\nProducer disposition: proposal only, not an actual adopted change.\nRequired retest: see the explicit test protocols below; exact evidence and non-author identity required.\nGate: BLOCKED / DEMONSTRATION. No independent production sign-off claimed.",
     "inputs": [
       "Exact submitted version plus original inputs/source evidence",
       "Producer checks, applicable criteria and reviewer authorship/conflict record"
@@ -427,23 +386,28 @@
       "Non-author retests changed material and dependencies; authority records gate/next cursor."
     ],
     "tools": [
-      "Stage-specific methods: SVG/layout specification; optional approved diagram tools.",
-      "Stage-specific methods: Rights/provenance register and contrast/print planning.",
-      "Stage-specific methods: Real/AI imagery only with approved capability, purpose and permissions.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
+      "SVG/layout specification; optional approved diagram tools.",
+      "Rights/provenance register and contrast/print planning.",
+      "Real/AI imagery only with approved capability, purpose and permissions.",
+      "Independent source/manual testing plus relevant deterministic checks; record actual version, command/config, evidence and unchecked scope."
     ],
     "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
+      "For Visual blueprint / Compare alternative ways: what finding would falsify the producer\u2019s completion claim?",
+      "Which exact source/output revision was inspected, by whom, and was that reviewer independent?",
+      "Which test is exhaustive, which is sampled, and why is that scope sufficient for the agreed criterion?",
+      "What factual/teaching/visual defect remains? What better approach should be proposed even if no defect is found?",
+      "Which suggestions were adopted, rejected or deferred, and what evidence supports the disposition?",
+      "After repair, which checks/dependent artifacts must be retested? Does any prior sign-off become stale?",
+      "Does the evidence actually satisfy the next-step criteria, or is the honest verdict BLOCKED / NOT_RUN / PENDING?"
     ],
     "outputs": [
       "Full findings/improvement/disposition report",
       "Repair diff, exact retest evidence and version-bound gate decision"
     ],
     "checks": [
-      "Question-to-form fit, factual/visual honesty and text consistency",
-      "No decorative quota or shortened prose to fit a design"
+      "BRIEF COMPLETENESS: for every option verify learner question, exact source/text version, component labels/layers, alt text, raster source/rights, responsive/print plan and acceptance tests. Missing required evidence blocks production.",
+      "VISUAL HONESTY: non-author checks arrows, scale, scenes, maps and imagery for false causation/precision or invented historical evidence. Compare to equivalent prose; repair/review.",
+      "COMPARATIVE REVIEW: explain what each form teaches and loses. Ensure alternatives genuinely differ and are feasible; no Owner selection inferred from a model preference."
     ],
     "gate": "Independent design/accuracy/accessibility review and repair/retest; approved ready brief before production.",
     "defect": "Connecting arrows could imply that dates alone establish full causation",
@@ -451,17 +415,18 @@
   },
   {
     "id": "s6",
-    "title": "Assets / Inspect actual output",
+    "title": "Visual candidates / Render and let Owner choose",
     "kind": "step",
-    "out": "ACTUAL LOCAL SVG DEMONSTRATION appears above this record.\nThree event nodes are generated from the demonstration brief.\nNo raster photograph, historical scene or actual archival source is implied.\nProposed asset record: V01 -> brief BENGAL-V01 -> text event records.\nCaption/equivalent text must preserve the chronology-versus-causation warning.\nStatus: illustrative asset, not accepted production artwork.",
+    "out": "CANDIDATE COMPARISON / NOT YET A FULL SET\nCandidate A: local timeline SVG shown above. It only illustrates chronological sequence.\nCandidate B: three-scene SVG described in the blueprint; not rendered yet.\nCandidate C: SVG plus inspected imagery; blocked until suitable authorized images exist.\n\nHONEST STATUS\nDo not label A/B/C \u201ccompleted options\u201d because the briefs exist.\nCompare actually rendered candidate assets, factual equivalence, teaching benefit,\naccessibility, mobile/print and rights. Owner may select, combine, request repair or reject all.\nChosen option alone does not pass factual or accessibility review.\nThis fixture is incomplete; it demonstrates the selection workflow, not completed alternatives.",
     "inputs": [
       "Ready reviewed briefs, source bindings and permitted asset routes"
     ],
     "actions": [
-      "Create actual SVG/approved images from the brief; retain asset versions.",
-      "Inspect the rendered result, not merely its code or dimensions.",
-      "Check labels, equivalent text, contrast, small-screen/print legibility and factual implications.",
-      "Have non-author review; revise and retest against the exact brief/text revision."
+      "Implement eligible alternative briefs as separate actual assets with shared content/version basis.",
+      "Render each candidate in the same reading context; compare teaching effect rather than polish alone.",
+      "Validate source labels, narrative honesty, accessibility/mobile/print and rights independently; repair/retest candidates.",
+      "Show each option\u2019s actual output, strengths, limitations and test results. Capture Owner selection/hybrid/reject with asset revisions.",
+      "Integrate only the reviewed selected version; preserve alternatives/history, not fictitious completions."
     ],
     "tools": [
       "SVG plus HTML/CSS; actual browser render and print inspection.",
@@ -478,8 +443,9 @@
       "Render/source/rights/AT/print review evidence"
     ],
     "checks": [
-      "SVG validity, no unresolved references or script/external asset surprises",
-      "Rendered/manual checks and non-author factual review"
+      "SVG/ASSET CHECKS: parse XML, unique IDs, local references, viewBox and text alternatives; check no unintended scripts/tracking/external paths. These checks do not prove the visual is understandable.",
+      "RENDER CHECKS: inspect actual desktop/narrow-screen/zoom/print output, label collisions, contrast and grayscale meaning. Keyboard/screen-reader checks where interactive. Save actual observations, not just image dimensions.",
+      "FACTUAL/TEACHING CHECK: compare every label/scene/crop with approved brief and sources; non-author compares the alternatives and tests intended comprehension. Owner selects exact reviewed candidate revision."
     ],
     "gate": "Asset checks plus independent visual/AT/print findings resolved and retested; code pass alone insufficient."
   },
@@ -488,7 +454,7 @@
     "title": "Validation / Assets / Inspect actual output",
     "kind": "validation",
     "parent": "s6",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: s6 demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: Small text and colour-only differences make dates hard to read\nIMPROVEMENT: Increase label size, use text labels and equivalent prose; manually inspect small-screen/print outputs.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
+    "out": "ILLUSTRATIVE REVIEW / NOT EXECUTED ACCEPTANCE\nStage: Visual candidates / Render and let Owner choose\nFinding: Small text and colour-only differences make dates hard to read\nSuggested improvement/repair: Increase label size, use text labels and equivalent prose; manually inspect small-screen/print outputs.\nProducer disposition: proposal only, not an actual adopted change.\nRequired retest: see the explicit test protocols below; exact evidence and non-author identity required.\nGate: BLOCKED / DEMONSTRATION. No independent production sign-off claimed.",
     "inputs": [
       "Exact submitted version plus original inputs/source evidence",
       "Producer checks, applicable criteria and reviewer authorship/conflict record"
@@ -500,23 +466,28 @@
       "Non-author retests changed material and dependencies; authority records gate/next cursor."
     ],
     "tools": [
-      "Stage-specific methods: SVG plus HTML/CSS; actual browser render and print inspection.",
-      "Stage-specific methods: XML/ID/link checks and accessibility tools supplement manual testing.",
-      "Stage-specific methods: Authorized image provider only if genuinely needed; never assume free UI equals API access.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
+      "SVG plus HTML/CSS; actual browser render and print inspection.",
+      "XML/ID/link checks and accessibility tools supplement manual testing.",
+      "Authorized image provider only if genuinely needed; never assume free UI equals API access.",
+      "Independent source/manual testing plus relevant deterministic checks; record actual version, command/config, evidence and unchecked scope."
     ],
     "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
+      "For Visual candidates / Render and let Owner choose: what finding would falsify the producer\u2019s completion claim?",
+      "Which exact source/output revision was inspected, by whom, and was that reviewer independent?",
+      "Which test is exhaustive, which is sampled, and why is that scope sufficient for the agreed criterion?",
+      "What factual/teaching/visual defect remains? What better approach should be proposed even if no defect is found?",
+      "Which suggestions were adopted, rejected or deferred, and what evidence supports the disposition?",
+      "After repair, which checks/dependent artifacts must be retested? Does any prior sign-off become stale?",
+      "Does the evidence actually satisfy the next-step criteria, or is the honest verdict BLOCKED / NOT_RUN / PENDING?"
     ],
     "outputs": [
       "Full findings/improvement/disposition report",
       "Repair diff, exact retest evidence and version-bound gate decision"
     ],
     "checks": [
-      "SVG validity, no unresolved references or script/external asset surprises",
-      "Rendered/manual checks and non-author factual review"
+      "SVG/ASSET CHECKS: parse XML, unique IDs, local references, viewBox and text alternatives; check no unintended scripts/tracking/external paths. These checks do not prove the visual is understandable.",
+      "RENDER CHECKS: inspect actual desktop/narrow-screen/zoom/print output, label collisions, contrast and grayscale meaning. Keyboard/screen-reader checks where interactive. Save actual observations, not just image dimensions.",
+      "FACTUAL/TEACHING CHECK: compare every label/scene/crop with approved brief and sources; non-author compares the alternatives and tests intended comprehension. Owner selects exact reviewed candidate revision."
     ],
     "gate": "Asset checks plus independent visual/AT/print findings resolved and retested; code pass alone insufficient.",
     "defect": "Small text and colour-only differences make dates hard to read",
@@ -552,8 +523,9 @@
       "Build/deployment records, behaviour reports and Owner pilot decision"
     ],
     "checks": [
-      "Route/build/link/interaction tests and full content omission regression",
-      "Visual/keyboard/AT/print/offline/right-boundary checks separately"
+      "INTEGRATION: build/type checks, routes/API schemas, source-to-output links, semantic heading order and broken assets. Exercise actual browser save/navigation controls and errors; build success alone fails to prove behaviour.",
+      "READING/ACCESSIBILITY: keyboard path and focus, accessible names, meaningful reading order, text alternatives, responsive widths and zoom; screen-reader/manual inspection supplements automation.",
+      "CONTENT/PRIVACY: compare integrated text to accepted Step 3 snapshot; no missing paragraphs/captions. Test access boundary and verify no raw private textbook dumps are public. Inspect print/offline outputs if required."
     ],
     "gate": "Independent integrated-pilot tests repaired/retested and explicit Owner verdict on a complete pilot, not this slice."
   },
@@ -562,7 +534,7 @@
     "title": "Validation / Implementation / Assembled reading view",
     "kind": "validation",
     "parent": "s7",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: s7 demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: Responsive sidebar squeezed headings and source evidence over the document\nIMPROVEMENT: Default to full-width reading and put optional evidence/navigation in accessible controls; retest narrow layout.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
+    "out": "ILLUSTRATIVE REVIEW / NOT EXECUTED ACCEPTANCE\nStage: Implementation / Assembled reading view\nFinding: Responsive sidebar squeezed headings and source evidence over the document\nSuggested improvement/repair: Default to full-width reading and put optional evidence/navigation in accessible controls; retest narrow layout.\nProducer disposition: proposal only, not an actual adopted change.\nRequired retest: see the explicit test protocols below; exact evidence and non-author identity required.\nGate: BLOCKED / DEMONSTRATION. No independent production sign-off claimed.",
     "inputs": [
       "Exact submitted version plus original inputs/source evidence",
       "Producer checks, applicable criteria and reviewer authorship/conflict record"
@@ -574,23 +546,28 @@
       "Non-author retests changed material and dependencies; authority records gate/next cursor."
     ],
     "tools": [
-      "Stage-specific methods: Existing Next.js app/React or approved static renderer, semantic HTML/CSS/SVG.",
-      "Stage-specific methods: Build/type checks and browser automation; manual keyboard/AT/print testing.",
-      "Stage-specific methods: Versioned build/assets and same-origin data APIs; access control for private evidence.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
+      "Existing Next.js app/React or approved static renderer, semantic HTML/CSS/SVG.",
+      "Build/type checks and browser automation; manual keyboard/AT/print testing.",
+      "Versioned build/assets and same-origin data APIs; access control for private evidence.",
+      "Independent source/manual testing plus relevant deterministic checks; record actual version, command/config, evidence and unchecked scope."
     ],
     "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
+      "For Implementation / Assembled reading view: what finding would falsify the producer\u2019s completion claim?",
+      "Which exact source/output revision was inspected, by whom, and was that reviewer independent?",
+      "Which test is exhaustive, which is sampled, and why is that scope sufficient for the agreed criterion?",
+      "What factual/teaching/visual defect remains? What better approach should be proposed even if no defect is found?",
+      "Which suggestions were adopted, rejected or deferred, and what evidence supports the disposition?",
+      "After repair, which checks/dependent artifacts must be retested? Does any prior sign-off become stale?",
+      "Does the evidence actually satisfy the next-step criteria, or is the honest verdict BLOCKED / NOT_RUN / PENDING?"
     ],
     "outputs": [
       "Full findings/improvement/disposition report",
       "Repair diff, exact retest evidence and version-bound gate decision"
     ],
     "checks": [
-      "Route/build/link/interaction tests and full content omission regression",
-      "Visual/keyboard/AT/print/offline/right-boundary checks separately"
+      "INTEGRATION: build/type checks, routes/API schemas, source-to-output links, semantic heading order and broken assets. Exercise actual browser save/navigation controls and errors; build success alone fails to prove behaviour.",
+      "READING/ACCESSIBILITY: keyboard path and focus, accessible names, meaningful reading order, text alternatives, responsive widths and zoom; screen-reader/manual inspection supplements automation.",
+      "CONTENT/PRIVACY: compare integrated text to accepted Step 3 snapshot; no missing paragraphs/captions. Test access boundary and verify no raw private textbook dumps are public. Inspect print/offline outputs if required."
     ],
     "gate": "Independent integrated-pilot tests repaired/retested and explicit Owner verdict on a complete pilot, not this slice.",
     "defect": "Responsive sidebar squeezed headings and source evidence over the document",
@@ -625,8 +602,9 @@
       "Known limitations, approval, rollback and backup records"
     ],
     "checks": [
-      "Full end-to-end regression and release artifact identity",
-      "No inherited green flags after materially changed inputs"
+      "RELEASE REGRESSION: verify every chapter/asset version against acceptance manifest; cross-chapter names/dates/links/terminology and omission checks; recheck changed dependencies.",
+      "DELIVERY: actual target deployment, supported browser, print/offline behaviour, access control/rights/privacy, backup restore and rollback. Record explicit unsupported cases and blockers.",
+      "SIGN-OFF: independent reports and Owner/release authority decision bound to exact build/input revisions. Open consequential defects mean BLOCKED, even if build/tests subset passes."
     ],
     "gate": "All required sign-offs and authorized release decision for this exact candidate; no automatic release based on build success."
   },
@@ -635,7 +613,7 @@
     "title": "Validation / Assembly & release / Whole-book checks",
     "kind": "validation",
     "parent": "s8",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: s8 demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: Release checklist marked done because build passed, despite an open research gap\nIMPROVEMENT: Keep release blocked; complete and independently review the missing research, then rerun affected chapter/book checks.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
+    "out": "ILLUSTRATIVE REVIEW / NOT EXECUTED ACCEPTANCE\nStage: Assembly & release / Whole-book checks\nFinding: Release checklist marked done because build passed, despite an open research gap\nSuggested improvement/repair: Keep release blocked; complete and independently review the missing research, then rerun affected chapter/book checks.\nProducer disposition: proposal only, not an actual adopted change.\nRequired retest: see the explicit test protocols below; exact evidence and non-author identity required.\nGate: BLOCKED / DEMONSTRATION. No independent production sign-off claimed.",
     "inputs": [
       "Exact submitted version plus original inputs/source evidence",
       "Producer checks, applicable criteria and reviewer authorship/conflict record"
@@ -647,23 +625,28 @@
       "Non-author retests changed material and dependencies; authority records gate/next cursor."
     ],
     "tools": [
-      "Stage-specific methods: Existing build/export pipeline and link/schema/integrity checks.",
-      "Stage-specific methods: Browser, print/PDF and authorized accessibility testing.",
-      "Stage-specific methods: Versioned release manifest and rollback/backup restore checks.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
+      "Existing build/export pipeline and link/schema/integrity checks.",
+      "Browser, print/PDF and authorized accessibility testing.",
+      "Versioned release manifest and rollback/backup restore checks.",
+      "Independent source/manual testing plus relevant deterministic checks; record actual version, command/config, evidence and unchecked scope."
     ],
     "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
+      "For Assembly & release / Whole-book checks: what finding would falsify the producer\u2019s completion claim?",
+      "Which exact source/output revision was inspected, by whom, and was that reviewer independent?",
+      "Which test is exhaustive, which is sampled, and why is that scope sufficient for the agreed criterion?",
+      "What factual/teaching/visual defect remains? What better approach should be proposed even if no defect is found?",
+      "Which suggestions were adopted, rejected or deferred, and what evidence supports the disposition?",
+      "After repair, which checks/dependent artifacts must be retested? Does any prior sign-off become stale?",
+      "Does the evidence actually satisfy the next-step criteria, or is the honest verdict BLOCKED / NOT_RUN / PENDING?"
     ],
     "outputs": [
       "Full findings/improvement/disposition report",
       "Repair diff, exact retest evidence and version-bound gate decision"
     ],
     "checks": [
-      "Full end-to-end regression and release artifact identity",
-      "No inherited green flags after materially changed inputs"
+      "RELEASE REGRESSION: verify every chapter/asset version against acceptance manifest; cross-chapter names/dates/links/terminology and omission checks; recheck changed dependencies.",
+      "DELIVERY: actual target deployment, supported browser, print/offline behaviour, access control/rights/privacy, backup restore and rollback. Record explicit unsupported cases and blockers.",
+      "SIGN-OFF: independent reports and Owner/release authority decision bound to exact build/input revisions. Open consequential defects mean BLOCKED, even if build/tests subset passes."
     ],
     "gate": "All required sign-offs and authorized release decision for this exact candidate; no automatic release based on build success.",
     "defect": "Release checklist marked done because build passed, despite an open research gap",
@@ -697,7 +680,8 @@
       "Dispositioned feedback, revised artifacts and learning records"
     ],
     "checks": [
-      "Actual evidence authenticity/privacy and regression retest"
+      "FEEDBACK AUTHENTICITY: distinguish real reader observation from AI hypothesis, preserve consent/privacy and affected revision. No fabricated learner satisfaction.",
+      "FIX VALIDATION: reproduce issue, test proposed repair and dependencies, independently retest and apply relevant release gate; preserve original finding and disposition."
     ],
     "gate": "Changes reviewed/retested with exact revision; monitoring alone is not completion."
   },
@@ -706,7 +690,7 @@
     "title": "Validation / Feedback & system learning",
     "kind": "validation",
     "parent": "s9",
-    "out": "ILLUSTRATIVE REVIEW, NOT AN ACTUAL COMPLETED TEST\nSubmitted artifact: s9 demonstration snapshot.\nReviewer: DEMO NON-AUTHOR ROLE (no real independent reviewer is claimed).\n\nFINDING: An AI-generated reaction was recorded as real learner feedback\nIMPROVEMENT: Remove false reader attribution, retain as an untested hypothesis, and request actual feedback before claiming evidence.\nDISPOSITION: proposed adoption; an actual producer must record its decision.\nREPAIR: inspect the before/after example below; do not treat the described action as executed.\nRETEST: independently compare changed output to exact inputs and rerun dependent checks.\n\nGATE NOW: BLOCKED / DEMONSTRATION ONLY.\nThe history fixture has open research gaps and no independent production acceptance.",
+    "out": "ILLUSTRATIVE REVIEW / NOT EXECUTED ACCEPTANCE\nStage: Feedback & system learning\nFinding: An AI-generated reaction was recorded as real learner feedback\nSuggested improvement/repair: Remove false reader attribution, retain as an untested hypothesis, and request actual feedback before claiming evidence.\nProducer disposition: proposal only, not an actual adopted change.\nRequired retest: see the explicit test protocols below; exact evidence and non-author identity required.\nGate: BLOCKED / DEMONSTRATION. No independent production sign-off claimed.",
     "inputs": [
       "Exact submitted version plus original inputs/source evidence",
       "Producer checks, applicable criteria and reviewer authorship/conflict record"
@@ -718,22 +702,27 @@
       "Non-author retests changed material and dependencies; authority records gate/next cursor."
     ],
     "tools": [
-      "Stage-specific methods: Existing issue/feedback records and revision diffs.",
-      "Stage-specific methods: Assessment/transfer evidence from actual authorized readers when available.",
-      "Stage-specific methods: Regression suite and source/provenance traceability.",
-      "Source/manual comparison, deterministic test logs and before/after diffs; no invented executions."
+      "Existing issue/feedback records and revision diffs.",
+      "Assessment/transfer evidence from actual authorized readers when available.",
+      "Regression suite and source/provenance traceability.",
+      "Independent source/manual testing plus relevant deterministic checks; record actual version, command/config, evidence and unchecked scope."
     ],
     "questions": [
-      "What can falsify the producer claim? What was not checked?",
-      "Is review independent of the submitted authorship and repairs?",
-      "Did the repair introduce a regression or invalidate another sign-off?"
+      "For Feedback & system learning: what finding would falsify the producer\u2019s completion claim?",
+      "Which exact source/output revision was inspected, by whom, and was that reviewer independent?",
+      "Which test is exhaustive, which is sampled, and why is that scope sufficient for the agreed criterion?",
+      "What factual/teaching/visual defect remains? What better approach should be proposed even if no defect is found?",
+      "Which suggestions were adopted, rejected or deferred, and what evidence supports the disposition?",
+      "After repair, which checks/dependent artifacts must be retested? Does any prior sign-off become stale?",
+      "Does the evidence actually satisfy the next-step criteria, or is the honest verdict BLOCKED / NOT_RUN / PENDING?"
     ],
     "outputs": [
       "Full findings/improvement/disposition report",
       "Repair diff, exact retest evidence and version-bound gate decision"
     ],
     "checks": [
-      "Actual evidence authenticity/privacy and regression retest"
+      "FEEDBACK AUTHENTICITY: distinguish real reader observation from AI hypothesis, preserve consent/privacy and affected revision. No fabricated learner satisfaction.",
+      "FIX VALIDATION: reproduce issue, test proposed repair and dependencies, independently retest and apply relevant release gate; preserve original finding and disposition."
     ],
     "gate": "Changes reviewed/retested with exact revision; monitoring alone is not completion.",
     "defect": "An AI-generated reaction was recorded as real learner feedback",

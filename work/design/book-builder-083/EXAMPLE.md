@@ -1,6 +1,25 @@
-# Workshop083
+# Current illustrative walkthrough, revision 084
 
-All walkthrough source labels and passages are authored fixtures, not real source quotations. No source inspection, actual AI invocation, independent acceptance or release is claimed.
+Authored fixture, not quotations from actual books. No real source inspection, reviewer acceptance, completed research or release is claimed.
+
+## Source preparation
+
+DEMONSTRATION TRANSCRIPT A / invented book label DA
+A01: The Battle of Plassey took place in 1757.
+A02: The Battle of Buxar took place in 1764.
+
+DEMONSTRATION TRANSCRIPT B / invented book label DB
+B01: Plassey occurred in 1757; Buxar occurred in 1764.
+B02: In 1765, Shah Alam II granted the Company the Diwani of Bengal, Bihar and Orissa.
+
+DEMONSTRATION TRANSCRIPT C / invented book label DC
+C01: Revenue-collecting authority should not be described simply as possession of every governing power.
+C02: The relationship between revenue authority and administrative responsibility needs explanation.
+
+These are authored teaching fixtures, not quotations from real books.
+No printed-page numbers, source hashes or historical verification are fabricated.
+
+## Step 1 / Complete empty skeleton
 
 TABLE OF CONTENTS
 Chapter 1: Company expansion in Bengal
@@ -27,20 +46,7 @@ CHAPTER 2: REVENUE AUTHORITY AND ADMINISTRATION
       2.2.1.1 HEADING: How authority operated in practice
         2.2.1.1.1 SUBHEADING: Limits of a short legal description
 
-DEMONSTRATION TRANSCRIPT A / invented book label DA
-A01: The Battle of Plassey took place in 1757.
-A02: The Battle of Buxar took place in 1764.
-
-DEMONSTRATION TRANSCRIPT B / invented book label DB
-B01: Plassey occurred in 1757; Buxar occurred in 1764.
-B02: In 1765, Shah Alam II granted the Company the Diwani of Bengal, Bihar and Orissa.
-
-DEMONSTRATION TRANSCRIPT C / invented book label DC
-C01: Revenue-collecting authority should not be described simply as possession of every governing power.
-C02: The relationship between revenue authority and administrative responsibility needs explanation.
-
-These are authored teaching fixtures, not quotations from real books.
-No printed-page numbers, source hashes or historical verification are fabricated.
+## Step 2 / Attributed source placement
 
 TABLE OF CONTENTS
 Chapter 1: Company expansion in Bengal
@@ -92,48 +98,105 @@ B02 → 2.1.1.1; C01 → 2.1.1.1.1.1; C02 → 2.2.1.1.
 Headings about political consequences and practical operation remain GAPs.
 No claim of a fully populated or accepted chapter.
 
-CHAPTER 1: COMPANY EXPANSION IN BENGAL
-1.1 Political and military expansion
-  1.1.1 Plassey / The event in 1757
-    Event: Battle of Plassey. Year: 1757.
-    Overlapping statements in A01 and B01a reconciled into one record.
-    Political consequences: RESEARCH REQUIRED, not supplied by these fixtures.
-  1.1.2 Buxar / The event in 1764
-    Event: Battle of Buxar. Year: 1764.
-    Overlapping statements in A02 and B01b reconciled into one record.
-    Distinction: a different event, seven years after Plassey.
+## Step 3 / Teach the topic as a connected story
 
-CHAPTER 2: REVENUE AUTHORITY AND ADMINISTRATION
-2.1 The Diwani grant
-  2.1.1 The arrangement in 1765
-    Grantor: Shah Alam II.
-    Recipient: East India Company.
-    Territory named in the fixture: Bengal, Bihar and Orissa.
-    Authority: Diwani / revenue authority.
-    Essential qualification: do not equate the grant with every governing power.
-    Order: Plassey (1757) → Buxar (1764) → Diwani grant (1765).
-    Caution: chronology alone does not prove the full causal explanation.
-2.2 Administrative consequences
-    Missing question: how were revenue authority and administrative responsibility divided in practice?
-    Research action: inspect authorized operative instruments and reliable scholarship;
-    extract exact support, resolve differences, add reviewed material to this node.
-    Status: RESEARCH PENDING. No purported research result has been invented.
+CHAPTER 2 / How a revenue grant fits the expansion of Company power
 
-This is arranged data, NOT the final teacher-style text.
-Visible repetitive DA/DB/DC tags removed; private mapping retained.
-A production Step 3 cannot pass with these consequential gaps open.
+Start with a question: when a company gains the right to collect revenue, has it necessarily acquired every power of government? Not automatically. That distinction is essential to understanding the Diwani grant.
 
-CHAPTER 1 / From separate events to a sequence
+Keep three moments separate. Plassey took place in 1757. Buxar followed in 1764. In 1765, Shah Alam II granted the East India Company the Diwani of Bengal, Bihar and Orissa. These dates give us an order, but an order is not yet an explanation. A proper account must explain the political connections between these developments instead of presenting a string of dates as the whole story.
 
-Plassey and Buxar must not be treated as two names for one event. Plassey took place in 1757; Buxar followed in 1764. Keeping them separate is the first step toward understanding the expansion of Company power. But dates alone do not explain that expansion: the political consequences of each event still need a verified account.
+Now return to the central distinction. The grant concerned revenue authority. Saying only that the Company “got Bengal” would hide what the grant actually concerned and would encourage the reader to mistake revenue rights for every governing power. The full lesson must then explain how revenue authority related to administrative responsibility in practice.
 
-CHAPTER 2 / What did the Diwani grant mean?
+RESEARCH GAP: these authored fixture sources do not establish that practical arrangement or the full consequences of the battles. That part of the lesson is deliberately withheld pending actual source inspection. No production acceptance is possible with it missing.
 
-In 1765, Shah Alam II granted the Company the Diwani of Bengal, Bihar and Orissa. The key idea is revenue authority. That is more precise than saying the Company simply acquired every power of government at once.
+STYLE DEMONSTRATION, NOT A COMPLETE LESSON
+The example shows question -> chronology -> distinction -> mechanism to investigate.
+It does not prescribe a compulsory pattern for every topic. No invented eyewitness,
+historical dialogue, motives or researched facts are presented as evidence.
+All required facts and qualifications must survive in the actual full lesson.
 
-Think of two questions: who has authority to collect revenue, and who carries out the other responsibilities of government? They are related, but not identical. A complete explanation must show how those responsibilities operated in this particular historical arrangement, using verified evidence rather than treating an analogy as proof.
+## Visual blueprint / Compare alternative ways
 
-TEACHING-WRITING DEMONSTRATION ONLY
-The unresolved research in Step 3 means this text is an isolated draft demonstration,
-not an eligible production result. Political mechanisms, arrangements and consequences
-cannot be marked complete from these fixture paragraphs. No historical dialogue invented.
+VISUAL QUESTION
+How can the reader distinguish event order from the kind of authority involved?
+
+OPTION A / Layered comparison SVG
+Canvas: responsive viewBox 0 0 1000 600, not a fixed raster export requirement.
+Top band: dated event sequence; lower band: event / authority / qualification comparison.
+Components: text labels, nodes, two clearly labelled comparison regions, source-bound captions.
+Risk: crowded text. Test narrow reading and move long explanation into adjacent prose.
+Best for: comparing several distinctions together.
+
+OPTION B / Explanatory three-scene SVG
+Panel 1: dates/order; panel 2: revenue authority; panel 3: the limits of the simplified statement.
+Each panel answers a different question, uses short labels and has full equivalent prose.
+Use symbolic reconstruction, not a fake eyewitness depiction or invented dialogue.
+Best for: guided sequential explanation.
+
+OPTION C / SVG-led composition with inspected imagery
+SVG arranges one or more relevant document/map/image crops alongside labels and overlays.
+Each raster element needs actual source/rights, crop coordinates, caption and meaningful purpose.
+No image is available in this fixture: image slots are blueprints, not generated/archival assets.
+Best for: examining evidence, geography or a source feature when actual authorized material exists.
+
+OPTION D / No image: text plus structured comparison
+Use if all visual alternatives are less clear than the prose/table.
+No quota requires an image.
+
+For EACH option record: exact learner question, text/input revision, component/scene order,
+content/source bindings, SVG grouping/viewBox/layer plan, raster needs, alt/equivalent text,
+responsive/print treatment, rights, tool route, tests, estimated effort and weaknesses.
+
+Build a bounded representative set after review, compare actual rendered results, then
+Owner selects an option, requests a hybrid or rejects all. Do not silently select for Owner.
+No option is accepted by these descriptions alone.
+
+## Visual candidates / Render and let Owner choose
+
+CANDIDATE COMPARISON / NOT YET A FULL SET
+Candidate A: local timeline SVG shown above. It only illustrates chronological sequence.
+Candidate B: three-scene SVG described in the blueprint; not rendered yet.
+Candidate C: SVG plus inspected imagery; blocked until suitable authorized images exist.
+
+HONEST STATUS
+Do not label A/B/C “completed options” because the briefs exist.
+Compare actually rendered candidate assets, factual equivalence, teaching benefit,
+accessibility, mobile/print and rights. Owner may select, combine, request repair or reject all.
+Chosen option alone does not pass factual or accessibility review.
+This fixture is incomplete; it demonstrates the selection workflow, not completed alternatives.
+
+## Implementation / Assembled reading view
+
+LEARNER-VIEW DEMONSTRATION
+Company expansion: keeping events distinct
+Plassey (1757), Buxar (1764), and the Diwani grant (1765) form a sequence,
+but explaining how power changed requires more than joining dates with arrows.
+
+[Actual local timeline diagram shown in this tab]
+
+The Diwani grant concerns revenue authority. It should not be flattened into a claim
+that every governing power passed at once. The remaining institutional explanation
+is still missing from this fixture, so the demonstration chapter remains a draft.
+
+No production completion badge; evidence is available separately.
+
+## Assembly & release / Whole-book checks
+
+PROPOSED RELEASE REGISTER / NOT AN ACTUAL RELEASE
+Chapter coverage: all required chapters must be present and validated.
+Cross-chapter consistency: dates, names, terminology, shared claims and links checked.
+Private evidence: access boundary and rights reviewed.
+Offline/print/accessibility: actual supported tests and limitations recorded.
+Unresolved consequential blocker in this example: research completeness.
+Release decision: BLOCKED. A good-looking fixture cannot release a book.
+
+## Feedback & system learning
+
+FEEDBACK RECORD TEMPLATE / NO INVENTED READER RESPONSE
+Reader finding: not collected in this demonstration.
+Affected passage/version: pending actual feedback.
+Evidence and proposed change: pending.
+Disposition: adopt / reject / defer with reason.
+Repair -> independent regression retest -> revised release approval as applicable.
+No AI-simulated praise is labelled real learner feedback.

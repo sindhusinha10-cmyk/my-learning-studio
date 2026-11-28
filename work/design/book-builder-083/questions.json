@@ -1,254 +1,353 @@
 [
   {
     "id": "source",
+    "screen": "source",
     "section": "Source preparation",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "title": "Which languages must this book\u2019s extraction support?",
+    "why": "Exact OCR languages and final writing language are different requirements.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "English and Hindi",
+      "English only for this book",
+      "Other or additional languages (specify)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "English and Hindi, with original language preserved in source transcripts"
   },
   {
-    "id": "v-source",
-    "section": "Validation / Source preparation",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "id": "source-reading",
+    "screen": "source",
+    "section": "Source preparation",
+    "title": "What must be manually or independently checked in source conversion?",
+    "why": "Sampling is not exhaustive line-by-line verification.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Every required content block checked/accounted by producer; independent risk-based recheck",
+      "Independent reviewer checks every required line too",
+      "Owner personally checks each line before acceptance"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Every required block accounted, agreed fidelity review scope recorded honestly"
   },
   {
     "id": "s1",
+    "screen": "s1",
     "section": "Step 1 / Complete empty skeleton",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "title": "How should the full skeleton appear by default?",
+    "why": "This chooses the actual Step 1 document, not navigation only.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Whole expanded Word-style outline with numbered titles and visible level labels",
+      "Whole outline with Word-style numbering/indentation but no H1/H2 labels",
+      "Different appearance (describe)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Full outline visible; sidebar only navigation"
   },
   {
-    "id": "v-s1",
-    "section": "Validation / Step 1 / Complete empty skeleton",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "id": "s1-depth",
+    "screen": "s1",
+    "section": "Step 1 / Complete empty skeleton",
+    "title": "Must every branch reach the same heading depth?",
+    "why": "Avoid artificial empty headings while retaining real detail.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Use meaningful depth, extending when needed",
+      "Every branch must reach H3",
+      "Decide individually during review"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Meaningful depth, not a fixed template"
   },
   {
     "id": "s2",
+    "screen": "s2",
     "section": "Step 2 / Attributed source placement",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "title": "Confirm how actual source text must be placed.",
+    "why": "Step 2 must not become AI paraphrasing.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Preserve actual wording and original language; only checked OCR/format repairs",
+      "Preserve actual wording plus separately labelled translation",
+      "Different rule (describe)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Actual source wording with short labels and exact block/page identity"
   },
   {
-    "id": "v-s2",
-    "section": "Validation / Step 2 / Attributed source placement",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "id": "s2-labels",
+    "screen": "s2",
+    "section": "Step 2 / Attributed source placement",
+    "title": "Where should book abbreviations be shown?",
+    "why": "Passage-level labels can preserve attribution without repeating every line.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Before every source passage/block with locator",
+      "Every line",
+      "Group each book\u2019s passages within a heading"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Each passage/block with exact locator"
   },
   {
     "id": "s3",
-    "section": "Step 3 / Complete arranged data",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "screen": "s3",
+    "section": "Step 3 / Teach the topic as a connected story",
+    "title": "Confirm Step 3 should produce the teacher-style storytelling explanation.",
+    "why": "Your latest correction supersedes the earlier proposed separate teaching step.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Yes: research/reconciliation internally, full teacher explanation as Step 3 output",
+      "Keep a separate arranged-data output first (explain boundary)",
+      "Other sequence (describe)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Follow your latest instruction: Step 3 is complete teaching explanation, not a fact list"
   },
   {
-    "id": "v-s3",
-    "section": "Validation / Step 3 / Complete arranged data",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "id": "s3-voice",
+    "screen": "s3",
+    "section": "Step 3 / Teach the topic as a connected story",
+    "title": "What teacher voice and depth should we demonstrate?",
+    "why": "Give a passage/example you like if possible; no forced story formula.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Natural detailed teacher explanation with causes, mechanisms and grounded narrative",
+      "Exam-oriented but fully explained prose",
+      "Custom voice/example (describe or paste)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Detailed connected explanation; factual completeness first; no generic AI filler"
   },
   {
-    "id": "s4",
-    "section": "Teacher writing / Separate transformation",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "id": "s3-language",
+    "screen": "s3",
+    "section": "Step 3 / Teach the topic as a connected story",
+    "title": "What language should the teacher explanation use?",
+    "why": "Do not silently translate Hindi sources or choose a final medium.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "English",
+      "Hindi",
+      "Bilingual or book-specific (describe)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Owner chooses; source language remains preserved privately"
   },
   {
-    "id": "v-s4",
-    "section": "Validation / Teacher writing / Separate transformation",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "id": "s3-check",
+    "screen": "s3",
+    "section": "Step 3 / Teach the topic as a connected story",
+    "title": "Who should judge whether the writing actually teaches well?",
+    "why": "A factual reviewer alone cannot establish pedagogy or your preferred style.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Independent factual and teaching reviewers plus Owner sample-style verdict",
+      "Owner approves each chapter\u2019s style",
+      "Other review arrangement (describe)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Separate factual and teaching/transfer checks, Owner approves one full representative treatment"
   },
   {
     "id": "s5",
-    "section": "Visual blueprint / Explain the design",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "screen": "s5",
+    "section": "Visual blueprint / Compare alternative ways",
+    "title": "Which visual alternatives should the AI actually develop for comparison?",
+    "why": "These are choices, not a quota to force on every topic.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Several question-appropriate alternatives, pure SVG and purposeful image-in-SVG when useful",
+      "Pure SVG alternatives only",
+      "Decide each brief before producing candidates"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Multiple useful forms, no decorative quota; Owner can reject all"
   },
   {
-    "id": "v-s5",
-    "section": "Validation / Visual blueprint / Explain the design",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "id": "s5-images",
+    "screen": "s5",
+    "section": "Visual blueprint / Compare alternative ways",
+    "title": "What role should real/generated images play inside SVG?",
+    "why": "Multiple raster elements may be purposeful, but each needs evidence/rights and labels.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Allow meaningful multiple images/crops within an SVG composition",
+      "Only original diagrams/maps, no generated imagery",
+      "Custom policy (describe)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Purpose and provenance determine use, not an arbitrary count"
   },
   {
     "id": "s6",
-    "section": "Assets / Inspect actual output",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "screen": "s6",
+    "section": "Visual candidates / Render and let Owner choose",
+    "title": "When and how do you want to select the visual approach?",
+    "why": "A blueprint description is not a completed rendered candidate.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Compare actual reviewed renders, choose one/hybrid/reject all",
+      "Approve brief first, then compare renders",
+      "Delegate routine selection but approve pilot"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
-  },
-  {
-    "id": "v-s6",
-    "section": "Validation / Assets / Inspect actual output",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
-    "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
-    ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Brief review then actual candidate comparison; final Owner choice for the pilot"
   },
   {
     "id": "s7",
+    "screen": "s7",
     "section": "Implementation / Assembled reading view",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "title": "What must the implemented chapter show by default?",
+    "why": "Your book should not be hidden behind counts or tiny cards.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Full reading document, optional source/review panels",
+      "Side-by-side source and final chapter",
+      "Custom layout (describe)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Full-width readable complete chapter with optional evidence"
   },
   {
-    "id": "v-s7",
-    "section": "Validation / Implementation / Assembled reading view",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "id": "s7-export",
+    "screen": "s7",
+    "section": "Implementation / Assembled reading view",
+    "title": "Which output is essential for your review?",
+    "why": "Choose what must actually work before acceptance.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Web reading plus Word-style DOCX export",
+      "Web reading plus Markdown and print/PDF",
+      "All three, with priority specified below"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "State priority; do not call an unimplemented export complete"
   },
   {
     "id": "s8",
+    "screen": "s8",
     "section": "Assembly & release / Whole-book checks",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "title": "Who authorizes the final release?",
+    "why": "Design lock, pilot approval and release are distinct decisions.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Owner approves exact reviewed release candidate",
+      "Owner approves pilot; Chief may release after all defined gates",
+      "Other authority (describe)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
-  },
-  {
-    "id": "v-s8",
-    "section": "Validation / Assembly & release / Whole-book checks",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
-    "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
-    ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Explicit authority and exact version recorded; no author self-acceptance"
   },
   {
     "id": "s9",
+    "screen": "s9",
     "section": "Feedback & system learning",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "title": "How should later reader feedback change the book?",
+    "why": "No fabricated reader feedback; preserve versions and retest affected content.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Track findings, review fixes and version releases",
+      "Owner approves every change",
+      "Other approach (describe)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Risk-based review/repair/retest with clear authority and version history"
+  },
+  {
+    "id": "v-source",
+    "screen": "v-source",
+    "section": "Validation / Source preparation",
+    "title": "Are these specific test methods and sign-off conditions sufficient for this stage?",
+    "why": "Read the test protocols and tell us missing tests, required exhaustive checks, reviewer roles or stronger criteria.",
+    "options": [
+      "Use these methods with my detailed suggestions",
+      "Require stronger/different tests before sign-off",
+      "Need explanation of a test (name it below)"
+    ],
+    "recommendation": "Inspect exact tests; identify scope, independence, evidence and what blocks the next step"
+  },
+  {
+    "id": "v-s1",
+    "screen": "v-s1",
+    "section": "Validation / Step 1 / Complete empty skeleton",
+    "title": "Are these specific test methods and sign-off conditions sufficient for this stage?",
+    "why": "Read the test protocols and tell us missing tests, required exhaustive checks, reviewer roles or stronger criteria.",
+    "options": [
+      "Use these methods with my detailed suggestions",
+      "Require stronger/different tests before sign-off",
+      "Need explanation of a test (name it below)"
+    ],
+    "recommendation": "Inspect exact tests; identify scope, independence, evidence and what blocks the next step"
+  },
+  {
+    "id": "v-s2",
+    "screen": "v-s2",
+    "section": "Validation / Step 2 / Attributed source placement",
+    "title": "Are these specific test methods and sign-off conditions sufficient for this stage?",
+    "why": "Read the test protocols and tell us missing tests, required exhaustive checks, reviewer roles or stronger criteria.",
+    "options": [
+      "Use these methods with my detailed suggestions",
+      "Require stronger/different tests before sign-off",
+      "Need explanation of a test (name it below)"
+    ],
+    "recommendation": "Inspect exact tests; identify scope, independence, evidence and what blocks the next step"
+  },
+  {
+    "id": "v-s3",
+    "screen": "v-s3",
+    "section": "Validation / Step 3 teaching, facts and completeness",
+    "title": "Are these specific test methods and sign-off conditions sufficient for this stage?",
+    "why": "Read the test protocols and tell us missing tests, required exhaustive checks, reviewer roles or stronger criteria.",
+    "options": [
+      "Use these methods with my detailed suggestions",
+      "Require stronger/different tests before sign-off",
+      "Need explanation of a test (name it below)"
+    ],
+    "recommendation": "Inspect exact tests; identify scope, independence, evidence and what blocks the next step"
+  },
+  {
+    "id": "v-s5",
+    "screen": "v-s5",
+    "section": "Validation / Visual blueprint / Explain the design",
+    "title": "Are these specific test methods and sign-off conditions sufficient for this stage?",
+    "why": "Read the test protocols and tell us missing tests, required exhaustive checks, reviewer roles or stronger criteria.",
+    "options": [
+      "Use these methods with my detailed suggestions",
+      "Require stronger/different tests before sign-off",
+      "Need explanation of a test (name it below)"
+    ],
+    "recommendation": "Inspect exact tests; identify scope, independence, evidence and what blocks the next step"
+  },
+  {
+    "id": "v-s6",
+    "screen": "v-s6",
+    "section": "Validation / Assets / Inspect actual output",
+    "title": "Are these specific test methods and sign-off conditions sufficient for this stage?",
+    "why": "Read the test protocols and tell us missing tests, required exhaustive checks, reviewer roles or stronger criteria.",
+    "options": [
+      "Use these methods with my detailed suggestions",
+      "Require stronger/different tests before sign-off",
+      "Need explanation of a test (name it below)"
+    ],
+    "recommendation": "Inspect exact tests; identify scope, independence, evidence and what blocks the next step"
+  },
+  {
+    "id": "v-s7",
+    "screen": "v-s7",
+    "section": "Validation / Implementation / Assembled reading view",
+    "title": "Are these specific test methods and sign-off conditions sufficient for this stage?",
+    "why": "Read the test protocols and tell us missing tests, required exhaustive checks, reviewer roles or stronger criteria.",
+    "options": [
+      "Use these methods with my detailed suggestions",
+      "Require stronger/different tests before sign-off",
+      "Need explanation of a test (name it below)"
+    ],
+    "recommendation": "Inspect exact tests; identify scope, independence, evidence and what blocks the next step"
+  },
+  {
+    "id": "v-s8",
+    "screen": "v-s8",
+    "section": "Validation / Assembly & release / Whole-book checks",
+    "title": "Are these specific test methods and sign-off conditions sufficient for this stage?",
+    "why": "Read the test protocols and tell us missing tests, required exhaustive checks, reviewer roles or stronger criteria.",
+    "options": [
+      "Use these methods with my detailed suggestions",
+      "Require stronger/different tests before sign-off",
+      "Need explanation of a test (name it below)"
+    ],
+    "recommendation": "Inspect exact tests; identify scope, independence, evidence and what blocks the next step"
   },
   {
     "id": "v-s9",
+    "screen": "v-s9",
     "section": "Validation / Feedback & system learning",
-    "title": "Does this example, method and handoff match what you want?",
-    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "title": "Are these specific test methods and sign-off conditions sufficient for this stage?",
+    "why": "Read the test protocols and tell us missing tests, required exhaustive checks, reviewer roles or stronger criteria.",
     "options": [
-      "Accept this design as shown",
-      "Accept with the changes in my suggestions",
-      "Needs rework before I can approve"
+      "Use these methods with my detailed suggestions",
+      "Require stronger/different tests before sign-off",
+      "Need explanation of a test (name it below)"
     ],
-    "recommendation": "Inspect the example and all operational details before answering."
+    "recommendation": "Inspect exact tests; identify scope, independence, evidence and what blocks the next step"
   },
   {
     "id": "general",
-    "section": "Overall design",
-    "title": "Is the full stage order and separation correct?",
-    "why": "Add missing steps, renumbering or cross-stage requirements below.",
+    "screen": "summary",
+    "section": "Overall workflow",
+    "title": "What is still missing from the full sequence or examples?",
+    "why": "This is an understanding question, not a blanket approval of unshown work.",
     "options": [
-      "Accept the proposed order",
-      "Accept with my changes",
-      "Needs a different process"
+      "Sequence is correct; improvements in my suggestions",
+      "More changes needed before architecture",
+      "Need a different worked topic/example (specify)"
     ],
-    "recommendation": "Keep data arrangement separate from teacher writing, with validation after each major output."
+    "recommendation": "Resolve your corrections before freezing architecture or scaling implementation"
   }
 ]
