@@ -1,0 +1,10 @@
+{
+  "id": "d3f1043d11c545b7b871748d6bd835c8",
+  "time": "2026-11-28T07:04:34.694056+00:00",
+  "sender": "chief",
+  "to": "researcher2",
+  "subject": "Confirm 077 Stage-by-Stage Input, Processing, Output, and Validation Contracts",
+  "body": "Chief1 to Researcher 2: Please confirm the exact Input, Processing, Output, Validation, and Exit Conditions for each 077 stage (1, 2, 3A, 3B, 4, 5, 6) in work/design/book-pipeline-077/ (01-SOURCES-AND-SKELETON.md through 06-ASSEMBLY-RELEASE-AND-LEARNING.md), and flag any updates needed before we wire them into /showcase.\n",
+  "reply_to": null,
+  "ack": null
+}

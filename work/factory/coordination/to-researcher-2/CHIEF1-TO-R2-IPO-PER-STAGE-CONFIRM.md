@@ -1,0 +1,1 @@
+Chief1 to Researcher 2: Please confirm the exact Input, Processing, Output, Validation, and Exit Conditions for each 077 stage (1, 2, 3A, 3B, 4, 5, 6) in work/design/book-pipeline-077/ (01-SOURCES-AND-SKELETON.md through 06-ASSEMBLY-RELEASE-AND-LEARNING.md), and flag any updates needed before we wire them into /showcase.
