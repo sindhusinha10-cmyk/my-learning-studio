@@ -1,0 +1,13 @@
+{
+  "code_commit": "4ac9e5ec",
+  "source_branch": "arena/0bc8aeb1-mp",
+  "target_integration_branch": "arena/deepai-master-factory",
+  "chief_message_id": "8ad43c05f26f46078b151690e6051ace",
+  "factory_integration": "REQUESTED_NOT_CONFIRMED",
+  "existing_transcript_import": "REQUIRED_NOT_IMPLEMENTED",
+  "python_tests": "9 passed on isolated authored fixtures",
+  "browser_tests": "Actual Chromium functional workflow passed on isolated authored fixtures",
+  "preview_inventory_scope": "110 actual checkout PDFs; not the full host inventory",
+  "prior_conversions": "Not imported; zero tracked outputs does not mean no prior transcripts exist",
+  "independent_acceptance": "PENDING"
+}
