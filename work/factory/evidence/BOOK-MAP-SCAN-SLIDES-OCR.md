@@ -1,0 +1,552 @@
+# BOOK MAP Scan Slides OCR Evidence
+
+Generated: 2026-11-28T13:16:41Z
+Worktree: `F:/wt/ocr-slides`
+Branch: `arena/deepai-ocr-slides`
+
+## Method
+
+- renderer: PyMuPDF (fitz/pymupdf)
+- dpi: 150
+- colorspace: grayscale
+- ocr: rapidocr_onnxruntime RapidOCR default
+- ompNumThreads: 1
+- samplingRule: All pages when total <= 6; otherwise up to 6 representative pages including first, last, and evenly spread middle pages (worker.py).
+
+## Summary
+
+- Files targeted: 3
+- Files processed: 3
+- Files with errors: 0
+- Total pages in target files: 274
+- Total pages OCRed: 18
+- Overall coverage: 6.57%
+
+## Per-file results
+
+### 1.MODERNHISTORYSlides (1).pdf
+
+- Path: `history/resource/modern/1.MODERNHISTORYSlides (1).pdf`
+- Status: ok
+- Page count: 215
+- Pages sampled/OCRed (6): 1, 2, 44, 129, 172, 215
+- Coverage: 2.79%
+- Watermark/signature signals: none detected in sampled OCR text
+- Readable anchors/headings/topics (sampled):
+  - MODERN
+  - Presented By: Arti
+  - 1. The Decline of Mughals
+  - 2. India states and society in 18th centuary part 1
+  - 3. Indian states and society in 18th centuary part 2
+  - 4. European penetration and british conquest in India part 1
+  - 5. European penetration and british conquest in India part 2
+  - 6. Structure of government and economic policies of Britishers,1757-1857
+  - 7. Administrative organisation ,social and cultural policy
+  - 8. First half of 19th centuary,Raja Rammohan Roy to Vidyasagar
+  - 9. The revolt of 1857
+  - 10. Administrative changes after 1858
+  - Administrative
+  - Changes after 1858
+  - Legislative
+  - Assembly: 145
+  - Councilof State
+  - Members
+  - of India
+  - On the midnight of 15 August 1947, the
+  - dominions of India and Pakistan came into
+  - existence. Lord Mountbatten was appointed
+  - the first Governor-General of independent
+  - India and M A Jinnah became the Governor-
+  - General of Pakistan
+- Limits:
+  - Sampled 6 of 215 pages for speed; unsampled pages may contain additional content.
+- Page notes:
+  - p.1: 4 lines; usedOcr=True; snippet: MODERN Presented By: Arti i Chhawari unacademy
+  - p.2: 12 lines; usedOcr=False; snippet: sr.no lessons 1. The Decline of Mughals 2. India states and society in 18th centuary part 1 3. Indian states and society in 18th centuary part 2 4. European penetration and british conquest in India part 1
+  - p.44: 0 lines; usedOcr=True; snippet: 
+  - p.129: 2 lines; usedOcr=True; snippet: Administrative Changes after 1858
+  - p.172: 25 lines; usedOcr=True; snippet: Legislative Assembly: 145 Councilof State Members 60 members 27 nominated
+  - p.215: 6 lines; usedOcr=False; snippet: On the midnight of 15 August 1947, the dominions of India and Pakistan came into existence. Lord Mountbatten was appointed the first Governor-General of independent India and M A Jinnah became the Governor- General of...
+  - p.1: 4 lines; usedOcr=True; snippet: MODERN Presented By: Arti i Chhawari unacademy
+  - p.2: 12 lines; usedOcr=False; snippet: sr.no lessons 1. The Decline of Mughals 2. India states and society in 18th centuary part 1 3. Indian states and society in 18th centuary part 2 4. European penetration and british conquest in India part 1
+  - p.44: 0 lines; usedOcr=True; snippet: 
+  - p.129: 2 lines; usedOcr=True; snippet: Administrative Changes after 1858
+  - p.172: 25 lines; usedOcr=True; snippet: Legislative Assembly: 145 Councilof State Members 60 members 27 nominated
+  - p.215: 6 lines; usedOcr=False; snippet: On the midnight of 15 August 1947, the dominions of India and Pakistan came into existence. Lord Mountbatten was appointed the first Governor-General of independent India and M A Jinnah became the Governor- General of...
+
+### 10.ModernHistory-1927-35supM.pdf
+
+- Path: `history/resource/modern/10.ModernHistory-1927-35supM.pdf`
+- Status: ok
+- Page count: 29
+- Pages sampled/OCRed (6): 1, 2, 7, 18, 23, 29
+- Coverage: 20.69%
+- Watermark/signature signals: none detected in sampled OCR text
+- Readable anchors/headings/topics (sampled):
+  - Modern Indian
+  - History
+  - UPSC CSE
+  - Gandhi Era
+  - Supplementary Study Material
+  - UPSC CSE- Modern History
+  - Arti Chhawari
+  - Table of Content
+  - Gandhian phase of struggle
+  - 1. Period from 1924 to 1927
+  - Younger generation leaders of INC
+  - Swarajists vs. No changers
+  - Congress Khilafat Swaraj party
+  - Resignation of major leaders form INC
+  - Simon Commission and related issues
+  - Death of Lala Lajpat Rai
+  - Nehru report
+  - Dominion status
+  - Joint electorates and reservation of minorities
+  - Secular constitution
+  - Fundamental Rights
+  - Residuary powers to center
+  - Federal link up with the princely states
+  - 2. Period from 1928 to 1930
+  - Lahore Session,1929 (Chaired by Jawaharlal Nehru)
+- Limits:
+  - Sampled 6 of 29 pages for speed; unsampled pages may contain additional content.
+- Page notes:
+  - p.1: 10 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE Gandhi Era (1927-35)
+  - p.2: 25 lines; usedOcr=True; snippet: Table of Content Gandhian phase of struggle 1. Period from 1924 to 1927 Younger generation leaders of INC Swarajists vs. No changers Congress Khilafat Swaraj party
+  - p.7: 31 lines; usedOcr=True; snippet: Elections to the legislative councils were held in November 1923. The Swarajists manifesto, releasedon14October,tookupastronganti-imperialistposition.Thepointsputforward by them in their manifesto were as following:- ...
+  - p.18: 33 lines; usedOcr=True; snippet: 1.ReduceexpenditureonArmyand civil servicesby5oper cent. 2. Introduce total prohibition. 3. Carry out reforms in Criminal Investigation Department (CID). 4. Change Arms Act allowing popular control of issue of firearm...
+  - p.23: 36 lines; usedOcr=True; snippet: This articleis based on"Ambedkarand thePoona Pact"which was published inTheHinduon 14/04/2020.Ittalks about the significance of Poona Pact1932. Awardof August 1932 which provided a separate electoratefor depressed cla...
+  - p.29: 19 lines; usedOcr=True; snippet: 6.Encouragementgiventoindigenousenterprises. 7.EffortstakentodevelopplanningthroughNationalPlanningCommittee setupunder Congress president SubhashBose in 1938. Evaluation The28-month Congressrulewasalsosignificantfort...
+  - p.1: 10 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE Gandhi Era (1927-35)
+  - p.2: 25 lines; usedOcr=True; snippet: Table of Content Gandhian phase of struggle 1. Period from 1924 to 1927 Younger generation leaders of INC Swarajists vs. No changers Congress Khilafat Swaraj party
+  - p.7: 31 lines; usedOcr=True; snippet: Elections to the legislative councils were held in November 1923. The Swarajists manifesto, releasedon14October,tookupastronganti-imperialistposition.Thepointsputforward by them in their manifesto were as following:- ...
+  - p.18: 33 lines; usedOcr=True; snippet: 1.ReduceexpenditureonArmyand civil servicesby5oper cent. 2. Introduce total prohibition. 3. Carry out reforms in Criminal Investigation Department (CID). 4. Change Arms Act allowing popular control of issue of firearm...
+  - p.23: 36 lines; usedOcr=True; snippet: This articleis based on"Ambedkarand thePoona Pact"which was published inTheHinduon 14/04/2020.Ittalks about the significance of Poona Pact1932. Awardof August 1932 which provided a separate electoratefor depressed cla...
+  - p.29: 19 lines; usedOcr=True; snippet: 6.Encouragementgiventoindigenousenterprises. 7.EffortstakentodevelopplanningthroughNationalPlanningCommittee setupunder Congress president SubhashBose in 1938. Evaluation The28-month Congressrulewasalsosignificantfort...
+
+### 11.ModernHistory-1935-47supM.pdf
+
+- Path: `history/resource/modern/11.ModernHistory-1935-47supM.pdf`
+- Status: ok
+- Page count: 30
+- Pages sampled/OCRed (6): 1, 2, 7, 18, 24, 30
+- Coverage: 20.0%
+- Watermark/signature signals: none detected in sampled OCR text
+- Readable anchors/headings/topics (sampled):
+  - Modern Indian
+  - History
+  - UPSC CSE
+  - Supplementary Study Material
+  - UPSC CSE- Modern History
+  - Arti Chhawari
+  - Table of Content
+  - Period from1937to 1947
+  - World War II
+  - The Indian context
+  - The question of supporting British
+  - Gandhi-Bose-Nehru
+  - ·Decision of Congress Working Committee-Wardha-1939
+  - ·Demands of Congress from British Government
+  - Mahatma Gandhi vs. Subhash Chandra Bose
+  - August 0ffer 1940
+  - Launch of Individual (limited) Satyagrah, 1941
+  - Crips Mission
+  - Launch of Quit India Movement, 1942
+  - Indian National Army (INA)
+  - Formation of INA
+  - Role of Japan
+  - Role of Mohan Singh
+  - INA and Subhash Chandra Bose
+  - Wavell Plan, 1945
+- Limits:
+  - Sampled 6 of 30 pages for speed; unsampled pages may contain additional content.
+- Page notes:
+  - p.1: 9 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE (1935-47) Supplementary Study Material
+  - p.2: 31 lines; usedOcr=True; snippet: Table of Content Period from1937to 1947 World War II The Indian context The question of supporting British Gandhi-Bose-Nehru
+  - p.7: 30 lines; usedOcr=True; snippet: Government Attitude and Congress Ministries'Resignation- ViceroyLinlithgow,inhis statement,madeonOctober17,1939,tried tousetheMuslim League and the princes against the Congress. The government a) Refused to define Bri...
+  - p.18: 32 lines; usedOcr=True; snippet: Wavell Plan backed by the Conservative government in Britain failed to break the constitutional deadlock. In July 1945, Labour Party formed the government in Britain. In August1945,electionstocentralandprovincialassem...
+  - p.24: 33 lines; usedOcr=True; snippet: a)MuslimLeagueonJune6andtheCongresson June24,1946acceptedthelong-termplan put forward by the Cabinet Mission. b) July 1946Elections were held in provincial assemblies for the Constituent Assembly. c) July 10, 1946 Neh...
+  - p.30: 21 lines; usedOcr=True; snippet: a) Congress was only accepting the inevitable due to the long-term failure to draw the Muslim masses into the national movement. The Congress had a two fold task-(i) structuring diverse classes, communities, groups an...
+  - p.1: 9 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE (1935-47) Supplementary Study Material
+  - p.2: 31 lines; usedOcr=True; snippet: Table of Content Period from1937to 1947 World War II The Indian context The question of supporting British Gandhi-Bose-Nehru
+  - p.7: 30 lines; usedOcr=True; snippet: Government Attitude and Congress Ministries'Resignation- ViceroyLinlithgow,inhis statement,madeonOctober17,1939,tried tousetheMuslim League and the princes against the Congress. The government a) Refused to define Bri...
+  - p.18: 32 lines; usedOcr=True; snippet: Wavell Plan backed by the Conservative government in Britain failed to break the constitutional deadlock. In July 1945, Labour Party formed the government in Britain. In August1945,electionstocentralandprovincialassem...
+  - p.24: 33 lines; usedOcr=True; snippet: a)MuslimLeagueonJune6andtheCongresson June24,1946acceptedthelong-termplan put forward by the Cabinet Mission. b) July 1946Elections were held in provincial assemblies for the Constituent Assembly. c) July 10, 1946 Neh...
+  - p.30: 21 lines; usedOcr=True; snippet: a) Congress was only accepting the inevitable due to the long-term failure to draw the Muslim masses into the national movement. The Congress had a two fold task-(i) structuring diverse classes, communities, groups an...
+
+### 12.NewspapersandJournals.pdf
+
+- Path: `history/resource/modern/12.NewspapersandJournals.pdf`
+- Status: ok
+- Page count: 2
+- Pages sampled/OCRed (2): 1, 2
+- Coverage: 100.0%
+- Watermark/signature signals: none detected in sampled OCR text
+- Readable anchors/headings/topics (sampled):
+  - Unacademy
+  - List of Journals and Newspapers during British Rule
+  - Name of the Paper/ Journal
+  - Year and Place ( published)
+  - Founder/ Editor
+  - Bengal Gazette
+  - James Augustus Hickey
+  - SampadKaumudi (Bengal)
+  - Raja Ram Mohan Roy
+  - Mirat -ul Akbar(first journal
+  - Banga -Duta (a weekly in four
+  - Raja Ram Mohan Roy and
+  - Dwarkanath Tagore
+  - Persian , hindi)
+  - Bombay times (from 1861
+  - Robert knight and Thomas
+  - onwards.the times of india)
+  - Rast goftar (a gujrati
+  - Dadabhai Naoroji
+  - Hindu patriot
+  - Girishchandra ghosh
+  - Dwarkanathvidyabhushan
+  - Indian mirror
+  - Devendranath tagore and NN
+  - Bengalee (this and Amrita Bazar
+- Page notes:
+  - p.1: 107 lines; usedOcr=True; snippet: Unacademy List of Journals and Newspapers during British Rule Name of the Paper/ Journal Year and Place ( published) Founder/ Editor Bengal Gazette
+  - p.2: 58 lines; usedOcr=True; snippet: Unacademy The Hindustan times 1920, Delhi KM pannikkar as a part of akali dal movement Leader (English)
+  - p.1: 107 lines; usedOcr=True; snippet: Unacademy List of Journals and Newspapers during British Rule Name of the Paper/ Journal Year and Place ( published) Founder/ Editor Bengal Gazette
+  - p.2: 58 lines; usedOcr=True; snippet: Unacademy The Hindustan times 1920, Delhi KM pannikkar as a part of akali dal movement Leader (English)
+
+### 15.tribalandpeasantsrevolt.pdf
+
+- Path: `history/resource/modern/15.tribalandpeasantsrevolt.pdf`
+- Status: ok
+- Page count: 2
+- Pages sampled/OCRed (2): 1, 2
+- Coverage: 100.0%
+- Watermark/signature signals: @arti1702
+- Readable anchors/headings/topics (sampled):
+  - Tribal and Pgasant
+  - Revolts
+  - What caused the tribal and peasants revolt?
+  - This led to loss of livelihood for the tribals.
+  - Rangpur Dhing_ (Bengal),_1783
+  - Narkelberia (Bengal),1782
+  - Causes:Atthat time,the ljaradari system
+  - Causes: landlords, mainly Hindu, used to
+  - Faraizis are,therefore, thosewho aim at
+  - British indigo planters also used to suppress
+  - Led By:local Peasants
+  - Result This uprising broughtto light the
+  - Led By: Titu Mir/Mir Nirthar Ali
+  - Result:Merged into Wahabi Movementin
+  - rebellion was suppressed, the government
+  - 1820(a revivalist movement which tried to
+  - Paikas the militia class, (Orrisa),1804
+  - Causes: British Occupation ofOrrisa,
+  - Kol Rebellion. Chota Nagpur
+  - Resentment ofthe Paikas against British land
+  - Causes: Kol tribe lived in complete autonomy
+  - Led by: Raja of Khurda and Jagabandhu
+  - Result: British confiscated territory of Raja of
+  - when the British came. Along with the British
+  - Khurda
+- Page notes:
+  - p.1: 90 lines; usedOcr=True; snippet: Tribal and Pgasant Revolts - Arti Chhawari What caused the tribal and peasants revolt? - Peasants evicted fromtheir lands -The rent(Lagaan)fortheir lands was increased by Zamindars
+  - p.2: 125 lines; usedOcr=True; snippet: Indigo Revolt, (Bengal), 1859 Causes: European planters enjoyed a monopoly over indigo and they forced Indian farmers to grow indigo by signing fraudulent deals with them. The cultivators wereforced to Moplah/ Mappila...
+  - p.1: 90 lines; usedOcr=True; snippet: Tribal and Pgasant Revolts - Arti Chhawari What caused the tribal and peasants revolt? - Peasants evicted fromtheir lands -The rent(Lagaan)fortheir lands was increased by Zamindars
+  - p.2: 125 lines; usedOcr=True; snippet: Indigo Revolt, (Bengal), 1859 Causes: European planters enjoyed a monopoly over indigo and they forced Indian farmers to grow indigo by signing fraudulent deals with them. The cultivators wereforced to Moplah/ Mappila...
+
+### 3.Governors1773-1828infographic.pdf
+
+- Path: `history/resource/modern/3.Governors1773-1828infographic.pdf`
+- Status: ok
+- Page count: 5
+- Pages sampled/OCRed (5): 1, 2, 3, 4, 5
+- Coverage: 100.0%
+- Watermark/signature signals: @arti1702
+- Readable anchors/headings/topics (sampled):
+  - Governor Generals of
+  - Bengal
+  - Warren Hasting (1772- 1785)
+  - Administration
+  - Regulating Act of 1773
+  - To control and regulate the functioning ofthe
+  - East India Company.
+  - • According to this act the directors of the
+  - Company were required to submit all
+  - In Bengal, the administration wasto be
+  - carried out by governor-general and a council
+  - established in Bengal with original and
+  - No more private trade
+  - Pitt's India Act of 1784
+  - Education
+  - •The Company's territories in India were
+  - termed'British possessions'.
+  - A Board of Control consisting ofthe
+  - He supported Sir William Jonesin the
+  - Bengalin 1785.
+  - and four members of the Privy Council (to be
+  - Founded Madarsa Aaliya in Calcutta in
+  - control over the Company's civil, military and
+  - • In India, the governor-general wasto have a
+  - Sir Charles Wilkins, is notable as the
+- Page notes:
+  - p.1: 76 lines; usedOcr=True; snippet: Governor Generals of Bengal (1773- 1833) - Arti Chhawari Warren Hasting (1772- 1785) Administration
+  - p.2: 92 lines; usedOcr=True; snippet: 1st Anglo- Maratha War (1775-82) -The English were forced to sign the Treaty Causes of Wadgaon in 1779. -Raghunathrao always wanted to become the -There was a series ofbattles at the end of
+  - p.3: 76 lines; usedOcr=True; snippet: Education -The Zamindars'proprietorship would stay as long as he paid the fixed revenue at the Establishment of Sanskrit college in said date to the government. 1791 at Varanasi.
+  - p.4: 91 lines; usedOcr=True; snippet: Result Education -All the Maratha forces were defeated by the British inthese battles. Established Fort William College at Calcutta -The Scindias signed the Treaty of Surji-
+  - p.5: 92 lines; usedOcr=True; snippet: Lord Hastings (1813-1823) The Anglo-Nepalese War (1 November1814 -4March 1816) It also known as the Gurkha War,was fought between the Kingdom of Gorkha(present-day Federal Democratic
+  - p.1: 76 lines; usedOcr=True; snippet: Governor Generals of Bengal (1773- 1833) - Arti Chhawari Warren Hasting (1772- 1785) Administration
+  - p.2: 92 lines; usedOcr=True; snippet: 1st Anglo- Maratha War (1775-82) -The English were forced to sign the Treaty Causes of Wadgaon in 1779. -Raghunathrao always wanted to become the -There was a series ofbattles at the end of
+  - p.3: 76 lines; usedOcr=True; snippet: Education -The Zamindars'proprietorship would stay as long as he paid the fixed revenue at the Establishment of Sanskrit college in said date to the government. 1791 at Varanasi.
+  - p.4: 91 lines; usedOcr=True; snippet: Result Education -All the Maratha forces were defeated by the British inthese battles. Established Fort William College at Calcutta -The Scindias signed the Treaty of Surji-
+  - p.5: 92 lines; usedOcr=True; snippet: Lord Hastings (1813-1823) The Anglo-Nepalese War (1 November1814 -4March 1816) It also known as the Gurkha War,was fought between the Kingdom of Gorkha(present-day Federal Democratic
+
+### 4.GGofIndia1833-1856infographics.pdf
+
+- Path: `history/resource/modern/4.GGofIndia1833-1856infographics.pdf`
+- Status: ok
+- Page count: 4
+- Pages sampled/OCRed (4): 1, 2, 3, 4
+- Coverage: 100.0%
+- Watermark/signature signals: @arti1702
+- Readable anchors/headings/topics (sampled):
+  - Governor Generals of India
+  - Lord William Bentick (1828-1835)
+  - Administration
+  - Education
+  - Charter Act of1833
+  - - The lease of 20 years to the Company was further
+  - medium of English by Lord William Bentinck's
+  - -The Company's monopoly over trade with China and in
+  - - It made the Governor-General of Bengal as the
+  - Governor-General of India and vested in him all civil
+  - Instruction.
+  - and military powers. Thus, the act created, for the first
+  - time, a Government of India having authority over the
+  - entire territorial area possessed bythe British in India.
+  - Lord William Bentick was the first governor-general of
+  - India.
+  - Macaulay minutes refer to his proposalofeducation for
+  - -It deprived the governor of Bombay and Madras of
+  - their legislative powers.The Governor-General of India
+  - According to him:
+  - British India. The laws made under the previous acts
+  - act were called as Acts.
+  - - It ended the activities of the East India Company as a
+  - administrative body. It provided that the company's
+  - territories in India were held by it in trust for His
+- Page notes:
+  - p.1: 76 lines; usedOcr=True; snippet: Governor Generals of India (1833~ 1856) ~ Arti Chhawari Lord William Bentick (1828-1835) Administration Education
+  - p.2: 69 lines; usedOcr=True; snippet: SirCharlesMetcalf (1835-1836) Press Press Act of 1835 or Metcalfe Act Metcalfe (governor-general-1835-36) repealed the obnoxious1823 ordinance and earned the epithet, "liberator of the Indian press". The new Press Act...
+  - p.3: 103 lines; usedOcr=True; snippet: Lord Dalhosie(1848-1856) Administration Charter Act of 1853 -Forthe first time, it separated the legislative and DoctrineofLapse Policy executive functions of the Governor-General's council.
+  - p.4: 32 lines; usedOcr=True; snippet: Education Social Reforms Wood's Despatch,1854 He passed the Widow Remarriage Act in 1855 -Charles Wood was the President ofthe Board of which legalized the marriage of Hindu widows.
+  - p.1: 76 lines; usedOcr=True; snippet: Governor Generals of India (1833~ 1856) ~ Arti Chhawari Lord William Bentick (1828-1835) Administration Education
+  - p.2: 69 lines; usedOcr=True; snippet: SirCharlesMetcalf (1835-1836) Press Press Act of 1835 or Metcalfe Act Metcalfe (governor-general-1835-36) repealed the obnoxious1823 ordinance and earned the epithet, "liberator of the Indian press". The new Press Act...
+  - p.3: 103 lines; usedOcr=True; snippet: Lord Dalhosie(1848-1856) Administration Charter Act of 1853 -Forthe first time, it separated the legislative and DoctrineofLapse Policy executive functions of the Governor-General's council.
+  - p.4: 32 lines; usedOcr=True; snippet: Education Social Reforms Wood's Despatch,1854 He passed the Widow Remarriage Act in 1855 -Charles Wood was the President ofthe Board of which legalized the marriage of Hindu widows.
+
+### 5.Viceroys1856-1948infographics.pdf
+
+- Path: `history/resource/modern/5.Viceroys1856-1948infographics.pdf`
+- Status: ok
+- Page count: 10
+- Pages sampled/OCRed (6): 1, 2, 3, 6, 8, 10
+- Coverage: 60.0%
+- Watermark/signature signals: @arti1702, channel
+- Readable anchors/headings/topics (sampled):
+  - Viceroys of India
+  - Lord Canning (1856-62)
+  - Administration
+  - Queen'sProclamation1858
+  - The Proclamation of Queen Victoria was announcedby Lord
+  - Canning at Allahabad. This royal Proclamation was
+  - important places. It announced the end of Company's rule in
+  - India and the Queen's assumption of the Government of
+  - India.It endorsed the treaty made bythe Company with
+  - Indian princes and promised to respect their rights, dignity
+  - practical shape to the Act of1858.
+  - The Governmentof IndiaAct,1858orTheActfor
+  - Better Government ofIndia1858
+  - -It created office of Secretary of State for India(First
+  - Secretary of State for India: Lord Stanley)
+  - -Lord Canning introduced the portfolio system. In this
+  - and transferred all powers from the ElC to the British
+  - Crown after the impact of mutinyof 1857,a soldier-peasants
+  - -For legislative purposes, in Governor-General's
+  - name of the British Queen.
+  - Council between 6 and 12 additional members were
+  - added (nominated bythe Governor-General).
+  - abolished ( dual Govt., Pitt's India Act 1784)
+  - -This Secretary of State was to be a British MP and a
+  - be non-official (British or Indian).
+- Limits:
+  - Sampled 6 of 10 pages for speed; unsampled pages may contain additional content.
+- Page notes:
+  - p.1: 75 lines; usedOcr=True; snippet: Viceroys of India (1856- 1948) ~ Arti Chhawari Lord Canning (1856-62) Administration Queen'sProclamation1858
+  - p.2: 45 lines; usedOcr=True; snippet: Judiciary CivilServicesandPolice Indian High Courts Act 1861 abolished existing Supreme Satyendra Nath Tagore became the first Indian to Court & created High Courts qualify for Indian Civil Service.
+  - p.3: 55 lines; usedOcr=True; snippet: Press The Arms Act 1878 -mandatory for Indians to acquire license for arms. -On the face it looked reasonable, but in practice getting Vernacular Press Act 1878 putting back curbs an arms license was atedious process ...
+  - p.6: 96 lines; usedOcr=True; snippet: Lord Chelmford (1916-1921) This act provided for the first time, the establishment of a public service commission in India. -The act also provided that after 10 years, a statutory commission would be set up to study t...
+  - p.8: 102 lines; usedOcr=True; snippet: Lord Willingdon (1931-1936) Administration Government of India Act of 1935 An All India Federation It was to comprise all British Indian provinces, all chief commissioner's provinces and the Indian states (princely st...
+  - p.10: 50 lines; usedOcr=True; snippet: National Movement VIn themeantime until this new constitution came into force, India's defence would be controlled by the C. Rajagoapalachari (C.R.) Formula (1944), a proposal British and the powers of the Governor-Ge...
+  - p.1: 75 lines; usedOcr=True; snippet: Viceroys of India (1856- 1948) ~ Arti Chhawari Lord Canning (1856-62) Administration Queen'sProclamation1858
+  - p.2: 45 lines; usedOcr=True; snippet: Judiciary CivilServicesandPolice Indian High Courts Act 1861 abolished existing Supreme Satyendra Nath Tagore became the first Indian to Court & created High Courts qualify for Indian Civil Service.
+  - p.3: 55 lines; usedOcr=True; snippet: Press The Arms Act 1878 -mandatory for Indians to acquire license for arms. -On the face it looked reasonable, but in practice getting Vernacular Press Act 1878 putting back curbs an arms license was atedious process ...
+  - p.6: 96 lines; usedOcr=True; snippet: Lord Chelmford (1916-1921) This act provided for the first time, the establishment of a public service commission in India. -The act also provided that after 10 years, a statutory commission would be set up to study t...
+  - p.8: 102 lines; usedOcr=True; snippet: Lord Willingdon (1931-1936) Administration Government of India Act of 1935 An All India Federation It was to comprise all British Indian provinces, all chief commissioner's provinces and the Indian states (princely st...
+  - p.10: 50 lines; usedOcr=True; snippet: National Movement VIn themeantime until this new constitution came into force, India's defence would be controlled by the C. Rajagoapalachari (C.R.) Formula (1944), a proposal British and the powers of the Governor-Ge...
+
+### 6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf
+
+- Path: `history/resource/modern/6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf`
+- Status: ok
+- Page count: 26
+- Pages sampled/OCRed (6): 1, 2, 6, 16, 21, 26
+- Coverage: 23.08%
+- Watermark/signature signals: none detected in sampled OCR text
+- Readable anchors/headings/topics (sampled):
+  - Modern Indian
+  - History
+  - UPSC CSE
+  - 1857)
+  - Supplementary Study Material
+  - UPSC CSE-Modern History
+  - Arti Chhawari
+  - The Portuguese in India-1498
+  - Quest for and Discovery of a Sea Route to India
+  - In 1453, Constantinople fell to the Ottoman Turks
+  - Red Sea trade route was a state monopoly from which Islamic rulers earned
+  - land routes to India were also controlled by the Arabs.
+  - Fifteenth-century-spirit of the Renaissance in Europe.
+  - Prosperity also grew and with it the demand for oriental luxury goods also
+  - Prince Henry of Portugal, who was nicknamed the 'Navigator' Treaty of
+  - Tordesillas (1494), rulers of Portugal and Spain divided non-Christian world
+  - Cape Verde Islands.
+  - Portugal could claim and occupy everything to the east of the line while Spain could
+  - From Trading to Ruling
+  - 1.Vasco Da Gama
+  - Arrival of Vasco Da Gama, led by a Gujarati pilot named Abdul Majid, at Calicut in
+  - May 1498.
+  - Ruler of Calicut -Zamorin (Samuthiri)-1498
+  - Arab traders, who had a good business on the Malabar coast
+  - Participants in the Indian Ocean -Indians, Arabs, Africans from the east coast,
+- Limits:
+  - Sampled 6 of 26 pages for speed; unsampled pages may contain additional content.
+- Page notes:
+  - p.1: 10 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE (European expansion and Conquest before 1857)
+  - p.2: 35 lines; usedOcr=True; snippet: The Portuguese in India-1498 Quest for and Discovery of a Sea Route to India In 1453, Constantinople fell to the Ottoman Turks Red Sea trade route was a state monopoly from which Islamic rulers earned tremendous reven...
+  - p.6: 33 lines; usedOcr=True; snippet: In 1673 established a township at Chandernagore near Calcutta. Pondicherry-Nerve Centre of French Power in India In 1673, Sher Khan Lodi, the governor of Valikondapuram (under the Bijapur Sultan) Francois Martin, the ...
+  - p.16: 39 lines; usedOcr=True; snippet: with the fall of Seringapatam. Tipu was defeated first by English General Stuart and thenby General Harris.TheEnglish wereagainhelped bythe Marathas and the Nizam. The Marathas had been promised half of the territory ...
+  - p.21: 38 lines; usedOcr=True; snippet: In June1838,RanjitSinghwascompelledbypoliticalcompulsionstosignthe Tripartite Treaty with the English Punjab After Ranjit Singh. Beginning of Court Factions-Discontent was growing among the troops as a result of irreg...
+  - p.26: 16 lines; usedOcr=True; snippet: Treaty of Gandamak (May 1879) The treaty signed after the Second-Anglo Afghan War provided that: i. the Amir conduct his foreign policy with the advice of Government of India; i. a permanent British resident be statio...
+  - p.1: 10 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE (European expansion and Conquest before 1857)
+  - p.2: 35 lines; usedOcr=True; snippet: The Portuguese in India-1498 Quest for and Discovery of a Sea Route to India In 1453, Constantinople fell to the Ottoman Turks Red Sea trade route was a state monopoly from which Islamic rulers earned tremendous reven...
+  - p.6: 33 lines; usedOcr=True; snippet: In 1673 established a township at Chandernagore near Calcutta. Pondicherry-Nerve Centre of French Power in India In 1673, Sher Khan Lodi, the governor of Valikondapuram (under the Bijapur Sultan) Francois Martin, the ...
+  - p.16: 39 lines; usedOcr=True; snippet: with the fall of Seringapatam. Tipu was defeated first by English General Stuart and thenby General Harris.TheEnglish wereagainhelped bythe Marathas and the Nizam. The Marathas had been promised half of the territory ...
+  - p.21: 38 lines; usedOcr=True; snippet: In June1838,RanjitSinghwascompelledbypoliticalcompulsionstosignthe Tripartite Treaty with the English Punjab After Ranjit Singh. Beginning of Court Factions-Discontent was growing among the troops as a result of irreg...
+  - p.26: 16 lines; usedOcr=True; snippet: Treaty of Gandamak (May 1879) The treaty signed after the Second-Anglo Afghan War provided that: i. the Amir conduct his foreign policy with the advice of Government of India; i. a permanent British resident be statio...
+
+### 8.ModernHistory-1905-1918supM.pdf
+
+- Path: `history/resource/modern/8.ModernHistory-1905-1918supM.pdf`
+- Status: ok
+- Page count: 14
+- Pages sampled/OCRed (6): 1, 2, 4, 9, 11, 14
+- Coverage: 42.86%
+- Watermark/signature signals: none detected in sampled OCR text
+- Readable anchors/headings/topics (sampled):
+  - Modern Indian
+  - History
+  - UPSC CSE
+  - (1905-1918)
+  - Supplementary Study Material
+  - UPSC CSE-Modern History
+  - Arti Chhawari
+  - Table of Content
+  - 1.The Partition of Bengal
+  - ReasonsstatedforPartitionofBengal byBritishers
+  - Linguisticandreligious aspect ofpartition-Congress opposition
+  - EvolutionoftheconceptSwarajandswadeshi
+  - Roleofextremistand moderates (1906Calcutta session)
+  - MovementagainstpartitionofBengal-Amassstruggle
+  - 2. The Surat Split - 1907
+  - Issue of presidency
+  - Issueofextendingthemovement
+  - Issue of impending council reforms
+  - Repression-Conciliation-Suppression strategy of British
+  - 3.Morley-MintoReforms1909
+  - Provision of reforms
+  - Evaluation of Reforms of 1909
+  - 4.Theperiod of1908-1911
+  - Militantnationalism
+  - Inspirationfromothermovement
+- Limits:
+  - Sampled 6 of 14 pages for speed; unsampled pages may contain additional content.
+- Page notes:
+  - p.1: 9 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE (1905-1918) Supplementary Study Material
+  - p.2: 30 lines; usedOcr=True; snippet: Table of Content 1.The Partition of Bengal ReasonsstatedforPartitionofBengal byBritishers Linguisticandreligious aspect ofpartition-Congress opposition EvolutionoftheconceptSwarajandswadeshi Roleofextremistand moderat...
+  - p.4: 37 lines; usedOcr=True; snippet: Nature Boycott of Foreign Goods i.e.sugaror salt,publiclyburningof foreign cloth Mass Participation - Women, Students and the large section of urban and rural population actively participated for the first time in pol...
+  - p.9: 34 lines; usedOcr=True; snippet: Significance TheAct introduced communalrepresentation inIndianpolitics.Thiswasintended to stem the growing tide of nationalism in the country by dividing the people into communal lines.Theculminationofthisstepwasseeni...
+  - p.11: 36 lines; usedOcr=True; snippet: This was thefirsttime that leaders of boththe INC and the Muslim League were meetingforajointsession. At the meeting, the leaders consulted with each other and drafted a set of demands forconstitutionalreforms. In Oct...
+  - p.14: 19 lines; usedOcr=True; snippet: StrongMassBase-Ahuge supportfromEducated Indians,organizationallinksbetween townand countrysideespeciallytothepoliticallybackwardregionslikeGujratand Sindh. NewDimensiontofreedommovementi.e.focusfromEducatedElitetoMas...
+  - p.1: 9 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE (1905-1918) Supplementary Study Material
+  - p.2: 30 lines; usedOcr=True; snippet: Table of Content 1.The Partition of Bengal ReasonsstatedforPartitionofBengal byBritishers Linguisticandreligious aspect ofpartition-Congress opposition EvolutionoftheconceptSwarajandswadeshi Roleofextremistand moderat...
+  - p.4: 37 lines; usedOcr=True; snippet: Nature Boycott of Foreign Goods i.e.sugaror salt,publiclyburningof foreign cloth Mass Participation - Women, Students and the large section of urban and rural population actively participated for the first time in pol...
+  - p.9: 34 lines; usedOcr=True; snippet: Significance TheAct introduced communalrepresentation inIndianpolitics.Thiswasintended to stem the growing tide of nationalism in the country by dividing the people into communal lines.Theculminationofthisstepwasseeni...
+  - p.11: 36 lines; usedOcr=True; snippet: This was thefirsttime that leaders of boththe INC and the Muslim League were meetingforajointsession. At the meeting, the leaders consulted with each other and drafted a set of demands forconstitutionalreforms. In Oct...
+  - p.14: 19 lines; usedOcr=True; snippet: StrongMassBase-Ahuge supportfromEducated Indians,organizationallinksbetween townand countrysideespeciallytothepoliticallybackwardregionslikeGujratand Sindh. NewDimensiontofreedommovementi.e.focusfromEducatedElitetoMas...
+
+### 9.ModernHistory-1918-27supM.pdf
+
+- Path: `history/resource/modern/9.ModernHistory-1918-27supM.pdf`
+- Status: ok
+- Page count: 9
+- Pages sampled/OCRed (6): 1, 2, 3, 6, 7, 9
+- Coverage: 66.67%
+- Watermark/signature signals: none detected in sampled OCR text
+- Readable anchors/headings/topics (sampled):
+  - Modern Indian
+  - History
+  - UPSC CSE
+  - Gandhi Era
+  - Supplementary Study Material
+  - UPSC CSE-Modern History
+  - Arti Chhawari
+  - Table of Content
+  - Gandhian phase of struggle
+  - 1. Gandhian experience in South Africa
+  - Satyagrah against Registration Certificate
+  - Issue of Poll tax imposition
+  - Compulsoryregistration ofmarriages
+  - Significance
+  - Political ideas and strategies
+  - Popularity within the Indian freedom struggle and congress
+  - 2. Gandhian phase of struggle in India
+  - Gandhi's principle of Satyagraha
+  - Champaran Satyagraha
+  - Kheda Satyagraha
+  - Ahmedabad Mill Satyagraha
+  - 3.Period from1919to 1924
+  - Khilafat Question
+  - Montague Chelmsford Committee
+  - Government of India Act 1919
+- Limits:
+  - Sampled 6 of 9 pages for speed; unsampled pages may contain additional content.
+- Page notes:
+  - p.1: 10 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE Gandhi Era (1918-27)
+  - p.2: 29 lines; usedOcr=True; snippet: Table of Content Gandhian phase of struggle 1. Gandhian experience in South Africa Satyagrah against Registration Certificate Issue of Poll tax imposition Compulsoryregistration ofmarriages
+  - p.3: 12 lines; usedOcr=True; snippet: Firstall India movement Scale and nature of participation Demandsofthemovement Chauri Chaura incident End of the movement GandhianexperienceinSouthAfrica
+  - p.6: 27 lines; usedOcr=True; snippet: The owners wanted towithdrawtheplague bonus totheworkers whiletheworkers were demandinga hike of35% in their wages. During the peaceful strike led by Gandhi, he underwent a hunger strike. The Ahmedabad Mill strike was...
+  - p.7: 34 lines; usedOcr=True; snippet: Themovementwas cancelledbyGandhijiwhenitwasmarredbyriotinginsome provinces, particularly in Punjab where the situation was grim. The British government's primary intention was to repress the growing nationalist moveme...
+  - p.9: 17 lines; usedOcr=True; snippet: A4annamembershipwaslaunchedsothatmoreandmorepoorpeoplecould jointhe Congress A hierarchy of village, taluka and district level committees was to be created so that Congress reaches tothe Grassroots. Reorganization of ...
+  - p.1: 10 lines; usedOcr=True; snippet: unacademy Modern Indian History UPSC CSE Gandhi Era (1918-27)
+  - p.2: 29 lines; usedOcr=True; snippet: Table of Content Gandhian phase of struggle 1. Gandhian experience in South Africa Satyagrah against Registration Certificate Issue of Poll tax imposition Compulsoryregistration ofmarriages
+  - p.3: 12 lines; usedOcr=True; snippet: Firstall India movement Scale and nature of participation Demandsofthemovement Chauri Chaura incident End of the movement GandhianexperienceinSouthAfrica
+  - p.6: 27 lines; usedOcr=True; snippet: The owners wanted towithdrawtheplague bonus totheworkers whiletheworkers were demandinga hike of35% in their wages. During the peaceful strike led by Gandhi, he underwent a hunger strike. The Ahmedabad Mill strike was...
+  - p.7: 34 lines; usedOcr=True; snippet: Themovementwas cancelledbyGandhijiwhenitwasmarredbyriotinginsome provinces, particularly in Punjab where the situation was grim. The British government's primary intention was to repress the growing nationalist moveme...
+  - p.9: 17 lines; usedOcr=True; snippet: A4annamembershipwaslaunchedsothatmoreandmorepoorpeoplecould jointhe Congress A hierarchy of village, taluka and district level committees was to be created so that Congress reaches tothe Grassroots. Reorganization of ...
+
+## Honest limits
+
+- This is OCR/inspection evidence from rendered page images, not a substitute for full manual proofreading of every scanned page.
+- Watermarks, stamps, dense backgrounds, low contrast, and decorative infographic fonts may reduce OCR accuracy.
+- For files larger than 6 pages, representative sampling was used by workers; unsampled pages may contain topics not captured in anchors.
+- Extracted anchors are heuristic text signals from OCR output and should be validated against source pages for critical use.
