@@ -14,8 +14,8 @@
   {
     "id": "hierarchy",
     "section": "Step 1",
-    "title": "Confirm the book hierarchy.",
-    "why": "Every content destination needs a visible place in the real skeleton.",
+    "title": "Step 1 only: confirm the EMPTY book hierarchy (not the whole workflow).",
+    "why": "This is ONLY the output structure of Step 1: the empty book. Step 2 fills these nodes from sources; Step 3 reconciles, researches and arranges the content. These hierarchy levels are not process stages.",
     "options": [
       "TOC > Chapter > Topic > Subtopic > H1 > H2 > H3, extending only where useful",
       "Chapter > variable-depth named sections, without fixed level names",
@@ -26,7 +26,7 @@
   {
     "id": "depth",
     "section": "Step 1",
-    "title": "Must every branch have every heading level?",
+    "title": "Step 1: must every skeleton branch have every heading level?",
     "why": "A complete skeleton should not mean empty artificial levels.",
     "options": [
       "Only meaningful levels; no fixed depth limit",
@@ -38,7 +38,7 @@
   {
     "id": "basis",
     "section": "Step 1",
-    "title": "How should AI propose the skeleton?",
+    "title": "Step 1: how should AI derive the complete skeleton from the sources?",
     "why": "A TOC alone is not the detailed source-backed skeleton you requested.",
     "options": [
       "Compare syllabus and all selected source TOCs/body sections; propose merged full hierarchy",
@@ -50,7 +50,7 @@
   {
     "id": "approval",
     "section": "Step 1",
-    "title": "What exactly do you lock before Step 2?",
+    "title": "Step 1 exit: what must be locked before Step 2 starts?",
     "why": "Decide the approval unit instead of treating candidate JSON as approval.",
     "options": [
       "Whole-book hierarchy and source-coverage review, then explicit Owner lock",
@@ -62,7 +62,7 @@
   {
     "id": "changes",
     "section": "Step 1",
-    "title": "If extraction reveals a missing heading after lock?",
+    "title": "Step 1 revision: what happens if Step 2 reveals a missing heading?",
     "why": "Locking must not force AI to discard material that has no destination.",
     "options": [
       "Queue a proposed hierarchy revision; preserve unplaced material; approve/review before promotion",
@@ -86,7 +86,7 @@
   {
     "id": "placement",
     "section": "Step 2",
-    "title": "How literally should source text be copied?",
+    "title": "Step 2: how literally should text be copied into the locked hierarchy?",
     "why": "A paraphrase is not a line-by-line source-faithful collection.",
     "options": [
       "Preserve wording/language; only reviewed OCR/format repairs; no teaching rewrite yet",
@@ -98,7 +98,7 @@
   {
     "id": "labels",
     "section": "Step 2",
-    "title": "Where should short source abbreviations appear?",
+    "title": "Step 2: where should short source-book abbreviations appear?",
     "why": "Each placed passage must remain visibly attributable.",
     "options": [
       "Label each passage/block, e.g. [S20 p21 / sheet52 / blockID]",
@@ -110,7 +110,7 @@
   {
     "id": "duplicates",
     "section": "Step 2",
-    "title": "What happens when three books repeat the same information?",
+    "title": "Step 2: how should repeated information from several books be collected?",
     "why": "Deduplicating too early can erase differences and attribution.",
     "options": [
       "Keep all source blocks separately in Step 2; reconcile in Step 3",
@@ -122,7 +122,7 @@
   {
     "id": "multi",
     "section": "Step 2",
-    "title": "If one passage belongs under several headings?",
+    "title": "Step 2: how should one passage be placed under several headings?",
     "why": "Copies need shared identity so accounting does not inflate completeness.",
     "options": [
       "One canonical source block, linked placements under each applicable heading",
@@ -159,7 +159,7 @@
   {
     "id": "unplaced",
     "section": "Step 2",
-    "title": "How do we account for material with no valid destination?",
+    "title": "Step 2: how should passages without a valid heading be accounted for?",
     "why": "Every line must be accounted for, not necessarily forced into learner prose.",
     "options": [
       "Unplaced queue with source IDs; reviewed add-heading / duplicate / out-of-scope / unreadable disposition",
@@ -183,7 +183,7 @@
   {
     "id": "step3",
     "section": "Step 3",
-    "title": "Confirm the required endpoint of Step 3.",
+    "title": "Step 3 endpoint: complete arranged teaching text, or arranged data before a separate writing task?",
     "why": "This decides whether our earlier 3A/3B split should be only internal tasks.",
     "options": [
       "Complete coherent text with reconciled facts, missing-data research and full explanations; 3A/3B only internal checkpoints",
@@ -231,7 +231,7 @@
   {
     "id": "visuals",
     "section": "After Step 3",
-    "title": "When should actual visual production scale?",
+    "title": "Later visual production: after which text and pilot approvals may it scale?",
     "why": "The tiny 1858 demo is not approval of chapter completeness.",
     "options": [
       "After complete validated text and one finished Owner-approved pilot; planning may occur earlier",
