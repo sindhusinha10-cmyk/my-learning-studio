@@ -1,0 +1,291 @@
+[
+  {
+    "id": "scope",
+    "section": "Book identity",
+    "title": "Which book should we design first?",
+    "why": "The new corpus converter can cover all subjects without mixing their book structures.",
+    "options": [
+      "Modern Indian History first; reuse the system for other subjects later",
+      "One unified MPPSC book with subject sections",
+      "Separate books for all subjects in parallel"
+    ],
+    "recommendation": "Modern Indian History first; reuse the system for other subjects later"
+  },
+  {
+    "id": "hierarchy",
+    "section": "Step 1",
+    "title": "Confirm the book hierarchy.",
+    "why": "Every content destination needs a visible place in the real skeleton.",
+    "options": [
+      "TOC > Chapter > Topic > Subtopic > H1 > H2 > H3, extending only where useful",
+      "Chapter > variable-depth named sections, without fixed level names",
+      "Custom hierarchy (describe below)"
+    ],
+    "recommendation": "TOC > Chapter > Topic > Subtopic > H1 > H2 > H3, extending only where useful"
+  },
+  {
+    "id": "depth",
+    "section": "Step 1",
+    "title": "Must every branch have every heading level?",
+    "why": "A complete skeleton should not mean empty artificial levels.",
+    "options": [
+      "Only meaningful levels; no fixed depth limit",
+      "Every branch must reach Heading 3",
+      "Decide branch by branch during Owner review"
+    ],
+    "recommendation": "Only meaningful levels; no fixed depth limit"
+  },
+  {
+    "id": "basis",
+    "section": "Step 1",
+    "title": "How should AI propose the skeleton?",
+    "why": "A TOC alone is not the detailed source-backed skeleton you requested.",
+    "options": [
+      "Compare syllabus and all selected source TOCs/body sections; propose merged full hierarchy",
+      "Use one primary book structure and add missing sections",
+      "Owner supplies the full structure"
+    ],
+    "recommendation": "Compare syllabus and all selected source TOCs/body sections; propose merged full hierarchy"
+  },
+  {
+    "id": "approval",
+    "section": "Step 1",
+    "title": "What exactly do you lock before Step 2?",
+    "why": "Decide the approval unit instead of treating candidate JSON as approval.",
+    "options": [
+      "Whole-book hierarchy and source-coverage review, then explicit Owner lock",
+      "Each chapter separately can unlock its Step 2",
+      "AI review alone may approve the full skeleton"
+    ],
+    "recommendation": "Whole-book hierarchy and source-coverage review, then explicit Owner lock"
+  },
+  {
+    "id": "changes",
+    "section": "Step 1",
+    "title": "If extraction reveals a missing heading after lock?",
+    "why": "Locking must not force AI to discard material that has no destination.",
+    "options": [
+      "Queue a proposed hierarchy revision; preserve unplaced material; approve/review before promotion",
+      "AI may add headings but must log and notify Owner",
+      "No hierarchy changes until the next book edition"
+    ],
+    "recommendation": "Queue a proposed hierarchy revision; preserve unplaced material; approve/review before promotion"
+  },
+  {
+    "id": "transcripts",
+    "section": "Source preparation",
+    "title": "What is the authoritative extracted source?",
+    "why": "Extraction quality and topic placement are separate tasks.",
+    "options": [
+      "One full Markdown transcript per book/edition with sheet/block IDs and original PDF retained",
+      "Use original PDF directly; transcript optional",
+      "One Markdown file for each PDF part"
+    ],
+    "recommendation": "One full Markdown transcript per book/edition with sheet/block IDs and original PDF retained"
+  },
+  {
+    "id": "placement",
+    "section": "Step 2",
+    "title": "How literally should source text be copied?",
+    "why": "A paraphrase is not a line-by-line source-faithful collection.",
+    "options": [
+      "Preserve wording/language; only reviewed OCR/format repairs; no teaching rewrite yet",
+      "Allow paraphrase but preserve every fact",
+      "Preserve both verbatim and paraphrased copies"
+    ],
+    "recommendation": "Preserve wording/language; only reviewed OCR/format repairs; no teaching rewrite yet"
+  },
+  {
+    "id": "labels",
+    "section": "Step 2",
+    "title": "Where should short source abbreviations appear?",
+    "why": "Each placed passage must remain visibly attributable.",
+    "options": [
+      "Label each passage/block, e.g. [S20 p21 / sheet52 / blockID]",
+      "Label every line separately",
+      "Group by book under each heading with passage locators"
+    ],
+    "recommendation": "Label each passage/block, e.g. [S20 p21 / sheet52 / blockID]"
+  },
+  {
+    "id": "duplicates",
+    "section": "Step 2",
+    "title": "What happens when three books repeat the same information?",
+    "why": "Deduplicating too early can erase differences and attribution.",
+    "options": [
+      "Keep all source blocks separately in Step 2; reconcile in Step 3",
+      "Show one passage with links to every equivalent block",
+      "Owner decides repeated passages case by case"
+    ],
+    "recommendation": "Keep all source blocks separately in Step 2; reconcile in Step 3"
+  },
+  {
+    "id": "multi",
+    "section": "Step 2",
+    "title": "If one passage belongs under several headings?",
+    "why": "Copies need shared identity so accounting does not inflate completeness.",
+    "options": [
+      "One canonical source block, linked placements under each applicable heading",
+      "One primary placement and cross-reference elsewhere",
+      "Physical copies everywhere with linked original ID"
+    ],
+    "recommendation": "One canonical source block, linked placements under each applicable heading"
+  },
+  {
+    "id": "hindi",
+    "section": "Languages",
+    "title": "How should Hindi source text appear in Step 2 and Step 3?",
+    "why": "OCR must preserve Hindi; translation is a separate transformation.",
+    "options": [
+      "Step 2 preserves original; choose final language separately",
+      "Bilingual final prose throughout",
+      "English final prose with reviewed Hindi translations retained privately"
+    ],
+    "recommendation": "Step 2 preserves original; choose final language separately"
+  },
+  {
+    "id": "finalLanguage",
+    "section": "Languages",
+    "title": "What language should the completed reader-facing book use?",
+    "why": "No default translation should be silently inferred.",
+    "options": [
+      "English",
+      "Hindi",
+      "Bilingual, aligned English and Hindi",
+      "Decide separately per book"
+    ],
+    "recommendation": "Decide separately per book"
+  },
+  {
+    "id": "unplaced",
+    "section": "Step 2",
+    "title": "How do we account for material with no valid destination?",
+    "why": "Every line must be accounted for, not necessarily forced into learner prose.",
+    "options": [
+      "Unplaced queue with source IDs; reviewed add-heading / duplicate / out-of-scope / unreadable disposition",
+      "Put everything in an appendix until later",
+      "All original content must appear verbatim somewhere in the book"
+    ],
+    "recommendation": "Unplaced queue with source IDs; reviewed add-heading / duplicate / out-of-scope / unreadable disposition"
+  },
+  {
+    "id": "checking",
+    "section": "Checks",
+    "title": "What does line-by-line checking require?",
+    "why": "Sampling cannot honestly be labelled a complete line check.",
+    "options": [
+      "Every source block accounted for and text checked; independent risk-based recheck; Owner reviews exceptions",
+      "Owner personally approves every line before placement acceptance",
+      "Independent reviewer checks every line as well as producer"
+    ],
+    "recommendation": "Every source block accounted for and text checked; independent risk-based recheck; Owner reviews exceptions"
+  },
+  {
+    "id": "step3",
+    "section": "Step 3",
+    "title": "Confirm the required endpoint of Step 3.",
+    "why": "This decides whether our earlier 3A/3B split should be only internal tasks.",
+    "options": [
+      "Complete coherent text with reconciled facts, missing-data research and full explanations; 3A/3B only internal checkpoints",
+      "Research-complete arranged data first; teaching prose is a later separate stage",
+      "Custom endpoint (describe below)"
+    ],
+    "recommendation": "Complete coherent text with reconciled facts, missing-data research and full explanations; 3A/3B only internal checkpoints"
+  },
+  {
+    "id": "references",
+    "section": "Step 3",
+    "title": "What should happen to book references in completed prose?",
+    "why": "Removing visible book labels must not destroy evidence.",
+    "options": [
+      "Remove repetitive inline source labels; retain private passage-to-source map and optional notes",
+      "No visible book references anywhere, including notes; keep private map",
+      "Keep formal reader-facing citations/notes"
+    ],
+    "recommendation": "Remove repetitive inline source labels; retain private passage-to-source map and optional notes"
+  },
+  {
+    "id": "research",
+    "section": "Step 3",
+    "title": "How should missing facts and disagreements be handled?",
+    "why": "AI must not fill gaps with plausible invented claims.",
+    "options": [
+      "Evidence-backed research and explicit conflict resolution; unresolved claims held or qualified",
+      "Ask Owner about every factual gap before researching",
+      "Limit to selected books; no outside research"
+    ],
+    "recommendation": "Evidence-backed research and explicit conflict resolution; unresolved claims held or qualified"
+  },
+  {
+    "id": "gate3",
+    "section": "Gates",
+    "title": "When may Step 3 begin?",
+    "why": "Earlier standing rule requires book-wide sequential gates; this asks whether to retain it.",
+    "options": [
+      "Only after whole-book Step 2 independently closes",
+      "After each chapter Step 2 closes, while other chapters continue",
+      "Allow isolated draft experiments, but never promote before whole-book gate"
+    ],
+    "recommendation": "Only after whole-book Step 2 independently closes"
+  },
+  {
+    "id": "visuals",
+    "section": "After Step 3",
+    "title": "When should actual visual production scale?",
+    "why": "The tiny 1858 demo is not approval of chapter completeness.",
+    "options": [
+      "After complete validated text and one finished Owner-approved pilot; planning may occur earlier",
+      "Create visuals while Step 2 is being filled",
+      "Decide for each chapter"
+    ],
+    "recommendation": "After complete validated text and one finished Owner-approved pilot; planning may occur earlier"
+  },
+  {
+    "id": "view",
+    "section": "Book-building app",
+    "title": "What should the main inspection screen show?",
+    "why": "You want to see the actual book being built, not status counts.",
+    "options": [
+      "Same expandable hierarchy with Step 1 empty structure / Step 2 attributed blocks / Step 3 arranged text tabs",
+      "Side-by-side source and destination editor only",
+      "Word-style document with tracked stage snapshots"
+    ],
+    "recommendation": "Same expandable hierarchy with Step 1 empty structure / Step 2 attributed blocks / Step 3 arranged text tabs"
+  },
+  {
+    "id": "exports",
+    "section": "Book-building app",
+    "title": "Which exports are essential?",
+    "why": "Choose the practical inspection format alongside browser views.",
+    "options": [
+      "Markdown and JSON now; Word-style DOCX and print later",
+      "DOCX required for skeleton approval",
+      "PDF required for every stage"
+    ],
+    "recommendation": "Markdown and JSON now; Word-style DOCX and print later"
+  },
+  {
+    "id": "autonomy",
+    "section": "AI operation",
+    "title": "What can AI decide independently?",
+    "why": "Avoid both micromanagement and guessing consequential decisions.",
+    "options": [
+      "Routine reversible work within locked scope; escalate factual/source/security/cost/Owner gates",
+      "Ask Owner before every structural or prose change",
+      "Chief may approve all changes except final release"
+    ],
+    "recommendation": "Routine reversible work within locked scope; escalate factual/source/security/cost/Owner gates"
+  },
+  {
+    "id": "architecture",
+    "section": "Architecture delivery",
+    "title": "How should the requested 5,000+ line architecture be finalized?",
+    "why": "Length must contain executable detail, examples and checks, not filler.",
+    "options": [
+      "After these decisions lock: detailed contracts, schemas, worked examples, role checklists, tests and recovery, 5,000+ substantive lines",
+      "Draft now with every unresolved decision explicitly marked pending",
+      "Review architecture chapter by chapter before full assembly"
+    ],
+    "recommendation": "After these decisions lock: detailed contracts, schemas, worked examples, role checklists, tests and recovery, 5,000+ substantive lines"
+  }
+]
