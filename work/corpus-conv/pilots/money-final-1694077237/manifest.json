@@ -1,0 +1,134 @@
+{
+  "pilot_id": "corpus-conversion-081-pilot-001",
+  "source_relpath": "economy/resource/studyiq_crux/Money-Final_1694077237.pdf",
+  "source_abspath": "F:/Code by Akshat/mppsc/economy/resource/studyiq_crux/Money-Final_1694077237.pdf",
+  "source_sha256": "b0246524de68844e728f4016d0fc837f88c5d302a0f1a67dcdaff41fd09a739b",
+  "source_bytes": 685390,
+  "page_count": 19,
+  "pages_extracted": 19,
+  "all_pages_represented": true,
+  "empty_pages": [],
+  "converted_at_utc": "2026-11-28T08:47:01.110478+00:00",
+  "converter": {
+    "tool": "pymupdf4llm",
+    "use_ocr": false,
+    "pymupdf_version": "2.1"
+  },
+  "output": {
+    "transcript_md": "work/corpus-conv/pilots/money-final-1694077237/transcript.md",
+    "manifest_json": "work/corpus-conv/pilots/money-final-1694077237/manifest.json",
+    "log_md": "work/corpus-conv/pilots/money-final-1694077237/conversion.log.md"
+  },
+  "page_records": [
+    {
+      "page": 1,
+      "char_count": 8608,
+      "nonempty": true
+    },
+    {
+      "page": 2,
+      "char_count": 2346,
+      "nonempty": true
+    },
+    {
+      "page": 3,
+      "char_count": 3483,
+      "nonempty": true
+    },
+    {
+      "page": 4,
+      "char_count": 3174,
+      "nonempty": true
+    },
+    {
+      "page": 5,
+      "char_count": 3351,
+      "nonempty": true
+    },
+    {
+      "page": 6,
+      "char_count": 3140,
+      "nonempty": true
+    },
+    {
+      "page": 7,
+      "char_count": 3391,
+      "nonempty": true
+    },
+    {
+      "page": 8,
+      "char_count": 2274,
+      "nonempty": true
+    },
+    {
+      "page": 9,
+      "char_count": 3661,
+      "nonempty": true
+    },
+    {
+      "page": 10,
+      "char_count": 3450,
+      "nonempty": true
+    },
+    {
+      "page": 11,
+      "char_count": 2125,
+      "nonempty": true
+    },
+    {
+      "page": 12,
+      "char_count": 3275,
+      "nonempty": true
+    },
+    {
+      "page": 13,
+      "char_count": 2839,
+      "nonempty": true
+    },
+    {
+      "page": 14,
+      "char_count": 3151,
+      "nonempty": true
+    },
+    {
+      "page": 15,
+      "char_count": 3972,
+      "nonempty": true
+    },
+    {
+      "page": 16,
+      "char_count": 3454,
+      "nonempty": true
+    },
+    {
+      "page": 17,
+      "char_count": 3934,
+      "nonempty": true
+    },
+    {
+      "page": 18,
+      "char_count": 2296,
+      "nonempty": true
+    },
+    {
+      "page": 19,
+      "char_count": 1231,
+      "nonempty": true
+    }
+  ],
+  "exclusions_noted": [
+    "history/resource/modern/B_L_Grover_A_New_Look_at_Modern_Indian_History.pdf",
+    "history/resource/modern/NCERT_Class_12_History_Part3_Modern.pdf",
+    "history/resource/modern/1.MODERNHISTORYSlides (1).pdf",
+    "history/resource/modern/2.ModernHistory-syllabus (1).pdf",
+    "history/resource/modern/3.Governors1773-1828infographic.pdf",
+    "history/resource/modern/4.GGofIndia1833-1856infographics.pdf",
+    "history/resource/modern/5.Viceroys1856-1948infographics.pdf",
+    "history/resource/modern/6.ModernHistory-EuropeanExpansionbefore1857supM (1).pdf",
+    "history/resource/modern/7.ModeratePhase1858-1905.pdf",
+    "history/resource/modern/8.ModernHistory-1905-1918supM.pdf",
+    "history/resource/modern/9.ModernHistory-1918-27supM.pdf",
+    "history/resource/modern/10.ModernHistory-1927-35supM.pdf",
+    "history/resource/modern/11.ModernHistory-1935-47supM.pdf"
+  ]
+}
