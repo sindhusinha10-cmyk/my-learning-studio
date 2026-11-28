@@ -32,6 +32,12 @@ export async function POST(req: Request, {params}: Context) {
       const question = questions.find(q => q.id === id);
       if (!question || !value || typeof value.custom !== 'string' || value.custom.length > 12000 || !['', 'custom', ...question.options].includes(value.choice)) return json({error: 'Invalid answer'}, 400);
     }
+    const model = JSON.parse(await fs.readFile(path.join(await workshopRoot(), 'model.json'), 'utf8'));
+    if (payload.modelHash !== model.contentHash) return json({error: 'Artifact version changed or missing; reload'}, 409);
+    const choice = answers['visual-choice']?.choice;
+    const asset = model.alternatives.find((a: {id: string; hash: string}) => a.id === choice);
+    if (answers['review-final']?.choice === 'Approve this assembled example version' && !(answers['review-skeleton']?.choice === 'Approve this example skeleton' && answers['review-placement']?.choice === 'Approve this example placement' && answers['review-text']?.choice === 'Approve this example text version' && asset && answers['review-svg']?.choice === 'Approve selected example SVG bundle' && answers['review-images']?.choice === 'Accept no raster images for this example')) return json({error: 'Example approval requires skeleton, placement, text, selected SVG review and no-image decision; production blocked'}, 400);
+    const artifactBindings = {modelHash: model.contentHash, selectedAsset: asset ? choice : null, assetHash: asset?.hash || null, assembledHash: asset ? createHash('sha256').update(model.finals[choice!]).digest('hex') : null, scope: 'WORKSHOP_EXAMPLE_ONLY', productionAcceptance: 'BLOCKED'};
     await fs.mkdir(path.dirname(file), {recursive: true});
     try { handle = await fs.open(lock, 'wx'); }
     catch (error) { if ((error as NodeJS.ErrnoException).code === 'EEXIST') return json({error: 'Write in progress; retry. If process crashed, Chief must verify before removing stale lock.'}, 409); throw error; }
@@ -40,7 +46,7 @@ export async function POST(req: Request, {params}: Context) {
     if (payload.revision !== previous.revision) return json({error: 'Stale revision; reload before editing'}, 409);
     const locking = params.action === 'lock';
     if (locking && !questions.every(q => answers[q.id]?.choice && (answers[q.id].choice !== 'custom' || answers[q.id].custom.trim()))) return json({error: 'Answer all questions first'}, 400);
-    const state = {answers, locked: locking, revision: previous.revision + 1, updated_at: new Date().toISOString(), status: locking ? 'OWNER_DECISIONS_LOCKED' : 'DRAFT', ...(locking ? {sha256: createHash('sha256').update(JSON.stringify(answers)).digest('hex')} : {})};
+    const state = {answers, artifactBindings, locked: locking, revision: previous.revision + 1, updated_at: new Date().toISOString(), status: locking ? 'OWNER_DECISIONS_LOCKED' : 'DRAFT', ...(locking ? {sha256: createHash('sha256').update(JSON.stringify(answers)).digest('hex')} : {})};
     const bytes = JSON.stringify(state, null, 2);
     await fs.writeFile(path.join(path.dirname(file), `revision-${state.revision}.json`), bytes, {flag: 'wx'});
     await fs.writeFile(file + '.tmp', bytes);
