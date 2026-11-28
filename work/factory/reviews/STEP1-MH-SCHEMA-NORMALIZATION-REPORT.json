@@ -1,0 +1,167 @@
+{
+  "maps": [
+    {
+      "map": "mh-01",
+      "path": "data/modern-history/v2/mh-01/c1-source-map.json",
+      "final_keys": [
+        "blockers",
+        "branch_actual",
+        "chapter_boundary",
+        "chapter_id",
+        "do_not_use",
+        "gap_candidates",
+        "held_step2",
+        "held_step3",
+        "independent_acceptance",
+        "lane",
+        "locator_evidence_status",
+        "locators",
+        "not_verified_here",
+        "producer",
+        "schema",
+        "scope_limit",
+        "sources_used",
+        "status",
+        "step",
+        "step2_started",
+        "title_candidate",
+        "topics_source_located",
+        "zero_dash"
+      ]
+    },
+    {
+      "map": "mh-02",
+      "path": "data/modern-history/v2/mh-02/c1-source-map.json",
+      "final_keys": [
+        "blockers",
+        "branch_actual",
+        "chapter_boundary",
+        "chapter_id",
+        "do_not_use",
+        "gap_candidates",
+        "held_step2",
+        "held_step3",
+        "independent_acceptance",
+        "lane",
+        "locator_evidence_status",
+        "locators",
+        "not_verified_here",
+        "producer",
+        "schema",
+        "scope_limit",
+        "sources_used",
+        "status",
+        "step",
+        "step2_started",
+        "title_candidate",
+        "topics_source_located",
+        "zero_dash"
+      ]
+    },
+    {
+      "map": "mh-03",
+      "path": "data/modern-history/v2/mh-03/c1-source-map.json",
+      "final_keys": [
+        "blockers",
+        "branch_actual",
+        "chapter_boundary",
+        "chapter_id",
+        "do_not_use",
+        "gap_candidates",
+        "held_step2",
+        "held_step3",
+        "independent_acceptance",
+        "lane",
+        "locator_evidence_status",
+        "locators",
+        "not_verified_here",
+        "producer",
+        "schema",
+        "scope_limit",
+        "sources_used",
+        "status",
+        "step",
+        "step2_started",
+        "title_candidate",
+        "topics_source_located",
+        "zero_dash"
+      ]
+    },
+    {
+      "map": "mh-04",
+      "path": "data/modern-history/v2/mh-04/c1-source-map.json",
+      "final_keys": [
+        "blockers",
+        "branch_actual",
+        "chapter_boundary",
+        "chapter_id",
+        "do_not_use",
+        "gap_candidates",
+        "held_step2",
+        "held_step3",
+        "independent_acceptance",
+        "lane",
+        "locator_evidence_status",
+        "locators",
+        "not_verified_here",
+        "producer",
+        "schema",
+        "scope_limit",
+        "sources_used",
+        "status",
+        "step",
+        "step2_started",
+        "title_candidate",
+        "topics_source_located",
+        "zero_dash"
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "map": "mh-01",
+      "missing_required": null,
+      "blocker_count": 6,
+      "locator_evidence_status": "PENDING"
+    },
+    {
+      "map": "mh-02",
+      "missing_required": null,
+      "blocker_count": 6,
+      "locator_evidence_status": "PENDING"
+    },
+    {
+      "map": "mh-03",
+      "missing_required": null,
+      "blocker_count": 6,
+      "locator_evidence_status": "PENDING"
+    },
+    {
+      "map": "mh-04",
+      "missing_required": null,
+      "blocker_count": 6,
+      "locator_evidence_status": "PENDING"
+    }
+  ],
+  "gaps": [],
+  "dash": {
+    "total_u2013": 0,
+    "total_u2014": 0,
+    "mh-01": {
+      "u2013": 0,
+      "u2014": 0
+    },
+    "mh-02": {
+      "u2013": 0,
+      "u2014": 0
+    },
+    "mh-03": {
+      "u2013": 0,
+      "u2014": 0
+    },
+    "mh-04": {
+      "u2013": 0,
+      "u2014": 0
+    }
+  }
+}

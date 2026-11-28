@@ -292,5 +292,8 @@
     "Verification is heading/anchor presence on the text layer, not full transcription or reading-order proof",
     "image/SVG assets and reader HTML not examined (Step 3 is out of scope)"
   ],
-  "zero_dash": true
+  "zero_dash": true,
+  "held_step2": true,
+  "held_step3": true,
+  "locator_evidence_status": "PENDING"
 }
