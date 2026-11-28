@@ -1,5 +1,7 @@
 # 087: Owner-controlled book production studio handoff
 
+Latest additive Owner update: use `mppsc new nov` inside the current project. Read `../../../mppsc new nov/HANDOVER-AND-OWNER-DECISIONS.md` and `CHIEF-MAIL-088-NEW-ROOT.md` before acting. Existing 087 contracts remain referenced, but project-root, one-message/two-worker response and low-question requirements are now explicit.
+
 Status: PROPOSED requirements and prepared execution prompts. This package is not a running listener, invoked worker, accepted TOC or finished book.
 
 ## Start here

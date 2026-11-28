@@ -4,6 +4,11 @@
   "scenarios": 113,
   "design_lines": 2177,
   "files": {
+    "CHIEF-MAIL-088-NEW-ROOT.md": {
+      "bytes": 4562,
+      "lines": 51,
+      "sha256": "3c2dbc29f469b21cb84e45623127a11351cbb8383f767c3213d67855be8fc8ba"
+    },
     "CHIEF-MAIL.md": {
       "bytes": 10805,
       "lines": 122,
@@ -35,9 +40,9 @@
       "sha256": "f03d1cf75dd5355613d3c5e94691776ebc29cfcb4790f105c0569e9194647660"
     },
     "README.md": {
-      "bytes": 4890,
-      "lines": 49,
-      "sha256": "438ad2fdddf1f030666ea8a4ae20fd041747cf8f7fce56164226d56857040f9a"
+      "bytes": 5219,
+      "lines": 51,
+      "sha256": "3e0b998b58ee0e1d74e32507517086a317d71a316d1739ca178902203b7a6eef"
     },
     "REFERENCE-INPUTS.json": {
       "bytes": 3266,
