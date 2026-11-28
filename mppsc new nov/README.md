@@ -1,6 +1,10 @@
 # MPPSC New Nov: clean project area inside the current repository
 
-Status: INITIALIZED DOCUMENTATION ONLY. PDFs have not been copied into this sandbox. No new Chief, DeepAI connection, listener or running app is claimed.
+Status: Step 0 deterministic implementation now exists under `step0/`. See `step0/README.md` for actual capabilities, tests and limits. Full host book collection has not been copied; no Chief/DeepAI listener connection is claimed. Existing repository source folders can be configured read-only for inventory and conversion.
+
+## Latest Owner scope: finish Step 0 first
+
+Build the actual books-to-Markdown tool before further book-production planning. Display PDF inventory, tracked MD status, text/image/mixed inspection, actual Python/OCR processes, progress, errors, real MD preview/download and verified PDF/MD backups. No generative AI is required for this preparation. Later structure and teacher stages remain inactive.
 
 ## Current Owner decision
 

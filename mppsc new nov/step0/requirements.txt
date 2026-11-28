@@ -1,0 +1,4 @@
+# Native inspection/extraction and rendering. Install in an approved local virtualenv.
+pypdf==6.1.1
+pypdfium2==4.30.0
+Pillow==11.3.0
