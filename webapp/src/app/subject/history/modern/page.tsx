@@ -119,14 +119,20 @@ export default function ModernHistoryEvidencePage() {
 
           <div className="flex items-center gap-2">
             <Link
+            <Link
               href="/subject/history/modern/artifacts"
-              className="px-3 py-1.5 rounded-md text-xs font-semibold bg-parchment-100 border border-parchment-200 hover:bg-parchment-200"
+              className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-md bg-white border border-parchment-300 hover:bg-parchment-50"
             >
+              <Database className="w-4 h-4" />
               Open Stage Artifact Drilldown
             </Link>
             <Link
-              href="/owner"
-              className="px-3 py-1.5 rounded-md text-xs font-semibold bg-parchment-100 border border-parchment-200 hover:bg-parchment-200"
+              href="/subject/history/modern/run-logs"
+              className="inline-flex items-center gap-2 text-sm px-3 py-2 rounded-md bg-white border border-parchment-300 hover:bg-parchment-50"
+            >
+              <FileText className="w-4 h-4" />
+              Per-Step Run Logs
+            </Link>
             >
               Fleet / Owner Console
             </Link>

@@ -70,13 +70,21 @@ export default function ModernHistoryArtifactsPage({ searchParams }: PageProps) 
 
   return (
     <div className="min-h-screen bg-parchment-50 text-ink-900 font-sans">
-      <header className="bg-white border-b border-parchment-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
+          <div className="flex flex-wrap gap-2">
             <Link
               href="/subject/history/modern"
-              className="text-xs font-medium text-ink-600 hover:text-ink-900 px-2.5 py-1.5 rounded-md bg-parchment-100 border border-parchment-200"
+              className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md bg-parchment-100 border border-parchment-200"
             >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Back to Modern History workbench
+            </Link>
+            <Link
+              href="/subject/history/modern/run-logs"
+              className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1.5 rounded-md bg-white border border-parchment-300 hover:bg-parchment-50"
+            >
+              Run Logs
+            </Link>
+          </div>
               Back to Modern History workbench
             </Link>
             <h1 className="text-lg font-bold mt-2">Stage artifact drilldown (read-only)</h1>
