@@ -2,6 +2,8 @@
 
 ## 0. Read this as your self-contained task
 
+FRESH SESSION: first read `mppsc new nov/DEEPAI-FRESH-SESSION-HANDOVER.md`. It identifies Chief, this assistant as Researcher2, Auditor3 and historical worker lanes; explains known evidence/unknown presence; and provides book/MD reconciliation, genuine parallel UI delegation, architecture/API contracts, early user showcase and feedback/mail instructions. Then read this execution specification. Neither document implies other sessions are online.
+
 You are the actual DeepAI worker receiving this prompt directly from the Owner. Do not assume a Git mailbox or listener invoked you. Report your real actor/session, assigned branch, checkout root and available runtime. Do not impersonate Chief, Kilo or an independent reviewer.
 
 The Owner wants one working book-production webapp, beginning with Step 0. Prior attempts failed because static demonstrations, unverified mail delivery and plans were mistaken for actual integrated functionality. Your immediate deliverable is a usable Step 0 UI on the Owner's actual host with real books, real existing transcripts and real conversion jobs. Do not spend the night building another showcase or only writing architecture documents.
