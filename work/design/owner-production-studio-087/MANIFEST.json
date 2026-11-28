@@ -1,0 +1,63 @@
+{
+  "status": "DOCUMENT_CHECKS_PASS_NOT_INDEPENDENT_ACCEPTANCE",
+  "requirements": 113,
+  "scenarios": 113,
+  "design_lines": 2177,
+  "files": {
+    "CHIEF-MAIL.md": {
+      "bytes": 10805,
+      "lines": 122,
+      "sha256": "efcfacb8da68a4a73d8d25b15a225f47a8deab1e94322a506bbac41a0b238722"
+    },
+    "DESIGN-REQUIREMENTS-AND-APPROACHES.md": {
+      "bytes": 103924,
+      "lines": 2177,
+      "sha256": "2f338387b2d53fb952a7e6f0ecb72c46cc5b875c907e4ab4590bb2a70cbb7f36"
+    },
+    "KILO-START-PROMPT.md": {
+      "bytes": 10049,
+      "lines": 174,
+      "sha256": "2b7ac76e01752ec4480e1e79d47202ae8b63bd4f6ecef20b91709abbc3fc681e"
+    },
+    "MAIL-REVIEW.json": {
+      "bytes": 67639,
+      "lines": 1361,
+      "sha256": "bb5c4deb6e042693d75e3d53387ef36c7dff23f9cec16cdaca3fb44b4ec0e360"
+    },
+    "MAIL-REVIEW.md": {
+      "bytes": 30650,
+      "lines": 169,
+      "sha256": "1434d69bd5a83b45275003021293faa3db38b38ac4a677057393fef74954745d"
+    },
+    "MODERN-HISTORY-STEP1-PROMPT.md": {
+      "bytes": 15336,
+      "lines": 237,
+      "sha256": "f03d1cf75dd5355613d3c5e94691776ebc29cfcb4790f105c0569e9194647660"
+    },
+    "README.md": {
+      "bytes": 4890,
+      "lines": 49,
+      "sha256": "438ad2fdddf1f030666ea8a4ae20fd041747cf8f7fce56164226d56857040f9a"
+    },
+    "REFERENCE-INPUTS.json": {
+      "bytes": 3266,
+      "lines": 72,
+      "sha256": "11db2261056c2381ce183ccd79a90a238d6bd55218985b4bc976998bd34379c1"
+    },
+    "requirements.json": {
+      "bytes": 53502,
+      "lines": 1019,
+      "sha256": "a97ea90a4949460a062e2304dc8b3887fa80b8072b2ff76029bbbaddac6e63b8"
+    },
+    "validate_package.py": {
+      "bytes": 2333,
+      "lines": 42,
+      "sha256": "1a186478aeb751bc0b787899feeefe3ae0579b83c1aeb904dd8b3bd57520d333"
+    }
+  },
+  "limitations": [
+    "No actual AI worker invoked.",
+    "No source PDF fidelity or independent architecture review performed.",
+    "Mailbox inventory is coordination triage, not acceptance of referenced artifacts."
+  ]
+}
