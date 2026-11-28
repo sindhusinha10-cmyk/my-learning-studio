@@ -1,0 +1,254 @@
+[
+  {
+    "id": "source",
+    "section": "Source preparation",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-source",
+    "section": "Validation / Source preparation",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "s1",
+    "section": "Step 1 / Complete empty skeleton",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-s1",
+    "section": "Validation / Step 1 / Complete empty skeleton",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "s2",
+    "section": "Step 2 / Attributed source placement",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-s2",
+    "section": "Validation / Step 2 / Attributed source placement",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "s3",
+    "section": "Step 3 / Complete arranged data",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-s3",
+    "section": "Validation / Step 3 / Complete arranged data",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "s4",
+    "section": "Teacher writing / Separate transformation",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-s4",
+    "section": "Validation / Teacher writing / Separate transformation",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "s5",
+    "section": "Visual blueprint / Explain the design",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-s5",
+    "section": "Validation / Visual blueprint / Explain the design",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "s6",
+    "section": "Assets / Inspect actual output",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-s6",
+    "section": "Validation / Assets / Inspect actual output",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "s7",
+    "section": "Implementation / Assembled reading view",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-s7",
+    "section": "Validation / Implementation / Assembled reading view",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "s8",
+    "section": "Assembly & release / Whole-book checks",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-s8",
+    "section": "Validation / Assembly & release / Whole-book checks",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "s9",
+    "section": "Feedback & system learning",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "v-s9",
+    "section": "Validation / Feedback & system learning",
+    "title": "Does this example, method and handoff match what you want?",
+    "why": "Design approval only; it does not accept a real source, chapter or AI run.",
+    "options": [
+      "Accept this design as shown",
+      "Accept with the changes in my suggestions",
+      "Needs rework before I can approve"
+    ],
+    "recommendation": "Inspect the example and all operational details before answering."
+  },
+  {
+    "id": "general",
+    "section": "Overall design",
+    "title": "Is the full stage order and separation correct?",
+    "why": "Add missing steps, renumbering or cross-stage requirements below.",
+    "options": [
+      "Accept the proposed order",
+      "Accept with my changes",
+      "Needs a different process"
+    ],
+    "recommendation": "Keep data arrangement separate from teacher writing, with validation after each major output."
+  }
+]

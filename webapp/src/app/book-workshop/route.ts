@@ -9,6 +9,6 @@ export async function GET() {
     html = html.replaceAll("'/api/", "'/api/book-workshop/").replaceAll("'/example'", "'/api/book-workshop/example'");
     return new Response(html, {headers: {...workshopHeaders, 'Content-Type': 'text/html; charset=utf-8'}});
   } catch {
-    return new Response('Workshop assets unavailable. Chief must deploy work/design/book-builder-082 alongside this app.', {status: 503, headers: workshopHeaders});
+    return new Response('Workshop assets unavailable. Chief must deploy work/design/book-builder-083 alongside this app.', {status: 503, headers: workshopHeaders});
   }
 }
