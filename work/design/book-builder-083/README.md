@@ -37,3 +37,11 @@ This reference is not independently verified current financial guidance. Origina
 A concrete mapping distinguishes what the originals actually supply (teacher draft, actual diagrams, charter, alternative briefs and test seeds) from missing whole-book skeleton, actual attributed source extraction, completed alternative renders and independent acceptance. Do not reverse-engineer a hypothetical Step 1/2 and claim those artifacts were actually produced by Claude or Kimi. Do not copy a teacher draft into the source transcript slot. The rejected small history fixture remains only a labelled draft; it is not the accepted teaching standard. Remaining final-book/asset review gaps in SELF-REVIEW-085.md are not closed by this reference addition.
 
 Tests: excerpt hashes match, two original SVGs present, simulated DOM opens the script-disabled reference iframe and existing questionnaire lifecycle still passes. Actual visual/browser/accessibility and non-author factual review remain pending.
+
+## Corrected reference segregation
+
+The original-reference screen now has separate selectable records for the parallel KB track and all21 original stops P0 through P16 (including decimal gates). Each record shows Claude's exact original phase block and Kimi's exact phase block with line locators. These retain each author's goals, production inquiry, validation questions and return routes rather than replacing them with generic text. P10 retains Claude correctness/betterment distinctions.
+
+Matching Economy artifacts are attached only where established: topic charters/context, source-opening checklist and pending verification, misconception hunt, Kimi alternatives, Claude P5 decision brief, actual P6 article, actual P7 figures/text twins, author repair notes, unadministered auditor pack and legibility arithmetic explicitly labelled not a measurement. P13 shows an assembled topic draft, never a full accepted book. Unavailable completed outputs remain explicitly missing. ORIGINAL-PHASE-SEGREGATION.json is the source-located record, embedded in index.html; it does not change the Owner decision schema or any saved answers.
+
+DOM tests check22original records, P6 article view and both P7 SVGs, in addition to earlier lifecycle checks. This is still not a visual/independent source review or implementation of final asset/book acceptance.
