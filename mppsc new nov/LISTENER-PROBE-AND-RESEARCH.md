@@ -50,3 +50,13 @@ Existing `tools/chat_message.py` is coordinate/clipboard Windows GUI automation 
 Use a lightweight coordinator/listener to wait while models are idle. On a real authorized task, invoke/resume the correct worker through a verified supported adapter, collect the actual response/artifact and return the worker to idle. Do not spend model tokens repeatedly asking whether mail exists. Preserve durable IDs, deduplication, session/workspace identity, real errors, permission gates and source privacy.
 
 R2 is conducting read-only research and a bounded mail challenge only. No CLI installation, model invocation, listener change, OS persistence or application implementation is authorized by this probe.
+
+## Actual published-mail challenge result
+
+Probe message ID: a98404e3596548f18e2685278e00a169.
+Request and initial findings pushed in commit d790f74e.
+Two actual observations were made after waiting approximately 35.0 and 70.9 seconds from the observer start. Both fetched the available factory and R2 remote refs successfully. Neither found a matching Chief reply or receiver ACK in the inspected structured Git mailbox paths.
+
+This means NO_MATCHING_GIT_REPLY_OBSERVED, not proof that the host listener is stopped or that Chief did not read locally. A host-local response may be unpublished or delayed. The test does not observe the Windows process directly and does not establish a 30-second end-to-end service guarantee.
+
+Chief should check the remote-ref versus local-mailbox mismatch and return actual listener detection plus AI response evidence. No listener was installed/changed and no model was invoked by this probe script.
