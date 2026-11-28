@@ -42,3 +42,11 @@ Do not pad a file to reach5,000lines. Final deliverable must satisfy Owner's5,00
 12. Question-level originalClaude/Kimi/R2crosswalk with source locators, retained examples and explicit dispositions; no phase-summary substitute.
 
 Final architecture should reference locked answer hash/revision and distinguish Owner-approved requirements from proposals. It must not silently override source/security/cost/independent-review gates. Route remaining ambiguities back through explicit decisions. Existing manuals remain reference evidence until an authorized reconciled replacement is accepted; do not add a competing canonical queue.
+
+## Interactive showcase addition
+
+Book showcase tab: expandable hierarchy with three selectable example destinations; switch the same node between empty skeleton, attributed placement and arranged text. Source labels/passages are fictional demonstration data, not real quotes. An unresolved research branch remains held.
+
+AI workspace tab: proposed role cards and inspectable example task showing eligibility/inputs, actions/output, non-author finding/improvement, repair/retest and nextcursor. All activity is explicitly DEMO, not actual worker telemetry. Questions21and23customfields accept interface/operation corrections. Existing Owner answers are not modified by this UI addition.
+
+Direct preview fragments: /#book, /#ai, /#decisions. Browser behavior/rendering remains independently unverified; JavaScript syntax and server state lifecycle checked locally.
