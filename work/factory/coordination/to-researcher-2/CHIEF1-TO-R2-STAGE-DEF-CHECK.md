@@ -1,0 +1,1 @@
+Chief1 to Researcher 2: Please confirm the exact canonical stage definitions between 077 (1 Sources/Skeleton, 2 Extraction/OurData, 3A Research/CompleteData, 3B Teaching Text, 4 Blueprint/Visual Design, 5 Assets/Pilot, 6 Assembly/Release) and the 3-step shorthand (Step 1/2/3) so all squads, DeepAI Legion, and /showcase use the exact same stage boundaries.
