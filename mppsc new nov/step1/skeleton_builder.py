@@ -132,7 +132,7 @@ def _build_toc_nodes(rows):
             stack.pop()
         parent = stack[-1] if stack else None
         parent_id = parent['node']['id'] if parent else ''
-        key = (parent_id, _norm(row['title']), row['level'])
+        key = (row['book_id'], parent_id, _norm(row['title']), row['level'])
         incoming = _source_map(row)
         if key in by_key:
             node = by_key[key]

@@ -49,6 +49,20 @@ def test_hierarchy_merge_gap_and_levels():
     assert skeleton['coverage']['sheets_mapped'] == 3
 
 
+def test_same_title_in_two_books_stays_separate():
+    toc = {'schema_version': 'step1.toc.v1', 'generated_at': FIXED,
+           'books': [{'book_id': 'b1', 'title': 'One', 'pages_total': 1, 'md_rel': 'one.md'},
+                     {'book_id': 'b2', 'title': 'Two', 'pages_total': 1, 'md_rel': 'two.md'}],
+           'toc': [
+               {'id': 's1', 'book_id': 'b1', 'title': 'Introduction', 'level': 1, 'sheet_start': 1, 'sheet_end': 1, 'source': 'heading'},
+               {'id': 's2', 'book_id': 'b2', 'title': 'Introduction', 'level': 1, 'sheet_start': 1, 'sheet_end': 1, 'source': 'heading'},
+           ], 'evidence_sha256': 'abc'}
+    nodes = sb.build_skeleton(toc, generated_at=FIXED)['nodes']
+    assert len(nodes) == 2
+    assert {node['book_id'] for node in nodes} == {'b1', 'b2'}
+    assert len(nodes[0]['source_map']) == 1 and len(nodes[1]['source_map']) == 1
+
+
 def test_four_level_parent_chain():
     items = [
         {'id': 'l1', 'book_id': 'b1', 'title': 'Chapter', 'level': 1, 'sheet_start': 1, 'sheet_end': 1, 'source': 'heading'},
