@@ -22,6 +22,7 @@ CATALOG_MAX_BYTES = 4000000
 CHAT_MAX_BYTES = 300000
 SECRETS_MAX_BYTES = 16384
 PROMPT_MAX_CHARS = 14000
+SCRUB_MAX_CHARS = 20000
 SUMMARY_MAX_CHARS = 1500
 DIFFERENCE_MAX_ITEMS = 25
 DIFFERENCE_MAX_CHARS = 300
@@ -90,7 +91,8 @@ def _scrub(text, secrets):
     for secret in secrets:
         if secret:
             out = out.replace(secret, '[redacted]')
-    return out[:500]
+    # Bound after redaction so JSON replies stay parseable; never a shorter path around a key.
+    return out[:SCRUB_MAX_CHARS]
 
 
 def _scrub_result(result, secrets):
@@ -148,6 +150,7 @@ def verified_free(models):
     """Return (model_ids, reason). Accept only verifiable zero cost; never guess."""
     candidates = []
     priced = 0
+    unpriced = 0
     for model in models:
         if not isinstance(model, dict):
             continue
@@ -155,24 +158,24 @@ def verified_free(models):
         if not isinstance(model_id, str) or not model_id:
             continue
         pricing = model.get('pricing')
-        if pricing is None:
-            if model_id.endswith(':free'):
-                candidates.append(model_id)
+        # A ':free' name alone is not proof of zero cost: fail closed instead of calling it.
+        if not isinstance(pricing, dict) or not pricing:
+            unpriced += 1
             continue
         priced += 1
-        if isinstance(pricing, dict) and pricing and _is_zero(pricing.get('prompt')) and _is_zero(pricing.get('completion')) \
+        if _is_zero(pricing.get('prompt')) and _is_zero(pricing.get('completion')) \
                 and all(_is_zero(value) for value in pricing.values()):
             candidates.append(model_id)
     if candidates:
         return candidates, ''
     if priced == 0:
-        return [], 'catalog publishes no verifiable zero pricing'
+        return [], 'catalog publishes no verifiable zero pricing' + (' (' + str(unpriced) + ' model(s) unpriced)' if unpriced else '')
     return [], 'no verified zero-cost model in catalog'
 
 
 def _ask(provider, key, model, prompt, system=None):
     body = {'model': model, 'messages': [{'role': 'system', 'content': system or SYSTEM_PROMPT}, {'role': 'user', 'content': prompt}],
-            'temperature': 0, 'max_tokens': 700}
+            'temperature': 0, 'max_tokens': 1600}
     data = _request_json(provider['chat'], _headers(provider, key), body, CHAT_TIMEOUT, CHAT_MAX_BYTES)
     choices = data.get('choices') if isinstance(data, dict) else None
     first = choices[0] if isinstance(choices, list) and choices else None
@@ -234,8 +237,24 @@ def _completion(status, provider='', model_used='', text='', reason=''):
     return dict(status=status, provider=provider, model_used=model_used, text=text, reason=reason)
 
 
-def route_free_completion(prompt, extra_keys=None, system=None):
-    """Ask one randomly chosen verified free model and return its raw text. Never raises, never rotates accounts."""
+def free_model_options(extra_keys=None):
+    """Return verified zero-cost model choices without any key value. Never raises."""
+    keys = load_keys(extra_keys)
+    if not keys:
+        return dict(models=[], auto=True, configured=False,
+                    reason='No free-model key is available. Unlock the vault in the AI Review tab.')
+    try:
+        pool, notes = _free_pool(keys)
+        models = [dict(provider=provider['name'], id=model_id, label=provider['name'] + ' / ' + model_id,
+                       selector=provider['name'] + '::' + model_id, selected=False) for provider, model_id in pool]
+        return dict(models=models, auto=True, configured=True,
+                    reason='' if models else 'No verified zero-cost model is available. ' + '; '.join(notes))
+    except Exception:
+        return dict(models=[], auto=True, configured=True, reason='The free-model catalog could not be read.')
+
+
+def route_free_completion(prompt, extra_keys=None, system=None, preferred=None):
+    """Ask one verified free model and return its raw text. Never raises, never rotates accounts."""
     keys = load_keys(extra_keys)
     secrets = list(keys.values())
     if not keys:
@@ -247,7 +266,16 @@ def route_free_completion(prompt, extra_keys=None, system=None):
         pool, notes = _free_pool(keys)
         if not pool:
             return _completion('unavailable', reason='No verified zero-cost model is available. ' + '; '.join(notes))
-        provider, model_id = random.choice(pool)
+        requested = str(preferred or '').strip()[:240]
+        selected = None
+        if requested:
+            for provider, model_id in pool:
+                if requested in (provider['name'] + '::' + model_id, model_id, provider['name'] + '/' + model_id):
+                    selected = (provider, model_id)
+                    break
+            if selected is None:
+                return _completion('error', reason='The selected model is not in the verified zero-cost pool. Choose Auto or refresh the model list.')
+        provider, model_id = selected if selected else random.choice(pool)
         try:
             reply = _ask(provider, keys[provider['key_env']], model_id, text, system)
         except ProviderError as error:

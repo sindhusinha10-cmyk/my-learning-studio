@@ -240,7 +240,10 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .vaultrow input{flex:1 1 260px;max-width:380px;padding:9px 12px;border:1px solid var(--line);border-radius:7px}
 .reviewpick{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
 .reviewpick select{padding:8px 10px;border:1px solid var(--line);border-radius:7px;min-width:260px;max-width:520px}
-.scoregrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0}
+.modelfield{display:flex;flex-direction:column;gap:3px}
+.modelfield .eyebrow{margin:0}
+#dash-hero[hidden],#metrics[hidden]{display:none}
+.scoregrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .scorecard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper)}
 .scorecard b{display:block;font-size:22px;margin-top:4px}
 .scorecard.totalcard{border-left:4px solid var(--green)}
@@ -249,6 +252,28 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .mistake .mhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .mistake textarea{width:100%;min-height:52px;resize:vertical;padding:8px 10px;border:1px solid var(--line);border-radius:7px}
 .pct{font-weight:800}
+.sideTab{width:100%;text-align:left;border:0;background:transparent;color:#8ba5b5;padding:12px 10px;margin:6px 0;font:inherit;white-space:nowrap}
+.sideTab:hover{background:#1d394a;color:#fff}
+.sideTab.active{color:#fff;background:#274657;border-left:3px solid #69d6b8}
+.step1grid{display:grid;grid-template-columns:minmax(260px,0.85fr) minmax(0,1.4fr);gap:16px;margin:16px 0}
+.step1card{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:14px 16px;min-width:0}
+.step1card h2{margin:0 0 4px;font-size:15px}
+.step1tree{max-height:640px;overflow:auto;padding:6px 0}
+.step1tree details{margin:3px 0 3px 14px;border-left:1px solid var(--line);padding-left:8px}
+.step1tree details.root{margin-left:0;border-left:0;padding-left:0}
+.step1tree summary{cursor:pointer;padding:4px 2px;overflow-wrap:anywhere}
+.step1node{display:block;width:100%;text-align:left;border:0;background:transparent;padding:5px 2px;color:var(--ink);font:inherit;overflow-wrap:anywhere}
+.step1node:hover,.step1node.active{background:#edf4f8}
+.step1level{font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:7px}
+.step1meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.step1meta .scorecard b{font-size:18px}
+.step1maps{display:grid;gap:8px;margin:10px 0}
+.step1map{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fbfdfe}
+.matrix{width:100%;border-collapse:collapse;font-size:12px}
+.matrix th,.matrix td{border-bottom:1px solid var(--line);padding:7px 5px}
+.gapitem{border-left:3px solid var(--red);padding:7px 10px;margin:8px 0;background:#fff6f5;overflow-wrap:anywhere}
+.packetlinks{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media(max-width:1000px){.step1grid{grid-template-columns:1fr}}
 @media(max-width:900px){.scoregrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.bulkbar .muted{margin-left:0;flex-basis:100%}.subjectgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.booktable th:nth-child(5),.booktable td:nth-child(5){display:none}}
 @media(max-width:620px){.subjectgrid{grid-template-columns:1fr}.dashhead{gap:8px}.booktable th:nth-child(3),.booktable td:nth-child(3){display:none}.booktable th:nth-child(7),.booktable td:nth-child(7){display:none}.booktable th:nth-child(4),.booktable td:nth-child(4){width:92px}.booktable th:nth-child(6),.booktable td:nth-child(6){width:110px}.booktable .badge{white-space:nowrap}.batchcontrol{align-items:flex-start}}
@@ -267,7 +292,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
   <div class="navlabel">BOOK PRODUCTION</div>
   <a class="navitem active" href="/">Tools / PDF to Markdown<small>Step 0: select a book below</small></a>
   <div class="future">
-    <div class="navitem">1 &nbsp; Book structure</div>
+    <button class="sideTab" id="tab-step1-side" type="button">1 &nbsp; Book structure</button>
     <div class="navitem">2 &nbsp; Source placement</div>
     <div class="navitem">3 &nbsp; Teacher writing</div>
     <div class="navitem">Visuals &amp; assembly</div>
@@ -281,12 +306,13 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <button id="tab-dashboard" class="navpill active" type="button">Dashboard</button>
     <button id="tab-library" class="navpill" type="button">Library</button>
     <button id="tab-batch" class="navpill" type="button">Batch Queue<span class="pillcount" id="batch-badge">0</span></button>
+    <button id="tab-step1" class="navpill" type="button">1 Book structure</button>
     <button id="tab-ai-review" class="navpill" type="button">AI Review</button>
   </nav>
   <span class="badge green" id="connection">Connecting</span>
 </header>
 <div class="content">
-  <div class="topline">
+  <div class="topline" id="dash-hero">
     <div>
       <div class="eyebrow">BUILD THE FOUNDATION</div>
       <h1>Book production dashboard</h1>
@@ -294,7 +320,7 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     </div>
     <div class="row"><button id="convert-text-only" type="button">Convert ready text-only PDFs</button><button id="scan" type="button">Rescan folders</button></div>
   </div>
-  <div class="metrics" id="metrics">
+  <div class="metrics" id="metrics" aria-label="Dashboard metrics">
     <div class="metric"><span class="mlabel">Total PDFs</span><b id="m-total">0</b><span class="msub">in the configured source folders</span></div>
     <div class="metric"><span class="mlabel">MD Ready</span><b id="m-md">0/0</b><div class="bar"><div id="m-md-bar"></div></div><span class="msub" id="m-md-note">plus 0 pre-existing repo MDs</span></div>
     <div class="metric metricqueue"><span class="mlabel">Active conversions</span>
@@ -395,6 +421,44 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <div class="batchretrybar" id="batch-actions" hidden></div>
     <div class="batchlist" id="batch-list"></div>
   </section>
+  <section id="view-step1" class="view" hidden aria-label="Book structure">
+    <div class="topline">
+      <div>
+        <div class="eyebrow">STEP 1 / BOOK STRUCTURE</div>
+        <h1>Word-style book structure</h1>
+        <p class="muted">Deterministic chapters, sections, sub-topics and source sheet maps from completed Step 0 books. Gaps stay visible. AI drafts are optional and unverified. Nothing is accepted automatically.</p>
+      </div>
+      <div class="row">
+        <button id="step1-build" class="primary" type="button">Build skeleton</button>
+        <button id="step1-ai" type="button">Add free AI draft</button>
+        <button id="step1-export" type="button">Export packet</button>
+      </div>
+    </div>
+    <div class="step1card">
+      <div class="reviewpick">
+        <label class="eyebrow" for="step1-book">Book scope</label>
+        <select id="step1-book" aria-label="Book scope"><option value="">All completed books</option></select>
+        <span id="step1-note" class="muted" role="status">Checking completed Step 0 books.</span>
+      </div>
+      <div id="step1-summary" class="notice"></div>
+    </div>
+    <div class="step1grid">
+      <section class="step1card" aria-label="Book structure tree">
+        <h2>Structure tree</h2>
+        <p class="muted">Select a node to inspect its source maps. Native browser disclosure controls provide keyboard access.</p>
+        <div id="step1-tree" class="step1tree"></div>
+        <div id="step1-gaps"></div>
+      </section>
+      <section class="step1card" aria-label="Source coverage">
+        <h2>Source coverage</h2>
+        <div id="step1-detail"></div>
+        <h2 style="margin-top:18px">Coverage and gaps matrix</h2>
+        <div id="step1-coverage"></div>
+        <h2 style="margin-top:18px">Review packet</h2>
+        <div id="step1-export-result"></div>
+      </section>
+    </div>
+  </section>
   <section id="view-ai-review" class="view" hidden aria-label="AI review">
     <div class="topline">
       <div>
@@ -416,7 +480,12 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <div class="reviewpick">
       <label class="eyebrow" for="review-book">Book with Markdown</label>
       <select id="review-book" aria-label="Book to review"></select>
+      <div class="modelfield">
+        <label class="eyebrow" for="review-model">Free model</label>
+        <select id="review-model"><option value="">Auto (verified free)</option></select>
+      </div>
       <button id="review-run" class="primary" type="button">Run AI Review</button>
+      <button id="review-verdict" type="button" disabled>Open Verdict in New Tab</button>
       <span id="review-note" class="muted" role="status"></span>
     </div>
     <div id="review-result"></div>
@@ -488,6 +557,11 @@ let vaultBusy = false;
 let reviewResult = null;
 let reviewBusy = false;
 let reviewChecked = new Set();
+let reviewModels = null;
+let step1State = null;
+let step1Selected = null;
+let step1Export = null;
+let step1Busy = false;
 
 function toast(text) {
   const node = $("toast");
@@ -975,12 +1049,19 @@ function switchView(name) {
   $("view-dashboard").hidden = name !== "dashboard";
   $("view-library").hidden = name !== "library";
   $("view-batch").hidden = name !== "batch";
+  $("view-step1").hidden = name !== "step1";
   $("view-ai-review").hidden = name !== "ai-review";
   $("tab-dashboard").classList.toggle("active", name === "dashboard");
   $("tab-library").classList.toggle("active", name === "library");
   $("tab-batch").classList.toggle("active", name === "batch");
+  $("tab-step1").classList.toggle("active", name === "step1");
+  $("tab-step1-side").classList.toggle("active", name === "step1");
   $("tab-ai-review").classList.toggle("active", name === "ai-review");
+  const focused = name === "step1" || name === "ai-review";
+  $("dash-hero").hidden = focused;
+  $("metrics").hidden = focused;
   if (name === "dashboard") renderDashboard();
+  if (name === "step1") loadStep1();
   if (name === "ai-review") {
     renderReviewBookOptions();
     renderAiReviewResult();
@@ -1177,6 +1258,8 @@ async function unlockVault(event) {
   renderVault();
   try {
     vaultStatus = await api("/api/vault/unlock", { passphrase: pass.value });
+    reviewModels = null;
+    loadReviewModels();
     toast("Vault unlocked in memory for this server session");
   } catch (error) {
     toast(error.message);
@@ -1191,6 +1274,7 @@ async function lockVault() {
   renderVault();
   try {
     vaultStatus = await api("/api/vault/lock", {});
+    reviewModels = null;
     toast("Vault locked; keys cleared from memory");
   } catch (error) {
     toast(error.message);
@@ -1228,6 +1312,30 @@ function renderReviewBookOptions() {
   if (books.some((book) => book.id === current)) select.value = current;
 }
 
+async function loadReviewModels() {
+  const select = $("review-model");
+  if (!select || reviewModels) return;
+  try {
+    reviewModels = await api("/api/ai-review/models", undefined, 25000);
+    select.replaceChildren();
+    const auto = document.createElement("option");
+    auto.value = "";
+    auto.textContent = "Auto (verified free)";
+    select.append(auto);
+    for (const model of reviewModels.models || []) {
+      const option = document.createElement("option");
+      option.value = model.selector;
+      option.textContent = model.label || (model.provider + " / " + model.id);
+      select.append(option);
+    }
+    if (!(reviewModels.models || []).length) {
+      select.title = reviewModels.reason || "No verified free model is configured.";
+    }
+  } catch (error) {
+    select.title = error.message;
+  }
+}
+
 async function runAiReview() {
   if (reviewBusy) return;
   const select = $("review-book");
@@ -1242,8 +1350,11 @@ async function runAiReview() {
   if (note) note.textContent = "Contacting one verified free model. Do not close this tab.";
   renderAiReviewResult();
   try {
-    reviewResult = await api("/api/ai-review", { book_id: bookId });
-    if (note) note.textContent = reviewResult.status === "ok" ? "Review finished." : (reviewResult.reason || "Review unavailable.");
+    const modelSelect = $("review-model");
+    const body = { book_id: bookId };
+    if (modelSelect && modelSelect.value) body.model = modelSelect.value;
+    reviewResult = await api("/api/ai-review", body, 120000);
+    if (note) note.textContent = reviewResult.status === "ok" ? "Review finished. This is bounded sample evidence, not an approval." : (reviewResult.reason || "Review unavailable.");
   } catch (error) {
     reviewResult = { status: "error", reason: error.message, book_id: bookId, scores: null, mistakes: [] };
     if (note) note.textContent = error.message;
@@ -1263,6 +1374,8 @@ function renderAiReviewResult() {
   const head = E("div", undefined, "between");
   const status = result.status || "error";
   const statusClass = status === "ok" ? "green" : (status === "unconfigured" || status === "unavailable" ? "amber" : "red");
+  const verdictButton = $("review-verdict");
+  if (verdictButton) verdictButton.disabled = !(status === "ok" && result.scores);
   head.append(E("strong", result.title || "AI review"), badge(String(result.verdict || status).toUpperCase(), statusClass));
   wrap.append(head);
   const meta = E("div", undefined, "row");
@@ -1271,13 +1384,24 @@ function renderAiReviewResult() {
   meta.append(badge("Cost: " + (result.cost_verified || "free_only"), "green"));
   wrap.append(meta);
   if (result.summary) wrap.append(E("p", result.summary));
+  if (result.question_notes && typeof result.question_notes === "object") {
+    const notes = E("div", undefined, "step1maps");
+    for (const [key, label] of [["edition_source_binding", "1 Edition binding"], ["page_accounting", "2 Page accounting"], ["text_fidelity", "3 Text and order"], ["artifact_integrity", "4 Artifacts and backups"], ["state_recovery", "5 State and recovery"], ["figure_coverage", "Figure coverage"]]) {
+      if (result.question_notes[key]) {
+        const card = E("div", undefined, "step1map");
+        card.append(E("strong", label), E("div", result.question_notes[key], "muted"));
+        notes.append(card);
+      }
+    }
+    if (notes.childNodes.length) wrap.append(notes);
+  }
   if (Array.isArray(result.findings) && result.findings.length) {
     const findings = E("ul");
     for (const item of result.findings.slice(0, 12)) findings.append(E("li", String(item)));
     wrap.append(E("strong", "Deterministic checks"), findings);
   }
   if (result.scores) {
-    const labels = [["text_completeness", "Text completeness"], ["script_fidelity", "Script fidelity"], ["figure_coverage", "Figure coverage"], ["structure_integrity", "Structure integrity"]];
+    const labels = [["edition_source_binding", "Edition and source binding"], ["page_accounting", "Page accounting"], ["text_fidelity", "Text, script and order"], ["artifact_integrity", "Originals and backups"], ["state_recovery", "Safe state and recovery"], ["figure_coverage", "Figure and diagram coverage"]];
     const grid = E("div", undefined, "scoregrid");
     for (const [key, label] of labels) {
       const card = E("div", undefined, "scorecard");
@@ -1331,6 +1455,103 @@ function renderAiReviewResult() {
   updateApplyButton();
 }
 
+
+function openVerdictTab() {
+  if (!reviewResult || reviewResult.status !== "ok") { toast("Run a successful review first"); return; }
+  const win = window.open("", "_blank");
+  if (!win) { toast("The browser blocked the verdict tab. Allow popups and try again."); return; }
+  const doc = win.document;
+  doc.title = "Step 0 verdict / " + (reviewResult.title || reviewResult.book_id || "book");
+  const style = doc.createElement("style");
+  style.textContent = "body{font:14px/1.55 system-ui,Segoe UI,Arial,sans-serif;margin:0;padding:28px;color:#193447;background:#f3f6f8}h1{font-size:24px;margin:4px 0 6px}h2{font-size:16px;margin:24px 0 8px}.muted{color:#627485}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.badge{border:1px solid #dce5eb;border-radius:999px;padding:3px 9px;background:#fff}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.card{border:1px solid #dce5eb;border-radius:9px;background:#fff;padding:10px 12px}.score{font-size:22px;font-weight:800;display:block}.total{border-left:4px solid #16825d}.note{border:1px solid #dce5eb;border-radius:9px;background:#fff;padding:10px 12px;margin:8px 0}.gap{border-left:3px solid #b42318;background:#fff6f5;padding:9px 11px;margin:8px 0}.foot{margin-top:26px;padding-top:12px;border-top:1px solid #dce5eb;color:#627485;font-size:12px}@media(max-width:700px){.grid{grid-template-columns:1fr}}";
+  doc.head.append(style);
+  const body = doc.body;
+  const add = (tag, text, className) => {
+    const node = doc.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    body.append(node);
+    return node;
+  };
+  add("div", "STEP 0 VALIDATION / BOUNDED EVIDENCE", "muted");
+  add("h1", reviewResult.title || reviewResult.book_id || "Book");
+  const meta = add("div", undefined, "row");
+  for (const text of ["Status: " + (reviewResult.verdict || reviewResult.status), "Provider: " + (reviewResult.provider || "none"), "Model: " + (reviewResult.model_used || "none"), "Cost: " + (reviewResult.cost_verified || "free_only")]) {
+    const badge = doc.createElement("span");
+    badge.className = "badge";
+    badge.textContent = text;
+    meta.append(badge);
+  }
+  if (reviewResult.summary) add("p", reviewResult.summary);
+  add("h2", "Five protocol questions and figure coverage");
+  const grid = add("div", undefined, "grid");
+  const labels = [["edition_source_binding", "1 Edition and source binding"], ["page_accounting", "2 Page accounting"], ["text_fidelity", "3 Text, script and reading order"], ["artifact_integrity", "4 Originals, outputs and backups"], ["state_recovery", "5 Safe state and recovery"], ["figure_coverage", "Figure and diagram coverage"]];
+  for (const [key, label] of labels) {
+    const card = doc.createElement("div");
+    card.className = "card";
+    const name = doc.createElement("div");
+    name.className = "muted";
+    name.textContent = label;
+    const value = doc.createElement("span");
+    value.className = "score";
+    value.textContent = String(reviewResult.scores[key]) + " / 100";
+    card.append(name, value);
+    grid.append(card);
+  }
+  const total = doc.createElement("div");
+  total.className = "card total";
+  const totalLabel = doc.createElement("div");
+  totalLabel.className = "muted";
+  totalLabel.textContent = "Total";
+  const totalValue = doc.createElement("span");
+  totalValue.className = "score";
+  totalValue.textContent = String(reviewResult.total_score) + " / 100";
+  total.append(totalLabel, totalValue);
+  grid.append(total);
+  if (reviewResult.question_notes) {
+    add("h2", "Per-question notes");
+    for (const [key, label] of labels) {
+      if (!reviewResult.question_notes[key]) continue;
+      const card = add("div", undefined, "note");
+      const title = doc.createElement("strong");
+      title.textContent = label;
+      const text = doc.createElement("div");
+      text.textContent = reviewResult.question_notes[key];
+      card.append(title, text);
+    }
+  }
+  if (Array.isArray(reviewResult.findings) && reviewResult.findings.length) {
+    add("h2", "Deterministic findings");
+    const list = doc.createElement("ul");
+    for (const item of reviewResult.findings.slice(0, 40)) {
+      const li = doc.createElement("li");
+      li.textContent = String(item);
+      list.append(li);
+    }
+    body.append(list);
+  }
+  add("h2", "Flagged page mistakes (" + ((reviewResult.mistakes || []).length) + ")");
+  if (!(reviewResult.mistakes || []).length) add("p", "The model found no sample-supported mistakes.", "muted");
+  for (const mistake of reviewResult.mistakes || []) {
+    const card = add("div", undefined, "gap");
+    const title = doc.createElement("strong");
+    title.textContent = mistake.page ? "Page " + mistake.page : "Page unknown";
+    const issue = doc.createElement("div");
+    issue.textContent = mistake.issue || "";
+    const fix = doc.createElement("div");
+    fix.className = "muted";
+    fix.textContent = "Suggested fix: " + (mistake.suggested_fix || "none");
+    card.append(title, issue, fix);
+    if (mistake.evidence) {
+      const evidence = doc.createElement("div");
+      evidence.className = "muted";
+      evidence.textContent = "Evidence: " + mistake.evidence;
+      card.append(evidence);
+    }
+  }
+  add("div", "PENDING owner review. No corrections were applied here. Use the AI Review tab to approve an individual correction; the original Markdown is never modified.", "foot");
+}
+
 function updateApplyButton() {
   const button = $("review-apply");
   if (!button) return;
@@ -1360,6 +1581,329 @@ async function applyAiReview(mistakes) {
   } finally {
     reviewBusy = false;
     updateApplyButton();
+  }
+}
+
+
+/* ---- Step 1 book structure ---- */
+function step1LevelLabel(level) {
+  return ({ 1: "Chapter", 2: "Section", 3: "Sub-topic", 4: "Detail" })[Number(level)] || "Level " + String(level);
+}
+
+function step1Pct(numerator, denominator) {
+  const n = Number(numerator) || 0;
+  const d = Number(denominator) || 0;
+  if (!d) return "N/A (0/0)";
+  return Math.round((n / d) * 100) + "% (" + n + "/" + d + ")";
+}
+
+function renderStep1BookOptions() {
+  const select = $("step1-book");
+  if (!select) return;
+  const current = select.value;
+  select.replaceChildren();
+  const all = document.createElement("option");
+  all.value = "";
+  all.textContent = "All completed books";
+  select.append(all);
+  for (const book of (step1State && step1State.books) || []) {
+    const option = document.createElement("option");
+    option.value = book.book_id;
+    option.textContent = book.title || book.relative_path || book.book_id;
+    select.append(option);
+  }
+  if (Array.from(select.options).some((option) => option.value === current)) select.value = current;
+}
+
+function renderStep1Tree() {
+  const tree = $("step1-tree");
+  if (!tree) return;
+  tree.replaceChildren();
+  const nodes = (step1State && step1State.nodes) || [];
+  if (!nodes.length) {
+    tree.append(E("div", "No skeleton has been built yet. Choose a scope and press Build skeleton.", "notice info"));
+    return;
+  }
+  const children = new Map();
+  for (const node of nodes) {
+    const key = node.parent_id || "";
+    if (!children.has(key)) children.set(key, []);
+    children.get(key).push(node);
+  }
+  const ordered = (list) => list.slice().sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0) || String(a.title).localeCompare(String(b.title)));
+  const makeLeaf = (node) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "step1node" + (step1Selected === node.id ? " active" : "");
+    button.dataset.nodeId = node.id;
+    const level = E("span", step1LevelLabel(node.level), "step1level");
+    const title = document.createElement("span");
+    title.textContent = String(node.title || "(untitled)");
+    const status = badge(node.status || "GAP", node.status === "COVERED" ? "green" : (node.status === "GAP" ? "red" : "amber"));
+    button.append(level, title, document.createTextNode(" "), status);
+    button.onclick = () => selectStep1Node(node.id);
+    return button;
+  };
+  const makeBranch = (node) => {
+    const details = document.createElement("details");
+    details.className = "step1branch";
+    details.open = Number(node.level) <= 1;
+    const summary = document.createElement("summary");
+    summary.dataset.nodeId = node.id;
+    summary.append(E("span", step1LevelLabel(node.level), "step1level"));
+    const title = document.createElement("span");
+    title.textContent = String(node.title || "(untitled)");
+    summary.append(title, document.createTextNode(" "), badge(node.status || "GAP", node.status === "COVERED" ? "green" : (node.status === "GAP" ? "red" : "amber")));
+    summary.onclick = () => selectStep1Node(node.id);
+    details.append(summary);
+    for (const child of ordered(children.get(node.id) || [])) details.append(makeBranch(child));
+    return details;
+  };
+  const roots = ordered(children.get("") || []);
+  if (!roots.length) {
+    tree.append(E("div", "The skeleton has no root nodes.", "notice warn"));
+    return;
+  }
+  for (const root of roots) tree.append(makeBranch(root));
+}
+
+function selectStep1Node(id) {
+  step1Selected = id;
+  for (const node of document.querySelectorAll("[data-node-id]")) node.classList.toggle("active", node.dataset.nodeId === id);
+  renderStep1Detail();
+}
+
+function step1FindNode(id) {
+  return ((step1State && step1State.nodes) || []).find((node) => node.id === id) || null;
+}
+
+function renderStep1Detail() {
+  const wrap = $("step1-detail");
+  if (!wrap) return;
+  wrap.replaceChildren();
+  let node = step1FindNode(step1Selected);
+  if (!node) {
+    const nodes = (step1State && step1State.nodes) || [];
+    node = nodes[0] || null;
+    if (node) step1Selected = node.id;
+  }
+  if (!node) {
+    wrap.append(E("div", "Select a node after building a skeleton.", "notice info"));
+    return;
+  }
+  wrap.append(E("span", step1LevelLabel(node.level) + " / " + String(node.status || "GAP"), "eyebrow"));
+  wrap.append(E("h3", node.title || "(untitled)"));
+  wrap.append(E("div", "Node id: " + String(node.id), "pathbox"));
+  const maps = node.source_map || [];
+  if (!maps.length) {
+    wrap.append(E("div", "GAP: no concrete book or sheet range is attached. This is not covered.", "gapitem"));
+  } else {
+    wrap.append(E("strong", "Source maps (" + maps.length + ")"));
+    const list = E("div", undefined, "step1maps");
+    for (const map of maps) {
+      const card = E("div", undefined, "step1map");
+      const range = map.sheet_start === map.sheet_end ? "Sheet " + map.sheet_start : "Sheets " + map.sheet_start + " to " + map.sheet_end;
+      card.append(E("div", range + " / printed label: " + (map.printed_label === null || map.printed_label === undefined ? "not known" : map.printed_label)));
+      card.append(E("div", String(map.book_id || "book unknown") + (map.md_rel ? " / " + map.md_rel : ""), "muted"));
+      if (map.artifact_url) {
+        const link = document.createElement("a");
+        link.href = map.artifact_url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Open Step 0 Markdown";
+        link.className = "action";
+        card.append(link);
+      }
+      list.append(card);
+    }
+    wrap.append(list);
+  }
+  if (Array.isArray(node.legacy_refs) && node.legacy_refs.length) {
+    wrap.append(E("strong", "Legacy references (never accepted automatically)"));
+    const list = E("div", undefined, "step1maps");
+    for (const ref of node.legacy_refs) list.append(E("div", JSON.stringify(ref), "step1map"));
+    wrap.append(list);
+  }
+  if (String(node.title || "").indexOf("[AI_SKELETON_DRAFT_UNVERIFIED]") >= 0) {
+    wrap.append(E("div", "This node is an unverified AI draft. It is not coverage and is not approved.", "notice warn"));
+  }
+}
+
+function renderStep1Coverage() {
+  const wrap = $("step1-coverage");
+  if (!wrap) return;
+  wrap.replaceChildren();
+  const nodes = (step1State && step1State.nodes) || [];
+  const covered = nodes.filter((node) => node.status === "COVERED" && Array.isArray(node.source_map) && node.source_map.length);
+  const mapped = nodes.filter((node) => Array.isArray(node.source_map) && node.source_map.length);
+  const gaps = nodes.filter((node) => node.status === "GAP" || !(node.source_map || []).length);
+  const maps = nodes.reduce((sum, node) => sum + ((node.source_map || []).length), 0);
+  let pagesTotal = 0;
+  let sheetsMapped = 0;
+  for (const book of (step1State && step1State.toc && step1State.toc.books) || []) {
+    pagesTotal += Number(book.pages_total) || 0;
+    sheetsMapped += Number(book.sheets_mapped) || 0;
+  }
+  const table = document.createElement("table");
+  table.className = "matrix";
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  headRow.append(E("th", "Dimension"), E("th", "Coverage"), E("th", "Evidence"));
+  head.append(headRow);
+  table.append(head);
+  const body = document.createElement("tbody");
+  const row = (name, value, evidence) => {
+    const tr = document.createElement("tr");
+    tr.append(E("td", name), E("td", value), E("td", evidence));
+    body.append(tr);
+  };
+  row("Covered nodes", step1Pct(covered.length, nodes.length), covered.length + " nodes with a concrete source map");
+  row("Nodes with any source map", step1Pct(mapped.length, nodes.length), mapped.length + " mapped, " + (nodes.length - mapped.length) + " without");
+  row("Gap nodes", String(gaps.length), gaps.length ? "Visible below; never fabricated" : "No node gaps in this skeleton");
+  row("Source maps", String(maps), maps + " concrete book/sheet entries");
+  row("Pages mapped", step1Pct(sheetsMapped, pagesTotal), sheetsMapped + " sheets of " + pagesTotal + " ledger pages");
+  table.append(body);
+  wrap.append(table);
+  const coverage = step1State && step1State.coverage;
+  if (coverage && typeof coverage === "object" && Object.keys(coverage).length) {
+    const extra = document.createElement("details");
+    extra.append(E("summary", "Builder coverage object"));
+    const pre = E("pre", JSON.stringify(coverage, null, 2));
+    pre.style.whiteSpace = "pre-wrap";
+    extra.append(pre);
+    wrap.append(extra);
+  }
+}
+
+function renderStep1Gaps() {
+  const wrap = $("step1-gaps");
+  if (!wrap) return;
+  wrap.replaceChildren();
+  const gaps = (step1State && step1State.gaps) || [];
+  if (!gaps.length) return;
+  wrap.append(E("h3", "Visible gaps (" + gaps.length + ")"));
+  for (const gap of gaps.slice(0, 30)) {
+    wrap.append(E("div", gap.detail || gap.kind || JSON.stringify(gap), "gapitem"));
+  }
+}
+
+function renderStep1Summary() {
+  const wrap = $("step1-summary");
+  if (!wrap) return;
+  wrap.replaceChildren();
+  if (!step1State) {
+    wrap.append(E("div", "Step 1 state is unavailable.", "notice warn"));
+    return;
+  }
+  const state = step1State;
+  const row = E("div", undefined, "row");
+  row.append(badge("Acceptance: " + (state.acceptance_status || "PENDING_M4_REVIEW"), "amber"));
+  row.append(badge("is_accepted_toc: false", "red"));
+  row.append(badge("Completed books: " + (state.books || []).length, ""));
+  wrap.append(row);
+  if (!state.has_skeleton) {
+    wrap.append(E("div", "No skeleton yet. Build one from completed Step 0 books. Missing MD or pages files stay visible as blockers.", "notice info"));
+  } else {
+    wrap.append(E("div", "Skeleton ready. It remains pending independent M4 review and is not an accepted TOC.", "notice info"));
+  }
+  const blockers = state.blockers || [];
+  if (blockers.length) {
+    const details = document.createElement("details");
+    details.append(E("summary", "Step 0 blockers (" + blockers.length + ")"));
+    for (const item of blockers.slice(0, 40)) details.append(E("div", String(item.detail || item), "gapitem"));
+    wrap.append(details);
+  }
+}
+
+function renderStep1Export() {
+  const wrap = $("step1-export-result");
+  if (!wrap) return;
+  wrap.replaceChildren();
+  if (!step1Export) {
+    wrap.append(E("div", "No review packet yet. Press Export packet after a skeleton exists.", "muted"));
+    return;
+  }
+  wrap.append(E("div", "Packet " + (step1Export.export_dir || "runtime/step1/export") + " / " + (step1Export.acceptance_status || "PENDING_M4_REVIEW"), "notice info"));
+  const links = E("div", undefined, "packetlinks");
+  for (const file of step1Export.files || []) {
+    const link = document.createElement("a");
+    link.href = file.url;
+    link.textContent = file.name + " (" + file.bytes + " bytes)";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.className = "action";
+    links.append(link);
+  }
+  wrap.append(links);
+}
+
+function renderStep1() {
+  renderStep1BookOptions();
+  renderStep1Summary();
+  renderStep1Tree();
+  renderStep1Detail();
+  renderStep1Coverage();
+  renderStep1Gaps();
+  renderStep1Export();
+}
+
+async function loadStep1() {
+  const note = $("step1-note");
+  if (note) note.textContent = "Reading Step 1 state.";
+  try {
+    step1State = await api("/api/step1/state", undefined, 20000);
+    if (step1Selected && !step1FindNode(step1Selected)) step1Selected = null;
+    renderStep1();
+    if (note) note.textContent = step1State.has_skeleton ? "Skeleton loaded. Pending M4 review." : "No skeleton yet.";
+  } catch (error) {
+    if (note) note.textContent = error.message;
+  }
+}
+
+async function buildStep1(includeAi) {
+  if (step1Busy) return;
+  step1Busy = true;
+  const build = $("step1-build");
+  const ai = $("step1-ai");
+  if (build) build.disabled = true;
+  if (ai) ai.disabled = true;
+  const note = $("step1-note");
+  if (note) note.textContent = includeAi ? "Building deterministic skeleton, then asking one verified free model. This can take a while." : "Building deterministic skeleton from completed Step 0 evidence.";
+  try {
+    const body = { include_ai: Boolean(includeAi) };
+    const scope = $("step1-book");
+    if (scope && scope.value) body.book_id = scope.value;
+    step1State = await api("/api/step1/build", body, 120000);
+    step1Export = null;
+    step1Selected = null;
+    renderStep1();
+    toast("Step 1 skeleton built. Pending M4 review.");
+  } catch (error) {
+    toast(error.message);
+    if (note) note.textContent = error.message;
+  } finally {
+    step1Busy = false;
+    if (build) build.disabled = false;
+    if (ai) ai.disabled = false;
+  }
+}
+
+async function exportStep1() {
+  if (step1Busy) return;
+  step1Busy = true;
+  const button = $("step1-export");
+  if (button) button.disabled = true;
+  const note = $("step1-note");
+  if (note) note.textContent = "Writing hashed review packet.";
+  try {
+    step1Export = await api("/api/step1/export", {}, 30000);
+    renderStep1Export();
+    toast("Review packet written with PENDING_M4_REVIEW.");
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    step1Busy = false;
+    if (button) button.disabled = false;
   }
 }
 
@@ -2379,6 +2923,8 @@ async function convertTextOnly() {
 $("tab-dashboard").onclick = () => switchView("dashboard");
 $("tab-library").onclick = () => switchView("library");
 $("tab-batch").onclick = () => switchView("batch");
+$("tab-step1").onclick = () => switchView("step1");
+$("tab-step1-side").onclick = () => switchView("step1");
 $("tab-ai-review").onclick = () => switchView("ai-review");
 $("queue-selected").onclick = queueChecked;
 $("dashboard-back").onclick = () => { dashboardSubject = null; dashboardChecked.clear(); renderDashboard(); };
@@ -2443,7 +2989,7 @@ async function refresh() {
     renderBatch();
     renderDashboard();
     renderQueueControls();
-    if (view === "ai-review") renderReviewBookOptions();
+    if (view === "ai-review") { renderReviewBookOptions(); loadReviewModels(); }
   } catch (error) {
     $("connection").textContent = "Connection unavailable";
     $("connection").className = "badge red";
@@ -2472,6 +3018,10 @@ window.__step0 = {
   $("vault-form").addEventListener("submit", unlockVault);
   $("vault-lock").onclick = lockVault;
   $("review-run").onclick = runAiReview;
+  $("review-verdict").onclick = openVerdictTab;
+  $("step1-build").onclick = () => buildStep1(false);
+  $("step1-ai").onclick = () => buildStep1(true);
+  $("step1-export").onclick = exportStep1;
   switchView("dashboard");
   await refresh();
   setInterval(refreshQueue, 2000);

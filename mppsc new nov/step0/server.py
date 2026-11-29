@@ -23,6 +23,8 @@ import secret_vault
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 REPO = PROJECT.parent
+if str(PROJECT) not in sys.path:
+    sys.path.insert(0, str(PROJECT))
 
 RUNTIME = PROJECT / 'runtime'
 VAULT_PATH = PROJECT / 'secrets.enc'
@@ -210,14 +212,12 @@ AI_MD_EXCERPT_CHARS = 3000
 SHEET_MARKER = re.compile(r'^## PDF sheet ([0-9]{1,6})[ \t]*$', re.M)
 AI_MD_REVIEW_MAX_BYTES = 4000000
 AI_REVIEW_MAX_FIXES = 40
-AI_REVIEW_PARAMS = ('text_completeness', 'script_fidelity', 'figure_coverage', 'structure_integrity')
-AI_REVIEW_SYSTEM = ('You score a Markdown conversion of a book against a sample of the original PDF. '
-                    'Reply with only one JSON object: '
-                    '{"scores": {"text_completeness": <0-100>, "script_fidelity": <0-100>, '
-                    '"figure_coverage": <0-100>, "structure_integrity": <0-100>}, '
-                    '"summary": "<short plain summary>", '
-                    '"mistakes": [{"page": <page number>, "issue": "<short issue>", "suggested_fix": "<short fix>"}]}. '
-                    'Use whole numbers. Flag only mistakes the sample supports, at most 12.')
+AI_REVIEW_PARAMS = ('edition_source_binding', 'page_accounting', 'text_fidelity',
+                    'artifact_integrity', 'state_recovery', 'figure_coverage')
+AI_REVIEW_SYSTEM = ('You are a strict book-transcript validator. Follow the supplied protocol template exactly. '
+                    'Reply with only one JSON object and no prose. Never claim Owner approval. '
+                    'Never include credentials, keys or unsupported page numbers.')
+AI_REVIEW_PROMPT = PROJECT / 'prompts' / 'step0-validation-prompt.md'
 
 
 class RateLimited(Exception):
@@ -225,7 +225,7 @@ class RateLimited(Exception):
 
 
 def parse_review(text):
-    """Return (scores, summary, mistakes) from a free model reply, or (None, '', [])."""
+    """Return (scores, summary, mistakes, question_notes) from a free model reply, or (None, '', [], {})."""
     body = str(text or '').strip()[:30000]
     fenced = re.search(r'```(?:json)?\s*(.*?)```', body, re.S | re.I)
     for candidate in ([fenced.group(1).strip()] if fenced else []) + [body]:
@@ -248,6 +248,13 @@ def parse_review(text):
         if len(scores) != len(AI_REVIEW_PARAMS):
             continue
         summary = str(data.get('summary') or '')[:600]
+        raw_notes = data.get('question_notes')
+        notes = {}
+        if isinstance(raw_notes, dict):
+            for name in AI_REVIEW_PARAMS:
+                value = raw_notes.get(name)
+                if isinstance(value, str) and value.strip():
+                    notes[name] = value.strip()[:800]
         raw_mistakes = data.get('mistakes')
         raw_mistakes = raw_mistakes if isinstance(raw_mistakes, list) else []
         mistakes = []
@@ -256,15 +263,16 @@ def parse_review(text):
                 continue
             issue = str(item.get('issue') or '').strip()[:400]
             fix = str(item.get('suggested_fix') or item.get('fix') or '').strip()[:600]
+            evidence = str(item.get('evidence') or '').strip()[:600]
             if not issue:
                 continue
             try:
                 page = max(0, min(99999, int(item.get('page'))))
             except (TypeError, ValueError):
                 page = 0
-            mistakes.append(dict(page=page, issue=issue, suggested_fix=fix))
-        return scores, summary, mistakes
-    return None, '', []
+            mistakes.append(dict(page=page, issue=issue, suggested_fix=fix, evidence=evidence))
+        return scores, summary, mistakes, notes
+    return None, '', [], {}
 
 
 class Store:
@@ -287,6 +295,7 @@ class Store:
         self.vault_path = VAULT_PATH
         self.vault_failures = []
         self.vault_guard = Lock()
+        self.step1_service = None
         self.closed = False
         self.catalog = self.read(self.storage / 'catalog.json', {})
         self.jobs = self.read(self.storage / 'jobs.json', {})
@@ -323,24 +332,25 @@ class Store:
         return default
 
     def _resolve_max_books(self, override):
-        """CLI override wins; otherwise a valid persisted queue size, else 4."""
+        """CLI override wins; otherwise a valid persisted queue size (1-10), else 2."""
         if override is not None:
             if not isinstance(override, int) or isinstance(override, bool):
                 return 2
             return max(1, min(10, override))
         saved = self.read(self.storage / 'settings.json', {})
         size = saved.get('max_books') if isinstance(saved, dict) else None
-        if isinstance(size, int) and not isinstance(size, bool) and 1 <= size <= 16:
+        if isinstance(size, int) and not isinstance(size, bool) and 1 <= size <= 10:
             return size
-        return 4
+        return 2
 
     def set_queue_size(self, size):
         """Change the concurrent book limit for this process. Running jobs are not interrupted."""
-        if not isinstance(size, int) or isinstance(size, bool) or not 1 <= size <= 16:
-            raise ValueError('Queue size must be an integer between 1 and 16')
+        if not isinstance(size, int) or isinstance(size, bool) or not 1 <= size <= 10:
+            raise ValueError('Queue size must be an integer between 1 and 10')
         with self.lock:
             self.max_books = size
-        return dict(max_book_workers=size, applies='next scheduling pass', session_only=True, default=4)
+        # Session only: the limit is never written back to runtime settings.json.
+        return dict(max_book_workers=size, applies='next scheduling pass', session_only=True, default=2)
 
     def scan(self):
         found = {}
@@ -729,6 +739,12 @@ class Store:
             raise ValueError('Unknown pre-converted MD')
         return real
 
+    def step1(self):
+        if self.step1_service is None:
+            from step1.service import Step1Service
+            self.step1_service = Step1Service(self)
+        return self.step1_service
+
     def jobs_snapshot(self):
         """Fast queue payload: status and progress only, no page ledgers or checksum work."""
         with self.lock:
@@ -940,10 +956,12 @@ class Store:
         skipped = payload.get('skipped', 0) if isinstance(payload, dict) else 0
         return dict(count=len(figures), skipped=int(skipped or 0), pages=sorted(set(pages))[:12])
 
-    def ai_review(self, book_id):
+    def ai_review(self, book_id, model=None):
         """Score a Markdown conversion against a bounded PDF sample with one verified free model. Read only."""
         if not isinstance(book_id, str) or not book_id:
             raise ValueError('book_id is required')
+        if model is not None and (not isinstance(model, str) or len(model) > 240):
+            raise ValueError('model selector is invalid')
         md_path = self._check_md(book_id)
         source = self.book_pdf(book_id)
         book = self.catalog[book_id]
@@ -977,36 +995,53 @@ class Store:
                         findings.append('Markers beyond the page count: ' + ', '.join(map(str, extra[:15])))
         if figures['count'] == 0:
             findings.append('No extracted figures are attached to this Markdown run.')
-        prompt = '\n'.join([
-            'Task: score this Markdown conversion against the PDF sample and list concrete mistakes.',
-            'Book title: ' + book['title'],
-            'PDF page count: ' + (str(pages) if pages is not None else 'unknown'),
-            'Markdown sheet markers: ' + str(len(sheets)),
-            'Extracted figures: ' + str(figures['count']) + ' (skipped ' + str(figures['skipped']) + ')',
-            'Deterministic findings:',
-            *['- ' + item for item in findings],
-            '',
-            'PDF sample (bounded):',
-            pdf['text'] or '[no PDF text sample]',
-            '',
-            'Markdown excerpt (first ' + str(AI_MD_EXCERPT_CHARS) + ' characters):',
-            md_text[:AI_MD_EXCERPT_CHARS],
-        ])
-        result = route_free_completion(prompt, self.secrets_snapshot(), AI_REVIEW_SYSTEM)
+        if not AI_REVIEW_PROMPT.is_file():
+            raise ValueError('The Step 0 validation prompt template is missing.')
+        template = AI_REVIEW_PROMPT.read_text(encoding='utf-8')
+        replacements = {
+            '{{BOOK_TITLE}}': book['title'],
+            '{{PDF_PAGE_COUNT}}': str(pages) if pages is not None else 'unknown',
+            '{{SHEET_MARKER_COUNT}}': str(len(sheets)),
+            '{{FIGURE_COUNT}}': str(figures['count']),
+            '{{FIGURE_SKIPPED}}': str(figures['skipped']),
+            '{{SOURCE_BINDING}}': 'source sha256 ' + str(book.get('source_sha256') or 'not recorded'),
+            '{{DETERMINISTIC_FINDINGS}}': '\n'.join('- ' + item for item in findings) or '- None supplied.',
+            '{{PDF_SAMPLE}}': pdf['text'] or '[no PDF text sample]',
+            '{{MARKDOWN_EXCERPT}}': md_text[:AI_MD_EXCERPT_CHARS],
+        }
+        prompt = template
+        for label, value in replacements.items():
+            prompt = prompt.replace(label, str(value))
+        if len(prompt) > 14000:
+            prompt = prompt[:13990] + '\n[truncated]'
+        result = route_free_completion(prompt, self.secrets_snapshot(), AI_REVIEW_SYSTEM, preferred=model)
         output = dict(book_id=book_id, title=book['title'], status=result['status'], provider=result['provider'],
                       model_used=result['model_used'], cost_verified='free_only', reviewed_at=now(),
                       page_count=pages, sheet_markers=len(sheets), figures=figures, findings=findings[:40],
-                      scores=None, total_score=None, verdict=None, summary='', mistakes=[],
+                      scores=None, total_score=None, verdict=None, summary='', mistakes=[], question_notes={},
                       reason=result.get('reason') or '')
         if result['status'] != 'ok':
             return output
-        scores, summary, mistakes = parse_review(result['text'])
+        scores, summary, mistakes, notes = parse_review(result['text'])
         if scores is None:
             output.update(status='error', reason='The free model reply was not valid review JSON; nothing was saved.')
             return output
-        output.update(scores=scores, total_score=round(sum(scores.values()) / len(scores)), summary=summary, mistakes=mistakes)
-        output['verdict'] = 'READY' if output['total_score'] >= 85 else ('NEEDS_REVIEW' if output['total_score'] >= 70 else 'RECHECK')
+        total = round(sum(scores.values()) / len(scores))
+        if min(scores.values()) < 50:
+            verdict = 'RECHECK'
+        elif total >= 85:
+            verdict = 'READY'
+        elif total >= 70:
+            verdict = 'NEEDS_REVIEW'
+        else:
+            verdict = 'RECHECK'
+        output.update(scores=scores, total_score=total, summary=summary, mistakes=mistakes,
+                      question_notes=notes, verdict=verdict)
         return output
+
+    def ai_review_models(self):
+        from free_model_router import free_model_options
+        return free_model_options(self.secrets_snapshot())
 
     def ai_apply(self, book_id, approved_fixes):
         """Copy the MD and append only user-approved corrections. book.md is never modified."""
@@ -1227,6 +1262,34 @@ def build_handler(store):
                 return self.output(200, store.jobs_snapshot())
             if url.path == '/api/tools':
                 return self.output(200, capabilities() | {'password_protected': bool(password), 'offline': True})
+            if url.path == '/api/ai-review/models':
+                return self.output(200, store.ai_review_models())
+            if url.path == '/api/step1/state':
+                try:
+                    return self.output(200, store.step1().state())
+                except Exception as e:
+                    return self.output(500, {'error': str(e)})
+            if url.path == '/api/step1/node':
+                args = parse_qs(url.query)
+                try:
+                    return self.output(200, store.step1().node(args.get('id', [''])[0]))
+                except KeyError as e:
+                    return self.output(404, {'error': str(e)})
+                except Exception as e:
+                    return self.output(400, {'error': str(e)})
+            if url.path == '/api/step1/export/file':
+                args = parse_qs(url.query)
+                try:
+                    path = store.step1().packet_file(args.get('name', [''])[0])
+                except ValueError as e:
+                    return self.output(404, {'error': str(e)})
+                mime = 'application/json; charset=utf-8' if path.suffix == '.json' else 'text/markdown; charset=utf-8'
+                return self.output(200, path.read_bytes(), mime, path.name if args.get('download') == ['1'] else None)
+            if url.path == '/api/step1/export':
+                try:
+                    return self.output(200, store.step1().export())
+                except Exception as e:
+                    return self.output(400, {'error': str(e)})
             if url.path == '/api/vault/status':
                 return self.output(200, store.vault_status())
             if url.path == '/api/book-pdf':
@@ -1309,8 +1372,24 @@ def build_handler(store):
                     return self.output(202, result)
                 if self.path == '/api/ai-diff-check':
                     return self.output(200, store.ai_diff_check(data.get('book_id')))
+                if self.path == '/api/step1/build':
+                    try:
+                        include_ai = data.get('include_ai', False)
+                        if not isinstance(include_ai, bool):
+                            raise ValueError('include_ai must be true or false')
+                        result = store.step1().build(data.get('book_id') or None, include_ai, data.get('model') or None)
+                        return self.output(200, result)
+                    except Exception as e:
+                        if e.__class__.__name__ == 'Step1Busy':
+                            return self.output(409, {'error': str(e)})
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/export':
+                    try:
+                        return self.output(200, store.step1().export())
+                    except Exception as e:
+                        return self.output(400, {'error': str(e)})
                 if self.path == '/api/ai-review':
-                    return self.output(200, store.ai_review(data.get('book_id')))
+                    return self.output(200, store.ai_review(data.get('book_id'), data.get('model') or None))
                 if self.path == '/api/ai-review/apply':
                     return self.output(200, store.ai_apply(data.get('book_id'), data.get('approved_fixes')))
                 if self.path == '/api/vault/unlock':
@@ -1344,10 +1423,10 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, default=8090)
     parser.add_argument('--source-root', action='append', default=[])
     parser.add_argument('--storage', default=str(PROJECT / 'runtime' / 'step0'))
-    parser.add_argument('--book-workers', type=int, default=4, help='Startup concurrency (1-16). Default 4; values outside 1-16 are clamped.')
+    parser.add_argument('--book-workers', type=int, default=None, help='Optional startup cap (1-10); the in-app default is 2 and values outside 1-10 are clamped.')
     args = parser.parse_args()
-    if args.book_workers is not None and not 1 <= args.book_workers <= 16:
-        print('Requested --book-workers ' + str(args.book_workers) + ' is outside the supported 1-16 range; clamping to ' + str(max(1, min(16, args.book_workers))) + '.', flush=True)
+    if args.book_workers is not None and not 1 <= args.book_workers <= 10:
+        print('Requested --book-workers ' + str(args.book_workers) + ' is outside the supported 1-10 range; clamping to ' + str(max(1, min(10, args.book_workers))) + '.', flush=True)
     roots = [Path(s) for s in args.source_root] or [PROJECT / 'sources' / 'pdfs']
     lock_path = Path(args.storage).resolve() / 'server.lock'
     lock_path.parent.mkdir(parents=True, exist_ok=True)
