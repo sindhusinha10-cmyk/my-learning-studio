@@ -326,10 +326,14 @@ def ocr_page(source, index, engine, language, page_dir, save_figure=False):
             text = '\n'.join(str(r[1]) for r in (results or []))
             scores = [float(r[2]) for r in (results or [])]
         if not text.strip():
-            if figure_file:
-                text = f'[FIGURE_ONLY_NO_OCR_TEXT: {figure_file}]'
-            else:
-                raise RuntimeError('OCR returned no text for a nonblank page. Page remains unresolved, not completed.')
+            if not figure_file:
+                figures_dir = page_dir.parent / 'figures'
+                figures_dir.mkdir(parents=True, exist_ok=True)
+                target = figures_dir / f'page_{index:03d}.png'
+                image.save(target)
+                figure_file = 'figures/' + target.name
+                state.update(figure_file=figure_file)
+            text = f'[NO_OCR_TEXT_DETECTED: {figure_file}]'
         text_file = page_dir / f'{index:05}.txt'
         text_file.write_text(text, encoding='utf-8')
         state.update(status='COMPLETED', chars=len(text), text_file=text_file.name, figure_file=figure_file,
