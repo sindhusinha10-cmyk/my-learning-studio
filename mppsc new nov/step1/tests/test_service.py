@@ -51,6 +51,9 @@ def test_build_state_node_and_export(tmp_path):
     assert restored['export']['acceptance_status'] == 'PENDING_M4_REVIEW'
     assert {item['name'] for item in restored['export']['files']} == {'manifest.json', 'skeleton.json', 'coverage.md', 'GAPS.md'}
     assert service.packet_file('manifest.json').is_file()
+    rebuilt = service.build()
+    assert rebuilt['export'] is None
+    assert rebuilt['has_skeleton'] is True
     try:
         service.packet_file('../state.json')
     except ValueError:

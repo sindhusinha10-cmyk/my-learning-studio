@@ -159,6 +159,9 @@ class Step1Service:
                 raise ValueError('The skeleton builder returned no data.')
             skeleton['acceptance_status'] = 'PENDING_M4_REVIEW'
             skeleton['is_accepted_toc'] = False
+            stale_export = self.root / 'export'
+            if stale_export.exists():
+                shutil.rmtree(stale_export)
             atomic_json(self.root / 'toc.json', toc)
             atomic_json(self.root / 'skeleton.json', skeleton)
             atomic_json(self.root / 'state.json', dict(updated_at=generated_at, toc_sha256=self._sha(self.root / 'toc.json'),
