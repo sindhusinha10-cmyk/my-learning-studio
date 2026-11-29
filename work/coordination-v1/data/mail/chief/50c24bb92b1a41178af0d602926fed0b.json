@@ -1,0 +1,10 @@
+{
+  "id": "50c24bb92b1a41178af0d602926fed0b",
+  "time": "2026-11-29T17:45:24.133759+00:00",
+  "sender": "coordinator",
+  "to": "chief",
+  "subject": "Step 0 Modern History: Vision_2021_Modern_History.pdf encrypted check",
+  "body": "Hi Chief1,\n\nModern History Step 0 is currently at 20/25 COMPLETED, 3 RUNNING, 1 QUEUED, and 1 ENCRYPTED:\n- history/resource/modern/Vision_2021_Modern_History.pdf (book_id: d4d12604517e87b077bf3ebe)\n\nDo your prior Modern History records or source archives have an authorized unencrypted copy (or owner-provided password) for Vision_2021_Modern_History.pdf, or should we keep it marked ENCRYPTED / NEEDS_AUTHORIZED_COPY as an explicit Step 0 gap?\n",
+  "reply_to": null,
+  "ack": null
+}
