@@ -49,6 +49,22 @@ def test_hierarchy_merge_gap_and_levels():
     assert skeleton['coverage']['sheets_mapped'] == 3
 
 
+def test_four_level_parent_chain():
+    items = [
+        {'id': 'l1', 'book_id': 'b1', 'title': 'Chapter', 'level': 1, 'sheet_start': 1, 'sheet_end': 1, 'source': 'heading'},
+        {'id': 'l2', 'book_id': 'b1', 'title': 'Section', 'level': 2, 'sheet_start': 1, 'sheet_end': 1, 'source': 'heading'},
+        {'id': 'l3', 'book_id': 'b1', 'title': 'Topic', 'level': 3, 'sheet_start': 1, 'sheet_end': 1, 'source': 'heading'},
+        {'id': 'l4', 'book_id': 'b1', 'title': 'Sub-topic', 'level': 4, 'sheet_start': 1, 'sheet_end': 1, 'source': 'heading'},
+    ]
+    toc = _toc(items)
+    nodes = sb.build_skeleton(toc, generated_at=FIXED)['nodes']
+    assert [node['level'] for node in nodes] == [1, 2, 3, 4]
+    assert nodes[0]['parent_id'] is None
+    assert nodes[1]['parent_id'] == nodes[0]['id']
+    assert nodes[2]['parent_id'] == nodes[1]['id']
+    assert nodes[3]['parent_id'] == nodes[2]['id']
+
+
 def test_ids_stable_when_book_order_changes():
     base = {'schema_version': 'step1.toc.v1', 'generated_at': FIXED,
             'books': [{'book_id': 'b1', 'title': 'One', 'pages_total': 1, 'md_rel': 'one.md'},

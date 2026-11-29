@@ -56,6 +56,21 @@ def test_levels_ranges_and_stable_output(tmp_path):
     assert first['evidence_sha256']
 
 
+def test_four_levels_and_deeper_headings_are_clamped(tmp_path):
+    markdown = (
+        '## PDF sheet 1\n'
+        '# Chapter\n'
+        '## Section\n'
+        '### Topic\n'
+        '#### Sub-topic\n'
+        '##### Deeper note\n'
+        'body\n'
+    )
+    md, pages = _book(tmp_path, markdown=markdown, pages={'page_count': 1, 'pages': [{'page': 1}]})
+    result = tx.extract_book(md, pages, 'b1', 'Book One', generated_at=FIXED)
+    assert [item['level'] for item in result['toc']] == [1, 2, 3, 4, 4]
+
+
 def test_gap_before_first_sheet_and_ignored_ocr(tmp_path):
     markdown = (
         '# Preface\n'
