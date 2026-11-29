@@ -17,6 +17,28 @@ import traceback
 import uuid
 
 
+def _configure_local_dlls():
+    """Use a locally provisioned MSVC runtime when the machine lacks the redistributable."""
+    if os.name != 'nt':
+        return
+    candidates = []
+    configured = os.environ.get('STEP0_MSVC_DIR')
+    if configured:
+        candidates.append(Path(configured))
+    candidates.append(Path(sys.prefix) / 'Lib' / 'site-packages' / 'step0_msvc')
+    candidates.append(Path(__file__).resolve().parent / 'vendor' / 'msvc')
+    for candidate in candidates:
+        if candidate.is_dir():
+            try:
+                os.add_dll_directory(str(candidate))
+                return
+            except OSError:
+                continue
+
+
+_configure_local_dlls()
+
+
 def now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -44,20 +66,89 @@ def sha(path):
     return h.hexdigest()
 
 
+def tesseract_binary():
+    """PATH first, then the standard Windows install. Never assume it exists."""
+    found = shutil.which('tesseract')
+    if found:
+        return found
+    candidate = Path(r'C:\Program Files\Tesseract-OCR\tesseract.exe')
+    if candidate.is_file():
+        return str(candidate)
+    return None
+
+
+_CAPABILITIES = None
+
+
+def module_status(name):
+    try:
+        importlib.import_module(name)
+        return True, ''
+    except Exception as error:
+        return False, str(error)[:240]
+
+
 def capabilities():
+    global _CAPABILITIES
+    if _CAPABILITIES is not None:
+        return dict(_CAPABILITIES)
+    exe = tesseract_binary()
     langs = []
-    if shutil.which('tesseract'):
+    if exe:
         try:
-            p = subprocess.run(['tesseract', '--list-langs'], capture_output=True, text=True, timeout=15)
-            langs = [s.strip() for s in p.stdout.splitlines() if re.fullmatch(r'[a-z_]+', s.strip())]
+            p = subprocess.run([exe, '--list-langs'], capture_output=True, text=True, timeout=15)
+            skip = {'list', 'of', 'available', 'languages', 'in'}
+            langs = sorted({s.strip() for s in p.stdout.splitlines() if re.fullmatch(r'[a-z_]+', s.strip()) and s.strip() not in skip})
         except (OSError, subprocess.TimeoutExpired):
             pass
-    return {'pypdf': importlib.util.find_spec('pypdf') is not None,
-            'pdfium': importlib.util.find_spec('pypdfium2') is not None,
-            'pillow': importlib.util.find_spec('PIL') is not None,
-            'rapidocr': importlib.util.find_spec('rapidocr_onnxruntime') is not None,
-            'tesseract': bool(shutil.which('tesseract')), 'tesseract_languages': langs,
-            'python': sys.version.split()[0], 'external_ai': False}
+    checks = {name: module_status(module) for name, module in {
+        'pypdf': 'pypdf', 'pdfium': 'pypdfium2', 'pymupdf': 'pymupdf', 'pymupdf4llm': 'pymupdf4llm',
+        'pdfplumber': 'pdfplumber', 'pillow': 'PIL', 'rapidocr': 'rapidocr_onnxruntime',
+    }.items()}
+    result = {name: checks[name][0] for name in checks}
+    result.update({'tesseract': bool(exe), 'tesseract_path': exe or '', 'tesseract_languages': langs,
+                   'python': sys.version.split()[0], 'external_ai': False,
+                   'framework_errors': {name: value[1] for name, value in checks.items() if value[1]}})
+    _CAPABILITIES = result
+    return dict(result)
+
+
+def layout_pages(source, engine):
+    """Layout-aware native text as {1-based page: markdown}. Explicit engine only."""
+    pages = {}
+    if engine == 'pymupdf4llm':
+        import pymupdf4llm
+        chunks = pymupdf4llm.to_markdown(str(source), page_chunks=True)
+        for index, chunk in enumerate(chunks):
+            text = chunk.get('text') if isinstance(chunk, dict) else str(chunk)
+            if text and text.strip():
+                pages[index + 1] = text.strip()
+        return pages
+    if engine == 'pdfplumber':
+        import pdfplumber
+        with pdfplumber.open(str(source)) as pdf:
+            for index, page in enumerate(pdf.pages):
+                try:
+                    text = page.extract_text(layout=True) or page.extract_text() or ''
+                except Exception:
+                    text = ''
+                tables = []
+                try:
+                    for table in page.extract_tables():
+                        rows = [[(cell or '').replace('\n', ' ').strip() for cell in row] for row in table if any(row)]
+                        if len(rows) < 2:
+                            continue
+                        lines = ['| ' + ' | '.join(rows[0]) + ' |', '| ' + ' | '.join('---' for _ in rows[0]) + ' |']
+                        lines += ['| ' + ' | '.join(row) + ' |' for row in rows[1:]]
+                        tables.append('\n'.join(lines))
+                except Exception:
+                    pass
+                if tables:
+                    text = (text + '\n\n' if text.strip() else '') + '\n\n'.join(tables)
+                if text.strip():
+                    pages[index + 1] = text.strip()
+        return pages
+    return pages
 
 
 def image_count(page):
@@ -184,7 +275,7 @@ def source_backup(source, storage, expected):
 _RAPID = None
 
 
-def ocr_page(source, index, engine, language, page_dir):
+def ocr_page(source, index, engine, language, page_dir, save_figure=False):
     """Independent page process, with real PID and persistent attempt/error evidence."""
     import pypdfium2 as pdfium
     import numpy as np
@@ -195,6 +286,8 @@ def ocr_page(source, index, engine, language, page_dir):
     atomic_json(status_file, state)
     start = time.monotonic()
     image_path = page_dir / f'{index:05}.png'
+    figure_file = None
+    work_path = image_path
     try:
         doc = pdfium.PdfDocument(source)
         page = doc[index - 1]
@@ -203,13 +296,22 @@ def ocr_page(source, index, engine, language, page_dir):
         scale = min(2.5, 3600 / max(width, height))
         bitmap = page.render(scale=scale)
         image = bitmap.to_pil().convert('RGB')
-        image.save(image_path)
         bitmap.close()
         page.close()
         doc.close()
+        if save_figure:
+            figures_dir = page_dir.parent / 'figures'
+            figures_dir.mkdir(parents=True, exist_ok=True)
+            target = figures_dir / f'page_{index:03d}.png'
+            image.save(target)
+            figure_file = 'figures/' + target.name
+            work_path = target
+            state.update(figure_file=figure_file)
+        else:
+            image.save(image_path)
         scores = []
         if engine == 'tesseract':
-            result = subprocess.run(['tesseract', str(image_path), 'stdout', '-l', language, '--psm', '3'],
+            result = subprocess.run([tesseract_binary() or 'tesseract', str(work_path), 'stdout', '-l', language, '--psm', '3'],
                                     capture_output=True, text=True, timeout=180)
             if result.returncode:
                 raise RuntimeError(result.stderr[-1500:] or 'Tesseract failed')
@@ -227,7 +329,7 @@ def ocr_page(source, index, engine, language, page_dir):
             raise RuntimeError('OCR returned no text for a nonblank page. Page remains unresolved, not completed.')
         text_file = page_dir / f'{index:05}.txt'
         text_file.write_text(text, encoding='utf-8')
-        state.update(status='COMPLETED', chars=len(text), text_file=text_file.name,
+        state.update(status='COMPLETED', chars=len(text), text_file=text_file.name, figure_file=figure_file,
                      confidence_min=min(scores) if scores else None,
                      confidence_mean=sum(scores)/len(scores) if scores else None,
                      flags=['OCR_TEXT_REQUIRES_REVIEW'] + (['LOW_OCR_CONFIDENCE'] if scores and min(scores) < .75 else []))
@@ -242,11 +344,28 @@ def ocr_page(source, index, engine, language, page_dir):
 
 
 def pick_engine(requested, language, caps):
-    if requested in ('auto', 'tesseract') and caps['tesseract'] and all(l in caps['tesseract_languages'] for l in language.split('+')):
+    """Resolve OCR only; layout engines use pypdf text plus an explicit layout pass."""
+    if requested in ('pypdf', 'pymupdf4llm', 'pdfplumber'):
+        requested = 'auto'
+    needed = language.split('+')
+    if requested == 'tesseract':
+        if not caps['tesseract']:
+            raise RuntimeError('Tesseract OCR engine unavailable for language ' + language + '. Install Tesseract 5.x and its language packs. No fallback used.')
+        missing = [item for item in needed if item not in caps['tesseract_languages']]
+        if missing:
+            raise RuntimeError('Tesseract is installed but missing language pack(s) ' + ', '.join(missing) + ' for language ' + language + '. No fallback used.')
         return 'tesseract'
-    if requested in ('auto', 'rapidocr') and language == 'eng' and caps['rapidocr']:
+    if requested == 'rapidocr':
+        if language != 'eng':
+            raise RuntimeError('RapidOCR is not qualified for language ' + language + '. Install local Tesseract with hin+eng. No fallback used.')
+        if not caps['rapidocr']:
+            raise RuntimeError('RapidOCR engine unavailable for language ' + language + '. See Tools panel. No fallback used.')
         return 'rapidocr'
-    raise RuntimeError('OCR engine unavailable for selected language. Required local language: ' + language + '. See Tools panel. Native pages and backup are preserved. No online/paid fallback used.')
+    if caps['tesseract'] and all(item in caps['tesseract_languages'] for item in needed):
+        return 'tesseract'
+    if language == 'eng' and caps['rapidocr']:
+        return 'rapidocr'
+    raise RuntimeError('OCR engine unavailable for selected language: ' + language + '. Install local Tesseract hin+eng or provide the missing language pack. See Tools panel. No online/paid fallback used.')
 
 
 def execute(config):
@@ -286,12 +405,26 @@ def execute(config):
         if config['action'] == 'inspect':
             update(status='INSPECTED', phase='Inspection finished; no Markdown generated', finished_at=now())
             return
+        layout = {}
+        if config['engine'] in ('pymupdf4llm', 'pdfplumber'):
+            update(phase='Extracting layout-aware native text with ' + config['engine'])
+            try:
+                layout = layout_pages(snapshot, config['engine'])
+                update(native_engine=config['engine'], layout_page_count=len(layout))
+            except Exception as error:
+                update(warnings=['Layout engine failed; pypdf native text used: ' + str(error)])
         update(pages_done=0, phase='Extracting native pages', completed_pages=0)
         texts = {}
         for p in pages:
             if p['route'] in ('NATIVE', 'BLANK_CANDIDATE'):
-                texts[p['page']] = (run / 'native' / f'{p["page"]:05}.txt').read_text(encoding='utf-8')
+                native = (run / 'native' / f'{p["page"]:05}.txt').read_text(encoding='utf-8')
+                if layout.get(p['page'], '').strip():
+                    native = layout[p['page']]
+                texts[p['page']] = native
         needs_ocr = [p['page'] for p in pages if p['route'] in ('OCR', 'MIXED')]
+        figure_candidates = [p['page'] for p in pages if p['route'] in ('OCR', 'MIXED') and p['image_objects']]
+        figure_pages = set(figure_candidates[:500])
+        figures_skipped = max(0, len(figure_candidates) - 500)
         page_results = []
         if needs_ocr:
             engine = pick_engine(config['engine'], config['language'], state['capabilities'])
@@ -300,7 +433,7 @@ def execute(config):
             update(phase='Running OCR page processes', engine=engine, worker_limit=config['workers'], ocr_total=len(needs_ocr))
             # Independent Python worker processes; never uncontrolled detached jobs.
             with ProcessPoolExecutor(max_workers=config['workers']) as pool:
-                futures = {pool.submit(ocr_page, str(snapshot), i, engine, config['language'], str(page_dir)): i for i in needs_ocr}
+                futures = {pool.submit(ocr_page, str(snapshot), i, engine, config['language'], str(page_dir), i in figure_pages): i for i in needs_ocr}
                 for future in as_completed(futures):
                     try:
                         result = future.result()
@@ -311,7 +444,7 @@ def execute(config):
                         ocr_text = (page_dir / result['text_file']).read_text(encoding='utf-8')
                         original = pages[result['page'] - 1]
                         if original['route'] == 'MIXED':
-                            native = (run / 'native' / f'{result["page"]:05}.txt').read_text(encoding='utf-8')
+                            native = layout.get(result['page'], '').strip() or (run / 'native' / f'{result["page"]:05}.txt').read_text(encoding='utf-8')
                             norm = lambda t: re.sub(r'\W+', '', t).lower()
                             existing = {norm(line) for line in native.splitlines() if norm(line)}
                             additions = [line for line in ocr_text.splitlines() if norm(line) and norm(line) not in existing]
@@ -320,14 +453,31 @@ def execute(config):
                             texts[result['page']] = ocr_text
                     update(ocr_results=page_results, completed_pages=len(texts), pages_done=len(texts))
         errors = [p for p in pages if p['route'] == 'ERROR'] + [p for p in page_results if p['status'] == 'ERROR']
+        figures = []
+        seen_figures = set()
+        for result in sorted(page_results, key=lambda item: item.get('page', 0)):
+            name = result.get('figure_file')
+            if not name or name in seen_figures or not (run / name).is_file():
+                continue
+            seen_figures.add(name)
+            figures.append(dict(page=result['page'], file=name, bytes=(run / name).stat().st_size, engine=result.get('engine')))
+        atomic_json(run / 'figures.json', dict(source_sha256=source_hash, figures=figures, skipped=figures_skipped,
+                                           stage='STAGE1_DETERMINISTIC_PAGE_RENDERS',
+                                           ai_explanation='SEPARATE_UNVERIFIED_STAGE_NOT_MERGED',
+                                           ai_image_tag='[AI_IMAGE_EXPLANATION_UNVERIFIED]',
+                                           note='Page renders for review only. AI explanation is never merged silently into raw text.'))
+        update(figures=figures, figures_skipped=figures_skipped)
         # Always retain partial evidence; incomplete output is never final book.md.
         chunks = [f'# {source.stem}', '', 'Status: GENERATED_UNREVIEWED' if not errors else 'Status: PARTIAL_INCOMPLETE',
                   '', f'Source SHA-256: {source_hash}', f'PDF sheets: {len(pages)}',
                   '', 'PDF sheet indices are not printed page labels. Layout, tables, figures and transcription fidelity require review.', '']
+        figure_by_page = {item['page']: item['file'] for item in figures}
         for p in pages:
             i = p['page']
-            chunks.extend([f'<!-- source:{source_hash} sheet:{i} -->', f'<a id="sheet-{i:05}"></a>', f'## PDF sheet {i}', '',
-                           texts.get(i, '[UNRESOLVED PAGE: see page ledger/error]') if p['route'] != 'BLANK_CANDIDATE' else '[BLANK CANDIDATE: verify original page]', ''])
+            body = texts.get(i, '[UNRESOLVED PAGE: see page ledger/error]') if p['route'] != 'BLANK_CANDIDATE' else '[BLANK CANDIDATE: verify original page]'
+            if i in figure_by_page:
+                body += '\n\n[FIGURE: ' + figure_by_page[i] + ']'
+            chunks.extend([f'<!-- source:{source_hash} sheet:{i} -->', f'<a id="sheet-{i:05}"></a>', f'## PDF sheet {i}', '', body, ''])
         update(phase='Assembling Markdown in page order', pages_done=len(texts), completed_pages=len(texts))
         md = run / ('partial.md' if errors else 'book.md')
         md.write_text('\n'.join(chunks), encoding='utf-8')

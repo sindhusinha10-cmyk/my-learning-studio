@@ -1,19 +1,1426 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MPPSC | Books to Markdown</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPPSC | Books to Markdown</title>
 <style>
-:root{--nav:#152b3b;--ink:#193447;--muted:#627485;--line:#dce5eb;--paper:#fff;--bg:#f3f6f8;--green:#137d70;--soft:#e5f4f0;--red:#b53f46;--amber:#8b6018}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,sans-serif}button,input,select{font:inherit}button,a.action{cursor:pointer;border:1px solid var(--line);background:white;padding:9px 14px;border-radius:7px;color:var(--ink);text-decoration:none;display:inline-block}button:hover,a.action:hover{border-color:var(--green);background:var(--soft)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--green);border-color:var(--green);color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ecac34;outline-offset:3px}.shell{display:grid;grid-template-columns:205px 1fr;min-height:100vh}aside{background:var(--nav);color:#c0d2db;padding:28px 16px}.brand{font-size:21px;font-weight:750;color:white;letter-spacing:-.5px}.brand span{color:#69d6b8}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:var(--muted);font-weight:750}.navlabel{font-size:10px;letter-spacing:1.8px;color:#87a3b4;margin:34px 10px 14px}.navitem{padding:12px 10px;border-radius:7px;margin:6px 0;color:#8ba5b5}.navitem.active{color:white;background:#274657;border-left:3px solid #69d6b8}.navitem small{display:block;margin-left:21px;color:#b6c8d2}aside p{font-size:12px;margin:35px 10px;color:#a4bbc9}header{background:white;padding:19px 30px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}header strong{font-size:15px}header small{display:block;color:var(--muted)}main{min-width:0}.content{padding:26px 30px;max-width:1700px;margin:auto}h1{font-size:29px;margin:5px 0 4px;letter-spacing:-.8px}h2{font-size:21px;margin:4px 0 12px}h3{font-size:15px}p{margin:8px 0 16px}.muted{color:var(--muted)}.topline,.between{display:flex;align-items:center;justify-content:space-between;gap:16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}.metric{background:white;border:1px solid var(--line);border-radius:9px;padding:16px 19px}.metric b{font-size:27px;display:block;line-height:1.25}.metric span{color:var(--muted);font-size:12px}.workspace{display:grid;grid-template-columns:minmax(280px,350px) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white;min-height:650px}.library{border-right:1px solid var(--line);min-width:0}.libraryhead{padding:19px;border-bottom:1px solid var(--line)}input,select{border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px;color:var(--ink);max-width:100%}input[type=search]{width:100%;background:var(--bg)}.filters{display:flex;gap:8px;margin-top:9px}.filters select{width:100%}.booklist{max-height:730px;overflow:auto}.book{display:block;width:100%;text-align:left;border:0;border-radius:0;border-bottom:1px solid #edf1f4;padding:16px 18px;background:white}.book.selected{border-left:3px solid var(--green);background:#f0f8f6;padding-left:15px}.book strong{display:block;overflow-wrap:anywhere;font-size:13px}.book small{display:block;color:var(--muted);font-size:10px;margin:5px 0;overflow-wrap:anywhere}.badge{display:inline-flex;align-items:center;border-radius:4px;background:#edf1f4;color:#536a7b;padding:3px 7px;font-size:10px;font-weight:750;letter-spacing:.2px}.badge.green{background:#e3f4ec;color:#1b7358}.badge.amber{background:#fff0d6;color:#936016}.badge.red{background:#ffe9e9;color:#a13840}.badge.blue{background:#e9f0ff;color:#385c98}.detail{min-width:0;padding:25px 27px}.detailhead{border-bottom:1px solid var(--line);padding-bottom:16px}.path{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.controls label{font-size:11px;color:var(--muted);display:grid;gap:4px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:23px 0;gap:8px}.step{border-top:3px solid var(--line);padding:10px 0;font-size:11px;color:var(--muted)}.step.done{border-color:var(--green);color:var(--green)}.step b{display:block;font-size:12px}.notice{border-radius:7px;background:#f5f8fa;border:1px solid var(--line);padding:13px 15px;font-size:12px;margin:15px 0}.notice.warn{background:#fffaef;border-color:#ebd9b3;color:#79591f}.notice.error{background:#fff1f0;border-color:#efc3bf;color:#8b3037;white-space:pre-wrap;overflow-wrap:anywhere}.tabs{display:flex;border-bottom:1px solid var(--line);gap:18px;margin-top:23px;overflow:auto}.tabs button{border:0;border-radius:0;background:none;padding:12px 0;color:var(--muted);white-space:nowrap}.tabs button.active{border-bottom:2px solid var(--green);color:var(--green);font-weight:700}.tabcontent{padding-top:20px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}.panel b{display:block;font-size:23px}.panel p{font-size:12px;color:var(--muted);margin:6px 0}.progress{height:7px;border-radius:8px;background:#e8eef2;margin:10px 0;overflow:hidden}.progress div{height:100%;background:var(--green);transition:width .2s}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafb;border:1px solid var(--line);padding:20px;border-radius:8px;max-height:650px;overflow:auto;font:12px/1.8 ui-monospace,monospace}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:10px;text-transform:uppercase}.scrolltable{overflow:auto;max-height:550px}.empty{text-align:center;padding:70px 22px;color:var(--muted)}.empty .symbol{font-size:35px;color:#9cb3bf}.help{font-size:11px;color:var(--muted)}details{margin:15px 0}summary{cursor:pointer;font-size:12px;color:var(--muted)}.root{overflow-wrap:anywhere;font:11px/1.7 ui-monospace,monospace}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:8px;background:var(--nav);color:white;box-shadow:0 6px 25px #0003;max-width:90vw;z-index:4}.emptybar{padding:20px}.jobcard{padding:13px;border:1px solid var(--line);border-radius:6px;margin:8px 0}.hash{font:11px ui-monospace,monospace;word-break:break-all}.tool{padding:10px 0;border-bottom:1px solid var(--line)}
-@media(min-width:1350px){.workspace{grid-template-columns:370px minmax(0,1fr)}}@media(max-width:1000px){.shell{grid-template-columns:150px 1fr}.content{padding:22px 18px}header{padding:15px 18px}.workspace{grid-template-columns:260px minmax(0,1fr)}.detail{padding:18px}.metrics{gap:8px}.metric{padding:12px}}@media(max-width:760px){.shell{display:block}aside{padding:14px 18px;display:flex;align-items:center;gap:20px}aside .navlabel,aside .future,aside p{display:none}.brand{font-size:18px}.navitem{margin:0;padding:5px 10px;font-size:12px}.navitem small{display:none}.workspace{grid-template-columns:1fr}.library{border-right:0;border-bottom:1px solid var(--line)}.booklist{max-height:260px}.metrics{grid-template-columns:repeat(2,1fr)}h1{font-size:25px}.topline{align-items:flex-start}.topline>div:last-child{flex-shrink:0}.detail{padding:18px}.steps{gap:5px}.step{font-size:10px}.step b{font-size:11px}.grid2{grid-template-columns:1fr}header{gap:10px}header small{font-size:10px}.content{padding:18px 12px}.tabs{gap:16px}.path{font-size:10px}}
-.subjgroup{border-bottom:1px solid var(--line)}.subjhead{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#f7fafb;border-bottom:1px solid #e6edf2;font-size:11px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:#355063;position:sticky;top:0;z-index:2}.subjgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}.subjcard{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}.subjcard-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:var(--nav);color:#fff;font-size:13px;font-weight:700}.subjcard-list{max-height:360px;overflow:auto}.subjcard-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f4;border-radius:0;padding:10px 14px;background:#fff}.subjcard-item:hover{background:var(--soft)}.subjcard-item strong{font-size:12px;display:block;overflow-wrap:anywhere}.subjcard-item small{font-size:10px;color:var(--muted);display:block;overflow-wrap:anywhere}
-@keyframes slidePulse{0%{opacity:0;transform:translateY(-8px)}60%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:translateY(0)}}@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(19,125,112,.35)}70%{box-shadow:0 0 0 10px rgba(19,125,112,0)}100%{box-shadow:0 0 0 0 rgba(19,125,112,0)}}.anim-alert{animation:slidePulse .35s ease-out,pulseRing 1.6s ease-out 2;border-radius:8px;padding:14px 16px;margin:14px 0;border:1px solid var(--line);background:#f5f8fa}.anim-alert.warn{background:#fff8eb;border-color:#e5c384;color:#6e470c}.anim-alert.ok{background:#e7f6f1;border-color:#9dd6c8;color:#11594d}.fwgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}.fwitem{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11px;display:flex;flex-direction:column;gap:3px}.modalbg{position:fixed;inset:0;background:rgba(21,43,59,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}.modalbg[hidden]{display:none}.modalcard{background:#fff;border-radius:12px;border:1px solid var(--line);width:min(1060px,96vw);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.22)}.modalhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:#f8fafb}.modalbody{padding:16px 18px;overflow:auto;flex:1;min-height:300px}.modalbody iframe{width:100%;height:72vh;border:1px solid var(--line);border-radius:6px;background:#f3f6f8}.pathbox{font-family:ui-monospace,monospace;font-size:11px;background:#f3f6f8;border:1px solid var(--line);border-radius:6px;padding:8px 10px;word-break:break-all;margin:8px 0}
-</style></head><body><div class="shell"><aside><div class="brand">MPPSC<span> /</span></div><div class="navlabel">BOOK PRODUCTION</div><a class="navitem active" href="/" style="display:block;text-decoration:none">Tools / PDF to Markdown<small>Step 0: select a book below</small></a><div class="future"><div class="navitem">1 &nbsp; Book structure</div><div class="navitem">2 &nbsp; Source placement</div><div class="navitem">3 &nbsp; Teacher writing</div><div class="navitem">Visuals & assembly</div></div><p>Only Step 0 is active.<br>Local Python programs.<br>No generative AI calls.</p></aside><main><header><div><strong>mppsc new nov</strong><small>Source library / Step 0</small></div><span class="badge green" id="connection">Connecting</span></header><div class="content"><div class="topline"><div><div class="eyebrow">BUILD THE FOUNDATION</div><h1>Convert a book to Markdown</h1><p class="muted">Select a book, click Convert to Markdown, then read or download the result. Originals are preserved.</p></div><div class="row"><button id="view-subjects" type="button">Books by subject</button><button id="scan">Rescan folders</button></div></div><div class="metrics"><div class="metric"><b id="m-books">0</b><span>PDFs inventoried</span></div><div class="metric"><b id="m-ready">0</b><span>MD files generated, unreviewed</span></div><div class="metric"><b id="m-running">0</b><span>Book processes running</span></div><div class="metric"><b id="m-ocr">0</b><span>OCR page processes running</span></div></div><div class="workspace"><section class="library" aria-label="Book library"><div class="libraryhead"><div class="between"><strong>Source books</strong><span class="badge" id="listcount">0</span></div><p class="help">Nothing is marked complete from a timer.</p><input type="search" id="search" aria-label="Search books" placeholder="Search a book or folder..."><div class="filters"><select id="subject" aria-label="Subject"><option value="all">All subjects</option><option value="modern">Modern History</option><option value="history">All History</option><option value="economy">Economy</option><option value="polity">Polity</option><option value="english">English</option></select></div><div class="filters"><select id="filter" aria-label="Filter books"><option value="all">All books</option><option value="missing">MD not yet generated</option><option value="ready">MD available</option><option value="active">Running / queued</option><option value="error">Errors</option></select></div></div><div class="booklist" id="booklist"></div></section><section class="detail" id="detail" aria-label="Selected book"></section></div><details><summary>Source folders and privacy</summary><p class="help">Folders are configured on the server, not guessed from your computer. Originals are never moved or modified. Full PDFs and transcripts stay in ignored local storage. This is a trusted private preview, not a public multi-user service.</p><div id="roots" class="root"></div></details><div id="globalerror" role="alert"></div></div></main></div><div id="modal" class="modalbg" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modalcard"><div class="modalhead"><div><strong id="modal-title">Preview</strong><div id="modal-sub" class="path"></div></div><div class="row"><button id="modal-copy" type="button" hidden>Copy Markdown</button><a id="modal-dl" class="action" hidden>Download</a><button id="modal-close" type="button">Close</button></div></div><div id="modal-body" class="modalbody"></div></div></div><div id="toast" class="toast" hidden role="status"></div>
+:root{
+  --nav:#152b3b; --ink:#193447; --muted:#627485; --line:#dce5eb; --paper:#fff; --bg:#f3f6f8;
+  --green:#137d70; --soft:#e5f4f0; --red:#b53f46; --amber:#8b6018; --blue:#1d4ed8; --teal:#0d9488;
+  --history:#4f46e5; --polity:#137d70; --economy:#8b6018; --language:#0d9488; --slate:#627485;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button,a.action{cursor:pointer;border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:7px;color:var(--ink);text-decoration:none;display:inline-block;line-height:1.2}
+button:hover,a.action:hover{border-color:var(--green);background:var(--soft)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:650}
+button.primary:hover{background:#0f6a5f}
+button.ghost{background:transparent}
+a{color:var(--green)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ecac34;outline-offset:3px}
+.shell{display:grid;grid-template-columns:205px minmax(0,1fr);min-height:100vh}
+aside{background:var(--nav);color:#c0d2db;padding:28px 16px}
+.brand{font-size:21px;font-weight:750;color:#fff;letter-spacing:-.5px}
+.brand span{color:#69d6b8}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:var(--muted);font-weight:750}
+.navlabel{font-size:10px;letter-spacing:1.8px;color:#87a3b4;margin:34px 10px 14px}
+.navitem{padding:12px 10px;border-radius:7px;margin:6px 0;color:#8ba5b5}
+.navitem.active{color:#fff;background:#274657;border-left:3px solid #69d6b8}
+.navitem small{display:block;margin-left:21px;color:#b6c8d2}
+aside p{font-size:12px;margin:35px 10px;color:#a4bbc9}
+main{min-width:0}
+header{background:#fff;padding:16px 30px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header strong{font-size:15px}
+header small{display:block;color:var(--muted)}
+.viewnav{display:flex;gap:8px;align-items:center}
+.navpill{border-radius:999px;padding:8px 16px;background:#fbfdfe}
+.navpill.active{background:var(--nav);border-color:var(--nav);color:#fff;font-weight:650}
+.navpill .pillcount{display:inline-block;margin-left:7px;background:#e7eef3;color:#41596a;border-radius:999px;padding:0 7px;font-size:11px;font-weight:700}
+.navpill.active .pillcount{background:#3a5d70;color:#fff}
+.content{padding:26px 30px;max-width:1700px;margin:auto}
+h1{font-size:29px;margin:5px 0 4px;letter-spacing:-.8px}
+h2{font-size:21px;margin:4px 0 12px}
+h3{font-size:15px;margin:14px 0 6px}
+p{margin:8px 0 16px}
+.muted{color:var(--muted)}
+.topline,.between{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.metric{background:#fff;border:1px solid var(--line);border-top:2px solid var(--green);border-radius:9px;padding:14px 17px;min-width:0}
+.metric .mlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:750;display:block}
+.metric b{font-size:27px;display:block;line-height:1.3;margin-top:2px}
+.metric .msub{color:var(--muted);font-size:11px;display:block;margin-top:4px;overflow-wrap:anywhere}
+.bar{height:3px;border-radius:3px;background:#e8eef2;margin:8px 0 2px;overflow:hidden}
+.bar div{height:100%;background:var(--green);transition:width .25s}
+.workspace{display:grid;grid-template-columns:360px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;min-height:680px}
+.library{border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column}
+.libraryhead{padding:16px 18px;border-bottom:1px solid var(--line);display:grid;gap:9px}
+.libraryhead strong{font-size:15px}
+#queue-selected{position:fixed;left:221px;bottom:22px;z-index:30;box-shadow:0 10px 24px rgba(19,125,112,.3)}
+input,select{border:1px solid var(--line);background:#fff;border-radius:6px;padding:9px;color:var(--ink);max-width:100%}
+input[type=search]{width:100%;background:var(--bg)}
+.filters{display:flex;gap:8px}
+.filters select{width:100%;min-width:0}
+.booklist{overflow:auto;max-height:720px;flex:1}
+.subjhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:#f7fafb;border-bottom:1px solid #e6edf2;border-left:3px solid var(--slate);font-size:11px;font-weight:750;letter-spacing:.5px;text-transform:uppercase;color:#355063;position:sticky;top:0;z-index:3}
+.subjleft{display:flex;align-items:center;gap:8px;min-width:0}
+.subjleft .fraction{color:var(--muted);letter-spacing:0;font-weight:700}
+.subjright{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.subjbar{width:74px;height:4px;border-radius:3px;background:#e8eef2;overflow:hidden}
+.subjbar div{height:100%;border-radius:3px;transition:width .25s}
+input[type=checkbox]{width:16px;height:16px;padding:0;margin:0;accent-color:var(--green);flex:0 0 auto}
+.book{display:grid;grid-template-columns:20px minmax(0,1fr);gap:9px;align-items:start;width:100%;text-align:left;border-bottom:1px solid #edf1f4;padding:13px 18px;background:#fff}
+.book:hover{background:#f7fbfa}
+.book.selected{background:#f0f8f6;border-left:3px solid var(--green);padding-left:15px}
+.book .bookopen{border:0;background:transparent;border-radius:0;padding:0;width:100%;text-align:left;color:inherit;display:block;min-width:0}
+.book .bookopen:hover{background:transparent;border-color:transparent}
+.book strong{display:block;overflow-wrap:anywhere;font-size:14px;line-height:1.35}
+.book small{display:block;color:var(--muted);font-size:10px;margin:5px 0 6px;overflow-wrap:anywhere}
+.bookbadges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;border-radius:4px;background:#edf1f4;color:#536a7b;padding:3px 7px;font-size:10px;font-weight:750;letter-spacing:.2px}
+.badge.green{background:#e3f4ec;color:#1b7358}
+.badge.amber{background:#fff0d6;color:#936016}
+.badge.red{background:#ffe9e9;color:#a13840}
+.badge.blue{background:#e9f0ff;color:#35589b}
+.badge.teal{background:#dff5f2;color:#0b6b60}
+.drawer{border-top:1px solid var(--line);padding:10px 14px 14px;background:#fbfdfe}
+.drawer summary{cursor:pointer;font-size:12px;font-weight:700;color:#355063}
+.plist{max-height:230px;overflow:auto;margin-top:8px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 2px;border-bottom:1px solid #edf1f4}
+.pinfo{min-width:0}
+.pinfo strong{display:block;font-size:12px;overflow-wrap:anywhere}
+.pinfo small{display:block;font-size:10px;color:var(--muted);overflow-wrap:anywhere}
+.detail{min-width:0;padding:22px 24px}
+.detailhead{border-bottom:1px solid var(--line);padding-bottom:14px}
+.path{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.controls label{font-size:11px;color:var(--muted);display:grid;gap:4px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0;align-items:center}
+.actions .primary{margin-right:2px}
+.actions .secondary{border-left:1px solid var(--line);padding-left:14px;margin-left:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.split{display:grid;grid-template-columns:45% minmax(0,1fr);gap:14px;margin-top:16px;min-height:480px;min-width:0}
+.splitleft{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#eef2f5}
+.pdftoolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;background:#fff;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.pdfframe{width:100%;flex:1;min-height:440px;border:0;background:#eef2f5;display:block}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:480px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.panehead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;border-bottom:1px solid var(--line);background:#fbfdfe}
+.paneactions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.panebody{padding:12px 14px;overflow:auto;flex:1;min-width:0}
+.panebody pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#f8fafb;border:1px solid var(--line);padding:16px;border-radius:8px;font:12px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace}
+.paneempty{padding:18px 4px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 6px}
+.step{border-top:3px solid var(--line);padding:10px 0 0;font-size:11px;color:var(--muted);min-width:0}
+.step.done{border-color:var(--green);color:var(--green)}
+.step b{display:block;font-size:12px;color:var(--ink)}
+.step.done b{color:var(--green)}
+.notice{border-radius:7px;background:#f5f8fa;border:1px solid var(--line);padding:12px 14px;font-size:12px;margin:12px 0;overflow-wrap:anywhere}
+.notice.warn{background:#fffaef;border-color:#ebd9b3;color:#79591f}
+.notice.error{background:#fff1f0;border-color:#efc3bf;color:#8b3037;white-space:pre-wrap}
+.notice.info{background:#f2f6ff;border-color:#cdd9f5;color:#334f8c}
+.tilewrap{border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:14px;padding:12px 14px}
+.tilehead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.tilehead strong{font-size:12px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+.tiles{display:flex;flex-wrap:wrap;gap:3px;max-height:210px;overflow:auto}
+.tile{width:18px;height:18px;border-radius:2px;display:inline-block;flex:0 0 auto}
+.overbadge{font-size:11px;color:var(--muted);align-self:center;padding:0 4px}
+.tabs{display:flex;border-bottom:1px solid var(--line);gap:18px;margin-top:20px;overflow:auto}
+.tabs button{border:0;border-radius:0;background:none;padding:12px 0;color:var(--muted);white-space:nowrap}
+.tabs button.active{border-bottom:2px solid var(--green);color:var(--green);font-weight:700}
+.tabcontent{padding-top:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+.panel b{display:block;font-size:23px}
+.panel p{font-size:12px;color:var(--muted);margin:6px 0}
+.jobcard{padding:13px;border:1px solid var(--line);border-radius:6px;margin:8px 0}
+.jobcard h3{font-size:13px}
+.hash{font:11px ui-monospace,monospace;word-break:break-all}
+.pathbox{font-family:ui-monospace,monospace;font-size:11px;background:#f3f6f8;border:1px solid var(--line);border-radius:6px;padding:8px 10px;word-break:break-all;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+th{color:var(--muted);font-size:10px;text-transform:uppercase}
+.scrolltable{overflow:auto;max-height:420px}
+.tool{padding:10px 0;border-bottom:1px solid var(--line)}
+.empty{text-align:center;padding:64px 22px;color:var(--muted)}
+.emptyicon{width:46px;height:56px;border:2px solid #b6c6d1;border-radius:4px;margin:0 auto 14px;position:relative}
+.emptyicon::before,.emptyicon::after{content:"";position:absolute;left:8px;right:8px;height:2px;background:#cfdbe3}
+.emptyicon::before{top:14px}
+.emptyicon::after{top:24px}
+.emptybar{padding:20px}
+.batchlist{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.batchrow{display:grid;grid-template-columns:minmax(220px,1.5fr) minmax(150px,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.batchrow:last-child{border-bottom:0}
+.batchrow strong{font-size:13px;display:block;overflow-wrap:anywhere}
+.batchmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;align-items:center}
+.batchmeta small{color:var(--muted);font-size:10px}
+.batchactions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.progress{height:7px;border-radius:8px;background:#e8eef2;margin:9px 0 0;overflow:hidden}
+.progress div{height:100%;background:var(--green);transition:width .2s}
+.batchcounts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+details{margin:16px 0}
+summary{cursor:pointer;font-size:12px;color:var(--muted)}
+.root{overflow-wrap:anywhere;font:11px/1.7 ui-monospace,monospace}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:8px;background:var(--nav);color:#fff;box-shadow:0 6px 25px rgba(0,0,0,.2);max-width:90vw;z-index:40}
+[hidden]{display:none !important}
+.figures{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.figcell{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--paper)}
+.figcell img{display:block;width:100%;height:130px;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#fff}
+.figcell figcaption{font-size:11px;color:var(--muted);margin:6px 0}
+@media(max-width:1000px){#queue-selected{left:166px}}
+@media(max-width:760px){#queue-selected{left:16px;bottom:16px}}
+@media(max-width:1240px){.workspace{grid-template-columns:310px minmax(0,1fr)}.split{grid-template-columns:44% minmax(0,1fr)}}
+@media(max-width:1000px){.shell{grid-template-columns:150px minmax(0,1fr)}.content{padding:20px 16px}header{padding:14px 16px}.workspace{grid-template-columns:270px minmax(0,1fr)}.detail{padding:16px}.metrics{gap:8px}.metric{padding:12px}.batchrow{grid-template-columns:1fr} }
+@media(max-width:760px){.shell{display:block}aside{padding:14px 18px;display:flex;align-items:center;gap:18px}aside .navlabel,aside .future,aside p{display:none}.brand{font-size:18px}.navitem{margin:0;padding:5px 10px;font-size:12px}.navitem small{display:none}.workspace{grid-template-columns:1fr}.library{border-right:0;border-bottom:1px solid var(--line)}.booklist{max-height:300px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:24px}.split{grid-template-columns:1fr}.pdfframe{min-height:340px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}.content{padding:16px 12px}.detail{padding:14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand">MPPSC<span> /</span></div>
+  <div class="navlabel">BOOK PRODUCTION</div>
+  <a class="navitem active" href="/">Tools / PDF to Markdown<small>Step 0: select a book below</small></a>
+  <div class="future">
+    <div class="navitem">1 &nbsp; Book structure</div>
+    <div class="navitem">2 &nbsp; Source placement</div>
+    <div class="navitem">3 &nbsp; Teacher writing</div>
+    <div class="navitem">Visuals &amp; assembly</div>
+  </div>
+  <p>Only Step 0 is active.<br>Local Python programs.<br>No generative AI calls.</p>
+</aside>
+<main>
+<header>
+  <div><strong>mppsc new nov</strong><small>Source library / Step 0</small></div>
+  <nav class="viewnav" aria-label="Views">
+    <button id="tab-library" class="navpill active" type="button">Library</button>
+    <button id="tab-batch" class="navpill" type="button">Batch Queue<span class="pillcount" id="batch-badge">0</span></button>
+  </nav>
+  <span class="badge green" id="connection">Connecting</span>
+</header>
+<div class="content">
+  <div class="topline">
+    <div>
+      <div class="eyebrow">BUILD THE FOUNDATION</div>
+      <h1>Convert a book to Markdown</h1>
+      <p class="muted">Select a book to see the original PDF and any Markdown side by side. Originals are preserved and pre-existing repository MDs stay clearly separate from Step 0 output.</p>
+    </div>
+    <div class="row"><button id="convert-text-only" type="button">Convert ready text-only PDFs</button><button id="scan" type="button">Rescan folders</button></div>
+  </div>
+  <div class="metrics" id="metrics">
+    <div class="metric"><span class="mlabel">Total PDFs</span><b id="m-total">0</b><span class="msub">in the configured source folders</span></div>
+    <div class="metric"><span class="mlabel">MD Ready</span><b id="m-md">0/0</b><div class="bar"><div id="m-md-bar"></div></div><span class="msub" id="m-md-note">plus 0 pre-existing repo MDs</span></div>
+    <div class="metric"><span class="mlabel">Active conversions</span><b id="m-active">0</b><span class="msub" id="m-active-note">0 queued</span></div>
+    <div class="metric"><span class="mlabel">Books with images detected</span><b id="m-images">0</b><span class="msub" id="m-images-note">0 checked in this session</span></div>
+  </div>
+  <section id="view-library" class="view" aria-label="Book library">
+    <div class="workspace">
+      <section class="library" aria-label="Source books">
+        <div class="libraryhead">
+          <div class="between"><strong>Source books</strong><span class="badge" id="listcount">0</span></div>
+          <button id="queue-selected" class="primary" type="button" hidden>Queue 0 books</button>
+          <input type="search" id="search" aria-label="Search books" placeholder="Search a book or folder">
+          <div class="filters">
+            <select id="subject" aria-label="Subject">
+              <option value="all">All subjects</option>
+              <option value="modern">Modern History</option>
+              <option value="history">All History</option>
+              <option value="economy">Economy</option>
+              <option value="polity">Polity</option>
+              <option value="english">English</option>
+            </select>
+          </div>
+          <div class="filters">
+            <select id="filter" aria-label="Filter books">
+              <option value="all">All books</option>
+              <option value="linked">Pre-existing MD</option>
+              <option value="missing">MD not yet generated</option>
+              <option value="ready">MD available</option>
+              <option value="active">Running / queued</option>
+              <option value="error">Errors</option>
+            </select>
+          </div>
+        </div>
+        <div class="booklist" id="booklist"></div>
+        <details class="drawer" id="preconverted-drawer" hidden>
+          <summary id="preconverted-summary">Pre-converted repository MDs (0)</summary>
+          <div class="plist" id="preconverted-list"></div>
+        </details>
+      </section>
+      <section class="detail" id="detail" aria-label="Selected book"></section>
+    </div>
+  </section>
+  <section id="view-batch" class="view" hidden aria-label="Batch queue">
+    <div class="topline">
+      <div>
+        <div class="eyebrow">BATCH QUEUE</div>
+        <h1>Batch queue</h1>
+        <p class="muted">Every Step 0 job from the current store. Progress and status come from the local Python workers, not from a timer.</p>
+      </div>
+    </div>
+    <div class="batchcounts" id="batch-counts"></div>
+    <div class="batchlist" id="batch-list"></div>
+  </section>
+  <details>
+    <summary>Source folders and privacy</summary>
+    <p class="muted">Folders are configured on the server, not guessed from your computer. Originals are never moved or modified. Full PDFs and transcripts stay in ignored local storage. This is a trusted private preview, not a public multi-user service.</p>
+    <div id="roots" class="root"></div>
+  </details>
+  <div id="globalerror" role="alert"></div>
+</div>
+</main>
+</div>
+<div id="toast" class="toast" hidden role="status"></div>
 <script>
-const token='__CSRF_TOKEN__';let snapshot={books:[],jobs:[]},selected=null,tab='overview',tools=null,artifactCache={},imageCheckCache={},busy=false,lastSignature='';const $=id=>document.getElementById(id);function E(tag,text,cls){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}function toast(text){$('toast').textContent=text;$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,5000)}async function api(url,data){let r=await fetch(url,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Step0-Token':token},body:JSON.stringify(data)});let b=await r.json();if(!r.ok)throw Error(b.error||r.statusText);return b}function status(book){let j=book.latest;if(book.missing)return ['Source missing','red'];if(j&&['RUNNING','QUEUED'].includes(j.status))return [j.status==='QUEUED'?'Queued':'Working','blue'];if(j&&['ERROR','INTERRUPTED'].includes(j.status))return ['Needs attention','red'];if(book.md)return ['MD available','green'];if(book.source_changed||book.prior_md_stale)return ['Source changed','amber'];if(j?.status==='INSPECTED')return ['Inspected / no MD','amber'];return ['No tracked MD yet','']}function badge(text,cls=''){return E('span',text,'badge '+cls)}function bytes(n){return n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB'}function current(){return snapshot.books.find(b=>b.id===selected)}
-function normPath(p){return (p||'').replace(/\\/g,'/').toLowerCase()}function bookSubject(b){let p=normPath(b.relative_path);if(p.startsWith('history/')||p.includes('/history/')){if(p.includes('/modern/'))return 'History: Modern';if(p.includes('/ancient/'))return 'History: Ancient';if(p.includes('/medieval/'))return 'History: Medieval';if(p.includes('/exam/'))return 'History: Exam';return 'History';}if(p.startsWith('polity/')||p.includes('/polity/'))return 'Polity';if(p.startsWith('economy/')||p.includes('/economy/'))return 'Economy';if(p.startsWith('language/')||p.includes('/language/')||p.includes('/english/'))return 'English / Language';if(p.startsWith('geography/')||p.includes('/geography/'))return 'Geography';if(p.startsWith('science/')||p.includes('/science/'))return 'Science';let seg=p.split('/')[0];return seg?seg.charAt(0).toUpperCase()+seg.slice(1):'Other'}function matchSubject(b,subj){if(subj==='all')return true;let p=normPath(b.relative_path);if(subj==='modern')return /\/modern\//i.test(p)||p.startsWith('modern/');if(subj==='english')return p.startsWith('language/')||p.includes('/language/')||p.includes('/english/')||p.startsWith('english/');return p.startsWith(subj+'/')||p.includes('/'+subj+'/')}function filteredBooks(){let q=$('search').value.toLowerCase(),filter=$('filter').value,subject=$('subject').value;return snapshot.books.filter(b=>matchSubject(b,subject)).filter(b=>(b.title+' '+b.relative_path).toLowerCase().includes(q)).filter(b=>filter==='all'||filter==='ready'&&b.md||filter==='missing'&&!b.md||filter==='active'&&['RUNNING','QUEUED'].includes(b.latest?.status)||filter==='error'&&['ERROR','INTERRUPTED'].includes(b.latest?.status))}function groupBySubject(books){let order=['History: Modern','History: Ancient','History: Medieval','History: Exam','History','Polity','Economy','English / Language','Geography','Science'];let map=new Map();for(let b of books){let g=bookSubject(b);if(!map.has(g))map.set(g,[]);map.get(g).push(b)}let keys=[...map.keys()].sort((a,b)=>{let ia=order.indexOf(a),ib=order.indexOf(b);if(ia!==-1&&ib!==-1)return ia-ib;if(ia!==-1)return -1;if(ib!==-1)return 1;return a.localeCompare(b)});return keys.map(k=>[k,map.get(k)])}function renderList(){let books=filteredBooks();$('listcount').textContent=books.length;$('booklist').replaceChildren();for(let [subj,items]of groupBySubject(books)){let grp=E('div',undefined,'subjgroup');let hdr=E('div',undefined,'subjhead');hdr.append(E('span',subj),badge(items.length+' books',''));grp.append(hdr);for(let b of items){let button=E('button',undefined,'book'+(b.id===selected?' selected':''));button.dataset.bookId=b.id;button.setAttribute('aria-pressed',b.id===selected);button.append(E('strong',b.title),E('small',b.relative_path+' / '+bytes(b.bytes)),badge(...status(b)));button.onclick=()=>{selected=b.id;artifactCache={};renderList();renderDetail()};grp.append(button)}$('booklist').append(grp)}if(!books.length)$('booklist').append(E('div',snapshot.books.length?'No matching books.':'No PDFs in the configured source folders. Put books there and rescan.','emptybar'))}
-function detailKey(){return JSON.stringify({book:current(),jobs:snapshot.jobs.filter(j=>j.book_id===selected)})}function renderDetail(){lastSignature=detailKey();let box=$('detail'),b=current();box.replaceChildren();if(!b){let books=filteredBooks(),groups=groupBySubject(books);box.append(E('div','SHARED BOOKS BY SUBJECT','eyebrow'),E('h2','All shared books ('+books.length+')'),E('p','Each subject below lists all PDFs currently inventoried from your configured folders. Click any book to inspect pages or convert to Markdown.','muted'));let grid=E('div',undefined,'subjgrid');for(let [subj,items]of groups){let card=E('div',undefined,'subjcard');let chead=E('div',undefined,'subjcard-head');chead.append(E('span',subj),E('span',items.length+' books'));card.append(chead);let list=E('div',undefined,'subjcard-list');for(let item of items){let row=E('button',undefined,'subjcard-item');let info=E('div');info.append(E('strong',item.title),E('small',item.relative_path+' / '+bytes(item.bytes)));row.append(info,badge(...status(item)));row.onclick=()=>{selected=item.id;artifactCache={};renderList();renderDetail()};list.append(row)}card.append(list);grid.append(card)}if(!groups.length)box.append(E('div','No books match the current filter.','emptybar'));else box.append(grid);return}let j=b.latest,md=b.md,active=j&&['RUNNING','QUEUED'].includes(j.status);let head=E('div',undefined,'detailhead');head.append(badge(...status(b)),E('h2',b.title),E('div',b.relative_path,'path'));box.append(head);let controls=E('div',undefined,'controls');for(let [name,id,options,value] of [['Document language','language',[['eng','English'],['hin','Hindi'],['hin+eng','Hindi + English']],b.language],['OCR engine','engine',[['auto','Auto: local available engine'],['tesseract','Tesseract'],['rapidocr','RapidOCR (English route)']],'auto'],['OCR page processes','workers',[['1','1 process'],['2','2 processes'],['3','3 processes'],['4','4 processes']],'2']]){let label=E('label',name),select=E('select');select.id=id;select.disabled=!!active;for(let [v,t]of options){let o=E('option',t);o.value=v;select.append(o)}select.value=sessionStorage.getItem(b.id+id)||value;select.onchange=()=>sessionStorage.setItem(b.id+id,select.value);label.append(select);controls.append(label)}box.append(controls);let row=E('div',undefined,'row');let chk=E('button','Check images & framework'),pdfBtn=E('button','View Original PDF'),inspect=E('button','Inspect PDF'),convert=E('button',md?'Create new MD version':'Convert to Markdown','primary');chk.id='check-images';pdfBtn.id='open-pdf-modal';inspect.id='inspect';convert.id='convert';chk.disabled=b.missing||busy;pdfBtn.disabled=b.missing;inspect.disabled=convert.disabled=!!active||b.missing||busy;chk.onclick=()=>checkImages(b.id);pdfBtn.onclick=()=>openPdfPopup(b);inspect.onclick=()=>start('inspect');convert.onclick=()=>start('convert');row.append(chk,pdfBtn,inspect,convert);if(md){let open=E('button','Read Markdown');open.id='read-md';open.onclick=()=>{tab='markdown';renderDetail()};let pop=E('button','Open MD Popup');pop.id='open-md-popup';pop.onclick=()=>openMdPopup(b,md);let a=E('a','Download MD','action');a.href=download(md.id,'md');row.append(open,pop,a)}box.append(row);let ic=imageCheckCache[b.id];if(ic){let cls='anim-alert '+(ic.has_images||ic.status==='ENCRYPTED'?'warn':'ok');let card=E('div',undefined,cls);card.append(E('strong',ic.status==='IMAGES_DETECTED'?'Images detected ('+ic.images_found+' images across '+ic.pages_with_images+' pages)':(ic.status==='TEXT_ONLY'?'No images found (pure text PDF - ready for pypdf Markdown)':'PDF status: '+ic.status)));card.append(E('div',ic.suggestion,''));card.append(E('div','Recommended framework: '+ic.recommended_framework,'help'));let fgrid=E('div',undefined,'fwgrid');for(let fw of (ic.frameworks||[])){let fi=E('div',undefined,'fwitem');fi.append(E('strong',fw.name),badge(fw.installed?'Installed':'Not installed',fw.installed?'green':'amber'),E('span',fw.role));fgrid.append(fi)}card.append(fgrid);box.append(card)}if(b.prior_md_stale)box.append(E('div','The PDF changed since the prior MD. Old versions remain in job history; generate a new version from the current source.','notice warn'));if(j?.error)box.append(E('div',j.error,'notice error'));if(active){let n=E('div',undefined,'notice');n.append(E('strong',j.phase||'Queued'));if(j.page_count){n.append(E('div',(j.pages_done||0)+' / '+j.page_count+' pages in this phase'));let prog=E('div',undefined,'progress'),fill=E('div');fill.style.width=Math.min(100,100*(j.pages_done||0)/j.page_count)+'%';prog.append(fill);n.append(prog)}n.append(E('div','Book PID: '+(j.pid||'awaiting launch')+' / active OCR page processes: '+(j.active_page_processes||0)));box.append(n)}let steps=E('div',undefined,'steps');for(let [title,desc,done] of [['1. Inspect','Text, raster images, mixed pages',!!b.inspected],['2. Back up','Verified original PDF copy',!!j?.backup_verified],['3. Extract','Native text and necessary OCR',j?.status==='COMPLETED'],['4. Assemble','MD file and backup',!!md]]){let d=E('div',undefined,'step'+(done?' done':''));d.append(E('b',title),E('span',desc));steps.append(d)}box.append(steps);let tabs=E('div',undefined,'tabs');for(let [id,name]of [['overview','Inspection'],['markdown','Markdown result'],['processes','Python jobs'],['backup','Backups'],['tools','Tools & errors']]){let button=E('button',name,tab===id?'active':'');button.dataset.tab=id;button.onclick=()=>{tab=id;renderDetail()};tabs.append(button)}box.append(tabs);let pane=E('div',undefined,'tabcontent');box.append(pane);renderTab(pane,b)}
-function download(id,kind){return '/api/artifact?job='+encodeURIComponent(id)+'&kind='+kind+'&download=1'}function link(label,id,kind){let a=E('a',label,'action');a.href=download(id,kind);return a}async function artifact(pane,id,kind){let key=id+kind;if(!artifactCache[key]){try{artifactCache[key]=await api('/api/artifact?job='+encodeURIComponent(id)+'&kind='+kind)}catch(e){pane.append(E('p',e.message,'muted'));return}}let result=artifactCache[key];if(result.truncated)pane.append(E('div','Preview limited to 750 KB. Download the full file for all pages.','notice warn'));pane.append(E('pre',result.text))}
-function renderTab(pane,b){let j=b.latest,inspect=b.inspected,md=b.md;if(tab==='overview'){if(!inspect){pane.append(E('h3','What will the inspection do?'),E('p','Read every PDF page using Python. Detect native text, raster-image objects, mixed pages, repeated watermark-like text and pages that need OCR.'),E('div','An image may be a logo or illustration. Mixed pages preserve native text and separate OCR additions for review. Heuristics cannot certify tables, diagrams or perfect fidelity.','notice'));return}let s=inspect.inspection;let g=E('div',undefined,'grid2');for(let [v,t]of [[s.total,'Total PDF sheets'],[s.native,'Native-text pages'],[s.ocr,'OCR-required pages'],[s.mixed||0,'Mixed text + image pages'],[s.blank,'Blank candidates'],[s.errors,'Inspection errors']]){let d=E('div',undefined,'panel');d.append(E('b',v),E('p',t));g.append(d)}pane.append(g,E('div',s.pages_with_images+' pages contain detected raster objects. Vector graphics are not counted as raster images. Unreadable/vector-only pages can still need OCR.','notice'),link('Download page ledger',inspect.id,'pages'));artifact(pane,inspect.id,'pages')}if(tab==='markdown'){let chosen=j?.md_file?j:md;if(!chosen){pane.append(E('div','No MD output yet. Generate it to see the real result here. Native extraction and OCR status appear under Python jobs.','notice'));return}let pbox=E('div',undefined,'pathbox');pbox.textContent='Saved MD path: '+(artifactCache[chosen.id+':md']?.path||('mppsc new nov/runtime/step0/runs/'+b.id+'/'+chosen.id+'/book.md'));let popRow=E('div',undefined,'row');let popBtn=E('button','Open MD in Popup','primary');popBtn.onclick=()=>openMdPopup(b,chosen);let pdfBtn2=E('button','View Original PDF','');pdfBtn2.onclick=()=>openPdfPopup(b);popRow.append(popBtn,pdfBtn2);pane.append(pbox,popRow);pane.append(E('div',chosen.md_ready?'Generated, not independently reviewed. Page order is preserved. Tables, figures, OCR additions and printed-page labels need fidelity checks before later use.':'Partial output only. Unresolved pages remain; this is not a complete MD file.','notice warn'),link(chosen.md_ready?'Download full Markdown':'Download partial Markdown',chosen.id,'md'));artifact(pane,chosen.id,'md')}if(tab==='processes'){let history=snapshot.jobs.filter(x=>x.book_id===b.id).reverse();if(!history.length)pane.append(E('p','No Python jobs started for this book.'));for(let item of history){let card=E('div',undefined,'jobcard');card.append(badge(item.status,item.status==='ERROR'?'red':item.status==='COMPLETED'?'green':'blue'),E('h3',(item.action||'Job')+' / '+item.id),E('p',item.phase||''),E('p','Book PID '+(item.pid||'not yet started')+' / active book process: '+(item.active_book_process?'yes':'no')+' / active OCR page processes: '+item.active_page_processes,'help'));if(item.error)card.append(E('div',item.error,'notice error'));if(item.md_file)card.append(link(item.md_ready?'This version: MD':'This version: partial MD',item.id,'md'));if(item.page_workers?.length){let wrap=E('div',undefined,'scrolltable'),table=E('table'),tr=E('tr');for(let h of ['Page','Python PID','Engine','State','Result'])tr.append(E('th',h));table.append(tr);for(let w of item.page_workers){let r=E('tr');for(let v of [w.page,w.pid||'unknown',w.engine||'',w.status,w.error||((w.chars||0)+' characters / '+(w.seconds||0)+'s')])r.append(E('td',v));table.append(r)}wrap.append(table);card.append(wrap)}pane.append(card)}}if(tab==='backup'){let backed=snapshot.jobs.filter(x=>x.book_id===b.id&&x.backup_verified).reverse();if(!backed.length){pane.append(E('div','A verified immutable PDF backup is created before conversion, not during inspect-only. Originals are never overwritten.','notice'));return}for(let item of backed){let p=E('div',undefined,'panel');p.append(E('h3','Original PDF backup: verified'),E('p',item.backup_ref||'Local private backup'),E('div','Source / backup SHA-256:','help'),E('div',item.backup_sha256||item.source_sha256,'hash'));if(item.md_backup_verified)p.append(E('h3','Markdown backup: verified'),E('div',item.md_sha256,'hash'),link('Download MD backup',item.id,'md-backup'));else p.append(E('p','MD backup is created only after an output is assembled.'));pane.append(p)}pane.append(E('p','Hash-addressed PDF backups are reused only after verification. Every conversion keeps a separate MD version. The backup lives on the same host; it is not an off-machine disaster-recovery copy.','help'))}if(tab==='tools'){if(!tools){pane.append(E('p','Tool status unavailable.'));return}for(let [k,t]of [['pypdf','pypdf: native PDF text'],['pdfium','PDFium: fallback text and local rendering'],['rapidocr','RapidOCR: local English OCR route'],['tesseract','Tesseract: installed language packs']]){let d=E('div',undefined,'tool');d.append(badge(tools[k]?'Available':'Unavailable',tools[k]?'green':'amber'),E('span',' '+t));pane.append(d)}pane.append(E('p','Tesseract languages: '+(tools.tesseract_languages.join(', ')||'none'), 'help'),E('div','Hindi/mixed OCR requires installed qualified Hindi support. English-only OCR will not be substituted. No API keys, online models, paid fallback or runtime model downloads are used.','notice'),E('p','Server authentication: '+(tools.password_protected?'password enabled':'trusted preview only; do not expose publicly'),'help'));if(j){let details=E('details'),sum=E('summary','Worker log');details.append(sum);details.ontoggle=()=>{if(details.open&&details.children.length===1)artifact(details,j.id,'log')};pane.append(details)}}}
-function closeModal(){$('modal').hidden=true;$('modal-body').replaceChildren();$('modal-copy').hidden=true;$('modal-dl').hidden=true}$('modal-close').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};async function checkImages(bookId){try{busy=true;renderDetail();let res=await api('/api/check-images',{book_id:bookId});imageCheckCache[bookId]=res;toast(res.has_images?'Images detected: '+res.images_found+' image(s) found.':'No images found: ready for pypdf Markdown.');}catch(e){toast(e.message)}finally{busy=false;renderDetail()}}function openPdfPopup(b){$('modal-title').textContent='Original PDF: '+b.title;$('modal-sub').textContent=b.relative_path;$('modal-copy').hidden=true;$('modal-dl').hidden=true;let fr=document.createElement('iframe');fr.src='/api/book-pdf?book_id='+encodeURIComponent(b.id);fr.title=b.title;$('modal-body').replaceChildren(fr);$('modal').hidden=false}async function openMdPopup(b,mdJob){$('modal-title').textContent='Markdown: '+b.title;$('modal-sub').textContent='Loading...';$('modal-body').replaceChildren(E('p','Loading Markdown...'));$('modal').hidden=false;try{let d=await api('/api/artifact?job='+encodeURIComponent(mdJob.id)+'&kind=md');artifactCache[mdJob.id+':md']=d;$('modal-sub').textContent=d.path||('runs/'+b.id+'/'+mdJob.id+'/book.md');let pre=E('pre',d.text);$('modal-body').replaceChildren(pre);$('modal-copy').hidden=false;$('modal-copy').onclick=async()=>{await navigator.clipboard.writeText(d.text);toast('Markdown copied')};$('modal-dl').hidden=false;$('modal-dl').href=download(mdJob.id,'md');$('modal-dl').textContent='Download full Markdown';}catch(e){$('modal-body').replaceChildren(E('div',e.message,'notice error'))}}
-let pendingResult=null;async function start(action){let b=current();if(!b)return;busy=true;pendingResult=action==='convert'?b.id:null;let opts={book_id:b.id,action,language:$('language').value,engine:$('engine').value,workers:Number($('workers').value)};try{await api('/api/start',opts);artifactCache={};tab='processes';toast(action==='inspect'?'Inspection queued.':'Conversion queued. A verified backup comes first.');await refresh()}catch(e){toast(e.message)}finally{busy=false;renderDetail()}}
-async function refresh(){try{snapshot=await api('/api/state');if(pendingResult===selected&&current()?.latest?.status==='COMPLETED'&&current()?.md){tab='markdown';pendingResult=null}$('connection').textContent='Connected / local Python';$('connection').className='badge green';$('globalerror').replaceChildren();$('m-books').textContent=snapshot.books.length;$('m-ready').textContent=snapshot.books.filter(b=>b.md).length;$('m-running').textContent=snapshot.active_book_processes;$('m-ocr').textContent=snapshot.active_page_processes;$('roots').replaceChildren(...snapshot.roots.map(r=>E('div',r)));if(!selected&&snapshot.books.length)selected=snapshot.books[0].id;renderList();if(!document.activeElement?.closest('.controls')&&detailKey()!==lastSignature){artifactCache={};renderDetail()}}catch(e){$('connection').textContent='Connection unavailable';$('connection').className='badge red';$('globalerror').replaceChildren(E('div',e.message+' / Last received data may be stale.','notice error'))}}
-$('view-subjects').onclick=()=>{selected=null;renderList();renderDetail()};$('subject').onchange=()=>{renderList();let first=$('booklist').querySelector('.book');if(first)first.click()};$('search').oninput=renderList;$('filter').onchange=renderList;$('scan').onclick=async()=>{try{$('scan').disabled=true;let r=await api('/api/scan',{});toast(r.books_found+' PDFs found; '+r.missing+' missing.');await refresh()}catch(e){toast(e.message)}finally{$('scan').disabled=false}};(async()=>{try{tools=await api('/api/tools')}catch(e){toast(e.message)}await refresh();setInterval(refresh,1500)})();
-</script></body></html>
+const token = "__CSRF_TOKEN__";
+const $ = (id) => document.getElementById(id);
+
+function E(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  if (cls) node.className = cls;
+  return node;
+}
+
+function badge(text, cls) {
+  return E("span", text, "badge" + (cls ? " " + cls : ""));
+}
+
+function bytes(value) {
+  const size = Number(value) || 0;
+  if (size < 1024) return size + " B";
+  if (size < 1024 * 1024) return (size / 1024).toFixed(1) + " KB";
+  return (size / (1024 * 1024)).toFixed(1) + " MB";
+}
+
+let snapshot = { books: [], jobs: [], roots: [], preconverted_mds: [] };
+let selected = null;
+let external = null;
+let view = "library";
+let activeTab = "inspection";
+let checked = new Set();
+let busy = false;
+let tools = null;
+let imageCheckCache = {};
+let mdTexts = {};
+let existingTexts = {};
+let artifactTexts = {};
+let detailBookId = null;
+let detailSignature = "";
+let rightKey = "";
+let listKey = "";
+let batchKey = "";
+let tabKey = "";
+let tileKey = "";
+let rootsKey = "";
+let toastTimer = null;
+
+function toast(text) {
+  const node = $("toast");
+  node.textContent = text;
+  node.hidden = false;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { node.hidden = true; }, 4200);
+}
+
+async function api(url, data) {
+  const options = { method: data === undefined ? "GET" : "POST" };
+  if (data !== undefined) {
+    options.headers = { "Content-Type": "application/json", "X-Step0-Token": token };
+    options.body = JSON.stringify(data);
+  }
+  const response = await fetch(url, options);
+  const type = response.headers.get("content-type") || "";
+  const body = type.includes("application/json") ? await response.json() : { text: await response.text() };
+  if (!response.ok) throw new Error((body && body.error) || response.status + " " + response.statusText);
+  return body;
+}
+
+function subjectOf(book) {
+  const path = String(book.relative_path || "").toLowerCase();
+  if (path.startsWith("history/") || path.includes("/history/")) {
+    if (path.includes("/modern/")) return "History: Modern";
+    if (path.includes("/ancient/")) return "History: Ancient";
+    if (path.includes("/medieval/")) return "History: Medieval";
+    if (path.includes("/exam/")) return "History: Exam";
+    return "History";
+  }
+  if (path.startsWith("polity/") || path.includes("/polity/")) return "Polity";
+  if (path.startsWith("economy/") || path.includes("/economy/")) return "Economy";
+  if (path.startsWith("language/") || path.includes("/language/") || path.includes("/english/")) return "English / Language";
+  if (path.startsWith("geography/") || path.includes("/geography/")) return "Geography";
+  if (path.startsWith("science/") || path.includes("/science/")) return "Science";
+  const first = path.split("/")[0];
+  return first ? first.charAt(0).toUpperCase() + first.slice(1) : "Other";
+}
+
+function subjectColor(subject) {
+  if (subject.startsWith("History")) return "var(--history)";
+  if (subject === "Polity") return "var(--polity)";
+  if (subject === "Economy") return "var(--economy)";
+  if (subject === "English / Language") return "var(--language)";
+  return "var(--slate)";
+}
+
+function subjectProgress(subject) {
+  const group = snapshot.books.filter((book) => subjectOf(book) === subject);
+  return { ready: group.filter((book) => book.md).length, total: group.length };
+}
+
+function matchesSubject(book, value) {
+  if (value === "all") return true;
+  const path = String(book.relative_path || "").toLowerCase();
+  if (value === "modern") return path.includes("modern");
+  if (value === "history") return path.includes("history");
+  if (value === "economy") return path.includes("economy");
+  if (value === "polity") return path.includes("polity");
+  if (value === "english") return path.includes("language") || path.includes("english");
+  return true;
+}
+
+function matchesFilter(book, value) {
+  if (value === "all") return true;
+  if (value === "linked") return Boolean(book.linked_md && !book.md);
+  if (value === "missing") return !book.md;
+  if (value === "ready") return Boolean(book.md);
+  if (value === "active") return Boolean(book.latest && (book.latest.status === "RUNNING" || book.latest.status === "QUEUED"));
+  if (value === "error") return Boolean(book.missing || (book.latest && (book.latest.status === "ERROR" || book.latest.status === "INTERRUPTED")));
+  return true;
+}
+
+function bookStatus(book) {
+  if (book.missing) return ["Source missing", "red"];
+  const job = book.latest;
+  if (job && job.status === "QUEUED") return ["Queued", "blue"];
+  if (job && job.status === "RUNNING") return ["Working", "blue"];
+  if (job && job.status === "ERROR") return ["Needs attention", "red"];
+  if (job && job.status === "INTERRUPTED") return ["Interrupted", "amber"];
+  if (book.md) return ["MD ready", "green"];
+  if (book.source_changed || book.prior_md_stale) return ["Source changed", "amber"];
+  if (job && job.status === "INSPECTED") return ["Inspected / no MD", "amber"];
+  if (book.linked_md) return ["No Step 0 MD", ""];
+  return ["Not converted", ""];
+}
+
+function filteredBooks() {
+  const query = $("search").value.trim().toLowerCase();
+  const subject = $("subject").value;
+  const filter = $("filter").value;
+  return snapshot.books.filter((book) => {
+    if (!matchesSubject(book, subject)) return false;
+    if (!matchesFilter(book, filter)) return false;
+    if (!query) return true;
+    return (book.title + " " + book.relative_path).toLowerCase().includes(query);
+  });
+}
+
+function updateQueueButton() {
+  const button = $("queue-selected");
+  const count = checked.size;
+  button.hidden = count === 0;
+  button.disabled = busy;
+  button.textContent = "Queue " + count + (count === 1 ? " book" : " books");
+}
+
+function renderList() {
+  const list = $("booklist");
+  if (!list) return;
+  const books = filteredBooks();
+  $("listcount").textContent = books.length + " shown";
+  const key = books.map((book) => [book.id, book.md ? 1 : 0, book.linked_md ? book.linked_md.relative_path : "", book.latest ? book.latest.status : "", book.missing ? 1 : 0, book.source_changed ? 1 : 0].join(":")).join("|") + "#" + selected + "#" + (external ? external.relative_path : "") + "#" + Array.from(checked).sort().join(",") + "#" + (snapshot.books_with_md_count || 0) + "#" + (snapshot.linked_md_count || 0) + "#" + (snapshot.preconverted_mds || []).map((entry) => entry.relative_path + (entry.book_id || "")).join("|");
+  if (key === listKey) return;
+  listKey = key;
+  const scrollTop = list.scrollTop;
+  list.replaceChildren();
+  if (!books.length) {
+    list.append(E("div", "No books match these filters.", "emptybar muted"));
+    return;
+  }
+  const groups = new Map();
+  for (const book of books) {
+    const name = subjectOf(book);
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(book);
+  }
+  for (const [name, items] of groups) {
+    const progress = subjectProgress(name);
+    const color = subjectColor(name);
+    const head = E("div", undefined, "subjhead");
+    head.style.borderLeftColor = color;
+    const left = E("div", undefined, "subjleft");
+    const all = E("input");
+    all.type = "checkbox";
+    all.className = "subjcheck";
+    all.title = "Select all in " + name;
+    all.setAttribute("aria-label", "Select all in " + name);
+    all.checked = items.every((book) => checked.has(book.id));
+    all.indeterminate = !all.checked && items.some((book) => checked.has(book.id));
+    all.onchange = () => {
+      for (const book of items) {
+        if (all.checked) checked.add(book.id); else checked.delete(book.id);
+      }
+      updateQueueButton();
+      renderList();
+    };
+    left.append(all, E("span", name), E("span", "[" + progress.ready + "/" + progress.total + "]", "fraction"));
+    const right = E("div", undefined, "subjright");
+    const bar = E("div", undefined, "subjbar");
+    const fill = E("div");
+    fill.style.width = (progress.total ? Math.round(progress.ready * 100 / progress.total) : 0) + "%";
+    fill.style.background = color;
+    bar.append(fill);
+    right.append(bar, badge(progress.total + " books"));
+    head.append(left, right);
+    list.append(head);
+    for (const book of items) list.append(bookRow(book));
+  }
+  if ($("filter").value === "linked") {
+    const query = $("search").value.trim().toLowerCase();
+    const extra = (snapshot.preconverted_mds || []).filter((entry) => !entry.book_id && (!query || (entry.title + " " + entry.relative_path).toLowerCase().includes(query)));
+    if (extra.length) {
+      const head = E("div", undefined, "subjhead");
+      head.style.borderLeftColor = "var(--slate)";
+      const left = E("div", undefined, "subjleft");
+      left.append(E("span", "Pre-existing MDs without a catalogued book"));
+      head.append(left, badge(extra.length + " files"));
+      list.append(head);
+      for (const entry of extra) list.append(existingRow(entry));
+    }
+  }
+  list.scrollTop = scrollTop;
+}
+
+function bookRow(book) {
+  const row = E("div", undefined, "book" + (book.id === selected && !external ? " selected" : ""));
+  const check = E("input");
+  check.type = "checkbox";
+  check.className = "bookcheck";
+  check.checked = checked.has(book.id);
+  check.title = "Select " + book.title + " for batch conversion";
+  check.setAttribute("aria-label", "Select " + book.title);
+  check.onchange = () => {
+    if (check.checked) checked.add(book.id); else checked.delete(book.id);
+    updateQueueButton();
+    renderList();
+  };
+  const open = E("button", undefined, "bookopen");
+  open.type = "button";
+  open.append(E("strong", book.title), E("small", book.relative_path + " / " + bytes(book.bytes)));
+  const badges = E("div", undefined, "bookbadges");
+  const status = bookStatus(book);
+  badges.append(badge(status[0], status[1]));
+  if (book.md) badges.append(badge("Step 0 MD", "green"));
+  if (book.linked_md && !book.md) badges.append(badge("Pre-existing MD", "teal"));
+  open.append(badges);
+  open.onclick = () => selectBook(book.id);
+  row.append(check, open);
+  return row;
+}
+
+function existingRow(entry) {
+  const row = E("div", undefined, "book" + (external && external.relative_path === entry.relative_path ? " selected" : ""));
+  row.append(E("span"));
+  const open = E("button", undefined, "bookopen");
+  open.type = "button";
+  open.append(E("strong", entry.title || entry.relative_path), E("small", entry.relative_path + " / " + bytes(entry.bytes)));
+  const badges = E("div", undefined, "bookbadges");
+  badges.append(badge("Pre-existing MD", "teal"), badge("no matching book"));
+  open.append(badges);
+  open.onclick = () => openExisting(entry);
+  row.append(open);
+  return row;
+}
+
+function selectBook(id) {
+  selected = id;
+  external = null;
+  switchView("library");
+  renderList();
+  renderDetail();
+}
+
+function openExisting(entry) {
+  const book = snapshot.books.find((item) => item.id === entry.book_id) || (entry.book_id ? snapshot.books.find((item) => item.linked_md && item.linked_md.relative_path === entry.relative_path) : null);
+  if (book) {
+    selectBook(book.id);
+    return;
+  }
+  external = entry;
+  selected = null;
+  switchView("library");
+  renderList();
+  renderDetail();
+}
+
+function renderPreconverted() {
+  const list = snapshot.preconverted_mds || [];
+  const drawer = $("preconverted-drawer");
+  drawer.hidden = list.length === 0;
+  $("preconverted-summary").textContent = "Pre-converted repository MDs (" + list.length + ")";
+  const key = list.map((entry) => entry.relative_path).join("|");
+  if (drawer.dataset.key === key) return;
+  drawer.dataset.key = key;
+  const box = $("preconverted-list");
+  box.replaceChildren();
+  for (const entry of list) {
+    const row = E("div", undefined, "prow");
+    const info = E("div", undefined, "pinfo");
+    info.append(E("strong", entry.title || entry.relative_path), E("small", entry.relative_path + " / " + bytes(entry.bytes)));
+    const open = E("button", "View");
+    open.type = "button";
+    open.onclick = () => openExisting(entry);
+    row.append(info, open);
+    box.append(row);
+  }
+}
+
+function renderMetrics() {
+  const total = Number(snapshot.total_books) || snapshot.books.length;
+  const ready = Number(snapshot.books_with_md_count) || snapshot.books.filter((book) => book.md).length;
+  $("m-total").textContent = total;
+  $("m-md").textContent = ready + "/" + total;
+  $("m-md-bar").style.width = (total ? Math.round(ready * 100 / total) : 0) + "%";
+  $("m-md-note").textContent = "plus " + (snapshot.linked_md_count || 0) + " pre-existing repo MDs";
+  $("m-active").textContent = snapshot.active_book_processes || 0;
+  $("m-active-note").textContent = (snapshot.queued || 0) + " queued / " + (snapshot.active_page_processes || 0) + " page processes";
+  let checkedCount = 0;
+  let withImages = 0;
+  for (const key of Object.keys(imageCheckCache)) {
+    checkedCount += 1;
+    if (imageCheckCache[key] && imageCheckCache[key].has_images) withImages += 1;
+  }
+  $("m-images").textContent = withImages;
+  $("m-images-note").textContent = checkedCount + " checked in this session";
+  const active = snapshot.jobs.filter((job) => job.status === "QUEUED" || job.status === "RUNNING").length;
+  $("batch-badge").textContent = active;
+}
+
+function renderRoots() {
+  const key = (snapshot.roots || []).join("|");
+  if (key === rootsKey) return;
+  rootsKey = key;
+  const box = $("roots");
+  box.replaceChildren();
+  for (const root of snapshot.roots || []) box.append(E("div", root));
+}
+
+function batchStatusClass(status) {
+  if (status === "COMPLETED") return "green";
+  if (status === "ERROR") return "red";
+  if (status === "INTERRUPTED") return "amber";
+  if (status === "RUNNING" || status === "QUEUED") return "blue";
+  return "";
+}
+
+function renderBatch() {
+  const list = $("batch-list");
+  if (!list) return;
+  const jobs = snapshot.jobs.slice().sort((a, b) => String(b.created_at || b.id).localeCompare(String(a.created_at || a.id)));
+  const counts = { QUEUED: 0, RUNNING: 0, COMPLETED: 0, ERROR: 0, INTERRUPTED: 0 };
+  for (const job of jobs) counts[job.status] = (counts[job.status] || 0) + 1;
+  $("batch-counts").replaceChildren(
+    badge(counts.QUEUED + " queued", "blue"),
+    badge(counts.RUNNING + " running", "blue"),
+    badge(counts.COMPLETED + " completed", "green"),
+    badge(counts.ERROR + " errors", "red"),
+    badge(counts.INTERRUPTED + " interrupted", "amber")
+  );
+  const key = jobs.map((job) => [job.id, job.status, job.pages_done || 0, job.page_count || 0, job.md_ready ? 1 : 0].join(":")).join("|");
+  if (key === batchKey) return;
+  batchKey = key;
+  list.replaceChildren();
+  if (!jobs.length) {
+    list.append(E("div", "No jobs yet. Select one or more books in the library and convert them.", "emptybar muted"));
+    return;
+  }
+  for (const job of jobs) {
+    const book = snapshot.books.find((item) => item.id === job.book_id);
+    const row = E("div", undefined, "batchrow");
+    const main = E("div");
+    main.append(E("strong", book ? book.title : job.book_id), E("small", job.action ? job.action + " / job " + job.id : "job " + job.id));
+    const meta = E("div", undefined, "batchmeta");
+    meta.append(badge(book ? subjectOf(book) : "Unknown", ""), badge(job.status, batchStatusClass(job.status)));
+    if (job.phase) meta.append(E("small", job.phase));
+    main.append(meta);
+    const progressWrap = E("div");
+    const count = Number(job.page_count) || 0;
+    const done = Number(job.pages_done) || 0;
+    const pct = count ? Math.min(100, Math.round(done * 100 / count)) : (job.status === "RUNNING" ? 8 : 0);
+    progressWrap.append(E("small", count ? done + " / " + count + " pages" : "no page count yet", "muted"));
+    const bar = E("div", undefined, "progress");
+    const fill = E("div");
+    fill.style.width = pct + "%";
+    if (job.status === "ERROR") fill.style.background = "var(--red)";
+    if (job.status === "INTERRUPTED") fill.style.background = "var(--amber)";
+    bar.append(fill);
+    progressWrap.append(bar);
+    if (job.error) progressWrap.append(E("small", job.error, "muted"));
+    const actions = E("div", undefined, "batchactions");
+    if (job.status === "QUEUED" || job.status === "RUNNING") {
+      const cancel = E("button", "Cancel");
+      cancel.type = "button";
+      cancel.onclick = async () => {
+        cancel.disabled = true;
+        try {
+          await api("/api/cancel", { job_id: job.id });
+          toast("Cancelled job " + job.id);
+          await refresh();
+        } catch (error) {
+          toast(error.message);
+          cancel.disabled = false;
+        }
+      };
+      actions.append(cancel);
+    }
+    if (job.status === "COMPLETED" && job.md_ready && book) {
+      const open = E("button", "Open MD", "primary");
+      open.type = "button";
+      open.onclick = () => selectBook(book.id);
+      actions.append(open);
+    }
+    row.append(main, progressWrap, actions);
+    list.append(row);
+  }
+}
+
+function switchView(name) {
+  view = name;
+  $("view-library").hidden = name !== "library";
+  $("view-batch").hidden = name !== "batch";
+  $("tab-library").classList.toggle("active", name === "library");
+  $("tab-batch").classList.toggle("active", name === "batch");
+}
+
+async function queueChecked() {
+  const ids = Array.from(checked);
+  if (!ids.length) return;
+  const first = snapshot.books.find((book) => book.id === ids[0]);
+  const settings = (first && optionMemory[first.id]) || {};
+  busy = true;
+  updateQueueButton();
+  try {
+    const result = await api("/api/batch-start", { book_ids: ids, action: "convert", language: settings.language || (first && first.language) || "eng", engine: settings.engine || "auto", workers: 2 });
+    let message = "Queued " + (result.queued || (result.job_ids || []).length) + " book(s).";
+    if (result.skipped && result.skipped.length) message += " Skipped " + result.skipped.length + ".";
+    toast(message);
+    checked.clear();
+    switchView("batch");
+    await refresh();
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    busy = false;
+    updateQueueButton();
+  }
+}
+
+/* ---- detail view ---- */
+
+const TABS = [["inspection", "Inspection"], ["processes", "Python jobs"], ["backup", "Backups"], ["tools", "Tools and errors"]];
+let optionMemory = {};
+
+function currentBook() {
+  return snapshot.books.find((book) => book.id === selected) || null;
+}
+
+function isActive(book) {
+  const job = book && book.latest;
+  return Boolean(job && (job.status === "RUNNING" || job.status === "QUEUED"));
+}
+
+function link(text, href) {
+  const anchor = E("a", text, "action");
+  anchor.href = href;
+  return anchor;
+}
+
+function bookOptions(book) {
+  if (!optionMemory[book.id]) optionMemory[book.id] = { language: book.language || "eng", engine: "auto", workers: "2" };
+  return optionMemory[book.id];
+}
+
+function selectControl(labelText, entries, value, onChange) {
+  const wrap = E("label");
+  wrap.append(E("span", labelText));
+  const select = E("select");
+  for (const [optionValue, optionText] of entries) {
+    const option = E("option", optionText);
+    option.value = optionValue;
+    select.append(option);
+  }
+  select.value = value;
+  select.onchange = () => onChange(select.value);
+  wrap.append(select);
+  return wrap;
+}
+
+function renderEmptyDetail() {
+  const detail = $("detail");
+  const total = Number(snapshot.total_books) || snapshot.books.length;
+  const ready = Number(snapshot.books_with_md_count) || snapshot.books.filter((book) => book.md).length;
+  detail.replaceChildren();
+  const box = E("div", undefined, "empty");
+  box.append(E("div", undefined, "emptyicon"), E("h2", "No book selected"), E("p", ready + "/" + total + " books converted - select a book on the left to begin"));
+  if (Number(snapshot.linked_md_count) > 0) box.append(E("p", "There are also " + snapshot.linked_md_count + " pre-existing repository MDs available in the drawer under the book list.", "muted"));
+  detail.append(box);
+}
+
+function mountDetail(book) {
+  const detail = $("detail");
+  detail.replaceChildren();
+  const head = E("div", undefined, "detailhead");
+  head.id = "detail-head";
+  head.dataset.key = "";
+  const split = E("div", undefined, "split");
+  const left = E("div", undefined, "splitleft");
+  const toolbar = E("div", undefined, "pdftoolbar");
+  toolbar.append(E("span", "Original PDF"));
+  const openTab = E("a", "Open in new tab", "action");
+  openTab.href = "/api/book-pdf?book_id=" + encodeURIComponent(book.id);
+  openTab.target = "_blank";
+  openTab.rel = "noopener";
+  toolbar.append(openTab);
+  const frame = document.createElement("iframe");
+  frame.id = "pdf-frame";
+  frame.className = "pdfframe";
+  frame.title = book.title;
+  frame.src = "/api/book-pdf?book_id=" + encodeURIComponent(book.id);
+  left.append(toolbar, frame);
+  const pane = E("section", undefined, "pane");
+  pane.id = "md-pane";
+  pane.dataset.filled = "0";
+  split.append(left, pane);
+  const tiles = E("section", undefined, "tilewrap");
+  tiles.id = "tilewrap";
+  tiles.hidden = true;
+  const tabs = E("div", undefined, "tabs");
+  tabs.id = "detail-tabs";
+  const content = E("div", undefined, "tabcontent");
+  content.id = "tabcontent";
+  detail.append(head, split, tiles, tabs, content);
+}
+
+function renderDetail() {
+  const detail = $("detail");
+  if (!detail) return;
+  if (external) { renderExternalDetail(); return; }
+  const book = currentBook();
+  if (!book) {
+    detailBookId = null;
+    renderEmptyDetail();
+    return;
+  }
+  if (detailBookId !== book.id || !$("pdf-frame")) {
+    mountDetail(book);
+    detailBookId = book.id;
+    rightKey = "";
+    tabKey = "";
+    tileKey = "";
+  }
+  updateDetailHead(book);
+  renderRightPane(book);
+  renderTiles(book);
+  renderTabs(book);
+}
+
+function updateDetailHead(book) {
+  const head = $("detail-head");
+  if (!head) return;
+  const options = bookOptions(book);
+  const status = bookStatus(book);
+  const job = book.latest;
+  const key = [book.id, status[0], book.md ? 1 : 0, book.linked_md ? 1 : 0, book.missing ? 1 : 0, book.prior_md_stale ? 1 : 0, isActive(book) ? 1 : 0, job && job.error ? job.error.length : 0].join("|");
+  if (head.dataset.key === key) return;
+  head.dataset.key = key;
+  head.replaceChildren();
+  const titleBlock = E("div");
+  titleBlock.append(E("h2", book.title), E("div", book.relative_path, "path"));
+  const badges = E("div", undefined, "row");
+  badges.append(badge(status[0], status[1]));
+  if (book.md) badges.append(badge("Step 0 MD", "green"));
+  else if (book.linked_md) badges.append(badge("Pre-existing MD", "teal"));
+  if (book.language) badges.append(badge(String(book.language).toUpperCase(), ""));
+  badges.append(badge(bytes(book.bytes) + " source", ""));
+  if (book.missing) badges.append(badge("source missing", "red"));
+  titleBlock.append(badges);
+  head.append(titleBlock);
+  const controls = E("div", undefined, "controls");
+  controls.append(
+    selectControl("Language", [["eng", "English"], ["hin", "Hindi"], ["hin+eng", "Hindi + English"]], options.language, (value) => { options.language = value; }),
+    selectControl("Engine", [["auto", "Automatic local route"], ["pymupdf4llm", "PyMuPDF4LLM (layout Markdown)"], ["pdfplumber", "pdfplumber (layout and tables)"], ["rapidocr", "RapidOCR (English OCR)"], ["tesseract", "Tesseract (Hindi / mixed OCR)"], ["pypdf", "pypdf (fast native text)"]], options.engine, (value) => { options.engine = value; }),
+    selectControl("Page processes", [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]], options.workers, (value) => { options.workers = value; })
+  );
+  head.append(controls);
+  const actions = E("div", undefined, "actions");
+  const convert = E("button", book.md ? "Create another MD version" : "Convert to Markdown", "primary");
+  convert.type = "button";
+  convert.disabled = isActive(book) || Boolean(book.missing);
+  convert.onclick = () => startBook(book, "convert");
+  actions.append(convert);
+  const secondary = E("div", undefined, "secondary");
+  const inspect = E("button", "Inspect PDF");
+  inspect.type = "button";
+  inspect.disabled = isActive(book) || Boolean(book.missing);
+  inspect.onclick = () => startBook(book, "inspect");
+  const check = E("button", "Check images");
+  check.type = "button";
+  check.disabled = Boolean(book.missing);
+  check.onclick = () => checkImages(book);
+  const viewPdf = E("a", "View original PDF", "action");
+  viewPdf.href = "/api/book-pdf?book_id=" + encodeURIComponent(book.id);
+  viewPdf.target = "_blank";
+  viewPdf.rel = "noopener";
+  secondary.append(inspect, check, viewPdf);
+  actions.append(secondary);
+  head.append(actions);
+  if (book.prior_md_stale) head.append(E("div", "A newer source PDF was detected. Generate a new MD version so the output does not go stale.", "notice warn"));
+  if (job && job.error) head.append(E("div", job.error, "notice error"));
+}
+
+function startBook(book, action) {
+  const options = bookOptions(book);
+  return api("/api/start", { book_id: book.id, action: action, language: options.language, engine: options.engine, workers: Number(options.workers) || 1 })
+    .then(async (result) => {
+      toast((action === "convert" ? "Conversion" : "Inspection") + " queued as job " + result.job_id);
+      await refresh();
+    })
+    .catch((error) => { toast(error.message); });
+}
+
+function checkImages(book) {
+  return api("/api/check-images", { book_id: book.id })
+    .then((result) => {
+      imageCheckCache[book.id] = result;
+      toast(result.has_images ? result.images_found + " raster image object(s) detected on " + result.pages_with_images + " pages" : "No raster image objects detected");
+      renderMetrics();
+      renderDetail();
+    })
+    .catch((error) => { toast(error.message); });
+}
+
+async function copyText(text, button) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("Markdown copied to the clipboard");
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    toast(ok ? "Markdown copied" : "Copy is unavailable; select the text and press Ctrl+C");
+  }
+  if (button) {
+    const original = button.textContent;
+    button.textContent = "Copied";
+    setTimeout(() => { button.textContent = original; }, 1200);
+  }
+}
+
+function fillMdPane(pane, options) {
+  pane.replaceChildren();
+  pane.dataset.filled = "1";
+  const head = E("div", undefined, "panehead");
+  const label = E("div");
+  label.append(E("div", options.eyebrow, "eyebrow"), E("strong", options.title));
+  const actions = E("div", undefined, "paneactions");
+  const state = options.state;
+  if (state && state.text) {
+    const copy = E("button", "Copy");
+    copy.type = "button";
+    copy.onclick = () => copyText(state.text, copy);
+    actions.append(copy, link("Download", options.downloadHref));
+  }
+  head.append(label, actions);
+  pane.append(head);
+  const body = E("div", undefined, "panebody");
+  if (!state || state.loading) body.append(E("div", "Loading Markdown...", "notice"));
+  else if (state.error) body.append(E("div", state.error, "notice error"));
+  else {
+    if (state.truncated) body.append(E("div", "Preview truncated at " + bytes(state.bytes) + ". Download the file for the complete text.", "notice warn"));
+    body.append(E("pre", state.text || "(empty file)"));
+  }
+  pane.append(body);
+  if (options.note) pane.append(E("div", options.note, options.noteClass || "notice"));
+  if (options.action) {
+    const bar = E("div", undefined, "paneactions");
+    bar.style.padding = "0 14px 14px";
+    bar.append(options.action);
+    pane.append(bar);
+  }
+}
+
+function renderEmptyPane(pane, book) {
+  pane.replaceChildren();
+  pane.dataset.filled = "1";
+  const head = E("div", undefined, "panehead");
+  const label = E("div");
+  label.append(E("div", "NO MARKDOWN YET", "eyebrow"), E("strong", "Result pane"));
+  head.append(label);
+  pane.append(head);
+  const body = E("div", undefined, "panebody paneempty");
+  body.append(E("h3", "No Markdown for this book yet"));
+  body.append(E("p", "The local pipeline inspects every page, keeps a verified copy of the original, extracts native text or runs local OCR where the page needs it, then assembles one Markdown file. Nothing leaves this computer.", "muted"));
+  const convert = E("button", "Convert to Markdown", "primary");
+  convert.type = "button";
+  convert.disabled = isActive(book) || Boolean(book.missing);
+  convert.onclick = () => startBook(book, "convert");
+  body.append(convert);
+  const steps = E("div", undefined, "steps");
+  const job = book.latest;
+  const states = [
+    ["1", "Inspect", Boolean(book.inspected || (job && job.status === "INSPECTED"))],
+    ["2", "Back up", Boolean(job && job.backup_verified)],
+    ["3", "Extract / OCR", isActive(book)],
+    ["4", "Assemble MD", Boolean(book.md)]
+  ];
+  for (const [number, text, done] of states) {
+    const step = E("div", undefined, "step" + (done ? " done" : ""));
+    step.append(E("b", "Step " + number + " / " + text), E("span", done ? "Complete" : "Pending"));
+    steps.append(step);
+  }
+  body.append(steps);
+  pane.append(body);
+}
+
+function renderRightPane(book) {
+  const pane = $("md-pane");
+  if (!pane) return;
+  const md = book.md;
+  const linked = book.linked_md;
+  const stateKey = md ? md.id : (linked ? linked.relative_path : "");
+  const state = md ? mdTexts[md.id] : (linked ? existingTexts[linked.relative_path] : null);
+  const phase = state ? (state.loading ? "l" : (state.error ? "e" : "r")) : "0";
+  const key = [book.id, stateKey, phase, isActive(book) ? 1 : 0].join("|");
+  if (key === rightKey && pane.dataset.filled === "1") return;
+  rightKey = key;
+  if (md) {
+    fillMdPane(pane, {
+      eyebrow: "STEP 0 MARKDOWN",
+      title: "Generated Markdown",
+      state: state,
+      downloadHref: "/api/artifact?job=" + encodeURIComponent(md.id) + "&kind=md&download=1",
+      note: "Generated by Step 0 from the original PDF. Not independently reviewed. Page order is preserved; verify tables, figures and OCR additions before later use.",
+      noteClass: "notice"
+    });
+    if (!state) loadMdText(md.id);
+    return;
+  }
+  if (linked) {
+    const convert = E("button", "Convert to Markdown", "");
+    convert.type = "button";
+    convert.onclick = () => startBook(book, "convert");
+    fillMdPane(pane, {
+      eyebrow: "PRE-EXISTING REPOSITORY MD",
+      title: "Pre-existing Markdown",
+      state: state,
+      downloadHref: "/api/existing-md?path=" + encodeURIComponent(linked.relative_path) + "&download=1",
+      note: "Pre-existing repository MD at " + linked.relative_path + ". This file is not a Step 0 extraction, has no Step 0 checksum, and is not counted in MD Ready. Convert if you want a fresh local extraction.",
+      noteClass: "notice info",
+      action: convert
+    });
+    if (!state) loadExistingText(linked.relative_path);
+    return;
+  }
+  renderEmptyPane(pane, book);
+}
+
+function loadMdText(jobId) {
+  if (jobId in mdTexts) return;
+  mdTexts[jobId] = { loading: true };
+  api("/api/artifact?job=" + encodeURIComponent(jobId) + "&kind=md")
+    .then((result) => { mdTexts[jobId] = result; rightKey = ""; renderDetail(); })
+    .catch((error) => { mdTexts[jobId] = { error: error.message }; rightKey = ""; renderDetail(); });
+}
+
+function loadExistingText(relativePath) {
+  if (relativePath in existingTexts) return;
+  existingTexts[relativePath] = { loading: true };
+  api("/api/existing-md?path=" + encodeURIComponent(relativePath))
+    .then((result) => { existingTexts[relativePath] = result; rightKey = ""; renderDetail(); })
+    .catch((error) => { existingTexts[relativePath] = { error: error.message }; rightKey = ""; renderDetail(); });
+}
+
+function tileColor(route) {
+  if (route === "NATIVE") return "#137d70";
+  if (route === "MIXED") return "#0d9488";
+  if (route === "OCR") return "#1d4ed8";
+  if (route === "BLANK" || route === "BLANK_CANDIDATE") return "#9aa7b2";
+  if (route === "ERROR") return "#b53f46";
+  return "#d9b45f";
+}
+
+function legend() {
+  const box = E("div", undefined, "legend");
+  for (const [route, label] of [["NATIVE", "Native"], ["MIXED", "Mixed"], ["OCR", "OCR"], ["BLANK", "Blank"], ["ERROR", "Error"]]) {
+    const item = E("span");
+    const dot = E("span", undefined, "dot");
+    dot.style.background = tileColor(route);
+    item.append(dot, E("span", label));
+    box.append(item);
+  }
+  return box;
+}
+
+function renderTiles(book) {
+  const wrap = $("tilewrap");
+  if (!wrap) return;
+  const job = book.latest;
+  if (!job) {
+    wrap.hidden = true;
+    wrap.replaceChildren();
+    tileKey = "";
+    return;
+  }
+  wrap.hidden = false;
+  const workers = (job.page_workers || []).slice().sort((a, b) => Number(a.page) - Number(b.page));
+  let hash = 5381;
+  for (const worker of workers) {
+    const text = String(worker.page) + String(worker.route || worker.status) + String(worker.chars || 0);
+    for (let index = 0; index < text.length; index += 1) hash = ((hash * 33) ^ text.charCodeAt(index)) >>> 0;
+  }
+  const key = job.id + ":" + job.status + ":" + workers.length + ":" + hash;
+  if (key === tileKey) return;
+  tileKey = key;
+  wrap.replaceChildren();
+  const head = E("div", undefined, "tilehead");
+  head.append(E("strong", "Page tiles / " + (job.action || "job") + " / " + job.status), legend());
+  wrap.append(head);
+  if (!workers.length) {
+    wrap.append(E("div", "Waiting for the first page workers. Tiles appear as pages finish.", "muted"));
+    return;
+  }
+  const grid = E("div", undefined, "tiles");
+  const limit = 500;
+  for (const worker of workers.slice(0, limit)) {
+    const route = worker.route || worker.status || "RUNNING";
+    const tile = E("span", undefined, "tile");
+    tile.style.background = tileColor(route);
+    tile.title = "Page " + worker.page + ": " + route + " (" + (worker.chars || 0) + " chars)";
+    grid.append(tile);
+  }
+  if (workers.length > limit) grid.append(E("span", "+" + (workers.length - limit) + " more", "overbadge"));
+  wrap.append(grid);
+}
+
+/* ---- tabs below the split ---- */
+
+function renderTabs(book) {
+  const bar = $("detail-tabs");
+  const content = $("tabcontent");
+  if (!bar || !content) return;
+  const jobCount = snapshot.jobs.filter((job) => job.book_id === book.id).length;
+  const live = activeTab === "processes" && book.latest ? book.latest.status + ":" + (book.latest.pages_done || 0) : "";
+  const key = [book.id, activeTab, book.md ? book.md.id : "", book.inspected ? book.inspected.id : "", jobCount, live, book.latest && book.latest.figures ? book.latest.figures.length : 0].join("|");
+  if (bar.dataset.key === key) return;
+  bar.dataset.key = key;
+  bar.replaceChildren();
+  for (const [name, text] of TABS) {
+    const button = E("button", text, name === activeTab ? "active" : "");
+    button.type = "button";
+    button.onclick = () => { activeTab = name; bar.dataset.key = ""; renderTabs(book); };
+    bar.append(button);
+  }
+  content.replaceChildren();
+  renderTabContent(book, content);
+}
+
+function renderTabContent(book, pane) {
+  if (activeTab === "inspection") renderInspection(book, pane);
+  else if (activeTab === "processes") renderProcesses(book, pane);
+  else if (activeTab === "backup") renderBackups(book, pane);
+  else renderTools(book, pane);
+}
+
+function renderInspection(book, pane) {
+  const figureJob = snapshot.jobs.filter((job) => job.book_id === book.id && job.figures && job.figures.length).slice(-1)[0] || book.latest;
+  renderFigures(pane, figureJob);
+  const data = book.inspected;
+  if (!data) {
+    pane.append(E("div", "Inspect PDF reads every page, counts native text and raster objects, and assigns a local route. It never writes the book and never starts OCR. Run it to see what the converter would do.", "notice info"));
+    return;
+  }
+  const summary = data.inspection || {};
+  const grid = E("div", undefined, "grid2");
+  for (const [value, label] of [[summary.total, "Total PDF sheets"], [summary.native, "Native-text pages"], [summary.ocr, "OCR-required pages"], [summary.mixed || 0, "Mixed text and image pages"], [summary.blank, "Blank candidates"], [summary.errors || 0, "Inspection errors"]]) {
+    const panel = E("div", undefined, "panel");
+    panel.append(E("b", value === undefined ? 0 : value), E("p", label));
+    grid.append(panel);
+  }
+  pane.append(grid);
+  if (summary.pages_with_images !== undefined) pane.append(E("div", summary.pages_with_images + " pages contain detected raster objects. Vector graphics are not counted as raster images. Unreadable or vector-only pages can still need OCR.", "notice info"));
+  const actions = E("div", undefined, "row");
+  actions.append(link("Download page ledger", "/api/artifact?job=" + encodeURIComponent(data.id) + "&kind=pages&download=1"));
+  pane.append(actions);
+  appendArtifact(pane, data.id, "pages");
+}
+
+function renderFigures(pane, job) {
+  const figures = job && Array.isArray(job.figures) ? job.figures : [];
+  if (!figures.length) return;
+  pane.append(E("h3", "Extracted figure pages / Stage 1"));
+  pane.append(E("div", "Deterministic page renders from local OCR. Stage 2 AI explanation is a separate, unverified pass tagged [AI_IMAGE_EXPLANATION_UNVERIFIED] and is never merged into raw Step 0 text.", "notice info"));
+  if (job.figures_skipped) pane.append(E("div", job.figures_skipped + " figure pages were not rendered because this job caps Stage 1 at 500 pages.", "notice warn"));
+  const grid = E("div", undefined, "figures");
+  for (const figure of figures.slice(0, 60)) {
+    const name = String(figure.file || "").split("/").pop();
+    if (!/^page_\d{3,5}\.png$/.test(name)) continue;
+    const cell = E("figure", undefined, "figcell");
+    const image = document.createElement("img");
+    image.loading = "eager";
+    image.alt = "Extracted figure page " + figure.page;
+    image.src = "/api/artifact?job=" + encodeURIComponent(job.id) + "&kind=figure&name=" + encodeURIComponent(name);
+    const download = link("Download PNG", image.src + "&download=1");
+    cell.append(image, E("figcaption", "Page " + figure.page + " / " + bytes(figure.bytes || 0)), download);
+    grid.append(cell);
+  }
+  pane.append(grid);
+  if (figures.length > 60) pane.append(E("p", "Showing 60 of " + figures.length + " figure pages.", "muted"));
+}
+
+function renderProcesses(book, pane) {
+  const jobs = snapshot.jobs.filter((job) => job.book_id === book.id).slice().sort((a, b) => String(a.created_at || a.id).localeCompare(String(b.created_at || b.id)));
+  if (!jobs.length) {
+    pane.append(E("p", "No Python jobs started for this book."));
+    return;
+  }
+  for (const job of jobs) {
+    const card = E("div", undefined, "jobcard");
+    const top = E("div", undefined, "between");
+    const label = E("div");
+    label.append(E("h3", (job.action || "Job") + " / " + job.id), E("div", job.phase || "", "muted"));
+    top.append(label, badge(job.status, batchStatusClass(job.status)));
+    card.append(top);
+    card.append(E("p", "Book PID " + (job.pid || "not yet started") + " / active book process: " + (job.active_book_process ? "yes" : "no") + " / active OCR page processes: " + (job.active_page_processes || 0), "muted"));
+    if (job.error) card.append(E("div", job.error, "notice error"));
+    if (job.md_file) {
+      const actions = E("div", undefined, "row");
+      actions.append(link(job.md_ready ? "Download this MD version" : "Download partial MD", "/api/artifact?job=" + encodeURIComponent(job.id) + "&kind=md&download=1"));
+      card.append(actions);
+    }
+    if (job.page_workers && job.page_workers.length) {
+      const wrap = E("div", undefined, "scrolltable");
+      const table = E("table");
+      const head = E("tr");
+      for (const text of ["Page", "PID", "Engine", "State", "Result"]) head.append(E("th", text));
+      table.append(head);
+      for (const worker of job.page_workers) {
+        const row = E("tr");
+        const result = worker.error || ((worker.chars || 0) + " characters / " + (worker.seconds || 0) + "s");
+        for (const value of [worker.page, worker.pid || "unknown", worker.engine || "", worker.route ? worker.route + " / " + worker.status : worker.status, result]) row.append(E("td", value));
+        table.append(row);
+      }
+      wrap.append(table);
+      card.append(wrap);
+    }
+    pane.append(card);
+  }
+}
+
+function renderBackups(book, pane) {
+  const backed = snapshot.jobs.filter((job) => job.book_id === book.id && job.backup_verified).reverse();
+  if (!backed.length) {
+    pane.append(E("div", "A verified immutable PDF backup is created before conversion, not during an inspect-only run. Originals are never overwritten.", "notice"));
+    return;
+  }
+  for (const job of backed) {
+    const panel = E("div", undefined, "panel");
+    panel.append(E("h3", "Original PDF backup: verified"), E("p", job.backup_ref || "Local private backup"));
+    panel.append(E("div", "Source / backup SHA-256:", "muted"), E("div", job.backup_sha256 || job.source_sha256 || "", "hash"));
+    if (job.md_backup_verified) {
+      panel.append(E("h3", "Markdown backup: verified"), E("div", job.md_sha256 || "", "hash"), link("Download MD backup", "/api/artifact?job=" + encodeURIComponent(job.id) + "&kind=md-backup&download=1"));
+    } else {
+      panel.append(E("p", "MD backup is created only after an output is assembled.", "muted"));
+    }
+    pane.append(panel);
+  }
+  pane.append(E("p", "Hash-addressed PDF backups are reused only after verification. Every conversion keeps a separate MD version. The backup lives on the same host; it is not an off-machine disaster-recovery copy.", "muted"));
+}
+
+function renderTools(book, pane) {
+  if (!tools) {
+    pane.append(E("p", "Tool status unavailable."));
+    return;
+  }
+  for (const [key, text] of [["pypdf", "pypdf: native PDF text"], ["pdfium", "PDFium: fallback text and local rendering"], ["pymupdf", "PyMuPDF: page rendering base"], ["pymupdf4llm", "PyMuPDF4LLM: layout-aware Markdown"], ["pdfplumber", "pdfplumber: layout and table extraction"], ["rapidocr", "RapidOCR: local English OCR route"], ["tesseract", "Tesseract: Hindi / mixed OCR route"]]) {
+    const row = E("div", undefined, "tool");
+    row.append(badge(tools[key] ? "Available" : "Unavailable", tools[key] ? "green" : "amber"), E("span", " " + text));
+    pane.append(row);
+  }
+  if (tools.tesseract_path) pane.append(E("p", "Tesseract binary: " + tools.tesseract_path, "muted"));
+  pane.append(E("p", "Tesseract languages: " + ((tools.tesseract_languages || []).join(", ") || "none"), "muted"));
+  const failures = tools.framework_errors || {};
+  for (const name of Object.keys(failures)) pane.append(E("div", name + " failed to load: " + failures[name], "notice warn"));
+  pane.append(E("p", "Hindi or mixed OCR requires installed qualified Hindi support. There is no online or paid fallback.", "muted"));
+  const job = book.latest;
+  if (job && job.error) {
+    pane.append(E("h3", "Latest job error"), E("div", job.error, "notice error"));
+  }
+  if (job) {
+    const details = E("details");
+    details.append(E("summary", "Worker log / " + job.id));
+    pane.append(details);
+    appendArtifact(details, job.id, "log");
+  }
+}
+
+function appendArtifact(pane, jobId, kind) {
+  const key = jobId + ":" + kind;
+  const existing = artifactTexts[key];
+  if (existing && existing.text !== undefined) {
+    pane.append(E("pre", existing.text || "(empty)"));
+    return;
+  }
+  if (existing && existing.error) {
+    pane.append(E("div", existing.error, "notice error"));
+    return;
+  }
+  if (existing && existing.loading) return;
+  artifactTexts[key] = { loading: true };
+  api("/api/artifact?job=" + encodeURIComponent(jobId) + "&kind=" + encodeURIComponent(kind))
+    .then((data) => {
+      artifactTexts[key] = data;
+      if (!pane.isConnected) return;
+      const box = E("div", undefined, "artifactbox");
+      if (data.truncated) box.append(E("div", "Preview truncated. Use the download action for the complete file.", "notice warn"));
+      box.append(E("pre", data.text || "(empty)"));
+      pane.append(box);
+    })
+    .catch((error) => {
+      artifactTexts[key] = { error: error.message };
+      if (pane.isConnected) pane.append(E("div", error.message, "notice error"));
+    });
+}
+
+/* ---- standalone pre-converted MD view ---- */
+
+function renderExternalDetail() {
+  const detail = $("detail");
+  const state = existingTexts[external.relative_path];
+  const phase = state ? (state.loading ? "l" : (state.error ? "e" : "r")) : "0";
+  const key = "external:" + external.relative_path + "|" + phase;
+  if (detail.dataset.key === key) return;
+  detail.dataset.key = key;
+  detailBookId = key;
+  detail.replaceChildren();
+  const head = E("div", undefined, "detailhead");
+  head.append(E("div", "PRE-EXISTING REPOSITORY MD", "eyebrow"), E("h2", external.title || external.relative_path), E("div", external.relative_path, "path"));
+  head.append(E("div", "This Markdown file already existed in the repository. It is not a Step 0 extraction, has no Step 0 checksum, and is not counted in MD Ready.", "notice info"));
+  const split = E("div", undefined, "split");
+  const left = E("div", undefined, "splitleft");
+  const placeholder = E("div", undefined, "panebody");
+  placeholder.append(E("h3", "No original PDF linked"), E("p", "This MD is not tied to a catalogued PDF in the current source folders. Search the library to find a book and generate a fresh Step 0 extraction.", "muted"));
+  left.append(placeholder);
+  const pane = E("section", undefined, "pane");
+  pane.id = "md-pane";
+  pane.dataset.filled = "0";
+  split.append(left, pane);
+  detail.append(head, split);
+  fillMdPane(pane, {
+    eyebrow: "PRE-EXISTING REPOSITORY MD",
+    title: external.title || external.relative_path,
+    state: state,
+    downloadHref: "/api/existing-md?path=" + encodeURIComponent(external.relative_path) + "&download=1",
+    note: "Repository path: " + external.relative_path + ". Not produced by Step 0 and not independently reviewed.",
+    noteClass: "notice info"
+  });
+  if (!state) loadExistingText(external.relative_path);
+}
+
+async function convertTextOnly() {
+  const button = $("convert-text-only");
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = "Checking PDFs...";
+  try {
+    const result = await api("/api/convert-text-only", {});
+    if (result.queued) {
+      let message = result.queued + " text-only book" + (result.queued === 1 ? "" : "s") + " queued.";
+      if (result.skipped && result.skipped.length) message += " " + result.skipped.length + " skipped.";
+      toast(message);
+      switchView("batch");
+      await refresh();
+    } else if (result.skipped && result.skipped.length) {
+      toast("Could not queue: " + result.skipped[0].reason);
+    } else {
+      toast("All pure-text PDFs already converted");
+    }
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = label;
+  }
+}
+
+/* ---- wiring and polling ---- */
+
+$("tab-library").onclick = () => switchView("library");
+$("tab-batch").onclick = () => switchView("batch");
+$("queue-selected").onclick = queueChecked;
+$("convert-text-only").onclick = convertTextOnly;
+$("search").oninput = () => { renderList(); };
+$("subject").onchange = () => { renderList(); };
+$("filter").onchange = () => { renderList(); };
+
+$("scan").onclick = async () => {
+  const button = $("scan");
+  button.disabled = true;
+  try {
+    const result = await api("/api/scan", {});
+    toast(result.books_found + " PDFs found; " + result.missing + " missing.");
+    await refresh();
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    button.disabled = false;
+  }
+};
+
+async function refresh() {
+  try {
+    snapshot = await api("/api/state");
+    const status = $("connection");
+    status.textContent = "Connected / local Python";
+    status.className = "badge green";
+    $("globalerror").replaceChildren();
+    renderMetrics();
+    renderRoots();
+    renderList();
+    renderPreconverted();
+    renderDetail();
+    renderBatch();
+  } catch (error) {
+    $("connection").textContent = "Connection unavailable";
+    $("connection").className = "badge red";
+    $("globalerror").replaceChildren(E("div", error.message + " / Last received data may be stale.", "notice error"));
+  }
+}
+
+window.__step0 = {
+  snapshot: () => snapshot,
+  checked: () => Array.from(checked),
+  selected: () => selected,
+  view: () => view,
+  imageChecks: () => imageCheckCache
+};
+
+(async () => {
+  try {
+    tools = await api("/api/tools");
+  } catch (error) {
+    toast(error.message);
+  }
+  await refresh();
+  setInterval(refresh, 1500);
+})();
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import signal
 import subprocess
@@ -20,6 +21,174 @@ from worker import atomic_json, capabilities, now
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 REPO = PROJECT.parent
+
+RUNTIME = PROJECT / 'runtime'
+PRECONVERTED_RESEARCH = REPO / 'economy' / 'research'
+PRECONVERTED_MAINS = REPO / 'polity' / 'resource' / 'mains365-2025'
+PRECONVERTED_MIN_BYTES = 25 * 1024
+PRECONVERTED_TTL = 30.0
+TOKEN_STOPLIST = frozenset({'ias', 'upsc', 'mppsc', 'cse', 'the', 'and', 'for', 'with', 'from', 'book', 'books', 'pdf', 'md',
+                             'notes', 'note', 'new', 'old', 'part', 'vol', 'volume', 'extract', 'extracts', 'updated', 'update',
+                             'research', 'final', 'copy', 'paper', 'mains', 'class', 'exam', 'economy', 'polity', 'history',
+                             'language', 'english', 'hindi', 'constitution', 'legislature', 'judiciary', 'study', 'material',
+                             'text', 'content'})
+
+
+def tokenize(text):
+    return {t for t in re.split(r'[^a-z0-9]+', str(text).lower()) if len(t) >= 3 and t not in TOKEN_STOPLIST}
+
+
+def safe_markdown(path):
+    """Resolve a candidate MD path or return None. Symlinks, non-files and runtime storage are refused."""
+    try:
+        if path.is_symlink() or not path.is_file():
+            return None
+        real = path.resolve()
+    except OSError:
+        return None
+    if real.suffix.lower() != '.md' or not real.is_relative_to(REPO) or real.is_relative_to(RUNTIME):
+        return None
+    return real
+
+
+def discover_preconverted(books, roots=()):
+    """Pure discovery: returns (entries, allowlist, links) for repository Markdown."""
+    entries = {}
+    owners = {}
+    for book in books:
+        if not isinstance(book, dict) or not book.get('id') or not book.get('path'):
+            continue
+        try:
+            owners[str(Path(book['path']).resolve()).lower()] = book
+        except (OSError, RuntimeError):
+            continue
+
+    def add(path, kind):
+        real = safe_markdown(path)
+        if real is None:
+            return
+        relative = real.relative_to(REPO).as_posix()
+        if relative in entries:
+            return
+        try:
+            size = real.stat().st_size
+        except OSError:
+            return
+        book = owners.get(str(real.with_suffix('.pdf')).lower()) if kind == 'same-stem' else None
+        entries[relative] = dict(relative_path=relative, path=str(real), bytes=size, kind=kind,
+                                 book_id=book['id'] if book else None, title=book['title'] if book else real.stem)
+
+    pdfs = {}
+    for book in owners.values():
+        pdfs[str(Path(book['path']).resolve()).lower()] = Path(book['path'])
+    for root in roots:
+        try:
+            if not Path(root).is_dir():
+                continue
+            for path in Path(root).rglob('*'):
+                if path.suffix.lower() == '.pdf' and not path.is_symlink():
+                    pdfs[str(path.resolve()).lower()] = path
+        except OSError:
+            continue
+    for pdf in pdfs.values():
+        add(pdf.with_suffix('.md'), 'same-stem')
+    if PRECONVERTED_RESEARCH.is_dir():
+        for path in sorted(PRECONVERTED_RESEARCH.glob('*.md')):
+            name = path.name.lower()
+            if name == 'readme.md' or 'request' in name or 'research-result' in name:
+                continue
+            try:
+                if path.stat().st_size <= PRECONVERTED_MIN_BYTES:
+                    continue
+            except OSError:
+                continue
+            add(path, 'preconverted')
+    if PRECONVERTED_MAINS.is_dir():
+        for path in sorted(PRECONVERTED_MAINS.glob('*.md')):
+            add(path, 'preconverted')
+    ordered = [entries[relative] for relative in sorted(entries)]
+    allowlist = {entry['relative_path']: Path(entry['path']) for entry in ordered}
+    return ordered, allowlist, link_preconverted(books, ordered)
+
+
+def link_preconverted(books, entries):
+    """Attach at most one MD per book and one book per MD. Exact same stem wins."""
+    catalog = {}
+    for book in books:
+        if isinstance(book, dict) and book.get('id'):
+            catalog[book['id']] = book
+    links = {}
+    used = set()
+    by_stem = {}
+    by_path = {entry['relative_path']: entry for entry in entries}
+    for entry in entries:
+        if entry.get('kind') == 'same-stem':
+            by_stem[Path(entry['relative_path']).with_suffix('').as_posix()] = entry
+    for book in catalog.values():
+        relative = book.get('relative_path')
+        if not isinstance(relative, str):
+            continue
+        entry = by_stem.get(Path(relative).with_suffix('').as_posix())
+        if entry and entry['relative_path'] not in used:
+            used.add(entry['relative_path'])
+            entry['book_id'] = book['id']
+            links[book['id']] = dict(relative_path=entry['relative_path'], bytes=entry['bytes'], kind=entry['kind'])
+    pool = {relative: tokenize(Path(relative).stem) for relative in by_path if relative not in used}
+    candidates = []
+    for book_id, book in catalog.items():
+        if book_id in links:
+            continue
+        relative = book.get('relative_path') if isinstance(book.get('relative_path'), str) else ''
+        title_text = str(book.get('title') or '')
+        space = tokenize(title_text + ' ' + Path(relative).stem)
+        for md_relative, md_tokens in pool.items():
+            shared = space & md_tokens
+            if not shared:
+                continue
+            score = sum(len(token) for token in shared)
+            # Short acronyms such as AKS only count when they appear upper-cased in the title.
+            acronym = any(token.isalpha() and re.search(r'\b' + re.escape(token.upper()) + r'\b', title_text) for token in shared)
+            if not score or (max(len(token) for token in shared) < 5 and len(shared) < 2 and not acronym):
+                continue
+            candidates.append((-score, md_relative, relative, book_id))
+    for _, md_relative, _, book_id in sorted(candidates):
+        if book_id in links or md_relative in used:
+            continue
+        entry = by_path[md_relative]
+        used.add(md_relative)
+        entry['book_id'] = book_id
+        links[book_id] = dict(relative_path=md_relative, bytes=entry['bytes'], kind=entry['kind'])
+    return links
+
+def probe_text_only(path):
+    """Cheap sample check: extractable text and no raster image XObject on sampled pages."""
+    try:
+        import logging
+        logging.getLogger('pypdf').setLevel(logging.ERROR)
+        from pypdf import PdfReader
+        reader = PdfReader(path)
+        total = len(reader.pages)
+        if not total:
+            return False
+        for index in sorted({0, 1, total // 2, total - 2, total - 1}):
+            if index < 0 or index >= total:
+                continue
+            page = reader.pages[index]
+            if len((page.extract_text() or '').strip()) < 40:
+                return False
+            resources = page.get('/Resources')
+            xobjects = resources.get('/XObject') if resources else None
+            if not xobjects:
+                continue
+            for name in xobjects:
+                obj = xobjects[name].get_object()
+                if obj.get('/Subtype') == '/Image':
+                    return False
+        return True
+    except Exception:
+        return False
+
+
 def stop_worker(process):
     if process.poll() is None:
         if os.name == 'posix':
@@ -43,6 +212,12 @@ class Store:
         self.max_books = max_books
         self.processes = {}
         self.verified_outputs = {}
+        self.preconverted_cache = None
+        self.preconverted_at = 0.0
+        self.existing_allow = {}
+        self.linked_md = {}
+        self.text_probe = {}
+        self.text_probe_lock = Lock()
         self.closed = False
         self.catalog = self.read(self.storage / 'catalog.json', {})
         self.jobs = self.read(self.storage / 'jobs.json', {})
@@ -95,39 +270,145 @@ class Store:
         return dict(books_found=sum(not b['missing'] for b in found.values()), missing=sum(b['missing'] for b in found.values()), skipped_symlinks=skipped)
 
     def start(self, book_id, action, engine, language, workers):
-        if action not in ('inspect', 'convert') or engine not in ('auto', 'rapidocr', 'tesseract') or language not in ('eng', 'hin', 'hin+eng'):
+        with self.lock:
+            return self._start_locked(book_id, action, engine, language, workers)
+
+    def _start_locked(self, book_id, action, engine, language, workers):
+        """Queue one book. Caller holds self.lock; this never acquires it."""
+        if action not in ('inspect', 'convert') or engine not in ('auto', 'pypdf', 'pymupdf4llm', 'pdfplumber', 'rapidocr', 'tesseract') or language not in ('eng', 'hin', 'hin+eng'):
             raise ValueError('Unsupported action, engine or language')
         if not isinstance(workers, int) or isinstance(workers, bool) or workers not in (1, 2, 3, 4):
             raise ValueError('Choose 1 to 4 OCR page processes per book')
+        book = self.catalog.get(book_id)
+        if not book or book.get('missing'):
+            raise ValueError('Book unavailable. Rescan source folders.')
+        for j in self.jobs.values():
+            if j['book_id'] == book_id and 'run_dir' in j:
+                observed = self.read(Path(j['run_dir']) / 'state.json', {}).get('status')
+                if observed in TERMINAL:
+                    j['status'] = observed
+        if any(j['book_id'] == book_id and j['status'] not in TERMINAL for j in self.jobs.values()):
+            raise ValueError('This book already has an active or queued job')
+        source = Path(book['path']).resolve()
+        if not any(source.is_relative_to(root) for root in self.roots):
+            raise ValueError('Source outside authorized roots')
+        stat = source.stat()
+        if [stat.st_size, stat.st_mtime_ns] != book['source_stat']:
+            raise ValueError('Source changed. Rescan before starting.')
+        job_id = secrets.token_hex(12)
+        run = self.storage / 'runs' / book_id / job_id
+        run.mkdir(parents=True)
+        job = dict(id=job_id, book_id=book_id, action=action, status='QUEUED', engine=engine, language=language, workers=workers,
+                   source=book['path'], source_stat=book['source_stat'], run_dir=str(run), storage=str(self.storage), created_at=now())
+        atomic_json(run / 'config.json', job)
+        atomic_json(run / 'state.json', {**job, 'phase': 'Waiting for a free book worker', 'md_ready': False})
+        self.jobs[job_id] = job
+        book['language'] = language
+        atomic_json(self.storage / 'jobs.json', self.jobs)
+        atomic_json(self.storage / 'catalog.json', self.catalog)
+        return job_id
+
+    def batch_start(self, book_ids, action, engine, language, workers):
         with self.lock:
-            book = self.catalog.get(book_id)
-            if not book or book.get('missing'):
-                raise ValueError('Book unavailable. Rescan source folders.')
-            for j in self.jobs.values():
-                if j['book_id'] == book_id and 'run_dir' in j:
-                    observed = self.read(Path(j['run_dir']) / 'state.json', {}).get('status')
-                    if observed in TERMINAL:
-                        j['status'] = observed
-            if any(j['book_id'] == book_id and j['status'] not in TERMINAL for j in self.jobs.values()):
-                raise ValueError('This book already has an active or queued job')
-            source = Path(book['path']).resolve()
-            if not any(source.is_relative_to(root) for root in self.roots):
-                raise ValueError('Source outside authorized roots')
-            stat = source.stat()
-            if [stat.st_size, stat.st_mtime_ns] != book['source_stat']:
-                raise ValueError('Source changed. Rescan before starting.')
-            job_id = secrets.token_hex(12)
-            run = self.storage / 'runs' / book_id / job_id
-            run.mkdir(parents=True)
-            job = dict(id=job_id, book_id=book_id, action=action, status='QUEUED', engine=engine, language=language, workers=workers,
-                       source=book['path'], source_stat=book['source_stat'], run_dir=str(run), storage=str(self.storage), created_at=now())
-            atomic_json(run / 'config.json', job)
-            atomic_json(run / 'state.json', {**job, 'phase': 'Waiting for a free book worker', 'md_ready': False})
-            self.jobs[job_id] = job
-            book['language'] = language
+            if action not in ('inspect', 'convert') or engine not in ('auto', 'pypdf', 'pymupdf4llm', 'pdfplumber', 'rapidocr', 'tesseract') or language not in ('eng', 'hin', 'hin+eng'):
+                raise ValueError('Unsupported action, engine or language')
+            if not isinstance(workers, int) or isinstance(workers, bool) or workers not in (1, 2, 3, 4):
+                raise ValueError('Choose 1 to 4 OCR page processes per book')
+            if not isinstance(book_ids, list) or not book_ids:
+                raise ValueError('Select at least one book')
+            job_ids = []
+            skipped = []
+            seen = set()
+            for book_id in book_ids:
+                if not isinstance(book_id, str) or book_id in seen:
+                    continue
+                seen.add(book_id)
+                book = self.catalog.get(book_id)
+                if not book or book.get('missing'):
+                    skipped.append(dict(book_id=book_id, reason='Book unavailable. Rescan source folders.'))
+                    continue
+                try:
+                    job_ids.append(self._start_locked(book_id, action, engine, language, workers))
+                except (ValueError, OSError) as e:
+                    skipped.append(dict(book_id=book_id, reason=str(e)))
+            if not job_ids:
+                reason = skipped[0]['reason'] if skipped else 'No valid book ids'
+                raise ValueError('No valid books to queue: ' + reason)
+            return dict(job_ids=job_ids, skipped=skipped, queued=len(job_ids))
+
+    def cancel(self, job_id):
+        with self.lock:
+            job = self.jobs.get(job_id)
+            if not job:
+                raise KeyError('Unknown job')
+            run = Path(job['run_dir'])
+            state = self.read(run / 'state.json', {})
+            status = state.get('status', job['status'])
+            if status in TERMINAL:
+                return dict(job_id=job_id, status=status, cancelled=False, removed=False)
+            if job_id in self.processes:
+                stop_worker(self.processes.pop(job_id))
+                state.update(id=job_id, book_id=job['book_id'], status='INTERRUPTED', phase='Cancelled by owner', md_ready=False, finished_at=now())
+                atomic_json(run / 'state.json', state)
+                job['status'] = 'INTERRUPTED'
+                atomic_json(self.storage / 'jobs.json', self.jobs)
+                return dict(job_id=job_id, status='INTERRUPTED', cancelled=True, removed=False)
+            phase = 'Cancelled by owner before launch' if status == 'QUEUED' else 'Cancelled by owner'
+            state.update(id=job_id, book_id=job['book_id'], status='INTERRUPTED', phase=phase, md_ready=False, finished_at=now())
+            atomic_json(run / 'state.json', state)
+            del self.jobs[job_id]
             atomic_json(self.storage / 'jobs.json', self.jobs)
-            atomic_json(self.storage / 'catalog.json', self.catalog)
-            return job_id
+            return dict(job_id=job_id, status='INTERRUPTED', cancelled=True, removed=True)
+
+    def text_only_books(self):
+        """Return ids of books with no MD and sampled native text only. Cached by source signature."""
+        with self.text_probe_lock:
+            with self.lock:
+                md_ids = set()
+                busy_ids = set()
+                for job in self.jobs.values():
+                    status = job.get('status')
+                    if status in ('QUEUED', 'RUNNING'):
+                        busy_ids.add(job['book_id'])
+                        continue
+                    if self.read(Path(job['run_dir']) / 'state.json', {}).get('md_ready'):
+                        md_ids.add(job['book_id'])
+                books = [dict(book, id=book_id) for book_id, book in self.catalog.items()
+                         if book_id not in md_ids and book_id not in busy_ids and not book.get('missing')]
+            found = []
+            for book in books:
+                signature = tuple(book.get('source_stat') or ())
+                cached = self.text_probe.get(book['id'])
+                if cached is not None and cached[0] == signature:
+                    if cached[1]:
+                        found.append(book['id'])
+                    continue
+                result = probe_text_only(book['path'])
+                self.text_probe[book['id']] = (signature, result)
+                if result:
+                    found.append(book['id'])
+            return found
+
+    def warm_text_probe(self):
+        try:
+            self.text_only_books()
+        except Exception:
+            pass
+
+    def convert_text_only(self, dry_run=False):
+        """Queue every un-converted native-text book. Scanning is done outside the main lock."""
+        candidates = self.text_only_books()
+        if dry_run:
+            return dict(queued=0, job_ids=[], skipped=[], scanned=len(candidates), candidates=len(candidates))
+        job_ids = []
+        skipped = []
+        with self.lock:
+            for book_id in candidates:
+                try:
+                    job_ids.append(self._start_locked(book_id, 'convert', 'auto', 'eng', 2))
+                except (ValueError, OSError) as error:
+                    skipped.append(dict(book_id=book_id, reason=str(error)))
+        return dict(queued=len(job_ids), job_ids=job_ids, skipped=skipped, scanned=len(candidates), candidates=len(candidates))
 
     def scheduler(self):
         while not self.closed:
@@ -172,7 +453,8 @@ class Store:
         state = self.read(run / 'state.json', {})
         fields = ['id', 'book_id', 'action', 'status', 'phase', 'pid', 'started_at', 'finished_at', 'page_count', 'pages_done',
                   'current_page', 'inspection', 'source_sha256', 'backup_verified', 'backup_sha256', 'backup_ref', 'md_ready',
-                  'md_file', 'md_sha256', 'md_backup_verified', 'engine', 'language', 'worker_limit', 'completed_pages', 'error', 'errors']
+                  'md_file', 'md_sha256', 'md_backup_verified', 'engine', 'language', 'worker_limit', 'completed_pages', 'error', 'errors',
+                  'figures', 'figures_skipped', 'native_engine', 'layout_page_count', 'warnings', 'engine_used']
         output = {k: state[k] for k in fields if k in state}
         output.update(id=job['id'], book_id=job['book_id'], created_at=job['created_at'])
         # Status follows a real worker state; QUEUED -> RUNNING launch race is explicit.
@@ -197,14 +479,55 @@ class Store:
                 valid = False
             if not valid:
                 output.update(md_ready=False, status='ERROR', error='Generated MD is missing or its checksum changed. Inspect storage; regenerate a new version.')
+        routes = {}
+        for page in state.get('pages', []) or []:
+            if isinstance(page, dict) and page.get('page') is not None and page.get('route'):
+                routes[page['page']] = page['route']
+        for worker in workers:
+            route = routes.get(worker.get('page'))
+            if route:
+                worker['route'] = route
         output['page_workers'] = workers
         output['active_page_processes'] = len({w.get('pid') for w in workers if w.get('status') == 'RUNNING'})
         output['active_book_process'] = job['id'] in self.processes
         return output
 
+    def _preconverted_locked(self):
+        if self.preconverted_cache is not None and time.monotonic() - self.preconverted_at < PRECONVERTED_TTL:
+            return self.preconverted_cache
+        entries, allowlist, links = discover_preconverted(list(self.catalog.values()), self.roots)
+        self.preconverted_cache = entries
+        self.existing_allow = allowlist
+        self.linked_md = links
+        self.preconverted_at = time.monotonic()
+        return entries
+
+    def preconverted(self):
+        with self.lock:
+            return [dict(entry) for entry in self._preconverted_locked()]
+
+    def existing_md(self, relative_path):
+        """Return an allowlisted repository MD path, or raise ValueError."""
+        if not isinstance(relative_path, str) or not relative_path:
+            raise ValueError('Unknown pre-converted MD')
+        with self.lock:
+            self._preconverted_locked()
+            path = self.existing_allow.get(relative_path)
+        if path is None or path.is_symlink() or path.suffix.lower() != '.md':
+            raise ValueError('Unknown pre-converted MD')
+        try:
+            real = path.resolve()
+        except OSError:
+            raise ValueError('Unknown pre-converted MD')
+        if not real.is_relative_to(REPO) or real.is_relative_to(RUNTIME) or not real.is_file():
+            raise ValueError('Unknown pre-converted MD')
+        return real
+
     def snapshot(self):
         with self.lock:
             jobs = [self.public_job(j) for j in self.jobs.values()]
+            preconverted = self._preconverted_locked()
+            linked = self.linked_md
             books = []
             for book in self.catalog.values():
                 try:
@@ -223,10 +546,13 @@ class Store:
                 inspected = next((j for j in reversed(bj) if j.get('inspection') and j['id'] in valid_ids), None)
                 books.append({k: book[k] for k in ['id', 'title', 'relative_path', 'bytes', 'language', 'missing']} |
                              dict(latest=latest, md=md, inspected=inspected if not source_changed else None, missing=source_missing or book['missing'], source_changed=source_changed,
-                                  prior_md_stale=any(j.get('md_ready') for j in bj) and not md))
+                                  prior_md_stale=any(j.get('md_ready') for j in bj) and not md, linked_md=linked.get(book['id'])))
             return dict(books=books, jobs=jobs, roots=[str(r) for r in self.roots], max_book_workers=self.max_books,
                         active_book_processes=len(self.processes), active_page_processes=sum(j['active_page_processes'] for j in jobs),
-                        queued=sum(j.get('status') == 'QUEUED' for j in jobs), updated_at=now(), external_ai=False)
+                        queued=sum(j.get('status') == 'QUEUED' for j in jobs), updated_at=now(), external_ai=False,
+                        total_books=len(books), books_with_md_count=sum(1 for b in books if b.get('md')),
+                        linked_md_count=sum(1 for b in books if b.get('linked_md')),
+                        preconverted_mds=[{k: v for k, v in entry.items() if k != 'path'} for entry in preconverted])
 
     def artifact(self, job_id, kind):
         job = self.jobs.get(job_id)
@@ -246,6 +572,34 @@ class Store:
                 raise ValueError('Output checksum mismatch. Do not use this artifact; inspect storage and retry.')
         return path
 
+    def figures(self, job_id):
+        job = self.jobs.get(job_id)
+        if not job:
+            raise ValueError('Unknown job')
+        run = Path(job['run_dir']).resolve()
+        manifest = self.read(run / 'figures.json', {})
+        figures = []
+        for item in manifest.get('figures', [])[:500]:
+            name = str(item.get('file', ''))
+            path = (run / name).resolve()
+            if not re.fullmatch(r'figures/page_\d{3,5}\.png', name) or not path.is_relative_to(run / 'figures') or path.is_symlink() or not path.is_file():
+                continue
+            figures.append(dict(page=item.get('page'), file=name, bytes=path.stat().st_size))
+        return dict(job=job_id, figures=figures, skipped=manifest.get('skipped', 0), stage=manifest.get('stage'),
+                    ai_explanation=manifest.get('ai_explanation'), ai_image_tag=manifest.get('ai_image_tag'), note=manifest.get('note'))
+
+    def figure_path(self, job_id, name):
+        if not re.fullmatch(r'page_\d{3,5}\.png', name or ''):
+            raise ValueError('Unknown figure')
+        job = self.jobs.get(job_id)
+        if not job:
+            raise ValueError('Unknown job')
+        run = Path(job['run_dir']).resolve()
+        path = (run / 'figures' / name).resolve()
+        if not path.is_relative_to(run / 'figures') or path.is_symlink() or not path.is_file():
+            raise ValueError('Artifact unavailable')
+        return path
+
     def book_pdf(self, book_id):
         with self.lock:
             book = self.catalog.get(book_id)
@@ -260,18 +614,18 @@ class Store:
         import importlib.util
         import shutil
         from pypdf import PdfReader
-        from worker import image_count, text_quality
+        from worker import image_count, tesseract_binary, text_quality
         source = self.book_pdf(book_id)
         book = self.catalog[book_id]
+        caps = capabilities()
         frameworks = [
-            {'name': 'pypdf', 'installed': importlib.util.find_spec('pypdf') is not None, 'role': 'Native text extraction and image detection'},
-            {'name': 'pypdfium2', 'installed': importlib.util.find_spec('pypdfium2') is not None, 'role': 'Fallback text and page rendering'},
-            {'name': 'rapidocr_onnxruntime', 'installed': importlib.util.find_spec('rapidocr_onnxruntime') is not None, 'role': 'Local English OCR for scanned/image pages'},
-            {'name': 'tesseract', 'installed': bool(shutil.which('tesseract')), 'role': 'Local OCR (English/Hindi/Mixed where language packs installed)'},
-            {'name': 'pymupdf4llm', 'installed': importlib.util.find_spec('pymupdf4llm') is not None, 'role': 'Layout-aware PDF to Markdown framework'},
-            {'name': 'pdfplumber', 'installed': importlib.util.find_spec('pdfplumber') is not None, 'role': 'Table and layout extraction framework'},
-            {'name': 'docling', 'installed': importlib.util.find_spec('docling') is not None, 'role': 'Document layout + OCR to Markdown framework'},
-            {'name': 'marker', 'installed': importlib.util.find_spec('marker') is not None, 'role': 'Complex PDF/equation to Markdown framework'},
+            {'name': 'pypdf', 'installed': caps['pypdf'], 'role': 'Native text extraction and image detection'},
+            {'name': 'pypdfium2', 'installed': caps['pdfium'], 'role': 'Fallback text and page rendering'},
+            {'name': 'pymupdf', 'installed': caps['pymupdf'], 'role': 'Page rendering and PDF parsing base for layout frameworks'},
+            {'name': 'rapidocr_onnxruntime', 'installed': caps['rapidocr'], 'role': 'Local English OCR for scanned/image pages'},
+            {'name': 'tesseract', 'installed': caps['tesseract'], 'role': 'Local OCR (English/Hindi/Mixed where language packs installed)', 'path': caps['tesseract_path']},
+            {'name': 'pymupdf4llm', 'installed': caps['pymupdf4llm'], 'role': 'Layout-aware PDF to Markdown framework'},
+            {'name': 'pdfplumber', 'installed': caps['pdfplumber'], 'role': 'Table and layout extraction framework'},
         ]
         reader = PdfReader(str(source))
         if reader.is_encrypted and not reader.decrypt(''):
@@ -370,9 +724,16 @@ def build_handler(store):
                     return self.output(404, {'error': str(e)})
             if url.path == '/api/artifact':
                 args = parse_qs(url.query)
+                job_id = args.get('job', [''])[0]
                 try:
                     kind = args.get('kind', ['md'])[0]
-                    path = store.artifact(args.get('job', [''])[0], kind)
+                    if kind == 'figures':
+                        return self.output(200, store.figures(job_id))
+                    if kind == 'figure':
+                        path = store.figure_path(job_id, args.get('name', [''])[0])
+                        attachment = path.name if args.get('download') == ['1'] else None
+                        return self.output(200, path.read_bytes(), 'image/png', attachment)
+                    path = store.artifact(job_id, kind)
                     if args.get('download') == ['1']:
                         return self.output(200, path.read_bytes(), 'application/octet-stream', path.name)
                     # Preview is bounded, full download is explicit. Never render transcript as HTML.
@@ -382,6 +743,24 @@ def build_handler(store):
                     return self.output(200, dict(text=data.decode('utf-8', errors='replace'), truncated=truncated, bytes=path.stat().st_size, path=str(path)))
                 except ValueError as e:
                     return self.output(404, {'error': str(e)})
+            if url.path == '/api/existing-md':
+                args = parse_qs(url.query)
+                try:
+                    # Allowlist only. Never resolve an arbitrary caller supplied path.
+                    path = store.existing_md(args.get('path', [''])[0])
+                except ValueError as e:
+                    return self.output(404, {'error': str(e)})
+                if args.get('download') == ['1']:
+                    return self.output(200, path.read_bytes(), 'application/octet-stream', path.name)
+                # Preview is bounded, full download is explicit. Never render transcript as HTML.
+                with path.open('rb') as f:
+                    data = f.read(750000)
+                    truncated = bool(f.read(1))
+                try:
+                    size = path.stat().st_size
+                except OSError:
+                    return self.output(404, {'error': 'Unknown pre-converted MD'})
+                return self.output(200, dict(text=data.decode('utf-8', errors='replace'), truncated=truncated, bytes=size, path=str(path)))
             return self.output(404, {'error': 'Not found'})
 
         def do_POST(self):
@@ -405,6 +784,19 @@ def build_handler(store):
                 if self.path == '/api/start':
                     job = store.start(data.get('book_id'), data.get('action'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2))
                     return self.output(202, {'job_id': job})
+                if self.path == '/api/batch-start':
+                    result = store.batch_start(data.get('book_ids'), data.get('action', 'convert'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2))
+                    return self.output(202, result)
+                if self.path == '/api/convert-text-only':
+                    return self.output(202, store.convert_text_only(bool(data.get('dry_run'))))
+                if self.path == '/api/cancel':
+                    job_id = data.get('job_id')
+                    if not isinstance(job_id, str) or not job_id:
+                        return self.output(400, {'error': 'job_id is required'})
+                    try:
+                        return self.output(200, store.cancel(job_id))
+                    except KeyError:
+                        return self.output(404, {'error': 'Unknown job'})
                 return self.output(404, {'error': 'Not found'})
             except (ValueError, OSError, TypeError) as e:
                 return self.output(400, {'error': str(e)})
@@ -430,6 +822,7 @@ if __name__ == '__main__':
     store = Store(roots, Path(args.storage), args.book_workers)
     if not store.catalog:
         store.scan()
+    Thread(target=store.warm_text_probe, daemon=True).start()
     print('Step 0 on 127.0.0.1:' + str(args.port) + '. Local deterministic extraction; no AI. Private preview only.', flush=True)
     try:
         server = ThreadingHTTPServer(('127.0.0.1', args.port), build_handler(store))
