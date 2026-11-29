@@ -711,9 +711,10 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
           <button id="step2-lane-ide" type="button" aria-pressed="false">Lane B: Desktop IDE</button>
         </div>
         <div id="step2-lane-api-panel">
-          <div class="model-field">
-            <label class="eyebrow" for="step2-free-model">Free model</label>
-            <select id="step2-free-model" aria-label="Free model"><option value="">Auto (verified free)</option></select>
+          <div id="step2-ai-status-badges" class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0">
+            <span class="badge" id="step2-vault-status">Vault: unknown</span>
+            <span class="badge" id="step2-model-status-badge">Model: not selected</span>
+            <button id="step2-open-ai-setup" type="button">Open AI Setup</button>
           </div>
           <div class="row" style="margin-top:8px">
             <button id="step2-ai-place" class="primary" type="button">AI Place This Node</button>
@@ -722,18 +723,12 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
           <div id="step2-ai-suggestions"></div>
         </div>
         <div id="step2-lane-ide-panel" hidden>
-          <div class="row">
-            <div class="model-field">
-              <label class="eyebrow" for="step2-ide-target">IDE target</label>
-              <select id="step2-ide-target" aria-label="IDE target"><option value="">No target</option></select>
-            </div>
-            <div class="model-field">
-              <label class="eyebrow" for="step2-ide-mode">Mode</label>
-              <select id="step2-ide-mode" aria-label="Dispatch mode"><option value="draft">Draft in IDE</option><option value="send">Send in IDE</option><option value="file">Write prompt file</option></select>
-            </div>
+          <div id="step2-ide-status-badges" class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0">
+            <span class="badge" id="step2-ide-target-badge">IDE target: not selected</span>
+            <span class="badge" id="step2-ide-mode-badge">Mode: draft</span>
+            <button id="step2-open-ai-setup-2" type="button">Open AI Setup</button>
           </div>
           <div class="row" style="margin-top:8px">
-            <button id="step2-ide-refresh" type="button">Refresh targets</button>
             <button id="step2-ide-dispatch" class="primary" type="button">Send to IDE</button>
             <span id="step2-ide-status" class="muted" role="status"></span>
           </div>
@@ -786,44 +781,32 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
       <div class="validationroutes">
         <section class="vaultcard" id="vault-card" aria-live="polite">
           <div class="between"><strong>Route 1 / Free API model</strong><span id="vault-badge" class="badge">Checking</span></div>
-          <p id="vault-note" class="muted">Keys are decrypted only in this server's memory and are never sent to the browser. The vault file stays encrypted on disk.</p>
-          <form id="vault-form" class="vaultrow">
-            <input type="password" id="vault-pass" autocomplete="off" aria-label="Vault passphrase" placeholder="Vault passphrase">
-            <button id="vault-unlock" class="primary" type="submit">Unlock vault</button>
-            <button id="vault-lock" type="button">Lock vault</button>
-          </form>
-          <div id="vault-providers" class="row"></div>
-          <div class="validationmodelrow">
-            <div class="modelfield">
-              <label class="eyebrow" for="review-model">Free model</label>
-              <select id="review-model"><option value="">Auto (verified free)</option></select>
-            </div>
-            <button id="validation-model-use" type="button">Use this model</button>
+          <p id="vault-note" class="muted">Uses the globally configured vault and free model from AI Setup (header button). Keys are decrypted only in server memory, never sent to the browser.</p>
+          <div id="validation-ai-status" class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0">
+            <span class="badge" id="validation-vault-status">Vault: unknown</span>
+            <span class="badge" id="validation-model-status-badge">Model: not selected</span>
+            <button id="validation-open-ai-setup" type="button">Open AI Setup</button>
+          </div>
+          <div class="row">
             <button id="review-run" class="primary" type="button">Run AI Review</button>
             <button id="review-verdict" type="button" disabled>Open Verdict in New Tab</button>
           </div>
-          <div id="validation-model-status" class="validationmodelstatus" role="status">Auto mode uses the first verified free model.</div>
+          <div id="validation-model-status" class="validationmodelstatus" role="status">Configure AI settings via the header AI Setup button.</div>
           <span id="review-note" class="muted" role="status"></span>
           <div id="review-result"></div>
         </section>
         <section class="vaultcard" id="validation-route2" aria-label="Route 2 desktop IDE validation">
           <div class="between"><strong>Route 2 / Desktop IDE (no API key needed)</strong><span class="badge teal">No API key</span></div>
-          <p class="muted">Writes a Step 0 validation prompt for the DeepAI desktop IDE. With mode file, or with no target, the prompt is still written to runtime/ide_prompts/ for manual paste. Draft and send only call the installed desktop chat tool when a target exists.</p>
-          <div class="row">
-            <div class="modelfield">
-              <label class="eyebrow" for="validation-ide-target">IDE target</label>
-              <select id="validation-ide-target" aria-label="Validation IDE target"><option value="">No target</option></select>
-            </div>
-            <div class="modelfield">
-              <label class="eyebrow" for="validation-ide-mode">Mode</label>
-              <select id="validation-ide-mode" aria-label="Validation dispatch mode"><option value="file">Write prompt file</option><option value="draft">Draft in IDE</option><option value="send">Send in IDE</option></select>
-            </div>
+          <p class="muted">Uses the globally configured IDE target from AI Setup. Writes a Step 0 validation prompt for the DeepAI desktop IDE.</p>
+          <div id="validation-ide-status" class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0">
+            <span class="badge" id="validation-ide-target-badge">IDE target: not selected</span>
+            <span class="badge" id="validation-ide-mode-badge">Mode: draft</span>
+            <button id="validation-open-ai-setup-2" type="button">Open AI Setup</button>
           </div>
           <div class="row">
-            <button id="validation-ide-refresh" type="button">Refresh targets</button>
-            <button id="validation-ide-send" class="primary" type="button">Send Validation Prompt to DeepAI IDE</button>
+            <button id="validation-ide-send" class="primary" type="button">Send Validation Prompt to IDE</button>
           </div>
-          <div id="validation-ide-status" class="validationmodelstatus" role="status">No prompt sent yet. Checking for a desktop target.</div>
+          <div id="validation-ide-status-text" class="validationmodelstatus" role="status">Configure IDE target via the header AI Setup button.</div>
           <div class="ainote">Route 2 never accepts AI output. Any AI draft stays unverified evidence until you review it.</div>
         </section>
       </div>
@@ -852,7 +835,8 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
       <div class="aiwiz-step active" data-step="1"><span class="n">1</span><span class="t">Unlocking Q&A Vault</span><span class="s" id="aiwiz-step1-state">Locked</span></div>
       <div class="aiwiz-step" data-step="2"><span class="n">2</span><span class="t">Discovering Free Models</span><span class="s" id="aiwiz-step2-state">Waiting</span></div>
       <div class="aiwiz-step" data-step="3"><span class="n">3</span><span class="t">Selecting Verified $0 Model</span><span class="s" id="aiwiz-step3-state">Waiting</span></div>
-      <div class="aiwiz-step" data-step="4"><span class="n">4</span><span class="t">Ready Across Steps 0-5</span><span class="s" id="aiwiz-step4-state">Waiting</span></div>
+      <div class="aiwiz-step" data-step="4"><span class="n">4</span><span class="t">Desktop IDE Target (optional)</span><span class="s" id="aiwiz-step4-state">Waiting</span></div>
+      <div class="aiwiz-step" data-step="5"><span class="n">5</span><span class="t">Ready Across Steps 0-5</span><span class="s" id="aiwiz-step5-state">Waiting</span></div>
     </div>
     <div class="aiwiz-body">
       <section id="aiwiz-stage-1" class="aiwiz-stage active" aria-label="Stage 1 Unlocking Q&A Vault">
@@ -951,20 +935,45 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
         </div>
       </section>
 
-      <section id="aiwiz-stage-4" class="aiwiz-stage" aria-label="Stage 4 Ready Across Steps 0-5">
+      <section id="aiwiz-stage-4" class="aiwiz-stage" aria-label="Stage 4 Desktop IDE Target (optional)">
+        <div class="aiwiz-card">
+          <h3>Desktop IDE Target (optional)</h3>
+          <p>Configure a desktop IDE target for Lane B dispatch. This is optional - you can skip if you only use the free API lane.</p>
+          <div class="aiwiz-grid">
+            <div class="aiwiz-field">
+              <label for="aiwiz-ide-target">IDE target</label>
+              <select id="aiwiz-ide-target" aria-label="IDE target"><option value="">No target</option></select>
+            </div>
+            <div class="aiwiz-field">
+              <label for="aiwiz-ide-mode">Dispatch mode</label>
+              <select id="aiwiz-ide-mode" aria-label="Dispatch mode"><option value="draft">Draft in IDE</option><option value="send">Send in IDE</option><option value="file">Write prompt file</option></select>
+            </div>
+          </div>
+          <div class="aiwiz-actions">
+            <button id="aiwiz-ide-refresh" type="button">Refresh targets</button>
+            <button id="aiwiz-save-ide" class="primary" type="button">Save IDE Target</button>
+            <button id="aiwiz-skip-ide" type="button">Skip</button>
+            <button id="aiwiz-back-3" type="button">Back</button>
+          </div>
+          <div id="aiwiz-stage4-status" class="aiwiz-status" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="aiwiz-stage-5" class="aiwiz-stage" aria-label="Stage 5 Ready Across Steps 0-5">
         <div class="aiwiz-card">
           <h3>Ready Across Steps 0-5</h3>
           <p>Your AI setup is ready. The selected $0 model can be used by Step 0-5 flows that support AI assistance.</p>
           <div class="aiwiz-kv" style="margin-bottom:12px">
             <div class="k">Vault</div><div class="v" id="aiwiz-ready-vault">Unknown</div>
             <div class="k">Default model</div><div class="v" id="aiwiz-ready-model">None</div>
+            <div class="k">IDE target</div><div class="v" id="aiwiz-ready-ide">None</div>
             <div class="k">Scope</div><div class="v">Steps 0-5</div>
           </div>
           <div class="aiwiz-actions">
             <button id="aiwiz-finish-btn" class="primary" type="button">Done</button>
             <button id="aiwiz-reopen-discover" type="button">Re-run Discovery</button>
           </div>
-          <div id="aiwiz-stage4-status" class="aiwiz-status good" role="status" aria-live="polite"></div>
+          <div id="aiwiz-stage5-status" class="aiwiz-status good" role="status" aria-live="polite"></div>
         </div>
       </section>
     </div>
@@ -1033,6 +1042,9 @@ let aiWizard = {
   models: [],
   selectedModel: "",
   config: null,
+  ideTarget: "",
+  ideMode: "draft",
+  ideConfig: null,
   secret: { passphrase: "", answers: {} }
 };
 let reviewResult = null;
@@ -1040,7 +1052,6 @@ let reviewBusy = false;
 let pendingReviewBook = "";
 let activeLane = "a";
 let reviewChecked = new Set();
-let reviewModels = null;
 let step1State = null;
 let step1Selected = null;
 let step1Export = null;
@@ -1052,7 +1063,6 @@ let step2RetryTimer = null;
 let step2ActiveLane = "api";
 let validationEvidence = {};
 let validationIdeLoaded = false;
-let validationModelNote = "";
 
 function toast(text) {
   const node = $("toast");
@@ -1619,7 +1629,6 @@ function switchView(name) {
     loadVaultStatus();
     renderValidation();
     loadValidationEvidence(validationBook());
-    loadValidationIdeTargets();
   }
 }
 
@@ -1813,8 +1822,6 @@ async function unlockVault(event) {
   renderVault();
   try {
     vaultStatus = await api("/api/vault/unlock", { passphrase: pass.value });
-    reviewModels = null;
-    loadReviewModels();
     toast("Vault unlocked in memory for this server session");
   } catch (error) {
     toast(error.message);
@@ -1829,7 +1836,6 @@ async function lockVault() {
   renderVault();
   try {
     vaultStatus = await api("/api/vault/lock", {});
-    reviewModels = null;
     toast("Vault locked; keys cleared from memory");
   } catch (error) {
     toast(error.message);
@@ -1866,11 +1872,43 @@ function updateAiSetupPill() {
   }
   pill.dataset.state = state;
   label.textContent = text;
+  updateValidationAiBadges();
+  updateStep2AiBadges();
+}
+
+function updateValidationAiBadges() {
+  const vaultBadge = $("validation-vault-status");
+  const modelBadge = $("validation-model-status-badge");
+  const ideTargetBadge = $("validation-ide-target-badge");
+  const ideModeBadge = $("validation-ide-mode-badge");
+  const st = vaultStatus || {};
+  const model = (aiWizard.config && aiWizard.config.selected_model) || aiWizard.selectedModel || "";
+  const ideTarget = aiWizard.ideTarget || "";
+  const ideMode = aiWizard.ideMode || "draft";
+  if (vaultBadge) vaultBadge.textContent = st.unlocked ? "Vault: unlocked" : (st.exists ? "Vault: locked" : "Vault: not initialized");
+  if (modelBadge) modelBadge.textContent = model ? "Model: " + model.split("::").pop() : "Model: not selected";
+  if (ideTargetBadge) ideTargetBadge.textContent = ideTarget ? "IDE target: " + ideTarget : "IDE target: not selected";
+  if (ideModeBadge) ideModeBadge.textContent = "Mode: " + ideMode;
+}
+
+function updateStep2AiBadges() {
+  const vaultBadge = $("step2-vault-status");
+  const modelBadge = $("step2-model-status-badge");
+  const ideTargetBadge = $("step2-ide-target-badge");
+  const ideModeBadge = $("step2-ide-mode-badge");
+  const st = vaultStatus || {};
+  const model = (aiWizard.config && aiWizard.config.selected_model) || aiWizard.selectedModel || "";
+  const ideTarget = aiWizard.ideTarget || "";
+  const ideMode = aiWizard.ideMode || "draft";
+  if (vaultBadge) vaultBadge.textContent = st.unlocked ? "Vault: unlocked" : (st.exists ? "Vault: locked" : "Vault: not initialized");
+  if (modelBadge) modelBadge.textContent = model ? "Model: " + model.split("::").pop() : "Model: not selected";
+  if (ideTargetBadge) ideTargetBadge.textContent = ideTarget ? "IDE target: " + ideTarget : "IDE target: not selected";
+  if (ideModeBadge) ideModeBadge.textContent = "Mode: " + ideMode;
 }
 
 function setAiWizardStage(n) {
   aiWizard.stage = n;
-  for (let i = 1; i <= 4; i++) {
+  for (let i = 1; i <= 5; i++) {
     const step = document.querySelector('.aiwiz-step[data-step="' + i + '"]');
     const panel = $("aiwiz-stage-" + i);
     if (step) {
@@ -1963,13 +2001,14 @@ function openAiWizard() {
   overlay.classList.add("open");
   overlay.setAttribute("aria-hidden", "false");
   const st = vaultStatus || {};
-  setAiWizardStage(st.unlocked ? (aiWizard.selectedModel ? 4 : 2) : 1);
+  setAiWizardStage(st.unlocked ? (aiWizard.selectedModel ? (aiWizard.ideTarget ? 5 : 4) : 2) : 1);
   setAiWizardStatus(1, "", "");
   setAiWizardStatus(2, "", "");
   setAiWizardStatus(3, "", "");
   setAiWizardStatus(4, "", "");
+  setAiWizardStatus(5, "", "");
   refreshAiWizardStatus().then(() => {
-    if ((vaultStatus || {}).unlocked && aiWizard.stage === 1) setAiWizardStage(aiWizard.selectedModel ? 4 : 2);
+    if ((vaultStatus || {}).unlocked && aiWizard.stage === 1) setAiWizardStage(aiWizard.selectedModel ? (aiWizard.ideTarget ? 5 : 4) : 2);
   });
 }
 
@@ -2155,12 +2194,12 @@ async function verifyAndSaveAiModel() {
     catch (e) { res = await api("/api/ai/status", body); }
     aiWizard.config = res && typeof res === "object" ? res : { selected_model: aiWizard.selectedModel };
     if (!aiWizard.config.selected_model) aiWizard.config.selected_model = aiWizard.selectedModel;
-    const s4m = $("aiwiz-ready-model"); if (s4m) s4m.textContent = aiWizard.selectedModel;
+const s4m = $("aiwiz-ready-model"); if (s4m) s4m.textContent = aiWizard.selectedModel;
     const s4v = $("aiwiz-ready-vault"); if (s4v) s4v.textContent = (vaultStatus && vaultStatus.unlocked) ? "Unlocked" : "Unknown";
-    const s4 = $("aiwiz-step4-state"); if (s4) s4.textContent = "Ready";
+    const s4 = $("aiwiz-step4-state"); if (s4) s4.textContent = "Selected";
     if (s3) s3.textContent = "Selected";
     setAiWizardStatus(3, "Model saved.", "good");
-    setAiWizardStatus(4, "AI setup complete. The selected model is ready across Steps 0-5.", "good");
+    setAiWizardStatus(4, "Select IDE target (optional) or skip to finish.", "");
     updateAiSetupPill();
     setAiWizardStage(4);
   } catch (e) {
@@ -2169,6 +2208,77 @@ async function verifyAndSaveAiModel() {
   } finally {
     aiWizardBusy(false);
   }
+}
+
+async function refreshIdeTargets() {
+  if (aiWizard.busy) return;
+  aiWizardBusy(true);
+  setAiWizardStatus(4, "Loading IDE targets...", "");
+  const select = $("aiwiz-ide-target");
+  if (select) { select.disabled = true; select.replaceChildren(); const opt = document.createElement("option"); opt.value = ""; opt.textContent = "Loading..."; select.append(opt); }
+  try {
+    const res = await api("/api/ide/targets");
+    const targets = (res && res.targets) || [];
+    if (select) {
+      select.replaceChildren();
+      const opt0 = document.createElement("option");
+      opt0.value = "";
+      opt0.textContent = "No target";
+      select.append(opt0);
+      for (const t of targets) {
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = t.label || t.id;
+        select.append(opt);
+      }
+      if (aiWizard.ideTarget) select.value = aiWizard.ideTarget;
+      select.disabled = false;
+    }
+    setAiWizardStatus(4, targets.length ? "Found " + targets.length + " IDE target(s)." : "No IDE targets found. Install the chat tool to enable Lane B.", targets.length ? "good" : "warn");
+  } catch (e) {
+    setAiWizardStatus(4, e.message || "Failed to load IDE targets.", "bad");
+    if (select) { select.disabled = false; select.replaceChildren(); const opt = document.createElement("option"); opt.value = ""; opt.textContent = "Error loading targets"; select.append(opt); }
+  } finally {
+    aiWizardBusy(false);
+  }
+}
+
+async function saveIdeTarget() {
+  const target = ($("aiwiz-ide-target").value || "").trim();
+  const mode = ($("aiwiz-ide-mode").value || "draft").trim();
+  if (!target) { setAiWizardStatus(4, "Select an IDE target first.", "bad"); return; }
+  if (aiWizard.busy) return;
+  aiWizardBusy(true);
+  setAiWizardStatus(4, "Saving IDE target...", "");
+  try {
+    const body = { ide_target: target, ide_mode: mode };
+    const res = await api("/api/ai/ide-config", body);
+    aiWizard.ideTarget = target;
+    aiWizard.ideMode = mode;
+    aiWizard.ideConfig = res && typeof res === "object" ? res : body;
+    const s5 = $("aiwiz-ready-ide"); if (s5) s5.textContent = target + " (" + mode + ")";
+    const step5 = $("aiwiz-step5-state"); if (step5) step5.textContent = "Configured";
+    setAiWizardStatus(4, "IDE target saved.", "good");
+    setAiWizardStatus(5, "AI setup complete. The selected model and IDE target are ready across Steps 0-5.", "good");
+    updateAiSetupPill();
+    setAiWizardStage(5);
+  } catch (e) {
+    setAiWizardStatus(4, e.message || "Failed to save IDE target.", "bad");
+  } finally {
+    aiWizardBusy(false);
+  }
+}
+
+function skipIdeTarget() {
+  aiWizard.ideTarget = "";
+  aiWizard.ideMode = "draft";
+  aiWizard.ideConfig = null;
+  const s5 = $("aiwiz-ready-ide"); if (s5) s5.textContent = "Not configured";
+  const step5 = $("aiwiz-step5-state"); if (step5) step5.textContent = "Skipped";
+  setAiWizardStatus(4, "IDE target skipped.", "warn");
+  setAiWizardStatus(5, "AI setup complete. The selected model is ready across Steps 0-5. IDE target not configured.", "good");
+  updateAiSetupPill();
+  setAiWizardStage(5);
 }
 
 function wireAiWizard() {
@@ -2186,6 +2296,7 @@ function wireAiWizard() {
   const verifyBtn = $("aiwiz-verify-btn"); if (verifyBtn) verifyBtn.addEventListener("click", verifyAndSaveAiModel);
   const back1 = $("aiwiz-back-1"); if (back1) back1.addEventListener("click", () => setAiWizardStage(1));
   const back2 = $("aiwiz-back-2"); if (back2) back2.addEventListener("click", () => setAiWizardStage(2));
+  const back3 = $("aiwiz-back-3"); if (back3) back3.addEventListener("click", () => setAiWizardStage(3));
   const finish = $("aiwiz-finish-btn"); if (finish) finish.addEventListener("click", closeAiWizard);
   const reopen = $("aiwiz-reopen-discover"); if (reopen) reopen.addEventListener("click", () => { setAiWizardStage(2); discoverAiModels(); });
   const slotSel = $("aiwiz-unlock-slot");
@@ -2193,6 +2304,9 @@ function wireAiWizard() {
     const wrap = $("aiwiz-unlock-answer-wrap");
     if (wrap) wrap.style.display = slotSel.value ? "block" : "none";
   });
+  const ideRefresh = $("aiwiz-ide-refresh"); if (ideRefresh) ideRefresh.addEventListener("click", refreshIdeTargets);
+  const ideSave = $("aiwiz-save-ide"); if (ideSave) ideSave.addEventListener("click", saveIdeTarget);
+  const ideSkip = $("aiwiz-skip-ide"); if (ideSkip) ideSkip.addEventListener("click", skipIdeTarget);
 }
 
 function reviewBooks() {
@@ -2222,32 +2336,8 @@ function renderReviewBookOptions() {
     option.textContent = (book.title || book.relative_path) + (book.md ? "" : (book.linked_md ? " (pre-existing MD)" : " (no MD yet)")) + (book.missing ? " (source missing)" : "");
     select.append(option);
   }
-  if (books.some((book) => book.id === current)) select.value = current;
+if (books.some((book) => book.id === current)) select.value = current;
   pendingReviewBook = "";
-}
-
-async function loadReviewModels() {
-  const select = $("review-model");
-  if (!select || reviewModels) return;
-  try {
-    reviewModels = await api("/api/ai-review/models", undefined, 25000);
-    select.replaceChildren();
-    const auto = document.createElement("option");
-    auto.value = "";
-    auto.textContent = "Auto (verified free)";
-    select.append(auto);
-    for (const model of reviewModels.models || []) {
-      const option = document.createElement("option");
-      option.value = model.selector;
-      option.textContent = model.label || (model.provider + " / " + model.id);
-      select.append(option);
-    }
-    if (!(reviewModels.models || []).length) {
-      select.title = reviewModels.reason || "No verified free model is configured.";
-    }
-  } catch (error) {
-    select.title = error.message;
-  }
 }
 
 function shortHash(value) {
@@ -2582,52 +2672,19 @@ async function rerunValidation() {
   }
 }
 
-function useValidationModel() {
-  const select = $("review-model");
-  const status = $("validation-model-status");
-  if (!select || !status) return;
-  const option = select.options[select.selectedIndex];
-  validationModelNote = option && option.value ? "Selected " + option.textContent + ". Run AI Review to use it." : "Auto mode uses the first verified free model.";
-  status.textContent = validationModelNote;
-}
-
-async function loadValidationIdeTargets(force) {
-  const select = $("validation-ide-target");
-  const status = $("validation-ide-status");
-  if (!select || !status) return;
-  if (validationIdeLoaded && !force) return;
-  status.textContent = "Checking for a desktop target.";
-  try {
-    const data = await api("/api/ide/targets", undefined, 25000);
-    select.replaceChildren();
-    const none = document.createElement("option");
-    none.value = "";
-    none.textContent = "No target (write prompt file)";
-    select.append(none);
-    for (const target of data.targets || []) {
-      const option = document.createElement("option");
-      option.value = target.id;
-      option.textContent = target.label || target.id;
-      select.append(option);
-    }
-    validationIdeLoaded = true;
-    status.textContent = (data.targets || []).length ? "Choose a target, or keep No target to write the prompt file only." : (data.reason || "No desktop target is available. The prompt will still be written to runtime/ide_prompts/.");
-  } catch (error) {
-    status.textContent = error.message;
-  }
-}
-
 async function sendValidationPrompt(button) {
   const book = validationBook();
-  const status = $("validation-ide-status");
+  const status = $("validation-ide-status-text");
   if (!book) { toast("Choose a book first"); return; }
+  if (!vaultStatus || !vaultStatus.unlocked) { toast("Vault is locked. Open AI Setup to unlock it."); return; }
+  if (!aiWizard.ideTarget) { toast("No IDE target configured. Open AI Setup to select one."); return; }
   if (button) button.disabled = true;
-  if (status) status.textContent = "Writing the Step 0 validation prompt...";
+  if (status) status.textContent = "Writing the Step 0 validation prompt for " + aiWizard.ideTarget + "...";
   try {
     const result = await api("/api/ide/dispatch", {
       prompt_kind: "step0-validation",
-      mode: $("validation-ide-mode").value,
-      target: $("validation-ide-target").value,
+      mode: aiWizard.ideMode || "draft",
+      target: aiWizard.ideTarget,
       book_id: book.id,
       node_id: "",
       note: ""
@@ -2655,16 +2712,17 @@ async function runAiReview() {
     toast("This book has no Markdown yet");
     return;
   }
+  if (!vaultStatus || !vaultStatus.unlocked) { toast("Vault is locked. Open AI Setup to unlock it."); return; }
+  const model = (aiWizard.config && aiWizard.config.selected_model) || aiWizard.selectedModel || "";
+  if (!model) { toast("No AI model selected. Open AI Setup to choose a model."); return; }
   reviewBusy = true;
   reviewChecked.clear();
   reviewResult = null;
   if (button) button.disabled = true;
-  if (note) note.textContent = "Contacting one verified free model. Do not close this tab.";
+  if (note) note.textContent = "Contacting " + model.split("::").pop() + " via free API. Do not close this tab.";
   renderAiReviewResult();
   try {
-    const modelSelect = $("review-model");
-    const body = { book_id: bookId };
-    if (modelSelect && modelSelect.value) body.model = modelSelect.value;
+    const body = { book_id: bookId, model: model };
     reviewResult = await api("/api/ai-review", body, 120000);
     if (note) note.textContent = reviewResult.status === "ok" ? "Review finished. This is bounded sample evidence, not an approval." : (reviewResult.reason || "Review unavailable.");
   } catch (error) {
@@ -3457,8 +3515,6 @@ function renderStep2() {
   renderStep2Progress();
   renderStep2Placements();
   renderStep2Critique();
-  loadStep2FreeModels();
-  loadStep2IdeTargets();
 }
 
 async function loadStep2() {
@@ -3608,52 +3664,6 @@ function renderStep2Critique() {
   }
 }
 
-async function loadStep2FreeModels() {
-  const select = $("step2-free-model");
-  if (!select) return;
-  try {
-    const data = await api("/api/free-model-options", undefined, 25000);
-    const current = select.value;
-    select.replaceChildren();
-    const auto = document.createElement("option");
-    auto.value = "";
-    auto.textContent = "Auto (verified free)";
-    select.append(auto);
-    for (const model of data.models || []) {
-      const option = document.createElement("option");
-      option.value = model.selector;
-      option.textContent = model.label || (model.provider + " / " + model.id);
-      select.append(option);
-    }
-    if (Array.from(select.options).some((o) => o.value === current)) select.value = current;
-  } catch (error) {
-    select.title = error.message;
-  }
-}
-
-async function loadStep2IdeTargets() {
-  const select = $("step2-ide-target");
-  const status = $("step2-ide-status");
-  if (!select) return;
-  try {
-    const data = await api("/api/ide/targets", undefined, 25000);
-    select.replaceChildren();
-    const none = document.createElement("option");
-    none.value = "";
-    none.textContent = "No target";
-    select.append(none);
-    for (const target of data.targets || []) {
-      const option = document.createElement("option");
-      option.value = target.id;
-      option.textContent = target.label || target.id;
-      select.append(option);
-    }
-    if (status) status.textContent = (data.targets || []).length ? "" : (data.reason || "No desktop IDE target available. Prompts will be written to files only.");
-  } catch (error) {
-    if (status) status.textContent = error.message;
-  }
-}
-
 function setStep2Lane(lane) {
   step2ActiveLane = lane;
   const apiBtn = $("step2-lane-api");
@@ -3671,6 +3681,13 @@ function setStep2Lane(lane) {
 async function aiPlaceStep2(lane) {
   if (step2Busy) return;
   if (!step2Selected) { toast("Select a node first"); return; }
+  if (!vaultStatus || !vaultStatus.unlocked) { toast("Vault is locked. Open AI Setup to unlock it."); return; }
+  if (lane === "api") {
+    const model = (aiWizard.config && aiWizard.config.selected_model) || aiWizard.selectedModel || "";
+    if (!model) { toast("No AI model selected. Open AI Setup to choose a model."); return; }
+  } else {
+    if (!aiWizard.ideTarget) { toast("No IDE target configured. Open AI Setup to select one."); return; }
+  }
   step2Busy = true;
   const status = lane === "api" ? $("step2-ai-status") : $("step2-ide-status");
   const button = lane === "api" ? $("step2-ai-place") : $("step2-ide-dispatch");
@@ -3679,8 +3696,11 @@ async function aiPlaceStep2(lane) {
   try {
     const body = { node_id: step2Selected, lane: lane };
     if (lane === "api") {
-      const modelSelect = $("step2-free-model");
-      if (modelSelect && modelSelect.value) body.selected_model = modelSelect.value;
+      const model = (aiWizard.config && aiWizard.config.selected_model) || aiWizard.selectedModel || "";
+      body.selected_model = model;
+    } else {
+      body.ide_target = aiWizard.ideTarget;
+      body.ide_mode = aiWizard.ideMode || "draft";
     }
     const result = await api("/api/step2/ai-place", body, 120000);
     if (lane === "api" && result.suggestions) {
@@ -4790,11 +4810,19 @@ function showLaneDocs() {
 }
 
 async function loadLaneModels() {
-  await loadReviewModels();
-  const source = $("review-model");
   const select = $("lane-model");
-  if (!source || !select) return;
-  select.replaceChildren(...Array.from(source.options, (option) => option.cloneNode(true)));
+  if (!select) return;
+  select.replaceChildren();
+  const auto = document.createElement("option");
+  auto.value = "";
+  auto.textContent = "Auto (verified free)";
+  select.append(auto);
+  for (const model of aiWizard.models || []) {
+    const option = document.createElement("option");
+    option.value = model.selector || (model.provider + "::" + model.id);
+    option.textContent = model.label || (model.provider + " / " + model.id);
+    select.append(option);
+  }
 }
 
 async function loadIdeTargets() {
@@ -4890,8 +4918,9 @@ $("tab-step1").onclick = () => switchView("step1");
 $("tab-step1-side").onclick = () => switchView("step1");
 $("tab-ai-review").onclick = () => switchView("ai-review");
 $("validation-recheck").onclick = () => { validationEvidence = {}; renderValidation(); loadValidationEvidence(validationBook()); };
-$("validation-model-use").onclick = useValidationModel;
-$("validation-ide-refresh").onclick = () => loadValidationIdeTargets(true);
+$("validation-open-ai-setup").onclick = openAiWizard;
+$("validation-open-ai-setup-2").onclick = openAiWizard;
+$("review-run").onclick = runAiReview;
 $("validation-ide-send").onclick = (event) => sendValidationPrompt(event.currentTarget);
 $("review-book").onchange = () => {
   reviewResult = null;
@@ -4905,7 +4934,7 @@ $("review-book").onchange = () => {
 $("lane-a").onclick = () => setLane("a");
 $("lane-b").onclick = () => setLane("b");
 $("lane-docs").onclick = showLaneDocs;
-$("lane-switch").onclick = () => { $("review-model").value = $("lane-model").value; switchView("ai-review"); };
+$("lane-switch").onclick = () => { const model = $("lane-model").value; if (model) { aiWizard.selectedModel = model; updateAiSetupPill(); } switchView("ai-review"); };
 $("ide-refresh").onclick = loadIdeTargets;
 $("ide-dispatch").onclick = (event) => dispatchIde(ideSelection({}), event.currentTarget);
 $("queue-selected").onclick = queueChecked;
@@ -4972,7 +5001,7 @@ async function refresh() {
     renderDashboard();
     renderQueueControls();
     renderStep1Progress();
-    if (view === "ai-review") { renderReviewBookOptions(); loadReviewModels(); renderValidation(); loadValidationEvidence(validationBook()); }
+    if (view === "ai-review") { renderReviewBookOptions(); renderValidation(); loadValidationEvidence(validationBook()); }
   } catch (error) {
     $("connection").textContent = "Connection unavailable";
     $("connection").className = "badge red";
@@ -5003,25 +5032,24 @@ window.__step0 = {
   wireAiWizard();
 refreshAiWizardStatus();
   $("review-run").onclick = runAiReview;
-  $("review-verdict").onclick = openVerdictTab;
-  $("review-model").onchange = () => { validationModelNote = "Selection ready. Press Use this model or Run AI Review."; $("validation-model-status").textContent = validationModelNote; };
-  loadValidationIdeTargets();
-  $("step1-build").onclick = () => buildStep1(false);
-  $("step1-ai").onclick = () => buildStep1(true);
-  $("step1-export").onclick = exportStep1;
-  $("step2-build").onclick = buildStep2;
-  $("step2-export").onclick = exportStep2;
-  $("step2-book").onchange = () => loadStep2();
-  $("step2-lane-api").onclick = () => setStep2Lane("api");
-  $("step2-lane-ide").onclick = () => setStep2Lane("ide");
-  $("step2-ai-place").onclick = () => aiPlaceStep2("api");
-  $("step2-ide-refresh").onclick = loadStep2IdeTargets;
-  $("step2-ide-dispatch").onclick = () => aiPlaceStep2("ide");
-  $("step2-export-review").onclick = exportStep2Review;
-  switchView("dashboard");
-  await refresh();
-  setInterval(refreshQueue, 2000);
-  setInterval(refresh, 5000);
+$("review-verdict").onclick = openVerdictTab;
+$("step1-build").onclick = () => buildStep1(false);
+$("step1-ai").onclick = () => buildStep1(true);
+$("step1-export").onclick = exportStep1;
+$("step2-build").onclick = buildStep2;
+$("step2-export").onclick = exportStep2;
+$("step2-book").onchange = () => loadStep2();
+$("step2-lane-api").onclick = () => setStep2Lane("api");
+$("step2-lane-ide").onclick = () => setStep2Lane("ide");
+$("step2-open-ai-setup").onclick = openAiWizard;
+$("step2-open-ai-setup-2").onclick = openAiWizard;
+$("step2-ai-place").onclick = () => aiPlaceStep2("api");
+$("step2-ide-dispatch").onclick = () => aiPlaceStep2("ide");
+$("step2-export-review").onclick = exportStep2Review;
+switchView("dashboard");
+await refresh();
+setInterval(refreshQueue, 2000);
+setInterval(refresh, 5000);
 })();
 </script>
 </body>
