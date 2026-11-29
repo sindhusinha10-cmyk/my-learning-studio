@@ -1898,6 +1898,7 @@ async function exportStep1() {
   try {
     step1Export = await api("/api/step1/export", {}, 30000);
     renderStep1Export();
+    if (note) note.textContent = "Review packet written. It is PENDING_M4_REVIEW, not an accepted TOC.";
     toast("Review packet written with PENDING_M4_REVIEW.");
   } catch (error) {
     toast(error.message);
