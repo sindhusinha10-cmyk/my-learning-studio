@@ -1,239 +1,177 @@
-<Codebase Structure>
-**Analysis Date:** 2026-11-18
+# Codebase Structure
+
+**Analysis Date:** 2026-11-29
 
 ## Directory Layout
 
 ```
-mppsc-avd/
-├── .planning/                              # GSD planning directory and codebase maps
-│   └── codebase/                           # Codebase mapping artifacts (ARCHITECTURE, STRUCTURE, etc.)
-├── architecture/                           # Authoritative system architectures and synthesis specs
-│   ├── MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md  # 1,411-line master architectural contract
-│   ├── kimi for webapp.md                  # Kimi core architecture reference input
-│   └── rag claude for webapp.md            # Claude RAG architecture reference input
-├── book/                                   # Repository-level governance, inventories, and realignment
-│   ├── BOOK-ONLY-REALIGNMENT-01.md         # Mandatory directive: static HTML only, no 3D/JS engines
-│   ├── CHAPTER-INVENTORY-01.tsv            # Master 66-row chapter inventory across all 4 volumes
-│   ├── MASTER-ALL-VOLUMES-SYNCHRONIZED-EXECUTION-PLAN-02.md # Multi-volume sync plan
-│   └── MASTER-MULTI-AGENT-EXHAUSTIVE-BLUEPRINT-1000LOC.md   # Multi-agent role specification
-├── decisions/                              # Architectural Decision Records (ADRs)
-│   ├── DR-1858-001-AUTHORITY-AND-DEVIATIONS.md # Precedence of sources and ledgers
-│   └── DR-1858-002-PROGRESSION-R4.md       # Revision 4 review and progression gates
-├── history/                                # Volume 2: History of India & Madhya Pradesh
-│   ├── book/                               # Distribution compiled HTML pages (01 to 28)
-│   │   └── src/                            # Canonical authoring HTML manuscripts (H01 to H28)
-│   ├── prompts/                            # Agent execution directives and SVG specifications
-│   ├── resource/                           # Reference textbook PDFs (Spectrum, NCERT, Bipan Chandra)
-│   ├── speckit/                            # Chapter-level inquiry specifications and task lists
-│   └── work/                               # Raw extracted sources, module blueprints, and test suites
-├── polity/                                 # Volume 1: Indian Polity and Governance
-│   ├── book/                               # Distribution compiled HTML pages (01a to 29e)
-│   │   ├── src/                            # Canonical authoring HTML manuscripts
-│   │   ├── index.html                      # Offline reading portal and course index
-│   │   └── read.html                       # Split-view reader interface
-│   ├── corpus/                             # Extracted plain-text sources per chapter (e.g. 08-laxmikanth.txt)
-│   ├── resource/                           # Authoritative PDFs (CAD reports, Constitution, Laxmikanth)
-│   ├── work/                               # Stage work folders (NN/01-analysis, 02-parts, 03-blueprint, etc.)
-│   ├── COVERAGE.md                         # Syllabus coverage matrix
-│   ├── PIPELINE.md                         # StudyForge S0-S8 operational guide
-│   └── TEACHING-SYSTEM.md                  # Pedagogical guide (Trigger, Mechanism, Outcome, Trap)
-├── economy/                                # Volume 4: Indian Economy and Madhya Pradesh
-│   ├── book/                               # Distribution compiled displays
-│   │   └── src/                            # Canonical authoring HTML displays (01, 02, etc.)
-│   ├── reference/                          # Official economic datasets and survey deposits
-│   └── speckit/                            # Display crosswalks and unit checks
-├── language/                               # Volume 3: General English and Composition
-│   └── english/                            # English grammar, composition, and translation modules
-│       ├── book/                           # Distribution and source HTML chapters
-│       └── CONSOLIDATION-01.md             # Consolidation dossier and reference tracking
-├── tools/                                  # Central CLI automation toolchain (Python 3)
-│   ├── build_book.py                       # Multi-volume compiler and Zero-Dash auditor
-│   ├── pipeline.py                         # StudyForge stage engine (S2 analyze, S3 split, S4 blueprint, S5 gate)
-│   ├── nodash.py                           # Zero-Dash scanner (enforces 0 em/en-dashes)
-│   ├── figkit.py                           # 9-archetype SVG diagram generator with accessibility metadata
-│   ├── corpus.py                           # Reference PDF text extractor
-│   ├── audit_books.py                      # Shelf auditor checking statutory coverage
-│   └── studyforge.html                     # StudyForge interactive pipeline interface
-├── webapp/                                 # Next.js 14 Control Plane & Review Studio
-│   ├── src/
-│   │   ├── app/                            # App Router routes (dashboards, subjects, POCs, blueprints)
-│   │   ├── components/                     # Shared React UI components (UnifiedNavbar, SubjectDetail)
-│   │   └── lib/                            # Data clients, TypeScript schemas, and POC catalogs
-│   ├── next.config.js                      # Standalone build config and FastAPI proxy rewrites
-│   ├── package.json                        # Node dependencies (Next 14.2, React 18.3, Monaco, ReactFlow)
-│   └── tailwind.config.ts                  # Tailwind design system configuration
-├── work/                                   # Sovereign topic workspaces, research packs, and logs
-│   ├── topics/                             # Subject-neutral sovereign topic packages
-│   │   ├── history-1858/                   # Canonical Topic 1 pack (charter, evidence, content, reviews)
-│   │   ├── history-modern/                 # Modern history working stations (H16)
-│   │   └── polity-art136/                  # Canonical Topic 2 pack (SLP decision trees, claims)
-│   ├── researcher-2/                       # Grounded evidence repository and Topic 1 proof pack
-│   ├── MASTER-UNIFIED-PHASE-PROTOCOL.md    # 21-phase protocol and stage-wise question framework
-│   └── FACTORY-LANDSCAPE-AND-LESSONS-LEARNED.md # Forensic analysis of pipeline failure modes
-├── image repo/                             # Historical scene plates and visual illustration repository
-└── AGENTS.md                               # Canonical agent operating rules and repository invariants
+mppsc avd/                                                    # repo root (workspace)
+├── mppsc new nov/                                            # project root (PROJECT)
+│   ├── step0/                                                # Step 0 server + modules (exists)
+│   │   ├── server.py                                         # HTTP API + Store + scheduler + routes
+│   │   ├── worker.py                                         # per-book PDF extraction subprocess
+│   │   ├── free_model_router.py                              # verified-zero-cost model router
+│   │   ├── secret_vault.py                                   # encrypted vault (DO NOT MODIFY)
+│   │   ├── ide_bridge.py                                     # Lane B desktop IDE prompt bridge
+│   │   ├── index.html                                        # browser UI
+│   │   ├── test_step0.py                                     # Step 0 tests
+│   │   ├── test_browser.cjs                                  # browser smoke test
+│   │   ├── requirements.txt                                  # Python dependencies
+│   │   ├── requirements-ocr-runtime.txt                      # OCR runtime dependencies
+│   │   └── README.md                                         # Step 0 readme
+│   ├── step2/                                                # does NOT exist yet (target for Step 2)
+│   ├── runtime/                                              # runtime storage (PROJECT/runtime)
+│   │   └── step0/                                            # Step 0 runtime storage
+│   │       ├── catalog.json                                  # book catalog (id -> entry)
+│   │       ├── jobs.json                                     # job registry (id -> job)
+│   │       ├── settings.json                                 # persisted max_books (optional)
+│   │       └── runs/                                         # per-book, per-job evidence dirs
+│   │           └── <book_id>/<job_id>/                       # one run dir per job
+│   │               ├── config.json                           # job configuration (queued at start)
+│   │               ├── state.json                            # live/terminal job state + page ledger
+│   │               ├── pages.json                            # per-page extraction metadata
+│   │               ├── book.md                               # generated Markdown (2 MB cap for AI)
+│   │               ├── book.backup.md                        # verified backup of book.md
+│   │               ├── figures/                              # page_*.png renders
+│   │               ├── figures.json                          # figure render manifest
+│   │               ├── worker.log                            # worker stdout/stderr
+│   │               └── native/                               # native extraction artifacts
+│   ├── prompts/                                              # prompt templates (exists)
+│   │   ├── step0-validation-prompt.md                        # Step 0 AI review prompt
+│   │   ├── step1-skeleton-prompt.md                          # Step 1 skeleton prompt
+│   │   └── step2-placement-prompt.md                         # Step 2 placement prompt (reference only, inactive)
+│   ├── tools/                                                # desktop IDE tooling
+│   │   └── chat_message.py                                   # referenced by ide_bridge (list-targets/draft/send)
+│   ├── economy/                                              # authorized source root (economy PDFs)
+│   ├── polity/                                               # authorized source root (polity PDFs)
+│   │   └── resource/                                         # polity PDF resources
+│   ├── history/                                              # authorized source root (history PDFs)
+│   │   └── resource/                                         # history PDF resources
+│   └── sources/pdfs/                                         # default source root if --source-root omitted
+├── .planning/                                                # GSD planning documents
+│   └── phases/
+│       ├── 08-step2-source-placement/                        # Step 2 planning (exists, PROPOSED)
+│       │   ├── 08-SPEC.md                                    # Step 2 specification
+│       │   └── 08-PLAN.md                                    # Step 2 GSD wave plan
+│       └── 09-step3-teacher-writing/                         # does NOT exist yet
+├── economy/                                                  # preconverted research MD source (REPO/economy/research)
+└── polity/                                                   # preconverted mains MD source (REPO/polity/resource/mains365-2025)
 ```
 
 ## Directory Purposes
 
-**`book/`:**
-- Purpose: Acts as the central administrative and governance authority for the entire multi-volume publication line.
-- Contains: Binding realignment directives, the master 66-row chapter inventory TSV, and multi-agent completion roadmaps.
-- Key files:
-  - `book/BOOK-ONLY-REALIGNMENT-01.md`: Mandatory directive defining the static HTML/print scope and eliminating 3D/JS visualizers.
-  - `book/CHAPTER-INVENTORY-01.tsv`: Canonical inventory of all chapters across all four volumes with commit tracking and audit statuses.
+**[mppsc new nov/step0]:**
+- Purpose: Step 0 HTTP API server and supporting modules.
+- Contains: server.py, worker.py, free_model_router.py, secret_vault.py, ide_bridge.py, index.html, tests, requirements.
+- Key files: `server.py` (entry point + all routes), `worker.py` (extraction subprocess).
 
-**`polity/`:**
-- Purpose: Hosts Volume 1 (Indian Polity and Governance), including source PDFs, text corpora, chapter authoring manuscripts, and pipeline artifacts.
-- Contains: Canonical manuscripts in `polity/book/src/`, distribution files in `polity/book/`, extracted text in `polity/corpus/`, reference PDFs in `polity/resource/`, and intermediate stage files in `polity/work/`.
-- Key files:
-  - `polity/PIPELINE.md`: Step-by-step description of the S0 to S8 StudyForge production line.
-  - `polity/TEACHING-SYSTEM.md`: Pedagogical framework for Trigger, Mechanism, Outcome, and Exam Trap structures.
-  - `polity/book/index.html`: Offline master index for all Polity chapters.
+**[mppsc new nov/step2]:**
+- Purpose: target location for Step 2 source placement implementation.
+- Contains: nothing yet — directory does not exist.
+- Note: Must not be created until Owner approves 08-SPEC.md and 08-PLAN.md (stop gate in both documents).
 
-**`history/`:**
-- Purpose: Hosts Volume 2 (History of India and Madhya Pradesh), comprising ancient, medieval, modern, and MP regional history (28 modules).
-- Contains: Canonical manuscripts in `history/book/src/`, chapter specifications in `history/speckit/`, extracted research in `history/work/`, and reference PDFs in `history/resource/`.
-- Key files:
-  - `history/work/HISTORY-VOLUME-ARCHITECTURE-01.md`: Definitive 28-module inventory (H01 to H28) and acceptance criteria.
-  - `history/prompts/MASTER-HISTORY-DYNASTIES-ADMINISTRATION-SVG-SPEC-1000LOC.md`: SVG diagram specifications for historical dynasties.
+**[mppsc new nov/runtime/step0]:**
+- Purpose: persisted Step 0 catalog, jobs, and settings.
+- Contains: catalog.json, jobs.json, settings.json, runs/.
+- Key files: `catalog.json`, `jobs.json`.
 
-**`economy/`:**
-- Purpose: Hosts Volume 4 (Indian Economy and Madhya Pradesh), structured into 26 numbered displays and foundational primers.
-- Contains: Source manuscripts in `economy/book/src/`, official data deposits in `economy/reference/official/`, and mapping crosswalks in `economy/speckit/`.
-- Key files:
-  - `economy/book/src/01-national-income-aggregates.html`: Display 01 manuscript.
-  - `economy/book/src/02-price-indices-and-macro-stability.html`: Display 02 manuscript.
+**[mppsc new nov/runtime/step0/runs/<book_id>/<job_id>]:**
+- Purpose: isolated evidence for one completed/active job.
+- Contains: config.json, state.json, pages.json, book.md, figures/, worker.log.
+- Generated: yes (created at job start).
 
-**`language/english/`:**
-- Purpose: Hosts Volume 3 (General English and Composition), covering grammar rules, vocabulary, translation, and official drafting for MPPSC Paper 5/6.
-- Contains: Source manuscripts in `language/english/book/src/` and consolidation logs.
-- Key files:
-  - `language/english/CONSOLIDATION-01.md`: Consolidation tracking document for the English volume.
+**[mppsc new nov/prompts]:**
+- Purpose: prompt templates for AI lanes.
+- Contains: step0-validation-prompt.md, step1-skeleton-prompt.md, step2-placement-prompt.md.
+- Key file for Step 2: `step2-placement-prompt.md` (reference template, inactive until approved).
 
-**`tools/`:**
-- Purpose: Central automation toolchain providing command-line tools for corpus extraction, pipeline stage management, SVG figure generation, Zero-Dash scanning, and book distribution compilation.
-- Contains: Standalone Python 3 scripts with zero heavy dependencies.
-- Key files:
-  - `tools/build_book.py`: Automated multi-volume book builder and distribution compiler.
-  - `tools/pipeline.py`: StudyForge stage pipeline runner (S2 to S7).
-  - `tools/nodash.py`: Repository-wide scanner enforcing the Zero-Dash rule.
-  - `tools/figkit.py`: Standard 9-archetype SVG diagram generator.
-  - `tools/audit_books.py`: Automated statutory and citation coverage auditor.
+**[.planning/phases/08-step2-source-placement]:**
+- Purpose: Step 2 specification and plan.
+- Contains: 08-SPEC.md, 08-PLAN.md.
+- Status: PROPOSED, PLAN-ONLY; Owner approval required before implementation.
 
-**`work/`:**
-- Purpose: Active working area for research pods, sovereign topic packages, raw extractions, and multi-agent coordination.
-- Contains: Sovereign topic packages (`work/topics/`), grounded evidence packets (`work/researcher-2/knowledge-base/`), and unified phase protocols.
-- Key files:
-  - `work/MASTER-UNIFIED-PHASE-PROTOCOL.md`: Master 21-phase protocol and stage-wise question framework.
-  - `work/FACTORY-LANDSCAPE-AND-LESSONS-LEARNED.md`: Comprehensive retrospective on branch landscape, agent failure modes, and operating lessons.
-
-**`webapp/`:**
-- Purpose: Next.js 14 control plane and Review Studio providing interactive curriculum dashboards, blueprint visualizations, and API proxies.
-- Contains: React components, Next.js App Router pages, Tailwind styles, and data adapters.
-- Key files:
-  - `webapp/src/app/page.tsx`: Main dashboard monitoring volumes and AI routers.
-  - `webapp/src/app/subject/[subject]/poc/[topicId]/page.tsx`: Dynamic POC reader page.
-  - `webapp/src/lib/polityApi.ts`: HTTP bridge to FastAPI backend on port 8095.
-  - `webapp/src/lib/subjectPocData.ts`: Catalog of POC topics across curriculum subjects.
-  - `webapp/next.config.js`: Next.js rewrites and standalone configuration.
+**[mppsc new nov/economy, polity, history]:**
+- Purpose: authorized source roots containing PDFs to ingest.
+- Contains: resource/ subdirectories with PDF files.
+- Referenced as `--source-root` values or default `sources/pdfs`.
 
 ## Key File Locations
 
 **Entry Points:**
-- `tools/build_book.py`: Multi-volume book distribution compiler.
-- `tools/pipeline.py`: Stage-gated StudyForge pipeline manager.
-- `webapp/src/app/page.tsx`: Webapp dashboard entry point.
-- `polity/book/index.html`: Static offline textbook reading portal.
-- `history/book/01-ancient-sources-stone-age.html`: Volume 2 starting chapter.
+- `mppsc new nov/step0/server.py`: Step 0 HTTP server entry point (`__main__` at line 1437, default port 8090).
+- `mppsc new nov/step0/worker.py`: per-book worker subprocess entry point.
 
 **Configuration:**
-- `webapp/next.config.js`: WebApp rewrite proxy and build settings.
-- `webapp/tailwind.config.ts`: Styling configuration.
-- `webapp/tsconfig.json`: TypeScript configuration with `@/*` path alias to `./src/*`.
-- `AGENTS.md`: Mandatory repository operating rules and multi-agent roles.
+- `mppsc new nov/step0/requirements.txt`: Python dependencies.
+- `mppsc new nov/runtime/step0/settings.json`: persisted queue size (max_books), read at Store init.
 
 **Core Logic:**
-- `architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md`: Definitive architectural standard.
-- `tools/figkit.py`: Standardized SVG diagram generator.
-- `tools/nodash.py`: Zero-Dash compliance scanner.
-- `webapp/src/lib/polityApi.ts`: Client/Server integration client.
-- `webapp/src/lib/subjectPocData.ts`: Multi-subject curriculum catalog.
+- `mppsc new nov/step0/server.py`: Store class, scheduler, route handler, auth, gate checks.
+- `mppsc new nov/step0/free_model_router.py`: Lane A free model routing.
+- `mppsc new nov/step0/secret_vault.py`: encrypted vault (DO NOT MODIFY).
+- `mppsc new nov/step0/ide_bridge.py`: Lane B IDE prompt dispatch.
 
-**Testing & Auditing:**
-- `tools/audit_books.py`: Statutory instrument and citation coverage audit.
-- `tools/coverage_audit.py`: Whole-volume syllabus coverage checker.
-- `tools/nodash.py`: Character encoding and punctuation audit.
-- `work/topics/history-1858/test_pack.py`: Verification test suite for Topic 1 pack.
+**Testing:**
+- `mppsc new nov/step0/test_step0.py`: Step 0 unit tests.
+- `mppsc new nov/step0/test_browser.cjs`: browser smoke test.
 
 ## Naming Conventions
 
 **Files:**
-- Canonical chapter manuscripts: `[NN]-[slug].html` (e.g. `02-making-of-constitution.html`, `16-advent-europeans-expansion.html`) or sub-chapters `[NN][a-z]-[slug].html` (e.g. `01a-trading-company.html`, `08b-equality-and-freedom.html`).
-- Automated pipeline tools: `snake_case.py` (e.g. `build_book.py`, `audit_books.py`, `nodash.py`).
-- Next.js pages: `page.tsx`, layouts: `layout.tsx`.
-- React components: `PascalCase.tsx` (e.g. `UnifiedNavbar.tsx`, `SubjectDetail.tsx`).
-- Specifications, ADRs, and protocols: `UPPERCASE-WITH-HYPHENS.md` (e.g. `BOOK-ONLY-REALIGNMENT-01.md`, `DR-1858-001-AUTHORITY-AND-DEVIATIONS.md`).
-- Topic workspaces: `[subject]-[identifier]` (e.g. `history-1858`, `polity-art136`).
+- snake_case for Python modules: `server.py`, `free_model_router.py`, `ide_bridge.py`, `secret_vault.py`, `worker.py`.
+- kebab-case / descriptive for prompt files: `step0-validation-prompt.md`, `step2-placement-prompt.md`.
+- JSON data files: `catalog.json`, `jobs.json`, `config.json`, `state.json`, `pages.json`, `figures.json`.
+- Markdown output: `book.md`, `book.backup.md`.
 
 **Directories:**
-- Top-level domain folders: lowercase single words (`book`, `history`, `polity`, `economy`, `tools`, `webapp`, `work`).
-- Sovereign topic folders: `work/topics/[topic_id]/` with standardized subdirectories: `evidence/`, `content/`, `visuals/`, `reviews/`, `assessments/`.
-- Subject book structure: `[subject]/book/src/` for editable sources, `[subject]/book/` for distribution output.
+- `step0`, `step2` (planned): phase-named directories under `mppsc new nov/`.
+- `runs/<book_id>/<job_id>`: 24-hex book id and 24-hex job id (secrets.token_hex(12)).
+- `figures/page_NNN.png`: zero-padded page render filenames.
+
+**IDs:**
+- book_id: 24-char hex SHA-256 prefix (`hashlib.sha256(str(real).encode()).hexdigest()[:24]`).
+- job_id: 24-char hex (`secrets.token_hex(12)`).
+- block_id (planned Step 2): `blk-<24 hex>`.
+- placement_id (planned Step 2): `pl-<24 hex>`.
 
 ## Where to Add New Code
 
-**New Chapter / Manuscript:**
-- Primary code: Author the source HTML file in `[subject]/book/src/[NN]-[slug].html`.
-- Visual twins: Include inline SVGs paired immediately with `<div class="sr-only visual-twin">...</div>`.
-- Distribution build: Run `python tools/build_book.py --volume [subject]` to compile into `[subject]/book/[NN]-[slug].html`.
-- Verification: Run `python tools/nodash.py [subject]/book/src/[NN]-[slug].html`.
+**New Step 2 feature (after Owner approval):**
+- Primary code: `mppsc new nov/step2/` (new package; do not create until approved).
+- Tests: `mppsc new nov/step2/tests/`.
+- Route block: scoped addition inside `mppsc new nov/step0/server.py` `do_GET`/`do_POST` (Wave 2B, one route block only).
 
-**New Sovereign Topic Pack:**
-- Implementation: Create directory `work/topics/<topic_id>/` following the canonical package structure:
-  - `charter.yaml`: Topic outcomes and scope boundaries.
-  - `evidence/source-register.yaml`: Hashed source PDFs and physical page locators.
-  - `evidence/evidence-packet.yaml`: Atomic claim records.
-  - `content/draft-r1.html`: Manuscript draft.
-  - `visuals/`: SVGs and visual twins.
-  - `reviews/`: Independent auditor findings (`auditor-1-source-review.md`, etc.).
+**New Step 2 service module:**
+- Implementation: `mppsc new nov/step2/service.py`, `passage_collector.py`, `ourdata_builder.py`, `ai_lane.py` (per wave ownership in 08-PLAN.md).
 
-**New Pipeline Automation Script:**
-- Implementation: Place Python script in `tools/[script_name].py`.
-- Conventions: Use standard library only (no required pip installs), enforce UTF-8 file reading, and respect the Zero-Dash rule.
+**Utilities:**
+- Shared helpers: keep in `step0/` if reused by Step 0; do not create a new shared utils dir without Owner decision.
 
-**New WebApp Feature / Route:**
-- App Router Page: Add route under `webapp/src/app/[route-name]/page.tsx`.
-- Shared Component: Place component in `webapp/src/components/[ComponentName].tsx`.
-- State / Data Bridge: Add API functions or schemas to `webapp/src/lib/`.
+**New prompt:**
+- Add to `mppsc new nov/prompts/` following existing `*-prompt.md` naming.
 
 ## Special Directories
 
-**`.planning/`:**
-- Purpose: Stores GSD workflow states, phase roadmaps, and codebase mapping documents.
-- Generated: Semi-automated by GSD workflows.
-- Committed: Yes.
+**[mppsc new nov/runtime]:**
+- Purpose: runtime storage, not source code.
+- Generated: yes.
+- Committed: no (runtime artifacts are evidence; not staged per spec section 12).
 
-**`webapp/.next/`:**
-- Purpose: Next.js build cache and compiled server/client bundles.
-- Generated: Yes (generated by `npm run build` or `npm run dev`).
-- Committed: No (ignored via `.gitignore`).
+**[mppsc new nov/runtime/step0/runs]:**
+- Purpose: per-job evidence directories.
+- Generated: yes.
+- Committed: no.
 
-**`webapp/node_modules/`:**
-- Purpose: Node.js external dependencies.
-- Generated: Yes (`npm install`).
-- Committed: No.
+**[secrets.enc]:**
+- Purpose: encrypted vault at PROJECT/secrets.enc.
+- Generated: yes (via `python secret_vault.py init`).
+- Committed: no (contains encrypted secrets).
 
-**`[subject]/resource/` (`polity/resource/`, `history/resource/`):**
-- Purpose: Local immutable reference PDFs (Laxmikanth, Constitution, CAD, NCERT, Spectrum).
-- Generated: No (placed manually).
-- Committed: Subject to git LFS / repository storage decisions.
-
-**`polity/corpus/`:**
-- Purpose: Extracted raw text dumps from reference PDFs for fast lexical analysis.
-- Generated: Yes (via `tools/corpus.py`).
-- Committed: Yes.
+**[server.lock]:**
+- Purpose: single-instance lock at runtime/step0/server.lock.
+- Generated: yes at server start, removed on shutdown.
+- Committed: no.
 
 ---
 
-*Structure analysis: 2026-11-18*
+*Structure analysis: 2026-11-29*

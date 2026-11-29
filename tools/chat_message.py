@@ -94,8 +94,15 @@ def paste_to_window(hwnd, text, send=False):
     # So the composer center is left + 250 + (width - 250)*0.5 = left + width*0.6
     # Composer height is around bottom - 60px.
     title = win32gui.GetWindowText(hwnd)
-    target_x = left + int(width * 0.55)
-    target_y = bottom - 130 if "DeepAI" in title else bottom - 65
+    if "DeepAI" in title:
+        target_x = left + int(width * 0.55)
+        target_y = bottom - 130
+    elif "Kilo" in title:
+        target_x = left + int(width * 0.38)
+        target_y = bottom - 115
+    else:
+        target_x = left + int(width * 0.55)
+        target_y = bottom - 65
 
     # Move cursor and click twice to firmly focus the editor
     user32.SetCursorPos(target_x, target_y)

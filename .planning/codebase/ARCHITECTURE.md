@@ -1,252 +1,190 @@
-<!-- refreshed: 2026-11-18 -->
-<Architecture>
-**Analysis Date:** 2026-11-18
+<!-- refreshed: 2026-11-29 -->
+# Architecture
+
+**Analysis Date:** 2026-11-29
 
 ## System Overview
 
 ```text
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                                 CONTROL & REVIEW PLANE                                 │
-│                                                                                        │
-│   Next.js 14 WebApp (`webapp/`)              FastAPI Service Bridge (Port 8095)        │
-│   - Curriculum Dashboard: `src/app/`         - Backend stats & pipeline status         │
-│   - POC Topic Viewer: `src/app/subject/`     - Polity knowledge search: `polityApi.ts` │
-│   - Monaco Editor & ReactFlow Blueprints     - Next.js Proxy Rewrites (`next.config.js`)│
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │ Dispatches / Inspects
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                              EVIDENCE & INQUIRY PLANE                                  │
-│                                                                                        │
-│   Authoritative Shelf (`polity/resource/`, `history/resource/`)                       │
-│   - Primary CAD, Constitution of India, Laxmikanth, NCERT, Spectrum, Bipan Chandra    │
-│                                           │
-│   Dual-Layer RAG Engine (`architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md`)│
-│   ├── Layer A: Recall Index (SQLite FTS5 lexical search & candidate retrieval)         │
-│   └── Layer B: Verification Layer (Physical PDF page + printed page locator check)    │
-│                                           │
-│   Atomic Claim Ledgers & Packets (`work/topics/<topic_id>/evidence/`, `work/researcher-2/`)
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │ Supplies Verified Evidence
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                          PRODUCTION PIPELINE & REVIEW PODS                             │
-│                                                                                        │
-│   StudyForge Production Line (S0-S8) (`tools/pipeline.py`, `polity/PIPELINE.md`)       │
-│   [S0 Input] -> [S1 Extract] -> [S2 Analyse] -> [S3 Split] -> [S4 Blueprint]           │
-│         -> [S5 Approval Gate] -> [S6 Generate] -> [S7 Validate] -> [S8 Export]        │
-│                                                                                        │
-│   Multi-Agent Review Pods (`book/MASTER-MULTI-AGENT-EXHAUSTIVE-BLUEPRINT-1000LOC.md`)  │
-│   - Researcher 1 (Curriculum & Questions)  │  - Auditor 1 (Source & Locator Fidelity)  │
-│   - Researcher 2 (Evidence & Claims)       │  - Auditor 2 (Cognitive Transfer Probes)  │
-│   - Implementor 1 (HTML/SVG Authoring)     │  - Auditor 3 (Technical & Accessibility)  │
-└───────────────────────────────────────────┬────────────────────────────────────────────┘
-                                            │ Compiles & Verifies
-                                            ▼
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                       PUBLICATION PLANE (CANONICAL BOOK SURFACE)                       │
-│                                                                                        │
-│   Static Multi-Volume Books (`[volume]/book/src/` -> compiled `[volume]/book/`)        │
-│   - Volume 1: Polity & Governance (`polity/book/src/`)                                 │
-│   - Volume 2: History of India & MP (`history/book/src/`)                              │
-│   - Volume 3: General English (`language/english/book/src/`)                           │
-│   - Volume 4: Economy of India & MP (`economy/book/src/`)                              │
-│                                                                                        │
-│   Format Contract (`book/BOOK-ONLY-REALIGNMENT-01.md`):                                │
-│   - Pure HTML5 + `@media print` CSS + PDF Proof                                        │
-│   - ZERO client-side JavaScript for teaching content                                   │
-│   - Accessible Visual Twins (`<div class="sr-only visual-twin">`) beside all SVGs      │
-│   - Strict Zero-Dash Invariant (0 em-dashes, 0 en-dashes)                              │
-└────────────────────────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    HTTP API Layer (stdlib ThreadingHTTPServer)              │
+│                    `mppsc new nov/step0/server.py`                          │
+├──────────────────┬──────────────────┬──────────────────┬───────────────────┤
+│   GET /api/state │   GET /api/jobs  │   POST /api/start│   POST /api/step1 │
+│   /api/artifact  │   /api/ide/*     │   /api/batch-start│   /build, /ai-draft│
+│   /api/existing-md│  /api/vault/*   │   /api/cancel ...│   /export ...     │
+└────────┬─────────┴────────┬─────────┴────────┬─────────┴──────────┬────────┘
+         │                  │                    │                     │
+         ▼                  ▼                    ▼                     ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                         Store (in-memory + JSON persistence)                │
+│                 `Store` class in server.py (catalog, jobs, scheduler)       │
+└────────┬──────────────────────┬──────────────────────────┬──────────────────┘
+         │                      │                          │
+         ▼                      ▼                          ▼
+┌──────────────┐   ┌──────────────────────┐   ┌────────────────────────────┐
+│ runtime/step0│   │ runtime/step0/runs/  │   │ worker.py (per-job process)│
+│ catalog.json │   │ <book_id>/<job_id>/  │   │ reads config.json, writes  │
+│ jobs.json    │   │ config.json          │   │ state.json, pages.json,    │
+│ settings.json│   │ state.json           │   │ book.md, figures.json      │
+│ server.lock  │   │ pages.json           │   │                            │
+│              │   │ book.md              │   └────────────────────────────┘
+│              │   │ figures/             │
+└──────────────┘   └──────────────────────┘
 ```
 
 ## Component Responsibilities
 
 | Component | Responsibility | File |
 |-----------|----------------|------|
-| Book Builder & Compiler | Compiles `[volume]/book/src/*.html` into distribution `[volume]/book/*.html`, runs Zero-Dash scanner, and verifies print CSS | `tools/build_book.py` |
-| Pipeline Orchestrator | Enforces StudyForge S0-S8 stage gating (`analyze`, `split`, `blueprint`, `approve`, `status`, `validate`) | `tools/pipeline.py` |
-| Zero-Dash Validator | Scans files and trees for forbidden Unicode dashes (`\u2014`, `\u2013`), enforcing standard hyphens, colons, or parentheses | `tools/nodash.py` |
-| SVG Visual Kit | Generates standardized, accessible, print-ready SVG diagrams across 9 relational archetypes (ladder, flow, timeline, tree, matrix, etc.) | `tools/figkit.py` |
-| Reference Shelf Auditor | Cross-examines drafted chapters against reference shelf PDF locators to ensure 100% statutory and factual coverage | `tools/audit_books.py` |
-| Master Unified Architecture | Master contract governing the sovereign multi-subject OS, data contracts, Dual-Layer RAG, and quality review pods | `architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md` |
-| Book Realignment Directive | Mandatory constitutional directive mandating static HTML/print surface and eliminating 3D/animation/WebGL scopes | `book/BOOK-ONLY-REALIGNMENT-01.md` |
-| Chapter Inventory Register | Authoritative tracking ledger for all chapters across all four volumes with commit and audit states | `book/CHAPTER-INVENTORY-01.tsv` |
-| 21-Phase Protocol Standard | Complete 21-stop production pipeline and 5 question flows (Flow G, S, C, T, B) governing chapter authoring | `work/MASTER-UNIFIED-PHASE-PROTOCOL.md` |
-| Historical Lessons Dossier | Forensic analysis of past pipeline failure modes (ocean-boiling, fake page math, template traps, circular waiting) | `work/FACTORY-LANDSCAPE-AND-LESSONS-LEARNED.md` |
-| WebApp Dashboard & Monitor | Next.js App Router client dashboard monitoring volume progress, backend stats, and free AI model router | `webapp/src/app/page.tsx` |
-| WebApp Subject Router | Subject-level routing adapter resolving canonical topic IDs and syllabus hierarchies | `webapp/src/app/subject/[subject]/page.tsx` |
-| WebApp POC Topic Viewer | Client view rendering multi-subject proof-of-concept topics with Zero-Dash compliance | `webapp/src/app/subject/[subject]/poc/[topicId]/page.tsx` |
-| Backend Integration Bridge | Client/Server HTTP adapter connecting Next.js to FastAPI Polity server on port 8095 | `webapp/src/lib/polityApi.ts` |
-| Multi-Subject POC Registry | Static catalog of POC curriculum topics across Economy, Geography, History, Language, and Polity | `webapp/src/lib/subjectPocData.ts` |
-| Reverse Proxy Rewrites | Next.js configuration proxying `/api/polity/*` and `/polity-book/*` to backend daemon | `webapp/next.config.js` |
-| History Volume Blueprint | Architecture, module breakdown (H01 to H28), and acceptance criteria for Volume 2 | `history/work/HISTORY-VOLUME-ARCHITECTURE-01.md` |
-| Polity Pipeline Specification | Operational specification for StudyForge flow on Indian Polity | `polity/PIPELINE.md` |
+| HTTP server / request handler | Binds 127.0.0.1:8090; Basic auth via STEP0_PASSWORD; same-origin X-Step0-Token + Origin checks; routes GET/POST; bounded JSON responses | `mppsc new nov/step0/server.py` (`build_handler`) |
+| Store | Holds catalog/jobs in memory, persists to catalog.json/jobs.json, runs a scheduler thread that launches worker.py processes, enforces max_book_workers (1-10), terminal-state reconciliation on restart | `mppsc new nov/step0/server.py` (`Store`) |
+| Scheduler | Polls running worker processes, enforces per-job timeout, launches QUEUED jobs up to max_book_workers concurrency | `mppsc new nov/step0/server.py` (`Store.scheduler`) |
+| Worker | Per-book extraction process invoked via `subprocess.Popen([sys.executable, worker.py, --config, run/config.json])`; writes book.md, pages.json, figures.json, state.json | `mppsc new nov/step0/worker.py` |
+| Free model router | Verified-zero-cost model calls only (OpenRouter/Groq/Gemini), keys from vault RAM > env > runtime/secrets.env, no paid fallback, response scrubbing | `mppsc new nov/step0/free_model_router.py` |
+| Encrypted vault | scrypt-derived HMAC-CTR authenticated blob at secrets.enc; names in clear, values encrypted; init/status/unlock CLI | `mppsc new nov/step0/secret_vault.py` (DO NOT MODIFY) |
+| IDE bridge | Writes prompt templates to runtime/ide_prompts; optional chat_message.py dispatch (file/draft/send modes); target ID allowlist | `mppsc new nov/step0/ide_bridge.py` |
+| Step 1 service (lazy) | Imported on demand from `step1.service.Step1Service`; provides TOC/export/build for Step 1 | referenced from `server.py` (`Store.step1`) |
 
 ## Pattern Overview
 
-**Overall:** Three-Plane Decoupled Architecture with Sovereign Topic Packs and Stage-Gated Multi-Agent Verification
+**Overall:** Standard-library local HTTP API with an in-memory store backed by JSON files, plus long-lived subprocess workers for CPU-bound PDF extraction.
 
 **Key Characteristics:**
-- **Decoupled Planes of Execution:** Clear isolation between the Evidence Plane (Python / local PDF extraction / SQLite FTS5), Control Plane (Next.js 14 / TypeScript / FastAPI), and Publication Plane (Pure Static HTML5 / Print CSS).
-- **Zero-JS Static Publication Invariant:** The digital book surface has zero JavaScript runtime dependencies for curriculum delivery. Content, visuals, tables, and exam traps are fully readable and printable offline.
-- **Dual-Layer RAG Separation:** Lexical/vector retrieval (Layer A) is strictly separated from factual verification (Layer B). A search score or high ranking never establishes truth without physical page inspection.
-- **Stage-Gated Authoring (No Approved Blueprint, No Prose):** Production cannot jump from topic list to prose drafting. Every unit passes from source analysis (S2) to part splitting (S3) to visual blueprint (S4) to explicit approval (S5) before writing begins.
-- **Strict Independence of Pod Roles:** Authors never accept their own work. Reviewers (Auditors 1, 2, and 3) do not edit the artifacts they judge. Unexecuted checks remain explicitly marked `NOT RUN`.
+- Single standard-library HTTP server (`ThreadingHTTPServer`), not Flask/FastAPI despite route-style registration.
+- All routes local-only (127.0.0.1); no remote hosting, no production deployment.
+- Auth is optional Basic auth (`STEP0_PASSWORD` env var); when unset, `auth()` returns True.
+- Every mutating POST requires `X-Step0-Token` equal to a per-server CSRF token and an `Origin` matching `Host`.
+- JSON responses use `json.dumps` with `Cache-Control: no-store` and a strict CSP.
+- Store is the single source of truth; catalog.json and jobs.json are rewritten atomically via `worker.atomic_json`.
+- Jobs outlive server restarts: non-terminal jobs become INTERRUPTED, QUEUED jobs stay queued; nothing is launched during init.
+- Scheduler runs as a daemon thread; worker processes are tracked in `store.processes` and stopped on shutdown.
+- Secrets never leave RAM after unlock; never logged, printed, or returned; scrubbed from router outputs.
+- Source text is treated as untrusted; previews are byte-bounded and never rendered as HTML.
 
 ## Layers
 
-**Publication Layer (Static Digital Book Surface):**
-- Purpose: Delivers the canonical, readable, and printable textbook modules to MPPSC/UPSC students.
-- Location: `polity/book/src/`, `polity/book/`, `history/book/src/`, `history/book/`, `economy/book/src/`, `language/english/book/src/`
-- Contains: Semantic HTML5 articles (`<article class="topic-page">`), inline SVGs with accessible `<div class="sr-only visual-twin">` twins, print-optimized CSS (`@media print`), exam trap tables, and Mains model answers.
-- Depends on: Output of production build scripts (`tools/build_book.py`).
-- Used by: Learners, examiners, PDF rendering engines (Puppeteer/wkhtmltopdf), and Review Studio.
+**HTTP API Layer:**
+- Purpose: expose dashboard endpoints and job control over HTTP.
+- Location: `mppsc new nov/step0/server.py` (`build_handler`, `Handler`).
+- Contains: route registration, auth(), output(), do_GET, do_POST.
+- Depends on: `Store`, `free_model_router`, `secret_vault`, `ide_bridge`, `worker`.
+- Used by: browser UI (`index.html`), external callers on localhost.
 
-**Evidence & Knowledge Layer:**
-- Purpose: Maintains immutable source PDF repositories, extracts textual corpora, indexes candidates, and tracks verified atomic claims with physical PDF page locators.
-- Location: `polity/resource/`, `history/resource/`, `polity/corpus/`, `work/topics/<topic_id>/evidence/`, `work/researcher-2/knowledge-base/`
-- Contains: Reference PDFs (Constituent Assembly Debates, official Constitution, Laxmikanth, NCERT, Bipan Chandra, Spectrum, Ramesh Singh), raw extracted text, SQLite FTS5 databases, YAML claim records, source registers, and gap registers.
-- Depends on: Local file storage and Python extraction utilities (`tools/corpus.py`, `tools/extract_chapter.py`).
-- Used by: Researcher agents, Auditor 1 (Source Fidelity), and blueprint planners.
+**Store Layer:**
+- Purpose: in-memory catalog/jobs + JSON persistence + worker scheduling.
+- Location: `mppsc new nov/step0/server.py` (`Store`).
+- Contains: catalog, jobs, processes, locks, vault state, preconverted cache, scheduler thread.
+- Depends on: `worker` (atomic_json, capabilities, now, sha), `free_model_router`, `secret_vault`, `ide_bridge`.
+- Used by: HTTP handler, scheduler.
 
-**Production & Verification Tooling Layer:**
-- Purpose: Provides CLI automation for the StudyForge S0-S8 pipeline, automated audits, Zero-Dash scans, SVG figure generation, and multi-volume compilation.
-- Location: `tools/`, `work/`
-- Contains: Python scripts (`tools/pipeline.py`, `tools/build_book.py`, `tools/nodash.py`, `tools/figkit.py`, `tools/audit_books.py`), phase protocols (`work/MASTER-UNIFIED-PHASE-PROTOCOL.md`), and repair routines.
-- Depends on: Python 3 standard library, `re`, `hashlib`, `argparse`.
-- Used by: Antigravity orchestrator, autonomous agents, and CI build scripts.
+**Worker Layer:**
+- Purpose: per-book PDF extraction subprocess.
+- Location: `mppsc new nov/step0/worker.py`.
+- Contains: extraction logic, page workers, OCR, image detection.
+- Depends on: pypdf, pypdfium2, pymupdf, rapidocr, tesseract, pdfplumber, pymupdf4llm (optional capabilities).
+- Used by: `Store.scheduler` via subprocess.
 
-**Control & Review Layer (WebApp & Dashboard):**
-- Purpose: Provides visualization of curriculum progress, topic blueprint rendering, Review Studio inspection, and routing orchestration across curriculum subjects.
-- Location: `webapp/`
-- Contains: Next.js 14 App Router application (`src/app/`), UI components (`src/components/`), TypeScript data models (`src/lib/`), Tailwind CSS styling, and proxy configurations.
-- Depends on: Node.js, Next.js, React, Tailwind CSS, Monaco Editor, ReactFlow, and optional FastAPI server (`127.0.0.1:8095`).
-- Used by: System operators, curriculum reviewers, and editorial leads.
+**Runtime Data Layer:**
+- Purpose: persisted catalog, jobs, per-run evidence.
+- Location: `mppsc new nov/runtime/step0/` and `runs/<book_id>/<job_id>/`.
+- Contains: catalog.json, jobs.json, settings.json, config.json, state.json, pages.json, book.md, figures.json.
+- Depends on: none (plain JSON).
+- Used by: Store, worker, API artifact/file routes.
 
 ## Data Flow
 
-### Primary Content Production Path (From Reference PDF to Released Chapter)
+### Primary Request Path (job lifecycle)
 
-1. **Source Registration & Intake (S0/P1):** Reference PDF is placed in `[subject]/resource/`, hashed (SHA-256), and registered with physical PDF page count in `source-register.yaml` (`tools/pipeline.py:44`).
-2. **Corpus Extraction & Ledger (S1/P1.5):** Text is extracted into atomic page chunks with physical PDF page and printed page numbers (`tools/corpus.py:20`).
-3. **Source Analysis (S2/P3):** Source corpus is analyzed for word count, Articles, cases, dates, and cognitive gaps, generating `01-analysis.md` (`tools/pipeline.py:58`).
-4. **Part Splitting (S3/P4):** Topic is split into modular stations/parts of target ~550 words, generating `02-parts.md` (`tools/pipeline.py:120`).
-5. **Blueprint Creation (S4/P5):** Each part is assigned source pages to read first, block structures (Trigger, Mechanism, Outcome, Exam Trap), and SVG diagram archetype from `tools/figkit.py`, generating `03-blueprint.md` (`tools/pipeline.py:180`).
-6. **Approval Gate (S5):** Human lead or Auditor signs off on the blueprint in `approvals.json`. `tools/pipeline.py gate <key>` enforces that no prose generation can begin without this gate passing (`tools/pipeline.py:240`).
-7. **Prose Drafting & Visual Generation (S6/P6/P7):** Implementor authors static HTML following the "Smart Friend" pedagogical tone, inserting inline SVGs with adjacent visual twins (`<div class="sr-only visual-twin">`) (`tools/figkit.py:10`).
-8. **Forensic Multi-Lane Verification (S7/P10):**
-   - Auditor 1 verifies claim locators against physical PDF pages (`work/researcher-2/WAVE-01-AUDITORS-VERIFICATION-PROTOCOL.md`).
-   - Auditor 2 executes cognitive transfer probes (TX1-TX8) (`architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md:1159`).
-   - Auditor 3 scans for zero em/en-dashes, HTML well-formedness, and print CSS compliance (`tools/nodash.py`).
-9. **Compilation & Multi-Volume Release (S8/P13):** `tools/build_book.py --volume all` scans all files, verifies Zero-Dash compliance, compiles `[subject]/book/src/*.html` into distribution files `[subject]/book/*.html`, and refreshes table of contents navigation.
+1. Client calls `POST /api/scan` (`server.py:1360`) → `Store.scan()` walks authorized roots, indexes PDFs into `catalog.json` (`server.py:356`).
+2. Client calls `POST /api/start` (`server.py:1364`) → `Store.start()` → `_start_locked()` validates action/engine/language/workers/priority/timeout, checks book availability and source stat, creates run dir `runs/<book_id>/<job_id>/`, writes `config.json` and `state.json` (`server.py:390`).
+3. `Store.scheduler()` (`server.py:574`) picks up QUEUED jobs, launches `worker.py --config run/config.json` as a subprocess, marks job RUNNING (`server.py:603`).
+4. Worker writes `state.json`, `pages.json`, `book.md`, `figures.json` under the run dir and exits.
+5. Scheduler detects process exit, updates state to COMPLETED/ERROR/INTERRUPTED (`server.py:585`).
+6. Client polls `GET /api/state` (`server.py:1260`) → `Store.snapshot()` returns books, jobs, progress, preconverted MDs (`server.py:756`).
 
-### Secondary Flow: WebApp Control & Review Inspection
+### Artifact Retrieval Path
 
-1. **Client Request:** Browser requests `/subject/history/poc/1858-proclamation-impact` or `/subject/polity/blueprints` (`webapp/src/app/subject/[subject]/poc/[topicId]/page.tsx:1`).
-2. **Topic & Alias Resolution:** `resolveAlias()` maps route alias to canonical `topic_id` (`history-1858`) via `webapp/src/lib/subjectPocData.ts`.
-3. **Backend Status Proxying:** Webapp client fetches operational metrics from FastAPI on port 8095 through Next.js rewrites in `webapp/next.config.js:8` via `webapp/src/lib/polityApi.ts:50`.
-4. **Review Studio Rendering:** Page displays topic metadata, visual plans, claims ledger, and offline static preview.
-
-**State Management:**
-- Static, append-only file ledgers: `book/CHAPTER-INVENTORY-01.tsv`, `work/topics/<topic_id>/checkpoint.json`, `work/topics/<topic_id>/events.jsonl`.
-- No mutable centralized database server is required to read or publish the books.
-- Webapp client state is managed via React hooks (`useState`, `useEffect`) and pure props; build-time data is loaded via static TypeScript registries (`webapp/src/lib/subjectPocData.ts`).
+1. Client calls `GET /api/artifact?job=<id>&kind=md` (`server.py:1305`) → `Store.artifact()` resolves the allowlisted run-relative path, verifies md_sha256, returns bounded bytes (`server.py:1103`).
+2. Path traversal is rejected: resolved path must be relative to the run dir; symlinks rejected (`server.py:1112`).
 
 ## Key Abstractions
 
-**Sovereign Topic Pack:**
-- Purpose: Autonomous, self-contained unit of curriculum knowledge containing charter, evidence, blueprint, content revisions, visual records, and review verdicts.
-- Examples: `work/topics/history-1858/`, `work/topics/polity-art136/`, `work/researcher-2/knowledge-base/topics/history-1858/`
-- Pattern: Modular File-Based Component / Sovereign Package.
+**[Job]:**
+- Purpose: one booked PDF conversion/inspection with full provenance.
+- Examples: `mppsc new nov/runtime/step0/jobs.json` entries.
+- Pattern: dict with id, book_id, action, status, engine, language, workers, priority, timeout_seconds, source, source_stat, run_dir, storage, created_at.
 
-**Visual-Twin Pattern:**
-- Purpose: Guarantees 100% accessibility and print fidelity by pairing every visual diagram with a direct semantic text equivalent.
-- Examples: `work/topics/polity-art136/visuals/slp-decision-tree.twin.html`, `work/topics/history-modern/h16/visuals/H16-S2-VISUAL-TWIN.md`
-- Pattern: Twin Object / Accessible Mirror. `<figure class="visual"><svg ...></svg><div class="sr-only visual-twin">...</div></figure>`.
+**[Run directory]:**
+- Purpose: isolated evidence for one job.
+- Examples: `mppsc new nov/runtime/step0/runs/<book_id>/<job_id>/` containing config.json, state.json, pages.json, book.md, book.backup.md, figures/, worker.log.
+- Pattern: `<storage>/runs/<book_id>/<job_id>/`.
 
-**Five Question Flows (Flows G, S, C, T, B):**
-- Purpose: Governs every production phase with cognitive inquiry, preventing passive text generation.
-- Examples: `work/MASTER-UNIFIED-PHASE-PROTOCOL.md:42`, `speckit/history/module-17b-crown-rule/01-SPECIFICATION.md`
-- Pattern: State Machine / Invariant Hook (Goal, Self-Inquiry, Confusion, Tests, Betterment).
+**[Block / sheet marker]:**
+- Purpose: page boundary in generated Markdown (`## PDF sheet N`).
+- Examples: `SHEET_MARKER = re.compile(r'^## PDF sheet ([0-9]{1,6})[ \t]*$', re.M)` (`server.py:213`).
+- Pattern: structural lines recorded separately from source prose; figure tokens are `kind: figure_ref` blocks.
 
-**Review Lane Verdict:**
-- Purpose: Structured result of an independent pod evaluation without score averaging.
-- Examples: `architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md:207`
-- Pattern: Value Object: `type Verdict = "PASS" | "FAIL" | "BLOCKED" | "NOT_RUN" | "NOT_APPLICABLE"`, accompanied by `limits: string[]`.
+**[Pre-converted MD allowlist]:**
+- Purpose: repository Markdown safe to reference; symlinks/runtime storage refused.
+- Location: `safe_markdown()` (`server.py:47`), `existing_md()` (`server.py:726`).
+- Pattern: resolved path must be a file, `.md` suffix, under REPO but not under RUNTIME.
 
 ## Entry Points
 
-**Multi-Volume Book Compiler:**
-- Location: `tools/build_book.py`
-- Triggers: Invoked via CLI (`python tools/build_book.py --volume all` or `--volume polity`) during release cycles.
-- Responsibilities: Validates Zero-Dash rule, copies HTML from `src/` to distribution root, ensures print CSS rules, and reports status.
+**[server.py main]:**
+- Location: `mppsc new nov/step0/server.py:1437`.
+- Triggers: `python server.py [--port] [--source-root] [--storage] [--book-workers]`.
+- Responsibilities: acquire `server.lock`, construct `Store`, initial scan if catalog empty, warm text probe, serve forever on 127.0.0.1, stop workers and release lock on shutdown.
 
-**StudyForge Pipeline CLI:**
-- Location: `tools/pipeline.py`
-- Triggers: Invoked via CLI (`python tools/pipeline.py <analyze|split|blueprint|approve|validate> <chapter_key>`).
-- Responsibilities: Manages stage transitions S2 through S7; acts as the hard mechanical gate between planning and writing.
-
-**Next.js WebApp Server:**
-- Location: `webapp/src/app/page.tsx` & `webapp/src/app/layout.tsx`
-- Triggers: Started via `npm run dev` or `npm run build && npm run start`.
-- Responsibilities: Serves dashboard UI, proxies backend API requests, and provides interactive inspection of blueprints and POCs.
-
-**Static Book Distribution Index:**
-- Location: `polity/book/index.html` & `polity/book/read.html`
-- Triggers: Opened directly in any web browser or served via static HTTP server (`python -m http.server`).
-- Responsibilities: Provides zero-dependency offline textbook navigation across all chapters.
+**[Store.__init__]:**
+- Location: `server.py:279`.
+- Triggers: server startup.
+- Responsibilities: load catalog.json/jobs.json, reconcile non-terminal/queued jobs, start scheduler thread.
 
 ## Architectural Constraints
 
-- **Book-Only Static Scope Invariant:** Under `book/BOOK-ONLY-REALIGNMENT-01.md`, Three.js, WebGL, 3D meshes (GLTF/GLB/OBJ), skeletal character rigs, animation engines, and dynamic DOM teaching scripts are strictly forbidden. All teaching content must be delivered via static HTML, SVG, and CSS.
-- **Zero-Dash Rule:** Under `AGENTS.md` and repository-wide constraints, em-dashes (`\u2014`) and en-dashes (`\u2013`) are strictly prohibited in prose, code, SVGs, and markdown. Only standard ASCII hyphens (`-`), colons, or parentheses are permitted.
-- **Opened-Source & Real Locator Rule:** A claim cannot be marked `SOURCE_VERIFIED` based on model consensus or external summaries. It must be verified against an opened physical PDF page and observed printed page label. Inferred page math (`15 + ch * 15`) is strictly prohibited.
-- **Independent Acceptance Rule:** Authors never accept their own work. Implementor 1 cannot act as Auditor 1; Reviewers do not edit the artifacts they judge. Unexecuted checks must be recorded as `NOT RUN`.
-- **Offline & Print Completeness:** Every teaching page must remain 100% complete with JavaScript disabled and must carry all text, figures, and model answers cleanly into standard A4 print/PDF proof.
+- **Threading:** `ThreadingHTTPServer` handles requests concurrently; `Store` methods guard mutable state with `self.lock`; `text_probe_lock` and `vault_guard` are separate fine-grained locks; scheduler is a single daemon thread.
+- **Global state:** `Store` singleton created once in `main` and passed to the handler closure; `unlocked_secrets` holds decrypted vault entries in RAM only; `processes` dict tracks live workers.
+- **Circular imports:** None detected; `server.py` imports `worker`, `free_model_router`, `secret_vault`, `ide_bridge`; `step1.service` imported lazily inside `Store.step1()`.
+- **Binding:** Server binds only to `127.0.0.1` (`server.py:1461`).
+- **File locking:** `server.lock` (O_EXCL) prevents duplicate server instances on the same storage (`server.py:1449`).
 
 ## Anti-Patterns
 
-### Whole-Library Indexing Loop ("Boiling the Ocean")
+### Absolute paths leaked in API responses
 
-**What happens:** Attempting to hash, index, and build search vectors across all 200+ library PDFs at once before delivering a single verified topic chapter.
-**Why it's wrong:** Exhausts context, creates endless status CSV files, causes agent stalls, and delays publication.
-**Do this instead:** Work strictly in topic-bounded slices (10 to 20 pages per turn) as demonstrated in `work/topics/history-1858/` and documented in `work/FACTORY-LANDSCAPE-AND-LESSONS-LEARNED.md:34`.
+**What happens:** `/api/artifact` preview returns `path=str(path)` (an absolute filesystem path) in the JSON body (`server.py:1323`); `/api/existing-md` likewise returns `path=str(path)` (`server.py:1343`).
+**Why it's wrong:** Spec S2-F3 requires state responses not leak absolute paths; artifact/file routes should return relative/allowlisted names only.
+**Do this instead:** Return only relative names/hashes; keep absolute paths internal.
 
-### Hallucinated Fallback Page Math
+### Source text returned in API responses
 
-**What happens:** Generating calculated locator values when a physical PDF page was not opened (e.g. `pdf_page = 15 + chapter_num * 15`).
-**Why it's wrong:** Produces fraudulent citations that fail audit and corrupt the credibility of official examination materials.
-**Do this instead:** Visually open the PDF, confirm the physical page number and the printed page label, or mark the claim `UNVERIFIED` as mandated in `architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md:54`.
-
-### Interactive Teaching Widgets Carrying Primary Content
-
-**What happens:** Hiding answers, mechanisms, or explanations behind JavaScript click handlers, accordion toggles, or dynamic Canvas/WebGL visualizers.
-**Why it's wrong:** Fails the static publication invariant, breaks `@media print` PDF generation, and leaves offline or print readers with missing curriculum.
-**Do this instead:** Present mechanisms using semantic HTML steppers, tables, or static inline SVGs with adjacent visual twins (`architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md:51`).
-
-### Self-Acceptance and Averaged Verdicts
-
-**What happens:** An authoring agent scoring its own chapter 100/100 or combining a failed source audit with high visual marks to report an overall "85% PASS".
-**Why it's wrong:** Masks consequential factual errors and breaks the chain of forensic verification.
-**Do this instead:** Route artifacts to independent Auditor pods; record discrete, non-averaged lane verdicts (`SOURCE`, `TEACHING`, `LEARNER`, `TECHNICAL`, `RELEASE`) where any open consequential failure results in `BLOCKED` (`architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md:1121`).
+**What happens:** `/api/artifact` and `/api/existing-md` return up to 750,000 bytes of Markdown text in the response (`server.py:1320-1321`, `server.py:1336-1337`).
+**Why it's wrong:** Spec S2-F3 says state responses must not expose full source text; large excerpts should be bounded and downloaded explicitly.
+**Do this instead:** Return metadata + bounded excerpt flag; offer explicit download.
 
 ## Error Handling
 
-**Strategy:** Fail-closed gate validation and revision-bound defect routing.
+**Strategy:** Typed `ValueError`/`KeyError`/`RateLimited` raised from Store methods, caught in the handler and mapped to HTTP status codes.
 
 **Patterns:**
-- **Mechanical Pipeline Gates:** `tools/pipeline.py gate <key>` returns exit code 1 if `approvals.json` lacks approval for any part, immediately stopping downstream prose generation.
-- **Zero-Dash Pre-Distribution Gate:** `tools/build_book.py` scans all HTML files for Unicode `\u2014` and `\u2013`; if detected, distribution copy stops and lists line numbers.
-- **Dependency Isolation:** A blocked claim blocks only its direct dependent passages or visuals; independent stations and topics continue safe progression (`architecture/MASTER-UNIFIED-WEBAPP-AND-BOOK-ARCHITECTURE.md:46`).
-- **Graceful Control Plane Degradation:** If the FastAPI backend (port 8095) is offline, `webapp/src/lib/polityApi.ts` catches the network error, returns `null`, and the webapp falls back to static client-side registries without crashing.
+- `RateLimited` → HTTP 429 with `retry_after_seconds: 60` (`server.py:1430`).
+- `ValueError`/`OSError`/`TypeError` → HTTP 400 (`server.py:1432`).
+- `KeyError` (unknown job in cancel) → HTTP 404 (`server.py:1427`).
+- Auth failure → HTTP 401 (`server.py:1233`).
+- Invalid token/origin → HTTP 403 (`server.py:1351`).
+- Route not found → HTTP 404 (`server.py:1344`, `server.py:1429`).
+- Store read tolerates transient Windows file locks with 5 attempts (`Store.read`, `server.py:322`).
+- Vault failures use fixed, value-free messages (`VaultError`, `secret_vault.py:38`).
+- Free model failures return `_completion('error', ...)` / `_result(...)` with reason, never raise (`free_model_router.py:256`, `free_model_router.py:289`).
 
 ## Cross-Cutting Concerns
 
-**Logging:** File-based, append-only event streams (`events.jsonl`, `checkpoint.json`) and structured markdown audit logs (`14-book-audit.md`, `RETURN.json`).
-**Validation:** Regex-based AST and character scans (`tools/nodash.py`), XML well-formedness checks for SVGs, and cross-source locator verification against physical PDF page limits.
-**Authentication:** Zero remote provider credentials or external authentication required for core static book publishing; all tools execute locally in-workspace.
+**Logging:** Worker output goes to `run/worker.log` via `subprocess.Popen(stdout=log, stderr=subprocess.STDOUT)` (`server.py:603`); server itself prints startup/shutdown lines to stdout. No structured application logging in the handler.
+**Validation:** Input validation in `_start_locked`/`batch_start`/`retry` with typed `ValueError`; route bodies bounded to 0 < length < 64000 (`server.py:1355`); prompt bounds `PROMPT_MAX_CHARS = 14000` (`free_model_router.py:24`).
+**Authentication:** Optional Basic auth (`STEP0_PASSWORD`); same-origin `X-Step0-Token` + `Origin` == `Host` on all POSTs; GET `/` and read endpoints require `auth()` too.
 
 ---
 
-*Architecture analysis: 2026-11-18*
+*Architecture analysis: 2026-11-29*

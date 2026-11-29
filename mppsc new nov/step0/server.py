@@ -17,25 +17,18 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 from worker import atomic_json, capabilities, now
-from free_model_router import route_free_check, route_free_completion
-import secret_vault
-import ide_bridge
+from free_model_router import route_free_check
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 REPO = PROJECT.parent
-if str(PROJECT) not in sys.path:
-    sys.path.insert(0, str(PROJECT))
 
 STEP2_DIR = PROJECT / 'step2'
 if str(STEP2_DIR) not in sys.path:
     sys.path.insert(0, str(STEP2_DIR))
 from step2.service import Step2Service, BusyError, GateError
 
-step2_service = Step2Service(PROJECT)
-
 RUNTIME = PROJECT / 'runtime'
-VAULT_PATH = PROJECT / 'secrets.enc'
 PRECONVERTED_RESEARCH = REPO / 'economy' / 'research'
 PRECONVERTED_MAINS = REPO / 'polity' / 'resource' / 'mains365-2025'
 PRECONVERTED_MIN_BYTES = 25 * 1024
@@ -218,69 +211,9 @@ AI_MD_MAX_BYTES = 2000000
 AI_PDF_SAMPLE_CHARS = 6000
 AI_MD_EXCERPT_CHARS = 3000
 SHEET_MARKER = re.compile(r'^## PDF sheet ([0-9]{1,6})[ \t]*$', re.M)
-AI_MD_REVIEW_MAX_BYTES = 4000000
-AI_REVIEW_MAX_FIXES = 40
-AI_REVIEW_PARAMS = ('edition_source_binding', 'page_accounting', 'text_fidelity',
-                    'artifact_integrity', 'state_recovery', 'figure_coverage')
-AI_REVIEW_SYSTEM = ('You are a strict book-transcript validator. Follow the supplied protocol template exactly. '
-                    'Reply with only one JSON object and no prose. Never claim Owner approval. '
-                    'Never include credentials, keys or unsupported page numbers.')
-AI_REVIEW_PROMPT = PROJECT / 'prompts' / 'step0-validation-prompt.md'
 
 
-class RateLimited(Exception):
-    """A guarded endpoint exceeded its failure budget."""
-
-
-def parse_review(text):
-    """Return (scores, summary, mistakes, question_notes) from a free model reply, or (None, '', [], {})."""
-    body = str(text or '').strip()[:30000]
-    fenced = re.search(r'```(?:json)?\s*(.*?)```', body, re.S | re.I)
-    for candidate in ([fenced.group(1).strip()] if fenced else []) + [body]:
-        try:
-            data = json.loads(candidate)
-        except ValueError:
-            continue
-        if not isinstance(data, dict):
-            continue
-        raw_scores = data.get('scores')
-        if not isinstance(raw_scores, dict):
-            continue
-        scores = {}
-        for name in AI_REVIEW_PARAMS:
-            try:
-                number = int(round(float(raw_scores.get(name))))
-            except (TypeError, ValueError):
-                continue
-            scores[name] = max(0, min(100, number))
-        if len(scores) != len(AI_REVIEW_PARAMS):
-            continue
-        summary = str(data.get('summary') or '')[:600]
-        raw_notes = data.get('question_notes')
-        notes = {}
-        if isinstance(raw_notes, dict):
-            for name in AI_REVIEW_PARAMS:
-                value = raw_notes.get(name)
-                if isinstance(value, str) and value.strip():
-                    notes[name] = value.strip()[:800]
-        raw_mistakes = data.get('mistakes')
-        raw_mistakes = raw_mistakes if isinstance(raw_mistakes, list) else []
-        mistakes = []
-        for item in raw_mistakes[:AI_REVIEW_MAX_FIXES]:
-            if not isinstance(item, dict):
-                continue
-            issue = str(item.get('issue') or '').strip()[:400]
-            fix = str(item.get('suggested_fix') or item.get('fix') or '').strip()[:600]
-            evidence = str(item.get('evidence') or '').strip()[:600]
-            if not issue:
-                continue
-            try:
-                page = max(0, min(99999, int(item.get('page'))))
-            except (TypeError, ValueError):
-                page = 0
-            mistakes.append(dict(page=page, issue=issue, suggested_fix=fix, evidence=evidence))
-        return scores, summary, mistakes, notes
-    return None, '', [], {}
+step2_service = Step2Service(PROJECT)
 
 
 class Store:
@@ -294,30 +227,17 @@ class Store:
         self.verified_outputs = {}
         self.preconverted_cache = None
         self.preconverted_at = 0.0
-        self.preconverted_warming = False
         self.existing_allow = {}
         self.linked_md = {}
         self.text_probe = {}
         self.text_probe_lock = Lock()
-        self.unlocked_secrets = {}
-        self.vault_path = VAULT_PATH
-        self.vault_failures = []
-        self.vault_guard = Lock()
-        self.step1_service = None
         self.closed = False
         self.catalog = self.read(self.storage / 'catalog.json', {})
         self.jobs = self.read(self.storage / 'jobs.json', {})
-        # Never rerun an uncertain job after a server restart; queued work survives it.
+        # Never rerun an uncertain job after a server restart.
         for job in self.jobs.values():
             state = self.read(Path(job['run_dir']) / 'state.json', {})
-            observed = state.get('status', job['status'])
-            if 'QUEUED' in (job['status'], observed):
-                # Keep the job queued for the scheduler. Never launch or interrupt it during init.
-                job['status'] = 'QUEUED'
-                state.update(id=job['id'], book_id=job['book_id'], status='QUEUED', phase='Waiting for a free book worker', md_ready=False)
-                atomic_json(Path(job['run_dir']) / 'state.json', state)
-                continue
-            if observed not in TERMINAL:
+            if state.get('status', job['status']) not in TERMINAL:
                 state.update(id=job['id'], book_id=job['book_id'], status='INTERRUPTED', phase='Server restarted; inspect and retry explicitly', md_ready=False)
                 atomic_json(Path(job['run_dir']) / 'state.json', state)
             job['status'] = state.get('status', job['status'])
@@ -327,38 +247,29 @@ class Store:
 
     @staticmethod
     def read(path, default):
-        """Tolerate short-lived Windows file locks during concurrent worker writes."""
-        for attempt in range(5):
-            try:
-                return json.loads(Path(path).read_text(encoding='utf-8'))
-            except PermissionError:
-                if attempt == 4:
-                    return default
-                time.sleep(0.03)
-            except (FileNotFoundError, json.JSONDecodeError, OSError):
-                return default
-        return default
+        try:
+            return json.loads(Path(path).read_text(encoding='utf-8'))
+        except (FileNotFoundError, json.JSONDecodeError):
+            return default
 
     def _resolve_max_books(self, override):
-        """CLI override wins; otherwise a valid persisted queue size (1-10), else 2."""
+        """CLI override wins; otherwise a valid persisted queue size, else 2."""
         if override is not None:
-            if not isinstance(override, int) or isinstance(override, bool):
-                return 2
-            return max(1, min(10, override))
+            return override
         saved = self.read(self.storage / 'settings.json', {})
         size = saved.get('max_books') if isinstance(saved, dict) else None
-        if isinstance(size, int) and not isinstance(size, bool) and 1 <= size <= 10:
+        if isinstance(size, int) and not isinstance(size, bool) and 1 <= size <= 4:
             return size
         return 2
 
     def set_queue_size(self, size):
-        """Change the concurrent book limit for this process. Running jobs are not interrupted."""
-        if not isinstance(size, int) or isinstance(size, bool) or not 1 <= size <= 10:
-            raise ValueError('Queue size must be an integer between 1 and 10')
+        """Change the concurrent book limit. Running jobs are not interrupted."""
+        if not isinstance(size, int) or isinstance(size, bool) or not 1 <= size <= 4:
+            raise ValueError('Queue size must be an integer between 1 and 4')
         with self.lock:
             self.max_books = size
-        # Session only: the limit is never written back to runtime settings.json.
-        return dict(max_book_workers=size, applies='next scheduling pass', session_only=True, default=2)
+            atomic_json(self.storage / 'settings.json', {'max_books': size})
+        return dict(max_book_workers=size, applies='next scheduling pass')
 
     def scan(self):
         found = {}
@@ -390,20 +301,16 @@ class Store:
             atomic_json(self.storage / 'catalog.json', found)
         return dict(books_found=sum(not b['missing'] for b in found.values()), missing=sum(b['missing'] for b in found.values()), skipped_symlinks=skipped)
 
-    def start(self, book_id, action, engine, language, workers, priority=0, timeout_seconds=5400):
+    def start(self, book_id, action, engine, language, workers):
         with self.lock:
-            return self._start_locked(book_id, action, engine, language, workers, priority, timeout_seconds)
+            return self._start_locked(book_id, action, engine, language, workers)
 
-    def _start_locked(self, book_id, action, engine, language, workers, priority=0, timeout_seconds=5400):
+    def _start_locked(self, book_id, action, engine, language, workers):
         """Queue one book. Caller holds self.lock; this never acquires it."""
         if action not in ('inspect', 'convert') or engine not in ('auto', 'pypdf', 'pymupdf4llm', 'pdfplumber', 'rapidocr', 'tesseract') or language not in ('eng', 'hin', 'hin+eng'):
             raise ValueError('Unsupported action, engine or language')
         if not isinstance(workers, int) or isinstance(workers, bool) or workers not in (1, 2, 3, 4):
             raise ValueError('Choose 1 to 4 OCR page processes per book')
-        if not isinstance(priority, int) or isinstance(priority, bool) or not 0 <= priority <= 100:
-            raise ValueError('Priority must be an integer from 0 to 100')
-        if not isinstance(timeout_seconds, int) or isinstance(timeout_seconds, bool) or not 60 <= timeout_seconds <= 86400:
-            raise ValueError('Timeout must be an integer from 60 to 86400 seconds')
         book = self.catalog.get(book_id)
         if not book or book.get('missing'):
             raise ValueError('Book unavailable. Rescan source folders.')
@@ -424,7 +331,6 @@ class Store:
         run = self.storage / 'runs' / book_id / job_id
         run.mkdir(parents=True)
         job = dict(id=job_id, book_id=book_id, action=action, status='QUEUED', engine=engine, language=language, workers=workers,
-                   priority=priority, timeout_seconds=timeout_seconds,
                    source=book['path'], source_stat=book['source_stat'], run_dir=str(run), storage=str(self.storage), created_at=now())
         atomic_json(run / 'config.json', job)
         atomic_json(run / 'state.json', {**job, 'phase': 'Waiting for a free book worker', 'md_ready': False})
@@ -461,48 +367,6 @@ class Store:
                 reason = skipped[0]['reason'] if skipped else 'No valid book ids'
                 raise ValueError('No valid books to queue: ' + reason)
             return dict(job_ids=job_ids, skipped=skipped, queued=len(job_ids))
-
-    def retry(self, book_id, priority=100):
-        with self.lock:
-            return self._retry_locked(book_id, priority)
-
-    def _retry_locked(self, book_id, priority):
-        if not isinstance(book_id, str) or not book_id:
-            raise ValueError('book_id is required')
-        if not isinstance(priority, int) or isinstance(priority, bool) or not 0 <= priority <= 100:
-            raise ValueError('Priority must be an integer from 0 to 100')
-        book = self.catalog.get(book_id)
-        if not book or book.get('missing'):
-            raise ValueError('Book unavailable. Rescan source folders.')
-        if any(j['book_id'] == book_id and j['status'] not in TERMINAL for j in self.jobs.values()):
-            raise ValueError('This book already has an active or queued job')
-        candidates = [j for j in self.jobs.values() if j['book_id'] == book_id and j.get('status') in ('ERROR', 'INTERRUPTED')]
-        if not candidates:
-            raise ValueError('No failed or interrupted job to retry for this book')
-        latest = max(candidates, key=lambda j: str(j.get('created_at') or ''))
-        workers = latest.get('workers', 2)
-        if not isinstance(workers, int) or isinstance(workers, bool) or workers not in (1, 2, 3, 4):
-            workers = 2
-        return self._start_locked(book_id, latest.get('action', 'convert'), latest.get('engine', 'auto'), latest.get('language', 'eng'), workers, priority, 5400)
-
-    def retry_all(self, book_ids, priority=50):
-        with self.lock:
-            if not isinstance(book_ids, list) or not book_ids:
-                raise ValueError('Select at least one failed or interrupted book')
-            if not isinstance(priority, int) or isinstance(priority, bool) or not 0 <= priority <= 100:
-                raise ValueError('Priority must be an integer from 0 to 100')
-            job_ids = []
-            skipped = []
-            seen = set()
-            for book_id in book_ids:
-                if not isinstance(book_id, str) or not book_id or book_id in seen:
-                    continue
-                seen.add(book_id)
-                try:
-                    job_ids.append(self._retry_locked(book_id, priority))
-                except (ValueError, OSError) as e:
-                    skipped.append(dict(book_id=book_id, reason=str(e)))
-            return dict(job_ids=job_ids, skipped=skipped, queued=len(job_ids), duplicate_skipped=len(skipped))
 
     def cancel(self, job_id):
         with self.lock:
@@ -583,11 +447,10 @@ class Store:
             with self.lock:
                 for jid, process in list(self.processes.items()):
                     code = process.poll()
-                    timeout_seconds = int(self.jobs[jid].get('timeout_seconds') or 5400)
-                    if code is None and time.monotonic() - getattr(process, 'launched_at', time.monotonic()) > timeout_seconds:
+                    if code is None and time.monotonic() - getattr(process, 'launched_at', time.monotonic()) > 1800:
                         stop_worker(process)
                         state = self.read(Path(self.jobs[jid]['run_dir']) / 'state.json', {})
-                        state.update(status='ERROR', error='Book worker reached the ' + str(timeout_seconds // 60) + '-minute safety limit. Evidence preserved; retry explicitly.', md_ready=False)
+                        state.update(status='ERROR', error='Book worker reached the 30-minute safety limit. Evidence preserved; retry explicitly.', md_ready=False)
                         atomic_json(Path(self.jobs[jid]['run_dir']) / 'state.json', state)
                     if code is not None:
                         job = self.jobs[jid]
@@ -598,8 +461,7 @@ class Store:
                         job['status'] = state['status']
                         del self.processes[jid]
                         atomic_json(self.storage / 'jobs.json', self.jobs)
-                launchable = sorted(self.jobs.items(), key=lambda item: (-int(item[1].get('priority') or 0), str(item[1].get('created_at') or ''), item[0]))
-                for jid, job in launchable:
+                for jid, job in self.jobs.items():
                     if len(self.processes) >= self.max_books:
                         break
                     if job['status'] != 'QUEUED':
@@ -618,7 +480,7 @@ class Store:
                     atomic_json(self.storage / 'jobs.json', self.jobs)
             time.sleep(.3)
 
-    def public_job(self, job, light=False):
+    def public_job(self, job):
         run = Path(job['run_dir'])
         state = self.read(run / 'state.json', {})
         fields = ['id', 'book_id', 'action', 'status', 'phase', 'pid', 'started_at', 'finished_at', 'page_count', 'pages_done',
@@ -626,19 +488,11 @@ class Store:
                   'md_file', 'md_sha256', 'md_backup_verified', 'engine', 'language', 'worker_limit', 'completed_pages', 'error', 'errors',
                   'figures', 'figures_skipped', 'native_engine', 'layout_page_count', 'warnings', 'engine_used']
         output = {k: state[k] for k in fields if k in state}
-        output.update(id=job['id'], book_id=job['book_id'], created_at=job['created_at'],
-                      workers=int(job.get('workers') or 2), priority=int(job.get('priority') or 0),
-                      timeout_seconds=int(job.get('timeout_seconds') or 5400))
+        output.update(id=job['id'], book_id=job['book_id'], created_at=job['created_at'])
         # Status follows a real worker state; QUEUED -> RUNNING launch race is explicit.
         if output.get('status') == 'QUEUED' and job['id'] in self.processes:
             output['phase'] = 'Python process launched; awaiting first worker event'
         workers = []
-        if light:
-            output['page_workers'] = []
-            output.update(self.progress(output, {}, []))
-            output['active_page_processes'] = 0
-            output['active_book_process'] = job['id'] in self.processes
-            return output
         for p in sorted((run / 'ocr').glob('*.json')):
             ps = self.read(p, {})
             if output.get('status') in TERMINAL and ps.get('status') == 'RUNNING':
@@ -693,29 +547,6 @@ class Store:
                     remaining_pages=max(0, page_count - done - len(working)),
                     page_routes={str(page): route for page, route in sorted(routes.items())})
 
-    def _preconverted_fast_locked(self):
-        """Return cached discovery and warm it in the background; never block the queue snapshot."""
-        if self.preconverted_cache is not None and time.monotonic() - self.preconverted_at < PRECONVERTED_TTL:
-            return self.preconverted_cache
-        if not self.preconverted_warming:
-            self.preconverted_warming = True
-            Thread(target=self._warm_preconverted, daemon=True).start()
-        return self.preconverted_cache or []
-
-    def _warm_preconverted(self):
-        try:
-            entries, allowlist, links = discover_preconverted(list(self.catalog.values()), self.roots)
-        except Exception:
-            with self.lock:
-                self.preconverted_warming = False
-            return
-        with self.lock:
-            self.preconverted_cache = entries
-            self.existing_allow = allowlist
-            self.linked_md = links
-            self.preconverted_at = time.monotonic()
-            self.preconverted_warming = False
-
     def _preconverted_locked(self):
         if self.preconverted_cache is not None and time.monotonic() - self.preconverted_at < PRECONVERTED_TTL:
             return self.preconverted_cache
@@ -747,25 +578,10 @@ class Store:
             raise ValueError('Unknown pre-converted MD')
         return real
 
-    def step1(self):
-        if self.step1_service is None:
-            from step1.service import Step1Service
-            self.step1_service = Step1Service(self)
-        return self.step1_service
-
-    def jobs_snapshot(self):
-        """Fast queue payload: status and progress only, no page ledgers or checksum work."""
-        with self.lock:
-            jobs = [self.public_job(j, light=True) for j in self.jobs.values()]
-            return dict(jobs=jobs, queued=sum(j.get('status') == 'QUEUED' for j in jobs),
-                        active=sum(j.get('status') == 'RUNNING' for j in jobs), updated_at=now())
-
     def snapshot(self):
         with self.lock:
-            # Only live jobs need page ledgers in the main snapshot. Terminal history is light
-            # so a large queue cannot hold the lock and starve the dashboard.
-            jobs = [self.public_job(j, light=(j.get('status') not in ('RUNNING', 'QUEUED'))) for j in self.jobs.values()]
-            preconverted = self._preconverted_fast_locked()
+            jobs = [self.public_job(j) for j in self.jobs.values()]
+            preconverted = self._preconverted_locked()
             linked = self.linked_md
             books = []
             for book in self.catalog.values():
@@ -907,205 +723,6 @@ class Store:
         if result['status'] != 'ok':
             output['reason'] = result.get('reason') or ''
         return output
-
-    def vault_status(self):
-        """Vault names and lock state only. Never returns a secret or the passphrase."""
-        info = secret_vault.status(self.vault_path)
-        with self.lock:
-            unlocked = sorted(self.unlocked_secrets)
-        providers = [name for name in info.get('entries', []) if name in secret_vault.PROVIDER_KEYS]
-        info.update(unlocked=bool(unlocked), unlocked_entries=unlocked, providers=providers,
-                    unlocked_providers=[name for name in unlocked if name in secret_vault.PROVIDER_KEYS],
-                    hint='' if info.get('configured') else 'Run python secret_vault.py init to create the vault.')
-        return info
-
-    def vault_unlock(self, passphrase):
-        """Decrypt into RAM only. Five failed attempts per minute, then HTTP 429."""
-        if not isinstance(passphrase, str) or not passphrase:
-            raise ValueError('Enter the vault passphrase.')
-        now_mono = time.monotonic()
-        with self.vault_guard:
-            self.vault_failures = [stamp for stamp in self.vault_failures if now_mono - stamp < 60]
-            if len(self.vault_failures) >= 5:
-                raise RateLimited('Too many failed vault attempts. Wait 60 seconds before retrying.')
-        try:
-            entries = secret_vault.unlock(self.vault_path, passphrase)
-        except secret_vault.VaultError as error:
-            with self.vault_guard:
-                self.vault_failures.append(time.monotonic())
-            raise ValueError(str(error)) from None
-        with self.vault_guard:
-            self.vault_failures = []
-        with self.lock:
-            self.unlocked_secrets = dict(entries)
-        return self.vault_status()
-
-    def vault_lock(self):
-        """Wipe every secret from RAM. The encrypted file is untouched."""
-        with self.lock:
-            self.unlocked_secrets = {}
-        return self.vault_status()
-
-    def secrets_snapshot(self):
-        with self.lock:
-            return dict(self.unlocked_secrets)
-
-    def _figure_context(self, run):
-        payload = self.read(Path(run) / 'figures.json', {})
-        figures = payload.get('figures') if isinstance(payload, dict) else []
-        figures = figures if isinstance(figures, list) else []
-        pages = []
-        for item in figures:
-            if isinstance(item, dict):
-                try:
-                    pages.append(int(item.get('page')))
-                except (TypeError, ValueError):
-                    continue
-        skipped = payload.get('skipped', 0) if isinstance(payload, dict) else 0
-        return dict(count=len(figures), skipped=int(skipped or 0), pages=sorted(set(pages))[:12])
-
-    def ai_review(self, book_id, model=None):
-        """Score a Markdown conversion against a bounded PDF sample with one verified free model. Read only."""
-        if not isinstance(book_id, str) or not book_id:
-            raise ValueError('book_id is required')
-        if model is not None and (not isinstance(model, str) or len(model) > 240):
-            raise ValueError('model selector is invalid')
-        md_path = self._check_md(book_id)
-        source = self.book_pdf(book_id)
-        book = self.catalog[book_id]
-        with md_path.open('rb') as handle:
-            raw = handle.read(AI_MD_REVIEW_MAX_BYTES + 1)
-        truncated = len(raw) > AI_MD_REVIEW_MAX_BYTES
-        md_text = raw[:AI_MD_REVIEW_MAX_BYTES].decode('utf-8', errors='replace')
-        sheets = sorted({int(number) for number in SHEET_MARKER.findall(md_text)})
-        pdf = self._pdf_sample(source)
-        figures = self._figure_context(md_path.parent)
-        pages = pdf['page_count']
-        findings = []
-        if truncated:
-            findings.append('Markdown is larger than 4 MB; only its first 4 MB was scored.')
-        if pdf['error']:
-            findings.append(pdf['error'])
-        if pages is not None:
-            if not sheets:
-                findings.append('PDF has ' + str(pages) + ' pages; Markdown has no PDF sheet markers.')
-            else:
-                present = set(sheets)
-                missing = [page for page in range(1, pages + 1) if page not in present]
-                extra = [page for page in sheets if page > pages]
-                if not missing and not extra:
-                    findings.append('Page count matches: ' + str(pages) + ' PDF pages and ' + str(len(sheets)) + ' sheet markers.')
-                else:
-                    findings.append('PDF has ' + str(pages) + ' pages; Markdown has ' + str(len(sheets)) + ' markers (highest ' + str(sheets[-1]) + ').')
-                    if missing and not truncated:
-                        findings.append('Missing sheets: ' + ', '.join(map(str, missing[:25])) + (' and more' if len(missing) > 25 else ''))
-                    if extra:
-                        findings.append('Markers beyond the page count: ' + ', '.join(map(str, extra[:15])))
-        if figures['count'] == 0:
-            findings.append('No extracted figures are attached to this Markdown run.')
-        if not AI_REVIEW_PROMPT.is_file():
-            raise ValueError('The Step 0 validation prompt template is missing.')
-        template = AI_REVIEW_PROMPT.read_text(encoding='utf-8')
-        replacements = {
-            '{{BOOK_TITLE}}': book['title'],
-            '{{PDF_PAGE_COUNT}}': str(pages) if pages is not None else 'unknown',
-            '{{SHEET_MARKER_COUNT}}': str(len(sheets)),
-            '{{FIGURE_COUNT}}': str(figures['count']),
-            '{{FIGURE_SKIPPED}}': str(figures['skipped']),
-            '{{SOURCE_BINDING}}': 'source sha256 ' + str(book.get('source_sha256') or 'not recorded'),
-            '{{DETERMINISTIC_FINDINGS}}': '\n'.join('- ' + item for item in findings) or '- None supplied.',
-            '{{PDF_SAMPLE}}': pdf['text'] or '[no PDF text sample]',
-            '{{MARKDOWN_EXCERPT}}': md_text[:AI_MD_EXCERPT_CHARS],
-        }
-        prompt = template
-        for label, value in replacements.items():
-            prompt = prompt.replace(label, str(value))
-        if len(prompt) > 14000:
-            prompt = prompt[:13990] + '\n[truncated]'
-        result = route_free_completion(prompt, self.secrets_snapshot(), AI_REVIEW_SYSTEM, preferred=model)
-        output = dict(book_id=book_id, title=book['title'], status=result['status'], provider=result['provider'],
-                      model_used=result['model_used'], cost_verified='free_only', reviewed_at=now(),
-                      page_count=pages, sheet_markers=len(sheets), figures=figures, findings=findings[:40],
-                      scores=None, total_score=None, verdict=None, summary='', mistakes=[], question_notes={},
-                      reason=result.get('reason') or '')
-        if result['status'] != 'ok':
-            return output
-        scores, summary, mistakes, notes = parse_review(result['text'])
-        if scores is None:
-            output.update(status='error', reason='The free model reply was not valid review JSON; nothing was saved.')
-            return output
-        total = round(sum(scores.values()) / len(scores))
-        if min(scores.values()) < 50:
-            verdict = 'RECHECK'
-        elif total >= 85:
-            verdict = 'READY'
-        elif total >= 70:
-            verdict = 'NEEDS_REVIEW'
-        else:
-            verdict = 'RECHECK'
-        output.update(scores=scores, total_score=total, summary=summary, mistakes=mistakes,
-                      question_notes=notes, verdict=verdict)
-        return output
-
-    def ai_review_models(self):
-        from free_model_router import free_model_options
-        return free_model_options(self.secrets_snapshot())
-
-    def ai_apply(self, book_id, approved_fixes):
-        """Copy the MD and append only user-approved corrections. book.md is never modified."""
-        if not isinstance(book_id, str) or not book_id:
-            raise ValueError('book_id is required')
-        if not isinstance(approved_fixes, list) or not approved_fixes:
-            raise ValueError('approved_fixes must be a non-empty list')
-        if len(approved_fixes) > 200:
-            raise ValueError('Too many corrections in one request')
-        fixes = []
-        for item in approved_fixes:
-            if not isinstance(item, dict):
-                raise ValueError('Each correction must be an object')
-            text = str(item.get('suggested_fix') or item.get('fix') or '').strip()
-            if not text:
-                continue
-            try:
-                page = max(0, min(99999, int(item.get('page'))))
-            except (TypeError, ValueError):
-                page = 0
-            fixes.append(dict(page=page, text=' '.join(text.split())[:2000]))
-        if not fixes:
-            raise ValueError('No correction text was supplied')
-        md_path = self._check_md(book_id)
-        if md_path.stat().st_size > AI_MD_REVIEW_MAX_BYTES:
-            raise ValueError('Markdown is too large to copy safely')
-        text = md_path.read_text(encoding='utf-8', errors='replace')
-        headings = list(SHEET_MARKER.finditer(text))
-        by_page = {int(match.group(1)) for match in headings}
-        pieces = []
-        applied = 0
-        cursor = 0
-        for index, match in enumerate(headings):
-            page = int(match.group(1))
-            section_end = headings[index + 1].start() if index + 1 < len(headings) else len(text)
-            pieces.append(text[cursor:section_end])
-            cursor = section_end
-            for fix in [item for item in fixes if item['page'] == page]:
-                pieces.append('> [USER_APPROVED_AI_CORRECTION] page ' + str(page) + ': ' + fix['text'] + '\n\n')
-                applied += 1
-        pieces.append(text[cursor:])
-        new_text = ''.join(pieces)
-        unmatched = [item for item in fixes if item['page'] not in by_page]
-        if unmatched:
-            new_text = new_text.rstrip('\n') + '\n\n#### User-approved AI corrections\n\n'
-            for fix in unmatched:
-                new_text += '> [USER_APPROVED_AI_CORRECTION] page ' + str(fix['page']) + ': ' + fix['text'] + '\n'
-                applied += 1
-        target = md_path.with_name(md_path.stem + '.reviewed.md')
-        if target.exists():
-            target = md_path.with_name(md_path.stem + '.reviewed-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S') + '.md')
-        temp = target.with_name(target.name + '.tmp')
-        temp.write_text(new_text, encoding='utf-8')
-        os.replace(temp, target)
-        return dict(book_id=book_id, applied=applied, skipped=len(fixes) - applied, reviewed_path=str(target),
-                    original_path=str(md_path), tag='[USER_APPROVED_AI_CORRECTION]', bytes=target.stat().st_size)
 
     def artifact(self, job_id, kind):
         job = self.jobs.get(job_id)
@@ -1266,48 +883,8 @@ def build_handler(store):
                 return self.output(200, body.encode(), 'text/html; charset=utf-8')
             if url.path == '/api/state':
                 return self.output(200, store.snapshot())
-            if url.path == '/api/jobs':
-                return self.output(200, store.jobs_snapshot())
             if url.path == '/api/tools':
                 return self.output(200, capabilities() | {'password_protected': bool(password), 'offline': True})
-            if url.path == '/api/ide/targets':
-                return self.output(200, ide_bridge.list_targets())
-            if url.path == '/api/ai-review/models':
-                return self.output(200, store.ai_review_models())
-            if url.path == '/api/step1/state':
-                try:
-                    return self.output(200, store.step1().state())
-                except Exception as e:
-                    return self.output(500, {'error': str(e)})
-            if url.path == '/api/step1/node':
-                args = parse_qs(url.query)
-                try:
-                    return self.output(200, store.step1().node(args.get('id', [''])[0]))
-                except KeyError as e:
-                    return self.output(404, {'error': str(e)})
-                except Exception as e:
-                    return self.output(400, {'error': str(e)})
-            if url.path == '/api/step1/export/file':
-                args = parse_qs(url.query)
-                try:
-                    path = store.step1().packet_file(args.get('name', [''])[0])
-                except ValueError as e:
-                    return self.output(404, {'error': str(e)})
-                mime = 'application/json; charset=utf-8' if path.suffix == '.json' else 'text/markdown; charset=utf-8'
-                return self.output(200, path.read_bytes(), mime, path.name if args.get('download') == ['1'] else None)
-            if url.path == '/api/step1/export':
-                try:
-                    return self.output(200, store.step1().export())
-                except Exception as e:
-                    return self.output(400, {'error': str(e)})
-            if url.path == '/api/step2/state':
-                args = parse_qs(url.query)
-                try:
-                    return self.output(200, step2_service.get_state(args.get('book_id', [''])[0]))
-                except ValueError as e:
-                    return self.output(400, {'error': str(e)})
-            if url.path == '/api/vault/status':
-                return self.output(200, store.vault_status())
             if url.path == '/api/book-pdf':
                 args = parse_qs(url.query)
                 try:
@@ -1354,6 +931,12 @@ def build_handler(store):
                 except OSError:
                     return self.output(404, {'error': 'Unknown pre-converted MD'})
                 return self.output(200, dict(text=data.decode('utf-8', errors='replace'), truncated=truncated, bytes=size, path=str(path)))
+            if url.path == '/api/step2/state':
+                args = parse_qs(url.query)
+                try:
+                    return self.output(200, step2_service.get_state(args.get('book_id', [''])[0]))
+                except ValueError as e:
+                    return self.output(400, {'error': str(e)})
             return self.output(404, {'error': 'Not found'})
 
         def do_POST(self):
@@ -1365,9 +948,7 @@ def build_handler(store):
                 return self.output(403, {'error': 'Invalid same-origin request token'})
             try:
                 length = int(self.headers.get('Content-Length', '0'))
-                if length <= 0:
-                    raise ValueError('Invalid request size')
-                if length >= 64000:
+                if not 0 < length < 12000:
                     return self.output(413, {'error': 'Request body too large'})
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
@@ -1377,88 +958,22 @@ def build_handler(store):
                 if self.path == '/api/check-images':
                     return self.output(200, store.check_images(data.get('book_id')))
                 if self.path == '/api/start':
-                    job = store.start(data.get('book_id'), data.get('action'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2), data.get('priority', 0), data.get('timeout_seconds', 5400))
+                    job = store.start(data.get('book_id'), data.get('action'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2))
                     return self.output(202, {'job_id': job})
                 if self.path == '/api/batch-start':
                     result = store.batch_start(data.get('book_ids'), data.get('action', 'convert'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2))
                     return self.output(202, result)
-                if self.path == '/api/retry':
-                    job = store.retry(data.get('book_id'), data.get('priority', 100))
-                    return self.output(202, {'job_id': job})
-                if self.path == '/api/retry-all':
-                    result = store.retry_all(data.get('book_ids'), data.get('priority', 50))
-                    return self.output(202, result)
                 if self.path == '/api/ai-diff-check':
                     return self.output(200, store.ai_diff_check(data.get('book_id')))
-                if self.path == '/api/step1/build':
-                    try:
-                        include_ai = data.get('include_ai', False)
-                        if not isinstance(include_ai, bool):
-                            raise ValueError('include_ai must be true or false')
-                        result = store.step1().build(data.get('book_id') or None, include_ai, data.get('model') or None)
-                        return self.output(200, result)
-                    except Exception as e:
-                        if e.__class__.__name__ == 'Step1Busy':
-                            return self.output(409, {'error': str(e)})
-                        return self.output(400, {'error': str(e)})
-                if self.path == '/api/step1/ai-draft':
-                    try:
-                        model = data.get('model') or None
-                        return self.output(200, store.step1().build(data.get('book_id') or None, True, model))
-                    except Exception as e:
-                        if e.__class__.__name__ == 'Step1Busy':
-                            return self.output(409, {'error': str(e)})
-                        return self.output(400, {'error': str(e)})
-                if self.path == '/api/ide/dispatch':
-                    try:
-                        return self.output(200, ide_bridge.dispatch(store, data))
-                    except Exception as e:
-                        return self.output(400, {'error': str(e)})
-                if self.path == '/api/step1/export':
-                    try:
-                        return self.output(200, store.step1().export())
-                    except Exception as e:
-                        return self.output(400, {'error': str(e)})
-                if self.path == '/api/step2/build':
-                    try:
-                        build_id = step2_service.start_build(data.get('book_id') or None)
-                        return self.output(202, {'build_id': build_id})
-                    except BusyError as e:
-                        return self.output(409, {'error': str(e)})
-                    except GateError as e:
-                        return self.output(400, {'error': str(e)})
-                    except ValueError as e:
-                        return self.output(400, {'error': str(e)})
-                if self.path == '/api/step2/ai-place':
-                    try:
-                        proposal = step2_service.run_ai_map(data.get('book_id') or None, data.get('lane') or '', data.get('prompt_text') or '')
-                        return self.output(200, proposal)
-                    except GateError as e:
-                        return self.output(400, {'error': str(e)})
-                    except ValueError as e:
-                        return self.output(400, {'error': str(e)})
-                if self.path == '/api/step2/export':
-                    try:
-                        packet = step2_service.export_station(data.get('book_id') or None)
-                        return self.output(200, packet, 'application/octet-stream', 'station-packet.json')
-                    except BusyError as e:
-                        return self.output(409, {'error': str(e)})
-                    except GateError as e:
-                        return self.output(400, {'error': str(e)})
-                    except ValueError as e:
-                        return self.output(400, {'error': str(e)})
-                if self.path == '/api/ai-review':
-                    return self.output(200, store.ai_review(data.get('book_id'), data.get('model') or None))
-                if self.path == '/api/ai-review/apply':
-                    return self.output(200, store.ai_apply(data.get('book_id'), data.get('approved_fixes')))
-                if self.path == '/api/vault/unlock':
-                    return self.output(200, store.vault_unlock(data.get('passphrase')))
-                if self.path == '/api/vault/lock':
-                    return self.output(200, store.vault_lock())
                 if self.path == '/api/queue-size':
                     return self.output(200, store.set_queue_size(data.get('size')))
                 if self.path == '/api/settings':
-                    return self.output(200, store.set_queue_size(data.get('max_book_workers')))
+                    val = data.get('max_book_workers')
+                    if not isinstance(val, int) or isinstance(val, bool) or not 1 <= val <= 16:
+                        raise ValueError('max_book_workers must be an integer between 1 and 16')
+                    with store.lock:
+                        store.max_books = val
+                    return self.output(200, {'max_book_workers': store.max_books})
                 if self.path == '/api/convert-text-only':
                     return self.output(202, store.convert_text_only(bool(data.get('dry_run'))))
                 if self.path == '/api/cancel':
@@ -1469,9 +984,35 @@ def build_handler(store):
                         return self.output(200, store.cancel(job_id))
                     except KeyError:
                         return self.output(404, {'error': 'Unknown job'})
+                if self.path == '/api/step2/build':
+                    try:
+                        build_id = step2_service.start_build(data.get('book_id'))
+                        return self.output(202, {'build_id': build_id, 'acceptance': False, 'step3_status': 'HELD'})
+                    except GateError as e:
+                        return self.output(400, {'error': str(e)})
+                    except BusyError:
+                        return self.output(409, {'error': 'build or export already running'})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step2/ai-place':
+                    try:
+                        proposal = step2_service.run_ai_map(data.get('book_id'), data.get('lane'), data.get('prompt', ''))
+                        return self.output(200, proposal)
+                    except GateError as e:
+                        return self.output(400, {'error': str(e)})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step2/export':
+                    try:
+                        packet = step2_service.export_station(data.get('book_id'))
+                        return self.output(200, packet, attachment='station-packet.json')
+                    except GateError as e:
+                        return self.output(400, {'error': str(e)})
+                    except BusyError:
+                        return self.output(409, {'error': 'build or export already running'})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
                 return self.output(404, {'error': 'Not found'})
-            except RateLimited as e:
-                return self.output(429, {'error': str(e), 'retry_after_seconds': 60})
             except (ValueError, OSError, TypeError) as e:
                 return self.output(400, {'error': str(e)})
     return Handler
@@ -1482,10 +1023,8 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, default=8090)
     parser.add_argument('--source-root', action='append', default=[])
     parser.add_argument('--storage', default=str(PROJECT / 'runtime' / 'step0'))
-    parser.add_argument('--book-workers', type=int, default=None, help='Optional startup cap (1-10); the in-app default is 2 and values outside 1-10 are clamped.')
+    parser.add_argument('--book-workers', type=int, choices=[1, 2, 3, 4], default=None)
     args = parser.parse_args()
-    if args.book_workers is not None and not 1 <= args.book_workers <= 10:
-        print('Requested --book-workers ' + str(args.book_workers) + ' is outside the supported 1-10 range; clamping to ' + str(max(1, min(10, args.book_workers))) + '.', flush=True)
     roots = [Path(s) for s in args.source_root] or [PROJECT / 'sources' / 'pdfs']
     lock_path = Path(args.storage).resolve() / 'server.lock'
     lock_path.parent.mkdir(parents=True, exist_ok=True)
