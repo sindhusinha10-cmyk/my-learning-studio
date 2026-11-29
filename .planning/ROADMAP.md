@@ -29,6 +29,7 @@ A milestone-driven roadmap to complete the Modern Indian History publication pro
   - [x] Enforce A4 `@media print` CSS rules (1.5cm margins, `break-inside: avoid`).
   - [x] Verify green production build (`npm run build` exits with code 0).
 - [x] **Phase 1.4: Forensic Gate F Sign-Off**
+- [ ] **Phase 6: Step 0 UI - Enhanced Book Production Console: Upgrade the Step 0 FastAPI webapp with split-screen PDF+MD viewer, multi-book batch queue with parallel processing visualization, improved metric cards showing book conversion progress, per-subject progress bars, and live page-tile strip during conversion**
   - [x] Zero-dash lint: `tools/nodash.py` PASS (0 em-dashes, 0 en-dashes).
   - [x] Claim Evidence Table verification: 373 claims cataloged.
   - [x] Chief 2 final sign-off.
@@ -60,6 +61,16 @@ A milestone-driven roadmap to complete the Modern Indian History publication pro
 - [ ] Regional tribal revolt map SVG for Central India.
 - [ ] Profiles of MP tribal freedom fighters.
 - [ ] WebApp integration.
+
+### Phase 6: Step 0 UI - Enhanced Book Production Console: Upgrade the Step 0 FastAPI webapp with split-screen PDF+MD viewer, multi-book batch queue with parallel processing visualization, improved metric cards showing book conversion progress, per-subject progress bars, and live page-tile strip during conversion
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 5
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 6 to break down)
 
 ---
 
