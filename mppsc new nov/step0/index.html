@@ -176,6 +176,15 @@ th{color:var(--muted);font-size:10px;text-transform:uppercase}
 .batchtab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:750;cursor:pointer;line-height:1.2}
 .batchtab:hover:not(.active){border-color:var(--green)}
 .batchtab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.batcharchived{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.batcharchived>summary{cursor:pointer;padding:14px 16px;font-size:12px;font-weight:750;color:#355063;background:#fbfdfe;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.batcharchived>summary::-webkit-details-marker{display:none}
+.batcharchived>summary::before{content:"▸";font-size:10px;color:var(--muted);margin-right:8px;flex:0 0 auto}
+.batcharchived[open]>summary::before{content:"▾"}
+.batcharchived>summary .archivedmeta{font-size:11px;color:var(--muted);font-weight:650}
+.batcharchived .batchrow{background:#fff}
+.batcharchived .batchrow:last-child{border-bottom:0}
+.batcharchivednote{padding:0 16px 12px;font-size:11px;color:var(--muted);background:#fbfdfe;border-bottom:1px solid var(--line)}
 details{margin:16px 0}
 summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .root{overflow-wrap:anywhere;font:11px/1.7 ui-monospace,monospace}
@@ -616,6 +625,11 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
     <div class="batchcounts" id="batch-counts"></div>
     <div class="batchretrybar" id="batch-actions" hidden></div>
     <div class="batchlist" id="batch-list"></div>
+    <details id="batch-archived" class="batcharchived" hidden>
+      <summary id="batch-archived-summary"></summary>
+      <div id="batch-archived-note" class="batcharchivednote"></div>
+      <div id="batch-archived-list"></div>
+    </details>
   </section>
   <section id="view-step1" class="view" hidden aria-label="Book structure">
     <div class="topline">
@@ -1419,6 +1433,10 @@ function renderBatchActions(visible) {
 function renderBatch() {
   const list = $("batch-list");
   if (!list) return;
+  const archivedBox = $("batch-archived");
+  const archivedList = $("batch-archived-list");
+  const archivedSummary = $("batch-archived-summary");
+  const archivedNote = $("batch-archived-note");
   const order = { RUNNING: 0, QUEUED: 1, ERROR: 2, INTERRUPTED: 3, COMPLETED: 4 };
   const jobs = snapshot.jobs.slice().sort((a, b) => {
     const rank = (order[a.status] ?? 9) - (order[b.status] ?? 9);
@@ -1427,6 +1445,25 @@ function renderBatch() {
   const counts = { QUEUED: 0, RUNNING: 0, COMPLETED: 0, ERROR: 0, INTERRUPTED: 0 };
   for (const job of jobs) counts[job.status] = (counts[job.status] || 0) + 1;
   renderQueueControls();
+
+  const jobTimeKey = (job) => String((job && (job.created_at || job.id)) || "");
+  const latestReadyByBook = new Map();
+  for (const job of jobs) {
+    if (job.status !== "COMPLETED" || !job.md_ready) continue;
+    const bookId = String(job.book_id || "");
+    if (!bookId) continue;
+    const key = jobTimeKey(job);
+    const prev = latestReadyByBook.get(bookId);
+    if (!prev || key.localeCompare(prev) > 0) latestReadyByBook.set(bookId, key);
+  }
+  const isSupersededIssue = (job) => {
+    if (!job || (job.status !== "ERROR" && job.status !== "INTERRUPTED")) return false;
+    const bookId = String(job.book_id || "");
+    const readyKey = latestReadyByBook.get(bookId);
+    if (!readyKey) return false;
+    return jobTimeKey(job).localeCompare(readyKey) < 0;
+  };
+
   const completedJobs = jobs.filter((job) => job.status === "COMPLETED");
   const completedPages = completedJobs.reduce((sum, job) => sum + (Number(job.done_pages) || Number(job.pages_done) || 0), 0);
   const completedTotal = completedJobs.reduce((sum, job) => sum + (Number(job.page_count) || 0), 0);
@@ -1445,25 +1482,30 @@ function renderBatch() {
     button.onclick = () => { batchFilter = value; batchKey = ""; renderBatch(); };
     return button;
   }));
-  const visible = batchFilter === "ALL" ? jobs :
-    jobs.filter((job) => job.status === batchFilter);
+
+  const filterMatches = (job) => batchFilter === "ALL" || job.status === batchFilter;
+  const visible = jobs.filter(filterMatches);
+  const canRenderArchived = Boolean(archivedBox && archivedList && archivedSummary && archivedNote);
+  const archivedVisible = canRenderArchived ? visible.filter(isSupersededIssue) : [];
+  const mainVisible = canRenderArchived ? visible.filter((job) => !isSupersededIssue(job)) : visible.slice();
   const filterLabel = (tabs.find(([value]) => value === batchFilter) || ["", "jobs"])[1].toLowerCase();
   const summary = $("batch-summary");
   const donePct = completedTotal ? Math.round((100 * completedPages) / completedTotal) : 0;
   summary.replaceChildren();
   summary.append(document.createTextNode("Completed: " + completedJobs.length + " job(s) | "),
     E("b", donePct + "% (" + completedPages + " / " + completedTotal + " pages)", "pct"),
-    document.createTextNode(batchFilter === "ALL" ? "" : " Showing " + visible.length + " " + filterLabel + " job(s)."));
-  renderBatchActions(visible);
-  const key = batchFilter + "|" + visible.map((job) => [job.id, job.status, job.pages_done || 0, job.done_pages || 0, job.page_count || 0, job.percent || 0, (job.working_pages || []).join(","), job.md_ready ? 1 : 0].join(":")).join("|");
+    document.createTextNode(batchFilter === "ALL" ? "" : " Showing " + mainVisible.length + " " + filterLabel + " job(s)."));
+  if (archivedVisible.length) {
+    summary.append(document.createTextNode(" Archived " + archivedVisible.length + " superseded run(s)."));
+  }
+  renderBatchActions(mainVisible);
+
+  const archivedKey = archivedVisible.map((job) => [job.id, job.status, job.book_id, job.created_at || "", job.pages_done || 0, job.done_pages || 0, job.page_count || 0, job.percent || 0, (job.working_pages || []).join(","), job.md_ready ? 1 : 0, job.phase || "", job.error || ""].join(":")).join("|");
+  const key = batchFilter + "|" + mainVisible.map((job) => [job.id, job.status, job.pages_done || 0, job.done_pages || 0, job.page_count || 0, job.percent || 0, (job.working_pages || []).join(","), job.md_ready ? 1 : 0, job.phase || "", job.error || ""].join(":")).join("|") + "||archived|" + archivedKey;
   if (key === batchKey) return;
   batchKey = key;
-  list.replaceChildren();
-  if (!visible.length) {
-    list.append(E("div", jobs.length ? "No " + filterLabel.toLowerCase() + " jobs in this queue." : "No jobs yet. Select one or more books in the library and convert them.", "emptybar muted"));
-    return;
-  }
-  for (const job of visible) {
+
+  function appendBatchRow(target, job) {
     const book = snapshot.books.find((item) => item.id === job.book_id);
     const row = E("div", undefined, "batchrow");
     const main = E("div");
@@ -1517,7 +1559,35 @@ function renderBatch() {
       actions.append(open);
     }
     row.append(main, progressWrap, actions);
-    list.append(row);
+    target.append(row);
+  }
+
+  list.replaceChildren();
+  if (!mainVisible.length) {
+    list.append(E("div", jobs.length ? (archivedVisible.length ? "No active " + filterLabel.toLowerCase() + " jobs in the main queue. Superseded runs are archived below." : "No " + filterLabel.toLowerCase() + " jobs in this queue.") : "No jobs yet. Select one or more books in the library and convert them.", "emptybar muted"));
+  } else {
+    for (const job of mainVisible) appendBatchRow(list, job);
+  }
+
+  if (archivedBox && archivedList && archivedSummary && archivedNote) {
+    if (!archivedVisible.length) {
+      archivedBox.hidden = true;
+      archivedBox.open = false;
+      archivedSummary.replaceChildren();
+      archivedNote.textContent = "";
+      archivedList.replaceChildren();
+    } else {
+      const wasOpen = archivedBox.open;
+      archivedBox.hidden = false;
+      archivedSummary.replaceChildren(
+        document.createTextNode("Archived / Superseded Runs"),
+        E("span", String(archivedVisible.length) + " run(s)", "archivedmeta")
+      );
+      archivedNote.textContent = "Older failed or interrupted runs for books that already have a newer completed, MD-ready job. History is preserved here; retry only if you need to investigate or rerun that older attempt.";
+      archivedList.replaceChildren();
+      for (const job of archivedVisible) appendBatchRow(archivedList, job);
+      archivedBox.open = wasOpen;
+    }
   }
 }
 
@@ -1732,6 +1802,7 @@ function renderVault() {
     providers.append(badge("Unlocked: " + info.unlocked_providers.map((name) => String(name).replace(/_API_KEY$/, "")).join(", "), "green"));
   }
   renderReviewBookOptions();
+  updateAiSetupPill();
 }
 
 async function unlockVault(event) {
@@ -1765,7 +1836,363 @@ async function lockVault() {
   } finally {
     vaultBusy = false;
     renderVault();
+    updateAiSetupPill();
   }
+}
+
+function aiWizardClearSecrets() {
+  aiWizard.secret = { passphrase: "", answers: {} };
+  const ids = ["aiwiz-init-pass","aiwiz-init-pass2","aiwiz-a1","aiwiz-a2","aiwiz-unlock-pass","aiwiz-unlock-answer"];
+  for (const id of ids) {
+    const el = $(id);
+    if (el) el.value = "";
+  }
+}
+
+function updateAiSetupPill() {
+  const pill = $("ai-setup-pill");
+  const label = $("ai-setup-pill-label");
+  if (!pill || !label) return;
+  const st = vaultStatus || {};
+  let state = "setup";
+  let text = "AI Setup";
+  if (st.unlocked) {
+    const model = (aiWizard.config && aiWizard.config.selected_model) || aiWizard.selectedModel || "";
+    state = "ready";
+    text = model ? "AI Ready" : "AI Unlocked";
+  } else if (st.exists) {
+    state = "locked";
+    text = "AI Locked";
+  }
+  pill.dataset.state = state;
+  label.textContent = text;
+}
+
+function setAiWizardStage(n) {
+  aiWizard.stage = n;
+  for (let i = 1; i <= 4; i++) {
+    const step = document.querySelector('.aiwiz-step[data-step="' + i + '"]');
+    const panel = $("aiwiz-stage-" + i);
+    if (step) {
+      step.classList.toggle("active", i === n);
+      step.classList.toggle("done", i < n);
+    }
+    if (panel) panel.classList.toggle("active", i === n);
+  }
+}
+
+function setAiWizardStatus(stage, msg, kind) {
+  const el = $("aiwiz-stage" + stage + "-status");
+  if (!el) return;
+  el.textContent = msg || "";
+  el.className = "aiwiz-status" + (kind ? " " + kind : "");
+}
+
+function aiWizardBusy(on) {
+  aiWizard.busy = !!on;
+  const ids = ["aiwiz-init-btn","aiwiz-unlock-btn","aiwiz-lock-btn","aiwiz-discover-btn","aiwiz-verify-btn","aiwiz-finish-btn","aiwiz-reopen-discover"];
+  for (const id of ids) {
+    const el = $(id);
+    if (el) el.disabled = aiWizard.busy;
+  }
+}
+
+function renderAiWizardVault() {
+  const st = vaultStatus || {};
+  const statusEl = $("aiwiz-vault-status");
+  const slotsEl = $("aiwiz-vault-slots");
+  if (statusEl) statusEl.textContent = st.exists ? (st.unlocked ? "Unlocked" : "Locked") : "Not initialized";
+  const slots = Array.isArray(st.question_slots) ? st.question_slots : [];
+  if (slotsEl) slotsEl.textContent = slots.length ? slots.map(s => s.prompt_label || s.question_id || s.slot_id).join(" | ") : "No question slots configured";
+  const initBlock = $("aiwiz-init-block");
+  const unlockBlock = $("aiwiz-unlock-block");
+  if (initBlock) initBlock.style.display = st.exists ? "none" : "block";
+  if (unlockBlock) unlockBlock.style.display = st.exists ? "block" : "none";
+  const slotSel = $("aiwiz-unlock-slot");
+  if (slotSel) {
+    const current = slotSel.value;
+    slotSel.replaceChildren();
+    const opt0 = document.createElement("option");
+    opt0.value = "";
+    opt0.textContent = "Select a question slot";
+    slotSel.append(opt0);
+    for (const slot of slots) {
+      const opt = document.createElement("option");
+      opt.value = slot.slot_id || "";
+      opt.textContent = slot.prompt_label || slot.question_id || slot.slot_id || "Question slot";
+      slotSel.append(opt);
+    }
+    if (current) slotSel.value = current;
+  }
+  const s1 = $("aiwiz-step1-state");
+  if (s1) s1.textContent = st.unlocked ? "Unlocked" : (st.exists ? "Locked" : "Setup needed");
+}
+
+async function refreshAiWizardStatus() {
+  try {
+    const st = await api("/api/vault/status");
+    if (st && typeof st === "object") {
+      vaultStatus = st;
+      aiWizard.vaultStatus = st;
+    }
+  } catch (e) {}
+  try {
+    const cfg = await api("/api/ai/status");
+    if (cfg && typeof cfg === "object") {
+      aiWizard.config = cfg;
+      if (cfg.selected_model) aiWizard.selectedModel = cfg.selected_model;
+    }
+  } catch (e) {
+    try {
+      const cfg2 = await api("/api/ai/config");
+      if (cfg2 && typeof cfg2 === "object") {
+        aiWizard.config = cfg2;
+        if (cfg2.selected_model) aiWizard.selectedModel = cfg2.selected_model;
+      }
+    } catch (_) {}
+  }
+  renderAiWizardVault();
+  updateAiSetupPill();
+  renderVault();
+}
+
+function openAiWizard() {
+  const overlay = $("ai-setup-overlay");
+  if (!overlay) return;
+  aiWizard.open = true;
+  overlay.classList.add("open");
+  overlay.setAttribute("aria-hidden", "false");
+  const st = vaultStatus || {};
+  setAiWizardStage(st.unlocked ? (aiWizard.selectedModel ? 4 : 2) : 1);
+  setAiWizardStatus(1, "", "");
+  setAiWizardStatus(2, "", "");
+  setAiWizardStatus(3, "", "");
+  setAiWizardStatus(4, "", "");
+  refreshAiWizardStatus().then(() => {
+    if ((vaultStatus || {}).unlocked && aiWizard.stage === 1) setAiWizardStage(aiWizard.selectedModel ? 4 : 2);
+  });
+}
+
+function closeAiWizard() {
+  const overlay = $("ai-setup-overlay");
+  if (!overlay) return;
+  aiWizard.open = false;
+  overlay.classList.remove("open");
+  overlay.setAttribute("aria-hidden", "true");
+  aiWizardClearSecrets();
+  aiWizardBusy(false);
+}
+
+async function submitVaultInit() {
+  if (aiWizard.busy) return;
+  const pass1 = ($("aiwiz-init-pass").value || "").trim();
+  const pass2 = ($("aiwiz-init-pass2").value || "").trim();
+  const q1 = ($("aiwiz-q1").value || "").trim();
+  const a1 = ($("aiwiz-a1").value || "").trim();
+  const q2 = ($("aiwiz-q2").value || "").trim();
+  const a2 = ($("aiwiz-a2").value || "").trim();
+  if (!pass1) { setAiWizardStatus(1, "Passphrase is required.", "bad"); return; }
+  if (pass1 !== pass2) { setAiWizardStatus(1, "Passphrases do not match.", "bad"); return; }
+  if (!q1 || !a1 || !q2 || !a2) { setAiWizardStatus(1, "Two question slots with answers are required.", "bad"); return; }
+  aiWizardBusy(true);
+  setAiWizardStatus(1, "Initializing vault...", "");
+  try {
+    const body = {
+      passphrase: pass1,
+      questions: [
+        { slot_id: "slot_1", question_id: "q1", prompt_label: q1, answer: a1, __answer__: a1 },
+        { slot_id: "slot_2", question_id: "q2", prompt_label: q2, answer: a2, __answer__: a2 }
+      ],
+      values: {}
+    };
+    const res = await api("/api/vault/init", body);
+    if (res && res.status === "error") throw new Error(res.error || "Vault init failed");
+    aiWizard.secret.passphrase = pass1;
+    await refreshAiWizardStatus();
+    setAiWizardStatus(1, "Vault initialized and unlocked.", "good");
+    toast("Vault initialized");
+    setAiWizardStage(2);
+  } catch (e) {
+    setAiWizardStatus(1, e.message || "Vault init failed.", "bad");
+  } finally {
+    aiWizardBusy(false);
+  }
+}
+
+async function submitVaultUnlock() {
+  if (aiWizard.busy) return;
+  const pass = ($("aiwiz-unlock-pass").value || "").trim();
+  const slotId = ($("aiwiz-unlock-slot").value || "").trim();
+  const answer = ($("aiwiz-unlock-answer").value || "").trim();
+  const body = {};
+  if (slotId && answer) { body.slot_id = slotId; body.answer = answer; body.slot_answer = answer; }
+  else if (pass) { body.passphrase = pass; }
+  else { setAiWizardStatus(1, "Enter a passphrase or select a question slot and answer.", "bad"); return; }
+  aiWizardBusy(true);
+  setAiWizardStatus(1, "Unlocking vault...", "");
+  try {
+    const res = await api("/api/vault/unlock", body);
+    if (res && res.status === "error") throw new Error(res.error || "Unlock failed");
+    if (pass) aiWizard.secret.passphrase = pass;
+    await refreshAiWizardStatus();
+    setAiWizardStatus(1, "Vault unlocked.", "good");
+    toast("Vault unlocked");
+    setAiWizardStage(2);
+  } catch (e) {
+    setAiWizardStatus(1, e.message || "Unlock failed.", "bad");
+  } finally {
+    aiWizardBusy(false);
+  }
+}
+
+async function submitVaultLock() {
+  if (aiWizard.busy) return;
+  aiWizardBusy(true);
+  setAiWizardStatus(1, "Locking vault...", "");
+  try {
+    await api("/api/vault/lock", {});
+    aiWizardClearSecrets();
+    aiWizard.selectedModel = "";
+    aiWizard.models = [];
+    await refreshAiWizardStatus();
+    setAiWizardStatus(1, "Vault locked. Secrets cleared from memory.", "warn");
+  } catch (e) {
+    setAiWizardStatus(1, e.message || "Lock failed.", "bad");
+  } finally {
+    aiWizardBusy(false);
+  }
+}
+
+function renderDiscoveredModels() {
+  const list = $("aiwiz-model-list");
+  const pick = $("aiwiz-model-pick-list");
+  if (list) list.replaceChildren();
+  if (pick) pick.replaceChildren();
+  const models = Array.isArray(aiWizard.models) ? aiWizard.models : [];
+  if (!models.length) {
+    if (list) { const d = document.createElement("div"); d.className = "aiwiz-status"; d.textContent = "No models discovered yet."; list.append(d); }
+    return;
+  }
+  for (const m of models) {
+    const id = m.id || m.model || m.name || String(m);
+    const provider = m.provider || m.source || "";
+    const label = m.label || m.name || id;
+    const meta = [provider, m.free ? "$0" : "", m.verified ? "verified" : "", m.context ? (m.context + " ctx") : ""].filter(Boolean).join(" | ");
+    if (list) {
+      const row = document.createElement("div");
+      row.className = "aiwiz-model";
+      const name = document.createElement("div");
+      const n = document.createElement("div"); n.className = "name"; n.textContent = label;
+      const md = document.createElement("div"); md.className = "meta"; md.textContent = meta || id;
+      name.append(n, md);
+      row.append(name);
+      list.append(row);
+    }
+    if (pick) {
+      const row = document.createElement("label");
+      row.className = "aiwiz-model";
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "aiwiz-model-choice";
+      radio.value = id;
+      radio.checked = aiWizard.selectedModel === id;
+      radio.addEventListener("change", () => {
+        aiWizard.selectedModel = id;
+        const sel = $("aiwiz-selected-model-name");
+        if (sel) sel.textContent = label;
+      });
+      const name = document.createElement("div");
+      const n = document.createElement("div"); n.className = "name"; n.textContent = label;
+      const md = document.createElement("div"); md.className = "meta"; md.textContent = meta || id;
+      name.append(n, md);
+      row.append(radio, name);
+      pick.append(row);
+    }
+  }
+  const sel = $("aiwiz-selected-model-name");
+  if (sel) {
+    const found = models.find(m => (m.id || m.model || m.name) === aiWizard.selectedModel);
+    sel.textContent = found ? (found.label || found.name || aiWizard.selectedModel) : (aiWizard.selectedModel || "None");
+  }
+}
+
+async function discoverAiModels() {
+  if (aiWizard.busy) return;
+  aiWizardBusy(true);
+  setAiWizardStatus(2, "Discovering free models...", "");
+  const s2 = $("aiwiz-step2-state"); if (s2) s2.textContent = "Discovering...";
+  try {
+    const res = await api("/api/ai/models/discover");
+    const models = Array.isArray(res) ? res : (Array.isArray(res.models) ? res.models : (Array.isArray(res.data) ? res.data : []));
+    aiWizard.models = models;
+    renderDiscoveredModels();
+    if (!models.length) {
+      setAiWizardStatus(2, "No free models were discovered. Check your vault keys and server configuration.", "warn");
+      if (s2) s2.textContent = "No models";
+    } else {
+      setAiWizardStatus(2, "Discovered " + models.length + " model(s). Continue to select one.", "good");
+      if (s2) s2.textContent = models.length + " found";
+      setAiWizardStage(3);
+    }
+  } catch (e) {
+    setAiWizardStatus(2, e.message || "Model discovery failed.", "bad");
+    if (s2) s2.textContent = "Failed";
+  } finally {
+    aiWizardBusy(false);
+  }
+}
+
+async function verifyAndSaveAiModel() {
+  if (aiWizard.busy) return;
+  if (!aiWizard.selectedModel) { setAiWizardStatus(3, "Select a model first.", "bad"); return; }
+  aiWizardBusy(true);
+  setAiWizardStatus(3, "Verifying and saving selected model...", "");
+  const s3 = $("aiwiz-step3-state"); if (s3) s3.textContent = "Verifying...";
+  try {
+    const body = { selected_model: aiWizard.selectedModel, model: aiWizard.selectedModel, default_model: aiWizard.selectedModel };
+    let res = null;
+    try { res = await api("/api/ai/config", body); }
+    catch (e) { res = await api("/api/ai/status", body); }
+    aiWizard.config = res && typeof res === "object" ? res : { selected_model: aiWizard.selectedModel };
+    if (!aiWizard.config.selected_model) aiWizard.config.selected_model = aiWizard.selectedModel;
+    const s4m = $("aiwiz-ready-model"); if (s4m) s4m.textContent = aiWizard.selectedModel;
+    const s4v = $("aiwiz-ready-vault"); if (s4v) s4v.textContent = (vaultStatus && vaultStatus.unlocked) ? "Unlocked" : "Unknown";
+    const s4 = $("aiwiz-step4-state"); if (s4) s4.textContent = "Ready";
+    if (s3) s3.textContent = "Selected";
+    setAiWizardStatus(3, "Model saved.", "good");
+    setAiWizardStatus(4, "AI setup complete. The selected model is ready across Steps 0-5.", "good");
+    updateAiSetupPill();
+    setAiWizardStage(4);
+  } catch (e) {
+    setAiWizardStatus(3, e.message || "Failed to save model.", "bad");
+    if (s3) s3.textContent = "Failed";
+  } finally {
+    aiWizardBusy(false);
+  }
+}
+
+function wireAiWizard() {
+  const pill = $("ai-setup-pill");
+  if (pill) pill.addEventListener("click", openAiWizard);
+  const close = $("aiwiz-close");
+  if (close) close.addEventListener("click", closeAiWizard);
+  const overlay = $("ai-setup-overlay");
+  if (overlay) overlay.addEventListener("click", (e) => { if (e.target === overlay) closeAiWizard(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && aiWizard.open) closeAiWizard(); });
+  const initBtn = $("aiwiz-init-btn"); if (initBtn) initBtn.addEventListener("click", submitVaultInit);
+  const unlockBtn = $("aiwiz-unlock-btn"); if (unlockBtn) unlockBtn.addEventListener("click", submitVaultUnlock);
+  const lockBtn = $("aiwiz-lock-btn"); if (lockBtn) lockBtn.addEventListener("click", submitVaultLock);
+  const discoverBtn = $("aiwiz-discover-btn"); if (discoverBtn) discoverBtn.addEventListener("click", discoverAiModels);
+  const verifyBtn = $("aiwiz-verify-btn"); if (verifyBtn) verifyBtn.addEventListener("click", verifyAndSaveAiModel);
+  const back1 = $("aiwiz-back-1"); if (back1) back1.addEventListener("click", () => setAiWizardStage(1));
+  const back2 = $("aiwiz-back-2"); if (back2) back2.addEventListener("click", () => setAiWizardStage(2));
+  const finish = $("aiwiz-finish-btn"); if (finish) finish.addEventListener("click", closeAiWizard);
+  const reopen = $("aiwiz-reopen-discover"); if (reopen) reopen.addEventListener("click", () => { setAiWizardStage(2); discoverAiModels(); });
+  const slotSel = $("aiwiz-unlock-slot");
+  if (slotSel) slotSel.addEventListener("change", () => {
+    const wrap = $("aiwiz-unlock-answer-wrap");
+    if (wrap) wrap.style.display = slotSel.value ? "block" : "none";
+  });
 }
 
 function reviewBooks() {
@@ -4573,6 +5000,8 @@ window.__step0 = {
   }
   $("vault-form").addEventListener("submit", unlockVault);
   $("vault-lock").onclick = lockVault;
+  wireAiWizard();
+refreshAiWizardStatus();
   $("review-run").onclick = runAiReview;
   $("review-verdict").onclick = openVerdictTab;
   $("review-model").onchange = () => { validationModelNote = "Selection ready. Press Use this model or Run AI Review."; $("validation-model-status").textContent = validationModelNote; };
