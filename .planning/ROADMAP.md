@@ -30,6 +30,7 @@ A milestone-driven roadmap to complete the Modern Indian History publication pro
   - [x] Verify green production build (`npm run build` exits with code 0).
 - [x] **Phase 1.4: Forensic Gate F Sign-Off**
 - [ ] **Phase 6: Step 0 UI - Enhanced Book Production Console: Upgrade the Step 0 FastAPI webapp with split-screen PDF+MD viewer, multi-book batch queue with parallel processing visualization, improved metric cards showing book conversion progress, per-subject progress bars, and live page-tile strip during conversion**
+- [ ] **Phase 10: Master Animated AI Setup, Live Test/Validation Runner, One-Stop Step 0-5 IDE Prompts, and Explanation+SVG+Image Quality Scorer**
   - [x] Zero-dash lint: `tools/nodash.py` PASS (0 em-dashes, 0 en-dashes).
   - [x] Claim Evidence Table verification: 373 claims cataloged.
   - [x] Chief 2 final sign-off.
@@ -71,6 +72,16 @@ A milestone-driven roadmap to complete the Modern Indian History publication pro
 
 Plans:
 - [ ] TBD (run /gsd-plan-phase 6 to break down)
+
+### Phase 10: Master Animated AI Setup, Live Test/Validation Runner, One-Stop Step 0-5 IDE Prompts, and Explanation+SVG+Image Quality Scorer
+
+**Goal:** [To be planned]
+**Requirements**: TBD
+**Depends on:** Phase 6
+**Plans:** 0 plans
+
+Plans:
+- [ ] TBD (run /gsd-plan-phase 10 to break down)
 
 ---
 
