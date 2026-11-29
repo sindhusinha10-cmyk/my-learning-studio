@@ -26,7 +26,14 @@ def atomic_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
     tmp.write_text(json.dumps(data, ensure_ascii=True, indent=2), encoding='utf-8')
-    os.replace(tmp, path)
+    for attempt in range(5):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            if attempt == 4:
+                raise
+            time.sleep(0.03)
 
 
 def sha(path):
@@ -97,12 +104,15 @@ def blank_render(doc, index):
 
 def inspect_pdf(source, run, update):
     from pypdf import PdfReader
-    import pypdfium2 as pdfium
+    try:
+        import pypdfium2 as pdfium
+    except ImportError:
+        pdfium = None
     update(status='RUNNING', phase='Inspecting pages', pages_done=0, page_count=0)
     reader = PdfReader(str(source))
     if reader.is_encrypted and not reader.decrypt(''):
         raise RuntimeError('Encrypted PDF requires an authorized readable copy. No password guessing or bypass attempted.')
-    doc = pdfium.PdfDocument(str(source))
+    doc = pdfium.PdfDocument(str(source)) if pdfium else None
     pages = []
     for i, page in enumerate(reader.pages):
         update(page_count=len(reader.pages), current_page=i + 1)
@@ -110,7 +120,7 @@ def inspect_pdf(source, run, update):
             text = page.extract_text() or ''
             method = 'pypdf'
             useful, bad = text_quality(text)
-            if useful < 40 or bad > 0.02:
+            if doc is not None and (useful < 40 or bad > 0.02):
                 pp = doc[i]
                 tp = pp.get_textpage()
                 alt = tp.get_text_range()
@@ -123,7 +133,7 @@ def inspect_pdf(source, run, update):
             raster = image_count(page)
             route = 'NATIVE' if useful >= 40 and bad <= 0.02 else 'OCR'
             reason = 'Readable native text candidate; fidelity still needs review.' if route == 'NATIVE' else 'Little or suspect native text, including possible vector/scanned content.'
-            if route == 'OCR' and not text.strip() and blank_render(doc, i):
+            if doc is not None and route == 'OCR' and not text.strip() and blank_render(doc, i):
                 route, reason = 'BLANK_CANDIDATE', 'Near-white render and no native text; inspect page ledger before acceptance.'
             if route == 'NATIVE' and raster:
                 route, reason = 'MIXED', 'Native text plus raster objects. Keep native text and inspect OCR additions separately.'
@@ -137,7 +147,8 @@ def inspect_pdf(source, run, update):
                         route='ERROR', reason=str(e), flags=['PAGE_INSPECTION_FAILED'])
         pages.append(item)
         update(pages_done=i + 1, pages=pages)
-    doc.close()
+    if doc is not None:
+        doc.close()
     # Repeating watermark-only text is not meaningful body extraction.
     fingerprints = []
     for p in pages:

@@ -246,6 +246,79 @@ class Store:
                 raise ValueError('Output checksum mismatch. Do not use this artifact; inspect storage and retry.')
         return path
 
+    def book_pdf(self, book_id):
+        with self.lock:
+            book = self.catalog.get(book_id)
+            if not book or book.get('missing'):
+                raise ValueError('Book unavailable')
+            source = Path(book['path']).resolve()
+            if not any(source.is_relative_to(root) for root in self.roots) or not source.is_file():
+                raise ValueError('Original PDF outside authorized roots')
+            return source
+
+    def check_images(self, book_id):
+        import importlib.util
+        import shutil
+        from pypdf import PdfReader
+        from worker import image_count, text_quality
+        source = self.book_pdf(book_id)
+        book = self.catalog[book_id]
+        frameworks = [
+            {'name': 'pypdf', 'installed': importlib.util.find_spec('pypdf') is not None, 'role': 'Native text extraction and image detection'},
+            {'name': 'pypdfium2', 'installed': importlib.util.find_spec('pypdfium2') is not None, 'role': 'Fallback text and page rendering'},
+            {'name': 'rapidocr_onnxruntime', 'installed': importlib.util.find_spec('rapidocr_onnxruntime') is not None, 'role': 'Local English OCR for scanned/image pages'},
+            {'name': 'tesseract', 'installed': bool(shutil.which('tesseract')), 'role': 'Local OCR (English/Hindi/Mixed where language packs installed)'},
+            {'name': 'pymupdf4llm', 'installed': importlib.util.find_spec('pymupdf4llm') is not None, 'role': 'Layout-aware PDF to Markdown framework'},
+            {'name': 'pdfplumber', 'installed': importlib.util.find_spec('pdfplumber') is not None, 'role': 'Table and layout extraction framework'},
+            {'name': 'docling', 'installed': importlib.util.find_spec('docling') is not None, 'role': 'Document layout + OCR to Markdown framework'},
+            {'name': 'marker', 'installed': importlib.util.find_spec('marker') is not None, 'role': 'Complex PDF/equation to Markdown framework'},
+        ]
+        reader = PdfReader(str(source))
+        if reader.is_encrypted and not reader.decrypt(''):
+            return {
+                'book_id': book_id, 'title': book['title'], 'status': 'ENCRYPTED',
+                'page_count': len(reader.pages), 'images_found': 0, 'pages_with_images': 0,
+                'native_pages': 0, 'low_text_pages': len(reader.pages), 'has_images': False,
+                'recommended_framework': 'none (encrypted)',
+                'suggestion': 'PDF is encrypted. Provide an authorized decrypted copy before inspecting or converting.',
+                'frameworks': frameworks,
+            }
+        total = len(reader.pages)
+        images_found = 0
+        pages_with_images = 0
+        native_pages = 0
+        low_text_pages = 0
+        for page in reader.pages:
+            cnt = image_count(page)
+            if cnt > 0:
+                images_found += cnt
+                pages_with_images += 1
+            text = page.extract_text() or ''
+            useful, bad = text_quality(text)
+            if useful >= 40 and bad <= 0.02:
+                native_pages += 1
+            else:
+                low_text_pages += 1
+        has_images = images_found > 0 or low_text_pages > 0
+        if not has_images:
+            status = 'TEXT_ONLY'
+            rec = 'pypdf'
+            suggestion = f'No images detected across {total} pages ({native_pages} native text pages). Ready to convert directly to Markdown with pypdf (installed).'
+        else:
+            status = 'IMAGES_DETECTED'
+            installed_ocr = [f['name'] for f in frameworks if f['name'] in ('tesseract', 'rapidocr_onnxruntime') and f['installed']]
+            rec = ' + '.join(['pypdf'] + (installed_ocr or ['rapidocr_onnxruntime / tesseract / docling']))
+            suggestion = (
+                f'Detected {images_found} image(s) on {pages_with_images} page(s) and {low_text_pages} low-text/scanned page(s) out of {total}. '
+                f'Use pypdf (installed) for native text pages, and OCR/layout frameworks (RapidOCR, Tesseract, Docling, or Marker) for image/scanned pages.'
+            )
+        return {
+            'book_id': book_id, 'title': book['title'], 'status': status,
+            'page_count': total, 'images_found': images_found, 'pages_with_images': pages_with_images,
+            'native_pages': native_pages, 'low_text_pages': low_text_pages, 'has_images': has_images,
+            'recommended_framework': rec, 'suggestion': suggestion, 'frameworks': frameworks,
+        }
+
 
 def build_handler(store):
     csrf = secrets.token_hex(24)
@@ -271,7 +344,7 @@ def build_handler(store):
             self.send_header('Cache-Control', 'no-store')
             self.send_header('X-Content-Type-Options', 'nosniff')
             self.send_header('Referrer-Policy', 'no-referrer')
-            self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'")
+            self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'self'; base-uri 'none'")
             if attachment:
                 self.send_header('Content-Disposition', 'attachment; filename="' + attachment + '"')
             self.end_headers()
@@ -288,6 +361,13 @@ def build_handler(store):
                 return self.output(200, store.snapshot())
             if url.path == '/api/tools':
                 return self.output(200, capabilities() | {'password_protected': bool(password), 'offline': True})
+            if url.path == '/api/book-pdf':
+                args = parse_qs(url.query)
+                try:
+                    path = store.book_pdf(args.get('book_id', [''])[0])
+                    return self.output(200, path.read_bytes(), 'application/pdf')
+                except ValueError as e:
+                    return self.output(404, {'error': str(e)})
             if url.path == '/api/artifact':
                 args = parse_qs(url.query)
                 try:
@@ -299,7 +379,7 @@ def build_handler(store):
                     with path.open('rb') as f:
                         data = f.read(750000)
                         truncated = bool(f.read(1))
-                    return self.output(200, dict(text=data.decode('utf-8', errors='replace'), truncated=truncated, bytes=path.stat().st_size))
+                    return self.output(200, dict(text=data.decode('utf-8', errors='replace'), truncated=truncated, bytes=path.stat().st_size, path=str(path)))
                 except ValueError as e:
                     return self.output(404, {'error': str(e)})
             return self.output(404, {'error': 'Not found'})
@@ -320,6 +400,8 @@ def build_handler(store):
                     raise ValueError('Expected object')
                 if self.path == '/api/scan':
                     return self.output(200, store.scan())
+                if self.path == '/api/check-images':
+                    return self.output(200, store.check_images(data.get('book_id')))
                 if self.path == '/api/start':
                     job = store.start(data.get('book_id'), data.get('action'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2))
                     return self.output(202, {'job_id': job})
