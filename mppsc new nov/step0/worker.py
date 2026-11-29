@@ -142,7 +142,7 @@ def inspect_pdf(source, run, update):
     fingerprints = []
     for p in pages:
         f = run / 'native' / f'{p["page"]:05}.txt'
-        fingerprints.append(re.sub(r'\s+', ' ', f.read_text() if f.exists() else '').strip())
+        fingerprints.append(re.sub(r'\s+', ' ', f.read_text(encoding='utf-8') if f.exists() else '').strip())
     counts = Counter(t for t in fingerprints if t)
     for item, text in zip(pages, fingerprints):
         if len(pages) >= 3 and text and len(text) < 500 and counts[text] >= max(3, len(pages) * 0.6):
@@ -279,7 +279,7 @@ def execute(config):
         texts = {}
         for p in pages:
             if p['route'] in ('NATIVE', 'BLANK_CANDIDATE'):
-                texts[p['page']] = (run / 'native' / f'{p["page"]:05}.txt').read_text()
+                texts[p['page']] = (run / 'native' / f'{p["page"]:05}.txt').read_text(encoding='utf-8')
         needs_ocr = [p['page'] for p in pages if p['route'] in ('OCR', 'MIXED')]
         page_results = []
         if needs_ocr:
@@ -297,10 +297,10 @@ def execute(config):
                         result = dict(page=futures[future], status='ERROR', error=str(e))
                     page_results.append(result)
                     if result['status'] == 'COMPLETED':
-                        ocr_text = (page_dir / result['text_file']).read_text()
+                        ocr_text = (page_dir / result['text_file']).read_text(encoding='utf-8')
                         original = pages[result['page'] - 1]
                         if original['route'] == 'MIXED':
-                            native = (run / 'native' / f'{result["page"]:05}.txt').read_text()
+                            native = (run / 'native' / f'{result["page"]:05}.txt').read_text(encoding='utf-8')
                             norm = lambda t: re.sub(r'\W+', '', t).lower()
                             existing = {norm(line) for line in native.splitlines() if norm(line)}
                             additions = [line for line in ocr_text.splitlines() if norm(line) and norm(line) not in existing]
@@ -339,4 +339,4 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--config', required=True)
     args = parser.parse_args()
-    execute(json.loads(Path(args.config).read_text()))
+    execute(json.loads(Path(args.config).read_text(encoding='utf-8')))

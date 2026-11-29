@@ -60,7 +60,7 @@ class Store:
     @staticmethod
     def read(path, default):
         try:
-            return json.loads(Path(path).read_text())
+            return json.loads(Path(path).read_text(encoding='utf-8'))
         except (FileNotFoundError, json.JSONDecodeError):
             return default
 
@@ -155,7 +155,7 @@ class Store:
                         continue
                     run = Path(job['run_dir'])
                     try:
-                        with (run / 'worker.log').open('a') as log:
+                        with (run / 'worker.log').open('a', encoding='utf-8') as log:
                             proc = subprocess.Popen([sys.executable, str(HERE / 'worker.py'), '--config', str(run / 'config.json')],
                                                     stdout=log, stderr=subprocess.STDOUT, cwd=str(HERE), env=os.environ.copy(), start_new_session=(os.name == 'posix'))
                         proc.launched_at = time.monotonic()
@@ -282,7 +282,7 @@ def build_handler(store):
                 return
             url = urlparse(self.path)
             if url.path == '/':
-                body = (HERE / 'index.html').read_text().replace('__CSRF_TOKEN__', csrf)
+                body = (HERE / 'index.html').read_text(encoding='utf-8').replace('__CSRF_TOKEN__', csrf)
                 return self.output(200, body.encode(), 'text/html; charset=utf-8')
             if url.path == '/api/state':
                 return self.output(200, store.snapshot())
@@ -348,8 +348,13 @@ if __name__ == '__main__':
     store = Store(roots, Path(args.storage), args.book_workers)
     if not store.catalog:
         store.scan()
-    print('Step 0 on 0.0.0.0:' + str(args.port) + '. Local deterministic extraction; no AI. Private preview only.', flush=True)
-    server = ThreadingHTTPServer(('0.0.0.0', args.port), build_handler(store))
+    print('Step 0 on 127.0.0.1:' + str(args.port) + '. Local deterministic extraction; no AI. Private preview only.', flush=True)
+    try:
+        server = ThreadingHTTPServer(('127.0.0.1', args.port), build_handler(store))
+    except OSError:
+        # Do not leave a lock behind when the port is unavailable.
+        lock_path.unlink(missing_ok=True)
+        raise
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt()))
     try:
         server.serve_forever()

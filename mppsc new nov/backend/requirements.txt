@@ -1,0 +1,10 @@
+# Milestone 1 backend, pinned to versions installed and tested on this host (Python 3.13).
+fastapi==0.165.0
+starlette==1.10.0
+uvicorn==0.55.0
+sqlalchemy==2.1.9
+alembic==1.20.1
+pydantic==2.14.4
+pypdf==7.1.1
+httpx==0.29.0
+pytest==9.2.0

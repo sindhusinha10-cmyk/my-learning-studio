@@ -1,0 +1,39 @@
+There are **7 main stages** because Stage 3 is split into **3A and 3B**.
+
+| Stage | Input | What we do | Output |
+|---|---|---|---|
+| **1. Sources + chapter skeleton** | Original books/PDFs, syllabus and previous requirements | Inventory books, extract readable text or run OCR, check pages, map source coverage, identify missing material and prepare the chapter/topic structure | Source inventory, **one Markdown transcript per book**, page maps, gap list and reviewed chapter/topic structure |
+| **2. Extraction → OurData** | Accepted Stage 1 sources and approved topic structure | Check source content block by block and place it under the correct topics, preserving exact attribution. Separately check text accuracy and missing blocks | **OurData:** source-faithful, topic-organized material with citations, placement records and verified backup |
+| **3A. Research → CompleteData** | Verified OurData and identified gaps | Research missing information, resolve or record conflicting claims, add necessary context, MP-specific material and relevant dated current affairs | **CompleteData:** evidence-supported topic material, with sources, qualifications and unresolved issues clearly recorded |
+| **3B. Full teaching text** | Verified CompleteData | Write complete, connected teacher-style explanations. Explain causes, mechanisms and consequences; check that the rewrite has not dropped facts or qualifications | Full readable chapter text, source-to-passage mapping and grounded assessment questions |
+| **4. Blueprint + visual design** | Validated teaching text | Decide where a timeline, diagram, map, comparison, comic or other visual genuinely helps. Specify its content, layout, sources and text alternative | Chapter blueprint and detailed visual/asset briefs |
+| **5. Assets + finished pilot** | Reviewed blueprint and briefs | Create actual SVGs/images, integrate them with the text, test the result and repair problems | **One finished pilot chapter** with independent reviews and your approval before scaling teaching production |
+| **6. Assembly + release** | Validated chapters and assets | Assemble the book/app, check consistency, navigation, accessibility, offline/print output, rights and privacy; gather feedback | Versioned book/app release, test reports and recorded feedback/improvements |
+
+### Where the new dedicated DeepAI worker fits
+
+| Dedicated worker’s job | What it does **not** mean |
+|---|---|
+| Convert authorized books across subjects into searchable Markdown, using native text extraction first and Hindi/English OCR where needed | It does **not** automatically organize everything into topics, write chapters or mark a book fully utilized |
+| Preserve page/block IDs, images, tables, source hashes and quality flags | A generated transcript is **not** proof that every line was accurately checked |
+| Hand off checked transcripts for later topic placement | It does **not** bypass Stage 1 approval or unlock held Stage 2/3 work |
+
+### Your “book amended” marker
+
+**PDF converted → transcript checked → content placed into topics → placement independently checked → book fully accounted for that version.**
+
+Only the final condition should permit the “amended/utilized” marker. Any excluded, duplicate or out-of-scope content must have a recorded reason, not silently disappear.
+
+**At every stage:** produce → independently validate and suggest improvements → repair → independently retest → record the gate decision.
+
+**Current rule:** book-wide Stage 1 must close and the topic structure must be approved before new Stage 2 production begins. Existing downstream drafts remain **HELD**, not accepted.
+
+
+
+toc and under each chapter no topic subtopic i want like in word file we put toc then chapter name then each chapter topic name then subtopic name then heading1 then heading 2 heading 3 this si the real skeleton right 
+What you created is really pathetic i wanted to see how book got built step by setp 
+in step 1 this toc and whole sekelton then from md file of each book we will copy it and line by line we will put in respective heading of books mentioning from which book that data come in short abbreviation 
+then step 3 we will rearrange data properly so that in the end of step 3 we will have proper data completed without mentioning of any reference books and properly arranged with missing data,research etc
+
+
+
