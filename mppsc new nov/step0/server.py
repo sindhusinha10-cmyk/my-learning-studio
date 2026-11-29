@@ -738,7 +738,9 @@ class Store:
 
     def snapshot(self):
         with self.lock:
-            jobs = [self.public_job(j) for j in self.jobs.values()]
+            # Only live jobs need page ledgers in the main snapshot. Terminal history is light
+            # so a large queue cannot hold the lock and starve the dashboard.
+            jobs = [self.public_job(j, light=(j.get('status') not in ('RUNNING', 'QUEUED'))) for j in self.jobs.values()]
             preconverted = self._preconverted_fast_locked()
             linked = self.linked_md
             books = []

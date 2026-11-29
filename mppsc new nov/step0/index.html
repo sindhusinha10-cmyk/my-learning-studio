@@ -481,6 +481,7 @@ let aiResults = {};
 let aiLoading = {};
 let queueBusy = false;
 let refreshing = false;
+let queueRefreshing = false;
 let bulkBusy = false;
 let vaultStatus = null;
 let vaultBusy = false;
@@ -2407,6 +2408,8 @@ $("scan").onclick = async () => {
 };
 
 async function refreshQueue() {
+  if (queueRefreshing) return;
+  queueRefreshing = true;
   try {
     const queue = await api("/api/jobs", undefined, 8000);
     snapshot.jobs = queue.jobs;
@@ -2414,6 +2417,8 @@ async function refreshQueue() {
     renderBatch();
   } catch (error) {
     /* The full state refresh will report a persistent connection failure. */
+  } finally {
+    queueRefreshing = false;
   }
 }
 
