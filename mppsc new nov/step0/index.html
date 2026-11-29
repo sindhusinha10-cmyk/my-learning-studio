@@ -1852,6 +1852,7 @@ async function loadStep1() {
   if (note) note.textContent = "Reading Step 1 state.";
   try {
     step1State = await api("/api/step1/state", undefined, 20000);
+    step1Export = step1State.export || null;
     if (step1Selected && !step1FindNode(step1Selected)) step1Selected = null;
     renderStep1();
     if (note) note.textContent = step1State.has_skeleton ? "Skeleton loaded. Pending M4 review." : "No skeleton yet.";

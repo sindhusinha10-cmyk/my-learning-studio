@@ -47,6 +47,9 @@ def test_build_state_node_and_export(tmp_path):
     packet = service.export()
     assert packet['acceptance_status'] == 'PENDING_M4_REVIEW'
     assert len(packet['files']) == 4
+    restored = service.state()
+    assert restored['export']['acceptance_status'] == 'PENDING_M4_REVIEW'
+    assert {item['name'] for item in restored['export']['files']} == {'manifest.json', 'skeleton.json', 'coverage.md', 'GAPS.md'}
     assert service.packet_file('manifest.json').is_file()
     try:
         service.packet_file('../state.json')

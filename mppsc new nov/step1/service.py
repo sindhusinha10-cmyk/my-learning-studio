@@ -205,12 +205,13 @@ class Step1Service:
                 maps.append(point)
             copy['source_map'] = maps
             safe_nodes.append(copy)
-        manifest = read_json(self.root / 'export' / 'manifest.json', {})
+        packet = self._packet()
         return dict(schema_version='step1.state.v1', generated_at=skeleton.get('generated_at') or toc.get('generated_at') or '',
                     acceptance_status='PENDING_M4_REVIEW', is_accepted_toc=False,
                     nodes=safe_nodes, gaps=gaps, coverage=coverage,
                     toc=dict(books=toc.get('books') or [], gaps=toc.get('gaps') or []),
-                    books=inventory, blockers=self._blockers(toc), manifest=manifest,
+                    books=inventory, blockers=self._blockers(toc),
+                    manifest=(packet or {}).get('manifest', {}), export=packet,
                     has_skeleton=bool(nodes))
 
     def _blockers(self, toc):
@@ -239,10 +240,17 @@ class Step1Service:
         if target.exists():
             shutil.rmtree(target)
         target.mkdir(parents=True, exist_ok=True)
-        result = skeleton_module.write_export(skeleton, target, toc=toc)
+        skeleton_module.write_export(skeleton, target, toc=toc)
+        packet = self._packet()
+        if packet is None:
+            raise ValueError('Review packet was not written.')
+        return packet
+
+    def _packet(self):
+        target = self.root / 'export'
         manifest = read_json(target / 'manifest.json', {})
-        if not isinstance(manifest, dict):
-            manifest = result if isinstance(result, dict) else {}
+        if not isinstance(manifest, dict) or not manifest:
+            return None
         return dict(export_dir='runtime/step1/export', manifest=manifest,
                     files=[dict(name=name, url='/api/step1/export/file?name=' + name,
                                 bytes=(target / name).stat().st_size) for name in PACKET_FILES if (target / name).is_file()],
