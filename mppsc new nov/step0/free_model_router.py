@@ -1,0 +1,247 @@
+"""Free-only model router for the Step 0 AI diff check. Standard library only.
+
+Keys are read from server-side environment variables first, then from the optional
+gitignored runtime/secrets.env. Only models whose catalog pricing is verifiably zero
+are ever called. No paid fallback, no credential rotation, no retry on another account.
+Nothing in this module logs, prints or returns a key value; every returned string is
+scrubbed of configured keys. No network call happens at import time.
+"""
+import json
+import os
+import random
+import re
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+SECRETS_FILE = Path(__file__).resolve().parent.parent / 'runtime' / 'secrets.env'
+KEY_ENVS = ('OPENROUTER_API_KEY', 'GROQ_API_KEY', 'GEMINI_API_KEY')
+CATALOG_TIMEOUT = 20
+CHAT_TIMEOUT = 60
+CATALOG_MAX_BYTES = 4000000
+CHAT_MAX_BYTES = 300000
+SECRETS_MAX_BYTES = 16384
+PROMPT_MAX_CHARS = 14000
+SUMMARY_MAX_CHARS = 1500
+DIFFERENCE_MAX_ITEMS = 25
+DIFFERENCE_MAX_CHARS = 300
+ZERO_PATTERN = re.compile(r'0(?:\.0+)?')
+
+PROVIDERS = (
+    dict(name='openrouter', key_env='OPENROUTER_API_KEY', catalog='https://openrouter.ai/api/v1/models',
+         chat='https://openrouter.ai/api/v1/chat/completions', auth='bearer'),
+    dict(name='groq', key_env='GROQ_API_KEY', catalog='https://api.groq.com/openai/v1/models', chat=None, auth='bearer'),
+    dict(name='gemini', key_env='GEMINI_API_KEY', catalog='https://generativelanguage.googleapis.com/v1beta/models', chat=None, auth='header'),
+)
+
+SYSTEM_PROMPT = ('You compare a Markdown conversion of a book with a sample of the original PDF. Reply with only one JSON object: '
+                 '{"summary": "<short plain summary>", "differences": ["<short difference>", ...]}. '
+                 'Report only differences the sample supports, and say so when the sample is insufficient.')
+
+
+class ProviderError(Exception):
+    """Fixed, key-free failure message for one provider call."""
+
+
+def _secrets_file_values():
+    values = {}
+    try:
+        path = SECRETS_FILE
+        if path.is_symlink() or not path.is_file() or path.stat().st_size > SECRETS_MAX_BYTES:
+            return values
+        text = path.read_text(encoding='utf-8', errors='replace')
+    except OSError:
+        return values
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        if line.startswith('export '):
+            line = line[7:].strip()
+        name, _, value = line.partition('=')
+        name = name.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in '"\'':
+            value = value[1:-1]
+        if name in KEY_ENVS and value and name not in values:
+            values[name] = value
+    return values
+
+
+def load_keys():
+    """Return {env_name: key} for configured providers. Environment wins over the secrets file."""
+    keys = {}
+    file_values = None
+    for name in KEY_ENVS:
+        value = os.environ.get(name, '').strip()
+        if not value:
+            if file_values is None:
+                file_values = _secrets_file_values()
+            value = file_values.get(name, '')
+        if value:
+            keys[name] = value
+    return keys
+
+
+def _scrub(text, secrets):
+    out = str(text)
+    for secret in secrets:
+        if secret:
+            out = out.replace(secret, '[redacted]')
+    return out[:500]
+
+
+def _scrub_result(result, secrets):
+    clean = {}
+    for name, value in result.items():
+        if isinstance(value, str):
+            clean[name] = _scrub(value, secrets)
+        elif isinstance(value, list):
+            clean[name] = [_scrub(item, secrets) for item in value]
+        else:
+            clean[name] = value
+    return clean
+
+
+def _result(status, provider='', model_used='', summary='', differences=None, reason=''):
+    return dict(status=status, provider=provider, model_used=model_used, summary=summary,
+                differences=list(differences or []), reason=reason)
+
+
+def _headers(provider, key):
+    if provider['auth'] == 'header':
+        return {'x-goog-api-key': key, 'Accept': 'application/json'}
+    return {'Authorization': 'Bearer ' + key, 'Accept': 'application/json', 'Content-Type': 'application/json'}
+
+
+def _request_json(url, headers, body, timeout, max_bytes):
+    data = None if body is None else json.dumps(body).encode('utf-8')
+    request = urllib.request.Request(url, data=data, headers=headers, method='GET' if body is None else 'POST')
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            raw = response.read(max_bytes + 1)
+    except urllib.error.HTTPError as error:
+        raise ProviderError('HTTP ' + str(error.code)) from None
+    except (urllib.error.URLError, OSError):
+        raise ProviderError('network error or timeout') from None
+    if len(raw) > max_bytes:
+        raise ProviderError('response too large')
+    try:
+        return json.loads(raw.decode('utf-8'))
+    except (UnicodeDecodeError, ValueError):
+        raise ProviderError('invalid JSON response') from None
+
+
+def _is_zero(value):
+    if isinstance(value, bool):
+        return False
+    if isinstance(value, (int, float)):
+        return value == 0
+    if isinstance(value, str):
+        return bool(ZERO_PATTERN.fullmatch(value.strip()))
+    return False
+
+
+def verified_free(models):
+    """Return (model_ids, reason). Accept only verifiable zero cost; never guess."""
+    candidates = []
+    priced = 0
+    for model in models:
+        if not isinstance(model, dict):
+            continue
+        model_id = model.get('id') or model.get('name')
+        if not isinstance(model_id, str) or not model_id:
+            continue
+        pricing = model.get('pricing')
+        if pricing is None:
+            if model_id.endswith(':free'):
+                candidates.append(model_id)
+            continue
+        priced += 1
+        if isinstance(pricing, dict) and pricing and _is_zero(pricing.get('prompt')) and _is_zero(pricing.get('completion')) \
+                and all(_is_zero(value) for value in pricing.values()):
+            candidates.append(model_id)
+    if candidates:
+        return candidates, ''
+    if priced == 0:
+        return [], 'catalog publishes no verifiable zero pricing'
+    return [], 'no verified zero-cost model in catalog'
+
+
+def _ask(provider, key, model, prompt):
+    body = {'model': model, 'messages': [{'role': 'system', 'content': SYSTEM_PROMPT}, {'role': 'user', 'content': prompt}],
+            'temperature': 0, 'max_tokens': 700}
+    data = _request_json(provider['chat'], _headers(provider, key), body, CHAT_TIMEOUT, CHAT_MAX_BYTES)
+    choices = data.get('choices') if isinstance(data, dict) else None
+    first = choices[0] if isinstance(choices, list) and choices else None
+    message = first.get('message') if isinstance(first, dict) else None
+    content = message.get('content') if isinstance(message, dict) else None
+    if not isinstance(content, str) or not content.strip():
+        raise ProviderError('empty reply')
+    return content
+
+
+def parse_reply(text):
+    """Return (summary, differences). Tolerates fenced JSON; falls back to bounded text."""
+    body = str(text or '').strip()[:20000]
+    fenced = re.search(r'```(?:json)?\s*(.*?)```', body, re.S | re.I)
+    candidates = ([fenced.group(1).strip()] if fenced else []) + [body]
+    for candidate in candidates:
+        try:
+            obj = json.loads(candidate)
+        except ValueError:
+            continue
+        if isinstance(obj, dict):
+            summary = obj.get('summary')
+            raw_differences = obj.get('differences')
+            summary = summary.strip()[:SUMMARY_MAX_CHARS] if isinstance(summary, str) else ''
+            if not isinstance(raw_differences, list):
+                raw_differences = []
+            differences = [item.strip()[:DIFFERENCE_MAX_CHARS] for item in raw_differences if isinstance(item, str) and item.strip()]
+            return summary, differences[:DIFFERENCE_MAX_ITEMS]
+    return body[:SUMMARY_MAX_CHARS], []
+
+
+def route_free_check(prompt):
+    """Ask one verified free model. Never raises; returns a dict with status and reason."""
+    keys = load_keys()
+    secrets = list(keys.values())
+    if not keys:
+        return _result('unconfigured', reason='No free-model API key is configured. Set OPENROUTER_API_KEY, GROQ_API_KEY or GEMINI_API_KEY on the server, or add it to runtime/secrets.env.')
+    try:
+        text = str(prompt or '')[:PROMPT_MAX_CHARS]
+        if not text.strip():
+            return _scrub_result(_result('error', reason='Empty prompt.'), secrets)
+        pool = []
+        notes = []
+        for provider in PROVIDERS:
+            key = keys.get(provider['key_env'])
+            if not key:
+                continue
+            try:
+                catalog = _request_json(provider['catalog'], _headers(provider, key), None, CATALOG_TIMEOUT, CATALOG_MAX_BYTES)
+            except ProviderError as error:
+                notes.append(provider['name'] + ' catalog unavailable (' + str(error) + ')')
+                continue
+            models = []
+            if isinstance(catalog, dict):
+                models = catalog.get('data') or catalog.get('models') or []
+            ids, reason = verified_free(models if isinstance(models, list) else [])
+            if ids and provider['chat']:
+                pool.extend((provider, model_id) for model_id in ids)
+            elif ids:
+                notes.append(provider['name'] + ' has free models but no free-only adapter is wired')
+            else:
+                notes.append(provider['name'] + ': ' + reason)
+        if not pool:
+            return _scrub_result(_result('unavailable', reason='No verified zero-cost model is available. ' + '; '.join(notes)), secrets)
+        provider, model_id = random.choice(pool)
+        try:
+            reply = _ask(provider, keys[provider['key_env']], model_id, text)
+        except ProviderError as error:
+            return _scrub_result(_result('error', provider=provider['name'], model_used=model_id,
+                                         reason=provider['name'] + ' call failed (' + str(error) + ')'), secrets)
+        summary, differences = parse_reply(reply)
+        return _scrub_result(_result('ok', provider=provider['name'], model_used=model_id, summary=summary, differences=differences), secrets)
+    except Exception:
+        return _scrub_result(_result('error', reason='Free model routing failed unexpectedly.'), secrets)

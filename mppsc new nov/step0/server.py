@@ -17,6 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 from worker import atomic_json, capabilities, now
+from free_model_router import route_free_check
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
@@ -201,15 +202,19 @@ def stop_worker(process):
 
 
 TERMINAL = {'COMPLETED', 'ERROR', 'INSPECTED', 'INTERRUPTED'}
+AI_MD_MAX_BYTES = 2000000
+AI_PDF_SAMPLE_CHARS = 6000
+AI_MD_EXCERPT_CHARS = 3000
+SHEET_MARKER = re.compile(r'^## PDF sheet ([0-9]{1,6})[ \t]*$', re.M)
 
 
 class Store:
-    def __init__(self, roots, storage, max_books=2):
+    def __init__(self, roots, storage, max_books=None):
         self.roots = [p.resolve() for p in roots if p.is_dir()]
         self.storage = storage.resolve()
         self.storage.mkdir(parents=True, exist_ok=True)
         self.lock = Lock()
-        self.max_books = max_books
+        self.max_books = self._resolve_max_books(max_books)
         self.processes = {}
         self.verified_outputs = {}
         self.preconverted_cache = None
@@ -238,6 +243,26 @@ class Store:
             return json.loads(Path(path).read_text(encoding='utf-8'))
         except (FileNotFoundError, json.JSONDecodeError):
             return default
+
+    def _resolve_max_books(self, override):
+        """CLI override wins; otherwise a valid persisted queue size, else 2."""
+        if override is not None:
+            if not isinstance(override, int) or isinstance(override, bool):
+                return 2
+            return max(1, min(10, override))
+        saved = self.read(self.storage / 'settings.json', {})
+        size = saved.get('max_books') if isinstance(saved, dict) else None
+        if isinstance(size, int) and not isinstance(size, bool) and 1 <= size <= 4:
+            return size
+        return 2
+
+    def set_queue_size(self, size):
+        """Change the concurrent book limit for this process. Running jobs are not interrupted."""
+        if not isinstance(size, int) or isinstance(size, bool) or not 1 <= size <= 10:
+            raise ValueError('Queue size must be an integer between 1 and 10')
+        with self.lock:
+            self.max_books = size
+        return dict(max_book_workers=size, applies='next scheduling pass', session_only=True, default=2)
 
     def scan(self):
         found = {}
@@ -399,7 +424,7 @@ class Store:
         """Queue every un-converted native-text book. Scanning is done outside the main lock."""
         candidates = self.text_only_books()
         if dry_run:
-            return dict(queued=0, job_ids=[], skipped=[], scanned=len(candidates), candidates=len(candidates))
+            return dict(queued=0, job_ids=[], skipped=[], scanned=len(candidates), candidates=len(candidates), book_ids=list(candidates))
         job_ids = []
         skipped = []
         with self.lock:
@@ -488,9 +513,32 @@ class Store:
             if route:
                 worker['route'] = route
         output['page_workers'] = workers
+        output.update(self.progress(output, routes, workers))
         output['active_page_processes'] = len({w.get('pid') for w in workers if w.get('status') == 'RUNNING'})
         output['active_book_process'] = job['id'] in self.processes
         return output
+
+    @staticmethod
+    def progress(output, routes, workers):
+        """Live progress from state and worker ledgers. Terminal jobs never report working pages."""
+        def as_int(value):
+            try:
+                return max(0, int(value))
+            except (TypeError, ValueError):
+                return 0
+        page_count = as_int(output.get('page_count'))
+        done = min(as_int(output.get('pages_done')), page_count)
+        terminal = output.get('status') in TERMINAL
+        working = [] if terminal else sorted({w.get('page') for w in workers if w.get('status') == 'RUNNING' and isinstance(w.get('page'), int)})
+        if terminal and output.get('status') == 'COMPLETED':
+            percent = 100
+        elif page_count:
+            percent = min(100, int(100 * done / page_count))
+        else:
+            percent = 0
+        return dict(percent=percent, done_pages=done, working_pages=working,
+                    remaining_pages=max(0, page_count - done - len(working)),
+                    page_routes={str(page): route for page, route in sorted(routes.items())})
 
     def _preconverted_locked(self):
         if self.preconverted_cache is not None and time.monotonic() - self.preconverted_at < PRECONVERTED_TTL:
@@ -553,6 +601,121 @@ class Store:
                         total_books=len(books), books_with_md_count=sum(1 for b in books if b.get('md')),
                         linked_md_count=sum(1 for b in books if b.get('linked_md')),
                         preconverted_mds=[{k: v for k, v in entry.items() if k != 'path'} for entry in preconverted])
+
+    def _check_md(self, book_id):
+        """MD for the AI diff check: latest completed generated MD, else the linked pre-existing MD."""
+        with self.lock:
+            book = self.catalog.get(book_id)
+            if not book or book.get('missing'):
+                raise ValueError('Book unavailable. Rescan source folders.')
+            self._preconverted_locked()
+            linked = self.linked_md.get(book_id)
+            generated = None
+            for job in reversed(list(self.jobs.values())):
+                if job['book_id'] != book_id or job.get('source_stat') != book.get('source_stat'):
+                    continue
+                state = self.read(Path(job['run_dir']) / 'state.json', {})
+                if state.get('status') == 'COMPLETED' and state.get('md_ready') and state.get('md_file'):
+                    generated = (Path(job['run_dir']), state)
+                    break
+        if generated:
+            run, state = generated
+            path = run / state['md_file']
+            if path.is_symlink() or not path.is_file():
+                raise ValueError('Generated MD is unavailable. Regenerate before checking.')
+            from worker import sha
+            if sha(path) != state.get('md_sha256'):
+                raise ValueError('Generated MD checksum changed. Regenerate before checking.')
+            return path.resolve()
+        if linked:
+            return self.existing_md(linked['relative_path'])
+        raise ValueError('No Markdown is available for this book. Generate or link an MD first.')
+
+    @staticmethod
+    def _pdf_sample(source):
+        """Page count plus text from the first 3 and last 2 pages, bounded. Never raises."""
+        try:
+            import logging
+            from pypdf import PdfReader
+            logging.getLogger('pypdf').setLevel(logging.ERROR)
+            reader = PdfReader(str(source))
+            if reader.is_encrypted and not reader.decrypt(''):
+                return dict(page_count=None, text='', error='PDF is encrypted; page count and text were not checked.')
+            total = len(reader.pages)
+            parts = []
+            used = 0
+            for index in sorted({0, 1, 2, total - 2, total - 1} & set(range(total))):
+                try:
+                    text = (reader.pages[index].extract_text() or '').strip()
+                except Exception:
+                    text = '[text extraction failed for this page]'
+                chunk = '[PDF page ' + str(index + 1) + ']\n' + text[:1500]
+                room = AI_PDF_SAMPLE_CHARS - used
+                if room <= 0:
+                    break
+                chunk = chunk[:room]
+                parts.append(chunk)
+                used += len(chunk)
+            return dict(page_count=total, text='\n\n'.join(parts), error=None)
+        except Exception:
+            return dict(page_count=None, text='', error='PDF could not be read for sampling.')
+
+    def ai_diff_check(self, book_id):
+        """Read-only comparison of a PDF sample with the MD through one verified free model. Never writes files."""
+        if not isinstance(book_id, str) or not book_id:
+            raise ValueError('book_id is required')
+        md_path = self._check_md(book_id)
+        source = self.book_pdf(book_id)
+        title = self.catalog[book_id]['title']
+        with md_path.open('rb') as handle:
+            raw = handle.read(AI_MD_MAX_BYTES + 1)
+        truncated = len(raw) > AI_MD_MAX_BYTES
+        md_text = raw[:AI_MD_MAX_BYTES].decode('utf-8', errors='replace')
+        sheets = sorted({int(n) for n in SHEET_MARKER.findall(md_text)})
+        pdf = self._pdf_sample(source)
+        pages = pdf['page_count']
+        findings = []
+        if truncated:
+            findings.append('Markdown is larger than 2 MB; only its first 2 MB was checked.')
+        if pdf['error']:
+            findings.append(pdf['error'])
+        if pages is not None:
+            if not sheets:
+                findings.append('PDF has ' + str(pages) + ' pages; Markdown has no PDF sheet markers to compare.')
+            else:
+                present = set(sheets)
+                missing = [p for p in range(1, pages + 1) if p not in present]
+                extra = [p for p in sheets if p > pages]
+                if not missing and not extra and len(sheets) == pages:
+                    findings.append('Page count matches: ' + str(pages) + ' PDF pages and ' + str(len(sheets)) + ' Markdown sheet markers.')
+                else:
+                    findings.append('PDF has ' + str(pages) + ' pages; Markdown has ' + str(len(sheets)) + ' sheet markers (highest sheet ' + str(sheets[-1]) + ').')
+                    if missing and not truncated:
+                        findings.append('Missing PDF sheets in Markdown: ' + ', '.join(map(str, missing[:30])) + (' and more' if len(missing) > 30 else ''))
+                    if extra:
+                        findings.append('Markdown sheets beyond the PDF page count: ' + ', '.join(map(str, extra[:30])))
+        page_text = str(pages) if pages is not None else 'unknown'
+        prompt = '\n'.join([
+            'Task: decide whether the Markdown excerpt matches the PDF sample. List concrete differences only.',
+            'Book title: ' + title,
+            'PDF page count: ' + page_text,
+            'Markdown sheet markers found: ' + str(len(sheets)),
+            'Deterministic findings:',
+            *['- ' + item for item in findings],
+            '',
+            'PDF sample (bounded):',
+            pdf['text'] or '[no PDF text sample]',
+            '',
+            'Markdown excerpt (first ' + str(AI_MD_EXCERPT_CHARS) + ' characters):',
+            md_text[:AI_MD_EXCERPT_CHARS],
+        ])
+        result = route_free_check(prompt)
+        output = dict(status=result['status'], provider=result['provider'], model_used=result['model_used'], cost_verified='free_only',
+                      label='AI_DIFF_CHECK_UNVERIFIED', summary=result['summary'],
+                      differences=(findings + list(result.get('differences') or []))[:40])
+        if result['status'] != 'ok':
+            output['reason'] = result.get('reason') or ''
+        return output
 
     def artifact(self, job_id, kind):
         job = self.jobs.get(job_id)
@@ -787,6 +950,12 @@ def build_handler(store):
                 if self.path == '/api/batch-start':
                     result = store.batch_start(data.get('book_ids'), data.get('action', 'convert'), data.get('engine', 'auto'), data.get('language', 'eng'), data.get('workers', 2))
                     return self.output(202, result)
+                if self.path == '/api/ai-diff-check':
+                    return self.output(200, store.ai_diff_check(data.get('book_id')))
+                if self.path == '/api/queue-size':
+                    return self.output(200, store.set_queue_size(data.get('size')))
+                if self.path == '/api/settings':
+                    return self.output(200, store.set_queue_size(data.get('max_book_workers')))
                 if self.path == '/api/convert-text-only':
                     return self.output(202, store.convert_text_only(bool(data.get('dry_run'))))
                 if self.path == '/api/cancel':
@@ -808,8 +977,10 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, default=8090)
     parser.add_argument('--source-root', action='append', default=[])
     parser.add_argument('--storage', default=str(PROJECT / 'runtime' / 'step0'))
-    parser.add_argument('--book-workers', type=int, choices=[1, 2], default=2)
+    parser.add_argument('--book-workers', type=int, default=None, help='Optional startup cap (1-10); the in-app default is 2 and values outside 1-10 are clamped.')
     args = parser.parse_args()
+    if args.book_workers is not None and not 1 <= args.book_workers <= 10:
+        print('Requested --book-workers ' + str(args.book_workers) + ' is outside the supported 1-10 range; clamping to ' + str(max(1, min(10, args.book_workers))) + '.', flush=True)
     roots = [Path(s) for s in args.source_root] or [PROJECT / 'sources' / 'pdfs']
     lock_path = Path(args.storage).resolve() / 'server.lock'
     lock_path.parent.mkdir(parents=True, exist_ok=True)

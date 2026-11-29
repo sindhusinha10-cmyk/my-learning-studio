@@ -54,6 +54,12 @@ p{margin:8px 0 16px}
 .metric .mlabel{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--muted);font-weight:750;display:block}
 .metric b{font-size:27px;display:block;line-height:1.3;margin-top:2px}
 .metric .msub{color:var(--muted);font-size:11px;display:block;margin-top:4px;overflow-wrap:anywhere}
+.metricq{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.miniqueue{display:flex;align-items:center;gap:4px}
+.miniqueue button{width:26px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:16px;font-weight:800;line-height:1;cursor:pointer}
+.miniqueue button:disabled{opacity:.35;cursor:not-allowed}
+.miniqueue span{min-width:20px;text-align:center;font-size:15px;font-weight:800}
+.queuetopnote{font-weight:650}
 .bar{height:3px;border-radius:3px;background:#e8eef2;margin:8px 0 2px;overflow:hidden}
 .bar div{height:100%;background:var(--green);transition:width .25s}
 .workspace{display:grid;grid-template-columns:360px minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;min-height:680px}
@@ -163,6 +169,9 @@ th{color:var(--muted);font-size:10px;text-transform:uppercase}
 .progress{height:7px;border-radius:8px;background:#e8eef2;margin:9px 0 0;overflow:hidden}
 .progress div{height:100%;background:var(--green);transition:width .2s}
 .batchcounts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.batchtab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:750;cursor:pointer;line-height:1.2}
+.batchtab:hover:not(.active){border-color:var(--green)}
+.batchtab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 details{margin:16px 0}
 summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .root{overflow-wrap:anywhere;font:11px/1.7 ui-monospace,monospace}
@@ -172,6 +181,58 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 .figcell{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--paper)}
 .figcell img{display:block;width:100%;height:130px;object-fit:cover;border:1px solid var(--line);border-radius:4px;background:#fff}
 .figcell figcaption{font-size:11px;color:var(--muted);margin:6px 0}
+.subjectgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;margin:18px 0 24px}
+.subjectcard{text-align:left;background:#fff;border:1px solid var(--line);border-top:4px solid var(--subject-color,var(--green));border-radius:11px;padding:15px 17px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.subjectcard:hover{border-color:var(--subject-color,var(--green));background:#fbfdfe;transform:translateY(-1px)}
+.subjectcard .stitle{font-size:14px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.subjectcard .scount{font-size:12px;color:var(--muted);margin-top:3px}
+.subjectcard .spct{font-size:25px;font-weight:800;line-height:1.2;color:var(--subject-color,var(--green))}
+.subjectcard .sbar{height:5px;border-radius:6px;background:#e8eef2;overflow:hidden;margin-top:2px}
+.subjectcard .sbar span{display:block;height:100%;background:var(--subject-color,var(--green))}
+.subjectcard .sopen{font-size:11px;font-weight:700;color:var(--muted)}
+.dashhead{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin:4px 0 12px}
+.dashhead h2{margin:0 0 2px}
+.dashhead p{margin:0}
+.bulkbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 14px;margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:10px}
+.bulkbar button{font-size:12px;padding:8px 11px}
+.bulkbar .muted{font-size:12px;margin-left:auto}
+.booktable th:first-child,.booktable td:first-child{width:44px;text-align:center}
+.booktable tbody tr{cursor:pointer}
+.booktable tbody tr:hover{background:#f5faf8}
+.booktable td{font-size:12px}
+.booktitle{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.booksub{display:block;font-size:10px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.booktable .mini{font-size:10px;color:var(--muted);white-space:nowrap}
+.batchcontrol{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:14px 0 8px}
+.batchcontrol strong{font-size:13px}
+.batchcontrol small{display:block;font-size:11px;margin-top:2px;max-width:720px}
+.queuecontrol{gap:7px;align-items:center}
+.queuecontrol button{width:auto;min-width:88px;height:34px;padding:0 12px;font-size:12px;font-weight:750;line-height:1}
+.queuecontrol b{min-width:30px;text-align:center;font-size:22px}
+.queueunit{font-size:11px;color:var(--muted);font-weight:650}
+.queueimpact{flex-basis:100%;font-size:11px;color:var(--muted);margin-top:-4px}
+.queueimpact.warn{color:#8b3037;font-weight:650}
+.batchsummary{font-size:12px;margin:0 0 8px}
+.jobprogress{background:#fff;border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:9px;padding:12px 14px;margin:12px 0}
+.jobprogress .jphead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.jobprogress b.pct{font-size:22px;line-height:1.2}
+.jobprogress .jpbreak{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}
+.jobprogress .jpbreak b{color:var(--ink)}
+.jobprogress .bar{height:7px;margin-top:8px}
+.progressline{display:block;font-size:11px;margin-top:3px}
+.airesult{border:1px solid #cdd9f5;border-left:4px solid var(--blue);border-radius:9px;background:#f7f9ff;padding:14px 16px;margin:14px 0;font-size:12px}
+.airesult h3{margin:0 0 6px;font-size:14px}
+.airesult .aimeta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.airesult ul{margin:7px 0 0;padding-left:20px}
+.airesult li{margin:4px 0;overflow-wrap:anywhere}
+.airesult .ainote{color:var(--muted);font-size:11px;margin-top:9px}
+.tile{position:relative;transition:outline-color .2s,box-shadow .2s}
+.tile.pending{background:#e8eef2;box-shadow:inset 0 0 0 1px #d7e0e6}
+.tile.running{outline:2px solid #d97706;outline-offset:1px;box-shadow:0 0 0 2px rgba(37,99,235,.35);animation:tilePulse 1.15s ease-in-out infinite;z-index:1}
+.tile.error{outline:2px solid var(--red);outline-offset:1px}
+@keyframes tilePulse{0%,100%{outline-color:#d97706;box-shadow:0 0 0 2px rgba(37,99,235,.35)}50%{outline-color:#2563eb;box-shadow:0 0 0 4px rgba(217,119,6,.18)}}
+@media(max-width:900px){.bulkbar .muted{margin-left:0;flex-basis:100%}.subjectgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.booktable th:nth-child(5),.booktable td:nth-child(5){display:none}}
+@media(max-width:620px){.subjectgrid{grid-template-columns:1fr}.dashhead{gap:8px}.booktable th:nth-child(3),.booktable td:nth-child(3){display:none}.batchcontrol{align-items:flex-start}}
 @media(max-width:1000px){#queue-selected{left:166px}}
 @media(max-width:760px){#queue-selected{left:16px;bottom:16px}}
 @media(max-width:1240px){.workspace{grid-template-columns:310px minmax(0,1fr)}.split{grid-template-columns:44% minmax(0,1fr)}}
@@ -197,7 +258,8 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
 <header>
   <div><strong>mppsc new nov</strong><small>Source library / Step 0</small></div>
   <nav class="viewnav" aria-label="Views">
-    <button id="tab-library" class="navpill active" type="button">Library</button>
+    <button id="tab-dashboard" class="navpill active" type="button">Dashboard</button>
+    <button id="tab-library" class="navpill" type="button">Library</button>
     <button id="tab-batch" class="navpill" type="button">Batch Queue<span class="pillcount" id="batch-badge">0</span></button>
   </nav>
   <span class="badge green" id="connection">Connecting</span>
@@ -206,18 +268,53 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
   <div class="topline">
     <div>
       <div class="eyebrow">BUILD THE FOUNDATION</div>
-      <h1>Convert a book to Markdown</h1>
-      <p class="muted">Select a book to see the original PDF and any Markdown side by side. Originals are preserved and pre-existing repository MDs stay clearly separate from Step 0 output.</p>
+      <h1>Book production dashboard</h1>
+      <p class="muted">Open a subject to see what is converted, queue the right bulk action, then compare the original PDF with its Markdown. Originals are preserved and pre-existing repository MDs stay clearly separate from Step 0 output.</p>
     </div>
     <div class="row"><button id="convert-text-only" type="button">Convert ready text-only PDFs</button><button id="scan" type="button">Rescan folders</button></div>
   </div>
   <div class="metrics" id="metrics">
     <div class="metric"><span class="mlabel">Total PDFs</span><b id="m-total">0</b><span class="msub">in the configured source folders</span></div>
     <div class="metric"><span class="mlabel">MD Ready</span><b id="m-md">0/0</b><div class="bar"><div id="m-md-bar"></div></div><span class="msub" id="m-md-note">plus 0 pre-existing repo MDs</span></div>
-    <div class="metric"><span class="mlabel">Active conversions</span><b id="m-active">0</b><span class="msub" id="m-active-note">0 queued</span></div>
+    <div class="metric metricqueue"><span class="mlabel">Active conversions</span>
+      <div class="metricq"><b id="m-active">0</b>
+        <div class="miniqueue" title="Session queue size">
+          <button id="queue-decrease-top" type="button" aria-label="Decrease queue size">-</button>
+          <span id="queue-size-top" aria-live="polite">2</span>
+          <button id="queue-increase-top" type="button" aria-label="Increase queue size">+</button>
+        </div>
+      </div>
+      <span class="msub" id="m-active-note">0 queued</span>
+      <span class="msub queuetopnote" id="queue-impact-top">Queue size: 2 books at once</span>
+    </div>
     <div class="metric"><span class="mlabel">Books with images detected</span><b id="m-images">0</b><span class="msub" id="m-images-note">0 checked in this session</span></div>
   </div>
-  <section id="view-library" class="view" aria-label="Book library">
+  <section id="view-dashboard" class="view" aria-label="Subject dashboard">
+    <div id="dashboard-subjects" class="subjectgrid"></div>
+    <div id="dashboard-subject" hidden>
+      <div class="dashhead">
+        <button id="dashboard-back" class="ghost" type="button">Back to subjects</button>
+        <div>
+          <h2 id="dashboard-title">Subject</h2>
+          <p id="dashboard-summary" class="muted"></p>
+        </div>
+      </div>
+      <div class="bulkbar" role="group" aria-label="Subject actions">
+        <button id="bulk-text-only" type="button">Convert Text-Only in Subject</button>
+        <button id="bulk-ocr" type="button">Convert English OCR in Subject</button>
+        <button id="bulk-images" type="button">Check Images in Subject</button>
+        <button id="bulk-queue" class="primary" type="button">Queue Selected</button>
+        <span id="bulk-note" class="muted" role="status"></span>
+      </div>
+      <div class="scrolltable">
+        <table class="booktable">
+          <thead><tr><th>Pick</th><th>Book</th><th>Language</th><th>Status</th><th>Pages</th><th>Progress</th><th>Markdown</th></tr></thead>
+          <tbody id="dashboard-rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section id="view-library" class="view" hidden aria-label="Book library">
     <div class="workspace">
       <section class="library" aria-label="Source books">
         <div class="libraryhead">
@@ -262,6 +359,17 @@ summary{cursor:pointer;font-size:12px;color:var(--muted)}
         <p class="muted">Every Step 0 job from the current store. Progress and status come from the local Python workers, not from a timer.</p>
       </div>
     </div>
+    <div class="batchcontrol">
+      <div><strong>Queue size</strong><small class="muted">Session-only queue size, default 2. Maximum books processed at once. Lowering it lets running jobs finish; it applies to the next scheduling pass.</small></div>
+      <div class="row queuecontrol">
+        <button id="queue-decrease" type="button" aria-label="Decrease queue size">- Decrease</button>
+        <b id="queue-size" aria-live="polite">2</b><span class="queueunit">books</span>
+        <button id="queue-increase" type="button" aria-label="Increase queue size">+ Increase</button>
+        <button id="queue-safe" class="primary" type="button" hidden>Set safe limit 2</button>
+      </div>
+      <div id="queue-impact" class="queueimpact" role="status"></div>
+    </div>
+    <div class="batchsummary muted" id="batch-summary"></div>
     <div class="batchcounts" id="batch-counts"></div>
     <div class="batchlist" id="batch-list"></div>
   </section>
@@ -300,7 +408,7 @@ function bytes(value) {
 let snapshot = { books: [], jobs: [], roots: [], preconverted_mds: [] };
 let selected = null;
 let external = null;
-let view = "library";
+let view = "dashboard";
 let activeTab = "inspection";
 let checked = new Set();
 let busy = false;
@@ -314,10 +422,17 @@ let detailSignature = "";
 let rightKey = "";
 let listKey = "";
 let batchKey = "";
+let batchFilter = "ALL";
 let tabKey = "";
 let tileKey = "";
 let rootsKey = "";
 let toastTimer = null;
+let dashboardSubject = null;
+let dashboardChecked = new Set();
+let aiResults = {};
+let aiLoading = {};
+let queueBusy = false;
+let bulkBusy = false;
 
 function toast(text) {
   const node = $("toast");
@@ -619,25 +734,45 @@ function batchStatusClass(status) {
 function renderBatch() {
   const list = $("batch-list");
   if (!list) return;
-  const jobs = snapshot.jobs.slice().sort((a, b) => String(b.created_at || b.id).localeCompare(String(a.created_at || a.id)));
+  const order = { RUNNING: 0, QUEUED: 1, ERROR: 2, INTERRUPTED: 3, COMPLETED: 4 };
+  const jobs = snapshot.jobs.slice().sort((a, b) => {
+    const rank = (order[a.status] ?? 9) - (order[b.status] ?? 9);
+    return rank || String(b.created_at || b.id).localeCompare(String(a.created_at || a.id));
+  });
   const counts = { QUEUED: 0, RUNNING: 0, COMPLETED: 0, ERROR: 0, INTERRUPTED: 0 };
   for (const job of jobs) counts[job.status] = (counts[job.status] || 0) + 1;
-  $("batch-counts").replaceChildren(
-    badge(counts.QUEUED + " queued", "blue"),
-    badge(counts.RUNNING + " running", "blue"),
-    badge(counts.COMPLETED + " completed", "green"),
-    badge(counts.ERROR + " errors", "red"),
-    badge(counts.INTERRUPTED + " interrupted", "amber")
-  );
-  const key = jobs.map((job) => [job.id, job.status, job.pages_done || 0, job.page_count || 0, job.md_ready ? 1 : 0].join(":")).join("|");
+  renderQueueControls();
+  const completedJobs = jobs.filter((job) => job.status === "COMPLETED");
+  const completedPages = completedJobs.reduce((sum, job) => sum + (Number(job.done_pages) || Number(job.pages_done) || 0), 0);
+  const completedTotal = completedJobs.reduce((sum, job) => sum + (Number(job.page_count) || 0), 0);
+  const tabs = [
+    ["ALL", "All", jobs.length],
+    ["RUNNING", "Running", counts.RUNNING],
+    ["QUEUED", "Queued", counts.QUEUED],
+    ["COMPLETED", "Completed", counts.COMPLETED],
+    ["ERROR", "Failed", counts.ERROR],
+    ["INTERRUPTED", "Interrupted", counts.INTERRUPTED]
+  ];
+  $("batch-counts").replaceChildren(...tabs.map(([value, label, total]) => {
+    const button = E("button", label + " " + total, "batchtab" + (batchFilter === value ? " active" : ""));
+    button.type = "button";
+    button.setAttribute("aria-pressed", batchFilter === value ? "true" : "false");
+    button.onclick = () => { batchFilter = value; batchKey = ""; renderBatch(); };
+    return button;
+  }));
+  const visible = batchFilter === "ALL" ? jobs : jobs.filter((job) => job.status === batchFilter);
+  const filterLabel = (tabs.find(([value]) => value === batchFilter) || ["", "jobs"])[1];
+  $("batch-summary").textContent = "Completed: " + completedJobs.length + " job(s), " + completedPages + " / " + completedTotal + " pages" +
+    (batchFilter === "ALL" ? "" : " Showing " + visible.length + " " + filterLabel.toLowerCase() + " job(s).");
+  const key = batchFilter + "|" + visible.map((job) => [job.id, job.status, job.pages_done || 0, job.done_pages || 0, job.page_count || 0, job.percent || 0, (job.working_pages || []).join(","), job.md_ready ? 1 : 0].join(":")).join("|");
   if (key === batchKey) return;
   batchKey = key;
   list.replaceChildren();
-  if (!jobs.length) {
-    list.append(E("div", "No jobs yet. Select one or more books in the library and convert them.", "emptybar muted"));
+  if (!visible.length) {
+    list.append(E("div", jobs.length ? "No " + filterLabel.toLowerCase() + " jobs in this queue." : "No jobs yet. Select one or more books in the library and convert them.", "emptybar muted"));
     return;
   }
-  for (const job of jobs) {
+  for (const job of visible) {
     const book = snapshot.books.find((item) => item.id === job.book_id);
     const row = E("div", undefined, "batchrow");
     const main = E("div");
@@ -647,10 +782,10 @@ function renderBatch() {
     if (job.phase) meta.append(E("small", job.phase));
     main.append(meta);
     const progressWrap = E("div");
-    const count = Number(job.page_count) || 0;
-    const done = Number(job.pages_done) || 0;
-    const pct = count ? Math.min(100, Math.round(done * 100 / count)) : (job.status === "RUNNING" ? 8 : 0);
-    progressWrap.append(E("small", count ? done + " / " + count + " pages" : "no page count yet", "muted"));
+    const data = jobProgressData(job);
+    const pct = data.pct;
+    progressWrap.append(E("small", data.total ? pct + "% (" + data.done + " / " + data.total + " pages)" : "0% (page count pending)", "progressline"));
+    progressWrap.append(E("small", progressLine(job), "muted"));
     const bar = E("div", undefined, "progress");
     const fill = E("div");
     fill.style.width = pct + "%";
@@ -689,10 +824,13 @@ function renderBatch() {
 
 function switchView(name) {
   view = name;
+  $("view-dashboard").hidden = name !== "dashboard";
   $("view-library").hidden = name !== "library";
   $("view-batch").hidden = name !== "batch";
+  $("tab-dashboard").classList.toggle("active", name === "dashboard");
   $("tab-library").classList.toggle("active", name === "library");
   $("tab-batch").classList.toggle("active", name === "batch");
+  if (name === "dashboard") renderDashboard();
 }
 
 async function queueChecked() {
@@ -716,6 +854,419 @@ async function queueChecked() {
     busy = false;
     updateQueueButton();
   }
+}
+
+/* ---- progress, dashboard and free AI diff ---- */
+
+function jobProgressData(job) {
+  const total = Math.max(0, Number(job.page_count) || 0);
+  let done = Number(job.done_pages);
+  if (!Number.isFinite(done)) done = Number(job.pages_done) || 0;
+  done = Math.max(0, Math.min(done, total || done));
+  let working = Array.isArray(job.working_pages) ? job.working_pages.map(Number).filter((n) => Number.isFinite(n) && n > 0) : [];
+  if (!working.length && Array.isArray(job.page_workers)) {
+    working = job.page_workers.filter((worker) => worker && worker.status === "RUNNING").map((worker) => Number(worker.page)).filter((n) => Number.isFinite(n));
+  }
+  let remaining = Number(job.remaining_pages);
+  if (!Number.isFinite(remaining)) remaining = Math.max(0, total - done - working.length);
+  const pct = total > 0 ? Math.round((100 * done) / total) : (job.status === "COMPLETED" ? 100 : 0);
+  return { total, done, working, remaining, pct };
+}
+
+function progressLine(job) {
+  const data = jobProgressData(job);
+  if (!data.total) return "Page count pending";
+  const working = data.working.length ? "Page(s) " + data.working.join(", ") : "none";
+  return "Done: " + data.done + " pages | Working: " + working + " | Remaining: " + data.remaining;
+}
+
+function renderJobProgress(book) {
+  const wrap = $("job-progress");
+  if (!wrap) return;
+  const job = book && book.latest;
+  if (!job) {
+    wrap.hidden = true;
+    wrap.replaceChildren();
+    return;
+  }
+  const data = jobProgressData(job);
+  wrap.hidden = false;
+  wrap.replaceChildren();
+  const head = E("div", undefined, "jphead");
+  head.append(E("span", "Batch progress", "eyebrow"), badge(job.status, batchStatusClass(job.status)));
+  const line = E("div", undefined, "jpbreak");
+  line.append(E("b", data.pct + "%", "pct"), E("span", data.total ? " (" + data.done + " / " + data.total + " pages)" : " (page count pending)"));
+  wrap.append(head, line, E("div", progressLine(job), "jpbreak"));
+  const bar = E("div", undefined, "bar");
+  const fill = E("div");
+  fill.style.width = Math.max(0, Math.min(100, data.pct)) + "%";
+  bar.append(fill);
+  wrap.append(bar);
+}
+
+function renderAiDiff(book) {
+  const panel = $("ai-diff-panel");
+  if (!panel) return;
+  const result = aiResults[book.id];
+  const loading = Boolean(aiLoading[book.id]);
+  if (!result && !loading) {
+    panel.hidden = true;
+    panel.replaceChildren();
+    return;
+  }
+  panel.hidden = false;
+  panel.replaceChildren();
+  panel.append(E("h3", "AI Diff Check (Free Model)"));
+  if (loading) {
+    panel.append(E("div", "Contacting one verified zero-cost model. The Markdown is read-only and will not be changed.", "notice info"));
+    return;
+  }
+  const meta = E("div", undefined, "aimeta");
+  const status = result.status || "error";
+  const statusClass = status === "ok" ? "green" : (status === "unconfigured" || status === "unavailable" ? "amber" : "red");
+  meta.append(badge(result.label || "AI_DIFF_CHECK_UNVERIFIED", statusClass));
+  meta.append(badge("Provider: " + (result.provider || "none"), ""));
+  meta.append(badge("Model: " + (result.model_used || "none"), ""));
+  meta.append(badge("Cost: " + (result.cost_verified || "free_only"), "green"));
+  panel.append(meta);
+  if (result.summary) panel.append(E("p", result.summary));
+  const differences = Array.isArray(result.differences) ? result.differences : [];
+  if (differences.length) {
+    panel.append(E("strong", "Differences"));
+    const list = E("ul");
+    for (const item of differences.slice(0, 60)) list.append(E("li", String(item)));
+    panel.append(list);
+    if (differences.length > 60) panel.append(E("p", "Showing 60 of " + differences.length + " findings.", "muted"));
+  }
+  if (result.reason && status !== "ok") panel.append(E("div", result.reason, status === "unconfigured" ? "notice info" : "notice warn"));
+  panel.append(E("div", "Unverified AI comparison only. The Markdown is never overwritten and no paid model is used.", "ainote"));
+}
+
+async function runAiDiff(book) {
+  if (aiLoading[book.id]) return;
+  const button = $("ai-diff-button");
+  aiLoading[book.id] = true;
+  if (button) button.disabled = true;
+  renderAiDiff(book);
+  try {
+    const result = await api("/api/ai-diff-check", { book_id: book.id });
+    aiResults[book.id] = result;
+  } catch (error) {
+    aiResults[book.id] = { status: "error", label: "AI_DIFF_CHECK_UNVERIFIED", cost_verified: "free_only", summary: "", differences: [], reason: error.message };
+  } finally {
+    delete aiLoading[book.id];
+    if (button) button.disabled = false;
+    renderAiDiff(book);
+  }
+}
+
+function dashboardSubjects() {
+  const stats = new Map();
+  for (const book of snapshot.books) {
+    const subject = subjectOf(book);
+    if (!stats.has(subject)) stats.set(subject, { ready: 0, total: 0 });
+    const entry = stats.get(subject);
+    entry.total += 1;
+    if (book.md) entry.ready += 1;
+  }
+  const preferred = ["History: Modern", "History: Ancient", "History: Medieval", "History: Exam", "History", "Polity", "Economy", "English / Language"];
+  return Array.from(stats.keys()).sort((left, right) => {
+    const a = preferred.indexOf(left);
+    const b = preferred.indexOf(right);
+    if (a !== -1 || b !== -1) return (a === -1 ? 999 : a) - (b === -1 ? 999 : b);
+    return left.localeCompare(right);
+  }).map((subject) => [subject, stats.get(subject)]);
+}
+
+function setBulkNote(text) {
+  const note = $("bulk-note");
+  if (note) note.textContent = text || "";
+}
+
+function setBulkBusy(value) {
+  bulkBusy = value;
+  for (const id of ["bulk-text-only", "bulk-ocr", "bulk-images", "bulk-queue"]) {
+    const button = $(id);
+    if (button) button.disabled = value;
+  }
+  updateDashboardQueue();
+}
+
+function updateDashboardQueue() {
+  const button = $("bulk-queue");
+  if (!button) return;
+  button.textContent = "Queue Selected (" + dashboardChecked.size + ")";
+  button.disabled = bulkBusy || dashboardChecked.size === 0;
+}
+
+function dashboardBooks() {
+  return snapshot.books.filter((book) => subjectOf(book) === dashboardSubject);
+}
+
+function openDashboardSubject(subject) {
+  dashboardSubject = subject;
+  dashboardChecked.clear();
+  renderDashboard();
+}
+
+function renderDashboard() {
+  if (view !== "dashboard") return;
+  const cards = $("dashboard-subjects");
+  const panel = $("dashboard-subject");
+  if (!cards || !panel) return;
+  if (!dashboardSubject) {
+    cards.hidden = false;
+    panel.hidden = true;
+    cards.replaceChildren();
+    const subjects = dashboardSubjects();
+    if (!subjects.length) {
+      cards.append(E("div", "No source books yet. Use Rescan after adding PDFs.", "notice info"));
+      return;
+    }
+    for (const [subject, stat] of subjects) {
+      const pct = stat.total ? Math.round((100 * stat.ready) / stat.total) : 0;
+      const card = E("button", undefined, "subjectcard");
+      card.type = "button";
+      card.style.setProperty("--subject-color", subjectColor(subject));
+      const top = E("div");
+      top.append(E("div", subject, "stitle"), E("div", "[" + stat.ready + " / " + stat.total + "]", "scount"));
+      const foot = E("div");
+      foot.append(E("div", pct + "%", "spct"));
+      const bar = E("div", undefined, "sbar");
+      const fill = E("span");
+      fill.style.width = pct + "%";
+      bar.append(fill);
+      foot.append(bar);
+      card.append(top, foot, E("span", "Open subject", "sopen"));
+      card.onclick = () => openDashboardSubject(subject);
+      cards.append(card);
+    }
+    return;
+  }
+  cards.hidden = true;
+  panel.hidden = false;
+  const books = dashboardBooks();
+  const ready = books.filter((book) => book.md).length;
+  const pct = books.length ? Math.round((100 * ready) / books.length) : 0;
+  $("dashboard-title").textContent = dashboardSubject;
+  $("dashboard-summary").textContent = ready + " / " + books.length + " converted (" + pct + "%)";
+  const rows = $("dashboard-rows");
+  rows.replaceChildren();
+  if (!books.length) {
+    const row = E("tr");
+    const cell = E("td", "No books in this subject.", "muted");
+    cell.colSpan = 7;
+    row.append(cell);
+    rows.append(row);
+    updateDashboardQueue();
+    return;
+  }
+  for (const book of books) {
+    const row = E("tr");
+    const pickCell = E("td");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = dashboardChecked.has(book.id);
+    check.setAttribute("aria-label", "Select " + book.title);
+    check.onclick = (event) => event.stopPropagation();
+    check.onchange = () => {
+      if (check.checked) dashboardChecked.add(book.id);
+      else dashboardChecked.delete(book.id);
+      updateDashboardQueue();
+    };
+    pickCell.append(check);
+    const nameCell = E("td");
+    nameCell.append(E("div", book.title || book.relative_path, "booktitle"), E("span", book.relative_path, "booksub"));
+    const languageCell = E("td", book.language || "eng", "mini");
+    const statusCell = E("td");
+    const status = bookStatus(book);
+    statusCell.append(badge(status[0], status[1]));
+    const pagesCell = E("td", book.latest && book.latest.page_count ? String(book.latest.page_count) : "-", "mini");
+    const progressCell = E("td");
+    if (book.latest) {
+      const data = jobProgressData(book.latest);
+      progressCell.append(E("div", data.pct + "%", "booktitle"), E("span", progressLine(book.latest), "booksub"));
+    } else {
+      progressCell.append(E("span", "Not started", "mini"));
+    }
+    const mdCell = E("td");
+    mdCell.append(badge(book.md ? "Generated" : (book.linked_md ? "Linked" : "None"), book.md ? "green" : (book.linked_md ? "teal" : "")));
+    row.append(pickCell, nameCell, languageCell, statusCell, pagesCell, progressCell, mdCell);
+    row.onclick = (event) => {
+      if (event.target.closest("input,button,a,select")) return;
+      selectBook(book.id);
+    };
+    rows.append(row);
+  }
+  updateDashboardQueue();
+}
+
+function applySubjectCandidates(ids, label) {
+  const allowed = new Set(dashboardBooks().map((book) => book.id));
+  const selected = (ids || []).filter((id) => allowed.has(id));
+  if (!selected.length) {
+    toast("No " + label + " candidate in this subject");
+    return [];
+  }
+  return selected;
+}
+
+async function bulkTextOnly() {
+  const button = $("bulk-text-only");
+  if (bulkBusy) return;
+  setBulkBusy(true);
+  setBulkNote("Finding pure-text PDFs...");
+  try {
+    const check = await api("/api/convert-text-only", { dry_run: true });
+    const ids = applySubjectCandidates(check.book_ids, "text-only");
+    if (!ids.length) return;
+    const result = await api("/api/batch-start", { book_ids: ids, action: "convert", language: "eng", engine: "auto", workers: 2 });
+    toast("Queued " + (result.queued || ids.length) + " text-only book(s)");
+    switchView("batch");
+    await refresh();
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    setBulkBusy(false);
+    setBulkNote("");
+  }
+}
+
+async function bulkOcr() {
+  if (bulkBusy) return;
+  const ids = dashboardBooks().filter((book) => !book.md && !book.missing && !isActive(book) && String(book.language || "eng").toLowerCase().startsWith("eng")).map((book) => book.id);
+  if (!ids.length) {
+    toast("No English OCR candidate in this subject");
+    return;
+  }
+  setBulkBusy(true);
+  setBulkNote("Queueing " + ids.length + " English book(s)...");
+  try {
+    const result = await api("/api/batch-start", { book_ids: ids, action: "convert", language: "eng", engine: "rapidocr", workers: 2 });
+    toast("Queued " + (result.queued || ids.length) + " English OCR book(s)");
+    switchView("batch");
+    await refresh();
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    setBulkBusy(false);
+    setBulkNote("");
+  }
+}
+
+async function bulkImages() {
+  if (bulkBusy) return;
+  const books = dashboardBooks();
+  if (!books.length) return;
+  setBulkBusy(true);
+  let checkedCount = 0;
+  let withImages = 0;
+  try {
+    for (let index = 0; index < books.length; index += 1) {
+      const book = books[index];
+      setBulkNote("Checking images " + (index + 1) + " / " + books.length + " - " + (book.title || book.relative_path));
+      const result = await api("/api/check-images", { book_id: book.id });
+      imageCheckCache[book.id] = result;
+      checkedCount += 1;
+      if (result.has_images) withImages += 1;
+    }
+    toast("Image check finished: " + withImages + " / " + checkedCount + " book(s) contain raster images");
+    renderMetrics();
+    renderDashboard();
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    setBulkBusy(false);
+    setBulkNote("");
+  }
+}
+
+async function bulkQueue() {
+  if (bulkBusy) return;
+  const ids = Array.from(dashboardChecked);
+  if (!ids.length) return;
+  const books = ids.map((id) => snapshot.books.find((book) => book.id === id)).filter(Boolean);
+  const languages = new Set(books.map((book) => book.language || "eng"));
+  setBulkBusy(true);
+  setBulkNote("Queueing " + ids.length + " selected book(s)...");
+  try {
+    const result = await api("/api/batch-start", { book_ids: ids, action: "convert", language: languages.size === 1 ? Array.from(languages)[0] : "eng", engine: "auto", workers: 2 });
+    toast("Queued " + (result.queued || ids.length) + " selected book(s)");
+    dashboardChecked.clear();
+    switchView("batch");
+    await refresh();
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    setBulkBusy(false);
+    setBulkNote("");
+  }
+}
+
+async function setQueueSize(next) {
+  if (queueBusy) return;
+  const current = Number(snapshot.max_book_workers) || 2;
+  if (next === current) return;
+  queueBusy = true;
+  renderQueueControls();
+  try {
+    // This route is session-only on both the current and new server builds.
+    // Do not use a persisted setting here: the startup default must stay 2.
+    const result = await api("/api/settings", { max_book_workers: next });
+    snapshot.max_book_workers = result.max_book_workers;
+    queueBusy = false;
+    renderQueueControls();
+    toast("Queue size set to " + result.max_book_workers + " book(s)");
+    await refresh();
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    queueBusy = false;
+    renderQueueControls();
+  }
+}
+
+function changeQueueSize(delta) {
+  const current = Number(snapshot.max_book_workers) || 2;
+  setQueueSize(Math.max(1, Math.min(10, current + delta)));
+}
+
+function renderQueueControls() {
+  const size = Number(snapshot.max_book_workers) || 2;
+  const labels = [$("queue-size"), $("queue-size-top")];
+  labels.forEach((label) => { if (label) label.textContent = String(size); });
+  const decrease = $("queue-decrease");
+  const increase = $("queue-increase");
+  const decreaseTop = $("queue-decrease-top");
+  const increaseTop = $("queue-increase-top");
+  const safe = $("queue-safe");
+  const unsafe = size < 1 || size > 10;
+  if (decrease) decrease.disabled = queueBusy || unsafe || size <= 1;
+  if (increase) increase.disabled = queueBusy || unsafe || size >= 10;
+  if (decreaseTop) decreaseTop.disabled = queueBusy || unsafe || size <= 1;
+  if (increaseTop) increaseTop.disabled = queueBusy || unsafe || size >= 10;
+  if (safe) safe.hidden = !unsafe;
+  const impact = $("queue-impact");
+  if (!impact) return;
+  const jobs = Array.isArray(snapshot.jobs) ? snapshot.jobs : [];
+  const running = jobs.filter((job) => job.status === "RUNNING").length;
+  const queued = jobs.filter((job) => job.status === "QUEUED").length;
+  const pageProcesses = jobs.reduce((sum, job) => sum + (Array.isArray(job.page_workers) ? job.page_workers.filter((worker) => worker && worker.status === "RUNNING").length : 0), 0);
+  let text;
+  if (unsafe) {
+    text = "This store has an unsupported queue size of " + size + ". Existing jobs keep running. Set the safe limit to 2 before adding more books.";
+  } else if (size === 1) {
+    text = "Safest setting: one book at a time. Slow, but it leaves the most memory and CPU for each book.";
+  } else if (size === 2) {
+    text = "Default setting: up to two books at once. Each running book still starts its own page processes.";
+  } else {
+    text = "High-load setting: " + size + " books may run at once. Each book also uses page processes, so OCR can exhaust memory or make the machine unresponsive. Raise it only when the machine has spare capacity.";
+  }
+  text += " This change lasts for this session only; the default after restart is 2. Now: " + running + " running, " + queued + " queued" + (pageProcesses ? ", " + pageProcesses + " page process(es)" : "") + ".";
+  impact.textContent = text;
+  impact.className = "queueimpact" + (unsafe ? " warn" : "");
+  const topImpact = $("queue-impact-top");
+  if (topImpact) topImpact.textContent = "Queue size: " + size + " book(s) at once" + (unsafe ? " - unsupported" : "");
 }
 
 /* ---- detail view ---- */
@@ -801,7 +1352,15 @@ function mountDetail(book) {
   tabs.id = "detail-tabs";
   const content = E("div", undefined, "tabcontent");
   content.id = "tabcontent";
-  detail.append(head, split, tiles, tabs, content);
+  const progress = E("section", undefined, "jobprogress");
+  progress.id = "job-progress";
+  progress.hidden = true;
+  progress.setAttribute("aria-live", "polite");
+  const ai = E("section");
+  ai.id = "ai-diff-panel";
+  ai.className = "airesult";
+  ai.hidden = true;
+  detail.append(head, progress, split, ai, tiles, tabs, content);
 }
 
 function renderDetail() {
@@ -822,6 +1381,8 @@ function renderDetail() {
     tileKey = "";
   }
   updateDetailHead(book);
+  renderJobProgress(book);
+  renderAiDiff(book);
   renderRightPane(book);
   renderTiles(book);
   renderTabs(book);
@@ -860,7 +1421,13 @@ function updateDetailHead(book) {
   convert.type = "button";
   convert.disabled = isActive(book) || Boolean(book.missing);
   convert.onclick = () => startBook(book, "convert");
-  actions.append(convert);
+  const aiCheck = E("button", "AI Diff Check (Free Model)");
+  aiCheck.id = "ai-diff-button";
+  aiCheck.type = "button";
+  aiCheck.disabled = Boolean(aiLoading[book.id]) || (!book.md && !book.linked_md);
+  aiCheck.title = book.md || book.linked_md ? "Compare the original PDF sample with the latest Markdown using one verified free model" : "Available after the book has a Markdown file";
+  aiCheck.onclick = () => runAiDiff(book);
+  actions.append(convert, aiCheck);
   const secondary = E("div", undefined, "secondary");
   const inspect = E("button", "Inspect PDF");
   inspect.type = "button";
@@ -1066,6 +1633,16 @@ function legend() {
     item.append(dot, E("span", label));
     box.append(item);
   }
+  const running = E("span");
+  const runningDot = E("span", undefined, "dot");
+  runningDot.style.background = "#d97706";
+  running.append(runningDot, E("span", "Running"));
+  const pending = E("span");
+  const pendingDot = E("span", undefined, "dot");
+  pendingDot.style.background = "#e8eef2";
+  pendingDot.style.boxShadow = "inset 0 0 0 1px #d7e0e6";
+  pending.append(pendingDot, E("span", "Remaining"));
+  box.append(running, pending);
   return box;
 }
 
@@ -1081,32 +1658,66 @@ function renderTiles(book) {
   }
   wrap.hidden = false;
   const workers = (job.page_workers || []).slice().sort((a, b) => Number(a.page) - Number(b.page));
+  const routes = job.page_routes || {};
+  const total = Number(job.page_count) || 0;
   let hash = 5381;
-  for (const worker of workers) {
-    const text = String(worker.page) + String(worker.route || worker.status) + String(worker.chars || 0);
+  for (const page of Object.keys(routes)) {
+    const text = String(page) + String(routes[page]);
     for (let index = 0; index < text.length; index += 1) hash = ((hash * 33) ^ text.charCodeAt(index)) >>> 0;
   }
-  const key = job.id + ":" + job.status + ":" + workers.length + ":" + hash;
+  for (const worker of workers) {
+    const text = String(worker.page) + String(worker.route || worker.status) + String(worker.chars || 0) + String(worker.status || "");
+    for (let index = 0; index < text.length; index += 1) hash = ((hash * 33) ^ text.charCodeAt(index)) >>> 0;
+  }
+  const key = job.id + ":" + job.status + ":" + total + ":" + workers.length + ":" + Object.keys(routes).length + ":" + hash;
   if (key === tileKey) return;
   tileKey = key;
   wrap.replaceChildren();
   const head = E("div", undefined, "tilehead");
-  head.append(E("strong", "Page tiles / " + (job.action || "job") + " / " + job.status), legend());
+  head.append(E("strong", "All page tiles / " + total + " pages / " + job.status), legend());
   wrap.append(head);
-  if (!workers.length) {
-    wrap.append(E("div", "Waiting for the first page workers. Tiles appear as pages finish.", "muted"));
+  if (!total && !workers.length) {
+    wrap.append(E("div", "Waiting for the page count and first page workers.", "muted"));
     return;
   }
+  const byPage = new Map();
+  for (const worker of workers) byPage.set(Number(worker.page), worker);
   const grid = E("div", undefined, "tiles");
   const limit = 500;
-  for (const worker of workers.slice(0, limit)) {
-    const route = worker.route || worker.status || "RUNNING";
-    const tile = E("span", undefined, "tile");
-    tile.style.background = tileColor(route);
-    tile.title = "Page " + worker.page + ": " + route + " (" + (worker.chars || 0) + " chars)";
+  const count = Math.min(total || workers.length, limit);
+  for (let page = 1; page <= count; page += 1) {
+    const worker = byPage.get(page);
+    const status = worker && worker.status ? worker.status : "";
+    let route = worker && worker.route ? worker.route : (routes[String(page)] || routes[page] || "");
+    let cls = "tile";
+    let background = "#e8eef2";
+    let title = "Page " + page + ": remaining";
+    if (status === "RUNNING") {
+      cls += " running";
+      background = "#f59e0b";
+      title = "Page " + page + ": RUNNING";
+    } else if (status === "ERROR") {
+      cls += " error";
+      background = "#b53f46";
+      title = "Page " + page + ": ERROR";
+    } else if (status === "COMPLETED") {
+      background = tileColor(route || "NATIVE");
+      title = "Page " + page + ": " + (route || "done");
+    } else if (route === "NATIVE" || route === "BLANK") {
+      background = tileColor(route);
+      title = "Page " + page + ": " + route;
+    } else if (!status && job.status === "COMPLETED" && route) {
+      background = tileColor(route);
+      title = "Page " + page + ": " + route;
+    } else {
+      cls += " pending";
+    }
+    const tile = E("span", undefined, cls);
+    tile.style.background = background;
+    tile.title = title;
     grid.append(tile);
   }
-  if (workers.length > limit) grid.append(E("span", "+" + (workers.length - limit) + " more", "overbadge"));
+  if ((total || workers.length) > limit) grid.append(E("span", "+" + ((total || workers.length) - limit) + " more pages not shown", "overbadge"));
   wrap.append(grid);
 }
 
@@ -1362,9 +1973,20 @@ async function convertTextOnly() {
 
 /* ---- wiring and polling ---- */
 
+$("tab-dashboard").onclick = () => switchView("dashboard");
 $("tab-library").onclick = () => switchView("library");
 $("tab-batch").onclick = () => switchView("batch");
 $("queue-selected").onclick = queueChecked;
+$("dashboard-back").onclick = () => { dashboardSubject = null; dashboardChecked.clear(); renderDashboard(); };
+$("bulk-text-only").onclick = bulkTextOnly;
+$("bulk-ocr").onclick = bulkOcr;
+$("bulk-images").onclick = bulkImages;
+$("bulk-queue").onclick = bulkQueue;
+$("queue-decrease").onclick = () => changeQueueSize(-1);
+$("queue-increase").onclick = () => changeQueueSize(1);
+$("queue-decrease-top").onclick = () => changeQueueSize(-1);
+$("queue-increase-top").onclick = () => changeQueueSize(1);
+$("queue-safe").onclick = () => setQueueSize(2);
 $("convert-text-only").onclick = convertTextOnly;
 $("search").oninput = () => { renderList(); };
 $("subject").onchange = () => { renderList(); };
@@ -1397,6 +2019,8 @@ async function refresh() {
     renderPreconverted();
     renderDetail();
     renderBatch();
+    renderDashboard();
+    renderQueueControls();
   } catch (error) {
     $("connection").textContent = "Connection unavailable";
     $("connection").className = "badge red";
@@ -1409,7 +2033,9 @@ window.__step0 = {
   checked: () => Array.from(checked),
   selected: () => selected,
   view: () => view,
-  imageChecks: () => imageCheckCache
+  imageChecks: () => imageCheckCache,
+  aiResults: () => aiResults,
+  dashboardSubject: () => dashboardSubject
 };
 
 (async () => {
@@ -1418,6 +2044,7 @@ window.__step0 = {
   } catch (error) {
     toast(error.message);
   }
+  switchView("dashboard");
   await refresh();
   setInterval(refresh, 1500);
 })();
