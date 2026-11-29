@@ -19,12 +19,20 @@ from urllib.parse import urlparse, parse_qs
 from worker import atomic_json, capabilities, now
 from free_model_router import route_free_check, route_free_completion
 import secret_vault
+import ide_bridge
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
 REPO = PROJECT.parent
 if str(PROJECT) not in sys.path:
     sys.path.insert(0, str(PROJECT))
+
+STEP2_DIR = PROJECT / 'step2'
+if str(STEP2_DIR) not in sys.path:
+    sys.path.insert(0, str(STEP2_DIR))
+from step2.service import Step2Service, BusyError, GateError
+
+step2_service = Step2Service(PROJECT)
 
 RUNTIME = PROJECT / 'runtime'
 VAULT_PATH = PROJECT / 'secrets.enc'
@@ -1262,6 +1270,8 @@ def build_handler(store):
                 return self.output(200, store.jobs_snapshot())
             if url.path == '/api/tools':
                 return self.output(200, capabilities() | {'password_protected': bool(password), 'offline': True})
+            if url.path == '/api/ide/targets':
+                return self.output(200, ide_bridge.list_targets())
             if url.path == '/api/ai-review/models':
                 return self.output(200, store.ai_review_models())
             if url.path == '/api/step1/state':
@@ -1289,6 +1299,12 @@ def build_handler(store):
                 try:
                     return self.output(200, store.step1().export())
                 except Exception as e:
+                    return self.output(400, {'error': str(e)})
+            if url.path == '/api/step2/state':
+                args = parse_qs(url.query)
+                try:
+                    return self.output(200, step2_service.get_state(args.get('book_id', [''])[0]))
+                except ValueError as e:
                     return self.output(400, {'error': str(e)})
             if url.path == '/api/vault/status':
                 return self.output(200, store.vault_status())
@@ -1349,8 +1365,10 @@ def build_handler(store):
                 return self.output(403, {'error': 'Invalid same-origin request token'})
             try:
                 length = int(self.headers.get('Content-Length', '0'))
-                if not 0 < length < 64000:
+                if length <= 0:
                     raise ValueError('Invalid request size')
+                if length >= 64000:
+                    return self.output(413, {'error': 'Request body too large'})
                 data = json.loads(self.rfile.read(length))
                 if not isinstance(data, dict):
                     raise ValueError('Expected object')
@@ -1383,10 +1401,51 @@ def build_handler(store):
                         if e.__class__.__name__ == 'Step1Busy':
                             return self.output(409, {'error': str(e)})
                         return self.output(400, {'error': str(e)})
+                if self.path == '/api/step1/ai-draft':
+                    try:
+                        model = data.get('model') or None
+                        return self.output(200, store.step1().build(data.get('book_id') or None, True, model))
+                    except Exception as e:
+                        if e.__class__.__name__ == 'Step1Busy':
+                            return self.output(409, {'error': str(e)})
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/ide/dispatch':
+                    try:
+                        return self.output(200, ide_bridge.dispatch(store, data))
+                    except Exception as e:
+                        return self.output(400, {'error': str(e)})
                 if self.path == '/api/step1/export':
                     try:
                         return self.output(200, store.step1().export())
                     except Exception as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step2/build':
+                    try:
+                        build_id = step2_service.start_build(data.get('book_id') or None)
+                        return self.output(202, {'build_id': build_id})
+                    except BusyError as e:
+                        return self.output(409, {'error': str(e)})
+                    except GateError as e:
+                        return self.output(400, {'error': str(e)})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step2/ai-place':
+                    try:
+                        proposal = step2_service.run_ai_map(data.get('book_id') or None, data.get('lane') or '', data.get('prompt_text') or '')
+                        return self.output(200, proposal)
+                    except GateError as e:
+                        return self.output(400, {'error': str(e)})
+                    except ValueError as e:
+                        return self.output(400, {'error': str(e)})
+                if self.path == '/api/step2/export':
+                    try:
+                        packet = step2_service.export_station(data.get('book_id') or None)
+                        return self.output(200, packet, 'application/octet-stream', 'station-packet.json')
+                    except BusyError as e:
+                        return self.output(409, {'error': str(e)})
+                    except GateError as e:
+                        return self.output(400, {'error': str(e)})
+                    except ValueError as e:
                         return self.output(400, {'error': str(e)})
                 if self.path == '/api/ai-review':
                     return self.output(200, store.ai_review(data.get('book_id'), data.get('model') or None))
