@@ -82,7 +82,7 @@ class Store:
                     continue
                 stat = real.stat()
                 old = self.catalog.get(key, {})
-                entry = dict(id=key, title=real.stem, path=str(real), relative_path=str(real.relative_to(REPO)) if real.is_relative_to(REPO) else root.name + '/' + str(real.relative_to(root)),
+                entry = dict(id=key, title=real.stem, path=str(real), relative_path=real.relative_to(REPO).as_posix() if real.is_relative_to(REPO) else root.name + '/' + real.relative_to(root).as_posix(),
                              root=str(root), bytes=stat.st_size, source_stat=[stat.st_size, stat.st_mtime_ns],
                              language=old.get('language', 'eng'), missing=False)
                 found[key] = entry
